@@ -1,5 +1,12 @@
 # Семантика исходных свойств: C-trim, overrides и торможение
 
+Текущая сверка35 записей по PulseLib70198e9 и Rdk33e9b66:
+[контракты, потребители, исходные defaults и scoped runtime evidence](PhysicsPropertyCurrentReconciliation-20261205.json).
+Отдельно рассмотрены precedence ModelSpec, запрет parent overrides,
+immutable C0 и H1-политики торможения. Ниже сохранён исторический обзор;
+его общие списки ожидания не отменяют позднейшие принятые A7/H1/L-контракты.
+Legacy trim-поля не являются параметрами отдельного native C-search.
+
 Code review PulseLib `025d809f7b86cc79e18ddd711c6adc40e2396bf8`:
 **35 исходных записей**. Все fields ниже ptPubParameter без setter, кроме
 отдельно указанных state flags. Штатное сохранение XML/Copy не подтверждает

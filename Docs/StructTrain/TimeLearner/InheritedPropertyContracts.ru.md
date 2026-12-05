@@ -1,5 +1,13 @@
 # Унаследованные параметры Rdk у TimeLearner
 
+Текущий каталог Rdk33e9b66 / PulseLib70198e9 и рассмотренные изменения:
+[девять общих контрактов](ConfiguredInheritedPropertyCurrentReconciliation-20261205.json).
+Ранее изменённые Calculate/Reset/Default добавляют operation-ledger при
+исключениях; Build возвращает true с отдельными Ready/diagnostics.
+Исходная Activity/частотная приёмка, позднейшие L1–L7 и последний
+lifecycle gate20 зачитываются раздельно. Исторический full_acceptance=false
+в progress не превращается автоматически в полную новую матрицу.
+
 Источник: PulseLib `a18bf543007c52a3ac7a6fbb148a48cb2c351de3`, Rdk
 `0a1c1d05a1b12de20feabf54a25712e210865791`. Это адресный source review,
 не новая runtime-приёмка свойств. [Машиночитаемые ссылки](InheritedPropertySource.json)

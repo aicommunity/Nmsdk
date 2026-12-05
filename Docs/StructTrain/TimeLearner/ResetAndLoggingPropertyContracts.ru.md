@@ -1,5 +1,13 @@
 # Семантика исходных свойств: cold reset, experiments и logging
 
+Текущая сверка15 записей по PulseLib70198e9 и Rdk33e9b66:
+[сбросы, владельцы команд, logging и действующие проверки](ResetLoggingPropertyCurrentReconciliation-20261205.json).
+Оба текущих ADefault явно устанавливают EnableTrainingAudit=false;
+старое finding в таблице ниже историческое и уже исправлено. Latest lifecycle
+gate20 проверяет typed отказ/recovery и здоровые отклики. Нижеописанные
+пустые Experiment/IncrementalLearning не стали действующими алгоритмами;
+прореженный legacy журнал не заменяет полную native observation.
+
 Code review последних **15 записей** исходного inventory, PulseLib
 `025d809f7b86cc79e18ddd711c6adc40e2396bf8`. Вместе с другими профильными
 обзорами покрыты 211/211 исходных записей; шесть новых configured properties

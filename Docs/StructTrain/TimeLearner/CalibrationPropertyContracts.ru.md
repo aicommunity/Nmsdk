@@ -1,5 +1,21 @@
 # Семантика исходных свойств: порог, PostTune и калибровка
 
+Текущая сверка44 записей по PulseLib70198e9 и Rdk33e9b66:
+[публичные поля, typed phase plan, frozen hold и доказательства](CalibrationPropertyCurrentReconciliation-20261205.json).
+Пять native PostTune-режимов и48 транзакций уже имеют адресную приёмку.
+Текст ниже содержит последовательные исторические срезы: фразы об
+отсутствии hook dispatch или ожидании этой приёмки относятся к их датам.
+Live finalization требует согласованный typed plan, ControllerVersion2,
+legacy trim=0, AutoCalibrate=false и запрещённый nonseparable fallback.
+Сохранённые M4 stopped-состояния не становятся completed PostTune sources.
+
+Отдельно: legacy Branch может выполнять parallel-peak калибровку при
+AutoCalibrate=false и PostTune=false. Поэтому два выключенных флага
+не доказывают неизменность legacy порога. Новый frozen hold проверяет
+реальный порог, физическую revision и предъявление; scalar mirror этого
+доказательства не заменяет. Калибровка на той же матрице сохраняет свою
+маркировку и не становится независимой оценкой обобщения.
+
 Code review **44 исходных записей** (22 × оба класса), PulseLib
 `025d809f7b86cc79e18ddd711c6adc40e2396bf8`. Это описание текущего legacy-кода,
 а не объявление выполнения этапа 8. Указанные ниже запреты относятся к

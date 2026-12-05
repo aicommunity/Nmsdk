@@ -1,0 +1,1512 @@
+{
+  "kind": "timelearner_ResetLogging_property_current_source_reconciliation",
+  "schema_version": 1,
+  "UTC": "2026-12-05T11:44:46.535537+00:00",
+  "pulse_commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+  "rdk_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "properties": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnableDebug",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetEnableDebug",
+      "setter_body_sha256": "628a2b8f35debcf753ae29ca06cf20ac3d19ee118feea3fb6c5380997c60ece5",
+      "source_defaults": [
+        {
+          "line": 4005,
+          "source": "EnableDebug = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnableDebug, оба",
+        "bool, false, ptPubParameter; setter только принимает value",
+        "Включает подробные legacy decisions/dynamics и дополняет условие записи compact training audit. Default сбрасывает false",
+        "Не scientific factor. Logging overhead может повлиять на wall-time budget; model time и wall time хранить отдельно. Logs не заменяют complete primary observations"
+      ],
+      "role": "instrumentation_only",
+      "current_meaning_and_mode": "Legacy verbose logs/audit condition; defaultfalse. Does not change a declared learning target or numerical integration rule.",
+      "native_mode_interpretation": "Logging can consume wall budget, so include policy in execution metadata and separate model/wall time. Logs are not complete native observation packets.",
+      "reviewed_acceptance_contracts": [
+        "A8",
+        "L2"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::UpdateResistanceBoundsFromMembranes@315",
+          "lines": [
+            561
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::UpdateNormTraces@684",
+          "lines": [
+            694
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            762
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingDoneAudit@958",
+          "lines": [
+            959
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1035,
+            1056
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ComputeDampedTipResistance@1223",
+          "lines": [
+            1242
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyComputedResistance@1259",
+          "lines": [
+            1273
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FeedforwardResistanceOnLengthGrow@1284",
+          "lines": [
+            1315
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ChangeSynapseResistanceStatus@1326",
+          "lines": [
+            1403,
+            1538,
+            1550,
+            1568,
+            1590,
+            1619,
+            1684,
+            1723,
+            1794
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyDendriteCapacitances@1950",
+          "lines": [
+            1983
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::LinkSynapseToDataset@2129",
+          "lines": [
+            2138
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SyncInputPatternToDataset@2404",
+          "lines": [
+            2426
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BuildStructure@3449",
+          "lines": [
+            3515,
+            3763
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            4005
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyPendingDendriteLengthChanges@4924",
+          "lines": [
+            5056,
+            5159,
+            5192
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MeasureMaxPotentialAndTime@5293",
+          "lines": [
+            5414
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ChangeDendriteStatus@5450",
+          "lines": [
+            5503,
+            5517,
+            5541,
+            5616,
+            5663,
+            5714
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::PatternRecognition@5847",
+          "lines": [
+            5862
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EndOfLearning@6049",
+          "lines": [
+            6060,
+            6121
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetupPostTuneFreeRunProbes@6219",
+          "lines": [
+            6299
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::UpdatePostTuneFreeRunPeak@6312",
+          "lines": [
+            6409
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6498
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6711
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BeginTrainingIteration@7139",
+          "lines": [
+            7188
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinishTrainingIteration@7215",
+          "lines": [
+            7225,
+            7285,
+            7303
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnableTrainingAudit",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4006,
+          "source": "EnableTrainingAudit = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnableTrainingAudit, оба",
+        "bool; **нет явного присваивания в ADefault**; ptPubParameter, без setter",
+        "Fresh UProperty value-initialization даёт false; audit пишется при Debug OR Audit и доступном Environment/data directory. При reused object Default сам этот flag не сбрасывает",
+        "Нельзя документировать общий Default=false для reuse только по fresh constructor. Это code finding незакрытого default/reuse контракта; нужен production Return→Take reproducer и fix у владельца. Новый runner должен явно задавать и сохранять logging configuration"
+      ],
+      "role": "instrumentation_only",
+      "current_meaning_and_mode": "Current ADefault explicitly sets false in both classes (fixed4919bac). Ordinary Build/Reset do not reset the parameter. Old table statement about no assignment is historical.",
+      "native_mode_interpretation": "Native observation/events and manifests are independent primary evidence. Accepted real Return/Take/Default and ASan audit-flag controls retain original scope; instrumentation is not a scientific factor.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L2"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingIterationAudit@761",
+          "lines": [
+            762
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AppendTrainingDoneAudit@958",
+          "lines": [
+            959
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            4006
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ExperimentMode",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetExperimentMode",
+      "setter_body_sha256": "f589624534119dd6c6ebe2d80912bd85b90eb5440dadde00be7352effd105fb9",
+      "source_defaults": [
+        {
+          "line": 3859,
+          "source": "ExperimentMode = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "ExperimentMode, оба",
+        "bool, false, ptPubParameter",
+        "Setter true ставит ExperimentNum=1 и epoch counter; false закрывает file streams и разрешает изменение L. Legacy ACalculate вызывает пустой Experiment(), затем всё ещё Training(), если Need=true. Native-owned early return эту ветвь обходит",
+        "Комментарий «instead of Training» не описывает фактический dispatch. Это не работающий альтернативный Train/recognition protocol. Требуются preflight capability и mode side-effect tests"
+      ],
+      "role": "unsupported_algorithm_selector_with_side_effect",
+      "current_meaning_and_mode": "True sets ExperimentNum1/epoch; false closes streams and permits length changes. Legacy ACalculate calls empty Experiment and can still call Training when Need is true.",
+      "native_mode_interpretation": "No working alternative training protocol is selected. Native-owned dispatch is separate; strict new condition may not label this an implemented experiment factor.",
+      "reviewed_acceptance_contracts": [
+        "A8",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3859
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ACalculate@7633",
+          "lines": [
+            7812
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ExperimentNum",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetExperimentNum",
+      "setter_body_sha256": "ad81c67a2758bab99b1db922fa9bb797e782d36e1e5d5d2ac1c2aef2091e1a2e",
+      "source_defaults": [
+        {
+          "line": 3979,
+          "source": "ExperimentNum = 0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "ExperimentNum, оба",
+        "int, 0, ptPubParameter",
+        "Setter устанавливает CalculateMode=1, сбрасывает первый file-step. Experiment() в этих двух классах возвращает true без dispatch",
+        "Поле имеет управляющий side effect, но **не выбирает реализованный incremental algorithm**. Загрузку сохранить, использование как научного режима запретить. Не приписывать функциональность NNeuronLearner"
+      ],
+      "role": "unsupported_algorithm_selector_with_side_effect",
+      "current_meaning_and_mode": "Setter switches CalculateMode1 and resets file-step. Experiment() itself is empty in both TimeLearner classes.",
+      "native_mode_interpretation": "Load compatibility is retained; not a valid new scientific algorithm factor. Native-owned early dispatch bypasses old experiment route. Empty interface methods are not NNeuronLearner incremental learning.",
+      "reviewed_acceptance_contracts": [
+        "A8",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::SetExperimentMode@3253",
+          "lines": [
+            3262
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3979
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResetToUntrainedState",
+      "type": "bool",
+      "registration_flags": "ptPubState",
+      "setter": "SetResetToUntrainedState",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 3874,
+          "source": "ResetToUntrainedState = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "ResetToUntrainedState, оба",
+        "bool, false, ptPubState; setter принимает value без действия",
+        "Legacy AReset считывает one-shot, очищает flag и отдельно вызывает ResetToUntrained; snapshot принимается только при cold-looking lengths, иначе создаётся исходная структура. Native-owned AReset выходит раньше этой legacy ветви",
+        "В native режиме это поле не выполняет cold reconstruction. Обычный Reset сохраняет модель/цель; новый cold reset должен быть отдельной явной операцией. Проверять loaded trained graph, snapshot validity и действительную declared initial state, а не L>1 как обязательный признак trained"
+      ],
+      "role": "legacy_one_shot_cold_command",
+      "current_meaning_and_mode": "Legacy AReset consumes/clears the state flag and invokes separate cold reconstruction. Setter itself is a stub. Snapshot is trusted only under its legacy checks.",
+      "native_mode_interpretation": "Owned native AReset returns before old command; ordinary Reset preserves learned graph while clearing control/dynamics. New cold model comes from explicit ModelSpec construction, not this old flag. Failed lifecycle reset preserves first diagnosis.",
+      "reviewed_acceptance_contracts": [
+        "L2",
+        "L4",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ApplyLoadedAnchorProperties@1069",
+          "lines": [
+            1159
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3874
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AReset@4751",
+          "lines": [
+            4773,
+            4802
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "UseLoadedTipResistanceOnUntrainedReset",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3875,
+          "source": "UseLoadedTipResistanceOnUntrainedReset = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "UseLoadedTipResistanceOnUntrainedReset, оба",
+        "bool, false, ptPubParameter; setter отсутствует",
+        "Legacy cold reset при N1 принимает loaded TipRs только при полной размерности и всех finite positive entries, затем clamp; loaded vector имеет приоритет перед scalar base/snapshot",
+        "Это явно warm/configured resistance seed, а не гарантированный factory cold start. Native initial physics задаётся declaration/import; legacy flag не подменяет её. Нужны finite/dimension/Load-order controls и provenance исходного состояния"
+      ],
+      "role": "legacy_cold_seed_conditional",
+      "current_meaning_and_mode": "Legacy Rs reset may adopt full finite positive loaded vector, then clamp. It takes precedence over scalar/snapshot when enabled.",
+      "native_mode_interpretation": "This is a declared warm/configured seed, not proof of factory cold. Native initial or imported individual Rs are explicit, with actual graph/readback.",
+      "reviewed_acceptance_contracts": [
+        "L4",
+        "L5",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ResetToUntrained@2690",
+          "lines": [
+            2701
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3875
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "DynamicsLogComponentState",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4584,
+          "source": "DynamicsLogComponentState = true;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "Branch DynamicsLogComponentState",
+        "bool, true, ptPubParameter",
+        "После head регулирует подробный component-state payload. Head records остаются полными; при head<0 действует historical full mode",
+        "Отсутствие детализации не означает отсутствия соответствующих channels/synapses. Сохранить выбранный sampling policy, не выдавать thinning за complete observation"
+      ],
+      "role": "legacy_Branch_logging_policy",
+      "current_meaning_and_mode": "Branch defaulttrue; controls component payload after head, while head and negative-head mode remain full.",
+      "native_mode_interpretation": "Missing payload is not absence of physical channels/synapses. Preserve logging/sampling policy; no native scientific factor is implied.",
+      "reviewed_acceptance_contracts": [
+        "A1",
+        "L2"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingDynamicsSample@1240",
+          "lines": [
+            1250
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4584
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "DynamicsLogEvery",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4583,
+          "source": "DynamicsLogEvery = 1;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "Branch DynamicsLogEvery",
+        "int, 1, ptPubParameter",
+        "После head consumer использует max(1,value); оставляет каждую every-th запись",
+        "<=0 не выключает log. Прореженный журнал не является полной waveform trace и не доказывает отсутствие early/late events"
+      ],
+      "role": "legacy_Branch_logging_policy",
+      "current_meaning_and_mode": "Branch default1; after head the consumer uses max(1,value) and keeps every-th record.<=0 is not logging Off.",
+      "native_mode_interpretation": "Do not use a thinned dynamics log to prove absence of early/late events. Full recorded windows and timestamps come from the declared observer.",
+      "reviewed_acceptance_contracts": [
+        "A1"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingDynamicsSample@1240",
+          "lines": [
+            1247
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4583
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "DynamicsLogHead",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4582,
+          "source": "DynamicsLogHead = -1;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "Branch DynamicsLogHead",
+        "int, -1, ptPubParameter",
+        "При <0 — прежняя запись всех active burst ticks; при >=0 первые head records полные, после них включается thinning",
+        "Это число log records, не model steps/проб. DynamicsLogCounter увеличивается только при Debug && Environment && IterationActive, Default задаёт 0; обычный Reset не подтверждён как сброс counter"
+      ],
+      "role": "legacy_Branch_logging_policy",
+      "current_meaning_and_mode": "Branch default-1 means full old burst logs. At>=0 records beyond head may be thinned. Counter increments only inside Debug+Environment+IterationActive; ADefault clears it.",
+      "native_mode_interpretation": "Counts log records, not samples/complete probes. Native primary waveform/observation capture does not depend on this legacy thinning counter.",
+      "reviewed_acceptance_contracts": [
+        "L2",
+        "A1"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingDynamicsSample@1240",
+          "lines": [
+            1245,
+            1248
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4582
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnableDebug",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetEnableDebug",
+      "setter_body_sha256": "628a2b8f35debcf753ae29ca06cf20ac3d19ee118feea3fb6c5380997c60ece5",
+      "source_defaults": [
+        {
+          "line": 4713,
+          "source": "EnableDebug = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnableDebug, оба",
+        "bool, false, ptPubParameter; setter только принимает value",
+        "Включает подробные legacy decisions/dynamics и дополняет условие записи compact training audit. Default сбрасывает false",
+        "Не scientific factor. Logging overhead может повлиять на wall-time budget; model time и wall time хранить отдельно. Logs не заменяют complete primary observations"
+      ],
+      "role": "instrumentation_only",
+      "current_meaning_and_mode": "Legacy verbose logs/audit condition; defaultfalse. Does not change a declared learning target or numerical integration rule.",
+      "native_mode_interpretation": "Logging can consume wall budget, so include policy in execution metadata and separate model/wall time. Logs are not complete native observation packets.",
+      "reviewed_acceptance_contracts": [
+        "A8",
+        "L2"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdateResistanceBoundsFromMembranes@333",
+          "lines": [
+            540
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            817
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingDoneAudit@1126",
+          "lines": [
+            1127
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingDynamicsSample@1240",
+          "lines": [
+            1241,
+            1331
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1425,
+            1446
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ScaleTipResistancesForParallelActivation@1465",
+          "lines": [
+            1508
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1541,
+            1569
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizeAfterParallelCalibration@1583",
+          "lines": [
+            1594
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ComputeDampedTipResistance@1774",
+          "lines": [
+            1793
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyComputedResistance@1810",
+          "lines": [
+            1824
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FeedforwardResistanceOnLengthGrow@1835",
+          "lines": [
+            1862
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyDendriteCapacitances@2431",
+          "lines": [
+            2464
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::LinkSynapseToDataset@2605",
+          "lines": [
+            2612
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPulseGeneratorMute@2986",
+          "lines": [
+            3013
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SyncInputPatternToDataset@3129",
+          "lines": [
+            3150
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BuildStructure@4177",
+          "lines": [
+            4183,
+            4249,
+            4468,
+            4491
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4713
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPendingDendriteLengthChanges@5676",
+          "lines": [
+            5812,
+            5871
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ChangeDendriteStatus@6130",
+          "lines": [
+            6174,
+            6300,
+            6320,
+            6357,
+            6380,
+            6424,
+            6509,
+            6630
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::PatternRecognition@6758",
+          "lines": [
+            6785
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EndOfLearning@6956",
+          "lines": [
+            6969,
+            7041
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetupPostTuneFreeRunProbes@7116",
+          "lines": [
+            7199
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdatePostTuneFreeRunPeak@7219",
+          "lines": [
+            7316
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7486
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7726
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BeginTrainingIteration@8096",
+          "lines": [
+            8184
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinishTrainingIteration@8213",
+          "lines": [
+            8223,
+            8319,
+            8323,
+            8341,
+            8578,
+            8586
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnableTrainingAudit",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4714,
+          "source": "EnableTrainingAudit = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnableTrainingAudit, оба",
+        "bool; **нет явного присваивания в ADefault**; ptPubParameter, без setter",
+        "Fresh UProperty value-initialization даёт false; audit пишется при Debug OR Audit и доступном Environment/data directory. При reused object Default сам этот flag не сбрасывает",
+        "Нельзя документировать общий Default=false для reuse только по fresh constructor. Это code finding незакрытого default/reuse контракта; нужен production Return→Take reproducer и fix у владельца. Новый runner должен явно задавать и сохранять logging configuration"
+      ],
+      "role": "instrumentation_only",
+      "current_meaning_and_mode": "Current ADefault explicitly sets false in both classes (fixed4919bac). Ordinary Build/Reset do not reset the parameter. Old table statement about no assignment is historical.",
+      "native_mode_interpretation": "Native observation/events and manifests are independent primary evidence. Accepted real Return/Take/Default and ASan audit-flag controls retain original scope; instrumentation is not a scientific factor.",
+      "reviewed_acceptance_contracts": [
+        "L1",
+        "L2"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            817
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingDoneAudit@1126",
+          "lines": [
+            1127
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4714
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ExperimentMode",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetExperimentMode",
+      "setter_body_sha256": "f589624534119dd6c6ebe2d80912bd85b90eb5440dadde00be7352effd105fb9",
+      "source_defaults": [
+        {
+          "line": 4588,
+          "source": "ExperimentMode = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "ExperimentMode, оба",
+        "bool, false, ptPubParameter",
+        "Setter true ставит ExperimentNum=1 и epoch counter; false закрывает file streams и разрешает изменение L. Legacy ACalculate вызывает пустой Experiment(), затем всё ещё Training(), если Need=true. Native-owned early return эту ветвь обходит",
+        "Комментарий «instead of Training» не описывает фактический dispatch. Это не работающий альтернативный Train/recognition protocol. Требуются preflight capability и mode side-effect tests"
+      ],
+      "role": "unsupported_algorithm_selector_with_side_effect",
+      "current_meaning_and_mode": "True sets ExperimentNum1/epoch; false closes streams and permits length changes. Legacy ACalculate calls empty Experiment and can still call Training when Need is true.",
+      "native_mode_interpretation": "No working alternative training protocol is selected. Native-owned dispatch is separate; strict new condition may not label this an implemented experiment factor.",
+      "reviewed_acceptance_contracts": [
+        "A8",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4588
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ACalculate@8777",
+          "lines": [
+            8891
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ExperimentNum",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetExperimentNum",
+      "setter_body_sha256": "ad81c67a2758bab99b1db922fa9bb797e782d36e1e5d5d2ac1c2aef2091e1a2e",
+      "source_defaults": [
+        {
+          "line": 4687,
+          "source": "ExperimentNum = 0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "ExperimentNum, оба",
+        "int, 0, ptPubParameter",
+        "Setter устанавливает CalculateMode=1, сбрасывает первый file-step. Experiment() в этих двух классах возвращает true без dispatch",
+        "Поле имеет управляющий side effect, но **не выбирает реализованный incremental algorithm**. Загрузку сохранить, использование как научного режима запретить. Не приписывать функциональность NNeuronLearner"
+      ],
+      "role": "unsupported_algorithm_selector_with_side_effect",
+      "current_meaning_and_mode": "Setter switches CalculateMode1 and resets file-step. Experiment() itself is empty in both TimeLearner classes.",
+      "native_mode_interpretation": "Load compatibility is retained; not a valid new scientific algorithm factor. Native-owned early dispatch bypasses old experiment route. Empty interface methods are not NNeuronLearner incremental learning.",
+      "reviewed_acceptance_contracts": [
+        "A8",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::SetExperimentMode@3977",
+          "lines": [
+            3986
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4687
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResetToUntrainedState",
+      "type": "bool",
+      "registration_flags": "ptPubState",
+      "setter": "SetResetToUntrainedState",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 4602,
+          "source": "ResetToUntrainedState = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "ResetToUntrainedState, оба",
+        "bool, false, ptPubState; setter принимает value без действия",
+        "Legacy AReset считывает one-shot, очищает flag и отдельно вызывает ResetToUntrained; snapshot принимается только при cold-looking lengths, иначе создаётся исходная структура. Native-owned AReset выходит раньше этой legacy ветви",
+        "В native режиме это поле не выполняет cold reconstruction. Обычный Reset сохраняет модель/цель; новый cold reset должен быть отдельной явной операцией. Проверять loaded trained graph, snapshot validity и действительную declared initial state, а не L>1 как обязательный признак trained"
+      ],
+      "role": "legacy_one_shot_cold_command",
+      "current_meaning_and_mode": "Legacy AReset consumes/clears the state flag and invokes separate cold reconstruction. Setter itself is a stub. Snapshot is trusted only under its legacy checks.",
+      "native_mode_interpretation": "Owned native AReset returns before old command; ordinary Reset preserves learned graph while clearing control/dynamics. New cold model comes from explicit ModelSpec construction, not this old flag. Failed lifecycle reset preserves first diagnosis.",
+      "reviewed_acceptance_contracts": [
+        "L2",
+        "L4",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyLoadedAnchorProperties@1609",
+          "lines": [
+            1699
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4602
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AReset@5497",
+          "lines": [
+            5518,
+            5547
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "UseLoadedTipResistanceOnUntrainedReset",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4603,
+          "source": "UseLoadedTipResistanceOnUntrainedReset = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "UseLoadedTipResistanceOnUntrainedReset, оба",
+        "bool, false, ptPubParameter; setter отсутствует",
+        "Legacy cold reset при N1 принимает loaded TipRs только при полной размерности и всех finite positive entries, затем clamp; loaded vector имеет приоритет перед scalar base/snapshot",
+        "Это явно warm/configured resistance seed, а не гарантированный factory cold start. Native initial physics задаётся declaration/import; legacy flag не подменяет её. Нужны finite/dimension/Load-order controls и provenance исходного состояния"
+      ],
+      "role": "legacy_cold_seed_conditional",
+      "current_meaning_and_mode": "Legacy Rs reset may adopt full finite positive loaded vector, then clamp. It takes precedence over scalar/snapshot when enabled.",
+      "native_mode_interpretation": "This is a declared warm/configured seed, not proof of factory cold. Native initial or imported individual Rs are explicit, with actual graph/readback.",
+      "reviewed_acceptance_contracts": [
+        "L4",
+        "L5",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ResetToUntrained@3427",
+          "lines": [
+            3437
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4603
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    }
+  ],
+  "sources": [
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearner.h",
+      "blob": "76fd78c2b499b4eafd31dbfcd34400f7855af47e",
+      "sha256": "603927fbdbfe8cdb7819d722d53b1972ce923d0e3098b29568d3d154c523b7e1"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearner.cpp",
+      "blob": "80a1d96a8f338cae54d8771a61d059f09134697b",
+      "sha256": "434e4781018d8929e2f3185f8c1f7852fe8411e4be143942936636a389cd239b"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearnerBranch.h",
+      "blob": "4c90a9885f685a3d61d61b128eb9d300d410985d",
+      "sha256": "17751b7884d091f76ee2b33a4329a833da032cd3b904f865464c0f4bee47795d"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearnerBranch.cpp",
+      "blob": "28f289641106f69623745f1634ea22c58f89917f",
+      "sha256": "048d49ab5ee32532abc15559a7503054556510c90c9f17136c3ecc8503fb5a22"
+    }
+  ],
+  "reviewed_cpp_methods": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ApplyLoadedAnchorProperties",
+      "line": 1069,
+      "sha256": "7727437c0ae0b89d97e8339b2f60c7d2669a970bbf36f81dc06734f599178046"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ADefault",
+      "line": 3845,
+      "sha256": "4a1e2decd5026a48d417315111fc7220915e9680820aa020bd798b069e09080b"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AReset",
+      "line": 4751,
+      "sha256": "68847ddf3e62aba794918cd73f46492be11ba66006420c5017805baef3ebe02a"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ResetToUntrained",
+      "line": 2690,
+      "sha256": "d1c0d9a87daf9e465b458d38f897d1d9e24fd755818117e8ea72db6d5dd0a2d1"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SetExperimentMode",
+      "line": 3253,
+      "sha256": "f589624534119dd6c6ebe2d80912bd85b90eb5440dadde00be7352effd105fb9"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ACalculate",
+      "line": 7633,
+      "sha256": "051711cc58e59a00dc244bbd607055f7c267a88737f0f4cadde9baa679742432"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "UpdateResistanceBoundsFromMembranes",
+      "line": 315,
+      "sha256": "9d4c44afac459976b48df32006dfd8feea11ca1f01c3e0417920374f62caee07"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "UpdateNormTraces",
+      "line": 684,
+      "sha256": "7def44705c91414a5ffee67ecc8335f48813e558c1c8ba0eda2080015c786f4b"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AppendTrainingIterationAudit",
+      "line": 761,
+      "sha256": "f93509fd7c61efb1174352a713769909c7d837a87678454526909d88a41a3f9e"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AppendTrainingDoneAudit",
+      "line": 958,
+      "sha256": "8f01036f4ee7ed2b9188ffa806325a81c87b56efa8bb98d18c74222c1b1ff005"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "CalibrateFixedLTZThresholdFromTraining",
+      "line": 1027,
+      "sha256": "b99d47101a1a8f59aff832eeed1b4c1df15da208cb598e5ca7cd9e13f7629b6a"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ComputeDampedTipResistance",
+      "line": 1223,
+      "sha256": "3872df7b64d12aa814ae22aea4c91b4a5b4b2c0a7d2c2ecc610bc6a2372cc65d"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ApplyComputedResistance",
+      "line": 1259,
+      "sha256": "831305b1addfd4f7173cd4cc54ecae22a406b698901f7b277c2f7684c58b8ec5"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "FeedforwardResistanceOnLengthGrow",
+      "line": 1284,
+      "sha256": "6482a200cc1edf6112062037e5a0cfd49d92410ebdd0964311253d72d4edff9d"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ChangeSynapseResistanceStatus",
+      "line": 1326,
+      "sha256": "f1a61e575422b57a9fe2d8ea73e699910e88815caec6ff69021942a9a9eda15d"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ApplyDendriteCapacitances",
+      "line": 1950,
+      "sha256": "dff2e604c61e3683c52d9de7cab3aeb86966f734d2a5813d1fbe229e0bf45594"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "LinkSynapseToDataset",
+      "line": 2129,
+      "sha256": "043c51c2a70f77d2b4c0421a3f2a2cbefac43900bd26a24a731481df0fcdc0f9"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncInputPatternToDataset",
+      "line": 2404,
+      "sha256": "ba6655c9ee4d190659c207695f239f94956c6d20a4a90c531d1190be06e408c3"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "BuildStructure",
+      "line": 3449,
+      "sha256": "e6361a87176dd6f05fa2b208148db09dd73e090c025ce27aeb42c85a923b55fb"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ApplyPendingDendriteLengthChanges",
+      "line": 4924,
+      "sha256": "5bb929b99e470661eb8247154228258ddae57d867f8c9e5758f802648b085513"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "MeasureMaxPotentialAndTime",
+      "line": 5293,
+      "sha256": "56169842147819231cc98e08671622074d3caaa8d2a7ad36fc351b2de173bcb8"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ChangeDendriteStatus",
+      "line": 5450,
+      "sha256": "16f05955f015c04d0def4c4e961626dcefd0b7cebe82637ad7c583b0ca54c958"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PatternRecognition",
+      "line": 5847,
+      "sha256": "2acbfe42845954757445dc746ae106110e755b9892d8cb3cb06737ff0e46df76"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EndOfLearning",
+      "line": 6049,
+      "sha256": "57d897f0a77a6d8c5a49cd3320316f829aa606129491057a19e7950500802bd8"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SetupPostTuneFreeRunProbes",
+      "line": 6219,
+      "sha256": "d9fd511fd536771a272bf24949f90bd3b37fecd093ea9e2f43db2925c40c072c"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "UpdatePostTuneFreeRunPeak",
+      "line": 6312,
+      "sha256": "cc8549c0dc5b1ce1a66dcd42bd6097df10955164c2515d2aa33011d9e5fe6961"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnterPostTunePhase",
+      "line": 6428,
+      "sha256": "bc2ae626124bc1c49a97b78f0a5b71863a21fe644c250f6c9871aa46eb1c06b8"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "FinalizePostTuneMid",
+      "line": 6516,
+      "sha256": "6bae45168edd4294f89c722a5b203261b0db8e9707f19ace76e0d221bce48a67"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "BeginTrainingIteration",
+      "line": 7139,
+      "sha256": "6a87f3100e53dc619f77fa2cde709e93fc798b7be479a694d67d6a55e9088970"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "FinishTrainingIteration",
+      "line": 7215,
+      "sha256": "3b0508b99d336b1d9c0045b4e3c393c9714123e7b25b114c1681ecd57f6ef356"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyLoadedAnchorProperties",
+      "line": 1609,
+      "sha256": "7727437c0ae0b89d97e8339b2f60c7d2669a970bbf36f81dc06734f599178046"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ADefault",
+      "line": 4555,
+      "sha256": "662b90eb6d3fe4a9d04aee0bcd21184ae705652d77a143aa80fc2b3805b06aab"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AReset",
+      "line": 5497,
+      "sha256": "6c6ada9d6b2531559e6b1ae03fff623874a6c6ecd28d440b69993b142d2d8c39"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ResetToUntrained",
+      "line": 3427,
+      "sha256": "87e4f01a20065641b3f16b803ccec43c50f6bd067c94653eea5cdcebc190a84c"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SetExperimentMode",
+      "line": 3977,
+      "sha256": "f589624534119dd6c6ebe2d80912bd85b90eb5440dadde00be7352effd105fb9"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ACalculate",
+      "line": 8777,
+      "sha256": "4f025cd1d6870bf773901d04d960d53eebc1580a8e46453701205d9074e42519"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "UpdateResistanceBoundsFromMembranes",
+      "line": 333,
+      "sha256": "be1daa91236ae8262fcfcca67f5437ac5bfa65c9538036c809e95a1ae9cfcda8"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AppendTrainingIterationAudit",
+      "line": 816,
+      "sha256": "57b1fbc4db0ad41fd943633a89087917dd79b5f20cb85dd35ecca5864f22fa27"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AppendTrainingDoneAudit",
+      "line": 1126,
+      "sha256": "8f01036f4ee7ed2b9188ffa806325a81c87b56efa8bb98d18c74222c1b1ff005"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AppendTrainingDynamicsSample",
+      "line": 1240,
+      "sha256": "b71f9960befa592232ad7041ff4d5e6f5c51932d19fa53d07945e8fdba97b3fe"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibrateFixedLTZThresholdFromTraining",
+      "line": 1417,
+      "sha256": "59e16f983b0e819f92e9a8f8f718dbc7cb22ece4097d77401bbc69c78eeda21d"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ScaleTipResistancesForParallelActivation",
+      "line": 1465,
+      "sha256": "97117b2a79e6272577b17b3ec30f85360646960ddc29882ff60cb90a840db46b"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibrateFixedLTZThresholdFromParallelPeak",
+      "line": 1530,
+      "sha256": "cd6cebff72fbffa95c7884f8002fe9ffa1e414b7e21ebbb059f1d8d1dbc691d7"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FinalizeAfterParallelCalibration",
+      "line": 1583,
+      "sha256": "b6a20496cf6cb6b90330a76b19934fb63d8df4fc97f712ded07dc5aff136aa53"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ComputeDampedTipResistance",
+      "line": 1774,
+      "sha256": "e6968eb80e575aceaa131982da63baa094f6796eccd487c5d91fe4fc41d8c842"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyComputedResistance",
+      "line": 1810,
+      "sha256": "444dc2cc25937592c4a069d242678a564b62311e3f3add1ddb074cfd4670cbb4"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FeedforwardResistanceOnLengthGrow",
+      "line": 1835,
+      "sha256": "73f17bbaa4a07f99e89447b5ad443486cd8af7ab758f5b8a07a83b3b23cb6fd4"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyDendriteCapacitances",
+      "line": 2431,
+      "sha256": "1f4f94ab09b4f82165c63b4090c1fc5ebedfee225473abc333781872c87332ed"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "LinkSynapseToDataset",
+      "line": 2605,
+      "sha256": "d56ffb44497061e6256697a66f1e6a74650711fd3b8880223b8f75a68f33944e"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyPulseGeneratorMute",
+      "line": 2986,
+      "sha256": "f28a121e5777cc0bec4e0d702924d4b3e5f7190f874db5aa2de16b9a992f9105"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncInputPatternToDataset",
+      "line": 3129,
+      "sha256": "d99ecfa5369e2366c2a2cbf3926dbfef1e9f3709501add3921d165c5d84a64f5"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "BuildStructure",
+      "line": 4177,
+      "sha256": "c526f9a758b0f9fcd03437a022394d78842d3205265c52447950909ee0c63fb2"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyPendingDendriteLengthChanges",
+      "line": 5676,
+      "sha256": "92264d8a79cc8d56b9dc7595f932f75af849a49bbc67e29edbb647240fb8f460"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ChangeDendriteStatus",
+      "line": 6130,
+      "sha256": "466f41b862bf942c1546e08a711436ff64550a538ad033b06b8ac8e5e72ad859"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PatternRecognition",
+      "line": 6758,
+      "sha256": "aa4f33e37672e0066005aa624ae73cd460255da3d001c46b934ea8391f874af0"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EndOfLearning",
+      "line": 6956,
+      "sha256": "a10b0dcc4dca879df345d97fdbda0e96aab716821b9033f49c770eaf0e99437f"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SetupPostTuneFreeRunProbes",
+      "line": 7116,
+      "sha256": "8dd736bcd9a60225e56f79402319e8ac191a4db5c40327fef2e2217815f0c681"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "UpdatePostTuneFreeRunPeak",
+      "line": 7219,
+      "sha256": "23af347be897667f8d3bbfadfe2c0ddcd709b3d20bea9d95cdebbe06a80d7b57"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnterPostTunePhase",
+      "line": 7393,
+      "sha256": "0f532bb0cd2a808091fc34d04d36dcbd6e2f3081e1d2c68ce4f29aca5712f7b1"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FinalizePostTuneMid",
+      "line": 7504,
+      "sha256": "b208aa79db651d281ce3da4262b034e3ff2c30c46772735ea939ea5ca0ea55e7"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "BeginTrainingIteration",
+      "line": 8096,
+      "sha256": "0d98a221beb60edeba447b25ea9fc9c6c87556c474c60b8ffd2db37db5078f9f"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FinishTrainingIteration",
+      "line": 8213,
+      "sha256": "9a9cb7dca28f386b92e3c5461826604102d1eeb71d829f947de8c5cd4b65cfa7"
+    }
+  ],
+  "sources_of_reviewed_shared_contracts": [
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeLearnerLifecycle.h",
+      "blob": "f937e5cf487192311f8730992672b32e8f48d59b",
+      "sha256": "e1a9d0a0be2fe64fa443c2b445f1909336ef88be4f021155731ee50ca39397fb"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/LegacyReadout.h",
+      "blob": "98a90afb1afa7d8bd7a6a3cdd3e5a3af26a56a6d",
+      "sha256": "3ddaa57670d92ad7428f3340a97b412eb4f625282dbd14857d0e6be712e6bb45"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeModelOwner.h",
+      "blob": "2a231f5242891f807ebcc6ca83f503601c7d4903",
+      "sha256": "1232fbd0430d14ac2ed2dc25146e32d3f7cdaae7d063a5ee14db73211950ad8d"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeRecognitionOwner.h",
+      "blob": "80b1060c4b3a2c505a270c6c4bf20786954e9319",
+      "sha256": "0b84b09aaca9cfbed6780aa4fbd3dfffc679cf745d983d397496ecc656ed508e"
+    }
+  ],
+  "reviewed_shared_contracts": [
+    "Default clears native ownership/control before legacy defaults. Reset does not reconstruct cold geometry or import a replacement model.",
+    "Latest legacy bool failure latch survives failed Reset and is repaired by legal native Build; true interface returns are not evidence of learning completion.",
+    "Current explicit EnableTrainingAudit=false assignment supersedes the old reused-Default finding, without rewriting the historical negative/positive controls.",
+    "Branch thinning is instrumentation, not a complete observation scheme. No 15 new scientific Trains are implied by this source reconciliation."
+  ],
+  "historical_and_current_runtime_evidence": [
+    {
+      "document": "ReviewedContractCoverage-20261202.json",
+      "bytes": 161079,
+      "sha256": "b77859ef6bb9d18bf303c34b48229030d48cad9ad63ec85894a82c9b5806802b",
+      "scope": "Reviewed real assertions and exact evidence for finite A1-A8/L1-L8; not all217 connected/external assignment combinations."
+    },
+    {
+      "document": "FiniteAlgorithmLifecycleRemainder-20261203.json",
+      "bytes": 11123,
+      "sha256": "742ce761d75d766bde9e6322a5487db9c54c745f4527ff1644a9ec56d5bb7fd9",
+      "scope": "All16 finite contracts plus H1 completed in their stated scopes; no remaining A/L checks."
+    },
+    {
+      "document": "LegacyLifecycleBoolAccepted-20261205.json",
+      "bytes": 20651,
+      "sha256": "bb323759ef38366802b3d3afd47710601f2fdedd8b16542d5624edcd7052efeb",
+      "scope": "Latest20 actual storage/lifecycle cases on current production Core; failure latch/recovery and4 healthy waveform preservation controls."
+    },
+    {
+      "document": "AuditFlagDefault.ru.md",
+      "bytes": 5263,
+      "sha256": "db9acc152f7f0f03c192b131778b8925da602dd68fad73a8fbb1fdeb744c945e",
+      "scope": "Corrected native normal/ASan Default/reuse controls; stock Return-Take did not fail because the image restored false."
+    },
+    {
+      "document": "HistoricalAugustColdStart.ru.md",
+      "bytes": 17532,
+      "sha256": "a5d9167c4b8e43245dd74a786fbce7fc6dfcfffb5dd474050d56cffda3907b79",
+      "scope": "Actual historical one-shot/reset/load-order evidence; original protocol and limitations retained."
+    },
+    {
+      "document": "ControllerCapabilityReconciliation.json",
+      "bytes": 6952,
+      "sha256": "a98c4bcc28ca25e8ef72820fcf86aa6ee5ab2cc322875294182c57d3120524af",
+      "scope": "Capability/source mapping; empty legacy Experiment methods are not a supported new scientific factor."
+    }
+  ],
+  "source_semantics_reviewed_own_properties": 15,
+  "source_semantics_reviewed_shared_names": 9,
+  "existing_runtime_results_not_repeated": true,
+  "complete_public_watcher_connected_property_matrix": false,
+  "all_property_runtime_acceptance": false,
+  "whole_stage1_accepted": false,
+  "whole_plan_complete": false,
+  "new_Native_calls": 0,
+  "new_scientific_Train": 0,
+  "limitations": [
+    "Source catalog/direct lexical uses are not a complete C++ call graph or native execution proof. Shared helpers and mode/owner precedence are reviewed separately.",
+    "Source ADefault assignments do not attest effective defaults after storage/Copy/XML/Build. Existing native graph/response evidence retains its original scope.",
+    "Accepted finite A/L/H1 controls are credited by their explicit case assertions, not a Cartesian product or independent sweep of every property assignment.",
+    "Legacy compatibility fields without a native policy mapping must not be used as if they were active factors in a new typed native condition."
+  ]
+}

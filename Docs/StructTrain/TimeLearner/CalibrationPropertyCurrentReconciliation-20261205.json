@@ -1,0 +1,3065 @@
+{
+  "kind": "timelearner_Calibration_property_current_source_reconciliation",
+  "schema_version": 1,
+  "UTC": "2026-12-05T11:44:44.190653+00:00",
+  "pulse_commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+  "rdk_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "properties": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AutoCalibrateFixedLTZThreshold",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetAutoCalibrateFixedLTZThreshold",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 3882,
+          "source": "AutoCalibrateFixedLTZThreshold = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "AutoCalibrateFixedLTZThreshold",
+        "bool, false",
+        "Setter stub. Legacy после синхронизации вычисляет threshold по LastSyncedMin/MaxLTZ; при max<=min+1e-9 пропускает обновление",
+        "Эта target-only процедура не доказывает разделимость target/foils и не заменяет independent calibration. V2 включение запрещено до реализации нового протокола"
+      ],
+      "role": "legacy_target_reference_calibration",
+      "current_meaning_and_mode": "Legacy uses only synchronized target min/max and mode/fraction/clamps, not target/foil separability. In Branch a separate parallel-peak calibration is possible even with this flag false.",
+      "native_mode_interpretation": "NativeLiveFinalization rejects true: target-reference procedure is not silently replaced by typed target/foil calibration. Absence of the old flag is not an independent frozen-evaluation certificate.",
+      "reviewed_acceptance_contracts": [
+        "L6",
+        "A6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1028
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3882
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BeginNativeTraining@4528",
+          "lines": [
+            4552
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6631
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "CalibrateLTZThresholdFraction",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetCalibrateLTZThresholdFraction",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 3884,
+          "source": "CalibrateLTZThresholdFraction = 0.85;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibrateLTZThresholdFraction",
+        "double; Classic 0.85, Branch 0.99; безразмерный",
+        "Setter stub, используется формулами выше",
+        "Нужны finite/range checks и сохранение фактически использованных min/max/data identity. Setter сам их не даёт"
+      ],
+      "role": "legacy_target_reference_calibration_conditional",
+      "current_meaning_and_mode": "Legacy Classic0.85 versus Branch0.99; setter has no finite/range guard.",
+      "native_mode_interpretation": "Not a native grid parameter. Native finalization captures finite original controls, and calibration data/candidate declaration remains separate.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1043,
+            1045,
+            1061
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3884
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "CalibrateLTZThresholdMax",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetCalibrateLTZThresholdMax",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 3886,
+          "source": "CalibrateLTZThresholdMax = 0.05;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibrateLTZThresholdMax",
+        "double; Classic 0.05, Branch 1.0",
+        "Setter stub; upper clamp",
+        "Те же проверки; разные defaults должны входить в ConditionSpec и provenance"
+      ],
+      "role": "legacy_target_reference_calibration_conditional",
+      "current_meaning_and_mode": "Legacy upper clamp Classic0.05,Branch1.0; permissive setter.",
+      "native_mode_interpretation": "Keep topology-specific defaults and real candidate provenance. Not an automatically active native search factor.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1048
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3886
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "CalibrateLTZThresholdMin",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetCalibrateLTZThresholdMin",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 3885,
+          "source": "CalibrateLTZThresholdMin = 0.0115;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibrateLTZThresholdMin",
+        "double, 0.0115; LTZ potential units",
+        "Setter stub; lower clamp вычисленного threshold",
+        "Проверять finite и согласованность min<=max; clamp не исправляет повреждённые исходные измерения"
+      ],
+      "role": "legacy_target_reference_calibration_conditional",
+      "current_meaning_and_mode": "Legacy lower clamp0.0115; permissive setter is not proof of finite valid input or min<=max.",
+      "native_mode_interpretation": "No automatic substitution for native explicit candidate thresholds. Clamp cannot repair invalid source observations.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1047
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3885
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "CalibrateLTZThresholdMode",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetCalibrateLTZThresholdMode",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 3883,
+          "source": "CalibrateLTZThresholdMode = kCalibrateGapFraction;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibrateLTZThresholdMode",
+        "int; Classic 0 gap_fraction, Branch 1 peak_fraction",
+        "Setter не валидирует enum. Mode==1: max*f; любой другой код попадает в min+f*(max−min)",
+        "Нужны preflight enum checks. Default топологий различается, поэтому нельзя считать одинаковый отсутствующий XML field одинаковым протоколом"
+      ],
+      "role": "legacy_target_reference_calibration_conditional",
+      "current_meaning_and_mode": "Legacy==1 chooses peak*fraction, otherwise min+fraction*(max-min); old setter does not validate enum. Defaults differ: Classic0,Branch1.",
+      "native_mode_interpretation": "No mapping to a native grid selection algorithm. Boundary snapshot validates enabled old target-reference enum; live finalization still rejects that unsupported procedure.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1042,
+            1059
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3883
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "CalibratedFixedLTZThreshold",
+      "type": "double",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3887,
+          "source": "CalibratedFixedLTZThreshold = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibratedFixedLTZThreshold",
+        "double, 0, ptPubState",
+        "Результат авто-калибровки или PostTune finalization; записывается вместе с Fixed",
+        "Нулевой default не означает проведённую неуспешную калибровку. Это scalar diagnostic, не CalibrationResult с доказательствами"
+      ],
+      "role": "calibration_diagnostic_mirror",
+      "current_meaning_and_mode": "Legacy result scalar defaults0; no record of source matrix/validity is contained in the scalar itself.",
+      "native_mode_interpretation": "Native mirror is threshold only for confirmed calibration, otherwise0;0 is also a legal calibrated threshold. Typed package/result, not scalar nonzero, proves confirmation.",
+      "reviewed_acceptance_contracts": [
+        "L5",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1052
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3887
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6630
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnablePostTrainMidThreshold",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3949,
+          "source": "EnablePostTrainMidThreshold = true;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnablePostTrainMidThreshold",
+        "bool, true",
+        "Разрешает mid computation и inference free-run probes совместно с EnablePostTrainTuning; участвует также в Dataset hold/release",
+        "Это отдельная изменяющая порог стадия, не passive analysis. Frozen Test должен отключить автоматическое доподбирание"
+      ],
+      "role": "posttune_threshold_policy",
+      "current_meaning_and_mode": "Legacy permits target/foil threshold stage even with AutoCalibrate=false.",
+      "native_mode_interpretation": "Live-finalization bool must equal spec.finalization==Calibrate. Fixed finalization still requires its own real complete final matrix; frozen Test does not tune.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3949
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4093
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6536
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6823,
+            6841
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnablePostTrainTuning",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3947,
+          "source": "EnablePostTrainTuning = true;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnablePostTrainTuning",
+        "bool, **true**",
+        "Legacy EndOfLearning переводит в PostTune; native configured допускает включение только с согласованным заранее установленным live-finalization plan",
+        "Поэтому default legacy configuration не является готовым V2 config. Явное Off — базовый обязательный протокол, не ошибка постановки"
+      ],
+      "role": "legacy_phase_control_and_native_declared_gate",
+      "current_meaning_and_mode": "Legacy defaulttrue enters old PostTune. Typed native phase is admitted only with a preinstalled matching live-finalization plan; without it true is rejected.",
+      "native_mode_interpretation": "A public bool is not a phase checkpoint. Native original request/controls/Solo outcome persist separately across import and phase completion. Off remains an explicit valid base protocol.",
+      "reviewed_acceptance_contracts": [
+        "L6",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::SetIsNeedToTrain@2822",
+          "lines": [
+            2845,
+            2891
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3947
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4092
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::BeginNativeTraining@4528",
+          "lines": [
+            4552
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EndOfLearning@6049",
+          "lines": [
+            6108
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6822,
+            6841
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "FixedLTZThreshold",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetFixedLTZThreshold",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 3879,
+          "source": "FixedLTZThreshold = 0.0115;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "FixedLTZThreshold",
+        "double, 0.0115",
+        "Setter не применяет автоматически; затем используется при recognition/Need=false/UseFixed и может изменяться калибровкой",
+        "Изменение после подбора требует реального прогона с выбранным порогом. Не объявлять frozen Test при изменяемом Fixed"
+      ],
+      "role": "legacy_recognition_threshold_and_native_mirror",
+      "current_meaning_and_mode": "Legacy setter accepts without applying until fixed mode/phase activation. Can be changed by legacy calibration.",
+      "native_mode_interpretation": "Native package/hold owns the actual fixed threshold and provenance. Selected candidate needs a real threshold-confirmation run; model and threshold must remain frozen during final Test.",
+      "reviewed_acceptance_contracts": [
+        "L5",
+        "L6",
+        "A5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ApplyActiveLtzThreshold@980",
+          "lines": [
+            986
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1051
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetLTZThreshold@2803",
+          "lines": [
+            2813
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetIsNeedToTrain@2822",
+          "lines": [
+            2899,
+            2900
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetUseFixedLTZThreshold@3059",
+          "lines": [
+            3062,
+            3063
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3879
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ABuild@4025",
+          "lines": [
+            4094
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::PatternRecognition@5847",
+          "lines": [
+            5867
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6520,
+            6524,
+            6529,
+            6629,
+            6700,
+            6701,
+            6717,
+            6748
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6824,
+            6849
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ACalculate@7633",
+          "lines": [
+            7707,
+            7779,
+            7793
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "LTZThreshold",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetLTZThreshold",
+      "setter_body_sha256": "7b8a32df2dd9fd09827a22d3a77ecffbf6be02185ec23826eb5244f19c6574d4",
+      "source_defaults": [
+        {
+          "line": 3878,
+          "source": "LTZThreshold = 100;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "LTZThreshold",
+        "double, 100; единицы потенциала LTZone",
+        "Setter ищет текущую Neuron.LTZone, пишет Threshold; если отличие от Fixed>1e-6, снимает UseFixed. При отсутствии child возвращает true без физического применения. Build/Reset ApplyActiveLtzThreshold выбирает training/fixed по Need",
+        "Значение parent не заменяет effective child readback. Не переносить threshold через неполный XML overlay; hash конечной модели обязан включать реальный порог"
+      ],
+      "role": "legacy_live_threshold_and_native_mirror",
+      "current_meaning_and_mode": "Legacy setter writes actual Neuron.LTZone when it exists and may clear UseFixed when it differs from Fixed by>1e-6; absent child returns true. No finite validation in this setter.",
+      "native_mode_interpretation": "Native threshold belongs to the declared physical model/recognition package. Frozen hold checks effective revision and mirror equality; a direct legacy setter write is not an allowed frozen calibration.",
+      "reviewed_acceptance_contracts": [
+        "L5",
+        "L6",
+        "A5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ApplyActiveLtzThreshold@980",
+          "lines": [
+            987
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetIsNeedToTrain@2822",
+          "lines": [
+            2887,
+            2900
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetUseFixedLTZThreshold@3059",
+          "lines": [
+            3063
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3878
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::AReset@4751",
+          "lines": [
+            4820
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6480
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6701
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6923
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PostTrainMidMetric",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3950,
+          "source": "PostTrainMidMetric = PostTrainTune::kMidMetricAuto;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainMidMetric",
+        "int, 0 Auto",
+        "1 LTZ, 2 Soma. Auto Classic читает LTZ peak; Auto Branch использует shared-soma-related peak path. Branch ReadPostTuneProbeMetric берёт также max с per-input MaxIterSomaAmp; live metric берёт shared soma",
+        "Нельзя сравнивать Auto разных классов как одну величину. Нужно определить единственную измерительную процедуру и проверить тип наблюдений, а не полагаться на имя soma_amp_sum"
+      ],
+      "role": "posttune_metric_with_topology_semantics",
+      "current_meaning_and_mode": "Public0 Auto,1 LTZ,2 Soma; old Auto and live/probe paths differ by topology, so maxima are not interchangeable.",
+      "native_mode_interpretation": "Explicit native mapping and topology-aware measurement are recorded. Distinguish soma compartments from actual LTZone decision potential and physical threshold.",
+      "reviewed_acceptance_contracts": [
+        "A1",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3950
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ReadPostTuneProbeMetric@6127",
+          "lines": [
+            6128
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ReadPostTuneLiveMetric@6198",
+          "lines": [
+            6201
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PostTrainSilentThreshold",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3953,
+          "source": "PostTrainSilentThreshold = 1.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainSilentThreshold",
+        "double, 1.0; LTZ units",
+        "Порог silent probes и fallback при nonseparable/invalid/setup failures",
+        "Молчание всех patterns не является хорошим detection result. Отсутствие spikes должно оцениваться как target miss, даже если семь foils молчат"
+      ],
+      "role": "posttune_measurement_threshold",
+      "current_meaning_and_mode": "Legacy silent/fallback threshold1 changes physical dynamics; all-silent7TN/1FN is not successful detection.",
+      "native_mode_interpretation": "Native spec has a separate optional weightProbeThreshold and checks equality when supplied. Final candidate threshold and actual confirmation matrix remain separate, with their own model revisions.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3953
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6478
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6540,
+            6576,
+            6592,
+            6615,
+            6625
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6921
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PostTrainSyntheticFoilCount",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3955,
+          "source": "PostTrainSyntheticFoilCount = 8;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainSyntheticFoilCount",
+        "int, 8",
+        "Ограничивает набор synthetic/recognition probe patterns, создаваемых BuildSyntheticPatterns/BuildRecognitionProbePatterns",
+        "Различать фактический набор и requested cap; сохранить IDs/hash каждого pattern. Такой набор не равен любой исторической восьмёрке"
+      ],
+      "role": "legacy_pattern_generation_budget",
+      "current_meaning_and_mode": "Legacy default8 limits generation of recognition/synthetic patterns, not number of resistance candidates.",
+      "native_mode_interpretation": "Native spec supplies actual trial patterns and hashes explicitly. Field is captured/held among original controls; that does not prove automatic generation of that many native foils.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3955
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6449
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6886
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PostTrainTipResistanceMode",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3948,
+          "source": "PostTrainTipResistanceMode = PostTrainTune::kPostTipCanonRmin;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainTipResistanceMode",
+        "int, 1 CanonRmin",
+        "0 Off, 1 CanonRmin, 2 FlatLastR, 3 KeepDone, 4 SearchSynthetic. ApplyPostTrainTipMode выбирает snapshot/canonical/flat/trial tips; неизвестный mode может попасть в canonical fallback",
+        "Setter отсутствует; preflight должен отвергать неизвестный enum. Нужны все commit/rollback/interruption controls и post-transform model identity"
+      ],
+      "role": "posttune_mode_with_explicit_enum_mapping",
+      "current_meaning_and_mode": "Public0 Off,1 CanonRmin,2 FlatLastR,3 KeepDone,4 SearchSynthetic. Native enum order differs. Unknown legacy mode can fall back; native mapping rejects unknown values.",
+      "native_mode_interpretation": "NativePostTuneModeFromPublic is an explicit switch, never a static_cast. All five modes have existing actual48-transaction acceptance; stopped diagnostic boundaries cannot become completed PostTune sources.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3948
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyPostTrainTipMode@6137",
+          "lines": [
+            6139
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6430
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6587,
+            6760
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::HandlePostTuneFinishIteration@7003",
+          "lines": [
+            7025
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PostTrainTipSearchIters",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3956,
+          "source": "PostTrainTipSearchIters = 12;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainTipSearchIters",
+        "int, 12",
+        "SearchSynthetic budget; consumer использует max(1,configured)",
+        "Ноль/отрицательное значение не выключает search в legacy. Нужны явные positive budget и честный budget-exhausted outcome"
+      ],
+      "role": "legacy_and_declared_search_pass_budget",
+      "current_meaning_and_mode": "Legacy default12 search passes, distinct from weight candidates, threshold candidates, samples and wall/model time.",
+      "native_mode_interpretation": "In native SearchSynthetic matching requires exact spec.searchPasses. Other modes do not turn this scalar into an active budget.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3956
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::HandlePostTuneFinishIteration@7003",
+          "lines": [
+            7045
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PostTrainTuneComplete",
+      "type": "bool",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3957,
+          "source": "PostTrainTuneComplete = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainTuneComplete",
+        "bool, false, ptPubState",
+        "Флаг окончания legacy PostTune; сбрасывается start/reset paths",
+        "Complete означает завершение процедуры, не valid/Exact/calibrated/PASS. Не восстанавливает поисковую транзакцию после Load"
+      ],
+      "role": "legacy_diagnostic_state",
+      "current_meaning_and_mode": "Legacy phase completion latch, defaultfalse; different failures/invalid metrics/NonSeparable may also terminate a phase.",
+      "native_mode_interpretation": "Native transaction/phase report and committed model identify execution and outcome. This old latch is neither an Exact certificate nor a scientific PASS.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::SyncInputPatternToDataset@2404",
+          "lines": [
+            2408
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetIsNeedToTrain@2822",
+          "lines": [
+            2846,
+            2871,
+            2892
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3957
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6475
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6519,
+            6697
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6866
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ACalculate@7633",
+          "lines": [
+            7801
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PostTuneResult",
+      "type": "int",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTuneResult",
+        "int, kResultNone=0, ptPubState",
+        "NNeuronPostTrainTune.h: success1, nonseparable2, setup_failure3, timeout4, invalid_metrics5, best_effort6, reverted_keep_done7",
+        "Читать вместе с фактическим порогом/graph и protocol. Success legacy metric landscape не заменяет independent recognition evaluation. Ненулевой result не всегда failure и не всегда pass"
+      ],
+      "role": "legacy_diagnostic_state",
+      "current_meaning_and_mode": "Legacy result enum contains none/success/nonseparable/timeout/setup/invalid/best-effort outcomes; zero means none.",
+      "native_mode_interpretation": "Native typed report is authoritative; do not infer correct finalization from legacy numeric mirror, process completion or Reset alone.",
+      "reviewed_acceptance_contracts": [
+        "L6",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::NNeuronTimeLearner@2558",
+          "lines": [
+            2603
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetIsNeedToTrain@2822",
+          "lines": [
+            2885
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::UpdatePostTuneFreeRunPeak@6312",
+          "lines": [
+            6401
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6466
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6544,
+            6546,
+            6548,
+            6594,
+            6596,
+            6598,
+            6602,
+            6608,
+            6617,
+            6619,
+            6626,
+            6747
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6865
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::HandlePostTuneFinishIteration@7003",
+          "lines": [
+            7106
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "TipResistanceCanonFloor",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3951,
+          "source": "TipResistanceCanonFloor = 2.0e7;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "TipResistanceCanonFloor",
+        "double, 2e7 Ом",
+        "Canonical vector floor/ранние tips; итоговые Rs ещё ограничиваются фактическими bounds через setters",
+        "Номинальный floor не равен фактическому после clipping. Нужны индивидуальные значения всех синапсов, включая anchor"
+      ],
+      "role": "posttune_mode_conditional_Rs",
+      "current_meaning_and_mode": "Legacy default2e7ohm, final actual Rs are individually clipped; not itself an applied complete vector.",
+      "native_mode_interpretation": "Native matching is checked for CanonRmin/SearchSynthetic. Candidate transaction/readback and clipping provenance determine the final model.",
+      "reviewed_acceptance_contracts": [
+        "A4",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3951
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyPostTrainTipMode@6137",
+          "lines": [
+            6140
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6469
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::HandlePostTuneFinishIteration@7003",
+          "lines": [
+            7063
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "TipResistanceCanonLast",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3952,
+          "source": "TipResistanceCanonLast = 8.6e7;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "TipResistanceCanonLast",
+        "double, 8.6e7 Ом",
+        "Last tip в canonical и scalar для FlatLastR",
+        "Изменение влияет только при выбранном mode. Нужны actual Rs, conversion order и clipping provenance"
+      ],
+      "role": "posttune_mode_conditional_Rs",
+      "current_meaning_and_mode": "Legacy default8.6e7ohm for canonical last/FlatLastR; mode determines actual effect.",
+      "native_mode_interpretation": "Live mapping requires equality for FlatLastR. No assertion that this scalar modifies every mode or survives clipping unchanged; declared candidate and actual full model are authoritative.",
+      "reviewed_acceptance_contracts": [
+        "A4",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3952
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ApplyPostTrainTipMode@6137",
+          "lines": [
+            6141
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6469
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "TrainingLTZThreshold",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetTrainingLTZThreshold",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 3880,
+          "source": "TrainingLTZThreshold = 100;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "TrainingLTZThreshold",
+        "double, 100",
+        "Setter только принимает значение. Legacy используется для подавления ранних spikes при Train и при некоторых calibration/probe phases; переключается через ApplyActiveLtzThreshold/SetIsNeedToTrain",
+        "Это изменённая физика LTZ dynamics, не просто offline decision level. Native model определяется storage/ModelSpec; legacy knob не подтверждает effective V2 threshold"
+      ],
+      "role": "legacy_training_threshold",
+      "current_meaning_and_mode": "Legacy setter accepts without application; ApplyActiveLtzThreshold chooses it for training-related phases. Threshold changes physical LT dynamics, not just an offline comparator.",
+      "native_mode_interpretation": "Native initial threshold/storage and measurement threshold are explicit. This legacy number alone does not establish the applied native threshold. It is captured as original control in finalization boundary.",
+      "reviewed_acceptance_contracts": [
+        "A1",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ApplyActiveLtzThreshold@980",
+          "lines": [
+            985
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetIsNeedToTrain@2822",
+          "lines": [
+            2886,
+            2887
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3880
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "UseCandidateMidOnNonSeparableTest",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 3954,
+          "source": "UseCandidateMidOnNonSeparableTest = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "UseCandidateMidOnNonSeparableTest",
+        "bool, false",
+        "Legacy inference helper при включении может подставить finite candidate_mid в (0,1), сохранив nonseparable/result status; Train этим helper не меняется",
+        "Это **Test-time tuning**, не frozen independent evaluation. Допустим только явно маркированный historical protocol. NonSeparable не превращается в PASS"
+      ],
+      "role": "legacy_nonseparable_fallback",
+      "current_meaning_and_mode": "Legacy optional diagnostic candidate-mid behavior, defaultfalse; does not prove a separating threshold or justify calling all-silent detection a pass.",
+      "native_mode_interpretation": "Live finalization rejects true. Typed NonSeparable remains a result, not a silently active fallback protocol.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3954
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6624
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "UseFixedLTZThreshold",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetUseFixedLTZThreshold",
+      "setter_body_sha256": "add827347ba19be0c6176fa139531e61d73cea26ffc5d982dd93767c9bb07902",
+      "source_defaults": [
+        {
+          "line": 3881,
+          "source": "UseFixedLTZThreshold = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "UseFixedLTZThreshold",
+        "bool, false",
+        "Setter true пишет текущий Fixed в LTZone и LTZThreshold; false само по себе не применяет Training threshold. Дополнительно меняется SetLTZThreshold/калибровкой",
+        "Проверять threshold readback после Load/Reset и команды Need; имя флага не описывает полностью effective state"
+      ],
+      "role": "legacy_threshold_activation_and_native_mirror",
+      "current_meaning_and_mode": "True invokes legacy threshold application and updates LTZThreshold; false alone does not restore training threshold.",
+      "native_mode_interpretation": "Native recognition mirror is true but calibrated status comes from validated package, not this bool. Never infer physical child threshold only from flag serialization.",
+      "reviewed_acceptance_contracts": [
+        "L5",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearner::CalibrateFixedLTZThresholdFromTraining@1027",
+          "lines": [
+            1053
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::SetLTZThreshold@2803",
+          "lines": [
+            2815
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::ADefault@3845",
+          "lines": [
+            3881
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::EnterPostTunePhase@6428",
+          "lines": [
+            6481
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::FinalizePostTuneMid@6516",
+          "lines": [
+            6632
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearner::MaybeStartInferenceMidProbes@6808",
+          "lines": [
+            6924
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AutoCalibrateFixedLTZThreshold",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetAutoCalibrateFixedLTZThreshold",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 4610,
+          "source": "AutoCalibrateFixedLTZThreshold = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "AutoCalibrateFixedLTZThreshold",
+        "bool, false",
+        "Setter stub. Legacy после синхронизации вычисляет threshold по LastSyncedMin/MaxLTZ; при max<=min+1e-9 пропускает обновление",
+        "Эта target-only процедура не доказывает разделимость target/foils и не заменяет independent calibration. V2 включение запрещено до реализации нового протокола"
+      ],
+      "role": "legacy_target_reference_calibration",
+      "current_meaning_and_mode": "Legacy uses only synchronized target min/max and mode/fraction/clamps, not target/foil separability. In Branch a separate parallel-peak calibration is possible even with this flag false.",
+      "native_mode_interpretation": "NativeLiveFinalization rejects true: target-reference procedure is not silently replaced by typed target/foil calibration. Absence of the old flag is not an independent frozen-evaluation certificate.",
+      "reviewed_acceptance_contracts": [
+        "L6",
+        "A6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1418
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4610
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BeginNativeTraining@5276",
+          "lines": [
+            5300
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7639
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibrateLTZThresholdFraction",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetCalibrateLTZThresholdFraction",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 4612,
+          "source": "CalibrateLTZThresholdFraction = 0.99;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibrateLTZThresholdFraction",
+        "double; Classic 0.85, Branch 0.99; безразмерный",
+        "Setter stub, используется формулами выше",
+        "Нужны finite/range checks и сохранение фактически использованных min/max/data identity. Setter сам их не даёт"
+      ],
+      "role": "legacy_target_reference_calibration_conditional",
+      "current_meaning_and_mode": "Legacy Classic0.85 versus Branch0.99; setter has no finite/range guard.",
+      "native_mode_interpretation": "Not a native grid parameter. Native finalization captures finite original controls, and calibration data/candidate declaration remains separate.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1433,
+            1435,
+            1451
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1549,
+            1552,
+            1554,
+            1575
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4612
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibrateLTZThresholdMax",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetCalibrateLTZThresholdMax",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 4614,
+          "source": "CalibrateLTZThresholdMax = 1.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibrateLTZThresholdMax",
+        "double; Classic 0.05, Branch 1.0",
+        "Setter stub; upper clamp",
+        "Те же проверки; разные defaults должны входить в ConditionSpec и provenance"
+      ],
+      "role": "legacy_target_reference_calibration_conditional",
+      "current_meaning_and_mode": "Legacy upper clamp Classic0.05,Branch1.0; permissive setter.",
+      "native_mode_interpretation": "Keep topology-specific defaults and real candidate provenance. Not an automatically active native search factor.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1438
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1557
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4614
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibrateLTZThresholdMin",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetCalibrateLTZThresholdMin",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 4613,
+          "source": "CalibrateLTZThresholdMin = 0.0115;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibrateLTZThresholdMin",
+        "double, 0.0115; LTZ potential units",
+        "Setter stub; lower clamp вычисленного threshold",
+        "Проверять finite и согласованность min<=max; clamp не исправляет повреждённые исходные измерения"
+      ],
+      "role": "legacy_target_reference_calibration_conditional",
+      "current_meaning_and_mode": "Legacy lower clamp0.0115; permissive setter is not proof of finite valid input or min<=max.",
+      "native_mode_interpretation": "No automatic substitution for native explicit candidate thresholds. Clamp cannot repair invalid source observations.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1437
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1556
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4613
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibrateLTZThresholdMode",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetCalibrateLTZThresholdMode",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 4611,
+          "source": "CalibrateLTZThresholdMode = kCalibratePeakFraction;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibrateLTZThresholdMode",
+        "int; Classic 0 gap_fraction, Branch 1 peak_fraction",
+        "Setter не валидирует enum. Mode==1: max*f; любой другой код попадает в min+f*(max−min)",
+        "Нужны preflight enum checks. Default топологий различается, поэтому нельзя считать одинаковый отсутствующий XML field одинаковым протоколом"
+      ],
+      "role": "legacy_target_reference_calibration_conditional",
+      "current_meaning_and_mode": "Legacy==1 chooses peak*fraction, otherwise min+fraction*(max-min); old setter does not validate enum. Defaults differ: Classic0,Branch1.",
+      "native_mode_interpretation": "No mapping to a native grid selection algorithm. Boundary snapshot validates enabled old target-reference enum; live finalization still rejects that unsupported procedure.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1432,
+            1449
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1548
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4611
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibratedFixedLTZThreshold",
+      "type": "double",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4615,
+          "source": "CalibratedFixedLTZThreshold = 0.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "CalibratedFixedLTZThreshold",
+        "double, 0, ptPubState",
+        "Результат авто-калибровки или PostTune finalization; записывается вместе с Fixed",
+        "Нулевой default не означает проведённую неуспешную калибровку. Это scalar diagnostic, не CalibrationResult с доказательствами"
+      ],
+      "role": "calibration_diagnostic_mirror",
+      "current_meaning_and_mode": "Legacy result scalar defaults0; no record of source matrix/validity is contained in the scalar itself.",
+      "native_mode_interpretation": "Native mirror is threshold only for confirmed calibration, otherwise0;0 is also a legal calibrated threshold. Typed package/result, not scalar nonzero, proves confirmation.",
+      "reviewed_acceptance_contracts": [
+        "L5",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1442
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1564
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4615
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7638
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnablePostTrainMidThreshold",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4660,
+          "source": "EnablePostTrainMidThreshold = true;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnablePostTrainMidThreshold",
+        "bool, true",
+        "Разрешает mid computation и inference free-run probes совместно с EnablePostTrainTuning; участвует также в Dataset hold/release",
+        "Это отдельная изменяющая порог стадия, не passive analysis. Frozen Test должен отключить автоматическое доподбирание"
+      ],
+      "role": "posttune_threshold_policy",
+      "current_meaning_and_mode": "Legacy permits target/foil threshold stage even with AutoCalibrate=false.",
+      "native_mode_interpretation": "Live-finalization bool must equal spec.finalization==Calibrate. Fixed finalization still requires its own real complete final matrix; frozen Test does not tune.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            869
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4660
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4807
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7524
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7814
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnablePostTrainTuning",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4658,
+          "source": "EnablePostTrainTuning = true;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "EnablePostTrainTuning",
+        "bool, **true**",
+        "Legacy EndOfLearning переводит в PostTune; native configured допускает включение только с согласованным заранее установленным live-finalization plan",
+        "Поэтому default legacy configuration не является готовым V2 config. Явное Off — базовый обязательный протокол, не ошибка постановки"
+      ],
+      "role": "legacy_phase_control_and_native_declared_gate",
+      "current_meaning_and_mode": "Legacy defaulttrue enters old PostTune. Typed native phase is admitted only with a preinstalled matching live-finalization plan; without it true is rejected.",
+      "native_mode_interpretation": "A public bool is not a phase checkpoint. Native original request/controls/Solo outcome persist separately across import and phase completion. Off remains an explicit valid base protocol.",
+      "reviewed_acceptance_contracts": [
+        "L6",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::AppendTrainingIterationAudit@816",
+          "lines": [
+            868
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetIsNeedToTrain@3562",
+          "lines": [
+            3585,
+            3638
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4658
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4806
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::BeginNativeTraining@5276",
+          "lines": [
+            5300
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EndOfLearning@6956",
+          "lines": [
+            7020
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7814
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FixedLTZThreshold",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetFixedLTZThreshold",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 4607,
+          "source": "FixedLTZThreshold = 0.0115;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "FixedLTZThreshold",
+        "double, 0.0115",
+        "Setter не применяет автоматически; затем используется при recognition/Need=false/UseFixed и может изменяться калибровкой",
+        "Изменение после подбора требует реального прогона с выбранным порогом. Не объявлять frozen Test при изменяемом Fixed"
+      ],
+      "role": "legacy_recognition_threshold_and_native_mirror",
+      "current_meaning_and_mode": "Legacy setter accepts without applying until fixed mode/phase activation. Can be changed by legacy calibration.",
+      "native_mode_interpretation": "Native package/hold owns the actual fixed threshold and provenance. Selected candidate needs a real threshold-confirmation run; model and threshold must remain frozen during final Test.",
+      "reviewed_acceptance_contracts": [
+        "L5",
+        "L6",
+        "A5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyActiveLtzThreshold@1356",
+          "lines": [
+            1362
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1441
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1563
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizeAfterParallelCalibration@1583",
+          "lines": [
+            1597
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetLTZThreshold@3543",
+          "lines": [
+            3553
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetIsNeedToTrain@3562",
+          "lines": [
+            3645,
+            3646
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetUseFixedLTZThreshold@3783",
+          "lines": [
+            3786,
+            3787
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4607
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ABuild@4738",
+          "lines": [
+            4808
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::PatternRecognition@6758",
+          "lines": [
+            6790
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7509,
+            7513,
+            7637,
+            7712,
+            7713,
+            7732,
+            7763
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7821
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "LTZThreshold",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetLTZThreshold",
+      "setter_body_sha256": "7b8a32df2dd9fd09827a22d3a77ecffbf6be02185ec23826eb5244f19c6574d4",
+      "source_defaults": [
+        {
+          "line": 4606,
+          "source": "LTZThreshold = 100;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "LTZThreshold",
+        "double, 100; единицы потенциала LTZone",
+        "Setter ищет текущую Neuron.LTZone, пишет Threshold; если отличие от Fixed>1e-6, снимает UseFixed. При отсутствии child возвращает true без физического применения. Build/Reset ApplyActiveLtzThreshold выбирает training/fixed по Need",
+        "Значение parent не заменяет effective child readback. Не переносить threshold через неполный XML overlay; hash конечной модели обязан включать реальный порог"
+      ],
+      "role": "legacy_live_threshold_and_native_mirror",
+      "current_meaning_and_mode": "Legacy setter writes actual Neuron.LTZone when it exists and may clear UseFixed when it differs from Fixed by>1e-6; absent child returns true. No finite validation in this setter.",
+      "native_mode_interpretation": "Native threshold belongs to the declared physical model/recognition package. Frozen hold checks effective revision and mirror equality; a direct legacy setter write is not an allowed frozen calibration.",
+      "reviewed_acceptance_contracts": [
+        "L5",
+        "L6",
+        "A5"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyActiveLtzThreshold@1356",
+          "lines": [
+            1363
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1566
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetIsNeedToTrain@3562",
+          "lines": [
+            3633,
+            3646
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetUseFixedLTZThreshold@3783",
+          "lines": [
+            3787
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4606
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::AReset@5497",
+          "lines": [
+            5565
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EndOfLearning@6956",
+          "lines": [
+            7038
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7466
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7713
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7875
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PostTrainMidMetric",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4661,
+          "source": "PostTrainMidMetric = PostTrainTune::kMidMetricAuto;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainMidMetric",
+        "int, 0 Auto",
+        "1 LTZ, 2 Soma. Auto Classic читает LTZ peak; Auto Branch использует shared-soma-related peak path. Branch ReadPostTuneProbeMetric берёт также max с per-input MaxIterSomaAmp; live metric берёт shared soma",
+        "Нельзя сравнивать Auto разных классов как одну величину. Нужно определить единственную измерительную процедуру и проверить тип наблюдений, а не полагаться на имя soma_amp_sum"
+      ],
+      "role": "posttune_metric_with_topology_semantics",
+      "current_meaning_and_mode": "Public0 Auto,1 LTZ,2 Soma; old Auto and live/probe paths differ by topology, so maxima are not interchangeable.",
+      "native_mode_interpretation": "Explicit native mapping and topology-aware measurement are recorded. Distinguish soma compartments from actual LTZone decision potential and physical threshold.",
+      "reviewed_acceptance_contracts": [
+        "A1",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4661
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ReadPostTuneProbeMetric@7057",
+          "lines": [
+            7058
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ReadPostTuneLiveMetric@7070",
+          "lines": [
+            7071
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PostTrainSilentThreshold",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4664,
+          "source": "PostTrainSilentThreshold = 1.0;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainSilentThreshold",
+        "double, 1.0; LTZ units",
+        "Порог silent probes и fallback при nonseparable/invalid/setup failures",
+        "Молчание всех patterns не является хорошим detection result. Отсутствие spikes должно оцениваться как target miss, даже если семь foils молчат"
+      ],
+      "role": "posttune_measurement_threshold",
+      "current_meaning_and_mode": "Legacy silent/fallback threshold1 changes physical dynamics; all-silent7TN/1FN is not successful detection.",
+      "native_mode_interpretation": "Native spec has a separate optional weightProbeThreshold and checks equality when supplied. Final candidate threshold and actual confirmation matrix remain separate, with their own model revisions.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4664
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7464
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7528,
+            7562,
+            7600,
+            7623,
+            7633
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7873
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PostTrainSyntheticFoilCount",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4666,
+          "source": "PostTrainSyntheticFoilCount = 8;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainSyntheticFoilCount",
+        "int, 8",
+        "Ограничивает набор synthetic/recognition probe patterns, создаваемых BuildSyntheticPatterns/BuildRecognitionProbePatterns",
+        "Различать фактический набор и requested cap; сохранить IDs/hash каждого pattern. Такой набор не равен любой исторической восьмёрке"
+      ],
+      "role": "legacy_pattern_generation_budget",
+      "current_meaning_and_mode": "Legacy default8 limits generation of recognition/synthetic patterns, not number of resistance candidates.",
+      "native_mode_interpretation": "Native spec supplies actual trial patterns and hashes explicitly. Field is captured/held among original controls; that does not prove automatic generation of that many native foils.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4666
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7422
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7855
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PostTrainTipResistanceMode",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4659,
+          "source": "PostTrainTipResistanceMode = PostTrainTune::kPostTipCanonRmin;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainTipResistanceMode",
+        "int, 1 CanonRmin",
+        "0 Off, 1 CanonRmin, 2 FlatLastR, 3 KeepDone, 4 SearchSynthetic. ApplyPostTrainTipMode выбирает snapshot/canonical/flat/trial tips; неизвестный mode может попасть в canonical fallback",
+        "Setter отсутствует; preflight должен отвергать неизвестный enum. Нужны все commit/rollback/interruption controls и post-transform model identity"
+      ],
+      "role": "posttune_mode_with_explicit_enum_mapping",
+      "current_meaning_and_mode": "Public0 Off,1 CanonRmin,2 FlatLastR,3 KeepDone,4 SearchSynthetic. Native enum order differs. Unknown legacy mode can fall back; native mapping rejects unknown values.",
+      "native_mode_interpretation": "NativePostTuneModeFromPublic is an explicit switch, never a static_cast. All five modes have existing actual48-transaction acceptance; stopped diagnostic boundaries cannot become completed PostTune sources.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4659
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPostTrainTipMode@7088",
+          "lines": [
+            7090
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7395
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7574,
+            7595,
+            7775
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::HandlePostTuneFinishIteration@7952",
+          "lines": [
+            7974
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PostTrainTipSearchIters",
+      "type": "int",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4667,
+          "source": "PostTrainTipSearchIters = 12;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainTipSearchIters",
+        "int, 12",
+        "SearchSynthetic budget; consumer использует max(1,configured)",
+        "Ноль/отрицательное значение не выключает search в legacy. Нужны явные positive budget и честный budget-exhausted outcome"
+      ],
+      "role": "legacy_and_declared_search_pass_budget",
+      "current_meaning_and_mode": "Legacy default12 search passes, distinct from weight candidates, threshold candidates, samples and wall/model time.",
+      "native_mode_interpretation": "In native SearchSynthetic matching requires exact spec.searchPasses. Other modes do not turn this scalar into an active budget.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4667
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::HandlePostTuneFinishIteration@7952",
+          "lines": [
+            7999
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PostTrainTuneComplete",
+      "type": "bool",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4668,
+          "source": "PostTrainTuneComplete = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTrainTuneComplete",
+        "bool, false, ptPubState",
+        "Флаг окончания legacy PostTune; сбрасывается start/reset paths",
+        "Complete означает завершение процедуры, не valid/Exact/calibrated/PASS. Не восстанавливает поисковую транзакцию после Load"
+      ],
+      "role": "legacy_diagnostic_state",
+      "current_meaning_and_mode": "Legacy phase completion latch, defaultfalse; different failures/invalid metrics/NonSeparable may also terminate a phase.",
+      "native_mode_interpretation": "Native transaction/phase report and committed model identify execution and outcome. This old latch is neither an Exact certificate nor a scientific PASS.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::SyncInputPatternToDataset@3129",
+          "lines": [
+            3133
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetIsNeedToTrain@3562",
+          "lines": [
+            3586,
+            3612,
+            3639
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4668
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7448,
+            7458
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7508,
+            7709
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7834
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ACalculate@8777",
+          "lines": [
+            8880
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PostTuneResult",
+      "type": "int",
+      "registration_flags": "ptPubState",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "PostTuneResult",
+        "int, kResultNone=0, ptPubState",
+        "NNeuronPostTrainTune.h: success1, nonseparable2, setup_failure3, timeout4, invalid_metrics5, best_effort6, reverted_keep_done7",
+        "Читать вместе с фактическим порогом/graph и protocol. Success legacy metric landscape не заменяет independent recognition evaluation. Ненулевой result не всегда failure и не всегда pass"
+      ],
+      "role": "legacy_diagnostic_state",
+      "current_meaning_and_mode": "Legacy result enum contains none/success/nonseparable/timeout/setup/invalid/best-effort outcomes; zero means none.",
+      "native_mode_interpretation": "Native typed report is authoritative; do not infer correct finalization from legacy numeric mirror, process completion or Reset alone.",
+      "reviewed_acceptance_contracts": [
+        "L6",
+        "L7"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::NNeuronTimeLearnerBranch@3284",
+          "lines": [
+            3340
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetIsNeedToTrain@3562",
+          "lines": [
+            3630
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::UpdatePostTuneFreeRunPeak@7219",
+          "lines": [
+            7308
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7439,
+            7457
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7532,
+            7534,
+            7536,
+            7585,
+            7602,
+            7604,
+            7606,
+            7610,
+            7616,
+            7625,
+            7627,
+            7634,
+            7762
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7833
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::HandlePostTuneFinishIteration@7952",
+          "lines": [
+            8062
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "TipResistanceCanonFloor",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4662,
+          "source": "TipResistanceCanonFloor = 2.0e7;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "TipResistanceCanonFloor",
+        "double, 2e7 Ом",
+        "Canonical vector floor/ранние tips; итоговые Rs ещё ограничиваются фактическими bounds через setters",
+        "Номинальный floor не равен фактическому после clipping. Нужны индивидуальные значения всех синапсов, включая anchor"
+      ],
+      "role": "posttune_mode_conditional_Rs",
+      "current_meaning_and_mode": "Legacy default2e7ohm, final actual Rs are individually clipped; not itself an applied complete vector.",
+      "native_mode_interpretation": "Native matching is checked for CanonRmin/SearchSynthetic. Candidate transaction/readback and clipping provenance determine the final model.",
+      "reviewed_acceptance_contracts": [
+        "A4",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4662
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPostTrainTipMode@7088",
+          "lines": [
+            7091
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7442
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::HandlePostTuneFinishIteration@7952",
+          "lines": [
+            8017
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "TipResistanceCanonLast",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4663,
+          "source": "TipResistanceCanonLast = 8.6e7;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "TipResistanceCanonLast",
+        "double, 8.6e7 Ом",
+        "Last tip в canonical и scalar для FlatLastR",
+        "Изменение влияет только при выбранном mode. Нужны actual Rs, conversion order и clipping provenance"
+      ],
+      "role": "posttune_mode_conditional_Rs",
+      "current_meaning_and_mode": "Legacy default8.6e7ohm for canonical last/FlatLastR; mode determines actual effect.",
+      "native_mode_interpretation": "Live mapping requires equality for FlatLastR. No assertion that this scalar modifies every mode or survives clipping unchanged; declared candidate and actual full model are authoritative.",
+      "reviewed_acceptance_contracts": [
+        "A4",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4663
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyPostTrainTipMode@7088",
+          "lines": [
+            7092
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7442
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "TrainingLTZThreshold",
+      "type": "double",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetTrainingLTZThreshold",
+      "setter_body_sha256": "b6f400073fcb269386ddd6267a8682a27f096972328c8589c422d31c361ef5a2",
+      "source_defaults": [
+        {
+          "line": 4608,
+          "source": "TrainingLTZThreshold = 100;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "TrainingLTZThreshold",
+        "double, 100",
+        "Setter только принимает значение. Legacy используется для подавления ранних spikes при Train и при некоторых calibration/probe phases; переключается через ApplyActiveLtzThreshold/SetIsNeedToTrain",
+        "Это изменённая физика LTZ dynamics, не просто offline decision level. Native model определяется storage/ModelSpec; legacy knob не подтверждает effective V2 threshold"
+      ],
+      "role": "legacy_training_threshold",
+      "current_meaning_and_mode": "Legacy setter accepts without application; ApplyActiveLtzThreshold chooses it for training-related phases. Threshold changes physical LT dynamics, not just an offline comparator.",
+      "native_mode_interpretation": "Native initial threshold/storage and measurement threshold are explicit. This legacy number alone does not establish the applied native threshold. It is captured as original control in finalization boundary.",
+      "reviewed_acceptance_contracts": [
+        "A1",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ApplyActiveLtzThreshold@1356",
+          "lines": [
+            1361
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetIsNeedToTrain@3562",
+          "lines": [
+            3632,
+            3633
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4608
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EndOfLearning@6956",
+          "lines": [
+            7037,
+            7038
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "UseCandidateMidOnNonSeparableTest",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": null,
+      "setter_body_sha256": null,
+      "source_defaults": [
+        {
+          "line": 4665,
+          "source": "UseCandidateMidOnNonSeparableTest = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "UseCandidateMidOnNonSeparableTest",
+        "bool, false",
+        "Legacy inference helper при включении может подставить finite candidate_mid в (0,1), сохранив nonseparable/result status; Train этим helper не меняется",
+        "Это **Test-time tuning**, не frozen independent evaluation. Допустим только явно маркированный historical protocol. NonSeparable не превращается в PASS"
+      ],
+      "role": "legacy_nonseparable_fallback",
+      "current_meaning_and_mode": "Legacy optional diagnostic candidate-mid behavior, defaultfalse; does not prove a separating threshold or justify calling all-silent detection a pass.",
+      "native_mode_interpretation": "Live finalization rejects true. Typed NonSeparable remains a result, not a silently active fallback protocol.",
+      "reviewed_acceptance_contracts": [
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4665
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7632
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "UseFixedLTZThreshold",
+      "type": "bool",
+      "registration_flags": "ptPubParameter",
+      "setter": "SetUseFixedLTZThreshold",
+      "setter_body_sha256": "add827347ba19be0c6176fa139531e61d73cea26ffc5d982dd93767c9bb07902",
+      "source_defaults": [
+        {
+          "line": 4609,
+          "source": "UseFixedLTZThreshold = false;"
+        }
+      ],
+      "effective_after_storage_build_default_attested": false,
+      "legacy_table_cells": [
+        "UseFixedLTZThreshold",
+        "bool, false",
+        "Setter true пишет текущий Fixed в LTZone и LTZThreshold; false само по себе не применяет Training threshold. Дополнительно меняется SetLTZThreshold/калибровкой",
+        "Проверять threshold readback после Load/Reset и команды Need; имя флага не описывает полностью effective state"
+      ],
+      "role": "legacy_threshold_activation_and_native_mirror",
+      "current_meaning_and_mode": "True invokes legacy threshold application and updates LTZThreshold; false alone does not restore training threshold.",
+      "native_mode_interpretation": "Native recognition mirror is true but calibrated status comes from validated package, not this bool. Never infer physical child threshold only from flag serialization.",
+      "reviewed_acceptance_contracts": [
+        "L5",
+        "L6"
+      ],
+      "current_direct_cpp_consumers": [
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromTraining@1417",
+          "lines": [
+            1443
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::CalibrateFixedLTZThresholdFromParallelPeak@1530",
+          "lines": [
+            1565
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::SetLTZThreshold@3543",
+          "lines": [
+            3555
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::ADefault@4555",
+          "lines": [
+            4609
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::EnterPostTunePhase@7393",
+          "lines": [
+            7467
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::FinalizePostTuneMid@7504",
+          "lines": [
+            7640
+          ]
+        },
+        {
+          "method": "NNeuronTimeLearnerBranch::MaybeStartInferenceMidProbes@7809",
+          "lines": [
+            7876
+          ]
+        }
+      ],
+      "current_source_semantics_reviewed": true,
+      "individual_runtime_sweep_performed": false
+    }
+  ],
+  "sources": [
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearner.h",
+      "blob": "76fd78c2b499b4eafd31dbfcd34400f7855af47e",
+      "sha256": "603927fbdbfe8cdb7819d722d53b1972ce923d0e3098b29568d3d154c523b7e1"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearner.cpp",
+      "blob": "80a1d96a8f338cae54d8771a61d059f09134697b",
+      "sha256": "434e4781018d8929e2f3185f8c1f7852fe8411e4be143942936636a389cd239b"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearnerBranch.h",
+      "blob": "4c90a9885f685a3d61d61b128eb9d300d410985d",
+      "sha256": "17751b7884d091f76ee2b33a4329a833da032cd3b904f865464c0f4bee47795d"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronTimeLearnerBranch.cpp",
+      "blob": "28f289641106f69623745f1634ea22c58f89917f",
+      "sha256": "048d49ab5ee32532abc15559a7503054556510c90c9f17136c3ecc8503fb5a22"
+    }
+  ],
+  "reviewed_cpp_methods": [
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ApplyActiveLtzThreshold",
+      "line": 980,
+      "sha256": "b68244c6804f76716b4807dc7458f86fef8e07663680fd32f3d1b6db0e55abff"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SetIsNeedToTrain",
+      "line": 2822,
+      "sha256": "fef737e767643845c9130b21138044b0a1f60515f1075052990657d18f8f88f6"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SetUseFixedLTZThreshold",
+      "line": 3059,
+      "sha256": "add827347ba19be0c6176fa139531e61d73cea26ffc5d982dd93767c9bb07902"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ADefault",
+      "line": 3845,
+      "sha256": "4a1e2decd5026a48d417315111fc7220915e9680820aa020bd798b069e09080b"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "AReset",
+      "line": 4751,
+      "sha256": "68847ddf3e62aba794918cd73f46492be11ba66006420c5017805baef3ebe02a"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EnterPostTunePhase",
+      "line": 6428,
+      "sha256": "bc2ae626124bc1c49a97b78f0a5b71863a21fe644c250f6c9871aa46eb1c06b8"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "FinalizePostTuneMid",
+      "line": 6516,
+      "sha256": "6bae45168edd4294f89c722a5b203261b0db8e9707f19ace76e0d221bce48a67"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "MaybeStartInferenceMidProbes",
+      "line": 6808,
+      "sha256": "0695e8b44cdff0f93e907b1fdcf9d6023ae1f138acd133edad6c2e33a1187549"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "CalibrateFixedLTZThresholdFromTraining",
+      "line": 1027,
+      "sha256": "b99d47101a1a8f59aff832eeed1b4c1df15da208cb598e5ca7cd9e13f7629b6a"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SetLTZThreshold",
+      "line": 2803,
+      "sha256": "7b8a32df2dd9fd09827a22d3a77ecffbf6be02185ec23826eb5244f19c6574d4"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ABuild",
+      "line": 4025,
+      "sha256": "2948bdf5c96fb7d292bc94b58fe344c14cb4057dea6c336eb637d12456d195fb"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "PatternRecognition",
+      "line": 5847,
+      "sha256": "2acbfe42845954757445dc746ae106110e755b9892d8cb3cb06737ff0e46df76"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ACalculate",
+      "line": 7633,
+      "sha256": "051711cc58e59a00dc244bbd607055f7c267a88737f0f4cadde9baa679742432"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "BeginNativeTraining",
+      "line": 4528,
+      "sha256": "adf432a39dc747b67b656e24659a94a118c5ca248ee6631367bf3d8816036c63"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "EndOfLearning",
+      "line": 6049,
+      "sha256": "57d897f0a77a6d8c5a49cd3320316f829aa606129491057a19e7950500802bd8"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ApplyPostTrainTipMode",
+      "line": 6137,
+      "sha256": "5f68b111be3931d7e65c08fdcf9ae7feef48f893fcccfe1127e0af4d359a2f1f"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "HandlePostTuneFinishIteration",
+      "line": 7003,
+      "sha256": "3d696a08c8feffc156006002d2fb932c22cefcaf21d08fa364963a7eef0c6727"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ReadPostTuneProbeMetric",
+      "line": 6127,
+      "sha256": "d99303d0faa3a30437996855f9325f738e190e9ac5fd55ff88d7e3b2418c3520"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "ReadPostTuneLiveMetric",
+      "line": 6198,
+      "sha256": "4fb61e074cad375617a9dbbc7b95a1dbfde30e4c65fefd45407d9628c562f1e9"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "SyncInputPatternToDataset",
+      "line": 2404,
+      "sha256": "ba6655c9ee4d190659c207695f239f94956c6d20a4a90c531d1190be06e408c3"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "NNeuronTimeLearner",
+      "line": 2558,
+      "sha256": "f0c9663403fafe7124ea2ed2063fedd13cf0db75785ad2ca3c592bd49906540d"
+    },
+    {
+      "component": "NNeuronTimeLearner",
+      "name": "UpdatePostTuneFreeRunPeak",
+      "line": 6312,
+      "sha256": "cc8549c0dc5b1ce1a66dcd42bd6097df10955164c2515d2aa33011d9e5fe6961"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyActiveLtzThreshold",
+      "line": 1356,
+      "sha256": "b68244c6804f76716b4807dc7458f86fef8e07663680fd32f3d1b6db0e55abff"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibrateFixedLTZThresholdFromParallelPeak",
+      "line": 1530,
+      "sha256": "cd6cebff72fbffa95c7884f8002fe9ffa1e414b7e21ebbb059f1d8d1dbc691d7"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SetIsNeedToTrain",
+      "line": 3562,
+      "sha256": "3bc13a3e3cdccc1cfd85cb9de196585b6d69a9d1659213672c52f19e6a08fa8d"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SetUseFixedLTZThreshold",
+      "line": 3783,
+      "sha256": "add827347ba19be0c6176fa139531e61d73cea26ffc5d982dd93767c9bb07902"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ADefault",
+      "line": 4555,
+      "sha256": "662b90eb6d3fe4a9d04aee0bcd21184ae705652d77a143aa80fc2b3805b06aab"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AReset",
+      "line": 5497,
+      "sha256": "6c6ada9d6b2531559e6b1ae03fff623874a6c6ecd28d440b69993b142d2d8c39"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EndOfLearning",
+      "line": 6956,
+      "sha256": "a10b0dcc4dca879df345d97fdbda0e96aab716821b9033f49c770eaf0e99437f"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "EnterPostTunePhase",
+      "line": 7393,
+      "sha256": "0f532bb0cd2a808091fc34d04d36dcbd6e2f3081e1d2c68ce4f29aca5712f7b1"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FinalizePostTuneMid",
+      "line": 7504,
+      "sha256": "b208aa79db651d281ce3da4262b034e3ff2c30c46772735ea939ea5ca0ea55e7"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "MaybeStartInferenceMidProbes",
+      "line": 7809,
+      "sha256": "17f18c7ee80ff4ee0cbc0c04142147c9a5d24a79576e2dc191d353e2110127fb"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "CalibrateFixedLTZThresholdFromTraining",
+      "line": 1417,
+      "sha256": "59e16f983b0e819f92e9a8f8f718dbc7cb22ece4097d77401bbc69c78eeda21d"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "FinalizeAfterParallelCalibration",
+      "line": 1583,
+      "sha256": "b6a20496cf6cb6b90330a76b19934fb63d8df4fc97f712ded07dc5aff136aa53"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SetLTZThreshold",
+      "line": 3543,
+      "sha256": "7b8a32df2dd9fd09827a22d3a77ecffbf6be02185ec23826eb5244f19c6574d4"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ABuild",
+      "line": 4738,
+      "sha256": "acc6d4293c1b89cddf21a6325a0357623c9fe46c1bc26a6026ead6cd641b8553"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "PatternRecognition",
+      "line": 6758,
+      "sha256": "aa4f33e37672e0066005aa624ae73cd460255da3d001c46b934ea8391f874af0"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "BeginNativeTraining",
+      "line": 5276,
+      "sha256": "bc2e5ade7df8b5da8dc3825e553db9527e0a9cb4f8570a1d98cf9e9eaab6e7af"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "AppendTrainingIterationAudit",
+      "line": 816,
+      "sha256": "57b1fbc4db0ad41fd943633a89087917dd79b5f20cb85dd35ecca5864f22fa27"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ApplyPostTrainTipMode",
+      "line": 7088,
+      "sha256": "5f68b111be3931d7e65c08fdcf9ae7feef48f893fcccfe1127e0af4d359a2f1f"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "HandlePostTuneFinishIteration",
+      "line": 7952,
+      "sha256": "0285c5c31c70b3a0ad225a6f856b79419468879fa81d5a929ae099d15e8fcfd4"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ReadPostTuneProbeMetric",
+      "line": 7057,
+      "sha256": "aa788f12967d50102acc964fa79d680119f375c25f764baec86f1e2e98c198b8"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ReadPostTuneLiveMetric",
+      "line": 7070,
+      "sha256": "d420a47d21e177ee5a119bdea44c4f9067f04821d4c09623aa6e515826a5e556"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "SyncInputPatternToDataset",
+      "line": 3129,
+      "sha256": "d99ecfa5369e2366c2a2cbf3926dbfef1e9f3709501add3921d165c5d84a64f5"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "ACalculate",
+      "line": 8777,
+      "sha256": "4f025cd1d6870bf773901d04d960d53eebc1580a8e46453701205d9074e42519"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "NNeuronTimeLearnerBranch",
+      "line": 3284,
+      "sha256": "6976b4554b139afe0eb7a548addcf26b08741cb5b79fb3df663b42b1656f1e49"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "name": "UpdatePostTuneFreeRunPeak",
+      "line": 7219,
+      "sha256": "23af347be897667f8d3bbfadfe2c0ddcd709b3d20bea9d95cdebbe06a80d7b57"
+    }
+  ],
+  "sources_of_reviewed_shared_contracts": [
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeFinalizationBoundary.h",
+      "blob": "1e4e241e42388f7d67a5be873357fc8fd9377c20",
+      "sha256": "a004feaf592e0643c5b41e8b8372890e81b9ea04be6b7d05ac84453b3538802e"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeFinalizationControlPolicy.h",
+      "blob": "845129ef460a188b749fef8d4a7e2836fe362d67",
+      "sha256": "df8cf09d6e5c96563e74e3ec1fba95dfd64f7a67444f3b4b8914fa0748abe08f"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeLiveFinalization.h",
+      "blob": "8e8bc18700649d3d7f20ca34211e0e13bbb181d4",
+      "sha256": "a2df46e76e00b88195f92fb9d03e9aa1abe3b379f1c4eb16cf2dde751bde8d3c"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeRecognitionOwner.h",
+      "blob": "80b1060c4b3a2c505a270c6c4bf20786954e9319",
+      "sha256": "0b84b09aaca9cfbed6780aa4fbd3dfffc679cf745d983d397496ecc656ed508e"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/NativeLearnerLifecycle.h",
+      "blob": "f937e5cf487192311f8730992672b32e8f48d59b",
+      "sha256": "e1a9d0a0be2fe64fa443c2b445f1909336ef88be4f021155731ee50ca39397fb"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/TimeLearner/ConfiguredNativeOwner.h",
+      "blob": "30cc3c53b0a9e5b3eac33f19a7e8408b96f2608e",
+      "sha256": "25c57045c60e72fb07e2f726af4fd64fb4b3f5b035f9dc3366e039c8972f5924"
+    },
+    {
+      "commit": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "path": "Core/NNeuronPostTrainTune.h",
+      "blob": "b9ae9341906e0a5eacf04906cc455da5a8c16196",
+      "sha256": "ca65a433c741eec0df918e2235ec83c2f06a2e504dc4663029c2ccb011202c82"
+    }
+  ],
+  "reviewed_shared_contracts": [
+    "Native public mode mapping is explicit and validates enums; live plan checks gate/mode/metric/finalization/canonical bounds/search passes conditionally.",
+    "ReadNativeFinalizationControls rejects nonfinite numeric controls and binds original provider identities. Import mirrors do not reconstruct the original request or source outcome.",
+    "Frozen hold validates actual threshold, physical model revision, stimulus and target; selected thresholds are confirmed by real model runs, not offline CSV rescore alone.",
+    "Legacy Branch parallel-peak phase can recalibrate with AutoCalibrate and PostTune false; it is not the native frozen protocol.",
+    "M4 stopped states without completed source boundary do not meet ordinary live PostTune admission; diagnostic opt-in does not manufacture completion."
+  ],
+  "historical_and_current_runtime_evidence": [
+    {
+      "document": "ReviewedContractCoverage-20261202.json",
+      "bytes": 161079,
+      "sha256": "b77859ef6bb9d18bf303c34b48229030d48cad9ad63ec85894a82c9b5806802b",
+      "scope": "Reviewed real assertions and exact evidence for finite A1-A8/L1-L8; not all217 connected/external assignment combinations."
+    },
+    {
+      "document": "FiniteAlgorithmLifecycleRemainder-20261203.json",
+      "bytes": 11123,
+      "sha256": "742ce761d75d766bde9e6322a5487db9c54c745f4527ff1644a9ec56d5bb7fd9",
+      "scope": "All16 finite contracts plus H1 completed in their stated scopes; no remaining A/L checks."
+    },
+    {
+      "document": "LegacyLifecycleBoolAccepted-20261205.json",
+      "bytes": 20651,
+      "sha256": "bb323759ef38366802b3d3afd47710601f2fdedd8b16542d5624edcd7052efeb",
+      "scope": "Latest20 actual storage/lifecycle cases on current production Core; failure latch/recovery and4 healthy waveform preservation controls."
+    },
+    {
+      "document": "PostTuneNativeModeAcceptance-20261130.ru.md",
+      "bytes": 8188,
+      "sha256": "b51461c03f669a0f746bbca4c2dbed661e1b0ed66ea25704784a9108d3d1114f",
+      "scope": "Actual four M2 native sources xfive modes plus transaction/cancellation controls,48 transactions. Preserve original source and result scopes."
+    },
+    {
+      "document": "CalibrationPostTunePropertyReconciliation.json",
+      "bytes": 237229,
+      "sha256": "6e9800737ed289b61d4da6b7f9d7f38de9d5782800c93de067ec51d1ad3038a5",
+      "scope": "Original public-property phase differences and request/provider ownership review, not a new experiment."
+    }
+  ],
+  "source_semantics_reviewed_own_properties": 44,
+  "source_semantics_reviewed_shared_names": 22,
+  "existing_runtime_results_not_repeated": true,
+  "complete_public_watcher_connected_property_matrix": false,
+  "all_property_runtime_acceptance": false,
+  "whole_stage1_accepted": false,
+  "whole_plan_complete": false,
+  "new_Native_calls": 0,
+  "new_scientific_Train": 0,
+  "limitations": [
+    "Source catalog/direct lexical uses are not a complete C++ call graph or native execution proof. Shared helpers and mode/owner precedence are reviewed separately.",
+    "Source ADefault assignments do not attest effective defaults after storage/Copy/XML/Build. Existing native graph/response evidence retains its original scope.",
+    "Accepted finite A/L/H1 controls are credited by their explicit case assertions, not a Cartesian product or independent sweep of every property assignment.",
+    "Legacy compatibility fields without a native policy mapping must not be used as if they were active factors in a new typed native condition."
+  ]
+}

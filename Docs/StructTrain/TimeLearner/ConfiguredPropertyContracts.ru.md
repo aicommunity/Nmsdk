@@ -1,5 +1,14 @@
 # Семантическая проверка новых свойств configured controller
 
+Актуализация исходников05.12.2026
+
+Шесть собственных configured-полей сверены по PulseLib70198e9:
+[текущие declarations, setters и native/legacy Build delta](ConfiguredInheritedPropertyCurrentReconciliation-20261205.json).
+Тела шести выбранных setter methods не изменились относительно03.12;
+изменение двух ABuild находится после неизменного configured early path
+и относится к принятому typed legacy failure/retry. Это source-сверка,
+а не новая runtime-матрица или checkpoint конфигурации.
+
 Актуализация H1: по PulseLib216167ea публичные заголовки обоих классов
 не изменились относительно описанного aff4a110. Четыре изменённых C++ hunk
 относятся к трём функциям формирования и применения native edit policy;
