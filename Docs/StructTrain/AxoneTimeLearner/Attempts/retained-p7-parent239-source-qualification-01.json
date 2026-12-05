@@ -1,0 +1,76 @@
+{
+  "kind": "axone_retained_p7_parent_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "retained-p7-parent239-fiftyeight-source-tests-01": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-824780c4-dada-4fd6-81c1-2e223a6a1cd3",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409842841342826",
+      "exit_filetime": "134409842859449419",
+      "kernel_time_100ns": "1406250",
+      "user_time_100ns": "5781250"
+    },
+    "job_pids_after_main_signal": [
+      4600
+    ],
+    "descendants_at_main_exit": [
+      4600
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 1.9383918000385165
+  },
+  "retained-p7-parent239-actual-owner-01": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-1fdf65c8-9aca-4296-a985-a7ea1331b079",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409842860937279",
+      "exit_filetime": "134409844007118642",
+      "kernel_time_100ns": "172500000",
+      "user_time_100ns": "89687500"
+    },
+    "job_pids_after_main_signal": [
+      12064
+    ],
+    "descendants_at_main_exit": [
+      12064
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 114.71109850006178
+  },
+  "tests_passed": 58,
+  "actual_retained_parents": 10,
+  "actual_parent_readback": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-p7-parent239-actual-01\\result.json",
+    "bytes": 8445,
+    "sha256": "b1262d1cefac35aca14257d921646f19767cfe27addbcef4db0b6a2cd1af651c"
+  },
+  "producer_source_commit": "2662151a43d44456da9ff0e8bda23750fe94122e",
+  "bin_commit": "26190eab29b9b785aebbc4e1859c0162e7ff5562",
+  "compiled_source_unchanged": true,
+  "actual_full_p6_catalog_accepted": false,
+  "P7_native_binding_and_cpp_integration_accepted": false
+}

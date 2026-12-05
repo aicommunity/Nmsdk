@@ -1,0 +1,70 @@
+{
+  "kind": "axone_retained_p7_cpp_completed_metadata_readback",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compilation_repeated": false,
+  "CPP_probe_repeated": false,
+  "original_owner_natural_closure": false,
+  "Native_attestation_produced": false,
+  "P7_native_binding_admitted": false,
+  "metadata_reader_accepted": true,
+  "checks_passed": 26,
+  "actual_retained_parents": 10,
+  "original_owner_failure_preserved": true,
+  "all_owned_processes_closed_after_auxiliary_termination": true,
+  "source_producer": "b9f6d95e16fc0b0a0cadbf23fd4fff3d0e497e90",
+  "source_bin": "40d4e2a428b9f4a9bab31a1eebb115084abc9739",
+  "original_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\retained-p7-parent239-cpp-qualification-01\\result.json",
+    "bytes": 1396,
+    "sha256": "5fd59bf19c6a181da0962e80cd27c41555ff6a3c72143af838c2cef706710a92"
+  },
+  "completed_worker": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-p7-parent239-cpp-01\\result.json",
+    "bytes": 3359,
+    "sha256": "771619416a54640d445be6cdc30d747dc6b9a3a838fdd1b24ee3c11444a4751d"
+  },
+  "source_manifest": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\retained-p7-parent239-cpp-source-01\\source.json",
+    "bytes": 1876,
+    "sha256": "2a539adab5801b6d05ed9a044a13c0b2ffff9e705c14c1ebfb082ba4e94f00a5"
+  },
+  "probe": {
+    "P7_native_binding_admitted": false,
+    "actual_retained_parents": 10,
+    "checks": [
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b128",
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b512",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "original_native_not_promoted",
+      "composite_native_not_promoted",
+      "new_tail_capture_required",
+      "diagnostic_classifier_not_promoted",
+      "changed_trace_digest_rejected",
+      "changed_observation_digest_rejected",
+      "changed_physical_digest_rejected",
+      "changed_prefix_chronology_rejected",
+      "missing_tail_window_rejected",
+      "different_original_train_rejected",
+      "changed_postcal_graph_rejected",
+      "different_frequency_rejected",
+      "schema2_shape_is_not_catalog_admission",
+      "original_not_renamed_to_tail",
+      "global_original_attestation_not_promoted",
+      "original_pointer_stays_failed"
+    ],
+    "checks_passed": 26,
+    "global_catalog_fixture_is_source_only": true,
+    "kind": "axone_retained_p7_parent_metadata_probe",
+    "loaded_qt_core": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+    "models_created": 0
+  }
+}

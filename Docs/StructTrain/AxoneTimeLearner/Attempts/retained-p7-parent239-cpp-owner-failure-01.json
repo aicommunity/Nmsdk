@@ -1,0 +1,38 @@
+{
+  "kind": "axone_retained_p7_parent_cpp_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-74e233b5-334c-45f8-87f1-972f52115f39",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409847206790094",
+      "exit_filetime": "134409847466456914",
+      "kernel_time_100ns": "1406250",
+      "user_time_100ns": "781250"
+    },
+    "job_pids_after_main_signal": [
+      10184,
+      1032
+    ],
+    "descendants_at_main_exit": [
+      1032,
+      10184
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 26.32082599995192
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-retained-p7-cpp239.py\", line 32, in <module>\n    state['owned_job']=job;save();assert c.natural(job)\n                                         ~~~~~~~~~^^^^^\nAssertionError\n"
+}
