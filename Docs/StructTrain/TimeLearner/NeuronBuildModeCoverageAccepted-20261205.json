@@ -1,0 +1,534 @@
+{
+  "kind": "timelearner_neuron_build_mode_evidence_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T17:56:43.640952+00:00",
+  "publication_source_root": "1533e5ebdf7c72ceedaed9295f01f0ab7b67b641",
+  "current_PulseLib": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+  "current_Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+  "current_Bin": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+  "Core_delta_from_tested_runtime": [
+    "Core/TimeLearner/LegacyLifecycleDiagnostics.md"
+  ],
+  "production_Cpp_Core_unchanged": true,
+  "Core_trees_are_not_identical_due_to_documentation": true,
+  "historical_A3": [
+    {
+      "host": "elder1",
+      "all_JUnit_cases_executed": true,
+      "tests": 29,
+      "refs": {
+        "results": {
+          "stored": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1069,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/de/de2b1b2e79b7ffc39fb9cf6e1b0ed740540861c0f9ca82dd0ab86947897af74d",
+            "schema_version": 1,
+            "sha256": "de2b1b2e79b7ffc39fb9cf6e1b0ed740540861c0f9ca82dd0ab86947897af74d"
+          },
+          "raw": {
+            "bytes": 8697,
+            "sha256": "203e41b59d767fe015a2bd54d91a760a7fd57b2d4a3a478dc15179d500abdf9d"
+          }
+        },
+        "runtime": {
+          "stored": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2724,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/be/be63fde0e40a80a4250b06ab2b903fba48d6e662f928c174cde975bd1e47aab0",
+            "schema_version": 1,
+            "sha256": "be63fde0e40a80a4250b06ab2b903fba48d6e662f928c174cde975bd1e47aab0"
+          },
+          "raw": {
+            "bytes": 7489,
+            "sha256": "57a82b2dafcffc68e57e99a7445c324aecd106b412e0cfc05ee60efe4860c373"
+          }
+        }
+      },
+      "case_ids": [
+        "NativeModelBuilder.ClassicVector2000",
+        "NativeModelBuilder.BranchVector2000",
+        "NativeModelBuilder.ClassicVector20000",
+        "NativeModelBuilder.BranchVector20000",
+        "NativeModelBuilder.ClassicScalar2000",
+        "NativeModelBuilder.BranchScalar2000",
+        "NativeModelBuilder.ClassicScalar20000",
+        "NativeModelBuilder.BranchScalar20000",
+        "NativeModelBuilder.ClassicExplicit2000",
+        "NativeModelBuilder.BranchExplicit2000",
+        "NativeModelBuilder.ClassicExplicit20000",
+        "NativeModelBuilder.BranchExplicit20000",
+        "NativeModelBuilder.ClassicParametric2000",
+        "NativeModelBuilder.BranchParametric2000",
+        "NativeModelBuilder.ClassicParametric20000",
+        "NativeModelBuilder.BranchParametric20000",
+        "NativeModelBuilder.ClassicSixInputs",
+        "NativeModelBuilder.BranchSixSharedInputs",
+        "NativeModelBuilder.ClassicColdMultipleSynapses",
+        "NativeModelBuilder.BranchColdMultipleSynapses",
+        "NativeModelBuilder.ClassicColdDeclaredInhibition",
+        "NativeModelBuilder.BranchColdDeclaredInhibition",
+        "NativeModelBuilder.InvalidSpecAndExternalListenersRejectBeforeReplacingTheLiveModel",
+        "NativeModelBuilder.AdoptionPreservesEffectiveIndividualPhysicsAndRejectsWrongOverlay",
+        "NativeModelBuilder.AdoptsLegacyBranchMutedBaselineWithoutChangingBindings",
+        "NativeColdTrainingService.ClassicN0",
+        "NativeColdTrainingService.BranchN0",
+        "NativeColdTrainingService.ClassicN1",
+        "NativeColdTrainingService.BranchN1"
+      ],
+      "source_closure": {
+        "root": {
+          "head": "c1f90650bf7e5e01b848fbb5a278950ae927e641",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "e78596e9639a841cd1989d73df7fe614419770ce",
+          "head": "e78596e9639a841cd1989d73df7fe614419770ce",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "37e8cc47a50712daf98186dae933836b7218a974",
+          "head": "37e8cc47a50712daf98186dae933836b7218a974",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "8846c1423ab13a24e3ebfdce786ce85b6a9fc0d6",
+          "head": "8846c1423ab13a24e3ebfdce786ce85b6a9fc0d6",
+          "status": ""
+        }
+      },
+      "runtime_executable": {
+        "path": "/home/user/timelearner-refactor/runtime-s06-builder-a3/Test_PulseLib_StorageComponents",
+        "sha256": "460d5e90f1c5ae4f8a8aaecea065eeebe2ada17df3e3e95dc8ccf73856deec25",
+        "size": 26734368
+      },
+      "runtime_fingerprint": "3eb4fde619f623cf2d1d9f5236100e38e22736a91ff04202c3f3012d43bf75b4"
+    },
+    {
+      "host": "m40",
+      "all_JUnit_cases_executed": true,
+      "tests": 29,
+      "refs": {
+        "results": {
+          "stored": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 1067,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/54/54edbcab7fcd7b722880174882a5f30365a4ce0c48eb24892278e65f7362c8bb",
+            "schema_version": 1,
+            "sha256": "54edbcab7fcd7b722880174882a5f30365a4ce0c48eb24892278e65f7362c8bb"
+          },
+          "raw": {
+            "bytes": 8693,
+            "sha256": "811fc4c76a3f3dd4ac27bc36f09a599f4488316f458fca6c1f3cf56db0c655b1"
+          }
+        },
+        "runtime": {
+          "stored": {
+            "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+            "bytes": 2838,
+            "kind": "nmsdk_structtrain_external_object",
+            "object": "objects/sha256/bd/bd698df338e5f7c04530fee6047b7fb4ca49a8e39c98cfa1ac55d97b693c3acc",
+            "schema_version": 1,
+            "sha256": "bd698df338e5f7c04530fee6047b7fb4ca49a8e39c98cfa1ac55d97b693c3acc"
+          },
+          "raw": {
+            "bytes": 7842,
+            "sha256": "e88094ec70d9bad37aa12827dc8e2ff8beca92f39782a274232bca1063c93368"
+          }
+        }
+      },
+      "case_ids": [
+        "NativeModelBuilder.ClassicVector2000",
+        "NativeModelBuilder.BranchVector2000",
+        "NativeModelBuilder.ClassicVector20000",
+        "NativeModelBuilder.BranchVector20000",
+        "NativeModelBuilder.ClassicScalar2000",
+        "NativeModelBuilder.BranchScalar2000",
+        "NativeModelBuilder.ClassicScalar20000",
+        "NativeModelBuilder.BranchScalar20000",
+        "NativeModelBuilder.ClassicExplicit2000",
+        "NativeModelBuilder.BranchExplicit2000",
+        "NativeModelBuilder.ClassicExplicit20000",
+        "NativeModelBuilder.BranchExplicit20000",
+        "NativeModelBuilder.ClassicParametric2000",
+        "NativeModelBuilder.BranchParametric2000",
+        "NativeModelBuilder.ClassicParametric20000",
+        "NativeModelBuilder.BranchParametric20000",
+        "NativeModelBuilder.ClassicSixInputs",
+        "NativeModelBuilder.BranchSixSharedInputs",
+        "NativeModelBuilder.ClassicColdMultipleSynapses",
+        "NativeModelBuilder.BranchColdMultipleSynapses",
+        "NativeModelBuilder.ClassicColdDeclaredInhibition",
+        "NativeModelBuilder.BranchColdDeclaredInhibition",
+        "NativeModelBuilder.InvalidSpecAndExternalListenersRejectBeforeReplacingTheLiveModel",
+        "NativeModelBuilder.AdoptionPreservesEffectiveIndividualPhysicsAndRejectsWrongOverlay",
+        "NativeModelBuilder.AdoptsLegacyBranchMutedBaselineWithoutChangingBindings",
+        "NativeColdTrainingService.ClassicN0",
+        "NativeColdTrainingService.BranchN0",
+        "NativeColdTrainingService.ClassicN1",
+        "NativeColdTrainingService.BranchN1"
+      ],
+      "source_closure": {
+        "root": {
+          "head": "c1f90650bf7e5e01b848fbb5a278950ae927e641",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "e78596e9639a841cd1989d73df7fe614419770ce",
+          "head": "e78596e9639a841cd1989d73df7fe614419770ce",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "37e8cc47a50712daf98186dae933836b7218a974",
+          "head": "37e8cc47a50712daf98186dae933836b7218a974",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "8846c1423ab13a24e3ebfdce786ce85b6a9fc0d6",
+          "head": "8846c1423ab13a24e3ebfdce786ce85b6a9fc0d6",
+          "status": ""
+        }
+      },
+      "runtime_executable": {
+        "path": "/home/user/timelearner-refactor/runtime-s06-builder-a3/Test_PulseLib_StorageComponents",
+        "sha256": "5c1dbe48695ae0f1c53b6783c7e144eca92f07a3ad72d86c382264f8e6af5703",
+        "size": 27113896
+      },
+      "runtime_fingerprint": "9644a60d61cb70218ba04fc7fe96658f2df318c4b425912b73b39a43985be5e4"
+    }
+  ],
+  "historical_A3_scope": "Original version:29/29 on each Elder and M40, not a new current-version58-test execution. Includes neuron0/1/2, learner0/1,2000/20000Hz, growth/preservation/response and six inputs.",
+  "current_addressed_gate": {
+    "job": "M40-neuron-scalar-mode-current4-20261205-r1",
+    "control_commit": "fbc45f6c0a6e3aca35eafda57749087acbbfddea",
+    "request_sha256": "4d474f2a8b0eeadb13f0451dbf424c79d28a7c580ee17d8251e328cfff1b0a51",
+    "expected_test_ids": [
+      "NativeModelBuilder.ClassicScalar2000",
+      "NativeModelBuilder.BranchScalar2000",
+      "NativeModelBuilder.ClassicScalar20000",
+      "NativeModelBuilder.BranchScalar20000"
+    ],
+    "observed_tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "fixture": {
+      "path": "Tests/Integration/Libraries/Test_PulseLib_NativeModelEditor.cpp",
+      "bytes": 589120,
+      "sha256": "5aefc415a00736401736c05ef9ca8aadd00a286b183c1f4307b37fa0f39afa65",
+      "blob": "19b84f4ec00e7f74a453af16e934da34005d2065"
+    },
+    "SDK_source_closure": {
+      "Bin": {
+        "head": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+        "recorded_gitlink": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "head": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+        "recorded_gitlink": "61e76f1edb5fe683574bfc899e2513ac25f32595",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+        "status": ""
+      },
+      "root": {
+        "head": "fb617d0056336836965cb9b95131810ffe6399ac",
+        "status": ""
+      }
+    },
+    "runtime_executable": {
+      "path": "/home/user/TimeLearnerCadenceOutputs/M40-legacy-lifecycle-bool-effective-delay-fixture-build-20261205-r1/runtime/Test_PulseLib_LegacyLifecycleReturn",
+      "sha256": "7e02b5da908f4733756ddc302389c8b2798c602553d91376cc3f955f0c4c3716",
+      "size": 53750152
+    },
+    "native_output": "/home/user/TimeLearnerCadenceOutputs/M40-neuron-scalar-mode-current4-20261205-r1",
+    "JUnit_sha256": "a81f69f92040050ef43d3295c4006f7bb0b338257a7bf47975edce9ffc7e47a6",
+    "assertion_scope": "ColdModel: heterogeneous C and individual Rs survive forced class setter/Build, pointer identities preserved, Reset/UnInit/Init preserve semantic model, final native assigned burst valid"
+  },
+  "primary": {
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 3668,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/86/8694ff05e09502ce296e50d973c4158ac07b2f08ffd746e8d8f76fdc5f595ff1",
+      "schema_version": 1,
+      "sha256": "8694ff05e09502ce296e50d973c4158ac07b2f08ffd746e8d8f76fdc5f595ff1"
+    },
+    "named_catalogue": "experiments/2026-12-05/M40-neuron-scalar-mode-current4-primary-20261205-r2.json",
+    "bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 24573,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/36/3628872bdbb3f9f35285580fd47bb85321b1978e5955b7b74da7e1a29ecda669",
+      "schema_version": 1,
+      "sha256": "3628872bdbb3f9f35285580fd47bb85321b1978e5955b7b74da7e1a29ecda669"
+    },
+    "archive": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 28545940,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9a/9ae52f2fede5d70247ac7ee753acd8a9450ad3b69b367d9a25448abb0147e1fc",
+      "schema_version": 1,
+      "sha256": "9ae52f2fede5d70247ac7ee753acd8a9450ad3b69b367d9a25448abb0147e1fc"
+    },
+    "members": 122,
+    "expanded_bytes": 112602741,
+    "compressed_bytes": 28545940,
+    "actual_loaded_files": 28,
+    "all_actual_loaded_bytes_and_compiler_preserved": true,
+    "SDK_source_dependency_catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2751,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9e/9e8e883f431b3c10feff9706ab7a7143be2c26798ae2a88dbe9058b59ab9dff7",
+      "schema_version": 1,
+      "sha256": "9e8e883f431b3c10feff9706ab7a7143be2c26798ae2a88dbe9058b59ab9dff7"
+    },
+    "archive_preparation_r1_failure_retained": true
+  },
+  "independent_reader": {
+    "job": "Worker4-current-scalar4-independent-20261205-r1",
+    "control_commit": "8baaae349e6cb59e9b31c16a29b888207ea448ef",
+    "request_sha256": "e3f5be3b3958a6abc92ff8feaed1bcfbb58e79013318bd231f2f42125fc9b85e",
+    "unit_state": "MainPID=0\nResult=success\nActiveState=inactive\n",
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 5767,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/4b/4b329dcf4381907ae0261b7c31c5eab81f4a57f08824a4f5d84434ffbf8944d5",
+      "schema_version": 1,
+      "sha256": "4b329dcf4381907ae0261b7c31c5eab81f4a57f08824a4f5d84434ffbf8944d5"
+    },
+    "named_catalogue": "experiments/2026-12-05/Worker4-current-scalar4-independent-20261205-r1.json",
+    "bundle": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2678,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/2f/2fb3c348ca24a7ebfdfd9a9311256e63375c893492f19c5aa7cbdc268c728666",
+      "schema_version": 1,
+      "sha256": "2fb3c348ca24a7ebfdfd9a9311256e63375c893492f19c5aa7cbdc268c728666"
+    },
+    "archive": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 10012,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/bf/bf01cb3487457e349c6d965244a2b4634aa26000910693096bdbb5fbd5549681",
+      "schema_version": 1,
+      "sha256": "bf01cb3487457e349c6d965244a2b4634aa26000910693096bdbb5fbd5549681"
+    },
+    "report": {
+      "actual_JUnit_cases": 4,
+      "actual_loaded_byte_files_verified": 28,
+      "aliases_verified": 1,
+      "cases": [
+        {
+          "frequency_hz": 2000,
+          "learner_structure_build_mode": 1,
+          "model_revision": "0b92c53ef3d96c76344ce20f96ea5c59e6d61d5e1aae7931f7b4986c01a04cfb",
+          "native_assertions": "ColdModel: heterogeneous C and individual Rs survive forced class setter/Build, pointer identities preserved, Reset/UnInit/Init preserve semantic model, final native assigned burst valid",
+          "neuron_structure_build_mode": 1,
+          "probes": [
+            {
+              "phase": 2,
+              "sample_count": 361,
+              "trace_checked": true,
+              "trial_id": "Classic_2000_N0_cold_mode1_learner1_inputs2/trial/1",
+              "valid": true
+            },
+            {
+              "phase": 4,
+              "sample_count": 361,
+              "trace_checked": true,
+              "trial_id": "Classic_2000_N0_cold_mode1_learner1_inputs2/trial/3",
+              "valid": true
+            }
+          ],
+          "topology": "Classic"
+        },
+        {
+          "frequency_hz": 20000,
+          "learner_structure_build_mode": 1,
+          "model_revision": "60da3439fe8943a966e12e9b0a3ae0fd2a167100b5fe7a02d270c6990924e0a8",
+          "native_assertions": "ColdModel: heterogeneous C and individual Rs survive forced class setter/Build, pointer identities preserved, Reset/UnInit/Init preserve semantic model, final native assigned burst valid",
+          "neuron_structure_build_mode": 1,
+          "probes": [
+            {
+              "phase": 2,
+              "sample_count": 3601,
+              "trace_checked": true,
+              "trial_id": "Classic_20000_N0_cold_mode1_learner1_inputs2/trial/1",
+              "valid": true
+            },
+            {
+              "phase": 4,
+              "sample_count": 3601,
+              "trace_checked": true,
+              "trial_id": "Classic_20000_N0_cold_mode1_learner1_inputs2/trial/3",
+              "valid": true
+            }
+          ],
+          "topology": "Classic"
+        },
+        {
+          "frequency_hz": 2000,
+          "learner_structure_build_mode": 1,
+          "model_revision": "2d0ff0657124cf9ced148d923e0985d19b041da082c2c3761c874ccc910dd842",
+          "native_assertions": "ColdModel: heterogeneous C and individual Rs survive forced class setter/Build, pointer identities preserved, Reset/UnInit/Init preserve semantic model, final native assigned burst valid",
+          "neuron_structure_build_mode": 1,
+          "probes": [
+            {
+              "phase": 2,
+              "sample_count": 361,
+              "trace_checked": true,
+              "trial_id": "Branch_2000_N0_cold_mode1_learner1_inputs2/trial/1",
+              "valid": true
+            },
+            {
+              "phase": 4,
+              "sample_count": 361,
+              "trace_checked": true,
+              "trial_id": "Branch_2000_N0_cold_mode1_learner1_inputs2/trial/3",
+              "valid": true
+            }
+          ],
+          "topology": "Branch"
+        },
+        {
+          "frequency_hz": 20000,
+          "learner_structure_build_mode": 1,
+          "model_revision": "9f757f2e7ce4f58f65220fac9816d2d2ead2c2a7d34b1487b8d28f3f22d4b6db",
+          "native_assertions": "ColdModel: heterogeneous C and individual Rs survive forced class setter/Build, pointer identities preserved, Reset/UnInit/Init preserve semantic model, final native assigned burst valid",
+          "neuron_structure_build_mode": 1,
+          "probes": [
+            {
+              "phase": 2,
+              "sample_count": 3601,
+              "trace_checked": true,
+              "trial_id": "Branch_20000_N0_cold_mode1_learner1_inputs2/trial/1",
+              "valid": true
+            },
+            {
+              "phase": 4,
+              "sample_count": 3601,
+              "trace_checked": true,
+              "trial_id": "Branch_20000_N0_cold_mode1_learner1_inputs2/trial/3",
+              "valid": true
+            }
+          ],
+          "topology": "Branch"
+        }
+      ],
+      "compiler_bytes_verified": true,
+      "control_Git": [
+        {
+          "bundle": "M40-neuron-scalar-mode-current4-primary-20261205-r1.bundle",
+          "commit": "2d9ee17c4647fb571d747f77912f2b2bbabe4f56"
+        },
+        {
+          "bundle": "native.bundle",
+          "commit": "fbc45f6c0a6e3aca35eafda57749087acbbfddea"
+        },
+        {
+          "bundle": "producer.bundle",
+          "commit": "96cb3ef4b6164dff78daa5d72bd198d3d1ae4d74"
+        }
+      ],
+      "kind": "timelearner_current_scalar4_independent_native_archive_reader",
+      "local_kernel_not_substituted_for_original": true,
+      "new_Native_calls": 0,
+      "new_scientific_Train": false,
+      "original_M40_kernel_observation_retained": true,
+      "original_regular_records_verified": 86,
+      "outer_controller_cgroup_reattested": false,
+      "schema_version": 1,
+      "semantic_model_hashes_verified": 4,
+      "source_catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 3668,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/86/8694ff05e09502ce296e50d973c4158ac07b2f08ffd746e8d8f76fdc5f595ff1",
+        "schema_version": 1,
+        "sha256": "8694ff05e09502ce296e50d973c4158ac07b2f08ffd746e8d8f76fdc5f595ff1"
+      },
+      "source_members_verified": 122,
+      "valid_primary_probes": 8,
+      "whole_plan_complete": false
+    }
+  },
+  "all_external_references_rehashed_on_M40": true,
+  "new_algorithm_changes": false,
+  "new_scientific_Train": false,
+  "new_Native_calls_for_reader": 0,
+  "whole_plan_complete": false,
+  "limitations": [
+    "Historical A3 retains original code versions; old tests are not relabelled as current execution.",
+    "Current four cases cover the addressed scalar-mode path, not every parameter combination.",
+    "Original native-group closure receipt retained. Outer administrative controller cgroup not reattested by reader.",
+    "Integration waveform validity is not a selectivity or Exact-training certificate."
+  ]
+}

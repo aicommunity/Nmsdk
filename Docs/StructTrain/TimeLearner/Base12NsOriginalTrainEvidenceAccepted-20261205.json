@@ -1,0 +1,669 @@
+{
+  "kind": "timelearner_base12_six_Ns_original_Train_evidence_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T17:56:43.640952+00:00",
+  "original_reader_completed_on": "2026-11-30T11:44:23.226122+00:00",
+  "late_pending_marker_reconciled": true,
+  "source_root": "1533e5ebdf7c72ceedaed9295f01f0ab7b67b641",
+  "job": "M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130",
+  "control_commit": "bf5ab2859a010fd821b3bad662e672ed55bec5ac",
+  "request_sha256": "7067e9f55dc11ee7340f154e85ef1e5fbf2768ee185442a23109022bfbac7d94",
+  "unit_state": "MainPID=0\nResult=success\nActiveState=inactive\n",
+  "catalogue_record": {
+    "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130.json",
+    "size": 1099,
+    "sha256": "59fec365cde4e28fe4c87342c851d21274236e9db1a8a2e7f0e3b14cae7e09a0"
+  },
+  "catalogue": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 1,
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "object": "objects/sha256/59/59fec365cde4e28fe4c87342c851d21274236e9db1a8a2e7f0e3b14cae7e09a0",
+    "sha256": "59fec365cde4e28fe4c87342c851d21274236e9db1a8a2e7f0e3b14cae7e09a0",
+    "bytes": 1099
+  },
+  "receipt_primary": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 1,
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "object": "objects/sha256/89/89d61ff10ce5ed6bfbaebcb1a4b9890d4642fd555e58214d868e646875fdcea1",
+    "sha256": "89d61ff10ce5ed6bfbaebcb1a4b9890d4642fd555e58214d868e646875fdcea1",
+    "bytes": 17692
+  },
+  "receipt_bundle": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 1,
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "object": "objects/sha256/6a/6af5686ab68244043ddc9b6b0059433d6c43408e79a6207efc0f9f08dbecca0d",
+    "sha256": "6af5686ab68244043ddc9b6b0059433d6c43408e79a6207efc0f9f08dbecca0d",
+    "bytes": 4281
+  },
+  "receipt_members": 23,
+  "receipt_expanded_bytes": 558439,
+  "original_Train_members_verified": 6158,
+  "cases": [
+    {
+      "case_id": "Classic-Ns-Gen",
+      "source_job": "stockgen-ns-classic-m40-20261130",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/stockgen-ns-classic-m40-20261130-original-Train-primary-20261130.json",
+        "sha256": "32770da3a31f72bb2c7e96eb734f83774f43b8933c8767180310191deb9ff7e6",
+        "size": 2651
+      },
+      "restored_members": 1313,
+      "source_model_revision": "659cf8006ef9990deeea73642cd3ea1839ed6b114df6e1388f546b7869a74a40",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "full_primary_data_audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130/stockgen-ns-classic-m40-20261130/full-primary-audit.json",
+        "sha256": "b062ba9b54d21a86e11b6710ce40c3910fb00471e7599f31fdafb5f13a7ce9bc",
+        "size": 64576
+      },
+      "shared_runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+      "shared_source_closure_equal": true,
+      "all_actual_loaded_file_bytes_retained": true,
+      "actual_loaded_files": 28,
+      "recognition_test": {
+        "case_id": "Classic-Ns-Gen",
+        "counts": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "model_revision": "25d2e1a18c26c5aee4430d1be69936c14228772f16743815f19c4b00a7b96be8",
+        "threshold": 0.015612446233191926,
+        "training_outcome": "budget_exhausted",
+        "target_spikes_from_last_input_ms": [
+          -226.5
+        ],
+        "foil_FP_sample_ids": [
+          "phasea-row-2",
+          "phasea-row-4",
+          "phasea-row-5"
+        ]
+      },
+      "recognition_has_calibrated_model_revision": true,
+      "original_kernel_not_reobserved_on_replay": true,
+      "cold_training_reproduced": false
+    },
+    {
+      "case_id": "Branch-Ns-Gen",
+      "source_job": "stockgen-ns-branch-m40-20261130",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/stockgen-ns-branch-m40-20261130-original-Train-primary-20261130.json",
+        "sha256": "3928ead5a9960becf2e23d57bfc0df22f5c82f014d55f965f416784f84a9b244",
+        "size": 2652
+      },
+      "restored_members": 741,
+      "source_model_revision": "117bf299b887f2a99946d1d77dcd1f2a0f25d775184cae02c8b781ddbaa8d917",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "full_primary_data_audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130/stockgen-ns-branch-m40-20261130/full-primary-audit.json",
+        "sha256": "64afbc15401730adc6afb86a91f24e2a7573d418aee09e56623dade8d2c2f188",
+        "size": 36485
+      },
+      "shared_runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+      "shared_source_closure_equal": true,
+      "all_actual_loaded_file_bytes_retained": true,
+      "actual_loaded_files": 28,
+      "recognition_test": {
+        "case_id": "Branch-Ns-Gen",
+        "counts": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "model_revision": "70b7d1e5e84504a693ddfe8b6047ace295bb33348f29ad239aa67dd51ee15a61",
+        "threshold": 0.023702245815903078,
+        "training_outcome": "invalid_observation",
+        "target_spikes_from_last_input_ms": [
+          -227.5
+        ],
+        "foil_FP_sample_ids": [
+          "phasea-row-2",
+          "phasea-row-4",
+          "phasea-row-5"
+        ]
+      },
+      "recognition_has_calibrated_model_revision": true,
+      "original_kernel_not_reobserved_on_replay": true,
+      "cold_training_reproduced": false
+    },
+    {
+      "case_id": "Classic-Ns-PSI25",
+      "source_job": "stockpsi25-ns-classic-m40-20261130",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/stockpsi25-ns-classic-m40-20261130-original-Train-primary-20261130.json",
+        "sha256": "f2797b9f0d3f938ea20c02c223f9c31942a339e858eb7e3f637979001161d9a0",
+        "size": 2653
+      },
+      "restored_members": 1311,
+      "source_model_revision": "c9405f253093c278d09f611145a6112bd046d698307d6fc036432a003b47bfa7",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "full_primary_data_audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130/stockpsi25-ns-classic-m40-20261130/full-primary-audit.json",
+        "sha256": "3305323d375512d691dd171c89ab43657a7c8ea6b394a9466bd7948a93dbba51",
+        "size": 64832
+      },
+      "shared_runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+      "shared_source_closure_equal": true,
+      "all_actual_loaded_file_bytes_retained": true,
+      "actual_loaded_files": 28,
+      "recognition_test": {
+        "case_id": "Classic-Ns-PSI25",
+        "counts": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "model_revision": "29cb6ba56554d5d8ff60061d80f89a1dc51cc5a07e8a13684589a9d9a4180dbf",
+        "threshold": 0.03732903105707308,
+        "training_outcome": "budget_exhausted",
+        "target_spikes_from_last_input_ms": [
+          -221.5
+        ],
+        "foil_FP_sample_ids": [
+          "phasea-row-2",
+          "phasea-row-4",
+          "phasea-row-5"
+        ]
+      },
+      "recognition_has_calibrated_model_revision": true,
+      "original_kernel_not_reobserved_on_replay": true,
+      "cold_training_reproduced": false
+    },
+    {
+      "case_id": "Branch-Ns-PSI25",
+      "source_job": "stockpsi25-ns-branch-m40-20261130",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/stockpsi25-ns-branch-m40-20261130-original-Train-primary-20261130.json",
+        "sha256": "978445518a5bb723c61c5d0a373ea87eece9be41fe2169cccaecd0268fb13f88",
+        "size": 2654
+      },
+      "restored_members": 741,
+      "source_model_revision": "e020fe8665047dbba0804e22bd4f8e503ccea7b8771e46056d6fa4505d3c5d85",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "full_primary_data_audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130/stockpsi25-ns-branch-m40-20261130/full-primary-audit.json",
+        "sha256": "4affc81aa91d71f65021b71b8c23d3955482c592a717d05e983ee949fb9e6cf2",
+        "size": 36621
+      },
+      "shared_runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+      "shared_source_closure_equal": true,
+      "all_actual_loaded_file_bytes_retained": true,
+      "actual_loaded_files": 28,
+      "recognition_test": {
+        "case_id": "Branch-Ns-PSI25",
+        "counts": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "model_revision": "1d78b52b7da26c16f122c21460c53412af441824167e41d44d1751a0825d3b82",
+        "threshold": 0.05516040498049096,
+        "training_outcome": "invalid_observation",
+        "target_spikes_from_last_input_ms": [
+          -221.5
+        ],
+        "foil_FP_sample_ids": [
+          "phasea-row-2",
+          "phasea-row-4",
+          "phasea-row-5"
+        ]
+      },
+      "recognition_has_calibrated_model_revision": true,
+      "original_kernel_not_reobserved_on_replay": true,
+      "cold_training_reproduced": false
+    },
+    {
+      "case_id": "Classic-Ns-PSI10",
+      "source_job": "stockpsi10-ns-classic-m40-20261130",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/stockpsi10-ns-classic-m40-20261130-original-Train-primary-20261130.json",
+        "sha256": "49835bc257eaad35f89e057103fc750f35216c98cdbc8021de0ab9a4654019ed",
+        "size": 2653
+      },
+      "restored_members": 1311,
+      "source_model_revision": "f5efea9388aced85b37b4a486fdab048ccb4e43a25736a60f0ca4f73f09244ce",
+      "training_outcome": "budget_exhausted",
+      "completed_boundary": false,
+      "full_primary_data_audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130/stockpsi10-ns-classic-m40-20261130/full-primary-audit.json",
+        "sha256": "7fae64fa169fbed0ab0ee261adaf35f3803d2f65af6579277b8e90f79d4b12d2",
+        "size": 64832
+      },
+      "shared_runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+      "shared_source_closure_equal": true,
+      "all_actual_loaded_file_bytes_retained": true,
+      "actual_loaded_files": 28,
+      "recognition_test": {
+        "case_id": "Classic-Ns-PSI10",
+        "counts": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "model_revision": "87fb5299840c3ad2e45ae6cd36715cf0f5cd98059ade3da8da20af731392f7e6",
+        "threshold": 0.03723513437208162,
+        "training_outcome": "budget_exhausted",
+        "target_spikes_from_last_input_ms": [
+          -215.0
+        ],
+        "foil_FP_sample_ids": [
+          "phasea-row-2",
+          "phasea-row-4",
+          "phasea-row-5"
+        ]
+      },
+      "recognition_has_calibrated_model_revision": true,
+      "original_kernel_not_reobserved_on_replay": true,
+      "cold_training_reproduced": false
+    },
+    {
+      "case_id": "Branch-Ns-PSI10",
+      "source_job": "stockpsi10-ns-branch-m40-20261130",
+      "catalogue": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-11-30/stockpsi10-ns-branch-m40-20261130-original-Train-primary-20261130.json",
+        "sha256": "5ff21199c2ac3e1e710f17b75247b590e27d063f1e140eab56170b1ba3ee47a5",
+        "size": 2654
+      },
+      "restored_members": 741,
+      "source_model_revision": "bf55f91895a26b0486c344d604d259f2cee4ee3993d59f70c6174ddbc80cb683",
+      "training_outcome": "invalid_observation",
+      "completed_boundary": false,
+      "full_primary_data_audit": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-six-Ns-original-Train-and-shared-SDK-independent-replay4-20261130/stockpsi10-ns-branch-m40-20261130/full-primary-audit.json",
+        "sha256": "05f191392ec515a07313112053215660f8372155ec54150cf1315a44c6d4469d",
+        "size": 36621
+      },
+      "shared_runtime_fingerprint": "bd42018f2334cf962a9c764467979b1160f87dade8f34a2e13afdb7530016ad4",
+      "shared_source_closure_equal": true,
+      "all_actual_loaded_file_bytes_retained": true,
+      "actual_loaded_files": 28,
+      "recognition_test": {
+        "case_id": "Branch-Ns-PSI10",
+        "counts": {
+          "TP": 1,
+          "FP": 3,
+          "FN": 0,
+          "TN": 4
+        },
+        "model_revision": "f00ece04047a493239429c0899aa900d073dec116f8894cbe3541b72e15c2982",
+        "threshold": 0.055041326450212535,
+        "training_outcome": "invalid_observation",
+        "target_spikes_from_last_input_ms": [
+          -215.0
+        ],
+        "foil_FP_sample_ids": [
+          "phasea-row-2",
+          "phasea-row-4",
+          "phasea-row-5"
+        ]
+      },
+      "recognition_has_calibrated_model_revision": true,
+      "original_kernel_not_reobserved_on_replay": true,
+      "cold_training_reproduced": false
+    }
+  ],
+  "shared_actual_loaded_byte_records": [
+    {
+      "original": {
+        "path": "/media/user/Data/TimeLearnerRefactor/runtime-Linux-window2-build-agent-20261129/NeuroModelerConsole",
+        "sha256": "4545a164b7cc39a618d1f9d6e4bface9d893b18f28c5a15f4ddf3541bfbd50bf",
+        "size": 27228440
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/4545a164b7cc39a618d1f9d6e4bface9d893b18f28c5a15f4ddf3541bfbd50bf/NeuroModelerConsole",
+        "sha256": "4545a164b7cc39a618d1f9d6e4bface9d893b18f28c5a15f4ddf3541bfbd50bf",
+        "size": 27228440
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+        "size": 236616
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f/ld-linux-x86-64.so.2",
+        "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+        "size": 236616
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2",
+        "sha256": "9b34e2442ccf558196946a5e944c4e73e6fb5a6cd035c9845b778bbac9f1e390",
+        "size": 5275592
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/9b34e2442ccf558196946a5e944c4e73e6fb5a6cd035c9845b778bbac9f1e390/libQt6Core.so.6.4.2",
+        "sha256": "9b34e2442ccf558196946a5e944c4e73e6fb5a6cd035c9845b778bbac9f1e390",
+        "size": 5275592
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libQt6SerialPort.so.6.4.2",
+        "sha256": "0cfb17c7e8d458f92cd29bbc7bfcaf51c84536b263dbdffa8507341dedc0c0bc",
+        "size": 117800
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/0cfb17c7e8d458f92cd29bbc7bfcaf51c84536b263dbdffa8507341dedc0c0bc/libQt6SerialPort.so.6.4.2",
+        "sha256": "0cfb17c7e8d458f92cd29bbc7bfcaf51c84536b263dbdffa8507341dedc0c0bc",
+        "size": 117800
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libb2.so.1.0.4",
+        "sha256": "a7f147d23fbbf713bff170b906a0488e62e62bd6e92cdf50ad086e2d5bd09093",
+        "size": 121128
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/a7f147d23fbbf713bff170b906a0488e62e62bd6e92cdf50ad086e2d5bd09093/libb2.so.1.0.4",
+        "sha256": "a7f147d23fbbf713bff170b906a0488e62e62bd6e92cdf50ad086e2d5bd09093",
+        "size": 121128
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.83.0",
+        "sha256": "2c137b29a3740fb6d12a4c18823bc2b15215646c3ba3bb208b89782df28559f0",
+        "size": 137640
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/2c137b29a3740fb6d12a4c18823bc2b15215646c3ba3bb208b89782df28559f0/libboost_filesystem.so.1.83.0",
+        "sha256": "2c137b29a3740fb6d12a4c18823bc2b15215646c3ba3bb208b89782df28559f0",
+        "size": 137640
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.83.0",
+        "sha256": "15f34bcb75dfb0fa30af13cf2b82fb7a9a8e0fbbadf7cabcd397dd65bde552f3",
+        "size": 264376
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/15f34bcb75dfb0fa30af13cf2b82fb7a9a8e0fbbadf7cabcd397dd65bde552f3/libboost_program_options.so.1.83.0",
+        "sha256": "15f34bcb75dfb0fa30af13cf2b82fb7a9a8e0fbbadf7cabcd397dd65bde552f3",
+        "size": 264376
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libboost_thread.so.1.83.0",
+        "sha256": "dfb8b2e4e5d5d945a9ebdd6645816e2297d535cd6a7e529bd66a2f6332142270",
+        "size": 129352
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/dfb8b2e4e5d5d945a9ebdd6645816e2297d535cd6a7e529bd66a2f6332142270/libboost_thread.so.1.83.0",
+        "sha256": "dfb8b2e4e5d5d945a9ebdd6645816e2297d535cd6a7e529bd66a2f6332142270",
+        "size": 129352
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+        "size": 2129424
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a/libc.so.6",
+        "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+        "size": 2129424
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libcap.so.2.66",
+        "sha256": "6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84",
+        "size": 51536
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84/libcap.so.2.66",
+        "sha256": "6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84",
+        "size": 51536
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+        "sha256": "d1c9583dc7c1fce6f0a0701dd4356448425e45afe15c0946c23edeaf93d9397c",
+        "size": 79952
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/d1c9583dc7c1fce6f0a0701dd4356448425e45afe15c0946c23edeaf93d9397c/libdouble-conversion.so.3.1",
+        "sha256": "d1c9583dc7c1fce6f0a0701dd4356448425e45afe15c0946c23edeaf93d9397c",
+        "size": 79952
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "size": 183024
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb/libgcc_s.so.1",
+        "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "size": 183024
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2",
+        "sha256": "288df2caa66a2de606532a8796fe1efc93d07ec0c3ab41bc38743b70ba304a75",
+        "size": 130056
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/288df2caa66a2de606532a8796fe1efc93d07ec0c3ab41bc38743b70ba304a75/libgflags.so.2.2.2",
+        "sha256": "288df2caa66a2de606532a8796fe1efc93d07ec0c3ab41bc38743b70ba304a75",
+        "size": 130056
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0",
+        "sha256": "96ef9163aee942bdc09e6f4a1acd2fd6b178c03af824c569741440d63ac9f4f4",
+        "size": 1343056
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/96ef9163aee942bdc09e6f4a1acd2fd6b178c03af824c569741440d63ac9f4f4/libglib-2.0.so.0.8000.0",
+        "sha256": "96ef9163aee942bdc09e6f4a1acd2fd6b178c03af824c569741440d63ac9f4f4",
+        "size": 1343056
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libglog.so.0.6.0",
+        "sha256": "cc080fc134a77c4a2e415e2143566aa925d01a858592a9e660eb5430c56bddf1",
+        "size": 155096
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/cc080fc134a77c4a2e415e2143566aa925d01a858592a9e660eb5430c56bddf1/libglog.so.0.6.0",
+        "sha256": "cc080fc134a77c4a2e415e2143566aa925d01a858592a9e660eb5430c56bddf1",
+        "size": 155096
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+        "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+        "size": 352304
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1/libgomp.so.1.0.0",
+        "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+        "size": 352304
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+        "sha256": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e",
+        "size": 30795392
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e/libicudata.so.74.2",
+        "sha256": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e",
+        "size": 30795392
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+        "sha256": "3550b194eb2cf2e6f798f033eb9ca279d498c21296b4a18790ce158d2023e47b",
+        "size": 3455304
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/3550b194eb2cf2e6f798f033eb9ca279d498c21296b4a18790ce158d2023e47b/libicui18n.so.74.2",
+        "sha256": "3550b194eb2cf2e6f798f033eb9ca279d498c21296b4a18790ce158d2023e47b",
+        "size": 3455304
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+        "sha256": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901",
+        "size": 2140336
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901/libicuuc.so.74.2",
+        "sha256": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901",
+        "size": 2140336
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5",
+        "sha256": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+        "size": 202904
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d/liblzma.so.5.4.5",
+        "sha256": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+        "size": 202904
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+        "size": 952616
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a/libm.so.6",
+        "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+        "size": 952616
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.11.2",
+        "sha256": "526bbf0d9467d22451d04bfdb585cd7b84a22c9978dace5501704125ec2972f9",
+        "size": 572064
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/526bbf0d9467d22451d04bfdb585cd7b84a22c9978dace5501704125ec2972f9/libpcre2-16.so.0.11.2",
+        "sha256": "526bbf0d9467d22451d04bfdb585cd7b84a22c9978dace5501704125ec2972f9",
+        "size": 572064
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2",
+        "sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+        "size": 625344
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f/libpcre2-8.so.0.11.2",
+        "sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+        "size": 625344
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "size": 2592224
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11/libstdc++.so.6.0.33",
+        "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "size": 2592224
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.8",
+        "sha256": "0d6934adafb2ef3c640382440c14d6bd60f391e688c000796ffcea0c72849269",
+        "size": 207288
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/0d6934adafb2ef3c640382440c14d6bd60f391e688c000796ffcea0c72849269/libudev.so.1.7.8",
+        "sha256": "0d6934adafb2ef3c640382440c14d6bd60f391e688c000796ffcea0c72849269",
+        "size": 207288
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1",
+        "sha256": "28e77a498f2f17f8cb883c91303f9901343ea0d8e34959d138dd462fcc9b201f",
+        "size": 63776
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/28e77a498f2f17f8cb883c91303f9901343ea0d8e34959d138dd462fcc9b201f/libunwind.so.8.0.1",
+        "sha256": "28e77a498f2f17f8cb883c91303f9901343ea0d8e34959d138dd462fcc9b201f",
+        "size": 63776
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3",
+        "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+        "size": 113000
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242/libz.so.1.3",
+        "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+        "size": 113000
+      }
+    },
+    {
+      "original": {
+        "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+        "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb",
+        "size": 755864
+      },
+      "dependency_bytes": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/M40-BranchRsPSI25-complete-Train-replay4-20261130/restored/actual-loaded-files/0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb/libzstd.so.1.5.5",
+        "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb",
+        "size": 755864
+      }
+    }
+  ],
+  "shared_SDK_source_catalogue": "experiments/2026-11-30/M40-BranchRs-PSI25-complete-Train-primary-20261130.json",
+  "source_metadata_rechecked_on_worker4": true,
+  "source_receipt_objects_rehashed": true,
+  "original_full_Train_and_loaded_byte_audit_credited_not_repeated": true,
+  "recognition_source": {
+    "path": "Docs/StructTrain/TimeLearner/Core12IndependentReader-20261203.json",
+    "bytes": 46131,
+    "sha256": "035f718ae04ae59061ac9f52cd2cd75f5b242285a129a04fe9506703c2ea3a7f",
+    "text_newlines": "LF"
+  },
+  "figures_and_selected_QA_are_separate_bindings": true,
+  "original_native_execution_not_reattested": true,
+  "new_scientific_Train": false,
+  "new_Native_calls": 0,
+  "whole_plan_complete": false
+}
