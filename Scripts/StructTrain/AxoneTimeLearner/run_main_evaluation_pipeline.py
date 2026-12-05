@@ -70,6 +70,11 @@ def exclusive_dispatch(path):
         finally:stream.seek(0);msvcrt.locking(stream.fileno(),msvcrt.LK_UNLCK,1)
 
 
+def dispatch_lock(attempt,read_only):
+    h.need(type(read_only) is bool and re.fullmatch('[a-z0-9-]+',attempt),'main_eval_pipeline_dispatch_lock_identity')
+    return CONTROL/('main-evaluation-reader-'+attempt+'.lock' if read_only else 'local-evaluation-admission-worker.lock')
+
+
 def context(a):
     h.need(socket.gethostname().upper()=='AQUA3060' and re.fullmatch('[0-9a-f]{40}',a.root_commit),
         'main_eval_pipeline_server_and_source')
@@ -130,10 +135,15 @@ def verified_native(c,path,root,selected):
 
 
 def outcome_scope(result):
-    h.need(type(result['source_training_complete']) is bool and type(result['calibration']['confirmed']) is bool and
-        result['classifier_accepted_before_test'] is (result['source_training_complete'] and result['calibration']['confirmed']) and
+    captured=result.get('source_training_native_execution_verified',True)
+    h.need(type(result['source_training_complete']) is bool and type(result['calibration']['confirmed']) is bool and type(captured) is bool and
+        result['classifier_accepted_before_test'] is (result['source_training_complete'] and captured and result['calibration']['confirmed']) and
         result['diagnostic_evaluation'] is (not result['classifier_accepted_before_test']),
         'main_eval_pipeline_diagnostic_scope')
+    if not captured:
+        from Scripts.StructTrain.AxoneTimeLearner.main_retained_training_parent import CASES,KIND
+        h.need(result.get('training_parent_provenance')==KIND and result.get('case_id') in CASES and
+            result.get('diagnostic_due_to_parent_capture') is True,'main_eval_pipeline_retained_parent_scope')
     h.need(type(result['actual_windows']) is int and result['actual_windows'] in (283,300,317) and
         type(result['actual_samples']) is int and result['actual_samples']==result['actual_windows']*30001 and
         result['cold_target_replay_all_samples_equal'] is True,'main_eval_pipeline_complete_windows')
@@ -162,12 +172,26 @@ def checked_analysis(result,c,native,selected):
         result['original_training_native_manifest_sha256']==original and
         result['original_training_analysis_manifest_sha256']==original_analysis and
         result['training_parent_provenance']==b.get('provenance_kind','direct_training_v1') and
+        result.get('source_training_native_execution_verified',True) is b.get('training_native_execution_verified',True) and
         result['source_training_complete'] is b['training_complete'] and
         result['source_training_state']==b['training_state'] and
         result['source_input_fingerprint_sha256']==c.condition['input_fingerprint_sha256'] and
         result['producer_sha256']==record(c.source/(h.SCRIPTS+'Analyze-Server15MainEvaluation.py'))['sha256'],
         'main_eval_pipeline_analysis_parent_or_producer')
     outcome_scope(result);return result
+
+
+def auxiliary_producer(source,root_commit):
+    """An explicit published reader dispatcher may accompany an unchanged SDK."""
+    producer=Path(__file__).resolve();name=h.SCRIPTS+producer.name
+    raw=producer.read_bytes()
+    if raw.replace(b'\r\n',b'\n')==(Path(source)/name).read_bytes().replace(b'\r\n',b'\n'):return None
+    h.need(re.fullmatch('[0-9a-f]{40}',root_commit or ''),'main_eval_pipeline_auxiliary_commit_required')
+    published=subprocess.check_output([binder.GIT,'-C',str(CONTROL.parent/'nmsdk-axone-timelearner'),
+        'show',root_commit+':'+name],creationflags=0x08000000)
+    h.need(raw.replace(b'\r\n',b'\n')==published,'main_eval_pipeline_auxiliary_not_published')
+    return dict(root_commit=root_commit,workspace_path=name,**record(producer),compiled_sdk_modified=False,
+        reader_executes_models=False)
 
 
 def require_closed_readers(data,attempt):
@@ -201,13 +225,16 @@ def reader_mode(a):
 
 def run(a):
     preexecuted=reader_mode(a);c=context(a)
+    auxiliary=auxiliary_producer(c.source,getattr(a,'auxiliary_producer_root',None))
     number=a.analysis_number;analysis_id=c.attempt+f'-analysis-{number:02d}'
     analysis=c.data/'Experiments'/analysis_id;native_path=c.data/'Seals'/c.attempt/'pointer.archive.json'
     output=c.data/'Experiments'/('pipeline-'+c.attempt+('' if not a.analysis_only else f'-audit-{number:02d}'))
     h.need(not analysis.exists() and not output.exists() and not (c.data/'Seals'/analysis_id).exists(),
         'main_eval_pipeline_fresh_output')
-    with exclusive_dispatch(CONTROL/'local-evaluation-admission-worker.lock'):
-        h.need(not (c.data/'Locks/native-worker.lock.group-active.json').exists(),'main_eval_pipeline_unresolved_native_group')
+    read_only=a.analysis_only or preexecuted
+    h.need(auxiliary is None or read_only,'main_eval_pipeline_auxiliary_reader_only')
+    with exclusive_dispatch(dispatch_lock(c.attempt,read_only)):
+        h.need(read_only or not (c.data/'Locks/native-worker.lock.group-active.json').exists(),'main_eval_pipeline_unresolved_native_group')
         native_bytes=0 if (a.analysis_only or preexecuted) else c.config['execution_limits']['maximum_primary_bytes']+GIB
         minimum=c.config['execution_limits']['minimum_free_bytes']
         with c.pool.transaction() as db:q=c.pool.quantities(db)
@@ -232,6 +259,7 @@ def run(a):
             analysis_complete=False,native_controller_started=False,native_process_closure_verified=False,
             independent_evaluation_audit_complete=False,classification_evaluated=False,finished=False,
             training_executed_by_pipeline=False,metadata_reservation_automatically_released=False)
+        if auxiliary is not None:state['auxiliary_pipeline_producer']=auxiliary
         def save():(output/'result.json').write_text(json.dumps(state,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
         save();job=None
         try:
@@ -306,7 +334,8 @@ def main():
     for name in ('runtime','cache'):p.add_argument('--'+name,type=Path)
     p.add_argument('--root-commit',required=True);p.add_argument('--condition-id',required=True)
     p.add_argument('--native-preexecuted',action='store_true');p.add_argument('--native-group-pointer',type=Path)
-    p.add_argument('--analysis-only',action='store_true');p.add_argument('--analysis-number',type=int,default=1);a=p.parse_args()
+    p.add_argument('--analysis-only',action='store_true');p.add_argument('--analysis-number',type=int,default=1)
+    p.add_argument('--auxiliary-producer-root');a=p.parse_args()
     h.need(a.analysis_only or a.native_preexecuted or (a.runtime is not None and a.cache is not None),'main_eval_pipeline_runtime_required')
     state=run(a);print(json.dumps({k:state.get(k) for k in ('condition_id','analysis_complete','error')}))
     return 0 if state['analysis_complete'] else 1

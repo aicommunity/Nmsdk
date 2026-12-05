@@ -2,6 +2,7 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import os
 import socket
 import sys
 import tempfile
@@ -47,6 +48,82 @@ class MainEvaluationPipeline(unittest.TestCase):
         for field in ('source_training_complete','classifier_accepted_before_test','diagnostic_evaluation'):
             r=result();r[field]=int(r[field])
             with self.assertRaises(RuntimeError):p.outcome_scope(r)
+
+    def test_retained_parent_stays_diagnostic_with_confirmed_calibration(self):
+        from Scripts.StructTrain.AxoneTimeLearner.main_retained_training_parent import CASES,KIND
+        for selected in CASES:
+            for trained in (True,False):
+                for confirmed in (True,False):
+                    r=result(trained,confirmed);r.update(case_id=selected,training_parent_provenance=KIND,
+                        source_training_native_execution_verified=False,diagnostic_due_to_parent_capture=True,
+                        classifier_accepted_before_test=False,diagnostic_evaluation=True)
+                    p.outcome_scope(r)
+                    promoted=deepcopy(r);promoted.update(classifier_accepted_before_test=True,diagnostic_evaluation=False)
+                    with self.assertRaisesRegex(RuntimeError,'diagnostic_scope'):p.outcome_scope(promoted)
+
+    def test_unknown_parent_cannot_use_retained_diagnostic_scope(self):
+        r=result();r.update(case_id='another_case',training_parent_provenance='retained_training_payload_v1',
+            source_training_native_execution_verified=False,diagnostic_due_to_parent_capture=True,
+            classifier_accepted_before_test=False,diagnostic_evaluation=True)
+        with self.assertRaisesRegex(RuntimeError,'retained_parent_scope'):p.outcome_scope(r)
+
+    def test_native_capture_flag_requires_a_boolean(self):
+        r=result();r['source_training_native_execution_verified']=1
+        with self.assertRaisesRegex(RuntimeError,'diagnostic_scope'):p.outcome_scope(r)
+
+    def test_analysis_locks_do_not_share_native_or_other_reader_locks(self):
+        self.assertEqual(p.dispatch_lock('ae-unit-01',False),p.CONTROL/'local-evaluation-admission-worker.lock')
+        self.assertNotEqual(p.dispatch_lock('ae-unit-01',True),p.dispatch_lock('ae-unit-01',False))
+        self.assertNotEqual(p.dispatch_lock('ae-unit-01',True),p.dispatch_lock('ae-other-01',True))
+        for attempt,mode in [('../ae-unit',True),('ae-unit',1)]:
+            with self.assertRaisesRegex(RuntimeError,'dispatch_lock_identity'):p.dispatch_lock(attempt,mode)
+
+    def test_native_lock_does_not_block_independent_closed_reader_lock(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            with p.exclusive_dispatch(root/p.dispatch_lock('ae-unit',False).name):
+                with p.exclusive_dispatch(root/p.dispatch_lock('ae-unit',True).name):pass
+
+    def test_same_reader_is_exclusive_with_real_windows_lock(self):
+        with tempfile.TemporaryDirectory() as name:
+            path=Path(name)/p.dispatch_lock('ae-unit',True).name
+            with p.exclusive_dispatch(path):
+                with self.assertRaises(OSError):
+                    with p.exclusive_dispatch(path):pass
+
+    def test_declared_dispatcher_requires_no_auxiliary_provenance(self):
+        source=Path(__file__).resolve().parents[3]
+        self.assertIsNone(p.auxiliary_producer(source,None))
+
+    def test_different_dispatcher_requires_explicit_published_root(self):
+        with tempfile.TemporaryDirectory() as name:
+            source=Path(name);path=source/p.h.SCRIPTS/Path(p.__file__).name;path.parent.mkdir(parents=True);path.write_bytes(b'different source')
+            for commit in (None,'not-a-commit'):
+                with self.assertRaisesRegex(RuntimeError,'auxiliary_commit_required'):p.auxiliary_producer(source,commit)
+            proof=p.auxiliary_producer(source,os.environ['AXONE_MAIN_EVAL_AUXILIARY_ROOT'])
+            self.assertFalse(proof['compiled_sdk_modified']);self.assertFalse(proof['reader_executes_models'])
+
+    def test_real_retained_parent_audit_cannot_claim_original_capture(self):
+        source=Path(__file__).resolve().parents[3]
+        for seed in ('04','05'):
+            fixture=json.loads((source/(p.h.BASE+'P6/retained-parent-fixtures-v1/s'+seed+'.json')).read_bytes());b=fixture['binding']
+            selected=b['case_id'];native=dict(pointer=dict(manifest=dict(sha256='9'*64)))
+            c=SimpleNamespace(config=dict(training_binding=b),source=source,
+                condition=dict(input_fingerprint_sha256=b['source_input_fingerprint_sha256']))
+            r=result();r.update(kind='axone_main_evaluation_analysis',analysis_complete=True,native_execution_verified=True,
+                classification_evaluated=True,model_executed=False,case_id=selected,native_manifest_sha256='9'*64,
+                parent_native_manifest_sha256=b['native_pointer']['manifest_sha256'],
+                parent_analysis_manifest_sha256=b['analysis_pointer']['manifest_sha256'],
+                original_training_native_manifest_sha256=b['native_pointer']['manifest_sha256'],
+                original_training_analysis_manifest_sha256=b['analysis_pointer']['manifest_sha256'],
+                training_parent_provenance=b['provenance_kind'],source_training_complete=b['training_complete'],
+                source_training_state=b['training_state'],source_training_native_execution_verified=False,diagnostic_due_to_parent_capture=True,
+                classifier_accepted_before_test=False,diagnostic_evaluation=True,
+                source_input_fingerprint_sha256=c.condition['input_fingerprint_sha256'],
+                producer_sha256=p.record(source/(p.h.SCRIPTS+'Analyze-Server15MainEvaluation.py'))['sha256'])
+            p.checked_analysis(r,c,native,selected)
+            r['source_training_native_execution_verified']=True
+            with self.assertRaisesRegex(RuntimeError,'analysis_parent_or_producer'):p.checked_analysis(r,c,native,selected)
 
     def test_missing_window_is_not_a_complete_evaluation(self):
         r=result();r['actual_windows']-=1;r['actual_samples']=r['actual_windows']*30001
