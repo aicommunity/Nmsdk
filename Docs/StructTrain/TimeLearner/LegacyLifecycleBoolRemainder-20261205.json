@@ -82,7 +82,7 @@
   "new_scientific_Train_required": false,
   "baseline": "LegacyLifecycleBoolBaseline-20261205.json",
   "candidate_pulse": "61e76f1edb5fe683574bfc899e2513ac25f32595",
-  "candidate_root": "5002af275dd7c1762988daa07750720aebb20f85",
+  "candidate_root": "fb617d0056336836965cb9b95131810ffe6399ac",
   "declared_existing_affected_test_ids": [
     "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/0",
     "NativeStorage/HotReadoutReset.NativeResetPublishesModelRestBeforeFirstTick/1",
@@ -95,5 +95,15 @@
   ],
   "candidate_native_acceptance": false,
   "candidate_rejection": "LegacyLifecycleBoolCandidateRejected-20261205.json",
-  "baseline_scope_qualification": "The first baseline fault set includes4 Build cases whose equal assignment may skip invalidation. Do not treat those4 as demonstrated hook entry; rerun the corrected fixture against unchanged accepted production libraries."
+  "baseline_scope_qualification": "Initial4 Build cases did not guarantee hook entry. Corrected fixture fb617d explicitly invalidates Ready; all8 expected old fault cases were reproduced and4 healthy replays passed;68 archived members independently checked on Elder.",
+  "candidate_job": "M40-legacy-lifecycle-bool-full-SDK-20261205-r4",
+  "corrected_baseline_primary": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 2196,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/dd/ddf1bbe78c667f82ba1fcc8cac243a71e08258935a38b76a70ef533276a75c62",
+    "schema_version": 1,
+    "sha256": "ddf1bbe78c667f82ba1fcc8cac243a71e08258935a38b76a70ef533276a75c62"
+  },
+  "corrected_baseline_independent_read": "Elder-legacy-lifecycle-bool-baseline-independent12-20261205-r3"
 }

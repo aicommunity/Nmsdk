@@ -1,0 +1,36 @@
+{
+  "kind": "timelearner_v7_complete_r3_visual_review",
+  "schema_version": 1,
+  "reviewed_pages": 140,
+  "total_pages": 140,
+  "scope": "Every current rendered page was visually inspected or is exactly PNG SHA-identical to an inspected page; see preserved r3 authoring status.",
+  "findings": [
+    {
+      "id": "RSTAR-INTRO-006",
+      "fix": "Define positive R* and local amplitude errors before equation7."
+    },
+    {
+      "id": "TABLE-READABILITY-007",
+      "fix": "Compact threshold display is explicitly approximate; shorten time/predecessor headers and define reference time in prose. Full primary values unchanged."
+    },
+    {
+      "id": "PAGINATION-008",
+      "fix": "Shorten historical paragraph without removing August evidence to avoid a two-line continuation page."
+    },
+    {
+      "id": "BIBLIO-SPACING-009",
+      "fix": "Restore spaces around numerical prose in new bibliography; formal bibliographic review remains pending."
+    }
+  ],
+  "source_fixes_applied": true,
+  "final_render_and_changed_page_review_pending": false,
+  "released": false,
+  "scientific_values_or_classification_changed": false,
+  "final_render_generation": "r4a",
+  "current_pages_reviewed": 139,
+  "current_total_pages": 139,
+  "remaining_editorial_acceptance": [
+    "Formal bibliographic/GOST scope review and Russian decimal typography in inherited numeric prose; no numerical or classification change.",
+    "Archive final released source/assets and both DOCX outside Git after final content acceptance."
+  ]
+}

@@ -6,9 +6,9 @@
   "subject": "Модель, семейства алгоритмов, измерения и результаты распознавания",
   "science_as_of": "Состояние результатов на 5 декабря 2026 года",
   "format_profile": {
-    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/gost-next-edition-profile.json",
-    "bytes": 6524,
-    "sha256": "0aef8a9f70223a017b22d0f348014b14345b45ea3b3d4fd710a4e7b0c9af764f",
+    "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/gost-format-profile.json",
+    "bytes": 4693,
+    "sha256": "092c2c2aac3ec776bc431ca951bdcb872bf58a8baca9fa730ef73a236fc20ce5",
     "text_newlines": "LF"
   },
   "runtime_lock": {
@@ -25,8 +25,8 @@
   },
   "figures": {
     "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/figures-Branch.json",
-    "bytes": 24951,
-    "sha256": "975729f331ad8b650850a6c93b914c0512f5dbece0c24f52fbb91f126ab26e0f",
+    "bytes": 24923,
+    "sha256": "97ac101b00b58f7e833af9f820046508d7aa54b241d4ff38dcd6028bd06966e9",
     "text_newlines": "LF"
   },
   "chapters": [
@@ -44,8 +44,8 @@
       "title": "Модель и постановка задачи",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ModelAndProblem.ru.md",
-        "bytes": 12223,
-        "sha256": "183b9fed3e6673a7d38ed5103975d9efbc2a8df67499190c3a58fcd5f174b570",
+        "bytes": 12633,
+        "sha256": "11c60fa0d81ba54973d72ade139a80d19f74bb3c0876763f98d7476d884b8d66",
         "text_newlines": "LF"
       },
       "structural": false
@@ -54,8 +54,8 @@
       "title": "Обучение нейрона с общей ветвью",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BranchTopology.ru.md",
-        "bytes": 7690,
-        "sha256": "cacbe44c5fc8fece325f64b9b31108c0608626edb675002523bf4da2873c2ed9",
+        "bytes": 8122,
+        "sha256": "4b5501aa473f122d643c5965e7c32ee45d358d2e837740f138540771d3e0c7c3",
         "text_newlines": "LF"
       },
       "structural": false
@@ -74,8 +74,8 @@
       "title": "Ограниченный поиск структуры и параметров",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BoundedLearning.ru.md",
-        "bytes": 21634,
-        "sha256": "3947ece1cfe67b602341ccb7075ebf18398b8e6ff7f625a7edd4931f01d83476",
+        "bytes": 21927,
+        "sha256": "5ac187b968a7f73aa5b11819297fb5702d5436c68d804e446e79966bc727cb27",
         "text_newlines": "LF"
       },
       "structural": false
@@ -94,8 +94,8 @@
       "title": "Измеренные результаты",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/BranchResults.ru.md",
-        "bytes": 19645,
-        "sha256": "3f1e8ee0197e858d35a1a9396e91036803d2c26aaa2b09f7bad27f945f99bec8",
+        "bytes": 19701,
+        "sha256": "a2ed2a108f98ca1861eb7328090e71ee0fa462721ac8be630e5851f1856a948f",
         "text_newlines": "LF"
       },
       "structural": false
@@ -114,8 +114,8 @@
       "title": "Программная реализация и воспроизведение",
       "file": {
         "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/ImplementationAndReproducibility.ru.md",
-        "bytes": 11143,
-        "sha256": "c4408656dda94b4ba7ffb5ad5371ccc77c85a643ed468c40544e1b0ffd01d172",
+        "bytes": 11382,
+        "sha256": "6d2f56b6ea781673db0590664770b69988a376da9821323b058951237e0f3ea4",
         "text_newlines": "LF"
       },
       "structural": false
@@ -134,13 +134,13 @@
   "bibliography": [
     "PulseLib. Исходный код структурно-параметрического обучения: Core/TimeLearner, NNeuronTimeLearner, NNeuronTimeLearnerBranch. Согласованный commit 025652b1fbe94094edd2a44328c46ed02aeac9b9; его Core совпадает с проверенным исходным commit 0d5b55f94c74cc952d93a796c633671ae7a39fc5. Версии кода отдельных исторических опытов сохранены в их исходных каталогах.",
     "Rdk. UContainer, UModule, хранилище образов и порядок Build, Init, Reset, Calculate. Commit 33e9b664306b49ad93d2fd7886c249f1026407fa.",
-    "Classic/Rs, профиль Tau Cquarter. Первичные каталоги M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201 и M40-ClassicRs-TauCquarter-predeclared-M4-480ms-panel-20261201-primary. Короткие сбалансированные условия: ClassicRsShort16ReaderGallery-20261203.json; все128 наблюдений независимо проверены, графики построены, выбранные реакции просмотрены. Длинные парные условия: ClassicRsLong16IndependentReader-20261202.json, все128 наблюдений независимо проверены. Циклическая32-серия ClassicRsQuarterCadence32Complete-20261202.json остаётся отдельной предварительной сводкой без полной независимой проверки трасс.",
+    "Classic/Rs, профиль Tau Cquarter. Первичные каталоги M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201 и M40-ClassicRs-TauCquarter-predeclared-M4-480ms-panel-20261201-primary. Короткие сбалансированные условия: ClassicRsShort16ReaderGallery-20261203.json; все 128 наблюдений независимо проверены, графики построены, выбранные реакции просмотрены. Длинные парные условия: ClassicRsLong16IndependentReader-20261202.json, все 128 наблюдений независимо проверены. Циклическая 32-серия ClassicRsQuarterCadence32Complete-20261202.json остаётся отдельной предварительной сводкой без полной независимой проверки трасс.",
     "Branch/Rs, профиль Cquarter. Первичный каталог Jump12-BranchRs-actual-DATA-predeclared-M4-480ms-panel-20261201-primary; BranchRsCadence32IndependentReader-20261201.json, BranchRsBalancedShort16IndependentReader-20261202.json, BranchRsBalancedLong16IndependentReader-20261202.json и сопоставление BranchRsBalancedCadenceComparison-20261202.ru.md. Данные и воспроизводимые графики размещены во внешнем архиве и кэше отчётов.",
-    "Classic/Ns. ClassicNsEffectiveParameters-20261201.json; первичный каталог Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json; ClassicNs48IndependentReader-20261202.json и ClassicNsProfilePairSelectedVisualQA-20261203.json. Все48 наблюдений независимо проверены; графики двух физических вариантов доступны во внешнем кэше, выбранные целевые, ложноположительные и истинноотрицательные реакции просмотрены.",
-    "Branch/Ns. BranchNsCapacityPairRecognition-20261201.json, BranchNsQuarterCadence32Complete-20261202.json, BranchNs32IndependentReaderAccepted-20261203.json и BranchNs32ScientificGallery-20261203.json. Все256 наблюдений32-серии независимо проверены; полный набор графиков построен. Визуальная проверка выбранных реакций двух профилей: BranchNsProfilePairSelectedVisualQA-20261203.json; просмотр всех изображений32-серии не заявляется.",
+    "Classic/Ns. ClassicNsEffectiveParameters-20261201.json; первичный каталог Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json; ClassicNs48IndependentReader-20261202.json и ClassicNsProfilePairSelectedVisualQA-20261203.json. Все 48 наблюдений независимо проверены; графики двух физических вариантов доступны во внешнем кэше, выбранные целевые, ложноположительные и истинноотрицательные реакции просмотрены.",
+    "Branch/Ns. BranchNsCapacityPairRecognition-20261201.json, BranchNsQuarterCadence32Complete-20261202.json, BranchNs32IndependentReaderAccepted-20261203.json и BranchNs32ScientificGallery-20261203.json. Все 256 наблюдений 32-серии независимо проверены; полный набор графиков построен. Визуальная проверка выбранных реакций двух профилей: BranchNsProfilePairSelectedVisualQA-20261203.json; просмотр всех изображений 32-серии не заявляется.",
     "AlgorithmDescriptionEvidenceReview-20261122.json и материалы шестой редакции описаний алгоритмов. Двухимпульсные контроли и исторические примеры с собственными условиями и версией измерителя.",
-    "Phase A. Августовские визуальные наблюдения4/8–6/8 и сохранённое воспроизведение6/8 в исходных условиях. SelectivityPhaseA/REPORT.md и реестр истории TimeLearner. Перестановки предъявлений и увеличение интервала в исходном наблюдении не проверялись.",
-    "Дополнительные физические профили,04–05.12.2026. FinalScientificAdditionalProfiles-20261205.json; исходные каталоги данных, квитанции независимого пересчёта и кэши графиков указаны отдельно для каждой модели. Все десять настоящих фиксированных Test завершены,24 наблюдения каждого состояния независимо проверены; графики всех паттернов построены, выбранные реакции просмотрены. Девять полных историй Train приняты. Прерванный Classic/Ns/Fast3 оценивается по диагностическому снимку; его полная история не объявляется восстановленной."
+    "Phase A. Августовские визуальные наблюдения 4/8–6/8 и сохранённое воспроизведение 6/8 в исходных условиях. SelectivityPhaseA/REPORT.md и реестр истории TimeLearner. Перестановки предъявлений и увеличение интервала в исходном наблюдении не проверялись.",
+    "Дополнительные физические профили, 04–05.12.2026. FinalScientificAdditionalProfiles-20261205.json; исходные каталоги данных, квитанции независимого пересчёта и кэши графиков указаны отдельно для каждой модели. Все десять настоящих фиксированных Test завершены, 24 наблюдения каждого состояния независимо проверены; графики всех паттернов построены, выбранные реакции просмотрены. Девять полных историй Train приняты. Прерванный Classic/Ns/Fast3 оценивается по диагностическому снимку; его полная история не объявляется восстановленной."
   ],
   "remaining_scientific_work": [
     "Полная сверка исторических семейств, текущих параметров и применимости режимов по реализации.",
