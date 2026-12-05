@@ -1,4 +1,5 @@
 05.12.2026: [Branch/Ns/Fast3:1 TP/2 FP/5 TN, целевой выход+3мс](FinalBranchNsFast3ScientificResult-20261205.ru.md).
+[Этап9 — пакет и миграция скриптов — принят](Stage09Accepted-20261205.ru.md).
 [Последняя Classic/Ns/Fast3 модель сохранена и импортирована после timeout](FinalClassicNsFast3InterruptedExport-20261205.ru.md).
 [Приёмка467 записей миграции и16 PostTune/GUI cases](Final467ScriptRetirementServerAcceptance-20261205.ru.md),
 [контракт metadata primary collector](AcceptancePrimaryArchive.ru.md).

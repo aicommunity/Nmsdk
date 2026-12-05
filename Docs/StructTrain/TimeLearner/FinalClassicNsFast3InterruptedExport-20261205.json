@@ -627,6 +627,90 @@
     "maximum_wall_seconds": 11600,
     "native_wall_seconds": 5400,
     "budget_change": "Following actual Fast3 baseline2743.243s and65.8MB native threshold DATA, explicitly declare5400s per phase Native and6GiB controller,8GiB Native,4GiB total new outputs. Same frozen physics,4 pulses/480ms,2s whole trial,8 original patterns and tolerances. Original33000s Train timeout/capture preserved.",
-    "terminal_pending": true
+    "terminal_pending": true,
+    "completed_phases": 1,
+    "current_phase": "frozen-test"
+  },
+  "actual_confirmation_result": {
+    "complete_observations": 8,
+    "condition_fingerprint": "cb7f9253c09c9f2e151e66864b64725a7deab016017c943bf6a5fa92583c5423",
+    "counts": {
+      "FN": 0,
+      "FP": 2,
+      "TN": 5,
+      "TP": 1,
+      "accuracy": 0.75,
+      "foil_response_rate": 0.2857142857142857,
+      "foils": 7,
+      "target_hit_rate": 1.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "effective_threshold": 0.02342413248481376,
+    "frozen_model_verified": true,
+    "model_revision": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+    "phase": "confirmation",
+    "run_manifest": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1/confirmation/run-manifest.json",
+      "sha256": "f4554200d489789dd88e0884a841412966254c0b311f75d6db4ef6453de0d708",
+      "size": 65658
+    },
+    "scientific_verdict": null
+  },
+  "actual_confirmation_target_timing": {
+    "metrics": {
+      "TP": 1,
+      "FP": 2,
+      "FN": 0,
+      "TN": 5,
+      "targets": 1,
+      "foils": 7,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.75,
+      "target_hit_rate": 1.0,
+      "foil_response_rate": 0.2857142857142857
+    },
+    "target": {
+      "trial_id": "Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1-confirmation-0",
+      "sample_id": "phasea-row-0",
+      "label": "target",
+      "presentation_index": 0,
+      "reset_policy": "reset_per_trial",
+      "response_begin": 0.01,
+      "response_end": 2.0,
+      "spike_count": 1,
+      "window_spikes": [
+        0.492
+      ],
+      "early_spikes": [],
+      "late_spikes": [],
+      "classification": "TP"
+    },
+    "target_observation": {
+      "trial_id": "Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1-confirmation-0",
+      "sample_id": "phasea-row-0",
+      "label": "target",
+      "begin": 0,
+      "end": 2,
+      "stimulus_onset": 0.01,
+      "stimulus_times": [
+        0.01,
+        0.09,
+        0.25,
+        0.49
+      ],
+      "spike_times": [
+        0.492
+      ],
+      "spike_count": 1,
+      "model_before": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+      "model_after": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+      "complete": true,
+      "valid": true,
+      "censored": false
+    },
+    "lags_from_last_input": [
+      0.0020000000000000018
+    ]
   }
 }

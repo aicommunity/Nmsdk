@@ -9200,11 +9200,15 @@
     "moved_records": 7,
     "prior_real_467_source_and_negative_acceptance": "Final467ScriptRetirementServerAcceptance-20261205.json",
     "current_CLI_17_and_independent_primary": "CurrentExperimentEntryPointsAcceptance-20261205.json",
-    "current_manifest_server_acceptance_pending": true,
+    "current_manifest_server_acceptance_pending": false,
     "source_byte_identity_changed": false,
     "new_Native_model_calls": 0,
-    "whole_migration_attested": false,
-    "scientific_verdict": null
+    "whole_migration_attested": true,
+    "scientific_verdict": null,
+    "current_manifest_candidate_root": "8541953c195f4841939c31f1046b546ac4d61af0",
+    "current_467_source_record_set_sha256": "b1b515680b4dfe87ac67805d1cd8959b50bcaec18f9aaf83e078a11543089e77",
+    "current_467_scope_acceptance": "Stage09Accepted-20261205.json",
+    "acceptance_method": "Aggregate exact source classification, central CLI/current routes, moved-reader gates, no remaining tracked relative links, current467 two-worker production CLI and full independent primary restore. Lower-level CLI/archive APIs intentionally attest only their own bounded scope."
   },
   "not_completed": [],
   "last_batch": {

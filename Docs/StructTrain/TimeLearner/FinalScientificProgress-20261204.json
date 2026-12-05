@@ -213,5 +213,28 @@
   "second_LT_full_history_acceptance": "FinalAdditionalLTSecondHistoryAcceptance-20261204.json",
   "full_cold_histories_accepted": 8,
   "latest_finite_scientific_assignment": "FinalScientificTenthColdNativeAdmission-20261205.json",
-  "latest_scientific_status": "PlanStatus-20261205.json"
+  "latest_scientific_status": "PlanStatus-20261205.json",
+  "status_current_20261205": {
+    "UTC": "2026-12-05T04:40:46.021488+00:00",
+    "closed_native_cold_conditions": 10,
+    "full_cold_histories_accepted": 9,
+    "last_cold_failure": "Classic/Ns/Fast3 timeout, incomplete_loaded_files;434 DATA4 probes declared, no completed full history.",
+    "closed_actual_frozen_Test_models": 9,
+    "last_ClassicNsFast3": {
+      "source_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+      "recognition_revision": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+      "actual_confirmation_counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "actual_confirmation_target_lag_seconds": 0.002,
+      "frozen_Test_pending": true,
+      "source": "FinalClassicNsFast3InterruptedExport-20261205.json"
+    },
+    "stage9_accepted": "Stage09Accepted-20261205.json",
+    "Windows20k_original_source_archive": "Windows8TwentyKRetainedSourceArchive-20261205.json",
+    "whole_plan_complete": false
+  }
 }

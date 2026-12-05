@@ -1,0 +1,111 @@
+{
+  "kind": "timelearner_Windows8_20k_retained_source_external_archive",
+  "schema_version": 1,
+  "UTC": "2026-12-05T04:35:35.321616+00:00",
+  "source": "ClassicRs20kAllocationFailure-20261202.json",
+  "source_job": "classic-rs-quarter20k-group18000-cold-win8-20261202",
+  "source_read_transport": "Read-only SFTP through jump .12; source Windows directories/files/refs unchanged; no Windows compute or audit commands.",
+  "original_source_files": 501,
+  "members": 503,
+  "source_bytes": 629007081,
+  "expanded_archive_bytes": 629171624,
+  "compressed_bytes": 29211740,
+  "producer_control_commit": "172d552cd2e24dc11ce2e033cd8774c92b748923",
+  "producer_request_sha256": "286b09252de575f600e68eefdbc69b46d103bc6d3654d6b7184de7eb200ebc4c",
+  "external_catalogue": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 2988,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "archive/objects/sha256/ee/eef88ebb19c73c81c1da10aa27ebf646a93a3e897c515267ff7d65aca0cd35b8",
+    "schema_version": 2,
+    "sha256": "eef88ebb19c73c81c1da10aa27ebf646a93a3e897c515267ff7d65aca0cd35b8",
+    "storage": {
+      "kind": "nmsdk_structtrain_shared_working_data",
+      "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+    }
+  },
+  "acceptance": {
+    "classification_available": false,
+    "expanded_bytes": 629171624,
+    "final_model_or_certificate_available": false,
+    "kind": "timelearner_Windows8_20k_all_retained_source_primary",
+    "members": 503,
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "new_Windows_compute_or_audit_calls": 0,
+    "objects": {
+      "bundle.json": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 87351,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/c3/c34db30f18ece746e449b4246a4071142136cb32e8b293f75c73c617a37ec72f",
+        "schema_version": 2,
+        "sha256": "c34db30f18ece746e449b4246a4071142136cb32e8b293f75c73c617a37ec72f",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "primary.tar.xz": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 29211740,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/66/669dfa5e2831b5e3b69af0a8a7565bd9cf188ac0f8c88362aa22b126dcb0013e",
+        "schema_version": 2,
+        "sha256": "669dfa5e2831b5e3b69af0a8a7565bd9cf188ac0f8c88362aa22b126dcb0013e",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      }
+    },
+    "original_Train_process_result": {
+      "all_processes_closed": true,
+      "child_resumed": true,
+      "cooperative_capture": "completed",
+      "descendants_at_main_exit": [],
+      "execution": "process_error",
+      "job_name": "Local\\TimeLearner-4a4bb9b4-f208-467b-88a1-4d7219e981d2",
+      "kind": "timelearner_windows_process_result",
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "observed_module_files": 48,
+      "reason": "nonzero_exit",
+      "returncode": 2,
+      "runtime_provenance": "loaded_files_captured",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "validity": "valid",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "wall_seconds": 62309.3346529
+    },
+    "original_execution_file_available": false,
+    "original_source_files": 501,
+    "restoration": {
+      "archive_members_verified": 503,
+      "archive_sha256": "669dfa5e2831b5e3b69af0a8a7565bd9cf188ac0f8c88362aa22b126dcb0013e",
+      "compatibility": null,
+      "kind": "timelearner_native_bundle_restoration",
+      "native_execution_attested": false,
+      "omitted_redundant_aliases": [],
+      "retained_regular_files": 503,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "retained_trial_CSVs": 156,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_assets_all_verified": true,
+    "source_control_commit": "62c848544d6568bd3ad6847663932e2d572d5a01",
+    "source_files_changed": false,
+    "source_job": "classic-rs-quarter20k-group18000-cold-win8-20261202",
+    "source_server": "10.245.1.8"
+  },
+  "original_failure_preserved": true,
+  "full_final_model_available": false,
+  "new_scientific_classification": false,
+  "new_Native_or_Train_calls": 0,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

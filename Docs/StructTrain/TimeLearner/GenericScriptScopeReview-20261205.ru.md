@@ -26,9 +26,10 @@ hardware/LLM, installer/config-maintenance и NeuralElements/axon инструм
 
 [Поимённая ведомость и исходные Git blobs](GenericScriptScopeReview-20261205.json).
 [Четыре архивированных инструмента](FinalExtractedAnalyzerRetirement-20261205.json).
-В реестре теперь467 записей:460 retired и7 moved; complete=false до приёмки.
+В финальном реестре467 записей:460 retired и7 moved; complete=true после
+[сводной приёмки этапа9](Stage09Accepted-20261205.ru.md).
 После классификации приняты серверные проверки467 записей/CMake,
 [десять общих команд](CurrentExperimentEntryPoints-20261205.ru.md) и
 [исправление55 ссылок](HistoricalScriptLinkRepair-20261205.ru.md).
-Последняя сводная приёмка текущего manifest и фиксация завершения этапа9
-оформляются отдельно; классификация233 общих инструментов не заменяет её.
+Сводная приёмка включает повторное выполнение фактического CLI на M40
+после восстановления всего комплекта из внешнего архива.

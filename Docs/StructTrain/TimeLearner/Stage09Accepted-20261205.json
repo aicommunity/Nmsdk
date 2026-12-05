@@ -1,0 +1,227 @@
+{
+  "kind": "timelearner_original_stage09_script_migration_accepted",
+  "schema_version": 1,
+  "UTC": "2026-12-05T04:35:35.321616+00:00",
+  "original_stage": 9,
+  "status": "accepted",
+  "scope": "Tracked TimeLearner experiment/configuration/analysis tools in Root/Bin/PulseLib/Rdk, active root package and historical retrieval. Scientific correctness of all models and final whole-repository documentation remain separate stages.",
+  "source_candidate_root": "8541953c195f4841939c31f1046b546ac4d61af0",
+  "Bin": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+  "manifest_complete": true,
+  "retired_records": 460,
+  "moved_records": 7,
+  "source_record_set_sha256": "b1b515680b4dfe87ac67805d1cd8959b50bcaec18f9aaf83e078a11543089e77",
+  "original_source_byte_bindings_unchanged": 467,
+  "requirements": [
+    {
+      "id": "M1",
+      "property": "Central root package and ten intended commands, no import/help writes to cwd",
+      "evidence": [
+        "CurrentExperimentEntryPointsAcceptance-20261205.json",
+        "CurrentExperimentEntryPoints-20261205.ru.md"
+      ]
+    },
+    {
+      "id": "M2",
+      "property": "Full related and generic source-role review across four Git trees",
+      "evidence": [
+        "Final63ScriptSourceReview-20261205.json",
+        "GenericScriptScopeReview-20261205.json",
+        "FinalExtractedAnalyzerRetirement-20261205.json"
+      ]
+    },
+    {
+      "id": "M3",
+      "property": "467 exact original files retrievable; old paths absent; restored-path negative rejects",
+      "evidence": [
+        "Final467ScriptRetirementServerAcceptance-20261205.json"
+      ],
+      "current_production_CLI": {
+        "execution": "completed",
+        "source_records_verified": 467,
+        "retired_records": 460,
+        "moved_records": 7,
+        "tests": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration467-final-production-cli-20261205-r1/tests.json",
+          "sha256": "fbf270f3ccf9cd7641ec6002ff2b7bf59f2c3014755255811510303ff5825729",
+          "size": 189
+        },
+        "positive": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration467-final-production-cli-20261205-r1/cli/migration-cli-467/positive.json",
+          "sha256": "006ead6b24beff55374ee1438d2c55a53e365ba1388784e5ff2fd0312614ffe8",
+          "size": 262744
+        },
+        "negative": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration467-final-production-cli-20261205-r1/cli/migration-cli-467/restored-path-negative.json",
+          "sha256": "6b1524f5bda125dfe0139207d276e501f3ab5149d9c2d19e2c3780901dc361a5",
+          "size": 223
+        },
+        "proof": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration467-final-production-cli-20261205-r1/cli/migration-cli-467/result.json",
+          "sha256": "0d15a04f5393864db90a668490446b3895d95920e73d26a02d0f776ce6388721",
+          "size": 433
+        },
+        "process_result": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-migration467-final-production-cli-20261205-r1/process/result.json",
+          "sha256": "2c290912c2302e9eae72ac2f5b212a7a7dca3799435f0b230378476e19c6299e",
+          "size": 1967
+        },
+        "source_root": "8541953c195f4841939c31f1046b546ac4d61af0",
+        "git_metadata_unchanged": true,
+        "archived_scripts_materialized_or_executed": false,
+        "source_record_set_sha256": "b1b515680b4dfe87ac67805d1cd8959b50bcaec18f9aaf83e078a11543089e77",
+        "whole_migration_attested": false,
+        "new_model_execution": false,
+        "scientific_verdict": null
+      }
+    },
+    {
+      "id": "M4",
+      "property": "Active CSV reader and generic Iris replay remain at root with actual reader/CLI acceptance",
+      "evidence": [
+        "ScriptMigration463RootIntegrationAndWorkerRefs-20261205.json",
+        "Final467ScriptRetirementServerAcceptance-20261205.json"
+      ]
+    },
+    {
+      "id": "M5",
+      "property": "Generated method-extraction programs retired; real direct PostTune/GUI cases retained and passed",
+      "evidence": [
+        "Final467ScriptRetirementServerAcceptance-20261205.json"
+      ]
+    },
+    {
+      "id": "M6",
+      "property": "55 relative script links fixed in31 documents;230 root retrieval revisions resolved after authorized history cleanup",
+      "evidence": [
+        "HistoricalScriptLinkRepair-20261205.json",
+        "ScriptRetrievalRevisionRefresh-20261205.json"
+      ]
+    },
+    {
+      "id": "M7",
+      "property": "Final exact candidate source/controls/results externally archived and actual CLI rebuilt on a second worker",
+      "primary": {
+        "catalogue": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 7799,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/a9/a9355f7cf36fc350d0f3356e9d508464bb71ff02b21795524092f567d379ee0c",
+          "schema_version": 2,
+          "sha256": "a9355f7cf36fc350d0f3356e9d508464bb71ff02b21795524092f567d379ee0c",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "execution": "completed",
+        "expanded_bytes": 41856098,
+        "members": 63,
+        "new_Native_calls": 0,
+        "scientific_verdict": null,
+        "source_kind": "migration_cli",
+        "source_records_verified": 467,
+        "validity": "published_acceptance_objects_byte_verified",
+        "whole_migration_attested": false
+      },
+      "independent": {
+        "archives": 1,
+        "execution": "completed",
+        "new_Native_calls": 0,
+        "receipt": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 2435,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/76/769561dac1c089e0e968a149fbd3159377552696ec05adf0031ad5cacd92928f",
+          "schema_version": 2,
+          "sha256": "769561dac1c089e0e968a149fbd3159377552696ec05adf0031ad5cacd92928f",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "scientific_verdict": null,
+        "source_records_verified": 467,
+        "validity": "complete_independent_archive_and_rebuilt_declared_CLI",
+        "whole_migration_attested": false
+      },
+      "independent_acceptance": {
+        "cases": {
+          "migration_cli": {
+            "catalogue": {
+              "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+              "bytes": 7799,
+              "kind": "nmsdk_structtrain_external_object",
+              "object": "archive/objects/sha256/a9/a9355f7cf36fc350d0f3356e9d508464bb71ff02b21795524092f567d379ee0c",
+              "schema_version": 2,
+              "sha256": "a9355f7cf36fc350d0f3356e9d508464bb71ff02b21795524092f567d379ee0c",
+              "storage": {
+                "kind": "nmsdk_structtrain_shared_working_data",
+                "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+              }
+            },
+            "control_bundles_verified": 2,
+            "expanded_bytes": 41856098,
+            "members": 63,
+            "production_CLI_tests": {
+              "errors": 0,
+              "expected_source_records": 467,
+              "failures": 0,
+              "historical_scripts_executed": false,
+              "new_Native_calls": 0,
+              "skipped": 0,
+              "testsRun": 1
+            },
+            "rebuilt_negative": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-migration467-final-independent-archive-and-CLI-20261205-r1/cli/migration-cli-467/restored-path-negative.json",
+              "sha256": "6b1524f5bda125dfe0139207d276e501f3ab5149d9c2d19e2c3780901dc361a5",
+              "size": 223
+            },
+            "rebuilt_positive": {
+              "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-migration467-final-independent-archive-and-CLI-20261205-r1/cli/migration-cli-467/positive.json",
+              "sha256": "006ead6b24beff55374ee1438d2c55a53e365ba1388784e5ff2fd0312614ffe8",
+              "size": 262744
+            },
+            "restoration": {
+              "archive_members_verified": 63,
+              "archive_sha256": "5d446080ee769d5188fefff841a3cd764035dedee8fb47c557f3eacdc05bb5dd",
+              "compatibility": null,
+              "kind": "timelearner_native_bundle_restoration",
+              "native_execution_attested": false,
+              "omitted_redundant_aliases": [],
+              "retained_regular_files": 63,
+              "schema_version": 1,
+              "scientific_verdict": null,
+              "source_archive_modified": false
+            },
+            "reused_packets_reconstructed": 16,
+            "source_root": "8541953c195f4841939c31f1046b546ac4d61af0"
+          }
+        },
+        "historical_scripts_executed": false,
+        "kind": "timelearner_acceptance_archives_independent_restoration",
+        "new_Native_calls": 0,
+        "original_source_paths_required": false,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "whole_migration_attested": false
+      }
+    }
+  ],
+  "primary_controls": {
+    "job_id": "Worker4-migration467-final-primary-20261205-r1",
+    "commit": "76fa23043ab4441281e36c8f45c1ab7a69e43110",
+    "request_sha256": "f282cf1809bc1aa852eed05de2a4aa46f82de9d4f37c3a1fafc29e4d1a5d2b73"
+  },
+  "independent_controls": {
+    "job_id": "M40-migration467-final-independent-archive-and-CLI-20261205-r1",
+    "commit": "60e93cf0dd57437189b7c4868f62dd27a1edfa96",
+    "request_sha256": "3073e3851bbbd62766acc6f2a52e86d370c3a1ca20d6ddbf3e4c3e4da1cf8244"
+  },
+  "lower_level_whole_migration_false_is_intentional": true,
+  "final_manifest_changes_after_gate": "Verification metadata only; records, complete flag and production source/behavior are identical to accepted candidate.",
+  "new_Native_or_Train_calls": 0,
+  "all_other_original_stages_accepted": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}
