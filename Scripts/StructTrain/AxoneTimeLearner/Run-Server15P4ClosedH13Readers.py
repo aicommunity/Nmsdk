@@ -44,7 +44,7 @@ def main():
         for selected in recovery.IDS:
             args=['--source-root',str(source),'--runtime',str(DATA/'Runtime/11b4de07-execution-01'),
                 '--cache',r'C:\Projects\nmsdk-axone-builds\11b4de07-release-01\CMakeCache.txt',
-                '--data-root',str(DATA),'--root-commit',ROOT,'--condition-id',selected,'--analysis-only',
+                '--data-root',str(DATA),'--root-commit',ROOT,'--condition-id',selected,'--analysis-only','--analysis-number','2',
                 '--canonical-phase-pointer',str(DATA/'Seals/main-canonical-phase-11b4de07-01/pointer.archive.json'),
                 '--prestart-recovery-plan',str(CTL/'prestart-recovery-193-01/preparation/plan.json'),
                 '--prestart-recovery-bin-commit','3741a7aa2df6ee6571c4303bac48090e1011dae9',
@@ -55,7 +55,7 @@ def main():
             state['last_reader_job']=job;save()
             case.h.need(job['returncode']==0 and job['all_processes_closed'] and not job['descendants_terminated'],'closed_h13_reader_failed_no_native_retry')
             attempt=recovery.successor(recovery.IDS[selected])
-            pipeline=DATA/'Experiments'/('pipeline-'+attempt+'-audit-01')/'result.json';result=recovery.read(pipeline)
+            pipeline=DATA/'Experiments'/('pipeline-'+attempt+'-audit-02')/'result.json';result=recovery.read(pipeline)
             case.h.need(result['analysis_complete'] and result['analysis_only'] and not result['native_controller_started'],
                 'closed_h13_independent_reader_scope')
             state['cases'].append(dict(case_id=selected,native_pointer=result['native_pointer']['path'],
