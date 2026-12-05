@@ -1,0 +1,131 @@
+{
+  "kind": "axone_qualified_control_v2_finalization_queue",
+  "phase": "serial",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "readings": [
+    {
+      "root": "b80d969b",
+      "node": "n15",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-4e62cfb9-18e6-49f3-8081-b1461dd2fdbc",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409757804500408",
+          "exit_filetime": "134409757867482435",
+          "kernel_time_100ns": "1250000",
+          "user_time_100ns": "1093750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 6.370103499968536
+      },
+      "result": "C:\\Projects\\nmsdk-axone-control\\qualified-control234-b80d969b-n15-serial-reader-01\\result.json"
+    },
+    {
+      "root": "63e99adf",
+      "node": "n15",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-9ffa8ff1-6e89-4f27-99ea-9e4a9e42ba9a",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409757868566491",
+          "exit_filetime": "134409757931366332",
+          "kernel_time_100ns": "1250000",
+          "user_time_100ns": "1718750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 6.3429053000872955
+      },
+      "result": "C:\\Projects\\nmsdk-axone-control\\qualified-control234-63e99adf-n15-serial-reader-01\\result.json"
+    },
+    {
+      "root": "b80d969b",
+      "node": "n08",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-6592db28-90aa-451d-956c-2e3bc144902c",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409757932142963",
+          "exit_filetime": "134409757995810823",
+          "kernel_time_100ns": "1562500",
+          "user_time_100ns": "1718750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 6.424338400014676
+      },
+      "result": "C:\\Projects\\nmsdk-axone-control\\qualified-control234-b80d969b-n08-serial-reader-01\\result.json"
+    },
+    {
+      "root": "b80d969b",
+      "node": "n14",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-51614424-e97a-444b-96a1-f6a27558310a",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409757996573326",
+          "exit_filetime": "134409758052127017",
+          "kernel_time_100ns": "781250",
+          "user_time_100ns": "1406250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 5.632853499962948
+      },
+      "result": "C:\\Projects\\nmsdk-axone-control\\qualified-control234-b80d969b-n14-serial-reader-01\\result.json"
+    }
+  ],
+  "failures": [],
+  "pending": []
+}
