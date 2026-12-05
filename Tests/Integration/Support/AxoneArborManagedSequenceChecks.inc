@@ -99,6 +99,7 @@ TEST_F(AxoneArborManagedSequenceCheck, UnselectedRecipientChangeStopsBeforeAnoth
     const auto b=PrivateArbor(2);AxoneArborManagedSequence sequence("changed_other",b,Items(b));sequence.StartNextReceiver();
     auto zone=b.receivers[1].receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);ASSERT_TRUE(zone);zone->Threshold=2.;
     EXPECT_THROW(sequence.Next(),std::invalid_argument);EXPECT_TRUE(sequence.RecoveryRequired());
+    EXPECT_EQ(sequence.Report()["reason"].toString(),QString("arbor_sequence_unselected_receiver_changed"));
     sequence.Stop("fixture_complete");EXPECT_FALSE(sequence.Complete());
 }
 TEST_F(AxoneArborManagedSequenceCheck, ASharedStemChangeCannotBorrowTheOldTerminalRevision){
