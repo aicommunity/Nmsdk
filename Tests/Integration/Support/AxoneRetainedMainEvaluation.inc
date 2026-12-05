@@ -17,6 +17,7 @@ TEST_P(AxoneRetainedMainEvaluation,ImportsFrozenPostCalModelAndMeasuresOnlyMissi
         NmsdkTests::ValidateAxoneMainEvaluationPlan(original.config,original.input,original.corpus);
         const auto condition=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/retained-main-continuation-v1/"+
             QString::fromStdString(GetParam())+".json")));
+        Need(condition["runtime_execution_allowed"]==QJsonValue(true),"retained_main_runtime_condition_unbound");
         NmsdkTests::ValidateRetainedMainPlan(condition,original.config,original.corpus);
         Need(Json(Declared(root,condition["original_configuration_record"].toObject()))==original.config,"retained_main_original_configuration_changed");
         const QDir data(original.config["data_root"].toString());
