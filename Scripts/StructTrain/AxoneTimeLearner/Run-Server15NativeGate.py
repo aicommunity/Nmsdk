@@ -18,6 +18,8 @@ OBSERVATION_COUNTS = {
     "axone_main_physical_recovery_contract": 10,
     'axone_robustness_window_control_contract': 11,
     "axone_arbor_training_binding_contract": 14,
+    "axone_arbor_managed_sequence_contract": 10,
+    "axone_arbor_managed_sequence_foundations_contract": 24,
     "axone_archive_lineage_journal_contract": 2,
     "axone_conduction_operating_envelope_contract": 468,
     "axone_conduction_operating_envelope_admission_contract": 5,
@@ -251,6 +253,11 @@ def run(args) -> dict:
         protocol_before = file_record(protocol)
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
+        if recipe.get('kind') in ('axone_arbor_managed_sequence_contract','axone_arbor_managed_sequence_foundations_contract'):
+            from Scripts.StructTrain.AxoneTimeLearner import generate_arbor_managed_sequence_contract as managed_sequence
+            require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/generate_arbor_managed_sequence_contract.py'
+                for r in recipe.get('source_records',[])),'arbor_managed_sequence_verifier_not_declared')
+            managed_sequence.validate(recipe,source)
         require(getattr(args, 'p7_primary_claim', None) is None or recipe.get('kind') == P7_KIND,
                 'P7_claim_requires_P7_recipe')
         if recipe.get("kind") in OBSERVATION_COUNTS or recipe.get('kind') == P7_KIND:
