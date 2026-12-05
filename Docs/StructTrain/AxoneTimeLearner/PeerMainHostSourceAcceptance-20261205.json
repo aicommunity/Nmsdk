@@ -1,0 +1,90 @@
+{
+    "kind":  "axone_main_peer_host_source_preparation",
+    "complete":  true,
+    "root_commit":  "8ab8f4b21359d6e1af13c84b26d288d785a78e46",
+    "models_executed":  false,
+    "cpp_compiled":  false,
+    "old_runtime_admission_transferred":  false,
+    "distributed_dispatch_implemented":  false,
+    "source_files":  3800,
+    "production_modules":  {
+                               "Libraries/Nmsdk-MotionControlLib":  "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                               "Libraries/Nmsdk-PulseLib":  "e97098bbb2110162163e4407aaa6f45a433c2467",
+                               "Libraries/Rdk-BasicLib":  "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                               "Libraries/Rdk-CvBasicLib":  "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                               "Libraries/Rdk-HardwareLib":  "de40b008e990105856726e01230dde19f42a90a9",
+                               "Rdk":  "daaf283632517911c08d8544b871b82e5a751945"
+                           },
+    "cpp_compatibility":  {
+                              "scientific_evaluation_body_unchanged":  true,
+                              "production_libraries_unchanged":  true,
+                              "compiled_delta":  [
+                                                     "Tests/Integration/Support/AxoneMainEvaluation.inc",
+                                                     "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+                                                     "Tests/Integration/Support/AxoneMainEvaluationHost.h",
+                                                     "Tests/Integration/Support/AxoneMainHostAdmissionChecks.inc"
+                                                 ],
+                              "host_authority":  "QSysInfo::machineHostName",
+                              "environment_spoofing_permitted":  false,
+                              "old_executable_admission_transferred":  false
+                          },
+    "semantic_mutations_rejected":  [
+                                        "model_body_edit",
+                                        "environment_guard_restore",
+                                        "other_compiled_change"
+                                    ],
+    "generated_configurations":  [
+                                     {
+                                         "workspace_path":  "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-observer-control-v3.json",
+                                         "bytes":  969907,
+                                         "sha256":  "8535fd1f6dee197ddaf589d83cf5a2bd75377c9c14b96391508b2e0b2c340977"
+                                     },
+                                     {
+                                         "workspace_path":  "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-main-peer-evaluation-v1.json",
+                                         "bytes":  733939,
+                                         "sha256":  "f1aa4781910c096c6cbab6f1a70dcbbc580d148ceb30cd7c35ed102ecda7bc18"
+                                     },
+                                     {
+                                         "workspace_path":  "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-main-peer-host-admission-v1.json",
+                                         "bytes":  689945,
+                                         "sha256":  "a057c4eb363e758d70f232527a076692c0866b4b2d528fa4408b172f3b09ecaf"
+                                     }
+                                 ],
+    "cpp_cases_declared":  33,
+    "scientific_conditions_preserved":  260,
+    "physical_control_preserved":  true,
+    "owned_job":  {
+                      "kind":  "axone_windows_owned_worker_result",
+                      "schema_version":  1,
+                      "ownership_scope":  "bound_windows_worker_job",
+                      "job_name":  "Local\\AxoneWorker-d1232b0e-7640-47d3-8e51-d84feb96c546",
+                      "all_processes_closed":  true,
+                      "execution":  "completed",
+                      "validity":  "valid",
+                      "returncode":  0,
+                      "child_resumed":  true,
+                      "scientific_verdict":  null,
+                      "loaded_native_files_captured_by_this_wrapper":  false,
+                      "process_times":  {
+                                            "creation_filetime":  "134409587792036206",
+                                            "exit_filetime":  "134409588066342471",
+                                            "kernel_time_100ns":  "29531250",
+                                            "user_time_100ns":  "31093750"
+                                        },
+                      "job_pids_after_main_signal":  [
+
+                                                     ],
+                      "descendants_at_main_exit":  [
+
+                                                   ],
+                      "descendants_terminated":  false,
+                      "natural_job_closure_grace_seconds":  0.25,
+                      "reason":  "main_exited",
+                      "wall_seconds":  27.51040789997205
+                  },
+    "original_result":  {
+                            "path":  "C:\\Projects\\nmsdk-axone-control\\main-peer-host-223-source-01\\result.json",
+                            "sha256":  "3abda0706d6fb96b0c065f38e969e2687cdefda7c84cc0162cbd32980dae464d",
+                            "bytes":  972724
+                        }
+}
