@@ -1,0 +1,82 @@
+{
+  "kind": "axone_arbor_independent_compiled_artifact_admission",
+  "complete": true,
+  "root_commit": "1bbf1e8f7d68eeeb8c706ec76a2c1e3f14083cf3",
+  "full_sdk_compiled": true,
+  "models_executed": false,
+  "native_115_still_required": true,
+  "build_repeated": false,
+  "original_failed_owner_preserved": true,
+  "original_failed_native_waiter_preserved": true,
+  "forced_auxiliary_identity": {
+    "pid": 13636,
+    "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+    "creation_filetime": "134409566480711260",
+    "job_membership_verified": true,
+    "query_handle_retained": true,
+    "observed_unix": 1796483048.9064083,
+    "same_handle_exit_times": {
+      "creation_filetime": "134409566480711260",
+      "exit_filetime": "134409580036080621",
+      "kernel_time_100ns": "2343750",
+      "user_time_100ns": "7031250"
+    }
+  },
+  "original_build_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-fe02ccf8-489e-459f-b2e0-d25a50f8512b",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409526300494128",
+      "exit_filetime": "134409580033120227",
+      "kernel_time_100ns": "25156250",
+      "user_time_100ns": "14687500"
+    },
+    "job_pids_after_main_signal": [
+      13636
+    ],
+    "descendants_at_main_exit": [
+      13636
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 5373.602200999972
+  },
+  "scope": "Actual configure, six object targets, full build and deployment; no promotion of the refused supervisor",
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-build-221-owner-03\\result.json",
+      "bytes": 1689,
+      "sha256": "f653636eb6c81ed6758e334605e6912f4c673ec01fbc69050e1a0eb692ec25c5"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-build-221-owner-03\\build-controller\\result.json",
+      "bytes": 3236,
+      "sha256": "aaefdce363e38f75edba0cb5f4bbe4ccfde39aeee428dbc0afa16ec68a89a29e"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-arbor-local-sequence-1bbf1e8f-01\\build-result.json",
+      "bytes": 1907,
+      "sha256": "c0aa98011bd909aff3572e6e30f74dbcb6580c54ce4360c5e3ea2831afe0ae1f"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-build-auxiliary-221-02\\result.json",
+      "bytes": 2919,
+      "sha256": "bd858e70b5ee276c1abdc8cf4c928957e7b90853646f97e12a75b605f8add5d4"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-native-221-owner-01\\result.json",
+      "bytes": 669,
+      "sha256": "463f138cba3d47bcaa1c480146577d3c70c2777089df3287f86aeaebbb654766"
+    }
+  ]
+}
