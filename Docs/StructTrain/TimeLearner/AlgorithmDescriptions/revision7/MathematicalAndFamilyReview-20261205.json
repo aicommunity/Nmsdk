@@ -1,0 +1,878 @@
+{
+  "PhaseA_normalization_clarification": "../../HistoricalPhaseAAlgorithmIdentity-20261205.json",
+  "base_root": "a803fea469b576667fb2138c50c9c8281f942800",
+  "covered_historical_examples": 11,
+  "equation_semantic_corrections": [
+    "opposite_sign_length_bracket_integer_midpoint_vs_one_sided_secant",
+    "Ns_measured_linear_proposal_not_Rs_logarithmic_proposal",
+    "resistance_log_dimensionless_ratio",
+    "no_crossing_coefficient_at_most_one_distinct_from_strict_stability_less_than_two",
+    "fresh_verification_requires_remaining_budget",
+    "two_second_tail_scoped_to_cadence_series"
+  ],
+  "exact_source_locators": 38,
+  "external_source_assets_published": false,
+  "figures": [
+    {
+      "file": {
+        "bytes": 170622,
+        "path": "assets/pattern.png",
+        "sha256": "327c63494546ae9ebf162f1099d79fadd1bf7ed53c26dd77806666ebeadd8f62"
+      },
+      "id": "pattern",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 280875,
+        "path": "assets/probe.png",
+        "sha256": "af48a222e9899861fa36407b0a454f6581c020c8259c03e22656003185114d5f"
+      },
+      "id": "probe",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 661158,
+        "path": "assets/learning.png",
+        "sha256": "faf2f28f5a45721228e49db6c08bf45ab18f2742ed524c05d3688f7f1ba77ca3"
+      },
+      "id": "learning",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 631205,
+        "path": "measured-refinement-r3/resistance-measured-refinement.png",
+        "sha256": "2cf16455b6b18952fe4a760e9ea7c0cddc404d8adac0fc358f6ea65af0b6a989"
+      },
+      "id": "resistance",
+      "same_as_accepted_prior_input": false,
+      "scientific_observation": false,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 528632,
+        "path": "assets/implementation.png",
+        "sha256": "721f9972ae5f7a6e5cb67441d6462d9b1322ddd3bdc196eb2687fce78d73514f"
+      },
+      "id": "implementation",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 505288,
+        "path": "assets/Classic.png",
+        "sha256": "d0f7c30f6c9745c6d504ef556409765af7f229a1d97f02832934198ef06a6408"
+      },
+      "id": "topology",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 180508,
+        "path": "assets/classic-rs-full-0.png",
+        "sha256": "5bcaac41820336803eaf8398536fae8012834ff5a934c231a31d4b70ffd0054f"
+      },
+      "id": "soma-0",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 84285,
+        "path": "classic-rs-LT-ru-r2/classic-rs-0-positive-full.png",
+        "sha256": "7a229c748439e67a3a29a8274ba8d4e0c5bcff3bb64389aeff7e24145aef4e6b"
+      },
+      "id": "lt-0",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 180632,
+        "path": "assets/classic-rs-full-1.png",
+        "sha256": "5827dadb9fbdc6bfda3a45161225b850f9f25af0feb403c6cfb3d7b05cff793d"
+      },
+      "id": "soma-1",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 84586,
+        "path": "classic-rs-LT-ru-r2/classic-rs-1-positive-full.png",
+        "sha256": "4b326b8c38ac4a8e2faa14027ff28f488657fd9d9cf61727d486e631087bba06"
+      },
+      "id": "lt-1",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 180107,
+        "path": "assets/classic-rs-full-2.png",
+        "sha256": "1a5e645e6683672de42ea16b7aeb31391de504c2780d773bd07814631cf53991"
+      },
+      "id": "soma-2",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 83636,
+        "path": "classic-rs-LT-ru-r2/classic-rs-2-positive-full.png",
+        "sha256": "291f711320df468ae9059289f9ba98f6b17f21c69d242ba2f5d871dea798f21a"
+      },
+      "id": "lt-2",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 178737,
+        "path": "assets/classic-rs-full-3.png",
+        "sha256": "9300adc1932d1b8b05c9e51d52414c772262cb4f3ae08614b9b2b4aa96dd2f23"
+      },
+      "id": "soma-3",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 83290,
+        "path": "classic-rs-LT-ru-r2/classic-rs-3-positive-full.png",
+        "sha256": "905f1c44ab8bc4869ba9215ad2767764adc8008f945085a918057243958aa90d"
+      },
+      "id": "lt-3",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 184977,
+        "path": "assets/classic-rs-full-4.png",
+        "sha256": "a2e5db68cd1b511fa08ec6531ada884512cd5c4e87051b73a8de6398c0b9d048"
+      },
+      "id": "soma-4",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 86363,
+        "path": "classic-rs-LT-ru-r2/classic-rs-4-positive-full.png",
+        "sha256": "bf3f6736b285b906f89264dcf09ed75b12922309fc68efd4e6f7dd02191e5940"
+      },
+      "id": "lt-4",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 184641,
+        "path": "assets/classic-rs-full-5.png",
+        "sha256": "877945b6752adfd3612d20fe75deb82507de0e39f8a14a2ea2ea21e47558af9d"
+      },
+      "id": "soma-5",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 86243,
+        "path": "classic-rs-LT-ru-r2/classic-rs-5-positive-full.png",
+        "sha256": "5dac1c5c5abc37da7875426f68e81542ff26645c53941d1b1d74b18e5ab46e8c"
+      },
+      "id": "lt-5",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 175642,
+        "path": "assets/classic-rs-full-6.png",
+        "sha256": "5139e760fbf832a412c2917b1974634fd67957fffdb6ecaab10aafcee7c80026"
+      },
+      "id": "soma-6",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 83775,
+        "path": "classic-rs-LT-ru-r2/classic-rs-6-positive-full.png",
+        "sha256": "099a4de60d3314ebcfb6d2727ef522cddc9795802b14fb9b847ed31f5cfb0fac"
+      },
+      "id": "lt-6",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 175247,
+        "path": "assets/classic-rs-full-7.png",
+        "sha256": "474db1027ba65620a04fb2f629497e7081ec40392537367c62ed07edda82adae"
+      },
+      "id": "soma-7",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 83452,
+        "path": "classic-rs-LT-ru-r2/classic-rs-7-positive-full.png",
+        "sha256": "3bde71df72b8840c9600cc33d2c751dfc2cc4f58bbf3a78fecbf4e35ab313ddb"
+      },
+      "id": "lt-7",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 93631,
+        "path": "classic-rs-LT-ru-r2/classic-rs-0-native-detail.png",
+        "sha256": "cf0d86f2af9262a155b60e2676a6a6e7ec352c160e74560846233475756268b2"
+      },
+      "id": "detail-0",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 87023,
+        "path": "classic-rs-LT-ru-r2/classic-rs-4-native-detail.png",
+        "sha256": "2e2d25096921ca84db5e90b15a34136c6218c20b8fd1ef5658946dc8f9ed98d1"
+      },
+      "id": "detail-4",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 166543,
+        "path": "assets/ns-c1-soma.png",
+        "sha256": "72b0e4c74fc26788dfb7c93d3a54a436ca55125f5cef8d9774cb1168ceff586f"
+      },
+      "id": "ns-c1-soma",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 165626,
+        "path": "assets/ns-quarter-soma.png",
+        "sha256": "5733e67e52fc8f34e58399d2be872fb0a8b8c3d5ec98e67ac8114d768871135b"
+      },
+      "id": "ns-quarter-soma",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 110199,
+        "path": "assets/ns-c1-lt-event.png",
+        "sha256": "e35b26513816ab8bd1d072c08bd9ea9e215527d4ac50cf072a961e14fd41fb0d"
+      },
+      "id": "ns-c1-lt-event",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 108798,
+        "path": "assets/ns-quarter-lt-event.png",
+        "sha256": "de265dc93dfb287ab14bfa6dc24b96f79709b85c9c4a4a9ae3d22a8906bcb5e5"
+      },
+      "id": "ns-quarter-lt-event",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 878362,
+        "path": "measured-refinement-r3/length-measured-refinement.png",
+        "sha256": "52d0bbb3b5de2c8220d03c9564e0b440e41d18dccdd589a30f8f10ae77c9c17b"
+      },
+      "id": "length",
+      "same_as_accepted_prior_input": false,
+      "scientific_observation": false,
+      "topology": "Classic"
+    },
+    {
+      "file": {
+        "bytes": 170622,
+        "path": "assets/pattern.png",
+        "sha256": "327c63494546ae9ebf162f1099d79fadd1bf7ed53c26dd77806666ebeadd8f62"
+      },
+      "id": "pattern",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 280875,
+        "path": "assets/probe.png",
+        "sha256": "af48a222e9899861fa36407b0a454f6581c020c8259c03e22656003185114d5f"
+      },
+      "id": "probe",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 661158,
+        "path": "assets/learning.png",
+        "sha256": "faf2f28f5a45721228e49db6c08bf45ab18f2742ed524c05d3688f7f1ba77ca3"
+      },
+      "id": "learning",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 631205,
+        "path": "measured-refinement-r3/resistance-measured-refinement.png",
+        "sha256": "2cf16455b6b18952fe4a760e9ea7c0cddc404d8adac0fc358f6ea65af0b6a989"
+      },
+      "id": "resistance",
+      "same_as_accepted_prior_input": false,
+      "scientific_observation": false,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 528632,
+        "path": "assets/implementation.png",
+        "sha256": "721f9972ae5f7a6e5cb67441d6462d9b1322ddd3bdc196eb2687fce78d73514f"
+      },
+      "id": "implementation",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 429858,
+        "path": "assets/Branch.png",
+        "sha256": "70ef4d1cd18423bf2dbde70ae4573643a6f5f00d4ca32a1252c2420507caf356"
+      },
+      "id": "topology",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": false,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 82788,
+        "path": "branch-rs-Soma-ru-r1/branch-new-foils-0-positive-full.png",
+        "sha256": "1d983e9a8d88617291a37256c517d82ae8070af11ea5d3c746c1d3eee0b899fd"
+      },
+      "id": "soma-0",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 85804,
+        "path": "assets/branch-lt-0.png",
+        "sha256": "21cafb61623e8f6a4c20d69f41e7d793c0c52968b8f7429c42a5ed3a13771fd0"
+      },
+      "id": "lt-0",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 82300,
+        "path": "branch-rs-Soma-ru-r1/branch-new-foils-1-positive-full.png",
+        "sha256": "d09b1765b0c17b78a592874bf77b24db2d020b7d16555f2f7c051231a4efcc93"
+      },
+      "id": "soma-1",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 85191,
+        "path": "assets/branch-lt-1.png",
+        "sha256": "76ea599cc56635d8b2eb6edc07cfbe2d8334240fd7e18f3453fafbd2632a09b2"
+      },
+      "id": "lt-1",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 83434,
+        "path": "branch-rs-Soma-ru-r1/branch-new-foils-2-positive-full.png",
+        "sha256": "d9ec290b9f0645fdabe394f3790a7073f1252441dfea21a230c001b7befdce37"
+      },
+      "id": "soma-2",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 86510,
+        "path": "assets/branch-lt-2.png",
+        "sha256": "bf8a63b307aaf88dc69d6cb8c1f277a6f109a38f97c9da1a4d02da55eedff7e0"
+      },
+      "id": "lt-2",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 83779,
+        "path": "branch-rs-Soma-ru-r1/branch-new-foils-3-positive-full.png",
+        "sha256": "98b93445f2f5b676a749731487ee4ca6e1abfbe1083443d62aeb10c8f5379ced"
+      },
+      "id": "soma-3",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 86735,
+        "path": "assets/branch-lt-3.png",
+        "sha256": "041bb799657f218083407323dada3651c37311671ee0dffcd2a72e2ef5b585b4"
+      },
+      "id": "lt-3",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 81378,
+        "path": "branch-rs-Soma-ru-r1/branch-new-foils-4-positive-full.png",
+        "sha256": "8dafa8feded594d69b6b42030caa3e4457601d685f4d46de356812a2aa1f7e7b"
+      },
+      "id": "soma-4",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 84323,
+        "path": "assets/branch-lt-4.png",
+        "sha256": "6517e808b7a7a60719fecbc5b641e27c6d4e3cbdba8b0ff11a8866bb9ad8c54b"
+      },
+      "id": "lt-4",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 82834,
+        "path": "branch-rs-Soma-ru-r1/branch-new-foils-5-positive-full.png",
+        "sha256": "07fccc3d402c39dbc267551201e5e65ceeb7585b751d9c7ce8c344bf12a9d217"
+      },
+      "id": "soma-5",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 85651,
+        "path": "assets/branch-lt-5.png",
+        "sha256": "6f9baeacb0e0b78fda96eb893c3d1e85d27663846230b2181d5e0e2721f90c5b"
+      },
+      "id": "lt-5",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 81521,
+        "path": "branch-rs-Soma-ru-r1/branch-new-foils-6-positive-full.png",
+        "sha256": "1a739b8202482a5161528a351b12bb1c65bf730f1013ad78ade3c0bacace186e"
+      },
+      "id": "soma-6",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 84356,
+        "path": "assets/branch-lt-6.png",
+        "sha256": "6212340a105517619aefdbec3ea73437acd1a9c21c9ccdde6d166c281e154855"
+      },
+      "id": "lt-6",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 82781,
+        "path": "branch-rs-Soma-ru-r1/branch-new-foils-7-positive-full.png",
+        "sha256": "77adf367ea284442ec9a26b13338ac6eef220c9df35b92aa71fe102bd3e4c4af"
+      },
+      "id": "soma-7",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 85808,
+        "path": "assets/branch-lt-7.png",
+        "sha256": "8ab05b14f66a898b02576951a50cff5f4b75db309d846c9db3c85d224bb9c17c"
+      },
+      "id": "lt-7",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 94601,
+        "path": "assets/branch-detail-5.png",
+        "sha256": "40307ef34ae4f88b5f7e88a357a1f4116e2c50ee6142819b4b7f31bf85add2b8"
+      },
+      "id": "detail-5",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 88018,
+        "path": "assets/branch-detail-3.png",
+        "sha256": "f54f3d4394cd30f823e4167782419c0d40332f9854aec447a60efd21776daa84"
+      },
+      "id": "detail-3",
+      "same_as_accepted_prior_input": true,
+      "scientific_observation": true,
+      "topology": "Branch"
+    },
+    {
+      "file": {
+        "bytes": 878362,
+        "path": "measured-refinement-r3/length-measured-refinement.png",
+        "sha256": "52d0bbb3b5de2c8220d03c9564e0b440e41d18dccdd589a30f8f10ae77c9c17b"
+      },
+      "id": "length",
+      "same_as_accepted_prior_input": false,
+      "scientific_observation": false,
+      "topology": "Branch"
+    }
+  ],
+  "fixed_matrix_evidence": "../../FinalScientificMatrixCredit-20261205.json",
+  "full_page_visual_acceptance": false,
+  "kind": "timelearner_algorithm_v7_mathematical_and_family_source_review",
+  "new_measured_experiments": false,
+  "new_numbered_equations": [
+    "length_midpoint",
+    "synapse_fraction",
+    "synapse_candidate"
+  ],
+  "old_numbered_equations_unchanged": [
+    "pattern",
+    "objective",
+    "assigned",
+    "timing",
+    "amplitude",
+    "length",
+    "resistance_coordinates",
+    "resistance_fraction",
+    "resistance",
+    "residual",
+    "integration",
+    "spacing"
+  ],
+  "production_code_changed": false,
+  "qualifying_historical_examples": [
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 2,
+        "TP": 2
+      },
+      "covered_in": "BranchResults.ru.md",
+      "id": "branch-n1-native-n2",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "integration control; one unique foil in two reset policies",
+      "source": {
+        "blob": "d29148a94f7914cb5e6112b4492300bbd2a26e91",
+        "bytes": 12872,
+        "commit": "0769002c32468160b8fb2c41f685558311bed199",
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/evidence-register.json",
+        "repository": "root",
+        "sha256": "d8dc3fcc55b5b7f1bd3596bf6a6d3ef214abf09b4ff341c396f245dfa9ce1269"
+      },
+      "topology": "Branch"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 2,
+        "TP": 2
+      },
+      "covered_in": "ClassicResults.ru.md",
+      "id": "classic-n1-native-n2",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "integration control; one unique foil in two reset policies",
+      "source": {
+        "blob": "d29148a94f7914cb5e6112b4492300bbd2a26e91",
+        "bytes": 12872,
+        "commit": "0769002c32468160b8fb2c41f685558311bed199",
+        "path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/evidence-register.json",
+        "repository": "root",
+        "sha256": "d8dc3fcc55b5b7f1bd3596bf6a6d3ef214abf09b4ff341c396f245dfa9ce1269"
+      },
+      "topology": "Classic"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 3,
+        "TP": 1
+      },
+      "covered_in": "ClassicResults.ru.md",
+      "id": "classic-n0-stock-20261114",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "same-matrix, fixed actual threshold, eight target positions reported; old code before N0 geometry fix",
+      "source": {
+        "blob": "f8ab440973c8022d9a5f1dd6ae4cff07e98cb5c8",
+        "bytes": 16029,
+        "commit": "0769002c32468160b8fb2c41f685558311bed199",
+        "path": "Docs/StructTrain/TimeLearner/ClassicN0ThresholdScientificReport-20261114.ru.md",
+        "repository": "root",
+        "sha256": "ac90dffeaf19b2118c41e8e57865c893b1895b1ae0928db42ccae382b29c5ad2"
+      },
+      "topology": "Classic"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 5,
+        "TN": 2,
+        "TP": 1
+      },
+      "covered_in": "BranchResults.ru.md",
+      "id": "branch-n1-coupled-stock-20261114",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "qualifies weak user TP/TN criterion despite early target and poor selectivity; not full-pattern causal recognition",
+      "source": {
+        "blob": "fe8ce0a8a792ac344d986f33a67cb5374abc2c35",
+        "bytes": 16359,
+        "commit": "0769002c32468160b8fb2c41f685558311bed199",
+        "path": "Docs/StructTrain/TimeLearner/BranchCoupledThresholdScientificReport-20261114.ru.md",
+        "repository": "root",
+        "sha256": "f538f24fec034236dc37ef6e55ad9eb19fe593b9d486c53044afdc7c3aef2225"
+      },
+      "topology": "Branch"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1
+      },
+      "covered_in": "BranchResults.ru.md",
+      "id": "branch-n1-fast-terminal7200",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "same-matrix; different final models and thresholds, not a single-factor budget effect",
+      "source": {
+        "blob": "4b7365b903f907babdb77901ee34f3ae319fb073",
+        "bytes": 15307,
+        "commit": "0769002c32468160b8fb2c41f685558311bed199",
+        "path": "Docs/StructTrain/TimeLearner/FastN1ThresholdScientificAcceptance-20261116.json",
+        "repository": "root",
+        "sha256": "3b39157d9d2b5834f39572ed7c705c7e2bc1509357c0da69e3ea13be081a68f0"
+      },
+      "topology": "Branch"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "covered_in": "BranchResults.ru.md",
+      "id": "branch-n1-fast-terminal21600",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "same-matrix; different final models and thresholds, not a single-factor budget effect",
+      "source": {
+        "blob": "60d01102710571df13be06c75f34508a3db24d37",
+        "bytes": 15079,
+        "commit": "0769002c32468160b8fb2c41f685558311bed199",
+        "path": "Docs/StructTrain/TimeLearner/FastN1FullTrainingThresholdScientificAcceptance-20261116.json",
+        "repository": "root",
+        "sha256": "5943c61fdb1ade4a5d8ea24b2e1fc9d230c6b3de2da3c2e225da7d3b5b828086"
+      },
+      "topology": "Branch"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1
+      },
+      "covered_in": "ClassicResults.ru.md",
+      "id": "classic-phasea-saved6of8",
+      "original_family": "historical-phasea-legacy",
+      "original_scope": "one saved August model; sixteen cyclic-order/delay conditions, no new cold Train; native historical reset within each matrix; do not assign V2 or guessed normalization",
+      "source": {
+        "blob": "bfc3e0d1bc5601580abe2d0bec18a0aa84150495",
+        "bytes": 13849,
+        "commit": "0769002c32468160b8fb2c41f685558311bed199",
+        "path": "Docs/StructTrain/TimeLearner/HistoricalFrozenProtocolMatrixScientificReport-2026-11-07.ru.md",
+        "repository": "root",
+        "sha256": "cd38f5734a4d9b461ef42a90b81bb7234d578a0a4072352b5d68dcec75dc6a66"
+      },
+      "topology": "Classic"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1
+      },
+      "covered_in": "ClassicResults.ru.md",
+      "id": "classic-n1-fair-input-cold-cap16-20261118",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "new actual cold terminal model; full8 native observations at chosenSameMatrix diagnostic threshold; all windows complete/valid/frozen; not Exact or independent evaluation",
+      "source": {
+        "blob": "3aa79553dc7e1d5e2cc256d7461b841d754ff2a9",
+        "bytes": 40998,
+        "commit": "fc448f91217597cc88ab7258ec874e8883c6450d",
+        "path": "Reports/StructTrain/TimeLearner/FairInputCold-20261118/threshold-confirmation-closed.json",
+        "repository": "root",
+        "sha256": "ec55e0aa5ab5a473f37f8c242ca02d1c1215a842bec13bbb6505928c6a36a68b"
+      },
+      "topology": "Classic"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1
+      },
+      "covered_in": "BranchResults.ru.md",
+      "id": "branch-n1-fair-input-cold-cap16-20261118",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "new actual cold terminal model; full8 native observations at chosenSameMatrix diagnostic threshold; all windows complete/valid/frozen; not Exact or independent evaluation",
+      "source": {
+        "blob": "3aa79553dc7e1d5e2cc256d7461b841d754ff2a9",
+        "bytes": 40998,
+        "commit": "fc448f91217597cc88ab7258ec874e8883c6450d",
+        "path": "Reports/StructTrain/TimeLearner/FairInputCold-20261118/threshold-confirmation-closed.json",
+        "repository": "root",
+        "sha256": "ec55e0aa5ab5a473f37f8c242ca02d1c1215a842bec13bbb6505928c6a36a68b"
+      },
+      "topology": "Branch"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "covered_in": "BranchResults.ru.md",
+      "id": "branch-n0-count-budget-20261122",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "One M=4 model; threshold chosen and confirmed on the same eight patterns",
+      "source": {
+        "blob": "923a79ff6e66f6f2eb8bea8fad4197ae86ad4b8f",
+        "bytes": 6880,
+        "commit": "ce77ad02261afa383ccd7b1514c76c3ecc2bbd98",
+        "path": "Reports/StructTrain/TimeLearner/MatchedClassicCountTraining-20261121/windows-actual-threshold-confirmation.json",
+        "repository": "root",
+        "sha256": "2b54f32edb7af2a0e445e60bb2c0081d62fc2a71a9706cb00a2b7b0b633f23c8"
+      },
+      "topology": "Branch"
+    },
+    {
+      "counts": {
+        "FN": 0,
+        "FP": 1,
+        "TN": 6,
+        "TP": 1
+      },
+      "covered_in": "ClassicResults.ru.md",
+      "id": "classic-n0-count-budget-20261122",
+      "original_family": "captured-per-input-v2",
+      "original_scope": "One cold M=4 Classic model; threshold selected and confirmed on the same eight patterns",
+      "source": {
+        "blob": "b73c7d8b107635fbf2d34b9f03cf8c3cc5d39fca",
+        "bytes": 11648,
+        "commit": "e1c97ac2042e155ffe907ad695975304d69664a2",
+        "path": "Reports/StructTrain/TimeLearner/MatchedClassicCountTraining-20261121/m40-count-actual-threshold-confirmed.json",
+        "repository": "root",
+        "sha256": "5179fa044100e5adf7a864ffea253b73f53e58d090803eeab6037ec87e9f7f30"
+      },
+      "topology": "Classic"
+    }
+  ],
+  "released": false,
+  "schema_version": 1,
+  "scientific_waveform_figures_unchanged": true,
+  "scope": "Scientific manuscript content and measured-search equations; no reclassification of historical outcomes, no arbitrary runtime property Cartesian-product claim.",
+  "source_catalogue": "BibliographicSources-Final-20261205.json",
+  "source_catalogue_commit": "8cfd89211ebdfaab2fb41f074057780ac9d5e6bd",
+  "source_groups": 9,
+  "total_numbered_equations_per_document": 15,
+  "unchanged_figure_uses": 50,
+  "whole_plan_complete": false
+}

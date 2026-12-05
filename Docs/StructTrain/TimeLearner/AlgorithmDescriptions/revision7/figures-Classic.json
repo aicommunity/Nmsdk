@@ -40,9 +40,9 @@
     },
     "resistance": {
       "file": {
-        "path": "method-refinement-r1/resistance-measured-refinement.png",
-        "bytes": 633216,
-        "sha256": "7fdc6a48833e4db1a7d1575e18df9925ed4c531c9cf07ecb4a3ec60c6f3c77bd"
+        "path": "measured-refinement-r3/resistance-measured-refinement.png",
+        "bytes": 631205,
+        "sha256": "2cf16455b6b18952fe4a760e9ea7c0cddc404d8adac0fc358f6ea65af0b6a989"
       },
       "before": "На рисунке {figure:resistance} показано, как измеренные амплитудные ошибки задают новое сопротивление внутри допустимого интервала. Уточнение предлагается лишь после проверки повторов, временной готовности и монотонности измерений.",
       "caption": "Предложение сопротивления по измеренным ошибкам",
@@ -381,6 +381,18 @@
         },
         "selected_visual_QA": true
       }
+    },
+    "length": {
+      "file": {
+        "path": "measured-refinement-r3/length-measured-refinement.png",
+        "bytes": 878362,
+        "sha256": "52d0bbb3b5de2c8220d03c9564e0b440e41d18dccdd589a30f8f10ae77c9c17b"
+      },
+      "before": "На рисунке {figure:length} различаются целая середина измеренного промежутка с ошибками разных знаков и односторонний прогноз секущей. Оба уточнения требуют согласованной истории и завершаются новой пробой.",
+      "caption": "Измеренное уточнение целочисленной длины",
+      "after": "Если подходящего измеренного участка нет, используется конечная политика исследования ещё не проверенных длин. Предложение само по себе не подтверждает временной допуск.",
+      "source": null,
+      "maximum_height_mm": 175
     }
   },
   "new_measurements": false,
