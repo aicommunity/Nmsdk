@@ -1,0 +1,308 @@
+{
+  "kind": "timelearner_finite_additional_physical_profile_scientific_evidence",
+  "schema_version": 1,
+  "UTC": "2026-12-05T05:23:52.783741+00:00",
+  "composition": "FinalScientificMatrixComposition-20261204.json",
+  "closed_native_cold_conditions": 10,
+  "complete_native_Train_histories": 9,
+  "diagnostic_snapshot_after_interrupted_Train": 1,
+  "all10_actual_Test_completed": true,
+  "independent24_and_selected_visual_accepted": 10,
+  "rows": [
+    {
+      "id": "Classic-Rs-SymInh",
+      "topology": "Classic",
+      "amplitude_control": "Rs",
+      "profile": "SymInhC1e9",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "target_lags_from_final_input_ms": [
+        13.0
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalSymInhClassicRsIndependentVisualAcceptance-20261204.json",
+        "bytes": 27384,
+        "sha256": "9fe21baa18707a3dba097a843873439bdd9d0bbdc12464ab6b1d565ee568de2d"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": null,
+      "user_example_TP1_TN2": true,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "BranchRs-SymInh",
+      "topology": "Branch",
+      "amplitude_control": "Rs",
+      "profile": "SymInhC1e9",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "target_lags_from_final_input_ms": [
+        -385.5
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.json",
+        "bytes": 23541,
+        "sha256": "4c63845ef6f23ecaa701bb3de40c824f3c3fd08b34af9f909e1cdca8c4c20bfa"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": null,
+      "user_example_TP1_TN2": false,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "ClassicNs-SymInh",
+      "topology": "Classic",
+      "amplitude_control": "Ns",
+      "profile": "SymInhC1e9",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_lags_from_final_input_ms": [
+        -226.5
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalSymInhNsAndBranchRsIndependentVisualAcceptance-20261204.json",
+        "bytes": 23541,
+        "sha256": "4c63845ef6f23ecaa701bb3de40c824f3c3fd08b34af9f909e1cdca8c4c20bfa"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": null,
+      "user_example_TP1_TN2": true,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "Branch-Ns-SymInh",
+      "topology": "Branch",
+      "amplitude_control": "Ns",
+      "profile": "SymInhC1e9",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_lags_from_final_input_ms": [
+        -227.5
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalSymInhBranchNsIndependentVisualAcceptance-20261205.json",
+        "bytes": 30257,
+        "sha256": "4c29ef13452b44d1ccabe160e571c7bf6eaf592802ac3d52a7de6f70470d61e2"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": null,
+      "user_example_TP1_TN2": true,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "Classic-Rs-AdditionalLT",
+      "topology": "Classic",
+      "amplitude_control": "Rs",
+      "profile": "AsymRmC1e9-LtExc0.3nF-Inh0.4nF",
+      "counts": {
+        "TP": 1,
+        "FP": 4,
+        "FN": 0,
+        "TN": 3
+      },
+      "target_lags_from_final_input_ms": [
+        11.5
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalClassicRsAdditionalLTIndependentVisualAcceptance-20261205.json",
+        "bytes": 32770,
+        "sha256": "ef9cb0083e42e14165a589464892ebf8439378fc29dcee7602e766e38365909f"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": null,
+      "user_example_TP1_TN2": true,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "Classic-Ns-AdditionalLT",
+      "topology": "Classic",
+      "amplitude_control": "Ns",
+      "profile": "AsymRmC1e9-LtExc0.3nF-Inh0.4nF",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_lags_from_final_input_ms": [
+        -228.99999999999997
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalClassicNsAdditionalLTIndependentVisualAcceptance-20261205.json",
+        "bytes": 12310,
+        "sha256": "9790c4e5df92da16c5399d19739a95a66eb6793c6130b1006f512cbb45306fca"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": null,
+      "user_example_TP1_TN2": true,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "Branch-Ns-AdditionalLT",
+      "topology": "Branch",
+      "amplitude_control": "Ns",
+      "profile": "AsymRmC1e9-LtExc0.3nF-Inh0.4nF",
+      "counts": {
+        "TP": 1,
+        "FP": 3,
+        "FN": 0,
+        "TN": 4
+      },
+      "target_lags_from_final_input_ms": [
+        -228.49999999999997
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalBranchNsAdditionalLTIndependentVisualAcceptance-20261205.json",
+        "bytes": 13212,
+        "sha256": "b0d570168873cf1cef4ba10e2d07abc6991ef4484bed3e99d0c24b8978e343a8"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": null,
+      "user_example_TP1_TN2": true,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "Branch-Rs-AdditionalLT",
+      "topology": "Branch",
+      "amplitude_control": "Rs",
+      "profile": "AsymRmC1e9-LtExc0.3nF-Inh0.4nF",
+      "counts": {
+        "TP": 1,
+        "FP": 6,
+        "FN": 0,
+        "TN": 1
+      },
+      "target_lags_from_final_input_ms": [
+        -387.0
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalBranchRsAdditionalLTInitialVisualAcceptance-20261205.json",
+        "bytes": 6306,
+        "sha256": "6e244d64e49183331dedbcfdfa2eb7f1e8a3f2f49e5463ce04fa048616a7b9da"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": true,
+      "user_example_TP1_TN2": false,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "Branch-Ns-Fast3",
+      "topology": "Branch",
+      "amplitude_control": "Ns",
+      "profile": "Fast3-C0.25nF-D2ms",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "target_lags_from_final_input_ms": [
+        3.0000000000000027
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalBranchNsFast3IndependentVisualAcceptance-20261205.json",
+        "bytes": 16043,
+        "sha256": "3376796bd4f527513bf54bfe9b7fb09fcc16f7beefeb3885fe6be4ae05a9b011"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": false,
+      "user_example_TP1_TN2": true,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false
+    },
+    {
+      "id": "Classic-Ns-Fast3",
+      "topology": "Classic",
+      "amplitude_control": "Ns",
+      "profile": "Fast3-C0.25nF-D2ms",
+      "counts": {
+        "TP": 1,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5
+      },
+      "target_lags_from_final_input_ms": [
+        2.0
+      ],
+      "source": {
+        "path": "Docs/StructTrain/TimeLearner/FinalClassicNsFast3IndependentVisualAcceptance-20261205.json",
+        "bytes": 9224,
+        "sha256": "75f620efbb8060f6fb771ccc286dd64ed8f5c655df4d18d2950a6c38ab75ac0b"
+      },
+      "native_Test_completed": true,
+      "independent24_and_figures_accepted": true,
+      "selected_visual_QA_accepted": true,
+      "final_model_equals_initial": false,
+      "user_example_TP1_TN2": true,
+      "training_certificate_Exact_attested": false,
+      "independent_holdout": false,
+      "source_Train_execution": "timeout",
+      "source_Train_runtime_provenance": "incomplete_loaded_files",
+      "full_final_training_history_audit_complete": false,
+      "target_timing_independent_read_pending": false,
+      "target_timing_source": "FinalClassicNsFast3IndependentVisualAcceptance-20261205.json"
+    }
+  ],
+  "new_Cartesian_campaign": false,
+  "common_protocol": {
+    "M": 4,
+    "target_relative_input_times_seconds": [
+      0,
+      0.08,
+      0.24,
+      0.48
+    ],
+    "frequency_hz": 2000,
+    "observation_window_seconds": 2,
+    "reset_policy": "reset_per_trial",
+    "threshold_calibration": "Historical Same-Matrix, real candidate confirmation then fixed evaluation",
+    "independent_holdout": false
+  },
+  "causal_profile_effect_proven": false,
+  "all10_independent_primary_and_visual_acceptance_complete": true,
+  "whole_plan_complete": false,
+  "finite_new_cold_block_accepted": true,
+  "source_Train_timeout_preserved": true
+}

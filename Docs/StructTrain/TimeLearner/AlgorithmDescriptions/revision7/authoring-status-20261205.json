@@ -1,0 +1,95 @@
+{
+  "kind": "timelearner_algorithm_v7_authoring_status",
+  "schema_version": 1,
+  "UTC": "2026-12-05T05:46:42.157329+00:00",
+  "source_recipes": [
+    "recipe-Classic.json",
+    "recipe-Branch.json"
+  ],
+  "DOCX_built": true,
+  "fields_refreshed": true,
+  "topologies": [
+    {
+      "topology": "Classic",
+      "source_build": {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-revision7-authoring-a2\\draft-classic-r2\\build-manifest.json",
+        "bytes": 13342,
+        "sha256": "87845d1e6c496a97ded9e580fdc4aa519ae978e8cfc26f6ce3a10ee2eb8c4007"
+      },
+      "source_DOCX": {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-revision7-authoring-a2\\draft-classic-r2\\TimeLearnerClassicAlgorithms.ru.docx",
+        "bytes": 4950888,
+        "sha256": "4541375a6f63ffb3369d7eea0556d1059a79c7f9a75c812981ba6e4cbca2e577"
+      },
+      "render_copy_DOCX": {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-revision7-authoring-a2\\render-classic-r2\\TimeLearnerClassicAlgorithms.ru.docx",
+        "bytes": 4941659,
+        "sha256": "d104fc536b993d74220c78b068e0401fca20e97bcf66cc7a25d48abc001239fe"
+      },
+      "PDF": {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-revision7-authoring-a2\\render-classic-r2\\TimeLearnerClassicAlgorithms.ru.pdf",
+        "bytes": 4153725,
+        "sha256": "ce1b389e8067585f261b4962ba0bd0eadd44dc5de9d22d8ee4a28f810b546d14"
+      },
+      "pages": 73,
+      "rendered_PNGs": 73,
+      "OMML_expressions": 13,
+      "inline_figures": 28,
+      "all_pages_visually_reviewed": false,
+      "released": false,
+      "current_render_pages_manually_reviewed": [
+        1,
+        43
+      ]
+    },
+    {
+      "topology": "Branch",
+      "source_build": {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-revision7-authoring-a2\\draft-branch-r2\\build-manifest.json",
+        "bytes": 12331,
+        "sha256": "a9fa6aab0b4b016e76adae8a2c4d13342dd0e81fabd93cc731c38525ec09724e"
+      },
+      "source_DOCX": {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-revision7-authoring-a2\\draft-branch-r2\\TimeLearnerBranchAlgorithms.ru.docx",
+        "bytes": 3763289,
+        "sha256": "6c0b8e2707961428769003d1db0cb054231ddecafd3265bf3761e6adf0764901"
+      },
+      "render_copy_DOCX": {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-revision7-authoring-a2\\render-branch-r2\\TimeLearnerBranchAlgorithms.ru.docx",
+        "bytes": 3753859,
+        "sha256": "c1a52aec0e934cc9bdf9b9bd7daf6c15630d07b7a4f1306009596cd3a18765ff"
+      },
+      "PDF": {
+        "path": "E:\\Science-Repo\\TimeLearner-Documents\\2026-12-05-revision7-authoring-a2\\render-branch-r2\\TimeLearnerBranchAlgorithms.ru.pdf",
+        "bytes": 3089494,
+        "sha256": "10c706b433c90f47567970830f87dd980459e9a8cc81f99b60029747b0388025"
+      },
+      "pages": 67,
+      "rendered_PNGs": 67,
+      "OMML_expressions": 13,
+      "inline_figures": 24,
+      "all_pages_visually_reviewed": false,
+      "released": false,
+      "current_render_pages_manually_reviewed": [
+        1,
+        39
+      ]
+    }
+  ],
+  "latest_native_science_block": "../../FinalScientificAdditionalProfiles-20261205.json",
+  "all10_new_physical_profile_conditions_have_independent_primary_and_selected_visual_acceptance": true,
+  "current_page_images": 140,
+  "current_pages_manually_reviewed": 4,
+  "all_pages_visually_reviewed": false,
+  "full_historical_family_and_property_mode_scope_review_complete": false,
+  "final_GOST_editorial_acceptance": false,
+  "source_assets_archived": false,
+  "released": false,
+  "previous_issued_editions_unchanged": true,
+  "source_new_Native_calls": 0,
+  "remaining": [
+    "Complete the scoped mathematical, family and mode/source review.",
+    "Inspect every page of the final content, including formulas, diagrams, tables, figure references and bibliography.",
+    "Archive verified source/asset/released DOCX closure externally; keep binaries out of Git."
+  ]
+}

@@ -712,5 +712,285 @@
     "lags_from_last_input": [
       0.0020000000000000018
     ]
-  }
+  },
+  "closed_real_confirmation_and_frozen_Test": {
+    "terminal": {
+      "Same_Matrix": true,
+      "complete_observations": 16,
+      "execution": "completed",
+      "external_primary_publication_complete": false,
+      "independent_holdout": false,
+      "independent_primary_reader_complete": false,
+      "no_new_Train": true,
+      "phases": [
+        {
+          "complete_observations": 8,
+          "condition_fingerprint": "cb7f9253c09c9f2e151e66864b64725a7deab016017c943bf6a5fa92583c5423",
+          "counts": {
+            "FN": 0,
+            "FP": 2,
+            "TN": 5,
+            "TP": 1,
+            "accuracy": 0.75,
+            "foil_response_rate": 0.2857142857142857,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "effective_threshold": 0.02342413248481376,
+          "frozen_model_verified": true,
+          "model_revision": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+          "phase": "confirmation",
+          "run_manifest": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1/confirmation/run-manifest.json",
+            "sha256": "f4554200d489789dd88e0884a841412966254c0b311f75d6db4ef6453de0d708",
+            "size": 65658
+          },
+          "scientific_verdict": null
+        },
+        {
+          "complete_observations": 8,
+          "condition_fingerprint": "cb7f9253c09c9f2e151e66864b64725a7deab016017c943bf6a5fa92583c5423",
+          "counts": {
+            "FN": 0,
+            "FP": 2,
+            "TN": 5,
+            "TP": 1,
+            "accuracy": 0.75,
+            "foil_response_rate": 0.2857142857142857,
+            "foils": 7,
+            "target_hit_rate": 1.0,
+            "target_trials_with_outside_spikes": 0,
+            "targets": 1
+          },
+          "effective_threshold": 0.02342413248481376,
+          "frozen_model_verified": true,
+          "model_revision": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+          "phase": "frozen-test",
+          "run_manifest": {
+            "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1/frozen-test/run-manifest.json",
+            "sha256": "cfc82e6d171cdb124c310089dd6c833be20f2b4f1f9022676802f225e3a5375d",
+            "size": 65649
+          },
+          "scientific_verdict": null
+        }
+      ],
+      "real_threshold_candidate_observed": true,
+      "scientific_verdict": null,
+      "source_Train_Native_execution": "timeout",
+      "source_Train_runtime_capture": "incomplete_loaded_files",
+      "source_failure_preserved": true,
+      "source_training_outcome": "budget_exhausted",
+      "training_certificate_transferred": false,
+      "validity": "valid_diagnostic_confirmation_and_frozen_Test"
+    },
+    "phases": [
+      {
+        "id": "baseline",
+        "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+        "threshold": 100.0,
+        "counts": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 7,
+          "TP": 0,
+          "accuracy": 0.875,
+          "foil_response_rate": 0.0,
+          "foils": 7,
+          "target_hit_rate": 0.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "target_timing": [
+          {
+            "at_or_after_last_input_count": 0,
+            "before_last_input_count": 0,
+            "declared_classification": "FN",
+            "first_actual_input": 0.01,
+            "label": "target",
+            "last_actual_input": 0.49,
+            "native_spike_times": [],
+            "presentation_index": 0,
+            "reset_policy": "reset_per_trial",
+            "sample_id": "phasea-row-0",
+            "spike_times_from_last_input": [],
+            "spikes_at_or_after_last_input": [],
+            "spikes_before_last_input": [],
+            "timing_verdict": null,
+            "trial_id": "Jump12-final-ClassicNs-Fast3-DATA4-baseline8-20261205-r1-baseline-0"
+          }
+        ]
+      },
+      {
+        "id": "confirmation",
+        "model_revision": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+        "threshold": 0.02342413248481376,
+        "counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "target_timing": [
+          {
+            "at_or_after_last_input_count": 1,
+            "before_last_input_count": 0,
+            "declared_classification": "TP",
+            "first_actual_input": 0.01,
+            "label": "target",
+            "last_actual_input": 0.49,
+            "native_spike_times": [
+              0.492
+            ],
+            "presentation_index": 0,
+            "reset_policy": "reset_per_trial",
+            "sample_id": "phasea-row-0",
+            "spike_times_from_last_input": [
+              0.0020000000000000018
+            ],
+            "spikes_at_or_after_last_input": [
+              0.492
+            ],
+            "spikes_before_last_input": [],
+            "timing_verdict": null,
+            "trial_id": "Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1-confirmation-0"
+          }
+        ]
+      },
+      {
+        "id": "frozen-test",
+        "model_revision": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+        "threshold": 0.02342413248481376,
+        "counts": {
+          "FN": 0,
+          "FP": 2,
+          "TN": 5,
+          "TP": 1,
+          "accuracy": 0.75,
+          "foil_response_rate": 0.2857142857142857,
+          "foils": 7,
+          "target_hit_rate": 1.0,
+          "target_trials_with_outside_spikes": 0,
+          "targets": 1
+        },
+        "target_timing": [
+          {
+            "at_or_after_last_input_count": 1,
+            "before_last_input_count": 0,
+            "declared_classification": "TP",
+            "first_actual_input": 0.01,
+            "label": "target",
+            "last_actual_input": 0.49,
+            "native_spike_times": [
+              0.492
+            ],
+            "presentation_index": 0,
+            "reset_policy": "reset_per_trial",
+            "sample_id": "phasea-row-0",
+            "spike_times_from_last_input": [
+              0.0020000000000000018
+            ],
+            "spikes_at_or_after_last_input": [
+              0.492
+            ],
+            "spikes_before_last_input": [],
+            "timing_verdict": null,
+            "trial_id": "Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1-frozen-test-0"
+          }
+        ]
+      }
+    ],
+    "new_Train": false
+  },
+  "complete_diagnostic24_primary": {
+    "archive_objects_rehashed": true,
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 66044,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e9/e9ec716ca67cdfe8dc4b65eb789232bb79f74bb7202aa4ee1e125171f876ce25",
+      "schema_version": 1,
+      "sha256": "e9ec716ca67cdfe8dc4b65eb789232bb79f74bb7202aa4ee1e125171f876ce25"
+    },
+    "compressed_bytes": 2953080,
+    "execution": "completed",
+    "expanded_bytes": 1078647110,
+    "members": 255,
+    "named_catalogue": {
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-final-ClassicNs-Fast3-DATA4-diagnostic24-primary-20261205-r1.json",
+      "sha256": "e9ec716ca67cdfe8dc4b65eb789232bb79f74bb7202aa4ee1e125171f876ce25",
+      "size": 66044
+    },
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "original_failed_producer_unchanged": true,
+    "original_failure": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-DATA4-diagnostic24-primary-20261205-r1/failure.json",
+      "sha256": "4afce201a46237abd0f9954ec4be3db079a88c1ce48aba2615405cd7ceba782d",
+      "size": 1248
+    },
+    "original_failure_value": {
+      "new_Train": false,
+      "no_automatic_retry": true,
+      "reason": "RuntimeError('file changed during provenance capture: /mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-final-ClassicNs-Fast3-DATA4-diagnostic24-primary-20261205-r1.json')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Jump12-final-ClassicNs-Fast3-DATA4-diagnostic24-primary-20261205-r1/worker.py\", line 84, in <module>\n    req(file_record(named)['sha256']==ref['sha256'],'final_eval_named_catalogue_changed');guard()\n  File \"/home/user/Nmsdk-experiments/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/runtime.py\", line 72, in file_record\n    return {\"path\": str(path), \"sha256\": digest_file(path), \"size\": path.stat().st_size}\n  File \"/home/user/Nmsdk-experiments/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/runtime.py\", line 61, in digest_file\n    raise RuntimeError(f\"file changed during provenance capture: {path}\")\nRuntimeError: file changed during provenance capture: /mnt/disk4tb/Nmsdk-StructTrainExpArchive/experiments/2026-12-05/Jump12-final-ClassicNs-Fast3-DATA4-diagnostic24-primary-20261205-r1.json\n"
+    },
+    "original_producer_request": {
+      "path": "/home/user/Nmsdk-experiments/requests/Jump12-final-ClassicNs-Fast3-DATA4-diagnostic24-primary-20261205-r1/request.json",
+      "sha256": "24b2cc5ce80ced3d284322052e692153c3dd9b097b19fe756ec6835352f68857",
+      "size": 4703
+    },
+    "original_producer_worker": {
+      "path": "/home/user/Nmsdk-experiments/requests/Jump12-final-ClassicNs-Fast3-DATA4-diagnostic24-primary-20261205-r1/worker.py",
+      "sha256": "2267cf8ca9c44b4b5403ab209f2b5d286babfdf1d256e8a2eb5663f3e07f8e79",
+      "size": 9791
+    },
+    "previous_recovery_failure": {
+      "no_automatic_retry": true,
+      "reason": "EvidenceError('archive_reference_root')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/Nmsdk-experiments/requests/Jump12-final-ClassicNs-Fast3-DATA4-diagnostic24-primary-receipt-20261205-r2/worker.py\", line 22, in <module>\n    ref=dict(kind='nmsdk_structtrain_external_object',schema_version=1,archive_root=str(AR),object='objects/sha256/'+expected['sha256'][:2]+'/'+expected['sha256'],sha256=expected['sha256'],bytes=expected['bytes']);resolve(ref,AR)\n  File \"/home/user/Nmsdk-experiments/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/external_archive.py\", line 124, in resolve\n    record = validate_reference(record)\n  File \"/home/user/Nmsdk-experiments/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/external_archive.py\", line 90, in validate_reference\n    require(record.get('archive_root') == DEFAULT_ROOT, 'archive_reference_root')\n  File \"/home/user/Nmsdk-experiments/operators/matched-physical-485c2ee51047-20261204/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: archive_reference_root\n"
+    },
+    "primary_repacked": false,
+    "recovery_receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 4753,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/58/58474705ff7e2be6620db11e344c3b2437f5c5cdfd904454fef5bd70dee9eab3",
+      "schema_version": 2,
+      "sha256": "58474705ff7e2be6620db11e344c3b2437f5c5cdfd904454fef5bd70dee9eab3",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "scientific_verdict": null,
+    "source_files_changed": false,
+    "two_named_complete_reads": [
+      {
+        "bytes": 66044,
+        "sha256": "e9ec716ca67cdfe8dc4b65eb789232bb79f74bb7202aa4ee1e125171f876ce25"
+      },
+      {
+        "bytes": 66044,
+        "sha256": "e9ec716ca67cdfe8dc4b65eb789232bb79f74bb7202aa4ee1e125171f876ce25"
+      }
+    ],
+    "validity": "existing_primary_catalogue_and_objects_rehashed_after_fresh_CIFS_metadata_refusal"
+  },
+  "independent24_and_gallery_recovery_launch": {
+    "control_commit": "849f0e6729c82bd6faeb313a5a4cfce8b52212fe",
+    "request_sha256": "8e080449b2acd48934b3a66d9a187ed5ece5a6ea47781796eb329aeeae7f3047",
+    "unit": "tl-Worker4-final-ClassicNs-Fast3-direct-DATA4-independent24-gallery48-receipt-20261205-r3",
+    "state": "MainPID=3880389\nActiveState=active\nSubState=running\nInvocationID=2a275b8276784e359189707c747e6a30\n"
+  },
+  "independent24_and_selected_visual_acceptance_complete": true,
+  "independent24_and_visual_acceptance": "FinalClassicNsFast3IndependentVisualAcceptance-20261205.json",
+  "scientific_observation_summary": "Fixed Test1TP2FP0FN5TN, target+2ms. Original Train timeout/capture failure remains diagnostic."
 }
