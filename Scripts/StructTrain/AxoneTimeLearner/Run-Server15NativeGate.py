@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_main_peer_host_admission_contract": 33,
     "axone_main_physical_recovery_contract": 10,
     "axone_archive_lineage_journal_contract": 2,
     "axone_conduction_operating_envelope_contract": 468,
@@ -253,6 +254,9 @@ def run(args) -> dict:
                     sha(cpp_path) == recipe["test_source"]["sha256"], "declared_native_test_source_changed")
             cpp_text = cpp_path.read_text(encoding="utf-8")
         expected = declared_tests(recipe, cpp_text, args.partition)
+        if recipe.get('kind')=='axone_main_peer_host_admission_contract':
+            from Scripts.StructTrain.AxoneTimeLearner import main_peer_host_contract as host_contract
+            host_contract.validate(recipe,source)
         if args.case_id is not None:
             require(args.case_id in expected, "selected_case_not_in_declared_partition")
             expected = [args.case_id]

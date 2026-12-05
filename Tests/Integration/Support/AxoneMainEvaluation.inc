@@ -2,6 +2,7 @@
 // All evaluation networks originate in real, independently audited Train files.
 #include "AxoneMainEvaluationPlan.h"
 #include "AxoneMainRecoveredEvaluation.h"
+#include "AxoneMainEvaluationHost.h"
 namespace {
 struct MainEvaluationExample {QJsonObject config,input,corpus;};
 MainEvaluationExample MainEvaluationSource(const std::string& id,bool prototype=false){
@@ -154,7 +155,7 @@ TEST_P(AxoneMainEvaluation,ImportsCalibratesAndEvaluatesDeclaredOutcome){
         {"complete",false},{"classification_evaluated",false},{"training_attestation_transferred",false}};
     QJsonArray index;
     try{
-        Need(std::getenv("COMPUTERNAME") && std::string(std::getenv("COMPUTERNAME"))=="AQUA3060","main_eval_server15_required");
+        NmsdkTests::RequireAxoneMainEvaluationHost();
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));const auto example=MainEvaluationSource(GetParam());
         const auto condition=example.config,corpus=example.corpus,input=example.input;
         NmsdkTests::ValidateAxoneMainEvaluationPlan(condition,input,corpus);const QDir data(condition["data_root"].toString());
