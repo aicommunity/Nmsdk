@@ -16,7 +16,6 @@ import sys
 from pathlib import Path
 
 
-SCRIPT_DIR = Path(__file__).resolve().parent
 CLASS_ORDER = ("Iris-setosa", "Iris-versicolor", "Iris-virginica")
 
 
@@ -62,7 +61,7 @@ def read_manifest(path: Path) -> list[dict[str, str]]:
     return manifest
 
 
-def main() -> int:
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Check Iris output_data.txt using NSpikeClassifier's actual "
@@ -72,16 +71,16 @@ def main() -> int:
     parser.add_argument(
         "--project-dir",
         type=Path,
-        default=Path.cwd(),
+        required=True,
         help="directory containing input_data.txt and output_data.txt",
     )
     parser.add_argument(
         "--manifest",
         type=Path,
-        default=SCRIPT_DIR / "iris_test_manifest.csv",
+        required=True,
         help="CSV mapping input row order to Iris IDs and expected classes",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     project_dir = args.project_dir.resolve()
     manifest_path = args.manifest.resolve()

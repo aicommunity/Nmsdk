@@ -1,0 +1,45 @@
+{
+  "kind": "timelearner_final63_script_source_review",
+  "schema_version": 1,
+  "source_commits": {
+    "root": "d731b0eadcf7701db59cb32f7649bcafe8fa30d2",
+    "Bin": "20c044f86286f101f344d3c42b78b6558f105508",
+    "PulseLib": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+    "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+  },
+  "selected_files": 63,
+  "retired": 60,
+  "moved": 3,
+  "total_migration_records": 463,
+  "source_bytes": 472471,
+  "python_AST_parsed": 59,
+  "other_sources_read": 4,
+  "source_review": "Every selected source read; imports/definitions/literal paths and four-tree literal executable consumers reviewed.33 Bin code references stay inside the removed cluster; no outside literal code/build consumer found. External dynamic callers are not excluded by this check.",
+  "active_tools": [
+    {
+      "old_path": "Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py",
+      "replacement": "Scripts/StructTrain/TimeLearner/legacy_selectivity_metrics.py",
+      "mechanical_commit": "31a2fa5520c7b37858e1a25e10bbded9781359e4"
+    },
+    {
+      "old_path": "Configs/SpikeSamples/StructTrain/scripts/tests/test_observation_contract.py",
+      "replacement": "Scripts/StructTrain/TimeLearner/tests/test_legacy_selectivity_metrics.py",
+      "mechanical_commit": "31a2fa5520c7b37858e1a25e10bbded9781359e4"
+    },
+    {
+      "old_path": "Configs/SpikeSamples/StructTrain/_repro/NNeuronTrainingReplay/evaluate_iris_classifier_output.py",
+      "replacement": "Scripts/StructTrain/Classifier/iris_replay.py",
+      "mechanical_commit": "31a2fa5520c7b37858e1a25e10bbded9781359e4"
+    }
+  ],
+  "Bin_markdown_documents_updated": 89,
+  "Bin_relative_links_changed": 23,
+  "root_generated_launchers": 6,
+  "original_JSON_provenance_modified": false,
+  "historical_scripts_executed": false,
+  "new_model_execution": false,
+  "whole_migration_attested": false,
+  "runtime_equivalence_attested": false,
+  "remote_acceptance": "pending",
+  "scientific_verdict": null
+}

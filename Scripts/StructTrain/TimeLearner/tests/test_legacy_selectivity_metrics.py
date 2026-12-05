@@ -1,10 +1,6 @@
 """Production scorer regressions. No simulator, network or experimental data writes."""
-import sys
 import unittest
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from selectivity_metrics import classify
+from ..legacy_selectivity_metrics import classify
 
 
 def observations():
