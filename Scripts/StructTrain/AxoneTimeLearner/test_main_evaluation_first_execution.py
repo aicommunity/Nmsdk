@@ -25,7 +25,7 @@ class FirstExecution(unittest.TestCase):
 
     def inputs(self,row):
         claim=first.h.read(row['original_primary_claim']['path'])
-        return [row['case_id'],row['attempt_id'],claim['claim_key'],claim['primary_identity'],deepcopy(self.group),deepcopy(self.run),
+        return [row['case_id'],row['attempt_id'],claim['claim_key'],deepcopy(claim['primary_identity']),deepcopy(self.group),deepcopy(self.run),
             claim,first.h.read(row['failed_native_result']['path']),first.h.read(row['failed_native_pointer']['path']),
             first.h.read(row['dispatch']['path'])]
 
