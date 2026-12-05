@@ -93,11 +93,47 @@
     "unit": "tl-Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1",
     "state": "MainPID=3650486\nActiveState=active\nSubState=running\nInvocationID=d8efd75115d8457f8fce78f16ded0ec0\n"
   },
-  "independent_reader_acceptance_pending": true,
+  "independent_reader_acceptance_pending": false,
   "classification_of_a_learned_neuron_attested": false,
   "timing_success": false,
   "independent_holdout": false,
   "new_Train": false,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "independent_primary_and_metrics_acceptance": {
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 22462,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/23/2305ec9385b9131d9661783d710b977c6e7c8092b645a903fa9229632c62a231",
+      "schema_version": 2,
+      "sha256": "2305ec9385b9131d9661783d710b977c6e7c8092b645a903fa9229632c62a231",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "receipt_record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1/receipt.json",
+      "sha256": "2305ec9385b9131d9661783d710b977c6e7c8092b645a903fa9229632c62a231",
+      "size": 22462
+    },
+    "members": 1598,
+    "expanded_bytes": 530055702,
+    "observations": 24,
+    "metrics_recomputed_equal": true,
+    "figure_sets": 48,
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1",
+    "negative_source_bindings": {
+      "checks": {
+        "wrong_model_revision": "matched_reader_DATA4_model_or_history_changed",
+        "wrong_source_sha256": "matched_reader_DATA4_original_source_bytes:physical_DATA"
+      },
+      "execution": "completed",
+      "new_Native_calls": 0,
+      "new_Train": false
+    }
+  },
+  "selected_figures_manual_review_pending": true,
+  "all48_figures_manually_reviewed": false
 }
