@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 # DEBT-D2-silent-test — следующие шаги (2026-10-22)
 
 **Контекст:** G1 S1 RERUN закрыт; exit-clean остаются **3/13** волн (**W01**, **W13**, **W33**). На всех девяти строках partial extract Train сходится (`converged_need0` или `converged_posttune_finalized`), Test в режиме **silent** даёт **Acc=7/8**, **Цель=нет**, `fires=00000000`, `detection_quality=target_not_detected`. Paired **F5** (γ=0 vs γ=1) на `W01_CL50_N1_PSIoff` **не** меняет исход ([`F5_GAMMA_PAIRED_2026-10-22.ru.md`](F5_GAMMA_PAIRED_2026-10-22.ru.md)). E2 R8: silent **EQUIVALENT** на S0/S1/S2 — ось **detection/mid**, не инфраструктура B1/E0 ([`E2_R8_SYNTHESIS_2026-10-21.ru.md`](E2_R8_SYNTHESIS_2026-10-21.ru.md)).
@@ -45,7 +48,7 @@ Branch×N1 `br25_gen` при **PostTune OFF** давал `fires=10110000`, detec
 
 1. **Train:** `EndOfLearning` → при `EnablePostTrainTuning=1` — `EnterPostTunePhase` → probes `BuildRecognitionProbePatterns` → `FinalizePostTuneMid` ([`NNeuronTimeLearner.cpp`](../../../../Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp) ~L4694–5251, [`NNeuronPostTrainTune.cpp`](../../../../Libraries/Nmsdk-PulseLib/Core/NNeuronPostTrainTune.cpp)). При `!LandscapeOk` или `gap<1e-4` → `mid = PostTrainSilentThreshold` (**1.0**), `PostTuneResult=NonSeparable` ([`POSTTUNE_ALGORITHM_AUDIT_2026-10-19.ru.md`](POSTTUNE_ALGORITHM_AUDIT_2026-10-19.ru.md)).
 2. **Train без PostTune:** `CalibrateFixedLTZThresholdFromTraining` (~L880) из `LastSyncedMinLTZ`/`MaxLTZ`; при degenerate min/max — skip, порог может остаться не калиброванным.
-3. **Test:** `MaybeStartInferenceMidProbes` (~L5421) — только если `EnablePostTrainTuning && EnablePostTrainMidThreshold && FixedLTZ≥0.9`; повторный mid на **MatrixData** Test. При `inference mid still silent` + `test_mid_quality=nonseparable` gate трактует как quality, не crash ([`posttune_verify.py`](../../../../Bin/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py) ~L1861–1890).
+3. **Test:** `MaybeStartInferenceMidProbes` (~L5421) — только если `EnablePostTrainTuning && EnablePostTrainMidThreshold && FixedLTZ≥0.9`; повторный mid на **MatrixData** Test. При `inference mid still silent` + `test_mid_quality=nonseparable` gate трактует как quality, не crash ([`posttune_verify.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py) ~L1861–1890).
 4. **Отчёт G1:** `FixedLTZThreshold=1` и `mode=silent` в partial TSV — **финальное** состояние перед/после Test; `metrics_raw`: `target_hit=0 fire_all=0 matches=01111111` ([`G1_S1_PARTIAL_METRICS_2026-10-22.tsv`](G1_S1_PARTIAL_METRICS_2026-10-22.tsv)) — классификатор не видит soma-fire на target при thr≈1.
 5. **`child_rc=-15`:** grace gate при nonseparable inference mid (F5/G1), связан с [`DEBT-TRACE-NOCSV`](TECH_DEBT_TIMELEARNER_2026-10-20.ru.md) при зависании TRACE, но на exit-clean G1 Acc/Цель **уже** извлечены (`launch.exit=0`).
 
@@ -80,7 +83,7 @@ Branch×N1 `br25_gen` при **PostTune OFF** давал `fires=10110000`, detec
 **Действия:**
 
 1. Прочитать `posttune_complete.flag`: `candidate_mid`, `metrics`, `result`, `tipr` vs `tipr_snapshot`.
-2. На **замороженном** Test EXP (Train XML уже с финальными L/TipR) запустить только Test-gate через [`posttune_verify.py`](../../../../Bin/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py) / `phase9_preinh_bc_gate.py` с `--diagnostic-threshold <candidate_mid>` (вариант `train_candidate`, см. ~L1835–1838) **без** `--force-test-cpp-mid`.
+2. На **замороженном** Test EXP (Train XML уже с финальными L/TipR) запустить только Test-gate через [`posttune_verify.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py) / `phase9_preinh_bc_gate.py` с `--diagnostic-threshold <candidate_mid>` (вариант `train_candidate`, см. ~L1835–1838) **без** `--force-test-cpp-mid`.
 3. Сравнить с default cpp path (`test_cpp_mid`) и с thr=1.
 
 **Критерии:**

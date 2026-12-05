@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 # Повторный аудит TimeLearner и StructTrain Cold
 
 Практический, пополняемый протокол подготовки и безопасного исполнения выборочных/матричных опытов: [TIMELEARNER_EXPERIMENT_RUNBOOK.ru.md](TIMELEARNER_EXPERIMENT_RUNBOOK.ru.md).
@@ -26,7 +29,7 @@
 
 Python helper проверяет в XML `DendriteLength=1 1 1 1` до запуска. При `ResetToUntrainedState=1` C++ reset Branch устанавливает длину последней опорной ветви в `0`. Это может быть намеренным устройством reference dendrite, но harness не фиксирует runtime-вектор сразу после `AReset`; поэтому указанное в preflight состояние не доказывает фактическое начальное состояние обучения.
 
-Ссылки: [XML preflight](../../../Bin/Configs/SpikeSamples/StructTrain/scripts/repro_cold_lib.py#L215), [Branch reset](../../../Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp#L1846).
+Ссылки: [XML preflight](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/repro_cold_lib.py), [Branch reset](../../../Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp#L1846).
 
 ### TL-03 — P2: Branch Cold остаётся неуспешным после устранения save/Need рассинхронизации
 

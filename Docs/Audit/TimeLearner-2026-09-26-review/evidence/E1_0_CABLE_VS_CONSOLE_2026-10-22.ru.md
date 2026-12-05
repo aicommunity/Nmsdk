@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.0 — модель кабеля vs Console (одиночный EPSP)
@@ -36,7 +39,7 @@
 | NSPNeuronGenAsymRmD001C1e9 | 25 | +46.90% | −0.52% | 0% | FAIL (peak) |
 | NSPNeuronGenAsymRmD001C1e9 | 50 | +46.89% | −0.25% | 0% | FAIL (peak) |
 
-Повторяемость: [`evidence/tools/e1_0_summarize.py`](tools/e1_0_summarize.py) (`--reports ~/TLAgent-20261020/agent-reports`).
+Повторяемость: [`evidence/tools/e1_0_summarize.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_0_summarize.py) (`--reports ~/TLAgent-20261020/agent-reports`).
 
 ## Выводы
 

@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.1e — multi-pulse tip IR NextSegInh / PSI vs passive (scoped)
@@ -6,7 +9,7 @@
 
 **Политика источников:** тот же dual-channel Euler, что E1.1d (`NPulseChannel`/`NPulseSynapse`). Метрики: envelope peak/FWHM пачки **и** локальные **last_*** после последнего импульса (baseline-subtract, half-decay, late50) — именно last_fwhm сравнивается с гейтом E1.4. **Console** в этот turn **не** запускался (E1.1d hang на probe; слоты `.11` свободны, но якорь не критичен для отрицательного offline-вердикта). G1 RERUN / F1b / KeepDone **не** трогались.
 
-**Машиночитаемый срез:** [`E1_1e_MULTIPULSE_IR_2026-10-22.tsv`](E1_1e_MULTIPULSE_IR_2026-10-22.tsv) (132 строки = 4 L × 1 TipR × 11 протоколов × 3 mod). Инструмент: [`tools/e1_1e_multipulse_ir.py`](tools/e1_1e_multipulse_ir.py). База: HEAD с E1.1d **`da88a998c`**.
+**Машиночитаемый срез:** [`E1_1e_MULTIPULSE_IR_2026-10-22.tsv`](E1_1e_MULTIPULSE_IR_2026-10-22.tsv) (132 строки = 4 L × 1 TipR × 11 протоколов × 3 mod). Инструмент: [`tools/e1_1e_multipulse_ir.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_1e_multipulse_ir.py). База: HEAD с E1.1d **`da88a998c`**.
 
 **Группировка:** Trainer×Mode → Span → NeuronModel → Mod — для tip-probe Trainer/PostTune **N/A**; Span ориентир **25 мс Pack-A**; **NeuronModel = AsymRm → Mod ∈ {passive, psi_k2_5, nextseg} → L → protocol**. Конфиги Train/Test: **N/A** (offline); ориентиры острова: [Train nextseg](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_nextseginh_C1e9/Train) · [Test nextseg](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_nextseginh_C1e9/Test); Classic PSI: [Train PSI25](../../../../Bin/Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N1_PSI25/Train) · [Test PSI25](../../../../Bin/Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N1_PSI25/Test).
 

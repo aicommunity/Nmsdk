@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 # Повторный аудит структурного обучения — 2026-09-24
 
 **Вывод:** основные технические замечания исходного аудита были обоснованы для зафиксированного тогда кода. Последующие изменения устранили многие конкретные контрпримеры, но заявление «A01–A16 закрыты» преждевременно. В текущем коде воспроизводятся ошибки границ измерения, валидации PostTune и проверки происхождения результатов. До их устранения нельзя уверенно локализовать пять заявленных cold-неуспехов исключительно в морфогенезе.
@@ -103,7 +106,7 @@ Branch присваивает Timeout, но Finalize всё равно прим�
 
 ### R06 — P1: verifier ещё допускает чужие/незавершённые результаты
 
-Источники: [posttune_verify.py](../../../Bin/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py), wait_need0 367+, run_case 621–812; [phase9_preinh_bc_gate.py](../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py), overlay_train_params 35–46 и main 215–221.
+Источники: [posttune_verify.py](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py), wait_need0 367+, run_case 621–812; [phase9_preinh_bc_gate.py](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py), overlay_train_params 35–46 и main 215–221.
 
 **Старый Test mid.** Run очищает Train-флаг, но сохраняет Test-флаг. Phase9 переносит в новые параметры любой старый mid<.9, затем пропускает новую inference-калибровку. В git уже лежит Asym50 Test/posttune_complete.flag от 22 сентября: mid=.0116458, inference=1, landscape_ok=1, без Result. Подстановка именно этого файла в реальный overlay с новым silent Train возвращает .0116458; mid_source_of называет его cpp. Таким образом cpp не доказывает свежесть калибровки под новые веса.
 
@@ -117,7 +120,7 @@ Branch присваивает Timeout, но Finalize всё равно прим�
 
 ### R07 — P2: контракт Python-метрик и CSV остаётся неполным
 
-Источники: [selectivity_metrics.py](../../../Bin/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py), classify/classify_trial_morphology; [audit_structtrain.py](../../../Bin/Configs/SpikeSamples/StructTrain/scripts/audit_structtrain.py), last_pulse_ok; CSV writer analyzer.
+Источники: [selectivity_metrics.py](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py), classify/classify_trial_morphology; [audit_structtrain.py](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/audit_structtrain.py), last_pulse_ok; CSV writer analyzer.
 
 Оригинальные A04–A06 контрпримеры исправлены. Но schema_ok=1/ok_audit=1 возможны при противоречивом target fired=1, count=0, t_rel=-1 или при spike_times=nan. Это проверка повреждённых/несогласованных входов, **не доказательство, что текущий analyzer штатно пишет такие строки**. last_pulse_ok отдельно отвергает часть таких данных; classify не обеспечивает его автоматически.
 

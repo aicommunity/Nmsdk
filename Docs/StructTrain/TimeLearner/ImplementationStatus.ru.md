@@ -4,9 +4,15 @@
 467 прошла на .12. Глобальная source-классификация общих кандидатов завершена
 в указанном снимке, но общий этап9 ещё требует проверки актуального CLI/docs.
 [Последний Classic/Ns/Fast3 остановлен по Native wall limit; сохранённая модель
-успешно импортирована, отдельный baseline продолжается](FinalClassicNsFast3InterruptedExport-20261205.ru.md).
+успешно импортирована, baseline8 завершён; выполняются confirmation8/Test8](FinalClassicNsFast3InterruptedExport-20261205.ru.md).
 Все десять процессов нового холодного блока закрыты; последнему не приписаны
 завершённая история, исходный runtime capture или сходимость.
+Все1619 доступных файлов последнего исходного Train сохранены во внешнем
+архиве и независимо восстановлены на .4. Исходный timeout остаётся отказом.
+[Принята визуальная проверка Branch/Rs/LT исходной структуры](FinalBranchRsAdditionalLTInitialVisualAcceptance-20261205.ru.md):
+1 TP/6 FP/1 TN, целевой выход на387мс раньше последнего импульса.
+[Принятый снимок467 объединён через --no-ff и опубликован; пять Linux Root
+Git-баз синхронизированы без смены HEAD/index](ScriptMigration467RootIntegrationAndWorkerRefs-20261205.json).
 
 Актуализация05.12: [новый Branch/Ns/Fast3 даёт1 TP/2 FP/5 TN с единственным
 целевым выходом через3мс после последнего импульса](FinalBranchNsFast3ScientificResult-20261205.ru.md).

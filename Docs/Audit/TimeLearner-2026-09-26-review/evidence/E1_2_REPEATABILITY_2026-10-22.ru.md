@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.2 — повторяемость измерения (Reset vs без Reset)
@@ -13,7 +16,7 @@
 
 **Console sha256 (оба хоста):** `4a0658f34736bf0575f051d6ee790e9342f5df8ebf904956640fbeaaa7fdc5d7`.  
 **Артефакты рантайма:** `$HOME/TLAgent-20261020/agent-reports/E1_2_20261022/` (reset traces + logs); noreset trace на `.17`: `$DATA/scratch/E1_2/noreset/SelectivityLog/test_trace.csv`.  
-**Машиночитаемо:** [`E1_2_REPEATABILITY_2026-10-22.tsv`](E1_2_REPEATABILITY_2026-10-22.tsv), [`E1_2_REPEATABILITY_2026-10-22.json`](E1_2_REPEATABILITY_2026-10-22.json). Скрипт: [`tools/e1_2_repeatability.py`](tools/e1_2_repeatability.py).
+**Машиночитаемо:** [`E1_2_REPEATABILITY_2026-10-22.tsv`](E1_2_REPEATABILITY_2026-10-22.tsv), [`E1_2_REPEATABILITY_2026-10-22.json`](E1_2_REPEATABILITY_2026-10-22.json). Скрипт: [`tools/e1_2_repeatability.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_2_repeatability.py).
 
 ## Результаты
 

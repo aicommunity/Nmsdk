@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.1 — библиотека задержки и FWHM (scoped follow-up после E1.0 PARTIAL)
@@ -6,7 +9,7 @@
 
 **Политика источников (этот turn):** строки **t_peak / FWHM** для L без живого Console — **офлайн `cable_model`** с параметрами прогона (Gen: τ=10 мс, D=5 мс, f=2000 Гц; AsymRm: τ=10 мс, D=1 мс, f=20 kГц). Обоснование замены сетки — E1.0: на якорях **L ∈ {1, 4, 10, 25}** (Gen) и **L ≥ 4** (AsymRm) относительная ошибка **t_peak и FWHM ≤ 5%**; для Gen **L = 50** Console **silent**, timing берётся только из модели с пометкой **DEBT-C1-silent-soma**.
 
-**Машиночитаемый срез:** [`E1_1_TIMING_LIBRARY_2026-10-22.tsv`](E1_1_TIMING_LIBRARY_2026-10-22.tsv) (200 строк = 2×100 L). Повторяемость: [`tools/e1_1_timing_library.py`](tools/e1_1_timing_library.py), `--reports ~/TLAgent-20261020/agent-reports`.
+**Машиночитаемый срез:** [`E1_1_TIMING_LIBRARY_2026-10-22.tsv`](E1_1_TIMING_LIBRARY_2026-10-22.tsv) (200 строк = 2×100 L). Повторяемость: [`tools/e1_1_timing_library.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_1_timing_library.py), `--reports ~/TLAgent-20261020/agent-reports`.
 
 **Git (docs):** ветка `timelearner_fix2`, база E1.0 **`642cabb5b`**. Kernel JSON read-only: `$HOME/TLAgent-20261020/agent-reports/{C1_20261020_11,E1_0_20261022}/`.
 

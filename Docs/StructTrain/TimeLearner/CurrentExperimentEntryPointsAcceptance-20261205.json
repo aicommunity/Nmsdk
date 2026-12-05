@@ -1,0 +1,513 @@
+{
+  "kind": "timelearner_current_CLI_17_and_external_primary_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T04:14:30.004053+00:00",
+  "actual_acceptance": {
+    "accepted_root": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+    "actor_commit": "485c2ee51047cc7fc4931d96ce7c1eb20835f9a1",
+    "all_expected_statuses": true,
+    "checks": [
+      {
+        "arguments": [
+          "-c",
+          "import Scripts.StructTrain.TimeLearner; import Scripts.StructTrain.TimeLearner.__main__"
+        ],
+        "id": "import",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/import-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/import-stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "--help"
+        ],
+        "id": "top-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/top-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/top-help-stdout.txt",
+          "sha256": "154376e4e6089e4e389d6ffe100f4f160fa29af08d9ad645baab04a04517e4b5",
+          "size": 6438
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "inventory",
+          "--help"
+        ],
+        "id": "inventory-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/inventory-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/inventory-help-stdout.txt",
+          "sha256": "e5de11128ff17185bc15b6165291141cea06c580e5a2da4f9fddc1483d6f43a2",
+          "size": 505
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "preflight",
+          "--help"
+        ],
+        "id": "preflight-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/preflight-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/preflight-help-stdout.txt",
+          "sha256": "1dfebb6be5f9f2ba626a3f37620e99538ab4dbb4e20e131103adbc4a225f1fb6",
+          "size": 834
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "prepare",
+          "--help"
+        ],
+        "id": "prepare-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/prepare-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/prepare-help-stdout.txt",
+          "sha256": "6a4de723b8366de971148c6f51f70528bcaa2f587e60fb082904ced106806c14",
+          "size": 216
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "train",
+          "--help"
+        ],
+        "id": "train-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/train-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/train-help-stdout.txt",
+          "sha256": "65447cdbfff00a59c3c63bd34d8cebaebdc9cac133556cba5dbc5b2cb26231c2",
+          "size": 789
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "export",
+          "--help"
+        ],
+        "id": "export-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/export-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/export-help-stdout.txt",
+          "sha256": "80dd8012e3ac27e33e774aad71b895b69832f4bd5eab59b98dea2b7947932e4d",
+          "size": 793
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "calibrate",
+          "--help"
+        ],
+        "id": "calibrate-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/calibrate-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/calibrate-help-stdout.txt",
+          "sha256": "59d80ea829ec1069e369a334dffcdc7cd4343c7d2efd317928b3271cfd21defa",
+          "size": 1515
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "evaluate",
+          "--help"
+        ],
+        "id": "evaluate-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/evaluate-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/evaluate-help-stdout.txt",
+          "sha256": "8be78a55ce4a490c327b52c82a2c4ef10ec20b736d5218b02d73115d2a8280ec",
+          "size": 829
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "analyze",
+          "--help"
+        ],
+        "id": "analyze-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/analyze-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/analyze-help-stdout.txt",
+          "sha256": "8eecf8a975dd4ec4b59675c126f899dbd33d9ebd27b5fb8df1f83b1f7b9d436a",
+          "size": 4093
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "publish",
+          "--help"
+        ],
+        "id": "publish-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/publish-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/publish-help-stdout.txt",
+          "sha256": "b93635ebd620dde1fb94095569c9bad49f186220f6b2a492e30506e7e02553a4",
+          "size": 239
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "history",
+          "--help"
+        ],
+        "id": "history-help",
+        "model_calls": 0,
+        "returncode": 0,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/history-help-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/history-help-stdout.txt",
+          "sha256": "a7bbe01c8fc8706c90b20185acac98923a51d1cbb946d3a4f1042dafe42c8ae7",
+          "size": 549
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "nonexistent-timelearner-operation"
+        ],
+        "id": "unknown-command",
+        "model_calls": 0,
+        "returncode": 2,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/unknown-command-stderr.txt",
+          "sha256": "f467d582c4ba6a574c1110ee6a6d4da897ebdd960371dd217f99bfea3243a3d2",
+          "size": 1594
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/unknown-command-stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "train"
+        ],
+        "id": "train-missing-input",
+        "model_calls": 0,
+        "returncode": 2,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/train-missing-input-stderr.txt",
+          "sha256": "e8286b1f4ce95d36c29a7e6477e36bd5cc35c50e8a709d9aa32f04b1a89eb6a7",
+          "size": 385
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/train-missing-input-stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "export"
+        ],
+        "id": "export-missing-input",
+        "model_calls": 0,
+        "returncode": 2,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/export-missing-input-stderr.txt",
+          "sha256": "023a8ca5c2c9653ba32a6e7b0fb6774192932910b51afb5a7984c61285d930e3",
+          "size": 390
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/export-missing-input-stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "evaluate"
+        ],
+        "id": "evaluate-missing-input",
+        "model_calls": 0,
+        "returncode": 2,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/evaluate-missing-input-stderr.txt",
+          "sha256": "624668894ea040c1609df88760c550b791e7cc105f5d716e58cf20359ddca280",
+          "size": 428
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/evaluate-missing-input-stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      {
+        "arguments": [
+          "-m",
+          "Scripts.StructTrain.TimeLearner",
+          "physical-model-evaluate"
+        ],
+        "id": "physical-model-evaluate-missing-input",
+        "model_calls": 0,
+        "returncode": 2,
+        "stderr": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/physical-model-evaluate-missing-input-stderr.txt",
+          "sha256": "69b2c3aa689bbc671c3582436eecfd939a5bb3576c945ef60e8d475c2b47fead",
+          "size": 629
+        },
+        "stdout": {
+          "path": "/home/user/timelearner-refactor/readbacks/Elder-final-current-CLI-routes-20261205-r1/physical-model-evaluate-missing-input-stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      }
+    ],
+    "checks_count": 17,
+    "execution": "completed",
+    "import_and_help_empty_cwd_unchanged": true,
+    "kind": "timelearner_current_CLI_route_acceptance",
+    "main_git_blob": "80eaaf2c9832089be514c6663e6ca819df8d8257",
+    "main_sha256": "6562528efdecb115c10297782bcdff1390a858635564eefd85fe78c0e2284817",
+    "new_Native_calls": 0,
+    "new_Train": false,
+    "required_commands": [
+      "inventory",
+      "preflight",
+      "prepare",
+      "train",
+      "export",
+      "calibrate",
+      "evaluate",
+      "analyze",
+      "publish",
+      "history"
+    ],
+    "schema_version": 1,
+    "scientific_execution_retested": false,
+    "scientific_verdict": null,
+    "source_namespace_unchanged": true,
+    "whole_plan_complete": false,
+    "whole_stage9_accepted": false
+  },
+  "source_control_commit": "1c9fb7583699af0eee680c9a4bfb3aba60cf8142",
+  "source_request_sha256": "6201e8095b79fdbc0c78efb01e4eb901fa741a23550b0d5e49519cbfd4d4e792",
+  "primary": {
+    "job_id": "Elder-final-current-CLI-routes-primary-20261205-r2",
+    "control_commit": "1b9693c0062b78c290627a81c03114c8e3c4bc9c",
+    "request_sha256": "b10d5ddacf42b6ae553e95878537c3744784b289304f9ac731c5308eb91392aa",
+    "catalogue": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1689,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/48/48ae303993b9cec39fb2beea71331180f34ad51e1ab37b7dd87315c9189c9791",
+      "schema_version": 2,
+      "sha256": "48ae303993b9cec39fb2beea71331180f34ad51e1ab37b7dd87315c9189c9791",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "description": {
+      "accepted_root": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+      "checks": 17,
+      "expanded_bytes": 129184,
+      "kind": "timelearner_current_CLI_routes_primary",
+      "main_git_blob": "80eaaf2c9832089be514c6663e6ca819df8d8257",
+      "main_sha256": "6562528efdecb115c10297782bcdff1390a858635564eefd85fe78c0e2284817",
+      "members": 47,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 7847,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/ac/acca70dce8ef0a7b88eca84fd083f3b3e0d4b1e075d7fd334272b14de439c6d2",
+          "schema_version": 2,
+          "sha256": "acca70dce8ef0a7b88eca84fd083f3b3e0d4b1e075d7fd334272b14de439c6d2",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 24368,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/a7/a761a2dc5e4b4819b20ec5835d7cb06bb0c590e5be9b0355434df6e091d1a4bc",
+          "schema_version": 2,
+          "sha256": "a761a2dc5e4b4819b20ec5835d7cb06bb0c590e5be9b0355434df6e091d1a4bc",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_control_commit": "1c9fb7583699af0eee680c9a4bfb3aba60cf8142",
+      "source_job": "Elder-final-current-CLI-routes-20261205-r1",
+      "whole_stage9_accepted": false
+    }
+  },
+  "independent": {
+    "job_id": "M40-final-current-CLI-routes-independent-20261205-r2",
+    "control_commit": "0216838f52c8316030794a1df9b3864a587e01c3",
+    "request_sha256": "648143db11360ba882798f36e70c13b3ff7c74ee785f28c87f14c1ca0a543834",
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1517,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/cf/cf9f3a4665e4711210bfed375c13f62f73d255a0dbccfe2f7774c6f71c260715",
+      "schema_version": 2,
+      "sha256": "cf9f3a4665e4711210bfed375c13f62f73d255a0dbccfe2f7774c6f71c260715",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "acceptance": {
+      "accepted_root": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+      "all_original_output_bytes_verified": true,
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 1689,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/48/48ae303993b9cec39fb2beea71331180f34ad51e1ab37b7dd87315c9189c9791",
+        "schema_version": 2,
+        "sha256": "48ae303993b9cec39fb2beea71331180f34ad51e1ab37b7dd87315c9189c9791",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "checks": 17,
+      "execution": "completed",
+      "fresh_restored_log_bytes_checked_twice": true,
+      "kind": "timelearner_current_CLI_routes_independent_primary_reader",
+      "main_sha256": "6562528efdecb115c10297782bcdff1390a858635564eefd85fe78c0e2284817",
+      "members": 47,
+      "new_CLI_checks": 0,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "original_paths_required": false,
+      "restoration": {
+        "archive_members_verified": 47,
+        "archive_sha256": "a761a2dc5e4b4819b20ec5835d7cb06bb0c590e5be9b0355434df6e091d1a4bc",
+        "compatibility": null,
+        "kind": "timelearner_native_bundle_restoration",
+        "native_execution_attested": false,
+        "omitted_redundant_aliases": [],
+        "retained_regular_files": 47,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "source_archive_modified": false
+      },
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "whole_stage9_accepted": false
+    }
+  },
+  "initial_archive_failure_preserved": "r1 unsupported1MiB LZMA dictionary, before packing;8MiB r2 succeeded without repeating CLI checks.",
+  "initial_independent_failure_preserved": "r1 restored47 files, fresh CIFS log metadata failed strict file_record; r2 two full new-copy log reads against archived length/SHA succeeded. Original source checks unchanged.",
+  "new_Native_calls": 0,
+  "new_Train": false,
+  "whole_stage9_accepted": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}
