@@ -450,8 +450,10 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
         classification_recomputed=False,archive_provenance_reaudited_by_renderer=False,
         visually_reviewed=False)
     result['html_viewer']=_index(output,records,observation_root=root)
-    (output/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',
-                                      encoding='utf-8',newline='\n')
+    # This file is newly created by the renderer. Settle its own CIFS attributes
+    # before a strict cache collector reads it; immutable sources stay strict.
+    from ..generated_metadata import write_json_record
+    write_json_record(output/'manifest.json',result,output_root=output)
     return result
 
 
