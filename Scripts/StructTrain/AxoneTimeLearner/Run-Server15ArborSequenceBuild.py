@@ -1,0 +1,85 @@
+"""Compile an exact prepared P8 SDK with one compiler; execute no models."""
+import argparse
+import json
+import os
+import socket
+import subprocess
+import sys
+import traceback
+from pathlib import Path
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root-commit', required=True)
+    p.add_argument('--output', type=Path, required=True)
+    a = p.parse_args()
+    assert socket.gethostname().upper() == 'AQUA3060'
+    ctl = Path(r'C:\Projects\nmsdk-axone-control')
+    data = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
+    sdk = Path(r'C:\Projects\nmsdk-axone-sdks')/a.root_commit[:8]
+    assert a.output.resolve().is_relative_to(ctl) and not a.output.exists()
+    a.output.mkdir(parents=True)
+    git = r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe'
+    os.environ['PATH'] = str(Path(git).parent)+os.pathsep+os.environ.get('PATH','')
+    sys.path[:0] = [str(sdk), str(sdk/'Scripts/StructTrain/AxoneTimeLearner')]
+    from Scripts.StructTrain.TimeLearner.runtime import source_closure
+    import generate_arbor_managed_sequence_contract as declaration
+    state = dict(kind='axone_arbor_sequence_build', root_commit=a.root_commit, finished=False,
+        complete=False, full_sdk_compiled=False, models_executed=False, compiler_jobs=1, phase='preflight')
+
+    def save():
+        (a.output/'result.json').write_text(json.dumps(state, indent=2)+'\n')
+
+    save()
+    try:
+        before = source_closure(sdk)
+        assert before['root']['head'] == a.root_commit and all(v['status']=='' for v in before.values())
+        raw = subprocess.check_output([git,'-C',str(sdk),'show',a.root_commit+':Scripts/StructTrain/AxoneTimeLearner/'+Path(__file__).name], creationflags=0x08000000)
+        assert raw == Path(__file__).read_bytes().replace(b'\r\n',b'\n')
+        for name, value in declaration.contracts(sdk).items():
+            actual = json.loads((sdk/name).read_bytes())
+            declaration.validate(actual, sdk)
+            assert actual == value
+        state.update(source_before=before, phase='full_sdk_build')
+        save()
+        short = a.root_commit[:8]
+        build = Path(r'C:\Projects\nmsdk-axone-builds')/(short+'-arbor-sequence-release-01')
+        runtime = data/'Runtime'/(short+'-arbor-sequence-release-01')
+        evidence = data/'Builds'/('build-arbor-sequence-'+short+'-01')
+        assert all(not x.exists() for x in (build,runtime,evidence))
+        settings = dict(Action='all',VcpkgRoot=r'C:\Projects\vcpkg-5cad',QtRoot=r'C:\Qt\5.15.2\msvc2019_64',
+            CMakeExecutable=r'C:\Qt\Tools\CMake_64\bin\cmake.exe',NinjaExecutable=r'C:\Qt\Tools\Ninja\ninja.exe',
+            BuildRoot=str(build),RuntimeRoot=str(runtime),DependencyRoot=r'C:\Projects\nmsdk-axone-deps\v143-5cad-localqt-tests',
+            EvidenceRoot=str(evidence),PythonExecutable=sys.executable,Jobs=1,
+            PreflightTargets=['Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborManagedSequence.cpp.obj',
+                'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborTrainingBinding.cpp.obj',
+                'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj'])
+        # A JSON settings file and PowerShell splatting preserve real named
+        # parameters and the string array across the native command boundary.
+        settings_path = a.output/'build-settings.json'
+        settings_path.write_text(json.dumps(settings,indent=2)+'\n')
+        wrapper = a.output/'invoke-build.ps1'
+        profile = str(sdk/'Scripts/StructTrain/AxoneTimeLearner/Build-Server15.ps1')
+        wrapper.write_text("$ErrorActionPreference='Stop'\n$settings=@{}\n$p=Get-Content -LiteralPath '"+str(settings_path)+"' -Raw | ConvertFrom-Json\nforeach($v in $p.PSObject.Properties){$settings[$v.Name]=$v.Value}\n& '"+profile+"' @settings\nif($LASTEXITCODE){exit $LASTEXITCODE}\n")
+        with (a.output/'build.stdout.log').open('xb') as stdout, (a.output/'build.stderr.log').open('xb') as stderr:
+            result = subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(wrapper)], stdout=stdout, stderr=stderr, creationflags=0x08000000)
+        state['build_profile_returncode'] = result.returncode
+        state['source_after'] = source_closure(sdk)
+        save()
+        assert state['source_after'] == before
+        assert result.returncode == 0
+        actual = json.loads((evidence/'build-result.json').read_bytes())
+        assert actual['completed'] and actual['error'] is None
+        assert all(actual[k]==0 for k in ('configure_exit','build_exit','deployment_exit'))
+        assert len(actual['preflight_exits'])==3 and all(r['exit_code']==0 for r in actual['preflight_exits'])
+        state.update(complete=True,full_sdk_compiled=True,phase='compiled_native_acceptance_pending')
+    except Exception:
+        state['error'] = traceback.format_exc()
+    state['finished'] = True
+    save()
+    return 0 if state['complete'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
