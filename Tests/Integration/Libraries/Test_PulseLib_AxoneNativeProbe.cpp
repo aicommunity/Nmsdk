@@ -808,6 +808,7 @@ TEST_F(AxoneArborAttachmentCheck, DifferentPreparedClockCannotBeSilentlyResample
 
 #include "../Support/AxoneArborTrainingBindingChecks.inc"
 #include "../Support/AxoneArborManagedSequenceChecks.inc"
+#include "../Support/AxoneArborLocalRetentionChecks.inc"
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
     NmsdkTools::OneShotPulseSourceGuard guard;EXPECT_FALSE(guard.Unchanged(source.Get()));
