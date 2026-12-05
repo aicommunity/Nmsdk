@@ -8,7 +8,7 @@ PREFIX='P6Main/AxoneMainEvaluation.ImportsCalibratesAndEvaluatesDeclaredOutcome/
 PROFILE='P6-main-unstarted-three-node-v1'
 NODES=('AQUA3060','RYZEN7-5825U','MINIPC')
 PRODUCERS=('Run-AxonePeerMainEvaluationWorker.py','peer_main_evaluation.py','peer_main_group_admission.py',
-    'qualified_axone_runtime.py','node_archive_drive.py','Seal-Server15Attempt.py')
+    'qualified_axone_runtime.py','node_archive_drive.py','shared_archive_reader.py','Seal-Server15Attempt.py')
 
 def need(v,reason):
     if not v:raise ValueError('peer_main_evaluation_'+reason)
@@ -88,3 +88,23 @@ def select(plan,state,qualified_nodes):
 
 def reference_record(raw,path):
     raw=raw.replace(b'\r\n',b'\n');return dict(workspace_path=path,canonical_lf_bytes=len(raw),canonical_lf_sha256=hashlib.sha256(raw).hexdigest())
+
+def contract_valid(value,original,declaration,review,first_ids):
+    need(value.get('kind')=='axone_peer_main_native_contract'and type(value.get('schema_version'))is int and value['schema_version']==1 and
+        value.get('compiled_root_commit')==ROOT and value.get('runtime_profile')=='main_peers'and value.get('protocol_id')==PROFILE and
+        value.get('execution_node')in NODES,'native_contract_scope')
+    review_valid(review,first_ids);case=original['id'];ordinal=declaration['ordinal']
+    need(case not in first_ids and value['case_id']==declaration['id']==case and value['attempt_id']==label(ordinal)and
+        value['expected_test_ids']==[PREFIX+case]and value['execution_limits']==declaration['execution_limits']and
+        value['condition_record']==declaration['original_configuration_record']and value['training_binding']==original['training_binding'],'native_exact_case')
+    need(declaration['kind']=='axone_peer_main_first_execution_condition'and declaration['runtime_execution_allowed']is False and
+        declaration['scientific_configuration_modified']is False and declaration['original_execution_limits']==original['execution_limits']and
+        declaration['corpus_record']==original['corpus_record']and declaration['source_condition_record']==original['source_condition_record'],'native_immutable_science')
+    limits=deepcopy(original['execution_limits']);limits['maximum_wall_seconds']=86400
+    need(value['execution_limits']==limits and limits['maximum_memory_bytes']==1024**3 and
+        value['training_repeated']is False and value['native_retries_allowed']is False and value['maximum_parallel_native_workers']==10,'native_only_wall_change')
+    need(re.fullmatch('[0-9a-f]{40}',value['producer_root_commit'])and re.fullmatch('[0-9a-f]{64}',value['runtime_fingerprint']),'native_producer_runtime')
+    records=value['producer_records'];need(len(records)==len(PRODUCERS)and {r['workspace_path']for r in records}==
+        {'Scripts/StructTrain/AxoneTimeLearner/'+name for name in PRODUCERS},'native_exact_producers')
+    for r in records:need(type(r['canonical_lf_bytes'])is int and r['canonical_lf_bytes']>0 and re.fullmatch('[0-9a-f]{64}',r['canonical_lf_sha256']),'native_producer_record')
+
