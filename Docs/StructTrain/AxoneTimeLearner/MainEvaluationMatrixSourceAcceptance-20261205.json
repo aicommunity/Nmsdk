@@ -1,0 +1,189 @@
+{
+  "kind": "axone_main_p6_matrix_source_acceptance",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "source_root_commit": "33319eb3fcd17369f53a93e862383020b7ae3c04",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_matrix.py",
+      "canonical_lf_bytes": 8782,
+      "canonical_lf_sha256": "6b25f0ff814444e4e6bb300c3e9dc3373d6fff560dbe4851e877e67651a05887",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-matrix-196-source-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_matrix.py",
+        "bytes": 8782,
+        "sha256": "6b25f0ff814444e4e6bb300c3e9dc3373d6fff560dbe4851e877e67651a05887"
+      }
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15MainEvaluationBatch.py",
+      "canonical_lf_bytes": 7313,
+      "canonical_lf_sha256": "a75979b545221b8b5be2288fa134fc5815af66d7094af1a6b9a7039cac00582e",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-matrix-196-source-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15MainEvaluationBatch.py",
+        "bytes": 7313,
+        "sha256": "a75979b545221b8b5be2288fa134fc5815af66d7094af1a6b9a7039cac00582e"
+      }
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15MainEvaluationMatrix.py",
+      "canonical_lf_bytes": 7229,
+      "canonical_lf_sha256": "44d3c0b1777941659effab205ea1757b4288b1c153dd4859f25f87b772c0473f",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-matrix-196-source-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15MainEvaluationMatrix.py",
+        "bytes": 7229,
+        "sha256": "44d3c0b1777941659effab205ea1757b4288b1c153dd4859f25f87b772c0473f"
+      }
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15P6PreparedBuild.py",
+      "canonical_lf_bytes": 5311,
+      "canonical_lf_sha256": "d4d3de7c3aff09c7f6b5487a14135d61f4caf247420b3e817f79f5b37623fa90",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-matrix-196-source-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15P6PreparedBuild.py",
+        "bytes": 5311,
+        "sha256": "d4d3de7c3aff09c7f6b5487a14135d61f4caf247420b3e817f79f5b37623fa90"
+      }
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_main_evaluation_matrix.py",
+      "canonical_lf_bytes": 3480,
+      "canonical_lf_sha256": "9beb75076a6795ae76e6afd90cfd1a78d07a16a5e3dc5d90b382a1c707a62618",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-matrix-196-source-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\test_main_evaluation_matrix.py",
+        "bytes": 3480,
+        "sha256": "9beb75076a6795ae76e6afd90cfd1a78d07a16a5e3dc5d90b382a1c707a62618"
+      }
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p6_prepared_build.py",
+      "canonical_lf_bytes": 3142,
+      "canonical_lf_sha256": "4cb38c02af108880d9ab9b4113549a1e5405effe99c1c968462641175746afa7",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-matrix-196-source-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\test_p6_prepared_build.py",
+        "bytes": 3142,
+        "sha256": "4cb38c02af108880d9ab9b4113549a1e5405effe99c1c968462641175746afa7"
+      }
+    }
+  ],
+  "unit_tests": 13,
+  "tests": [
+    {
+      "test_file": "test_main_evaluation_matrix.py",
+      "tests": 7,
+      "owned_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-6a012c2d-1c0c-4c97-b8d7-2a94d2b3bd73",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409118537644350",
+          "exit_filetime": "134409118541910102",
+          "kernel_time_100ns": "781250",
+          "user_time_100ns": "1250000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.5271444000536576
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\main-p6-196-matrix-tests-02\\stderr.log",
+        "bytes": 110,
+        "sha256": "b961385b93e834e4c5b5e84abb023a4fa6e9116dbdb7fce0d028e08b9c5787f8"
+      }
+    },
+    {
+      "test_file": "test_p6_prepared_build.py",
+      "owned_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-9e73beb2-2523-4848-a038-3a3bb118464d",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409114492900823",
+          "exit_filetime": "134409114498280312",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "1718750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.6772477999329567
+      },
+      "tests": 6,
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\main-p6-196-build-guards-tests-01\\stderr.log",
+        "bytes": 109,
+        "sha256": "dc83b92d2f0902a3410db939976ab55e08ab13b3bff19f346422d4df39d97ea6"
+      }
+    }
+  ],
+  "unbound_cli_control": {
+    "kind": "axone_main_p6_matrix_unbound_cli_control",
+    "schema_version": 1,
+    "analysis_complete": true,
+    "owned_worker": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-9698ddc1-c9a2-45bf-bdf2-c432ba1bb32f",
+      "all_processes_closed": true,
+      "execution": "process_error",
+      "validity": "valid",
+      "returncode": 1,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134409115080698265",
+        "exit_filetime": "134409115095291360",
+        "kernel_time_100ns": "1718750",
+        "user_time_100ns": "3750000"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 1.5455752999987453
+    },
+    "models_executed": false,
+    "build_started": false,
+    "primary_claims_unchanged": true,
+    "output_not_created": true
+  },
+  "compiled_sdk_root": "3b311fbefe3e79be936a25271cb6a2340bc5e0f7",
+  "deferred_build_producer_root": "6e007140ef20ebb5080880b306578474186938f0",
+  "deferred_build_state": {
+    "kind": "axone_prepared_p6_build_controller",
+    "schema_version": 1,
+    "root_commit": "3b311fbefe3e79be936a25271cb6a2340bc5e0f7",
+    "producer_root": "6e007140ef20ebb5080880b306578474186938f0",
+    "finished": false,
+    "complete": false,
+    "phase": "waiting_for_p4_native_closure",
+    "models_executed": false,
+    "main_p6_executed": false
+  },
+  "matrix_models_executed": false,
+  "first_real_p6_group_reviewed": false,
+  "scope": "Finite plan and start guards only; actual P6 batch execution remains unverified"
+}
