@@ -1,0 +1,127 @@
+{
+  "kind": "timelearner_Branch_Rs_additional_LT_INITIAL_diagnostic_selected_visual_acceptance",
+  "schema_version": 1,
+  "UTC": "2026-12-05T03:43:58.366545+00:00",
+  "source": "FinalBranchRsAdditionalLTInitialDiagnostic-20261205.json",
+  "actual_evaluation_job": "Jump12-final-BranchRs-AdditionalLT-initial-DATA4-diagnostic8-20261205-r1",
+  "source_model_revision": "4df3fa5e99a7175f6631f7be82d5bb659f8b9a70494a5f64192554688eb3c647",
+  "final_model_equals_initial": true,
+  "training_outcome": "BudgetExhausted",
+  "completed_boundary": false,
+  "protocol": "historical_same_matrix",
+  "independent_holdout": false,
+  "effective_threshold": 0.004377539921958995,
+  "threshold_really_confirmed": true,
+  "Test_counts": {
+    "FN": 0,
+    "FP": 6,
+    "TN": 1,
+    "TP": 1,
+    "accuracy": 0.25,
+    "foil_response_rate": 0.8571428571428571,
+    "foils": 7,
+    "target_hit_rate": 1.0,
+    "target_trials_with_outside_spikes": 0,
+    "targets": 1
+  },
+  "target_lags_from_final_input": [
+    -0.387
+  ],
+  "independent_reader": {
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 22462,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/23/2305ec9385b9131d9661783d710b977c6e7c8092b645a903fa9229632c62a231",
+      "schema_version": 2,
+      "sha256": "2305ec9385b9131d9661783d710b977c6e7c8092b645a903fa9229632c62a231",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "receipt_record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1/receipt.json",
+      "sha256": "2305ec9385b9131d9661783d710b977c6e7c8092b645a903fa9229632c62a231",
+      "size": 22462
+    },
+    "members": 1598,
+    "expanded_bytes": 530055702,
+    "observations": 24,
+    "metrics_recomputed_equal": true,
+    "figure_sets": 48,
+    "cache": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1",
+    "negative_source_bindings": {
+      "checks": {
+        "wrong_model_revision": "matched_reader_DATA4_model_or_history_changed",
+        "wrong_source_sha256": "matched_reader_DATA4_original_source_bytes:physical_DATA"
+      },
+      "execution": "completed",
+      "new_Native_calls": 0,
+      "new_Train": false
+    }
+  },
+  "cache_manifest": {
+    "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1/cache.json",
+    "size": 95673,
+    "sha256": "77311b56ae34a016c74f3c8a1fd6c9c788ecc0606752ace1499f3fb9d2e28f6f"
+  },
+  "selected_figures": [
+    {
+      "label": "soma-TP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-0-positive-full.png",
+      "size": 98460,
+      "sha256": "d2f4435672a2dc162bc64e2115276cdc2260f9d8425defa6009ad5844071d165",
+      "local_copy": "E:/Science-Repo/TimeLearner-Documents/2026-12-05-branch-rs-additional-lt-initial-selected-qa-a1/soma-TP.png",
+      "actual_visual_review": true
+    },
+    {
+      "label": "soma-FP",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-1-positive-full.png",
+      "size": 94757,
+      "sha256": "84355b57022e5630e632d2e09d9650e26028b1c7852824da7c44b4ef72c9be85",
+      "local_copy": "E:/Science-Repo/TimeLearner-Documents/2026-12-05-branch-rs-additional-lt-initial-selected-qa-a1/soma-FP.png",
+      "actual_visual_review": true
+    },
+    {
+      "label": "soma-TN",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1/soma/test-phasea-row-3-positive-full.png",
+      "size": 91360,
+      "sha256": "9ba3c19b0a9ab36e2c26424ddaf570b9c56d69d22628a5fb03640c0907685c91",
+      "local_copy": "E:/Science-Repo/TimeLearner-Documents/2026-12-05-branch-rs-additional-lt-initial-selected-qa-a1/soma-TN.png",
+      "actual_visual_review": true
+    },
+    {
+      "label": "lt-TP-full",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1/lt/test-phasea-row-0-positive-full.png",
+      "size": 100185,
+      "sha256": "ba83ef919334b7a21fe0141acf634cdca911561062fd5f09413a33809b8ef27a",
+      "local_copy": "E:/Science-Repo/TimeLearner-Documents/2026-12-05-branch-rs-additional-lt-initial-selected-qa-a1/lt-TP-full.png",
+      "actual_visual_review": true
+    },
+    {
+      "label": "lt-TP-detail",
+      "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/cache/timelearner/Worker4-final-BranchRs-AdditionalLT-initial-DATA4-independent24-gallery48-20261205-r1/lt/test-phasea-row-0-native-detail.png",
+      "size": 122159,
+      "sha256": "3473d06142bdde7a2ac888c191516dae3b769138a08ff5cbc7a1c5102e1f73c1",
+      "local_copy": "E:/Science-Repo/TimeLearner-Documents/2026-12-05-branch-rs-additional-lt-initial-selected-qa-a1/lt-TP-detail.png",
+      "actual_visual_review": true
+    }
+  ],
+  "selected5_manually_reviewed": true,
+  "all48_figures_manually_reviewed": false,
+  "visual_findings": [
+    "Full2s response and four actual input timestamps retained; one Soma channel in this Branch model.",
+    "Native target event93ms after first input,387ms before last input; labelled premature.",
+    "FP and TN figures selected by actual classification IDs, not row positions.",
+    "LT native detail retains actual recorded samples, true threshold and negative recharge; no downsampling.",
+    "Headings, axes and full positive response are readable."
+  ],
+  "classification_of_a_learned_neuron_attested": false,
+  "user_working_example_TP1_TN2": false,
+  "timing_success": false,
+  "causal_LT_effect_attested": false,
+  "new_Train": false,
+  "whole_plan_complete": false,
+  "scientific_verdict": null
+}

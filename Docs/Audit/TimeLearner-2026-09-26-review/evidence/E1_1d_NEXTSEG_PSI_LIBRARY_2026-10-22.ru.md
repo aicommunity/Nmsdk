@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.1d — библиотека импульсных откликов NextSegInh / PSI vs passive (scoped)
@@ -6,7 +9,7 @@
 
 **Политика источников:** офлайн dual-channel Euler, повторяющий `NPulseChannel`/`NPulseSynapse` (тот же каркас, что `cable_model`). Passive-ветка **бит-в-бит** совпадает с бинарём `cable` (rel peak ≲ 10⁻⁹ на L ∈ {1,4,10,25}). PSI: `PresynapticInhibitionConductance` с **k = 2.5** (как W01 `PSI25` / Preinh2_5) и `OutputConstData = 4k/R`. NextSegInh: Exc на tip L, Inh на **L+1** (дистальнее tip), `Rm_inh = 1e8` → τ_inh = 100 мс, `R_inh = SynapseResistanceBase = 8.6e7`; soma amp = `SumPotential` = Vexc+Vinh. **Console:** prepare `tl_probe_kernels` для Classic PSIoff/PSI25 (L = 10,4,1,25) прошёл `wiring_ok`, но живой `-t 8` завис на росте `posttune_mid_dbg.txt` / warning Resistance bounds — **якоря Console в этот turn не сняты** (см. `$REPORTS/E1_1d_20261022/CONSOLE_HANG_NOTE.txt`). Branch NextSegInh probe через `tl_probe_kernels` **не** поддержан (Classic-only). G1 RERUN / F1b cold / KeepDone **не** трогались.
 
-**Машиночитаемый срез:** [`E1_1d_NEXTSEG_PSI_LIBRARY_2026-10-22.tsv`](E1_1d_NEXTSEG_PSI_LIBRARY_2026-10-22.tsv) (45 строк = 5 L × 3 TipR × 3 mod). Инструмент: [`tools/e1_1d_nextseg_psi_library.py`](tools/e1_1d_nextseg_psi_library.py). База docs: HEAD до коммита — E1.5 **`f9e83bf8c`**.
+**Машиночитаемый срез:** [`E1_1d_NEXTSEG_PSI_LIBRARY_2026-10-22.tsv`](E1_1d_NEXTSEG_PSI_LIBRARY_2026-10-22.tsv) (45 строк = 5 L × 3 TipR × 3 mod). Инструмент: [`tools/e1_1d_nextseg_psi_library.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_1d_nextseg_psi_library.py). База docs: HEAD до коммита — E1.5 **`f9e83bf8c`**.
 
 **Группировка:** Trainer×Mode → Span → NeuronModel → Mod — для probe-физики Trainer/Span/PostTune **N/A**; ниже **NeuronModel = AsymRm → Mod ∈ {passive, psi_k2_5, nextseg} → L**. Конфиги Train/Test: **N/A** (offline); для острова Branch ссылки-ориентиры: [Train nextseg](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_nextseginh_C1e9/Train) · [Test nextseg](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_nextseginh_C1e9/Test); Classic PSI шаблон [Train PSI25](../../../../Bin/Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N1_PSI25/Train) · [Test PSI25](../../../../Bin/Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N1_PSI25/Test).
 

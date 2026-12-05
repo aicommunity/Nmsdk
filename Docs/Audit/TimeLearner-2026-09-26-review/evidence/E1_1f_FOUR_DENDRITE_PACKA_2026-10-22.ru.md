@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.1f — 4-дендритная Pack-A суперпозиция IR (offline)
@@ -6,7 +9,7 @@
 
 **Политика источников:** dual-channel Euler как E1.1d/e (`NPulseChannel`/`NPulseSynapse`). Два drive-режима: **`per_input`** (дендрит k получает только спайк в момент паттерна p[k] — семантика TimeLearner) и **`full_train`** (каждый tip получает всю 4-спайковую пачку — семантика `classic_full` / E1.4 cable). Reference-строка `ideal_inh_proxy` — matched-filter τ = 0.5 мс через `cable_model` (тот же код, что E1.4).
 
-**Машиночитаемый срез:** [`E1_1f_FOUR_DENDRITE_PACKA_2026-10-22.tsv`](E1_1f_FOUR_DENDRITE_PACKA_2026-10-22.tsv) (8 строк = 2 drive × {proxy + 3 mod}). Инструмент: [`tools/e1_1f_four_dendrite_packa.py`](tools/e1_1f_four_dendrite_packa.py). База: HEAD с E1.1e **`2adf0cd35`** / E1.4 **`e9a0808c8`**.
+**Машиночитаемый срез:** [`E1_1f_FOUR_DENDRITE_PACKA_2026-10-22.tsv`](E1_1f_FOUR_DENDRITE_PACKA_2026-10-22.tsv) (8 строк = 2 drive × {proxy + 3 mod}). Инструмент: [`tools/e1_1f_four_dendrite_packa.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_1f_four_dendrite_packa.py). База: HEAD с E1.1e **`2adf0cd35`** / E1.4 **`e9a0808c8`**.
 
 **Группировка:** Trainer×Mode → Span → NeuronModel → Mod — offline probe Trainer/PostTune **N/A**; Span **25 мс Pack-A**; **NeuronModel = AsymRm → Mod ∈ {ideal_inh_proxy, passive, psi_k2_5, nextseg} → drive**. Конфиги Train/Test (ориентир острова): [Train nextseg](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_nextseginh_C1e9/Train) · [Test nextseg](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_nextseginh_C1e9/Test); gen-контроль тех же L/TipR: [Train gen](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_gen_C1e9/Train) · [Test gen](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_gen_C1e9/Test).
 

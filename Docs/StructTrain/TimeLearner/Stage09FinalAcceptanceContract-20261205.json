@@ -1,0 +1,35 @@
+{
+  "kind": "timelearner_stage9_final_candidate_acceptance_contract",
+  "schema_version": 1,
+  "UTC": "2026-12-05T04:19:41.071531+00:00",
+  "original_stage9_scope_retained": true,
+  "source_root_before_final_flag": "cb970d83270cd9d9d9b76d3b4bc77b00e22c114f",
+  "Bin": "74d1ca746fe2606e4b54b2b9ef873db0cd3d7b93",
+  "manifest_declares_complete": true,
+  "retired": 460,
+  "moved": 7,
+  "total": 467,
+  "current_scope_source_evidence": [
+    "GenericScriptScopeReview-20261205.json",
+    "Final63ScriptSourceReview-20261205.json",
+    "HistoricalScriptLinkRepair-20261205.json",
+    "ScriptRetrievalRevisionRefresh-20261205.json"
+  ],
+  "current_CLI_evidence": "CurrentExperimentEntryPointsAcceptance-20261205.json",
+  "prior_runtime_acceptance": "Final467ScriptRetirementServerAcceptance-20261205.json",
+  "remaining_check": {
+    "requirement": "Production history verify-migration on exact final candidate and declared complete flag; one retired CSV path restored must fail; Root/Bin/Pulse fixture Git metadata unchanged.",
+    "expected_source_records": 467,
+    "expected_manifest_complete": true,
+    "new_Train_or_Native_calls": 0,
+    "permitted_control_packet_parents": [
+      "Worker4-migration400-production-cli-20261203",
+      "Worker4-migration463-production-cli-20261205-r1",
+      "Worker4-migration467-production-cli-20261205-r1"
+    ]
+  },
+  "whole_stage9_accepted": true,
+  "whole_plan_complete": false,
+  "scientific_verdict": null,
+  "acceptance": "Stage09Accepted-20261205.json"
+}

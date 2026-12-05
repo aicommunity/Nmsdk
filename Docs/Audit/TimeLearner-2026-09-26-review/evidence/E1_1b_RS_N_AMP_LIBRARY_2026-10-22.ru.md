@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.1b — библиотека amp / Rs / N (scoped, после E1.1 timing PARTIAL)
@@ -6,7 +9,7 @@
 
 **Политика источников:** строки peak / t_peak / FWHM — офлайн [`plans/AGENT_PLAN_2026-10-20/tools/cable_model`](../plans/AGENT_PLAN_2026-10-20/tools/cable_model/) (бинарь локальный, **не** в git). Калибровка амплитуды по E1.0 PARTIAL ([`E1_0_CABLE_VS_CONSOLE_2026-10-22.ru.md`](E1_0_CABLE_VS_CONSOLE_2026-10-22.ru.md)): для Gen **peak_calibrated = peak_model / 1.067**; для AsymRm **peak_calibrated = peak_model × 1.46** (oracle-множитель к пассивному Rm = 1 × 10⁷; замена Rm → 1 × 10⁸ в cable **не** воспроизводит Console). Gen **L = 50** помечен **model_only / DEBT-C1-silent-soma** (Console amp invalid). G1 RERUN **не** стартовал; новых Console-якорей amp не снимали.
 
-**Машиночитаемый срез:** [`E1_1b_RS_N_AMP_LIBRARY_2026-10-22.tsv`](E1_1b_RS_N_AMP_LIBRARY_2026-10-22.tsv) (112 строк = 64 Rs + 48 N). Повторяемость: [`tools/e1_1b_rs_n_amp_library.py`](tools/e1_1b_rs_n_amp_library.py). База docs: E1.1 **`190543c4a`**.
+**Машиночитаемый срез:** [`E1_1b_RS_N_AMP_LIBRARY_2026-10-22.tsv`](E1_1b_RS_N_AMP_LIBRARY_2026-10-22.tsv) (112 строк = 64 Rs + 48 N). Повторяемость: [`tools/e1_1b_rs_n_amp_library.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_1b_rs_n_amp_library.py). База docs: E1.1 **`190543c4a`**.
 
 **Группировка (probe-only):** Trainer×Mode → Span → NeuronModel → Mod — **N/A** (нет Train/Test / PostTune). Ниже результаты сгруппированы по **NeuronModel → slice (Rs|N) → L**.
 

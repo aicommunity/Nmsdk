@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.4 — предсказатель разделимости (офлайн суперпозиция ядер)
@@ -6,7 +9,7 @@
 
 **Иерархия (канон):** результаты ниже сгруппированы Trainer×Mode → Span → NeuronModel → Mod; в каждой строке — ссылки Train/Test. Источник L/TipR — стабильные строки [`E2_matrix_2026-10-21.tsv`](E2_matrix_2026-10-21.tsv) (и G1 W01 exit-clean для Classic×N0); Console-метка PASS/FAIL — fires/`Цель` из E2 / POSTTUNE_FIX / G1 vs C2.
 
-**Инструмент:** [`tools/e1_4_separability_predictor.py`](tools/e1_4_separability_predictor.py) + `cable_model` (`τ=10 мс`, `D=1 мс`, AsymRm). Машиночитаемо: [`E1_4_SEPARABILITY_PREDICTOR_2026-10-22.tsv`](E1_4_SEPARABILITY_PREDICTOR_2026-10-22.tsv), [`E1_4_SEPARABILITY_PREDICTOR_2026-10-22.json`](E1_4_SEPARABILITY_PREDICTOR_2026-10-22.json).
+**Инструмент:** [`tools/e1_4_separability_predictor.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_4_separability_predictor.py) + `cable_model` (`τ=10 мс`, `D=1 мс`, AsymRm). Машиночитаемо: [`E1_4_SEPARABILITY_PREDICTOR_2026-10-22.tsv`](E1_4_SEPARABILITY_PREDICTOR_2026-10-22.tsv), [`E1_4_SEPARABILITY_PREDICTOR_2026-10-22.json`](E1_4_SEPARABILITY_PREDICTOR_2026-10-22.json).
 
 ## Метод (PARTIAL: измеренные NextSegInh/PSI ещё PENDING)
 

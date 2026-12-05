@@ -1,7 +1,7 @@
 {
   "kind": "timelearner_final_ClassicNsFast3_interrupted_publication_and_native_recovery",
   "schema_version": 1,
-  "UTC": "2026-12-05T02:56:16.240230+00:00",
+  "UTC": "2026-12-05T03:43:58.366545+00:00",
   "source_job": "M40-final-Classic-Ns-Fast3-cold-20261204-r1",
   "source_records": {
     "physical-snapshots.json": {
@@ -324,7 +324,40 @@
   "baseline_job": "Jump12-final-ClassicNs-Fast3-DATA4-baseline8-20261205-r1",
   "baseline_control_commit": "e69e32f646929768f11ee923d23f8400eb91b323",
   "baseline_last_observed": {
-    "unit": "MainPID=94136\nActiveState=active\nInvocationID=54e1ab4fcec94a97bba42fdaa265c29b\n"
+    "complete_observations": 8,
+    "counts": {
+      "FN": 1,
+      "FP": 0,
+      "TN": 7,
+      "TP": 0,
+      "accuracy": 0.875,
+      "foil_response_rate": 0.0,
+      "foils": 7,
+      "target_hit_rate": 0.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "execution": "completed",
+    "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+    "no_new_Train": true,
+    "real_threshold_confirmation_pending": true,
+    "run_manifest": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-DATA4-baseline8-20261205-r1/baseline/run-manifest.json",
+      "sha256": "297934394c6a29c2ea0cfa934e2a9155fb52e22aa1d4cc74450617122053ffb3",
+      "size": 64705
+    },
+    "scientific_verdict": null,
+    "source_Native_execution": "timeout",
+    "source_Native_provenance": "incomplete_loaded_files",
+    "source_failure_preserved": true,
+    "source_training_outcome": "budget_exhausted",
+    "threshold_proposal": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-DATA4-baseline8-20261205-r1/threshold-proposal.json",
+      "sha256": "1b9fd9fb61b2b1e139df52a4c94a25c09aebee5bbbdac5676512ce141519ccaf",
+      "size": 6487
+    },
+    "training_certificate_transferred": false,
+    "validity": "valid_diagnostic_frozen_baseline"
   },
   "auxiliary_baseline_controller_ceiling_correction": {
     "before": {
@@ -358,5 +391,326 @@
   "training_certificate_created": false,
   "classification_result_available": false,
   "whole_plan_complete": false,
-  "scientific_verdict": null
+  "scientific_verdict": null,
+  "first_snapshot_UTC": "2026-12-05T02:56:16.240230+00:00",
+  "source_primary_first_dispatch_is_historical": true,
+  "source_primary_current": {
+    "job_id": "M40-final-ClassicNs-Fast3-interrupted-source-primary-20261205-r2",
+    "control_commit": "c335fd7639828ac8e91d281e1aaa320ac25557ce",
+    "request_sha256": "6c65ebfcf11620fab88cc80c572310ead8f54b21693f47059031acd2aab62773",
+    "terminal": {
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2897,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/6b/6b5a1f16337eb39392f53a81a7e2746487dccb8ca5b53ef1343e020281d6a16d",
+        "schema_version": 2,
+        "sha256": "6b5a1f16337eb39392f53a81a7e2746487dccb8ca5b53ef1343e020281d6a16d",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "execution": "completed",
+      "expanded_bytes": 2757406186,
+      "members": 1619,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "original_failure_preserved": true,
+      "scientific_verdict": null,
+      "validity": "byte_and_closure_only_all_available_interrupted_source"
+    },
+    "catalogue": {
+      "all_available_files_retained": true,
+      "expanded_bytes": 2757406186,
+      "full_final_training_history_audit_complete": false,
+      "independent_restoration_complete": false,
+      "kind": "timelearner_interrupted_ClassicNsFast3_complete_available_primary",
+      "members": 1619,
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "objects": {
+        "bundle.json": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 312526,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/df/dfb8c260db8de9922ef29bced184810472009a7354802fdaecd4998a45a92531",
+          "schema_version": 2,
+          "sha256": "dfb8c260db8de9922ef29bced184810472009a7354802fdaecd4998a45a92531",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        },
+        "primary.tar.xz": {
+          "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+          "bytes": 44086468,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "archive/objects/sha256/e5/e5f4ca10eb8c71472aa1e16badaf4db2df2bf2a380fb867a009011d33823c02e",
+          "schema_version": 2,
+          "sha256": "e5f4ca10eb8c71472aa1e16badaf4db2df2bf2a380fb867a009011d33823c02e",
+          "storage": {
+            "kind": "nmsdk_structtrain_shared_working_data",
+            "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+          }
+        }
+      },
+      "observed_probes": 434,
+      "original_Native_execution": "timeout",
+      "original_Native_runtime_provenance": "incomplete_loaded_files",
+      "original_training_outcome": "budget_exhausted",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_control_commit": "bf3a3ce144293994acbcf635d5b54cf971dd2abd",
+      "source_files_deleted": false,
+      "source_job": "M40-final-Classic-Ns-Fast3-cold-20261204-r1",
+      "source_model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+      "source_records": {
+        "train-job.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train-job.json",
+          "sha256": "d9ef9a62bda00554eaffb3a6880d55ebac95b76a8b05f2435fd2e136de5cb06e",
+          "size": 674042
+        },
+        "train/native/train_physical_model_data.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train/native/train_physical_model_data.json",
+          "sha256": "2f61fe0fb68c653075481141f4fbf683dff083c7c34e4bd2b15585ce55ca41c9",
+          "size": 20788697
+        },
+        "train/process/result.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/experiments/timelearner/M40-final-Classic-Ns-Fast3-cold-20261204-r1/train/process/result.json",
+          "sha256": "568b871d9c835f913853c4231bd017193e0f26ab1f79ff15ac45fab569093f63",
+          "size": 4329
+        }
+      },
+      "source_training_certificate_created": false
+    },
+    "prior_r1_refusal": "available_primary_source_byte_bound; 2GiB read cap did not admit original2756596513 bytes. New r2 explicitly4GiB source read bound; compressed workspace2GiB and4GiB new Data2 writes."
+  },
+  "source_primary_independent": {
+    "job_id": "Worker4-ClassicNsFast3-interrupted-source-independent-20261205-r1",
+    "control_commit": "2b4d0d378735650f1c35becd8a3514965c719d16",
+    "request_sha256": "63abe0abd523cae96039826ff44fecde7fc5230180838aba66cad3bc7e38aa17",
+    "receipt": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 2850,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "archive/objects/sha256/23/2305d4460affbe9a417d7e27cf55be56d1c1dcda9f17af183851667aa0714eee",
+      "schema_version": 2,
+      "sha256": "2305d4460affbe9a417d7e27cf55be56d1c1dcda9f17af183851667aa0714eee",
+      "storage": {
+        "kind": "nmsdk_structtrain_shared_working_data",
+        "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+      }
+    },
+    "acceptance": {
+      "catalogue": {
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "bytes": 2897,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "archive/objects/sha256/6b/6b5a1f16337eb39392f53a81a7e2746487dccb8ca5b53ef1343e020281d6a16d",
+        "schema_version": 2,
+        "sha256": "6b5a1f16337eb39392f53a81a7e2746487dccb8ca5b53ef1343e020281d6a16d",
+        "storage": {
+          "kind": "nmsdk_structtrain_shared_working_data",
+          "storage_id": "53aa6baa-14da-4688-b16c-7bbd52b8dae3"
+        }
+      },
+      "execution": "completed",
+      "expanded_bytes": 2757406186,
+      "full_training_history_audit_complete": false,
+      "kind": "timelearner_interrupted_ClassicNsFast3_independent_primary_reader",
+      "members": 1619,
+      "model_revision": "3bc6410557f2a39247aa6b9ae32ff69cd28807549ac36e2f88a23e5eea4af546",
+      "new_Native_calls": 0,
+      "new_Train": false,
+      "observed_probes": 434,
+      "original_Native_execution": "timeout",
+      "original_Native_runtime_provenance": "incomplete_loaded_files",
+      "original_host_closure_witness_checked": true,
+      "original_host_live_inspect_attempted": false,
+      "original_paths_required": false,
+      "restoration": {
+        "archive_members_verified": 1619,
+        "archive_sha256": "e5f4ca10eb8c71472aa1e16badaf4db2df2bf2a380fb867a009011d33823c02e",
+        "compatibility": null,
+        "kind": "timelearner_native_bundle_restoration",
+        "native_execution_attested": false,
+        "omitted_redundant_aliases": [],
+        "retained_regular_files": 1619,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "source_archive_modified": false
+      },
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_records_verified": {
+        "train-job.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/interrupted-source-readers/Worker4-ClassicNsFast3-interrupted-source-independent-20261205-r1/restored/source-model-and-traces/train-job.json",
+          "sha256": "d9ef9a62bda00554eaffb3a6880d55ebac95b76a8b05f2435fd2e136de5cb06e",
+          "size": 674042
+        },
+        "train/native/train_physical_model_data.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/interrupted-source-readers/Worker4-ClassicNsFast3-interrupted-source-independent-20261205-r1/restored/source-model-and-traces/train/native/train_physical_model_data.json",
+          "sha256": "2f61fe0fb68c653075481141f4fbf683dff083c7c34e4bd2b15585ce55ca41c9",
+          "size": 20788697
+        },
+        "train/process/result.json": {
+          "path": "/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/interrupted-source-readers/Worker4-ClassicNsFast3-interrupted-source-independent-20261205-r1/restored/source-model-and-traces/train/process/result.json",
+          "sha256": "568b871d9c835f913853c4231bd017193e0f26ab1f79ff15ac45fab569093f63",
+          "size": 4329
+        }
+      },
+      "source_training_outcome": "budget_exhausted",
+      "training_certificate_created": false
+    }
+  },
+  "baseline_Native_wall_seconds": 2743.242680437863,
+  "threshold_candidate_proposal": {
+    "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-DATA4-baseline8-20261205-r1/threshold-proposal.json",
+    "sha256": "1b9fd9fb61b2b1e139df52a4c94a25c09aebee5bbbdac5676512ce141519ccaf",
+    "size": 6487
+  },
+  "threshold_candidate_summary": {
+    "status": "candidate",
+    "threshold": 0.02342413248481376,
+    "nonspiking_proxy": {
+      "FN": 0,
+      "FP": 2,
+      "TN": 5,
+      "TP": 1
+    },
+    "full_matrix_peak_margin": -0.0060837722195298816,
+    "actual_native_confirmation_required": true
+  },
+  "native_threshold_candidate": {
+    "terminal_record": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-native-threshold-20261205-r1/terminal.json",
+      "sha256": "08a7433ed805455e1832a840c45d6e91f066b54b84dd4d6358bbb222190420d1",
+      "size": 825
+    },
+    "terminal": {
+      "calibration_confirmed": false,
+      "execution": "completed",
+      "model": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-native-threshold-20261205-r1-native/native/model.json",
+        "sha256": "f1e670e0437ea7bf072ff0b786931a9b05324daaf58e34be0063782a50393ae0",
+        "size": 65815184
+      },
+      "native_terminal": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-native-threshold-20261205-r1-native/terminal.json",
+        "sha256": "30f82a3831ea118af982c8fca974c6289c2c31a94cf1c4b833a00d3bf2103a29",
+        "size": 1695
+      },
+      "new_Train": false,
+      "real_confirmation_and_Test_pending": true,
+      "scientific_verdict": null,
+      "source_Train_failure_preserved": true,
+      "threshold": 0.02342413248481376,
+      "validity": "valid_native_threshold_candidate_not_calibration"
+    },
+    "control_commit": "d410cb9764e43e631a708d1852aae9074f1b210a",
+    "request_sha256": "183d00907bf756f45d48e56d3165e8d55d3b0bfb7422145cbf4fbc1cf2c0e11c"
+  },
+  "actual_confirmation_and_Test": {
+    "job_id": "Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1",
+    "dispatch": {
+      "control_commit": "c74873a869f7543c9dee53209f1dffc088a44ab2",
+      "request_sha256": "4fa9874b6e3ce2f9a88355ca2b92e55ee7d36138696a7150418a40edd0d20db1",
+      "unit": "tl-Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1",
+      "state": "MainPID=306280\nActiveState=active\nSubState=running\nInvocationID=081240181f55463990bb5e41b2105564\n"
+    },
+    "source_model": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-native-threshold-20261205-r1-native/native/model.json",
+      "sha256": "f1e670e0437ea7bf072ff0b786931a9b05324daaf58e34be0063782a50393ae0",
+      "size": 65815184
+    },
+    "maximum_wall_seconds": 11600,
+    "native_wall_seconds": 5400,
+    "budget_change": "Following actual Fast3 baseline2743.243s and65.8MB native threshold DATA, explicitly declare5400s per phase Native and6GiB controller,8GiB Native,4GiB total new outputs. Same frozen physics,4 pulses/480ms,2s whole trial,8 original patterns and tolerances. Original33000s Train timeout/capture preserved.",
+    "terminal_pending": true,
+    "completed_phases": 1,
+    "current_phase": "frozen-test"
+  },
+  "actual_confirmation_result": {
+    "complete_observations": 8,
+    "condition_fingerprint": "cb7f9253c09c9f2e151e66864b64725a7deab016017c943bf6a5fa92583c5423",
+    "counts": {
+      "FN": 0,
+      "FP": 2,
+      "TN": 5,
+      "TP": 1,
+      "accuracy": 0.75,
+      "foil_response_rate": 0.2857142857142857,
+      "foils": 7,
+      "target_hit_rate": 1.0,
+      "target_trials_with_outside_spikes": 0,
+      "targets": 1
+    },
+    "effective_threshold": 0.02342413248481376,
+    "frozen_model_verified": true,
+    "model_revision": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+    "phase": "confirmation",
+    "run_manifest": {
+      "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1/confirmation/run-manifest.json",
+      "sha256": "f4554200d489789dd88e0884a841412966254c0b311f75d6db4ef6453de0d708",
+      "size": 65658
+    },
+    "scientific_verdict": null
+  },
+  "actual_confirmation_target_timing": {
+    "metrics": {
+      "TP": 1,
+      "FP": 2,
+      "FN": 0,
+      "TN": 5,
+      "targets": 1,
+      "foils": 7,
+      "target_trials_with_outside_spikes": 0,
+      "accuracy": 0.75,
+      "target_hit_rate": 1.0,
+      "foil_response_rate": 0.2857142857142857
+    },
+    "target": {
+      "trial_id": "Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1-confirmation-0",
+      "sample_id": "phasea-row-0",
+      "label": "target",
+      "presentation_index": 0,
+      "reset_policy": "reset_per_trial",
+      "response_begin": 0.01,
+      "response_end": 2.0,
+      "spike_count": 1,
+      "window_spikes": [
+        0.492
+      ],
+      "early_spikes": [],
+      "late_spikes": [],
+      "classification": "TP"
+    },
+    "target_observation": {
+      "trial_id": "Jump12-final-ClassicNs-Fast3-real-confirmation-and-frozen-Test16-20261205-r1-confirmation-0",
+      "sample_id": "phasea-row-0",
+      "label": "target",
+      "begin": 0,
+      "end": 2,
+      "stimulus_onset": 0.01,
+      "stimulus_times": [
+        0.01,
+        0.09,
+        0.25,
+        0.49
+      ],
+      "spike_times": [
+        0.492
+      ],
+      "spike_count": 1,
+      "model_before": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+      "model_after": "268fe82ddc3896f0e043428dc4bc3a9ea49997340d0b9ff80d5b1b4b421856c0",
+      "complete": true,
+      "valid": true,
+      "censored": false
+    },
+    "lags_from_last_input": [
+      0.0020000000000000018
+    ]
+  }
 }

@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 # Аудит изменений b1ee2711…HEAD и документации
 
 **Переоценка 2026-09-24:** этот файл сохраняет исторический аудит на root 23e4e823. Последующие исправления и исходные выводы независимо проверены в [новом отчёте](../TimeLearner-2026-09-24-review/README.md); актуальный план — [здесь](../TimeLearner-2026-09-24-review/PLAN.ru.md). Статусы ниже относятся к прежнему срезу.
@@ -110,7 +113,7 @@ Hardware требует отдельной оговорки: umbrella pin ост
 
 ### A04 — P2: один спайк может считаться ответом на несколько стимулов
 
-Источники: ClassifyResponseMorphology в analyzer и [selectivity_metrics.py](../../../Bin/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py), classify_trial_morphology.
+Источники: ClassifyResponseMorphology в analyzer и [selectivity_metrics.py](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py), classify_trial_morphology.
 
 Для стимулов [0, 0.125, 0.25, 0.375] и единственного спайка 0.375 пересекающиеся окна получают один и тот же ответ. C++ возвращает per_stim; Python выставляет per_stim=true. Это ложное отклонение single-ответа.
 
@@ -118,7 +121,7 @@ Hardware требует отдельной оговорки: umbrella pin ост
 
 ### A05 — P1: strict-метрика игнорирует часть реальных false positives
 
-Источник: [selectivity_metrics.py](../../../Bin/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py), classify. Effective fire строится из neuron_fired и late_fired, а не из полного списка спайков.
+Источник: [selectivity_metrics.py](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py), classify. Effective fire строится из neuron_fired и late_fired, а не из полного списка спайков.
 
 Контрпример: target с одним корректным ответом, семь foils с одним mid-pattern spike каждый; у foils fire=late=0. Результат: `ok_audit=1, acc_strict=8, fa_strict=0, response_quality=ok_single`. Правильное число FP — семь.
 
@@ -128,7 +131,7 @@ Hardware требует отдельной оговорки: umbrella pin ост
 
 ### A06 — P2: last_pulse_ok использует max(ISI) вместо суммы
 
-Источник: [audit_structtrain.py](../../../Bin/Configs/SpikeSamples/StructTrain/scripts/audit_structtrain.py), строки 108–135.
+Источник: [audit_structtrain.py](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/audit_structtrain.py), строки 108–135.
 
 Для ISI [0.01, 0.02, 0.03] конец паттерна 0.06; spike=0.025 принимается через 0.8*max(ISI)=0.024. Документированное старое ручное правило 0.8*sum(ISI) тоже не строго «после последнего», хотя существенно сильнее кода.
 
@@ -218,7 +221,7 @@ NSPNeuronGenPreinh2_5D002C25e11 сначала Build, затем задаёт Us
 
 ### A16 — P1: verifier не обеспечивает заявленную приёмку и допускает старые артефакты
 
-Источник: [posttune_verify.py](../../../Bin/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py), run_gate (352+), run_case / append_result (509–562+) и main.
+Источник: [posttune_verify.py](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py), run_gate (352+), run_case / append_result (509–562+) и main.
 
 Ненулевой return code дочернего gate не исключает последующее чтение CSV. expect_fires/expect_tipr попадают в результат, но не все ожидания проверяются как обязательные условия failure/ненулевого exit. mid_source_of считает threshold<0.9 с inference-флагом признаком cpp, не требуя пригодного landscape.
 

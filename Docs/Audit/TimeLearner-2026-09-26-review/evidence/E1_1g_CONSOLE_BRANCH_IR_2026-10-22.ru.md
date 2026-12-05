@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.1g — Console Branch soma IR (остров nextseg vs gen)
@@ -6,7 +9,7 @@
 
 **Политика источников:** NeuroModelerConsole HEAD `timelearner_fix2`, PulseLib `3a599a7`, PostTune OFF (`EnablePostTrainTuning=0`), `IsNeedToTrain=0`, `StructureBuildMode=1`, TRACE `test_trace.csv` → метрики **soma_sum** peak / t_peak / FWHM. Два плеча: **Acc-arm** FixedLTZ = E1.5 island mid `0.10023…`; **IR-arm** FixedLTZ = `100` (без LTZ-spike collapse на цели). Полный 8/8 CSV на nextseg Acc не обязателен: 8 TRACE-окон + sep_ltz по 7 строкам CSV достаточно для PARTIAL.
 
-**Машиночитаемый срез:** [`E1_1g_CONSOLE_BRANCH_IR_2026-10-22.tsv`](E1_1g_CONSOLE_BRANCH_IR_2026-10-22.tsv) · [`E1_1g_CONSOLE_BRANCH_IR_2026-10-22.json`](E1_1g_CONSOLE_BRANCH_IR_2026-10-22.json). Инструмент: [`tools/e1_1g_console_branch_ir.py`](tools/e1_1g_console_branch_ir.py). База docs: HEAD с E1.1f **`18ddd803a`**.
+**Машиночитаемый срез:** [`E1_1g_CONSOLE_BRANCH_IR_2026-10-22.tsv`](E1_1g_CONSOLE_BRANCH_IR_2026-10-22.tsv) · [`E1_1g_CONSOLE_BRANCH_IR_2026-10-22.json`](E1_1g_CONSOLE_BRANCH_IR_2026-10-22.json). Инструмент: [`tools/e1_1g_console_branch_ir.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_1g_console_branch_ir.py). База docs: HEAD с E1.1f **`18ddd803a`**.
 
 **Группировка:** Trainer×Mode → Span → NeuronModel → Mod — **Branch×N1** → Span **25 мс Pack-A** → **AsymRm** → Mod ∈ {nextseg, gen} → arm. Конфиги: [Train nextseg](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_nextseginh_C1e9/Train) · [Test nextseg](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_nextseginh_C1e9/Test); [Train gen](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_gen_C1e9/Train) · [Test gen](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityBranch/EXP_br_span25_packA_gen_C1e9/Test).
 

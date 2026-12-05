@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 # MID_POLICY H3 — cold verify `UseCandidateMidOnNonSeparableTest=1` (2026-10-22)
 
 **Постановка.** После патча PulseLib (`ApplyCandidateMidOnNonSeparableTest` в `FinalizePostTuneMid`, default-off) нужен один **Test-only** cold на замороженном W01 rep3 с **`UseCandidateMidOnNonSeparableTest=1`** и тем же C++ путём, что offline **`test_cpp_mid`** (`phase9_preinh_bc_gate.py --skip-tipr-mid --force-test-cpp-mid`). Offline baseline зафиксирован в [`SILENT_TEST_OFFLINE_MID_SWEEP_2026-10-22.ru.md`](SILENT_TEST_OFFLINE_MID_SWEEP_2026-10-22.ru.md): при **thr=1** (flag=0) — `fires=00000000`, Acc 7/8; при diagnostic **`candidate_mid≈0.0024126668029073456`** — `fires=01000101`, Acc 4/8, Цель нет. Ожидание cold с **flag=1**: C++ inference по-прежнему **NonSeparable** (`result=2`), но **`FixedLTZ`/`mid` ≈ `candidate_mid`**, phenotyp gate как у **`train_candidate`**, в `posttune_complete.flag` — **`test_mid_policy=candidate`**.
@@ -8,7 +11,7 @@
 
 **Provenance.** Nmsdk **`e44c8f20aaf9793717600fbc23fe4c3649617d09`**, PulseLib **`5e5a59dfbae08987d0b9ad9e304b43c033c89bb7`**, Console **`/home/user/Nmsdk/Bin/Platform/Linux/NeuroModelerConsole`** (SHA-256 prefix **`4a0658f3`**). Workdir copy: `/tmp/h3_mid_flag1_w01/` ← `/home/user/TLAgent-20261020/runs/W01_CL50_N0_PSIoff_20261021T113258Z_3673774_4a914156_work/`.
 
-**Harness.** [`phase9_preinh_bc_gate.py`](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py) `--skip-tipr-mid --force-test-cpp-mid --span-ms 50 --test-t 40`; метрики — [`selectivity_metrics.py`](../../../../Bin/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py). Лог: `/tmp/h3_mid_flag1_w01/phase9_run.log`.
+**Harness.** [`phase9_preinh_bc_gate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py) `--skip-tipr-mid --force-test-cpp-mid --span-ms 50 --test-t 40`; метрики — [`selectivity_metrics.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py). Лог: `/tmp/h3_mid_flag1_w01/phase9_run.log`.
 
 ---
 

@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Исторический отчёт: числа и критерии сохранены. E1/cable executable tools удалены из текущего дерева; извлечение исходников и ограничения описаны в `Docs/StructTrain/TimeLearner/CableFamilyRetirement.ru.md` и script_migration.json (snapshot `3c5e777393776d5340131b03a31b34f4cb668b27`). Старые команды не являются текущей инструкцией запуска.
 
 # E1.1c — scoped библиотека FastSpan (timing ± amp Rs/N)
@@ -17,7 +20,7 @@
 
 **Политика источников:** все строки — офлайн [`plans/AGENT_PLAN_2026-10-20/tools/cable_model`](../plans/AGENT_PLAN_2026-10-20/tools/cable_model/). Калибровка amp Console↔model для FastSpan в E1.0 **отсутствует** → `peak_calibrated = peak_model`, `cal_mode=none_pending_console`. Timing опирается на C2_MATCH для (τ=2.5 мс, D=2 мс); относительная ошибка t_peak/FWHM vs Console для FastSpan **не** измерена в этом turn (в отличие от Gen/AsymRm E1.0 ≤5 % на опорных L).
 
-**Машиночитаемый срез:** [`E1_1c_FASTSPAN_LIBRARY_2026-10-22.tsv`](E1_1c_FASTSPAN_LIBRARY_2026-10-22.tsv) (**148** строк = 100 timing + 24 Rs + 24 N). Повторяемость: [`tools/e1_1c_fastspan_library.py`](tools/e1_1c_fastspan_library.py). База docs: HEAD до коммита этого отчёта.
+**Машиночитаемый срез:** [`E1_1c_FASTSPAN_LIBRARY_2026-10-22.tsv`](E1_1c_FASTSPAN_LIBRARY_2026-10-22.tsv) (**148** строк = 100 timing + 24 Rs + 24 N). Повторяемость: [`tools/e1_1c_fastspan_library.py`](https://github.com/aicommunity/Nmsdk/blob/eccbb35bed8ad641db1f24b6cdc21370dece47d1/Docs/Audit/TimeLearner-2026-09-26-review/evidence/tools/e1_1c_fastspan_library.py). База docs: HEAD до коммита этого отчёта.
 
 **Группировка (probe-only):** Trainer×Mode → Span → NeuronModel → Mod — **N/A**. Ниже — **NeuronModel → slice (timing|Rs|N) → L**.
 

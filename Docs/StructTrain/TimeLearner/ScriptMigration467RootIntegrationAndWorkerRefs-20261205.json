@@ -1,0 +1,179 @@
+{
+  "kind": "timelearner_migration467_accepted_science_root_noff_and_allocated_worker_refs",
+  "schema_version": 1,
+  "UTC": "2026-12-05T03:43:58.366545+00:00",
+  "integration": {
+    "root": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+    "parents": [
+      "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+      "9679fcb028b9a48191a8cc576a84e342b15221df"
+    ],
+    "source": "9679fcb028b9a48191a8cc576a84e342b15221df",
+    "tree_matches_accepted_source": true,
+    "gitlinks": {
+      "Bin": "caee178328f5ed934c961093de2a28e10cc9b326",
+      "PulseLib": "025652b1fbe94094edd2a44328c46ed02aeac9b9",
+      "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+    },
+    "remote_refs": "9679fcb028b9a48191a8cc576a84e342b15221df\trefs/heads/codex/timelearner-final-fast-science-20261205\nf95a0daef25a2622c18a01e1f08d21bbfc8a0ef8\trefs/heads/dendr_timelearner\nf95a0daef25a2622c18a01e1f08d21bbfc8a0ef8\trefs/heads/develop",
+    "published": true,
+    "whole_plan_complete": false
+  },
+  "accepted_scope": [
+    "467 exact migration records and negative controls",
+    "16 direct production PostTune/GUI cases",
+    "two independent primary readers",
+    "Branch Ns Fast3 scientific result and selected5 visual QA"
+  ],
+  "Linux_Root_Git_databases": [
+    {
+      "path": "/home/user/Nmsdk",
+      "execution": "completed",
+      "previous": {
+        "refs/heads/develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "refs/heads/dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "refs/remotes/origin/develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "refs/remotes/origin/dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "target": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+      "HEAD_unchanged": "63a8ba38ce9350976f4d1f711fa640099a85bfcd",
+      "index_unchanged": true,
+      "source_checkout_changed": false,
+      "scientific_runtimes_changed": false,
+      "pack_sha256": "7ba996a73e945e2a46ca87d0f12eb7d3bc1851ef1c0c593a6821d0dc1c951479",
+      "pack_bytes": 288869,
+      "disk_admission": {
+        "floor_bytes": 1610612736,
+        "exact_bounded_new_objects_bytes": 17354954,
+        "free_before": 1669558272,
+        "free_after": 1669263360
+      },
+      "origin_ref_witness": {
+        "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+      },
+      "transport": "Verified incremental Git object pack via jump; no DNS change or general fetch."
+    },
+    {
+      "path": "/home/user/tl-agent/Nmsdk",
+      "execution": "completed",
+      "previous": {
+        "refs/heads/develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "refs/heads/dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "refs/remotes/origin/develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "refs/remotes/origin/dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "target": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+      "HEAD_unchanged": "0389b529b4ae4976d6e92c1288a5a938d28edf9e",
+      "index_unchanged": true,
+      "source_checkout_changed": false,
+      "scientific_runtimes_changed": false,
+      "pack_sha256": "7ba996a73e945e2a46ca87d0f12eb7d3bc1851ef1c0c593a6821d0dc1c951479",
+      "pack_bytes": 288869,
+      "disk_admission": {
+        "floor_bytes": 1610612736,
+        "exact_bounded_new_objects_bytes": 17354954,
+        "free_before": 1669263360,
+        "free_after": 1668968448
+      },
+      "origin_ref_witness": {
+        "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+      },
+      "transport": "Verified incremental Git object pack via jump; no DNS change or general fetch."
+    },
+    {
+      "path": "/home/user/tl-agent/Nmsdk",
+      "role": "root",
+      "expected": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "local": {
+        "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+      },
+      "remote_tracking": {
+        "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+      },
+      "HEAD_unchanged": "63a8ba38ce9350976f4d1f711fa640099a85bfcd",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    },
+    {
+      "path": "/home/user/Nmsdk",
+      "role": "root",
+      "expected": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "local": {
+        "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+      },
+      "remote_tracking": {
+        "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+      },
+      "HEAD_unchanged": "cc081c8c3a9f8524fdb462153a13b016bdaee8a8",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    },
+    {
+      "path": "/home/user/Nmsdk",
+      "role": "root",
+      "expected": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+      "fetch": "",
+      "execution": "completed",
+      "previous_local": {
+        "develop": "adf4fa7a9f14d59b1a223b45dab825690ece449f",
+        "dendr_timelearner": "adf4fa7a9f14d59b1a223b45dab825690ece449f"
+      },
+      "local": {
+        "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+      },
+      "remote_tracking": {
+        "develop": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "dendr_timelearner": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8"
+      },
+      "HEAD_unchanged": "eab050bdaa969bc9fdfd36e0a4e6f33cad0e1c2c",
+      "index_unchanged": true,
+      "source_checkout_changed": false
+    }
+  ],
+  "initial_Elder_generic_fetch_refusal": {
+    "rows": [
+      {
+        "path": "/home/user/Nmsdk",
+        "role": "root",
+        "expected": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "execution": "refused_or_failed",
+        "error": "AssertionError('git_sync_disk_headroom')"
+      },
+      {
+        "path": "/home/user/tl-agent/Nmsdk",
+        "role": "root",
+        "expected": "f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8",
+        "execution": "refused_or_failed",
+        "error": "AssertionError('git_sync_disk_headroom')"
+      }
+    ],
+    "declared_paths": 2,
+    "unique_git_databases": 2,
+    "checkouts_changed": false,
+    "scientific_runtimes_changed": false
+  },
+  "Elder_bounded_pack_requires_no_deletion": true,
+  "Windows8_and14_released_no_access_or_ref_updates": true,
+  "source_checkouts_changed": false,
+  "scientific_runtimes_changed": false,
+  "whole_plan_complete": false
+}

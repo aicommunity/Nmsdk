@@ -1,10 +1,13 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 # SILENT_TEST variant A — offline mid sweep (2026-10-22)
 
 **Постановка.** На замороженном attempt rep3 **`G1.S1.W01-11-20261021T113257Z-15892`** (Trainer×Mode **Classic×N0**, Span **50**, Mod **AsymRm→gen**, PostTune **OFF**, case `W01_CL50_N0_PSIoff`) сравнили Test-gate при финальном C++ пути **thr=1** (`test_cpp_mid`, `--force-test-cpp-mid`) и при **`--diagnostic-threshold`** = `candidate_mid` из `posttune_complete.flag` (`train_candidate`). Полный retrain и G1 RERUN **не** запускались; Console прогон только Test-gate на копии workdir после Train.
 
 **Train / Test (канон):** [Train](../../../../Bin/Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Train), [Test](../../../../Bin/Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Test).
 
-**Bundle:** `/home/user/TLAgent-20261020/runs/G1.S1.W01-11-20261021T113257Z-15892/W01/W01_CL50_N0_PSIoff/attempt-0001/` (partial extract); frozen Train/Test state для gate — `/home/user/TLAgent-20261020/runs/W01_CL50_N0_PSIoff_20261021T113258Z_3673774_4a914156_work/` (тот же rep3). Gate: [`phase9_preinh_bc_gate.py`](../../../../Bin/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py), метрики — [`selectivity_metrics.py`](../../../../Bin/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py). Console: `/home/user/Nmsdk/Bin/Platform/Linux/NeuroModelerConsole`.
+**Bundle:** `/home/user/TLAgent-20261020/runs/G1.S1.W01-11-20261021T113257Z-15892/W01/W01_CL50_N0_PSIoff/attempt-0001/` (partial extract); frozen Train/Test state для gate — `/home/user/TLAgent-20261020/runs/W01_CL50_N0_PSIoff_20261021T113258Z_3673774_4a914156_work/` (тот же rep3). Gate: [`phase9_preinh_bc_gate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py), метрики — [`selectivity_metrics.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py). Console: `/home/user/Nmsdk/Bin/Platform/Linux/NeuroModelerConsole`.
 
 ---
 
