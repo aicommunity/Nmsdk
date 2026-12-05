@@ -1,0 +1,51 @@
+{
+  "kind": "timelearner_source_and_credit_document_validation",
+  "schema_version": 1,
+  "normalization_keys_exactly34": true,
+  "current_source_files_match_Git": true,
+  "source_setter_continuity": [
+    {
+      "component": "NNeuronTimeLearner",
+      "method": "SetSynapseResistanceStep",
+      "tested_source": "2c3eb8dcc128b75da3d3f1e6801ec2a2e0a0090b",
+      "current_source": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "body_unchanged": true,
+      "body_sha256": "0f4035992594ef7afe3b9723c063fedf1f520198a97e3b342c71ed844f8b0ef1"
+    },
+    {
+      "component": "NNeuronTimeLearnerBranch",
+      "method": "SetSynapseResistanceStep",
+      "tested_source": "2c3eb8dcc128b75da3d3f1e6801ec2a2e0a0090b",
+      "current_source": "70198e9f477c8ca178d2d496da3ba71e240f6556",
+      "body_unchanged": true,
+      "body_sha256": "25795221b395fbb5000c817971f0a52560511eeffb04eb4b5ec704cf0acd678c"
+    }
+  ],
+  "existing_evidence_records_and_hashes_match": true,
+  "retained_clock_scope_qualified": true,
+  "local_link_checks": [
+    {
+      "file": "NormalizationPropertyContracts.ru.md",
+      "local_links_resolve": 4
+    },
+    {
+      "file": "CurrentPropertyModes-20261205.ru.md",
+      "local_links_resolve": 6
+    },
+    {
+      "file": "RetainedFast3ClockSlotsClosed-20261205.ru.md",
+      "local_links_resolve": 5
+    },
+    {
+      "file": "PlanStatus-20261205.ru.md",
+      "local_links_resolve": 9
+    },
+    {
+      "file": "FinalScientificMatrixComposition-20261204.ru.md",
+      "local_links_resolve": 4
+    }
+  ],
+  "new_numerical_tests": 0,
+  "new_Native_calls": 0,
+  "whole_plan_complete": false
+}
