@@ -18,6 +18,20 @@ RECOVERY_FILES = {'p6_frozen_reader_bootstrap.py','Resume-Server15P6FrozenMatrix
 
 def contract(value):
     """Check the published request shape only; this never admits execution."""
+    if type(value.get('schema_version')) is int and value['schema_version'] == 3:
+        previous = dict(value,schema_version=2); previous.pop('completed_main_evaluation',None)
+        contract(previous)
+        completed = value['completed_main_evaluation']
+        need(all(type(completed.get(k)) is str and re.fullmatch('[0-9a-f]{40}',completed[k])
+                 for k in ('root_commit','producer_root')) and
+             type(completed.get('pointer_relative')) is str and completed['pointer_relative'].startswith('Seals/') and
+             completed['pointer_relative'].endswith('/pointer.archive.json') and
+             '..' not in completed['pointer_relative'].split('/') and '\\' not in completed['pointer_relative'] and
+             type(completed.get('pointer_record')) is dict and
+             type(completed['pointer_record'].get('bytes')) is int and completed['pointer_record']['bytes'] > 0 and
+             type(completed['pointer_record'].get('sha256')) is str and
+             re.fullmatch('[0-9a-f]{64}',completed['pointer_record']['sha256']), 'completed_main_handoff_binding')
+        return
     need(value.get('kind') == 'axone_robustness_engineering_handoff_contract' and
         type(value.get('schema_version')) is int and value['schema_version'] == 2 and
         value.get('runtime_execution_allowed') is False and
@@ -182,6 +196,15 @@ def ready(data, specification, seal):
     pointer_path = h.member(data, p6['matrix_pointer_relative'])
     pointer = h.verified_pointer(data, pointer_path, seal, False)
     matrix = h.read(h.member(data, pointer['attempt_relative'])/'result.json');matrix_valid(matrix, p6['root_commit'])
+    if specification['schema_version'] == 3:
+        from Scripts.StructTrain.AxoneTimeLearner import main_evaluation_completed as completed
+        main = completed.handoff(data,specification['completed_main_evaluation'],seal)
+        return {'kind':'axone_robustness_engineering_handoff_observation','schema_version':2,
+                'P6_manifest_sha256':pointer['manifest']['sha256'],'P6_owner_instance_closed':True,
+                'P6_recovery_owner':closure,'P4_terminal_readback':main,
+                'P4_barrier_mode':'completed_main_evaluation_read_back',
+                'P4_control_directory':str(completed.QUEUE.parent),'actual_process_inventory':rows,
+                'models_or_builds_observed':0,'this_snapshot_is_not_a_global_future_launch_lease':True}
     p4folder, p4launch, p4state = read_control(p4['control_name'], p4['root_commit'], p4['launch_sha256'])
     need(p4launch.get('launch_producer_sha256') == p4['launch_producer_sha256'], 'P4_launcher_source_changed')
     progress = h.read(p4folder/'progress.json')
@@ -208,6 +231,15 @@ def ready(data, specification, seal):
 
 def handoff_changed(observation):
     """Stop our own P7 work if its actual predecessor boundary changes."""
+    if observation['P4_barrier_mode'] == 'completed_main_evaluation_read_back':
+        from main_capacity import record
+        value = observation['P4_terminal_readback']
+        rows = [value['matrix_pointer'],*value['control_records']]
+        for row in rows:
+            path = Path(row['path'])
+            if not path.is_file() or record(path) != {k:row[k]for k in ('bytes','sha256')}:
+                return 'completed_P6_or_P4_record_changed'
+        return None
     folder = Path(observation['P4_control_directory'])
     if observation['P4_barrier_mode'] == 'closed_training_matrix_read_back':
         from main_capacity import record
