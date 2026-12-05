@@ -22,6 +22,8 @@ OBSERVATION_COUNTS = {
     "axone_arbor_managed_sequence_foundations_contract": 24,
     "axone_arbor_local_retention_contract": 13,
     "axone_arbor_local_retention_foundations_contract": 98,
+    "axone_arbor_local_sequence_contract": 15,
+    "axone_arbor_local_sequence_foundations_contract": 113,
     "axone_archive_lineage_journal_contract": 2,
     "axone_conduction_operating_envelope_contract": 468,
     "axone_conduction_operating_envelope_admission_contract": 5,
@@ -255,6 +257,11 @@ def run(args) -> dict:
         protocol_before = file_record(protocol)
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
+        if recipe.get('kind') in ('axone_arbor_local_sequence_contract','axone_arbor_local_sequence_foundations_contract'):
+            from Scripts.StructTrain.AxoneTimeLearner import generate_arbor_local_sequence_contract as local_sequence
+            require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/generate_arbor_local_sequence_contract.py'
+                for r in recipe.get('source_records',[])),'arbor_local_sequence_verifier_not_declared')
+            local_sequence.validate(recipe,source)
         if recipe.get('kind') in ('axone_arbor_local_retention_contract','axone_arbor_local_retention_foundations_contract'):
             from Scripts.StructTrain.AxoneTimeLearner import generate_arbor_local_retention_contract as local_retention
             require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/generate_arbor_local_retention_contract.py'

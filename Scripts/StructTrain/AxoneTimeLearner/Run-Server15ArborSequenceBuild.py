@@ -12,7 +12,7 @@ from pathlib import Path
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root-commit', required=True)
-    p.add_argument('--family', choices=('managed_sequence','local_retention'), default='managed_sequence')
+    p.add_argument('--family', choices=('managed_sequence','local_retention','local_sequence'), default='managed_sequence')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     assert socket.gethostname().upper() == 'AQUA3060'
@@ -25,7 +25,9 @@ def main():
     os.environ['PATH'] = str(Path(git).parent)+os.pathsep+os.environ.get('PATH','')
     sys.path[:0] = [str(sdk), str(sdk/'Scripts/StructTrain/AxoneTimeLearner')]
     from Scripts.StructTrain.TimeLearner.runtime import source_closure
-    if a.family=='local_retention':
+    if a.family=='local_sequence':
+        import generate_arbor_local_sequence_contract as declaration
+    elif a.family=='local_retention':
         import generate_arbor_local_retention_contract as declaration
     else:
         import generate_arbor_managed_sequence_contract as declaration
@@ -48,7 +50,7 @@ def main():
         state.update(source_before=before, phase='full_sdk_build')
         save()
         short = a.root_commit[:8]
-        namespace='arbor-local-retention' if a.family=='local_retention' else 'arbor-sequence'
+        namespace={'local_sequence':'arbor-local-sequence','local_retention':'arbor-local-retention','managed_sequence':'arbor-sequence'}[a.family]
         build = Path(r'C:\Projects\nmsdk-axone-builds')/(short+'-'+namespace+'-release-01')
         runtime = data/'Runtime'/(short+'-'+namespace+'-release-01')
         evidence = data/'Builds'/('build-'+namespace+'-'+short+'-01')
@@ -57,7 +59,7 @@ def main():
             CMakeExecutable=r'C:\Qt\Tools\CMake_64\bin\cmake.exe',NinjaExecutable=r'C:\Qt\Tools\Ninja\ninja.exe',
             BuildRoot=str(build),RuntimeRoot=str(runtime),DependencyRoot=r'C:\Projects\nmsdk-axone-deps\v143-5cad-localqt-tests',
             EvidenceRoot=str(evidence),PythonExecutable=sys.executable,Jobs=1,
-            PreflightTargets=['Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/'+('AxoneLocalTraining' if a.family=='local_retention' else 'AxoneArborManagedSequence')+'.cpp.obj',
+            PreflightTargets=['Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/'+{'local_retention':'AxoneLocalTraining','local_sequence':'AxoneArborLocalSequence','managed_sequence':'AxoneArborManagedSequence'}[a.family]+'.cpp.obj',
                 'Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborTrainingBinding.cpp.obj',
                 'Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj'])
         # A JSON settings file and PowerShell splatting preserve real named

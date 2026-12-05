@@ -20,7 +20,7 @@ protected:
                 for(double value:sample.terminals)sequenceCsv<<','<<value;
                 for(double value:sample.somas)sequenceCsv<<','<<value;
                 sequenceCsv<<','<<sample.decisionPotential<<','<<sample.neuronOutput;
-                for(const auto& item:b.receivers)sequenceCsv<<','<<item.receiver->Output.GetData();sequenceCsv<<'\n';
+                for(const auto& item:b.receivers)sequenceCsv<<','<<item.receiver->Output.GetData()(0,0);sequenceCsv<<'\n';
             };
             items.push_back(item);
         }

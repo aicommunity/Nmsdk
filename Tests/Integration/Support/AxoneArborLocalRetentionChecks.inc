@@ -55,7 +55,7 @@ protected:
             localCsv<<sample.physical.tick<<','<<sample.physical.time<<','<<sample.physical.source<<','<<sample.feedbackOrigin;
             for(double value:sample.physical.terminals)localCsv<<','<<value;
             for(double value:sample.feedback)localCsv<<','<<value;
-            for(const auto& item:arbor.receivers)localCsv<<','<<item.receiver->Output.GetData();localCsv<<'\n';
+            for(const auto& item:arbor.receivers)localCsv<<','<<item.receiver->Output.GetData()(0,0);localCsv<<'\n';
         };
         Reset();
     }
