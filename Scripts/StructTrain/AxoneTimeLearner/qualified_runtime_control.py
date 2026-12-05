@@ -16,7 +16,7 @@ LIMITS=dict(native_memory_bytes=GIB,worker_memory_bytes=1280*MIB,coordinator_mem
  maximum_primary_bytes=64*MIB,maximum_log_bytes=2*MIB,reserved_primary_bytes=256*MIB,
  group_metadata_bytes=128*MIB,minimum_local_free_bytes=32*GIB,minimum_archive_free_bytes=64*GIB)
 PRODUCERS=('Run-AxoneQualifiedRuntimeControl.py','Run-AxoneQualifiedRuntimeGroup.py',
- 'qualified_runtime_control.py','qualified_axone_runtime.py','node_archive_drive.py')
+ 'qualified_runtime_control.py','qualified_axone_runtime.py','node_archive_drive.py','qualified_control_prestart.py')
 
 def write(path,value):
     with Path(path).open('xb')as f:
@@ -55,6 +55,10 @@ def validate(value,node):
             re.fullmatch('[A-Za-z0-9_./-]+',r['archive_relative'])and '..'not in r['archive_relative'].split('/')and
             not r['archive_relative'].startswith('/'),'control_reference_'+k)
     need(value['metadata_pointer']['archive_relative']=='Seals/'+runtime.metadata_label(profile,node)+'/pointer.archive.json','control_exact_metadata')
+    if 'reservation_root_commit'in value:
+        need(value['reservation_root_commit']=='7fbf822c4578ddfebb80e93a7cd6ed9d378d5785'and
+            value['producer_root_commit']!=value['reservation_root_commit']and 'prestart_recovery'in value and
+            value.get('metadata_revision')=='inventory-and-canonical-ticket-v2','control_finite_prestart_scope')
     need(value['capacity_ticket']['archive_relative']=='Reservations/MainDisk/'+attempt+'.json'and
         value['primary_claim']['archive_relative'].startswith('Claims/QualifiedRuntimeControl/'),'control_claim_scope')
     r=value.get('condition_record',{})

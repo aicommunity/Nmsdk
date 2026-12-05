@@ -59,6 +59,7 @@ def main():
             folder=q.member(data,ptr['attempt_relative'])
             for name,r in c.read(manifest)['files'].items():c.need(q.record(q.member(folder,name))==r,'control_serial_file')
     group_label=serial_label.replace('-serial-','-group-')+'-'+a.phase
+    if value.get('metadata_revision')=='inventory-and-canonical-ticket-v2':group_label+='-metadata-v2'
     local=Path(r'C:\Projects\nmsdk-axone-staging')/group_label;registry=CTL/group_label
     central=data/'Experiments'/group_label
     def consolidate():

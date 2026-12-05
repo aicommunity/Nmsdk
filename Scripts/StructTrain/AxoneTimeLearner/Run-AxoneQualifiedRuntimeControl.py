@@ -24,15 +24,19 @@ def main():
         claim['attempt_id']==value['attempt_id']and claim['execution_node']==node,'control_permanent_claim')
     c.need(ticket['kind']=='axone_main_disk_reservation'and ticket['attempt_id']==value['attempt_id']and
         ticket['case_id']==c.NODES[node]+'_'+value['compiled_root_commit'][:8]+'_'+value['case_id']and
-        ticket['root_commit']==value['producer_root_commit']and ticket['reserved_bytes']==c.LIMITS['reserved_primary_bytes']and
+        ticket['root_commit']==value.get('reservation_root_commit',value['producer_root_commit'])and ticket['reserved_bytes']==c.LIMITS['reserved_primary_bytes']and
         ticket['purpose']=='native'and ticket['storage_id']==c.ARCHIVE and ticket['volume_serial']=='CC129017','control_central_ticket')
     local=a.local_data.resolve(strict=True);allowed=Path(r'C:\Projects\nmsdk-axone-staging').resolve(strict=True)
-    c.need(local.is_relative_to(allowed)and local.name==c.label(value['runtime_profile'],node,'serial').replace('-serial-','-group-')+'-'+('serial'if value['control_role']=='serial'else'parallel'),'control_private_stage')
+    suffix='-metadata-v2'if value.get('metadata_revision')=='inventory-and-canonical-ticket-v2'else''
+    c.need(local.is_relative_to(allowed)and local.name==c.label(value['runtime_profile'],node,'serial').replace('-serial-','-group-')+'-'+('serial'if value['control_role']=='serial'else'parallel')+suffix,'control_private_stage')
     output=local/'NativeChecks'/value['attempt_id'];runtime=local/'Runtime'/value['case_id']
+    if 'reservation_root_commit'in value:
+        from qualified_control_prestart import verify
+        verify(value,data,local,primary)
     manifest=c.read(a.runtime_manifest);c.need(manifest['runtime_fingerprint']==value['runtime_fingerprint']and
         Path(manifest['executable']['path']).parent==runtime,'control_private_manifest')
     protocol=source/(c.BASE+'protocols/P5-local-m4-observer-control-v3.json')
-    def admission():return admit(a.native_group_ticket,source_root=source,source_root_commit=value['compiled_root_commit'],
+    def admission():return admit(a.native_group_ticket.resolve(strict=True),source_root=source,source_root_commit=value['compiled_root_commit'],
         data_root=local,archive_id=c.ARCHIVE,runtime=runtime,protocol=protocol,selected_test_id=c.TEST,output=output,
         memory_bytes=c.LIMITS['native_memory_bytes'],wall_seconds=c.LIMITS['native_wall_seconds'])
     before=admission();closure=source_closure(source);c.need(closure==context['runtime']['source_closure'],'control_source_unchanged')

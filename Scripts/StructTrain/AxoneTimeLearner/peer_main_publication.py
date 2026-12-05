@@ -43,7 +43,8 @@ def node_evidence(data,node,seal):
     p.need(len(tests)==33 and {r.get('classname')+'.'+r.get('name')for r in tests}==set(recipe['expected_test_ids'])and
         all(r.get('status')=='run'and r.get('result')=='completed'and not list(r.iter('failure'))and not list(r.iter('skipped'))for r in tests),'publication_all_cpp_cases')
     p.need(job['execution']=='completed'and job['validity']=='valid'and job['returncode']==0 and job['all_processes_closed']is True and not job['descendants_terminated']and
-        q.read(folder/'runtime-files-before.json')==q.read(folder/'runtime-files-after.json')==local['files'],'publication_closed_cpp_and_same_executable_bytes')
+        q.read(folder/'runtime-files-before.json')==q.read(folder/'runtime-files-after.json')and
+        q.inventory_values(q.read(folder/'runtime-files-before.json'))==local['files'],'publication_closed_cpp_and_same_executable_bytes')
     # Retain the actual peer fingerprint and manifest. The common .15 byte
     # inventory corroborates transport, not execution on the peer C: drive.
     context=dict(local,node=node,runtime=rt,metadata_pointer=pointer_path,metadata_folder=folder)

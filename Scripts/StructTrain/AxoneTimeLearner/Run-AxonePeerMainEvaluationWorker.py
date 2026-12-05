@@ -65,7 +65,7 @@ def main():
     local=a.local_data.resolve(strict=True);p.need(local.is_relative_to(Path(r'C:\Projects\nmsdk-axone-staging').resolve(strict=True)),'private_local_stage')
     runtime=local/'Runtime'/original['id'];output=local/'NativeChecks'/value['attempt_id'];p.need(not output.exists()and inventory(runtime)==context['files'],'never_started_native')
     closure=source_closure(source);p.need(closure==context['runtime']['source_closure'],'unchanged_compiled_source')
-    def admission():return group.admit(a.native_group_ticket,source_root=source,source_root_commit=p.ROOT,data_root=local,
+    def admission():return group.admit(a.native_group_ticket.resolve(strict=True),source_root=source,source_root_commit=p.ROOT,data_root=local,
         archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',runtime=runtime,protocol=source/group.INDEX,selected_test_id=value['expected_test_ids'][0],
         output=output,memory_bytes=limits['maximum_memory_bytes'],wall_seconds=limits['maximum_wall_seconds'])
     admitted=admission();p.need(admitted['case_id']==original['id'],'exact_live_owned_slot')

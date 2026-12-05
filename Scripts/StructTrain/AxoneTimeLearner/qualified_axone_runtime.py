@@ -32,6 +32,17 @@ def metadata_label(profile,node):
     need(profile in PROFILES and node in PROFILES[profile]['metadata'],'declared_profile_node')
     return PROFILES[profile]['metadata'][node]
 
+def inventory_values(rows):
+    """Project the two real record schemas; never rewrite a frozen snapshot."""
+    need(type(rows)is dict and bool(rows),'inventory_mapping')
+    result={}
+    for name,row in rows.items():
+        need(type(row)is dict and set(row)in({'size','sha256'},{'bytes','sha256'}),'inventory_record_schema')
+        amount=row['bytes']if 'bytes'in row else row['size']
+        need(type(amount)is int and amount>=0 and type(row['sha256'])is str and re.fullmatch('[0-9a-f]{64}',row['sha256']),'inventory_record_value')
+        result[name]=dict(bytes=amount,sha256=row['sha256'])
+    return result
+
 def load(profile,node,data,admission_reference):
     """No process is launched. The caller verifies the actual archive volume."""
     description=PROFILES.get(profile);need(description is not None,'known_profile')
@@ -70,7 +81,8 @@ def load(profile,node,data,admission_reference):
     base=Path(runtime['executable']['path']).parent.resolve(strict=True)
     allowed=Path(data)/'Runtime'if node=='AQUA3060'else Path(r'C:\Projects\nmsdk-axone-runtimes')
     need(base.is_relative_to(allowed.resolve(strict=True)),'private_runtime_base')
-    files=inventory(base);need(files==read(folder/'runtime-files-before.json')==read(folder/'runtime-files-after.json'),'unchanged_cpp_runtime')
+    files=inventory(base);before=read(folder/'runtime-files-before.json');after=read(folder/'runtime-files-after.json')
+    need(before==after and files==inventory_values(before),'unchanged_cpp_runtime')
     need(runtime['runtime_fingerprint']==verdict['runtime_fingerprint'],'captured_fingerprint')
     return dict(profile=profile,node=node,root=description['root'],source=source,data=Path(data),metadata_pointer=pointer_path,
         metadata_folder=folder,runtime=runtime,base=base,files=files,recipe=recipe)

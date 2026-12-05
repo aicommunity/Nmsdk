@@ -32,7 +32,9 @@ def main():
     def ref(path):return dict(archive_relative=path.relative_to(DATA).as_posix(),**q.record(path))
     save()
     try:
-        group=DATA/'Experiments'/(serial.replace('-serial-','-group-')+'-'+a.phase);closed=c.read(group/'result.json')
+        exemplar=c.read(a.contract_directory/('serial.json'if a.phase=='serial'else'p00.json'))
+        suffix='-metadata-v2'if exemplar.get('metadata_revision')=='inventory-and-canonical-ticket-v2'else''
+        group=DATA/'Experiments'/(serial.replace('-serial-','-group-')+'-'+a.phase+suffix);closed=c.read(group/'result.json')
         c.need(closed['finished']is True and closed['all_owned_worker_jobs_closed']is True,'control_finalizer_closed_group')
         for role in roles:
             contract=c.read(a.contract_directory/(role+'.json'));c.validate(contract,node);c.need(q.record(a.contract_directory/(role+'.json'))==index['contracts'][role],'control_finalizer_contract')

@@ -56,7 +56,7 @@ def main():
     required|={condition[k]['archive_relative']for k in('original_native_pointer','partial_analysis_pointer')}
     need(required<={r['archive_relative']for r in value['external_data_inputs'].values()},'all_native_inputs_declared')
     need(shutil.disk_usage(DATA).free>=limits['minimum_free_bytes']+limits['maximum_primary_bytes']and shutil.disk_usage(runtime.parent).free>=32*1024**3,'disk_preflight')
-    def admission():return group_admission.admit(a.native_group_ticket,source_root=sdk,source_root_commit=context['root'],
+    def admission():return group_admission.admit(a.native_group_ticket.resolve(strict=True),source_root=sdk,source_root_commit=context['root'],
         data_root=DATA,archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',runtime=runtime,protocol=sdk/group_admission.INDEX,
         selected_test_id=value['expected_test_ids'][0],output=output,memory_bytes=limits['maximum_memory_bytes'],wall_seconds=limits['maximum_wall_seconds'])
     admitted=admission();need(admitted['case_id']==value['case_id'],'exact_live_retained_worker_slot')
