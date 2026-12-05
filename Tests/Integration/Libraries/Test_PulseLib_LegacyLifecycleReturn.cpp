@@ -116,11 +116,23 @@ template<class Owner> void FailingLifecycle(LegacyFault fault,const char* operat
  EXPECT_FALSE(f.owner->NativeTrainingController().Certificate());
  f.core.environment->Reset();
  auto repairedGenerator=f.owner->template GetComponentL<NPulseGeneratorTransit>("DatasetMatrix.Generator1",true);ASSERT_TRUE(repairedGenerator);
- for(int i=0;i<80;++i){EXPECT_TRUE(f.model->Calculate());f.core.environment->IncreaseModelTimeByStep();}
+ auto repairedDataset=f.owner->template GetComponentL<NDatasetMatrix>("DatasetMatrix",true);ASSERT_TRUE(repairedDataset);
+ // The effective inter-sample gap has a native lower bound (currently1.55s).
+ // A requested1ms Delay is not the effective start time of the next burst.
+ const double effectiveDelay=repairedDataset->Delay.GetData();
+ ASSERT_TRUE(std::isfinite(effectiveDelay)&&effectiveDelay>=0.&&effectiveDelay<10.);
+ const int recoveryTicks=static_cast<int>(std::ceil((effectiveDelay+.1)*2000.));
+ int observedTicks=0;
+ while(observedTicks<recoveryTicks&&repairedGenerator->PulseCounter.GetData()==0) {
+  EXPECT_TRUE(f.model->Calculate());f.core.environment->IncreaseModelTimeByStep();++observedTicks;
+ }
  EXPECT_GT(repairedGenerator->PulseCounter.GetData(),0);
  EXPECT_TRUE(f.owner->NativeModelEditFailure().empty());
  result["repaired_build_diagnostic_clear"]=f.owner->NativeModelEditFailure().empty();
  result["repaired_pulse_counter"]=repairedGenerator->PulseCounter.GetData();
+ result["repaired_effective_dataset_delay_s"]=effectiveDelay;
+ result["repaired_observed_ticks"]=observedTicks;
+ result["repaired_declared_maximum_ticks"]=recoveryTicks;
  SaveLegacyLifecycle(std::string(LegacyFixture<Owner>::branch?"Branch-":"Classic-")+operation+".json",QJsonDocument(result).toJson().toStdString());
 }
 template<class Owner> void HealthyLifecycle(int normalization) {
