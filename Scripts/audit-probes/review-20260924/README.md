@@ -1,4 +1,9 @@
-Исторический audit snapshot. Пять исполняемых probes удалены; ниже команды заменены на read-only просмотр точных Git sources. Результаты/контрпримеры сохранены и не считаются текущей native integration приёмкой. [Причины и архивные SHA](../../../Docs/StructTrain/TimeLearner/AuditProbeRetirement.ru.md).
+Исторический audit snapshot. Исполняемые probes, включая оставшиеся Analyzer
+генераторы и сгенерированные C++-стенды, удалены из текущего дерева.
+Команды сборки ниже описывают прежнюю процедуру в её архивном checkout;
+они не являются инструкцией запуска из текущего дерева. Результаты и
+контрпримеры сохранены и не считаются современной native integration приёмкой.
+[Точный Git-реестр](../../../Docs/StructTrain/TimeLearner/script_migration.json).
 
 # Дополнительные воспроизведения аудита 2026-09-24
 
@@ -13,7 +18,7 @@
 ```text
 git show 147f6dbcdbc0c0c183ef1068152e4bbee9848dd9:Scripts/audit-probes/review-20260924/verifier_probes.py
 git show 147f6dbcdbc0c0c183ef1068152e4bbee9848dd9:Scripts/audit-probes/review-20260924/metrics_probes.py
-python -B -m unittest discover -s Bin/Configs/SpikeSamples/StructTrain/scripts/tests -v
+git ls-tree 20c044f86286f101f344d3c42b78b6558f105508 Configs/SpikeSamples/StructTrain/scripts/tests  # in historical Bin
 ```
 
 verifier_probes вызывает реальные run_case/validator/overlay/salvage с временными файлами. Внешние Train/gate и Popen подменены: эти fixtures проверяют приёмку и происхождение данных, а не физику. Старый Asym50 flag берётся из tracked-файла. metrics_probes сравнивает реальный scorer Bin d2361191 и текущий; требует доступной локальной git-истории.
@@ -31,7 +36,7 @@ git show 147f6dbcdbc0c0c183ef1068152e4bbee9848dd9:Scripts/audit-probes/review-20
 ## C++ Analyzer
 
 ```text
-python -B Scripts/audit-probes/review-20260924/generate_analyzer_probe.py
+git show adf4fa7a9f14d59b1a223b45dab825690ece449f:Scripts/audit-probes/review-20260924/generate_analyzer_probe.py
 ```
 
 После этого в x64 Developer PowerShell:
@@ -43,7 +48,10 @@ cl /nologo /EHsc /std:c++17 build/audit-review-20260924/analyzer/analyzer-bounda
 
 Извлекаются реальные ACalculate, BeginTrial, AppendStim, IsPatternComplete, MaybeClassifyFire, AttributeNeuronToActiveTrial и ResetTrialState. Dataset identity/clock/edges — адаптеры; CloseTrial сохраняет наблюдаемые поля и вызывает настоящий ResetTrialState. I/O и scheduler не моделируются. Coincident sample advance/stimulus fixture проверяет условный переход, а не доказывает его частоту в настоящем Dataset.
 
-Исторический и текущий analyzer-срезы для исходных A01–A04 сохранены как [analyzer-historical.cpp](../../../Docs/Audit/TimeLearner-2026-09-24-review/evidence/analyzer/analyzer-historical.cpp) и [analyzer-current.cpp](../../../Docs/Audit/TimeLearner-2026-09-24-review/evidence/analyzer/analyzer-current.cpp), со source hash. Их можно отдельно собрать C++17-компилятором.
+Исторический и тогдашний текущий analyzer-срезы A01–A04 доступны в Git:
+[analyzer-historical.cpp](https://github.com/aicommunity/Nmsdk/blob/adf4fa7a9f14d59b1a223b45dab825690ece449f/Docs/Audit/TimeLearner-2026-09-24-review/evidence/analyzer/analyzer-historical.cpp)
+и [analyzer-current.cpp](https://github.com/aicommunity/Nmsdk/blob/adf4fa7a9f14d59b1a223b45dab825690ece449f/Docs/Audit/TimeLearner-2026-09-24-review/evidence/analyzer/analyzer-current.cpp).
+Название current относится к историческому срезу, не к нынешнему коду.
 
 Обычный набор GUI/CE/Branch остаётся в [родительском README](../README.md); A12 исключён из обязательного gate.
 
@@ -55,8 +63,8 @@ cl /nologo /EHsc /std:c++17 build/audit-review-20260924/analyzer/analyzer-bounda
 git show 147f6dbcdbc0c0c183ef1068152e4bbee9848dd9:Scripts/audit-probes/review-20260924/n_stim_csv_probe.py
 git show 147f6dbcdbc0c0c183ef1068152e4bbee9848dd9:Scripts/audit-probes/review-20260924/posttune_probes.py   # includes R04 double_train_result_reset
 git show 147f6dbcdbc0c0c183ef1068152e4bbee9848dd9:Scripts/audit-probes/review-20260924/pulse_delay_probes.py
-python -B Scripts/audit-probes/generate_probes.py /tmp/ce.cpp        # + NPulseDelay CE
-python -B -m unittest discover -s Bin/Configs/SpikeSamples/StructTrain/scripts/tests -v
+git show adf4fa7a9f14d59b1a223b45dab825690ece449f:Scripts/audit-probes/generate_probes.py
+git ls-tree 20c044f86286f101f344d3c42b78b6558f105508 Configs/SpikeSamples/StructTrain/scripts/tests  # in historical Bin
 ```
 
 Evidence: `Docs/Audit/TimeLearner-2026-09-24-review/evidence/tails/d1_*.json`, `d1_r04_double_attempt.txt`, `d5_pulse_delay.txt`.
