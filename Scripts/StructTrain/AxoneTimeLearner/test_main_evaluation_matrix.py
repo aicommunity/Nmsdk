@@ -57,5 +57,12 @@ class MainEvaluationMatrix(unittest.TestCase):
         for ordinal in (-1,26,True):
             with self.assertRaisesRegex(RuntimeError,'group_ordinal'):m.locations(data,root,ordinal)
 
+    def test_actual_closed_p4_group_is_not_a_p6_first_review(self):
+        data=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
+        seal=m.h.load('matrix_test_archive',Path(r'C:\Projects\nmsdk-axone-sdks\3b311fbe')/m.h.SCRIPTS/'Seal-Server15Attempt.py')
+        pointer=data/'Seals/main-native-11b4de07-h16-01/pointer.archive.json'
+        with self.assertRaisesRegex(RuntimeError,'real_first_review_required'):
+            m.verify_review(data,pointer,seal,'a'*40,{})
+
 
 if __name__=='__main__':unittest.main()

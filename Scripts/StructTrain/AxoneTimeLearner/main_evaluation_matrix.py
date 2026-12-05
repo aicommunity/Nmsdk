@@ -78,6 +78,8 @@ def review_first(source,data,root,group_pointer,seal,contexts,output,plan_record
     ids=declaration()['groups'][0]['condition_ids']
     h.need(list(contexts)==ids and not output.exists() and output.is_relative_to(data/'Experiments'),
         'main_eval_matrix_first_review_finite_scope')
+    h.need(Path(group_pointer).resolve(strict=True)==locations(data,root,0)[1],
+        'main_eval_matrix_first_review_group_zero_required')
     admission=native_group.verify(data,group_pointer,seal,root,source)
     rows=[completed(contexts[selected],root)for selected in ids]
     h.need(all(rows),'main_eval_matrix_first_review_needs_ten_real_readers')
@@ -107,7 +109,7 @@ def verify_review(data,pointer,seal,root,plan_record):
     """Reuse a sealed review and its unchanged pointers; do not rescore CSVs."""
     sealed=h.verified_pointer(data,pointer,seal,False);value=h.read(h.member(data,sealed['attempt_relative'])/'result.json')
     ids=declaration()['groups'][0]['condition_ids']
-    h.need(value.get('kind')==REVIEW and value.get('schema_version')==1 and value.get('analysis_complete') is True and
+    h.need(value.get('kind')==REVIEW and type(value.get('schema_version')) is int and value.get('schema_version')==1 and value.get('analysis_complete') is True and
         value.get('root_commit')==root and value.get('plan_record')==plan_record and value.get('conditions')==10 and
         value.get('models_executed_by_review') is False and value.get('training_repeated') is False and
         value.get('classification_success_required') is False and value.get('remaining_groups_admitted') is True and
