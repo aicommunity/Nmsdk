@@ -2,11 +2,13 @@
 from __future__ import annotations
 import argparse
 import ast
+from copy import deepcopy
 from contextlib import redirect_stdout
 import hashlib
 import importlib.util
 import io
 import json
+import math
 import os
 from pathlib import Path
 import socket
@@ -25,16 +27,24 @@ def need(value,reason):
 def load(path,name):
     spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 def git(repo,*args,payload=None):
-    p=subprocess.run([GIT,'-C',str(repo),*args],input=payload,capture_output=True)
+    p=subprocess.run([GIT,'-C',str(repo),*args],input=payload,capture_output=True,timeout=120)
     need(p.returncode==0,p.stderr.decode(errors='replace')[-3000:]);return p.stdout
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root-commit',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--branch',choices=(BRANCH,'work/axone_timelearner/62-trained-arbor-dispatch',
-        'work/axone_timelearner/63-local-feedback-mechanism','work/axone_timelearner/96-arbor-source-refresh'),default=BRANCH)
+        'work/axone_timelearner/63-local-feedback-mechanism','work/axone_timelearner/64-trained-arbor-growth',
+        'work/axone_timelearner/65-trained-arbor-growth-audit','work/axone_timelearner/66-trained-arbor-growth-lineage',
+        'work/axone_timelearner/96-arbor-source-refresh','work/axone_timelearner/159-arbor-growth-profile-refresh'),default=BRANCH)
     p.add_argument('--dispatch-checks',action='store_true')
     p.add_argument('--mechanism-checks',action='store_true')
+    p.add_argument('--growth-checks',action='store_true')
+    p.add_argument('--growth-audit-checks',action='store_true')
+    p.add_argument('--growth-lineage-checks',action='store_true')
+    p.add_argument('--cached-only',action='store_true')
     p.add_argument('--parent-spans',nargs='+',type=int,choices=(25,50,100,200,480),default=[25,50]);a=p.parse_args()
     need(len(a.parent_spans)==len(set(a.parent_spans)),'transfer_runtime_duplicate_parent_duration')
+    a.growth_audit_checks=a.growth_audit_checks or a.growth_lineage_checks
+    a.growth_checks=a.growth_checks or a.growth_audit_checks
     sys.dont_write_bytecode=True
     os.environ.update(GIT_CONFIG_COUNT='2',GIT_CONFIG_KEY_0='gc.auto',GIT_CONFIG_VALUE_0='0',GIT_CONFIG_KEY_1='maintenance.auto',GIT_CONFIG_VALUE_1='false')
     need(socket.gethostname().upper()=='AQUA3060','transfer_runtime_server15')
@@ -44,10 +54,11 @@ def main():
         'runtime_conditions_bound':0,'actual_P8_transfer_cases_executed':0,'checks':[]}
     if a.dispatch_checks:result['kind']='axone_trained_arbor_dispatch_source_preparation'
     try:
-        git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch);git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
+        if not a.cached_only:git(ROOT,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
+        git(ROOT,'merge-base','--is-ancestor',a.root_commit,'origin/'+a.branch)
         modules={}
         for prefix in ('Bin','Libraries/Nmsdk-PulseLib','Rdk'):
-            git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
+            if not a.cached_only:git(ROOT/prefix,'fetch','--quiet','--no-recurse-submodules','origin',a.branch)
             modules[prefix]=git(ROOT,'ls-tree',a.root_commit,prefix).decode().split()[2]
         source=out/'source';source.mkdir();result['module_commits']=modules
         def location(name):
@@ -61,7 +72,12 @@ def main():
         design=load(source/SCRIPTS/'trained_arbor_transfer.py','arbor_transfer_bootstrap_design')
         for name in (design.PREVIOUS,BASE+'P5/all-spans-local-m4-source-v1/manifest.json'):bootstrap(name)
         runtime=load(source/SCRIPTS/'arbor_transfer_runtime.py','arbor_transfer_runtime_preparation')
+        if a.growth_checks:
+            bootstrap(SCRIPTS+'trained_arbor_growth.py')
+            growth=load(source/SCRIPTS/'trained_arbor_growth.py','trained_arbor_growth_source')
         names=set(runtime.design.source_names(source))|set(runtime.e.source_names(source))|set(runtime.OWN)|{runtime.design.SOURCE+'manifest.json'}
+        if a.growth_checks:names|=set(growth.source_names(source))
+        if a.growth_lineage_checks:names|={growth.SOURCE+i+'.json' for i in runtime.design.ids()}|{growth.SOURCE+'manifest.json'}
         names|={runtime.design.SOURCE+case+'.json' for case in runtime.design.ids()}
         names|={BASE+'P5/all-spans-local-m4-runtime-v1/'+case+'.json' for case in runtime.design.ids()}
         if a.mechanism_checks:
@@ -86,6 +102,62 @@ def main():
         (out/'unit-tests.log').write_text(log.getvalue(),encoding='utf-8')
         need(tests.wasSuccessful() and tests.testsRun==16 and not tests.skipped,'transfer_runtime_data_unit_tests')
         result['checks'].append({'id':'data_only_reader_and_lineage_guards','passed':True,'tests':16,'model_traces_generated':False})
+        if a.growth_checks:
+            first=growth.generate(source,out/'growth-generated');second=growth.generate(source,out/'growth-repeat')
+            need(first==second,'arbor_growth_generation_not_repeatable')
+            designs={name:raw for name,raw in first.items() if name.startswith(growth.SOURCE)}
+            need(len(designs)==51 and all((source/name).read_bytes()==raw for name,raw in designs.items()),
+                 'arbor_growth_published_fifty_designs_changed')
+            result['checks'].append({'id':'published_fifty_growth_designs_and_index_unchanged','passed':True,'files':51})
+            cases=[json.loads(raw) for name,raw in first.items() if name.startswith(growth.SOURCE) and not name.endswith('/manifest.json')]
+            need(len(cases)==50 and {c['id'] for c in cases}==set(runtime.design.ids()),'arbor_growth_full_fifty_inventory')
+            for c in cases:growth.validate(c,growth.transfer.read(source/(runtime.design.SOURCE+c['id']+'.json')))
+            result['checks'].append({'id':'all_fifty_growth_sources_repeat_bytewise_with_exact_inputs','passed':True,'files':len(first),
+                'planned_windows':1800,'planned_receiver_windows':14350,'models_executed':False})
+            c=next(c for c in cases if c['id']=='span25_uniform_managed');prototype=growth.transfer.read(source/(runtime.design.SOURCE+c['id']+'.json'))
+            mutations=(('different_duration_donor',lambda v:v['donor_ids'].__setitem__(0,'span50_uniform_managed')),
+                ('skip_retention_windows',lambda v:v.update(windows_per_condition=5)),
+                ('one_ulp_source',lambda v:v['source_isi_s'].__setitem__(0,math.nextafter(v['source_isi_s'][0],math.inf))),
+                ('drop_negative_outcomes',lambda v:v.update(include_failed_training=False)),
+                ('copies_as_independent_training',lambda v:v.update(copies_are_independent_training_replicates=True)),
+                ('source_runtime_flag',lambda v:v.update(runtime_execution_allowed=True)))
+            for name,change in mutations:
+                altered=deepcopy(c);change(altered)
+                try:growth.validate(altered,prototype)
+                except RuntimeError:pass
+                else:raise RuntimeError('arbor_growth_mutation_accepted:'+name)
+                result['checks'].append({'id':'growth_reject_'+name,'passed':True})
+            gate=load(source/SCRIPTS/'Run-Server15NativeGate.py','arbor_growth_source_gate')
+            recipe=json.loads(first[BASE+'protocols/'+growth.ADMISSION+'.json'])
+            need(len(gate.declared_tests(recipe,'','all'))==6,'arbor_growth_native_admission_roster')
+            for raw in (first[growth.SOURCE+'manifest.json'],first[growth.SOURCE+'span25_uniform_managed.json']):
+                try:gate.require_executable_recipe(json.loads(raw))
+                except RuntimeError:pass
+                else:raise RuntimeError('arbor_growth_unbound_source_allowed_execution')
+            result['checks'].append({'id':'six_native_decoder_checks_declared_and_source_execution_rejected','passed':True,
+                'native_checks_executed':False,'actual_P8_growth_cases_executed':0})
+            result['growth_generated_files']=[{'path':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()} for name,raw in sorted(first.items())]
+        if a.growth_audit_checks:
+            growth_audit=load(source/SCRIPTS/'arbor_growth_audit.py','arbor_growth_audit')
+            sys.modules['arbor_growth_audit']=growth_audit
+            growth_tests=load(source/SCRIPTS/'test_arbor_growth_audit.py','arbor_growth_audit_unit_tests');growth_log=io.StringIO()
+            checked=unittest.TextTestRunner(stream=growth_log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(growth_tests))
+            (out/'growth-audit-tests.log').write_text(growth_log.getvalue(),encoding='utf-8')
+            need(checked.wasSuccessful() and checked.testsRun==16 and not checked.skipped,'growth_artifact_reader_unit_tests')
+            result['checks'].append({'id':'sixteen_growth_artifact_reader_guards','passed':True,'tests':16,
+                'native_execution_attested':False,'model_traces_generated':False})
+        if a.growth_lineage_checks:
+            lineage=load(source/SCRIPTS/'arbor_growth_runtime.py','arbor_growth_runtime');sys.modules['arbor_growth_runtime']=lineage
+            lineage_tests=load(source/SCRIPTS/'test_arbor_growth_runtime.py','arbor_growth_lineage_unit_tests');lineage_log=io.StringIO()
+            checked=unittest.TextTestRunner(stream=lineage_log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(lineage_tests))
+            (out/'growth-lineage-tests.log').write_text(lineage_log.getvalue(),encoding='utf-8')
+            need(checked.wasSuccessful() and checked.testsRun==14 and not checked.skipped,'growth_lineage_unit_tests')
+            foundation=json.loads(first[BASE+'protocols/'+lineage.FOUNDATIONS+'.json'])
+            need(len(gate.declared_tests(foundation,'','all'))==120 and set(foundation['expected_test_ids'])==set(lineage.foundation_tests(source)),
+                'growth_full_foundation_inventory')
+            result['checks'].append({'id':'fourteen_lineage_role_and_native_selection_guards','passed':True,'tests':14,
+                'native_foundation_checks_declared':120,'native_foundation_checks_executed':0,
+                'runtime_conditions_bound':0,'neuronal_models_executed':False})
         if a.mechanism_checks:
             sys.path.insert(0,str(source/SCRIPTS))
             mechanism=load(source/SCRIPTS/'local_feedback_mechanism.py','local_feedback_mechanism')
@@ -128,6 +200,13 @@ def main():
                     'archive_raw_sha256':hashlib.sha256(item['archive_raw']).hexdigest(),'graph_nodes':len(nodes),
                     'native_manifest_sha256':parent['native']['pointer']['manifest']['sha256'],
                     'analysis_manifest_sha256':parent['analysis_pointer']['manifest']['sha256']})
+                if a.growth_audit_checks:
+                    b=archive['bindings'];receiver={'id':'r1','receiver':b['receiver'],'paths':b['paths']}
+                    tree_sha=growth_audit.canonical(growth_audit.tree_model(archive))
+                    receiver_sha=growth_audit.canonical(growth_audit.receiver_model(archive,receiver))
+                    need(tree_sha==archive['physical_identity']['tree_sha256'] and
+                        receiver_sha==archive['physical_identity']['receiver_sha256'],'growth_actual_parent_semantic_identity_reconstruction')
+                    audits[-1].update(independently_reconstructed_tree_sha256=tree_sha,independently_reconstructed_receiver_sha256=receiver_sha)
                 if a.mechanism_checks and item['condition']['method']!='managed':
                     accepted=next(row for row in parent['analysis']['conditions'] if row['id']==case)
                     summary,curve=mechanism.analyze_report(json.loads(item['report_raw']),item['condition'],
@@ -138,6 +217,8 @@ def main():
         result['actual_parent_archive_inspections']=audits
         result['checks'].append({'id':'read_real_M4_P5_archives_with_registered_independent_readers','passed':True,
             'archives':len(audits),'spans_ms':a.parent_spans})
+        if a.growth_audit_checks:result['checks'].append({'id':'actual_P5_tree_and_receiver_identities_reconstructed_from_whole_graphs',
+            'passed':True,'archives':len(audits),'native_sha256_matches':2*len(audits),'models_executed':False})
         if a.mechanism_checks:
             need(len(mechanisms)==8*len(a.parent_spans),'local_mechanism_all_local_cases_required')
             explanation={'kind':'axone_local_feedback_mechanism_analysis','schema_version':1,'analysis_complete':True,

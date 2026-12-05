@@ -17,10 +17,14 @@ import traceback
 OBSERVATION_COUNTS = {
     "axone_main_physical_recovery_contract": 10,
     'axone_robustness_window_control_contract': 11,
+    "axone_arbor_training_binding_contract": 14,
     "axone_archive_lineage_journal_contract": 2,
     "axone_conduction_operating_envelope_contract": 468,
     "axone_conduction_operating_envelope_admission_contract": 5,
     "axone_conduction_operating_envelope_runtime_contract": 468,
+    "axone_trained_arbor_growth_foundations_contract": 120,
+    "axone_trained_arbor_growth_contract": 50,
+    "axone_trained_arbor_growth_admission_contract": 6,
     "axone_trained_arbor_transfer_contract": 50,
     "axone_arbor_binding_contract": 8,
     "axone_trained_arbor_transfer_admission_contract": 5,
@@ -277,7 +281,8 @@ def run(args) -> dict:
                 'main_canonical_phase_requires_main_training_v3')
         require(recipe.get('kind') not in ('axone_main_training_contract','axone_main_evaluation_contract',
                 'axone_all_spans_local_m4_evaluation_contract','axone_trained_arbor_transfer_contract',
-                'axone_conduction_operating_envelope_runtime_contract',P7_KIND,P7_CONTROL_KIND) or condition_path is not None,
+                'axone_trained_arbor_growth_contract','axone_conduction_operating_envelope_runtime_contract',
+                P7_KIND,P7_CONTROL_KIND) or condition_path is not None,
                 'main_study_requires_one_guarded_condition')
         if recipe.get('kind') == P7_KIND:
             from Scripts.StructTrain.AxoneTimeLearner.robustness_native_contract import execution_scope
@@ -354,6 +359,11 @@ def run(args) -> dict:
                 p7_parent_admission = p7_control.recheck(source, data, recipe, main_condition, args.case_id, p7_seal)
                 external_inputs = p7_control.native.merge_external_inputs(external_inputs, p7_parent_admission['external_data_inputs'])
                 write_new(output/'P7-parent-admission-before.json', p7_parent_admission)
+            if recipe.get('kind')=='axone_trained_arbor_growth_contract':
+                from Scripts.StructTrain.AxoneTimeLearner import arbor_growth_runtime as growth
+                growth_seal=growth.h.load('arbor_growth_native_parent_archive',source/
+                    'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+                growth_actual=growth.recheck(source,source,args.expected_root_commit,data,main_condition,growth_seal)
             write_new(output/'main-condition.json', main_condition)
         if recipe.get('kind') in ('axone_all_spans_local_m4_initialization_contract',
                                   'axone_all_spans_local_m4_span_training_contract'):
@@ -517,6 +527,12 @@ def run(args) -> dict:
             specification['data_inputs'] = [bundled.create(bundle_rows, bundle)]
             bundle_before = bundled.verify(bundle, expected_rows=bundle_rows)
             write_new(output/'input-bundle-before.json', bundle_before)
+        if recipe.get('kind')=='axone_trained_arbor_growth_contract':
+            growth_dispatch_name='Scripts/StructTrain/AxoneTimeLearner/run_arbor_growth_case.py'
+            require(any(r['workspace_path']==growth_dispatch_name for r in recipe['source_records']),
+                    'growth_dispatch_verifier_not_declared')
+            growth_dispatch=growth.h.load('growth_primary_native_admission',source/growth_dispatch_name)
+            growth_dispatch.admit_native(main_condition,growth_actual['parents'],args.expected_root_commit,output)
         write_new(output / "gate-specification.json", specification)
         if output_guard is None:
             gate = run_native_gate(output / "gate-specification.json", output / "native-gate")
