@@ -19,9 +19,9 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN = C / 'bank-feedback285-source-02'
-OWNER = C / 'bank-feedback285-owner-02'
-REVIEW = D / 'Reviews/bank-feedback285-source-02'
+OWN = C / 'bank-feedback285-source-03'
+OWNER = C / 'bank-feedback285-owner-03'
+REVIEW = D / 'Reviews/bank-feedback285-source-03'
 BUILD = Path(r'C:\Projects\nmsdk-axone-builds\2d04abb4-axone-shared-release-01')
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH'] = str(GIT.parent) + os.pathsep + os.environ.get('PATH', '')
@@ -203,9 +203,10 @@ def worker():
         assert 0 < cache.stat().st_size <= 1024**2
         cache_before, ninja_file_before = record(cache), record(BUILD / 'build.ninja')
         programs = [line.split('=', 1)[1] for line in cache.read_text().splitlines()
-                    if line.startswith('CMAKE_MAKE_PROGRAM:FILEPATH=')]
+                    if line.startswith('CMAKE_MAKE_PROGRAM:') and '=' in line]
         assert len(programs) == 1
         ninja = Path(programs[0])
+        assert os.path.samefile(ninja, Path(r'C:\Qt\Tools\Ninja\ninja.exe'))
         ninja_before = record(ninja)
         # This Ninja metadata tool prints retained build commands; it builds nothing.
         commands = subprocess.run([str(ninja), '-C', str(BUILD), '-t', 'commands', 'Test_PulseLib_StorageComponents'],
@@ -272,7 +273,7 @@ def main():
     save(OWNER / 'initial.json', state)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=D / 'Reviews/bank-feedback285-job-02', memory_bytes=3 * 1024**3,
+                         output=D / 'Reviews/bank-feedback285-job-03', memory_bytes=3 * 1024**3,
                          maximum_processes=16, maximum_wall_seconds=3600) as owned:
             job = owned.wait()
         state['owned_job'] = job
