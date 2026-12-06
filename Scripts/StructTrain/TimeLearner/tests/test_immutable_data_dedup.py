@@ -5,12 +5,40 @@ import stat
 import tempfile
 import unittest
 
-from Scripts.StructTrain.TimeLearner.immutable_data_dedup import make_plan, apply_plan
+from Scripts.StructTrain.TimeLearner.immutable_data_dedup import make_plan, apply_plan, share_closed_group
 from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
 
 
 @unittest.skipUnless(os.name == 'posix', 'POSIX immutable storage operation')
 class ImmutableDataDedupTests(unittest.TestCase):
+    def test_group_full_bytes_single_inode_and_frozen_mismatch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            names = ['a', 'b', 'c', 'd']
+            for name in names:(root/name).write_bytes(b'exact historical bytes\r\n'*5000)
+            reg = Reservations(root/'ledger.sqlite3', capacity=dict(slots=1, memory_bytes=1024**3, disk_bytes=1024**3))
+            lease = reg.reserve('group', [dict(path=str(root), access='write')],
+                                demands=dict(slots=1, memory_bytes=1024, disk_bytes=1024), ttl_seconds=60)
+            try:
+                result = share_closed_group(root, names, reg, lease['token'], root/'journal.jsonl',
+                                            closure_evidence={'fixture': 'closed'})
+                self.assertEqual(result['redundant_copies_removed'], 3)
+                self.assertEqual(len({(root/n).stat().st_ino for n in names}), 1)
+                self.assertEqual((root/'a').stat().st_nlink, 4)
+                self.assertEqual((root/'d').read_bytes(), b'exact historical bytes\r\n'*5000)
+                self.assertFalse((root/'a').stat().st_mode & 0o222)
+                with self.assertRaisesRegex(ValueError, 'independent_equal_size'):
+                    share_closed_group(root, names, reg, lease['token'], root/'repeat.jsonl',
+                                       closure_evidence={'fixture': 'closed'})
+                for name, value in [('x', b'abc'), ('y', b'abd')]:
+                    (root/name).write_bytes(value)
+                with self.assertRaisesRegex(ValueError, 'bytes_differ'):
+                    share_closed_group(root, ['x','y'], reg, lease['token'], root/'mismatch.jsonl',
+                                       closure_evidence={'fixture': 'closed'})
+                self.assertFalse((root/'x').samefile(root/'y'))
+                self.assertEqual((root/'y').read_bytes(), b'abd')
+            finally:reg.release(lease['token'], note='group fixture closed')
+
     def test_real_paths_leases_bytes_and_readonly_links(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve(); original = b'unchanged evidence\n'*1000

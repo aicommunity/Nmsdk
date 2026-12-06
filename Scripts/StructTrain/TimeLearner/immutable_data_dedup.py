@@ -159,3 +159,93 @@ def apply_plan(plan, registry, token, journal):
                       shared_files_readonly=True, scientific_verdict=None)
         emit(dict(event='complete', result=result))
     return result
+
+
+def share_closed_group(root, names, registry, token, journal, *, closure_evidence):
+    """Share an explicitly frozen group, hashing every independent inode once.
+
+    This is for closed historical trees, never writable runtimes. Before the
+    complete hashes, every member is made read-only. Fresh inode/size/time/mode
+    preimages must remain identical through replacement. Linking changes only
+    the keeper's ctime/link count; its verified bytes are never rewritten.
+    No automatic continuation of a partial journal is provided.
+    """
+    _require(os.name == 'posix', 'dedup_posix_required')
+    root, root_identity = _root(root)
+    _require(type(closure_evidence) is dict and closure_evidence and
+             type(names) is list and 2 <= len(names) <= 64 and
+             len(set(names)) == len(names), 'dedup_closed_group_required')
+    _lease(registry, token, root)
+    paths = [_path(root, n) for n in names]
+    before = [p.lstat() for p in paths]
+    _require(all(stat.S_ISREG(s.st_mode) and s.st_nlink == 1 and
+                 s.st_uid == os.getuid() and s.st_dev == before[0].st_dev and
+                 s.st_size == before[0].st_size for s in before) and
+             len({s.st_ino for s in before}) == len(before),
+             'dedup_requires_owned_independent_equal_size_files')
+    journal = Path(journal).absolute()
+    _require(journal.parent.resolve(strict=True) == journal.parent and
+             journal.is_relative_to(root) and journal not in paths,
+             'dedup_journal_scope')
+    with journal.open('x', encoding='utf8') as stream:
+        def emit(value):
+            stream.write(json.dumps(value, sort_keys=True, allow_nan=False)+'\n')
+            stream.flush(); os.fsync(stream.fileno())
+        emit(dict(event='freeze_group_intent', root=str(root),
+                  root_identity=root_identity, names=names,
+                  preimages=[_identity(s) for s in before],
+                  closure_evidence=closure_evidence))
+        for path, old in zip(paths, before):
+            _require(_identity(path.lstat()) == _identity(old), 'dedup_preimage_changed')
+            os.chmod(path, stat.S_IMODE(old.st_mode) & ~0o222)
+        rows = []
+        for name in names:
+            row = _record(root, name)
+            _require(not row['identity'][6] & 0o222, 'dedup_group_not_readonly')
+            rows.append(row); emit(dict(event='frozen_member_hashed', record=row))
+        _require(len({r['sha256'] for r in rows}) == 1, 'dedup_bytes_differ')
+        for row, path in zip(rows, paths):
+            _require(_identity(path.lstat()) == row['identity'], 'dedup_preimage_changed')
+        keeper, expected = paths[0], rows[0]['identity']
+        reclaimed = 0
+        for path, row in zip(paths[1:], rows[1:]):
+            _lease(registry, token, root)
+            _require(_root(root)[1] == root_identity and
+                     _identity(keeper.lstat()) == expected and
+                     _identity(path.lstat()) == row['identity'], 'dedup_preimage_changed')
+            emit(dict(event='share_intent', keeper=names[0], target=row['path'],
+                      sha256=row['sha256'], keeper_identity=expected,
+                      target_identity=row['identity']))
+            temporary = path.with_name(path.name+'.dedup-'+str(uuid.uuid4()))
+            try:
+                os.link(keeper, temporary, follow_symlinks=False)
+                # The link changes only ctime and nlink of the retained inode.
+                k = keeper.lstat()
+                _require(_identity(path.lstat()) == row['identity'] and
+                         [str(k.st_dev), str(k.st_ino), k.st_size, k.st_mtime_ns,
+                          k.st_nlink, k.st_mode, k.st_uid] ==
+                         [expected[0], expected[1], expected[2], expected[3],
+                          expected[5]+1, expected[6], expected[7]],
+                         'dedup_preimage_changed')
+                os.replace(temporary, path)
+            finally:
+                if temporary.exists():temporary.unlink()
+            descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:os.fsync(descriptor)
+            finally:os.close(descriptor)
+            expected = _identity(keeper.lstat())
+            _require(_identity(path.lstat()) == expected and
+                     not expected[6] & 0o222, 'dedup_group_postcondition')
+            reclaimed += row['allocated_bytes']
+            emit(dict(event='shared_readonly', keeper=names[0], target=row['path'],
+                      sha256=row['sha256'], allocated_bytes_reclaimed=row['allocated_bytes']))
+        _require(all(_identity(p.lstat()) == expected for p in paths),
+                 'dedup_group_final_identity_changed')
+        result = dict(kind='timelearner_immutable_data_group_dedup_result', schema_version=1,
+                      files=len(paths), redundant_copies_removed=len(paths)-1,
+                      allocated_bytes_reclaimed=reclaimed,
+                      all_original_names_preserved=True, all_bytes_verified=True,
+                      shared_files_readonly=True, sha256=rows[0]['sha256'],
+                      scientific_verdict=None)
+        emit(dict(event='complete', result=result))
+        return result
