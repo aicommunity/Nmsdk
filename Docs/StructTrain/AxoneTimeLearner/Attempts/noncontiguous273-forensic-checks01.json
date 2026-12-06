@@ -1,0 +1,75 @@
+{
+  "kind": "axone_all_retained_CSV_structure_forensic",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "invalid_trace_promoted": false,
+  "missing_values_reconstructed": false,
+  "numeric_acceptance_attested": false,
+  "checked_files": 214,
+  "invalid": [
+    {
+      "id": "test182",
+      "trace_record": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "test182.csv.zlib",
+        "raw_bytes": 524288,
+        "raw_sha256": "3d43d334c5552d9e295f69c11f03a1fcdf847905d693b1a3f0cccec96ca747c8",
+        "stored_bytes": 150889,
+        "stored_sha256": "cf102e2716d239da2fb21734e6bfae9542782211b277e8325c0435dd37aa9d99"
+      },
+      "raw_bytes": 524288,
+      "header_columns": 15,
+      "data_rows": 4325,
+      "malformed_rows": 1,
+      "invalid_numeric_cells": 0,
+      "ends_with_newline": false,
+      "format_complete": false,
+      "malformed_row_examples": [
+        {
+          "data_row": 4324,
+          "columns": 12
+        }
+      ],
+      "native_observation_samples": 30001
+    },
+    {
+      "id": "test190",
+      "trace_record": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "test190.csv.zlib",
+        "raw_bytes": 4194304,
+        "raw_sha256": "4bcb88454f9617001e762732cc209274ac016521be26e013285644d8e75d3a3d",
+        "stored_bytes": 749565,
+        "stored_sha256": "fa7a6db239f8d1a1bd4d391c2239e8e47775096f34a64b2f760cce5031a8807d"
+      },
+      "raw_bytes": 4194304,
+      "header_columns": 15,
+      "data_rows": 25404,
+      "malformed_rows": 1,
+      "invalid_numeric_cells": 0,
+      "ends_with_newline": false,
+      "format_complete": false,
+      "malformed_row_examples": [
+        {
+          "data_row": 25403,
+          "columns": 8
+        }
+      ],
+      "native_observation_samples": 30001
+    }
+  ],
+  "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+  "study_record": {
+    "bytes": 560883,
+    "sha256": "1d77760086bce37d54a96d72ab743b8e2b3dc99422aed097701c612b9b323fc5"
+  },
+  "valid_format_files": 212,
+  "complete_CSV_inventory": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\noncontiguous273-csv-forensic-01\\csv-inventory.json",
+    "bytes": 124032,
+    "sha256": "f4a7aaeabf0903276c851f1c16ec64b46ffa871c2b93fcaddac80e2d919a4695"
+  },
+  "all_payload_hashes_verified": true,
+  "CSV_format_check_is_not_numeric_identity_audit": true
+}
