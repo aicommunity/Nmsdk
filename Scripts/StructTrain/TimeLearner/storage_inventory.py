@@ -23,6 +23,47 @@ def _write(path, value):
     temporary.replace(path)
 
 
+def _summary(con):
+    # Noncovering suffix/inode indexes otherwise trigger millions of random
+    # table lookups on a cold HDD. A sequential pass and bounded SQLite sort
+    # preserve the same grouping and count each hardlinked inode only once.
+    allocated = con.execute(
+        'SELECT sum(allocated) FROM (SELECT max(allocated) allocated '
+        'FROM entries NOT INDEXED GROUP BY dev,ino)').fetchone()[0]
+    if allocated is None and not con.execute('SELECT 1 FROM entries LIMIT 1').fetchone():
+        allocated = 0
+    return dict(logical_file_bytes=con.execute(
+        "SELECT coalesce(sum(size),0) FROM entries NOT INDEXED WHERE kind='file'").fetchone()[0],
+        unique_inode_allocated_bytes=allocated,
+        file_types=[dict(suffix=s, files=n, logical_bytes=b, allocated_bytes=a)
+            for s,n,b,a in con.execute("SELECT suffix,count(*),sum(size),sum(allocated) "
+            "FROM entries NOT INDEXED WHERE kind='file' GROUP BY suffix ORDER BY sum(size) DESC")])
+
+
+def summarize_completed_discovery(output):
+    """Read an explicitly closed completed discovery; never change its database.
+
+    Namespace discovery and the derived summary are separate. A caller must
+    establish closure before this recovery, retain the original failed/stopped
+    attempt and write a distinct acceptance record. No source files are read.
+    """
+    output = Path(output).resolve(strict=True)
+    progress = json.loads((output/'progress.json').read_bytes())
+    if not progress.get('complete') or progress.get('errors') != 0:
+        raise ValueError('completed_error_free_discovery_required')
+    database = output/'inventory.sqlite3'
+    con = sqlite3.connect(database.as_uri()+'?mode=ro', uri=True)
+    try:
+        if con.execute('SELECT count(*) FROM entries').fetchone()[0] != progress['entries']:
+            raise ValueError('discovery_entry_count_mismatch')
+        result = {**progress, **_summary(con)}
+        result.update(coverage_complete=not con.execute('SELECT 1 FROM errors LIMIT 1').fetchone(),
+                      content_integrity_verified=False)
+        return result
+    finally:
+        con.close()
+
+
 def inventory(roots, output, *, excluded=(), minimum_free_bytes=0,
               maximum_database_bytes=2*1024**3):
     output = Path(output).absolute()
@@ -124,14 +165,7 @@ def inventory(roots, output, *, excluded=(), minimum_free_bytes=0,
         result = progress(True)
         result['coverage_complete'] = errors == 0
         result['content_integrity_verified'] = False
-        result['logical_file_bytes'] = con.execute(
-            "SELECT coalesce(sum(size),0) FROM entries WHERE kind='file'").fetchone()[0]
-        result['unique_inode_allocated_bytes'] = con.execute(
-            "SELECT coalesce(sum(allocated),0) FROM (SELECT max(allocated) allocated "
-            "FROM entries GROUP BY dev,ino)").fetchone()[0]
-        result['file_types'] = [dict(suffix=s, files=n, logical_bytes=b, allocated_bytes=a)
-            for s,n,b,a in con.execute("SELECT suffix,count(*),sum(size),sum(allocated) "
-            "FROM entries WHERE kind='file' GROUP BY suffix ORDER BY sum(size) DESC")]
+        result.update(_summary(con))
         con.execute('INSERT INTO summary VALUES(?,?)', ('result', json.dumps(result)))
         con.commit(); con.execute('PRAGMA wal_checkpoint(TRUNCATE)')
         write_json_record(output/'result.json', result, output_root=output)

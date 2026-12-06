@@ -5,7 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from Scripts.StructTrain.TimeLearner.storage_inventory import inventory
+from Scripts.StructTrain.TimeLearner.storage_inventory import inventory, summarize_completed_discovery
 
 
 class StorageInventoryTests(unittest.TestCase):
@@ -36,6 +36,7 @@ class StorageInventoryTests(unittest.TestCase):
                     con.execute('select sum(allocated) from entries').fetchone()[0])
             self.assertEqual(json.loads((output/'result.json').read_text())['entries'], result['entries'])
             con.close()
+            self.assertEqual(summarize_completed_discovery(output), result)
             self.assertEqual((root/'trial.csv').read_bytes(), b'time;value\n0;1\n')
 
     def test_existing_output_rejected(self):
