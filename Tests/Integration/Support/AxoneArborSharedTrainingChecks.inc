@@ -111,3 +111,12 @@ TEST_F(AxoneArborSharedTrainingCheck, ParameterUniformityDoesNotMasqueradeAsRela
     EXPECT_EQ(std::floor(edits[0].toObject()["delay_s"].toDouble()*2000),5.);EXPECT_EQ(std::floor(edits[1].toObject()["delay_s"].toDouble()*2000),3.);
     training.Stop("fixture_complete");EXPECT_FALSE(training.Step());EXPECT_EQ(training.Report()["reserved_samples"].toDouble(),2404.);
 }
+TEST_F(AxoneArborSharedTrainingCheck, AJournalCannotRecursivelyStartAnotherPhysicalAttempt){
+    const auto b=Arbor(2);Diagnostic(b);auto q=Search(b);const auto journal=q.onAttempt;
+    AxoneArborSharedTraining* active=nullptr;
+    q.onAttempt=[&](unsigned ordinal,const QJsonObject& full){journal(ordinal,full);
+        EXPECT_THROW(active->Step(),std::invalid_argument);EXPECT_THROW(active->Stop("reentrant"),std::invalid_argument);};
+    AxoneArborSharedTraining training(model.Get(),b,q);active=&training;training.Start();ASSERT_TRUE(training.Step());
+    EXPECT_EQ(searchAttempts.size(),1u);EXPECT_EQ(training.Report()["reserved_samples"].toDouble(),2404.);EXPECT_FALSE(training.Failed());
+    training.Stop("fixture_complete");
+}
