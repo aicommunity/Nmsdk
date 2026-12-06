@@ -1,0 +1,648 @@
+{
+    "kind":  "axone_server15_initialization",
+    "schema_version":  1,
+    "created_utc":  "2026-12-06T08:50:03.9952339Z",
+    "pid":  10556,
+    "computer":  "AQUA3060",
+    "clone_root":  "C:\\Projects\\nmsdk-axone-sdks\\ce7def2e",
+    "git_object_reference_root":  "C:\\Projects\\nmsdk-axone-sdks\\3b311fbe",
+    "supplemental_git_object_reference_root":  "C:\\Projects\\nmsdk-axone-timelearner",
+    "data_root":  "E:\\Nmsdk-AxoneTimeLearner-Data",
+    "volume_serial":  "CC129017",
+    "root_commit":  "ce7def2ee29790f77d791f5d43e3da7780ab3fb6",
+    "root_branch":  "work/axone_timelearner/261-private-peer-full-sdk",
+    "module_work_branch":  "work/axone_timelearner/261-private-peer-full-sdk",
+    "vcpkg_commit":  "5cad485d1ddb649c8fa1022bf0b3908555e6e6ba",
+    "current_step":  "complete",
+    "steps":  [
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:04.3772880Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:04.6840281Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:05.0082002Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:05.4560809Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:05.7329427Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:06.0127913Z"
+                  },
+                  {
+                      "name":  "select-vcpkg",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:07.8223631Z"
+                  },
+                  {
+                      "name":  "verified-vcpkg-version",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:08.6873210Z"
+                  },
+                  {
+                      "name":  "python-version",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:09.0489884Z"
+                  },
+                  {
+                      "name":  "clone-nmsdk-from-synchronized-cache",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:11.0660008Z"
+                  },
+                  {
+                      "name":  "preserve-sdk-origin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:11.4536020Z"
+                  },
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:11.8586411Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:12.1694008Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:12.8268024Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:13.0806818Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:13.5410517Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:13.8552517Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:17.6665140Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:19.0173181Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:19.6402933Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:50:20.3675063Z"
+                  },
+                  {
+                      "name":  "select-sdk-work",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:37.0587926Z"
+                  },
+                  {
+                      "name":  "track-sdk-work",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:37.7665525Z"
+                  },
+                  {
+                      "name":  "register-module-url",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:39.6754206Z"
+                  },
+                  {
+                      "name":  "clone-from-cache-Rdk",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:40.7039093Z"
+                  },
+                  {
+                      "name":  "preserve-module-origin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:41.0415283Z"
+                  },
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:42.0325050Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:42.3457085Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:42.7546987Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:43.2685220Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:43.6555698Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:44.0910136Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:45.0281899Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:45.3104799Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:45.8242534Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:46.2511850Z"
+                  },
+                  {
+                      "name":  "pin-Rdk",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:49.7416529Z"
+                  },
+                  {
+                      "name":  "select-prepared-module",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:51.6749801Z"
+                  },
+                  {
+                      "name":  "track-prepared-module",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:52.0021408Z"
+                  },
+                  {
+                      "name":  "register-module-url",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:53.6075996Z"
+                  },
+                  {
+                      "name":  "clone-from-cache-Bin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:55.0151451Z"
+                  },
+                  {
+                      "name":  "preserve-module-origin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:55.3174227Z"
+                  },
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:55.5817949Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:55.9997537Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:56.4277264Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:56.7045483Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:57.1789095Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:57.5819118Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:58.2887033Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:58.6862721Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:59.0429288Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:59.6390481Z"
+                  },
+                  {
+                      "name":  "bin-sparse-init",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:53:59.9792169Z"
+                  },
+                  {
+                      "name":  "bin-source-scope",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:00.2919378Z"
+                  },
+                  {
+                      "name":  "pin-Bin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:13.4939655Z"
+                  },
+                  {
+                      "name":  "select-prepared-module",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:15.8635766Z"
+                  },
+                  {
+                      "name":  "track-prepared-module",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:16.6037934Z"
+                  },
+                  {
+                      "name":  "register-module-url",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:18.0781387Z"
+                  },
+                  {
+                      "name":  "clone-from-cache-Libraries/Nmsdk-MotionControlLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:19.1136841Z"
+                  },
+                  {
+                      "name":  "preserve-module-origin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:19.6099973Z"
+                  },
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:19.9416703Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:20.3277551Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:20.6559542Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:20.9656869Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:21.5338139Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:21.9473130Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:22.6540704Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:23.1962913Z"
+                  },
+                  {
+                      "name":  "pin-Libraries/Nmsdk-MotionControlLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:23.9424963Z"
+                  },
+                  {
+                      "name":  "register-module-url",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:25.3924823Z"
+                  },
+                  {
+                      "name":  "clone-from-cache-Libraries/Nmsdk-PulseLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:26.4584048Z"
+                  },
+                  {
+                      "name":  "preserve-module-origin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:26.7771489Z"
+                  },
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:27.1382244Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:27.4908737Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:27.9671952Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:28.4789822Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:28.9138898Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:29.2785130Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:30.2831229Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:30.6606357Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:31.0796719Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:31.4696676Z"
+                  },
+                  {
+                      "name":  "pin-Libraries/Nmsdk-PulseLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:33.3332075Z"
+                  },
+                  {
+                      "name":  "select-prepared-module",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:34.8274122Z"
+                  },
+                  {
+                      "name":  "track-prepared-module",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:35.2713684Z"
+                  },
+                  {
+                      "name":  "register-module-url",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:36.7711054Z"
+                  },
+                  {
+                      "name":  "clone-from-cache-Libraries/Rdk-BasicLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:37.8289909Z"
+                  },
+                  {
+                      "name":  "preserve-module-origin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:38.2539731Z"
+                  },
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:38.6968718Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:39.7183368Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:40.3816883Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:40.8146138Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:41.1423440Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:41.5005058Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:42.3908474Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:42.7130321Z"
+                  },
+                  {
+                      "name":  "pin-Libraries/Rdk-BasicLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:43.4536953Z"
+                  },
+                  {
+                      "name":  "register-module-url",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:44.5619895Z"
+                  },
+                  {
+                      "name":  "clone-from-cache-Libraries/Rdk-CvBasicLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:45.6742631Z"
+                  },
+                  {
+                      "name":  "preserve-module-origin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:46.1241014Z"
+                  },
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:46.4762790Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:46.9576753Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:47.2753826Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:47.6884055Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:48.0849858Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:48.4585470Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:49.1893223Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:49.4935919Z"
+                  },
+                  {
+                      "name":  "pin-Libraries/Rdk-CvBasicLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:50.2966051Z"
+                  },
+                  {
+                      "name":  "register-module-url",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:51.6720826Z"
+                  },
+                  {
+                      "name":  "clone-from-cache-Libraries/Rdk-HardwareLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:53.1245226Z"
+                  },
+                  {
+                      "name":  "preserve-module-origin",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:53.5150756Z"
+                  },
+                  {
+                      "name":  "clone-longpaths",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:53.8472673Z"
+                  },
+                  {
+                      "name":  "clone-exact-eol",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:54.1470230Z"
+                  },
+                  {
+                      "name":  "clone-no-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:54.5610254Z"
+                  },
+                  {
+                      "name":  "clone-no-fetch-recurse",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:54.8981656Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-gc",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:55.2098917Z"
+                  },
+                  {
+                      "name":  "clone-no-auto-maintenance",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:55.5540556Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:56.2005536Z"
+                  },
+                  {
+                      "name":  "synchronize-cached-remote-ref",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:56.6814548Z"
+                  },
+                  {
+                      "name":  "pin-Libraries/Rdk-HardwareLib",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:54:57.7902053Z"
+                  },
+                  {
+                      "name":  "absorb-submodule-gitdirs",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:55:07.5644113Z"
+                  },
+                  {
+                      "name":  "initialize-nested-links",
+                      "exit_code":  0,
+                      "finished_utc":  "2026-12-06T08:55:15.5508771Z"
+                  }
+              ],
+    "completed":  true,
+    "error":  null,
+    "vcpkg_executable_sha256":  "191ee64b0887af80aad3eff6c5e888ab733d3ef2182885ed4747b4574c201834",
+    "python":  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "submodules":  [
+                       " fa248e813724ed31e1b98f4f06b2e41fc9cf3586 Bin (heads/work/axone_timelearner/261-private-peer-full-sdk)",
+                       " 85e4494e8596b0998feebff7da2f8d421a6df66f Libraries/Nmsdk-MotionControlLib (dev-205-g85e4494)",
+                       " dac76e0d8e58ebc64d472ae2fe64af8a8ee04d8a Libraries/Nmsdk-PulseLib (dev-1176-gdac76e0)",
+                       " 2927cad5a7456b301217b7abb228f12c9a359ea9 Libraries/Rdk-BasicLib (dev-56-g2927cad)",
+                       " c471297811367abd348c6258bdaeaf8e1a40c7bd Libraries/Rdk-CvBasicLib (dev-81-gc471297)",
+                       " de40b008e990105856726e01230dde19f42a90a9 Libraries/Rdk-HardwareLib (remotes/origin/develop-44-gde40b00)",
+                       " d59225a760d62de3ebb5843a0355e8130d6d0dc0 Rdk (Don\u0027t_use!-1209-gd59225a7)"
+                   ],
+    "finished_utc":  "2026-12-06T08:55:44.1113701Z"
+}
