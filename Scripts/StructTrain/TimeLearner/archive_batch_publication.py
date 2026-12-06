@@ -12,6 +12,8 @@ import time
 from . import external_archive as archive
 from .generated_metadata import write_json_record
 
+GRANT_BYTE_LIMITS = {1: 2*1024**3, 2: 8*1024**3}
+
 
 def _require(value, reason):
     if not value:
@@ -25,8 +27,10 @@ def publish(grant_path, archive_root, source_root, output, *, source_host):
              grant_path.is_relative_to(primary/'operations') and not grant_path.is_symlink(),
              'archive_batch_grant_location')
     grant = json.loads(grant_path.read_bytes())
+    version = grant.get('schema_version')
     _require(grant.get('kind') == 'nmsdk_Data4_publication_grant' and
-             grant.get('schema_version') == 1 and grant.get('archive_root') == archive.DEFAULT_ROOT and
+             type(version) is int and version in GRANT_BYTE_LIMITS and
+             grant.get('archive_root') == archive.DEFAULT_ROOT and
              grant.get('source_host') == source_host and grant.get('requires_foreign_writer_closure') is True and
              type(grant.get('expires_unix')) in (int,float) and time.time() < grant['expires_unix'],
              'archive_batch_grant_schema_or_expiry')
@@ -38,7 +42,7 @@ def publish(grant_path, archive_root, source_root, output, *, source_host):
     items = grant['items']
     _require(type(items) is list and 0 < len(items) <= 10000 and
              type(grant['maximum_source_bytes']) is int and
-             0 <= sum(r['bytes'] for r in items) <= grant['maximum_source_bytes'] <= 2*1024**3,
+             0 <= sum(r['bytes'] for r in items) <= grant['maximum_source_bytes'] <= GRANT_BYTE_LIMITS[version],
              'archive_batch_size_budget')
     names = [r['relative_path'] for r in items]
     _require(len(set(names)) == len(names), 'archive_batch_duplicate_source')
@@ -65,6 +69,7 @@ def publish(grant_path, archive_root, source_root, output, *, source_host):
         records.append(dict(relative_path=row['relative_path'],reference=reference))
     result = dict(kind='nmsdk_archive_batch_published',schema_version=1,
         grant_id=grant['grant_id'],source_host=source_host,objects=records,
+        grant_schema_version=version,
         all_destinations_verified=True,source_files_deleted=0,
         source_worker_closure_attested=False,scientific_verdict=None)
     write_json_record(output/'result.json',result,output_root=output)

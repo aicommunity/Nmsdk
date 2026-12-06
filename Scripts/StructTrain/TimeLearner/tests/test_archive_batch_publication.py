@@ -41,3 +41,23 @@ class ArchiveBatchPublicationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):publish(path,primary,source,root/'output',source_host='fixture')
                 self.assertFalse(list((primary/'objects/sha256').glob('*/*')))
                 self.assertFalse((root/'output').exists())
+
+    def test_large_grant_requires_explicit_version_and_keeps_exact_bytes(self):
+        for version,maximum,accepted in ((1,2*1024**3+1,False),
+                (2,2*1024**3+1,True),(2,8*1024**3,True),
+                (2,8*1024**3+1,False),(3,1024,False),(True,1024,False)):
+            with self.subTest(version=version,maximum=maximum),tempfile.TemporaryDirectory()as temporary:
+                root=Path(temporary).resolve();primary,source,path,grant,raw=self.fixture(root)
+                grant.update(schema_version=version,maximum_source_bytes=maximum)
+                path.write_text(json.dumps(grant))
+                if accepted:
+                    result=publish(path,primary,source,root/'output',source_host='fixture')
+                    self.assertEqual(result['grant_schema_version'],2)
+                    self.assertEqual(resolve(result['objects'][0]['reference'],primary).read_bytes(),raw)
+                    self.assertFalse(result['source_worker_closure_attested'])
+                else:
+                    with self.assertRaises(ValueError):
+                        publish(path,primary,source,root/'output',source_host='fixture')
+                    self.assertFalse((root/'output').exists())
+                    self.assertFalse(list((primary/'objects/sha256').glob('*/*')))
+                self.assertEqual((source/'file').read_bytes(),raw)
