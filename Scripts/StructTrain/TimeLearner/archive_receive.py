@@ -22,12 +22,11 @@ def _require(value, reason):
 
 
 def _lease(registry, token, roots):
-    registry.validate_paths(token)
-    found = [r for r in registry.inspect()['leases'] if r['token'] == token]
-    _require(len(found) == 1 and found[0]['state'] == 'held', 'archive_receive_lease')
+    found = registry.owned_lease(token)
+    _require(found['state'] == 'held', 'archive_receive_lease')
     for root in roots:
         _require(any(r['canonical_path'] == str(root) and r['access'] == 'write'
-                     for r in found[0]['resources']), 'archive_receive_write_scope')
+                     for r in found['resources']), 'archive_receive_write_scope')
 
 
 def receive(control, archive_root, expected, registry, token, *, source,
