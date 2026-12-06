@@ -2,7 +2,7 @@
 import ctypes,importlib.util,json,os,socket,subprocess,sys,unittest
 from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
-CTL=Path(r'C:\Projects\nmsdk-axone-control');SOURCE=CTL/'queue-pipeline250-source-qualification-01/source';SDK=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b')
+CTL=Path(r'C:\Projects\nmsdk-axone-control');SOURCE=CTL/'queue-pipeline250-source-qualification-02/source';SDK=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b')
 sys.path[:0]=[str(SOURCE),str(SDK)]
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
 class ExactHandle(unittest.TestCase):
@@ -11,13 +11,22 @@ class ExactHandle(unittest.TestCase):
         open_process=kernel.OpenProcess;open_process.argtypes=[api.W.DWORD,api.W.BOOL,api.W.DWORD];open_process.restype=api.W.HANDLE
         suspend=ntdll.NtSuspendProcess;suspend.argtypes=[api.W.HANDLE];suspend.restype=ctypes.c_long
         resume=ntdll.NtResumeProcess;resume.argtypes=[api.W.HANDLE];resume.restype=ctypes.c_long
-        child=subprocess.Popen([sys.executable,'-I','-S','-B','-c','import time;time.sleep(30)'],creationflags=0x08000000)
+        startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
+        child=subprocess.Popen([sys.executable,'-I','-S','-B','-c','import time;time.sleep(30)'],creationflags=subprocess.CREATE_NEW_CONSOLE,startupinfo=startup)
         handle=open_process(0x101801,False,child.pid);self.assertTrue(handle);suspended=False
         try:
             identity=api.identity(handle);self.assertTrue(os.path.samefile(identity['executable'],sys.executable))
             self.assertEqual(suspend(handle),0);suspended=True;self.assertEqual(api.identity(handle),identity)
-            self.assertEqual(resume(handle),0);suspended=False;self.assertEqual(api.identity(handle),identity)
-            api.check(api.terminate_process(handle,0));self.assertEqual(api.wait(handle,10000),0);self.assertEqual(child.wait(timeout=10),0)
+            script='$ProgressPreference="SilentlyContinue";@(Get-CimInstance Win32_Process -Filter "ParentProcessId='+str(child.pid)+'"|Select-Object ProcessId,ParentProcessId,Name)|ConvertTo-Json -Compress'
+            result=subprocess.run(['powershell.exe','-NoProfile','-Command',script],capture_output=True,creationflags=0x08000000);self.assertEqual(result.returncode,0)
+            values=json.loads(result.stdout or b'[]');values=[values]if type(values)is dict else values;self.assertEqual(len(values),1)
+            self.assertEqual(values[0]['Name'].lower(),'conhost.exe');console=open_process(0x101000,False,values[0]['ProcessId']);self.assertTrue(console)
+            try:
+                self.assertTrue(os.path.samefile(api.identity(console)['executable'],Path(os.environ['SystemRoot'])/'System32/conhost.exe'))
+                self.assertEqual(resume(handle),0);suspended=False;self.assertEqual(api.identity(handle),identity)
+                api.check(api.terminate_process(handle,0));self.assertEqual(api.wait(handle,10000),0);self.assertEqual(child.wait(timeout=10),0)
+                self.assertEqual(api.wait(console,10000),0)
+            finally:api.close(console)
         finally:
             if suspended:resume(handle)
             if child.poll()is None:api.terminate_process(handle,9002);child.wait(timeout=10)
