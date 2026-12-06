@@ -75,7 +75,17 @@ Python-проверки не являются исполнением153 физи
 настоящая quantity-capacity существующего реестра, затем резервируется
 8ГиБ для одного постоянного attempt id. Учёт закрывается только после
 проверки Native archive pointer; PID и возраст не освобождают запись.
-Запускатель ещё требует серверной проверки и регистрации.
+Серверные AST и PowerShell parser приняты; AX258-First-Cohort153-n15-01
+зарегистрирован с RunLevel1 и PT0S. На снимке10:08МСК настоящий Python8388
+с созданием1796540819179мс Unix жив и находится в
+waiting_for_actual_full_build. Он удерживает query handle исходного
+build-main4324/134410062276785627. Модели этим владельцем ещё не запускались.
+
+Подлинные документы сохранены:
+
+- [Отказ source01](Attempts/cohort-native258-source-refusal-01.json), [12 исходных проверок](Attempts/cohort-native258-source-checks-01.json), [детали ошибки ожидания](Attempts/cohort-native258-source-refusal-details-01.txt).
+- [Приёмка source02](Attempts/cohort-native258-source-acceptance-02.json), [13 проверок](Attempts/cohort-native258-source-checks-02.json), [закрытый Job](Attempts/cohort-native258-source-owned-job-02.json), [Git-комплект03](Attempts/cohort-native258-source-manifest-03.json).
+- [Источник запускателя](Attempts/cohort-native258-native-source-manifest-01.json), [preflight](Attempts/cohort-native258-native-preflight-01.json), [живой владелец](Attempts/cohort-native258-native-launch-01.json) и [конечная копия доказательств](Attempts/cohort-native258-readback-01.json).
 
 Десять новых private-receipt проверок257 отсутствуют в бинарниках SDK1d.
 Они остаются обязательны в следующем полном runtime/наборе163 или его
