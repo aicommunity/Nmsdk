@@ -1,0 +1,57 @@
+{
+  "kind": "axone_g06_retained_noncontiguous_numeric_owner",
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "Native_repeated": false,
+  "ordinals": [
+    62
+  ],
+  "readings": [
+    {
+      "ordinal": 62,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-noncontiguous273-062-02",
+      "ticket_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\main-g06-noncontiguous273-062-02.json",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-5b44e2fd-0e88-408c-96ab-da518f997179",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410486522233275",
+          "exit_filetime": "134410488624466658",
+          "kernel_time_100ns": "65156250",
+          "user_time_100ns": "1243281250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 210.48141759994905
+      },
+      "capacity_commit": {
+        "reserved_bytes": 82543902720,
+        "committed_bytes": 15024942265,
+        "capacity_bytes": 1500000000000,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-noncontiguous273-062-02\\pointer.archive.json",
+        "bytes": 806,
+        "sha256": "cc1456884a6ca218b418031bb9adcb7d95ef21abd42b75b700a14cacac0e8d7a"
+      },
+      "analysis_complete": true
+    }
+  ]
+}
