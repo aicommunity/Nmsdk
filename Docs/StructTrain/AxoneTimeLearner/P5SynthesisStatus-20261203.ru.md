@@ -79,7 +79,7 @@ Root `170b267c66383c7acce2ff2cc2426330b4bcb9ac` изменяет только re
 Авторитетный пакет принятого текста и изображений:
 `E:\Nmsdk-AxoneTimeLearner-Data\Experiments\p5-synthesis-170b267c-01`
 на .15. Проверочные копии трёх PNG для просмотра находятся локально вне
-Git, в `E:\Science-Repo\nmsdk-axone-review\p5-synthesis-170b267c-01`.
+Git, в `E:\OneDrive\Science\AI\AIMI\Doktorat-AxoneTimeLearner\2026-12-06-existing-materials\p5-synthesis-170b267c-01`.
 Попытка чтения через UNC завершилась отсутствием сетевого пути;
 просмотр выполнен по точным SCP-копиям с проверенными SHA.
 Это не меняет авторитетное хранилище E: .15.
