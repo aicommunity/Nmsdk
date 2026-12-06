@@ -1,0 +1,8 @@
+{
+  "kind": "axone_P7_successor279_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "P7_scientific_admitted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-p7-successor279.py\", line 29, in worker\n    accepted=read(BASE.parent/'result.json');assert accepted['finished']and accepted['complete']and accepted['Python_tests_passed']==286\n                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

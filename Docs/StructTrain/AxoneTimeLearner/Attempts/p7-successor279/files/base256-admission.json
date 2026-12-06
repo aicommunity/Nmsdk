@@ -1,0 +1,80 @@
+{
+  "kind": "axone_P7_completed_handoff_source_readback",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "Python286_repeated": false,
+  "CPP94_repeated": false,
+  "compiler_or_probe_executed": false,
+  "original04_owner_promoted": false,
+  "full_runtime_accepted": false,
+  "P7_scientific_admitted": false,
+  "Python_tests_passed": 286,
+  "schema2_CPP_checks": 94,
+  "schema2_batches_checked": 540,
+  "actual_retained_parents": 10,
+  "actual_canonical_translation_unit_syntax_checked": true,
+  "compiled_SDKs_unchanged": true,
+  "source_projections_unchanged": true,
+  "actual_successor_provenance_checked": true,
+  "actual_incomplete_P6_gate_rejected": true,
+  "original04_failure_preserved": true,
+  "unknown_auxiliary_identities_not_inferred": true,
+  "original_CPP_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-1481d7e4-53bc-4744-8c9e-e98d761fb569",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410047522387138",
+      "exit_filetime": "134410052855699418",
+      "kernel_time_100ns": "2031250",
+      "user_time_100ns": "3125000"
+    },
+    "job_pids_after_main_signal": [
+      5776
+    ],
+    "descendants_at_main_exit": [
+      5776
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 533.8775190999731
+  },
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-04\\result.json",
+      "bytes": 4004,
+      "sha256": "156cabb3e2ed7c6ac9239ef01c45f0e176f365c49c6f23b3c0c6e1e6738a235f"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-04\\source-files.json",
+      "bytes": 145147,
+      "sha256": "41a256dab71949d3ae827a31484c5713a21adac2f68787262f39cb9d3f9b0539"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-tests-03\\source-tests.json",
+      "bytes": 2161,
+      "sha256": "47dbb0611bc2cd4ddff10874437c4a0b48702e18ffa5f0d897a3b10ea44d1732"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-cpp-04\\cpp.json",
+      "bytes": 18067,
+      "sha256": "9aebe5a20030cb97bb40d3b3bb8f0dcd4a39bb3b56b36140f71eabde021569aa"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-cpp-04\\result.json",
+      "bytes": 853,
+      "sha256": "5a9b73cdefc40eac15b5dc86a1002f4e0b9d6226daffebec0f9e2b7c97310c46"
+    }
+  ],
+  "scope": "Completed source checks and syntax only; original CPP owner remains negative and no Native is attested"
+}
