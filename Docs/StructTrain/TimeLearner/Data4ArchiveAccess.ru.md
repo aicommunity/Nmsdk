@@ -22,11 +22,45 @@ Windows: `\\10.245.1.17\disk4tb\Nmsdk-StructTrainExpArchive`.
   `E:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner`.
 - `host-12-closed-result-pack-a1.json`:724 непустых source cases .12,
   original roots, package files, source-control evidence и ссылки
-  на четыре завершённые партии публикации. Пустые/loose и ещё не
-  классифицированные code/runtime данные не скрываются этим каталогом.
-- Дополнительные каталоги других исполнителей добавляются после
-  публикации и проверки их партий; наличие локального готового XZ
-  само по себе не означает публикацию на Data4.
+  на четыре завершённые партии публикации.
+- `host-11-closed-result-pack-a1.json`:2 717 непустых деревьев Elder;
+  `host-4-closed-result-pack-a1.json`:586 деревьев, включая Data2 workspaces.
+- `host-8-closed-result-pack-a1.json`:571 дерево Windows `.8`;
+  `host-14-closed-result-pack-a2.json`:745 деревьев Windows `.14`.
+  Попытка индекса `.14/a1` сохранена с ошибкой обработки строкового пути;
+  использовать успешную `a2`. Сами published primary objects не менялись.
+- `host-17-closed-result-pack-a1.json`:280 деревьев прежнего home M40.
+- `local-metrics-report-cache-a1.json`:полностью восстановленный кэш
+  локального `tl-metrics/Reports`,163 629 members. Он не включает
+  пользовательский `E:/Science-Repo/nmsdk-git/Reports/StructTrainClassic`.
+
+Эти имена относятся к `maintenance/2026-12-06`. Дополняющий их каталог
+`maintenance/2026-12-07/support-file-sets-a1.json` содержит четыре набора
+избранных loose/control/alias files `.11/.17/.12/.4`, всего2 399 members.
+Все четыре набора восстановлены целиком. В каждом есть `package_files`
+с refs на `result.json`, `original-paths.json`, `bundle/bundle.json` и
+`bundle/primary.tar.xz`. В `original-paths.json` таблица `selected` связывает
+логическое имя каждого member с прежним абсолютным путём и представлением.
+Исходные тексты symlink targets сохраняются отдельно; bytes двух внешних
+ссылочных деревьев Elder представлены независимыми файлами.
+
+Форматы host-results и explicit-file-sets различаются. `consolidation_catalogue`
+ищет пути в первом; он не принимает explicit-file-sets как host catalogue.
+Для второго сначала материализовать четыре refs в собственный свежий
+cache через `external_archive.materialize`, затем вызвать
+`portable_primary.restore_native_bundle(bundle_path, fresh_output,
+compatibility=RETAIN_ALIASES)`. После восстановления найти прежний путь
+в `original-paths.json/selected` и использовать соответствующее логическое
+имя под `fresh_output`. Не считать subset копией всего исходного дерева.
+SQLite backup — согласованный исторический снимок, не live Main ledger.
+
+Исторический `complete_host_data_consolidation=false` в исходных host
+catalogues относится к их локальной границе: loose/deferred не были частью
+того producer. Он не переписывается после отдельного support transfer.
+Сводное покрытие и квитанции приведены в
+[ведомости07.12](Data4ConsolidationFinal-20261207.ru.md). Наличие локального
+XZ, завершившейся задачи или индексного JSON само по себе не доказывает
+полноту публикации.
 
 `consolidation_catalogue` читает host-results catalogues. Пример поиска
 с Linux из дерева текущих Scripts:
@@ -63,6 +97,13 @@ inventory и expanded budget. По умолчанию разрешены8ГиБ 
 Без флага используется независимое представление файлов, все исходные
 байты сохраняются. Это не checkpoint работающего процесса и не обещание
 сохранить все атрибуты файловой системы или состояние компонентов.
+
+В частности, regular-file restore не возвращает автоматически POSIX
+execute bits и не перенастраивает абсолютные пути в `.ini`. Перед запуском
+восстановленного runtime применить сохранённые modes, если они записаны,
+либо штатную установку SDK; затем заново выполнить runtime preflight.
+Сохранность executable bytes и готовность запустить его — разные проверки.
+Восстановление для анализа CSV/JSON/DOCX не требует запуска модели.
 
 При явном `preserve_known_links=True` wrapper `result.json/schema2`
 сохраняет также внутренние directory aliases и проверенные внешние ссылки
@@ -124,3 +165,9 @@ writer closure и все destination objects перед release/publication.
 Большой пакет может требовать явного увеличения restore limits и отдельного
 реального резерва; транспортный допуск не обещает возможность распаковать
 его на любом исполнителе. Источники до подтверждённой публикации сохранять.
+
+Реальная партия3 770 738 544 байта опубликована с grant/schema2;
+каталог-квитанция
+`306e6f033d75a800dd715a76747c4e3c1bd3306b6c277e62de2801503c06a6c7`.
+Destination hashes и закрытие writer проверены. Это выполненная проверка,
+а не вывод из одного разрешённого предела8ГиБ.
