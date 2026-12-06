@@ -1,0 +1,60 @@
+{
+    "kind":  "axone_archived_wiring_discovery_receipt",
+    "finished":  true,
+    "complete":  true,
+    "models_executed":  false,
+    "job":  {
+                "kind":  "axone_windows_owned_worker_result",
+                "schema_version":  1,
+                "ownership_scope":  "bound_windows_worker_job",
+                "job_name":  "Local\\AxoneWorker-6b910dd4-55fe-454f-ab04-5a5c1943bd9b",
+                "all_processes_closed":  true,
+                "execution":  "completed",
+                "validity":  "valid",
+                "returncode":  0,
+                "child_resumed":  true,
+                "scientific_verdict":  null,
+                "loaded_native_files_captured_by_this_wrapper":  false,
+                "process_times":  {
+                                      "creation_filetime":  "134410614952674157",
+                                      "exit_filetime":  "134410614957484833",
+                                      "kernel_time_100ns":  "312500",
+                                      "user_time_100ns":  "781250"
+                                  },
+                "job_pids_after_main_signal":  [
+
+                                               ],
+                "descendants_at_main_exit":  [
+
+                                             ],
+                "descendants_terminated":  false,
+                "natural_job_closure_grace_seconds":  0.25,
+                "reason":  "main_exited",
+                "wall_seconds":  0.5508781999815255
+            },
+    "producer":  "6e89ef8455b12e739c200d2b9ef3cb9b87e397f0",
+    "archive_reference":  {
+                              "data_relative_path":  "NativeChecks/physical-recovery-a11f0976-02/native-gate/native/AxoneMainPhysicalRecovery/axone_span25_c1000pf_ns_canonical_b128/reconstructed-archive.json.zlib",
+                              "encoding":  "qt-qcompress-zlib-v1",
+                              "stored_bytes":  85690,
+                              "stored_sha256":  "17a7e788e134f05655b6ca8393fa7baba99bb33df2699e65629cd78cf983e07d",
+                              "raw_bytes":  2458321,
+                              "raw_sha256":  "09b3f652cd34e450311c36d31dd42716786d30d36b4b9854064d45ab4273caa3"
+                          },
+    "nodes":  178,
+    "bindings":  160,
+    "task01":  {
+                   "state":  3,
+                   "last_result":  1,
+                   "refusal":  "missing_manifest_before_owner_and_job_creation"
+               },
+    "task02":  {
+                   "state":  3,
+                   "last_result":  0
+               },
+    "original_owner":  {
+                           "path":  "C:\\Projects\\nmsdk-axone-control\\axon-wiring281-discovery-owner-01\\result.json",
+                           "bytes":  37770,
+                           "sha256":  "26c26cdcd4de5a300e6fe61fc959be81ca6a39b7cd5c952b61eb84782813ac64"
+                       }
+}
