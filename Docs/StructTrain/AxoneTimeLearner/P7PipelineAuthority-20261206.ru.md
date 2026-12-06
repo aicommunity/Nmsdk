@@ -44,3 +44,21 @@ Source02 остановился до новых тестов: динамичес
 суффикс01, и штатный fresh-output guard запретил запись поверх первой
 попытки. Ничего не перезаписано. Source03 исправляет только все новые
 имена выходов; Native/Train не запускаются и не повторяются.
+
+Source03 принял286 Python-проверок, настоящий provenance250 и отказ
+незавершённого P6. Python Job закрылся естественно. C++ компилятор
+вернул0, но probe отверг устаревший итог checks.size()==78 после
+добавления16 проверок. Этот отказ и cleanup сохранены; настоящая
+CanonicalStudy /Zs ещё не начиналась. В Source04 итог равен94.
+
+Уже принятые286 Python-проверок не повторяются: все Python inputs
+вне Operations сверяются между обеими projections и первоначальным
+побайтовым source-files.json; сохраняются точные ссылки на документы03.
+Provenance и реальный барьер P6 читаются вновь без исполнения моделей.
+Повторяются только изменённый C++ probe и ещё не начавшийся /Zs.
+
+[Принятые286 Python-проверок](Attempts/p7-pipeline251-python-tests-03.json),
+[закрытый Python Job](Attempts/p7-pipeline251-python-owned-job-03.json),
+[отказ C++](Attempts/p7-pipeline251-cpp-refusal-03.json),
+[его Job](Attempts/p7-pipeline251-cpp-owned-job-03.json) и
+[исходный владелец03](Attempts/p7-pipeline251-source-refusal-03.json).
