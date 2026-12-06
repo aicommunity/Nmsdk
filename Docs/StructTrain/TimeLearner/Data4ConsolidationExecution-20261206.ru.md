@@ -169,8 +169,12 @@ extended-path adapter: в ведомости сохраняются обычны
 - Пакет рабочего OneDrive:19 210 files,13 607 уникальных contents,
   3 353 397 031 исходных байт,2 583 946 663 уникальных,
   1 090 062 204 байта XZ. Все members проверены, исходные файлы сохранены.
-  Публикация на Data4 ещё отдельная стадия; завершение конвертора не равно
-  завершению публикации.
+  Пакет опубликован на Data4. Named catalogue:
+  `maintenance/2026-12-06/onedrive-working-documents-all-versions-a1.json`.
+  Все19 210 файлов полностью восстановлены production reader на .12;
+  проверены167 DOCX, ZIP integrity, XML документа и имеющихся комментариев.
+  Квитанция: .12 `restore-all-working-documents-a1/acceptance.json` внутри
+  текущего maintenance root. Исходники OneDrive сохранены.
 - На .12/.4/.8/.14 идут ограниченные задания упаковки закрытых results;
   на Elder — преобразование полного исторического case с23,84ГБ dynamics
   log. Новых научных Train/Test нет. Неподдержанные links и пустые fixture
@@ -182,3 +186,48 @@ disk floor, closure и publication. Счётчик storage cases не являе
 исследованию: здесь разрешённая пользователем работа с сохранёнными данными.
 Историю Git не переписывать. Граница уже завершённой интеграции TimeLearner
 и активной Axone описана в [отдельной проверке](GitIntegrationBoundary-20261206.ru.md).
+
+### Следующая завершённая граница
+
+- Полный исторический Branch case с23 890 333 651 исходным байтом
+  сжат в742 002 096 байт. Три файла пакета опубликованы из Elder по LAN/SMB;
+  закрытие source writer проверено на Elder, затем M40 повторно проверила
+  objects. Каталог-квитанция:
+  `47781cd4f85bc2c0328940491d932b74584a3ec66e77750102d4631a9ca6249c`.
+  Весь case восстановлен на M40,16/16 member digests совпали;
+  производная несжатая копия удалена. Наш новый локальный сжатый кэш
+  Elder также удалён после этой проверки с сохранением refs; исходный
+  исторический case не удалялся.
+- `.12`: закрытая упаковка закончилась724 непустыми cases,
+  116 704 087 809 исходных байт,6 373 682 312 байт compressed payloads.
+  Все2188 файлов пакета/управления опубликованы четырьмя партиями.
+  Общий named catalogue:
+  `maintenance/2026-12-06/host-12-closed-result-pack-a1.json`, object
+  `b9bc6dedb8b461c1601e5ba5ed6c41d5d20e8574378af257ec89570fc404ab2f`
+  (2 240 788 байт). Два пустых source tree и одна loose JSON-запись
+  сохранены как явно незакрытое покрытие; код/runtimes/build-кэши требуют
+  отдельной классификации. Это не заявление о полной консолидации хоста.
+- Локальная namespace-опись повторена с MAX_PATH adapter:
+  354 828 entries, errors0. Устаревший `nmsdk.old` содержит прежние
+  Mercurial/2020 SDK archives; проверка имён нашла старые dendrite-конфиги,
+  не текущие TimeLearner results. Это не разрешение удалять этот архив.
+- Полная дополнительная сводка Data4 восстановлена из готовой SQLite.
+  Предыдущие ошибки JSON tuple/list и повторного job ID сохранены;
+  успешная попытка — `discovery-a2/summary-a3/profile.json`.
+- Группы крупных исторических logs проверяются полным SHA.
+  Source names после подтверждённого sharing сохраняются как read-only
+  hardlinks. Sampled equality не объявляется полным подтверждением.
+  `share_closed_group`: проверены3 POSIX dedup tests и2 batch-publication
+  tests на Elder, все5 passed, skipped/errors/failures0. Выполнение
+  реального большого задания ещё не является готовым результатом.
+
+Новое чтение старых source paths: `consolidation_catalogue` индексирует
+original roots, различает POSIX/Windows пути, отказывает при неоднозначности,
+проверяет все refs и бюджеты до восстановления. Три проверки на Windows
+прошли: реальный archive/restore с исходными CRLF/NaN bytes, limit rejection,
+Windows path/case ambiguity и повреждение primary object. Доступ и CLI
+описаны в [инструкции](Data4ArchiveAccess.ru.md).
+
+План сокращения записи по фактическим источникам объёма и проверенному
+lossless конвертору: [NeuroModeler recording](NeuroModelerRecordingReductionPlan-20261206.ru.md).
+Новый двоичный writer C++ этим заданием ещё не реализован.
