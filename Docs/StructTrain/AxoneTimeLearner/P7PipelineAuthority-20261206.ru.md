@@ -34,3 +34,8 @@ control results это десять внешних входов для кажд�
 пустых failures. Source02 требует настоящий единственный отказ g01
 reader_owner_not_closed; добавлены два отрицательных теста в обоих
 языках. Старый246 не исправляется; модели и Native не повторяются.
+
+Подлинные документы первой попытки: [отказ владельца](Attempts/p7-pipeline251-source-refusal-01.json),
+[284 проверки](Attempts/p7-pipeline251-source-tests-01.json),
+[результат Job](Attempts/p7-pipeline251-source-owned-job-01.json) и
+[Git-комплект](Attempts/p7-pipeline251-source-manifest-01.json).
