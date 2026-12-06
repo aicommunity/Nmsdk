@@ -8,6 +8,9 @@
 #include "TimeLearner/AxoneArborReadout.h"
 #include "TimeLearner/AxoneSharedDelayTransaction.h"
 #include "TimeLearner/AxoneArborSharedTraining.h"
+#include "TimeLearner/AxoneNativeModelBuilder.h"
+#include "TimeLearner/AxoneNodeStorageProfile.h"
+#include "TimeLearner/AxoneReceiverEdit.h"
 #include "TimeLearner/AxoneArborAttachment.h"
 #include "TimeLearner/AxoneArborTrainingBinding.h"
 #include "TimeLearner/AxoneArborManagedSequence.h"
@@ -727,6 +730,7 @@ TEST_F(AxoneSharedDelayTransactionCheck, PooledAccuracyCannotHideTheLossOfAPrevi
 }
 
 #include "../Support/AxoneArborSharedTrainingChecks.inc"
+#include "../Support/AxoneArborSharedM4Checks.inc"
 
 class AxoneArborAttachmentCheck:public AxoneArborReadoutCheck {
 protected:
