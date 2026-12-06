@@ -4,8 +4,8 @@ from datetime import datetime,timezone
 from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
-SDK=Path(r'C:\Projects\nmsdk-axone-sdks\3fad7436');OWN=C/'node-reservation278-readback-source-01';OUT=C/'node-reservation278-readback-01'
-REVIEW=DATA/'Reviews/node-reservation278-readback-01';sys.path[:0]=[str(SDK)]
+SDK=Path(r'C:\Projects\nmsdk-axone-sdks\3fad7436');OWN=C/'node-reservation278-readback-source-02';OUT=C/'node-reservation278-readback-02'
+REVIEW=DATA/'Reviews/node-reservation278-readback-02';sys.path[:0]=[str(SDK)]
 from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
@@ -36,7 +36,10 @@ def worker():
             "processes=@(Get-CimInstance Win32_Process -Filter \"Name='python.exe'\"|Where-Object{$_.CommandLine -match 'node-reservation278-source-01.+run-first-shared216278.py'}|ForEach-Object{[pscustomobject]@{pid=$_.ProcessId;creation_unix_ms=([DateTimeOffset]$_.CreationDate).ToUnixTimeMilliseconds();command=$_.CommandLine}})}|ConvertTo-Json -Depth 4 -Compress")
         actual=subprocess.check_output(['powershell.exe','-NoProfile','-Command',code],creationflags=0x08000000);assert len(actual)<=16384
         process=read_process=json.loads(actual.decode('utf-8-sig'))
-        assert process['state']==4 and process['instances']==1 and process['triggers']==0 and process['limit']=='PT96H'and len(process['processes'])==1
+        # Task Scheduler canonicalizes PT96H to P4D. GetInstances can be empty
+        # in this service token even while State=RUNNING and its real process
+        # is alive; ownership below uses the kernel handle and creation time.
+        assert process['state']==4 and process['instances']in(0,1)and process['triggers']==0 and process['limit']in('PT96H','P4D')and len(process['processes'])==1
         candidate=process['processes'][0];api=_Windows();kernel=ctypes.WinDLL('kernel32',use_last_error=True)
         op=kernel.OpenProcess;op.argtypes=[api.W.DWORD,api.W.BOOL,api.W.DWORD];op.restype=api.W.HANDLE
         handle=op(0x101000,False,candidate['pid']);assert handle
@@ -50,7 +53,10 @@ def worker():
             (DATA/'Reviews/node-reservation278-source-checks-01/checks.json','source-checks'),(DATA/'Reviews/node-reservation278-source-checks-01/result.json','source-check-job'),
             (DATA/'Reviews/node-reservation278-source-owner-01/result.json','source-owner-job'),(C/'node-reservation278-launch-01/publication.json','launch-publication'),
             (C/'shared216278-native-owner-01/result.json','native-owner-waiting'),(C/'private-peer175266-native-owner-01/result.json','prior175-owner'),
-            (C/'interleaved195270-native-owner-02/result.json','prior195-owner'),(C/'peer-main-queue272-authority-n15-01/result.json','central272-owner')]
+            (C/'interleaved195270-native-owner-02/result.json','prior195-owner'),(C/'peer-main-queue272-authority-n15-01/result.json','central272-owner'),
+            (C/'node-reservation278-readback-01/result.json','readback01-owner-negative'),
+            (DATA/'Reviews/node-reservation278-readback-01/verification.json','readback01-negative'),
+            (DATA/'Reviews/node-reservation278-readback-01/result.json','readback01-closed-job')]
         for p,label in pairs:
             read(p);raw=p.read_bytes();assert len(raw)<=1024**2;total+=len(raw);assert total<=8*1024**2
             target=dest/('node278-'+label+'.json');target.write_bytes(raw);assert record(p)==record(target)
@@ -62,7 +68,8 @@ def worker():
             task_and_process=read_process,kernel_process_identity=identity,reserved_inputs_unchanged=True,source_tests=28,actual_private_Windows_lock_tests=2,
             native216_started=False,central272_unchanged=True,old_g06_replayed=False,full_P8_accepted=False,
             generated_config=record(config),Git_config_lf=dict(bytes=len(canonical),sha256=hashlib.sha256(canonical).hexdigest()),
-            config_EOL_bridge='raw CRLF explicitly compared with Git LF')
+            config_EOL_bridge='raw CRLF explicitly compared with Git LF',scheduler_duration_seconds=345600,
+            task_instance_enumeration_is_not_process_ownership=True,original_failed_readback_preserved=True)
         target=dest/'node278-active-reservation-observation.json';save(target,proof);records.append(dict(name=target.name,original_path='bounded_actual_process_observation',**record(target)))
         save(dest/'transport-manifest.json',dict(kind='axone_node278_compact_transport',complete=True,observed_utc=proof['observed_utc'],files=records,models_executed=False))
         state.update(complete=True,files=len(records),total_bytes=total+target.stat().st_size,source_checks=28,native216_started=False,
