@@ -6,7 +6,7 @@ from types import SimpleNamespace
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\732244a2');ROOT='732244a2a3cb8c120225db88d2a6e19ebfb1a3d7'
-OWN=CTL/'interleaved195270-native-source-01';OUT=CTL/'interleaved195270-native-owner-01'
+OWN=CTL/'interleaved195270-native-source-02';OUT=CTL/'interleaved195270-native-owner-02'
 QUAL=CTL/'interleaved-native270-source-qualification-01';SOURCE=QUAL/'source'
 GATE=SOURCE/'Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py'
 PROTOCOL=OWN/'protocol.json';ATTEMPT='interleaved-foundations195-732244a2-01';NATIVE=DATA/'NativeChecks'/ATTEMPT
@@ -19,8 +19,13 @@ from Scripts.StructTrain.AxoneTimeLearner.run_main_evaluation_pipeline import ex
 from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity
 
 def read(path):
-    path=Path(path);assert path.stat().st_size<=1024**2,'metadata_size_budget'
-    return json.loads(path.read_bytes())
+    path=Path(path)
+    for attempt in range(50):
+        assert path.stat().st_size<=1024**2,'metadata_size_budget'
+        try:return json.loads(path.read_bytes())
+        except json.JSONDecodeError:
+            if attempt==49:raise
+            time.sleep(.01)
 def save(path,value):Path(path).write_text(json.dumps(value,indent=2)+'\n')
 def record(path):
     path=Path(path)
@@ -80,7 +85,7 @@ def main():
     state=dict(kind='axone_full195_interleaved_native_owner',finished=False,complete=False,models_executed=False,
         root_commit=ROOT,controller_root_commit=config['root_commit'],metadata_tools_root=recipe['metadata_tools']['root_commit'],
         build_owner_at_controller_start=record(CTL/'interleaved-sdk269-build-owner-03/result.json'),
-        original_build_job=record(DATA/'Reviews/build-axone-admission-732244a2-01/result.json'),
+        expected_build_job_path=str(DATA/'Reviews/build-axone-admission-732244a2-01/result.json'),
         training_or_old_native_repeated=False,compiler_repeated=False,full_P8_accepted=False,
         phase='waiting_for_first_full_build_completion',source_admission=proof)
     def update():save(OUT/'result.json',state)
@@ -98,13 +103,13 @@ def main():
         assert observer['complete'],'completed_build_observer_not_accepted'
         built=read(CTL/'interleaved-sdk269-build-owner-03/build-controller/result.json')
         assert built['finished']and built['complete']and built['actual_interleaved_translation_unit_compiled'],'completed_build_not_accepted'
-        state.update(phase='admitting_completed_compiled_artifacts_without_rebuild',closed_build_owner=record(CTL/'interleaved-sdk269-build-owner-03/result.json'));update()
+        state.update(phase='admitting_completed_compiled_artifacts_without_rebuild',closed_build_owner=record(CTL/'interleaved-sdk269-build-owner-03/result.json'),closed_build_job=record(DATA/'Reviews/build-axone-admission-732244a2-01/result.json'));update()
         with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--artifact-worker'],
-            output=DATA/'Reviews/interleaved195270-artifact-admission-01',memory_bytes=3*1024**3,
+            output=DATA/'Reviews/interleaved195270-artifact-admission-02',memory_bytes=3*1024**3,
             maximum_processes=16,maximum_wall_seconds=1800)as worker:artifact_job=worker.wait()
         state['artifact_owned_job']=artifact_job;update();assert natural(artifact_job)
-        artifact=read(DATA/'Reviews/interleaved195270-artifact-admission-01/verification.json');assert artifact['complete']
-        state.update(artifact_admission=record(DATA/'Reviews/interleaved195270-artifact-admission-01/verification.json'),phase='waiting_for_exclusive_native_host_slot');update()
+        artifact=read(DATA/'Reviews/interleaved195270-artifact-admission-02/verification.json');assert artifact['complete']
+        state.update(artifact_admission=record(DATA/'Reviews/interleaved195270-artifact-admission-02/verification.json'),phase='waiting_for_exclusive_native_host_slot');update()
         while lock is None:
             candidate=exclusive_dispatch(CTL/'local-evaluation-admission-worker.lock')
             try:candidate.__enter__();lock=candidate

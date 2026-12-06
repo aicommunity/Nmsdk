@@ -2,14 +2,14 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'server15_only'}
 $ctl='C:\Projects\nmsdk-axone-control'
-$name='AX270-First-Interleaved195-n15-01'
+$name='AX270-First-Interleaved195-n15-02'
 $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\')
 try{$existing=$folder.GetTask($name)}catch{$existing=$null}
 if($null -ne $existing){throw 'own_task_already_exists'}
 $wrapper=Join-Path $ctl ($name+'.ps1')
 if(Test-Path -LiteralPath $wrapper){throw 'own_wrapper_already_exists'}
 $text=@"
-`$process=Start-Process -FilePath 'C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe' -ArgumentList @('-I','-S','-B','$ctl\run-first-interleaved195270.py') -RedirectStandardOutput '$ctl\$name.stdout.log' -RedirectStandardError '$ctl\$name.stderr.log' -WindowStyle Hidden -PassThru -Wait
+`$process=Start-Process -FilePath 'C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe' -ArgumentList @('-I','-S','-B','$ctl\run-first-interleaved195270-02.py') -RedirectStandardOutput '$ctl\$name.stdout.log' -RedirectStandardError '$ctl\$name.stderr.log' -WindowStyle Hidden -PassThru -Wait
 exit `$process.ExitCode
 "@
 [IO.File]::WriteAllText($wrapper,$text,[Text.UTF8Encoding]::new($false))
