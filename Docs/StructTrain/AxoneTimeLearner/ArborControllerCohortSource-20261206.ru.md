@@ -49,3 +49,17 @@ Core/TimeLearner не хватило одноимённого fallback-ката�
 точный include и использует прежние неизменные600 файлов; незапущенная
 тестовая translation unit и первая implementation проверяются заново.
 Исходный отказ и закрытие его Job сохранены; Native не исполнялся.
+Исправленная попытка02 завершена: проверены600 файлов projection,
+MSVC /Zs реализации AxoneArborTrainingBinding.cpp и настоящей
+Test_PulseLib_AxoneNativeProbe.cpp вернул0 в обоих случаях. Job закрылся
+естественно с кодом0, без принудительного завершения потомков. Состав и
+байты projection, SDK0b08 и SDK3caf не изменились. Принятый исходник
+проверки —1135fc92, Pulse36c5daa2; код C++ тот же, что в37246a03.
+
+[Итог source-проверки](Attempts/cohort245-source-syntax02-acceptance.json),
+[команды и результаты MSVC](Attempts/cohort245-syntax-attempt02.json),
+[закрытый Job](Attempts/cohort245-syntax-owned-job02.json). Первый отказ
+остался в Attempts/cohort245-source-attempt01.json и связанных квитанциях.
+Реальных запусков15 новых и14 прежних физических тестов здесь нет;
+объектные файлы и EXE не создавались. Линковка, полная сборка и поведение
+компонента пока не приняты. Чередование и научный объём P8 не сокращены.
