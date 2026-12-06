@@ -1,0 +1,61 @@
+{
+  "kind": "axone_g06_retained_prefix_numeric_owner",
+  "complete": false,
+  "finished": true,
+  "models_executed": false,
+  "Native_repeated": false,
+  "ordinals": [
+    62,
+    64,
+    66,
+    68
+  ],
+  "readings": [
+    {
+      "ordinal": 62,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-062-01",
+      "ticket_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\main-g06-prefix265-062-01.json",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-451e5e1c-6af0-49b8-9918-ca51e800f16c",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410327481205196",
+          "exit_filetime": "134410328987562529",
+          "kernel_time_100ns": "51562500",
+          "user_time_100ns": "1234375000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 150.70587030006573
+      },
+      "capacity_commit": {
+        "reserved_bytes": 82611011584,
+        "committed_bytes": 15021594566,
+        "capacity_bytes": 1500000000000,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-062-01\\pointer.archive.json",
+        "bytes": 790,
+        "sha256": "a6d58ae374118ad0f615286d2622436f2b268b1f187b397f489024bc038f34b1"
+      },
+      "analysis_complete": false
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\audit-g06-prefix265-03.py\", line 195, in main\n    assert natural(job)and result['analysis_complete']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

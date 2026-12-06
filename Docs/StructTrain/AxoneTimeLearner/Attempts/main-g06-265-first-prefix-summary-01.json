@@ -1,0 +1,38 @@
+{
+  "case_id": "axone_span200_c1000pf_ns_hetero_s05_b2048",
+  "ordinal": 60,
+  "analysis_complete": true,
+  "actual_windows": 198,
+  "actual_samples": 5940198,
+  "calibration": {
+    "confirmed": false,
+    "state": "NoMeasuredGap",
+    "threshold": 1,
+    "lower_bound": 0.004754415306451126,
+    "upper_bound": 0.004590838676015896,
+    "target_minimum_inside": 0.004590838676015896,
+    "target_maximum_outside": 0.002212429552724632,
+    "foil_maximum_full": 0.004754415306451126
+  },
+  "original_runtime_provenance": "loaded_files_captured",
+  "classifier_declared_in_original_lock": false,
+  "original_complete_sample_windows": 199,
+  "original_actual_source_presentations": 199,
+  "original_indexed_windows": 198,
+  "original_interrupted_window_samples": null,
+  "original_interrupted_window_saw_source": null,
+  "complete_test_attested": false,
+  "native_execution_verified": false,
+  "classification_attested": false,
+  "full_result_record": {
+    "bytes": 409820,
+    "sha256": "d5843637fac480591229bb8f1f76c08eeea50318f9428e5563a2d0375186924d"
+  },
+  "missing_windows": 85,
+  "first_missing": {
+    "id": "test181",
+    "phase": "independent_Test",
+    "corpus_id": "mainv1_span200_test_foil_180"
+  },
+  "full_numeric_ledger_exported_to_Git": false
+}

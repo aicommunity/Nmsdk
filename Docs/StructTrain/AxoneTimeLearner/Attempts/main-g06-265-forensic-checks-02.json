@@ -1,0 +1,146 @@
+{
+  "kind": "axone_saved_trace_structure_forensic",
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "invalid_trace_promoted": false,
+  "missing_values_reconstructed": false,
+  "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+  "study_record": {
+    "bytes": 560883,
+    "sha256": "1d77760086bce37d54a96d72ab743b8e2b3dc99422aed097701c612b9b323fc5"
+  },
+  "traces": [
+    {
+      "id": "test181",
+      "trace_record": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "test181.csv.zlib",
+        "raw_bytes": 5001716,
+        "raw_sha256": "6a7fadee4fbf3815a1637f150c829187b9135e6b75bd843ac665c79004d92a8a",
+        "stored_bytes": 778770,
+        "stored_sha256": "5c1e565f40d1ef66b1630e2b6a916271150a2020e247535c080a17d9a234b7ad"
+      },
+      "raw_bytes": 5001716,
+      "header_columns": 15,
+      "data_rows": 30001,
+      "malformed_rows": [],
+      "malformed_row_count": 0,
+      "last_row_columns": 15,
+      "last_row_tick": "30000",
+      "ends_with_newline": true,
+      "native_observation_samples": 30001,
+      "native_sample_fields": [
+        "lt_output",
+        "lt_potential",
+        "soma",
+        "spike_history",
+        "stimulus",
+        "stimulus_history",
+        "time"
+      ],
+      "physical_payload_fields": [
+        "identity",
+        "neuron_events",
+        "receiver_model_identity",
+        "receiver_model_identity_after",
+        "source_events",
+        "terminal_events",
+        "tree_model_identity",
+        "tree_model_identity_after"
+      ],
+      "within_window_tree_identity_equal": true,
+      "within_window_receiver_identity_equal": true
+    },
+    {
+      "id": "test182",
+      "trace_record": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "test182.csv.zlib",
+        "raw_bytes": 524288,
+        "raw_sha256": "3d43d334c5552d9e295f69c11f03a1fcdf847905d693b1a3f0cccec96ca747c8",
+        "stored_bytes": 150889,
+        "stored_sha256": "cf102e2716d239da2fb21734e6bfae9542782211b277e8325c0435dd37aa9d99"
+      },
+      "raw_bytes": 524288,
+      "header_columns": 15,
+      "data_rows": 4325,
+      "malformed_rows": [
+        {
+          "data_row": 4324,
+          "columns": 12,
+          "tick": "4324"
+        }
+      ],
+      "malformed_row_count": 1,
+      "last_row_columns": 12,
+      "last_row_tick": "4324",
+      "ends_with_newline": false,
+      "native_observation_samples": 30001,
+      "native_sample_fields": [
+        "lt_output",
+        "lt_potential",
+        "soma",
+        "spike_history",
+        "stimulus",
+        "stimulus_history",
+        "time"
+      ],
+      "physical_payload_fields": [
+        "identity",
+        "neuron_events",
+        "receiver_model_identity",
+        "receiver_model_identity_after",
+        "source_events",
+        "terminal_events",
+        "tree_model_identity",
+        "tree_model_identity_after"
+      ],
+      "within_window_tree_identity_equal": true,
+      "within_window_receiver_identity_equal": true
+    },
+    {
+      "id": "test183",
+      "trace_record": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "test183.csv.zlib",
+        "raw_bytes": 5001257,
+        "raw_sha256": "155466c5092bc025e69680f3ecf6e92e3b957fd3e0276c5483de8ef39c7d4dc2",
+        "stored_bytes": 777484,
+        "stored_sha256": "70f3b86efa67fc2d5144055831b0d1bb0563b1cb1efbadb24dd1631e796782f3"
+      },
+      "raw_bytes": 5001257,
+      "header_columns": 15,
+      "data_rows": 30001,
+      "malformed_rows": [],
+      "malformed_row_count": 0,
+      "last_row_columns": 15,
+      "last_row_tick": "30000",
+      "ends_with_newline": true,
+      "native_observation_samples": 30001,
+      "native_sample_fields": [
+        "lt_output",
+        "lt_potential",
+        "soma",
+        "spike_history",
+        "stimulus",
+        "stimulus_history",
+        "time"
+      ],
+      "physical_payload_fields": [
+        "identity",
+        "neuron_events",
+        "receiver_model_identity",
+        "receiver_model_identity_after",
+        "source_events",
+        "terminal_events",
+        "tree_model_identity",
+        "tree_model_identity_after"
+      ],
+      "within_window_tree_identity_equal": true,
+      "within_window_receiver_identity_equal": true
+    }
+  ],
+  "all_payload_hashes_verified": true,
+  "numeric_acceptance_not_replaced_by_structure_check": true
+}
