@@ -13,6 +13,7 @@ import stat
 import time
 
 from .generated_metadata import write_json_record
+from .external_archive import _native_path
 
 
 def _write(path, value):
@@ -116,9 +117,11 @@ def inventory(roots, output, *, excluded=(), minimum_free_bytes=0,
             while stack:
                 parent = stack.pop()
                 try:
-                    with os.scandir(parent) as entries:
+                    with os.scandir(_native_path(parent, long_descendants=True)) as entries:
                         for item in entries:
-                            path = Path(item.path)
+                            # Keep logical paths in the inventory; use the existing
+                            # extended-path adapter only at the Windows I/O boundary.
+                            path = parent/item.name
                             if any(path == p or path.is_relative_to(p) for p in exclusions):
                                 con.execute('INSERT INTO exclusions VALUES(?,?,?)',
                                     (root_id, path.relative_to(root).as_posix(), 'explicit_exclusion'))
@@ -127,13 +130,13 @@ def inventory(roots, output, *, excluded=(), minimum_free_bytes=0,
                                 # Windows DirEntry.stat may cache st_dev/st_ino=0.
                                 # Use the actual file identity for volume boundaries
                                 # and physical allocation accounting (also on NTFS).
-                                s = path.lstat() if os.name == 'nt' else item.stat(follow_symlinks=False)
+                                s = _native_path(path, long_descendants=True).lstat() if os.name == 'nt' else item.stat(follow_symlinks=False)
                                 relative = path.relative_to(root).as_posix()
                                 reparse = bool(getattr(s, 'st_file_attributes', 0) & 1024)
                                 kind = ('link' if stat.S_ISLNK(s.st_mode) else
                                         'reparse' if reparse else 'directory' if stat.S_ISDIR(s.st_mode)
                                         else 'file' if stat.S_ISREG(s.st_mode) else 'special')
-                                link = os.readlink(path) if kind == 'link' else None
+                                link = os.readlink(_native_path(path, long_descendants=True)) if kind == 'link' else None
                                 allocated = getattr(s, 'st_blocks', 0)*512 if os.name == 'posix' else None
                                 con.execute('INSERT INTO entries VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
                                     (root_id, relative, kind, s.st_size, allocated, str(s.st_dev),

@@ -2,10 +2,12 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import shutil
 import tempfile
 import unittest
 
 from Scripts.StructTrain.TimeLearner.storage_inventory import inventory, summarize_completed_discovery
+from Scripts.StructTrain.TimeLearner.external_archive import _native_path
 
 
 class StorageInventoryTests(unittest.TestCase):
@@ -46,6 +48,26 @@ class StorageInventoryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'fresh_canonical'):
                 inventory([root], output)
             self.assertEqual((output/'keep').read_bytes(), b'untouched')
+
+    @unittest.skipUnless(os.name == 'nt', 'actual Windows MAX_PATH regression')
+    def test_long_descendants_are_inventoried_with_logical_names(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve(); root = base/'source'; root.mkdir()
+            deep = root/('a'*180)/('b'*80)
+            native = _native_path(deep, long_descendants=True)
+            native.mkdir(parents=True)
+            try:
+                (native/'original.csv').write_bytes(b'time;value\n0;1\n')
+                result = inventory([root], base/'inventory')
+                self.assertTrue(result['coverage_complete'])
+                con = sqlite3.connect(base/'inventory/inventory.sqlite3')
+                try:
+                    row = con.execute("select path,size from entries where suffix='.csv'").fetchone()
+                    self.assertEqual(row, ((deep/'original.csv').relative_to(root).as_posix(), 15))
+                finally:
+                    con.close()
+            finally:
+                shutil.rmtree(_native_path(root/('a'*180), long_descendants=True))
 
 
 if __name__ == '__main__':
