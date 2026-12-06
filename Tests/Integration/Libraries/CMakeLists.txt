@@ -255,6 +255,7 @@ add_executable(Test_PulseLib_StorageComponents
 option(NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS
     "Enable explicitly staged recorded-model tests for owned native gates" OFF)
 set_source_files_properties(Test_PulseLib_AxoneCommonInputCorpus.cpp Test_PulseLib_AxoneCanonicalStudy.cpp
+    Test_PulseLib_AxoneNativeProbe.cpp
     Test_PulseLib_PassiveDendriticTransfer.cpp PROPERTIES
     COMPILE_DEFINITIONS "NMSDK_AXONE_CORPUS_ROOT=\"${CMAKE_SOURCE_DIR}\"")
 if(NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS)

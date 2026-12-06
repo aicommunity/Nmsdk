@@ -23,7 +23,8 @@ try:
     assert context['complete']and not context['models_executed']and not context['compiler_executed']and context['context_root']=='feb4102c24bcf19c7a0c8f394fa6ccb074c4a3f7'
     assert record(context['cache']['path'])==context['cache']
     name='Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp';rows=[r for r in context['commands']if r['workspace_path']==name];assert len(rows)==1
-    original=helper.argv(rows[0]['command']);compiler=Path(original[0]);assert compiler==Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\bin\Hostx64\x64\cl.exe')
+    original=helper.argv(rows[0]['command']);compiler=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\bin\Hostx64\x64\cl.exe')
+    assert os.path.samefile(original[0],compiler),'compiler_file_identity'
     before=record(compiler);adapted=[];skip=False
     for arg in original[1:]:
         if skip:skip=False;continue
@@ -36,7 +37,12 @@ try:
             arg=arg.replace(str(BASE/Path(prefix)),str(SOURCE/Path(prefix))).replace((BASE/Path(prefix)).as_posix(),(SOURCE/Path(prefix)).as_posix())
         adapted.append(arg)
     assert not skip and any(a in(str(SOURCE/name),(SOURCE/name).as_posix())for a in adapted)
-    adapted+=['/I'+str(BASE/'Libraries/Nmsdk-PulseLib/Core'),'/I'+str(BASE/'Libraries/Nmsdk-PulseLib/Core/TimeLearner'),'/I'+str(BASE/'Tests/Integration/Libraries'),'/Zs']
+    cmake=SOURCE/'Tests/Integration/Libraries/CMakeLists.txt';text=cmake.read_bytes()
+    assert b'Test_PulseLib_AxoneNativeProbe.cpp\n    Test_PulseLib_PassiveDendriticTransfer.cpp PROPERTIES' in text and b'NMSDK_AXONE_CORPUS_ROOT='in text
+    assert not any('NMSDK_AXONE_CORPUS_ROOT'in v for v in adapted)
+    definition='/DNMSDK_AXONE_CORPUS_ROOT="'+SOURCE.as_posix()+'"'
+    adapted+=[definition,'/I'+str(BASE/'Libraries/Nmsdk-PulseLib/Core'),'/I'+str(BASE/'Libraries/Nmsdk-PulseLib/Core/TimeLearner'),'/I'+str(BASE/'Tests/Integration/Libraries'),'/Zs']
+    state.update(published_CMake=record(cmake),published_CMake_added_definition=definition,short_and_long_compiler_names_same_file=True);save()
     response=LOG/'syntax.rsp';response.write_text(subprocess.list2cmdline(adapted)+'\n')
     vcvars=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat')
     wrapper=LOG/'syntax.cmd';wrapper.write_bytes(('@echo off\r\ncall "'+str(vcvars)+'" x64 -vcvars_ver=14.40.33807 >nul\r\nif errorlevel 1 exit /b %errorlevel%\r\n"'+str(compiler)+'" @"'+str(response)+'"\r\nexit /b %errorlevel%\r\n').encode())
