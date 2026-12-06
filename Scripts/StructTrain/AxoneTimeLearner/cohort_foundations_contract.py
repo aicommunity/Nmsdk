@@ -100,6 +100,16 @@ def semantic_flags(admission):
     return dict(axon_cohort_verifier_sha256=admission['contract_helper']['sha256'],
                 axon_cohort_tools_commit=admission['metadata_tools']['root_commit'])
 
+def remaining_auxiliary_pids(job):
+    # Windows Job membership is an unordered inventory, queried twice around
+    # the main process exit. Do not assign meaning to enumeration order.
+    snapshots=[job['job_pids_after_main_signal'],job['descendants_at_main_exit']]
+    for pids in snapshots:
+        need(type(pids)is list and bool(pids)and all(type(pid)is int and pid>0 for pid in pids)
+             and len(pids)==len(set(pids)),'auxiliary_inventory')
+    need(set(snapshots[0])==set(snapshots[1]),'auxiliary_inventory')
+    return sorted(snapshots[0])
+
 def admit_runtime(value,source,producer,*,data,runtime,cache,wall_seconds,memory_bytes,partition,case_id):
     result=admit_source(value,source,producer)
     need(partition=='all'and case_id is None,'full_unsplit153_gate_required')
@@ -120,8 +130,7 @@ def admit_runtime(value,source,producer,*,data,runtime,cache,wall_seconds,memory
         observer_path=CONTROL/'p7-build255-auxiliary-observer-01/result.json';observer=read(observer_path)
         need(observer['finished']and observer['complete']and observer['build_owned_job_result']==job,'auxiliary_observer_not_closed')
         known={r['pid']:r for r in observer['auxiliaries']}
-        need(job['job_pids_after_main_signal']==job['descendants_at_main_exit']and bool(job['descendants_at_main_exit']),'auxiliary_inventory')
-        for pid in job['descendants_at_main_exit']:
+        for pid in remaining_auxiliary_pids(job):
             need(pid in known,'unknown_remaining_build_process');row=known[pid]
             need(row['job_membership_verified']and row['query_handle_retained']and row['same_handle_exit_times']is not None,'auxiliary_identity_not_captured')
             need(Path(row['executable']).name.lower()in('conhost.exe','vctip.exe','mspdbsrv.exe'),'remaining_process_is_not_compiler_auxiliary')
