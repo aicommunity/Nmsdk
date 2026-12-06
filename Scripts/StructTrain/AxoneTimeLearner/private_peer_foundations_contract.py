@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 KIND = 'axone_private_peer_foundations_contract'
-PROTOCOL_ID = 'P8-private-peer-foundations-ce7def2e-v1'
+PROTOCOL_ID = 'P8-private-peer-foundations-ce7def2e-v2'
 OUTPUT = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/'+PROTOCOL_ID+'.json'
 COMPILED_ROOT = 'ce7def2ee29790f77d791f5d43e3da7780ab3fb6'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
@@ -78,7 +78,8 @@ def contract(source,tools):
     return dict(kind=KIND,schema_version=1,protocol_id=PROTOCOL_ID,test_target='Test_PulseLib_StorageComponents',
         runtime_execution_allowed=True,compiled_root_commit=COMPILED_ROOT,metadata_tools=tools,
         source_records=[source_record(source,n)for n in names],expected_test_ids=expected,
-        maximum_wall_seconds=10800,maximum_memory_bytes=8*1024**3,maximum_expected_primary_bytes=8*1024**3,
+        maximum_wall_seconds=28800,maximum_memory_bytes=8*1024**3,maximum_expected_primary_bytes=8*1024**3,
+        wall_budget_basis='Before the first 175-case execution: measured 153 managed sequences for 1/2/4/8 receivers took 29.840/110.664/399.186/1371.496 seconds; reserve eight hours for the complete unsplit engineering inventory. The active 153-case gate and all scientific attempts retain their original limits.',
         receiver_counts=[1,2,4,8,16],source_pattern_scope='Engineering M=2 at 2000 Hz only; full M=4 five-span science remains required.',
         ordinary_pulse_source=True,whole_packet_on_every_branch=True,old115_required=True,
         cohort15_required=True,feedback23_required=True,private_receipt10_required=True,private_peer12_required=True,
