@@ -62,3 +62,22 @@ Lib.CMake/*.lib; исходный runtime остаётся прежним. Ко�
 контроля не доказана. Следом нужны исполнение адресного gate и независимое
 чтение настоящих окон, записей receiving_banks, peer-продолжения и трёх
 cohort-отказов. Полная научная P8 и итоговая интеграция остаются открытыми.
+
+## Принятый результат исходников и артефактов
+
+По producer b6be11a86ee04d3f2778406768896a6d89dbee1a на .15 прошли
+12/12 fault-checks:0failures/0errors/0skipped. Все4 Python-файла разобраны;
+изменений C++/Pulse/Rdk по сравнению с compiled-root нет. Закрытые
+build/preparation/companion и реальная inventory302 проверены по первичным
+файлам. Принята точная проекция23 runtime-файлов:
+E:\Nmsdk-AxoneTimeLearner-Data\Runtime\4429c5d8-bank-targeted-projection-01.
+Сохранённые команды, /Zs, компиляция, gtest_list_tests и модели не повторялись.
+
+Job Local\AxoneWorker-11fc3667-fe1d-4cf8-9507-dc004784724b завершён
+естественно: creation_filetime134410731429804688,exit134410732014755111,
+код0,58.58979130000807с,all_processes_closed,без остатков/принудительного
+завершения. Proof11772B/SHA256
+b729e6583b6b680df317bc17bf04b729c6a9c91e8188d7d3bc72e5366a855409
+в Reviews/bank-sdk287-artifacts-01/verification.json. Исходный внешний
+build-owner286 остаётся отрицательным. Это приёмка готовых артефактов
+и source-gate; новые13 физических проверок ещё не выполнялись.
