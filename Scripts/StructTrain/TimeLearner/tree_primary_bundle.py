@@ -111,7 +111,7 @@ def _snapshot(roots, maximum_files, maximum_bytes, allow_internal_file_aliases,
     return files, identities, links, structured
 
 
-def verify_stream(bundle_path):
+def verify_stream(bundle_path, *, archive_root=None):
     """Verify every expanded member without allocating an expanded disk tree."""
     bundle_path = Path(bundle_path).resolve(strict=True)
     index = json.loads(bundle_path.read_bytes()); portable_primary._bundle_version(index)
@@ -120,7 +120,8 @@ def verify_stream(bundle_path):
     members = index['members']
     for name, row in members.items():
         portable_primary._name(name); portable_primary._record(row)
-    archive = bundle_path.parent/'primary.tar.xz'
+    from .external_archive import locate
+    archive = locate(bundle_path.parent/'primary.tar.xz', archive_root)
     _require(archive.stat().st_size == index['archive_bytes'] and
              portable_primary._sha(archive) == index['archive_sha256'], 'tree_bundle_archive_changed')
     seen = {}; literal = {}; byte_count = 0

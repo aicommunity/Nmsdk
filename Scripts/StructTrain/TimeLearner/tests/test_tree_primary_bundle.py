@@ -60,8 +60,14 @@ class TreePrimaryBundleTests(unittest.TestCase):
             restore_native_bundle(base/'packed/bundle/bundle.json',base/'restored',compatibility=RETAIN_ALIASES)
             for p in source.iterdir():
                 self.assertEqual((base/'restored/worker'/p.name).read_bytes(),p.read_bytes())
+            from Scripts.StructTrain.TimeLearner import external_archive as external
+            ar=base/'archive';ar.mkdir();(ar/'archive.root.json').write_text(json.dumps({
+                'kind':external.ARCHIVE_KIND,'schema_version':1,'authoritative_root':external.DEFAULT_ROOT}))
             archive=base/'packed/bundle/primary.tar.xz'
-            raw=archive.read_bytes(); archive.write_bytes(raw[:-4])
+            raw=archive.read_bytes();ref=external.store(archive,ar)
+            sidecar=archive.with_name(archive.name+'.archive.json');sidecar.write_text(json.dumps(ref));archive.unlink()
+            self.assertTrue(verify_stream(base/'packed/bundle/bundle.json',archive_root=ar)['all_original_bytes_verified'])
+            archive.write_bytes(raw[:-4])
             with self.assertRaisesRegex(ValueError,'archive_changed'):
                 verify_stream(base/'packed/bundle/bundle.json')
 
