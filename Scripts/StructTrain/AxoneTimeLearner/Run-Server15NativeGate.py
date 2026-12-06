@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_interleaved_foundations_contract": 195,
     "axone_private_peer_foundations_contract": 175,
     "axone_controller_feedback_foundations_contract": 153,
     "axone_main_physical_recovery_contract": 10,
@@ -260,10 +261,11 @@ def run(args) -> dict:
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
         cohort_admission = None
-        if recipe.get('kind') in ('axone_controller_feedback_foundations_contract','axone_private_peer_foundations_contract'):
+        if recipe.get('kind') in ('axone_controller_feedback_foundations_contract','axone_private_peer_foundations_contract','axone_interleaved_foundations_contract'):
             import importlib.util
-            cohort_helper = ('private_peer_foundations_contract.py'if recipe['kind']=='axone_private_peer_foundations_contract'
-                             else 'cohort_foundations_contract.py')
+            cohort_helper = {'axone_interleaved_foundations_contract':'interleaved_foundations_contract.py',
+                             'axone_private_peer_foundations_contract':'private_peer_foundations_contract.py',
+                             'axone_controller_feedback_foundations_contract':'cohort_foundations_contract.py'}[recipe['kind']]
             cohort_spec = importlib.util.spec_from_file_location('axon_cohort_gate_contract',
                 producer.with_name(cohort_helper))
             cohort_contract = importlib.util.module_from_spec(cohort_spec)
