@@ -1,0 +1,42 @@
+{
+  "kind": "axone_node278_active_reservation_observation",
+  "complete": true,
+  "observed_utc": "2026-12-06T18:49:24.547350+00:00",
+  "task_and_process": {
+    "task": "AX278-First-Shared216-n15-01",
+    "state": 4,
+    "instances": 0,
+    "triggers": 0,
+    "limit": "P4D",
+    "processes": [
+      {
+        "pid": 11536,
+        "creation_unix_ms": 1796582704978,
+        "command": "\"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -I -S -B \"C:\\Projects\\nmsdk-axone-control\\node-reservation278-source-01\\run-first-shared216278.py\" "
+      }
+    ]
+  },
+  "kernel_process_identity": {
+    "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "creation_filetime": "134410563049783050"
+  },
+  "reserved_inputs_unchanged": true,
+  "source_tests": 28,
+  "actual_private_Windows_lock_tests": 2,
+  "native216_started": false,
+  "central272_unchanged": true,
+  "old_g06_replayed": false,
+  "full_P8_accepted": false,
+  "generated_config": {
+    "bytes": 1853,
+    "sha256": "cd6477150c11c9e91ef45537d0d5c8bc9b9ff3a24e71c6124c2cae71b10135d7"
+  },
+  "Git_config_lf": {
+    "bytes": 1816,
+    "sha256": "e5aae9a99e9d11849968ee92e90b70588d181093be23d97e4ef879eae52bcf16"
+  },
+  "config_EOL_bridge": "raw CRLF explicitly compared with Git LF",
+  "scheduler_duration_seconds": 345600,
+  "task_instance_enumeration_is_not_process_ownership": true,
+  "original_failed_readback_preserved": true
+}
