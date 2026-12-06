@@ -1,0 +1,107 @@
+{
+    "kind":  "axone_queue_pipeline250_live_metadata_readback",
+    "time_utc":  "2026-12-06T03:52:24.9656309Z",
+    "node":  "AQUA3060",
+    "models_started_by_readback":  false,
+    "queue_finished":  false,
+    "queue_complete":  false,
+    "groups":  [
+                   {
+                       "group_ordinal":  1,
+                       "execution_node":  "RYZEN7-5825U",
+                       "phase":  "reading",
+                       "bin_commit":  null
+                   },
+                   {
+                       "group_ordinal":  2,
+                       "execution_node":  "MINIPC",
+                       "phase":  "bootstrap",
+                       "bin_commit":  null
+                   },
+                   {
+                       "group_ordinal":  3,
+                       "execution_node":  "AQUA3060",
+                       "phase":  "bootstrap",
+                       "bin_commit":  null
+                   },
+                   {
+                       "group_ordinal":  4,
+                       "execution_node":  "RYZEN7-5825U",
+                       "phase":  "published",
+                       "bin_commit":  "2b292289903708913fb1e9b67fc1dde2f753708d"
+                   }
+               ],
+    "failures":  [
+
+                 ],
+    "reader249_complete_cases":  4,
+    "original_g03_native_processes":  [
+                                          {
+                                              "ProcessId":  7364,
+                                              "CreationDate":  "\/Date(1796508806727)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s08_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  11060,
+                                              "CreationDate":  "\/Date(1796508806739)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s05_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  16248,
+                                              "CreationDate":  "\/Date(1796508806832)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s03_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  6480,
+                                              "CreationDate":  "\/Date(1796508806839)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s02_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  12420,
+                                              "CreationDate":  "\/Date(1796508806972)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s07_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  4300,
+                                              "CreationDate":  "\/Date(1796508806975)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s06_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  13248,
+                                              "CreationDate":  "\/Date(1796508807036)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s09_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  14672,
+                                              "CreationDate":  "\/Date(1796508807036)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s04_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  5712,
+                                              "CreationDate":  "\/Date(1796508807264)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_rs_canonical_b128\\Test_PulseLib_StorageComponents.exe"
+                                          },
+                                          {
+                                              "ProcessId":  5516,
+                                              "CreationDate":  "\/Date(1796508807419)\/",
+                                              "ExecutablePath":  "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g03-n15-01\\Runtime\\axone_span100_c25pf_ns_hetero_s01_b2048\\Test_PulseLib_StorageComponents.exe"
+                                          }
+                                      ],
+    "controllers":  [
+                        {
+                            "ProcessId":  11072,
+                            "ParentProcessId":  12180,
+                            "CreationDate":  "\/Date(1796526307185)\/",
+                            "ExecutablePath":  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                            "CommandLine":  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -I -S -B C:\\Projects\\nmsdk-axone-control\\reader-cli249-source-qualification-01\\source\\Finalize-Server15PeerMainGroupRecovered.py --contract-directory E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-b80d969b-g01-n14-01 --output C:\\Projects\\nmsdk-axone-control\\reader-cli249-g01-finalizer-02 --predecessor C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\result.json --producer-source-commit 236b4edffdd289560c42cc42a478cedc8e40c439"
+                        },
+                        {
+                            "ProcessId":  5304,
+                            "ParentProcessId":  13804,
+                            "CreationDate":  "\/Date(1796528843414)\/",
+                            "ExecutablePath":  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                            "CommandLine":  "\"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -I -S -B C:\\Projects\\nmsdk-axone-control\\queue-pipeline250-source-qualification-03\\source\\Run-Server15PeerMainQueuePipeline.py --output C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-authority-n15-01 "
+                        }
+                    ],
+    "old_observers_absent":  true
+}

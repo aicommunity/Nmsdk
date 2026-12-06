@@ -1,0 +1,82 @@
+{
+  "kind": "axone_peer_main_pipeline_queue_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "no_New_Native_or_training_executed": true,
+  "full_numeric_attestation_still_required": true,
+  "stages": [
+    {
+      "stage": "source_tests",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-3d43a730-28c9-4441-8d24-e4089a0b5cf2",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410014322449996",
+          "exit_filetime": "134410014375795815",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "5000000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 5.454500099993311
+      }
+    },
+    {
+      "stage": "actual_ten_saved_archives_and_transport",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-f5c3653d-5707-4502-a20f-163592534d9d",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410014377794800",
+          "exit_filetime": "134410015500907580",
+          "kernel_time_100ns": "119218750",
+          "user_time_100ns": "69687500"
+        },
+        "job_pids_after_main_signal": [
+          13900
+        ],
+        "descendants_at_main_exit": [
+          13900
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 112.5071371999802
+      }
+    }
+  ],
+  "producer_source_commit": "91e3a713575dab91398cf5192f6ea96d3cc4974e",
+  "source_tests_passed": 31,
+  "actual_ten_Native_archive_and_transport_release_verified": true,
+  "g01_transport_release_record": {
+    "bytes": 9084,
+    "sha256": "0c8860541152a51ae9264709bc62057a8330ff592ab82b3fa871899881d7b245"
+  },
+  "compiled_source_unchanged": true,
+  "original_sources_unchanged": true,
+  "source_projection_unchanged": true,
+  "no_new_dispatch_tickets_or_node_claims": true,
+  "source_projection_is_not_compiled_SDK": true
+}
