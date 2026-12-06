@@ -1,4 +1,5 @@
 import os
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -8,6 +9,44 @@ from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bund
 
 
 class TreePrimaryBundleTests(unittest.TestCase):
+    @unittest.skipUnless(os.name=='posix','actual filesystem symlink')
+    def test_known_archive_objects_and_internal_directory_links_roundtrip(self):
+        from Scripts.StructTrain.TimeLearner import external_archive as archive
+        with tempfile.TemporaryDirectory() as temporary:
+            base=Path(temporary).resolve();source=base/'source';source.mkdir()
+            ar=base/'archive';ar.mkdir();(ar/'archive.root.json').write_text(json.dumps({
+                'kind':archive.ARCHIVE_KIND,'schema_version':1,'authoritative_root':archive.DEFAULT_ROOT}))
+            original=b'opaque verified primary bytes\r\n'*5000
+            data=base/'data';data.write_bytes(original);ref=archive.store(data,ar)
+            (source/'model.json').write_bytes(b'{}\n');(source/'owned').mkdir()
+            (source/'owned-link').symlink_to(source/'owned',target_is_directory=True)
+            (source/'staged').mkdir();(source/'staged/primary.tar.xz').symlink_to(ar/ref['object'])
+            result=create({'worker':source},base/'packed',allow_internal_file_aliases=True,
+                          preserve_known_links=True,archive_root=ar)
+            self.assertEqual(result['schema_version'],2)
+            self.assertEqual(result['verification']['expanded_bytes'],3)
+            self.assertEqual(len(result['structured_filesystem_links']),2)
+            with self.assertRaisesRegex(ValueError,'external_restore_budget'):
+                restore(base/'packed/result.json',base/'too-small',archive_root=ar,maximum_external_bytes=1)
+            self.assertFalse((base/'too-small').exists())
+            materialized=restore(base/'packed/result.json',base/'files',archive_root=ar)
+            self.assertEqual((base/'files/worker/staged/primary.tar.xz').read_bytes(),original)
+            self.assertFalse((base/'files/worker/staged/primary.tar.xz').is_symlink())
+            self.assertEqual(materialized['directory_links_not_restored'],1)
+            linked=restore(base/'packed/result.json',base/'links',restore_links=True,archive_root=ar)
+            self.assertTrue((base/'links/worker/owned-link').is_symlink())
+            self.assertTrue((base/'links/worker/owned-link').is_dir())
+            self.assertTrue((base/'links/worker/staged/primary.tar.xz').is_symlink())
+            self.assertEqual((base/'links/worker/staged/primary.tar.xz').read_bytes(),original)
+            self.assertEqual(linked['filesystem_links_restored'],2)
+            self.assertEqual(linked['directory_links_not_restored'],0)
+            self.assertEqual(os.readlink(source/'staged/primary.tar.xz'),str(ar/ref['object']))
+            (source/'unknown').symlink_to(base/'data')
+            with self.assertRaisesRegex(ValueError,'external_or_directory_link'):
+                create({'worker':source},base/'unknown',allow_internal_file_aliases=True,
+                       preserve_known_links=True,archive_root=ar)
+            self.assertFalse((base/'unknown').exists())
+
     def test_exact_recording_bytes_and_production_restore(self):
         with tempfile.TemporaryDirectory() as temporary:
             base=Path(temporary).resolve(); source=base/'source'; source.mkdir()

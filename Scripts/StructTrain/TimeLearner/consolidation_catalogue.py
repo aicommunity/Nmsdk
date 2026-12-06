@@ -92,14 +92,18 @@ def restore_source(catalogue, source_path, output, *, archive_root=None, case_id
     _require(metadata.get('source_roots') == location['original_source_roots'],
              'catalogue_source_root_binding')
     index = json.loads(paths['bundle/bundle.json'].read_bytes())
+    structured = metadata.get('structured_filesystem_links', {})
+    _require(type(structured) is dict, 'catalogue_structured_link_schema')
+    external_bytes = sum(row['reference']['bytes'] for row in structured.values()
+                         if row.get('kind') == 'external_archive_object')
     _require(type(index.get('members')) is dict and
              len(index['members']) <= maximum_files and
              type(index.get('expanded_bytes')) is int and
-             index['expanded_bytes'] <= maximum_expanded_bytes and
+             index['expanded_bytes']+external_bytes <= maximum_expanded_bytes and
              sum(r['bytes'] for r in index['members'].values()) == index['expanded_bytes'],
              'catalogue_expansion_budget')
     wanted = location['restored_member']
-    _require(wanted in index['members'] or any(n.startswith(wanted+'/')
+    _require(wanted in structured or wanted in index['members'] or any(n.startswith(wanted+'/')
              for n in index['members']), 'catalogue_member_not_recorded')
     output = Path(output).absolute()
     _require(not output.exists() and not output.is_symlink() and
@@ -109,7 +113,8 @@ def restore_source(catalogue, source_path, output, *, archive_root=None, case_id
     output.mkdir()
     package = output/'package'; package.mkdir()
     for name,ref in refs.items():archive.materialize(ref, package/name, primary)
-    result = restore_tree(package/'result.json', output/'expanded', restore_links=restore_links)
+    result = restore_tree(package/'result.json', output/'expanded', restore_links=restore_links,
+        archive_root=primary, maximum_external_bytes=external_bytes)
     destination = output/'expanded'/wanted
     _require(destination.exists() and destination.resolve(strict=True).is_relative_to(output),
              'catalogue_restored_member_missing')
