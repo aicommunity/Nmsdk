@@ -1,0 +1,34 @@
+{
+  "kind": "axone_P7_completed244_artifact_readback_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "build_repeated": false,
+  "producer_source_commit": "b87322ea395d5944fa7110941be4098cdf796dda",
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-d6d76615-2cfd-47ce-9e07-db237f6015df",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "invalid_or_incomplete",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410037948276200",
+      "exit_filetime": "134410038555699955",
+      "kernel_time_100ns": "23750000",
+      "user_time_100ns": "37187500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "[Errno 17] File exists: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\p7-sdk244-completed-artifact252-01\\\\result.json'",
+    "wall_seconds": 60.875508600031026
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\read-completed-p7-build252.py\", line 86, in main\n    assert job['execution']=='completed'and job['validity']=='valid'and job['returncode']==0 and job['all_processes_closed']is True and job['descendants_terminated']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
