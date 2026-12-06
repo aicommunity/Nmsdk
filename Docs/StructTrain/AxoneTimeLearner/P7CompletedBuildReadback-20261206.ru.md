@@ -36,3 +36,14 @@ verification.json, отдельным от Windows Job result.json. Предел
 Исходные документы: [владелец252](Attempts/p7-sdk244-artifact252-owner-01.json),
 [готовые проверки](Attempts/p7-sdk244-artifact252-completed-checks-01.json),
 [Git-источник252](Attempts/p7-sdk244-artifact252-source-manifest-01.json).
+
+Конечный253 принят на .15: Job закрылся естественно с кодом0, без
+принудительного завершения потомков. Прочитаны готовые проверки252,
+32 файла runtime и точные evidence records совпали. Новых Git-проверок
+closure, компиляции, probe или моделей не было. Приняты готовые артефакты
+именно SDK3caf; runtime/1+10 и актуальный P7/P8 по-прежнему не приняты.
+
+[Приёмка253](Attempts/p7-sdk244-artifact253-acceptance-01.json),
+[естественно закрытый Job](Attempts/p7-sdk244-artifact253-owned-job-01.json),
+[внешний владелец](Attempts/p7-sdk244-artifact253-owner-01.json) и
+[Git-источник253](Attempts/p7-sdk244-artifact253-source-manifest-01.json).
