@@ -6,8 +6,10 @@ not silently change the meaning of an old reference.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import re
+import uuid
 
 from . import external_archive as archive
 from .generated_metadata import write_json_record
@@ -40,7 +42,7 @@ def mirror_data2(archive_root, data_root, output):
     rows = []
     for index, reference in enumerate(source):
         # Source bytes and marker are checked using the existing production API.
-        path = archive.resolve(reference, primary, data_root=secondary)
+        path = archive._resolve_at_root(reference, secondary)
         target = archive.store(path, primary)
         if (target['sha256'], target['bytes']) != (reference['sha256'], reference['bytes']):
             raise ValueError('mirror_content_identity_changed')
@@ -96,7 +98,16 @@ def activate_mirror(inventory_reference, archive_root):
         if index.is_symlink() or json.loads(index.read_bytes()) != value:
             raise ValueError('existing_relocation_requires_separate_review')
     else:
-        write_json_record(index, value, output_root=folder)
+        temporary = folder/('.relocation-'+str(uuid.uuid4())+'.json')
+        try:
+            write_json_record(temporary, value, output_root=folder)
+            try:
+                os.link(temporary, index)
+            except FileExistsError:
+                if index.is_symlink() or json.loads(index.read_bytes()) != value:
+                    raise ValueError('concurrent_relocation_publication')
+        finally:
+            temporary.unlink(missing_ok=True)
     return dict(kind='nmsdk_Data2_relocation_activated', objects=len(seen),
         index=str(index), inventory_reference=inventory_reference,
         source_references_unchanged=True, original_files_removed=0)

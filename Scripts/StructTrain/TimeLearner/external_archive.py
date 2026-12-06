@@ -157,6 +157,11 @@ def _relocated_data2(record, root):
             and manifest.get('target_archive_root') == DEFAULT_ROOT and
             manifest.get('all_destinations_verified') is True and
             type(manifest.get('objects')) is list, 'archive_relocation_inventory_schema')
+    require(all(type(r) is dict and set(r) == {'source', 'target'} and
+                type(r['source']) is dict and type(r['target']) is dict
+                for r in manifest['objects']), 'archive_relocation_mapping_schema')
+    for row in manifest['objects']:
+        validate_reference(row['source']);validate_reference(row['target'])
     matches = [r for r in manifest['objects'] if r['source']['sha256'] == record['sha256']]
     require(len(matches) <= 1, 'archive_relocation_duplicate_identity')
     if not matches:
