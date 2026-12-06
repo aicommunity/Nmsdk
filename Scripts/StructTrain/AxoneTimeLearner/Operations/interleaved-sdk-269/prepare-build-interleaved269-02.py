@@ -90,6 +90,7 @@ def prepare_worker():
             '-ModuleWorkBranch',BRANCH,'-CloneRoot',str(sdk),'-ReferenceRoot',r'C:\Projects\nmsdk-axone-sdks\3b311fbe',
             '-EvidenceRoot',str(DATA/('Setup/prepare-axone-admission-'+root[:8]+'-01')),'-ExpectedVolumeSerial','CC129017']
         entry=OUT/'prepare.py';entry.write_text('import subprocess\nargs='+repr(args)+'\np=subprocess.run(args,creationflags=0x08000000)\nraise SystemExit(p.returncode)\n')
+        ast.parse(entry.read_bytes(),filename=str(entry))
         with OwnedWorker(python=sys.executable,entry=entry,arguments=[],output=DATA/('Reviews/prepare-axone-admission-'+root[:8]+'-01'),
             memory_bytes=2*1024**3,maximum_processes=64,maximum_wall_seconds=1800)as worker:job=worker.wait()
         state['initializer_owned_job']=job;save(target,state);assert natural(job)
