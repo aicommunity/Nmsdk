@@ -12,7 +12,7 @@ SPANS=(25,50,100,200,480)
 QUEUE_SOURCE='174170e8c61427766897a4c3b658dc0b8ef3a3a1'
 AUTHORITY_IMPLEMENTATION='d7e6a143cdc0507bc57c9b835a68b9f55789abb8'
 SCIENCE_PRODUCER='2d04f864c50668c291dc60a165a0fe94d2f7835a'
-QUEUE_CONTROL='peer-main-queue250-authority-n15-01/result.json'
+QUEUE_CONTROL='peer-main-queue272-authority-n15-01/result.json'
 AUTHORITY_EVIDENCE=('peer-main-queue236-authority-n15-01/result.json',
     'queue-authority246-source-qualification-01/result.json',
     'queue-authority246-source-qualification-01/launch-fence.json')
@@ -145,11 +145,28 @@ def authority_handoff(queue,documents,records,control=CTL):
         'pipeline_release_is_not_numeric_completion')
 
 def authority_evidence(queue,control=CTL):
+    import technical_queue_provenance as technical
+    names=list(PIPELINE_EVIDENCE)
+    successor=queue.get('authority_implementation_commit')==technical.IMPLEMENTATION
+    if successor:names.extend(technical.EXTRA_EVIDENCE)
     documents=[];records=[]
-    for name in PIPELINE_EVIDENCE:
-        path=Path(control)/name;raw=path.read_bytes();documents.append(json.loads(raw))
+    for name in names:
+        path=Path(name)if Path(name).is_absolute()else Path(control)/name
+        need(path.stat().st_size<=1024**2,'authority_metadata_size_budget')
+        raw=path.read_bytes();documents.append(json.loads(raw))
         records.append(dict(path=str(path),bytes=len(raw),sha256=sha(raw)))
-    authority_handoff(queue,documents,records,control);return records
+    if successor:technical_authority_handoff(queue,documents,records,control)
+    else:authority_handoff(queue,documents,records,control)
+    return records
+
+def technical_authority_handoff(queue,documents,records,control=CTL):
+    """The real272 lineage is separate from unchanged full260 prerequisites."""
+    import technical_queue_provenance as technical
+    need(len(documents)==len(records)==len(PIPELINE_EVIDENCE)+len(technical.EXTRA_EVIDENCE),'technical_evidence_inventory')
+    offset=len(PIPELINE_EVIDENCE)
+    authority_handoff(documents[offset],documents[:offset],records[:offset],control)
+    return technical.validate(queue,documents[offset:],records[offset:],control=control,
+        expected_cases=universe(),queue_source=QUEUE_SOURCE,science=SCIENCE_PRODUCER,compiled=MAIN)
 def member(root,name):
     need(type(name)is str and name and '\\'not in name and ':'not in name and not PurePosixPath(name).is_absolute()and all(s not in ('','..','.')for s in name.split('/')),'relative_member')
     root=Path(root).resolve(strict=True);path=root/name
