@@ -3,7 +3,7 @@ import ctypes,hashlib,importlib.util,json,os,re,socket,subprocess,sys,time,trace
 from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 CTL=Path(r'C:\Projects\nmsdk-axone-control');BASE=Path(r'C:\Projects\nmsdk-axone-sdks\3cafcc70')
-SOURCE=CTL/'authority-handoff251-qualification-02/source';LOG=Path.cwd();ART=LOG/'artifacts';ART.mkdir()
+SOURCE=CTL/'authority-handoff251-qualification-03/source';LOG=Path.cwd();ART=LOG/'artifacts';ART.mkdir()
 sys.path[:0]=[str(BASE)]
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
 spec=importlib.util.spec_from_file_location('handoff251_compiler_argv',BASE/'Scripts/StructTrain/AxoneTimeLearner/Run-Server15ArborSyntaxPreflight.py')

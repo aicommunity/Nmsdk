@@ -39,3 +39,8 @@ reader_owner_not_closed; добавлены два отрицательных т
 [284 проверки](Attempts/p7-pipeline251-source-tests-01.json),
 [результат Job](Attempts/p7-pipeline251-source-owned-job-01.json) и
 [Git-комплект](Attempts/p7-pipeline251-source-manifest-01.json).
+
+Source02 остановился до новых тестов: динамическое имя output сохранило
+суффикс01, и штатный fresh-output guard запретил запись поверх первой
+попытки. Ничего не перезаписано. Source03 исправляет только все новые
+имена выходов; Native/Train не запускаются и не повторяются.
