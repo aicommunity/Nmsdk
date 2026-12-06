@@ -1,0 +1,72 @@
+{
+  "kind": "axone_queue_pipeline_exact_observer_fence",
+  "finished": true,
+  "complete": true,
+  "models_stopped": false,
+  "Native_restarted": false,
+  "old_original_results_modified": false,
+  "targets": [
+    {
+      "role": "queue246",
+      "pid": 14896,
+      "identity": {
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "creation_filetime": "134409946345126803"
+      },
+      "python_image": {
+        "bytes": 105696,
+        "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+      },
+      "suspended": true,
+      "terminated": true,
+      "no_worker_children_verified": true,
+      "console_identity": {
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134409946345702641"
+      },
+      "console_image": {
+        "bytes": 867840,
+        "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+      },
+      "controlled_exit_code": 9001,
+      "console_closed_naturally": true
+    },
+    {
+      "role": "first235",
+      "pid": 5264,
+      "identity": {
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "creation_filetime": "134409772357409098"
+      },
+      "python_image": {
+        "bytes": 105696,
+        "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+      },
+      "suspended": true,
+      "terminated": true,
+      "no_worker_children_verified": true,
+      "console_identity": {
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134409772357911499"
+      },
+      "console_image": {
+        "bytes": 867840,
+        "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+      },
+      "controlled_exit_code": 9001,
+      "console_closed_naturally": true
+    }
+  ],
+  "queue246_record": {
+    "bytes": 5898,
+    "sha256": "0fb6c6b5679a1870dc8678e4e8549e09f1d717940a210fb2193a92c1def2e1b0"
+  },
+  "first235_record": {
+    "bytes": 1622,
+    "sha256": "1298582adfe70d9d0553813badf119b263e8e2a656311ef33a0438f876215a6a"
+  },
+  "producer_source_commit": "23eb8c3bd86a2ba7d3d4e65f1834786e20a3d431",
+  "no_new_execution_tickets": true,
+  "separate_g01_reader_not_touched": true,
+  "old_files_retained_with_original_finished_false": true
+}
