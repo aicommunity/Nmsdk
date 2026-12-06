@@ -1,0 +1,36 @@
+{
+  "kind": "timelearner_windows_process_result",
+  "schema_version": 1,
+  "execution": "process_error",
+  "validity": "invalid_or_incomplete",
+  "reason": "Command '['git', '-C', 'C:\\\\Projects\\\\nmsdk-axone-sdks\\\\b80d969b', 'status', '--porcelain', '--untracked-files=no']' returned non-zero exit status 3221225477.",
+  "returncode": 1,
+  "scientific_verdict": null,
+  "thread_limit_enforced": false,
+  "memory_limit_semantics": "job_committed_virtual_memory",
+  "wall_budget_scope": "whole_attempt_including_preparation",
+  "process_times": {
+    "creation_filetime": "134410102133974595",
+    "exit_filetime": "134410275818951936",
+    "kernel_time_100ns": "212343750",
+    "user_time_100ns": "144718281250"
+  },
+  "job_pids_after_main_signal": [
+    16432
+  ],
+  "descendants_at_main_exit": [
+    16432
+  ],
+  "descendants_terminated": false,
+  "natural_job_closure_grace_seconds": 0.25,
+  "all_processes_closed": true,
+  "wall_seconds": 17387.52967650001,
+  "child_resumed": true,
+  "job_name": "Local\\TimeLearner-101b3880-dc50-45cf-8cfd-884978a13b53",
+  "capture_ready_read": {
+    "maximum_retry_seconds": 2.0,
+    "io_refusals": 0,
+    "first_errors": [],
+    "retries_extend_process_wall_budget": false
+  }
+}
