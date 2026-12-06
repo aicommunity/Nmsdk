@@ -1,0 +1,89 @@
+{
+  "kind": "axone_interleaved270_bounded_source_owner",
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-7af3708e-6985-4294-8297-ae8ff902a21d",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410418701900655",
+      "exit_filetime": "134410419263288808",
+      "kernel_time_100ns": "10156250",
+      "user_time_100ns": "8281250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 56.35842199996114
+  },
+  "qualification": {
+    "kind": "axone_interleaved195_source_qualification",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "compilers_executed": false,
+    "new_physical_tests_executed": 0,
+    "root_commit": "ff3f69b7f89117480fb7170922b6b785ba6812ea",
+    "compiled_root_commit": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+    "source_files_verified": 6,
+    "phase": "completed_artifact_admission_and_real195_native_execution_still_required",
+    "checks_owned_job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-10e1fbdd-70a5-46cd-ac2e-688a31c2ae78",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134410418778636136",
+        "exit_filetime": "134410419185452362",
+        "kernel_time_100ns": "122656250",
+        "user_time_100ns": "106875000"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 40.771652700030245
+    },
+    "checks": {
+      "kind": "axone_interleaved195_source_checks",
+      "tests_run": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "complete": true,
+      "models_executed": false,
+      "new_physical_tests_executed": 0,
+      "real_compiled_source_root": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+      "metadata_tools_root": "ff3f69b7f89117480fb7170922b6b785ba6812ea",
+      "physical_cases_declared": 195
+    },
+    "physical_tests_declared": 195,
+    "compiled_SDK_unchanged": true,
+    "source_projection_unchanged": true,
+    "generated_protocol": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\interleaved-native270-source-qualification-01\\published\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\protocols\\P8-interleaved-foundations-732244a2-v1.json",
+      "bytes": 658795,
+      "sha256": "e4bcc7318d9832410c3eb3fc8d2b2c07db7c93d0223d4608062f46137b1ba395"
+    }
+  }
+}
