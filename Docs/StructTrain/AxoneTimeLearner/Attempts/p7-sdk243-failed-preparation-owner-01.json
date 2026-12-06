@@ -1,0 +1,68 @@
+{
+  "kind": "axone_retained_P7_first_full_SDK_build_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "old_scientific_jobs_restarted": false,
+  "compilation_of_242_repeated": false,
+  "compiler_jobs": 1,
+  "phase": "fresh_exact_SDK",
+  "root_commit": "c87d1645eb539095acf7d858bc5e31c10d3ce3b4",
+  "bin_commit": "a5a7b83e279ce909872b43d1412fa2a646432ecd",
+  "readback_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-ede6dc09-9bef-4f3e-9f0e-becda7cc8043",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409901695181061",
+      "exit_filetime": "134409901860721403",
+      "kernel_time_100ns": "3906250",
+      "user_time_100ns": "2812500"
+    },
+    "job_pids_after_main_signal": [
+      13484
+    ],
+    "descendants_at_main_exit": [
+      13484
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 16.689699499984272
+  },
+  "completed_242_results_verified": true,
+  "prepare_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-84b4af00-b63b-4adb-b4c2-060a85ec33f6",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409901862908417",
+      "exit_filetime": "134409903922984197",
+      "kernel_time_100ns": "0",
+      "user_time_100ns": "937500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 206.10122009995393
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-and-build-retained-p7-sdk243.py\", line 63, in <module>\n    state['prepare_owned_job']=job;save();assert natural(job)\n                                                 ~~~~~~~^^^^^\nAssertionError\n"
+}
