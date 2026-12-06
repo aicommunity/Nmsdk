@@ -3,9 +3,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $ctl='C:\Projects\nmsdk-axone-control'
 function Read-Receipt([string]$path){
-    $stream=[IO.File]::Open($path,'Open','Read',([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete));$memory=New-Object IO.MemoryStream
-    try{$stream.CopyTo($memory);$raw=$memory.ToArray()}finally{$stream.Dispose();$memory.Dispose()}
-    $value=[Text.Encoding]::UTF8.GetString($raw).TrimStart([char]0xFEFF)|ConvertFrom-Json
+    for($attempt=0;$attempt -lt 20;$attempt++){
+        $stream=[IO.File]::Open($path,'Open','Read',([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete));$memory=New-Object IO.MemoryStream
+        try{$stream.CopyTo($memory);$raw=$memory.ToArray()}finally{$stream.Dispose();$memory.Dispose()}
+        try{$value=[Text.Encoding]::UTF8.GetString($raw).TrimStart([char]0xFEFF)|ConvertFrom-Json;break}catch{if($attempt -eq 19){throw};Start-Sleep -Milliseconds 100}
+    }
     [pscustomobject]@{raw=$raw;value=$value}
 }
 function Record([string]$path){[ordered]@{bytes=(Get-Item -LiteralPath $path).Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()}}
