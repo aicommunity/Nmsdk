@@ -1,0 +1,58 @@
+{
+  "kind": "axone_shared216_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compilers_executed": false,
+  "new_physical_tests_executed": 0,
+  "root_commit": "b9496611221fdc4a781ea001d2e91d9a38bce8d4",
+  "compiled_root_commit": "3fad74364933325d415c4dc6bfb25d9ec74f8eb8",
+  "source_files_verified": 6,
+  "phase": "completed_artifact_admission_and_real216_native_execution_still_required",
+  "checks_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-d117795a-0a4d-4712-8a9d-de73576530eb",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410536092340303",
+      "exit_filetime": "134410536438733100",
+      "kernel_time_100ns": "119843750",
+      "user_time_100ns": "96718750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 34.73892599996179
+  },
+  "checks": {
+    "kind": "axone_shared216_source_checks",
+    "tests_run": 32,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "complete": true,
+    "models_executed": false,
+    "new_physical_tests_executed": 0,
+    "real_compiled_source_root": "3fad74364933325d415c4dc6bfb25d9ec74f8eb8",
+    "metadata_tools_root": "b9496611221fdc4a781ea001d2e91d9a38bce8d4",
+    "physical_cases_declared": 216
+  },
+  "physical_tests_declared": 216,
+  "compiled_SDK_unchanged": true,
+  "source_projection_unchanged": true,
+  "generated_protocol": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\shared-native277-source-qualification-01\\published\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\protocols\\P8-shared-training-foundations-3fad7436-v1.json",
+    "bytes": 661980,
+    "sha256": "2b920047bb88ae462e6f632d32d06bc01e82c90bb2a943eba991e1e8a215a082"
+  }
+}
