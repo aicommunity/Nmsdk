@@ -115,7 +115,8 @@ TEST_F(AxoneArborSharedTrainingCheck, AJournalCannotRecursivelyStartAnotherPhysi
     const auto b=Arbor(2);Diagnostic(b);auto q=Search(b);const auto journal=q.onAttempt;
     AxoneArborSharedTraining* active=nullptr;
     q.onAttempt=[&](unsigned ordinal,const QJsonObject& full){journal(ordinal,full);
-        EXPECT_THROW(active->Step(),std::invalid_argument);EXPECT_THROW(active->Stop("reentrant"),std::invalid_argument);};
+        EXPECT_THROW(active->Step(),std::invalid_argument);
+        EXPECT_THROW(active->Stop("reentrant"),std::invalid_argument);};
     AxoneArborSharedTraining training(model.Get(),b,q);active=&training;training.Start();ASSERT_TRUE(training.Step());
     EXPECT_EQ(searchAttempts.size(),1u);EXPECT_EQ(training.Report()["reserved_samples"].toDouble(),2404.);EXPECT_FALSE(training.Failed());
     training.Stop("fixture_complete");
