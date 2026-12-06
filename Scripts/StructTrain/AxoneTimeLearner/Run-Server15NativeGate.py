@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_controller_feedback_foundations_contract": 153,
     "axone_main_physical_recovery_contract": 10,
     'axone_robustness_window_control_contract': 11,
     "axone_arbor_training_binding_contract": 14,
@@ -257,6 +258,17 @@ def run(args) -> dict:
         protocol_before = file_record(protocol)
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
+        cohort_admission = None
+        if recipe.get('kind') == 'axone_controller_feedback_foundations_contract':
+            import importlib.util
+            cohort_spec = importlib.util.spec_from_file_location('axon_cohort_gate_contract',
+                producer.with_name('cohort_foundations_contract.py'))
+            cohort_contract = importlib.util.module_from_spec(cohort_spec)
+            cohort_spec.loader.exec_module(cohort_contract)
+            cohort_arguments = dict(data=data,runtime=runtime,cache=cache,wall_seconds=args.wall_seconds,
+                memory_bytes=args.memory_bytes,partition=args.partition,case_id=args.case_id)
+            cohort_admission = cohort_contract.admit_runtime(recipe,source,producer,**cohort_arguments)
+            write_new(output/'cohort-foundations-admission-before.json',cohort_admission)
         if recipe.get('kind') in ('axone_arbor_local_sequence_contract','axone_arbor_local_sequence_foundations_contract'):
             from Scripts.StructTrain.AxoneTimeLearner import generate_arbor_local_sequence_contract as local_sequence
             require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/generate_arbor_local_sequence_contract.py'
@@ -463,6 +475,8 @@ def run(args) -> dict:
         if supervision is not None:
             manifest.update(compiled_origin_build_flags=compiled_origin_flags,
                 auxiliary_supervision=supervision.registration)
+        if cohort_admission is not None:
+            manifest['auxiliary_cohort_gate'] = cohort_admission
         manifest["runtime_identity"] = runtime_content_identity(manifest)
         manifest["runtime_fingerprint"] = digest_json(manifest["runtime_identity"])
         write_new(output / "runtime.json", manifest)
@@ -586,6 +600,10 @@ def run(args) -> dict:
         if supervision is not None:
             supervision.recheck()
             write_new(output/'registered-supervision-admission-after.json',supervision.registration)
+        if cohort_admission is not None:
+            cohort_after = cohort_contract.admit_runtime(recipe,source,producer,**cohort_arguments)
+            require(cohort_after == cohort_admission,'cohort_foundations_admission_changed')
+            write_new(output/'cohort-foundations-admission-after.json',cohort_after)
         result.update(complete=True, expected_cases=len(expected), gate=gate,
                       runtime_fingerprint=manifest["runtime_fingerprint"],
                       native_checks_passed=gate.get("validity") == "valid" and gate.get("assertion_status") == "passed")
