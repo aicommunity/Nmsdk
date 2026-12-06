@@ -22,7 +22,9 @@ def closed(job):
     valid_times=(type(times)is dict and all(type(times.get(k))is str and times[k].isdigit()
         for k in ('creation_filetime','exit_filetime'))and
         int(times['exit_filetime'])>=int(times['creation_filetime'])>0)
-    return (valid_times and type(job)is dict and job.get('validity')in ('valid','provenance_missing')and job.get('all_processes_closed')is True and
+    # Backend verification can fail after it has already captured exit times
+    # and closed the Job. Its invalid result is preserved, not made natural.
+    return (valid_times and type(job)is dict and job.get('validity')in ('valid','provenance_missing','invalid_or_incomplete')and job.get('all_processes_closed')is True and
         type(job.get('returncode'))is int and type(job.get('descendants_terminated'))is bool and
         job.get('execution')in ('completed','process_error','timeout','cancelled','descendants_remaining'))
 

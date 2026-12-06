@@ -58,9 +58,11 @@ class Technical(unittest.TestCase):
             value=closure();value['cases'][0]['inner_job'][field]=changed
             with self.subTest(field=field,changed=changed),self.assertRaises(ValueError):t.validate(value,PLAN,1,'RYZEN7-5825U')
     def test_07_missing_runtime_capture_remains_unknown_but_closed(self):
-        value=closure();row=value['cases'][-1];row['inner_job']['validity']='provenance_missing'
-        row['loaded_native_files_capture']='absent_in_original_process_result'
-        self.assertTrue(t.validate(value,PLAN,1,'RYZEN7-5825U'));self.assertFalse(t.natural(row['inner_job']))
+        for validity in ('provenance_missing','invalid_or_incomplete'):
+            value=closure();row=value['cases'][-1];row['inner_job']['validity']=validity
+            row['loaded_native_files_capture']='absent_in_original_process_result'
+            with self.subTest(validity=validity):
+                self.assertTrue(t.validate(value,PLAN,1,'RYZEN7-5825U'));self.assertFalse(t.natural(row['inner_job']))
     def test_08_unknown_capture_cannot_attest_positive_native(self):
         value=closure();row=value['cases'][0];row.update(native_checks_passed=True,inner_job=job(True),outer_job=job(True))
         row['inner_job']['validity']='provenance_missing'

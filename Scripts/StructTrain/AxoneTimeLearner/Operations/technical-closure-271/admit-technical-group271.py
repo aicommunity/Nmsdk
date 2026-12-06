@@ -5,8 +5,8 @@ from types import SimpleNamespace
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b');CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
-LEGACY=C/'queue-pipeline250-source-qualification-03/source';OWN=C/'technical-group271-source-01'
-OUT=C/'technical-group271-owner-01';REVIEW=DATA/'Reviews/technical-group271-01'
+LEGACY=C/'queue-pipeline250-source-qualification-03/source';OWN=C/'technical-group271-source-02'
+OUT=C/'technical-group271-owner-02';REVIEW=DATA/'Reviews/technical-group271-02'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','');sys.path[:0]=[str(SDK)]
 from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
