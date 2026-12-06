@@ -6,7 +6,9 @@ protected:
         for(const auto& item:Items(b)){auto spec=item.controller;spec.controllerName="Cohort_"+spec.receiverId;result.push_back(spec);}
         return result;
     }
-    void CohortRecord(const AxoneArborTrainingCohort& group){Save("cohort.json",QJsonDocument(group.Report()).toJson());}
+    void CohortRecord(const AxoneArborTrainingCohort& group,const std::string& artifact="cohort.json"){
+        Save(artifact,QJsonDocument(group.Report()).toJson());
+    }
     void CohortScale(unsigned count){
         const auto b=PrivateArbor(count);const auto expected=DirectJoint(b,"cohort_before");Reset();
         const auto before=NmsdkTools::IdentifyModel(model.Get());const auto life=source->ObserveLifecycle();
@@ -24,9 +26,10 @@ protected:
         EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_TRUE(life.IsCurrent());
         EXPECT_EQ(environment->GetTime().GetTime(),time);EXPECT_EQ(DirectJoint(b,"cohort_after"),expected);
     }
-    void CohortReject(const AxoneArborBindings& b,const std::vector<AxoneArborTrainingControllerSpec>& specs){
+    void CohortReject(const AxoneArborBindings& b,const std::vector<AxoneArborTrainingControllerSpec>& specs,
+            const std::string& artifact="cohort.json"){
         const auto before=NmsdkTools::IdentifyModel(model.Get());const auto time=environment->GetTime().GetTime();
-        AxoneArborTrainingCohort group("reject",b,specs);EXPECT_FALSE(group.Attach());CohortRecord(group);
+        AxoneArborTrainingCohort group("reject",b,specs);EXPECT_FALSE(group.Attach());CohortRecord(group,artifact);
         EXPECT_FALSE(group.RecoveryRequired());EXPECT_EQ(group.Report()["controllers_remaining"].toInt(),0);
         EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_EQ(environment->GetTime().GetTime(),time);
     }
@@ -37,9 +40,10 @@ TEST_F(AxoneArborTrainingCohortCheck, OwnsFourControllersAndPreservesTheFullPack
 TEST_F(AxoneArborTrainingCohortCheck, OwnsEightControllersAndRetainsEveryReceiver){CohortScale(8);}
 TEST_F(AxoneArborTrainingCohortCheck, OwnsSixteenControllersAtTheOriginalSourceAndClock){CohortScale(16);}
 TEST_F(AxoneArborTrainingCohortCheck, RejectsDuplicateReceiversAndControllerNamesBeforeInsertion){
-    const auto b=PrivateArbor(2);auto specs=CohortSpecs(b);specs[1].receiverId=specs[0].receiverId;CohortReject(b,specs);
-    specs=CohortSpecs(b);specs[1].controllerName=specs[0].controllerName;CohortReject(b,specs);
-    specs=CohortSpecs(b);specs[1].receiverId="missing";CohortReject(b,specs);
+    const auto b=PrivateArbor(2);auto specs=CohortSpecs(b);specs[1].receiverId=specs[0].receiverId;
+    CohortReject(b,specs,"duplicate-receiver.json");
+    specs=CohortSpecs(b);specs[1].controllerName=specs[0].controllerName;CohortReject(b,specs,"duplicate-controller.json");
+    specs=CohortSpecs(b);specs[1].receiverId="missing";CohortReject(b,specs,"missing-receiver.json");
 }
 TEST_F(AxoneArborTrainingCohortCheck, RejectsSharedTerminalsWithoutAcquiringAnyAuthority){
     const auto b=Arbor(2);CohortReject(b,CohortSpecs(b));
