@@ -1,0 +1,24 @@
+{
+  "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\cohort-foundations153-1d437b4b-01\\native-gate\\process\\stdout.log",
+  "observed_utc": "2026-12-06T12:50:20.746213+00:00",
+  "tail": [
+    "[ RUN      ] AxoneArborTrainingBindingCheck.LocalControllerUsesTheSameExistingAuthorityWithoutTrainingOnAttach",
+    "[       OK ] AxoneArborTrainingBindingCheck.LocalControllerUsesTheSameExistingAuthorityWithoutTrainingOnAttach (11359 ms)",
+    "[ RUN      ] AxoneArborTrainingBindingCheck.DetachReleasesTheOriginalDelayAuthorityForTheNextController",
+    "[       OK ] AxoneArborTrainingBindingCheck.DetachReleasesTheOriginalDelayAuthorityForTheNextController (11391 ms)",
+    "[----------] 14 tests from AxoneArborTrainingBindingCheck (757201 ms total)",
+    "",
+    "[----------] 10 tests from AxoneArborManagedSequenceCheck",
+    "[ RUN      ] AxoneArborManagedSequenceCheck.CompletesOneManagedSessionAndKeepsItsActualTree",
+    "[       OK ] AxoneArborManagedSequenceCheck.CompletesOneManagedSessionAndKeepsItsActualTree (29840 ms)",
+    "[ RUN      ] AxoneArborManagedSequenceCheck.CompletesTwoManagedSessionsWithoutReplacingOldRecipients",
+    "[       OK ] AxoneArborManagedSequenceCheck.CompletesTwoManagedSessionsWithoutReplacingOldRecipients (110664 ms)",
+    "[ RUN      ] AxoneArborManagedSequenceCheck.CompletesFourManagedSessionsAndFreshJointReadout",
+    "[       OK ] AxoneArborManagedSequenceCheck.CompletesFourManagedSessionsAndFreshJointReadout (399186 ms)",
+    "[ RUN      ] AxoneArborManagedSequenceCheck.CompletesEightManagedSessionsWithExactPerReceiverCosts",
+    "[       OK ] AxoneArborManagedSequenceCheck.CompletesEightManagedSessionsWithExactPerReceiverCosts (1371496 ms)",
+    "[ RUN      ] AxoneArborManagedSequenceCheck.CompletesSixteenManagedSessionsWithOneLiveController"
+  ],
+  "progress_only": true,
+  "complete_test_attested": false
+}
