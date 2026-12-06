@@ -129,7 +129,7 @@ def admit_runtime(value,source,producer,*,data,runtime,cache,wall_seconds,memory
     result=admit_source(value,source,producer)
     need(partition=='all'and case_id is None,'full_unsplit175_gate_required')
     need(wall_seconds==value['maximum_wall_seconds']and memory_bytes==value['maximum_memory_bytes'],'process_limits_changed')
-    owner_path=CONTROL/'private-peer-sdk261-build-owner-01/result.json';owner=read(owner_path)
+    owner_path=CONTROL/'private-peer-sdk261-build-owner-02/result.json';owner=read(owner_path)
     need(owner['finished']is True,'full_build_not_closed')
     need(owner.get('root_commit')==COMPILED_ROOT,'build_source_changed')
     need(owner.get('accepted_private_CPP_sources_verified')==607 and owner.get('actual_physical_test_ids_declared')==175 and owner.get('physical_tests_executed')==0,'private_source_or_inventory_not_verified')
@@ -144,7 +144,7 @@ def admit_runtime(value,source,producer,*,data,runtime,cache,wall_seconds,memory
     auxiliary={}
     if not(job['execution']=='completed'and job['descendants_terminated']is False):
         need(job['execution']=='descendants_remaining'and job['descendants_terminated']is True and owner['complete']is False,'unexpected_original_build_failure')
-        observer_path=CONTROL/'private-peer-sdk261-auxiliary-observer-01/result.json';observer=read(observer_path)
+        observer_path=CONTROL/'private-peer-sdk261-auxiliary-observer-02/result.json';observer=read(observer_path)
         need(observer['finished']and observer['complete']and observer['build_owned_job_result']==job,'auxiliary_observer_not_closed')
         known={r['pid']:r for r in observer['auxiliaries']}
         for pid in remaining_auxiliary_pids(job):
