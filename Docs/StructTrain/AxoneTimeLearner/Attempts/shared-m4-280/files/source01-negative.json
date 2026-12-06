@@ -1,0 +1,9 @@
+{
+  "kind": "axone_shared_m4_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "new_physical_tests_executed": 0,
+  "full_SDK_compiled": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-shared-m4-280.py\", line 62, in worker\n    assert (source/name).read_bytes()==(SDK/name).read_bytes().replace(b'\\r\\n',b'\\n'),'unchanged_physical_scope:'+name\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: unchanged_physical_scope:Tests/Integration/Data/TimeLearnerFinalization/fixtures.tar.xz\n"
+}

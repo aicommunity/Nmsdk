@@ -1,0 +1,45 @@
+{
+  "kind": "axone_shared_m4_bounded_source_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-4dae0f7b-7586-4606-8635-1fd8318b5e7c",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410593921183906",
+      "exit_filetime": "134410594081075769",
+      "kernel_time_100ns": "6406250",
+      "user_time_100ns": "4687500"
+    },
+    "job_pids_after_main_signal": [
+      5444
+    ],
+    "descendants_at_main_exit": [
+      5444
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 16.096327700070105
+  },
+  "qualification": {
+    "kind": "axone_shared_m4_source_qualification",
+    "finished": true,
+    "complete": false,
+    "models_executed": false,
+    "new_physical_tests_executed": 0,
+    "full_SDK_compiled": false,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-shared-m4-280.py\", line 62, in worker\n    assert (source/name).read_bytes()==(SDK/name).read_bytes().replace(b'\\r\\n',b'\\n'),'unchanged_physical_scope:'+name\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: unchanged_physical_scope:Tests/Integration/Data/TimeLearnerFinalization/fixtures.tar.xz\n"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-shared-m4-280.py\", line 93, in main\n    state['owned_job']=job;save(out/'result.json',state);proof=read(OUT/'result.json');state['qualification']=proof;assert natural(job)and proof['finished']and proof['complete'];state['complete']=True\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
