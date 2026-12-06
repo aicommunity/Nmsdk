@@ -19,9 +19,10 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN = C / 'bank-feedback285-source-01'
-OWNER = C / 'bank-feedback285-owner-01'
-REVIEW = D / 'Reviews/bank-feedback285-source-01'
+OWN = C / 'bank-feedback285-source-02'
+OWNER = C / 'bank-feedback285-owner-02'
+REVIEW = D / 'Reviews/bank-feedback285-source-02'
+BUILD = Path(r'C:\Projects\nmsdk-axone-builds\2d04abb4-axone-shared-release-01')
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH'] = str(GIT.parent) + os.pathsep + os.environ.get('PATH', '')
 sys.path.insert(0, str(SDK))
@@ -103,8 +104,7 @@ def syntax(source, name, context, parser):
         adapted.append(arg)
     assert not skip and any(a in (str(source / name), (source / name).as_posix()) for a in adapted)
     if name.endswith('AxoneNativeProbe.cpp'):
-        assert not any('NMSDK_AXONE_CORPUS_ROOT' in a for a in adapted)
-        adapted.append('/DNMSDK_AXONE_CORPUS_ROOT="' + SDK.as_posix() + '"')
+        assert len([a for a in adapted if 'NMSDK_AXONE_CORPUS_ROOT' in a]) == 1
     adapted += ['/I' + str(SDK / 'Tests/Integration/Libraries'), '/Zs']
     folder = REVIEW / Path(name).stem
     folder.mkdir(exist_ok=False)
@@ -195,19 +195,44 @@ def worker():
         state.update(source_records=files, config_records=configs, source_root=root, input_bin_commit=bin_commit,
                      cpp_namespace_files=615, conditions_checked=12, phase='actual_two_translation_unit_syntax')
         save(REVIEW / 'verification.json', state)
-        context = small(C / 'arbor-compiler-context-221-01/result.json')
-        assert context['complete'] and context['context_root'] == 'feb4102c24bcf19c7a0c8f394fa6ccb074c4a3f7'
-        assert record(context['cache']['path']) == {k: context['cache'][k] for k in ('bytes', 'sha256')}
         spec = importlib.util.spec_from_file_location('bank_feedback_argv', SDK / 'Scripts/StructTrain/AxoneTimeLearner/Run-Server15ArborSyntaxPreflight.py')
         parser = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(parser)
         assert memory()['available_physical_bytes'] >= 8 * 1024**3 and shutil.disk_usage(D).free >= 64 * 1024**3
+        cache = BUILD / 'CMakeCache.txt'
+        assert 0 < cache.stat().st_size <= 1024**2
+        cache_before, ninja_file_before = record(cache), record(BUILD / 'build.ninja')
+        programs = [line.split('=', 1)[1] for line in cache.read_text().splitlines()
+                    if line.startswith('CMAKE_MAKE_PROGRAM:FILEPATH=')]
+        assert len(programs) == 1
+        ninja = Path(programs[0])
+        ninja_before = record(ninja)
+        # This Ninja metadata tool prints retained build commands; it builds nothing.
+        commands = subprocess.run([str(ninja), '-C', str(BUILD), '-t', 'commands', 'Test_PulseLib_StorageComponents'],
+                                  capture_output=True, creationflags=0x08000000)
+        assert commands.returncode == 0 and 0 < len(commands.stdout) <= 32 * 1024**2
+        (REVIEW / 'retained-ninja-commands.txt').write_bytes(commands.stdout)
+        context = dict(source_root=str(SDK), commands=[])
+        for line in commands.stdout.decode('utf-8-sig').splitlines():
+            if not any(name in line for name in ('Test_PulseLib_AxoneManagedTraining.cpp', 'Test_PulseLib_AxoneNativeProbe.cpp')):
+                continue
+            args = parser.argv(line)
+            for name in ('Test_PulseLib_AxoneManagedTraining.cpp', 'Test_PulseLib_AxoneNativeProbe.cpp'):
+                if any(arg.replace('\\', '/').endswith('/' + name) for arg in args):
+                    context['commands'].append(dict(workspace_path='Tests/Integration/Libraries/' + name, command=line))
+        assert len(context['commands']) == 2
+        state['actual_command_context'] = dict(cache=dict(path=str(cache), **cache_before),
+            build_ninja=dict(path=str(BUILD / 'build.ninja'), **ninja_file_before),
+            ninja=dict(path=str(ninja), **ninja_before), commands=context['commands'],
+            printed_commands=record(REVIEW / 'retained-ninja-commands.txt'), metadata_only=True)
+        save(REVIEW / 'verification.json', state)
         for name in ('Test_PulseLib_AxoneManagedTraining.cpp', 'Test_PulseLib_AxoneNativeProbe.cpp'):
             state['syntax'].append(syntax(source, 'Tests/Integration/Libraries/' + name, context, parser))
             save(REVIEW / 'verification.json', state)
         assert source_closure(SDK) == before
         assert all(record(source / r['workspace_path']) == {k: r[k] for k in ('bytes', 'sha256')} for r in files + configs)
-        assert record(context['cache']['path']) == {k: context['cache'][k] for k in ('bytes', 'sha256')}
+        assert record(cache) == cache_before and record(BUILD / 'build.ninja') == ninja_file_before
+        assert record(ninja) == ninja_before
         # Allow compiler-owned auxiliary processes to leave naturally inside THIS job.
         api = _Windows()
         kernel = ctypes.WinDLL('kernel32', use_last_error=True)
@@ -247,7 +272,7 @@ def main():
     save(OWNER / 'initial.json', state)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=D / 'Reviews/bank-feedback285-job-01', memory_bytes=3 * 1024**3,
+                         output=D / 'Reviews/bank-feedback285-job-02', memory_bytes=3 * 1024**3,
                          maximum_processes=16, maximum_wall_seconds=3600) as owned:
             job = owned.wait()
         state['owned_job'] = job
