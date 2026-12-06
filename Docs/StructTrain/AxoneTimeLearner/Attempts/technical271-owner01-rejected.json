@@ -1,0 +1,51 @@
+{
+  "kind": "axone_technical_group271_readback_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "queue_modified": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-45774534-f6ed-4534-9fb1-deb26d2d29df",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410430707654120",
+      "exit_filetime": "134410432284356536",
+      "kernel_time_100ns": "58906250",
+      "user_time_100ns": "43593750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 157.83322070003487
+  },
+  "readback": {
+    "kind": "axone_closed_technical_group_readback",
+    "finished": true,
+    "complete": false,
+    "models_executed": false,
+    "scientific_calculations_repeated": false,
+    "queue_modified": false,
+    "dispatch_tickets_created": false,
+    "archives_verified": 9,
+    "source_checks": {
+      "tests_run": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "last_verified_case": "axone_span200_c1000pf_rs_hetero_s00_b2048",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\admit-technical-group271.py\", line 103, in worker\n    assert technical.closed(inner)and technical.closed(outer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\admit-technical-group271.py\", line 152, in main\n    assert natural(job)and proof['finished']and proof['complete']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

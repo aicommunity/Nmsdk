@@ -1,0 +1,18 @@
+{
+  "kind": "axone_closed_technical_group_readback",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "scientific_calculations_repeated": false,
+  "queue_modified": false,
+  "dispatch_tickets_created": false,
+  "archives_verified": 9,
+  "source_checks": {
+    "tests_run": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "last_verified_case": "axone_span200_c1000pf_rs_hetero_s00_b2048",
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\admit-technical-group271.py\", line 103, in worker\n    assert technical.closed(inner)and technical.closed(outer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
