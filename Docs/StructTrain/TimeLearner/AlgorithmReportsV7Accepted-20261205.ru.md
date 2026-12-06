@@ -31,10 +31,14 @@ Train/Test и новых научных исходов эта редакцион
 пакеты Word с сохранёнными формулами и рисунками. Эта независимая
 проверка целостности не объявляется новым анализом нейронных результатов.
 
-Локальная готовая пара:
+Локальная готовая пара после проверенного переноса06.12.2026:
 
-- [Classic](E:/Science-Repo/TimeLearner-Documents/2026-12-05-revision7-final-r1/docx/TimeLearnerClassicAlgorithms.ru.docx).
-- [Branch](E:/Science-Repo/TimeLearner-Documents/2026-12-05-revision7-final-r1/docx/TimeLearnerBranchAlgorithms.ru.docx).
+- [Classic](E:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner/2026-12-05-revision7-final-r1/docx/TimeLearnerClassicAlgorithms.ru.docx).
+- [Branch](E:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner/2026-12-05-revision7-final-r1/docx/TimeLearnerBranchAlgorithms.ru.docx).
+
+Байты документов сохранены; [ведомость переноса и архивов](StorageCleanup-20261206.ru.md)
+задаёт актуальный рабочий корень. Исходная машинная приёмка выпуска
+и её исторические пути остаются неизменными.
 
 Исходный Root для воспроизведения выпуска:
 `45abed2540c3435cfe811a6b7f612a15b38715e1`.
