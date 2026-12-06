@@ -42,6 +42,36 @@ NeuroModelerConsole и Test_PulseLib_StorageComponents, развёртывает
 Подготовленные80 инженерных условий этого объёма не заменяют. Нормализация
 Ns/Rs относится к приёмнику; в общем поиске задержек банки фиксированы.
 
-Начальное состояние: исходники сборки, наблюдателя и протокол подготовлены;
-новая серверная подготовка, компиляция и линковка ещё не выполнены.
+## Фактический запуск
+
+Исходник SDK и управления — 2d04abb47fb0feca0782f0986bd7c254aa43c8aa;
+Bin — 61873bfec8ad0490a4e1047a2d0461b5213cbd34. В .15 зарегистрированы
+AX282-SharedM4-SDK-n15-01 и AX282-SharedM4-Observer-n15-01 с RunLevel1
+и сроком задач PT72H. Внутренние бюджеты этапов сохраняются раздельно.
+
+Source-preflight принят: 3 Python-исходника и PowerShell разобраны,
+проверены 5 мест создания OwnedWorker, 614 исходных C++ файлов,
+296 объявленных имён, 80 точных конфигов и 48 восстанавливаемых путей.
+Job завершился естественно с кодом0 за 51.215039799921215 с;
+creation_filetime 134410629275177101. Подготовка SDK также принята,
+initializer завершён, namespace сопоставлен с Git и принятой проекцией,
+все прежние SDK сохранены. Компиляция и исполнение моделей этими
+предварительными проверками не подтверждаются.
+
+В 20:38 UTC начата первая стадия полной сборки. Её контроллер —
+PID8292, creation_unix_ms1796589489606; владелец всей последовательности —
+PID13532, creation_unix_ms1796589327197. SDK расположен в
+C:\Projects\nmsdk-axone-sdks\2d04abb4; BuildRoot —
+C:\Projects\nmsdk-axone-builds\2d04abb4-axone-shared-release-01;
+RuntimeRoot — E:\Nmsdk-AxoneTimeLearner-Data\Runtime\2d04abb4-axone-shared-release-01;
+EvidenceRoot — E:\Nmsdk-AxoneTimeLearner-Data\Builds\build-axone-shared-2d04abb4-01.
+Owner — C:\Projects\nmsdk-axone-control\shared-m4-sdk282-build-owner-01\result.json.
+Завершение configure/build/preflight/deploy и linked inventory ещё нужно.
+
+В Attempts/shared-m4-sdk-282 сохранены точные закрытые свидетельства:
+3 файла preflight/объявления, 16856 B, manifest1199 B/SHA256
+13aaffa513b1a8c9b8c9539813941219940596d8ef0baff2f982b861923d389c;
+2 файла подготовки, 9631 B, manifest860 B/SHA256
+e826e0ce8fb555aa7c22e9b542745ed651ec09792816d48e5c0ff1e1d5e4f652.
+Живой owner не выдаётся за закрытый результат сборки.
 Native175/195/216 и основная P6 продолжают исходные задания.
