@@ -75,7 +75,7 @@ def worker():
         for path,label in pairs:
             read(path);body=path.read_bytes();assert len(body)<=1024**2;total+=len(body);assert total<=8*1024**2
             target=dest/(label+'.json');target.write_bytes(body);assert record(path)==record(target);records.append(dict(name=target.name,original_path=str(path),**record(target)))
-        proof=dest/'completed-source-admission.json';save(proof,state);records.append(dict(name=proof.name,original_path='bounded_source_admission',**record(proof)))
+        proof=dest/'completed-source-admission.json';save(proof,dict(state,finished=True));records.append(dict(name=proof.name,original_path='bounded_source_admission',**record(proof)))
         save(dest/'transport-manifest.json',dict(kind='axone_shared_m4_completed_transport',complete=True,observed_utc=datetime.now(timezone.utc).isoformat(),files=records,models_executed=False))
         state.update(receipt_files=len(records),receipt_bytes=total+proof.stat().st_size,transport_manifest=record(dest/'transport-manifest.json'))
     except Exception:state.update(complete=False,error=traceback.format_exc())
