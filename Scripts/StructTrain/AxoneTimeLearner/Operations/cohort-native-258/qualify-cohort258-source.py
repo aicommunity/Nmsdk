@@ -3,7 +3,7 @@ import ast,hashlib,importlib.util,json,os,socket,subprocess,sys,traceback
 from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');SDK=Path(r'C:\Projects\nmsdk-axone-sdks\1d437b4b')
-CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner');OWN=CTL/'cohort-foundations258-source-01';OUT=CTL/'cohort-foundations258-source-qualification-01'
+CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner');OWN=CTL/'cohort-foundations258-source-02';OUT=CTL/'cohort-foundations258-source-qualification-02'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','');sys.path[:0]=[str(SDK)]
 from Scripts.StructTrain.TimeLearner.runtime import source_closure
@@ -31,10 +31,10 @@ try:
     entry=OWN/'qualify-cohort258-source.py';assert entry.read_bytes().replace(b'\r\n',b'\n')==git('show',manifest['root_commit']+':Scripts/StructTrain/AxoneTimeLearner/Operations/cohort-native-258/qualify-cohort258-source.py')
     state.update(root_commit=manifest['root_commit'],compiled_root_commit=before['root']['head'],source_files_verified=len(files),phase='real_source_contract_checks');save()
     with OwnedWorker(python=sys.executable,entry=source/'Scripts/StructTrain/AxoneTimeLearner/Operations/cohort-native-258/check-cohort258-contract.py',
-        arguments=[],output=DATA/'Reviews/cohort-foundations258-source-checks-01',memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=1800)as worker:job=worker.wait()
-    state['checks_owned_job']=job;save();checks=read(DATA/'Reviews/cohort-foundations258-source-checks-01/checks.json');state['checks']=checks;save()
+        arguments=[],output=DATA/'Reviews/cohort-foundations258-source-checks-02',memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=1800)as worker:job=worker.wait()
+    state['checks_owned_job']=job;save();checks=read(DATA/'Reviews/cohort-foundations258-source-checks-02/checks.json');state['checks']=checks;save()
     assert job['execution']=='completed'and job['validity']=='valid'and job['returncode']==0 and job['all_processes_closed']and not job['descendants_terminated']
-    assert checks['complete']and checks['tests_run']==12 and checks['failures']==checks['errors']==checks['skipped']==0
+    assert checks['complete']and checks['tests_run']==13 and checks['failures']==checks['errors']==checks['skipped']==0
     path=source/'Scripts/StructTrain/AxoneTimeLearner/cohort_foundations_contract.py';spec=importlib.util.spec_from_file_location('cohort258_contract',path)
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     tools=dict(root_commit=manifest['root_commit'],records=[module.source_record(source,n)for n in module.TOOLS])

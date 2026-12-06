@@ -461,6 +461,8 @@ def run(args) -> dict:
                       "windows_backend_sha256": backend_record["sha256"],
                       "resolved_compiler_info_sha256": compiler_info["sha256"],
                       "axon_supervisor_sha256": producer_before["sha256"]})
+        if cohort_admission is not None:
+            flags.update(cohort_contract.semantic_flags(cohort_admission))
         manifest = {
             "schema_version": 2, "windows_source_root": str(source), "source_closure": closure,
             "executable": file_record(runtime / "Test_PulseLib_StorageComponents.exe"),

@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.dont_write_bytecode=True
 CTL=Path(r'C:\Projects\nmsdk-axone-control');SDK=Path(r'C:\Projects\nmsdk-axone-sdks\1d437b4b')
-OUT=CTL/'cohort-foundations258-source-qualification-01';TOOLS=OUT/'source/Scripts/StructTrain/AxoneTimeLearner'
+OUT=CTL/'cohort-foundations258-source-qualification-02';TOOLS=OUT/'source/Scripts/StructTrain/AxoneTimeLearner'
 sys.path[:0]=[str(SDK)]
 
 def load(name,path):
@@ -12,7 +12,7 @@ def load(name,path):
 
 c=load('cohort258_subject',TOOLS/'cohort_foundations_contract.py')
 g=load('cohort258_gate',TOOLS/'Run-Server15NativeGate.py')
-declaration=json.loads((CTL/'cohort-foundations258-source-01/source.json').read_bytes())
+declaration=json.loads((CTL/'cohort-foundations258-source-02/source.json').read_bytes())
 tools=dict(root_commit=declaration['root_commit'],records=[c.source_record(OUT/'source',n)for n in c.TOOLS])
 recipe=c.contract(SDK,tools)
 
@@ -81,11 +81,22 @@ class CohortContract(unittest.TestCase):
         prior=load('cohort258_prior',SDK/(c.SCRIPTS+'generate_arbor_local_sequence_contract.py'))
         old=prior.contracts(SDK)[prior.FOUNDATIONS]
         self.assertEqual(g.declared_tests(old,'','all'),recipe['expected_test_ids'][:115])
+    def test_helper_change_changes_runtime_identity_of_actual_retained_manifest(self):
+        from Scripts.StructTrain.TimeLearner.runtime import runtime_content_identity
+        path=Path(r'E:\Nmsdk-AxoneTimeLearner-Data\NativeChecks\arbor-local-sequence-foundations-1bbf1e8f-01\runtime.json')
+        actual=json.loads(path.read_bytes());before=copy.deepcopy(actual);after=copy.deepcopy(actual)
+        admission=c.admit_source(recipe,SDK,TOOLS/'Run-Server15NativeGate.py')
+        before['build_flags'].update(c.semantic_flags(admission))
+        changed=copy.deepcopy(admission);changed['contract_helper']['sha256']='f'*64
+        after['build_flags'].update(c.semantic_flags(changed))
+        self.assertNotEqual(runtime_content_identity(before),runtime_content_identity(after))
+        self.assertEqual(before['executable'],after['executable'])
+        self.assertEqual(before['resolved_libraries'],after['resolved_libraries'])
 
 suite=unittest.defaultTestLoader.loadTestsFromTestCase(CohortContract)
 result=unittest.TextTestRunner(verbosity=2).run(suite)
 proof=dict(kind='axone_cohort153_source_checks',tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),
-    complete=result.wasSuccessful()and result.testsRun==12 and not result.skipped,models_executed=False,new_physical_tests_executed=0,
+    complete=result.wasSuccessful()and result.testsRun==13 and not result.skipped,models_executed=False,new_physical_tests_executed=0,
     real_compiled_source_root=c.COMPILED_ROOT,metadata_tools_root=declaration['root_commit'],physical_cases_declared=153)
 (Path.cwd()/'checks.json').write_text(json.dumps(proof,indent=2)+'\n')
 raise SystemExit(0 if proof['complete']else 1)

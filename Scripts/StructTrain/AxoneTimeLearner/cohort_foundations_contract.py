@@ -96,6 +96,10 @@ def inventory(root):
             row=record(path);row.pop('path');result[path.relative_to(root).as_posix()]=row
     return result
 
+def semantic_flags(admission):
+    return dict(axon_cohort_verifier_sha256=admission['contract_helper']['sha256'],
+                axon_cohort_tools_commit=admission['metadata_tools']['root_commit'])
+
 def admit_runtime(value,source,producer,*,data,runtime,cache,wall_seconds,memory_bytes,partition,case_id):
     result=admit_source(value,source,producer)
     need(partition=='all'and case_id is None,'full_unsplit153_gate_required')
