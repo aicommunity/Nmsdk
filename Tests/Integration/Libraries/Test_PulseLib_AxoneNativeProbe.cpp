@@ -7,6 +7,7 @@
 #include "TimeLearner/AxoneArborSandbox.h"
 #include "TimeLearner/AxoneArborReadout.h"
 #include "TimeLearner/AxoneSharedDelayTransaction.h"
+#include "TimeLearner/AxoneArborSharedTraining.h"
 #include "TimeLearner/AxoneArborAttachment.h"
 #include "TimeLearner/AxoneArborTrainingBinding.h"
 #include "TimeLearner/AxoneArborManagedSequence.h"
@@ -724,6 +725,8 @@ TEST_F(AxoneSharedDelayTransactionCheck, PooledAccuracyCannotHideTheLossOfAPrevi
         EXPECT_FALSE(baseline[i+2].toObject()["correct"].toBool());EXPECT_TRUE(candidate[i+2].toObject()["correct"].toBool());}
     EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),before);EXPECT_FALSE(report["live_write_attempted"].toBool());TransactionReport(tx);
 }
+
+#include "../Support/AxoneArborSharedTrainingChecks.inc"
 
 class AxoneArborAttachmentCheck:public AxoneArborReadoutCheck {
 protected:
