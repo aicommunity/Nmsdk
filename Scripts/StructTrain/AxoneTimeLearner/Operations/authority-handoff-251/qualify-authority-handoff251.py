@@ -2,8 +2,8 @@
 import ast,hashlib,json,os,shutil,socket,subprocess,sys,traceback
 from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
-CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');OWN=CTL/'authority-handoff251-source-01'
-OUT=CTL/'authority-handoff251-qualification-01';CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
+CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');OWN=CTL/'authority-handoff251-source-02'
+OUT=CTL/'authority-handoff251-qualification-02';CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\20be1689');ACTIVE=Path(r'C:\Projects\nmsdk-axone-sdks\3cafcc70')
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 assert not OUT.exists();OUT.mkdir();os.environ['PATH']=str(GIT.parent)+';'+os.environ.get('PATH','');sys.path[:0]=[str(SDK)]
@@ -50,7 +50,7 @@ try:
         path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
     assert offset==len(done.stdout)
     protocol=read(source/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-pipeline-authority-source-v1.json')
-    assert protocol['Python_source_tests_expected']==284 and protocol['schema2_CPP_checks']==92 and protocol['runtime_execution_allowed']is False
+    assert protocol['Python_source_tests_expected']==286 and protocol['schema2_CPP_checks']==94 and protocol['runtime_execution_allowed']is False
     projected=files(source);(OUT/'source-files.json').write_text(json.dumps(projected,indent=2)+'\n')
     state.update(root_commit=manifest['root_commit'],bin_commit=manifest['bin_commit'],source_files_verified=len(projected),Integration_scope_files=len(entries));save()
     operations=source/'Scripts/StructTrain/AxoneTimeLearner/Operations/authority-handoff-251'
@@ -59,11 +59,11 @@ try:
             memory_bytes=memory,maximum_processes=16,maximum_wall_seconds=wall)as worker:job=worker.wait()
         state['stages'].append(dict(stage=label,owned_job=job,naturally_closed=natural(job)));save()
         assert natural(job),label+'_job_not_naturally_closed'
-    tests=read(DATA/'Reviews/authority-handoff251-tests-01/source-tests.json');cpp=read(DATA/'Reviews/authority-handoff251-cpp-01/cpp.json')
-    assert tests['tests_run']==284 and tests['failures']==tests['errors']==tests['skipped']==0 and tests['actual_successor_provenance_checked']is True and tests['actual_incomplete_P6_gate_rejected']is True
-    assert cpp['complete']and cpp['probe']['checks_passed']==92 and cpp['actual_canonical_translation_unit_syntax_checked']is True
+    tests=read(DATA/'Reviews/authority-handoff251-tests-02/source-tests.json');cpp=read(DATA/'Reviews/authority-handoff251-cpp-02/cpp.json')
+    assert tests['tests_run']==286 and tests['failures']==tests['errors']==tests['skipped']==0 and tests['actual_successor_provenance_checked']is True and tests['actual_incomplete_P6_gate_rejected']is True
+    assert cpp['complete']and cpp['probe']['checks_passed']==94 and cpp['actual_canonical_translation_unit_syntax_checked']is True
     assert source_closure(SDK)==before and source_closure(ACTIVE)==active_before and files(base)==base_before and files(source)==projected
-    state.update(complete=True,Python_tests_passed=284,schema2_CPP_checks=92,schema2_batches_checked=540,actual_retained_parents=10,
+    state.update(complete=True,Python_tests_passed=286,schema2_CPP_checks=94,schema2_batches_checked=540,actual_retained_parents=10,
         actual_successor_provenance_checked=True,actual_incomplete_P6_gate_rejected=True,actual_canonical_translation_unit_syntax_checked=True,
         compiled_SDKs_unchanged=True,source_projections_unchanged=True,original_failed_authority_preserved=True,
         full310_parent_external_control_inputs_required=10,phase='full_P6_and_new_P7_runtime_still_required')

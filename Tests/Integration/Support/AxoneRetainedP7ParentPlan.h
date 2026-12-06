@@ -254,7 +254,9 @@ inline void AuthorityEvidence(const QJsonObject& queue,const QJsonArray& documen
     const auto old=documents[3].toObject(),observer=documents[4].toObject(),qualification=documents[5].toObject(),fence=documents[6].toObject(),release=documents[7].toObject();
     QJsonArray oldDocs,oldRefs;for(int i=0;i<3;++i){oldDocs.append(documents[i]);oldRefs.append(records[i]);}
     RecoveryEvidence(old,oldDocs,oldRefs,originalPlan);
-    Need(old["finished"]==QJsonValue(false) && old["complete"]==QJsonValue(false) && old["failures"]==QJsonValue(QJsonArray{}) &&
+    const auto oldFailures=old["failures"].toArray();
+    Need(old["finished"]==QJsonValue(false) && old["complete"]==QJsonValue(false) && oldFailures.size()==1 &&
+        Integer(oldFailures[0].toObject()["group"])==1 && oldFailures[0].toObject()["error"].toString().contains("peer_main_evaluation_queue_reader_owner_not_closed") &&
         old["reader_jobs"]==QJsonValue(QJsonObject{}),"P7_retained_pipeline246_not_rewritten");
     const auto groups=old["groups"].toArray(),prior=documents[0].toObject()["groups"].toArray();Need(groups.size()==3,"P7_retained_pipeline_bootstrap_count");
     for(int i=0;i<3;++i){const auto g=groups[i].toObject(),p=prior[i].toObject();

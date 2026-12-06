@@ -93,7 +93,9 @@ def authority_handoff(queue,documents,records,control=CTL):
             type(ref['sha256'])is str and re.fullmatch('[0-9a-f]{64}',ref['sha256']),'pipeline_evidence_reference')
     old,observer,qualification,fence,release=documents[3:]
     recovery_authority_handoff(old,documents[:3],records[:3],control)
-    need(old.get('finished')is False and old.get('complete')is False and old.get('failures')==[]and old.get('reader_jobs')=={}and
+    need(old.get('finished')is False and old.get('complete')is False and len(old.get('failures',[]))==1 and
+        old['failures'][0].get('group')==1 and type(old['failures'][0].get('error'))is str and
+        'peer_main_evaluation_queue_reader_owner_not_closed'in old['failures'][0]['error']and old.get('reader_jobs')=={}and
         [r['phase']for r in old['groups']]==['review','bootstrap','bootstrap'],'pipeline_original246_not_rewritten')
     for row,prior in zip(old['groups'],documents[0]['groups']):
         need(all(row[k]==prior[k]for k in('group_ordinal','execution_node','condition_ids')),'pipeline_original_groups_preserved')

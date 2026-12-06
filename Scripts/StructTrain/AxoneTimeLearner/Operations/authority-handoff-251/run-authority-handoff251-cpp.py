@@ -3,7 +3,7 @@ import ctypes,hashlib,importlib.util,json,os,re,socket,subprocess,sys,time,trace
 from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 CTL=Path(r'C:\Projects\nmsdk-axone-control');BASE=Path(r'C:\Projects\nmsdk-axone-sdks\3cafcc70')
-SOURCE=CTL/'authority-handoff251-qualification-01/source';LOG=Path.cwd();ART=LOG/'artifacts';ART.mkdir()
+SOURCE=CTL/'authority-handoff251-qualification-02/source';LOG=Path.cwd();ART=LOG/'artifacts';ART.mkdir()
 sys.path[:0]=[str(BASE)]
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
 spec=importlib.util.spec_from_file_location('handoff251_compiler_argv',BASE/'Scripts/StructTrain/AxoneTimeLearner/Run-Server15ArborSyntaxPreflight.py')
@@ -33,7 +33,7 @@ try:
         capture_output=True,env=dict(os.environ,PATH=str(qt/'bin')+';'+os.environ.get('PATH','')),cwd=ART,creationflags=0x08000000)
     (LOG/'schema2-probe.stdout.log').write_bytes(done.stdout);(LOG/'schema2-probe.stderr.log').write_bytes(done.stderr)
     state['probe_returncode']=done.returncode;save();assert done.returncode==0
-    probe=json.loads(done.stdout);assert probe['checks_passed']==len(probe['checks'])==92 and probe['schema2_batches_checked']==540 and probe['actual_retained_parents']==10
+    probe=json.loads(done.stdout);assert probe['checks_passed']==len(probe['checks'])==94 and probe['schema2_batches_checked']==540 and probe['actual_retained_parents']==10
     assert probe['models_created']==0 and probe['P7_native_binding_admitted']is False and Path(probe['loaded_qt_core'])==qt/'bin/Qt5Core.dll'
     state.update(probe=probe,probe_executable=record(exe));save()
     target='Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj'

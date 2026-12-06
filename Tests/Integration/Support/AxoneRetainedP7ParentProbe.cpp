@@ -207,6 +207,8 @@ int main(int argc,char** argv){try{
     ExpectReject("terminated_tail_reader_rejected",[&]{auto v=owner;auto a=v["cases"].toArray();auto r=a[0].toObject();auto j=r["reader_owned_job"].toObject();j["descendants_terminated"]=true;r["reader_owned_job"]=j;a[0]=r;v["cases"]=a;Control(1,v,originalPlan);});
     ExpectReject("missing_tail_reader_rejected",[&]{auto v=owner;auto a=v["cases"].toArray();a.removeLast();v["cases"]=a;Control(1,v,originalPlan);});
     Check("CPP_pipeline_has_eight_immutable_proofs",AuthorityEvidenceCount==8);
+    ExpectReject("pipeline246_failure_cannot_disappear",[&]{auto a=authorityDocuments;auto v=a[3].toObject();v["failures"]=QJsonArray();a[3]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
+    ExpectReject("pipeline246_foreign_failure_rejected",[&]{auto a=authorityDocuments;auto v=a[3].toObject();auto f=v["failures"].toArray();auto r=f[0].toObject();r["error"]="foreign";f[0]=r;v["failures"]=f;a[3]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
     ExpectReject("pipeline246_finished_cannot_be_rewritten",[&]{auto a=authorityDocuments;auto v=a[3].toObject();v["finished"]=true;a[3]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
     ExpectReject("pipeline235_finished_cannot_be_rewritten",[&]{auto a=authorityDocuments;auto v=a[4].toObject();v["finished"]=true;a[4]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
     ExpectReject("pipeline_numeric_barrier_cannot_be_waived",[&]{auto v=liveQueue;v["full_numeric_reading_still_required_for_every_group"]=false;AuthorityEvidence(v,authorityDocuments,authorityRecords,originalPlan);});

@@ -10,7 +10,7 @@ def fixture():
     old,docs,refs=legacy()
     refs += [dict(path=str(c.CTL/name),bytes=123,sha256=f'{i+4:064x}')for i,name in enumerate(c.PIPELINE_EVIDENCE[3:])]
     short=lambda i:{k:refs[i][k]for k in('bytes','sha256')}
-    old.update(failures=[],reader_jobs={},groups=copy.deepcopy(docs[0]['groups']))
+    old.update(failures=[dict(group=1,error='ValueError: peer_main_evaluation_queue_reader_owner_not_closed')],reader_jobs={},groups=copy.deepcopy(docs[0]['groups']))
     old['groups'][0]['phase']='review'
     observer=dict(kind='axone_first_scientific_groups_independent_reading',finished=False,complete=False,models_executed=False,
         readings=[],pending=[dict(group=2,node='n08'),dict(group=3,node='n15')],failures=[dict(group_ordinal=1,owned_job=dict(all_processes_closed=True))])
@@ -68,5 +68,7 @@ class PipelineAuthorityHandoff(unittest.TestCase):
         with patch.object(c,'prerequisites',return_value=(q,None,controls)),patch.object(c,'authority_evidence',return_value=r):
             self.assertEqual(set(native.completed_main_inputs(native.FULL).values()),set(controls+[Path(ref['path'])for ref in r]))
             self.assertEqual(len(native.completed_main_inputs(native.FULL)),10)
+    def test_23_original246_failure_cannot_disappear(self):self.reject(lambda q,d,r:d[3].update(failures=[]))
+    def test_24_different246_failure_is_rejected(self):self.reject(lambda q,d,r:d[3]['failures'][0].update(error='different failure'))
 
 if __name__=='__main__':unittest.main()
