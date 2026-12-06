@@ -7,10 +7,10 @@ SDK=Path(r'C:\Projects\nmsdk-axone-sdks\20be1689');sys.path[:0]=[str(SDK)]
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows,exited_process_times
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 import ast,subprocess
-config=json.loads((CTL/'p7-build255-observer-source-01/source.json').read_bytes())
+config=json.loads((CTL/'p7-build255-observer-source-02/source.json').read_bytes())
 raw=Path(__file__).read_bytes();ast.parse(raw)
 assert hashlib.sha256(raw).hexdigest()==config['sha256']
-pack=CTL/'255-root-01.pack';assert hashlib.sha256(pack.read_bytes()).hexdigest()==config['pack_sha256']
+pack=CTL/'255-root-02.pack';assert hashlib.sha256(pack.read_bytes()).hexdigest()==config['pack_sha256']
 with pack.open('rb')as f:
     done=subprocess.run([str(GIT),'-c','gc.auto=0','-c','maintenance.auto=false','-C',r'C:\Projects\nmsdk-axone-timelearner','index-pack','--stdin'],stdin=f,capture_output=True,creationflags=0x08000000)
 assert done.returncode==0,done.stderr.decode(errors='replace')

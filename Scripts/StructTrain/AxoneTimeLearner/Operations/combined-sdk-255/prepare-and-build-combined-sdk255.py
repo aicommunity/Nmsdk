@@ -4,7 +4,7 @@ from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner');REFERENCE=Path(r'C:\Projects\nmsdk-axone-sdks\0b08cc3c')
-OWN=CTL/'combined-sdk255-source-01';out=CTL/'combined-sdk255-build-owner-01';assert not out.exists();out.mkdir()
+OWN=CTL/'combined-sdk255-source-02';out=CTL/'combined-sdk255-build-owner-01';assert not out.exists();out.mkdir()
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','');sys.path[:0]=[str(REFERENCE)]
 from Scripts.StructTrain.TimeLearner.runtime import source_closure
