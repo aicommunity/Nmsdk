@@ -64,7 +64,7 @@ def worker():
             source_tools_root=source['qualification']['root_commit'],compiled_root='3fad74364933325d415c4dc6bfb25d9ec74f8eb8',byte_exact_without_EOL_normalization=False)
         target=dest/'shared277-protocol-EOL-bridge.json';save(target,bridge);records.append(dict(name=target.name,original_path='generated_in_bounded_readback',**record(target)))
         save(dest/'transport-manifest.json',dict(kind='axone_shared277_compact_transport',complete=True,observed_utc=datetime.now(timezone.utc).isoformat(),files=records,models_executed=False,compiler_repeated=False))
-        state.update(complete=True,files=len(records),total_bytes=total,source_checks=32,full_SDK_compiled=True,linked_cases=216,physical_tests_executed=0,
+        state.update(complete=True,files=len(records),total_bytes=total+target.stat().st_size,source_checks=32,full_SDK_compiled=True,linked_cases=216,physical_tests_executed=0,
             transport_manifest=record(dest/'transport-manifest.json'))
     except Exception:state['error']=traceback.format_exc()
     state['finished']=True;save(Path.cwd()/'verification.json',state);return 0 if state['complete']else 1
