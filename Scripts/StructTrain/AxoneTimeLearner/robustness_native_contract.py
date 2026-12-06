@@ -213,6 +213,18 @@ def merge_external_inputs(existing, added):
     return result
 
 
+def completed_main_inputs(scope):
+    """The full310-parent program keeps the same actual closed P6 boundary."""
+    if scope == ENGINEERING:return {}
+    need(scope == FULL, 'completed_main_scope')
+    import distributed_main_completion as completed
+    queue, _, controls = completed.prerequisites()
+    paths = {'P7_main_control_'+str(i):path for i,path in enumerate(controls)}
+    for i,ref in enumerate(completed.authority_evidence(queue)):
+        paths['P7_main_authority_evidence_'+str(i)] = Path(ref['path'])
+    return paths
+
+
 def recheck(source, data, value, condition, selected, seal):
     """Resolve actual sealed P6 data before/after Native, without simulations."""
     condition_valid(value, condition, selected)
@@ -233,7 +245,7 @@ def recheck(source, data, value, condition, selected, seal):
         ('parent_binding_record', 'plan_record', 'batch_source_record', 'corpus_record')]
     locked, _, parents = reader.parent(data, binding, corpus, seal, codec)
     groups = declaration(condition, binding, plan, partition, corpus, locked)
-    paths = {'archive_marker': data/'archive.root.json'}
+    paths = {'archive_marker': data/'archive.root.json', **completed_main_inputs(value['scope'])}
     if 'source_corpus_path' in parents:paths['P7_parent_published_source_corpus'] = parents['source_corpus_path']
     for key,path in parents.get('additional_external_inputs',{}).items():paths['P7_retained_'+key] = path
     for kind in ('native', 'analysis'):

@@ -177,11 +177,62 @@ inline void SelectedOutcome(const QJsonObject& row,const QJsonObject& continuati
 }
 inline QString ControlPath(unsigned index){
     Need(index<2,"P7_retained_control_index");return QString("C:/Projects/nmsdk-axone-control/")+
-        (index==0?"peer-main-queue236-authority-n15-01/result.json":"qualified-science235-retained-first-owner-01/result.json");
+        (index==0?"peer-main-queue246-authority-n15-01/result.json":"qualified-science235-retained-first-owner-01/result.json");
+}
+inline QString AuthorityEvidencePath(unsigned index){
+    Need(index<3,"P7_retained_authority_evidence_index");
+    const char* names[]={"peer-main-queue236-authority-n15-01/result.json",
+        "queue-authority246-source-qualification-01/result.json","queue-authority246-source-qualification-01/launch-fence.json"};
+    return QString("C:/Projects/nmsdk-axone-control/")+names[index];
+}
+inline void SuccessorScope(const QJsonObject& value){
+    Need(value["kind"]==QJsonValue("axone_peer_main_dynamic_queue") &&
+        value["queue_source_commit"]==QJsonValue("174170e8c61427766897a4c3b658dc0b8ef3a3a1") &&
+        value["scientific_producer_root"]==QJsonValue("2d04f864c50668c291dc60a165a0fe94d2f7835a") &&
+        value["compiled_root_commit"]==QJsonValue("b80d969ba8fdd93227673bb6a48047aa28b70c42") &&
+        value["authority_implementation_commit"]==QJsonValue("d7e6a143cdc0507bc57c9b835a68b9f55789abb8") &&
+        value["observer_recovery_only"]==QJsonValue(true) && value["original_failed_authority_preserved"]==QJsonValue(true) &&
+        value["training_repeated"]==QJsonValue(false) && value["original_g00_repeated"]==QJsonValue(false) &&
+        value["original_runtime_uncertainty_preserved"]==QJsonValue(true) && value["models_executed_by_authority"]==QJsonValue(false),
+        "P7_retained_authority_successor_scope");
+}
+inline void AuthorityEvidence(const QJsonObject& queue,const QJsonArray& documents,const QJsonArray& records,const QJsonObject& originalPlan){
+    // Provenance only: a live successor is never a completed P6 queue.
+    SuccessorScope(queue);Need(documents.size()==3 && records.size()==3,"P7_retained_authority_evidence_inventory");
+    for(unsigned i=0;i<3;++i){const auto ref=records[int(i)].toObject();auto path=ref["path"].toString();path.replace('\\','/');
+        Need(ref.size()==3 && path==AuthorityEvidencePath(i) && Integer(ref["bytes"],1048576)>0 && Hash(ref["sha256"]),"P7_retained_authority_evidence_reference");}
+    Need(queue["predecessor"]==records[0],"P7_retained_authority_predecessor_bytes");
+    const auto old=documents[0].toObject(),qualification=documents[1].toObject(),fence=documents[2].toObject();
+    const auto first=records[0].toObject();const QJsonObject oldRecord{{"bytes",first["bytes"]},{"sha256",first["sha256"]}};
+    Need(old["kind"]==QJsonValue("axone_peer_main_dynamic_queue") && old["finished"]==QJsonValue(true) && old["complete"]==QJsonValue(false) &&
+        old["queue_source_commit"]==queue["queue_source_commit"] && old["scientific_producer_root"]==queue["scientific_producer_root"] &&
+        old["compiled_root_commit"]==queue["compiled_root_commit"] && old["last_bin_commit"]==QJsonValue("9b515db21b73d03de3cb59d4ea59e97133222918") &&
+        old["training_repeated"]==QJsonValue(false) && old["original_g00_repeated"]==QJsonValue(false) &&
+        old["models_executed_by_authority"]==QJsonValue(false) && old["original_runtime_uncertainty_preserved"]==QJsonValue(true) &&
+        old["failures"]==QJsonValue(QJsonArray{}) && old["reader_jobs"]==QJsonValue(QJsonObject{}) &&
+        old["error"].toString().contains("PermissionError") && old["error"].toString().contains("availability.json"),"P7_retained_original_authority_failure_preserved");
+    const auto groups=old["groups"].toArray(),expected=ExpectedCases(originalPlan);Need(groups.size()==3,"P7_retained_only_original_bootstrap");
+    const char* nodes[]={"RYZEN7-5825U","MINIPC","AQUA3060"};
+    for(int i=0;i<3;++i){QJsonArray cases;for(int j=0;j<10;++j)cases.append(expected[(i+1)*10+j]);
+        const QJsonObject row{{"group_ordinal",i+1},{"execution_node",nodes[i]},{"condition_ids",cases},{"phase","bootstrap"}};
+        Need(groups[i]==QJsonValue(row),"P7_retained_same_bootstrap");}
+    const auto job=qualification["test_owned_job"].toObject();
+    Need(qualification["kind"]==QJsonValue("axone_queue_authority_recovery_source_qualification") && qualification["finished"]==QJsonValue(true) &&
+        qualification["complete"]==QJsonValue(true) && qualification["models_executed"]==QJsonValue(false) && Integer(qualification["tests_passed"])==9 &&
+        qualification["actual_Windows_sharing_violation_and_recovery_tested"]==QJsonValue(true) &&
+        qualification["original_three_groups_preserved"]==QJsonValue(true) && qualification["no_new_dispatch_tickets_or_node_claims"]==QJsonValue(true) &&
+        qualification["compiled_source_unchanged"]==QJsonValue(true) && qualification["producer_source_commit"]==queue["authority_implementation_commit"] &&
+        qualification["original_queue_source_commit"]==queue["queue_source_commit"] && qualification["scientific_producer_root"]==queue["scientific_producer_root"] &&
+        qualification["predecessor_record"]==QJsonValue(oldRecord) && job["execution"]==QJsonValue("completed") && job["validity"]==QJsonValue("valid") &&
+        Integer(job["returncode"])==0 && job["all_processes_closed"]==QJsonValue(true) && job["descendants_terminated"]==QJsonValue(false),"P7_retained_actual_authority_qualification");
+    Need(fence["kind"]==QJsonValue("axone_queue_authority_bootstrap_fence") && fence["complete"]==QJsonValue(true) && fence["models_executed"]==QJsonValue(false) &&
+        fence["original_task_not_running"]==QJsonValue(true) && fence["original_process_absent"]==QJsonValue(true) &&
+        Integer(fence["original_task_result"])==1 && Integer(fence["original_task_state"])==3 && fence["predecessor_record"]==QJsonValue(oldRecord) &&
+        fence["private_bin_commit"]==QJsonValue("9b515db21b73d03de3cb59d4ea59e97133222918"),"P7_retained_actual_authority_launch_fence");
 }
 inline void Control(unsigned index,const QJsonObject& value,const QJsonObject& originalPlan){
     Need(index<2 && value["finished"]==QJsonValue(true) && value["complete"]==QJsonValue(true),"P7_retained_actual_control_closed");
-    if(index==0){const auto groups=value["groups"].toArray();Need(value["kind"]==QJsonValue("axone_peer_main_dynamic_queue") && groups.size()==25 &&
+    if(index==0){SuccessorScope(value);const auto groups=value["groups"].toArray();Need(groups.size()==25 &&
         value["compiled_root_commit"]==QJsonValue("b80d969ba8fdd93227673bb6a48047aa28b70c42"),"P7_retained_actual_queue_control");QSet<unsigned> seen;
         for(const auto& item:groups){const auto row=item.toObject();const auto ordinal=Integer(row["group_ordinal"]);
             Need(ordinal>=1 && ordinal<=25 && !seen.contains(ordinal) && row["phase"]==QJsonValue("complete"),"P7_retained_actual_queue_group");seen.insert(ordinal);}

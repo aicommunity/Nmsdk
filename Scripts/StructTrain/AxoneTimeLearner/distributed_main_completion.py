@@ -9,6 +9,13 @@ ARCHIVE='7d37d9df-beda-4bdd-9cc2-7068e364f154'
 CTL=Path(r'C:\Projects\nmsdk-axone-control');SDKS=Path(r'C:\Projects\nmsdk-axone-sdks')
 BASE='Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 SPANS=(25,50,100,200,480)
+QUEUE_SOURCE='174170e8c61427766897a4c3b658dc0b8ef3a3a1'
+AUTHORITY_IMPLEMENTATION='d7e6a143cdc0507bc57c9b835a68b9f55789abb8'
+SCIENCE_PRODUCER='2d04f864c50668c291dc60a165a0fe94d2f7835a'
+QUEUE_CONTROL='peer-main-queue246-authority-n15-01/result.json'
+AUTHORITY_EVIDENCE=('peer-main-queue236-authority-n15-01/result.json',
+    'queue-authority246-source-qualification-01/result.json',
+    'queue-authority246-source-qualification-01/launch-fence.json')
 
 def need(value,reason):
     if not value:raise ValueError('distributed_main_completion_'+reason)
@@ -26,6 +33,50 @@ def span(case):
     need(found is not None,'case_duration');return int(found[1])
 def natural(job):
     return job.get('execution')=='completed'and job.get('validity')=='valid'and type(job.get('returncode'))is int and job['returncode']==0 and job.get('all_processes_closed')is True and job.get('descendants_terminated')is False
+
+def authority_handoff(queue,documents,records,control=CTL):
+    """Provenance only; this does not assert that the new queue is complete."""
+    need(len(documents)==len(records)==3,'authority_evidence_inventory')
+    expected=[Path(control)/name for name in AUTHORITY_EVIDENCE]
+    for path,ref in zip(expected,records):
+        need(set(ref)=={'path','bytes','sha256'}and ref['path']==str(path)and type(ref['bytes'])is int and ref['bytes']>0 and
+            type(ref['sha256'])is str and re.fullmatch('[0-9a-f]{64}',ref['sha256']),'authority_evidence_reference')
+    predecessor,qualification,fence=documents;old_record={k:records[0][k]for k in('bytes','sha256')}
+    need(queue.get('kind')=='axone_peer_main_dynamic_queue'and queue.get('queue_source_commit')==QUEUE_SOURCE and
+        queue.get('scientific_producer_root')==SCIENCE_PRODUCER and queue.get('compiled_root_commit')==MAIN and
+        queue.get('authority_implementation_commit')==AUTHORITY_IMPLEMENTATION and queue.get('observer_recovery_only')is True and
+        queue.get('original_failed_authority_preserved')is True and queue.get('predecessor')==records[0]and
+        queue.get('training_repeated')is False and queue.get('original_g00_repeated')is False and
+        queue.get('original_runtime_uncertainty_preserved')is True and queue.get('models_executed_by_authority')is False,'authority_successor_scope')
+    need(predecessor.get('kind')=='axone_peer_main_dynamic_queue'and predecessor.get('finished')is True and predecessor.get('complete')is False and
+        predecessor.get('queue_source_commit')==QUEUE_SOURCE and predecessor.get('scientific_producer_root')==SCIENCE_PRODUCER and
+        predecessor.get('compiled_root_commit')==MAIN and predecessor.get('last_bin_commit')=='9b515db21b73d03de3cb59d4ea59e97133222918'and
+        predecessor.get('training_repeated')is False and predecessor.get('original_g00_repeated')is False and
+        predecessor.get('models_executed_by_authority')is False and predecessor.get('original_runtime_uncertainty_preserved')is True and
+        predecessor.get('failures')==[]and predecessor.get('reader_jobs')=={}and
+        type(predecessor.get('error'))is str and 'PermissionError'in predecessor['error']and 'availability.json'in predecessor['error'],'authority_original_failure_preserved')
+    old_groups=predecessor['groups'];expected_cases=universe();nodes=('RYZEN7-5825U','MINIPC','AQUA3060')
+    need(len(old_groups)==3,'authority_only_original_bootstrap')
+    for ordinal,(row,node)in enumerate(zip(old_groups,nodes),1):
+        need(row==dict(group_ordinal=ordinal,execution_node=node,condition_ids=expected_cases[ordinal*10:(ordinal+1)*10],phase='bootstrap'),'authority_same_bootstrap')
+    need(qualification.get('kind')=='axone_queue_authority_recovery_source_qualification'and qualification.get('finished')is True and
+        qualification.get('complete')is True and qualification.get('models_executed')is False and type(qualification.get('tests_passed'))is int and
+        qualification['tests_passed']==9 and qualification.get('actual_Windows_sharing_violation_and_recovery_tested')is True and
+        qualification.get('original_three_groups_preserved')is True and qualification.get('no_new_dispatch_tickets_or_node_claims')is True and
+        qualification.get('compiled_source_unchanged')is True and qualification.get('producer_source_commit')==AUTHORITY_IMPLEMENTATION and
+        qualification.get('original_queue_source_commit')==QUEUE_SOURCE and qualification.get('scientific_producer_root')==SCIENCE_PRODUCER and
+        qualification.get('predecessor_record')==old_record and natural(qualification['test_owned_job']),'authority_actual_qualification')
+    need(fence.get('kind')=='axone_queue_authority_bootstrap_fence'and fence.get('complete')is True and fence.get('models_executed')is False and
+        fence.get('original_task_not_running')is True and fence.get('original_process_absent')is True and
+        type(fence.get('original_task_result'))is int and fence['original_task_result']==1 and
+        type(fence.get('original_task_state'))is int and fence['original_task_state']==3 and
+        fence.get('predecessor_record')==old_record and fence.get('private_bin_commit')=='9b515db21b73d03de3cb59d4ea59e97133222918','authority_actual_launch_fence')
+
+def authority_evidence(queue,control=CTL):
+    paths=[Path(control)/name for name in AUTHORITY_EVIDENCE];documents=[];records=[]
+    for path in paths:
+        raw=path.read_bytes();documents.append(json.loads(raw));records.append(dict(path=str(path),bytes=len(raw),sha256=sha(raw)))
+    authority_handoff(queue,documents,records,control);return records
 def member(root,name):
     need(type(name)is str and name and '\\'not in name and ':'not in name and not PurePosixPath(name).is_absolute()and all(s not in ('','..','.')for s in name.split('/')),'relative_member')
     root=Path(root).resolve(strict=True);path=root/name
@@ -170,10 +221,11 @@ def inventory(value,expected=None):
         sum(r['quantities']['new_windows']for r in rows if r['evidence_kind']=='retained_composite')==547,'retained2283_plus547')
 
 def prerequisites(control=CTL):
-    paths=[control/'peer-main-queue236-authority-n15-01/result.json',control/'qualified-science235-retained-first-owner-01/result.json']
+    paths=[control/QUEUE_CONTROL,control/'qualified-science235-retained-first-owner-01/result.json']
     queue,retained=[read(p)for p in paths]
     need(queue.get('kind')=='axone_peer_main_dynamic_queue'and queue.get('finished')is True and queue.get('complete')is True and
         queue.get('compiled_root_commit')==MAIN and len(queue['groups'])==25 and all(r['phase']=='complete'for r in queue['groups']),'full_main_queue_not_closed')
+    authority_evidence(queue,control)
     need(retained.get('kind')=='axone_retained_main_group_owner'and retained.get('finished')is True and retained.get('complete')is True and
         retained.get('all_owned_worker_jobs_closed')is True and len(retained['cases'])==10 and all(r['native_checks_passed']is True and r['reader_complete']is True and natural(r['reader_owned_job'])for r in retained['cases']),'all_ten_tail_readers_not_closed')
     return queue,retained,paths
@@ -181,7 +233,7 @@ def prerequisites(control=CTL):
 def collect(data,adapter,control=CTL):
     """Full archive inventories once; existing independent numerical readers remain authoritative."""
     queue,retained,control_paths=prerequisites(control);data=Path(data).resolve(strict=True);adapter.root_identity(data,ARCHIVE)
-    before=[record(p)for p in control_paths];source=SDKS/MAIN[:8];tail_source=SDKS/TAIL[:8]
+    before=[record(p)for p in control_paths];authority_records=authority_evidence(queue,control);source=SDKS/MAIN[:8];tail_source=SDKS/TAIL[:8]
     original_plan=read(source/(BASE+'P6/main-matrix-26x10-v1/plan.json'));expected=[case for g in original_plan['groups']for case in g['condition_ids']]
     need(expected==universe(),'actual_original_plan')
     rows=[];groups=[]
@@ -227,9 +279,11 @@ def collect(data,adapter,control=CTL):
         for key in('post_cal_archive','pre_test_lock'):artifact_member(data,original_proof,refs[key])
         rows.append(retained_row(condition,original,partial,tail,refs))
     need(before==[record(p)for p in control_paths],'closed_controls_changed')
+    need(authority_records==authority_evidence(queue,control),'authority_evidence_changed')
     value=dict(kind=KIND,schema_version=1,analysis_complete=True,evaluation_matrix_complete=True,models_executed_by_reader=False,
         training_repeated=False,original_g00_repeated=False,complete_original_runtime_attestation=False,original_runtime_uncertainty_preserved=True,
-        cases=sorted(rows,key=lambda r:r['case_id']),groups=groups,control_records=[dict(path=str(p),**r)for p,r in zip(control_paths,before)])
+        cases=sorted(rows,key=lambda r:r['case_id']),groups=groups,control_records=[dict(path=str(p),**r)for p,r in zip(control_paths,before)],
+        authority_evidence_records=authority_records)
     inventory(value,expected);return value
 
 def reference_contract(specification):
@@ -249,9 +303,11 @@ def reference_contract(specification):
 def handoff(data,specification,output_adapter,input_adapter):
     """Recheck compact immutable references; P7 must fully verify its selected parent."""
     reference_contract(specification)
-    _,_,control_paths=prerequisites()
+    queue,_,control_paths=prerequisites()
     proof=pointer(data,specification['pointer'],output_adapter,'analysis');value=read(member(data,proof['attempt_relative'])/'result.json');inventory(value)
     need(value['control_records']==[dict(path=str(path),**record(path))for path in control_paths],'exact_closed_authoritative_controls')
+    evidence=authority_evidence(queue)
+    need(value.get('authority_evidence_records')==evidence,'exact_authority_handoff_evidence')
     need(value['reader_producer_root']==specification['reader_producer_root']and
         re.fullmatch('[0-9a-f]{40}',value['reader_producer_root'])and
         Path(input_adapter.__file__).resolve(strict=True)==Path(value['input_archive_adapter']['path']).resolve(strict=True)and
@@ -268,4 +324,5 @@ def handoff(data,specification,output_adapter,input_adapter):
         for key,role in kinds:pointer(data,row['references'][key],input_adapter,role,full=False)
     return dict(matrix_pointer=dict(path=str(member(data,specification['pointer']['archive_relative'])),**specification['pointer']),manifest_sha256=proof['manifest']['sha256'],cases=260,direct_native_cases=250,
         retained_composite_cases=10,complete_original_runtime_attestation=False,original_runtime_uncertainty_preserved=True,
-        control_records=value['control_records'],selected_parent_still_requires_full_archive_verification=True,training_repeated=False)
+        control_records=value['control_records'],authority_evidence_records=evidence,
+        selected_parent_still_requires_full_archive_verification=True,training_repeated=False)

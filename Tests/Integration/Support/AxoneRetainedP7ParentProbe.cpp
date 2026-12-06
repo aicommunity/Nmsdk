@@ -173,12 +173,33 @@ int main(int argc,char** argv){try{
     ExpectReject("catalog_changed_original_plan_rejected",[&]{auto p=originalPlan;auto groups=p["groups"].toArray();auto g=groups[0].toObject();auto a=g["condition_ids"].toArray();a[0]="other_case";g["condition_ids"]=a;groups[0]=g;p["groups"]=groups;Catalog(catalog,binding,p);});
     ExpectReject("catalog_wrong_direct_kernel_rejected",[&]{auto v=catalog;auto a=v["cases"].toArray();auto r=a[10].toObject();r["compiled_root_commit"]="wrong";a[10]=r;v["cases"]=a;Catalog(v,binding,originalPlan);});
     QJsonArray queueGroups;for(int i=1;i<=25;++i)queueGroups.append(QJsonObject{{"group_ordinal",i},{"phase","complete"}});
-    const QJsonObject queue{{"kind","axone_peer_main_dynamic_queue"},{"finished",true},{"complete",true},{"compiled_root_commit","b80d969ba8fdd93227673bb6a48047aa28b70c42"},{"groups",queueGroups}};
+    const auto liveQueue=Json(Read(ControlPath(0)));QJsonArray authorityDocuments,authorityRecords;
+    for(unsigned i=0;i<3;++i){const auto path=AuthorityEvidencePath(i);const auto raw=Read(path);authorityDocuments.append(Json(raw));
+        authorityRecords.append(QJsonObject{{"path",path},{"bytes",raw.size()},{"sha256",Sha(raw)}});}
+    // Keep the exact path spelling in the immutable predecessor reference.
+    authorityRecords[0]=liveQueue["predecessor"];
+    {const auto ref=authorityRecords[0].toObject();const auto raw=Read(AuthorityEvidencePath(0));auto path=ref["path"].toString();path.replace('\\','/');
+        Need(ref.size()==3 && path==AuthorityEvidencePath(0) && raw.size()==ref["bytes"].toInt() && Sha(raw)==ref["sha256"].toString(),"retained_probe_actual_predecessor_bytes");}
+    AuthorityEvidence(liveQueue,authorityDocuments,authorityRecords,originalPlan);Check("actual_successor_provenance_without_queue_completion",true);
+    Check("CPP_control_path_uses_qualified_successor",ControlPath(0)==QString("C:/Projects/nmsdk-axone-control/peer-main-queue246-authority-n15-01/result.json"));
+    auto queue=liveQueue;queue["finished"]=true;queue["complete"]=true;queue["groups"]=queueGroups;
     const QJsonObject closedJob{{"execution","completed"},{"validity","valid"},{"returncode",0},{"all_processes_closed",true},{"descendants_terminated",false}};
     QJsonArray tailCases;const auto expected=ExpectedCases(originalPlan);for(int i=0;i<10;++i)tailCases.append(QJsonObject{{"case_id",expected[i]},{"native_checks_passed",true},{"reader_complete",true},{"reader_owned_job",closedJob}});
     const QJsonObject owner{{"kind","axone_retained_main_group_owner"},{"finished",true},{"complete",true},{"all_owned_worker_jobs_closed",true},
         {"original_native_execution_verified",false},{"original_runtime_uncertainty_preserved",true},{"training_repeated",false},{"calibration_repeated",false},{"cases",tailCases}};
     Control(0,queue,originalPlan);Check("queue_control_shape_only_supported",true);Control(1,owner,originalPlan);Check("retained_control_shape_only_supported",true);
+    Control(1,Json(Read(ControlPath(1))),originalPlan);Check("actual_closed_retained_owner_control",true);
+    ExpectReject("successor_changed_predecessor_digest_rejected",[&]{auto v=liveQueue;auto r=v["predecessor"].toObject();r["sha256"]=QString(64,'0');v["predecessor"]=r;AuthorityEvidence(v,authorityDocuments,authorityRecords,originalPlan);});
+    ExpectReject("failed_predecessor_cannot_be_promoted",[&]{auto a=authorityDocuments;auto v=a[0].toObject();v["complete"]=true;a[0]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
+    ExpectReject("foreign_authority_implementation_rejected",[&]{auto v=liveQueue;v["authority_implementation_commit"]=QString(40,'0');AuthorityEvidence(v,authorityDocuments,authorityRecords,originalPlan);});
+    ExpectReject("under_enrolled_authority_qualification_rejected",[&]{auto a=authorityDocuments;auto v=a[1].toObject();v["tests_passed"]=8;a[1]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
+    ExpectReject("terminated_authority_qualification_rejected",[&]{auto a=authorityDocuments;auto v=a[1].toObject();auto j=v["test_owned_job"].toObject();j["descendants_terminated"]=true;v["test_owned_job"]=j;a[1]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
+    ExpectReject("running_old_authority_launch_fence_rejected",[&]{auto a=authorityDocuments;auto v=a[2].toObject();v["original_task_not_running"]=false;a[2]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
+    ExpectReject("changed_launch_fence_predecessor_rejected",[&]{auto a=authorityDocuments;auto v=a[2].toObject();v["predecessor_record"]=QJsonObject();a[2]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
+    ExpectReject("different_bootstrap_node_rejected",[&]{auto a=authorityDocuments;auto v=a[0].toObject();auto g=v["groups"].toArray();auto r=g[0].toObject();r["execution_node"]="AQUA3060";g[0]=r;v["groups"]=g;a[0]=v;AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
+    ExpectReject("foreign_authority_evidence_path_rejected",[&]{auto a=authorityRecords;auto r=a[1].toObject();r["path"]="C:/foreign/result.json";a[1]=r;AuthorityEvidence(liveQueue,authorityDocuments,a,originalPlan);});
+    ExpectReject("missing_authority_evidence_rejected",[&]{auto a=authorityDocuments;a.removeLast();AuthorityEvidence(liveQueue,a,authorityRecords,originalPlan);});
+    ExpectReject("science_execution_by_authority_rejected",[&]{auto v=liveQueue;v["models_executed_by_authority"]=true;AuthorityEvidence(v,authorityDocuments,authorityRecords,originalPlan);});
     ExpectReject("incomplete_queue_control_rejected",[&]{auto v=queue;v["finished"]=false;Control(0,v,originalPlan);});
     ExpectReject("duplicate_queue_group_rejected",[&]{auto v=queue;auto a=v["groups"].toArray();a[1]=a.at(0);v["groups"]=a;Control(0,v,originalPlan);});
     ExpectReject("tail_owner_original_promotion_rejected",[&]{auto v=owner;v["original_native_execution_verified"]=true;Control(1,v,originalPlan);});
@@ -188,8 +209,8 @@ int main(int argc,char** argv){try{
     ExpectReject("catalog_different_counts_rejected",[&]{auto v=selected;v["independent_counts"]=QJsonObject();SelectedOutcome(v,first.condition,first.original,first.partial,first.tail);});
     ExpectReject("catalog_different_physical_archive_rejected",[&]{auto v=selected;auto r=v["references"].toObject();r["post_cal_archive"]=QJsonObject();v["references"]=r;SelectedOutcome(v,first.condition,first.original,first.partial,first.tail);});
     ExpectReject("catalog_different_train_status_rejected",[&]{auto v=selected;v["source_training_complete"]=false;SelectedOutcome(v,first.condition,first.original,first.partial,first.tail);});
-    const auto liveQueue=Json(Read(ControlPath(0)));ExpectReject("actual_unclosed_main_queue_blocks_CPP_admission",[&]{Control(0,liveQueue,originalPlan);});
-    Need(checks.size()==64 && runtimeBatches==540,"retained_probe_exact_checks");QString loadedQt;
+    ExpectReject("actual_unclosed_main_queue_blocks_CPP_admission",[&]{Control(0,liveQueue,originalPlan);});
+    Need(checks.size()==78 && runtimeBatches==540,"retained_probe_exact_checks");QString loadedQt;
 #ifdef Q_OS_WIN
     wchar_t module[32768];const auto n=GetModuleFileNameW(GetModuleHandleW(L"Qt5Core.dll"),module,32768);Need(n>0 && n<32768,"retained_probe_qt_capture");loadedQt=QString::fromWCharArray(module,int(n));
 #endif

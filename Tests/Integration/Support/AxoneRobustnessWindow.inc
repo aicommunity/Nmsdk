@@ -129,11 +129,16 @@ protected:
         const auto catalog=Json(PlainParentResult(data,catalogPointer));
         const auto originalPlan=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-matrix-26x10-v1/plan.json")));
         const auto selected=retained::Catalog(catalog,binding,originalPlan);retained::SelectedOutcome(selected,continuation,original,partial,evaluationAnalysis);
-        const auto controls=catalog["control_records"].toArray();Need(controls.size()==2,"P7_retained_exact_control_records");
+        const auto controls=catalog["control_records"].toArray();Need(controls.size()==2,"P7_retained_exact_control_records");QJsonObject queue;
         for(int i=0;i<2;++i){const auto record=controls[i].toObject();const auto path=QDir::fromNativeSeparators(record["path"].toString());
             Need(path==retained::ControlPath(unsigned(i)),"P7_retained_actual_control_path");const auto raw=Read(path);
             Need(raw.size()==record["bytes"].toInt() && Sha(raw)==record["sha256"].toString(),"P7_retained_actual_control_bytes");
-            retained::Control(unsigned(i),Json(raw),originalPlan);}
+            const auto value=Json(raw);retained::Control(unsigned(i),value,originalPlan);if(i==0)queue=value;}
+        const auto records=catalog["authority_evidence_records"].toArray();Need(records.size()==3,"P7_retained_exact_authority_evidence_records");QJsonArray documents;
+        for(int i=0;i<3;++i){const auto record=records[i].toObject();const auto path=QDir::fromNativeSeparators(record["path"].toString());
+            Need(path==retained::AuthorityEvidencePath(unsigned(i)),"P7_retained_actual_authority_evidence_path");const auto raw=Read(path);
+            Need(raw.size()==record["bytes"].toInt() && Sha(raw)==record["sha256"].toString(),"P7_retained_actual_authority_evidence_bytes");documents.append(Json(raw));}
+        retained::AuthorityEvidence(queue,documents,records,originalPlan);
         retained::Runtime(condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus,continuation,original,partial);
     }
     void SetUp()override{

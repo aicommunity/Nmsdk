@@ -262,7 +262,7 @@ def handoff_changed(observation):
     if observation['P4_barrier_mode'] in ('completed_main_evaluation_read_back','completed_distributed_main_evaluation_read_back'):
         from main_capacity import record
         value = observation['P4_terminal_readback']
-        rows = [value['matrix_pointer'],*value['control_records']]
+        rows = [value['matrix_pointer'],*value['control_records'],*value.get('authority_evidence_records',[])]
         for row in rows:
             path = Path(row['path'])
             if not path.is_file() or record(path) != {k:row[k]for k in ('bytes','sha256')}:
