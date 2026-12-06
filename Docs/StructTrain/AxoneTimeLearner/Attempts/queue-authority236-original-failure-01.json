@@ -1,0 +1,71 @@
+{
+  "kind": "axone_peer_main_dynamic_queue",
+  "finished": true,
+  "complete": false,
+  "models_executed_by_authority": false,
+  "queue_source_commit": "174170e8c61427766897a4c3b658dc0b8ef3a3a1",
+  "scientific_producer_root": "2d04f864c50668c291dc60a165a0fe94d2f7835a",
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "training_repeated": false,
+  "original_g00_repeated": false,
+  "original_runtime_uncertainty_preserved": true,
+  "groups": [
+    {
+      "group_ordinal": 1,
+      "execution_node": "RYZEN7-5825U",
+      "condition_ids": [
+        "axone_span100_c1000pf_ns_hetero_s07_b2048",
+        "axone_span100_c1000pf_ns_hetero_s08_b2048",
+        "axone_span100_c1000pf_ns_hetero_s09_b2048",
+        "axone_span100_c1000pf_rs_canonical_b128",
+        "axone_span100_c1000pf_rs_canonical_b2048",
+        "axone_span100_c1000pf_rs_canonical_b512",
+        "axone_span100_c1000pf_rs_hetero_s00_b2048",
+        "axone_span100_c1000pf_rs_hetero_s01_b2048",
+        "axone_span100_c1000pf_rs_hetero_s02_b2048",
+        "axone_span100_c1000pf_rs_hetero_s03_b2048"
+      ],
+      "phase": "bootstrap"
+    },
+    {
+      "group_ordinal": 2,
+      "execution_node": "MINIPC",
+      "condition_ids": [
+        "axone_span100_c1000pf_rs_hetero_s04_b2048",
+        "axone_span100_c1000pf_rs_hetero_s05_b2048",
+        "axone_span100_c1000pf_rs_hetero_s06_b2048",
+        "axone_span100_c1000pf_rs_hetero_s07_b2048",
+        "axone_span100_c1000pf_rs_hetero_s08_b2048",
+        "axone_span100_c1000pf_rs_hetero_s09_b2048",
+        "axone_span100_c25pf_ns_canonical_b128",
+        "axone_span100_c25pf_ns_canonical_b2048",
+        "axone_span100_c25pf_ns_canonical_b512",
+        "axone_span100_c25pf_ns_hetero_s00_b2048"
+      ],
+      "phase": "bootstrap"
+    },
+    {
+      "group_ordinal": 3,
+      "execution_node": "AQUA3060",
+      "condition_ids": [
+        "axone_span100_c25pf_ns_hetero_s01_b2048",
+        "axone_span100_c25pf_ns_hetero_s02_b2048",
+        "axone_span100_c25pf_ns_hetero_s03_b2048",
+        "axone_span100_c25pf_ns_hetero_s04_b2048",
+        "axone_span100_c25pf_ns_hetero_s05_b2048",
+        "axone_span100_c25pf_ns_hetero_s06_b2048",
+        "axone_span100_c25pf_ns_hetero_s07_b2048",
+        "axone_span100_c25pf_ns_hetero_s08_b2048",
+        "axone_span100_c25pf_ns_hetero_s09_b2048",
+        "axone_span100_c25pf_rs_canonical_b128"
+      ],
+      "phase": "bootstrap"
+    }
+  ],
+  "failures": [],
+  "reader_jobs": {},
+  "last_bin_commit": "9b515db21b73d03de3cb59d4ea59e97133222918",
+  "maximum_nodes": 3,
+  "maximum_readers": 2,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-source-01\\Run-Server15PeerMainQueue.py\", line 91, in main\n    available=read_optional(shared/tag/'availability.json');fresh=False\n  File \"C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-source-01\\Run-Server15PeerMainQueue.py\", line 25, in read_optional\n    try:return q.read(path)\n               ~~~~~~^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\qualified_axone_runtime.py\", line 18, in read\n    def read(p):return json.loads(Path(p).read_bytes())\n                                  ~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_abc.py\", line 625, in read_bytes\n    with self.open(mode='rb') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: 'E:\\\\Nmsdk-AxoneTimeLearner-Exchange\\\\Control\\\\peer-main-queue-v1\\\\n14\\\\availability.json'\n"
+}

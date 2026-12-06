@@ -1,0 +1,79 @@
+{
+  "kind": "axone_peer_main_dynamic_queue",
+  "finished": false,
+  "complete": false,
+  "models_executed_by_authority": false,
+  "queue_source_commit": "174170e8c61427766897a4c3b658dc0b8ef3a3a1",
+  "scientific_producer_root": "2d04f864c50668c291dc60a165a0fe94d2f7835a",
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "training_repeated": false,
+  "original_g00_repeated": false,
+  "original_runtime_uncertainty_preserved": true,
+  "groups": [
+    {
+      "group_ordinal": 1,
+      "execution_node": "RYZEN7-5825U",
+      "condition_ids": [
+        "axone_span100_c1000pf_ns_hetero_s07_b2048",
+        "axone_span100_c1000pf_ns_hetero_s08_b2048",
+        "axone_span100_c1000pf_ns_hetero_s09_b2048",
+        "axone_span100_c1000pf_rs_canonical_b128",
+        "axone_span100_c1000pf_rs_canonical_b2048",
+        "axone_span100_c1000pf_rs_canonical_b512",
+        "axone_span100_c1000pf_rs_hetero_s00_b2048",
+        "axone_span100_c1000pf_rs_hetero_s01_b2048",
+        "axone_span100_c1000pf_rs_hetero_s02_b2048",
+        "axone_span100_c1000pf_rs_hetero_s03_b2048"
+      ],
+      "phase": "bootstrap"
+    },
+    {
+      "group_ordinal": 2,
+      "execution_node": "MINIPC",
+      "condition_ids": [
+        "axone_span100_c1000pf_rs_hetero_s04_b2048",
+        "axone_span100_c1000pf_rs_hetero_s05_b2048",
+        "axone_span100_c1000pf_rs_hetero_s06_b2048",
+        "axone_span100_c1000pf_rs_hetero_s07_b2048",
+        "axone_span100_c1000pf_rs_hetero_s08_b2048",
+        "axone_span100_c1000pf_rs_hetero_s09_b2048",
+        "axone_span100_c25pf_ns_canonical_b128",
+        "axone_span100_c25pf_ns_canonical_b2048",
+        "axone_span100_c25pf_ns_canonical_b512",
+        "axone_span100_c25pf_ns_hetero_s00_b2048"
+      ],
+      "phase": "bootstrap"
+    },
+    {
+      "group_ordinal": 3,
+      "execution_node": "AQUA3060",
+      "condition_ids": [
+        "axone_span100_c25pf_ns_hetero_s01_b2048",
+        "axone_span100_c25pf_ns_hetero_s02_b2048",
+        "axone_span100_c25pf_ns_hetero_s03_b2048",
+        "axone_span100_c25pf_ns_hetero_s04_b2048",
+        "axone_span100_c25pf_ns_hetero_s05_b2048",
+        "axone_span100_c25pf_ns_hetero_s06_b2048",
+        "axone_span100_c25pf_ns_hetero_s07_b2048",
+        "axone_span100_c25pf_ns_hetero_s08_b2048",
+        "axone_span100_c25pf_ns_hetero_s09_b2048",
+        "axone_span100_c25pf_rs_canonical_b128"
+      ],
+      "phase": "bootstrap"
+    }
+  ],
+  "failures": [],
+  "reader_jobs": {},
+  "last_bin_commit": "9b515db21b73d03de3cb59d4ea59e97133222918",
+  "maximum_nodes": 3,
+  "maximum_readers": 2,
+  "authority_implementation_commit": "d7e6a143cdc0507bc57c9b835a68b9f55789abb8",
+  "predecessor": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-authority-n15-01\\result.json",
+    "bytes": 3851,
+    "sha256": "ad9ea9176f84290d675ef467bbf8ae3befb38603f02389bd02900abc92be0e01"
+  },
+  "observer_recovery_only": true,
+  "original_failed_authority_preserved": true,
+  "optional_observation_read_denials": []
+}
