@@ -1,0 +1,41 @@
+{
+  "root_commit": "4957236d0dff45cd03bf6122bd14f135863adca8",
+  "pulse_commit": "c147663212eb460dd449a3937b64ebdc63659778",
+  "bin_commit": "625cdd99ec01482675510f3f614820e19d59199b",
+  "protocol_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-interleaved-training-source-v1.json",
+  "source_namespace_files": 610,
+  "files": [
+    {
+      "name": "qualify-interleaved267.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-coordinator-267/qualify-interleaved267.py",
+      "bytes": 9338,
+      "sha256": "f2ac858375965062a960e35e9f526260f1dc4c04c0d8a5077411703cec279735"
+    },
+    {
+      "name": "compile-interleaved267-syntax.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-coordinator-267/compile-interleaved267-syntax.py",
+      "bytes": 7340,
+      "sha256": "19d365d0bbe1686261d5c37100682bb0fe5e287cbf53776fb907752607445294"
+    }
+  ],
+  "packs": [
+    {
+      "name": "267-root-01.pack",
+      "repository_path": "",
+      "bytes": 251275,
+      "sha256": "44e6fdab8f7a3dd859c9f2dea83f9f00a1a387dc8798d100df5d8f6ab2447665"
+    },
+    {
+      "name": "267-pulse-01.pack",
+      "repository_path": "Libraries/Nmsdk-PulseLib",
+      "bytes": 51321,
+      "sha256": "e66c09ae1068f8d28e0af432008bb2b88db1ac0d1486cdda2df4252505dd9e97"
+    },
+    {
+      "name": "267-bin-01.pack",
+      "repository_path": "Bin",
+      "bytes": 15916,
+      "sha256": "841210673c62c8d4556601b9cd4ee457291b8c65c6861cbf9780e86b166750b8"
+    }
+  ]
+}
