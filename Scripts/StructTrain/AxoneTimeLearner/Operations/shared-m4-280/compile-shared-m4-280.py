@@ -1,9 +1,10 @@
 """One actual /Zs check of the changed M4 test unit, never models or linking."""
-import ctypes,hashlib,importlib.util,json,os,socket,subprocess,sys,time,traceback
+import argparse,ctypes,hashlib,importlib.util,json,os,socket,subprocess,sys,time,traceback
 from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');BASE=Path(r'C:\Projects\nmsdk-axone-sdks\3fad7436')
-SOURCE=C/'shared-m4-280-source-qualification-01/source';LOG=Path.cwd();sys.path[:0]=[str(BASE)]
+p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);a=p.parse_args()
+SOURCE=a.source;LOG=Path.cwd();sys.path[:0]=[str(BASE)]
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
 spec=importlib.util.spec_from_file_location('shared_m4_argv',BASE/'Scripts/StructTrain/AxoneTimeLearner/Run-Server15ArborSyntaxPreflight.py')
 helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)

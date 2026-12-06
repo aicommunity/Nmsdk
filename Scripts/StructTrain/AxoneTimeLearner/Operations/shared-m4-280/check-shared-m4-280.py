@@ -1,8 +1,8 @@
 """Run exact source tests, not the declared eighty physical cases."""
-import json,os,sys,unittest
+import argparse,json,os,sys,unittest
 from pathlib import Path
 sys.dont_write_bytecode=True
-SOURCE=Path(r'C:\Projects\nmsdk-axone-control\shared-m4-280-source-qualification-01/source')
+p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);a=p.parse_args();SOURCE=a.source
 sys.path[:0]=[str(SOURCE/'Scripts/StructTrain/AxoneTimeLearner'),str(SOURCE)]
 os.environ['AXONE_READER_SOURCE_ROOT']=str(SOURCE)
 suite=unittest.defaultTestLoader.loadTestsFromName('test_shared_m4_physical_source');result=unittest.TextTestRunner(verbosity=2).run(suite)
