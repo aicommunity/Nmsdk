@@ -1,10 +1,12 @@
 """Source tests against a captured live lineage, never a scientific execution."""
-import json,os,sys,unittest
+import argparse,json,os,sys,unittest
 from pathlib import Path
 sys.dont_write_bytecode=True
-C=Path(r'C:\Projects\nmsdk-axone-control');SOURCE=C/'p7-successor279-source-qualification-01/source'
+p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--fixture',type=Path,required=True);a=p.parse_args()
+SOURCE=a.source
 sys.path[:0]=[str(SOURCE/'Scripts/StructTrain/AxoneTimeLearner'),str(SOURCE)]
 os.environ['AXONE_READER_SOURCE_ROOT']=str(SOURCE)
+os.environ['AXONE_P7_PROVENANCE_FIXTURE']=str(a.fixture)
 MODULES=('test_queue_authority_handoff','test_pipeline_authority_handoff','test_distributed_main_completion',
     'test_robustness_distributed_handoff','test_robustness_native_contract','test_technical_queue_provenance')
 suite=unittest.TestSuite();counts={}

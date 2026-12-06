@@ -1,12 +1,12 @@
 """Faults in real captured metadata; none of these fixtures admit a model."""
-import json,sys,unittest
+import json,os,sys,unittest
 from pathlib import Path
 from unittest.mock import patch
 sys.dont_write_bytecode=True;sys.path.insert(0,str(Path(__file__).resolve().parent))
 import distributed_main_completion as c
 import robustness_native_contract as native
 import technical_queue_provenance as t
-FIXTURE=Path(r'C:\Projects\nmsdk-axone-control\p7-successor279-source-qualification-01/fixture.json')
+FIXTURE=Path(os.environ['AXONE_P7_PROVENANCE_FIXTURE'])
 def fixture():
     value=json.loads(FIXTURE.read_bytes());return value['queue'],value['documents'],value['records']
 class TechnicalQueueProvenance(unittest.TestCase):
