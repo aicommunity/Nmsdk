@@ -43,7 +43,12 @@ def transport_released(plan,group,node,value):
     return True
 
 def compute_open(row):
-    return row['phase']not in('complete','review')and 'native_transport_release'not in row
+    return row['phase']not in('complete','review','technical_closed')and 'native_transport_release'not in row
+
+def technical_closed(plan,group,node,value,job):
+    import peer_main_technical_closure as technical
+    need(natural(job),'technical_closure_owner_not_closed')
+    return technical.validate(value,plan,group,node)
 
 def reader_closed(plan,group,node,value,job):
     need(type(group)is int and 1<=group<=25 and node in NODES,'reader_identity')
@@ -63,12 +68,15 @@ def validate_rows(plan,rows):
         plan['condition_count']==250 and plan['group_count']==25,'plan_scope')
     ids=[v['group_ordinal']for v in rows];need(len(ids)==len(set(ids))and all(type(i)is int and 1<=i<=25 for i in ids),'unique_nonzero_groups')
     for row in rows:
-        group=row['group_ordinal'];node=row['execution_node'];need(node in NODES and row['phase']in('bootstrap','prepared','published','reading','complete','review'),'row_scope')
+        group=row['group_ordinal'];node=row['execution_node'];need(node in NODES and row['phase']in('bootstrap','prepared','published','reading','complete','review','technical_closed'),'row_scope')
         if group in INITIAL:need(node==INITIAL[group],'initial_node_changed')
         need(row['condition_ids']==plan['groups'][group-1]['condition_ids'],'same_original_conditions')
         if 'native_transport_release'in row:
             need(reference(row['native_transport_release']),'transport_release_reference')
             transport_released(plan,group,node,row['native_transport_release_evidence'])
+        if row['phase']=='technical_closed':
+            need(reference(row.get('technical_closure_reference')),'technical_closure_reference')
+            technical_closed(plan,group,node,row['technical_closure_evidence'],row['technical_closure_owned_job'])
     for node in NODES:
         own=[v for v in rows if v['execution_node']==node]
         need(sum(compute_open(v)for v in own)<=1,'more_than_one_computing_group_per_node')
@@ -84,3 +92,8 @@ def next_assignment(plan,rows,node,available):
 def finished(plan,rows):
     validate_rows(plan,rows)
     return len(rows)==25 and all(v['phase']=='complete'for v in rows)
+
+def execution_finished(plan,rows):
+    """All first executions are accounted; full numeric completion is separate."""
+    validate_rows(plan,rows)
+    return len(rows)==25 and all(v['phase']in('complete','technical_closed')for v in rows)
