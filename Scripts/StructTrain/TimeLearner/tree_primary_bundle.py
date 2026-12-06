@@ -143,11 +143,18 @@ def create(roots, output, *, maximum_files=250000, maximum_bytes=256*1024**3):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--restore', action='store_true',
+                        help='spec is a bundle.json; restore independent original files')
     parser.add_argument('spec', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args(argv)
-    roots = json.loads(args.spec.read_bytes())
-    print(json.dumps(create(roots, args.output)), flush=True)
+    if args.restore:
+        result = portable_primary.restore_native_bundle(args.spec, args.output,
+            compatibility=portable_primary.RETAIN_ALIASES)
+    else:
+        roots = json.loads(args.spec.read_bytes())
+        result = create(roots, args.output)
+    print(json.dumps(result), flush=True)
 
 
 if __name__ == '__main__':

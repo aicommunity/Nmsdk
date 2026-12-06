@@ -145,7 +145,10 @@ def apply_plan(plan, registry, token, journal):
                      not ks.st_mode & 0o222 and ks.st_nlink == 2 and
                      ts.st_size == row['target']['identity'][2], 'dedup_postcondition')
             with t.open('rb') as verify:
-                digest = hashlib.file_digest(verify, 'sha256').hexdigest()
+                checksum = hashlib.sha256()
+                for block in iter(lambda: verify.read(1024**2), b''):
+                    checksum.update(block)
+                digest = checksum.hexdigest()
             _require(digest == row['target']['sha256'], 'dedup_shared_bytes_changed')
             reclaimed += row['target']['allocated_bytes']
             emit(dict(event='shared_readonly', keeper=row['keeper']['path'],
