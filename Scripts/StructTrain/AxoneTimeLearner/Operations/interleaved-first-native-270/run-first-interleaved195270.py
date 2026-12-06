@@ -1,4 +1,4 @@
-"""Admit completed private-peer artifacts, then run the first full195 gate."""
+"""Wait for the first full build, admit retained artifacts, then run the first full195 gate."""
 import ctypes,hashlib,importlib.util,io,json,os,shutil,socket,subprocess,sys,time,traceback,uuid
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -77,19 +77,28 @@ def main():
     config,c,recipe,proof=sources()
     assert not NATIVE.exists()and not(DATA/'Seals'/ATTEMPT).exists()and not(DATA/'Reviews'/ATTEMPT).exists(),'native_already_started_no_retry'
     assert not OUT.exists();OUT.mkdir()
-    state=dict(kind='axone_full195_private_peer_native_owner',finished=False,complete=False,models_executed=False,
+    state=dict(kind='axone_full195_interleaved_native_owner',finished=False,complete=False,models_executed=False,
         root_commit=ROOT,controller_root_commit=config['root_commit'],metadata_tools_root=recipe['metadata_tools']['root_commit'],
-        original_build_owner=record(CTL/'interleaved-sdk269-build-owner-03/result.json'),
+        build_owner_at_controller_start=record(CTL/'interleaved-sdk269-build-owner-03/result.json'),
         original_build_job=record(DATA/'Reviews/build-axone-admission-732244a2-01/result.json'),
         training_or_old_native_repeated=False,compiler_repeated=False,full_P8_accepted=False,
-        phase='admitting_completed_compiled_artifacts_without_rebuild',source_admission=proof)
+        phase='waiting_for_first_full_build_completion',source_admission=proof)
     def update():save(OUT/'result.json',state)
     update();lock=None
     try:
-        deadline=time.monotonic()+2*86400;kernel=ctypes.WinDLL('kernel32',use_last_error=True)
-        owner=read(CTL/'interleaved-sdk269-build-owner-03/result.json')
-        observer=read(CTL/'interleaved-sdk269-auxiliary-observer-03/result.json')
-        assert owner['finished']and observer['finished']and observer['complete'],'completed_build_not_closed'
+        # One bounded wait budget for both the existing build and exclusive host slot.
+        # No build, Train or Native is replayed by this controller.
+        deadline=time.monotonic()+86400;kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+        while True:
+            owner=read(CTL/'interleaved-sdk269-build-owner-03/result.json')
+            observer=read(CTL/'interleaved-sdk269-auxiliary-observer-03/result.json')
+            if owner['finished']and observer['finished']:break
+            assert time.monotonic()<deadline,'existing_build_wait_deadline'
+            time.sleep(10)
+        assert observer['complete'],'completed_build_observer_not_accepted'
+        built=read(CTL/'interleaved-sdk269-build-owner-03/build-controller/result.json')
+        assert built['finished']and built['complete']and built['actual_interleaved_translation_unit_compiled'],'completed_build_not_accepted'
+        state.update(phase='admitting_completed_compiled_artifacts_without_rebuild',closed_build_owner=record(CTL/'interleaved-sdk269-build-owner-03/result.json'));update()
         with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--artifact-worker'],
             output=DATA/'Reviews/interleaved195270-artifact-admission-01',memory_bytes=3*1024**3,
             maximum_processes=16,maximum_wall_seconds=1800)as worker:artifact_job=worker.wait()
