@@ -1,0 +1,40 @@
+{
+  "kind": "axone_g06_audit265_snapshot_owner",
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-d7619db8-6011-4f9d-a71e-9fe48266d88c",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410329987733680",
+      "exit_filetime": "134410329990520794",
+      "kernel_time_100ns": "781250",
+      "user_time_100ns": "937500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.3709526000311598
+  },
+  "verification": {
+    "kind": "axone_g06_audit265_compact_snapshot",
+    "complete": true,
+    "finished": true,
+    "models_executed": false,
+    "numeric_audit_repeated": false,
+    "observed_utc": "2026-12-06T12:16:39.041793+00:00",
+    "files": 23
+  }
+}

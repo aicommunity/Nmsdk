@@ -1,0 +1,53 @@
+{
+  "kind": "axone_g06_retained_prefix_numeric_owner",
+  "complete": false,
+  "finished": true,
+  "models_executed": false,
+  "Native_repeated": false,
+  "ordinals": [
+    60
+  ],
+  "readings": [
+    {
+      "ordinal": 60,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s05_b2048",
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-060-02",
+      "ticket_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\main-g06-prefix265-060-02.json",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-124c720b-928d-41b0-96ec-ad4384797f41",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410314849967169",
+          "exit_filetime": "134410316117937254",
+          "kernel_time_100ns": "32500000",
+          "user_time_100ns": "1130781250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 126.85182320000604
+      }
+    }
+  ],
+  "preserved_failed_analysis_commit": {
+    "reserved_bytes": 82543902720,
+    "committed_bytes": 15020786319,
+    "capacity_bytes": 1500000000000,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "native_execution_attested": false
+  },
+  "original_owner_result_not_rewritten": true,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\audit-g06-prefix265-02.py\", line 189, in main\n    seal.seal(SimpleNamespace(data_root=DATA,archive_id=ARCHIVE,attempt=output,role='analysis',seal_id=name,maximum_bytes=recipe['maximum_output_bytes'],maximum_files=10000))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py\", line 293, in seal\n    status = terminal(attempt, args.role)\n  File \"C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py\", line 177, in terminal\n    require(document.get(\"kind\") in (\"axone_retained_partial_main_evaluation_analysis\", \"axone_bound_runtime_node_group_execution\", \"axone_dendritic_policy_analysis\", \"axone_foundation_integration_analysis\", \"axone_source_binding_integration_analysis\", \"axone_binding_identity_analysis\", \"axone_factory_diagnostic_analysis\", \"axone_p1_sparse_baseline_analysis\",\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    \"axone_main_case_pipeline\", \"axone_main_matrix_dispatch\",\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<82 lines>...\n                                    \"axone_local_m4_evaluation_reader_analysis\") and\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            type(document.get(\"analysis_complete\")) is bool, \"analysis_not_terminal\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py\", line 17, in require\n    raise RuntimeError(reason)\nRuntimeError: analysis_not_terminal\n"
+}

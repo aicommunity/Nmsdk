@@ -1,0 +1,64 @@
+{
+  "kind": "axone_completed_g06_prefix_archive_registration",
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "numeric_audit_repeated": false,
+  "original_result_modified": false,
+  "original_owner_promoted": false,
+  "unit_checks": {
+    "tests_run": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "capacity_commit": {
+    "reserved_bytes": 82543902720,
+    "committed_bytes": 15021196139,
+    "capacity_bytes": 1500000000000,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "native_execution_attested": false
+  },
+  "source_producer_commit": "6d987c7dcf7220dc8c13a078f38b66e5f0630db7",
+  "actual_windows": 198,
+  "actual_samples": 5940198,
+  "pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-060-02\\pointer.archive.json",
+    "bytes": 791,
+    "sha256": "ebd7445201895ec7c36ae5809947f11f9e7d850e8b3a358cfdf18fea660977f5"
+  },
+  "original_numeric_result_record": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-060-02\\result.json",
+    "bytes": 409820,
+    "sha256": "d5843637fac480591229bb8f1f76c08eeea50318f9428e5563a2d0375186924d"
+  },
+  "original_numeric_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-124c720b-928d-41b0-96ec-ad4384797f41",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410314849967169",
+      "exit_filetime": "134410316117937254",
+      "kernel_time_100ns": "32500000",
+      "user_time_100ns": "1130781250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 126.85182320000604
+  },
+  "complete_Test_attested": false,
+  "native_execution_verified": false,
+  "classification_attested": false
+}
