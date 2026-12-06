@@ -64,6 +64,7 @@ NNeuronAxoneTimeLearner.cpp и Test_PulseLib_AxoneNativeProbe.cpp.
 - [Состав projection](Attempts/feedback-cohort248-source-files-01.json) и [входной Git-комплект](Attempts/feedback-cohort248-source-manifest-01.json).
 
 Конфиг и точные source records опубликованы в Bin/Configs. Эти проверки
-не исполняли модели,23 новых физических теста,153 весь инженерный набор,
-линковку или runtime. Для приёмки поведения и научных M=4 серий всё это
+не исполняли модели,23 новых физических теста или полный инженерный
+набор из153 проверок; линковка и runtime также не проверялись.
+Для приёмки поведения и научных M=4 серий всё это
 ещё нужно. Сборка244 и текущие P6 продолжают исходную работу.
