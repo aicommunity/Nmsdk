@@ -1,0 +1,22 @@
+{
+  "kind": "timelearner_native_test_gate_result",
+  "schema_version": 1,
+  "execution": "process_error",
+  "validity": "valid",
+  "assertion_status": "failed",
+  "reason": "complete_declared_test_inventory",
+  "inventory": {
+    "expected": 175,
+    "observed": 175,
+    "failed_test_ids": [
+      "AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion",
+      "AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+      "AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+      "AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain",
+      "AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain"
+    ],
+    "assertion_status": "failed",
+    "sha256": "49bd07e107b04633ea5529b3605efdbd395aed656846f4ee2125b1aebfde0707"
+  },
+  "scientific_verdict": null
+}
