@@ -11,6 +11,7 @@
 #include "NPulseSynapseCommon.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "../Support/ConsoleLikeInit.h"
+#include "../Support/AxoneBankFeedbackControl.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QDir>

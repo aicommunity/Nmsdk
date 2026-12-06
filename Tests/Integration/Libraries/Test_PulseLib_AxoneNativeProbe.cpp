@@ -29,6 +29,7 @@
 #include "NAxoneDelay.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "../Support/ConsoleLikeInit.h"
+#include "../Support/AxoneBankFeedbackControl.h"
 #include <QJsonArray>
 #include <type_traits>
 #include <QJsonDocument>

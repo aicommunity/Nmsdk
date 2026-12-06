@@ -3,7 +3,9 @@ protected:
     AxoneArborBindings bound;
     std::ostringstream interleavedCsv,jointCsv;
     unsigned sampleCount=0,jointSamples=0;
+    bool feedbackObserved=false;
     void Trace(const AxoneNativeSample& sample){
+        feedbackObserved|=sample.neuronOutput>.5;
         EXPECT_EQ(sample.tick,sampleCount++);interleavedCsv<<sample.tick<<','<<sample.time<<','<<sample.source;
         for(double value:sample.terminals)interleavedCsv<<','<<value;
         for(double value:sample.somas)interleavedCsv<<','<<value;
@@ -70,8 +72,12 @@ protected:
     std::function<void(const AxoneArborSample&)> JointSink(){return [this](const AxoneArborSample& sample){EXPECT_EQ(sample.tick,jointSamples++);JointRow(sample,jointCsv);};}
     void CompleteScale(unsigned count,bool local,bool different=false,bool mixed=false,
         AxoneLocalFeedbackMode feedback=AxoneLocalFeedbackMode::PhysicalTeacher,
-        Normalization normalization=Normalization::SynapseCount,unsigned budget=6,bool requireBank=false){
+        Normalization normalization=Normalization::SynapseCount,unsigned budget=6,bool requireBank=false,bool forbidBank=false){
         auto items=Plan(count,local,different,mixed,feedback,normalization,budget);
+        if(requireBank){NmsdkTests::ApplyAxoneBankFeedbackControl(bound.receivers[0].receiver);
+            auto& managed=std::get<AxoneManagedTrainingConfig>(items[0].training);
+            NmsdkTests::ConfigureAxoneBankFeedbackTolerance(managed);
+            Save("normalization-control.json",QJsonDocument(NmsdkTests::AxoneBankFeedbackControlDescription()).toJson());}
         AxoneArborInterleavedTraining training("interleaved_fixture",bound,items,JointSink());training.Start();DrainTraining(training);
         auto report=training.Report();ASSERT_TRUE(report["original_reference_barrier_complete"].toBool());
         const auto windows=report["presentations"].toArray();unsigned references=0;bool plasticity=false,bank=false;
@@ -84,6 +90,7 @@ protected:
             EXPECT_EQ(step["peer_transitions_applied"].toInt(),int(count-1));EXPECT_FALSE(step["references_recaptured"].toBool());
             plasticity|=step["tree_changed"].toBool();bank|=step["receiving_bank_changed"].toBool();}
         EXPECT_EQ(actors.size(),count);if(local)EXPECT_TRUE(plasticity);if(requireBank)EXPECT_TRUE(bank);
+        if(requireBank)EXPECT_TRUE(feedbackObserved);if(forbidBank)EXPECT_FALSE(bank);
         if(different){bool actualMatrixChange=false;for(const auto& value:report["source_packet_selections"].toArray())actualMatrixChange|=value.toObject()["matrix_changed"].toBool();EXPECT_TRUE(actualMatrixChange);}
         Joint(training);report=training.Report();Save("interleaved-training.json",QJsonDocument(report).toJson());
         EXPECT_FALSE(report["sessions_restarted"].toBool());EXPECT_FALSE(report["classifier_accepted"].toBool());
@@ -104,6 +111,8 @@ TEST_F(AxoneArborInterleavedTrainingCheck, ReceiverDrivenFeedbackNeedsNoTeacherR
 TEST_F(AxoneArborInterleavedTrainingCheck, ManagedAndLocalAlgorithmsShareOneClosedStepSchedule){CompleteScale(2,false,true,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes){CompleteScale(2,false,false,true,AxoneLocalFeedbackMode::PhysicalTeacher,Normalization::SynapseCount,64,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes){CompleteScale(2,false,false,true,AxoneLocalFeedbackMode::PhysicalTeacher,Normalization::TipResistance,64,true);}
+TEST_F(AxoneArborInterleavedTrainingCheck, PassiveNsInterleavingDoesNotInventAReceivingBankWrite){CompleteScale(2,false,false,true,AxoneLocalFeedbackMode::PhysicalTeacher,Normalization::SynapseCount,64,false,true);}
+TEST_F(AxoneArborInterleavedTrainingCheck, PassiveRsInterleavingDoesNotInventAReceivingBankWrite){CompleteScale(2,false,false,true,AxoneLocalFeedbackMode::PhysicalTeacher,Normalization::TipResistance,64,false,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier){
     auto plan=Plan(2,true,true);AxoneArborInterleavedTraining training("early_barrier",bound,plan);training.Start();
     ASSERT_TRUE(training.Next());EXPECT_THROW(training.CompleteTraining(),std::invalid_argument);Open(training);

@@ -8,7 +8,9 @@ protected:
     std::vector<UEPtr<NNeuronAxoneTimeLearner>> nodes;
     std::vector<bool> managed;
     std::ostringstream rawWindow;unsigned windowSerial=0,samples=0;
+    bool feedbackObserved=false;
     void Trace(const AxoneNativeSample& sample){
+        feedbackObserved|=sample.neuronOutput>.5;
         EXPECT_EQ(sample.tick,samples++);rawWindow<<sample.tick<<','<<sample.time<<','<<sample.source;
         for(double value:sample.terminals)rawWindow<<','<<value;
         for(double value:sample.somas)rawWindow<<','<<value;
@@ -24,12 +26,16 @@ protected:
         for(const auto& item:cohort->Controllers())nodes.push_back(item.controller);managed={false,false};
         for(unsigned i=0;i<2;++i)nodes[i]->BeginLocalTraining("local_"+std::to_string(i),cohort->Feedback(bound.receivers[i].id),plan.training[i]);
     }
-    void Managed(Normalization normalization=Normalization::SynapseCount,bool mixed=false){
-        bound=PrivateArbor(2);auto items=Items(bound);auto local=FeedbackPlan(bound);
+    void Managed(Normalization normalization=Normalization::SynapseCount,bool mixed=false,bool physicalBankControl=false){
+        bound=PrivateArbor(2);
+        if(physicalBankControl){NmsdkTests::ApplyAxoneBankFeedbackControl(bound.receivers[0].receiver);
+            Save("normalization-control.json",QJsonDocument(NmsdkTests::AxoneBankFeedbackControlDescription()).toJson());}
+        auto items=Items(bound);auto local=FeedbackPlan(bound);
         std::vector<AxoneArborTrainingControllerSpec> specs;std::vector<AxoneArborTrainingFeedbackSpec> feedback;
         for(unsigned i=0;i<2;++i){auto spec=items[i].controller;spec.controllerName="Private_"+spec.receiverId;
             spec.maximumPresentations=64;items[i].training.maximumPresentations=64;items[i].training.normalization=normalization;
             items[i].training.tolerances.amplitudeAbsolute=0.;items[i].training.tolerances.amplitudeRelative=0.;
+            if(physicalBankControl&&i==0)NmsdkTests::ConfigureAxoneBankFeedbackTolerance(items[i].training);
             items[i].training.onSample=[this](const AxoneNativeSample& sample){Trace(sample);rawWindow<<'\n';};
             if(mixed&&i==1){spec.controllerVersion=3;spec.maximumPresentations=7;feedback.push_back(local.feedback[i]);
                 local.training[i].maximumPresentations=7;local.training[i].learningPresentations=3;local.training[i].plasticityEnabled=true;
@@ -67,15 +73,18 @@ protected:
         EXPECT_EQ(proof->Report()["peer_transitions_applied"].toInt(),1);EXPECT_FALSE(proof->Report()["native_execution_attested"].toBool());
         return proof;
     }
-    void SaveCohort(){Save("private-peer-cohort.json",QJsonDocument(cohort->Report()).toJson());}
-    void BankStep(Normalization normalization){
-        Managed(normalization,true);References();bool bank=false;
+    void SaveCohort(bool controllers=false){Save("private-peer-cohort.json",QJsonDocument(cohort->Report()).toJson());
+        if(controllers){Save("private-actor-training.json",QJsonDocument(Report(0)).toJson());
+            Save("private-peer-training.json",QJsonDocument(Report(1)).toJson());}}
+    void BankStep(Normalization normalization,bool physicalBankControl=true){
+        Managed(normalization,true,physicalBankControl);References();bool bank=false;
         for(unsigned i=0;i<12&&!bank;++i){const auto report=Report(0);if(report["state"]==QJsonValue("Exact")||report["state"]==QJsonValue("BudgetExhausted")||report["state"]==QJsonValue("OutsideTolerance"))break;
             bank=Step(0)->Report()["receiving_bank_changed"].toBool();}
-        EXPECT_TRUE(bank);EXPECT_EQ(Report(1)["actual_presentations"].toInt(),2);
-        // The retained receiver's real Ns/Rs bank has changed; this next local
-        // window must use the same old reference family and actual feedback.
-        EXPECT_NO_THROW(Step(1));SaveCohort();
+        if(physicalBankControl){EXPECT_TRUE(bank);EXPECT_TRUE(feedbackObserved);}
+        else{EXPECT_FALSE(bank);EXPECT_EQ(Report(0)["state"],QJsonValue("Exact"));}
+        EXPECT_EQ(Report(1)["actual_presentations"].toInt(),2);
+        // The original paused local peer resumes with its old references.
+        EXPECT_NO_THROW(Step(1));SaveCohort(true);
     }
     void TearDown()override{
         if(cohort){try{cohort->Cancel("private_fixture_closed");}catch(...){}cohort.reset();}
@@ -103,6 +112,8 @@ TEST_F(AxonePrivatePeerContinuationCheck, ManagedNsRoundsRetainTheOriginalRefere
 TEST_F(AxonePrivatePeerContinuationCheck, ManagedRsRoundsRetainTheOriginalReferencesAndSearchBudget){Managed(Normalization::TipResistance);References();Step(0);Step(1);SaveCohort();}
 TEST_F(AxonePrivatePeerContinuationCheck, ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver){BankStep(Normalization::SynapseCount);}
 TEST_F(AxonePrivatePeerContinuationCheck, ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver){BankStep(Normalization::TipResistance);}
+TEST_F(AxonePrivatePeerContinuationCheck, PassiveNsExactResumesThePeerWithoutInventingABankWrite){BankStep(Normalization::SynapseCount,false);}
+TEST_F(AxonePrivatePeerContinuationCheck, PassiveRsExactResumesThePeerWithoutInventingABankWrite){BankStep(Normalization::TipResistance,false);}
 TEST_F(AxonePrivatePeerContinuationCheck, AForeignSourceChangeCannotIssueAPeerWitness){
     Local();References();cohort->BeginPrivateStep(bound.receivers[0].id);Window(0);source->Amplitude=2.;const auto time=environment->GetTime().GetTime();
     EXPECT_THROW(cohort->FinishPrivateStep(),std::invalid_argument);EXPECT_TRUE(cohort->RecoveryRequired());

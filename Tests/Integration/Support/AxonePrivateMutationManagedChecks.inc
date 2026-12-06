@@ -6,6 +6,22 @@ using PrivateReceiptList=decltype(std::declval<const NNeuronAxoneTimeLearner&>()
 static_assert(std::is_same_v<PrivateReceiptList::value_type,std::shared_ptr<const AxonePrivateMutationReceipt>>);
 class AxonePrivateMutationManagedCheck:public AxoneManagedTrainingCheck {
 protected:
+    bool feedbackObserved=false;
+    void PhysicalBankControl(Normalization normalization){
+        NmsdkTests::ApplyAxoneBankFeedbackControl(receiver);
+        auto c=Configuration(64,normalization);NmsdkTests::ConfigureAxoneBankFeedbackTolerance(c);
+        const auto original=c.onSample;c.onSample=[this,original](const AxoneNativeSample& sample){
+            original(sample);feedbackObserved|=sample.neuronOutput>.5;};
+        Save("normalization-control.json",QJsonDocument(NmsdkTests::AxoneBankFeedbackControlDescription()).toJson());
+        Start(c);Run();CheckJournal(true);EXPECT_TRUE(feedbackObserved);
+    }
+    void PassiveNoBankControl(Normalization normalization){
+        auto c=Configuration(64,normalization);c.tolerances.amplitudeAbsolute=0.;c.tolerances.amplitudeRelative=0.;
+        Start(c);const auto report=Run();CheckJournal();EXPECT_EQ(report["state"],QJsonValue("Exact"));
+        for(const auto& receipt:trainer->PrivateMutationReceipts())EXPECT_EQ(receipt->Report()["transaction"],QJsonValue("terminal_delays"));
+        for(const auto& value:report["journal"].toArray()){const auto row=value.toObject();
+            if(row["kind"]==QJsonValue("candidate_measurement"))EXPECT_DOUBLE_EQ(row["amplitude_residual"].toDouble(),0.);}
+    }
     void CheckJournal(bool requireBanks=false){
         const auto time=environment->GetTime().GetTime();const auto physical=InspectAxoneNativeModel(
             AxoneNativeProbeBindings{model,dataset,tree,receiver,{{"axon_first","first","Dendrite1_1","Soma1"},{"axon_last","last","Dendrite2_1","Soma2"}}});
@@ -22,7 +38,13 @@ protected:
             else{EXPECT_EQ(row["transaction"],QJsonValue("receiving_banks"));banks=true;EXPECT_EQ(row["before_tree"],row["after_tree"]);}
             treeAfter=row["after_tree"].toString();receiverAfter=row["after_receiver"].toString();
         }
-        EXPECT_TRUE(delays);if(requireBanks)EXPECT_TRUE(banks);
+        EXPECT_TRUE(delays);if(requireBanks){EXPECT_TRUE(banks);bool measuredBankProposal=false;
+            for(const auto& value:report["journal"].toArray()){const auto row=value.toObject();
+                if(row["kind"]==QJsonValue("candidate_measurement")&&row["within_timing"].toBool()&&
+                    !row["within_amplitude"].toBool()&&row["parameter_changed"].toBool()&&
+                    (row.contains("synapses")||row.contains("resistance"))){
+                    measuredBankProposal=true;EXPECT_NE(row["amplitude_residual"].toDouble(),0.);}}
+            EXPECT_TRUE(measuredBankProposal);}
         EXPECT_FALSE(trainer->IsPrivateMutationOpen());EXPECT_FALSE(trainer->PrivateMutationRecoveryRequired());
         EXPECT_EQ(environment->GetTime().GetTime(),time);EXPECT_EQ(trainer->ManagedTrainingReport(),report);
         EXPECT_EQ(InspectAxoneNativeModel(AxoneNativeProbeBindings{model,dataset,tree,receiver,
@@ -33,11 +55,13 @@ protected:
 TEST_F(AxonePrivateMutationManagedCheck, RealNsDelayEditsHaveContiguousImmutableReceipts){Start(Configuration());Run();CheckJournal();}
 TEST_F(AxonePrivateMutationManagedCheck, RealRsDelayEditsPreserveTheReceivingReference){Start(Configuration(32,Normalization::TipResistance));Run();CheckJournal();}
 TEST_F(AxonePrivateMutationManagedCheck, ActualNsNormalizationWritesHaveADistinctDomain){
-    auto c=Configuration(64);c.tolerances.amplitudeAbsolute=0.;c.tolerances.amplitudeRelative=0.;Start(c);Run();CheckJournal(true);
+    PhysicalBankControl(Normalization::SynapseCount);
 }
 TEST_F(AxonePrivateMutationManagedCheck, ActualRsNormalizationWritesHaveADistinctDomain){
-    auto c=Configuration(64,Normalization::TipResistance);c.tolerances.amplitudeAbsolute=0.;c.tolerances.amplitudeRelative=0.;Start(c);Run();CheckJournal(true);
+    PhysicalBankControl(Normalization::TipResistance);
 }
+TEST_F(AxonePrivateMutationManagedCheck, PassiveNsExactDoesNotInventAReceivingBankMutation){PassiveNoBankControl(Normalization::SynapseCount);}
+TEST_F(AxonePrivateMutationManagedCheck, PassiveRsExactDoesNotInventAReceivingBankMutation){PassiveNoBankControl(Normalization::TipResistance);}
 TEST_F(AxonePrivateMutationManagedCheck, AForeignParameterEditDoesNotCreateATrustedReceipt){
     Start(Configuration());auto delay=tree->GetComponentL<NAxoneDelay>("First.Delay1",true);ASSERT_TRUE(delay);
     delay->DelayTime=.003;delay->Build();EXPECT_THROW(trainer->NextManagedPresentation(),std::invalid_argument);
