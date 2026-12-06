@@ -44,9 +44,9 @@ def inventory(roots, output, *, excluded=(), minimum_free_bytes=0,
     con.executescript('''
       PRAGMA journal_mode=WAL;
       PRAGMA synchronous=NORMAL;
-      CREATE TABLE roots(id INTEGER PRIMARY KEY,path TEXT UNIQUE,dev INTEGER,ino TEXT);
+      CREATE TABLE roots(id INTEGER PRIMARY KEY,path TEXT UNIQUE,dev TEXT,ino TEXT);
       CREATE TABLE entries(root_id INTEGER,path TEXT,kind TEXT,size INTEGER,
-        allocated INTEGER,dev INTEGER,ino TEXT,nlink INTEGER,mtime_ns INTEGER,
+        allocated INTEGER,dev TEXT,ino TEXT,nlink INTEGER,mtime_ns INTEGER,
         ctime_ns INTEGER,mode INTEGER,suffix TEXT,link_text TEXT,
         PRIMARY KEY(root_id,path));
       CREATE TABLE exclusions(root_id INTEGER,path TEXT,reason TEXT);
@@ -70,7 +70,7 @@ def inventory(roots, output, *, excluded=(), minimum_free_bytes=0,
         for root_id, root in enumerate(sources):
             initial = root.stat()
             con.execute('INSERT INTO roots VALUES(?,?,?,?)',
-                        (root_id, str(root), initial.st_dev, str(initial.st_ino)))
+                        (root_id, str(root), str(initial.st_dev), str(initial.st_ino)))
             stack = [root]
             while stack:
                 parent = stack.pop()
@@ -83,7 +83,10 @@ def inventory(roots, output, *, excluded=(), minimum_free_bytes=0,
                                     (root_id, path.relative_to(root).as_posix(), 'explicit_exclusion'))
                                 continue
                             try:
-                                s = item.stat(follow_symlinks=False)
+                                # Windows DirEntry.stat may cache st_dev/st_ino=0.
+                                # Use the actual file identity for volume boundaries
+                                # and physical allocation accounting (also on NTFS).
+                                s = path.lstat() if os.name == 'nt' else item.stat(follow_symlinks=False)
                                 relative = path.relative_to(root).as_posix()
                                 reparse = bool(getattr(s, 'st_file_attributes', 0) & 1024)
                                 kind = ('link' if stat.S_ISLNK(s.st_mode) else
@@ -92,7 +95,7 @@ def inventory(roots, output, *, excluded=(), minimum_free_bytes=0,
                                 link = os.readlink(path) if kind == 'link' else None
                                 allocated = getattr(s, 'st_blocks', 0)*512 if os.name == 'posix' else None
                                 con.execute('INSERT INTO entries VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                                    (root_id, relative, kind, s.st_size, allocated, s.st_dev,
+                                    (root_id, relative, kind, s.st_size, allocated, str(s.st_dev),
                                      str(s.st_ino), s.st_nlink, s.st_mtime_ns, s.st_ctime_ns,
                                      s.st_mode, path.suffix.lower(), link))
                                 if kind == 'directory':
