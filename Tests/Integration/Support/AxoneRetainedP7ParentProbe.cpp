@@ -70,17 +70,71 @@ Fixture Load(const QDir& data,const QJsonObject& row){
     value.lock=Artifact(data,native,folder,value.study,"pre-test-lock.json");value.archive=Artifact(data,native,folder,value.study,"post-cal-archive.json");
     value.corpus=Artifact(data,native,folder,value.study,"corpus.json");return value;
 }
+QJsonObject Binding(const Fixture& value){
+    const QJsonObject fakePointer{{"archive_relative","Seals/metadata-fixture-not-evidence/pointer.archive.json"},{"bytes",100},{"sha256",QString(64,'a')},{"manifest_sha256",QString(64,'b')}};
+    const QJsonObject fakeCatalog{{"kind","axone_distributed_main_completion_reference"},{"schema_version",1},{"complete_original_runtime_attestation",false},
+        {"original_runtime_uncertainty_preserved",true},{"reader_producer_root",QString(40,'a')},{"pointer",fakePointer}};
+    const QJsonObject evidence{{"kind","axone_retained_main_p6_parent_evidence"},{"schema_version",1},{"original_root_commit","0af2f8e0f6a6b10e2d2a55b6dd1eed0965b0f49e"},
+        {"continuation_root_commit","63e99adf89d52de7105113ad8878ad35d3f44142"},{"original_native_execution_verified",false},{"composite_native_execution_verified",false},
+        {"new_tail_native_execution_verified",true},{"original_runtime_uncertainty_preserved",true},{"pointers",value.pointers},{"completed_main_catalog",fakeCatalog}};
+    return QJsonObject{{"kind","axone_robustness_frozen_parent_binding"},{"schema_version",2},{"evidence_kind","retained_main_composite"},{"source_family","P4"},
+        {"model_id",value.condition["id"]},{"span_ms",100},{"classifier_accepted_before_test",false},{"evaluation_native_pointer",value.pointers["tail_native_pointer"]},
+        {"evaluation_analysis_pointer",value.pointers["tail_analysis_pointer"]},{"retained_parent_evidence",evidence}};
+}
+struct RuntimeFixture {
+    Fixture parent;QJsonObject c,binding,plan,partition,corpus;
+    void Validate()const{NmsdkTests::AxoneRetainedP7Plan::Runtime(c,binding,plan,partition,corpus,parent.lock,parent.tail,parent.archive,parent.study,
+        parent.corpus,parent.condition,parent.original,parent.partial);}
+};
+RuntimeFixture MakeRuntime(const Fixture& parent,const QDir& root,unsigned ordinal=0){
+    RuntimeFixture value;value.parent=parent;value.binding=Binding(parent);const QString base="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/";
+    value.plan=Json(Read(root.filePath(base+"all-spans-robustness-execution-source-v1/span100_f20000.json")));
+    value.partition=Json(Read(root.filePath(base+"window-batch-source-v1/span100_f20000.json")));
+    value.corpus=Json(Read(root.filePath(value.plan["corpus_record"].toObject()["workspace_path"].toString())));
+    const auto batches=value.partition["batches"].toArray();Need(ordinal<unsigned(batches.size()),"retained_probe_batch_ordinal");const auto batch=batches[int(ordinal)].toObject();
+    value.c={{"kind","axone_robustness_window_batch_configuration"},{"schema_version",1},{"runtime_execution_allowed",true},
+        {"id",parent.condition["id"].toString()+"__"+batch["id"].toString()},{"model_id",parent.condition["id"]},{"batch_id",batch["id"]},
+        {"data_root","E:\\Nmsdk-AxoneTimeLearner-Data"},{"plan_record",value.partition["execution_plan_record"]},{"corpus_record",value.plan["corpus_record"]},
+        {"group_indices",batch["group_indices"]},{"samples",batch["samples"]},{"root_windows",batch["root_windows"]}};return value;
+}
+QJsonObject CatalogFixture(const Fixture& first,const QJsonObject& originalPlan){
+    const auto expected=ExpectedCases(originalPlan);QJsonArray groups,rows;
+    for(int i=1;i<=25;++i){QJsonArray cases;for(int j=0;j<10;++j)cases.append(expected[i*10+j]);
+        groups.append(QJsonObject{{"group_ordinal",i},{"cases",cases},{"execution_node","AQUA3060"},{"all_owned_jobs_closed",true}});}
+    const unsigned oldCounts[]={229,233,230,230,225,223,229,228,228,228};
+    for(int i=0;i<260;++i){const auto name=expected[i].toString();const auto span=QRegularExpression("^axone_span(25|50|100|200|480)_").match(name).captured(1).toInt();
+        QJsonObject row{{"case_id",name},{"span_ms",span},{"complete_numeric_observations",true},{"classifier_accepted_before_test",false},{"diagnostic_evaluation",true},
+            {"source_training_complete",true},{"source_training_native_execution_verified",true},{"training_parent_provenance","direct_training_v1"},
+            {"actual_windows",283},{"actual_samples",283*30001},{"calibration",first.partial["calibration"]},
+            {"independent_counts",first.tail["independent_counts"]},{"historical_counts",first.tail["historical_counts"]}};
+        if(i<10){auto refs=first.pointers;for(const auto& key:{"post_cal_archive","pre_test_lock","original_configuration_record","corpus_record"})refs[key]=first.condition[key];
+            row["evidence_kind"]="retained_composite";row["original_root_commit"]="0af2f8e0f6a6b10e2d2a55b6dd1eed0965b0f49e";
+            row["continuation_root_commit"]="63e99adf89d52de7105113ad8878ad35d3f44142";row["original_native_execution_verified"]=false;
+            row["composite_native_execution_verified"]=false;row["new_tail_native_execution_verified"]=true;row["original_runtime_uncertainty_preserved"]=true;row["references"]=refs;
+            row["quantities"]=QJsonObject{{"original_windows",int(oldCounts[i])},{"new_windows",int(283-oldCounts[i])},{"complete_windows",283},
+                {"original_samples",int(oldCounts[i]*30001)},{"new_samples",int((283-oldCounts[i])*30001)},{"complete_samples",283*30001}};
+        }else{row["evidence_kind"]="direct_main";row["compiled_root_commit"]="b80d969ba8fdd93227673bb6a48047aa28b70c42";
+            row["original_native_execution_verified"]=true;row["group_ordinal"]=i/10;row["execution_node"]="AQUA3060";}
+        rows.append(row);}
+    return QJsonObject{{"kind","axone_completed_distributed_main_evaluation_matrix"},{"schema_version",1},{"analysis_complete",true},{"evaluation_matrix_complete",true},
+        {"models_executed_by_reader",false},{"training_repeated",false},{"original_g00_repeated",false},{"complete_original_runtime_attestation",false},
+        {"original_runtime_uncertainty_preserved",true},{"reader_producer_root",QString(40,'a')},{"reader_canonical_lf_sha256",QString(64,'a')},{"cases",rows},{"groups",groups}};
+}
 void Check(const QString& name,bool passed){Need(passed,"retained_probe_check_failed");checks.append(name);}
 template<class Change>void Reject(const char* name,const Fixture& original,Change change){auto value=original;change(value);bool rejected=false;
     try{value.Validate();}catch(const std::runtime_error&){rejected=true;}Check(name,rejected);}
+template<class F>void ExpectReject(const char* name,F operation){bool rejected=false;try{operation();}catch(const std::runtime_error&){rejected=true;}Check(name,rejected);}
 }
 int main(int argc,char** argv){try{
-    Need(argc==3,"retained_probe_data_and_join_required");const QDir data(QString::fromLocal8Bit(argv[1]));
+    Need(argc==4,"retained_probe_data_join_and_source_required");const QDir data(QString::fromLocal8Bit(argv[1])),root(QString::fromLocal8Bit(argv[3]));
     Need(data.canonicalPath().compare("E:/Nmsdk-AxoneTimeLearner-Data",Qt::CaseInsensitive)==0,"retained_probe_authoritative_root");
     const auto join=Json(Read(QString::fromLocal8Bit(argv[2])));Need(join["finished"]==QJsonValue(true) && join["complete"]==QJsonValue(true),"retained_probe_closed_join");
     const auto rows=join["cases"].toArray();Need(rows.size()==10,"retained_probe_all_ten");Fixture first;QSet<QString> seen;
+    unsigned runtimeBatches=0;
     for(int i=0;i<rows.size();++i){auto value=Load(data,rows[i].toObject());value.Validate();const auto id=value.condition["id"].toString();
-        Need(!seen.contains(id),"retained_probe_repeated_case");seen.insert(id);Check("actual_parent_"+id,true);if(i==0)first=value;}
+        Need(!seen.contains(id),"retained_probe_repeated_case");seen.insert(id);Check("actual_parent_"+id,true);
+        for(unsigned batch=0;batch<54;++batch){MakeRuntime(value,root,batch).Validate();++runtimeBatches;}
+        Check("schema2_all54_batches_"+id,true);if(i==0)first=value;}
     Reject("original_native_not_promoted",first,[](Fixture& x){x.partial["native_execution_verified"]=true;});
     Reject("composite_native_not_promoted",first,[](Fixture& x){x.tail["composite_native_execution_verified"]=true;});
     Reject("new_tail_capture_required",first,[](Fixture& x){x.tail["new_native_execution_verified"]=false;});
@@ -92,15 +146,7 @@ int main(int argc,char** argv){try{
     Reject("different_original_train_rejected",first,[](Fixture& x){auto train=x.original["training_binding"].toObject();auto pointer=train["native_pointer"].toObject();pointer["manifest_sha256"]=QString(64,'0');train["native_pointer"]=pointer;x.original["training_binding"]=train;});
     Reject("changed_postcal_graph_rejected",first,[](Fixture& x){x.archive["physical_identity"]=QJsonObject();});
     Reject("different_frequency_rejected",first,[](Fixture& x){x.corpus["frequency_hz"]=40000;});
-    const QJsonObject fakeCatalogPointer{{"archive_relative","Seals/metadata-fixture-not-evidence/pointer.archive.json"},{"bytes",100},{"sha256",QString(64,'a')},{"manifest_sha256",QString(64,'b')}};
-    const QJsonObject fakeCatalog{{"kind","axone_distributed_main_completion_reference"},{"schema_version",1},{"complete_original_runtime_attestation",false},
-        {"original_runtime_uncertainty_preserved",true},{"reader_producer_root",QString(40,'a')},{"pointer",fakeCatalogPointer}};
-    QJsonObject evidence{{"kind","axone_retained_main_p6_parent_evidence"},{"schema_version",1},{"original_root_commit","0af2f8e0f6a6b10e2d2a55b6dd1eed0965b0f49e"},
-        {"continuation_root_commit","63e99adf89d52de7105113ad8878ad35d3f44142"},{"original_native_execution_verified",false},{"composite_native_execution_verified",false},
-        {"new_tail_native_execution_verified",true},{"original_runtime_uncertainty_preserved",true},{"pointers",first.pointers},{"completed_main_catalog",fakeCatalog}};
-    QJsonObject binding{{"kind","axone_robustness_frozen_parent_binding"},{"schema_version",2},{"evidence_kind","retained_main_composite"},{"source_family","P4"},
-        {"model_id",first.condition["id"]},{"span_ms",100},{"classifier_accepted_before_test",false},{"evaluation_native_pointer",first.pointers["tail_native_pointer"]},
-        {"evaluation_analysis_pointer",first.pointers["tail_analysis_pointer"]},{"retained_parent_evidence",evidence}};
+    QJsonObject binding=Binding(first),evidence=binding["retained_parent_evidence"].toObject(),fakeCatalog=evidence["completed_main_catalog"].toObject();
     Shape(binding);Check("schema2_shape_is_not_catalog_admission",true);
     auto changed=binding;changed["evaluation_native_pointer"]=first.pointers["original_native_pointer"];bool rejected=false;
     try{Shape(changed);}catch(const std::runtime_error&){rejected=true;}Check("original_not_renamed_to_tail",rejected);
@@ -108,10 +154,45 @@ int main(int argc,char** argv){try{
     try{Shape(changed);}catch(const std::runtime_error&){rejected=true;}Check("global_original_attestation_not_promoted",rejected);
     auto status=first.oldStatus;status["native_checks_passed"]=true;rejected=false;
     try{OriginalFailedPointerStatus(status);}catch(const std::runtime_error&){rejected=true;}Check("original_pointer_stays_failed",rejected);
-    Need(checks.size()==26,"retained_probe_exact_checks");QString loadedQt;
+    const auto runtime=MakeRuntime(first,root);
+    ExpectReject("schema2_dropped_batch_group_rejected",[&]{auto x=runtime;auto a=x.c["group_indices"].toArray();a.removeLast();x.c["group_indices"]=a;x.Validate();});
+    ExpectReject("schema2_wrong_sample_count_rejected",[&]{auto x=runtime;x.c["samples"]=1;x.Validate();});
+    ExpectReject("schema2_changed_corpus_rejected",[&]{auto x=runtime;x.corpus["nominal_target_exact"]=QJsonObject();x.Validate();});
+    ExpectReject("schema2_wrong_span_rejected",[&]{auto x=runtime;x.binding["span_ms"]=25;x.Validate();});
+    ExpectReject("schema2_different_selected_model_rejected",[&]{auto x=runtime;x.c["model_id"]="other";x.Validate();});
+    ExpectReject("schema2_missing_window_reset_rejected",[&]{auto x=runtime;auto groups=x.plan["groups"].toArray();auto group=groups[0].toObject();auto rows=group["windows"].toArray();auto row=rows[0].toObject();row["reset_before_window"]=false;rows[0]=row;group["windows"]=rows;groups[0]=group;x.plan["groups"]=groups;x.Validate();});
+    const auto originalPlan=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-matrix-26x10-v1/plan.json"))),catalog=CatalogFixture(first,originalPlan);
+    const auto selected=Catalog(catalog,binding,originalPlan);Check("catalog_shape_is_not_actual_Native_admission",true);
+    ExpectReject("catalog_missing_case_rejected",[&]{auto v=catalog;auto a=v["cases"].toArray();a.removeLast();v["cases"]=a;Catalog(v,binding,originalPlan);});
+    ExpectReject("catalog_duplicate_case_rejected",[&]{auto v=catalog;auto a=v["cases"].toArray();a[1]=a.at(0);v["cases"]=a;Catalog(v,binding,originalPlan);});
+    ExpectReject("catalog_missing_group_rejected",[&]{auto v=catalog;auto a=v["groups"].toArray();a.removeLast();v["groups"]=a;Catalog(v,binding,originalPlan);});
+    ExpectReject("catalog_unclosed_group_rejected",[&]{auto v=catalog;auto a=v["groups"].toArray();auto g=a[0].toObject();g["all_owned_jobs_closed"]=false;a[0]=g;v["groups"]=a;Catalog(v,binding,originalPlan);});
+    ExpectReject("catalog_old_native_promotion_rejected",[&]{auto v=catalog;auto a=v["cases"].toArray();auto r=a[0].toObject();r["original_native_execution_verified"]=true;a[0]=r;v["cases"]=a;Catalog(v,binding,originalPlan);});
+    ExpectReject("catalog_classifier_promotion_rejected",[&]{auto v=catalog;auto a=v["cases"].toArray();auto r=a[0].toObject();r["classifier_accepted_before_test"]=true;a[0]=r;v["cases"]=a;Catalog(v,binding,originalPlan);});
+    ExpectReject("catalog_different_selected_pointer_rejected",[&]{auto b=binding;auto e=b["retained_parent_evidence"].toObject();auto refs=e["pointers"].toObject();auto p=refs["original_native_pointer"].toObject();p["sha256"]=QString(64,'0');refs["original_native_pointer"]=p;e["pointers"]=refs;b["retained_parent_evidence"]=e;Catalog(catalog,b,originalPlan);});
+    ExpectReject("catalog_changed_original_plan_rejected",[&]{auto p=originalPlan;auto groups=p["groups"].toArray();auto g=groups[0].toObject();auto a=g["condition_ids"].toArray();a[0]="other_case";g["condition_ids"]=a;groups[0]=g;p["groups"]=groups;Catalog(catalog,binding,p);});
+    ExpectReject("catalog_wrong_direct_kernel_rejected",[&]{auto v=catalog;auto a=v["cases"].toArray();auto r=a[10].toObject();r["compiled_root_commit"]="wrong";a[10]=r;v["cases"]=a;Catalog(v,binding,originalPlan);});
+    QJsonArray queueGroups;for(int i=1;i<=25;++i)queueGroups.append(QJsonObject{{"group_ordinal",i},{"phase","complete"}});
+    const QJsonObject queue{{"kind","axone_peer_main_dynamic_queue"},{"finished",true},{"complete",true},{"compiled_root_commit","b80d969ba8fdd93227673bb6a48047aa28b70c42"},{"groups",queueGroups}};
+    const QJsonObject closedJob{{"execution","completed"},{"validity","valid"},{"returncode",0},{"all_processes_closed",true},{"descendants_terminated",false}};
+    QJsonArray tailCases;const auto expected=ExpectedCases(originalPlan);for(int i=0;i<10;++i)tailCases.append(QJsonObject{{"case_id",expected[i]},{"native_checks_passed",true},{"reader_complete",true},{"reader_owned_job",closedJob}});
+    const QJsonObject owner{{"kind","axone_retained_main_group_owner"},{"finished",true},{"complete",true},{"all_owned_worker_jobs_closed",true},
+        {"original_native_execution_verified",false},{"original_runtime_uncertainty_preserved",true},{"training_repeated",false},{"calibration_repeated",false},{"cases",tailCases}};
+    Control(0,queue,originalPlan);Check("queue_control_shape_only_supported",true);Control(1,owner,originalPlan);Check("retained_control_shape_only_supported",true);
+    ExpectReject("incomplete_queue_control_rejected",[&]{auto v=queue;v["finished"]=false;Control(0,v,originalPlan);});
+    ExpectReject("duplicate_queue_group_rejected",[&]{auto v=queue;auto a=v["groups"].toArray();a[1]=a.at(0);v["groups"]=a;Control(0,v,originalPlan);});
+    ExpectReject("tail_owner_original_promotion_rejected",[&]{auto v=owner;v["original_native_execution_verified"]=true;Control(1,v,originalPlan);});
+    ExpectReject("terminated_tail_reader_rejected",[&]{auto v=owner;auto a=v["cases"].toArray();auto r=a[0].toObject();auto j=r["reader_owned_job"].toObject();j["descendants_terminated"]=true;r["reader_owned_job"]=j;a[0]=r;v["cases"]=a;Control(1,v,originalPlan);});
+    ExpectReject("missing_tail_reader_rejected",[&]{auto v=owner;auto a=v["cases"].toArray();a.removeLast();v["cases"]=a;Control(1,v,originalPlan);});
+    SelectedOutcome(selected,first.condition,first.original,first.partial,first.tail);Check("catalog_selected_observations_bound",true);
+    ExpectReject("catalog_different_counts_rejected",[&]{auto v=selected;v["independent_counts"]=QJsonObject();SelectedOutcome(v,first.condition,first.original,first.partial,first.tail);});
+    ExpectReject("catalog_different_physical_archive_rejected",[&]{auto v=selected;auto r=v["references"].toObject();r["post_cal_archive"]=QJsonObject();v["references"]=r;SelectedOutcome(v,first.condition,first.original,first.partial,first.tail);});
+    ExpectReject("catalog_different_train_status_rejected",[&]{auto v=selected;v["source_training_complete"]=false;SelectedOutcome(v,first.condition,first.original,first.partial,first.tail);});
+    const auto liveQueue=Json(Read(ControlPath(0)));ExpectReject("actual_unclosed_main_queue_blocks_CPP_admission",[&]{Control(0,liveQueue,originalPlan);});
+    Need(checks.size()==64 && runtimeBatches==540,"retained_probe_exact_checks");QString loadedQt;
 #ifdef Q_OS_WIN
     wchar_t module[32768];const auto n=GetModuleFileNameW(GetModuleHandleW(L"Qt5Core.dll"),module,32768);Need(n>0 && n<32768,"retained_probe_qt_capture");loadedQt=QString::fromWCharArray(module,int(n));
 #endif
     std::cout<<QJsonDocument(QJsonObject{{"kind","axone_retained_p7_parent_metadata_probe"},{"checks",checks},{"checks_passed",checks.size()},
-        {"actual_retained_parents",10},{"models_created",0},{"P7_native_binding_admitted",false},{"global_catalog_fixture_is_source_only",true},{"loaded_qt_core",loadedQt}}).toJson(QJsonDocument::Compact).constData()<<'\n';return 0;
+        {"actual_retained_parents",10},{"schema2_batches_checked",int(runtimeBatches)},{"models_created",0},{"P7_native_binding_admitted",false},{"global_catalog_fixture_is_source_only",true},{"loaded_qt_core",loadedQt}}).toJson(QJsonDocument::Compact).constData()<<'\n';return 0;
 }catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}}

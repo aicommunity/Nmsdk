@@ -100,13 +100,25 @@ inline void PointerStatus(const QJsonObject& status,bool native){
             "P7_closed_native_parent_required");
     }else Need(status["role"]==QJsonValue("analysis") && status["analysis_complete"]==QJsonValue(true),"P7_independent_parent_required");
 }
-inline void Runtime(const QJsonObject& c,const QJsonObject& binding,const QJsonObject& plan,const QJsonObject& partition,const QJsonObject& corpus,
-    const QJsonObject& lock,const QJsonObject& analysis,const QJsonObject& archive,const QJsonObject& nativeStudy,const QJsonObject& p6Corpus){
+inline void RuntimeWindows(const QJsonObject& c,const QJsonObject& plan,const QJsonObject& corpus){
+    const auto selected=c["group_indices"].toArray(),groups=plan["groups"].toArray();
+    Need(!selected.isEmpty() && c["group_indices"].isArray(),"P7_empty_batch");
+    unsigned samples=0,windows=0;QSet<unsigned> seen;QSet<QString> windowIds;
+    for(const auto& value:selected){const auto index=Integer(value);Need(index<unsigned(groups.size()) && !seen.contains(index),"P7_duplicate_or_unknown_group");seen.insert(index);
+        const auto group=groups[int(index)].toObject();const auto rows=group["windows"].toArray();Need(!rows.isEmpty(),"P7_empty_group");unsigned previousEnd=0;
+        for(int i=0;i<rows.size();++i){const auto w=rows[i].toObject();Window(w,corpus);
+            Need(!windowIds.contains(w["id"].toString()),"P7_duplicate_window_id");windowIds.insert(w["id"].toString());
+            Need(Integer(w["clock_origin_tick"])==(i?previousEnd+1:0),"P7_group_reset_coverage_changed");
+            previousEnd=Integer(w["end_tick"]);samples+=Integer(w["maximum_samples"]);++windows;}}
+    Need(samples<=600000 && samples==Integer(c["samples"]) && windows==Integer(c["root_windows"]),"P7_batch_inventory_or_budget_changed");
+}
+inline void RuntimeDeclaration(const QJsonObject& c,const QJsonObject& binding,const QJsonObject& plan,const QJsonObject& partition,
+    const QJsonObject& corpus,const QJsonObject& p6Corpus,unsigned bindingSchema){
     Need(c["kind"]==QJsonValue("axone_robustness_window_batch_configuration") && Integer(c["schema_version"])==1 &&
         c["runtime_execution_allowed"]==QJsonValue(true) && Id(c["id"].toString()) &&
         c["data_root"]==QJsonValue("E:\\Nmsdk-AxoneTimeLearner-Data"),"P7_bound_runtime_required");
     const auto family=binding["source_family"].toString();const bool main=family=="P4";
-    Need(binding["kind"]==QJsonValue("axone_robustness_frozen_parent_binding") && Integer(binding["schema_version"])==1 &&
+    Need((bindingSchema==1 || bindingSchema==2) && binding["kind"]==QJsonValue("axone_robustness_frozen_parent_binding") && Integer(binding["schema_version"])==bindingSchema &&
         (main || family=="P5") && Id(binding["model_id"].toString()) && binding["model_id"]==c["model_id"] &&
         Span(binding["span_ms"]) && binding["span_ms"]==plan["span_ms"] && plan["span_ms"]==corpus["span_ms"] &&
         plan["kind"]==QJsonValue("axone_all_spans_robustness_execution_source_plan") &&
@@ -123,6 +135,11 @@ inline void Runtime(const QJsonObject& c,const QJsonObject& binding,const QJsonO
     for(const auto& value:partition["batches"].toArray())if(value.toObject()["id"]==c["batch_id"]){declaredBatch=value.toObject();++matchingBatches;}
     Need(matchingBatches==1 && declaredBatch["group_indices"]==c["group_indices"] &&
         declaredBatch["samples"]==c["samples"] && declaredBatch["root_windows"]==c["root_windows"],"P7_declared_batch_changed");
+}
+inline void Runtime(const QJsonObject& c,const QJsonObject& binding,const QJsonObject& plan,const QJsonObject& partition,const QJsonObject& corpus,
+    const QJsonObject& lock,const QJsonObject& analysis,const QJsonObject& archive,const QJsonObject& nativeStudy,const QJsonObject& p6Corpus){
+    RuntimeDeclaration(c,binding,plan,partition,corpus,p6Corpus,1);
+    const bool main=binding["source_family"]==QJsonValue("P4");
     Need(analysis["kind"]==QJsonValue(main?"axone_main_evaluation_analysis":"axone_all_spans_local_m4_evaluation_analysis") &&
         nativeStudy["kind"]==QJsonValue(main?"axone_main_evaluation_observation":"axone_all_spans_local_m4_evaluation_observation") &&
         analysis["analysis_complete"]==QJsonValue(true) && analysis["native_execution_verified"]==QJsonValue(true) &&
@@ -144,15 +161,6 @@ inline void Runtime(const QJsonObject& c,const QJsonObject& binding,const QJsonO
         Hash(analysis["parent_analysis_manifest_sha256"]) && lineage["run_id"]==binding["model_id"] &&
         lineage["parent_training_manifest_sha256"]==training.native &&
         lineage["parent_training_analysis_sha256"]==training.analysis,"P7_training_lineage_changed");
-    const auto selected=c["group_indices"].toArray(),groups=plan["groups"].toArray();
-    Need(!selected.isEmpty() && c["group_indices"].isArray(),"P7_empty_batch");
-    unsigned samples=0,windows=0;QSet<unsigned> seen;QSet<QString> windowIds;
-    for(const auto& value:selected){const auto index=Integer(value);Need(index<unsigned(groups.size()) && !seen.contains(index),"P7_duplicate_or_unknown_group");seen.insert(index);
-        const auto group=groups[int(index)].toObject();const auto rows=group["windows"].toArray();Need(!rows.isEmpty(),"P7_empty_group");unsigned previousEnd=0;
-        for(int i=0;i<rows.size();++i){const auto w=rows[i].toObject();Window(w,corpus);
-            Need(!windowIds.contains(w["id"].toString()),"P7_duplicate_window_id");windowIds.insert(w["id"].toString());
-            Need(Integer(w["clock_origin_tick"])==(i?previousEnd+1:0),"P7_group_reset_coverage_changed");
-            previousEnd=Integer(w["end_tick"]);samples+=Integer(w["maximum_samples"]);++windows;}}
-    Need(samples<=600000 && samples==Integer(c["samples"]) && windows==Integer(c["root_windows"]),"P7_batch_inventory_or_budget_changed");
+    RuntimeWindows(c,plan,corpus);
 }
 }

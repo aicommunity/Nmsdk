@@ -102,4 +102,97 @@ inline void Semantic(const QJsonObject& condition,const QJsonObject& original,co
     Need(Integer(original["frequency_hz"])==20000 && Integer(corpus["frequency_hz"])==20000 &&
         Integer(lock["identity"].toObject()["frequency_hz"])==20000,"P7_retained_physical_frequency");
 }
+inline void Runtime(const QJsonObject& c,const QJsonObject& binding,const QJsonObject& plan,const QJsonObject& partition,const QJsonObject& corpus,
+    const QJsonObject& lock,const QJsonObject& tail,const QJsonObject& archive,const QJsonObject& study,const QJsonObject& p6Corpus,
+    const QJsonObject& continuation,const QJsonObject& original,const QJsonObject& partial){
+    Shape(binding);RuntimeDeclaration(c,binding,plan,partition,corpus,p6Corpus,2);
+    Need(continuation["id"]==binding["model_id"] && Hash(lock["identity"].toObject()["tree_sha256"]) &&
+        Hash(lock["identity"].toObject()["receiver_sha256"]),"P7_retained_selected_frozen_identity");
+    Semantic(continuation,original,partial,tail,lock,archive,p6Corpus,study);RuntimeWindows(c,plan,corpus);
+}
+inline QJsonArray ExpectedCases(const QJsonObject& plan){
+    Need(plan["kind"]==QJsonValue("axone_main_evaluation_matrix_plan") && Integer(plan["condition_count"])==260 &&
+        Integer(plan["group_count"])==26 && plan["runtime_execution_allowed"]==QJsonValue(false),"P7_retained_original_matrix_plan");
+    const auto groups=plan["groups"].toArray();Need(groups.size()==26,"P7_retained_original_matrix_groups");QJsonArray expected;QSet<QString> seen;
+    for(int i=0;i<groups.size();++i){const auto group=groups[i].toObject();const auto rows=group["condition_ids"].toArray();
+        Need(Integer(group["ordinal"])==unsigned(i) && rows.size()==10,"P7_retained_original_matrix_group");
+        for(const auto& item:rows){const auto id=item.toString();Need(Id(id) && !seen.contains(id),"P7_retained_original_matrix_case");seen.insert(id);expected.append(id);}}
+    return expected;
+}
+inline QJsonObject Catalog(const QJsonObject& value,const QJsonObject& binding,const QJsonObject& originalPlan){
+    Shape(binding);const auto expected=ExpectedCases(originalPlan),rows=value["cases"].toArray(),groups=value["groups"].toArray();
+    Need(value["kind"]==QJsonValue("axone_completed_distributed_main_evaluation_matrix") && Integer(value["schema_version"])==1 &&
+        value["analysis_complete"]==QJsonValue(true) && value["evaluation_matrix_complete"]==QJsonValue(true) &&
+        value["models_executed_by_reader"]==QJsonValue(false) && value["training_repeated"]==QJsonValue(false) &&
+        value["original_g00_repeated"]==QJsonValue(false) && value["complete_original_runtime_attestation"]==QJsonValue(false) &&
+        value["original_runtime_uncertainty_preserved"]==QJsonValue(true) && rows.size()==260 && groups.size()==25,"P7_retained_complete_catalog");
+    const auto evidence=binding["retained_parent_evidence"].toObject(),reference=evidence["completed_main_catalog"].toObject();
+    Need(value["reader_producer_root"]==reference["reader_producer_root"] && Hash(value["reader_canonical_lf_sha256"]),"P7_retained_catalog_reader");
+    for(int i=0;i<groups.size();++i){const auto group=groups[i].toObject();QJsonArray cases;for(int j=0;j<10;++j)cases.append(expected[(i+1)*10+j]);
+        Need(Integer(group["group_ordinal"])==unsigned(i+1) && group["cases"]==QJsonValue(cases) &&
+            group["all_owned_jobs_closed"]==QJsonValue(true) &&
+            (group["execution_node"]==QJsonValue("AQUA3060") || group["execution_node"]==QJsonValue("MINIPC") || group["execution_node"]==QJsonValue("RYZEN7-5825U")),"P7_retained_catalog_closed_groups");}
+    QJsonObject selected;unsigned selectedCount=0,originalWindows=0,newWindows=0;
+    for(int i=0;i<rows.size();++i){const auto row=rows[i].toObject();const bool accepted=Boolean(row["classifier_accepted_before_test"]),trained=Boolean(row["source_training_complete"]),
+        captured=Boolean(row["source_training_native_execution_verified"]),confirmed=Boolean(row["calibration"].toObject()["confirmed"]);
+        const auto windows=Integer(row["actual_windows"]);const auto counts=row["independent_counts"].toObject(),history=row["historical_counts"].toObject();
+        const auto calibration=row["calibration"].toObject();const auto trainingKind=row["training_parent_provenance"].toString();
+        const auto match=QRegularExpression("^axone_span(25|50|100|200|480)_").match(row["case_id"].toString());
+        Need(row["case_id"]==expected[i] && row["complete_numeric_observations"]==QJsonValue(true) && Boolean(row["diagnostic_evaluation"])==!accepted &&
+            match.hasMatch() && Integer(row["span_ms"])==match.captured(1).toUInt() &&
+            (trainingKind=="direct_training_v1" || trainingKind=="physical_reconstruction_v1" || trainingKind=="retained_training_payload_v1") &&
+            calibration["threshold"].isDouble() && std::isfinite(calibration["threshold"].toDouble()) && calibration["threshold"].toDouble()>0 &&
+            accepted==(trained && captured && confirmed) && (windows==283 || windows==300 || windows==317) &&
+            Integer(row["actual_samples"],1000000000)==windows*30001 && Integer(counts["TP"])+Integer(counts["FN"])==1 &&
+            Integer(counts["FP"])+Integer(counts["TN"])==256 && Integer(history["TP"])+Integer(history["FN"])+Integer(history["FP"])+Integer(history["TN"])==8,
+            "P7_retained_catalog_case_outcomes");
+        if(i<10){const auto q=row["quantities"].toObject();originalWindows+=Integer(q["original_windows"]);newWindows+=Integer(q["new_windows"]);
+            Need(row["evidence_kind"]==QJsonValue("retained_composite") && row["original_root_commit"]==evidence["original_root_commit"] &&
+                row["continuation_root_commit"]==evidence["continuation_root_commit"] && row["original_native_execution_verified"]==QJsonValue(false) &&
+                row["composite_native_execution_verified"]==QJsonValue(false) && row["new_tail_native_execution_verified"]==QJsonValue(true) &&
+                row["original_runtime_uncertainty_preserved"]==QJsonValue(true) && !accepted && !confirmed && windows==283 && calibration["state"]==QJsonValue("NoMeasuredGap") &&
+                Integer(q["original_windows"])+Integer(q["new_windows"])==283,"P7_retained_catalog_original_not_promoted");
+        }else{const auto group=groups[i/10-1].toObject();
+            Need(row["evidence_kind"]==QJsonValue("direct_main") && row["compiled_root_commit"]==QJsonValue("b80d969ba8fdd93227673bb6a48047aa28b70c42") &&
+                row["original_native_execution_verified"]==QJsonValue(true) && Integer(row["group_ordinal"])==unsigned(i/10) &&
+                row["execution_node"]==group["execution_node"],"P7_retained_catalog_actual_direct_cases");}
+        if(row["case_id"]==binding["model_id"]){selected=row;++selectedCount;}}
+    Need(originalWindows==2283 && newWindows==547 && selectedCount==1,"P7_retained_catalog_exact_partition");
+    const auto refs=selected["references"].toObject(),pointers=evidence["pointers"].toObject();
+    for(const auto& key:{"original_native_pointer","partial_analysis_pointer","tail_native_pointer","tail_analysis_pointer"})
+        Need(refs[key]==pointers[key],"P7_retained_catalog_selected_four_pointers");
+    return selected;
+}
+inline void SelectedOutcome(const QJsonObject& row,const QJsonObject& continuation,const QJsonObject& original,const QJsonObject& partial,const QJsonObject& tail){
+    const auto quantities=row["quantities"].toObject(),references=row["references"].toObject();
+    Need(row["case_id"]==continuation["id"] && row["source_training_complete"]==original["training_binding"].toObject()["training_complete"] &&
+        row["source_training_native_execution_verified"]==QJsonValue(true) && row["training_parent_provenance"]==QJsonValue("direct_training_v1") &&
+        row["calibration"]==partial["calibration"] && row["independent_counts"]==tail["independent_counts"] && row["historical_counts"]==tail["historical_counts"] &&
+        Integer(quantities["original_windows"])==Integer(partial["actual_windows"]) && Integer(quantities["new_windows"])==Integer(tail["new_windows"]) &&
+        Integer(quantities["complete_windows"])==283 && Integer(quantities["original_samples"],1000000000)==Integer(partial["actual_samples"],1000000000) &&
+        Integer(quantities["new_samples"],1000000000)==Integer(tail["new_samples"],1000000000) && Integer(quantities["complete_samples"],1000000000)==283*30001 &&
+        references["post_cal_archive"]==continuation["post_cal_archive"] && references["pre_test_lock"]==continuation["pre_test_lock"] &&
+        references["original_configuration_record"]==continuation["original_configuration_record"] && references["corpus_record"]==continuation["corpus_record"],
+        "P7_retained_catalog_same_observations_and_model");
+}
+inline QString ControlPath(unsigned index){
+    Need(index<2,"P7_retained_control_index");return QString("C:/Projects/nmsdk-axone-control/")+
+        (index==0?"peer-main-queue236-authority-n15-01/result.json":"qualified-science235-retained-first-owner-01/result.json");
+}
+inline void Control(unsigned index,const QJsonObject& value,const QJsonObject& originalPlan){
+    Need(index<2 && value["finished"]==QJsonValue(true) && value["complete"]==QJsonValue(true),"P7_retained_actual_control_closed");
+    if(index==0){const auto groups=value["groups"].toArray();Need(value["kind"]==QJsonValue("axone_peer_main_dynamic_queue") && groups.size()==25 &&
+        value["compiled_root_commit"]==QJsonValue("b80d969ba8fdd93227673bb6a48047aa28b70c42"),"P7_retained_actual_queue_control");QSet<unsigned> seen;
+        for(const auto& item:groups){const auto row=item.toObject();const auto ordinal=Integer(row["group_ordinal"]);
+            Need(ordinal>=1 && ordinal<=25 && !seen.contains(ordinal) && row["phase"]==QJsonValue("complete"),"P7_retained_actual_queue_group");seen.insert(ordinal);}
+    }else{const auto cases=value["cases"].toArray(),expected=ExpectedCases(originalPlan);QSet<QString> seen;
+        Need(value["kind"]==QJsonValue("axone_retained_main_group_owner") && value["all_owned_worker_jobs_closed"]==QJsonValue(true) &&
+            value["original_native_execution_verified"]==QJsonValue(false) && value["original_runtime_uncertainty_preserved"]==QJsonValue(true) &&
+            value["training_repeated"]==QJsonValue(false) && value["calibration_repeated"]==QJsonValue(false) && cases.size()==10,"P7_retained_actual_tail_control");
+        QSet<QString> expectedNames;for(int i=0;i<10;++i)expectedNames.insert(expected[i].toString());
+        for(const auto& item:cases){const auto row=item.toObject();const auto id=row["case_id"].toString();const auto job=row["reader_owned_job"].toObject();
+            Need(!seen.contains(id) && expectedNames.contains(id) && row["native_checks_passed"]==QJsonValue(true) && row["reader_complete"]==QJsonValue(true) &&
+                job["execution"]==QJsonValue("completed") && job["validity"]==QJsonValue("valid") && Integer(job["returncode"])==0 &&
+                job["all_processes_closed"]==QJsonValue(true) && job["descendants_terminated"]==QJsonValue(false),"P7_retained_actual_tail_reader_closed");seen.insert(id);}}
+}
 }

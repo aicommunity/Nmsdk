@@ -176,6 +176,7 @@ def admit(data,declaration,p7corpus,output_adapter,codec):
         paths[key]=c.member(data,all_refs[key]['archive_relative']);paths[key+'_manifest']=c.member(data,proof['manifest_relative'])
     paths.update(completed_main_catalog_pointer=c.member(data,evidence['completed_main_catalog']['pointer']['archive_relative']),
         completed_main_catalog_manifest=c.member(data,catalog_proof['manifest_relative']),completed_main_catalog_result=catalog_path)
+    for i,control in enumerate(handoff['control_records']):paths['completed_main_control_'+str(i)]=Path(control['path'])
     for key,ref in context['artifacts'].items():paths[key]=c.member(data,ref['data_relative_path'])
     for key,ref in [('original_post_cal_archive',context['condition']['post_cal_archive']),('original_pre_test_lock',context['condition']['pre_test_lock'])]:
         paths[key]=c.member(data,ref['data_relative_path'])

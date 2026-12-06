@@ -48,6 +48,7 @@ OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
 OWN += [BASE+'engineering-pipeline-source-v1/compute-predecessor.json']
 OWN += [BASE+'group-plan-source-v1/profile.json']
 OWN += [h.BASE+f'P6/main-inputs-v1/span{span}_f20000.json' for span in (25,50,100,200,480)]
+OWN += [h.BASE+'P6/main-matrix-26x10-v1/plan.json']
 
 
 def need(value, reason):

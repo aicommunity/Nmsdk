@@ -1,5 +1,6 @@
 // Actual P7 execution. Parent admission and all declarations precede NModel.
 #include "AxoneRobustnessWindowPlan.h"
+#include "AxoneRetainedP7ParentPlan.h"
 #include "TimeLearner/AxoneNativeReadout.h"
 namespace {
 const QString RobustnessBase="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/";
@@ -43,15 +44,20 @@ protected:
     virtual std::string SelectedCaseId()const{return GetParam();}
     QJsonObject condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus;
     QByteArray conditionRaw,bindingRaw,archiveRaw;
-    QJsonObject ParentPointer(const QDir& data,const QJsonObject& record,bool native){
+    QJsonObject ReadParentPointer(const QDir& data,const QJsonObject& record,unsigned role){
+        NmsdkTests::AxoneRetainedP7Plan::PointerReference(record);
         const auto path=RobustnessRelative(record["archive_relative"],"Seals/");
         Need(path.endsWith("/pointer.archive.json"),"P7_parent_pointer_name");
         const auto raw=Read(data.filePath(path));const auto pointer=Json(raw);
-        Need(Sha(raw)==record["sha256"].toString() && pointer["manifest"].toObject()["sha256"]==record["manifest_sha256"] &&
+        Need(raw.size()==record["bytes"].toInt() && Sha(raw)==record["sha256"].toString() && pointer["manifest"].toObject()["sha256"]==record["manifest_sha256"] &&
             pointer["archive_id"]==QJsonValue("7d37d9df-beda-4bdd-9cc2-7068e364f154") &&
             pointer["volume_serial"]==QJsonValue("CC129017"),"P7_parent_pointer_changed");
-        NmsdkTests::AxoneRobustnessPlan::PointerStatus(pointer["status"].toObject(),native);return pointer;
+        Need(role<=2,"P7_parent_pointer_role");
+        if(role==2)NmsdkTests::AxoneRetainedP7Plan::OriginalFailedPointerStatus(pointer["status"].toObject());
+        else NmsdkTests::AxoneRobustnessPlan::PointerStatus(pointer["status"].toObject(),role==1);
+        return pointer;
     }
+    QJsonObject ParentPointer(const QDir& data,const QJsonObject& record,bool native){return ReadParentPointer(data,record,native?1:0);}
     QByteArray ParentFile(const QDir& data,const QJsonObject& pointer,const QJsonObject& record){
         const auto manifestPath=RobustnessRelative(pointer["manifest_relative"],"Seals/");
         const auto manifestRaw=Read(data.filePath(manifestPath));const auto manifest=Json(manifestRaw);
@@ -74,6 +80,62 @@ protected:
         }
         Need(raw.size()==record["raw_bytes"].toInt() && Sha(raw)==record["raw_sha256"].toString(),"P7_parent_raw_digest_changed");return raw;
     }
+    QByteArray PlainParentResult(const QDir& data,const QJsonObject& pointer){
+        const auto manifestPath=RobustnessRelative(pointer["manifest_relative"],"Seals/");
+        const auto raw=Read(data.filePath(manifestPath));const auto record=pointer["manifest"].toObject();
+        Need(raw.size()==record["bytes"].toInt() && Sha(raw)==record["sha256"].toString(),"P7_plain_result_manifest_changed");
+        const auto declared=Json(raw)["files"].toObject()["result.json"].toObject();
+        Need(NmsdkTests::AxoneRobustnessPlan::Integer(declared["bytes"],512*1024*1024)>0 &&
+            NmsdkTests::AxoneRobustnessPlan::Hash(declared["sha256"]),"P7_plain_result_manifest_member");
+        return ParentFile(data,pointer,QJsonObject{{"data_relative_path",pointer["attempt_relative"].toString()+"/result.json"},
+            {"encoding","identity"},{"stored_bytes",declared["bytes"]},{"stored_sha256",declared["sha256"]},
+            {"raw_bytes",declared["bytes"]},{"raw_sha256",declared["sha256"]}});
+    }
+    void RetainedParent(const QDir& root,const QDir& data,const QJsonObject& native){
+        namespace retained=NmsdkTests::AxoneRetainedP7Plan;
+        retained::Shape(binding);const auto evidence=binding["retained_parent_evidence"].toObject(),pointers=evidence["pointers"].toObject();
+        const auto originalPointer=ReadParentPointer(data,pointers["original_native_pointer"].toObject(),2),
+            partialPointer=ParentPointer(data,pointers["partial_analysis_pointer"].toObject(),false);
+        Need(evidence["partial_analysis_result"].toObject()["data_relative_path"].toString()==partialPointer["attempt_relative"].toString()+"/result.json" &&
+            evidence["evaluation_native_result"].toObject()["data_relative_path"].toString()==native["attempt_relative"].toString()+"/result.json",
+            "P7_retained_result_member_scope");
+        const auto partial=Json(ParentFile(data,partialPointer,evidence["partial_analysis_result"].toObject())),
+            copiedPartial=Json(ParentFile(data,native,evidence["copied_partial_analysis"].toObject())),
+            continuation=Json(ParentFile(data,native,evidence["continuation_configuration"].toObject())),
+            original=Json(ParentFile(data,native,evidence["original_configuration"].toObject())),
+            actualNative=Json(ParentFile(data,native,evidence["evaluation_native_result"].toObject()));
+        Need(partial==copiedPartial && actualNative["kind"]==QJsonValue("axone_retained_main_native_result") &&
+            actualNative["compiled_root_commit"]==evidence["continuation_root_commit"] && actualNative["case_id"]==binding["model_id"] &&
+            actualNative["training_executed"]==QJsonValue(false) && actualNative["calibration_executed"]==QJsonValue(false),"P7_retained_actual_continuation");
+        Need(evaluationAnalysis["kind"]==QJsonValue("axone_retained_main_continuation_analysis") && evaluationAnalysis["source_commit"]==evidence["continuation_root_commit"] &&
+            evaluationAnalysis["native_pointer"].toObject()["sha256"]==binding["evaluation_native_pointer"].toObject()["sha256"] &&
+            evaluationAnalysis["original_native_pointer"].toObject()["sha256"]==pointers["original_native_pointer"].toObject()["sha256"] &&
+            evaluationAnalysis["partial_pointer"].toObject()["sha256"]==pointers["partial_analysis_pointer"].toObject()["sha256"] &&
+            partial["native_pointer_sha256"]==pointers["original_native_pointer"].toObject()["sha256"],"P7_retained_same_four_pointers");
+        for(const auto& key:{"original_native_pointer","partial_analysis_pointer"})for(const auto& field:{"archive_relative","bytes","sha256"})
+            Need(continuation[key].toObject()[field]==pointers[key].toObject()[field],"P7_retained_continuation_pointer_binding");
+        const auto oldArchive=ParentFile(data,originalPointer,continuation["post_cal_archive"].toObject()),
+            oldLock=ParentFile(data,originalPointer,continuation["pre_test_lock"].toObject());
+        Need(oldArchive==archiveRaw && Json(oldLock)==locked && Sha(oldLock)==binding["pre_test_lock"].toObject()["raw_sha256"].toString(),"P7_retained_unchanged_original_postcal");
+        const auto training=original["training_binding"].toObject();const auto trainingNative=ParentPointer(data,training["native_pointer"].toObject(),true),
+            trainingAnalysis=ParentPointer(data,training["analysis_pointer"].toObject(),false);
+        const auto trainingRaw=PlainParentResult(data,trainingAnalysis);const auto trainingResult=Json(trainingRaw),trainingRef=training["training_analysis"].toObject();
+        Need(trainingRef["data_relative_path"].toString()==trainingAnalysis["attempt_relative"].toString()+"/result.json" &&
+            trainingRaw.size()==trainingRef["bytes"].toInt() && Sha(trainingRaw)==trainingRef["sha256"].toString() &&
+            trainingResult["kind"]==QJsonValue("axone_main_training_analysis") && trainingResult["analysis_complete"]==QJsonValue(true) &&
+            trainingResult["native_execution_verified"]==QJsonValue(true) && trainingResult["case_id"]==binding["model_id"] &&
+            trainingResult["input_manifest_sha256"]==trainingNative["manifest"].toObject()["sha256"],"P7_retained_independent_original_train");
+        const auto catalogReference=evidence["completed_main_catalog"].toObject(),catalogPointer=ParentPointer(data,catalogReference["pointer"].toObject(),false);
+        const auto catalog=Json(PlainParentResult(data,catalogPointer));
+        const auto originalPlan=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-matrix-26x10-v1/plan.json")));
+        const auto selected=retained::Catalog(catalog,binding,originalPlan);retained::SelectedOutcome(selected,continuation,original,partial,evaluationAnalysis);
+        const auto controls=catalog["control_records"].toArray();Need(controls.size()==2,"P7_retained_exact_control_records");
+        for(int i=0;i<2;++i){const auto record=controls[i].toObject();const auto path=QDir::fromNativeSeparators(record["path"].toString());
+            Need(path==retained::ControlPath(unsigned(i)),"P7_retained_actual_control_path");const auto raw=Read(path);
+            Need(raw.size()==record["bytes"].toInt() && Sha(raw)==record["sha256"].toString(),"P7_retained_actual_control_bytes");
+            retained::Control(unsigned(i),Json(raw),originalPlan);}
+        retained::Runtime(condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus,continuation,original,partial);
+    }
     void SetUp()override{
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
         conditionRaw=RobustnessDeclared(root,RobustnessTaskRecord(root,SelectedCaseId()));condition=Json(conditionRaw);
@@ -92,9 +154,12 @@ protected:
         locked=Json(ParentFile(data,native,binding["pre_test_lock"].toObject()));
         p6Study=Json(ParentFile(data,native,binding["evaluation_native_study"].toObject()));
         const auto corpusRaw=ParentFile(data,native,binding["evaluation_corpus"].toObject());p6Corpus=Json(corpusRaw);
-        Need(evaluationAnalysis["native_manifest_sha256"]==native["manifest"].toObject()["sha256"],"P7_parent_case_digest_changed");
         NmsdkTests::AxoneRobustnessPlan::ParentCorpus(Read(root.filePath(NmsdkTests::AxoneRobustnessPlan::CorpusPath(corpus))),corpus,p6Corpus);
-        NmsdkTests::AxoneRobustnessPlan::Runtime(condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus);
+        if(NmsdkTests::AxoneRobustnessPlan::Integer(binding["schema_version"])==2)RetainedParent(root,data,native);
+        else{
+            Need(evaluationAnalysis["native_manifest_sha256"]==native["manifest"].toObject()["sha256"],"P7_parent_case_digest_changed");
+            NmsdkTests::AxoneRobustnessPlan::Runtime(condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus);
+        }
         // The entire declaration/parent check above creates no neural model.
         AxoneCanonicalStudy::SetUp();
     }
