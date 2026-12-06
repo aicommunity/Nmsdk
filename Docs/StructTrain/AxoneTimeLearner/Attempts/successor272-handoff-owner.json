@@ -1,0 +1,40 @@
+{
+  "kind": "axone_technical_queue272_handoff_owner",
+  "finished": true,
+  "complete": true,
+  "models_stopped": false,
+  "fence_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-360174a8-4719-406c-abb1-c2cde31f9eba",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410451530382108",
+      "exit_filetime": "134410452082553072",
+      "kernel_time_100ns": "1875000",
+      "user_time_100ns": "2187500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 60.898451999993995
+  },
+  "fence_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-fence-01\\result.json",
+    "bytes": 49031,
+    "sha256": "abd1e8e7a01c66b78c5d19615b7582d723cc35b808f3a474ba8f670e5f7c494d"
+  },
+  "registration_returncode": 0,
+  "registration_stdout": "{\"task\":\"AX272-Queue-Successor-n15-01\",\"state\":4,\"scientific_limits_changed\":false}\r\n",
+  "registration_stderr": "",
+  "phase": "successor_task_registered"
+}
