@@ -25,7 +25,7 @@ class CohortContract(unittest.TestCase):
     def test_gate_selects_the_whole_real_inventory(self):
         self.assertEqual(g.declared_tests(recipe,'','all'),recipe['expected_test_ids'])
         bad=copy.deepcopy(recipe);bad['expected_test_ids'][-1]=bad['expected_test_ids'][0]
-        with self.assertRaises(ValueError):g.declared_tests(bad,'','all')
+        with self.assertRaises(RuntimeError):g.declared_tests(bad,'','all')
     def test_case_substitution_and_removal_are_rejected(self):
         for missing in(False,True):
             with self.subTest(missing=missing):
