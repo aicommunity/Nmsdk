@@ -1,0 +1,47 @@
+{
+  "root_commit": "28c3438fa174f1c18e6773c12ff16b7319a56937",
+  "pulse_commit": "67de11685dbbdbf6da35a5507b976c165af7474a",
+  "bin_commit": "d2d045027f35e82616dec2d2d4b18a30a3f67c28",
+  "packs": [
+    {
+      "name": "274-root-04.pack",
+      "bytes": 43533,
+      "sha256": "f30d20256a5ab271ff8aa0b0e728725a608d195317342a0518f4584e38b7157d",
+      "repository_path": ""
+    },
+    {
+      "name": "274-bin-04.pack",
+      "bytes": 15752,
+      "sha256": "38116845c3b2fe1241f4d407e5479fed63d435be9894e075a871005aa3f0091c",
+      "repository_path": "Bin"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 10524,
+      "sha256": "1f9cc0c8e84c458498b5cd267978ca966d544c3f5b85b0739d08623c4d4c6094",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/qualify-shared-training274-04.py",
+      "name": "qualify-shared-training274-04.py"
+    },
+    {
+      "bytes": 7179,
+      "sha256": "f51acdebfa813d702244dd10e4c2ecfad15b6133b6f0e8e8f77b801f3f9f9076",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/compile-shared-training274-04.py",
+      "name": "compile-shared-training274-04.py"
+    },
+    {
+      "bytes": 5932,
+      "sha256": "97565bb6bd5a0953853fe724f84e6a03cbf46fb8701a86e314f6e3717df7c1f1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/observe-shared-training274-auxiliary04.py",
+      "name": "observe-shared-training274-auxiliary04.py"
+    },
+    {
+      "bytes": 9660,
+      "sha256": "3b367ad4be63efdede611144b65bfd3dca67308bfd5e909731fe60c6130d19c7",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/read-completed-shared-training274-04.py",
+      "name": "read-completed-shared-training274-04.py"
+    }
+  ],
+  "source_namespace_files": 613,
+  "protocol_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-shared-training-source-v4.json"
+}
