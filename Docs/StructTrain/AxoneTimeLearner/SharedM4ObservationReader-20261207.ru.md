@@ -77,3 +77,33 @@ configure/build/deploy и четыре preflight-цели завершены с 
 сохранены в Attempts/shared-m4-reader-283; SHA256 manifest:
 7ed384f2b5d53d4b39977cc607547cdd58176bf63f63266d7a4878c3afdde35e.
 Свидетельства сборки и reader-source имеют разные роли и manifests.
+
+## Конечная приёмка артефактов
+
+По producer edeb0f80931c9d04caf8d20189e6df5b6d9f011b отдельная задача
+AX234-Shared-M4-Artifacts-283-n15-01 проверила закрытый build, исходный
+отрицательный Job, удержанный handle vctip, сохранённый linked inventory,
+неизменность источников и результаты уже завершённых39 source-checks.
+Команды компиляции, gtest_list_tests, source-checks и модели не повторялись.
+Job Local\AxoneWorker-af45aa55-cf83-447f-a00a-8fbd20cc6637 завершился
+естественно с кодом0 за13.634725000010803с;
+creation_filetime134410657878275531. Пределы —3GiB/3600с/16 процессов.
+
+Принята проекция23 runtime-файлов:
+E:\Nmsdk-AxoneTimeLearner-Data\Runtime\2d04abb4-shared-m4-projection-01.
+Она совпадает с исходным runtime за исключением только статических
+Lib.CMake/*.lib, как в принятой политике277. Проверены hashes каждого
+файла и неизменность источника/исходного runtime после копирования.
+Полный список находится в первичном результате:
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\shared-m4-artifacts283-01\verification.json.
+Owner — C:\Projects\nmsdk-axone-control\shared-m4-artifacts283-owner-01\result.json.
+В той же папке Attempts сохранены 3 точных файла приёмки, 11188 B,
+и manifest-artifacts.json, 1205 B/SHA256
+59bf89e0ddd92193d348c3eb2a19d78331a38cedf7fe01f25bab7bf42dc2baae.
+Исходный сборочный owner остаётся отрицательным. Эта приёмка относится
+к готовым артефактам и их точной проекции, а не к естественному закрытию
+прежнего Job. Научная P8 и запуск новых80 этим не приняты.
+
+Остаются включение нового читателя в gate, воспроизводимый протокол его
+исполнения, ресурсные допуски и реальные80 проверок. Нужен также первый
+разбор полного фактического M=4 комплекта;39 source-checks его не заменяют.

@@ -98,6 +98,9 @@ creation134410631102650554, exit134410646406273800. Служебный проц�
 контроллер, profile-result, исходные Job/identity/request, observer/его
 owner и linked inventory, находятся в Attempts/shared-m4-reader-283
 по manifest-build.json. См. SharedM4ObservationReader-20261207.ru.md.
-Нужны отдельная конечная приёмка готовых артефактов, проекция runtime
-и допуск новых80 физических условий. Новая компиляция или повтор
-перечисления тестов этим отказом не обоснованы. Полная P8 открыта.
+Отдельная конечная приёмка готовых артефактов выполнена в283:
+естественно закрытый reader принял build и точную проекцию23 runtime-файлов,
+не повышая статус исходного owner и не повторяя компиляцию/перечисление.
+См. SharedM4ObservationReader-20261207.ru.md и artifacts-verification.json
+в Attempts/shared-m4-reader-283. Нужны gate/resource admission и фактическое
+исполнение новых80 условий. Полная научная P8 открыта.
