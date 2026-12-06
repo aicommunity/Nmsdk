@@ -3,7 +3,7 @@ import json,os,socket,sys,unittest
 from pathlib import Path
 from unittest.mock import patch
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
-CTL=Path(r'C:\Projects\nmsdk-axone-control');SOURCE=CTL/'authority-handoff251-qualification-02/source';SDK=Path(r'C:\Projects\nmsdk-axone-sdks\20be1689')
+CTL=Path(r'C:\Projects\nmsdk-axone-control');SOURCE=CTL/'authority-handoff251-qualification-03/source';SDK=Path(r'C:\Projects\nmsdk-axone-sdks\20be1689')
 sys.path[:0]=[str(SOURCE/'Scripts/StructTrain/AxoneTimeLearner'),str(SOURCE),str(SDK)];os.environ['AXONE_READER_SOURCE_ROOT']=str(SOURCE)
 import distributed_main_completion as c
 modules=json.loads((SOURCE/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-parent-corpus-fidelity-v1.json').read_bytes())['source_test_modules']+[

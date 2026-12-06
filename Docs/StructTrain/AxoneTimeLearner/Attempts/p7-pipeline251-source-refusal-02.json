@@ -1,0 +1,15 @@
+{
+  "kind": "axone_P7_authority_handoff_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "P7_scientific_admitted": false,
+  "full_runtime_accepted": false,
+  "source_projection_is_not_SDK": true,
+  "stages": [],
+  "root_commit": "c48ad4eeb9a49f9fe232fb168f5866b7566a7656",
+  "bin_commit": "8afe9d6be470fccc7baae20d81b795aac8bd91ab",
+  "source_files_verified": 779,
+  "Integration_scope_files": 201,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-authority-handoff251-02.py\", line 58, in <module>\n    with OwnedWorker(python=sys.executable,entry=operations/entry,arguments=[],output=DATA/'Reviews'/('authority-handoff251-'+label+'-01'),\n         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        memory_bytes=memory,maximum_processes=16,maximum_wall_seconds=wall)as worker:job=worker.wait()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\20be1689\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 53, in __init__\n    need(not self.output.exists() and not self.python.is_relative_to(self.output) and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         not self.entry.is_relative_to(self.output), 'owned_worker_fresh_output')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\20be1689\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 23, in need\n    raise RuntimeError(reason)\nRuntimeError: owned_worker_fresh_output\n"
+}
