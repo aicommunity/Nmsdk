@@ -1,0 +1,49 @@
+{
+  "kind": "axone_interleaved195_SDK_preflight",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compilers_executed": false,
+  "root_commit": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+  "metadata_producer_commit": "c57db46bccee43ff326605a2aecae1ecc07b4f09",
+  "source_scripts_parsed": 4,
+  "PowerShell_registry_parsed": true,
+  "owned_worker_call_sites_checked": 5,
+  "launcher_process_cap": 64,
+  "physical_tests_declared": 195,
+  "prior_physical_tests_retained": 175,
+  "new_physical_tests_declared": 20,
+  "source_files": 610,
+  "declared_CPP_changes": [
+    "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborInterleavedTraining.cpp"
+  ],
+  "pending_patch_requires_real_compilation": true,
+  "actual_preflight_targets": [
+    "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj",
+    "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj",
+    "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborInterleavedTraining.cpp.obj"
+  ],
+  "source_bindings": {
+    "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-sdk-269/prepare-build-interleaved269-02.py": {
+      "bytes": 14647,
+      "sha256": "24696fca0c9f65c7e2cdbe1193d7042eed99629cab3d32bcd0fd5e00a253d446"
+    },
+    "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-sdk-269/observe-interleaved269-build02.py": {
+      "bytes": 6411,
+      "sha256": "b8e69f644ecef4d0e8d065072a43ce488b5f2e6aeec81aba4afcac549f259aeb"
+    },
+    "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-sdk-269/preflight-interleaved269-02.py": {
+      "bytes": 8847,
+      "sha256": "1bcab21b561ed1d9bb4fe319f77808e9dc6f8cef261809c0cb5470bda14a7cee"
+    },
+    "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-sdk-269/register-interleaved269-02.ps1": {
+      "bytes": 1869,
+      "sha256": "0ecfee33ecb0a14d8680ac2bba8369572e35f76e7e8e5d9456667bdbf7d994ee"
+    },
+    "Scripts/StructTrain/AxoneTimeLearner/Run-Server15InterleavedAdmissionBuild269.py": {
+      "bytes": 5344,
+      "sha256": "8b9ef0ff09451058a0b772d73d9c814eb0b69c0c2ba0d257f06bcb38f4bd179c"
+    }
+  },
+  "compiled_reference_unchanged": true
+}

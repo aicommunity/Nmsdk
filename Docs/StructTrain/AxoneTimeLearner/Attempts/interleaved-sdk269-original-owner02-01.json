@@ -1,0 +1,81 @@
+{
+  "kind": "axone_interleaved195_full_SDK_build_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "compiler_jobs": 1,
+  "root_commit": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+  "old_builds_or_models_repeated": false,
+  "phase": "preparing_exact_new_SDK",
+  "original_prestart_refusal_preserved": {
+    "bytes": 1649,
+    "sha256": "b06202dfa79e8f955daf771e7a48ec2dc1d75ea285fbeaa980958e23d44f7dc8"
+  },
+  "preflight": {
+    "bytes": 3467,
+    "sha256": "92e725fef29a7e8121d377ab07f25ab2f2cd8d2881d0a78097a2c5119f1ab7b6"
+  },
+  "preparation_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-d241a950-2b87-4f9b-b8f4-957de4ea0148",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410403888504275",
+      "exit_filetime": "134410404557527204",
+      "kernel_time_100ns": "3906250",
+      "user_time_100ns": "4531250"
+    },
+    "job_pids_after_main_signal": [
+      6836
+    ],
+    "descendants_at_main_exit": [
+      6836
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 67.04591380001511
+  },
+  "preparation": {
+    "kind": "axone_interleaved195_exact_SDK_preparation",
+    "complete": false,
+    "finished": true,
+    "models_executed": false,
+    "compilers_executed": false,
+    "initializer_owned_job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-03818c78-f6fb-4572-8b20-372f9e65b307",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134410404031311483",
+        "exit_filetime": "134410404532924128",
+        "kernel_time_100ns": "156250",
+        "user_time_100ns": "312500"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 50.29572739999276
+    },
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-build-interleaved269-02.py\", line 101, in prepare_worker\n    proof=verify_scopes(sdk,protocol)\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-build-interleaved269-02.py\", line 42, in verify_scopes\n    assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()==oid\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-build-interleaved269-02.py\", line 135, in main\n    assert natural(job)and prepared['complete']and prepared['finished']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
