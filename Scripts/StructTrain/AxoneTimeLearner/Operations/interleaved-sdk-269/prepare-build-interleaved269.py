@@ -72,7 +72,8 @@ def prepare_worker():
                 subprocess.run([str(GIT),'-c','gc.auto=0','-C',str(cache),'fetch','--no-recurse-submodules',str(bare),ref+':refs/remotes/origin/'+BRANCH],stdout=stdout,stderr=stderr,check=True,creationflags=0x08000000)
         for row in config['files']:
             path=OWN/row['name'];assert record(path)=={k:row[k]for k in('bytes','sha256')}
-            ast.parse(path.read_bytes(),filename=row['workspace_path'])
+            if path.suffix=='.py':ast.parse(path.read_bytes(),filename=row['workspace_path'])
+            else:assert path.suffix=='.ps1' # Its exact bytes passed the PowerShell preflight parser.
             assert path.read_bytes().replace(b'\r\n',b'\n')==git(CACHE,'show',root+':'+row['workspace_path'])
         protocol=json.loads(git(CACHE/'Bin','show',config['bin']+':'+PROTOCOL))
         assert protocol['kind']=='axone_interleaved_full_sdk_protocol'and protocol['runtime_execution_allowed']is False
