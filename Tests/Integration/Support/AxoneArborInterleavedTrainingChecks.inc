@@ -107,7 +107,8 @@ TEST_F(AxoneArborInterleavedTrainingCheck, ActualRsBankWritesAreValidatedBeforeT
 TEST_F(AxoneArborInterleavedTrainingCheck, APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier){
     auto plan=Plan(2,true,true);AxoneArborInterleavedTraining training("early_barrier",bound,plan);training.Start();
     ASSERT_TRUE(training.Next());EXPECT_THROW(training.CompleteTraining(),std::invalid_argument);Open(training);
-    EXPECT_THROW(training.Next(),std::invalid_argument);EXPECT_THROW(training.Begin(),std::invalid_argument);
+    EXPECT_THROW(training.Next(),std::invalid_argument);
+    EXPECT_THROW(training.Begin(),std::invalid_argument);
     const auto time=environment->GetTime().GetTime();EXPECT_THROW(training.CompleteTraining(),std::invalid_argument);EXPECT_EQ(environment->GetTime().GetTime(),time);
     training.Stop("fixture_closed");EXPECT_FALSE(training.Complete());
 }
