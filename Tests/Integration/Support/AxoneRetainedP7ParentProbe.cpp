@@ -227,7 +227,7 @@ int main(int argc,char** argv){try{
     ExpectReject("catalog_different_physical_archive_rejected",[&]{auto v=selected;auto r=v["references"].toObject();r["post_cal_archive"]=QJsonObject();v["references"]=r;SelectedOutcome(v,first.condition,first.original,first.partial,first.tail);});
     ExpectReject("catalog_different_train_status_rejected",[&]{auto v=selected;v["source_training_complete"]=false;SelectedOutcome(v,first.condition,first.original,first.partial,first.tail);});
     ExpectReject("actual_unclosed_main_queue_blocks_CPP_admission",[&]{Control(0,liveQueue,originalPlan);});
-    Need(checks.size()==78 && runtimeBatches==540,"retained_probe_exact_checks");QString loadedQt;
+    Need(checks.size()==94 && runtimeBatches==540,"retained_probe_exact_checks");QString loadedQt;
 #ifdef Q_OS_WIN
     wchar_t module[32768];const auto n=GetModuleFileNameW(GetModuleHandleW(L"Qt5Core.dll"),module,32768);Need(n>0 && n<32768,"retained_probe_qt_capture");loadedQt=QString::fromWCharArray(module,int(n));
 #endif

@@ -2,8 +2,8 @@
 import ast,hashlib,json,os,shutil,socket,subprocess,sys,traceback
 from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
-CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');OWN=CTL/'authority-handoff251-source-03'
-OUT=CTL/'authority-handoff251-qualification-03';CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
+CTL=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');OWN=CTL/'authority-handoff251-source-04'
+OUT=CTL/'authority-handoff251-qualification-04';CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\20be1689');ACTIVE=Path(r'C:\Projects\nmsdk-axone-sdks\3cafcc70')
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 assert not OUT.exists();OUT.mkdir();os.environ['PATH']=str(GIT.parent)+';'+os.environ.get('PATH','');sys.path[:0]=[str(SDK)]
@@ -54,12 +54,33 @@ try:
     projected=files(source);(OUT/'source-files.json').write_text(json.dumps(projected,indent=2)+'\n')
     state.update(root_commit=manifest['root_commit'],bin_commit=manifest['bin_commit'],source_files_verified=len(projected),Integration_scope_files=len(entries));save()
     operations=source/'Scripts/StructTrain/AxoneTimeLearner/Operations/authority-handoff-251'
-    for entry,label,memory,wall in [('run-authority-handoff251-tests.py','tests',2*1024**3,1200),('run-authority-handoff251-cpp.py','cpp',3*1024**3,1800)]:
-        with OwnedWorker(python=sys.executable,entry=operations/entry,arguments=[],output=DATA/'Reviews'/('authority-handoff251-'+label+'-03'),
+    previous=read(CTL/'authority-handoff251-qualification-03/result.json')
+    assert previous['finished']is True and previous['complete']is False and previous['stages'][0]['stage']=='tests'
+    assert natural(previous['stages'][0]['owned_job'])
+    old_source=CTL/'authority-handoff251-qualification-03/source'
+    def Python_inputs(root):return {p.relative_to(root).as_posix():record(p)for p in root.rglob('*.py')if '/Operations/'not in p.relative_to(root).as_posix()}
+    declared=read(CTL/'authority-handoff251-qualification-03/source-files.json')
+    declared={name:r for name,r in declared.items()if name.endswith('.py')and '/Operations/'not in name}
+    assert Python_inputs(old_source)==Python_inputs(source)==declared,'changed_Python_inputs_cannot_reuse286'
+    state['stages'].append(dict(stage='tests_reused_from03',owned_job=previous['stages'][0]['owned_job'],naturally_closed=True))
+    state.update(Python286_repeated=False,Python286_source_inputs_unchanged=True)
+    state['Python286_evidence_records']=[dict(path=str(p),**record(p))for p in(
+        CTL/'authority-handoff251-qualification-03/result.json',CTL/'authority-handoff251-qualification-03/source-files.json',
+        DATA/'Reviews/authority-handoff251-tests-03/source-tests.json',DATA/'Reviews/authority-handoff251-tests-03/result.json')]
+    save()
+    for entry,label,memory,wall in [('run-authority-handoff251-cpp.py','cpp',3*1024**3,1800)]:
+        with OwnedWorker(python=sys.executable,entry=operations/entry,arguments=[],output=DATA/'Reviews'/('authority-handoff251-'+label+'-04'),
             memory_bytes=memory,maximum_processes=16,maximum_wall_seconds=wall)as worker:job=worker.wait()
         state['stages'].append(dict(stage=label,owned_job=job,naturally_closed=natural(job)));save()
         assert natural(job),label+'_job_not_naturally_closed'
-    tests=read(DATA/'Reviews/authority-handoff251-tests-03/source-tests.json');cpp=read(DATA/'Reviews/authority-handoff251-cpp-03/cpp.json')
+    tests=read(DATA/'Reviews/authority-handoff251-tests-03/source-tests.json');cpp=read(DATA/'Reviews/authority-handoff251-cpp-04/cpp.json')
+    sys.path[:0]=[str(source/'Scripts/StructTrain/AxoneTimeLearner'),str(source)]
+    import distributed_main_completion as completed
+    actual=completed.authority_evidence(completed.read(CTL/completed.QUEUE_CONTROL))
+    assert actual==tests['actual_authority_evidence_records']
+    try:completed.prerequisites()
+    except ValueError as exc:assert str(exc)=='distributed_main_completion_full_main_queue_not_closed'
+    else:raise AssertionError('unclosed real P6 unexpectedly admitted')
     assert tests['tests_run']==286 and tests['failures']==tests['errors']==tests['skipped']==0 and tests['actual_successor_provenance_checked']is True and tests['actual_incomplete_P6_gate_rejected']is True
     assert cpp['complete']and cpp['probe']['checks_passed']==94 and cpp['actual_canonical_translation_unit_syntax_checked']is True
     assert source_closure(SDK)==before and source_closure(ACTIVE)==active_before and files(base)==base_before and files(source)==projected

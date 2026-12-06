@@ -1,0 +1,80 @@
+{
+  "kind": "axone_P7_authority_handoff_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "P7_scientific_admitted": false,
+  "full_runtime_accepted": false,
+  "source_projection_is_not_SDK": true,
+  "stages": [
+    {
+      "stage": "tests",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-c0209f50-a8a7-4f6c-87fb-3c0301656f63",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410040267586645",
+          "exit_filetime": "134410041444152938",
+          "kernel_time_100ns": "9218750",
+          "user_time_100ns": "468906250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 117.76031939999666
+      },
+      "naturally_closed": true
+    },
+    {
+      "stage": "cpp",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-23ffd87a-4630-4c9b-8512-fef634afe230",
+        "all_processes_closed": true,
+        "execution": "descendants_remaining",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410041446255692",
+          "exit_filetime": "134410043865980088",
+          "kernel_time_100ns": "1406250",
+          "user_time_100ns": "3437500"
+        },
+        "job_pids_after_main_signal": [
+          12304,
+          13612
+        ],
+        "descendants_at_main_exit": [
+          12304,
+          13612
+        ],
+        "descendants_terminated": true,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "descendants_remaining",
+        "wall_seconds": 242.53041340003256
+      },
+      "naturally_closed": false
+    }
+  ],
+  "root_commit": "9577ac95c0d6015e282b6dd70bc922fa52dbc8b4",
+  "bin_commit": "8afe9d6be470fccc7baae20d81b795aac8bd91ab",
+  "source_files_verified": 779,
+  "Integration_scope_files": 201,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-authority-handoff251-03.py\", line 61, in <module>\n    assert natural(job),label+'_job_not_naturally_closed'\n           ~~~~~~~^^^^^\nAssertionError: cpp_job_not_naturally_closed\n"
+}
