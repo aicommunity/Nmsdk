@@ -40,7 +40,8 @@ try:
         # Full Core and Integration scopes are materialized from exact Git
         # blobs. These final fallback directories resolve external ../Rdk
         # includes through the unchanged, accepted SDK; no headers are edited.
-        adapted+=['/I'+str(BASE/'Libraries/Nmsdk-PulseLib/Core'),'/I'+str(BASE/'Tests/Integration/Libraries'),'/Zs']
+        adapted+=['/I'+str(BASE/'Libraries/Nmsdk-PulseLib/Core'),'/I'+str(BASE/'Libraries/Nmsdk-PulseLib/Core/TimeLearner'),
+            '/I'+str(BASE/'Tests/Integration/Libraries'),'/Zs']
         response=LOG/('syntax-'+str(i)+'.rsp');response.write_text(subprocess.list2cmdline(adapted)+'\n')
         wrapper=LOG/('syntax-'+str(i)+'.cmd');wrapper.write_bytes(('@echo off\r\ncall "'+str(vcvars)+'" x64 -vcvars_ver=14.40.33807 >nul\r\n'
             'if errorlevel 1 exit /b %errorlevel%\r\n"'+str(compiler)+'" @"'+str(response)+'"\r\nexit /b %errorlevel%\r\n').encode())
