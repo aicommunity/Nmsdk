@@ -51,3 +51,24 @@ build owner из-за служебного процесса допустимо �
 JSON опубликован в Bin25ba32cd; producer инструментов ff3f69b7f.
 Native195 пока не начат. Полная сборка269 и исходный Native175 продолжаются;
 основная P6 сохраняет учтённые50/260 до завершения очередных readers.
+
+## Состояние первого запуска
+
+Первый metadata-controller6c81009b3 завершился до создания Native195:
+он преждевременно читал отсутствующую итоговую квитанцию ещё работающей
+сборки. Сохранены исходный stderr, код1 Task Scheduler и отдельная
+квитанция interleaved-native270-startup-refusal01.json. Подтверждено
+отсутствие Native/Review/Seal195, runtime-проекции и artifact-reader;
+созданная папка owner01 пуста. Модели и compiler не повторялись.
+
+В producer6f03af272 итоговая квитанция читается после закрытия сборки;
+чтение меняющихся JSON имеет ограниченное повторение при незавершённой
+записи. Отдельный controller02 запущен задачей
+AX270-First-Interleaved195-n15-02 и наблюдён в фазе
+waiting_for_first_full_build_completion без ошибки. AST Python и parser
+PowerShell проверены на .15 перед запуском. Суммарное ожидание прежней
+сборки и слота ограничено24ч; общий Task72ч покрывает ожидание и Native.
+
+Точные snapshots состояния controller02, build269, исходного Native175
+и основной очереди, вместе с source02 и transport manifest, сохранены
+в Attempts/interleaved-native270-*.json. Это прогресс, а не приёмка195.
