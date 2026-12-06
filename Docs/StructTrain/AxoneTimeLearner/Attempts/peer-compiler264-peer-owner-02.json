@@ -1,0 +1,172 @@
+{
+  "kind": "axone_peer_private_compiler_source_owner",
+  "complete": false,
+  "finished": true,
+  "models_executed": false,
+  "existing_dendritic_files_changed": false,
+  "global_toolsets_changed": false,
+  "full_SDK_compiled": false,
+  "source_producer_commit": "8e5d548ab844e2b601116b732be78eb97d9a8e4a",
+  "phase": "one_real_source_translation_unit_syntax",
+  "package": {
+    "kind": "axone_exact_portable_source_compiler_pointer",
+    "complete": true,
+    "producer_commit": "d2f0972aebc7298b55a5e9ac269621a4f55aab8b",
+    "manifest": {
+      "bytes": 3823115,
+      "sha256": "1640775a7619bb5e9f224adbbf5c17ef9b486854043ced02b41e2d77e5ad37e9"
+    },
+    "archive": {
+      "bytes": 591390720,
+      "sha256": "fd63b87379cd9e32705e78d9e96c13be263aecd59177ecb193cbdd52abe5910a"
+    },
+    "files": 20300,
+    "total_bytes": 552753990,
+    "models_executed": false,
+    "compiler_executed": false
+  },
+  "predecessor_records": {
+    "owner": {
+      "bytes": 2839,
+      "sha256": "957fab828dce22256336dc1636ab71fde80be04fa0584749fbff9adf6bb29785"
+    },
+    "syntax": {
+      "bytes": 577,
+      "sha256": "366e30d61d5f340a89d0ccbe00d57191ecd01c3769cc8a322f2e66270d7eab7e"
+    },
+    "job": {
+      "bytes": 814,
+      "sha256": "0b7e21d58996157b9edf6a9eb54e27aa017a69ae18c537d3139591bb1994ed9b"
+    }
+  },
+  "original_precompiler_failure_preserved": true,
+  "toolkit_extraction_repeated": false,
+  "previous_compiler_execution_observed": false,
+  "available_memory_before": 22434414592,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-aa891fa2-e122-4261-99c2-00d3ad957c51",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410272976042670",
+      "exit_filetime": "134410280340159093",
+      "kernel_time_100ns": "259531250",
+      "user_time_100ns": "131250000"
+    },
+    "job_pids_after_main_signal": [
+      12912
+    ],
+    "descendants_at_main_exit": [
+      12912
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 736.7574950000271
+  },
+  "syntax": {
+    "kind": "axone_peer_actual_portable_msvc_syntax",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "full_SDK_compiled": false,
+    "object_files_emitted": false,
+    "compiler_dll_census_captured": false,
+    "compiler": {
+      "path": "C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\compiler\\bin\\cl.exe",
+      "bytes": 851936,
+      "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+    },
+    "source": {
+      "path": "C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Libraries\\Nmsdk-PulseLib\\Core\\NNeuronAxoneTimeLearner.cpp",
+      "bytes": 55276,
+      "sha256": "c60d8b34e906fe353f4e9e8c078872a4b517b7759243ec3eab21b79da68769d2"
+    },
+    "arguments": [
+      "/nologo",
+      "/TP",
+      "-DBOOST_ATOMIC_DYN_LINK",
+      "-DBOOST_ATOMIC_NO_LIB",
+      "-DBOOST_CHRONO_DYN_LINK",
+      "-DBOOST_CHRONO_NO_LIB",
+      "-DBOOST_CONTAINER_DYN_LINK",
+      "-DBOOST_CONTAINER_NO_LIB",
+      "-DBOOST_DATE_TIME_DYN_LINK",
+      "-DBOOST_DATE_TIME_NO_LIB",
+      "-DBOOST_FILESYSTEM_DYN_LINK=1",
+      "-DBOOST_FILESYSTEM_NO_LIB",
+      "-DBOOST_PROGRAM_OPTIONS_DYN_LINK",
+      "-DBOOST_PROGRAM_OPTIONS_NO_LIB",
+      "-DBOOST_THREAD_DYN_LINK",
+      "-DBOOST_THREAD_NO_LIB",
+      "-DBOOST_THREAD_USE_DLL",
+      "-DGFLAGS_IS_A_DLL=1",
+      "-DGLOG_NO_ABBREVIATED_SEVERITIES",
+      "-DGLOG_USE_GFLAGS",
+      "-DGLOG_USE_GLOG_EXPORT",
+      "-DLIBRDK_LIBRARY_EXPORT",
+      "-DNOMINMAX",
+      "-DNO_MOTION_CONTROL",
+      "-DQT_CORE_LIB",
+      "-DQT_NETWORK_LIB",
+      "-DQT_NO_DEBUG",
+      "-DQT_NO_VERSION_TAGGING",
+      "-DQT_SQL_LIB",
+      "-DRDK_LIB_CVS_REVISION=0",
+      "-DRDK_QT",
+      "-DRDK_UNICODE_RUN",
+      "-DRDK_USE_GLOG",
+      "-DRDK_USE_SQL",
+      "-IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\autogen\\pulse",
+      "-IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Rdk\\Deploy\\Include",
+      "-IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Libraries\\Nmsdk-PulseLib\\Core",
+      "-IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Rdk\\Core",
+      "-IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Rdk\\ThirdParty",
+      "-IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Libraries\\Rdk-BasicLib\\Core",
+      "-IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Libraries\\Rdk-CvBasicLib\\Core",
+      "-external:IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\qt\\include",
+      "-external:IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\qt\\include\\QtCore",
+      "-external:IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\qt\\.\\mkspecs\\win32-msvc",
+      "-external:IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\qt\\include\\QtNetwork",
+      "-external:IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\qt\\include\\QtSql",
+      "-external:IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\deps\\include",
+      "-external:W0",
+      "/DWIN32",
+      "/D_WINDOWS",
+      "/GR",
+      "/EHsc",
+      "/O2",
+      "/Ob2",
+      "/DNDEBUG",
+      "-std:c++20",
+      "-MD",
+      "/W4",
+      "/wd4996",
+      "C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Libraries\\Nmsdk-PulseLib\\Core\\NNeuronAxoneTimeLearner.cpp",
+      "/IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Libraries\\Nmsdk-PulseLib\\Core",
+      "/IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner",
+      "/IC:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\sdk\\Tests\\Integration\\Libraries",
+      "/Zs"
+    ],
+    "include": "C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\compiler\\include;C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\compiler\\atlmfc;C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\compiler\\vsinclude;C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\winsdk\\ucrt;C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\winsdk\\um;C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\winsdk\\shared;C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\winsdk\\winrt;C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\winsdk\\cppwinrt;C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\winsdk\\netfx",
+    "source_root": "20d0252eea6d16dc0b40a67ff8b4486aeff6b057",
+    "pulse_commit": "dac76e0d8e58ebc64d472ae2fe64af8a8ee04d8a",
+    "actual_compiler_process": {
+      "pid": 13620,
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\portable-msvc1440-264-01\\toolkit\\compiler\\bin\\cl.exe",
+      "creation_filetime": "134410277128519826"
+    },
+    "returncode": 0,
+    "private_toolkit_unchanged": true,
+    "syntax_translation_units_checked": 1
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-peer-compiler264-02.py\", line 103, in main\n    assert natural(job)and syntax['finished']and syntax['complete']and syntax['syntax_translation_units_checked']==1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
