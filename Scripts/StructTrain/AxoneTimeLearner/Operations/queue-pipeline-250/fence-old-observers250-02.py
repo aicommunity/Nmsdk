@@ -29,7 +29,7 @@ suspend=ntdll.NtSuspendProcess;suspend.argtypes=[api.W.HANDLE];suspend.restype=c
 resume=ntdll.NtResumeProcess;resume.argtypes=[api.W.HANDLE];resume.restype=ctypes.c_long
 handles=[];console_handles=[]
 try:
-    qual=read(CTL/'queue-pipeline250-source-qualification-02/result.json');assert qual['finished']is True and qual['complete']is True and qual['models_executed']is False
+    qual=read(CTL/'queue-pipeline250-source-qualification-03/result.json');assert qual['finished']is True and qual['complete']is True and qual['models_executed']is False
     # Stable handles plus exact creation/image identity prevent PID reuse from
     # targeting another process. Suspension closes the child-creation race.
     for target in TARGETS:

@@ -1,14 +1,14 @@
 $ErrorActionPreference='Stop';$ctl='C:\Projects\nmsdk-axone-control';$name='AX250-Queue-Pipeline-n15-01'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Only server15'}
-$accepted=Get-Content -LiteralPath (Join-Path $ctl 'queue-pipeline250-source-qualification-02\result.json') -Raw|ConvertFrom-Json
+$accepted=Get-Content -LiteralPath (Join-Path $ctl 'queue-pipeline250-source-qualification-03\result.json') -Raw|ConvertFrom-Json
 $fence=Get-Content -LiteralPath (Join-Path $ctl 'queue-pipeline250-fence-02\result.json') -Raw|ConvertFrom-Json
-if(!$accepted.finished -or !$accepted.complete -or $accepted.source_tests_passed -ne 31 -or !$fence.complete -or $fence.models_stopped){throw 'Actual source qualification and exact observer fence required'}
+if(!$accepted.finished -or !$accepted.complete -or $accepted.source_tests_passed -ne 32 -or !$fence.complete -or $fence.models_stopped){throw 'Actual source qualification and exact observer fence required'}
 $s=New-Object -ComObject 'Schedule.Service';$s.Connect();$f=$s.GetFolder('\')
 try{$exists=$f.GetTask($name)}catch{$exists=$null};if($null -ne $exists){throw 'Task already exists'}
 $wrapper=Join-Path $ctl ($name+'.ps1');$out=Join-Path $ctl 'peer-main-queue250-authority-n15-01'
 if((Test-Path -LiteralPath $wrapper) -or (Test-Path -LiteralPath $out)){throw 'Fresh successor required'}
 $text=@"
-`$p=Start-Process -FilePath 'C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe' -ArgumentList @('-I','-S','-B','$ctl\queue-pipeline250-source-qualification-02\source\Run-Server15PeerMainQueuePipeline.py','--output','$out') -RedirectStandardOutput '$ctl\$name.stdout.log' -RedirectStandardError '$ctl\$name.stderr.log' -WindowStyle Hidden -PassThru -Wait
+`$p=Start-Process -FilePath 'C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe' -ArgumentList @('-I','-S','-B','$ctl\queue-pipeline250-source-qualification-03\source\Run-Server15PeerMainQueuePipeline.py','--output','$out') -RedirectStandardOutput '$ctl\$name.stdout.log' -RedirectStandardError '$ctl\$name.stderr.log' -WindowStyle Hidden -PassThru -Wait
 exit `$p.ExitCode
 "@
 $tokens=$null;$parseErrors=$null;$null=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$parseErrors)

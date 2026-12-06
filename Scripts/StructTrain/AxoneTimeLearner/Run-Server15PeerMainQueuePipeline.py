@@ -36,7 +36,7 @@ def main():
     queue.need(admission['complete']is True and admission['queue_source_commit']==manifest['original_queue_source_commit']and
         admission['plan_record']==q.record(shared/'plan.json')and admission['tests_passed']==9,'actual_source_qualification')
     queue.need(plan==queue.declaration(q.read(SDK/(p.BASE+'P6/main-matrix-26x10-v1/plan.json'))),'exact_frozen_plan')
-    accepted=q.read(CTL/'queue-pipeline250-source-qualification-02/result.json');fence=q.read(CTL/'queue-pipeline250-fence-02/result.json')
+    accepted=q.read(CTL/'queue-pipeline250-source-qualification-03/result.json');fence=q.read(CTL/'queue-pipeline250-fence-02/result.json')
     queue.need(accepted['finished']is True and accepted['complete']is True and accepted['models_executed']is False and
         accepted['producer_source_commit']==manifest['producer_source_commit']and fence['complete']is True and fence['models_stopped']is False,
         'pipeline_source_and_exact_observer_fence')
@@ -85,7 +85,7 @@ def main():
         with exclusive_dispatch(CTL/'peer-main-central-queue.lock'):
             # g01 already has a separate live249 numeric owner. Verify every
             # original archive and transport before releasing only its executor.
-            release_dir=CTL/'queue-pipeline250-g01-transport-release-02'
+            release_dir=CTL/'queue-pipeline250-g01-transport-release-03'
             queue.need(q.record(release_dir/'transport-complete.json')==accepted['g01_transport_release_record'],'actual_qualified_g01_release')
             observe_release(rows[0],release_dir/'transport-complete.json');save()
             while True:
