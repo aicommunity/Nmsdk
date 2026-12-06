@@ -95,7 +95,9 @@ TEST_F(AxonePrivatePeerContinuationCheck, AlternatingTeacherStepsKeepHistoriesBu
     EXPECT_EQ(Report(0)["actual_presentations"].toInt(),7);EXPECT_EQ(Report(1)["actual_presentations"].toInt(),7);SaveCohort();
 }
 TEST_F(AxonePrivatePeerContinuationCheck, ActualReceiverFeedbackNeedsNoTeacherToResumeAPausedPeer){
-    Local(2,AxoneLocalFeedbackMode::ReceiverActivity);References();EXPECT_NO_THROW(Step(0));EXPECT_NO_THROW(Step(1));SaveCohort();
+    Local(2,AxoneLocalFeedbackMode::ReceiverActivity);References();
+    EXPECT_NO_THROW(Step(0));
+    EXPECT_NO_THROW(Step(1));SaveCohort();
 }
 TEST_F(AxonePrivatePeerContinuationCheck, ManagedNsRoundsRetainTheOriginalReferencesAndSearchBudget){Managed();References();Step(0);Step(1);SaveCohort();}
 TEST_F(AxonePrivatePeerContinuationCheck, ManagedRsRoundsRetainTheOriginalReferencesAndSearchBudget){Managed(Normalization::TipResistance);References();Step(0);Step(1);SaveCohort();}
