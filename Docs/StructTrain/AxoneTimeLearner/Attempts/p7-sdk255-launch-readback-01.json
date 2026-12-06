@@ -1,0 +1,36 @@
+{
+    "kind":  "axone_combined_sdk255_launch_metadata_readback",
+    "time_utc":  "2026-12-06T04:49:16.4544763Z",
+    "models_executed_by_snapshot":  false,
+    "source_root_commit":  "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+    "owner_phase":  "fresh_exact_SDK",
+    "owner_finished":  false,
+    "owner_complete":  false,
+    "owner_record":  {
+                         "path":  "C:\\Projects\\nmsdk-axone-control\\combined-sdk255-build-owner-01\\result.json",
+                         "sha256":  "13423b3e5246dadd735904bcb2b524e98aac9d1f81765a2964d93dd8da272614",
+                         "bytes":  1428
+                     },
+    "observer_record":  {
+                            "path":  "C:\\Projects\\nmsdk-axone-control\\p7-build255-auxiliary-observer-01\\result.json",
+                            "sha256":  "23efb9754b6af1a72e4fabb9bf2a6da059e799dba95a2457fd0864c5e84b949d",
+                            "bytes":  297
+                        },
+    "processes":  [
+                      {
+                          "ProcessId":  8464,
+                          "ParentProcessId":  8368,
+                          "CreationDate":  "\/Date(1796532244198)\/",
+                          "ExecutablePath":  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                          "CommandLine":  "\"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -I -S -B C:\\Projects\\nmsdk-axone-control\\prepare-and-build-combined-sdk255-02.py "
+                      },
+                      {
+                          "ProcessId":  14836,
+                          "ParentProcessId":  508,
+                          "CreationDate":  "\/Date(1796532291426)\/",
+                          "ExecutablePath":  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                          "CommandLine":  "\"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -I -S -B C:\\Projects\\nmsdk-axone-control\\observe-combined-build255-02.py "
+                      }
+                  ],
+    "full_build_or_Native_accepted":  false
+}

@@ -31,3 +31,16 @@ compiler auxiliaries; он ничего не завершает и не меня
 после успешных94/286 и syntax. Перед255 нужен положительный конечный
 reader256 готовых проверок; исходный04 не переименовывается в успешный.
 Компиляция/probe для устранения этого metadata-отказа не повторяются.
+
+Конечный reader256 принят, его Job закрылся естественно. Запущены
+AX234-Build-Combined-SDK255-01 и query-only observer. Источник —
+root1d437b4b11aa0d069bc42c2a471318b0a0160761, Bin41f4fe17,
+Pulseba6fea61 и Rdkd59225a7. Старый неисполненный transport01 сохранён;
+используется отдельный source02 и новые SDK/build/runtime/evidence.
+Подготовка SDK завершена; на срезе07:53МСК владелец вошёл в первую полную
+сборку с одним compiler. Ошибок владельца и observer на этом снимке нет.
+Завершение сборки, deployment и реальные модели ещё не приняты.
+
+[Декларация точных источников](Attempts/p7-sdk255-source-manifest-02.json),
+[декларация observer](Attempts/p7-sdk255-observer-manifest-02.json) и
+[первый снимок запуска](Attempts/p7-sdk255-launch-readback-01.json).
