@@ -25,6 +25,7 @@
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "../Support/ConsoleLikeInit.h"
 #include <QJsonArray>
+#include <type_traits>
 #include <QJsonDocument>
 #include <QDir>
 #include <QFile>
@@ -814,6 +815,7 @@ TEST_F(AxoneArborAttachmentCheck, DifferentPreparedClockCannotBeSilentlyResample
 #include "../Support/AxoneArborTrainingCohortChecks.inc"
 #include "../Support/AxoneArborFeedbackCohortChecks.inc"
 #include "../Support/AxonePrivateMutationLocalChecks.inc"
+#include "../Support/AxonePrivatePeerContinuationChecks.inc"
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
     NmsdkTools::OneShotPulseSourceGuard guard;EXPECT_FALSE(guard.Unchanged(source.Get()));
