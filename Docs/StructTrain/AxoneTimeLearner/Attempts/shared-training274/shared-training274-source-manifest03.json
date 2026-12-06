@@ -1,0 +1,53 @@
+{
+  "root_commit": "13c67523f87983f382f2b1e904ed47d75d249131",
+  "pulse_commit": "67de11685dbbdbf6da35a5507b976c165af7474a",
+  "bin_commit": "07e38ec0dda922e68cf470d9535bec3911189194",
+  "packs": [
+    {
+      "name": "274-root-03.pack",
+      "bytes": 44330,
+      "sha256": "f9f49f072cbd7c83533a1747f1d7c05fdc1a082e54c337ff3a61cd9879a9fe13",
+      "repository_path": ""
+    },
+    {
+      "name": "274-pulse-03.pack",
+      "bytes": 17487,
+      "sha256": "134c7722264176984d2c5bce1029d567c182a54dc4663134c8a8fb23e3b03409",
+      "repository_path": "Libraries/Nmsdk-PulseLib"
+    },
+    {
+      "name": "274-bin-03.pack",
+      "bytes": 15733,
+      "sha256": "b0b66ab8094d4c910a01df6def0e84e1dab2a629893366320a340da4dfc3f254",
+      "repository_path": "Bin"
+    }
+  ],
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/qualify-shared-training274-03.py",
+      "bytes": 10191,
+      "name": "qualify-shared-training274-03.py",
+      "sha256": "5f75ebaa7e367983dc8974bb1ba87911b6846f85f1358caa5305ed73473ee402"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/compile-shared-training274-03.py",
+      "bytes": 7179,
+      "name": "compile-shared-training274-03.py",
+      "sha256": "58ac613d3a19638300bedc5b2dfdaddd959093b6ce0ae684966bd01484ad8c06"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/observe-shared-training274-auxiliary03.py",
+      "bytes": 5932,
+      "name": "observe-shared-training274-auxiliary03.py",
+      "sha256": "168f625449b679f4e5df5d88911a0dfbc74327ce8dd6191a21884363847e403e"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/read-completed-shared-training274.py",
+      "bytes": 9660,
+      "name": "read-completed-shared-training274.py",
+      "sha256": "36b2a224e20574cae89461e2451c90a5bc5a740876358fa9ad9f8686dfd7c3fd"
+    }
+  ],
+  "source_namespace_files": 613,
+  "protocol_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-shared-training-source-v3.json"
+}
