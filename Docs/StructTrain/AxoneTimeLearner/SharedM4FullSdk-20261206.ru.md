@@ -66,7 +66,8 @@ C:\Projects\nmsdk-axone-builds\2d04abb4-axone-shared-release-01;
 RuntimeRoot — E:\Nmsdk-AxoneTimeLearner-Data\Runtime\2d04abb4-axone-shared-release-01;
 EvidenceRoot — E:\Nmsdk-AxoneTimeLearner-Data\Builds\build-axone-shared-2d04abb4-01.
 Owner — C:\Projects\nmsdk-axone-control\shared-m4-sdk282-build-owner-01\result.json.
-Завершение configure/build/preflight/deploy и linked inventory ещё нужно.
+Состояние при запуске: configure/build/preflight/deploy и linked inventory
+ещё не были завершены. Последующий фактический итог приведён ниже.
 
 В Attempts/shared-m4-sdk-282 сохранены точные закрытые свидетельства:
 3 файла preflight/объявления, 16856 B, manifest1199 B/SHA256
@@ -75,3 +76,28 @@ Owner — C:\Projects\nmsdk-axone-control\shared-m4-sdk282-build-owner-01\result
 e826e0ce8fb555aa7c22e9b542745ed651ec09792816d48e5c0ff1e1d5e4f652.
 Живой owner не выдаётся за закрытый результат сборки.
 Native175/195/216 и основная P6 продолжают исходные задания.
+
+## Закрытие исходной сборки
+
+Внутренний контроллер завершён с complete/full_sdk_compiled=true:
+configure/build/deploy и все4 preflight имеют код0, проверено296
+требуемых имён в сохранённом linked inventory. Исходный внешний Job
+Local\AxoneWorker-4db40563-eeff-4f3b-a49c-8c6acb6a5624 имеет returncode0,
+validity=valid, all_processes_closed=true, но execution=descendants_remaining
+и descendants_terminated=true. Его исходный owner остаётся отрицательным.
+Главный процесс: creation_filetime134410630896061899,
+exit_filetime134410646403370763; wall1551.103229500004с.
+
+Оставшийся PID5388 — vctip.exe из MSVC14.40.33807. Наблюдатель сохранил
+принадлежность Job, hash образа и времена того же query-handle:
+creation134410631102650554, exit134410646406273800. Служебный процесс
+не определяется по одному повторно использованному PID или имени.
+Все исходные файлы отказа и закрытого наблюдателя сохраняются.
+
+Точные9 закрытых свидетельств, включая отрицательный owner, готовый
+контроллер, profile-result, исходные Job/identity/request, observer/его
+owner и linked inventory, находятся в Attempts/shared-m4-reader-283
+по manifest-build.json. См. SharedM4ObservationReader-20261207.ru.md.
+Нужны отдельная конечная приёмка готовых артефактов, проекция runtime
+и допуск новых80 физических условий. Новая компиляция или повтор
+перечисления тестов этим отказом не обоснованы. Полная P8 открыта.
