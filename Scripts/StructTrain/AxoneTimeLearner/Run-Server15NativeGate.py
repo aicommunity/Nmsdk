@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_bank_feedback_targeted_contract": 13,
     "axone_shared_training_foundations_contract": 216,
     "axone_interleaved_foundations_contract": 195,
     "axone_private_peer_foundations_contract": 175,
@@ -262,9 +263,10 @@ def run(args) -> dict:
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
         cohort_admission = None
-        if recipe.get('kind') in ('axone_controller_feedback_foundations_contract','axone_private_peer_foundations_contract','axone_interleaved_foundations_contract','axone_shared_training_foundations_contract'):
+        if recipe.get('kind') in ('axone_bank_feedback_targeted_contract','axone_controller_feedback_foundations_contract','axone_private_peer_foundations_contract','axone_interleaved_foundations_contract','axone_shared_training_foundations_contract'):
             import importlib.util
-            cohort_helper = {'axone_shared_training_foundations_contract':'shared_training_foundations_contract.py',
+            cohort_helper = {'axone_bank_feedback_targeted_contract':'bank_feedback_targeted_contract.py',
+                             'axone_shared_training_foundations_contract':'shared_training_foundations_contract.py',
                              'axone_interleaved_foundations_contract':'interleaved_foundations_contract.py',
                              'axone_private_peer_foundations_contract':'private_peer_foundations_contract.py',
                              'axone_controller_feedback_foundations_contract':'cohort_foundations_contract.py'}[recipe['kind']]
