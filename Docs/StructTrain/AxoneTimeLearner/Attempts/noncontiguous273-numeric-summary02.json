@@ -1,0 +1,56 @@
+{
+    "kind":  "axone_noncontiguous273_completed_partial_summary",
+    "models_executed_by_summary":  false,
+    "analysis_complete":  true,
+    "actual_windows":  212,
+    "actual_samples":  6360212,
+    "complete_test_attested":  false,
+    "classification_attested":  false,
+    "native_execution_verified":  false,
+    "original_runtime_provenance_status_unchanged":  true,
+    "calibration_state":  "NoMeasuredGap",
+    "calibration_confirmed":  false,
+    "threshold":  1,
+    "missing_windows_count":  71,
+    "rejected_windows":  [
+                             {
+                                 "id":  "test182",
+                                 "reason":  "original_truncated_CSV",
+                                 "raw_bytes":  524288,
+                                 "raw_sha256":  "3d43d334c5552d9e295f69c11f03a1fcdf847905d693b1a3f0cccec96ca747c8",
+                                 "model_window_repeated":  false,
+                                 "native_observation_substituted_for_CSV":  false
+                             },
+                             {
+                                 "id":  "test190",
+                                 "reason":  "original_truncated_CSV",
+                                 "raw_bytes":  4194304,
+                                 "raw_sha256":  "4bcb88454f9617001e762732cc209274ac016521be26e013285644d8e75d3a3d",
+                                 "model_window_repeated":  false,
+                                 "native_observation_substituted_for_CSV":  false
+                             }
+                         ],
+    "clock_gaps":  [
+                       {
+                           "before":  "test181",
+                           "after":  "test183",
+                           "skipped_original_windows":  1,
+                           "previous_end":  273.00905,
+                           "next_begin":  274.50915,
+                           "missing_samples_reconstructed":  false
+                       },
+                       {
+                           "before":  "test189",
+                           "after":  "test191",
+                           "skipped_original_windows":  1,
+                           "previous_end":  285.00945,
+                           "next_begin":  286.50955,
+                           "missing_samples_reconstructed":  false
+                       }
+                   ],
+    "result_record":  {
+                          "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-noncontiguous273-062-02\\result.json",
+                          "sha256":  "4042a061521da26b3f9fb23123f2072d887371c68decf26b180254662adacfda",
+                          "bytes":  443082
+                      }
+}
