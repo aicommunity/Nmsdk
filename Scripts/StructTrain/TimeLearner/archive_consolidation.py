@@ -67,14 +67,57 @@ def mirror_data2(archive_root, data_root, output):
     return result
 
 
+def activate_mirror(inventory_reference, archive_root):
+    """Publish a checked relocation without changing any old source document."""
+    primary = archive._root(archive_root)
+    archive.validate_reference(inventory_reference)
+    if inventory_reference['schema_version'] != 1:
+        raise ValueError('primary_mirror_inventory_required')
+    manifest = json.loads(archive.resolve(inventory_reference, primary).read_bytes())
+    storage = dict(kind=archive.DATA_KIND, storage_id=archive.DATA_STORAGE_ID)
+    if (manifest.get('kind') != 'nmsdk_verified_storage_mirror' or
+            manifest.get('schema_version') != 1 or manifest.get('source_storage') != storage or
+            manifest.get('target_archive_root') != archive.DEFAULT_ROOT or
+            manifest.get('all_destinations_verified') is not True or not manifest.get('objects')):
+        raise ValueError('invalid_verified_mirror_inventory')
+    seen = set()
+    for row in manifest['objects']:
+        source = archive.validate_reference(row['source']);target = archive.validate_reference(row['target'])
+        if (source['schema_version'] != 2 or source['storage'] != storage or
+                target['schema_version'] != 1 or source['sha256'] in seen or
+                (source['sha256'], source['bytes']) != (target['sha256'], target['bytes'])):
+            raise ValueError('invalid_mirror_identity_mapping')
+        seen.add(source['sha256']);archive.resolve(target, primary)
+    folder = primary/'relocations';folder.mkdir(exist_ok=True)
+    index = folder/('data2-'+archive.DATA_STORAGE_ID+'.json')
+    value = dict(kind='nmsdk_archive_storage_relocation', schema_version=1,
+        source_storage=storage, inventory=inventory_reference)
+    if index.exists():
+        if index.is_symlink() or json.loads(index.read_bytes()) != value:
+            raise ValueError('existing_relocation_requires_separate_review')
+    else:
+        write_json_record(index, value, output_root=folder)
+    return dict(kind='nmsdk_Data2_relocation_activated', objects=len(seen),
+        index=str(index), inventory_reference=inventory_reference,
+        source_references_unchanged=True, original_files_removed=0)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['mirror-data2'])
+    parser.add_argument('action', choices=['mirror-data2', 'activate-mirror'])
     parser.add_argument('--archive-root', type=Path, required=True)
-    parser.add_argument('--data-root', type=Path, required=True)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--data-root', type=Path)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--inventory-reference', type=Path)
     args = parser.parse_args(argv)
-    result = mirror_data2(args.archive_root, args.data_root, args.output)
+    if args.action == 'mirror-data2':
+        if args.data_root is None or args.output is None:
+            parser.error('mirror-data2 requires --data-root and --output')
+        result = mirror_data2(args.archive_root, args.data_root, args.output)
+    else:
+        if args.inventory_reference is None:
+            parser.error('activate-mirror requires --inventory-reference')
+        result = activate_mirror(json.loads(args.inventory_reference.read_bytes()), args.archive_root)
     print(json.dumps(result), flush=True)
 
 
