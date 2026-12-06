@@ -13,6 +13,9 @@ $text=@"
 `$p=Start-Process -FilePath 'C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe' -ArgumentList @('-I','-S','-B','$ctl\queue-authority246-source-01\Run-Server15PeerMainQueueRecovery.py') -RedirectStandardOutput '$ctl\$name.stdout.log' -RedirectStandardError '$ctl\$name.stderr.log' -WindowStyle Hidden -PassThru -Wait
 exit `$p.ExitCode
 "@
+$tokens=$null;$parseErrors=$null
+$null=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$parseErrors)
+if($parseErrors.Count){throw 'Generated authority wrapper syntax is invalid'}
 [IO.File]::WriteAllText($wrapper,$text,[Text.UTF8Encoding]::new($false))
 $d=$s.NewTask(0);$d.Principal.UserId='user';$d.Principal.LogonType=3;$d.Principal.RunLevel=1
 $d.Settings.Hidden=$true;$d.Settings.MultipleInstances=2;$d.Settings.ExecutionTimeLimit='PT0S'
