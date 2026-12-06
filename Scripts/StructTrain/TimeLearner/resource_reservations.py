@@ -430,6 +430,18 @@ class Reservations:
             self._validate_lease_paths(value)
         return True
 
+    def owned_lease(self, token):
+        """Read this caller's held scope without inspecting unrelated owners.
+
+        A whole-ledger inspection may traverse thousands of historical process
+        identities. Keeping that work in a writer transaction delays heartbeats.
+        This bounded lookup retains the same ownership and path validation.
+        """
+        with self._transaction() as connection:
+            value = self._owned(connection, token)
+            self._validate_lease_paths(value)
+            return value
+
     def _validate_lease_paths(self, lease):
         _require(all(str(Path(r['requested_path']).resolve(strict=False)) == r['canonical_path']
                      for r in lease['resources']), 'reservation_path_alias_changed')

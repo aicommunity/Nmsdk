@@ -82,11 +82,10 @@ def make_plan(root, pairs, *, closure_evidence):
 
 
 def _lease(registry, token, root):
-    registry.validate_paths(token)
-    found = [r for r in registry.inspect()['leases'] if r['token'] == token]
-    _require(len(found) == 1 and found[0]['state'] == 'held' and
+    found = registry.owned_lease(token)
+    _require(found['state'] == 'held' and
              any(r['canonical_path'] == str(root) and r['access'] == 'write'
-                 for r in found[0]['resources']), 'dedup_whole_root_write_lease_required')
+                 for r in found['resources']), 'dedup_whole_root_write_lease_required')
 
 
 def apply_plan(plan, registry, token, journal):

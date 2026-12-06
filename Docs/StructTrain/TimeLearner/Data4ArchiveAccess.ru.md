@@ -6,6 +6,9 @@ Windows: `\\10.245.1.17\disk4tb\Nmsdk-StructTrainExpArchive`.
 Проверять `archive.root.json` и фактическую доступность из нужного сеанса;
 буква диска и доступ из интерактивного Explorer не доказывают доступ
 из SSH/Task Scheduler. Пользовательские mounts/credentials не менять.
+Новые default paths `external_archive` соответствуют этим Data4 mounts.
+Явный `--archive-root` и `NMSDK_STRUCTTRAIN_ARCHIVE_ROOT` имеют приоритет;
+старые immutable readers сохраняют свои прежние defaults.
 
 ## Каталоги и исходные пути
 

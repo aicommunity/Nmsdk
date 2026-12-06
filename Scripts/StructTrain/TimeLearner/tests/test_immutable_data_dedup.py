@@ -6,11 +6,25 @@ import tempfile
 import unittest
 
 from Scripts.StructTrain.TimeLearner.immutable_data_dedup import make_plan, apply_plan, share_closed_group
-from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations, ReservationError
 
 
 @unittest.skipUnless(os.name == 'posix', 'POSIX immutable storage operation')
 class ImmutableDataDedupTests(unittest.TestCase):
+    def test_owned_scope_read_does_not_change_lease_and_rejects_released(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            reg = Reservations(root/'ledger.sqlite3', capacity=dict(slots=1, memory_bytes=1024**3, disk_bytes=1024**3))
+            lease = reg.reserve('owned-read', [dict(path=str(root), access='write')],
+                                demands=dict(slots=1, memory_bytes=1024, disk_bytes=1024), ttl_seconds=60)
+            result = reg.owned_lease(lease['token'])
+            self.assertEqual(result['resources'][0]['canonical_path'], str(root))
+            result['resources'].clear()
+            self.assertEqual(len(reg.owned_lease(lease['token'])['resources']), 1)
+            reg.release(lease['token'], note='owned scope fixture closed')
+            with self.assertRaisesRegex(ReservationError, 'reservation_not_held'):
+                reg.owned_lease(lease['token'])
+
     def test_group_full_bytes_single_inode_and_frozen_mismatch(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
