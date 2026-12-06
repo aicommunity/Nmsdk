@@ -35,9 +35,9 @@ def fixture(control=c.CTL):
 class AuthorityHandoff(unittest.TestCase):
     def reject(self,change):
         queue,docs,refs=fixture();change(queue,docs,refs)
-        with self.assertRaises((ValueError,KeyError)):c.authority_handoff(queue,docs,refs)
+        with self.assertRaises((ValueError,KeyError)):c.recovery_authority_handoff(queue,docs,refs)
     def test_01_provenance_acceptance_does_not_close_live_queue(self):
-        queue,docs,refs=fixture();c.authority_handoff(queue,docs,refs)
+        queue,docs,refs=fixture();c.recovery_authority_handoff(queue,docs,refs)
         self.assertIs(queue['complete'],False);self.assertIs(queue['finished'],False)
     def test_02_failed_predecessor_cannot_be_promoted(self):self.reject(lambda q,d,r:d[0].update(complete=True))
     def test_03_predecessor_bytes_are_bound(self):self.reject(lambda q,d,r:q['predecessor'].update(sha256='f'*64))
@@ -58,9 +58,9 @@ class AuthorityHandoff(unittest.TestCase):
             old_record=c.record(control/c.AUTHORITY_EVIDENCE[0]);queue['predecessor']=dict(path=str(control/c.AUTHORITY_EVIDENCE[0]),**old_record)
             for index in(1,2):
                 docs[index]['predecessor_record']=old_record;(control/c.AUTHORITY_EVIDENCE[index]).write_bytes(json.dumps(docs[index]).encode())
-            actual=c.authority_evidence(queue,control);self.assertEqual(actual[0],queue['predecessor'])
+            actual=c.recovery_authority_evidence(queue,control);self.assertEqual(actual[0],queue['predecessor'])
             path=control/c.AUTHORITY_EVIDENCE[0];path.write_bytes(path.read_bytes()+b'\n')
-            with self.assertRaisesRegex(ValueError,'authority_successor_scope'):c.authority_evidence(queue,control)
+            with self.assertRaisesRegex(ValueError,'authority_successor_scope'):c.recovery_authority_evidence(queue,control)
     def test_12_fence_cannot_refer_to_different_predecessor(self):self.reject(lambda q,d,r:d[2].update(predecessor_record={}))
     def test_13_only_exact_evidence_paths_are_accepted(self):self.reject(lambda q,d,r:r[1].update(path=str(c.CTL/'foreign/result.json')))
     def test_14_missing_or_boolean_reference_is_rejected(self):

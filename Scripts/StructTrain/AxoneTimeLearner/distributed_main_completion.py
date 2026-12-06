@@ -12,10 +12,16 @@ SPANS=(25,50,100,200,480)
 QUEUE_SOURCE='174170e8c61427766897a4c3b658dc0b8ef3a3a1'
 AUTHORITY_IMPLEMENTATION='d7e6a143cdc0507bc57c9b835a68b9f55789abb8'
 SCIENCE_PRODUCER='2d04f864c50668c291dc60a165a0fe94d2f7835a'
-QUEUE_CONTROL='peer-main-queue246-authority-n15-01/result.json'
+QUEUE_CONTROL='peer-main-queue250-authority-n15-01/result.json'
 AUTHORITY_EVIDENCE=('peer-main-queue236-authority-n15-01/result.json',
     'queue-authority246-source-qualification-01/result.json',
     'queue-authority246-source-qualification-01/launch-fence.json')
+PIPELINE_IMPLEMENTATION='23eb8c3bd86a2ba7d3d4e65f1834786e20a3d431'
+PIPELINE_EVIDENCE=AUTHORITY_EVIDENCE+('peer-main-queue246-authority-n15-01/result.json',
+    'qualified-science235-first-finalization-01/result.json',
+    'queue-pipeline250-source-qualification-03/result.json',
+    'queue-pipeline250-fence-02/result.json',
+    'queue-pipeline250-g01-transport-release-03/transport-complete.json')
 
 def need(value,reason):
     if not value:raise ValueError('distributed_main_completion_'+reason)
@@ -34,7 +40,7 @@ def span(case):
 def natural(job):
     return job.get('execution')=='completed'and job.get('validity')=='valid'and type(job.get('returncode'))is int and job['returncode']==0 and job.get('all_processes_closed')is True and job.get('descendants_terminated')is False
 
-def authority_handoff(queue,documents,records,control=CTL):
+def recovery_authority_handoff(queue,documents,records,control=CTL):
     """Provenance only; this does not assert that the new queue is complete."""
     need(len(documents)==len(records)==3,'authority_evidence_inventory')
     expected=[Path(control)/name for name in AUTHORITY_EVIDENCE]
@@ -72,10 +78,75 @@ def authority_handoff(queue,documents,records,control=CTL):
         type(fence.get('original_task_state'))is int and fence['original_task_state']==3 and
         fence.get('predecessor_record')==old_record and fence.get('private_bin_commit')=='9b515db21b73d03de3cb59d4ea59e97133222918','authority_actual_launch_fence')
 
-def authority_evidence(queue,control=CTL):
+def recovery_authority_evidence(queue,control=CTL):
     paths=[Path(control)/name for name in AUTHORITY_EVIDENCE];documents=[];records=[]
     for path in paths:
         raw=path.read_bytes();documents.append(json.loads(raw));records.append(dict(path=str(path),bytes=len(raw),sha256=sha(raw)))
+    recovery_authority_handoff(queue,documents,records,control);return records
+
+def authority_handoff(queue,documents,records,control=CTL):
+    """The actual 236 -> 246 -> 250 metadata chain, never numeric admission."""
+    need(len(documents)==len(records)==len(PIPELINE_EVIDENCE),'pipeline_evidence_inventory')
+    for name,ref in zip(PIPELINE_EVIDENCE,records):
+        need(set(ref)=={'path','bytes','sha256'}and ref['path']==str(Path(control)/name)and
+            type(ref['bytes'])is int and 0<ref['bytes']<=1024**2 and
+            type(ref['sha256'])is str and re.fullmatch('[0-9a-f]{64}',ref['sha256']),'pipeline_evidence_reference')
+    old,observer,qualification,fence,release=documents[3:]
+    recovery_authority_handoff(old,documents[:3],records[:3],control)
+    need(old.get('finished')is False and old.get('complete')is False and old.get('failures')==[]and old.get('reader_jobs')=={}and
+        [r['phase']for r in old['groups']]==['review','bootstrap','bootstrap'],'pipeline_original246_not_rewritten')
+    for row,prior in zip(old['groups'],documents[0]['groups']):
+        need(all(row[k]==prior[k]for k in('group_ordinal','execution_node','condition_ids')),'pipeline_original_groups_preserved')
+    need(observer.get('kind')=='axone_first_scientific_groups_independent_reading'and observer.get('finished')is False and
+        observer.get('complete')is False and observer.get('models_executed')is False and observer.get('readings')==[]and
+        observer.get('pending')==[dict(group=2,node='n08'),dict(group=3,node='n15')]and len(observer.get('failures',[]))==1 and
+        observer['failures'][0].get('group_ordinal')==1 and observer['failures'][0].get('owned_job',{}).get('all_processes_closed')is True,
+        'pipeline_original235_failure_retained')
+    need(queue.get('kind')=='axone_peer_main_dynamic_queue'and queue.get('queue_source_commit')==QUEUE_SOURCE and
+        queue.get('scientific_producer_root')==SCIENCE_PRODUCER and queue.get('compiled_root_commit')==MAIN and
+        queue.get('authority_implementation_commit')==PIPELINE_IMPLEMENTATION and queue.get('metadata_pipeline_recovery_only')is True and
+        queue.get('original_failed_authorities_preserved')is True and queue.get('predecessor')==records[3]and
+        queue.get('observer_fence')==records[6]and queue.get('full_numeric_reading_still_required_for_every_group')is True and
+        queue.get('training_repeated')is False and queue.get('original_g00_repeated')is False and
+        queue.get('original_runtime_uncertainty_preserved')is True and queue.get('models_executed_by_authority')is False,'pipeline_scope')
+    short=lambda i:{k:records[i][k]for k in('bytes','sha256')}
+    need(qualification.get('kind')=='axone_peer_main_pipeline_queue_source_qualification'and qualification.get('finished')is True and
+        qualification.get('complete')is True and qualification.get('models_executed')is False and
+        qualification.get('producer_source_commit')==PIPELINE_IMPLEMENTATION and type(qualification.get('source_tests_passed'))is int and
+        qualification['source_tests_passed']==32 and qualification.get('actual_ten_Native_archive_and_transport_release_verified')is True and
+        qualification.get('g01_transport_release_record')==short(7)and qualification.get('compiled_source_unchanged')is True and
+        qualification.get('original_sources_unchanged')is True and qualification.get('source_projection_unchanged')is True and
+        qualification.get('no_new_dispatch_tickets_or_node_claims')is True and
+        [r.get('stage')for r in qualification.get('stages',[])]==['source_tests','actual_ten_saved_archives_and_transport']and
+        all(natural(r['owned_job'])for r in qualification['stages']),'pipeline_qualified_source_and_release')
+    need(fence.get('kind')=='axone_queue_pipeline_exact_observer_fence'and fence.get('finished')is True and fence.get('complete')is True and
+        fence.get('models_stopped')is False and fence.get('Native_restarted')is False and fence.get('old_original_results_modified')is False and
+        fence.get('producer_source_commit')==PIPELINE_IMPLEMENTATION and fence.get('no_new_execution_tickets')is True and
+        fence.get('separate_g01_reader_not_touched')is True and fence.get('old_files_retained_with_original_finished_false')is True and
+        fence.get('queue246_record')==short(3)and fence.get('first235_record')==short(4),'pipeline_exact_observer_fence')
+    identities=[('queue246',14896,'134409946345126803'),('first235',5264,'134409772357409098')]
+    need(len(fence.get('targets',[]))==2,'pipeline_exact_two_observers')
+    for target,(role,pid,created)in zip(fence['targets'],identities):
+        need(target.get('role')==role and type(target.get('pid'))is int and target['pid']==pid and
+            target.get('identity',{}).get('creation_filetime')==created and target.get('suspended')is True and
+            target.get('terminated')is True and target.get('no_worker_children_verified')is True and
+            type(target.get('controlled_exit_code'))is int and target['controlled_exit_code']==9001 and
+            target.get('console_closed_naturally')is True,'pipeline_controlled_exact_metadata_identity')
+    need(release.get('kind')=='axone_peer_main_native_transport_release'and release.get('schema_version')==1 and
+        release.get('complete')is True and release.get('models_executed')is False and release.get('compiled_root_commit')==MAIN and
+        release.get('scientific_producer_root')==SCIENCE_PRODUCER and release.get('metadata_producer_root')==PIPELINE_IMPLEMENTATION and
+        release.get('group_ordinal')==1 and release.get('execution_node')=='RYZEN7-5825U'and
+        release.get('all_owned_native_jobs_closed')is True and release.get('full_numeric_reading_attested')is False and
+        release.get('classification_attested')is False and release.get('training_repeated')is False and release.get('original_g00_repeated')is False and
+        [r['case_id']for r in release.get('cases',[])]==universe()[10:20]and
+        all(r.get('native_checks_passed')is True and r.get('transport_audit_complete')is True for r in release['cases']),
+        'pipeline_release_is_not_numeric_completion')
+
+def authority_evidence(queue,control=CTL):
+    documents=[];records=[]
+    for name in PIPELINE_EVIDENCE:
+        path=Path(control)/name;raw=path.read_bytes();documents.append(json.loads(raw))
+        records.append(dict(path=str(path),bytes=len(raw),sha256=sha(raw)))
     authority_handoff(queue,documents,records,control);return records
 def member(root,name):
     need(type(name)is str and name and '\\'not in name and ':'not in name and not PurePosixPath(name).is_absolute()and all(s not in ('','..','.')for s in name.split('/')),'relative_member')
