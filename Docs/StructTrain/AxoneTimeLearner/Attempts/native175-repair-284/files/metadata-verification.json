@@ -1,0 +1,4457 @@
+{
+  "kind": "axone_native175_retained_bank_failure_inspection",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "training_repeated": false,
+  "original_failure_promoted": false,
+  "corrected_fixture_executed": false,
+  "cases": [
+    {
+      "test": "ActualNsNormalizationWritesHaveADistinctDomain",
+      "family": "managed",
+      "state": "Exact",
+      "training_complete": true,
+      "requested_presentations": 6,
+      "actual_presentations": 6,
+      "completed_observations": 6,
+      "maximum_presentations": 64,
+      "transactions": {
+        "terminal_delays": 1
+      },
+      "candidate_measurements": [
+        {
+          "amplitude_residual": 0,
+          "delay_ticks": 164,
+          "epoch": 0,
+          "input_index": 0,
+          "kind": "candidate_measurement",
+          "model_revision": "1c760f09a4a7c853917ab3ec06d9f183de84fe97c6ea4be141d5afca8b24e5b2",
+          "parameter_changed": true,
+          "raw_potential": 0.004590480933837182,
+          "resulting_revision": "1f8bce9d10d3d40dad3924c181f77b40c598f54fdf5989814590ace2aa11fe4b",
+          "target_raw_potential": 0.004590480933837182,
+          "timing_residual_high": -0.08,
+          "timing_residual_low": -0.08,
+          "within_amplitude": true,
+          "within_timing": false
+        }
+      ],
+      "purposes": {
+        "CapturingReferences": 2,
+        "MeasuringAnchor": 1,
+        "MeasuringInput": 1,
+        "FinalVerification": 2
+      },
+      "final_certificate": {
+        "exact": true,
+        "model_epoch": 1,
+        "model_revision": "1f8bce9d10d3d40dad3924c181f77b40c598f54fdf5989814590ace2aa11fe4b",
+        "peak_selection": "assigned_burst_wave",
+        "protocol_revision": "managed_axone_engineering_v1",
+        "reference_model_epoch": 0,
+        "reference_model_revision": "1c760f09a4a7c853917ab3ec06d9f183de84fe97c6ea4be141d5afca8b24e5b2",
+        "residuals": [
+          {
+            "amplitude_residual": 0,
+            "amplitude_tolerance": 0,
+            "effective_model_revision": "1f8bce9d10d3d40dad3924c181f77b40c598f54fdf5989814590ace2aa11fe4b",
+            "input_id": "axon_first",
+            "measured_raw_potential": 0.004590480933837182,
+            "target_raw_potential": 0.004590480933837182,
+            "timing_high": 0,
+            "timing_low": 0,
+            "trial_id": "managed_physical_attempt/final/0/verify/1/1",
+            "within_amplitude": true,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": 0,
+            "amplitude_tolerance": 0,
+            "effective_model_revision": "1f8bce9d10d3d40dad3924c181f77b40c598f54fdf5989814590ace2aa11fe4b",
+            "input_id": "axon_last",
+            "measured_raw_potential": 0.004602018844406253,
+            "target_raw_potential": 0.004602018844406253,
+            "timing_high": 0,
+            "timing_low": 0,
+            "trial_id": "managed_physical_attempt/final/0/verify/1/2",
+            "within_amplitude": true,
+            "within_timing": true
+          }
+        ],
+        "schema_version": 1
+      }
+    },
+    {
+      "test": "ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+      "family": "peer",
+      "cohort_phase": "Attached",
+      "private_step_count": 2,
+      "steps": [
+        {
+          "actual_actor_presentations": 4,
+          "fractional_delays_reinitialized": false,
+          "kind": "axone_validated_private_peer_step",
+          "native_execution_attested": false,
+          "peer_algorithms_restarted": false,
+          "peer_transitions_applied": 1,
+          "physical_clock_at_adoption": "300500",
+          "private_receipts": [
+            {
+              "after_receiver": "d974ffc53162cd2b1c8ca660b48b2f8ec32da988dbbdcee12503b2185e647915",
+              "after_tree": "0c3ece0f3f1c0a6381c355a9f397d6e15cf03bbe995ae08d2e7c707627eda64a",
+              "before_receiver": "d974ffc53162cd2b1c8ca660b48b2f8ec32da988dbbdcee12503b2185e647915",
+              "before_tree": "be87292b204615aaa80c3edda6a81569cb3c00faec906706a404d024097751a6",
+              "committed": true,
+              "controller_version": 2,
+              "frequency": 2000,
+              "kind": "axone_committed_private_mutation_receipt",
+              "native_execution_attested": false,
+              "peer_adoption_authorized": false,
+              "physical_clock": "300500",
+              "physical_parameters_changed": true,
+              "run_id": "managed_0",
+              "schema_version": 1,
+              "sequence": "1",
+              "session_serial": "143",
+              "transaction": "terminal_delays"
+            }
+          ],
+          "receiver_id": "r1",
+          "receiving_bank_changed": false,
+          "references_recaptured": false,
+          "run_id": "private_managed",
+          "schema_version": 1,
+          "shared_edit_authorized": false,
+          "source_packet_split": false,
+          "step_serial": "1",
+          "tree_changed": true,
+          "whole_retained_context_verified": true
+        },
+        {
+          "actual_actor_presentations": 1,
+          "fractional_delays_reinitialized": false,
+          "kind": "axone_validated_private_peer_step",
+          "native_execution_attested": false,
+          "peer_algorithms_restarted": false,
+          "peer_transitions_applied": 1,
+          "physical_clock_at_adoption": "300500",
+          "private_receipts": [
+            {
+              "after_receiver": "3f813df26095ddaec0b84c29dcd61cf6b74938f36a119aba4171074b9acd4a29",
+              "after_tree": "8c34ebbd7edd109a083a336cfff51927fb697f47770ee274930a923fe430cab8",
+              "before_receiver": "3f813df26095ddaec0b84c29dcd61cf6b74938f36a119aba4171074b9acd4a29",
+              "before_tree": "0c3ece0f3f1c0a6381c355a9f397d6e15cf03bbe995ae08d2e7c707627eda64a",
+              "committed": true,
+              "controller_version": 3,
+              "frequency": 2000,
+              "kind": "axone_committed_private_mutation_receipt",
+              "native_execution_attested": false,
+              "peer_adoption_authorized": false,
+              "physical_clock": "300500",
+              "physical_parameters_changed": true,
+              "run_id": "local_1",
+              "schema_version": 1,
+              "sequence": "1",
+              "session_serial": "21",
+              "transaction": "terminal_delays"
+            }
+          ],
+          "receiver_id": "r2",
+          "receiving_bank_changed": false,
+          "references_recaptured": false,
+          "run_id": "private_managed",
+          "schema_version": 1,
+          "shared_edit_authorized": false,
+          "source_packet_split": false,
+          "step_serial": "2",
+          "tree_changed": true,
+          "whole_retained_context_verified": true
+        }
+      ],
+      "physical_window_count": 9,
+      "windows": [
+        {
+          "name": "private-peer-window0.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "presentation0",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_first",
+                "plateau_end": 0.026,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.026,
+                "stimulus_id": "pulse0",
+                "time": 0.026,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "6c0791b3dff23421c0c3627e4a60bda0672b6db3adad26aa7db229b02c8ca2dc",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "presentation0",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window1.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "presentation1",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_first",
+                "plateau_end": 0.026,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.026,
+                "stimulus_id": "pulse0",
+                "time": 0.026,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "6c0791b3dff23421c0c3627e4a60bda0672b6db3adad26aa7db229b02c8ca2dc",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "presentation1",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window2.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "local_1",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "local-presentation0",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_Train2_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_Train2_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.009599468853662918,
+                    "plateau_end": 0.0315,
+                    "raw_potential": 0.009599468853662918,
+                    "relative_to_trial_start": 0.0315,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0315
+                  },
+                  {
+                    "amplitude": 0.009623485495019457,
+                    "plateau_end": 0.1115,
+                    "raw_potential": 0.009623485495019457,
+                    "relative_to_trial_start": 0.1115,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1115
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.0265,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.0265,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0265
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.1065,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.1065,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1065
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.009599468853662918,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0215,
+                "input_id": "axon_Train2_first",
+                "plateau_end": 0.0315,
+                "raw_potential": 0.009599468853662918,
+                "relative_to_trial_start": 0.0315,
+                "stimulus_id": "pulse0",
+                "time": 0.0315,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0165,
+                "input_id": "axon_Train2_last",
+                "plateau_end": 0.1065,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.1065,
+                "stimulus_id": "pulse1",
+                "time": 0.1065,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "a6077d1deab12a9442eb497e65a5edfcbeb62ef8c41f95122fc273335458cb5e",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "local_1",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "local-presentation0",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window3.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "local_1",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "local-presentation1",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_Train2_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_Train2_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.009599468853662918,
+                    "plateau_end": 0.0315,
+                    "raw_potential": 0.009599468853662918,
+                    "relative_to_trial_start": 0.0315,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0315
+                  },
+                  {
+                    "amplitude": 0.009623485495019457,
+                    "plateau_end": 0.1115,
+                    "raw_potential": 0.009623485495019457,
+                    "relative_to_trial_start": 0.1115,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1115
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.0265,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.0265,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0265
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.1065,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.1065,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1065
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.009599468853662918,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0215,
+                "input_id": "axon_Train2_first",
+                "plateau_end": 0.0315,
+                "raw_potential": 0.009599468853662918,
+                "relative_to_trial_start": 0.0315,
+                "stimulus_id": "pulse0",
+                "time": 0.0315,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0165,
+                "input_id": "axon_Train2_last",
+                "plateau_end": 0.1065,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.1065,
+                "stimulus_id": "pulse1",
+                "time": 0.1065,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "a6077d1deab12a9442eb497e65a5edfcbeb62ef8c41f95122fc273335458cb5e",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "local_1",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "local-presentation1",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window4.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "presentation2",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_first",
+                "plateau_end": 0.026,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.026,
+                "stimulus_id": "pulse0",
+                "time": 0.026,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "6c0791b3dff23421c0c3627e4a60bda0672b6db3adad26aa7db229b02c8ca2dc",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "presentation2",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window5.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "presentation3",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_first",
+                "plateau_end": 0.026,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.026,
+                "stimulus_id": "pulse0",
+                "time": 0.026,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "6c0791b3dff23421c0c3627e4a60bda0672b6db3adad26aa7db229b02c8ca2dc",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "presentation3",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window6.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0/final/0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "managed_0/final/0/verify/1/1",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse0",
+                    "time": 0.106
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.186,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.186,
+                    "stimulus_id": "pulse1",
+                    "time": 0.186
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.096,
+                "input_id": "axon_first",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse0",
+                "time": 0.106,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "d97e07c5c36719967fd745de5e1204741ab927e305ad1e37afb77729c564690c",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0/final/0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "managed_0/final/0/verify/1/1",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window7.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0/final/0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "managed_0/final/0/verify/1/2",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse0",
+                    "time": 0.106
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.186,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.186,
+                    "stimulus_id": "pulse1",
+                    "time": 0.186
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.096,
+                "input_id": "axon_first",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse0",
+                "time": 0.106,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "d97e07c5c36719967fd745de5e1204741ab927e305ad1e37afb77729c564690c",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0/final/0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "managed_0/final/0/verify/1/2",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window8.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "local_1",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "local-presentation2",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_Train2_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_Train2_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.009599468853662918,
+                    "plateau_end": 0.0315,
+                    "raw_potential": 0.009599468853662918,
+                    "relative_to_trial_start": 0.0315,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0315
+                  },
+                  {
+                    "amplitude": 0.009623485495019457,
+                    "plateau_end": 0.1115,
+                    "raw_potential": 0.009623485495019457,
+                    "relative_to_trial_start": 0.1115,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1115
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.0265,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.0265,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0265
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.1065,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.1065,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1065
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.009599468853662918,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0215,
+                "input_id": "axon_Train2_first",
+                "plateau_end": 0.0315,
+                "raw_potential": 0.009599468853662918,
+                "relative_to_trial_start": 0.0315,
+                "stimulus_id": "pulse0",
+                "time": 0.0315,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0165,
+                "input_id": "axon_Train2_last",
+                "plateau_end": 0.1065,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.1065,
+                "stimulus_id": "pulse1",
+                "time": 0.1065,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "3c3c782962ba9ed5b1caf5c3bea5c3190aba439faf0cfa76c7630f91bfd43739",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "local_1",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "local-presentation2",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "test": "ActualRsNormalizationWritesHaveADistinctDomain",
+      "family": "managed",
+      "state": "Exact",
+      "training_complete": true,
+      "requested_presentations": 6,
+      "actual_presentations": 6,
+      "completed_observations": 6,
+      "maximum_presentations": 64,
+      "transactions": {
+        "terminal_delays": 1
+      },
+      "candidate_measurements": [
+        {
+          "amplitude_residual": 0,
+          "delay_ticks": 164,
+          "epoch": 0,
+          "input_index": 0,
+          "kind": "candidate_measurement",
+          "model_revision": "23ea8cd4bbd94ca22cdb43800faa01c85c8b1efa0ba6610710fc48e000f9dff5",
+          "parameter_changed": true,
+          "raw_potential": 0.004590480933837182,
+          "resulting_revision": "e7d0ee24dd6d7d4767cd007b8020a4dd93eaf67d485c33b2ce4243e56bb389f5",
+          "target_raw_potential": 0.004590480933837182,
+          "timing_residual_high": -0.08,
+          "timing_residual_low": -0.08,
+          "within_amplitude": true,
+          "within_timing": false
+        }
+      ],
+      "purposes": {
+        "CapturingReferences": 2,
+        "MeasuringAnchor": 1,
+        "MeasuringInput": 1,
+        "FinalVerification": 2
+      },
+      "final_certificate": {
+        "exact": true,
+        "model_epoch": 1,
+        "model_revision": "e7d0ee24dd6d7d4767cd007b8020a4dd93eaf67d485c33b2ce4243e56bb389f5",
+        "peak_selection": "assigned_burst_wave",
+        "protocol_revision": "managed_axone_engineering_v1",
+        "reference_model_epoch": 0,
+        "reference_model_revision": "23ea8cd4bbd94ca22cdb43800faa01c85c8b1efa0ba6610710fc48e000f9dff5",
+        "residuals": [
+          {
+            "amplitude_residual": 0,
+            "amplitude_tolerance": 0,
+            "effective_model_revision": "e7d0ee24dd6d7d4767cd007b8020a4dd93eaf67d485c33b2ce4243e56bb389f5",
+            "input_id": "axon_first",
+            "measured_raw_potential": 0.004590480933837182,
+            "target_raw_potential": 0.004590480933837182,
+            "timing_high": 0,
+            "timing_low": 0,
+            "trial_id": "managed_physical_attempt/final/0/verify/1/1",
+            "within_amplitude": true,
+            "within_timing": true
+          },
+          {
+            "amplitude_residual": 0,
+            "amplitude_tolerance": 0,
+            "effective_model_revision": "e7d0ee24dd6d7d4767cd007b8020a4dd93eaf67d485c33b2ce4243e56bb389f5",
+            "input_id": "axon_last",
+            "measured_raw_potential": 0.004602018844406253,
+            "target_raw_potential": 0.004602018844406253,
+            "timing_high": 0,
+            "timing_low": 0,
+            "trial_id": "managed_physical_attempt/final/0/verify/1/2",
+            "within_amplitude": true,
+            "within_timing": true
+          }
+        ],
+        "schema_version": 1
+      }
+    },
+    {
+      "test": "ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+      "family": "peer",
+      "cohort_phase": "Attached",
+      "private_step_count": 2,
+      "steps": [
+        {
+          "actual_actor_presentations": 4,
+          "fractional_delays_reinitialized": false,
+          "kind": "axone_validated_private_peer_step",
+          "native_execution_attested": false,
+          "peer_algorithms_restarted": false,
+          "peer_transitions_applied": 1,
+          "physical_clock_at_adoption": "300500",
+          "private_receipts": [
+            {
+              "after_receiver": "23b849b3bdb754b874e1b7596c39af81243f0f5609345d30e9297fdad227c120",
+              "after_tree": "dbcaefb1aaf625c6bdb69468b240f24830db73ba1188e889bd93258ecac0223a",
+              "before_receiver": "23b849b3bdb754b874e1b7596c39af81243f0f5609345d30e9297fdad227c120",
+              "before_tree": "e53fbc0b747f14f3e7c0cce6e354e42746fd874e1636bb611c2b003065752841",
+              "committed": true,
+              "controller_version": 2,
+              "frequency": 2000,
+              "kind": "axone_committed_private_mutation_receipt",
+              "native_execution_attested": false,
+              "peer_adoption_authorized": false,
+              "physical_clock": "300500",
+              "physical_parameters_changed": true,
+              "run_id": "managed_0",
+              "schema_version": 1,
+              "sequence": "1",
+              "session_serial": "144",
+              "transaction": "terminal_delays"
+            }
+          ],
+          "receiver_id": "r1",
+          "receiving_bank_changed": false,
+          "references_recaptured": false,
+          "run_id": "private_managed",
+          "schema_version": 1,
+          "shared_edit_authorized": false,
+          "source_packet_split": false,
+          "step_serial": "1",
+          "tree_changed": true,
+          "whole_retained_context_verified": true
+        },
+        {
+          "actual_actor_presentations": 1,
+          "fractional_delays_reinitialized": false,
+          "kind": "axone_validated_private_peer_step",
+          "native_execution_attested": false,
+          "peer_algorithms_restarted": false,
+          "peer_transitions_applied": 1,
+          "physical_clock_at_adoption": "300500",
+          "private_receipts": [
+            {
+              "after_receiver": "c831ffe9f6ccbb7ded7c1d51b913c692eb823c8cb5dc0f270417300725401b85",
+              "after_tree": "816e0da112a119433980380166a9ad44782b300b88fee992bbb110a0ad4a0255",
+              "before_receiver": "c831ffe9f6ccbb7ded7c1d51b913c692eb823c8cb5dc0f270417300725401b85",
+              "before_tree": "dbcaefb1aaf625c6bdb69468b240f24830db73ba1188e889bd93258ecac0223a",
+              "committed": true,
+              "controller_version": 3,
+              "frequency": 2000,
+              "kind": "axone_committed_private_mutation_receipt",
+              "native_execution_attested": false,
+              "peer_adoption_authorized": false,
+              "physical_clock": "300500",
+              "physical_parameters_changed": true,
+              "run_id": "local_1",
+              "schema_version": 1,
+              "sequence": "1",
+              "session_serial": "22",
+              "transaction": "terminal_delays"
+            }
+          ],
+          "receiver_id": "r2",
+          "receiving_bank_changed": false,
+          "references_recaptured": false,
+          "run_id": "private_managed",
+          "schema_version": 1,
+          "shared_edit_authorized": false,
+          "source_packet_split": false,
+          "step_serial": "2",
+          "tree_changed": true,
+          "whole_retained_context_verified": true
+        }
+      ],
+      "physical_window_count": 9,
+      "windows": [
+        {
+          "name": "private-peer-window0.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "presentation0",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_first",
+                "plateau_end": 0.026,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.026,
+                "stimulus_id": "pulse0",
+                "time": 0.026,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "918c9175ef11a8672c2aef072852568cbbe17ce8f8d3d37806dae5977f7c9a8a",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "presentation0",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window1.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "presentation1",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_first",
+                "plateau_end": 0.026,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.026,
+                "stimulus_id": "pulse0",
+                "time": 0.026,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "918c9175ef11a8672c2aef072852568cbbe17ce8f8d3d37806dae5977f7c9a8a",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "presentation1",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window2.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "local_1",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "local-presentation0",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_Train2_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_Train2_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.009599468853662918,
+                    "plateau_end": 0.0315,
+                    "raw_potential": 0.009599468853662918,
+                    "relative_to_trial_start": 0.0315,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0315
+                  },
+                  {
+                    "amplitude": 0.009623485495019457,
+                    "plateau_end": 0.1115,
+                    "raw_potential": 0.009623485495019457,
+                    "relative_to_trial_start": 0.1115,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1115
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.0265,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.0265,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0265
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.1065,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.1065,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1065
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.009599468853662918,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0215,
+                "input_id": "axon_Train2_first",
+                "plateau_end": 0.0315,
+                "raw_potential": 0.009599468853662918,
+                "relative_to_trial_start": 0.0315,
+                "stimulus_id": "pulse0",
+                "time": 0.0315,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0165,
+                "input_id": "axon_Train2_last",
+                "plateau_end": 0.1065,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.1065,
+                "stimulus_id": "pulse1",
+                "time": 0.1065,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "229d203516ccc13652e63fa41191a45cdc9fd6bac479e8b34155db2f7be8fcf5",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "local_1",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "local-presentation0",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window3.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "local_1",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "local-presentation1",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_Train2_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_Train2_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.009599468853662918,
+                    "plateau_end": 0.0315,
+                    "raw_potential": 0.009599468853662918,
+                    "relative_to_trial_start": 0.0315,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0315
+                  },
+                  {
+                    "amplitude": 0.009623485495019457,
+                    "plateau_end": 0.1115,
+                    "raw_potential": 0.009623485495019457,
+                    "relative_to_trial_start": 0.1115,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1115
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.0265,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.0265,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0265
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.1065,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.1065,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1065
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.009599468853662918,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0215,
+                "input_id": "axon_Train2_first",
+                "plateau_end": 0.0315,
+                "raw_potential": 0.009599468853662918,
+                "relative_to_trial_start": 0.0315,
+                "stimulus_id": "pulse0",
+                "time": 0.0315,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0165,
+                "input_id": "axon_Train2_last",
+                "plateau_end": 0.1065,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.1065,
+                "stimulus_id": "pulse1",
+                "time": 0.1065,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "229d203516ccc13652e63fa41191a45cdc9fd6bac479e8b34155db2f7be8fcf5",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "local_1",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "local-presentation1",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window4.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "presentation2",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_first",
+                "plateau_end": 0.026,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.026,
+                "stimulus_id": "pulse0",
+                "time": 0.026,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "918c9175ef11a8672c2aef072852568cbbe17ce8f8d3d37806dae5977f7c9a8a",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "presentation2",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window5.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "presentation3",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_first",
+                "plateau_end": 0.026,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.026,
+                "stimulus_id": "pulse0",
+                "time": 0.026,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "918c9175ef11a8672c2aef072852568cbbe17ce8f8d3d37806dae5977f7c9a8a",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "presentation3",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window6.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0/final/0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "managed_0/final/0/verify/1/1",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse0",
+                    "time": 0.106
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.186,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.186,
+                    "stimulus_id": "pulse1",
+                    "time": 0.186
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.096,
+                "input_id": "axon_first",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse0",
+                "time": 0.106,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "411ef6bc4ad5a83bd1a928c5ad1b9c628dcaa768dfc6d4ec59e9e4ac4e8cc362",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0/final/0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "managed_0/final/0/verify/1/1",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window7.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "managed_0/final/0",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "managed_0/final/0/verify/1/2",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse0",
+                    "time": 0.106
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.186,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.186,
+                    "stimulus_id": "pulse1",
+                    "time": 0.186
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.026,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.026,
+                    "stimulus_id": "pulse0",
+                    "time": 0.026
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.106,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.106,
+                    "stimulus_id": "pulse1",
+                    "time": 0.106
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.004590480933837182,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.096,
+                "input_id": "axon_first",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004590480933837182,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse0",
+                "time": 0.106,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.016,
+                "input_id": "axon_last",
+                "plateau_end": 0.106,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.106,
+                "stimulus_id": "pulse1",
+                "time": 0.106,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "411ef6bc4ad5a83bd1a928c5ad1b9c628dcaa768dfc6d4ec59e9e4ac4e8cc362",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "managed_0/final/0",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "managed_0/final/0/verify/1/2",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        },
+        {
+          "name": "private-peer-window8.json",
+          "capture_complete": true,
+          "packet_preserved": true,
+          "requested_specification": {
+            "baseline": [],
+            "begin": 0,
+            "effective_model_revision": "",
+            "end": 0.3,
+            "expected_stimulus_ids": [
+              "pulse0",
+              "pulse1"
+            ],
+            "maximum_sample_gap": 0.0005,
+            "maximum_samples": 601,
+            "minimum_amplitude": 1e-06,
+            "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+            "peak_selection": "assigned_burst_wave",
+            "record_spikes": false,
+            "run_id": "local_1",
+            "sample_id": "two_events",
+            "schema_version": 3,
+            "stimulus_profile": {
+              "amplitude": 1,
+              "frequency_deviation": 0,
+              "frequency_hz": 2000,
+              "generator_class": "NPulseGeneratorTransit",
+              "pulse_length": 0.001,
+              "use_pattern_output": false,
+              "use_transit_signal": false
+            },
+            "time_frame": "relative_to_trial_start",
+            "trial_id": "local-presentation2",
+            "wave_assignment": "ordered_whole_burst",
+            "windows": [
+              {
+                "begin": 0,
+                "channel": 0,
+                "end": 0.3,
+                "input_id": "axon_Train2_first",
+                "stimulus_id": "pulse0"
+              },
+              {
+                "begin": 0,
+                "channel": 1,
+                "end": 0.3,
+                "input_id": "axon_Train2_last",
+                "stimulus_id": "pulse1"
+              }
+            ]
+          },
+          "prepared_keys": [
+            "base_model_revision",
+            "effective_model_revision",
+            "input_id",
+            "model_epoch",
+            "protocol_revision",
+            "routing",
+            "selected_input_index"
+          ],
+          "observation_keys": [
+            "burst_assignments",
+            "complete",
+            "end_reason",
+            "first_stimulus_time",
+            "peaks",
+            "reasons",
+            "sample_count",
+            "schema_version",
+            "specification",
+            "spike_count",
+            "spikes",
+            "stimuli",
+            "valid"
+          ],
+          "observation": {
+            "burst_assignments": [
+              {
+                "channel": 0,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.009599468853662918,
+                    "plateau_end": 0.0315,
+                    "raw_potential": 0.009599468853662918,
+                    "relative_to_trial_start": 0.0315,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0315
+                  },
+                  {
+                    "amplitude": 0.009623485495019457,
+                    "plateau_end": 0.1115,
+                    "raw_potential": 0.009623485495019457,
+                    "relative_to_trial_start": 0.1115,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1115
+                  }
+                ]
+              },
+              {
+                "channel": 1,
+                "validity": "valid",
+                "waves": [
+                  {
+                    "amplitude": 0.004590480933837182,
+                    "plateau_end": 0.0265,
+                    "raw_potential": 0.004590480933837182,
+                    "relative_to_trial_start": 0.0265,
+                    "stimulus_id": "pulse0",
+                    "time": 0.0265
+                  },
+                  {
+                    "amplitude": 0.004602018844406253,
+                    "plateau_end": 0.1065,
+                    "raw_potential": 0.004602018844406253,
+                    "relative_to_trial_start": 0.1065,
+                    "stimulus_id": "pulse1",
+                    "time": 0.1065
+                  }
+                ]
+              }
+            ],
+            "complete": true,
+            "end_reason": "window_closed",
+            "first_stimulus_time": 0.01,
+            "peaks": [
+              {
+                "amplitude": 0.009599468853662918,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0215,
+                "input_id": "axon_Train2_first",
+                "plateau_end": 0.0315,
+                "raw_potential": 0.009599468853662918,
+                "relative_to_trial_start": 0.0315,
+                "stimulus_id": "pulse0",
+                "time": 0.0315,
+                "validity": "valid"
+              },
+              {
+                "amplitude": 0.004602018844406253,
+                "candidate_count": 1,
+                "delay_from_stimulus": 0.0165,
+                "input_id": "axon_Train2_last",
+                "plateau_end": 0.1065,
+                "raw_potential": 0.004602018844406253,
+                "relative_to_trial_start": 0.1065,
+                "stimulus_id": "pulse1",
+                "time": 0.1065,
+                "validity": "valid"
+              }
+            ],
+            "reasons": [],
+            "sample_count": 601,
+            "schema_version": 3,
+            "specification": {
+              "baseline": [
+                0,
+                0
+              ],
+              "begin": 0,
+              "effective_model_revision": "e38e624e6cb7440c4ecbb5bafd171927503e361bbdbcb862c25b9dfd8dfa5c55",
+              "end": 0.3,
+              "expected_stimulus_ids": [
+                "pulse0",
+                "pulse1"
+              ],
+              "maximum_sample_gap": 0.0005,
+              "maximum_samples": 601,
+              "minimum_amplitude": 1e-06,
+              "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+              "peak_selection": "assigned_burst_wave",
+              "record_spikes": false,
+              "run_id": "local_1",
+              "sample_id": "two_events",
+              "schema_version": 3,
+              "stimulus_profile": {
+                "amplitude": 1,
+                "frequency_deviation": 0,
+                "frequency_hz": 2000,
+                "generator_class": "NPulseGeneratorTransit",
+                "pulse_length": 0.001,
+                "use_pattern_output": false,
+                "use_transit_signal": false
+              },
+              "time_frame": "absolute_model_time",
+              "trial_id": "local-presentation2",
+              "wave_assignment": "ordered_whole_burst",
+              "windows": [
+                {
+                  "begin": 0,
+                  "channel": 0,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_first",
+                  "stimulus_id": "pulse0"
+                },
+                {
+                  "begin": 0,
+                  "channel": 1,
+                  "end": 0.3,
+                  "input_id": "axon_Train2_last",
+                  "stimulus_id": "pulse1"
+                }
+              ]
+            },
+            "spike_count": null,
+            "spikes": [],
+            "stimuli": [
+              {
+                "id": "pulse0",
+                "relative_to_trial_start": 0.01,
+                "time": 0.01
+              },
+              {
+                "id": "pulse1",
+                "relative_to_trial_start": 0.09,
+                "time": 0.09
+              }
+            ],
+            "valid": true
+          }
+        }
+      ]
+    }
+  ],
+  "producer_root": "c505333dbd970b87658d6ebcae46bfb40fac4fab",
+  "inputs": [
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\process\\result.json",
+      "bytes": 1149,
+      "sha256": "ea462bc8f244522c875bb423022b928a92d34fe9dadf660a3809b7acaabe12f6"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\result.json",
+      "bytes": 940,
+      "sha256": "520daa3f6251d93c3a00ab1856ba3f5d2fe6129b667ffa473be041a0f50f00e3"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneManagedTraining\\ActualNsNormalizationWritesHaveADistinctDomain\\attempt.json",
+      "bytes": 7190,
+      "sha256": "07c1875ba23bdfe48aa1c6815add36b849fd58c97fce8958112d4d4a5a3050b9"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneManagedTraining\\ActualNsNormalizationWritesHaveADistinctDomain\\private-mutations.json",
+      "bytes": 875,
+      "sha256": "b25f165046a392257c37def156b22fdf1c4cdb0edeb228641ba563406c21648d"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-cohort.json",
+      "bytes": 10094,
+      "sha256": "9b60521efd861c8fd06007c8b124e498d89fe2f6657e9eac67c3d5899606e913"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window0.json",
+      "bytes": 723636,
+      "sha256": "869f99fd524063024301e957861d08bebe9c4dd5ae517bb719d6210002ae2e41"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window1.json",
+      "bytes": 723635,
+      "sha256": "c95f835c5e0f797afd4cdfcc4915c49ee5e5514102ffd6f2c75c6aaf00944a48"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window2.json",
+      "bytes": 723768,
+      "sha256": "8b062fdc270f784d93755e65f687b40a44ea3e3d035613524b72294b9afa8f2e"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window3.json",
+      "bytes": 723767,
+      "sha256": "bd150719b0d906aeca458e2e796525e1171b16d59ac365278db46177e4085586"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window4.json",
+      "bytes": 723635,
+      "sha256": "8da245365937c5f81320a1f53db483e4b79a3feb38a6a3ae46758c4dd6a3c159"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window5.json",
+      "bytes": 723636,
+      "sha256": "863830451ede4b28ee0a99af1cb974088f5733ff2417c5e2ae3086b43f587035"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window6.json",
+      "bytes": 723683,
+      "sha256": "069dcfce35cc60e7e874b03b8a6016feee591b4c48f3e57c373d36c401114596"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window7.json",
+      "bytes": 723682,
+      "sha256": "b27dd6a3cf78a968f010cff0b9b32701e7e00e701e039bfb65315a5707464546"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window8.json",
+      "bytes": 723768,
+      "sha256": "61b57defdc656b2d5bf100e1f7ce717ae7c599ee2fa95b4abae09f258938f110"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneManagedTraining\\ActualRsNormalizationWritesHaveADistinctDomain\\attempt.json",
+      "bytes": 7191,
+      "sha256": "b5e7b6229235e90b87c03e91caa342f14c3660a95708d75722c30e34b27bf2f6"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneManagedTraining\\ActualRsNormalizationWritesHaveADistinctDomain\\private-mutations.json",
+      "bytes": 875,
+      "sha256": "21dac9467ac8273371000755c9d087d48cb43a9c52bd57e957dfd9678c617fda"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-cohort.json",
+      "bytes": 10094,
+      "sha256": "c533504eb4ade098e76d00414c4531e78f0f735d4a4bcd2430f6e541818e58f3"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window0.json",
+      "bytes": 723636,
+      "sha256": "9ee43af78ce0f1b7db121f3f99e9474e169114eabcdb56120b2054ece6ef9137"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window1.json",
+      "bytes": 723635,
+      "sha256": "fe7cd79467ee0aeec8a464a335c9b697a12580d5e64153524325d21634907748"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window2.json",
+      "bytes": 723768,
+      "sha256": "c556292943f10a9903ac85b1df5176a0c15b986a3afef7af407b73e99f7ec941"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window3.json",
+      "bytes": 723767,
+      "sha256": "276e1cbb3471876f9a155386aae43235e323d4a198e0f6e9bfc2b34dec492cd8"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window4.json",
+      "bytes": 723635,
+      "sha256": "a3e40dca18e1d1fc0418cae9594eebd171f57c23a1de0c38441a66de0fed0bc6"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window5.json",
+      "bytes": 723636,
+      "sha256": "68ad8ff013bbe3a3997451102adaffed22ffeff4af28f6c539833b2cbe199039"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window6.json",
+      "bytes": 723683,
+      "sha256": "a85c6a737a48b9dde6e1258d48b68769cb6226443e7fe7169c7d5ecf7e158ff9"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window7.json",
+      "bytes": 723682,
+      "sha256": "71e51f326559ac20a91b7037168f1475b80f23e2d4cdaa0a50bd5fd9727b045d"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\private-peer-foundations175-ce7def2e-01\\native-gate\\native\\AxoneNativeProbe\\ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver\\private-peer-window8.json",
+      "bytes": 723768,
+      "sha256": "ce75a04184bb56c4ed93970f7b22a8ebbe8a4031cb6a18a8f223c469b9341d89"
+    }
+  ],
+  "exact_case_count": 4,
+  "source_metadata_unchanged": true,
+  "original_compiled_root": "ce7def2ee29790f77d791f5d43e3da7780ab3fb6"
+}
