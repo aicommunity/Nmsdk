@@ -44,3 +44,9 @@ Pulseba6fea61 и Rdkd59225a7. Старый неисполненный transport0
 [Декларация точных источников](Attempts/p7-sdk255-source-manifest-02.json),
 [декларация observer](Attempts/p7-sdk255-observer-manifest-02.json) и
 [первый снимок запуска](Attempts/p7-sdk255-launch-readback-01.json).
+
+Срез09:29МСК: [владелец](Attempts/p7-sdk255-build-progress-02.json) и
+[контроллер](Attempts/p7-sdk255-controller-progress-02.json) продолжают
+первую полную сборку; ошибок в этих документах нет. После vcpkg началась
+обычная компиляция C++ с одним compiler. Это промежуточный снимок:
+линковка, deployment, runtime/1+10 и реальные P8 ещё не приняты.
