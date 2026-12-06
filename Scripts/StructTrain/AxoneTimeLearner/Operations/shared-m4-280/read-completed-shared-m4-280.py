@@ -5,11 +5,12 @@ from pathlib import Path
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data');CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\3fad7436');ACTIVE=Path(r'C:\Projects\nmsdk-axone-sdks\ce7def2e')
-OWN=C/'shared-m4-280-readback-source-01';SOURCE=C/'shared-m4-280-source-qualification-03/source';OUT=C/'shared-m4-280-completed-admission-01'
-REVIEW=DATA/'Reviews/shared-m4-280-completed-readback-01';sys.path[:0]=[str(SDK)]
+OWN=C/'shared-m4-280-readback-source-02';SOURCE=C/'shared-m4-280-source-qualification-03/source';OUT=C/'shared-m4-280-completed-admission-02'
+REVIEW=DATA/'Reviews/shared-m4-280-completed-readback-02';sys.path[:0]=[str(SDK)]
 from Scripts.StructTrain.TimeLearner.runtime import source_closure
 from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
+os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','')
 def read(p):
     p=Path(p);assert p.stat().st_size<=1024**2
     return json.loads(p.read_bytes())
@@ -70,7 +71,10 @@ def worker():
         pairs.extend([(DATA/'Reviews/shared-m4-280-source-checks-02/checks.json','source14-checks'),(DATA/'Reviews/shared-m4-280-source-checks-02/result.json','source14-job'),
             (DATA/'Reviews/shared-m4-280-syntax-02/syntax.json','syntax02-before-compiler-refusal'),(DATA/'Reviews/shared-m4-280-syntax-02/result.json','syntax02-closed-job'),
             (syntax_path,'syntax03-complete'),(syntax_path.with_name('result.json'),'syntax03-original-closed-job'),
-            (SOURCE.parent/'source-files.json','source03-exact-inventory'),(SOURCE.parent/'published'/generator.OUTPUT/'index.json','published-index')])
+            (SOURCE.parent/'source-files.json','source03-exact-inventory'),(SOURCE.parent/'published'/generator.OUTPUT/'index.json','published-index'),
+            (C/'shared-m4-280-completed-admission-01/result.json','readback01-owner-negative'),
+            (DATA/'Reviews/shared-m4-280-completed-readback-01/verification.json','readback01-negative'),
+            (DATA/'Reviews/shared-m4-280-completed-readback-01/result.json','readback01-closed-job')])
         records=[];total=0
         for path,label in pairs:
             read(path);body=path.read_bytes();assert len(body)<=1024**2;total+=len(body);assert total<=8*1024**2
