@@ -15,9 +15,9 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN = C / 'bank-feedback285-admission-source-01'
-OWNER = C / 'bank-feedback285-admission-owner-01'
-REVIEW = D / 'Reviews/bank-feedback285-admission-01'
+OWN = C / 'bank-feedback285-admission-source-02'
+OWNER = C / 'bank-feedback285-admission-owner-02'
+REVIEW = D / 'Reviews/bank-feedback285-admission-02'
 PRIOR = D / 'Reviews/bank-feedback285-source-03'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH'] = str(GIT.parent) + os.pathsep + os.environ.get('PATH', '')
@@ -78,7 +78,7 @@ def worker():
         assert owner['finished'] and not owner['complete'] and owner['owned_job'] == job
         assert job['all_processes_closed'] and job['descendants_terminated'] and job['returncode'] == 1
         assert job['execution'] == 'descendants_remaining' and job['descendants_at_main_exit'] == [16672]
-        assert proof['finished'] and not proof['complete'] and proof['other_job_members_before_exit'] == [16672]
+        assert proof['finished'] and not proof['complete'] and proof['other_job_members_before_exit'] == [5608, 16672]
         assert 'assert not remaining' in proof['error'] and proof['conditions_checked'] == 12 and proof['cpp_namespace_files'] == 615
         assert proof['source_root'] == '4530f598552b7e940df2fcd422108cdc9efe03a1'
         assert proof['input_bin_commit'] == 'f89e1e6380397e0a215de0a2dd189cd0517cf101'
@@ -119,6 +119,7 @@ def worker():
         state.update(complete=True, producer_root=manifest['root_commit'], inputs=inputs,
                      actual_zero_return_syntax_units=2, conditions_checked=12,
                      original_files_and_SDK_unchanged=True, original_closed_residual_pid=16672,
+                     earlier_job_members_before_main_exit=[5608, 16672],
                      residual_executable_identity='unknown_not_captured_before_closure',
                      scope='retained_source_config_and_two_syntax_outputs_only_not_original_job_acceptance')
     except Exception:
@@ -139,7 +140,7 @@ def main():
     save(OWNER / 'initial.json', state)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=D / 'Reviews/bank-feedback285-admission-job-01', memory_bytes=1024**3,
+                         output=D / 'Reviews/bank-feedback285-admission-job-02', memory_bytes=1024**3,
                          maximum_processes=16, maximum_wall_seconds=1800) as owned:
             job = owned.wait()
         state['owned_job'] = job
