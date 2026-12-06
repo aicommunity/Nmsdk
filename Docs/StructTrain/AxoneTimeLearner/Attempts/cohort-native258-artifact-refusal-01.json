@@ -1,0 +1,7 @@
+{
+  "kind": "axone_cohort153_compiled_artifact_admission",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-first-cohort153258.py\", line 67, in artifact_worker\n    proof=c.admit_runtime(recipe,SDK,GATE,data=DATA,runtime=RUNTIME,cache=BUILD/'CMakeCache.txt',\n        wall_seconds=recipe['maximum_wall_seconds'],memory_bytes=recipe['maximum_memory_bytes'],partition='all',case_id=None)\n  File \"C:\\Projects\\nmsdk-axone-control\\cohort-foundations258-source-qualification-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\cohort_foundations_contract.py\", line 123, in admit_runtime\n    need(job['job_pids_after_main_signal']==job['descendants_at_main_exit']and bool(job['descendants_at_main_exit']),'auxiliary_inventory')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\cohort-foundations258-source-qualification-02\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\cohort_foundations_contract.py\", line 28, in need\n    if not condition: raise ValueError('cohort_foundations_'+reason)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: cohort_foundations_auxiliary_inventory\n"
+}
