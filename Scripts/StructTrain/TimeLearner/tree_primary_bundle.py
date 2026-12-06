@@ -30,8 +30,8 @@ def _identity(s):
             s.st_ctime_ns, s.st_nlink, s.st_mode]
 
 
-def _snapshot(roots, maximum_files, maximum_bytes):
-    files, identities = {}, {}
+def _snapshot(roots, maximum_files, maximum_bytes, allow_internal_file_aliases):
+    files, identities, links = {}, {}, {}
     total = 0
     for label, root in roots.items():
         portable_primary._name(label)
@@ -47,6 +47,21 @@ def _snapshot(roots, maximum_files, maximum_bytes):
                     path = parent/entry.name
                     native = _native_path(path, long_descendants=True)
                     s = native.lstat()
+                    name = label+'/'+path.relative_to(root).as_posix()
+                    if stat.S_ISLNK(s.st_mode) and allow_internal_file_aliases:
+                        target = native.resolve(strict=True)
+                        native_root = _native_path(root, long_descendants=True).resolve(strict=True)
+                        _require(target.is_relative_to(native_root) and target.is_file() and
+                                 not target.is_symlink(), 'tree_bundle_external_or_directory_link:'+str(path))
+                        text = os.readlink(native)
+                        links[name] = dict(target=text, original_absolute=Path(text).is_absolute(),
+                            resolved_member=label+'/'+target.relative_to(native_root).as_posix())
+                        files[name] = target
+                        identities[name] = dict(identity=_identity(s), link=links[name])
+                        total += target.stat().st_size
+                        _require(len(files) <= maximum_files and total <= maximum_bytes,
+                                 'tree_bundle_source_budget')
+                        continue
                     _require(not stat.S_ISLNK(s.st_mode) and
                              not getattr(s, 'st_file_attributes', 0) & 1024,
                              'tree_bundle_link_requires_explicit_migration:'+str(path))
@@ -56,14 +71,13 @@ def _snapshot(roots, maximum_files, maximum_bytes):
                         pending.append(path)
                     else:
                         _require(stat.S_ISREG(s.st_mode), 'tree_bundle_special_file')
-                        name = label+'/'+path.relative_to(root).as_posix()
                         portable_primary._name(name)
                         files[name] = native; identities[name] = _identity(s)
                         total += s.st_size
                         _require(len(files) <= maximum_files and total <= maximum_bytes,
                                  'tree_bundle_source_budget')
     _require(files, 'tree_bundle_empty_sources')
-    return files, identities
+    return files, identities, links
 
 
 def verify_stream(bundle_path):
@@ -113,10 +127,12 @@ def verify_stream(bundle_path):
                 scientific_validity_inferred=False)
 
 
-def create(roots, output, *, maximum_files=250000, maximum_bytes=256*1024**3):
+def create(roots, output, *, maximum_files=250000, maximum_bytes=256*1024**3,
+           allow_internal_file_aliases=False):
     _require(type(roots) is dict and roots and type(maximum_files) is int and
              0 < maximum_files <= 1000000 and type(maximum_bytes) is int and
-             0 < maximum_bytes <= 1024**4, 'tree_bundle_source_contract')
+             0 < maximum_bytes <= 1024**4 and type(allow_internal_file_aliases) is bool,
+             'tree_bundle_source_contract')
     output = Path(output).absolute()
     _require(not output.exists() and output.parent.resolve(strict=True) == output.parent,
              'tree_bundle_fresh_output')
@@ -124,36 +140,84 @@ def create(roots, output, *, maximum_files=250000, maximum_bytes=256*1024**3):
         root = Path(root).absolute()
         _require(not output.is_relative_to(root) and not root.is_relative_to(output),
                  'tree_bundle_overlapping_output')
-    files, before = _snapshot(roots, maximum_files, maximum_bytes)
+    files, before, links = _snapshot(roots, maximum_files, maximum_bytes, allow_internal_file_aliases)
     output.mkdir()
     bundle = portable_primary.create_native_bundle(files, output/'bundle',
         dictionary_bytes=8*1024**2, deduplicate_content=True)
     verified = verify_stream(output/'bundle/bundle.json')
-    _, after = _snapshot(roots, maximum_files, maximum_bytes)
+    _, after, after_links = _snapshot(roots, maximum_files, maximum_bytes, allow_internal_file_aliases)
     _require(before == after, 'tree_bundle_source_namespace_or_metadata_changed')
+    _require(links == after_links, 'tree_bundle_source_links_changed')
     result = dict(kind='timelearner_consolidated_regular_tree', schema_version=1,
                   source_roots={label:str(Path(p).absolute()) for label,p in roots.items()},
                   bundle='bundle/bundle.json', verification=verified,
                   source_files_deleted=0, source_namespace_unchanged=True,
                   source_expanded_bytes=bundle['expanded_bytes'],
+                  filesystem_links=links,
+                  link_policy='explicit-internal-file-aliases-with-original-link-records-v1',
                   scientific_verdict=None)
     write_json_record(output/'result.json', result, output_root=output)
     return result
+
+
+def restore(source, output, *, restore_links=False):
+    """Restore original bytes, optionally restoring recorded internal file links.
+
+    A bare bundle.json retains the standard independent-file view. result.json
+    additionally carries the original source-root and link mapping. Absolute
+    old targets are translated to the new owned output, never followed back to
+    another server's tree. Original target text remains in the source metadata.
+    """
+    source = Path(source).resolve(strict=True)
+    meta = json.loads(source.read_bytes())
+    if meta.get('kind') == 'timelearner_consolidated_regular_tree':
+        _require(meta.get('schema_version') == 1 and meta['bundle'] == 'bundle/bundle.json',
+                 'tree_bundle_restore_schema')
+        bundle_path = source.parent/'bundle/bundle.json'; links = meta.get('filesystem_links', {})
+    else:
+        bundle_path = source; links = {}
+    index = json.loads(bundle_path.read_bytes())
+    result = portable_primary.restore_native_bundle(bundle_path, output,
+        compatibility=portable_primary.RETAIN_ALIASES)
+    root = Path(output).resolve(strict=True); translated = 0
+    if restore_links:
+        for name, row in links.items():
+            portable_primary._name(name); portable_primary._name(row['resolved_member'])
+            _require(name in index['members'] and row['resolved_member'] in index['members'] and
+                     index['members'][name] == index['members'][row['resolved_member']],
+                     'tree_bundle_link_content_binding')
+            alias = root/name; target = root/row['resolved_member']
+            _require(alias.resolve(strict=True).is_relative_to(root) and
+                     target.resolve(strict=True).is_relative_to(root) and alias != target,
+                     'tree_bundle_restore_link_scope')
+            text = row['target']
+            if row['original_absolute']:
+                text = os.path.relpath(target, alias.parent); translated += 1
+            _require(not Path(text).is_absolute() and
+                     (alias.parent/text).resolve(strict=True) == target.resolve(strict=True),
+                     'tree_bundle_restore_link_target')
+            temporary = alias.with_name(alias.name+'.restore-link')
+            _require(not temporary.exists() and not temporary.is_symlink(), 'tree_bundle_restore_link_collision')
+            temporary.symlink_to(text); os.replace(temporary, alias)
+    return dict(result, filesystem_links_restored=len(links) if restore_links else 0,
+                original_absolute_link_targets_translated=translated,
+                original_link_records_preserved=bool(links))
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--restore', action='store_true',
                         help='spec is a bundle.json; restore independent original files')
+    parser.add_argument('--restore-links', action='store_true')
+    parser.add_argument('--allow-internal-file-aliases', action='store_true')
     parser.add_argument('spec', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args(argv)
     if args.restore:
-        result = portable_primary.restore_native_bundle(args.spec, args.output,
-            compatibility=portable_primary.RETAIN_ALIASES)
+        result = restore(args.spec, args.output, restore_links=args.restore_links)
     else:
         roots = json.loads(args.spec.read_bytes())
-        result = create(roots, args.output)
+        result = create(roots, args.output, allow_internal_file_aliases=args.allow_internal_file_aliases)
     print(json.dumps(result), flush=True)
 
 

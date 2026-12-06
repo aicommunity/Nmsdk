@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from Scripts.StructTrain.TimeLearner.tree_primary_bundle import create, verify_stream
+from Scripts.StructTrain.TimeLearner.tree_primary_bundle import create, verify_stream, restore
 from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bundle, RETAIN_ALIASES
 
 
@@ -32,10 +32,29 @@ class TreePrimaryBundleTests(unittest.TestCase):
             base=Path(temporary).resolve(); source=base/'source'; source.mkdir()
             (base/'outside').write_bytes(b'preserve')
             (source/'link').symlink_to(base/'outside')
-            with self.assertRaisesRegex(ValueError,'explicit_migration'):
-                create({'worker':source},base/'packed')
+            for allow,reason in [(False,'explicit_migration'),(True,'external_or_directory_link')]:
+                with self.assertRaisesRegex(ValueError,reason):
+                    create({'worker':source},base/'packed',allow_internal_file_aliases=allow)
             self.assertFalse((base/'packed').exists())
             self.assertEqual((base/'outside').read_bytes(),b'preserve')
+
+    @unittest.skipUnless(os.name=='posix','actual filesystem symlink')
+    def test_explicit_internal_file_alias_restores_bytes_and_link_graph(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base=Path(temporary).resolve(); source=base/'source'; source.mkdir()
+            (source/'trace.csv').write_bytes(b'time;value\n0;-0.0\n')
+            (source/'relative').symlink_to('./trace.csv')
+            (source/'absolute').symlink_to(source/'trace.csv')
+            create({'worker':source},base/'packed',allow_internal_file_aliases=True)
+            result=restore(base/'packed/result.json',base/'restored',restore_links=True)
+            self.assertEqual(result['filesystem_links_restored'],2)
+            self.assertEqual(result['original_absolute_link_targets_translated'],1)
+            self.assertEqual(os.readlink(base/'restored/worker/relative'),'./trace.csv')
+            for name in ['relative','absolute']:
+                p=base/'restored/worker'/name
+                self.assertTrue(p.is_symlink())
+                self.assertEqual(p.resolve(),base/'restored/worker/trace.csv')
+                self.assertEqual(p.read_bytes(),(source/'trace.csv').read_bytes())
 
 
 if __name__=='__main__':
