@@ -1,0 +1,57 @@
+{
+    "kind":  "axone_g01_completed_numeric_readback",
+    "time_utc":  "2026-12-06T04:49:16.1128377Z",
+    "models_executed_by_snapshot":  false,
+    "training_repeated":  false,
+    "Native_repeated":  false,
+    "queue_complete":  false,
+    "queue_groups":  [
+                         {
+                             "group_ordinal":  1,
+                             "execution_node":  "RYZEN7-5825U",
+                             "phase":  "complete"
+                         },
+                         {
+                             "group_ordinal":  2,
+                             "execution_node":  "MINIPC",
+                             "phase":  "bootstrap"
+                         },
+                         {
+                             "group_ordinal":  3,
+                             "execution_node":  "AQUA3060",
+                             "phase":  "bootstrap"
+                         },
+                         {
+                             "group_ordinal":  4,
+                             "execution_node":  "RYZEN7-5825U",
+                             "phase":  "published"
+                         }
+                     ],
+    "g01_complete":  true,
+    "g01_reader_cases":  10,
+    "g01_windows":  2830,
+    "g01_samples":  84902830,
+    "classifiers_accepted_before_Test":  0,
+    "independent_counts":  {
+                               "TP":  0,
+                               "FP":  0,
+                               "FN":  10,
+                               "TN":  2560
+                           },
+    "scientific_scope":  "Diagnostic evaluations; numeric completeness does not imply classifier acceptance",
+    "queue_snapshot_record":  {
+                                  "path":  "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-authority-n15-01\\result.json",
+                                  "sha256":  "177c0a4f5fb16ceb4fbb3be6f4b5ce6afdec488466c6ac1f3dbb7f4d2bff9e5d",
+                                  "bytes":  18052
+                              },
+    "finalizer_record":  {
+                             "path":  "C:\\Projects\\nmsdk-axone-control\\reader-cli249-g01-finalizer-02\\result.json",
+                             "sha256":  "4d0add29d2ad6f663a409e8f87cad864ea73fcf03cb2a8d36d295437898a3669",
+                             "bytes":  30125
+                         },
+    "reader_owner_record":  {
+                                "path":  "C:\\Projects\\nmsdk-axone-control\\reader-cli249-g01-owner-01\\result.json",
+                                "sha256":  "c9a3be833c83fa12c608af831b4ade0ac49dd83f7cde98e0f5f682379049df80",
+                                "bytes":  1266
+                            }
+}

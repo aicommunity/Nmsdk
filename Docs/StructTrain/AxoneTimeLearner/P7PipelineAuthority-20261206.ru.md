@@ -62,3 +62,29 @@ Provenance и реальный барьер P6 читаются вновь бе�
 [отказ C++](Attempts/p7-pipeline251-cpp-refusal-03.json),
 [его Job](Attempts/p7-pipeline251-cpp-owned-job-03.json) и
 [исходный владелец03](Attempts/p7-pipeline251-source-refusal-03.json).
+
+Source04 получил94/94 C++ проверки,540 партий десяти подлинных родителей
+и настоящий MSVC /Zs с кодом0. Python286 не повторялся. Однако после
+главного процесса Job остался5776; его образ не измерялся и не угадывается.
+Job containment закрыл остаток, исходный владелец04 отрицателен.
+
+256 читает готовые94/286 и syntax без компиляции или исполнения probe.
+Повторно сверяются779 файлов projection с её исходным manifest, оба
+замороженных SDK, compiler/cache/готовый exe, истинный provenance250
+и отказ незавершённого P6. Payload verification.json отделён от результата
+Windows Job. Только этот конечный reader может подтвердить приёмку
+исходников; исходный04 не получает положительный статус или Native.
+
+Конечный256 принят: его Job закрылся естественно с кодом0. Подтверждены
+готовые286 Python-проверок,94 C++ проверки/540 партий десяти подлинных
+родителей и настоящий CanonicalStudy /Zs.779 файлов projection совпали
+с исходным manifest; SDK20be/3caf, compiler/cache/готовый exe неизменны.
+Provenance250 проверен снова, реальная незавершённая P6 отклонена.
+Компиляция, probe, Python suite и модели в256 не исполнялись. Неизвестный
+образ5776 не получает предполагаемого имени; исходный04 остаётся отрицательным.
+
+[Приёмка256](Attempts/p7-pipeline251-completed256-acceptance-01.json),
+[естественно закрытый Job](Attempts/p7-pipeline251-completed256-owned-job-01.json),
+[внешний владелец](Attempts/p7-pipeline251-completed256-owner-01.json) и
+[Git-источник](Attempts/p7-pipeline251-completed256-source-manifest-01.json).
+Это приёмка исходников; полный текущий runtime и научная P7 ещё нужны.

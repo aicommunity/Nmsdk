@@ -1,0 +1,102 @@
+{
+  "kind": "axone_P7_authority_handoff_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "P7_scientific_admitted": false,
+  "full_runtime_accepted": false,
+  "source_projection_is_not_SDK": true,
+  "stages": [
+    {
+      "stage": "tests_reused_from03",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-c0209f50-a8a7-4f6c-87fb-3c0301656f63",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410040267586645",
+          "exit_filetime": "134410041444152938",
+          "kernel_time_100ns": "9218750",
+          "user_time_100ns": "468906250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 117.76031939999666
+      },
+      "naturally_closed": true
+    },
+    {
+      "stage": "cpp",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-1481d7e4-53bc-4744-8c9e-e98d761fb569",
+        "all_processes_closed": true,
+        "execution": "descendants_remaining",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410047522387138",
+          "exit_filetime": "134410052855699418",
+          "kernel_time_100ns": "2031250",
+          "user_time_100ns": "3125000"
+        },
+        "job_pids_after_main_signal": [
+          5776
+        ],
+        "descendants_at_main_exit": [
+          5776
+        ],
+        "descendants_terminated": true,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "descendants_remaining",
+        "wall_seconds": 533.8775190999731
+      },
+      "naturally_closed": false
+    }
+  ],
+  "root_commit": "4c339484f64d716609f5c792e3c6293967de4272",
+  "bin_commit": "2ff9b813c182008ea3f9344b7f7ec2341da74088",
+  "source_files_verified": 779,
+  "Integration_scope_files": 201,
+  "Python286_repeated": false,
+  "Python286_source_inputs_unchanged": true,
+  "Python286_evidence_records": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-03\\result.json",
+      "bytes": 3000,
+      "sha256": "befa45977d552598deb74e7d76bccaaacd088a7cc381c8dcf164362d9754b598"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-03\\source-files.json",
+      "bytes": 145147,
+      "sha256": "76a0c921b673eabeb2c5d8aa042b3a58f5b1887b56e1c663effb86994d052370"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-tests-03\\source-tests.json",
+      "bytes": 2161,
+      "sha256": "47dbb0611bc2cd4ddff10874437c4a0b48702e18ffa5f0d897a3b10ea44d1732"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-tests-03\\result.json",
+      "bytes": 811,
+      "sha256": "f1660e8ef2e280b7809ee68345465b87ac3d305f0bd73215c7aafdd8a620e298"
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-authority-handoff251-04.py\", line 75, in <module>\n    assert natural(job),label+'_job_not_naturally_closed'\n           ~~~~~~~^^^^^\nAssertionError: cpp_job_not_naturally_closed\n"
+}
