@@ -29,6 +29,7 @@
 #include <locale>
 #include <sstream>
 #include <stdexcept>
+#include <type_traits>
 
 namespace {
 using namespace RDK;using namespace NMSDK;using namespace NMSDK::TimeLearner;
@@ -192,6 +193,8 @@ TEST_F(AxoneManagedTrainingCheck, ResistanceSearchRetainsOneSynapseAndFixedRefer
     EXPECT_DOUBLE_EQ(receiver->GetComponentL<NPulseSynapseCommon>("Dendrite2_1.ExcSynapse1",true)->Resistance.GetData(),86e6);
     ASSERT_TRUE(report["final_certificate"].isObject());
 }
+
+#include "../Support/AxonePrivateMutationManagedChecks.inc"
 
 QString LearnedBytesSha(const QByteArray& bytes){return QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());}
 void LearnedWrite(const QString& path,const QByteArray& bytes){QFile file(path);Need(file.open(QIODevice::WriteOnly|QIODevice::NewOnly) &&
