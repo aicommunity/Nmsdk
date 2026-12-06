@@ -30,7 +30,7 @@ SOURCES = (
         'AxonePrivatePeerContinuationChecks.inc', 'AxoneArborInterleavedTrainingChecks.inc',
         'AxoneArborTrainingCohortChecks.inc', 'AxoneArborTrainingBindingChecks.inc',
         'AxoneArborManagedSequenceChecks.inc', 'AxoneArborFeedbackCohortChecks.inc',
-        'AxoneArborLocalSequenceChecks.inc', 'AxoneArborAttachmentChecks.inc')),
+        'AxoneArborLocalSequenceChecks.inc')),
     *('Libraries/Nmsdk-PulseLib/Core/' + name for name in (
         'NNeuronAxoneTimeLearner.h', 'NNeuronAxoneTimeLearner.cpp',
         'TimeLearner/AxoneManagedTraining.h', 'TimeLearner/AxoneManagedTraining.cpp',
@@ -38,7 +38,8 @@ SOURCES = (
         'TimeLearner/AxoneArborTrainingBinding.h', 'TimeLearner/AxoneArborTrainingBinding.cpp',
         'TimeLearner/AxoneArborFeedbackCohort.inc', 'TimeLearner/AxoneArborInterleavedTraining.h',
         'TimeLearner/AxoneArborInterleavedTraining.cpp', 'TimeLearner/AxoneReceiverEdit.h',
-        'TimeLearner/AxoneReceiverEdit.cpp', 'TimeLearner/AxonePrivateMutation.h', 'TimeLearner/AxonePeerContinuation.h')),
+        'TimeLearner/AxoneReceiverEdit.cpp', 'TimeLearner/AxonePrivateMutation.h', 'TimeLearner/AxonePeerContinuation.h',
+        'TimeLearner/AxoneArborAttachment.h', 'TimeLearner/AxoneArborAttachment.cpp')),
 )
 
 
@@ -183,6 +184,96 @@ def inventory(root):
 def semantic_flags(admission):
     return dict(axon_cohort_verifier_sha256=admission['contract_helper']['sha256'],
                 axon_cohort_tools_commit=admission['metadata_tools']['root_commit'])
+
+
+def completed_build(source, *, data, cache):
+    """Read the actual closed build and companion; do not promote its owner."""
+    source, data = Path(source), Path(data)
+    base = CONTROL / 'bank-sdk286-owner-01'
+    review = data / 'Reviews/bank-sdk286-build-01'
+    owner_path, controller_path = base / 'result.json', base / 'build-controller/result.json'
+    owner, controller = read(owner_path), read(controller_path)
+    job, identity, request = (read(review / name) for name in ('result.json', 'owned-process.json', 'request.json'))
+    need(owner['finished'] and not owner['complete'] and owner['build_owned_job'] == job and owner['build_result'] == controller,
+         'original_build_not_closed')
+    need(controller['finished'] and controller['complete'] and controller['full_sdk_compiled'] and
+         controller['compiled_root'] == COMPILED_ROOT and controller['models_executed'] is False and
+         controller['physical_tests_executed'] == 0 and controller['required_linked_inventory'] == 302 and
+         controller['physical_bank_conditions'] == 12 and controller['build_profile_returncode'] == 0, 'full_build_not_completed')
+    prep = owner['preparation_owned_job']
+    need(prep['execution'] == 'completed' and prep['validity'] == 'valid' and prep['returncode'] == 0 and
+         prep['all_processes_closed'] and not prep['descendants_terminated'] and owner['preparation']['complete'] and
+         owner['preparation']['cpp_namespace_files'] == 615 and owner['preparation']['restored_paths_checked'] == 48, 'preparation_not_accepted')
+    need(job['validity'] == 'valid' and job['returncode'] == 0 and job['all_processes_closed'] and
+         job['execution'] == 'descendants_remaining' and job['descendants_terminated'] and
+         job['descendants_at_main_exit'] == job['job_pids_after_main_signal'] == [16276], 'original_build_job_changed')
+    need(job['job_name'] == request['job_name'] == identity['job_name'] and identity['pid'] == 6124 and
+         identity['creation_filetime'] == job['process_times']['creation_filetime'] == '134410707589279149', 'build_identity')
+    need(request['memory_bytes'] == 8 * 1024**3 and request['maximum_processes'] == 64 and
+         request['maximum_wall_seconds'] == 21600 and request['arguments'] == ['--build'], 'build_limits')
+    declaration_path = CONTROL / 'bank-sdk286-source-01/source.json'
+    declaration = read(declaration_path)
+    entry = CONTROL / 'prepare-build-bank-sdk-286.py'
+    need(declaration['compiled_root'] == COMPILED_ROOT and raw_record(entry) == declaration['entry_record'] and
+         request['entry'] == dict(path=str(entry), size=declaration['entry_record']['bytes'], sha256=declaration['entry_record']['sha256']), 'build_entry')
+    need(git(CACHE, 'show', declaration['producer_root'] + ':' + declaration['workspace_path']) == entry.read_bytes(), 'build_entry_not_published')
+    original_path = base / 'auxiliary-observer.json'
+    original = read(original_path)
+    need(original == owner['auxiliary_observer'] and original['finished'] and not original['complete'] and
+         'incomplete_windows_job_membership' in original['error'], 'original_observer_failure_changed')
+    observer_path = CONTROL / 'bank-sdk286-query-observer-01/result.json'
+    observer_owner_path = CONTROL / 'bank-sdk286-observer-owner-01/result.json'
+    observer, observer_owner = read(observer_path), read(observer_owner_path)
+    observer_job = observer_owner['owned_job']
+    need(observer_owner['finished'] and observer_owner['complete'] and observer_owner['verification'] == record(observer_path) and
+         observer_job['execution'] == 'completed' and observer_job['validity'] == 'valid' and observer_job['returncode'] == 0 and
+         observer_job['all_processes_closed'] and not observer_job['descendants_terminated'], 'companion_not_accepted')
+    need(observer['finished'] and observer['complete'] and observer['original_build_job'] == job and
+         observer['observed_build_main'] == identity and observer['main_same_handle_exit_times'] == job['process_times'] and
+         observer['processes_stopped'] is False and observer['build_limits_changed'] is False and
+         observer['compiler_repeated'] is False and observer['build_restarted'] is False, 'companion_build_binding')
+    need(observer['original_observer'] == dict(path=str(original_path), **raw_record(original_path), earlier_records=len(original['auxiliaries'])),
+         'original_partial_observer_changed')
+    residuals = observer['final_residual_witnesses']
+    need(len(residuals) == 1 and residuals[0]['pid'] == 16276, 'final_auxiliary_witness')
+    residual = residuals[0]
+    expected_image = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\bin\Hostx64\x64\vctip.exe')
+    need(residual['job_membership_verified'] and residual['query_handle_retained'] and
+         residual['same_identity_in_original_partial_observer'] and os.path.samefile(residual['executable'], expected_image) and
+         raw_record(expected_image) == residual['image_record'] and residual['creation_filetime'] ==
+         residual['same_handle_exit_times']['creation_filetime'] == '134410708087066683' and
+         int(residual['same_handle_exit_times']['exit_filetime']) >= int(job['process_times']['exit_filetime']), 'auxiliary_identity')
+    built_path = data / 'Builds/build-axone-bank-4429c5d8-01/build-result.json'
+    built = read(built_path)
+    need(built['completed'] and built['error'] is None and all(built[k] == 0 for k in ('configure_exit', 'build_exit', 'deployment_exit')), 'build_commands')
+    targets = ['Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/' + name + '.obj'
+               for name in ('Test_PulseLib_AxoneManagedTraining.cpp', 'Test_PulseLib_AxoneNativeProbe.cpp')]
+    need([r['target'] for r in built['preflight_exits']] == targets and all(r['exit_code'] == 0 for r in built['preflight_exits']), 'actual_objects_not_compiled')
+    inventory_path = base / 'build-controller/native-inventory.stdout.log'
+    need(0 < inventory_path.stat().st_size <= 2 * 1024**2, 'inventory_size')
+    ids, suite = set(), None
+    for line in inventory_path.read_text(encoding='utf-8-sig').splitlines():
+        if line and not line.startswith(' ') and line.split('#', 1)[0].strip().endswith('.'):
+            suite = line.split('#', 1)[0].strip()[:-1]
+        elif suite and line.startswith('  ') and line.strip():
+            ids.add(suite + '.' + line.strip().split()[0])
+    old = read(source / 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-shared-m4-full-sdk-v1.json')['expected_test_ids']
+    targeted = policy()[0]['expected_test_ids']
+    need(len(old) == 296 and len(set(old) | set(targeted)) == 302 and (set(old) | set(targeted)) <= ids, 'actual_linked_inventory')
+    from Scripts.StructTrain.TimeLearner.runtime import source_closure
+    closure = source_closure(source)
+    need(closure == controller['source_before'] and closure['root']['head'] == COMPILED_ROOT and all(r['status'] == '' and
+         ('recorded_gitlink' not in r or r['head'] == r['recorded_gitlink']) for r in closure.values()), 'compiled_closure_changed')
+    for name, before in owner['preparation']['reference_sources'].items():
+        need(source_closure(source.parent / name) == before, 'earlier_SDK_changed')
+    expected_cache = Path(r'C:\Projects\nmsdk-axone-builds') / BUILD_NAME / 'CMakeCache.txt'
+    need(Path(cache).resolve() == expected_cache.resolve() and expected_cache.is_file(), 'actual_cache')
+    evidence = [owner_path, controller_path, review / 'result.json', review / 'owned-process.json', review / 'request.json',
+                original_path, observer_path, observer_owner_path, built_path, inventory_path, declaration_path, entry, expected_cache]
+    return dict(compiled_root=COMPILED_ROOT, source_closure=closure, linked_required_inventory=302, targeted_ids=targeted,
+                cache=record(expected_cache), residual_process=residual, evidence=[record(path) for path in evidence],
+                original_build_owner_promoted=False, original_observer_failure_preserved=True,
+                compiler_repeated=False, inventory_command_repeated=False, models_executed=False)
 
 
 def admit_runtime(value, source, producer, *, data, runtime, cache, wall_seconds, memory_bytes, partition, case_id):
