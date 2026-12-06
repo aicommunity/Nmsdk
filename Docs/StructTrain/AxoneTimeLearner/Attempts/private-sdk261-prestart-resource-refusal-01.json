@@ -1,0 +1,69 @@
+{
+  "kind": "axone_private_peer_full_SDK_build_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "old_scientific_jobs_restarted": false,
+  "compilation_of_242_repeated": false,
+  "compiler_jobs": 1,
+  "phase": "fresh_exact_SDK",
+  "current_P7_source_accepted": true,
+  "feedback248_source_accepted": true,
+  "completed244_artifacts_reused_without_build": true,
+  "prerequisite_evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-completed-readback-01\\result.json",
+      "bytes": 1943,
+      "sha256": "b0baa97d17b9e8df080f946dc9cca43db6024e4e9ef52eaf4666f6f6d8ec41db"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-completed-artifact253-owner-01\\result.json",
+      "bytes": 1543,
+      "sha256": "b953029b0f9bac957802caaace228ee5008494305d364960c154ef89c9580e6a"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\feedback-cohort248-source-qualification-01\\result.json",
+      "bytes": 25385,
+      "sha256": "517b570a920649cc9ced4156e90c3fa2aa0c2f3e2050cc926ea0636dcb8895bd"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\private-peers259-completed-readback-01\\result.json",
+      "bytes": 1549,
+      "sha256": "5b470b7e98151bb5446a50b664215ce191e4883fc34697cb28be5f68bf868fbd"
+    }
+  ],
+  "root_commit": "ce7def2ee29790f77d791f5d43e3da7780ab3fb6",
+  "bin_commit": "fa248e813724ed31e1b98f4f06b2e41fc9cf3586",
+  "original_243_and_244_failures_preserved": true,
+  "accepted286_and94_source_results_reused_without_replay": true,
+  "explicit_missing_source_blobs_checked": 48,
+  "prepare_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-cb0a9647-74eb-432e-94b6-f9b1af665776",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410206006906496",
+      "exit_filetime": "134410209443758205",
+      "kernel_time_100ns": "468750",
+      "user_time_100ns": "156250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 343.9070284999907
+  },
+  "accepted_private_CPP_sources_verified": 607,
+  "actual_physical_test_ids_declared": 175,
+  "physical_tests_executed": 0,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-and-build-private-peer261.py\", line 120, in <module>\n    assert kernel.GlobalMemoryStatusEx(ctypes.byref(m))and m.available_physical>=10*1024**3,'single_compiler_memory_preflight'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: single_compiler_memory_preflight\n"
+}
