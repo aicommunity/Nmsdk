@@ -8,15 +8,23 @@ foreach($attempt in @('01','02','03')){
  $owner=Join-Path $ctl ('bank-feedback285-owner-'+$attempt+'\result.json')
  if((Get-Item -LiteralPath $owner).Length -gt 1MB){throw 'oversize owner'}
  $v=[IO.File]::ReadAllText($owner)|ConvertFrom-Json
- if(-not($v.finished -and $v.owned_job.all_processes_closed) -or $v.owned_job.descendants_terminated){throw 'owner not closed naturally'}
+ if(-not($v.finished -and $v.owned_job.all_processes_closed)){throw 'owner not closed'}
  if($attempt -eq '03'){
-  if(-not $v.complete -or $v.owned_job.returncode -ne 0){throw 'syntax not accepted'}
- }elseif($v.complete -or $v.owned_job.returncode -ne 1){throw 'original refusal not preserved'}
+  if($v.complete -or $v.owned_job.returncode -ne 1 -or $v.owned_job.execution -ne 'descendants_remaining' -or -not $v.owned_job.descendants_terminated){throw 'original residual refusal not preserved'}
+ }elseif($v.complete -or $v.owned_job.returncode -ne 1 -or $v.owned_job.descendants_terminated){throw 'original refusal not preserved'}
  $entries += ,@(('owner-'+$attempt+'.json'),$owner)
  $entries += ,@(('source-'+$attempt+'.json'),(Join-Path $ctl ('bank-feedback285-source-'+$attempt+'\source.json')))
  $entries += ,@(('verification-'+$attempt+'.json'),(Join-Path $data ('Reviews\bank-feedback285-source-'+$attempt+'\verification.json')))
  $entries += ,@(('job-'+$attempt+'.json'),(Join-Path $data ('Reviews\bank-feedback285-job-'+$attempt+'\result.json')))
 }
+$admission=Join-Path $ctl 'bank-feedback285-admission-owner-01\result.json'
+if((Get-Item -LiteralPath $admission).Length -gt 1MB){throw 'oversize admission'}
+$v=[IO.File]::ReadAllText($admission)|ConvertFrom-Json
+if(-not($v.finished -and $v.complete -and $v.owned_job.all_processes_closed) -or $v.owned_job.returncode -ne 0 -or $v.owned_job.descendants_terminated){throw 'finite admission not accepted'}
+$entries += ,@('admission-owner.json',$admission)
+$entries += ,@('admission-source.json',(Join-Path $ctl 'bank-feedback285-admission-source-01\source.json'))
+$entries += ,@('admission-verification.json',(Join-Path $data 'Reviews\bank-feedback285-admission-01\verification.json'))
+$entries += ,@('admission-job.json',(Join-Path $data 'Reviews\bank-feedback285-admission-job-01\result.json'))
 foreach($unit in @('Test_PulseLib_AxoneManagedTraining','Test_PulseLib_AxoneNativeProbe')){
  foreach($name in @('syntax.json','stdout.log','stderr.log')){
   $entries += ,@(($unit+'-'+$name),(Join-Path $data ('Reviews\bank-feedback285-source-03\'+$unit+'\'+$name)))
