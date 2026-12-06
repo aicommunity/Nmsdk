@@ -19,7 +19,7 @@ save()
 try:
     config=read(OWN/'source.json');root=config['root'];branch='work/axone_timelearner/255-combined-admission-sdk'
     sdk=Path(r'C:\Projects\nmsdk-axone-sdks')/root[:8];assert not sdk.exists()and config['branch']==branch
-    source=read(CTL/'authority-handoff251-qualification-04/result.json')
+    source=read(CTL/'authority-handoff251-completed-readback-01/result.json')
     assert source['finished']is True and source['complete']is True and source['Python_tests_passed']==286 and source['schema2_CPP_checks']==94
     assert source['Python286_repeated']is False and source['actual_canonical_translation_unit_syntax_checked']is True
     assert source['compiled_SDKs_unchanged']is True and source['source_projections_unchanged']is True
@@ -27,7 +27,7 @@ try:
     artifact=read(CTL/'p7-completed-artifact253-owner-01/result.json');assert artifact['finished']is True and artifact['complete']is True and natural(artifact['owned_job'])
     feedback=read(CTL/'feedback-cohort248-source-qualification-01/result.json');assert feedback['finished']is True and feedback['complete']is True
     state.update(current_P7_source_accepted=True,feedback248_source_accepted=True,completed244_artifacts_reused_without_build=True,
-        prerequisite_evidence=[dict(path=str(p),**record(p))for p in(CTL/'authority-handoff251-qualification-04/result.json',CTL/'p7-completed-artifact253-owner-01/result.json',CTL/'feedback-cohort248-source-qualification-01/result.json')])
+        prerequisite_evidence=[dict(path=str(p),**record(p))for p in(CTL/'authority-handoff251-completed-readback-01/result.json',CTL/'p7-completed-artifact253-owner-01/result.json',CTL/'feedback-cohort248-source-qualification-01/result.json')])
     save()
     missing=read(CTL/'p7-sdk243-build-owner-01/missing-checkout-files.json')
     assert len(missing)==48 and sorted(missing,key=lambda r:(r['repository'],r['path']))==sorted(config['missing_checkout_files'],key=lambda r:(r['repository'],r['path']))
