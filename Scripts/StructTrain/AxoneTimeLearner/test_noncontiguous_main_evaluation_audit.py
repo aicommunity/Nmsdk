@@ -24,23 +24,23 @@ def document():
     all_plan=plan();selected,missing=a.retained_selection(all_plan,candidates())
     checked=[dict(id=row['id'],phase=row['phase'],begin=0.,end=1.5)for row in selected]
     next(row for row in checked if row['id']=='test183')['begin']=3.0001
-    ledger=[dict(id=row['id'],trace=dict(raw_bytes=a.REJECTED_BYTES,raw_sha256=a.REJECTED_SHA256))for row in all_plan[:214]]
-    return dict(kind=archive.KIND,schema_version=1,finished=True,analysis_complete=True,original_failure_preserved=True,
+    next(row for row in checked if row['id']=='test191')['begin']=3.0001
+    ledger=[dict(id=row['id'],trace=dict(a.REJECTED_TRACES.get(row['id'],dict(raw_bytes=1,raw_sha256='0'*64))))for row in all_plan[:214]]
+    return dict(kind=archive.KIND,schema_version=2,finished=True,analysis_complete=True,original_failure_preserved=True,
         model_executed=False,new_training=False,new_calibration=False,native_execution_verified=False,complete_test_attested=False,
         classification_attested=False,new_native_execution_authorized=False,missing_samples_reconstructed=False,
         case_id=archive.CASE,original_runtime_root='b80d969ba8fdd93227673bb6a48047aa28b70c42',
         numeric_identity_audit_complete=True,original_runtime_provenance_status_unchanged=True,original_window_order_preserved=True,
-        ledger_reconstruction_declared=True,actual_windows=213,actual_samples=213*30001,progress_windows=213,candidate_windows=213,
+        ledger_reconstruction_declared=True,actual_windows=212,actual_samples=212*30001,progress_windows=212,candidate_windows=212,
         original_indexed_windows=214,original_complete_sample_windows=214,original_actual_source_presentations=215,
         checked_windows=checked,derived_window_ledger=ledger,missing_windows=[dict(id=row['id'],phase=row['phase'])for row in missing],
-        rejected_windows=[dict(id='test182',raw_bytes=a.REJECTED_BYTES,raw_sha256=a.REJECTED_SHA256,
-            model_window_repeated=False,native_observation_substituted_for_CSV=False)],
-        clock_gaps=[dict(before='test181',after='test183',skipped_original_windows=1,previous_end=1.5,next_begin=3.0001,missing_samples_reconstructed=False)],
+        rejected_windows=[dict(id=name,**spec,model_window_repeated=False,native_observation_substituted_for_CSV=False)for name,spec in a.REJECTED_TRACES.items()],
+        clock_gaps=[dict(before=before,after=after,skipped_original_windows=1,previous_end=1.5,next_begin=3.0001,missing_samples_reconstructed=False)for before,after in (('test181','test183'),('test189','test191'))],
         calibration=dict(confirmed=False,threshold=1.),original_process=dict(all_processes_closed=True,execution='process_error',returncode=1))
 
 class Selection(unittest.TestCase):
-    def test_01_all214_candidates_yield213_auditable_and70_unaccepted(self):
-        selected,missing=a.retained_selection(plan(),candidates());self.assertEqual(len(selected),213);self.assertEqual(len(missing),70)
+    def test_01_all214_candidates_yield212_auditable_and71_unaccepted(self):
+        selected,missing=a.retained_selection(plan(),candidates());self.assertEqual(len(selected),212);self.assertEqual(len(missing),71)
     def test_02_original_prefix_policy_still_refuses_a_gap(self):
         old=load('noncontig273_original_prefix',Path(r'C:\Projects\nmsdk-axone-control\partial-p6-source225\partial_main_evaluation_audit.py'))
         with self.assertRaises(ValueError):old.retained_prefix(plan(),[name for name in candidates()if name!='test182'])
@@ -59,7 +59,7 @@ class Selection(unittest.TestCase):
     def test_09_duplicate_packet_is_rejected(self):
         with self.assertRaises(ValueError):a.retained_selection(plan(),candidates()+['test181'])
     def test_10_even_all_files_cannot_promote_the_rejected_window(self):
-        selected,missing=a.retained_selection(plan(),[row['id']for row in plan()]);self.assertEqual(len(selected),282);self.assertEqual([row['id']for row in missing],['test182'])
+        selected,missing=a.retained_selection(plan(),[row['id']for row in plan()]);self.assertEqual(len(selected),281);self.assertEqual([row['id']for row in missing],['test182','test190'])
     def test_11_original_zero_clock_origin_is_accepted(self):a.check_clock(0.,None,0,Codec)
     def test_12_nonzero_initial_clock_is_rejected(self):
         with self.assertRaises(ValueError):a.check_clock(1.,None,0,Codec)
@@ -73,17 +73,19 @@ class Selection(unittest.TestCase):
     def test_17_nonfinite_gap_clock_is_rejected(self):
         with self.assertRaises(ValueError):a.check_clock(float('nan'),1.5,1,Codec)
     def test_18_changed_rejected_bytes_are_not_an_authorized_exclusion(self):
-        with self.assertRaises(ValueError):a.identify_rejected_trace(b'changed',dict(raw_bytes=a.REJECTED_BYTES,raw_sha256=a.REJECTED_SHA256))
+        with self.assertRaises(ValueError):a.identify_rejected_trace('test182',b'changed',dict(a.REJECTED_TRACES['test182']))
     def test_19_missing_windows_keep_original_plan_order(self):
-        _,missing=a.retained_selection(plan(),candidates());self.assertEqual(missing[0]['id'],'test182');self.assertEqual(missing[1]['id'],'test197');self.assertEqual(missing[-1]['id'],'target-replay')
+        _,missing=a.retained_selection(plan(),candidates());self.assertEqual(missing[0]['id'],'test182');self.assertEqual(missing[1]['id'],'test190');self.assertEqual(missing[2]['id'],'test197');self.assertEqual(missing[-1]['id'],'target-replay')
     def test_20_actual_rejected_payload_is_exactly_the_forensic_signature(self):
         sdk=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b');path=sdk/'Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalStudy.py'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),'6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150')
         codec=load('noncontig273_actual_codec',path)
         folder=Path(r'E:\Nmsdk-AxoneTimeLearner-Data\NativeChecks\peer-main-b80d969b-062-01\native-gate\native\AxoneMainEvaluation')/archive.CASE
-        study=json.loads((folder/'study.json').read_bytes());record=next(row for row in study['artifacts']if row['path']=='test182.csv.zlib')
-        proof=a.identify_rejected_trace(codec.payload(folder,record),record)
-        self.assertFalse(proof['model_window_repeated']);self.assertFalse(proof['native_observation_substituted_for_CSV'])
+        study=json.loads((folder/'study.json').read_bytes())
+        for name in a.REJECTED_TRACES:
+            record=next(row for row in study['artifacts']if row['path']==name+'.csv.zlib')
+            proof=a.identify_rejected_trace(name,codec.payload(folder,record),record)
+            self.assertFalse(proof['model_window_repeated']);self.assertFalse(proof['native_observation_substituted_for_CSV'])
 
 class Archive(unittest.TestCase):
     def test_21_partial_schema_is_never_a_scientific_verdict(self):
@@ -93,7 +95,7 @@ class Archive(unittest.TestCase):
             value=document();value[field]=True
             with self.subTest(field=field),self.assertRaises(ValueError):archive.validate(value)
     def test_23_complete_window_and_sample_counts_are_bound(self):
-        for field,changed in (('actual_windows',214),('actual_samples',213*30001+1),('original_complete_sample_windows',213)):
+        for field,changed in (('actual_windows',214),('actual_samples',212*30001+1),('original_complete_sample_windows',213)):
             value=document();value[field]=changed
             with self.subTest(field=field),self.assertRaises(ValueError):archive.validate(value)
     def test_24_a_valid_window_cannot_be_omitted_from_the_retained_ledger(self):

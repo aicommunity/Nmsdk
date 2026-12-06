@@ -35,7 +35,7 @@ def memory():
 def analyze(config,ordinal,output):
     check_dependencies(config);recipe=config['recipe'];case=recipe['case_ids'][ordinal-60]
     assert 60<=ordinal<=69 and output.parent==DATA/'Experiments'and not output.exists();output.mkdir()
-    state=dict(kind='axone_retained_noncontiguous_main_evaluation_analysis',schema_version=1,analysis_complete=False,
+    state=dict(kind='axone_retained_noncontiguous_main_evaluation_analysis',schema_version=2,analysis_complete=False,
         model_executed=False,new_training=False,new_calibration=False,native_execution_verified=False,
         complete_test_attested=False,classification_attested=False,original_failure_preserved=True,
         case_id=case,ordinal=ordinal,producer_commit=config['producer_commit'],progress_windows=0,
@@ -121,7 +121,7 @@ def analyze(config,ordinal,output):
         assert ordinal==62 and len(packets)==214 and len(indexed)==214
         assert record(folder/'study.json')==recipe['original_study_record']
         audit=partial.audit(folder,packets,context.corpus,calibration,imported,lock,codec,checker,canonical,progress)
-        assert audit['actual_windows']==213 and len(audit['missing_windows'])==70
+        assert audit['actual_windows']==212 and len(audit['missing_windows'])==71
         audit_kind=audit.pop('kind')
         assert audit_kind=='axone_retained_noncontiguous_window_numeric_identity_audit'
         assert audit['actual_windows']<=study['complete_sample_windows']<=study['actual_source_presentations']
@@ -170,6 +170,10 @@ def main():
         previous=read(config['failed_reader_owner']['path']);assert record(config['failed_reader_owner']['path'])=={k:config['failed_reader_owner'][k]for k in('bytes','sha256')}
         assert previous['finished']and not previous['complete']
         prior=next(r for r in previous['readings']if r['ordinal']==62);assert prior['owned_job']['all_processes_closed']and not prior['analysis_complete']
+        preserved=read(config['previous_noncontiguous_owner']['path']);assert record(config['previous_noncontiguous_owner']['path'])=={k:config['previous_noncontiguous_owner'][k]for k in('bytes','sha256')}
+        assert preserved['finished']and not preserved['complete']and all(row['owned_job']['all_processes_closed']and row['analysis_complete']is False for row in preserved['readings'])
+        forensic=read(config['source_forensic_owner']['path']);assert record(config['source_forensic_owner']['path'])=={k:config['source_forensic_owner'][k]for k in('bytes','sha256')}
+        assert forensic['finished']and forensic['complete']and natural(forensic['owned_job'])and forensic['verification']['checked_files']==214
         assert ordinals==[62]
         for ordinal in ordinals:
             assert memory()>=recipe['minimum_available_physical_bytes']

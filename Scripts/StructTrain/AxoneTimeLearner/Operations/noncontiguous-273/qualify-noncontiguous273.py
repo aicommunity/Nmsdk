@@ -1,10 +1,11 @@
 """Qualify read-only partial analysis and generate its exact execution config."""
 import ast,hashlib,importlib.util,json,os,socket,subprocess,sys,traceback
 from pathlib import Path
+from types import SimpleNamespace
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');DATA=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b');CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN=C/'noncontiguous273-source-01';OUT=C/'noncontiguous273-source-qualification-01';REVIEW=DATA/'Reviews/noncontiguous273-source-qualification-01'
+OWN=C/'noncontiguous273-source-02';OUT=C/'noncontiguous273-source-qualification-02';REVIEW=DATA/'Reviews/noncontiguous273-source-qualification-02'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','');sys.path[:0]=[str(SDK)]
 from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
@@ -52,23 +53,40 @@ def worker():
         recipe=read(OWN/'protocol.json')
         assert (OWN/'protocol.json').read_bytes().replace(b'\r\n',b'\n')==git(CACHE/'Bin','show',manifest['bin_commit']+':'+manifest['protocol_path'])
         assert recipe['source_tests_required']==30 and recipe['ordinals']==[62]and recipe['new_native_execution_allowed']is False
+        forensic_path=C/'noncontiguous273-csv-forensic-owner-01/result.json';forensic=read(forensic_path)
+        assert forensic['finished']and forensic['complete']and natural(forensic['owned_job'])
+        evidence=forensic['verification'];assert evidence['models_executed']is False and evidence['checked_files']==214 and evidence['valid_format_files']==212
+        assert [row['id']for row in evidence['invalid']]==['test182','test190']
+        assert [(row['id'],row['raw_bytes'],row['trace_record']['raw_sha256'])for row in evidence['invalid']]==[(row['id'],row['raw_bytes'],row['raw_sha256'])for row in recipe['known_rejected_traces']]
         projection=inventory(source)
         with OwnedWorker(python=sys.executable,entry=source/'run-noncontiguous273-tests.py',arguments=[],
-            output=DATA/'Reviews/noncontiguous273-source-tests-01',memory_bytes=1024**3,maximum_processes=12,maximum_wall_seconds=1800)as owned:job=owned.wait()
-        state['test_owned_job']=job;update();tests=read(DATA/'Reviews/noncontiguous273-source-tests-01/tests.json');state['tests']=tests;update()
+            output=DATA/'Reviews/noncontiguous273-source-tests-02',memory_bytes=1024**3,maximum_processes=12,maximum_wall_seconds=1800)as owned:job=owned.wait()
+        state['test_owned_job']=job;update();tests=read(DATA/'Reviews/noncontiguous273-source-tests-02/tests.json');state['tests']=tests;update()
         assert natural(job)and tests['complete']and tests['tests_run']==30 and tests['actual_original_rejected_bytes_checked']and tests['original_prefix_policy_unchanged']
         previous_path=C/'g06-prefix265-owner-04/result.json';previous=read(previous_path)
         assert previous['finished']and not previous['complete'];old=next(row for row in previous['readings']if row['ordinal']==62)
         assert old['owned_job']['all_processes_closed']and old['analysis_complete']is False
+        prior_path=C/'noncontiguous273-numeric-owner-01/result.json';prior=read(prior_path)
+        assert prior['finished']and prior['complete']is False and len(prior['readings'])==1
+        preserved=prior['readings'][0];assert preserved['owned_job']['all_processes_closed']and preserved['analysis_complete']is False
+        old_adapter=C/'noncontiguous273-source-qualification-01/source/noncontiguous_analysis_archive.py'
+        old_config=read(C/'noncontiguous273-source-qualification-01/execution-config.json')
+        assert record(old_adapter)=={k:old_config['dependencies']['analysis_seal'][k]for k in('bytes','sha256')}
+        old_spec=importlib.util.spec_from_file_location('noncontiguous273_preserved_v1_archive',old_adapter)
+        old_seal=importlib.util.module_from_spec(old_spec);old_spec.loader.exec_module(old_seal)
+        import contextlib,io
+        with contextlib.redirect_stdout(io.StringIO()):old_seal.verify(SimpleNamespace(data_root=DATA,archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',
+            verify_pointer=Path(preserved['pointer']['path']),maximum_bytes=67108864,maximum_files=10000))
         deps={key:row for key,row in dependencies.items()if key!='prefix_original'}
         for key,name in (('partial','noncontiguous_main_evaluation_audit.py'),('analysis_seal','noncontiguous_analysis_archive.py')):
             deps[key]=ref(source/name)
         driver='Scripts/StructTrain/AxoneTimeLearner/Operations/noncontiguous-273/audit-g06-noncontiguous273.py'
         config=dict(producer_commit=manifest['producer_commit'],bin_commit=manifest['bin_commit'],workspace_path=driver,
             protocol_path=manifest['protocol_path'],entry_record=record(source/Path(driver).name),root_pack=manifest['root_pack'],
-            bin_pack=manifest['bin_pack'],dependencies=deps,recipe=recipe,ordinals=[62],attempt_suffix=1,
-            owner_name='noncontiguous273-numeric-owner-01',failed_reader_owner=ref(previous_path),
-            source_qualification_owner=str(C/'noncontiguous273-source-owner-01/result.json'))
+            bin_pack=manifest['bin_pack'],dependencies=deps,recipe=recipe,ordinals=[62],attempt_suffix=2,
+            owner_name='noncontiguous273-numeric-owner-02',failed_reader_owner=ref(previous_path),
+            previous_noncontiguous_owner=ref(prior_path),source_forensic_owner=ref(forensic_path),
+            source_qualification_owner=str(C/'noncontiguous273-source-owner-02/result.json'))
         target=OUT/'execution-config.json';save(target,config)
         assert source_closure(SDK)==before and all(record(row['path'])=={k:row[k]for k in('bytes','sha256')}for row in dependencies.values())
         assert inventory(source)==projection;save(OUT/'source-files.json',projection)
@@ -80,7 +98,7 @@ def worker():
 
 def main():
     manifest=read(OWN/'source.json');assert record(Path(__file__))==manifest['entry_record']
-    out=C/'noncontiguous273-source-owner-01';assert not out.exists();out.mkdir()
+    out=C/'noncontiguous273-source-owner-02';assert not out.exists();out.mkdir()
     state=dict(kind='axone_noncontiguous273_bounded_source_owner',finished=False,complete=False,models_executed=False)
     save(out/'result.json',state)
     try:

@@ -3,7 +3,7 @@ import json,sys,unittest
 from pathlib import Path
 sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');SDK=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b')
-sys.path[:0]=[str(C/'noncontiguous273-source-qualification-01/source'),str(SDK)]
+sys.path[:0]=[str(C/'noncontiguous273-source-qualification-02/source'),str(SDK)]
 suite=unittest.defaultTestLoader.loadTestsFromName('test_noncontiguous_main_evaluation_audit')
 result=unittest.TextTestRunner(verbosity=2).run(suite)
 complete=result.wasSuccessful()and result.testsRun==30 and not result.skipped
