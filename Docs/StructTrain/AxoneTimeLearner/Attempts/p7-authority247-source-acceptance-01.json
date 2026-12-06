@@ -1,0 +1,89 @@
+{
+  "kind": "axone_P7_authority_handoff_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "P7_scientific_admitted": false,
+  "full_runtime_accepted": false,
+  "source_projection_is_not_SDK": true,
+  "stages": [
+    {
+      "stage": "tests",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-b5d4bd90-c4b7-45ad-b485-b9892ce58cf8",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409960939706504",
+          "exit_filetime": "134409962005412240",
+          "kernel_time_100ns": "8906250",
+          "user_time_100ns": "454375000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 106.67969019990414
+      },
+      "naturally_closed": true
+    },
+    {
+      "stage": "cpp",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-4bec1f05-2178-4bcb-ab62-accbf5a29717",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409962007415871",
+          "exit_filetime": "134409967226312529",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "4375000"
+        },
+        "job_pids_after_main_signal": [
+          3732
+        ],
+        "descendants_at_main_exit": [
+          3732
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 522.0041191999335
+      },
+      "naturally_closed": true
+    }
+  ],
+  "root_commit": "3246b59412e6b40d18cc649115f2e6ad7e1fc02f",
+  "bin_commit": "ef3cf8a831f0a05c4e176a48bed3ad8c4c7e5877",
+  "source_files_verified": 773,
+  "Integration_scope_files": 200,
+  "Python_tests_passed": 262,
+  "schema2_CPP_checks": 78,
+  "schema2_batches_checked": 540,
+  "actual_retained_parents": 10,
+  "actual_successor_provenance_checked": true,
+  "actual_incomplete_P6_gate_rejected": true,
+  "actual_canonical_translation_unit_syntax_checked": true,
+  "compiled_SDKs_unchanged": true,
+  "source_projections_unchanged": true,
+  "original_failed_authority_preserved": true,
+  "full310_parent_external_control_inputs_required": 5,
+  "phase": "full_P6_and_new_P7_runtime_still_required"
+}
