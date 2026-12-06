@@ -5,6 +5,14 @@ Classic — 77 страниц, Branch — 71 страница. В каждом �
 15 нумерованных редактируемых формул; вместе 54 рисунка с пояснениями,
 блок-схемами, UML и измеренными реакциями. Все 148 страниц проверены.
 
+Рабочая папка документов с06.12.2026 —
+`E:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner`:
+[Classic](E:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner/2026-12-05-revision7-final-r1/docx/TimeLearnerClassicAlgorithms.ru.docx),
+[Branch](E:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner/2026-12-05-revision7-final-r1/docx/TimeLearnerBranchAlgorithms.ru.docx).
+Перенос сохраняет байты выпущенных документов и все версии с комментариями;
+это не новая редакция отчётов. Старые пути в записях измерений относятся
+к исходному размещению. [Ведомость переноса](../../StorageCleanup-20261206.ru.md).
+
 Авторитетная запись выпуска —
 [приёмка и внешние ссылки](../../AlgorithmReportsV7Accepted-20261205.json).
 Первичные объекты и полный комплект воспроизведения находятся на 4-ТБ

@@ -1,5 +1,16 @@
 # Подготовка научных документов Word
 
+Рабочий корень документов с06.12.2026 —
+`E:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner`.
+Готовые DOCX находятся в `2026-12-05-revision7-final-r1/docx`;
+следующие выпуски и их исходники размещать в этом же рабочем корне.
+Для v7 передавать фактическое размещение входов через `--asset-root`;
+первичные архивные recipes и manifests не исправлять заменой старых путей.
+Исторические вспомогательные файлы, убранные с локального диска,
+восстанавливаются по `_Maintenance/2026-12-06-storage-cleanup` и внешнему
+архиву M40. Подробности — в
+[ведомости хранения](../../../../Docs/StructTrain/TimeLearner/StorageCleanup-20261206.ru.md).
+
 Для архивного снимка шестой редакции подготовлен отдельный
 `build_algorithm_docx_v6.py --recipe RECIPE --archive-root ACTUAL_ROOT --output FRESH_EXTERNAL_DIR`.
 [Описание и состояние](../../../../Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision6/ProductionRecipe-20261129.ru.md)
