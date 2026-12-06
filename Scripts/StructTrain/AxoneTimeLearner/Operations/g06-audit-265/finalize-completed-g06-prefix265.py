@@ -68,6 +68,10 @@ def main():
         with path.open('rb')as stream:done=subprocess.run([str(GIT),'-c','gc.auto=0','-c','maintenance.auto=false','-C',str(repo),'index-pack','--stdin'],stdin=stream,capture_output=True,creationflags=0x08000000)
         assert done.returncode==0
     assert Path(__file__).read_bytes().replace(b'\r\n',b'\n')==subprocess.check_output([str(GIT),'-C',str(CACHE),'show',config['producer_commit']+':'+config['workspace_path']],creationflags=0x08000000)
+    registration=json.loads(subprocess.check_output([str(GIT),'-C',str(CACHE/'Bin'),'show',config['bin_commit']+':'+config['registration_path']],creationflags=0x08000000))
+    assert registration['kind']=='axone_partial_numeric_analysis_archive_registration'and not registration['runtime_execution_allowed']
+    assert registration['schema_kind']=='axone_retained_partial_window_numeric_identity_audit'
+    assert {k:config['inputs']['adapter'][k]for k in('bytes','sha256')}==registration['adapter_record']
     OUT.mkdir();state=dict(kind='axone_g06_completed_prefix_finalization_owner',complete=False,finished=False,models_executed=False,numeric_audit_repeated=False)
     save(OUT/'result.json',state)
     try:
