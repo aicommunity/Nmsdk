@@ -108,7 +108,7 @@ def worker():
         assert record(OWN/'expected-index.json')==own['index_record']==record(shared/'index.json')
         index=read(OWN/'expected-index.json')
         assert index['kind']=='axone_portable_readiness21_bundle_index' and index['producer_root']==own['bundle_root_commit'] and index['compiled_root']==portable.ROOT
-        assert own['bundle_directory']=='326-03' and own['bundle_root_commit']=='b20d11ae43c0209d2ec9ab2d21c791256d9e2be4'
+        assert own['bundle_directory']=='326-03' and own['bundle_root_commit']=='ab92c207037ad6cb9b34869aea2ce2c52c709204'
         for name in ('bundle-owner.json','bundle-verification.json'):
             assert record(OWN/name)==own['bundle_records'][name]
         bundle_owner,bundle_proof=read(OWN/'bundle-owner.json'),read(OWN/'bundle-verification.json')
