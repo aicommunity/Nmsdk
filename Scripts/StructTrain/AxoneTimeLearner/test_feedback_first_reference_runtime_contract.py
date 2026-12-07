@@ -203,6 +203,52 @@ class FirstReferenceRuntimeContract(unittest.TestCase):
         self.assertTrue(before.items()<=current.items())
         self.assertEqual(current[contract.KIND],7)
 
+    def recovery_documents(self):
+        data=Path(os.environ['AXONE_FEEDBACK_BUILD_RECOVERY_DATA'])
+        return (contract.read(data/'Reviews/sdk333-closure340-01/verification.json'),
+                contract.read(contract.CONTROL/'sdk333-closure340-owner-01/result.json'))
+
+    def test_exact_recovery340_keeps_auxiliary_exits_unknown(self):
+        proof,owner=self.recovery_documents()
+        contract.validate_recovery340_documents(proof,owner)
+        self.assertFalse(proof['actual_closed_build']['scientific_execution_attested'])
+        self.assertEqual(self.value['build_metadata_recovery']['auxiliary_exit_times_status'],'unknown')
+
+    def test_recovery_cannot_promote_the_original_owner(self):
+        proof,owner=self.recovery_documents();proof['actual_closed_build']['original_owner_complete']=True
+        with self.assertRaisesRegex(ValueError,'recovery340_knowledge_changed'):
+            contract.validate_recovery340_documents(proof,owner)
+
+    def test_recovery_cannot_invent_individual_auxiliary_exits(self):
+        proof,owner=self.recovery_documents();proof['actual_closed_build']['individual_auxiliary_same_handle_exit_attested']=True
+        with self.assertRaisesRegex(ValueError,'recovery340_knowledge_changed'):
+            contract.validate_recovery340_documents(proof,owner)
+
+    def test_recovery_with_zero_fault_tests_is_rejected(self):
+        proof,owner=self.recovery_documents();proof['source_tests']['tests_run']=0
+        with self.assertRaisesRegex(ValueError,'recovery340_scope'):
+            contract.validate_recovery340_documents(proof,owner)
+
+    def test_unfinished_recovery_owner_is_rejected(self):
+        proof,owner=self.recovery_documents();owner['finished']=False
+        with self.assertRaisesRegex(ValueError,'recovery340_owner'):
+            contract.validate_recovery340_documents(proof,owner)
+
+    def test_forced_recovery_job_cannot_admit_runtime(self):
+        proof,owner=self.recovery_documents();owner['owned_job']['descendants_terminated']=True
+        with self.assertRaisesRegex(ValueError,'recovery340_owner'):
+            contract.validate_recovery340_documents(proof,owner)
+
+    def test_recovery_from_the_old_compiled_source_is_rejected(self):
+        proof,owner=self.recovery_documents();proof['compiled_source_closure']['root']['head']='4429c5d86a709e7a4d0b319f7756944dc9347958'
+        with self.assertRaisesRegex(ValueError,'recovery340_source'):
+            contract.validate_recovery340_documents(proof,owner)
+
+    def test_recovery_cannot_be_promoted_to_scientific_execution(self):
+        proof,owner=self.recovery_documents();proof['actual_closed_build']['scientific_execution_attested']=True
+        with self.assertRaisesRegex(ValueError,'recovery340_knowledge_changed'):
+            contract.validate_recovery340_documents(proof,owner)
+
 
 if __name__=='__main__':
     unittest.main()

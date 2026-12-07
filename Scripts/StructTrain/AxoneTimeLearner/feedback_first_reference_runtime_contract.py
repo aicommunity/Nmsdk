@@ -19,7 +19,9 @@ PREFIX = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 SOURCE_NAME = PREFIX+'P8/feedback-first-reference-gain-v1/protocol.json'
 FULL_NAME = PREFIX+'protocols/P8-feedback-first-reference-full-sdk-v1.json'
 BUILD_NAME = 'ae208e34-axone-feedback-reference-release-01'
-PROJECTION_NAME = 'ae208e34-first-reference7-projection-01'
+PROJECTION_NAME = 'ae208e34-first-reference7-projection-02'
+RECOVERY_PROOF_RECORD = dict(bytes=4828,sha256='8793edc34a4fc3c5c3f974c291ef5509737af1303f70048b3e1d27a8909167dc')
+RECOVERY_OWNER_RECORD = dict(bytes=1254,sha256='9761d164c8c6f6f27aa2802a2e9941f1fcdc82d55b1247166dd1ac31937f68ba')
 GAINS = (0, .005, .02, .05, .1, .2, .5)
 WALL, MEMORY, PRIMARY = 3600, 4*1024**3, 1024**3
 SOURCES = (
@@ -111,8 +113,11 @@ def contract(source, tools):
     need(len(selected)==len(set(selected))==7 and actual==selected, 'actual_test_inventory')
     need('#include "../Support/AxoneFeedbackFeasibilityChecks.inc"' in
         (source/'Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp').read_text(encoding='utf-8'), 'translation_unit_include')
-    return dict(kind=KIND,schema_version=1,protocol_id='P8-feedback-first-reference7-ae208e34-v1',
+    return dict(kind=KIND,schema_version=2,protocol_id='P8-feedback-first-reference7-ae208e34-v2',
         runtime_execution_allowed=True,compiled_root_commit=ROOT,metadata_tools=tools,
+        build_metadata_recovery=dict(proof=RECOVERY_PROOF_RECORD,owner=RECOVERY_OWNER_RECORD,
+            original_build_owner_complete=False,individual_auxiliary_same_handle_exit_attested=False,
+            auxiliary_exit_times_status='unknown',compiler_or_inventory_retry_allowed=False),
         test_target='Test_PulseLib_StorageComponents',expected_test_ids=selected,
         source_records=[source_record(source,name) for name in SOURCES],
         maximum_wall_seconds=WALL,maximum_memory_bytes=MEMORY,maximum_expected_primary_bytes=PRIMARY,
@@ -184,6 +189,61 @@ def required_inventory(source):
     return base|set(selected), selected
 
 
+def validate_recovery340_documents(proof, owner):
+    need(proof['kind']=='axone_sdk333_postclosure_compilation_audit340' and
+        proof['finished'] is True and proof['complete'] is True and
+        proof['producer_root']=='5d967b320e5753964c29722e30ac49938d884856' and
+        proof['models_executed'] is False and proof['compiler_repeated'] is False and
+        proof['inventory_command_repeated'] is False and proof['original_owner_promoted'] is False and
+        proof['runtime_artifact_admission_complete'] is False and proof['first_native7_started'] is False and
+        proof['all_nine_source_closures_unchanged'] is True and
+        proof['source_tests']==dict(tests_run=16,failures=0,errors=0,skipped=0), 'recovery340_scope')
+    expected=dict(compile_link_deploy_attested=True,whole_build_job_naturally_closed=True,
+        original_owner_complete=False,original_auxiliary_observer_complete=False,
+        individual_auxiliary_same_handle_exit_attested=False,auxiliary_exit_times_status='unknown',
+        auxiliary_memberships_observed=491,required_linked_ids=351,targeted_gain_conditions=7,
+        models_executed=False,scientific_execution_attested=False,runtime_artifact_admission_complete=False)
+    need(proof['actual_closed_build']==expected, 'recovery340_knowledge_changed')
+    need(owner['kind']=='axone_sdk333_postclosure_audit340_owner' and owner['finished'] is True and
+        owner['complete'] is True and owner['models_executed'] is False and natural(owner['owned_job']), 'recovery340_owner')
+    job=owner['owned_job']
+    need(job['job_name']==r'Local\AxoneWorker-a1c2a18f-e2a9-48a3-ad37-51bdb7fc6669' and
+        job['process_times']['creation_filetime']=='134411429917113007' and
+        job['process_times']['exit_filetime']=='134411433500108298', 'recovery340_identity')
+    closure=proof['compiled_source_closure']
+    need(closure['root']==dict(head=ROOT,status='') and all(row['status']=='' for row in closure.values()) and
+        all(closure[name]==dict(recorded_gitlink=commit,head=commit,status='') for name,commit in
+            (('Bin',BIN),('Libraries/Nmsdk-PulseLib',PULSE),('Rdk',RDK))), 'recovery340_source')
+
+
+def recovered_build340(source, data, cache, original_owner, controller, observer, job):
+    proof_path=Path(data)/'Reviews/sdk333-closure340-01/verification.json'
+    owner_path=CONTROL/'sdk333-closure340-owner-01/result.json'
+    need(raw_record(proof_path)==RECOVERY_PROOF_RECORD and raw_record(owner_path)==RECOVERY_OWNER_RECORD,
+         'recovery340_bytes_changed')
+    proof,owner=read(proof_path),read(owner_path)
+    validate_recovery340_documents(proof,owner)
+    need(owner['verification']==record(proof_path) and proof['compiled_source_closure']==controller['source_before'],
+         'recovery340_binding')
+    need(Path(cache).resolve()==(Path(r'C:\Projects\nmsdk-axone-builds')/BUILD_NAME/'CMakeCache.txt').resolve() and
+        record(cache)==proof['cache'], 'recovery340_cache_changed')
+    evidence=proof['original_evidence']
+    need(set(evidence)=={'owner','controller','observer','job','identity','request','built','inventory'}, 'recovery340_evidence_inventory')
+    for row in evidence.values():
+        need(raw_record(row['path'])=={key:row[key] for key in ('bytes','sha256')}, 'recovery340_original_changed')
+    need(raw_record(CONTROL/'feedback-sdk333-owner-01/result.json')==
+        {key:evidence['owner'][key] for key in ('bytes','sha256')} and
+        raw_record(CONTROL/'feedback-sdk333-owner-01/auxiliary-observer.json')==
+        {key:evidence['observer'][key] for key in ('bytes','sha256')}, 'recovery340_original_paths')
+    need(original_owner['finished'] is True and original_owner['complete'] is False and
+        original_owner['build_owned_job']==job and original_owner['build_result']==controller and
+        original_owner['auxiliary_observer']==observer and observer['finished'] is True and
+        observer['complete'] is False and observer['strict_membership_requeries']==0 and
+        len(observer['auxiliaries'])==491 and
+        'native_evidence.EvidenceError: incomplete_windows_job_membership' in observer['error'], 'recovery340_original_failure')
+    return [proof_path,owner_path]
+
+
 def completed_build(source, *, data, cache):
     from Scripts.StructTrain.TimeLearner.runtime import source_closure, file_record
     source,data = Path(source),Path(data)
@@ -192,7 +252,9 @@ def completed_build(source, *, data, cache):
     owner_path,controller_path = base/'result.json',base/'build-controller/result.json'
     owner,controller = read(owner_path),read(controller_path)
     job,identity,request = (read(review/name) for name in ('result.json','owned-process.json','request.json'))
-    need(owner['finished'] and owner['complete'] and controller['finished'] and controller['complete'] and
+    need(owner['finished'] and (owner['complete'] or
+        (owner.get('complete') is False and owner.get('error','').rstrip().endswith('AssertionError'))) and
+        controller['finished'] and controller['complete'] and
         controller['full_sdk_compiled'] and controller['compiled_root']==ROOT and
         controller['required_linked_inventory']==351 and controller['targeted_native_count']==7 and
         controller['all_eight_reference_sources_unchanged'], 'build_not_finished')
@@ -209,7 +271,12 @@ def completed_build(source, *, data, cache):
     need(git(CACHE,'show',ROOT+':'+declaration['workspace_path'])==entry.read_bytes(), 'build_entry_not_published')
     observer_path = base/'auxiliary-observer.json'
     observer = read(observer_path)
-    need(observer==owner['auxiliary_observer'] and observer['finished'] and observer['complete'], 'auxiliary_observer_not_closed')
+    need(observer==owner['auxiliary_observer'] and observer['finished'], 'auxiliary_observer_not_closed')
+    recovery=[]
+    if owner['complete']:
+        need(observer['complete'], 'auxiliary_observer_not_closed')
+    else:
+        recovery=recovered_build340(source,data,cache,owner,controller,observer,job)
     syntax_owner_path = CONTROL/'feedback329-owner-01/result.json'
     syntax_path = data/'Reviews/feedback329-source-01/verification.json'
     need(raw_record(syntax_path)==dict(bytes=49582,sha256='6ce7a7b8cba3dab9d9b7d547efed2fb436a2ae870dddbb27629f3e1bdd64c52e') and
@@ -237,20 +304,25 @@ def completed_build(source, *, data, cache):
     required,selected = required_inventory(source)
     need(len(required)==351 and required<=ids and controller['targeted_native_test_ids']==sorted(selected), 'actual_full_inventory')
     evidence = [owner_path,controller_path,observer_path,declaration_path,entry,build_path,stdout,
-        syntax_owner_path,syntax_path,review/'result.json',review/'owned-process.json',review/'request.json']
+        syntax_owner_path,syntax_path,review/'result.json',review/'owned-process.json',review/'request.json',*recovery]
     return dict(compiled_root=ROOT,linked_required_inventory=351,targeted_ids=selected,
-        source_closure=controller['source_before'],cache=record(cache),evidence=[record(path) for path in evidence])
+        source_closure=controller['source_before'],cache=record(cache),evidence=[record(path) for path in evidence],
+        build_closure_recovery=[record(path) for path in recovery],
+        original_build_owner_complete=owner['complete'],
+        individual_auxiliary_same_handle_exit_attested=observer['complete'],
+        auxiliary_exit_times_status='unknown' if recovery else 'captured')
 
 
 def admit_runtime(value, source, producer, *, data, runtime, cache, wall_seconds, memory_bytes, partition, case_id):
     need(wall_seconds==WALL and memory_bytes==MEMORY and partition=='all' and case_id is None, 'limits_changed')
     result = admit_source(value,source,producer)
-    proof_path = Path(data)/'Reviews/first-reference335-artifacts-01/verification.json'
-    owner_path = CONTROL/'first-reference335-artifacts-owner-01/result.json'
+    proof_path = Path(data)/'Reviews/first-reference342-artifacts-01/verification.json'
+    owner_path = CONTROL/'first-reference342-artifacts-owner-01/result.json'
     proof,owner = read(proof_path),read(owner_path)
     need(owner['finished'] and owner['complete'] and natural(owner['owned_job']) and
         owner['verification']==record(proof_path), 'artifact_owner_not_accepted')
     need(proof['kind']=='axone_first_reference7_closed_artifact_admission' and proof['finished'] and proof['complete'] and
+        proof.get('schema_version')==2 and
         proof['compiled_root']==ROOT and proof['linked_required_inventory']==351 and
         proof['targeted_ids']==value['expected_test_ids'], 'closed_artifacts_not_admitted')
     need(Path(runtime).resolve()==(Path(data)/'Runtime'/PROJECTION_NAME).resolve() and
@@ -261,9 +333,14 @@ def admit_runtime(value, source, producer, *, data, runtime, cache, wall_seconds
         need(raw_record(row['path'])=={key:row[key] for key in ('bytes','sha256')}, 'closed_evidence_changed')
     # Re-admit the actual complete build; an artifact's boolean cannot replace it.
     built = completed_build(source,data=data,cache=cache)
-    need(all(proof[key]==built[key] for key in ('compiled_root','linked_required_inventory','targeted_ids','source_closure','cache','evidence')),
+    need(len(built['build_closure_recovery'])==2 and built['original_build_owner_complete'] is False and
+        built['individual_auxiliary_same_handle_exit_attested'] is False and built['auxiliary_exit_times_status']=='unknown',
+        'v2_recovery_policy')
+    need(all(proof[key]==built[key] for key in ('compiled_root','linked_required_inventory','targeted_ids','source_closure','cache','evidence',
+        'build_closure_recovery','original_build_owner_complete','individual_auxiliary_same_handle_exit_attested','auxiliary_exit_times_status')),
         'artifact_build_identity_changed')
     result.update(scope='seven_physical_first_references_only',full_P8_accepted=False,
         source_closure=proof['source_closure'],artifact_admission=record(proof_path),artifact_owner=record(owner_path),
-        runtime_files=proof['runtime_files'],cache=record(cache))
+        runtime_files=proof['runtime_files'],cache=record(cache),build_closure_recovery=proof['build_closure_recovery'],
+        original_build_owner_complete=False,individual_auxiliary_same_handle_exit_attested=False,auxiliary_exit_times_status='unknown')
     return result
