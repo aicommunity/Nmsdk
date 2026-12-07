@@ -81,15 +81,31 @@ def main(spec):
             if free < spec['disk_floor_bytes']:
                 raise RuntimeError('source disk free-space floor reached')
             roots = case['original_source_roots']
+            members = index['members']
+            if 'original-paths.json' in case['package_files']:
+                mapping = json.loads(ar.resolve(case['package_files']['original-paths.json'], archive).read_bytes())
+                roots, members = {}, {}
+                for j, (name, selected) in enumerate(mapping['selected'].items()):
+                    # Checkpointed SQLite copies are historical snapshots, not the live DB.
+                    if selected.get('representation') == 'metadata_only':
+                        continue
+                    p = Path(selected['original'])
+                    if p.suffix.lower() in ('.sqlite3', '.sqlite', '.db') or p.name.endswith(('-wal', '-shm')):
+                        continue
+                    label = 'selected-' + str(j)
+                    roots[label] = str(p.parent)
+                    members[label + '/' + p.name] = index['members'][name]
             norm = lambda p: os.path.normcase(os.path.abspath(p)).removeprefix('\\\\?\\')
             result = retire_members(
-                roots=roots, members=index['members'], allowed_roots=allowed,
+                roots=roots, members=members, allowed_roots=allowed,
                 protected_roots=protected, preserved_sources=preserved,
+                external_source_exemptions=frozenset(spec.get('external_source_exemptions', [])),
+                filesystem_links=case.get('filesystem_links'),
                 is_tracked=lambda p: norm(p) in tracked,
                 keep=lambda p: any(s.lower().startswith('axone') or 'nmsdk-axone' in s.lower()
                                    for s in p.parts),
                 journal=output / 'journals' / ('case-' + str(i) + '.jsonl'))
-            result.update(case=case['case'], original_source_roots=case['original_source_roots'],
+            result.update(case=case['case'], original_source_roots=roots,
                           package_files=case['package_files'])
             write_json_record(receipt, result, output_root=output)
             total['cases'] += 1
