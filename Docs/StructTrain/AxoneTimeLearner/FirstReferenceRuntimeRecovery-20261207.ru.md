@@ -44,3 +44,22 @@ quantity reservation1ГиБ, закрытого архива и независи
 Первая квалификация341 выполнила31 тест:30 прошли,один завершился ошибкой invalid_observation_contract. Новый protocol_id-v2 ошибочно сопровождался schema_version2,тогда как неизменённый gate требует schema_version1 для данного kind. Native не запускался. Исходные owner/proof/tools341 сохраняются,artifact342 не запускался.
 
 В новой попытке343 сохраняется базовая schema_version1 и отдельный protocol_id-v2 с привязкой к аудиту340. Исправление не затрагивает модель,gate,коэффициенты,лимиты или старые SDK. Повторяется только квалификация metadata в новом каталоге и Job; требуется тот же полный набор31 без ошибок и фактический closed-build. Artifact после её приёмки будет иметь отдельный номер344.
+
+## Закрытая приёмка343
+
+Исправленная версия343 принята: PID10180/creation134411444061600404,
+exit134411448263618369, Job05c0c0e5-28c0-4959-96be-2350fa5acc8e,
+420,4083535с, естественный0/allclosed, без принудительного завершения.
+Все31 проверки прошли за8,872с,failures0/errors0/skipped0. Реальный
+completed_build подтвердил исходную сборку351/7 с recovery340; все девять
+SDK неизменны. Unknown individual auxiliary exit times сохранён.
+Proof9221байт/SHA7b7266e200710ea8d35a063d31bae55418a4facd994216ce57b4881f1feea759,
+owner1226байт/SHA016d7105fdabb29a8b6b10121a8794d92f9beb79184d3c4ad97f8da5fed7a612.
+Квитанции: Attempts/first-reference343-accepted.
+
+Точный recipe6538байт/SHA1a36c3d332b2d5a455c6835af92aac6ab485601a59ef4a8c241668d2800bfef9
+публикуется в Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/
+feedback-first-reference7-ae208e34-v2/diagnostic-contract.json. Это Native
+schema1/protocol-v2; runtime artifact имеет отдельную schema2. Artifact344
+запущен в собственном Job; подтверждения его завершения и первого Native
+ещё нет. Подготовка parser345 не заменяет проверку всего будущего seal/ledger.
