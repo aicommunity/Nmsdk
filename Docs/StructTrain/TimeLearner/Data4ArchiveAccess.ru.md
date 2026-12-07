@@ -62,6 +62,31 @@ catalogues относится к их локальной границе: loose/d
 XZ, завершившейся задачи или индексного JSON само по себе не доказывает
 полноту публикации.
 
+Сводная приёмка declared results —
+`maintenance/2026-12-07/result-data-acceptance-a1.json`, CAS
+`7d885792362fe8df72d2aa5dc04d85d21628475002dd43885aab874837d0a000`.
+Она содержит refs на полную ведомость покрытия (пропусков0), статистику
+шести источников и первый общий физический замер. Дополнительные replay
+runtimes и окончательный замер приняты в сводном каталоге
+`maintenance/2026-12-07/consolidation-a1.json`, CAS
+`c0254d811681ff392bd79afe006b87aa75ef78e4f1c5c7275189cd563bb63797`. Его копия с точными значениями
+хранится в [JSON-ведомости](Data4ConsolidationFinal-20261207.json).
+
+`maintenance/2026-12-07/additional-replay-runtimes-a1.json` содержит ещё
+537 полностью восстановленных деревьев runtimes Elder, M40 home и `.4`.
+Это отдельный typed catalogue с `entries`, не host-results catalogue.
+`data_source_host` различает одинаковые старые POSIX пути разных машин;
+хост физической публикации может отличаться от хоста исходных данных.
+Каждый entry содержит три package refs, restore receipt и, где сохранён,
+`file_modes_reference`. Материализовать refs в свежий cache с раскладкой
+`result.json`, `bundle/bundle.json`, `bundle/primary.tar.xz`, затем вызвать
+`tree_primary_bundle.restore(result_path, fresh_output, restore_links=True,
+archive_root=...)`. До этого зарезервировать реальный package+expanded
+бюджет: полный Elder packet раскрывается в13 938 836 184 байта.
+Прямой `tree_primary_bundle.restore` не выполняет Main admission:
+его обеспечивает вызывающий runner. Default8ГиБ команды
+`consolidation_catalogue` не определяет достаточный бюджет этого entry.
+
 `consolidation_catalogue` читает host-results catalogues. Пример поиска
 с Linux из дерева текущих Scripts:
 
