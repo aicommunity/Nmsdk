@@ -17,8 +17,8 @@ import zipfile
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 BASE=Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4');CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN=C/'portable-startup310-source-01';OWNER=C/'portable-startup310-owner-01';OUT=D/'Reviews/portable-startup310-bundle-01'
-PUBLISH=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Startup17\310-01')
+OWN=C/'portable-startup310-source-02';OWNER=C/'portable-startup310-owner-02';OUT=D/'Reviews/portable-startup310-bundle-02'
+PUBLISH=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Startup17\310-02')
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','');os.environ['GIT_NO_LAZY_FETCH']='1'
 sys.path.insert(0,str(BASE))
@@ -37,7 +37,7 @@ def record(path):
 
 
 def save(path,value):
-    raw=(json.dumps(value,indent=2,sort_keys=True,allow_nan=False)+'\n').encode();assert len(raw)<=16*1024**2
+    raw=(json.dumps(value,indent=2,sort_keys=True,allow_nan=False)+'\n').encode();assert len(raw)<=64*1024**2
     with Path(path).open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
 
 
@@ -64,11 +64,14 @@ def worker():
         assert git(CACHE,'show',own['root_commit']+':'+own['workspace_path'])==Path(__file__).read_bytes()
         ast.parse(Path(__file__).read_bytes())
         assert git(CACHE,'rev-parse',own['root_commit']+':Bin').decode().strip()==own['bin_commit']
-        policy=json.loads(git(CACHE/'Bin','show',own['bin_commit']+':Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-startup17-portable-source-v1.json'))
+        policy=json.loads(git(CACHE/'Bin','show',own['bin_commit']+':Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-startup17-portable-source-v2.json'))
         assert policy['runtime_execution_allowed'] is False and policy['execution_node']=='RYZEN7-5825U' and policy['expected_native_tests']==17
         tools=OUT/'tools';tools.mkdir();name='Scripts/StructTrain/AxoneTimeLearner/portable_startup17.py'
         raw=git(CACHE,'show',own['root_commit']+':'+name);ast.parse(raw);(tools/'portable_startup17.py').write_bytes(raw)
         sys.path.insert(0,str(tools));portable=load('portable_startup17',tools/'portable_startup17.py')
+        name='Scripts/StructTrain/AxoneTimeLearner/portable_sdk_projection.py'
+        raw=git(CACHE,'show',own['root_commit']+':'+name);ast.parse(raw);(tools/'portable_sdk_projection.py').write_bytes(raw)
+        projection=load('portable_sdk_projection',tools/'portable_sdk_projection.py')
         name='Scripts/StructTrain/AxoneTimeLearner/test_portable_startup17.py'
         raw=git(CACHE,'show',own['root_commit']+':'+name);ast.parse(raw);(tools/'test_portable_startup17.py').write_bytes(raw)
         tests=load('test_portable_startup17',tools/'test_portable_startup17.py');stream=io.StringIO()
@@ -91,19 +94,19 @@ def worker():
             wall_seconds=86400,memory_bytes=8*1024**3,partition='all',case_id=None)
         assert not PUBLISH.exists() and shutil.disk_usage(D).free>=64*1024**3+3*portable.MAX_BYTES
         PUBLISH.mkdir(parents=True);stage=OUT/'package';stage.mkdir()
-        src=portable.inventory(portable.SDK);assert not any(n.endswith('/objects/info/alternates') for n in src)
         namespace=[r for r in git(portable.SDK,'ls-tree','-r','-z','HEAD','--','Tests/Integration').split(b'\0') if r]
         namespace += [r for r in git(portable.SDK/'Libraries/Nmsdk-PulseLib','ls-tree','-r','-z','HEAD','--','Core').split(b'\0') if r]
         assert len(namespace)==615
-        shutil.copytree(portable.SDK,stage/'sdk')
-        assert portable.inventory(stage/'sdk')==src==portable.inventory(portable.SDK)
+        projected=projection.copy_current_sdk(portable.SDK,stage/'sdk',before['d23db61e'],git_program=GIT,
+            inventory=portable.inventory,functional=portable.functional,maximum_bytes=portable.MAX_BYTES,temporary=OUT/'git-packs')
+        assert source_closure(stage/'sdk')==before['d23db61e']
         shutil.copytree(runtime,stage/'runtime');assert portable.inventory(stage/'runtime')==portable.inventory(runtime)==admission['runtime_files']
         attestation=stage/'attestation';attestation.mkdir();compiler_dir=stage/'compiler';compiler_dir.mkdir()
         compiler,info=gate.compiler_record(cache,file_record)
         shutil.copyfile(compiler['path'],compiler_dir/'cl.exe');assert record(compiler_dir/'cl.exe')=={ 'bytes':compiler['size'],'sha256':compiler['sha256']}
         shutil.copyfile(D/'Reviews/startup17-publication308-01/diagnostic-contract.json',attestation/'diagnostic-contract.json')
         assert record(attestation/'diagnostic-contract.json')==dict(bytes=9559,sha256=portable.RECIPE_SHA)
-        save(attestation/'original-admission.json',admission)
+        save(attestation/'original-admission.json',admission);save(attestation/'source-projection.json',projected)
         for label,path in (('artifact-proof',D/'Reviews/startup-targeted307-artifacts-01/verification.json'),
             ('artifact-owner',C/'startup-targeted307-artifacts-owner-01/result.json'),
             ('publication-proof',D/'Reviews/startup17-publication308-01/verification.json'),
@@ -146,7 +149,7 @@ def main():
     assert not sys.argv[1:];own=read(OWN/'source.json');assert record(__file__)==own['entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_portable_startup310_bundle_owner',finished=False,complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=D/'Reviews/portable-startup310-bundle-job-01',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=D/'Reviews/portable-startup310-bundle-job-02',
             memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=3600) as owned:job=owned.wait()
         state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**record(OUT/'verification.json'))
         assert natural(job) and read(OUT/'verification.json')['complete'];state['complete']=True

@@ -14,8 +14,8 @@ import zipfile
 
 assert socket.gethostname().upper()=='RYZEN7-5825U';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');BASE=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b')
-OWN=C/'startup17-node310-source-01';OWNER=C/'startup17-node310-owner-01';OUT=C/'startup17-node310-stage-01'
-META=C/'startup17-node310-git-01';SHARED=Path(r'Y:\Nmsdk-AxoneTimeLearner-Exchange\Startup17\310-01')
+OWN=C/'startup17-node310-source-02';OWNER=C/'startup17-node310-owner-02';OUT=C/'startup17-node310-stage-02'
+META=C/'startup17-node310-git-02';SHARED=Path(r'Y:\Nmsdk-AxoneTimeLearner-Exchange\Startup17\310-02')
 GIT=Path(r'C:\Program Files\Git\cmd\git.exe')
 os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','');os.environ['GIT_NO_LAZY_FETCH']='1'
 sys.path[:0]=[str(OWN),str(BASE)]
@@ -70,7 +70,7 @@ def worker():
         assert index['models_executed'] is index['native17_started'] is index['runtime_execution_allowed'] is False
         assert index['contents']['name']=='contents.json' and index['package']['name']=='startup17.zip'
         assert record(SHARED/'contents.json')=={k:index['contents'][k] for k in ('bytes','sha256')}
-        value=portable.validate(read(SHARED/'contents.json',16*1024**2))
+        value=portable.validate(read(SHARED/'contents.json',64*1024**2))
         assert value['producer_root']==own['root_commit'] and len(value['files'])==index['member_count'] and value['total_bytes']==index['uncompressed_bytes']
         marker=read(Path(r'Y:\Nmsdk-AxoneTimeLearner-Data\archive.root.json'))
         assert marker['archive_id']==portable.ARCHIVE and marker['volume_serial']=='CC129017' and marker['computer']=='AQUA3060'
@@ -122,7 +122,7 @@ def main():
     assert not sys.argv[1:];own=read(OWN/'source.json');assert record(__file__)==own['entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_portable_startup310_node_stage_owner',finished=False,complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'startup17-node310-stage-job-01',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'startup17-node310-stage-job-02',
             memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=3600) as owned:job=owned.wait()
         state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**record(OUT/'verification.json'))
         assert natural(job) and read(OUT/'verification.json')['complete'];state['complete']=True
