@@ -47,10 +47,7 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.owned_python_job import _allocated_output_bytes
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
     from Scripts.StructTrain.TimeLearner.contained_process import inspect
-    from Scripts.StructTrain.TimeLearner.tree_primary_bundle import create as pack_tree
-    from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bundle
-    from Scripts.StructTrain.TimeLearner.external_archive import store
-    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
+    from Scripts.StructTrain.TimeLearner.dendr_closed_publication import publish_closed_tree
     context = ArchiveContext(PRIMARY, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary')
     context.checked()
     runtime = load(runtime_path); before = source_closure(sdk)
@@ -92,7 +89,9 @@ def run(controls):
         lease = host.reserve('dtl2-'+q['job_id'], [dict(path=str(p),access=a) for p,a in
             [(controls,'read'),(sdk,'read'),(runtime_path.parent,'read'),(local,'write')]],
             ttl_seconds=10800, demands=dict(slots=1,memory_bytes=4*GIB,disk_bytes=GIB))
-        disk_lease = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(published),access='write')],
+        materialized=PRIMARY/'historical-input-cache'/q['job_id']
+        disk_lease = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(p),access='write')
+            for p in (published,materialized,materialized.with_name(materialized.name+'-package'))],
             ttl_seconds=10800, demands=dict(disk_bytes=4*GIB))
         write(local/'reservations.json', dict(worker=lease,primary=disk_lease))
         output.mkdir();(output/'specifications').mkdir();(output/'cases').mkdir();(output/'intents').mkdir()
@@ -134,17 +133,12 @@ def run(controls):
         # Native writes and their strict immediate readbacks use the local
         # owned tree. Publish only closed bytes to the primary SMB archive;
         # delayed SMB attributes must never cause a repeat of Native windows.
-        packed=pack_tree({'source':output},local/'publication',maximum_files=20000,maximum_bytes=512*1024**2)
-        context.checked();published.mkdir();references={}
-        for name in ['bundle.json','primary.tar.xz']:
-            reference=store(local/'publication/bundle'/name,context);references[name]=reference
-            write_json_record(published/(name+'.archive.json'),reference,output_root=published)
-        materialized=PRIMARY/'historical-input-cache'/q['job_id']
-        restored=restore_native_bundle(published/'bundle.json',materialized,archive_root=context)
+        publication=publish_closed_tree({'source':output},local/'publication',published,materialized,context,
+            maximum_bytes=512*1024**2)
         guard()
-        write(local/'terminal.json',dict(terminal,primary_references=references,
-            primary_materialized_source=str(materialized/'source'),lossless_publication=packed,
-            primary_restore=restored,replica_publication='pending',local_temporary_source_retained=True))
+        write(local/'terminal.json',dict(terminal,**publication,
+            primary_materialized_source=str(materialized/'source'),
+            replica_publication='pending',local_temporary_source_retained=True))
     except BaseException as error:
         write(local/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),scientific_verdict=None));raise
     finally:
