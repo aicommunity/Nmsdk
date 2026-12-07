@@ -100,8 +100,16 @@ def terminal(attempt, role):
         delegated = document.get("kind") == "axone_cpp_metadata_native_gate"
         node_control = document.get("kind") == "axone_windows_node_control_native_gate"
         node_conduction = document.get('kind') == 'axone_windows_node_conduction_native_gate'
-        require(document.get("kind") == "axone_server15_native_gate" or delegated or node_control or node_conduction,
+        node_startup = document.get('kind') == 'axone_windows_portable_startup17_native_gate'
+        require(document.get("kind") == "axone_server15_native_gate" or delegated or node_control or node_conduction or node_startup,
                 "unsupported_native_gate_kind")
+        if node_startup:
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('portable_startup17_archive_contract',Path(__file__).with_name('portable_startup17_native.py'))
+            portable=importlib.util.module_from_spec(spec);spec.loader.exec_module(portable)
+            portable.terminal(document)
+            require(record(attempt/'first-native-claim.json')==document.get('first_native_claim_record'),'portable_startup17_claim_bytes_changed')
+            portable.claim(read(attempt/'first-native-claim.json'))
         if delegated:
             require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
                     document.get("execution_node") in ("AQUA3060", "MINIPC", "RYZEN7-5825U") and
@@ -137,6 +145,14 @@ def terminal(attempt, role):
             closure = "bound_windows_job_closed"
             process_evidence = {name: owned.get(name) for name in
                                 ("execution", "validity", "runtime_provenance", "cooperative_capture")}
+        if node_startup and document['native_checks_passed']:
+            require(closure=='bound_windows_job_closed' and process_evidence==dict(execution='completed',validity='valid',
+                runtime_provenance='loaded_files_captured',cooperative_capture='completed'),'portable_startup17_actual_process_required')
+            specification=read(attempt/'native-gate/specification.json')
+            require(specification.get('expected_test_ids')==list(portable.TESTS) and specification.get('maximum_wall_seconds')==portable.WALL and
+                specification.get('process_limits')==dict(memory_bytes=portable.MEMORY,maximum_processes=8) and
+                specification.get('cooperative_runtime_capture') is True and specification.get('schema_version')==7,
+                'portable_startup17_exact_native_specification_required')
         status = {"role": role, "process_closure": closure, "process_evidence": process_evidence,
                 "complete": document.get("complete"),
                 "validity": document.get("gate", {}).get("validity"),
@@ -151,6 +167,9 @@ def terminal(attempt, role):
         if node_conduction:
             status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
                 models_requested=True,models_executed=document['models_executed'],learning_performed=False,classification_evaluated=False)
+        if node_startup:
+            status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
+                models_requested=True,models_executed=document['models_executed'],scientific_matrix_executed=False,classification_evaluated=False)
         return status
     if role == "analysis":
         document = read(attempt/"result.json")
