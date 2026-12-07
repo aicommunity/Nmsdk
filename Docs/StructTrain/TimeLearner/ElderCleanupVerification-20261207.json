@@ -1,0 +1,144 @@
+{
+  "kind": "TimeLearner_Elder_cleanup_verification",
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "host": "11",
+  "host_cleanup_complete": true,
+  "global_cleanup_complete": false,
+  "coverage_cases": 2717,
+  "first_completed_cases": 2180,
+  "resumed_completed_cases": 537,
+  "controlled_transition": {
+    "reason": "Retained-file fsync overhead; resumed only uncompleted cases using published buffered retained-record logger",
+    "previous_execution_interrupted": true,
+    "previous_kernel_closed": true,
+    "original_completed_receipts_retained": true
+  },
+  "tail_pass": {
+    "cases": 233,
+    "catalogue": "/home/user/timelearner-refactor/maintenance/PostMigrationClosure-20261207-a1/tail-selected-catalogue-a1.json",
+    "deleted_bytes": 1056829630,
+    "deleted_files": 15663,
+    "free_bytes_after": 186952208384,
+    "host": "11",
+    "kind": "TimeLearner_migrated_source_retirement",
+    "missing": 250037,
+    "native_experiments_run": false,
+    "recursive_delete_used": false,
+    "retained": {
+      "protected_root_or_git_metadata": 2305,
+      "working_file": 777
+    },
+    "schema_version": 1,
+    "source_history_commit": "b63ed4b01e8a8f050b2c91d61ead4230ba31121c",
+    "unique_verified_package_objects": 700
+  },
+  "original_source_retirement_totals": {
+    "deleted_bytes": 200888441428,
+    "deleted_files": 571112
+  },
+  "source_review_counts": {
+    "recorded_link": 1341,
+    "published_source": 11575,
+    "reviewed_external": 878,
+    "archived_generated_build_source": 258,
+    "archived_third_party": 437
+  },
+  "source_body_reads": 13148,
+  "actual_body_sha256_matches_archive_checked": true,
+  "generated_cmake_headers_verified": 76,
+  "new_unpublished_project_source_found": false,
+  "metadata_members_verified": 5986,
+  "authoritative_proof": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 4364,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/1f/1f70b5b43e04f7966dcdff7e2fd63185c329092be24a9c02cc7610164cf2d91d",
+    "schema_version": 1,
+    "sha256": "1f70b5b43e04f7966dcdff7e2fd63185c329092be24a9c02cc7610164cf2d91d"
+  },
+  "final_cache_closure": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 3922760,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/1c/1c78176e69a69861473ba9c17d0859983917fe20fbb4fbf3419d9716c696218e",
+    "schema_version": 1,
+    "sha256": "1c78176e69a69861473ba9c17d0859983917fe20fbb4fbf3419d9716c696218e"
+  },
+  "preflight_proof": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 3035,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/74/74b50260a9de934d2cef3929cbdf5e5fc75d9240f7e772f1c4eb8e52ec8f2333",
+    "schema_version": 1,
+    "sha256": "74b50260a9de934d2cef3929cbdf5e5fc75d9240f7e772f1c4eb8e52ec8f2333"
+  },
+  "disposable_caches": {
+    "authoritative_proof": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 4364,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/1f/1f70b5b43e04f7966dcdff7e2fd63185c329092be24a9c02cc7610164cf2d91d",
+      "schema_version": 1,
+      "sha256": "1f70b5b43e04f7966dcdff7e2fd63185c329092be24a9c02cc7610164cf2d91d"
+    },
+    "host": "11",
+    "kind": "TimeLearner_verified_disposable_cache_retirement",
+    "original_experiment_sources_touched": false,
+    "results": [
+      {
+        "deleted_bytes": 2055139172,
+        "deleted_files": 4,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/timelearner-refactor/maintenance/PostMigrationClosure-20261207-a1"
+      },
+      {
+        "deleted_bytes": 10991127,
+        "deleted_files": 2,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/timelearner-refactor/maintenance/PostMigrationClosure-20261207-a1/final-preflight-proof-a1/bundle"
+      },
+      {
+        "deleted_bytes": 60020073,
+        "deleted_files": 5,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/timelearner-refactor/maintenance/PostMigrationClosure-20261207-a1/final-proof-package-a1/bundle"
+      },
+      {
+        "deleted_bytes": 12864007,
+        "deleted_files": 687,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/timelearner-refactor/maintenance/PostMigrationClosure-20261207-a1/tail-source-audit-a1/sources"
+      },
+      {
+        "deleted_bytes": 4040199,
+        "deleted_files": 14,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/timelearner-refactor/maintenance/PostMigrationClosure-20261207-a1/final-restore-a1/restored/expanded"
+      },
+      {
+        "deleted_bytes": 255600,
+        "deleted_files": 3,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/timelearner-refactor/maintenance/PostMigrationClosure-20261207-a1/final-restore-a1/restored/package"
+      }
+    ]
+  },
+  "postcheck": {
+    "free_bytes": 187477049344,
+    "held_cleanup_leases": [],
+    "remaining_preflight_copies": [],
+    "restore_verified_files": 14,
+    "restore_verified_bytes": 4040199,
+    "source_fallback_used": false,
+    "new_native_calls": 0
+  },
+  "new_native_calls": 0,
+  "submodule_gitlinks_changed": false
+}

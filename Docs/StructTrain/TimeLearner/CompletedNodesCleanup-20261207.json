@@ -125,9 +125,15 @@
     "operational metadata"
   ],
   "remaining_global_work": [
-    "finish Elder main pass and inspect exceptions",
-    "inspect newly completed .4 main-pass exceptions",
-    "retire verified Data2 compatibility duplicates after .4 closure checks",
-    "final global totals and integration"
+    "retire verified Data2 compatibility duplicates after final shared-reader closure checks",
+    "final global consolidation reconciliation"
+  ],
+  "subsequent_completed_nodes": {
+    "4": "Worker4CleanupVerification-20261207.json",
+    "11": "ElderCleanupVerification-20261207.json"
+  },
+  "remaining": [
+    "retire verified Data2 compatibility duplicates after final shared-reader closure checks",
+    "final global consolidation reconciliation"
   ]
 }

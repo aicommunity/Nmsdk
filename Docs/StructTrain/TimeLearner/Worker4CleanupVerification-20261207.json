@@ -87,6 +87,60 @@
     "sha256": "931b341c0ebf77ebab7ba512e0f9eaeb31975fa49ebdf0e6edd25630bbd44aa8"
   },
   "host4_cleanup_complete": true,
-  "host4_free_bytes_after": 256713895936,
-  "verification_and_publication_caches_removed": true
+  "host4_free_bytes_after": 256719294464,
+  "verification_and_publication_caches_removed": true,
+  "final_cache_closure": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 3922760,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/1c/1c78176e69a69861473ba9c17d0859983917fe20fbb4fbf3419d9716c696218e",
+    "schema_version": 1,
+    "sha256": "1c78176e69a69861473ba9c17d0859983917fe20fbb4fbf3419d9716c696218e"
+  },
+  "preflight_proof": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 3027,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/bb/bb0f6be70367b18ce2126f42ad6d9a09e253ec4f9c7cad4b3b288de15c82ae97",
+    "schema_version": 1,
+    "sha256": "bb0f6be70367b18ce2126f42ad6d9a09e253ec4f9c7cad4b3b288de15c82ae97"
+  },
+  "preflight_and_transport_cache_retirement": {
+    "authoritative_proof": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1512,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9e/9e12e4c5835f66233a9b6fd3db5e4eebfc547ce437099894843debd02d418091",
+      "schema_version": 1,
+      "sha256": "9e12e4c5835f66233a9b6fd3db5e4eebfc547ce437099894843debd02d418091"
+    },
+    "host": "4",
+    "kind": "TimeLearner_verified_disposable_cache_retirement",
+    "original_experiment_sources_touched": false,
+    "results": [
+      {
+        "deleted_bytes": 8489248,
+        "deleted_files": 4,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/Nmsdk-experiments/maintenance/PostMigrationClosure-20261207-a1"
+      },
+      {
+        "deleted_bytes": 82289,
+        "deleted_files": 2,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/Nmsdk-experiments/maintenance/PostMigrationClosure-20261207-a1/final-preflight-proof-a1/bundle"
+      }
+    ]
+  },
+  "postcheck": {
+    "free_bytes": 256719294464,
+    "held_cleanup_leases": [],
+    "remaining_preflight_copies": [],
+    "restore_verified_files": 8,
+    "restore_verified_bytes": 3342746,
+    "source_fallback_used": false,
+    "new_native_calls": 0
+  }
 }
