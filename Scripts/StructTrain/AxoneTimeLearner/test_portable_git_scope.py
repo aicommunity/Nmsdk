@@ -37,7 +37,7 @@ class SparseScope(unittest.TestCase):
                 '--git-dir='+str(repo/'.git'),'--work-tree='+str(repo),*args],stderr=subprocess.PIPE,
                 creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         except subprocess.CalledProcessError as error:
-            raise RuntimeError(error.stderr.decode('utf-8',errors='replace')) from error
+            raise RuntimeError(dict(stderr_text=error.stderr.decode('utf-8',errors='replace'),stderr_hex=error.stderr.hex())) from error
 
     def test_exact_original_sparse_flags_and_working_bytes_are_preserved(self):
         self.assertIn(b'omit/absent.txt',self.run_git(self.target,'status','--porcelain','--untracked-files=no'))
