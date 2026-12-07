@@ -29,7 +29,7 @@ def write(path, value):
 def run(controls):
     controls = Path(controls).resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['kind'] == 'dendr_timelearner2_numerical_campaign' and q['schema_version'] in (1, 2)
+    assert q['kind'] == 'dendr_timelearner2_numerical_campaign' and q['schema_version'] in (1, 2, 3)
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == q['worker_sha256']
     group = Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2]
@@ -62,6 +62,7 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
     from Scripts.StructTrain.TimeLearner.owned_python_job import _allocated_output_bytes
     from Scripts.StructTrain.TimeLearner.contained_process import inspect
+    from Scripts.StructTrain.TimeLearner.operational_diagnostics import permits_positive_audit
     context = ArchiveContext(PRIMARY, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary'); context.checked()
     reader_path = controls/'dendr_numerics.py'
     require(file_record(reader_path)['sha256'] == q['reader_sha256'], 'dendr_admission_reader_changed')
@@ -82,6 +83,53 @@ def run(controls):
                 for c in (1e-9, 25e-12) for f in (2000, 20000)}
     require({(r['method'], r['normalization'], r['capacity_f'], r['frequency_hz']) for r in index['cases'].values()} == expected,
             'dendr_admission_condition_coverage')
+    reused = {}; repeated = set()
+    if q['schema_version'] == 3:
+        require(sdk.name == 'm40-sdk-20261207-a3' and q['previous_job'] == 'numerical-admission-20261207-a1',
+                'dendr_admission_resume_scope')
+        previous = BASE/'readbacks'/q['previous_job']
+        require(file_record(previous/'terminal.json')['sha256'] == q['previous_terminal_sha256'],
+                'dendr_admission_previous_terminal_changed')
+        old_terminal = load(previous/'terminal.json')
+        require(old_terminal['execution'] == 'completed' and old_terminal['validity'] == 'incomplete' and
+                not (previous/'failure.json').exists(), 'dendr_admission_previous_operation_invalid')
+        old_runtime = load(BASE/'readbacks/m40-sdk-20261207-a2/NeuroModelerConsole-runtime.json')
+        verify_runtime(old_runtime)
+        require(source_closure(BASE/'sdk/m40-sdk-20261207-a2') == old_runtime['source_closure'],
+                'dendr_admission_previous_sdk_changed')
+        old_closures = load(previous/'native-closures.json')
+        require(old_closures['all_processes_closed'], 'dendr_admission_previous_native_live')
+        for old in old_terminal['cases']:
+            case_id = old['id']; require(case_id in index['cases'], 'dendr_admission_previous_foreign_case')
+            case = previous/'cases'/case_id
+            require(inspect(case/'process/contained')['all_processes_closed'], 'dendr_admission_previous_group_live')
+            if old['validity'] != 'valid':
+                repeated.add(case_id); continue
+            original = previous/'input'/(case_id+'.json'); row = index['cases'][case_id]
+            record = file_record(original)
+            require((record['size'], record['sha256']) == (row['bytes'], row['sha256']),
+                    'dendr_admission_previous_job_changed')
+            process = load(case/'process/result.json')
+            require(process['execution'] == 'completed' and process['runtime_provenance'] == 'loaded_files_captured' and
+                    process['ownership_scope'] == 'bound_cgroup' and process['all_processes_closed'] and
+                    permits_positive_audit(case/'process', process.get('operational_diagnostics')),
+                    'dendr_admission_previous_process_not_verified')
+            admission = reader.audit(case/'native', load(original))
+            require(admission['numerical_status'] == old['numerical_status'] and
+                    admission['model_revision'] == old['model_revision'], 'dendr_admission_previous_verdict_changed')
+            reused[case_id] = dict(old, reused_from=str(case), original_native_runtime='m40-sdk-20261207-a2',
+                                  independent_reaudit=True)
+        require(len(reused) == 5 and len(repeated) == 2, 'dendr_admission_resume_expected_inventory')
+        require(set(q['technical_repeat_authorizations']) == repeated, 'dendr_admission_repeats_not_authorized')
+        for case_id, reference in q['technical_repeat_authorizations'].items():
+            from Scripts.StructTrain.TimeLearner.external_archive import resolve
+            authorization = load(resolve(reference, context))
+            require(authorization['kind'] == 'dendr_timelearner2_technical_repeat_authorization' and
+                    authorization['schema_version'] == 1 and authorization['case_id'] == case_id and
+                    authorization['previous_job'] == q['previous_job'] and
+                    authorization['replacement_job'] == q['job_id'] and authorization['slot'] in (2, 3) and
+                    authorization['maximum_additional_native_executions'] == 1 and
+                    authorization['scientific_trains'] == 0, 'dendr_admission_repeat_authorization_scope')
     output = BASE/'readbacks'/q['job_id']; require(not output.exists(), 'dendr_admission_new_output')
     require(shutil.disk_usage(BASE).free >= 68*GIB, 'dendr_admission_initial_space')
     output.mkdir()
@@ -103,6 +151,8 @@ def run(controls):
         write(output/'analysis-source.json', dict(reader=file_record(reader_path), sdk_dependency_closure=before,
             controller_root_commit=q['controller_root_commit'], separate_reader_overlay=True))
         for case_id, row in sorted(index['cases'].items()):
+            if case_id in reused:
+                rows.append(reused[case_id]); continue
             require(row['path'] == case_id+'.json' and '/' not in case_id and '\\' not in case_id,
                     'dendr_admission_case_path')
             original = requests/row['path']; binding = file_record(original)
@@ -131,6 +181,8 @@ def run(controls):
         write(output/'terminal.json', dict(kind='dendr_timelearner2_numerical_campaign_result', schema_version=1,
             execution='completed', validity='valid' if len(rows) == 16 and all(r['validity'] == 'valid' for r in rows) else 'incomplete',
             cases=rows, declared_cases=16, actual_model_ticks=0, scientific_trains=0,
+            reused_verified_cases=len(reused), new_native_cases=len(attempts),
+            additional_technical_executions=len(repeated),
             primary_publication='pending', neural_training_admitted=False, scientific_verdict=None))
     except BaseException as error:
         write(output/'failure.json', dict(error=str(error), exception_type=type(error).__name__,
