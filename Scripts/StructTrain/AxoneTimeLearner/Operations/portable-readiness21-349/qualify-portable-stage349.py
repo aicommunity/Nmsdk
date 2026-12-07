@@ -63,7 +63,7 @@ def worker():
             if path.suffix=='.py':ast.parse(path.read_bytes())
             rows.append(dict(name=row['name'],**record(path)))
         policy=json.loads(git(CACHE/'Bin','show',own['bin_commit']+':Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-readiness21-node-stage-v2.json'))
-        assert policy['expected_source_tests']==32 and policy['runtime_execution_allowed'] is False
+        assert policy['expected_source_tests']==33 and policy['runtime_execution_allowed'] is False
         before=source_closure(BASE);fixtures=OUT/'fixtures';fixtures.mkdir();os.environ['AXONE_PORTABLE_FIXTURE_ROOT']=str(fixtures)
         suite=unittest.TestSuite();stream=io.StringIO()
         for name in ('test_portable_index_cache','test_portable_parallel_inventory','test_portable_readiness21'):
@@ -71,7 +71,7 @@ def worker():
             suite.addTests(unittest.defaultTestLoader.loadTestsFromModule(module))
         result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite);(OUT/'source-tests.log').write_text(stream.getvalue(),encoding='utf-8')
         state['source_tests']=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped))
-        assert state['source_tests']==dict(tests_run=32,failures=0,errors=0,skipped=0)
+        assert state['source_tests']==dict(tests_run=33,failures=0,errors=0,skipped=0)
         assert source_closure(BASE)==before
         state.update(complete=True,producer_root=own['root_commit'],base_sdk_unchanged=True,source_records=rows,
             actual_git_index_refresh_tested=True,extra_or_changed_working_bytes_rejected=True)

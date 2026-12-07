@@ -91,12 +91,12 @@ def worker():
         policy=read(OWN/'launch-policy.json')
         assert policy['kind']=='axone_portable_readiness21_node_stage' and policy['runtime_execution_allowed'] is False
         assert policy['limits']==dict(memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=3600)
-        assert policy['only_new_private_index_stat_caches_may_change'] is True and policy['expected_source_tests']==32
+        assert policy['only_new_private_index_stat_caches_may_change'] is True and policy['expected_source_tests']==33
         for name in ('source-qualification-owner.json','source-qualification.json'):
             assert record(OWN/name)==own['source_qualification_records'][name]
         qualification,qualification_owner=read(OWN/'source-qualification.json'),read(OWN/'source-qualification-owner.json')
         assert qualification['finished'] is True and qualification['complete'] is True and qualification['producer_root']==own['root_commit']
-        assert qualification['source_tests']==dict(tests_run=32,failures=0,errors=0,skipped=0)
+        assert qualification['source_tests']==dict(tests_run=33,failures=0,errors=0,skipped=0)
         assert qualification_owner['finished'] is True and qualification_owner['complete'] is True and natural(qualification_owner['owned_job'])
         assert {k:qualification_owner['verification'][k] for k in ('bytes','sha256')}==own['source_qualification_records']['source-qualification.json']
         import portable_readiness21 as portable

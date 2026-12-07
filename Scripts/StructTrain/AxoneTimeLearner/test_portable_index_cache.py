@@ -3,6 +3,7 @@ import copy
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -33,7 +34,10 @@ class IndexCache(unittest.TestCase):
     def cleanup(self):
         self.assertEqual(self.root.resolve().parent,self.fixtures)
         self.assertTrue(self.root.name.startswith('index-cache-'))
-        shutil.rmtree(parallel.io_path(self.root))
+        def readonly(function,path,error):
+            if not isinstance(error,PermissionError):raise error
+            os.chmod(path,stat.S_IREAD|stat.S_IWRITE);function(path)
+        shutil.rmtree(parallel.io_path(self.root),onexc=readonly)
     def refresh(self,inventory=parallel.inventory,closure=None):
         return cache.refresh(self.root,self.closure if closure is None else closure,self.before,
             git_program=self.git,inventory=inventory)
@@ -64,6 +68,23 @@ class IndexCache(unittest.TestCase):
     def test_a_different_head_is_rejected(self):
         closure=copy.deepcopy(self.closure);closure['Module']['head']='0'*40
         with self.assertRaisesRegex(ValueError,'head_before'):self.refresh(closure=closure)
+    def test_real_sparse_flags_and_absent_working_files_are_preserved(self):
+        for directory in ('included','excluded'):
+            path=self.root/directory;path.mkdir();(path/'source.txt').write_bytes(directory.encode())
+        self.command(self.root,'add','included/source.txt','excluded/source.txt')
+        self.command(self.root,'-c','user.name=AxoneFixture','-c','user.email=fixture@example.invalid',
+            '-c','commit.gpgsign=false','commit','-m','Sparse fixture')
+        self.command(self.root,'sparse-checkout','init','--cone','--sparse-index')
+        self.command(self.root,'sparse-checkout','set','included')
+        self.assertFalse((self.root/'excluded/source.txt').exists())
+        flags=self.command(self.root,'ls-files','-v','-z')
+        self.assertTrue(any(row.startswith(b'S ') for row in flags.split(b'\0')))
+        self.closure['root']['head']=self.command(self.root,'rev-parse','HEAD').decode().strip()
+        self.before=parallel.inventory(self.root)
+        proof,after=self.refresh()
+        self.assertEqual(self.command(self.root,'ls-files','-v','-z'),flags)
+        self.assertFalse((self.root/'excluded/source.txt').exists())
+        self.assertEqual(set(after),set(self.before));self.assertTrue(proof['only_private_index_bytes_changed'])
 
 
 if __name__=='__main__':unittest.main()
