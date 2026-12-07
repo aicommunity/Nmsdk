@@ -149,3 +149,18 @@ samples, история до 140001 элементов, append/prefix rewrite/cl
 [Проверка v5](RecordingTechnicalValidation-20261207-v5.json): 48 Python + 7 C++,
 нет failures/errors/skipped. Фактический [реестр sinks](RecordingSinkRegistry-20261207.ru.md)
 содержит также неподключённые legacy writers и ограничения измерений корпуса.
+
+
+Recording/native-service boundary теперь удерживает исключения нового sink
+в RecordingStatus. Внешние Train/Probe/Evaluate/Calibration loops проверяют его
+на границе native tick; ошибка IO не становится false из lifecycle компонента.
+При доступном назначении пишется отдельный подписанный recording-failure.json
+с recording_invalid, причиной и без физического/scientific verdict. Manifest6
+сохраняет recording_invalid и запрещает положительную публикацию. Проверены
+fault boundary, отдельный physical_result=null и независимый Python golden hash.
+Подпись использует прежний CanonicalModelDataSha256: чистая функция вынесена
+из ModelIdentity.cpp в CanonicalModelData.cpp без изменения её байтового алгоритма.
+Изолированные C++ checks теперь выбирают Qt5/Qt6 явно; Windows Qt5 повторно собран.
+[Проверка v7](RecordingTechnicalValidation-20261207-v7.json): 49 Python + 7 C++,
+нет failures/errors/skipped; записаны также SHA трёх contract executables.
+Полная native IO fault/physics матрица остаётся обязательной до выпуска.

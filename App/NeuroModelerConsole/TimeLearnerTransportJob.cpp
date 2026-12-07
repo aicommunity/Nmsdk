@@ -112,12 +112,15 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
             owner->QueueNativeRecognitionTrial(std::move(nativeRequest));std::optional<NativeRecognitionTrialObservation> result;
             while(!result)
             {
+                if(recording)recording->Check();
                 if(QFileInfo::exists(QDir(output).filePath("cancel.request")) || ticks==job.maximumTicks)
                 {
                     execution=ticks==job.maximumTicks?"model_tick_budget_exhausted":"cancelled";
                     owner->CancelNativeRecognitionTrial(execution);result=owner->TakeNativeRecognitionTrialResult();break;
                 }
-                model->Calculate();environment->IncreaseModelTimeByStep();++ticks;result=owner->TakeNativeRecognitionTrialResult();
+                model->Calculate();environment->IncreaseModelTimeByStep();++ticks;
+                if(recording)recording->Check();
+                result=owner->TakeNativeRecognitionTrialResult();
             }
             Require(bool(result),"evaluation_result_missing");
             const QString filename="trial-"+QString::number(qulonglong(index))+".json";

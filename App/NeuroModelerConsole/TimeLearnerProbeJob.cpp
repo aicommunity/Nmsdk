@@ -285,9 +285,9 @@ template<class Owner> int Execute(const Job& j,const QString& output)
             request.readFullModelRevision=[&](){const auto actual=NmsdkTools::IdentifyModel(neuron,ports);
                 Require(actual["valid"]==QJsonValue(true),"probe_invalid_live_graph");return actual["sha256"].toString().toStdString();};
             double end=0.;
-            request.onPrepared=[&](const auto& p,const auto& spec){end=spec.end;evidence.Prepared(p,spec);};
+            request.onPrepared=[&](const auto& p,const auto& spec){end=spec.end;if(recording)recording->Boundary([&]{evidence.Prepared(p,spec);});else evidence.Prepared(p,spec);};
             request.onSample=[&](const auto& sample){
-                evidence.Sample(sample);
+                if(recording)recording->Boundary([&]{evidence.Sample(sample);});else evidence.Sample(sample);
                 if(diagnostics)diagnostics->Sample(sample.time);
                 if(QFileInfo::exists(QDir(output).filePath("cancel.request")))execution="cancelled";
                 else if(std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()>=j.wallSeconds)execution="timeout";
@@ -296,8 +296,10 @@ template<class Owner> int Execute(const Job& j,const QString& output)
             };
             owner->QueueNativeProbe(std::move(request));std::optional<NativeProbeResult> result;
             while(!(result=owner->TakeNativeProbeResult())) {
+                if(recording)recording->Check();
                 Require(ticks<j.maximumTicks,"probe_tick_budget_without_terminal_packet");
                 ++ticks;model->Calculate();environment->IncreaseModelTimeByStep();
+                if(recording)recording->Check();
             }
             evidence.Observation(*result);
             if(diagnostics) {

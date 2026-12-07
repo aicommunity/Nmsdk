@@ -106,7 +106,7 @@ template<class Owner> int Execute(const Job& declaration,const QString& output)
         {execution="model_tick_budget_exhausted";cancel("worker_model_tick_budget_exhausted");break;}
         // This is the native outer scheduler, once per tick. The controller
         // neither calculates children nor moves the physical clock itself.
-        model->Calculate();environment->IncreaseModelTimeByStep();++ticks;
+        model->Calculate();environment->IncreaseModelTimeByStep();++ticks;if(recording)recording->Check();
         if(calibration)calibration->Advance();
     }
     const auto report=job.isPostTune?owner->NativePostTunePhaseReport():calibration->Report();

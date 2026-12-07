@@ -1,5 +1,6 @@
 """Opt-in runner bindings. Physical job identity remains the inner signature."""
 from pathlib import Path
+import re
 from .native_evidence import load, require
 from .recording_policy import wrap_job, unwrap_job
 from .model_identity import canonical_model_sha256
@@ -12,7 +13,8 @@ def prepare(job, policy, mode, cli, *, contained, file_source):
     require(mode in OPERATIONS, 'recording_operation_not_supported')
     require(contained, 'recording_requires_contained_process')
     require(not file_source, 'recording_file_source_composition_not_supported')
-    require(all(c in cli['help_text'] for c in CAPABILITIES), 'runtime_recording_capability_missing')
+    require(all(re.search(r'(?<![A-Za-z0-9_-])'+re.escape(c)+r'(?![A-Za-z0-9_-])',cli['help_text'])
+                for c in CAPABILITIES), 'runtime_recording_capability_missing')
     envelope = wrap_job(job, policy)
     require(not envelope['recording']['diagnostics']['components'],
             'addressed_component_recording_not_yet_supported')
@@ -26,6 +28,20 @@ def summary(directory, job, envelope, *, auditable):
         attempt_identity=canonical_model_sha256(dict(job_sha256=job['sha256'],
             recording=policy)), status='unverified', containers=[], indexes=[],
         samples=None, logical_observations=None, scientific_verdict=None)
+    failure_path=Path(directory)/'recording-failure.json'
+    if failure_path.exists():
+        failure=load(failure_path)
+        require(set(failure)=={'kind','schema_version','recording_invalid','reason','job_sha256',
+                'envelope_sha256','physical_result','scientific_verdict','sha256'} and
+                failure['kind']=='nmsdk_recording_failure' and type(failure['schema_version']) is int and
+                failure['schema_version']==1 and failure['recording_invalid'] is True and
+                type(failure['reason']) is str and bool(failure['reason']) and
+                failure['job_sha256']==job['sha256'] and failure['envelope_sha256']==envelope['sha256'] and
+                failure['physical_result'] is None and failure['scientific_verdict'] is None and
+                canonical_model_sha256({k:v for k,v in failure.items() if k!='sha256'})==failure['sha256'],
+                'recording_failure_record_changed')
+        require(not auditable,'recording_invalid')
+        result.update(status='recording_invalid',diagnostic_reason=failure['reason'])
     if auditable:
         from .recording_audit import audit_recording_artifacts
         directory = Path(directory)

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import platform
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
@@ -35,7 +36,16 @@ def main(argv=None):
               skipped=[x.text for x in t.findall('skipped')]) for t in xml.iter('testcase')]
     cpp_ok=len(cpp)==len(CPP_TESTS) and {r['id'] for r in cpp}==CPP_TESTS and all(
         r['status']=='run' and not r['failures'] and not r['errors'] and not r['skipped'] for r in cpp)
+    build=args.ctest_junit.resolve(strict=True).parent
+    binaries=[]
+    for name in ('recording_contract','recording_model_store','recording_recognition_reader'):
+        candidates=[p for p in (build/name,build/(name+'.exe'),build/'Release'/(name+'.exe')) if p.is_file()]
+        if len(candidates)!=1:
+            raise RuntimeError('recording_validation_binary_missing_or_ambiguous:'+name)
+        binary=candidates[0]
+        binaries.append(dict(name=name,bytes=binary.stat().st_size,sha256=hashlib.sha256(binary.read_bytes()).hexdigest()))
     report=dict(kind='nmsdk_recording_technical_validation',schema_version=1,
+        platform=platform.platform(),python_version=platform.python_version(),contract_binaries=binaries,
         python=dict(test_ids=names,testsRun=result.testsRun,skipped=[(t.id(),reason) for t,reason in result.skipped],
                     failures=[(t.id(),reason) for t,reason in result.failures],errors=[(t.id(),reason) for t,reason in result.errors]),
         cpp=dict(test_ids=cpp,testsRun=len(cpp),junit_sha256=hashlib.sha256(raw).hexdigest()),

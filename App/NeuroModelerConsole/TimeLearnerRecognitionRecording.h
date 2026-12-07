@@ -120,6 +120,7 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
         {"preceding_raw_bytes",double(state->position.rawBytes)}};
     const bool threshold=request.recordThresholdPotential;
     hooks->onSample=[state,channels,threshold](const NativeRecognitionTrialSample& sample) {
+        state->recording->Boundary([&] {
         Require(sample.somaPotentials.size()==channels,"recorded_recognition_channel_shape_changed");
         state->histories.Append(state->recording->Session(),state->stream,sample.time,
                                 sample.stimulusHistory,sample.spikeHistory);
@@ -127,12 +128,15 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
             if(i==0)return sample.stimulus;if(i<=channels)return sample.somaPotentials[i-1];
             return i==channels+1?sample.ltOutput:sample.thresholdPotential;
         });state->recording->Check();
+        });
     };
     hooks->onObservation=[state](const NativeRecognitionTrialObservation& observation) {
+        state->recording->Boundary([&] {
         state->packet=NativeRecognitionTrialJson(observation);
         state->recording->Session().EndObservation(state->stream,{{"complete",observation.complete},{"valid",observation.valid},
             {"reason",QString::fromStdString(observation.reason)},{"packet",state->packet}});
         state->recording->Check();state->recording->Flush();
+        });
     };
     hooks->openSamples=[state,channels,threshold]() -> std::unique_ptr<NativeRecognitionSampleReader> {
         Require(!state->packet.isEmpty(),"recorded_recognition_observation_not_closed");

@@ -7,18 +7,32 @@ class NativeJobRecording {
     QString directory;
     RDK::Recording::FileRecording file;
     bool closed=false;
+    bool failureReported=false;
+    QJsonValue jobSha,envelopeSha;
     std::map<QByteArray,std::pair<QByteArray,std::uint64_t>> schemas;
 public:
     NativeJobRecording(const QString& directory,const QJsonObject& envelope,
                        RDK::Recording::RecordingPolicy policy)
         :directory(directory),file(QDir(directory).filePath("recording.nmrec"),
                                    QJsonObject{{"job_sha256",envelope["job"].toObject()["sha256"]},
-                                               {"envelope_sha256",envelope["sha256"]}},std::move(policy)) {}
+                                               {"envelope_sha256",envelope["sha256"]}},std::move(policy)),
+         jobSha(envelope["job"].toObject()["sha256"]),envelopeSha(envelope["sha256"]) {}
+    // Called only at recording/native-service boundaries. IO failure is held
+    // separately until the outer job checks it after its current native tick.
+    template<class Work> void Boundary(Work&& work) noexcept {
+        if(Session().Status().invalid)return;
+        try {work();}
+        catch(const std::exception& error){Session().Invalidate(error.what());}
+        catch(...){Session().Invalidate("recording_unknown_exception");}
+    }
     RDK::Recording::RecordingSession& Session(){return file.Session();}
     QJsonObject WriteModel(const QString& name,const QJsonObject& model,bool staged=false) {
-        Require(!closed,"recording_already_closed");
-        const auto transport=RDK::Recording::ModelObjectStore(directory).Encode(model);
-        return staged?WriteStaged(directory,name,transport):Write(directory,name,transport);
+        QJsonObject record;
+        Boundary([&] {
+            Require(!closed,"recording_already_closed");
+            const auto transport=RDK::Recording::ModelObjectStore(directory).Encode(model);
+            record=staged?WriteStaged(directory,name,transport):Write(directory,name,transport);
+        });Check();return record;
     }
     void Flush(){Check();file.Flush();}
     QString Path() const {return QDir(directory).filePath("recording.nmrec");}
@@ -30,7 +44,17 @@ public:
         const auto stream=Session().RegisterStream(schema);Check();schemas.emplace(hash,std::make_pair(bytes,stream));return stream;
     }
     void Check() {
-        Require(!Session().Status().invalid,Session().Status().reason.c_str());
+        if(!Session().Status().invalid)return;
+        const auto reason=Session().Status().reason;
+        if(!failureReported) {
+            failureReported=true;
+            try {Write(directory,"recording-failure.json",Signed({{"kind","nmsdk_recording_failure"},{"schema_version",1},
+                {"recording_invalid",true},{"reason",QString::fromStdString(reason)},
+                {"job_sha256",jobSha},{"envelope_sha256",envelopeSha},
+                {"physical_result",QJsonValue(QJsonValue::Null)},{"scientific_verdict",QJsonValue(QJsonValue::Null)}}));}
+            catch(...){} // A full/failed destination may also reject the diagnostic.
+        }
+        throw std::runtime_error("recording_invalid:"+reason);
     }
     QJsonArray Close(const QString& execution) {
         Require(!closed,"recording_already_closed");Check();file.Close({{"execution",execution}});closed=true;

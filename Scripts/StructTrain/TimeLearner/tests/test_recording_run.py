@@ -49,6 +49,24 @@ class RecordingRunTest(unittest.TestCase):
             self.assertEqual(unverified['containers'],[])
             self.assertIsNone(unverified['samples'])
 
+    def test_recording_failure_stays_separate_and_forbids_positive_publication(self):
+        from ..recording_policy import _signed
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);job=_signed(dict(kind='timelearner_native_probe_job',schema_version=1))
+            envelope=wrap_job(job)
+            failure=_signed(dict(kind='nmsdk_recording_failure',schema_version=1,recording_invalid=True,
+                reason='short_write',job_sha256=job['sha256'],envelope_sha256=envelope['sha256'],
+                physical_result=None,scientific_verdict=None))
+            path=root/'recording-failure.json';path.write_text(json.dumps(failure))
+            invalid=summary(root,job,envelope,auditable=False)
+            self.assertEqual(invalid['status'],'recording_invalid')
+            self.assertEqual(invalid['diagnostic_reason'],'short_write')
+            with self.assertRaisesRegex(ValueError,'recording_invalid'):
+                summary(root,job,envelope,auditable=True)
+            failure['reason']='tampered';path.write_text(json.dumps(failure))
+            with self.assertRaisesRegex(ValueError,'failure_record_changed'):
+                summary(root,job,envelope,auditable=False)
+
 
 if __name__=='__main__':
     unittest.main()

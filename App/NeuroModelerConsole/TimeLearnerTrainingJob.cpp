@@ -85,13 +85,16 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
     };
     owner->IsNeedToTrain=true;
     while(!owner->NativeLiveFinalizationDone()) {
+        if(evidence->Recording())evidence->Recording()->Check();
         if(QFileInfo::exists(QDir(output).filePath("cancel.request"))) {
             execution="cancelled";owner->CancelNativeLiveFinalization("job_cancel_request");capture();break;
         }
         if(ticks==job.maximumTicks) {
             execution="model_tick_budget_exhausted";owner->CancelNativeLiveFinalization("job_model_tick_budget");capture();break;
         }
-        model->Calculate();environment->IncreaseModelTimeByStep();++ticks;capture();
+        model->Calculate();environment->IncreaseModelTimeByStep();++ticks;
+        if(evidence->Recording())evidence->Recording()->Check();
+        capture();
     }
     const auto live=owner->NativeLiveFinalizationReport();
     Require(owner->NativeLiveFinalizationDone(),"training_live_execution_not_terminal");
@@ -235,16 +238,24 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         auto physicalArtifacts=std::make_shared<QJsonArray>();
         auto physicalHashes=std::make_shared<std::set<QString>>();
         ConfiguredNativeEvidenceSinks sinks;
-        sinks.onPrepared=[evidence](const auto& p,const auto& s){evidence->Prepared(p,s);};
-        sinks.onSample=[evidence](const auto& sample){evidence->Sample(sample);};
-        sinks.onObservation=[evidence](const auto& result){evidence->Observation(result);};
+        sinks.onPrepared=[evidence,recording](const auto& p,const auto& s){
+            if(recording)recording->Boundary([&]{evidence->Prepared(p,s);});else evidence->Prepared(p,s);
+        };
+        sinks.onSample=[evidence,recording](const auto& sample){
+            if(recording)recording->Boundary([&]{evidence->Sample(sample);});else evidence->Sample(sample);
+        };
+        sinks.onObservation=[evidence,recording](const auto& result){
+            if(recording)recording->Boundary([&]{evidence->Observation(result);});else evidence->Observation(result);
+        };
         sinks.onPhysicalModelSnapshot=[physicalArtifacts,physicalHashes,output,recording](const QJsonObject& snapshot) {
+            const auto write=[&] {
             const auto sha=snapshot["sha256"].toString();
             Require(!sha.isEmpty(),"training_physical_snapshot_missing_identity");
             if(physicalHashes->count(sha))return;
             const QString name=physicalArtifacts->isEmpty()?"train_physical_model_data.json":
                 "train_physical_model_data-"+QString::number(physicalArtifacts->size())+".json";
             physicalArtifacts->append(recording?recording->WriteModel(name,snapshot,true):WriteStaged(output,name,snapshot));physicalHashes->insert(sha);
+            };if(recording)recording->Boundary(write);else write();
         };
         owner->SetConfiguredNativeEvidenceSinks(sinks);
         if(job.finalization)return ExecuteLive(job,output,owner,model,environment,evidence,artifacts,physicalArtifacts);
@@ -252,11 +263,13 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         owner->IsNeedToTrain=true;
         while(owner->NativeTrainingController().State()!=NativeTrainingState::Finished)
         {
+            if(recording)recording->Check();
             if(QFileInfo::exists(QDir(output).filePath("cancel.request")))
             {execution="cancelled";owner->IsNeedToTrain=false;break;}
             if(ticks==job.maximumTicks)
             {execution="model_tick_budget_exhausted";owner->IsNeedToTrain=false;break;}
             model->Calculate();environment->IncreaseModelTimeByStep();++ticks;
+            if(evidence->Recording())evidence->Recording()->Check();
         }
         const auto& service=owner->NativeTrainingController();const bool stopped=!service.Certificate();
         Require(service.State()==NativeTrainingState::Finished ||
