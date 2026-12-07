@@ -147,6 +147,40 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         const double preparationBegin=environment->GetTime().GetDoubleTime();
         owner->ControllerVersion=2;owner->CalculateMode=job.calculateMode;owner->StructureBuildMode=job.structureMode;
         owner->SyncCapacitanceTrim=0;owner->EnablePostTrainTuning=false;owner->AutoCalibrateFixedLTZThreshold=false;
+        if(numericalAdmission) {
+            Require(preflight && !job.finalization,"numerical_admission_requires_read_only_job");
+            owner->IsNeedToTrain=false;
+            const auto preview=PreviewNativeLearnerNumerics(*owner,job.configuration.model,job.configuration.stimulusProfile);
+            Require(preview.complete && preview.ownerUnchanged,preview.reason.c_str());
+            auto plan=MakeConfiguredNativeTrainingPlan(job.configuration);
+            plan.search.initialModelRevision=preview.identity["sha256"].toString().toStdString();
+            if(plan.protocol.schemaVersion==5)ValidateCandidateWindowTrainingConfiguration(plan.protocol,plan.search,preview.parameters);
+            else ValidateBoundedTrainingInputs(plan.protocol,plan.search,preview.parameters);
+            const auto& control=owner->NativeTrainingController();
+            Require(environment->GetTime().GetDoubleTime()==preparationBegin && !owner->GetComponent("Neuron",true) &&
+                !owner->GetComponent("DatasetMatrix",true) && control.State()==NativeTrainingState::Idle &&
+                !owner->IsNeedToTrain.GetData(),"numerical_preview_started_or_committed_model");
+            Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
+            artifacts.append(Write(output,"job.json",job.document));
+            artifacts.append(Write(output,"initial-state.json",Signed({{"kind","native_training_initial_state"},{"schema_version",2},
+                {"identity",preview.identity},{"parameters",Parameters(preview.parameters)},
+                {"configuration_sha256",NmsdkTools::CanonicalModelDataSha256(job.document["configuration"])},
+                {"graph_scope","uncommitted_private_preview"},{"owner_graph_unchanged",true},
+                {"source_profile",Object(job.document["configuration"])["stimulus_profile"]},
+                {"training_started",false},{"dynamics_checkpoint",false}})));
+            QJsonArray channels;for(const auto& channel:preview.integration.channels)channels.append(QJsonObject{
+                {"path",QString::fromStdString(channel.path)},{"maximum_conductance",channel.maximumConductance},
+                {"maximum_step_gain",channel.maximumStepGain}});
+            Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,
+                {{"kind","timelearner_native_numerical_admission_execution"},{"schema_version",1},{"execution","completed"},
+                 {"job_sha256",job.document["sha256"]},{"model_revision",preview.identity["sha256"]},{"model_ticks",0},
+                 {"frequency_hz",double(frequency)},{"model_time_begin",preparationBegin},{"model_time_end",preparationBegin},
+                 {"training_started",false},{"controller_state","idle"},{"reference_probes",0},{"observed_probes",0},
+                 {"integration",QJsonObject{{"valid",preview.integration.valid},{"reason",QString::fromStdString(preview.integration.reason)},
+                    {"channels",channels}}},{"artifacts",artifacts},{"evaluation_verdict",QJsonValue(QJsonValue::Null)}},
+                {},QJsonValue(QJsonValue::Null),preview.identity["sha256"],0,0,true));
+            return 0;
+        }
         if(job.finalization) {
             const auto& spec=job.finalization->postTune;
             owner->EnablePostTrainTuning=true;owner->EnablePostTrainMidThreshold=spec.finalization==NativePostTuneFinalization::Calibrate;
@@ -190,10 +224,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         else ValidateBoundedTrainingInputs(plan.protocol,plan.search,parameters);
         NMSDK::TimeLearner::RequireNativeCalculationSchedule(*owner);
         const auto integration=AssessNativeIntegration(neuron,source->Amplitude.GetData());
-        // The separate read-only admission operation preserves a rejected
-        // numerical model as evidence. Ordinary preflight/Train retain their
-        // existing strict rejection and never calculate an unsafe channel.
-        Require(integration.valid || numericalAdmission,integration.reason.c_str());
+        Require(integration.valid,integration.reason.c_str());
         const auto& control=owner->NativeTrainingController();
         Require(environment->GetTime().GetDoubleTime()==preparationBegin &&
             control.State()==NativeTrainingState::Idle && control.IssuedReferenceProbes()==0 &&
@@ -212,7 +243,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             for(const auto& channel:integration.channels)channels.append(QJsonObject{
                 {"path",QString::fromStdString(channel.path)},
                 {"maximum_conductance",channel.maximumConductance},{"maximum_step_gain",channel.maximumStepGain}});
-            Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,{{"kind",numericalAdmission?"timelearner_native_numerical_admission_execution":"timelearner_native_preflight_execution"},{"schema_version",1},
+            Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,{{"kind","timelearner_native_preflight_execution"},{"schema_version",1},
                 {"execution","completed"},{"job_sha256",job.document["sha256"]},{"model_revision",initial["sha256"]},
                 {"model_ticks",0},{"frequency_hz",double(frequency)},{"model_time_begin",preparationBegin},
                 {"model_time_end",environment->GetTime().GetDoubleTime()},{"training_started",false},

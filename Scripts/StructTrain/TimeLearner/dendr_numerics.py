@@ -80,10 +80,13 @@ def audit(directory, job):
             execution['training_started'] is False and execution['controller_state'] == 'idle' and
             execution['reference_probes'] == execution['observed_probes'] == 0,
             'dendr_numerics_started_calculation_or_training')
-    require(initial['kind'] == 'native_training_initial_state' and initial['schema_version'] == 1 and
+    require(initial['kind'] == 'native_training_initial_state' and initial['schema_version'] in (1, 2) and
             initial['training_started'] is False and initial['dynamics_checkpoint'] is False and
             initial['configuration_sha256'] == digest(job['configuration']) and
             initial['identity']['sha256'] == execution['model_revision'], 'dendr_numerics_initial_state')
+    if initial['schema_version'] == 2:
+        require(initial['graph_scope'] == 'uncommitted_private_preview' and initial['owner_graph_unchanged'] is True and
+                initial['source_profile'] == job['configuration']['stimulus_profile'], 'dendr_numerics_private_preview_scope')
     inputs = job['configuration']['model']['inputs']; expected = [dict(length=p['attachment'], synapses=p['synapses'],
         resistance=p['resistance']) for p in inputs]
     require(initial['parameters'] == expected, 'dendr_numerics_initial_parameters')
@@ -110,6 +113,7 @@ def audit(directory, job):
         numerical_status='inadmissible' if failing else 'admissible', model_revision=execution['model_revision'],
         frequency_hz=execution['frequency_hz'], channels=channels, failing_channels=failing,
         all_actual_coefficients_independently_derived=True, model_ticks=0, scientific_trains=0,
+        graph_scope=initial.get('graph_scope', 'constructed_learner_model'),
         neural_training_admitted=False, scientific_verdict=None)
 
 
