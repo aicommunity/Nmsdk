@@ -1,5 +1,6 @@
 #pragma once
 #include "TimeLearnerJobSupport.h"
+#include "TimeLearnerProbeEvidenceWriter.h"
 #include "TimeLearner/NativePhysicalModelData.h"
 #include "TimeLearner/NativeMatchedOmissionGroup.h"
 #include "TimeLearner/NativeDeclaredWindowBasinAssignment.h"
@@ -96,6 +97,7 @@ inline int Execute(const QJsonObject& job,const QString& output)
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts,groups,restorations;
         artifacts.append(Write(output,"job.json",job));artifacts.append(Write(output,"initial-identity.json",initial));
         NativeProbeExecutor executor;NmsdkTools::ModelRevisionObserver observer;
+        EvidenceWriter raw(output,config.model.branch?1:n);std::size_t closedPackets=0;
         const auto revision=[&](bool full){const auto value=observer.Read(neuron,ports,full);Require(!value.isEmpty(),"postrestore_invalid_graph");return value.toStdString();};
         const auto bindings=[&](int active) {
             NativeProbeBindings b;b.owner=owner.Get();b.neuron=neuron;b.dataset=dataset;b.inputCount=int(n);b.branch=config.model.branch;
@@ -121,12 +123,15 @@ inline int Execute(const QJsonObject& job,const QString& output)
         if(pair)schedule.emplace_back("restore_after",n-1);
         std::size_t ticks=0,probes=0;const auto start=std::chrono::steady_clock::now();
         const auto wall=[&](){return std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();};
-        for(std::size_t serial=0;serial<schedule.size();++serial) {
+        try {for(std::size_t serial=0;serial<schedule.size();++serial) {
             const auto& [phase,input]=schedule[serial];const auto id=run+"/group/"+std::to_string(serial+1);
             NativeMatchedOmissionGroup group;auto request=plan.probe;
             request.activeInput=int(input);request.inputId=protocol.inputs[input].id;request.baseModelRevision=physical->modelRevision;
             request.protocolRevision=protocol.revision;request.modelEpoch=0;request.specification.runId=run;
             request.readModelRevision=[&](){return revision(false);};request.readFullModelRevision=[&](){return revision(true);};
+            const auto rawBase=raw.NativeTrials();
+            request.onPrepared=[&](const auto& p,const auto& s){raw.Prepared(p,s);};
+            request.onSample=[&](const auto& sample){raw.Sample(sample);};
             NativeMatchedOmissionPlan groupPlan;groupPlan.fullBurst=request;groupPlan.policy=contextPolicy;groupPlan.groupId=id;
             groupPlan.channel=config.model.branch?0:input;groupPlan.maximumModelSeconds=config.composite->maximumGroupModelSeconds;
             groupPlan.maximumWallSeconds=std::min(config.composite->maximumGroupWallSeconds,maximumWall-wall());
@@ -136,6 +141,7 @@ inline int Execute(const QJsonObject& job,const QString& output)
             adapter.probeState=[&](){return executor.Status();};adapter.takeResult=[&](){return executor.TakeResult();};
             adapter.cancel=[&](const auto& reason){executor.Cancel(reason);};adapter.readModelRevision=[&](){return revision(false);};
             adapter.requested=[&](){return wall()<maximumWall && !QFileInfo::exists(QDir(output).filePath("cancel.request"));};
+            adapter.onRetainedPacket=[&](const NativeProbeResult& packet){raw.Observation(packet);++closedPackets;};
             adapter.onNativeResult=[&](const NativeProbeResult& packet) {
                 const auto actual=NmsdkTools::IdentifyModel(neuron,ports);Require(actual==initial,"postrestore_full_input_graph_not_restored");
                 restorations.append(QJsonObject{{"trial_id",QString::fromStdString(packet.requestedSpecification->trialId)},
@@ -155,9 +161,12 @@ inline int Execute(const QJsonObject& job,const QString& output)
             for(const auto& t:result.witness.omitEachInput)traces.push_back(&t);traces.push_back(&result.witness.fullAfter);
             MatchedOmissionPrimary primary;std::vector<QString> paths;
             for(std::size_t k=0;k<traces.size();++k) {
-                const auto path="group-"+QString::number(qulonglong(serial+1))+"-trace-"+QString::number(qulonglong(k))+".csv";
+                const auto ordinal=QString::number(qulonglong(rawBase+k+1));
+                const auto path="post_trial_"+ordinal+".csv";
                 auto bytes=EncodeMatchedOmissionPrimaryTrace(*traces[k],result.packets[k]);
-                artifacts.append(WriteBytes(output,path,bytes));paths.push_back(path);primary.emplace(path,std::move(bytes));
+                QFile streamed(QDir(output).filePath("raw-trial-"+ordinal+".csv"));
+                Require(streamed.open(QIODevice::ReadOnly) && streamed.readAll()==bytes,"postrestore_streamed_primary_changed");
+                paths.push_back(path);primary.emplace(path,std::move(bytes));
             }
             const auto evidence=EncodeMatchedOmissionEvidence(result,paths,primary);
             auto method=methods[input];method.groupId=id;
@@ -168,15 +177,29 @@ inline int Execute(const QJsonObject& job,const QString& output)
                 {"evidence",name},{"method_specification",EncodeCandidateWindowBasinSpecification(method)},
                 {"geometry_policy",EncodeCompositeGeometryPolicy(geometryPolicy)},{"selection",Selection(selected)}});
             Require(NmsdkTools::IdentifyModel(neuron,ports)==initial,"postrestore_group_changed_graph");
+        }} catch(const std::exception& error) {
+            // Samples are already on disk. Close the active native packet if
+            // possible; a failed/partial group can never receive execution.json.
+            try {executor.Cancel("postrestore_job_interrupted");if(auto packet=executor.TakeResult()) {
+                raw.Observation(*packet);++closedPackets;
+            }} catch(...) {}
+            try {Write(output,"failure.json",Signed({{"kind","timelearner_postrestore_partial_measurement"},
+                {"schema_version",1},{"reason",QString::fromUtf8(error.what())},{"issued_native_probes",double(probes)},
+                {"prepared_streams",double(raw.NativeTrials())},{"closed_packets",double(closedPackets)},
+                {"retained_sample_rows",double(raw.SampledFrames())},{"model_ticks",double(ticks)},
+                {"training_started",false},{"scientific_verdict",QJsonValue(QJsonValue::Null)}}));}catch(...) {}
+            throw;
         }
         Require(probes==schedule.size()*(n+2) && restorations.size()==int(probes) && probes<=60,"postrestore_physical_budget_mismatch");
+        for(const auto& record:raw.FinalizeWithPrefix("post_trial_"))artifacts.append(record);
         artifacts.append(Write(output,"mask-restorations.json",Signed({{"restorations",restorations}})));
-        Write(output,"execution.json",Signed({{"kind","timelearner_native_postrestore_probe_execution"},{"schema_version",1},
+        Write(output,"execution.json",Signed({{"kind","timelearner_native_postrestore_probe_execution"},{"schema_version",2},
             {"execution","completed"},{"job_sha256",job["sha256"]},{"source_model_data_sha256",source["sha256"]},
             {"source_boundary",source["source_boundary"]},{"model_revision",source["model_revision"]},{"groups",groups},
             {"native_probes",double(probes)},{"model_ticks",double(ticks)},{"model_time_end",environment->GetTime().GetDoubleTime()},
             {"training_started",false},{"search_executed",false},{"controller_created",false},{"model_unchanged",true},
-            {"training_certificate_eligible",false},{"scientific_verdict",QJsonValue(QJsonValue::Null)},{"artifacts",artifacts}}));
+            {"training_certificate_eligible",false},{"raw_packets_streamed",true},{"partial_samples_retained_on_failure",true},
+            {"scientific_verdict",QJsonValue(QJsonValue::Null)},{"artifacts",artifacts}}));
         return 0;
     });
 }

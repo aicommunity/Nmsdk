@@ -85,7 +85,7 @@ def assess_pass(targets, measurements, *, relative, sync):
     return dict(status='within_tolerance' if within else 'outside_tolerance', within_tolerance=within, residuals=rows)
 
 
-def _read_group(directory, row, source, run_id, used):
+def _read_group(directory, row, source, run_id, used, streamed):
     from .matched_omission_portable import audit_portable_matched_evidence, _relative_path
     from .matched_omission_evidence import _trace, POLICY_FIELDS
     from .declared_window_basin_evidence import recompute_declared_basin_geometry
@@ -109,6 +109,11 @@ def _read_group(directory, row, source, run_id, used):
     for index, record in enumerate(document['traces']):
         path = _relative_path(record['relative_path']); require('/' not in path and path not in used, 'postrestore_primary_file_reused')
         used.add(path); primary[path] = raw = (directory/path).read_bytes()
+        if streamed:
+            packet_name = str(Path(path).with_suffix('.json'))
+            require(packet_name not in used and load(directory/packet_name) == record['native_evidence'],
+                    'postrestore_streamed_native_packet_changed')
+            used.add(packet_name)
         traces.append(_trace(record['native_evidence'], dict(path=path, presented_ordinals=record['presented_ordinals'],
             sha256=record['sha256']), raw, group, index, expected_input_id=spec['input_id']))
     portable = audit_portable_matched_evidence(document, primary)
@@ -164,7 +169,7 @@ def audit(directory, job):
     source = validate_job(job); directory = Path(directory).resolve(strict=True)
     execution = load(directory/'execution.json'); require(execution['sha256'] == digest({k:v for k,v in execution.items() if k != 'sha256'}),
                                                          'postrestore_execution_digest')
-    require(execution['kind'] == 'timelearner_native_postrestore_probe_execution' and execution['schema_version'] == 1 and
+    require(execution['kind'] == 'timelearner_native_postrestore_probe_execution' and execution['schema_version'] in (1, 2) and
             execution['execution'] == 'completed' and execution['job_sha256'] == job['sha256'] and load(directory/'job.json') == job and
             execution['source_model_data_sha256'] == source['sha256'] and execution['source_boundary'] == source['source_boundary'] and
             execution['model_revision'] == source['model_revision'] and execution['training_started'] is False and
@@ -172,11 +177,14 @@ def audit(directory, job):
             execution['training_certificate_eligible'] is False and execution['scientific_verdict'] is None and
             0 < execution['model_ticks'] <= job['maximum_model_ticks'], 'postrestore_execution_scope')
     names = _artifact_records(directory, execution); identity = load(directory/'initial-identity.json')
+    streamed = execution['schema_version'] == 2
+    if streamed:require(execution['raw_packets_streamed'] is True and execution['partial_samples_retained_on_failure'] is True,
+                        'postrestore_streamed_primary_scope')
     require(identity == source['neuron']['graph']['identity'], 'postrestore_cold_import_changed_graph')
     schedule = _schedule(job); require([(r['phase'],r['input_index']) for r in execution['groups']] == schedule,
                                      'postrestore_fresh_pass_inventory')
     used = {'job.json', 'initial-identity.json', 'mask-restorations.json'}
-    groups = [_read_group(directory, row, source, job['run_id'], used) for row in execution['groups']]
+    groups = [_read_group(directory, row, source, job['run_id'], used, streamed) for row in execution['groups']]
     require(names == used, 'postrestore_unexpected_or_missing_artifact')
     trial_ids = [t for g in groups for t in g['fresh_trial_ids']]
     require(len(trial_ids) == len(set(trial_ids)) == execution['native_probes'] == len(schedule)*6,
