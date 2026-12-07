@@ -63,3 +63,25 @@ feedback-first-reference7-ae208e34-v2/diagnostic-contract.json. Это Native
 schema1/protocol-v2; runtime artifact имеет отдельную schema2. Artifact344
 запущен в собственном Job; подтверждения его завершения и первого Native
 ещё нет. Подготовка parser345 не заменяет проверку всего будущего seal/ledger.
+## Закрытая приёмка artifact344
+
+Отдельная projection-02 принята:23 файла/60215161байт. Job
+ a7797373-dbbb-49c3-b438-dac29183b1f0,PID12020,
+creation134411449176327862/exit134411453734143663,
+456,0350744с,completed/valid/0,all_processes_closed=true,без принудительного
+завершения. Исходный runtime,девять SDK,закрытые свидетельства333/340/343
+и точный recipe сохранены. Compile/link351/7 проверены дважды по тем же
+закрытым документам; compiler/list_tests и модели не запускались.
+
+Proof11630байт/SHAf2578e1e94829127cfd270fae37106eb42a83f53297b48d45a4b2993d04c1184,
+owner1231байт/SHA8620baa803136a45cf29c43f8aa2de88bbb9333cfa27ecdeece4296fac295ee5.
+Квитанции: Attempts/first-reference344-artifacts-accepted.
+Original owner333=false и individual auxiliary exit times=unknown сохранены.
+Новые23 runtime-файла находятся только во внешнем архиве .15; в Git —
+компактная приёмка и recipe. Отрицательные341 и исходные335tools остаются.
+
+Далее необходимы controller первого Native,permanent claim и quantity
+reservation1ГиБ до исполнения,неизменённый lock/memory admission,реальный
+cooperative capture всех семи,затем полный seal и независимый bounded reader
+с фактической committed ledger. Ни artifact344,ни26 проверок parser345
+не означают,что семь новых Native уже исполнены или что P8 завершён.
