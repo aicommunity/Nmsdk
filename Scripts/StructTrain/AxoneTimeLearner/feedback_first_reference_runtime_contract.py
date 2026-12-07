@@ -316,8 +316,8 @@ def completed_build(source, *, data, cache):
 def admit_runtime(value, source, producer, *, data, runtime, cache, wall_seconds, memory_bytes, partition, case_id):
     need(wall_seconds==WALL and memory_bytes==MEMORY and partition=='all' and case_id is None, 'limits_changed')
     result = admit_source(value,source,producer)
-    proof_path = Path(data)/'Reviews/first-reference342-artifacts-01/verification.json'
-    owner_path = CONTROL/'first-reference342-artifacts-owner-01/result.json'
+    proof_path = Path(data)/'Reviews/first-reference344-artifacts-01/verification.json'
+    owner_path = CONTROL/'first-reference344-artifacts-owner-01/result.json'
     proof,owner = read(proof_path),read(owner_path)
     need(owner['finished'] and owner['complete'] and natural(owner['owned_job']) and
         owner['verification']==record(proof_path), 'artifact_owner_not_accepted')
