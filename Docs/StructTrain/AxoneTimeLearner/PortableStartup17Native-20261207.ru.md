@@ -54,3 +54,34 @@ Proof645B/SHA98eebf23bf419424cc32a2ff1b0c97a4d0406ff0eb9aba264bc35d1b3aacce36.
 Следующий этап — опубликованный bounded controller, центральный claim
 с quantity reservation, node locks, фактическое исполнение на .14 и
 консолидация с независимым чтением. Полные P6/P8 остаются открытыми.
+
+## Объявленный первый запуск317
+
+Bin a9ad885daa5e65731b0daf527e4eb601ab8ee0ef публикует
+P8/startup17-portable-d23db61e-n14-v1/first-native-launch.json
+(3662B/SHA9e02eaf553c8c6665f78b4a9f5472ba664de1651e44e993367cfe66ff36f013c).
+Controller запускает исходный frozen d23 backend в новом Python-процессе.
+Предварительно сверяет реальный полный functional inventory, stage/owner,
+исходный recipe и новый manifest; SDK и runtime не меняются.
+
+Metadata admission на .15 проверяет синтаксис опубликованных Python-файлов,
+повторяет12 проверок роли/claim и лишь затем резервирует8GiB в существующем
+quantity pool. Claim в C:/Projects/nmsdk-axone-control и каноническая копия
+в E:/Nmsdk-AxoneTimeLearner-Data/NativeChecks/startup17-d23-n14-01 постоянны.
+Сама операция admission не исполняет модель.
+
+На .14 owner удерживает существующие node/admission locks. Native имеет
+24ч/8GiB/8 процессов; внешний owner —87000с/10GiB/32 процесса. Новые
+выходы в собственном C:/Projects/nmsdk-axone-staging/startup17-d23-n14-01
+ограничены8GiB, логи16MiB, файлы1000000; сохраняется свободными64GiB,
+перед стартом нужны12GiB доступной RAM. Пределы выходов — sampled stop,
+не атомарный запрет записи байта. Останавливается только собственный Job.
+
+Перед единственным вызовом run_native_gate контроллер эксклюзивно создаёт
+на .15 first-native-start.json. Эта отметка не удаляется даже при отказе.
+После настоящего старта весь Native17 не повторяется ради transport,
+seal, reader или другого metadata-исправления. Неизвестный/отрицательный
+результат сохраняется. Публикация этого протокола не означает исполнения
+или приёмки317. Консолидация, seal/accounting и независимый engineering
+reader следуют после подтверждённого закрытия Job; полная научная P8
+остаётся отдельной незавершённой задачей.
