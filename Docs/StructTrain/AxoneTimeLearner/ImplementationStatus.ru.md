@@ -1,3 +1,9 @@
+Срез330: подготовлен [отдельный запускатель первого readiness21](PortableReadiness21Native-20261207.ru.md).
+Сохраняются точные compiled686/recipe21,полная пачка,постоянная claim
+и настоящий loaded-files capture. Parser checks выполнены на .15;
+до pin пакета,14 source checks и Bin launch исполнение запрещено.
+Новый Native21 не начат; основная P6 сохраняет самостоятельную очередь.
+
 Срез329: объявлена [семиусловная проверка первого reference по FeedbackGain](FeedbackFirstReferenceProtocol-20261207.ru.md).
 C++ fixtures и семь Bin/Configs опубликованы в дочерней ветке329; на .15
 запущена отдельная проверка синтаксиса. Новые модели не запускались.
