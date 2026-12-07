@@ -77,7 +77,7 @@ def audit(directory, job):
     audit_terminal_execution(execution, directory, names, mode='preflight', job=job)
     require(names == {'job.json', 'initial-state.json'} and execution['model_ticks'] == 0 and
             execution['model_time_begin'] == execution['model_time_end'] and
-            execution['training_started'] is False and execution['controller_state'] == 'idle' and
+            execution['training_started'] is False and execution['controller_state'] in ('idle', 'not_created') and
             execution['reference_probes'] == execution['observed_probes'] == 0,
             'dendr_numerics_started_calculation_or_training')
     require(initial['kind'] == 'native_training_initial_state' and initial['schema_version'] in (1, 2) and
@@ -86,7 +86,8 @@ def audit(directory, job):
             initial['identity']['sha256'] == execution['model_revision'], 'dendr_numerics_initial_state')
     if initial['schema_version'] == 2:
         require(initial['graph_scope'] == 'uncommitted_private_preview' and initial['owner_graph_unchanged'] is True and
-                initial['source_profile'] == job['configuration']['stimulus_profile'], 'dendr_numerics_private_preview_scope')
+                initial['source_profile'] == job['configuration']['stimulus_profile'] and
+                execution['controller_state'] == 'not_created', 'dendr_numerics_private_preview_scope')
     inputs = job['configuration']['model']['inputs']; expected = [dict(length=p['attachment'], synapses=p['synapses'],
         resistance=p['resistance']) for p in inputs]
     require(initial['parameters'] == expected, 'dendr_numerics_initial_parameters')

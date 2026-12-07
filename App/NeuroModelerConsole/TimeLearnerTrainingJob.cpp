@@ -140,47 +140,56 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         solo,compositeArchive,revision,evidence->NativeTrials(),evidence->SampledFrames(),false,publication?&*publication:nullptr));
     return execution=="completed"?0:2;
 }
-template<class Owner> int Execute(const Job& job,const QString& output,const bool preflight=false,const bool numericalAdmission=false)
+int ExecuteNumericalAdmission(const Job& job,const QString& output)
+{
+    const auto frequency=job.configuration.model.frequencyHz;
+    return WithFreshModel(frequency,[&](auto storage,auto environment,auto model) {
+        // TakeObject for a learner may instantiate its legacy default graph.
+        // Numerical admission needs only a fresh empty construction context;
+        // no learner, attached physical graph or controller is created.
+        for(const auto& value:job.profiles) {
+            const auto profile=Object(value);const auto implementation=Text(Object(profile["metadata"])["implementation_id"]);
+            NmsdkTools::PrepareModelArchive(profile,storage,environment,QString::fromStdString(implementation));
+        }
+        const double preparationBegin=environment->GetTime().GetDoubleTime();
+        Require(!job.finalization,"numerical_admission_requires_read_only_job");
+        const auto context=dynamic_pointer_cast<UNet>(model);Require(bool(context),"numerical_context_not_a_net");
+        const auto preview=PreviewNativeLearnerNumerics(*context,job.configuration.model,job.configuration.stimulusProfile);
+        Require(preview.complete && preview.ownerUnchanged,preview.reason.c_str());
+        auto plan=MakeConfiguredNativeTrainingPlan(job.configuration);
+        plan.search.initialModelRevision=preview.identity["sha256"].toString().toStdString();
+        if(plan.protocol.schemaVersion==5)ValidateCandidateWindowTrainingConfiguration(plan.protocol,plan.search,preview.parameters);
+        else ValidateBoundedTrainingInputs(plan.protocol,plan.search,preview.parameters);
+        Require(environment->GetTime().GetDoubleTime()==preparationBegin && model->GetNumComponents()==0,"numerical_preview_started_or_committed_model");
+        Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
+        artifacts.append(Write(output,"job.json",job.document));
+        artifacts.append(Write(output,"initial-state.json",Signed({{"kind","native_training_initial_state"},{"schema_version",2},
+            {"identity",preview.identity},{"parameters",Parameters(preview.parameters)},
+            {"configuration_sha256",NmsdkTools::CanonicalModelDataSha256(job.document["configuration"])},
+            {"graph_scope","uncommitted_private_preview"},{"owner_graph_unchanged",true},
+            {"source_profile",Object(job.document["configuration"])["stimulus_profile"]},
+            {"training_started",false},{"dynamics_checkpoint",false}})));
+        QJsonArray channels;for(const auto& channel:preview.integration.channels)channels.append(QJsonObject{
+            {"path",QString::fromStdString(channel.path)},{"maximum_conductance",channel.maximumConductance},
+            {"maximum_step_gain",channel.maximumStepGain}});
+        Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,
+            {{"kind","timelearner_native_numerical_admission_execution"},{"schema_version",1},{"execution","completed"},
+             {"job_sha256",job.document["sha256"]},{"model_revision",preview.identity["sha256"]},{"model_ticks",0},
+             {"frequency_hz",double(frequency)},{"model_time_begin",preparationBegin},{"model_time_end",preparationBegin},
+             {"training_started",false},{"controller_state","not_created"},{"reference_probes",0},{"observed_probes",0},
+             {"integration",QJsonObject{{"valid",preview.integration.valid},{"reason",QString::fromStdString(preview.integration.reason)},
+                {"channels",channels}}},{"artifacts",artifacts},{"evaluation_verdict",QJsonValue(QJsonValue::Null)}},
+            {},QJsonValue(QJsonValue::Null),preview.identity["sha256"],0,0,true));
+        return 0;
+    });
+}
+template<class Owner> int Execute(const Job& job,const QString& output,const bool preflight=false)
 {
     const auto frequency=job.configuration.model.frequencyHz;
     return WithFreshOwner<Owner>(job.ownerClass,frequency,"TrainingOwner",[&](auto,auto environment,auto model,auto owner) {
         const double preparationBegin=environment->GetTime().GetDoubleTime();
         owner->ControllerVersion=2;owner->CalculateMode=job.calculateMode;owner->StructureBuildMode=job.structureMode;
         owner->SyncCapacitanceTrim=0;owner->EnablePostTrainTuning=false;owner->AutoCalibrateFixedLTZThreshold=false;
-        if(numericalAdmission) {
-            Require(preflight && !job.finalization,"numerical_admission_requires_read_only_job");
-            owner->IsNeedToTrain=false;
-            const auto preview=PreviewNativeLearnerNumerics(*owner,job.configuration.model,job.configuration.stimulusProfile);
-            Require(preview.complete && preview.ownerUnchanged,preview.reason.c_str());
-            auto plan=MakeConfiguredNativeTrainingPlan(job.configuration);
-            plan.search.initialModelRevision=preview.identity["sha256"].toString().toStdString();
-            if(plan.protocol.schemaVersion==5)ValidateCandidateWindowTrainingConfiguration(plan.protocol,plan.search,preview.parameters);
-            else ValidateBoundedTrainingInputs(plan.protocol,plan.search,preview.parameters);
-            const auto& control=owner->NativeTrainingController();
-            Require(environment->GetTime().GetDoubleTime()==preparationBegin && !owner->GetComponent("Neuron",true) &&
-                !owner->GetComponent("DatasetMatrix",true) && control.State()==NativeTrainingState::Idle &&
-                !owner->IsNeedToTrain.GetData(),"numerical_preview_started_or_committed_model");
-            Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
-            artifacts.append(Write(output,"job.json",job.document));
-            artifacts.append(Write(output,"initial-state.json",Signed({{"kind","native_training_initial_state"},{"schema_version",2},
-                {"identity",preview.identity},{"parameters",Parameters(preview.parameters)},
-                {"configuration_sha256",NmsdkTools::CanonicalModelDataSha256(job.document["configuration"])},
-                {"graph_scope","uncommitted_private_preview"},{"owner_graph_unchanged",true},
-                {"source_profile",Object(job.document["configuration"])["stimulus_profile"]},
-                {"training_started",false},{"dynamics_checkpoint",false}})));
-            QJsonArray channels;for(const auto& channel:preview.integration.channels)channels.append(QJsonObject{
-                {"path",QString::fromStdString(channel.path)},{"maximum_conductance",channel.maximumConductance},
-                {"maximum_step_gain",channel.maximumStepGain}});
-            Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,
-                {{"kind","timelearner_native_numerical_admission_execution"},{"schema_version",1},{"execution","completed"},
-                 {"job_sha256",job.document["sha256"]},{"model_revision",preview.identity["sha256"]},{"model_ticks",0},
-                 {"frequency_hz",double(frequency)},{"model_time_begin",preparationBegin},{"model_time_end",preparationBegin},
-                 {"training_started",false},{"controller_state","idle"},{"reference_probes",0},{"observed_probes",0},
-                 {"integration",QJsonObject{{"valid",preview.integration.valid},{"reason",QString::fromStdString(preview.integration.reason)},
-                    {"channels",channels}}},{"artifacts",artifacts},{"evaluation_verdict",QJsonValue(QJsonValue::Null)}},
-                {},QJsonValue(QJsonValue::Null),preview.identity["sha256"],0,0,true));
-            return 0;
-        }
         if(job.finalization) {
             const auto& spec=job.finalization->postTune;
             owner->EnablePostTrainTuning=true;owner->EnablePostTrainMidThreshold=spec.finalization==NativePostTuneFinalization::Calibrate;
@@ -361,7 +370,6 @@ int RunTimeLearnerPreflightJob(const QString& input,const QString& output)
 int RunTimeLearnerNumericalAdmissionJob(const QString& input,const QString& output)
 {
     try{const auto job=Read(input);Require(!output.isEmpty(),"job_output_required");
-        return job.configuration.model.branch?Execute<NNeuronTimeLearnerBranch>(job,output,true,true):
-            Execute<NNeuronTimeLearner>(job,output,true,true);}
+        return ExecuteNumericalAdmission(job,output);}
     catch(const std::exception& error){std::cerr<<"TimeLearner numerical admission job: "<<error.what()<<'\n';return 2;}
 }
