@@ -1,3 +1,8 @@
+Принята [серверная синтаксическая проверка семи gain-условий329](FeedbackFirstReferenceProtocol-20261207.ru.md):
+настоящий C++ translation unit /Zs=0,все восемь SDK неизменны,Job
+закрыт естественно с0 за1293.5421183с,без forced descendants.
+Это source acceptance; новый runtime и семь физических окон ещё нужны.
+
 Срез330: подготовлен [отдельный запускатель первого readiness21](PortableReadiness21Native-20261207.ru.md).
 Сохраняются точные compiled686/recipe21,полная пачка,постоянная claim
 и настоящий loaded-files capture. Parser checks выполнены на .15;
