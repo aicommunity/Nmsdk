@@ -1,0 +1,27 @@
+{
+  "atomic_byte_ceiling_enforced": false,
+  "calls": 12304,
+  "filesystem_samples": 723,
+  "first_stop": null,
+  "kind": "axone_main_output_guard_report",
+  "latest": {
+    "files": 227,
+    "free_bytes": 995741954048,
+    "log_bytes": 9658,
+    "total_bytes": 684972427
+  },
+  "limits": {
+    "guard_poll_seconds": 1.0,
+    "maximum_log_bytes": 16777216,
+    "maximum_memory_bytes": 8589934592,
+    "maximum_primary_bytes": 8589934592,
+    "maximum_wall_seconds": 86400,
+    "minimum_free_bytes": 68719476736
+  },
+  "maximum_observed_bytes": 684972427,
+  "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+  "pid": 14708,
+  "process_termination_performed_by_this_guard": false,
+  "schema_version": 1,
+  "stop_requested": false
+}

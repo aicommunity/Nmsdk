@@ -1,3 +1,13 @@
+Срез320: [g10 принят рабочим преемником P6](ClosedReaderSuccessor-20261207.ru.md),
+основная независимая P6 теперь90/260. Handoff выполнен по точному idle
+handle, старые claims/условия сохранены; coordinator10720 работает.
+[Первый Native17 закрыт отрицательно](PortableStartup17Native-20261207.ru.md):
+17 завершённых cases,1passed/16failed, без forced shutdown. Все236 файлов
+684981703B консолидированы на .15, запечатаны и независимо прочитаны;
+quantity учтена по фактическому объёму. Повтора модели не было. Следующая
+задача P8 — точные IdentifyModel diagnostics и исправление реализации;
+полные M=4/Cal/Test, P7 и остаток P6 остаются открытыми.
+
 Наблюдение Native17: процесс на .14 жив, уже есть отказы
 arbor_interleaved_invalid_whole_model в startup и managed cases.
 [Разбор места отказа](PortableStartup17Native-20261207.ru.md) отделён

@@ -1,0 +1,32 @@
+{
+  "all_owned_native_jobs_closed": true,
+  "complete": true,
+  "full_P8_accepted": false,
+  "inventory": {
+    "assertion_status": "failed",
+    "expected": 17,
+    "failed_test_ids": [
+      "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+      "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+      "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+      "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+      "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+      "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+      "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+      "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+      "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+      "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+      "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+      "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+      "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection"
+    ],
+    "observed": 17,
+    "sha256": "cb40d1c084dbdaa9c0d10443bca1347ad9cbcb040ab6c2f4226cf0b8e43f49c4"
+  },
+  "loaded_files_capture_present": true,
+  "new_model_execution": false,
+  "original_negative_outcomes_preserved": true
+}
