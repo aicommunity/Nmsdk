@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path
 import socket
+import struct
 import subprocess
 import sys
 import traceback
@@ -17,9 +18,9 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\d23db61e')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN = C/'bank13-diagnostics325-source-01'
-OWNER = C/'bank13-diagnostics325-owner-01'
-OUT = D/'Reviews/bank13-diagnostics325-01'
+OWN = C/'bank13-diagnostics325-source-02'
+OWNER = C/'bank13-diagnostics325-owner-02'
+OUT = D/'Reviews/bank13-diagnostics325-02'
 NATIVE = D/'NativeChecks/bank-targeted13-4429c5d8-01'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(GIT_NO_LAZY_FETCH='1', PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH', ''))
@@ -87,6 +88,18 @@ def physical_scalars(value, path=()):
         for key,item in value.items():
             if key in selected and isinstance(item,(str,int,float,bool)):
                 yield dict(path='/'.join(path+(key,)),value=item)
+            elif key in selected and isinstance(item,dict) and isinstance(item.get('data'),dict):
+                typed = item['data']
+                kind, encoded = typed.get('type'), typed.get('value')
+                if kind == 'binary64':
+                    assert isinstance(encoded,str) and len(encoded) == 16
+                    decoded = struct.unpack('>d',bytes.fromhex(encoded))[0]
+                    assert math.isfinite(decoded)
+                elif kind in ('signed_integer','unsigned_integer'):
+                    decoded = int(encoded)
+                else:
+                    raise ValueError('unsupported_selected_physical_scalar:'+str(kind))
+                yield dict(path='/'.join(path+(key,)),value=decoded,canonical_type=kind,canonical_value=encoded)
             if isinstance(item,(dict,list)):
                 yield from physical_scalars(item,path+(key,))
     elif isinstance(value,list):
@@ -141,6 +154,10 @@ def worker():
                 assert len(metrics['first_terminal_onset_ticks']) == len(metrics['last_terminal_onset_ticks']) == 2
                 scalars = list(physical_scalars(proof.get('receiver_model_identity',{})))
                 assert len(scalars) <= 128
+                gains = [item['value'] for item in scalars if item['path'].endswith('/FeedbackGain')]
+                thresholds = [item['value'] for item in scalars if item['path'].endswith('/Threshold')]
+                assert len(gains) == 4 and all(value == 2. for value in gains)
+                assert thresholds == [.0035]
                 state['cases'].append(dict(family=family,mode=mode,test=name,
                     available_physical_windows=len(windows), source_packet_preserved=True,
                     native_observation_valid=False, native_observation_reasons=observation['reasons'],
@@ -172,7 +189,7 @@ def main():
     state = dict(kind='axone_bank13_retained_diagnostics_owner', finished=False, complete=False, models_executed=False)
     try:
         with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],
-            output=D/'Reviews/bank13-diagnostics325-job-01',memory_bytes=1024**3,
+            output=D/'Reviews/bank13-diagnostics325-job-02',memory_bytes=1024**3,
             maximum_processes=8,maximum_wall_seconds=900) as owned:
             job = owned.wait()
         state['owned_job'] = job
