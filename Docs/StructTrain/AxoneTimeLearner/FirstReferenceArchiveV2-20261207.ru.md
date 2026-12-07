@@ -35,3 +35,19 @@ full_seal_verified и quantity_settlement_verified равными false.
 строку quantity registry. Только этот полный путь позволяет подтвердить
 исполнение. Исторический gain2 не запускается повторно; профиль нельзя
 выбрать до численного чтения всех семи новых условий.
+
+## Проверенный результат345
+
+Квалификация345 закрыта положительно:26/26,failures0/errors0/skipped0,
+PID2112/creation134411451367814823/exit134411451999563802,
+Job21b9b5f3-8f2e-4131-8f41-a52068472f87,63,3666056с,
+completed/valid/0,all_processes_closed=true,без принудительного завершения.
+Исходный SDK686 и точные recipe/proof/owner343 не изменились.
+Proof1359байт/SHA6b3cb981bb19d16b4856fcee89a7b21d30aa416f6d122a47882b0999c58dcb2c,
+owner1233байта/SHA6836e4f77ea545c4845849f2bba36df6c361bdcf90510fd8c419d2a6efdd6f2f.
+Квитанции: Attempts/first-reference345-accepted.
+
+Это приёмка реализации pure parser на синтетических captures с настоящим
+recipe. Новые семь Native здесь не запускались; полный seal и фактическая
+строка committed ledger остаются обязанностью следующего независимого
+bounded reader. Сохранены ложные execution/seal/quantity attestation флаги.
