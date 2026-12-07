@@ -40,3 +40,23 @@ Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols.
 Перед семью физическими окнами нужны закрытая сборка,artifact/native
 admission,точный runtime-конфиг,quantity reservation и независимый reader.
 Новые данные и бинарники остаются на .15 вне Git.
+
+## Принятая предварительная стадия
+
+Source preflight по Rootae208e3474da72f928e032abf939c2508440160b и
+Bin29a37f35bf15a7e86b06d4fa17cdb9317772d552 закрыт положительно.
+Фактически подтверждены namespace619,совпадение с принятым source329,
+семь targeted ID и351 обязательный ID из протоколов,records compiler,
+48 исторических Git paths,профиль сборки и неизменность восьми SDK.
+Это ещё не actual linked inventory и не компиляция нового SDK.
+
+Worker8492,creation_filetime134411291675408133,
+exit_filetime134411293991526591,Job236a81ff-7f2d-47ba-9f5e-343990dfd5d7:
+231.7348312с,completed/valid,returncode0,allclosed,без forced descendants.
+При сигнале main наблюдался console helper16164; он вышел естественно
+в grace. Исходный список descendants_at_main_exit сохраняется.
+Proof34329B,SHA2563717bb70b35694d3228c0b33f68e3716514aa387d2c0c0805e3b62580ea5b567,
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\feedback-sdk333-qualify-01\verification.json.
+Четыре компактных технических файла включены в
+Attempts/feedback-sdk333-qualification. После source preflight началась
+отдельная bounded подготовка private SDK; её итог и сборка ещё впереди.
