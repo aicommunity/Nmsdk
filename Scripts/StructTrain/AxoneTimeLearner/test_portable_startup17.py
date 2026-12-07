@@ -24,11 +24,12 @@ def value():
 
 
 class Contract(unittest.TestCase):
-    def test_long_archive_member_is_bounded_without_truncating_real_paths(self):
-        name='sdk/'+('/'.join(['a'*50]*6))+'/probe.json'
-        self.assertGreater(len(name),260)
+    def test_long_target_preserves_the_original_archive_member_bound(self):
+        name='sdk/'+('/'.join(['a'*42]*5))+'/probe.json'
+        self.assertGreater(len(str(p.SDK/name[4:])),260)
+        self.assertLessEqual(len(name),240)
         self.assertEqual(p.member(name)[0],'sdk')
-        for invalid in ('sdk/'+'a'*256,'sdk/'+('/'.join(['a'*100]*11))):
+        for invalid in ('sdk/'+'a'*256,'sdk/'+('/'.join(['a'*60]*4))):
             with self.subTest(path_length=len(invalid)),self.assertRaises(ValueError):p.member(invalid)
     def test_inventory_and_hash_preserve_a_real_long_windows_file(self):
         if os.name!='nt':self.skipTest('actual extended Windows path fixture')
