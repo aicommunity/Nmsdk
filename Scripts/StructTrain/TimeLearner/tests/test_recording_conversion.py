@@ -1,4 +1,5 @@
 import json
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -38,10 +39,10 @@ class RecordingConversionTest(unittest.TestCase):
             root = Path(root); source=root/'stat.txt'
             source.write_text('0 0,0 -0,0 1,5\n1 0,1 2,0 3,5\n', encoding='utf-8')
             output=root/'converted'
-            result=convert(source, output, layout='index-time-values', width=2,
+            result=convert(source, output, layout='index-time-values', width=2, units='V',
                            expected_sha256=file_hash(source), dry_run=True)
             self.assertFalse(output.exists()); self.assertIsNone(result['scientific_verdict'])
-            convert(source, output, layout='index-time-values', width=2, expected_sha256=file_hash(source))
+            convert(source, output, layout='index-time-values', width=2, units='V', expected_sha256=file_hash(source))
             with (output/'recording.nmrec').open('rb') as stream:
                 observations=[r for r in iter_trace_records(stream) if r.get('type')==7]
             self.assertFalse(observations[0]['value']['complete'])
@@ -53,10 +54,41 @@ class RecordingConversionTest(unittest.TestCase):
                 before=source.read_bytes()
                 with self.assertRaises(ValueError):
                     convert(source, root/'converted', layout='time-values', width=1,
-                            expected_sha256=file_hash(source))
+                            expected_sha256=file_hash(source), units='1')
                 self.assertEqual(source.read_bytes(), before)
                 self.assertFalse((root/'converted').exists())
         with tempfile.TemporaryDirectory() as root:
             source=Path(root)/'stat.txt'; source.write_text('0 1\n')
             with self.assertRaisesRegex(TraceError, 'hash_mismatch'):
                 convert(source, Path(root)/'converted', layout='time-values', width=1, expected_sha256='0'*64)
+
+    def test_integer_matrix_keeps_shape_type_extremes_and_timestamp_bits(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);source=root/'matrix.txt'
+            values=[-2147483648,2147483647,0,17]*70000
+            source.write_text('-0 '+' '.join(map(str,values))+'\n',encoding='utf-8')
+            receipt=convert(source,root/'converted',layout='time-values',width=len(values),
+                expected_sha256=file_hash(source),value_type='int32',dimensions=[70000,4],units='1')
+            self.assertEqual(receipt['value_type'],'int32')
+            count=tiles=0
+            with (root/'converted/recording.nmrec').open('rb') as stream:
+                for r in iter_trace_records(stream):
+                    if r.get('type')==2:
+                        self.assertEqual(r['value']['dimensions'],[70000,4])
+                        self.assertEqual(r['value']['value_type'],'int32')
+                    if r['kind']=='sample_tile':
+                        self.assertEqual(struct.pack('<d',r['time']),struct.pack('<d',-0.))
+                        decoded=struct.unpack('<'+'i'*(len(r['values'])//4),r['values'])
+                        self.assertEqual(list(decoded),values[count:count+len(decoded)])
+                        count+=len(decoded);tiles+=1
+            self.assertEqual(count,len(values));self.assertGreater(tiles,1)
+
+    def test_integer_corruption_units_and_shape_refuse_before_output(self):
+        for token,units,dimensions in [('1.0','1',[1]),('2147483648','1',[1]),
+                                      ('NaN','1',[1]),('1','unknown',[1]),('1','1',[2])]:
+            with self.subTest(token=token,units=units,dimensions=dimensions),tempfile.TemporaryDirectory() as name:
+                root=Path(name);source=root/'matrix.txt';source.write_text('0 '+token+'\n')
+                with self.assertRaises(ValueError):
+                    convert(source,root/'converted',layout='time-values',width=1,
+                        expected_sha256=file_hash(source),value_type='int32',dimensions=dimensions,units=units)
+                self.assertFalse((root/'converted').exists())

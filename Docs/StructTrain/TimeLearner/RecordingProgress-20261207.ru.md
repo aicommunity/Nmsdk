@@ -44,7 +44,7 @@ Rdk-BasicLib создана от закреплённого gitlink и опуб�
 
 ## Фактические технические проверки
 
-7 C++ contract tests, 36 Python tests, skipped=0. Полный список test IDs
+7 C++ contract tests, 46 Python tests, skipped=0 (локальная проверка v4). Полный список test IDs
 формирует recording_validation.py. C++ compile checks охватывают четыре
 Console job translation units, UStatistic Double/Int instantiation,
 recognition executor/validator, calibrated proof encoders и ModelIdentity.
@@ -77,8 +77,9 @@ Native import этого восстановленного пакета ещё н
 
 1. Завершить реестр sinks и измерения Classic/Branch/исторического корпуса
    раздельно по trace, component state, моделям, metadata и сообщениям.
-2. Подключить runtime capability gate, preparers и RunManifest6;
-   дополнить общие resolvers во всех затронутых consumer/snapshot путях.
+2. Выполнить native end-to-end проверку подключённых runtime capability gate,
+   recording_prepare и RunManifest6. Дополнить resolvers во всех consumer/snapshot
+   путях и композицию с checked-file-source.
 3. Реализовать фактические LT potential/output/threshold readouts и источники
    каналов без добавления LTMembrane и без дополнительных Calculate.
 4. Подключить controller events, Branch dynamics и реальные Classic/Branch
@@ -99,3 +100,39 @@ Native import этого восстановленного пакета ещё н
 Физические решения, поиск, порядок расчёта детей, частоты и критерии
 распознавания не меняются. Корректные FP/FN и отрицательные исходы поиска
 сохраняются результатами. Существующий R0 сохраняет исходные байты и provenance.
+
+
+## Продолжение реализации 7 декабря
+
+Индекс проверенных frames и закрытий observations перенесён из Python-словарей
+в видимые временные файлы: устранены предел 65536 frames и рост RAM по их числу.
+Проверены 70000 записей и закрытия trials в несовпадающем порядке.
+
+Основной native probe audit теперь обрабатывает samples за один проход;
+plateau и isolated-window состояния сохраняются между chunks. На архиве
+SHA e0be9f70fbb55949007510f7a2c5503217386ae706452a032bee0734ee3221c8
+сравнены 88 проб и 328 мутаций: ноль различий результата и причины отказа.
+[Квитанция сравнения](RecordingStreamingProbeParity-20261207-v2.json).
+Это повторный анализ старых данных, а не новый прогон native18.
+
+Runner принимает явную recording_policy или заранее подписанную оболочку.
+До запуска проверяет help capabilities recording-envelope-v1 и nmrec-v1,
+требует contained process, отклоняет неподключённые diagnostics и комбинацию
+с checked-file-source. Старые jobs/default не меняются. Manifest6 сохраняет
+policy, attempt identity, контейнер/index и проверенные счётчики; при отсутствии
+положительного audit статус остаётся unverified. Повторный аудит проверяет
+оболочку и замыкание. Новый recording_prepare пока только opt-in.
+
+Миграция UStatistic получила int32, явные units и dimensions, row-major.
+Тест 280000 целых значений проходит через несколько chunks; timestamp -0
+сохранён побитово. Unknown units/shape, fractional integer и overflow дают отказ.
+C++ и Python model store повторно используют существующее сжатое представление,
+если распакованные точные байты совпали; stored hash относится к фактическому
+представлению. Проверены альтернативные deflate-представления.
+
+[Техническая проверка v4](RecordingTechnicalValidation-20261207-v4.json):
+46 Python + 7 C++ tests, failures/errors/skipped=0. Это не полная приёмка SDK.
+Полная сборка M40 ведётся в собственных source/build/runtime каталогах:
+одна закреплённая CPU, nice=10, MemoryMax 4 ГиБ и Main reservation.
+Попытка a3 остановилась на 66%: проекция PulseLib не содержала Deploy/Include.
+Ошибка сохранена; a4 включает Deploy библиотек. Задания исследования не менялись.

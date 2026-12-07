@@ -38,7 +38,15 @@ def numeric_token(token, *, decimal_comma=False):
     return result
 
 
-def _rows(source, layout, width, packet):
+def integer_token(token):
+    value=token.strip()
+    require(re.fullmatch(r'[+-]?[0-9]+',value) is not None, 'invalid_legacy_integer_token')
+    result=int(value)
+    require(-(2**31)<=result<2**31, 'legacy_integer_out_of_range')
+    return result
+
+
+def _rows(source, layout, width, packet, value_type='float64'):
     if layout == 'native-probe-csv':
         with source.open(newline='', encoding='utf-8') as stream:
             reader = csv.reader(stream)
@@ -56,14 +64,16 @@ def _rows(source, layout, width, packet):
                 if indexed:
                     require(fields[0] == str(index), 'legacy_statistic_index_changed')
                     fields = fields[1:]
-                yield [numeric_token(v, decimal_comma=True) for v in fields]
+                parse=integer_token if value_type=='int32' else lambda v:numeric_token(v,decimal_comma=True)
+                yield [numeric_token(fields[0],decimal_comma=True)]+[parse(v) for v in fields[1:]]
 
 
 def convert(source, output, *, layout, expected_sha256, packet_path=None,
-            width=None, dry_run=False):
+            width=None, dry_run=False, value_type='float64', dimensions=None, units=None):
     if layout in ('recognition-observation-1','recognition-observation-2'):
         from .recording_recognition_convert import convert_recognition
-        require(packet_path is None, 'recognition_packet_is_source')
+        require(packet_path is None and value_type=='float64' and dimensions is None and units is None,
+                'recognition_packet_is_source')
         return convert_recognition(source,output,expected_sha256=expected_sha256,
                                    schema=int(layout[-1]),width=width,dry_run=dry_run)
     require(layout in ('native-probe-csv', 'time-values', 'index-time-values'), 'unknown_legacy_layout')
@@ -86,13 +96,24 @@ def convert(source, output, *, layout, expected_sha256, packet_path=None,
     else:
         require(type(width) is int and width > 0, 'statistic_width_required')
         trial = 'legacy-statistic'
+    require(value_type in ('float64','int32'), 'unsupported_legacy_value_type')
+    if packet:
+        require(value_type=='float64' and dimensions is None and units is None, 'probe_schema_is_fixed')
+    else:
+        require(units in ('1','V','A','s','Hz','Ohm','F','m'), 'unknown_legacy_units')
+        if dimensions is None: dimensions=[width]
+        require(type(dimensions) is list and 1<=len(dimensions)<=8 and
+                all(type(x) is int and x>0 for x in dimensions) and math.prod(dimensions)==width,
+                'legacy_matrix_shape')
+    def numeric_bytes(row):
+        return struct.pack('<d',row[0])+struct.pack('<'+('d' if value_type=='float64' else 'i')*(len(row)-1),*row[1:])
     samples = 0
     decoded = hashlib.sha256()
     previous = None
-    for row in _rows(source, layout, width, packet):
+    for row in _rows(source, layout, width, packet, value_type):
         require(all(math.isfinite(v) for v in row), 'nonfinite_legacy_numeric_token')
         require(previous is None or row[0] > previous, 'legacy_clock_not_increasing')
-        decoded.update(struct.pack('<'+'d'*len(row), *row))
+        decoded.update(numeric_bytes(row))
         previous = row[0]; samples += 1
     if packet:
         require(samples == (packet['observation']['sample_count'] if packet['observation'] else 0),
@@ -107,7 +128,8 @@ def convert(source, output, *, layout, expected_sha256, packet_path=None,
     result = dict(kind='nmsdk_recording_conversion', schema_version=1, layout=layout,
                   source_sha256=expected_sha256, source_bytes=before.st_size,
                   packet_sha256=packet_hash, samples=samples, channels=width,
-                  decoded_binary64_sha256=decoded.hexdigest(), dry_run=bool(dry_run),
+                  decoded_numeric_sha256=decoded.hexdigest(), value_type=value_type, dimensions=dimensions, units=units,
+                  **({'decoded_binary64_sha256':decoded.hexdigest()} if value_type=='float64' else {}), dry_run=bool(dry_run),
                   scientific_verdict=None, original_bytes_retained=True)
     if dry_run:
         return result
@@ -117,10 +139,11 @@ def convert(source, output, *, layout, expected_sha256, packet_path=None,
     with target.open('xb') as data, (output/'recording.nmrec.index').open('xb') as index:
         session = TraceSessionWriter(data, dict(source_sha256=expected_sha256), index=index)
         names = ['stimulus']+[f'soma{i}' for i in range(width-1)] if packet else [f'value{i}' for i in range(width)]
-        stream = session.register_stream([dict(name=name, units='model_units_SI_unverified',
-                                               source='declared_legacy:'+name) for name in names])
+        channels=([dict(name=name,units='model_units_SI_unverified',source='declared_legacy:'+name) for name in names]
+                  if packet else [dict(name='matrix',units=units,source='declared_legacy:matrix')])
+        stream = session.register_stream(channels,value_type=value_type,dimensions=dimensions)
         session.begin_trial(stream, dict(trial_id=trial, source_layout=layout))
-        for row in _rows(source, layout, width, packet):
+        for row in _rows(source, layout, width, packet, value_type):
             session.append_sample(stream, row[0], row[1:])
         observation = packet['observation'] if packet else None
         metadata = {'packet': packet} if packet else {}
@@ -130,16 +153,17 @@ def convert(source, output, *, layout, expected_sha256, packet_path=None,
         session.end_run(dict(execution='converted'))
     # Independent decoder checks every numeric bit and complete semantic closure.
     actual = hashlib.sha256()
-    row_bytes = bytearray()
+    pending = False
     with target.open('rb') as data:
         for record in iter_trace_records(data):
             if record['kind'] == 'sample_tile':
                 if record['offset'] == 0:
-                    row_bytes += struct.pack('<d', record['time'])
-                row_bytes += record['values']
-                if record['offset']+len(record['values'])//8 == record['total']:
-                    actual.update(row_bytes); row_bytes.clear()
-    require(not row_bytes and actual.hexdigest() == decoded.hexdigest(), 'converted_numeric_bits_changed')
+                    require(not pending, 'converted_sample_overlap')
+                    actual.update(struct.pack('<d', record['time']));pending=True
+                actual.update(record['values'])
+                if record['offset']+len(record['values'])//(8 if value_type=='float64' else 4) == record['total']:
+                    pending=False
+    require(not pending and actual.hexdigest() == decoded.hexdigest(), 'converted_numeric_bits_changed')
     unchanged()
     result.update(container_sha256=file_hash(target), container_bytes=target.stat().st_size)
     with (output/'conversion.json').open('x', encoding='utf-8') as stream:
@@ -157,10 +181,14 @@ def main(argv=None):
     parser.add_argument('--expected-sha256', required=True)
     parser.add_argument('--packet', type=Path)
     parser.add_argument('--width', type=int)
+    parser.add_argument('--value-type',choices=('float64','int32'),default='float64')
+    parser.add_argument('--dimensions',type=int,nargs='+')
+    parser.add_argument('--units',choices=('1','V','A','s','Hz','Ohm','F','m'))
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     print(json.dumps(convert(args.source, args.output, layout=args.layout, expected_sha256=args.expected_sha256,
-                             packet_path=args.packet, width=args.width, dry_run=args.dry_run), allow_nan=False))
+                             packet_path=args.packet, width=args.width, dry_run=args.dry_run,
+                             value_type=args.value_type,dimensions=args.dimensions,units=args.units), allow_nan=False))
 
 
 if __name__ == '__main__':

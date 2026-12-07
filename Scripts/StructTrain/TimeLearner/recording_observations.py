@@ -15,7 +15,7 @@ def _identity(path):
 
 class RecordedFrames(list):
     """List-compatible read-only sequence. Only two decoded rows are cached."""
-    def __init__(self, path, packet, verified, *, maximum_index_entries=65536):
+    def __init__(self, path, packet, verified, *, maximum_index_entries=None):
         super().__init__()
         self.path = Path(path).resolve(strict=True)
         self.packet = copy.deepcopy(packet)
@@ -36,22 +36,27 @@ class RecordedFrames(list):
                     digest.update(block)
             require(records[0]['bytes'] == self.identity[2] and records[0]['sha256'] == digest.hexdigest(),
                     'recorded_container_artifact_changed')
-            schemas, checksums, packets = {}, {}, {}
+            from .recording_index import VerificationIndex
+            schemas, checksums = {}, VerificationIndex()
             with self.path.open('rb') as stream:
                 for record in iter_trace_records(stream):
                     if record['kind'] == 'frame_integrity':
-                        require(len(checksums) < maximum_index_entries, 'recorded_verification_index_budget')
-                        checksums[record['sequence']] = record['checksum']
+                        require(maximum_index_entries is None or checksums.count < maximum_index_entries,
+                                'recorded_verification_index_budget')
+                        checksums.append(record['sequence'],record['checksum'])
                     elif record['kind'] == 'record' and record['type'] == 2:
                         schemas[record['stream']] = record['value']
+                    elif record['kind'] == 'record' and record['type'] == 3:
+                        checksums.begin_trial(record['trial'])
                     elif record['kind'] == 'record' and record['type'] == 7 and isinstance(record['value'].get('packet'), dict):
-                        packets[record['stream'], record['trial']] = canonical_model_sha256(record['value']['packet'])
+                        checksums.packet(record['stream'],record['trial'],canonical_model_sha256(record['value']['packet']))
+            checksums.seal()
             require(_identity(self.path) == self.identity, 'recorded_container_changed_during_verification')
-            entry = verified[self.path] = self.identity, schemas, checksums, packets
+            entry = verified[self.path] = self.identity, schemas, checksums
         require(entry[0] == self.identity, 'recorded_container_changed')
-        self.schemas, self.checksums, packets = entry[1:]
+        self.schemas, self.checksums = entry[1:]
         require(self.reference['stream'] in self.schemas, 'recorded_schema_missing')
-        require(packets.get((self.reference['stream'], self.reference['trial'])) == canonical_model_sha256(packet),
+        require(self.checksums.get_packet((self.reference['stream'], self.reference['trial'])) == canonical_model_sha256(packet),
                 'recorded_observation_packet_changed')
 
     def __len__(self):

@@ -371,7 +371,7 @@ def _iter_trace_records(stream, *, diagnostic=False):
             require(run and not ended, 'recording_outside_run')
             require(frame.stream > 0 and frame.schema == frame.stream, 'recording_stream_identity')
         if frame.kind == 2:
-            require(frame.stream not in schemas and frame.trial == frame.revision == 0,
+            require(frame.stream == len(schemas)+1 and frame.trial == frame.revision == 0,
                     'recording_duplicate_schema')
             schema_bytes += len(frame.payload)+128
             require(len(schemas)<256 and schema_bytes<=schema_budget,'recording_schema_memory_budget')
@@ -389,7 +389,7 @@ def _iter_trace_records(stream, *, diagnostic=False):
             schema_elements(value)
         elif frame.kind == 3:
             require(frame.stream in schemas and frame.stream not in active and
-                    frame.trial > last_trial, 'recording_trial_sequence')
+                    frame.trial == last_trial+1, 'recording_trial_sequence')
             last_trial = frame.trial
             active[frame.stream] = dict(trial=frame.trial, revision=frame.revision,
                                        rows=0, offset=0, timestamp=None,

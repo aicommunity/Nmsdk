@@ -3,6 +3,8 @@ import copy
 import hashlib
 import json
 import tempfile
+import struct
+import zlib
 import unittest
 from pathlib import Path
 from ..model_transport import write_model_transport, resolve_model_transport
@@ -10,6 +12,18 @@ from ..native_evidence import load
 
 
 class ModelTransportTest(unittest.TestCase):
+    def test_existing_exact_object_can_use_another_deflate_representation(self):
+        with tempfile.TemporaryDirectory() as name:
+            directory=Path(name);objects=directory/'model-objects';objects.mkdir()
+            value=self.fixture();raw=json.dumps(dict(value=value['before']['identity']),ensure_ascii=False,
+                                               separators=(',',':'),sort_keys=True).encode()
+            encoder=zlib.compressobj(1,strategy=zlib.Z_RLE)
+            stored=struct.pack('>I',len(raw))+encoder.compress(raw)+encoder.flush()
+            path=objects/(hashlib.sha256(raw).hexdigest()+'.qz');path.write_bytes(stored)
+            envelope=write_model_transport(value,directory)
+            self.assertEqual(resolve_model_transport(envelope,directory),value)
+            self.assertEqual(path.read_bytes(),stored)
+
     def fixture(self):
         return dict(sha256='fixture_not_native_proof', before=dict(identity=['модель 😀']*2000),
                     after=dict(identity=['модель 😀']*2000), graph=dict(parameters=[1,-0.,2**53-1]))

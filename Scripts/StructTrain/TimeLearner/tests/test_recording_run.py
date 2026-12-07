@@ -1,0 +1,54 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from ..recording_policy import default_policy, wrap_job
+from ..recording_run import prepare, summary
+from . import test_recording_audit
+
+
+class RecordingRunTest(unittest.TestCase):
+    def test_preflight_refuses_missing_capability_unsupported_mode_and_diagnostics(self):
+        job = dict(kind='timelearner_native_probe_job', schema_version=1)
+        from ..recording_policy import _signed
+        job = _signed(job)
+        cli = dict(help_text='recording-envelope-v1 nmrec-v1')
+        options = dict(contained=True, file_source=False)
+        envelope = prepare(job, default_policy(), 'probe', cli, **options)
+        self.assertEqual(envelope['job'], job)
+        for mode, help_text, flags in (
+            ('probe', 'nmrec-v1', options),
+            ('export', cli['help_text'], options),
+            ('probe', cli['help_text'], dict(contained=False, file_source=False)),
+            ('probe', cli['help_text'], dict(contained=True, file_source=True))):
+            with self.subTest(mode=mode, flags=flags, help=help_text), self.assertRaises(ValueError):
+                prepare(job, default_policy(), mode, dict(help_text=help_text), **flags)
+        policy=default_policy()
+        policy['diagnostics']=dict(components=['model/component'], maximum_bytes=4096, maximum_model_seconds=1.)
+        with self.assertRaisesRegex(ValueError, 'addressed_component'):
+            prepare(job, policy, 'probe', cli, **options)
+
+    def test_verified_summary_binds_policy_container_and_counters(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            execution=test_recording_audit.RecordingAuditTest().fixture(root)
+            (root/'execution.json').write_text(json.dumps(execution))
+            job=json.loads((root/'job.json').read_bytes())
+            envelope=wrap_job(job)
+            checked=summary(root,job,envelope,auditable=True)
+            self.assertEqual(checked['status'],'verified')
+            self.assertEqual(checked['logical_observations'],0)
+            self.assertEqual(checked['containers'][0]['path'],'recording.nmrec')
+            changed=default_policy();changed['chunk_bytes']=4096
+            altered=wrap_job(job,changed)
+            with self.assertRaisesRegex(ValueError,'executed_envelope'):
+                summary(root,job,altered,auditable=True)
+            unverified=summary(root,job,altered,auditable=False)
+            self.assertNotEqual(checked['attempt_identity'],unverified['attempt_identity'])
+            self.assertEqual(unverified['status'],'unverified')
+            self.assertEqual(unverified['containers'],[])
+            self.assertIsNone(unverified['samples'])
+
+
+if __name__=='__main__':
+    unittest.main()

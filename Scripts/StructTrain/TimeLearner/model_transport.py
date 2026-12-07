@@ -59,7 +59,17 @@ def write_model_transport(value, directory, *, minimum_bytes=4096):
         name = f'model-objects/{digest}.qz'
         path = _safe_object(root, name)
         if path.exists():
-            require(path.read_bytes() == compressed, 'model_transport_object_collision')
+            length=path.stat().st_size
+            require(0<length<=MAX_OBJECT+1024*1024,'model_transport_object_budget')
+            with path.open('rb') as stream:existing=stream.read(length+1)
+            require(len(existing)==length and path.stat().st_size==length,'model_transport_object_changed')
+            require(len(existing)>=4 and struct.unpack('>I',existing[:4])[0]==len(raw),
+                    'model_transport_object_collision')
+            decoder=zlib.decompressobj()
+            decoded=decoder.decompress(existing[4:],len(raw)+1)
+            require(decoded==raw and decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail,
+                    'model_transport_object_collision')
+            compressed=existing
         else:
             with path.open('xb') as stream:
                 require(stream.write(compressed) == len(compressed), 'model_transport_short_write')

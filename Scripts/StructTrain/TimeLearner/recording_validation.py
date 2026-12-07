@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 MODULES = ('test_recording_foundation','test_recording_session','test_recording_conversion',
            'test_recorded_observations','test_model_transport','test_recording_recognition_conversion',
-           'test_recording_export','test_recording_audit')
+           'test_recording_export','test_recording_audit','test_recording_index','test_streaming_probe','test_recording_run')
 CPP_TESTS = frozenset(('recording_model_store','recording_contract','recording_file_exclusivity',
     'recording_faults','recording_semantic_session','recording_tiled_matrix','recording_recognition_reader'))
 
