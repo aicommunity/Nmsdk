@@ -84,6 +84,17 @@ class PacketReadinessRuntimeContract(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'source_configuration_changed'):
             contract.contract(root, self.metadata)
 
+    def test_equivalent_text_EOLs_preserve_the_canonical_recipe(self):
+        root = self.fixture()
+        for name in contract.SOURCES:
+            path = root/name
+            path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
+        self.assertEqual(contract.contract(root, self.metadata), self.value)
+        for name in contract.SOURCES:
+            path = root/name
+            path.write_bytes(path.read_bytes().replace(b'\n', b'\r\n'))
+        self.assertEqual(contract.contract(root, self.metadata), self.value)
+
     def test_native_source_build_cannot_disappear(self):
         root = self.fixture()
         path = root/'Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborInterleavedTraining.cpp'

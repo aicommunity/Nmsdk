@@ -86,7 +86,8 @@ def contract(source, tools):
         need(set(row) == {'workspace_path', 'canonical_lf_bytes', 'canonical_lf_sha256'} and type(row['canonical_lf_bytes']) is int and
              row['canonical_lf_bytes'] > 0 and re.fullmatch('[0-9a-f]{64}', row['canonical_lf_sha256']) is not None, 'tools_record')
     for name in (SOURCE_NAME, FULL_NAME):
-        need((source / name).read_bytes().replace(b'\r\n', b'\n') == git(CACHE / 'Bin', 'show', BIN + ':' + name[4:]), 'source_configuration_changed')
+        published = git(CACHE / 'Bin', 'show', BIN + ':' + name[4:])
+        need((source / name).read_bytes().replace(b'\r\n', b'\n') == published.replace(b'\r\n', b'\n'), 'source_configuration_changed')
     config, full = read(source / SOURCE_NAME), read(source / FULL_NAME)
     need(config['new_pulse_source'] == PULSE and config['CPP_namespace_files'] == 618 and
          config['interleaved_fixture_count'] == 30 and config['future_targeted_count'] == 21 and
@@ -133,7 +134,7 @@ def admit_source(value, source, producer):
     paths = (Path(producer), Path(producer).with_name('packet_readiness_runtime_contract.py'))
     for row, path in zip(value['metadata_tools']['records'], paths):
         need(source_record(path.parent, path.name) == dict(row, workspace_path=path.name), 'metadata_tool_changed')
-        need(git(CACHE, 'show', value['metadata_tools']['root_commit'] + ':' + row['workspace_path']) == path.read_bytes().replace(b'\r\n', b'\n'), 'metadata_tool_not_published')
+        need(git(CACHE, 'show', value['metadata_tools']['root_commit'] + ':' + row['workspace_path']).replace(b'\r\n', b'\n') == path.read_bytes().replace(b'\r\n', b'\n'), 'metadata_tool_not_published')
     return dict(compiled_root_commit=ROOT, metadata_tools=value['metadata_tools'], gate_producer=record(paths[0]),
                 contract_helper=record(paths[1]), original_compiled_SDK_not_modified=True)
 
