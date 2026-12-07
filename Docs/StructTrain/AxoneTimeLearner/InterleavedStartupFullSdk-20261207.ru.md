@@ -54,3 +54,34 @@ cohort output учитывается по фактическому первом�
 На момент объявления новый SDK не подготовлен, компиляция не начата,
 306 имён не перечислены из нового exe и17 тестов не исполнены.
 Протокол P8-interleaved-startup-full-sdk-v1 хранится в Bin/Configs.
+
+## Завершённые source-preflight и подготовка
+
+Producer/compiled root d23db61ea8a51d341b88c1be1fb756560437b141,
+Bin512fd636, Pulse20ba64b2. Preflight подтвердил615 точных файлов,
+полный declared inventory306,26 interleaved имён и17 адресных тестов,
+принятый proof305, PowerShell/build profile и все48 дополнительных blobs.
+Это проверка деклараций по Git, не перечисление из нового exe.
+Job881f1414 естественно закрылся с0 за55.4649658с; proof31364B,
+SHA2564b6e6d856ec631f6182ea2162c1839184a7b1a22468448ec6534c280ed2ad77e.
+
+SDK C:\Projects\nmsdk-axone-sdks\d23db61e фактически создан и проверен:
+все615 физических файлов совпали с принятой проекцией,48 ранее отсутствовавших
+путей проверены после checkout, шесть прежних SDK сохранены. Preparation
+Jobca4c5051 естественно закрыт с0 за144.7464466с; proof9703B,
+SHA2566230034cd6dc6182971a59b85280ecebee25116cf29a5049b5e903085f00f4b7.
+
+Первый полный build запущен отдельно: worker12620,
+creation134410942435370649,Job8e323439,8GiB/64 процесса/21600с.
+Build/runtime/evidence имеют суффикс d23db61e-axone-startup-release-01.
+Наличие этого worker не означает успешной компиляции или Native.
+Закрытые source/prepare результаты и immutable build request/limits
+сохранены в Attempts/startup-sdk-source-306:21 технический файл106819B,
+manifest7917B,SHA2566881e10640ee3d2faa86b6deef878c0ef562979257db2df8ae34f73df5df9ace.
+Full build и17 физических проверок ещё открыты.
+
+Отдельный [аудит единицы чередования](InterleavingGranularityAudit-20261207.ru.md)
+различает фактический safe_algorithm_step и strict_window_round_robin.
+Исправление Start не подтверждает переключение после каждого физического
+окна. Эту границу требуется сохранить в будущих научных конфигурациях
+и измерении стоимости; активная сборка и старые опыты не меняются.
