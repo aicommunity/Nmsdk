@@ -1,0 +1,4608 @@
+{
+  "kind": "axone_packet_ready_sdk322_full_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "phase": "targeted_native_and_science_still_required",
+  "qualification_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-1d0ef89c-dd5a-4486-973e-ca22413a0ebc",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411202244591578",
+      "exit_filetime": "134411202643816627",
+      "kernel_time_100ns": "12187500",
+      "user_time_100ns": "10312500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 39.97602229996119
+  },
+  "qualification": {
+    "kind": "axone_packet_ready_sdk322_source_preflight",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "compiler_started": false,
+    "SDK_prepared": false,
+    "compiled_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+    "cpp_namespace_files": 618,
+    "required_linked_inventory_count": 344,
+    "targeted_native_count": 21,
+    "expected_test_ids": [
+      "AxoneArborFeedbackCohortCheck.AdmissionDoesNotAuthorizeAForeignPrivateDelayRevision",
+      "AxoneArborFeedbackCohortCheck.AnAdmissionCannotAuthorizeAnotherController",
+      "AxoneArborFeedbackCohortCheck.BothReceiverSessionsStartAndReadActualSelectedReceiverActivity",
+      "AxoneArborFeedbackCohortCheck.BothTeacherSessionsStartAndTheFirstWindowReadsDeliveredFeedback",
+      "AxoneArborFeedbackCohortCheck.ChangedTeacherProfilesCannotBeNormalizedAway",
+      "AxoneArborFeedbackCohortCheck.DetachedAdmissionsExpireBeforeDereferencingRemovedControllers",
+      "AxoneArborFeedbackCohortCheck.DuplicateHelperPrefixesFailBeforeAnyInsertion",
+      "AxoneArborFeedbackCohortCheck.ExplicitInterruptionPreservesTheActualPartialLocalWindow",
+      "AxoneArborFeedbackCohortCheck.ForeignRootMembershipIsRetainedAndRequiresRecovery",
+      "AxoneArborFeedbackCohortCheck.InvalidFeedbackTargetCountAndDelayFailBeforeInsertion",
+      "AxoneArborFeedbackCohortCheck.LegacyBindingsDoNotGainAParticipantWhitelistBypass",
+      "AxoneArborFeedbackCohortCheck.NestedSchedulerChangesAreRejectedWithUnchangedObjectIdentities",
+      "AxoneArborFeedbackCohortCheck.OwnsEightTeacherRostersOnTheOriginalTree",
+      "AxoneArborFeedbackCohortCheck.OwnsFourTeacherRostersAndRetainsEveryReceiver",
+      "AxoneArborFeedbackCohortCheck.OwnsOneTeacherRosterWithoutChangingOriginalWaveforms",
+      "AxoneArborFeedbackCohortCheck.OwnsSixteenTeacherRostersWithOneWholePacketSource",
+      "AxoneArborFeedbackCohortCheck.OwnsTwoTeacherRostersBeforeAllControllers",
+      "AxoneArborFeedbackCohortCheck.ReboundFeedbackRoutesInvalidateTheRealRoster",
+      "AxoneArborFeedbackCohortCheck.RemovedHelpersAreRejectedBeforeFollowingTheirOldPointers",
+      "AxoneArborFeedbackCohortCheck.SixteenReceiverFeedbackRostersPreserveTheFullArbor",
+      "AxoneArborFeedbackCohortCheck.TheActualRouteOrderCannotBeSubstitutedInBindings",
+      "AxoneArborFeedbackCohortCheck.TwoReceiverFeedbackRostersUseTheirOwnPhysicalOutputs",
+      "AxoneArborFeedbackCohortCheck.WholeDetachmentRefusesAnOpenLocalWindow",
+      "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection",
+      "AxoneArborInterleavedTrainingCheck.AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment",
+      "AxoneArborInterleavedTrainingCheck.AForeignUnselectedReceiverEditIsRejectedBetweenWindows",
+      "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+      "AxoneArborInterleavedTrainingCheck.ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+      "AxoneArborInterleavedTrainingCheck.ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+      "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DuplicateAndUnknownReceiverPlansFailBeforeMutation",
+      "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+      "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+      "AxoneArborInterleavedTrainingCheck.ForeignReceiverUninitializationIsNeverRepairedByPacketSelection",
+      "AxoneArborInterleavedTrainingCheck.ForeignUnreadyPacketIsRejectedWithoutNativeRebuild",
+      "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+      "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+      "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+      "AxoneArborInterleavedTrainingCheck.NativeDatasetRebuildRestoresReadinessWithoutResettingPhysicalPeers",
+      "AxoneArborInterleavedTrainingCheck.OneLocalRecipientUsesRealTeacherFeedback",
+      "AxoneArborInterleavedTrainingCheck.OneManagedRecipientReachesTheFreshPassiveBarrier",
+      "AxoneArborInterleavedTrainingCheck.OwnedPacketSelectionRebuildsSourceAndPreservesPeersBeforeAnyPresentation",
+      "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+      "AxoneArborInterleavedTrainingCheck.PassiveNsInterleavingDoesNotInventAReceivingBankWrite",
+      "AxoneArborInterleavedTrainingCheck.PassiveRsInterleavingDoesNotInventAReceivingBankWrite",
+      "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+      "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+      "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+      "AxoneArborInterleavedTrainingCheck.TheJointBarrierRejectsAReceiverChangeAfterTrainingHelpersAreRemoved",
+      "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+      "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+      "AxoneArborLocalRetentionCheck.ChangedOtherThresholdStopsBeforeAnotherPresentation",
+      "AxoneArborLocalRetentionCheck.DuplicateRetainedRecipientsAreRejected",
+      "AxoneArborLocalRetentionCheck.EightRecipientsKeepTheirOriginalInputs",
+      "AxoneArborLocalRetentionCheck.FourRecipientsRunOnePhysicalNetwork",
+      "AxoneArborLocalRetentionCheck.FrozenPlasticityStillMeasuresFiveCompleteWindows",
+      "AxoneArborLocalRetentionCheck.OmittedActualRecipientIsRejectedBeforeLocalLearning",
+      "AxoneArborLocalRetentionCheck.OneTeacherDrivenSessionUsesActualFeedback",
+      "AxoneArborLocalRetentionCheck.OtherReceiverMutationDuringAWindowRejectsTheMeasuredRun",
+      "AxoneArborLocalRetentionCheck.ReceiverFeedbackSupportsSixteenRecipients",
+      "AxoneArborLocalRetentionCheck.ReceiverFeedbackUsesTheSelectedOutputWithTwoRecipients",
+      "AxoneArborLocalRetentionCheck.SixteenRecipientsKeepTheirOriginalIdentities",
+      "AxoneArborLocalRetentionCheck.TheSelectedReceiverCannotBeDeclaredAsRetained",
+      "AxoneArborLocalRetentionCheck.TwoRecipientsKeepTheUnselectedParameters",
+      "AxoneArborLocalSequenceCheck.AReplacedControllerIsNeverDeletedAsIfItWereTheOwnedController",
+      "AxoneArborLocalSequenceCheck.ATemporaryOutputCannotDisappearWhileDrivingAnOriginalSynapse",
+      "AxoneArborLocalSequenceCheck.AnUnchangedCallerPacketCannotMasqueradeAsAnotherDeclaredPattern",
+      "AxoneArborLocalSequenceCheck.AnUnselectedReceiverMutationStopsTheSequence",
+      "AxoneArborLocalSequenceCheck.CompletesEightTeacherSessionsWithoutLosingOldRecipients",
+      "AxoneArborLocalSequenceCheck.CompletesFourTeacherSessionsAndFreshJointReadout",
+      "AxoneArborLocalSequenceCheck.CompletesOneTeacherSessionAndRemovesItsHelpers",
+      "AxoneArborLocalSequenceCheck.CompletesSixteenTeacherSessionsWithExactPerReceiverCosts",
+      "AxoneArborLocalSequenceCheck.CompletesTwoTeacherSessionsOnTheOriginalTree",
+      "AxoneArborLocalSequenceCheck.ExplicitStopRecordsAnOpenWindowAndKeepsTheOriginalClock",
+      "AxoneArborLocalSequenceCheck.FrozenPlasticityStillRequiresAllFreshMeasurements",
+      "AxoneArborLocalSequenceCheck.InvalidPlansAreRejectedBeforeAnyAttachment",
+      "AxoneArborLocalSequenceCheck.MissingCallerResetDoesNotInventAPresentation",
+      "AxoneArborLocalSequenceCheck.OwnFeedbackInputPropertiesUseColonSeparatedIdentityPaths",
+      "AxoneArborLocalSequenceCheck.OwnHelperNameCollisionDoesNotReplaceAnyOriginalObject",
+      "AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesSixteenSequentialSessions",
+      "AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesTwoSequentialSessions",
+      "AxoneArborManagedSequenceCheck.ASharedStemChangeCannotBorrowTheOldTerminalRevision",
+      "AxoneArborManagedSequenceCheck.CompletesEightManagedSessionsWithExactPerReceiverCosts",
+      "AxoneArborManagedSequenceCheck.CompletesFourManagedSessionsAndFreshJointReadout",
+      "AxoneArborManagedSequenceCheck.CompletesOneManagedSessionAndKeepsItsActualTree",
+      "AxoneArborManagedSequenceCheck.CompletesSixteenManagedSessionsWithOneLiveController",
+      "AxoneArborManagedSequenceCheck.CompletesTwoManagedSessionsWithoutReplacingOldRecipients",
+      "AxoneArborManagedSequenceCheck.DetachmentRejectsAnOpenWindowWithoutClosingIt",
+      "AxoneArborManagedSequenceCheck.MissingResetDoesNotInventAnObservation",
+      "AxoneArborManagedSequenceCheck.RejectsDuplicateUnknownAndLocalSessionPlansBeforeMutation",
+      "AxoneArborManagedSequenceCheck.UnselectedRecipientChangeStopsBeforeAnotherMeasurement",
+      "AxoneArborRecognitionCaptureCheck.AChangedSourceProfileBetweenQueueAndResetIsRejected",
+      "AxoneArborRecognitionCaptureCheck.ACompletedWindowIdentityCannotBeReused",
+      "AxoneArborRecognitionCaptureCheck.AFailedRawSinkPreservesANegativePartialObservation",
+      "AxoneArborRecognitionCaptureCheck.AForeignReceiverChangeInvalidatesTheJointWindow",
+      "AxoneArborRecognitionCaptureCheck.AReinitializedNativeZoneCannotReuseTheQueuedObservation",
+      "AxoneArborRecognitionCaptureCheck.CapturesEightReceiversFromOneOrdinaryPacket",
+      "AxoneArborRecognitionCaptureCheck.CapturesFourReceiversFromOneOrdinaryPacket",
+      "AxoneArborRecognitionCaptureCheck.CapturesOneReceiverWithoutChangingPhysics",
+      "AxoneArborRecognitionCaptureCheck.CapturesSixteenReceiversFromOneOrdinaryPacket",
+      "AxoneArborRecognitionCaptureCheck.CapturesTwoReceiversInOneWindowWithDifferentLabels",
+      "AxoneArborRecognitionCaptureCheck.ClosingAPartialWindowDoesNotInventMissingSamples",
+      "AxoneArborRecognitionCaptureCheck.DoesNotCallAPreservedDynamicsWindowAnIndependentTrial",
+      "AxoneArborRecognitionCaptureCheck.FreshWindowsPreserveAnAdvancingAbsoluteClock",
+      "AxoneArborRecognitionCaptureCheck.NativeEventBudgetCountsActualGeneratorAndReceiverHistories",
+      "AxoneArborRecognitionCaptureCheck.NativeHistoryGrowthConsumesItsDeclaredScalarBudget",
+      "AxoneArborRecognitionCaptureCheck.RecordsActualActiveReceiverHistoriesAndThresholdPotential",
+      "AxoneArborRecognitionCaptureCheck.RejectsAReceiverSpecificSourceSampleOrRunIdentity",
+      "AxoneArborRecognitionCaptureCheck.RejectsDifferentPacketsForReceiversOfOneSource",
+      "AxoneArborRecognitionCaptureCheck.RejectsInsufficientBaseScalarBudgetBeforeArming",
+      "AxoneArborRecognitionCaptureCheck.RejectsOmittedReorderedAndUnknownReceiversWithoutMutation",
+      "AxoneArborRecognitionCaptureCheck.RequiresActualThresholdPotentialAndFullPhysicalSomas",
+      "AxoneArborRecognitionCaptureCheck.RequiresAnExplicitWholeRootResetAfterQueue",
+      "AxoneArborRecognitionCaptureCheck.SourceAndTreeResetDoNotStandInForAWholeRootReset",
+      "AxoneArborRecognitionCaptureCheck.WrongActualSourceTicksCannotProduceValidObservations",
+      "AxoneArborSharedTrainingCheck.AForeignResetCannotBeHiddenByIdenticalPhysicalParameters",
+      "AxoneArborSharedTrainingCheck.AJournalCannotRecursivelyStartAnotherPhysicalAttempt",
+      "AxoneArborSharedTrainingCheck.APathWithOnlyOneActualReceiverIsNotShared",
+      "AxoneArborSharedTrainingCheck.AWholeCalibrationPairMustFitBeforeTheFirstAttempt",
+      "AxoneArborSharedTrainingCheck.BusySharedAuthorityStopsWithoutAnyNativeWindow",
+      "AxoneArborSharedTrainingCheck.DuplicateAndOffGridPathsFailBeforeCalculation",
+      "AxoneArborSharedTrainingCheck.EightRecipientsKeepTheirWholeNativeMatrices",
+      "AxoneArborSharedTrainingCheck.EveryActualReceiverMustHaveAFrozenCriterion",
+      "AxoneArborSharedTrainingCheck.FailedRawSinkRetainsTheFailedTransactionAndWholeReservation",
+      "AxoneArborSharedTrainingCheck.ForeignThresholdEditRevokesTheSearchBeforeAnotherWindow",
+      "AxoneArborSharedTrainingCheck.FourRecipientsKeepTheirWholeNativeMatrices",
+      "AxoneArborSharedTrainingCheck.MissingExternalJournalFailsBeforeCalculation",
+      "AxoneArborSharedTrainingCheck.OmittedActualReceiversCannotBeHiddenByTheCallerRoster",
+      "AxoneArborSharedTrainingCheck.ParameterUniformityDoesNotMasqueradeAsRelativeTickTransfer",
+      "AxoneArborSharedTrainingCheck.RelativeSearchCanCommitOnlyANativeStrictImprovement",
+      "AxoneArborSharedTrainingCheck.SixteenRecipientsKeepTheirWholeNativeMatrices",
+      "AxoneArborSharedTrainingCheck.TestCannotChooseAnySearchMove",
+      "AxoneArborSharedTrainingCheck.TheWholeSearchBudgetIsNotResetAfterRejection",
+      "AxoneArborSharedTrainingCheck.TwoRecipientsKeepTheirWholeNativeMatrices",
+      "AxoneArborSharedTrainingCheck.UniformControlCanCommitWithoutBecomingARecognitionCertificate",
+      "AxoneArborSharedTrainingCheck.UniformParameterShiftIsDeclaredAsASeparateControl",
+      "AxoneArborTrainingBindingCheck.BindsTheEighthReceiverWithoutChangingOldWaveforms",
+      "AxoneArborTrainingBindingCheck.BindsTheFourthReceiverWithoutReinitializingOldRoots",
+      "AxoneArborTrainingBindingCheck.BindsTheSecondReceiverOnItsActualPrivateTerminals",
+      "AxoneArborTrainingBindingCheck.BindsTheSixteenthReceiverAtTheExistingSourceAndClock",
+      "AxoneArborTrainingBindingCheck.DetachReleasesTheOriginalDelayAuthorityForTheNextController",
+      "AxoneArborTrainingBindingCheck.DoesNotResetAnAlreadyRunningPacketToCreateABoundary",
+      "AxoneArborTrainingBindingCheck.DoesNotRewireThePrimaryTreeOutputIntoASectionAlias",
+      "AxoneArborTrainingBindingCheck.LocalControllerUsesTheSameExistingAuthorityWithoutTrainingOnAttach",
+      "AxoneArborTrainingBindingCheck.PreservesOneReceiverAndItsCompleteWaveform",
+      "AxoneArborTrainingBindingCheck.RejectsANameCollisionWithoutReplacingTheOldNeuron",
+      "AxoneArborTrainingBindingCheck.RejectsAnOmittedActualReceiverBeforeAddingAController",
+      "AxoneArborTrainingBindingCheck.RejectsAnUnknownRecipientWithoutCreatingPhysics",
+      "AxoneArborTrainingBindingCheck.RejectsDiagnosticVersionAndOutOfRangePhysicalLimits",
+      "AxoneArborTrainingBindingCheck.RejectsTerminalsActuallySharedWithAnotherReceiver",
+      "AxoneArborTrainingCohortCheck.ExistingSingleAttachmentDoesNotGainAPassiveRosterBypass",
+      "AxoneArborTrainingCohortCheck.ExplicitCancellationPreservesPartialSessionReportsAndClock",
+      "AxoneArborTrainingCohortCheck.ForeignRootMembershipDoesNotAuthorizeItsDeletion",
+      "AxoneArborTrainingCohortCheck.LocalControllersRemainUntrainedUntilExplicitFeedbackAndSessions",
+      "AxoneArborTrainingCohortCheck.OwnsEightControllersAndRetainsEveryReceiver",
+      "AxoneArborTrainingCohortCheck.OwnsFourControllersAndPreservesTheFullPacket",
+      "AxoneArborTrainingCohortCheck.OwnsOneControllerWithoutReplacingTheArbor",
+      "AxoneArborTrainingCohortCheck.OwnsSixteenControllersAtTheOriginalSourceAndClock",
+      "AxoneArborTrainingCohortCheck.OwnsTwoIndependentTerminalAuthorities",
+      "AxoneArborTrainingCohortCheck.RefusesWholeDetachmentWhileOneWindowIsOpen",
+      "AxoneArborTrainingCohortCheck.RejectsAnOmittedActualReceiverBeforeAddingControllers",
+      "AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion",
+      "AxoneArborTrainingCohortCheck.RejectsSharedTerminalsWithoutAcquiringAnyAuthority",
+      "AxoneArborTrainingCohortCheck.RemovedControllerCannotBeFollowedThroughAStalePointer",
+      "AxoneArborTrainingCohortCheck.RollsBackEarlierInsertionsWhenALaterControllerFails",
+      "AxoneLocalPhysicalCheck.ChangedFeedbackRouteDuringAWindowInvalidatesTheLocalObservation",
+      "AxoneLocalPhysicalCheck.ChangedTeacherDatasetDelayIsRejectedByRevisionObservers",
+      "AxoneLocalPhysicalCheck.ChangedTeacherPulseWidthIsRejectedByRevisionObservers",
+      "AxoneLocalPhysicalCheck.CoordinatorMustResetActualFeedbackNodesBeforeEachPresentation",
+      "AxoneLocalPhysicalCheck.FrozenManuallyAlignedControlNeedsItsOwnFreshFinalVerification",
+      "AxoneLocalPhysicalCheck.FrozenPlasticityRetainsPhysicalDelaysDespiteMeasuredLocalProposals",
+      "AxoneLocalPhysicalCheck.FullReferenceActivityIdentityTrace",
+      "AxoneLocalPhysicalCheck.FullReferenceTeacherIdentityTrace",
+      "AxoneLocalPhysicalCheck.IdenticalPlasticPathsRemainIdenticalWithACommonDeliveredTeacher",
+      "AxoneLocalPhysicalCheck.LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry",
+      "AxoneLocalPhysicalCheck.NormalizedTeacherFrequencyStillRequiresActualOneShotState",
+      "AxoneLocalPhysicalCheck.PhysicalTeacherUpdatesOnlyThePrivateNonreferenceDelay",
+      "AxoneLocalPhysicalCheck.ReboundFeedbackInputIsRejectedByRevisionObservers",
+      "AxoneLocalPhysicalCheck.ReceiverActivityModeKeepsSilenceWithoutInventingATeacher",
+      "AxoneLocalPhysicalCheck.RevisionObserverActivityIdentityTrace",
+      "AxoneLocalPhysicalCheck.RevisionObserverTeacherIdentityTrace",
+      "AxoneLocalTimingRule.AntiCausalTeacherArrivalPairMatchesDeclaredKernel",
+      "AxoneLocalTimingRule.ArrivalOnlyInputDoesNotInventFeedback",
+      "AxoneLocalTimingRule.CausalArrivalTeacherPairMatchesDeclaredKernel",
+      "AxoneLocalTimingRule.CoincidentEventsIncludeTheirPairExactlyOnce",
+      "AxoneLocalTimingRule.DeclaredFeedbackLatencyCompensatesTheTeacherPath",
+      "AxoneLocalTimingRule.ExactDecayIsConsistentAcrossNativeTickRefinement",
+      "AxoneLocalTimingRule.InvalidClockAndRepeatedTickLeaveTheTracesUnchanged",
+      "AxoneLocalTimingRule.MultipleArrivalsContributeWithoutSelectingAnOrdinal",
+      "AxoneLocalTimingRule.RejectsInvalidParametersAndDynamicsResetTime",
+      "AxoneLocalTimingRule.VeryLongSilenceDecaysWithoutInfTimesZero",
+      "AxoneLocalTimingRule.ZeroLearningRateKeepsObservableTracesWithoutAnEdit",
+      "AxoneManagedTrainingCheck.AlreadyAlignedEngineeringGraphNeedsFreshPassAndLosesCertificateAfterMutation",
+      "AxoneManagedTrainingCheck.CancellationReleasesAuthorityAndRetainsNetworkOwnedPhysics",
+      "AxoneManagedTrainingCheck.CompleteAttemptKeepsFullPacketsAndSeparatesFreshVerification",
+      "AxoneManagedTrainingCheck.CoordinatorMustResetBeforeEveryArmedPresentation",
+      "AxoneManagedTrainingCheck.ExistingPrivateDelayAuthorityRejectsSecondManagedController",
+      "AxoneManagedTrainingCheck.MinimumBudgetPreservesCompleteFreshNegativePassWithoutEditing",
+      "AxoneManagedTrainingCheck.PatternMutationStopsPhysicalObservationAndCannotCreateCertificate",
+      "AxoneManagedTrainingCheck.ResistanceSearchRetainsOneSynapseAndFixedReference",
+      "AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits",
+      "AxoneNativeProbeCheck.DetectsActualTreeParameterMutationDuringTrial",
+      "AxoneNativeProbeCheck.DetectsDatasetPatternMutationDuringTrial",
+      "AxoneNativeProbeCheck.DetectsRootResetInsideAnArmedTrial",
+      "AxoneNativeProbeCheck.DuplicateAndSkippedSamplesCannotBecomeCompleteObservations",
+      "AxoneNativeProbeCheck.FreshPhysicalVerificationRejectsUnsynchronizedSelectedResponses",
+      "AxoneNativeProbeCheck.IncompleteWindowAndSinkFailureCannotEstablishReference",
+      "AxoneNativeProbeCheck.RejectsReceiverBankConnectedToUpstreamSource",
+      "AxoneNativeProbeCheck.RejectsWrongProtocolAndReusedTrialBeforeObservation",
+      "AxoneNativeProbeCheck.ReportsSharedChannelIntegrationBoundsForBothPilotCapacities",
+      "AxonePrivateMutationLocalCheck.ActualTeacherDrivenDelayUpdatesIssueReceiptsWithoutResettingHistory",
+      "AxonePrivateMutationLocalCheck.FrozenPlasticityDoesNotIssueAnEditReceipt",
+      "AxonePrivateMutationManagedCheck.AForeignParameterEditDoesNotCreateATrustedReceipt",
+      "AxonePrivateMutationManagedCheck.ANewExplicitSessionDoesNotReuseTheOldSessionSerial",
+      "AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain",
+      "AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain",
+      "AxonePrivateMutationManagedCheck.EditingAReportCopyCannotAuthorizeOrChangeTheLiveReceipt",
+      "AxonePrivateMutationManagedCheck.ExplicitCancellationRetainsAlreadyCommittedHistory",
+      "AxonePrivateMutationManagedCheck.PassiveNsExactDoesNotInventAReceivingBankMutation",
+      "AxonePrivateMutationManagedCheck.PassiveRsExactDoesNotInventAReceivingBankMutation",
+      "AxonePrivateMutationManagedCheck.RealNsDelayEditsHaveContiguousImmutableReceipts",
+      "AxonePrivateMutationManagedCheck.RealRsDelayEditsPreserveTheReceivingReference",
+      "AxonePrivatePeerContinuationCheck.AFinalVerificationPassRemainsUnsplitAtTheSafeBoundary",
+      "AxonePrivatePeerContinuationCheck.AForeignPrivateTerminalEditCannotBeRebasedAsTheActorsWrite",
+      "AxonePrivatePeerContinuationCheck.AForeignSourceChangeCannotIssueAPeerWitness",
+      "AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+      "AxonePrivatePeerContinuationCheck.ActualReceiverFeedbackNeedsNoTeacherToResumeAPausedPeer",
+      "AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+      "AxonePrivatePeerContinuationCheck.AlternatingTeacherStepsKeepHistoriesBudgetsAndFractionalDelays",
+      "AxonePrivatePeerContinuationCheck.AnOpenWindowRefusesSealingWithoutStoppingThePresentation",
+      "AxonePrivatePeerContinuationCheck.CancellationKeepsTheActualPrivatePhysicsAndClosesOwnedSessions",
+      "AxonePrivatePeerContinuationCheck.ManagedNsRoundsRetainTheOriginalReferencesAndSearchBudget",
+      "AxonePrivatePeerContinuationCheck.ManagedRsRoundsRetainTheOriginalReferencesAndSearchBudget",
+      "AxonePrivatePeerContinuationCheck.PassiveNsExactResumesThePeerWithoutInventingABankWrite",
+      "AxonePrivatePeerContinuationCheck.PassiveRsExactResumesThePeerWithoutInventingABankWrite",
+      "AxonePrivatePeerContinuationCheck.RequiresBothOriginalReferenceCapturesBeforeAnyPrivateStep",
+      "AxoneReceiverEdit.ForeignSynapseOutputConsumerRejectsBankReplacement",
+      "AxoneReceiverEdit.LeaseLossAfterApplyRestoresCompleteOldIdentityAndLinks",
+      "AxoneReceiverEdit.MissingLeaseCheckCannotApplyEvenNoOp",
+      "AxoneReceiverEdit.NoOpDoesNotRebuildPhysicalGraph",
+      "AxoneReceiverEdit.RejectsUnsafeResistanceBeforeWritingLiveReceiver",
+      "AxoneReceiverEdit.ResistanceEditUsesActualExternalPortsAndKeepsReference",
+      "AxoneReceiverEdit.StaleRevisionAndChangedReferenceAreRejected",
+      "AxoneReceiverEdit.SynapseCountEditPreservesSharedSourceOtherReceiverAndFixedReference",
+      "AxoneTimeLearner.FactoryHasNoPhysicalChildrenAndRejectsMissingBindings",
+      "AxoneTimeLearner.ManagedTerminalAlignmentRequiresFreshVerification",
+      "AxoneTimeLearner.PresentationBudgetTerminatesBeforeAnotherPhysicalRun",
+      "AxoneTimeLearner.RejectsForeignTerminalConsumer",
+      "AxoneTimeLearner.RejectsSourceProfileMutationDuringObservation",
+      "AxoneTimeLearner.RejectsUnsupportedVersionAndSubTickDelayLimit",
+      "AxoneTimeLearner.RequiresExternalResetAndRejectsResetInsideObservation",
+      "AxoneTimeLearner.TerminalDelayLeaseIsExclusiveAndReleasedByCancellation",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span100_ns_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span100_rs_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span200_ns_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span200_rs_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span25_ns_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span25_rs_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span480_ns_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span480_rs_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span50_ns_r2_relative",
+      "OriginalM4/AxoneArborRecognitionM4Check.CapturesTheOriginalM4PacketForAllActualReceivers/span50_rs_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_ns_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_ns_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_ns_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_ns_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_ns_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_ns_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_ns_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_ns_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_rs_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_rs_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_rs_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_rs_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_rs_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_rs_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_rs_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span100_rs_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_ns_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_ns_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_ns_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_ns_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_ns_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_ns_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_ns_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_ns_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_rs_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_rs_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_rs_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_rs_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_rs_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_rs_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_rs_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span200_rs_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_rs_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_rs_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_rs_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_rs_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_rs_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_rs_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_rs_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_rs_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_ns_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_ns_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_ns_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_ns_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_ns_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_ns_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_ns_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_ns_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_rs_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_rs_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_rs_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_rs_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_rs_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_rs_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_rs_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span480_rs_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_ns_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_ns_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_ns_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_ns_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_ns_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_ns_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_ns_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_ns_r8_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_rs_r16_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_rs_r16_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_rs_r2_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_rs_r2_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_rs_r4_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_rs_r4_uniform",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_rs_r8_relative",
+      "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span50_rs_r8_uniform"
+    ],
+    "targeted_native_test_ids": [
+      "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection",
+      "AxoneArborInterleavedTrainingCheck.AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment",
+      "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+      "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+      "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+      "AxoneArborInterleavedTrainingCheck.ForeignReceiverUninitializationIsNeverRepairedByPacketSelection",
+      "AxoneArborInterleavedTrainingCheck.ForeignUnreadyPacketIsRejectedWithoutNativeRebuild",
+      "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+      "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+      "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+      "AxoneArborInterleavedTrainingCheck.NativeDatasetRebuildRestoresReadinessWithoutResettingPhysicalPeers",
+      "AxoneArborInterleavedTrainingCheck.OwnedPacketSelectionRebuildsSourceAndPreservesPeersBeforeAnyPresentation",
+      "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+      "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+      "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+      "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+      "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+      "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets"
+    ],
+    "old_checkout_paths_verified": 48,
+    "all_seven_reference_sources_unchanged": true,
+    "build_profile_exactly_retained": true
+  },
+  "preparation_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-4b73b32d-5f3c-4287-a554-37c62cd49163",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411202644616471",
+      "exit_filetime": "134411203939341005",
+      "kernel_time_100ns": "17968750",
+      "user_time_100ns": "14843750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 129.53432350000367
+  },
+  "preparation": {
+    "kind": "axone_packet_ready_sdk322_preparation",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "sdk": "C:\\Projects\\nmsdk-axone-sdks\\686dbaf1",
+    "compiled_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+    "repositories": [
+      {
+        "path": "",
+        "head": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+        "repo": "root"
+      },
+      {
+        "path": "Bin",
+        "head": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+        "repo": "bin"
+      },
+      {
+        "path": "Libraries/Nmsdk-PulseLib",
+        "head": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+        "repo": "pulse"
+      },
+      {
+        "path": "Rdk",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "repo": "rdk"
+      }
+    ],
+    "cpp_namespace_files": 618,
+    "restored_paths_checked": 48,
+    "reference_sources": {
+      "2d04abb4": {
+        "root": {
+          "head": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "61873bfec8ad0490a4e1047a2d0461b5213cbd34",
+          "head": "61873bfec8ad0490a4e1047a2d0461b5213cbd34",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "67de11685dbbdbf6da35a5507b976c165af7474a",
+          "head": "67de11685dbbdbf6da35a5507b976c165af7474a",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        }
+      },
+      "4429c5d8": {
+        "root": {
+          "head": "4429c5d86a709e7a4d0b319f7756944dc9347958",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "f89e1e6380397e0a215de0a2dd189cd0517cf101",
+          "head": "f89e1e6380397e0a215de0a2dd189cd0517cf101",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "67de11685dbbdbf6da35a5507b976c165af7474a",
+          "head": "67de11685dbbdbf6da35a5507b976c165af7474a",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        }
+      },
+      "3fad7436": {
+        "root": {
+          "head": "3fad74364933325d415c4dc6bfb25d9ec74f8eb8",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "7503ce730f6a331a6d15e48377cbaf0515bd4cb6",
+          "head": "7503ce730f6a331a6d15e48377cbaf0515bd4cb6",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "67de11685dbbdbf6da35a5507b976c165af7474a",
+          "head": "67de11685dbbdbf6da35a5507b976c165af7474a",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        }
+      },
+      "732244a2": {
+        "root": {
+          "head": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "331895515599e89e078d024c72b0e01ed5c1d2f8",
+          "head": "331895515599e89e078d024c72b0e01ed5c1d2f8",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "5deec1eb16e72b866f702d6f9cc9eaf570f09d14",
+          "head": "5deec1eb16e72b866f702d6f9cc9eaf570f09d14",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        }
+      },
+      "ce7def2e": {
+        "root": {
+          "head": "ce7def2ee29790f77d791f5d43e3da7780ab3fb6",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "fa248e813724ed31e1b98f4f06b2e41fc9cf3586",
+          "head": "fa248e813724ed31e1b98f4f06b2e41fc9cf3586",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "dac76e0d8e58ebc64d472ae2fe64af8a8ee04d8a",
+          "head": "dac76e0d8e58ebc64d472ae2fe64af8a8ee04d8a",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        }
+      },
+      "b80d969b": {
+        "root": {
+          "head": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "341a9295274abf523b6cb009912b87c7aa151e26",
+          "head": "341a9295274abf523b6cb009912b87c7aa151e26",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "e97098bbb2110162163e4407aaa6f45a433c2467",
+          "head": "e97098bbb2110162163e4407aaa6f45a433c2467",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "daaf283632517911c08d8544b871b82e5a751945",
+          "head": "daaf283632517911c08d8544b871b82e5a751945",
+          "status": ""
+        }
+      },
+      "d23db61e": {
+        "root": {
+          "head": "d23db61ea8a51d341b88c1be1fb756560437b141",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "512fd6363bc836cc16e9f70622ac94797b93913f",
+          "head": "512fd6363bc836cc16e9f70622ac94797b93913f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "20ba64b25c398c3c7c57d77d3eebcd8b6073463e",
+          "head": "20ba64b25c398c3c7c57d77d3eebcd8b6073463e",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        }
+      }
+    }
+  },
+  "build_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-47b912bc-040a-4d76-94be-e883792570e7",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411203940100265",
+      "exit_filetime": "134411239023594527",
+      "kernel_time_100ns": "26562500",
+      "user_time_100ns": "23281250"
+    },
+    "job_pids_after_main_signal": [
+      4156
+    ],
+    "descendants_at_main_exit": [
+      4156
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 3508.471243100008
+  },
+  "build_result": {
+    "kind": "axone_packet_ready_sdk322_full_build",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "physical_tests_executed": 0,
+    "full_sdk_compiled": true,
+    "compiled_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+    "phase": "runtime_artifact_admission_targeted_native_and_science_still_required",
+    "build_root": "C:\\Projects\\nmsdk-axone-builds\\686dbaf1-axone-packet-ready-release-01",
+    "runtime_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\686dbaf1-axone-packet-ready-release-01",
+    "evidence_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-axone-packet-ready-686dbaf1-01",
+    "source_before": {
+      "root": {
+        "head": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+        "head": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+        "head": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    },
+    "build_profile_returncode": 0,
+    "required_linked_inventory": 344,
+    "targeted_native_count": 21,
+    "targeted_native_test_ids": [
+      "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection",
+      "AxoneArborInterleavedTrainingCheck.AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment",
+      "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+      "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+      "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+      "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+      "AxoneArborInterleavedTrainingCheck.ForeignReceiverUninitializationIsNeverRepairedByPacketSelection",
+      "AxoneArborInterleavedTrainingCheck.ForeignUnreadyPacketIsRejectedWithoutNativeRebuild",
+      "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+      "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+      "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+      "AxoneArborInterleavedTrainingCheck.NativeDatasetRebuildRestoresReadinessWithoutResettingPhysicalPeers",
+      "AxoneArborInterleavedTrainingCheck.OwnedPacketSelectionRebuildsSourceAndPreservesPeersBeforeAnyPresentation",
+      "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+      "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+      "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+      "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+      "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+      "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets"
+    ],
+    "physical_bank_conditions": 12,
+    "auxiliaries_at_build_worker_exit": [
+      4156
+    ],
+    "auxiliary_natural_exit_wait_completed": false,
+    "all_seven_reference_sources_unchanged": true
+  },
+  "auxiliary_observer": {
+    "kind": "axone_packet_ready_sdk322_query_only_auxiliaries",
+    "finished": true,
+    "complete": true,
+    "auxiliaries": [
+      {
+        "pid": 4156,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203940786785",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203940786785",
+          "exit_filetime": "134411239023887019",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14180,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203943495951",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203943495951",
+          "exit_filetime": "134411203951084900",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4356,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203951132436",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203951132436",
+          "exit_filetime": "134411203953635228",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16952,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203956227521",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203956227521",
+          "exit_filetime": "134411203956633611",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 8892,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203961295864",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203961295864",
+          "exit_filetime": "134411203961779629",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 3808,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203964265449",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203964265449",
+          "exit_filetime": "134411203976236438",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 528,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203976282474",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203976282474",
+          "exit_filetime": "134411203978766526",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5480,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203981782743",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203981782743",
+          "exit_filetime": "134411203982092733",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 3732,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203987139873",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203987139873",
+          "exit_filetime": "134411203987477396",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16432,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411203989162382",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411203989162382",
+          "exit_filetime": "134411204001223467",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 6000,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204001274672",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204001274672",
+          "exit_filetime": "134411204003782369",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 672,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204007505764",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204007505764",
+          "exit_filetime": "134411204008048120",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 2636,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204012620634",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204012620634",
+          "exit_filetime": "134411204013153142",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 6284,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204014247501",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204014247501",
+          "exit_filetime": "134411204026906372",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 6928,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204026952812",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204026952812",
+          "exit_filetime": "134411204029397354",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 2016,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204033158468",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204033158468",
+          "exit_filetime": "134411204033727103",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13236,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204038268050",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204038268050",
+          "exit_filetime": "134411204038803332",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 10552,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204039919572",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204039919572",
+          "exit_filetime": "134411204053065284",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 14148,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204053108963",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204053108963",
+          "exit_filetime": "134411204055574328",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5712,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204058633661",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204058633661",
+          "exit_filetime": "134411204058975148",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16260,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204063789173",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204063789173",
+          "exit_filetime": "134411204064123500",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 15904,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204066243202",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204066243202",
+          "exit_filetime": "134411204079018332",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 7376,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204079062931",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204079062931",
+          "exit_filetime": "134411204081558913",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16900,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204089202632",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204089202632",
+          "exit_filetime": "134411204089650132",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 11124,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204092157142",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204092157142",
+          "exit_filetime": "134411204104813274",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 3000,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204104861376",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204104861376",
+          "exit_filetime": "134411204107302197",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 17276,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204115012908",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204115012908",
+          "exit_filetime": "134411204115472330",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4444,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204117925818",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204117925818",
+          "exit_filetime": "134411204125008926",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4584,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204125057559",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204125057559",
+          "exit_filetime": "134411204127532740",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13480,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204130494642",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204130494642",
+          "exit_filetime": "134411204130829890",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 17404,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204140622895",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204140622895",
+          "exit_filetime": "134411204141042098",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16624,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204146024092",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204146024092",
+          "exit_filetime": "134411204146533268",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13740,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204151020892",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204151020892",
+          "exit_filetime": "134411204151761860",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 6180,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204155874543",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204155874543",
+          "exit_filetime": "134411204156601169",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 6672,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204160797060",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204160797060",
+          "exit_filetime": "134411204161538230",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 17348,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204166166112",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204166166112",
+          "exit_filetime": "134411204166906181",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 7048,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204176433528",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204176433528",
+          "exit_filetime": "134411204177194358",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 7644,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204182011101",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204182011101",
+          "exit_filetime": "134411204182804424",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13796,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204186995367",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204186995367",
+          "exit_filetime": "134411204187758559",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13324,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204191671685",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204191671685",
+          "exit_filetime": "134411204192413685",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16204,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204197315478",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204197315478",
+          "exit_filetime": "134411204198048889",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5012,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204202020049",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204202020049",
+          "exit_filetime": "134411204202702966",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 14780,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204207579313",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204207579313",
+          "exit_filetime": "134411204208318311",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12988,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204212434698",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204212434698",
+          "exit_filetime": "134411204213195940",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 17144,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204217200783",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204217200783",
+          "exit_filetime": "134411204218010607",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 17164,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204222822375",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204222822375",
+          "exit_filetime": "134411204223549254",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 5628,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204227595977",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204227595977",
+          "exit_filetime": "134411204228351987",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 11064,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204233082592",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204233082592",
+          "exit_filetime": "134411204233805134",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4492,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204237745467",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204237745467",
+          "exit_filetime": "134411204238490156",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 6096,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204243390679",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204243390679",
+          "exit_filetime": "134411204244103492",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 9580,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204248116926",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204248116926",
+          "exit_filetime": "134411204248822051",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 6136,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204253782849",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204253782849",
+          "exit_filetime": "134411204254543174",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 6744,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204258510975",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204258510975",
+          "exit_filetime": "134411204259235689",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 17080,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204263990671",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204263990671",
+          "exit_filetime": "134411204264732671",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 15836,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204268718136",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204268718136",
+          "exit_filetime": "134411204269444398",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13612,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204274140656",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204274140656",
+          "exit_filetime": "134411204274921619",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 12008,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204278836122",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204278836122",
+          "exit_filetime": "134411204279538366",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 5072,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204284201397",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204284201397",
+          "exit_filetime": "134411204284942708",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13540,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204294546436",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204294546436",
+          "exit_filetime": "134411204295303671",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14240,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204304838041",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204304838041",
+          "exit_filetime": "134411204305570629",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16764,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204309629670",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204309629670",
+          "exit_filetime": "134411204310384065",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "468750"
+        }
+      },
+      {
+        "pid": 14676,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204320384372",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204320384372",
+          "exit_filetime": "134411204320806409",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5996,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204325319817",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204325319817",
+          "exit_filetime": "134411204325723995",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4576,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204330654476",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204330654476",
+          "exit_filetime": "134411204331057753",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13032,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204335765147",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204335765147",
+          "exit_filetime": "134411204336180095",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 296,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204340808501",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204340808501",
+          "exit_filetime": "134411204341217237",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 9124,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204346038430",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204346038430",
+          "exit_filetime": "134411204346466038",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 2088,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204356084610",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204356084610",
+          "exit_filetime": "134411204356550400",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13152,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204361118661",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204361118661",
+          "exit_filetime": "134411204361541004",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 15588,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204366528074",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204366528074",
+          "exit_filetime": "134411204366920375",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 1948,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204371495103",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204371495103",
+          "exit_filetime": "134411204371894227",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "468750"
+        }
+      },
+      {
+        "pid": 15660,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204381890983",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204381890983",
+          "exit_filetime": "134411204382294360",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 10620,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204391790077",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204391790077",
+          "exit_filetime": "134411204392218334",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 4196,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204402289650",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204402289650",
+          "exit_filetime": "134411204402706229",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12472,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204407354435",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204407354435",
+          "exit_filetime": "134411204407767485",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 17304,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204412410232",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204412410232",
+          "exit_filetime": "134411204412826147",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 1672,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204422836778",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204422836778",
+          "exit_filetime": "134411204423236689",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 8228,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204427861014",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204427861014",
+          "exit_filetime": "134411204428277838",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16848,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204438255113",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204438255113",
+          "exit_filetime": "134411204438670544",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 11920,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204443243586",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204443243586",
+          "exit_filetime": "134411204443681525",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 11160,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204453734858",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204453734858",
+          "exit_filetime": "134411204454144697",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16964,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204458674645",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204458674645",
+          "exit_filetime": "134411204459076279",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 16448,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204464079337",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204464079337",
+          "exit_filetime": "134411204464484629",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14448,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204469003275",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204469003275",
+          "exit_filetime": "134411204469413120",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12164,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204474039752",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204474039752",
+          "exit_filetime": "134411204474472676",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 15996,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204479491663",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204479491663",
+          "exit_filetime": "134411204479910475",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 8592,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204484486840",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204484486840",
+          "exit_filetime": "134411204484882391",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5676,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204489563295",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204489563295",
+          "exit_filetime": "134411204489999486",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 2964,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204494714250",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204494714250",
+          "exit_filetime": "134411204495191218",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 15916,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204499622970",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204499622970",
+          "exit_filetime": "134411204500057103",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 1960,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204501828456",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204501828456",
+          "exit_filetime": "134411204509143028",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 7216,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204509176060",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204509176060",
+          "exit_filetime": "134411204511709157",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 2832,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204515376647",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204515376647",
+          "exit_filetime": "134411204515911171",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4264,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204523281816",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204523281816",
+          "exit_filetime": "134411220098457337",
+          "kernel_time_100ns": "2187500",
+          "user_time_100ns": "1250000"
+        }
+      },
+      {
+        "pid": 9452,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204612399333",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204612399333",
+          "exit_filetime": "134411204635805515",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14212,
+        "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+        "creation_filetime": "134411204647309739",
+        "image_record": {
+          "bytes": 333976,
+          "sha256": "addacab18d298e89aa7efedba984448e06beec879160eb0b71927adc79fca811"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204647309739",
+          "exit_filetime": "134411204667885171",
+          "kernel_time_100ns": "1562500",
+          "user_time_100ns": "4687500"
+        }
+      },
+      {
+        "pid": 16308,
+        "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+        "creation_filetime": "134411204669909147",
+        "image_record": {
+          "bytes": 333976,
+          "sha256": "addacab18d298e89aa7efedba984448e06beec879160eb0b71927adc79fca811"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204669909147",
+          "exit_filetime": "134411229198889286",
+          "kernel_time_100ns": "10000000",
+          "user_time_100ns": "11718750"
+        }
+      },
+      {
+        "pid": 9232,
+        "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\mspdbsrv.exe",
+        "creation_filetime": "134411204677032020",
+        "image_record": {
+          "bytes": 183784,
+          "sha256": "331a019e700df58bf3be585393d11d98df6277971859eb6b27a30b1c12bd22a3"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204677032020",
+          "exit_filetime": "134411210721074893",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13296,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204762203715",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204762203715",
+          "exit_filetime": "134411204781305545",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 7200,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411204762269158",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411204762269158",
+          "exit_filetime": "134411204813641874",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13792,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208570035482",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208570035482",
+          "exit_filetime": "134411208589472866",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 3356,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208570085001",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208570085001",
+          "exit_filetime": "134411208584859545",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 17352,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208570144553",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208570144553",
+          "exit_filetime": "134411208589736360",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 7528,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208570208089",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208570208089",
+          "exit_filetime": "134411208589473071",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12176,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208570270450",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208570270450",
+          "exit_filetime": "134411208589704628",
+          "kernel_time_100ns": "625000",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 2800,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208570335246",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208570335246",
+          "exit_filetime": "134411208589804791",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 10956,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208585428665",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208585428665",
+          "exit_filetime": "134411208601762839",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 17332,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208589795650",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208589795650",
+          "exit_filetime": "134411208605979796",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 14672,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208589863484",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208589863484",
+          "exit_filetime": "134411208605961759",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5504,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208590020808",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208590020808",
+          "exit_filetime": "134411208606476062",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 7840,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208590091471",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208590091471",
+          "exit_filetime": "134411208606970727",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 11116,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208590156815",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208590156815",
+          "exit_filetime": "134411208592072346",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5540,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208594960480",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208594960480",
+          "exit_filetime": "134411208597053282",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12504,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208601028993",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208601028993",
+          "exit_filetime": "134411208602773356",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 7636,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208603908013",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208603908013",
+          "exit_filetime": "134411208606974409",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13044,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208605176345",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208605176345",
+          "exit_filetime": "134411208607791596",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 2572,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208606277844",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208606277844",
+          "exit_filetime": "134411208609258815",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13516,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208606448527",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208606448527",
+          "exit_filetime": "134411208608788674",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 6392,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411208606484380",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411208606484380",
+          "exit_filetime": "134411208608847374",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 11072,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220099327267",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220099327267",
+          "exit_filetime": "134411220122344334",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16512,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220122377580",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220122377580",
+          "exit_filetime": "134411220124917646",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13956,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220127941193",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220127941193",
+          "exit_filetime": "134411220128280255",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 14692,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220132930122",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220132930122",
+          "exit_filetime": "134411220133291914",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 15668,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220135098567",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220135098567",
+          "exit_filetime": "134411220146321473",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5780,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220148135503",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220148135503",
+          "exit_filetime": "134411220148676739",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14264,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220151394800",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220151394800",
+          "exit_filetime": "134411220163101810",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 8172,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220163139159",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220163139159",
+          "exit_filetime": "134411220165619516",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 3336,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220169029133",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220169029133",
+          "exit_filetime": "134411220169384381",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 8168,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411220174167809",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411220174167809",
+          "exit_filetime": "134411220174518705",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 7928,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238184160851",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238184160851",
+          "exit_filetime": "134411238186206414",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 14288,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238185980135",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238185980135",
+          "exit_filetime": "134411238187598103",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 9680,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238187603278",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238187603278",
+          "exit_filetime": "134411238241611576",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12604,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238241719433",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238241719433",
+          "exit_filetime": "134411238248670384",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 2352,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238248711781",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238248711781",
+          "exit_filetime": "134411238250930234",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 3780,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238253648778",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238253648778",
+          "exit_filetime": "134411238258941503",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 9024,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238258929993",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238258929993",
+          "exit_filetime": "134411238260893472",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 1076,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238264308436",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238264308436",
+          "exit_filetime": "134411238266299350",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 17208,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238268198311",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238268198311",
+          "exit_filetime": "134411238270249111",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 16200,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238273435691",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238273435691",
+          "exit_filetime": "134411238275058825",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 7836,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238278911702",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238278911702",
+          "exit_filetime": "134411238280775481",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16064,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238284320614",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238284320614",
+          "exit_filetime": "134411238286333338",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 1624,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238289341983",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238289341983",
+          "exit_filetime": "134411238291807487",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 15576,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238294274814",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238294274814",
+          "exit_filetime": "134411238295915939",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16348,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238295906186",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238295906186",
+          "exit_filetime": "134411238349889107",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 8756,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238349943894",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238349943894",
+          "exit_filetime": "134411238356854261",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 14668,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238358556233",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238358556233",
+          "exit_filetime": "134411238360157879",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13980,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238363610131",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238363610131",
+          "exit_filetime": "134411238366042713",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12488,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238367963166",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238367963166",
+          "exit_filetime": "134411238369929348",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 516,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238373623110",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238373623110",
+          "exit_filetime": "134411238376366249",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 14200,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238378229141",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238378229141",
+          "exit_filetime": "134411238379936891",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 11864,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238383406589",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238383406589",
+          "exit_filetime": "134411238385411372",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 15652,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238388780557",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238388780557",
+          "exit_filetime": "134411238390452777",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 7244,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238394862762",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238394862762",
+          "exit_filetime": "134411238397077076",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13620,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238399812177",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238399812177",
+          "exit_filetime": "134411238401519976",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 1460,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238403115198",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238403115198",
+          "exit_filetime": "134411238453146642",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4580,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238453070852",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238453070852",
+          "exit_filetime": "134411238460251344",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 12020,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238463654088",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238463654088",
+          "exit_filetime": "134411238468187666",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 10380,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238468097248",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238468097248",
+          "exit_filetime": "134411238470055959",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12820,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238473837902",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238473837902",
+          "exit_filetime": "134411238475678512",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16464,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238479730877",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238479730877",
+          "exit_filetime": "134411238481799744",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13860,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238483795709",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238483795709",
+          "exit_filetime": "134411238485704539",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12712,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238489277171",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238489277171",
+          "exit_filetime": "134411238491686957",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 548,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238494730292",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238494730292",
+          "exit_filetime": "134411238496894981",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16164,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238500466191",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238500466191",
+          "exit_filetime": "134411238502828707",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 10844,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238504922468",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238504922468",
+          "exit_filetime": "134411238506879338",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 7232,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238506843855",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238506843855",
+          "exit_filetime": "134411238559388843",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14424,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238559264743",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238559264743",
+          "exit_filetime": "134411238565867027",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 4900,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238567466665",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238567466665",
+          "exit_filetime": "134411238569184864",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 1700,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238573156410",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238573156410",
+          "exit_filetime": "134411238575368021",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13908,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238578678765",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238578678765",
+          "exit_filetime": "134411238580346785",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16696,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238584504076",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238584504076",
+          "exit_filetime": "134411238586129414",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 5140,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238589648153",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238589648153",
+          "exit_filetime": "134411238591537091",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4608,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238593350291",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238593350291",
+          "exit_filetime": "134411238595155100",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 11616,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238603364505",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238603364505",
+          "exit_filetime": "134411238606266348",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 7428,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238608771290",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238608771290",
+          "exit_filetime": "134411238610703893",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 7236,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238610529828",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238610529828",
+          "exit_filetime": "134411238660360700",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 15000,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238660412118",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238660412118",
+          "exit_filetime": "134411238667438934",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 1992,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238667505998",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238667505998",
+          "exit_filetime": "134411238670406157",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13756,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238673296834",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238673296834",
+          "exit_filetime": "134411238677571278",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 15696,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238677769566",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238677769566",
+          "exit_filetime": "134411238679631380",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13460,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238682873582",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238682873582",
+          "exit_filetime": "134411238684651643",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 9872,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238684448372",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238684448372",
+          "exit_filetime": "134411238686168246",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 9884,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238689257024",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238689257024",
+          "exit_filetime": "134411238691114006",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "312500"
+        }
+      },
+      {
+        "pid": 17140,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238694326075",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238694326075",
+          "exit_filetime": "134411238696066244",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 15844,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238699565247",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238699565247",
+          "exit_filetime": "134411238701325896",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 15800,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238705272410",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238705272410",
+          "exit_filetime": "134411238706884312",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 9676,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238708637828",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238708637828",
+          "exit_filetime": "134411238710815302",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16148,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238715316545",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238715316545",
+          "exit_filetime": "134411238762503624",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 5264,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238762267519",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238762267519",
+          "exit_filetime": "134411238768542330",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 2976,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238772370049",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238772370049",
+          "exit_filetime": "134411238776292081",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14324,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238778274761",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238778274761",
+          "exit_filetime": "134411238780514159",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12788,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238782507303",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238782507303",
+          "exit_filetime": "134411238784159857",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 9920,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238787686011",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238787686011",
+          "exit_filetime": "134411238789501883",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 8500,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238792881977",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238792881977",
+          "exit_filetime": "134411238794722621",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14168,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238798335736",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238798335736",
+          "exit_filetime": "134411238800243818",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13864,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238804045549",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238804045549",
+          "exit_filetime": "134411238806054297",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 7672,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238814570337",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238814570337",
+          "exit_filetime": "134411238860092317",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 14164,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238860163644",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238860163644",
+          "exit_filetime": "134411238867313329",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 12120,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238867212989",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238867212989",
+          "exit_filetime": "134411238869117889",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 11840,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238870653309",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238870653309",
+          "exit_filetime": "134411238874268155",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13888,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238877573328",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238877573328",
+          "exit_filetime": "134411238879405639",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4216,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238882880116",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238882880116",
+          "exit_filetime": "134411238884810044",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 2288,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238891931920",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238891931920",
+          "exit_filetime": "134411238893943572",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 16188,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238897518360",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238897518360",
+          "exit_filetime": "134411238898851943",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 4856,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238902120471",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238902120471",
+          "exit_filetime": "134411238904199811",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13712,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238907478188",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238907478188",
+          "exit_filetime": "134411238909200029",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 6220,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238909169557",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238909169557",
+          "exit_filetime": "134411238910977028",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 6028,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238910824010",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238910824010",
+          "exit_filetime": "134411238968322387",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 3400,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238968387709",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238968387709",
+          "exit_filetime": "134411238975445831",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 9192,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238975643312",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238975643312",
+          "exit_filetime": "134411238977762249",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 13884,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238979651529",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238979651529",
+          "exit_filetime": "134411238983028996",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 3256,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238986566092",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238986566092",
+          "exit_filetime": "134411238988412303",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 8904,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238988191744",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238988191744",
+          "exit_filetime": "134411238990147706",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 11696,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238992721420",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238992721420",
+          "exit_filetime": "134411238995104607",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5552,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411238997094000",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411238997094000",
+          "exit_filetime": "134411238999124856",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13056,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411239003573404",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411239003573404",
+          "exit_filetime": "134411239005216072",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5440,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411239008962992",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411239008962992",
+          "exit_filetime": "134411239011402516",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 12800,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411239013837967",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411239013837967",
+          "exit_filetime": "134411239015752522",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "156250"
+        }
+      },
+      {
+        "pid": 13808,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134411239017810416",
+        "image_record": {
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "same_handle_exit_times": {
+          "creation_filetime": "134411239017810416",
+          "exit_filetime": "134411239021504763",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      }
+    ],
+    "strict_membership_requeries": 0
+  }
+}

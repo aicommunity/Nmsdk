@@ -1,0 +1,40 @@
+{
+  "kind": "axone_readiness21_artifact_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-aff2f75b-adbe-44ad-9d9a-3f54ba125599",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411233617617239",
+      "exit_filetime": "134411241069205136",
+      "kernel_time_100ns": "47187500",
+      "user_time_100ns": "66250000"
+    },
+    "job_pids_after_main_signal": [
+      13008
+    ],
+    "descendants_at_main_exit": [
+      13008
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 745.2672670999309
+  },
+  "verification": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\packet-readiness324-artifacts-01\\verification.json",
+    "bytes": 11218,
+    "sha256": "eff6016d7b5b6a739e456f808ed2f4e04fa2426009152e895b9b17cb2279859f"
+  }
+}
