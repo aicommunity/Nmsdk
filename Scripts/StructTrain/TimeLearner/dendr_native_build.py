@@ -36,14 +36,15 @@ def run(controls):
     controls = Path(controls).resolve(strict=True)
     q = read(controls/'request.json'); job = controls.name
     version = q['schema_version']
-    assert version in (1, 2, 3)
-    BASE = Path('/home/user/dendr-timelearner2') if version == 1 else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
-    HOST_BASE = Path('/home/user/timelearner-refactor') if version == 1 else Path('/media/user/Data/TimeLearnerRefactor')
-    framework = HOST_BASE/('framework-initial-threshold-normal-a4' if version == 1 else 'framework-configured-probe-ownership-asan-h14')
+    assert version in (1, 2, 3, 4)
+    elder = version in (1, 4)
+    BASE = Path('/home/user/dendr-timelearner2') if elder else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
+    HOST_BASE = Path('/home/user/timelearner-refactor') if elder else Path('/media/user/Data/TimeLearnerRefactor')
+    framework = HOST_BASE/('framework-initial-threshold-normal-a4' if elder else 'framework-configured-probe-ownership-asan-h14')
     PRIMARY = Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data')
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
     assert q['kind'] == 'dendr_timelearner2_native_sdk_build'
-    assert version == 1 or q['worker_host'] == 'M40'
+    assert elder or q['worker_host'] == 'M40'
     assert re.fullmatch(r'[a-z0-9][a-z0-9-]{0,100}', job) and q['job_id'] == job
     assert BASE.resolve(strict=True) == BASE and PRIMARY.resolve(strict=True) == PRIMARY
     assert q['unit'] == 'dendr-timelearner2-'+job
@@ -51,7 +52,7 @@ def run(controls):
     assert group.endswith('/'+q['unit']+'.service'), 'study_build_requires_own_unit'
     members = Path('/sys/fs/cgroup')/group.lstrip('/')/'cgroup.procs'
     output = BASE/'readbacks'/job; sdk = BASE/'sdk'/job; runtime = BASE/'runtime'/job
-    cache = (PRIMARY if version == 1 else BASE)/'build-cache'/job; packets = Path(q['packet_root'])
+    cache = (PRIMARY if elder else BASE)/'build-cache'/job; packets = Path(q['packet_root'])
     assert packets.parent == PRIMARY/'incoming' and packets.resolve(strict=True) == packets
     assert all(not p.exists() for p in (output, sdk, runtime, cache))
     assert all(p.parent.is_dir() for p in (output, sdk, runtime, cache))
@@ -75,10 +76,10 @@ def run(controls):
     assert len(declaration['repositories']) == 8
     assert sum(sum(f['bytes'] for f in r['projection']['inventory'].values())
                for r in declaration['repositories']) <= 2*GIB
-    assert q['maximum_local_bytes'] == (8 if version == 1 else 24)*GIB
-    assert q['maximum_primary_bytes'] == (16 if version == 1 else 0)*GIB
+    assert q['maximum_local_bytes'] == (8 if elder else 24)*GIB
+    assert q['maximum_primary_bytes'] == (16 if elder else 0)*GIB
     assert q['memory_bytes'] == 16*GIB
-    local_floor = (16 if version == 1 else 64)*GIB
+    local_floor = (16 if elder else 64)*GIB
     assert shutil.disk_usage(BASE).free >= local_floor+q['maximum_local_bytes']
     assert shutil.disk_usage(PRIMARY).free >= 64*GIB+q['maximum_primary_bytes']
     output.mkdir()
@@ -93,15 +94,15 @@ def run(controls):
     assert read(PRIMARY/'study.root.json') == dict(kind='nmsdk_research_archive_storage', schema_version=1,
         study_id='dendr-timelearner2', archive_id=q['archive_id'], storage_id=q['storage_id'], role='primary')
     host = Reservations.open_existing(HOST_BASE/'resource-reservations.sqlite3')
-    volume = Reservations.open_existing(HOST_BASE/'resource-reservations-disk2tb.sqlite3') if version == 1 else None
+    volume = Reservations.open_existing(HOST_BASE/'resource-reservations-disk2tb.sqlite3') if elder else None
     local_lease = disk_lease = None; thread = None; stop = threading.Event(); errors = []
     def guard():
         context.checked()
         assert shutil.disk_usage(BASE).free >= local_floor, 'study_build_local_floor'
         assert shutil.disk_usage(PRIMARY).free >= 64*GIB, 'study_build_primary_floor'
-        local_scopes = (output, sdk, runtime) if version == 1 else (output, sdk, runtime, cache)
+        local_scopes = (output, sdk, runtime) if elder else (output, sdk, runtime, cache)
         assert sum(_allocated_output_bytes(p) for p in local_scopes if p.exists()) <= q['maximum_local_bytes'], 'study_build_local_ceiling'
-        if version == 1 and cache.exists():
+        if elder and cache.exists():
             assert _allocated_output_bytes(cache) <= q['maximum_primary_bytes'], 'study_build_primary_ceiling'
         if local_lease: host.heartbeat(local_lease['token'], ttl_seconds=18000)
         if disk_lease: volume.heartbeat(disk_lease['token'], ttl_seconds=18000)
@@ -114,8 +115,8 @@ def run(controls):
                 return
     def command(name, arguments, timeout):
         guard()
-        tool = BASE/'tools/ninja-1.11.1-r1/ninja' if version == 1 else Path('/usr/bin/gmake')
-        assert file_record(tool)['sha256'] == q['ninja_sha256' if version == 1 else 'make_sha256']
+        tool = BASE/'tools/ninja-1.11.1-r1/ninja' if elder else Path('/usr/bin/gmake')
+        assert file_record(tool)['sha256'] == q['ninja_sha256' if elder else 'make_sha256']
         write(output/(name+'-command.json'), dict(arguments=arguments, timeout=timeout))
         with (output/(name+'-stdout.log')).open('xb') as stdout, (output/(name+'-stderr.log')).open('xb') as stderr:
             result = subprocess.run(arguments, cwd=cache, stdout=stdout, stderr=stderr, timeout=timeout,
@@ -138,7 +139,7 @@ def run(controls):
         resources = [dict(path=str(p), access=a) for p,a in
             [(controls,'read'), (output,'write'), (sdk,'write'), (runtime,'write'),
              (framework,'read'), (Path(q['profile_cache']).parent,'read')]]
-        resources += ([dict(path=str(BASE/'tools/ninja-1.11.1-r1'), access='read')] if version == 1 else
+        resources += ([dict(path=str(BASE/'tools/ninja-1.11.1-r1'), access='read')] if elder else
                       [dict(path=str(cache), access='write'), dict(path=str(packets), access='read')])
         local_lease = host.reserve('dtl2-'+job, resources,
             ttl_seconds=18000, demands=dict(slots=1, memory_bytes=q['memory_bytes'], disk_bytes=q['maximum_local_bytes']))
@@ -167,14 +168,14 @@ def run(controls):
         before_namespace = namespace(sdk); write(output/'source-namespace-before.json', before_namespace)
         framework_before = namespace(framework); write(output/'framework-before.json', framework_before)
         cmake = '/usr/bin/cmake'; compiler = '/usr/bin/c++'
-        tool = BASE/'tools/ninja-1.11.1-r1/ninja' if version == 1 else Path('/usr/bin/gmake')
+        tool = BASE/'tools/ninja-1.11.1-r1/ninja' if elder else Path('/usr/bin/gmake')
         assert tool.is_file() and os.access(tool, os.X_OK)
-        assert file_record(tool)['sha256'] == q['ninja_sha256' if version == 1 else 'make_sha256']
+        assert file_record(tool)['sha256'] == q['ninja_sha256' if elder else 'make_sha256']
         profile_cache = Path(q['profile_cache'])
-        expected_profile = 'build-traversal-native213-elder-du47' if version == 1 else 'build-terminal-portable-sdk-a8'
+        expected_profile = 'build-traversal-native213-elder-du47' if elder else 'build-terminal-portable-sdk-a8'
         assert profile_cache == HOST_BASE/expected_profile/'CMakeCache.txt'
         assert file_record(profile_cache)['sha256'] == q['profile_cache_sha256']
-        if version in (2, 3):
+        if not elder:
             profile_text = profile_cache.read_text()
             assert 'NMSDK_REAL_MAKE_PROGRAM:FILEPATH=/usr/bin/gmake' in profile_text
             assert 'CMAKE_GENERATOR:INTERNAL=Unix Makefiles' in profile_text
@@ -182,12 +183,12 @@ def run(controls):
             assert 'Qt6_DIR:PATH=/usr/lib/x86_64-linux-gnu/cmake/Qt6' in profile_text
         # The primary SMB mount is noexec. Ninja avoids executing the generated
         # make wrapper there; runnable targets remain on the local filesystem.
-        options = [cmake, '-S', str(sdk), '-B', str(cache), '-G', 'Ninja' if version == 1 else 'Unix Makefiles',
+        options = [cmake, '-S', str(sdk), '-B', str(cache), '-G', 'Ninja' if elder else 'Unix Makefiles',
             '-DCMAKE_MAKE_PROGRAM='+str(tool), '-DCMAKE_CXX_COMPILER='+compiler,
             '-DCMAKE_BUILD_TYPE=Release', '-DNMSDK_BUILD_PARALLEL_JOBS=2',
             '-DNMSDK_DEPLOY_ROOT='+str(runtime), '-DNMSDK_RESOURCE_ROOT='+str(sdk/'Bin'),
-            '-DBUILD_TESTING=ON', '-DQT_MAJOR='+('5' if version == 1 else '6'),
-            '-DQt'+('5' if version == 1 else '6')+'_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt'+('5' if version == 1 else '6'),
+            '-DBUILD_TESTING=ON', '-DQT_MAJOR='+('5' if elder else '6'),
+            '-DQt'+('5' if elder else '6')+'_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt'+('5' if elder else '6'),
             '-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST='+str(framework),
             '-DFETCHCONTENT_UPDATES_DISCONNECTED=ON', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
             '-DNMSDK_FORCE_QT_FROM_VCPKG=OFF', '-DNO_MOTION_CONTROL=ON',
@@ -197,7 +198,7 @@ def run(controls):
             '-DNMSDK_TEST_CLASSIC_INPUT_ROUND_ROBIN=OFF', '-DRDK_BUILD_LEGACY_ENGINE_UNIT_TESTS=OFF']
         options += ['-DRDK_USE_'+name+'=OFF' for name in ['CUDA','DARKNET','LLM','MATLAB','ODESOLVER','OPENCV','PYTHON','SQL','TENSORFLOW']]
         progress('configure'); command('configure', options, 1800)
-        targets = ['NeuroModelerConsole'] if version == 3 else ['NeuroModelerConsole', 'Test_PulseLib_StorageComponents']
+        targets = ['NeuroModelerConsole'] if version in (3, 4) else ['NeuroModelerConsole', 'Test_PulseLib_StorageComponents']
         progress('build'); command('build', [cmake, '--build', str(cache), '--target', *targets, '--parallel', '2'], 10800)
         assert source_closure(sdk) == before
         assert namespace(sdk) == before_namespace and namespace(framework) == framework_before

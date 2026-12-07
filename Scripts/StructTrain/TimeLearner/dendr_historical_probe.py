@@ -1,4 +1,4 @@
-"""One fresh 24-window pass on the preserved Classic/Rs eight-of-eight model.
+"""One fresh 24-window pass on a preserved Classic/Rs terminal model.
 
 No Train, search, threshold edit, frequency change or automatic retry occurs.
 The original complete package is retained separately from its physical DATA.
@@ -28,12 +28,17 @@ def write(path, value):
 
 def run(controls):
     controls = Path(controls).resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
+    global BASE, HOST
+    elder = q['schema_version'] == 2
+    if elder:
+        BASE = Path('/home/user/dendr-timelearner2'); HOST = Path('/home/user/timelearner-refactor')
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['kind'] == 'dendr_timelearner2_historical_probe' and q['schema_version'] == 1
+    assert q['kind'] == 'dendr_timelearner2_historical_probe' and q['schema_version'] in (1, 2)
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == q['worker_sha256']
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+q['unit']+'.service')
-    sdk = BASE/'sdk/postrestore-console-20261207-a1'; sys.dont_write_bytecode = True; sys.path.insert(0, str(sdk))
+    build_id = 'elder-console-20261207-a1' if elder else 'postrestore-console-20261207-a1'
+    sdk = BASE/'sdk'/build_id; sys.dont_write_bytecode = True; sys.path.insert(0, str(sdk))
     from Scripts.StructTrain.TimeLearner.native_evidence import load, require
     from Scripts.StructTrain.TimeLearner.runtime import source_closure, file_record, applied_loader_environment
     from Scripts.StructTrain.TimeLearner.process_runner import verify_runtime
@@ -45,16 +50,17 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.native_cli import inspect_native_cli
     from Scripts.StructTrain.TimeLearner.operational_diagnostics import permits_positive_audit
     context = ArchiveContext(PRIMARY, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary'); context.checked()
-    runtime_path = BASE/'readbacks/postrestore-console-20261207-a1/NeuroModelerConsole-runtime.json'
+    runtime_path = BASE/'readbacks'/build_id/'NeuroModelerConsole-runtime.json'
     runtime = load(runtime_path); before = source_closure(sdk)
     require(before == runtime['source_closure'], 'historical_probe_source_runtime_mismatch'); verify_runtime(runtime)
     output = BASE/'readbacks'/q['job_id']; require(not output.exists(), 'historical_probe_new_output')
-    require(shutil.disk_usage(BASE).free >= 68*GIB, 'historical_probe_initial_space')
+    require(shutil.disk_usage(BASE).free >= (20 if elder else 68)*GIB, 'historical_probe_initial_space')
     output.mkdir(); registry = Reservations.open_existing(HOST/'resource-reservations.sqlite3'); lease = None
-    case = output/'cases/classic-rs-cquarter'; last = [0.]
+    source_case = 'asymrm_c1nf' if elder else 'tau_h0_cquarter'
+    case = output/'cases'/source_case; last = [0.]
     def monitor(state=None):
         if time.monotonic()-last[0] < 10:return
-        require(shutil.disk_usage(BASE).free >= 64*GIB, 'historical_probe_disk_floor')
+        require(shutil.disk_usage(BASE).free >= (16 if elder else 64)*GIB, 'historical_probe_disk_floor')
         if lease:registry.heartbeat(lease['token'], ttl_seconds=25200)
         last[0] = time.monotonic()
     try:
@@ -79,11 +85,12 @@ def run(controls):
         restoration = load(resolve(q['restoration'], context))
         require(restoration['validity'] == 'valid' and restoration['kind'] == 'dendr_timelearner2_historical_restore_result',
                 'historical_probe_original_restoration_missing')
-        row = restoration['physical_cases']['tau_h0_cquarter']; record = q['physical_model']
+        row = restoration['physical_cases'][source_case]; record = q['physical_model']
         require((row['file']['size'], row['file']['sha256']) == (record['bytes'], record['sha256']), 'historical_probe_source_not_restored')
         physical = load(resolve(record, context))
         require(physical['source_boundary'] == row['source_boundary'] and
-            physical['model_revision'] == '06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11' and
+            physical['model_revision'] == ('e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a' if elder else
+                '06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11') and
             physical['configuration']['model']['frequency_hz'] == 2000, 'historical_probe_wrong_eight_of_eight_model')
         job = reader.make_job(physical, q['job_id'], passes=1)
         (output/'input').mkdir(); job_path = output/'input/job.json'; write(job_path, job)
