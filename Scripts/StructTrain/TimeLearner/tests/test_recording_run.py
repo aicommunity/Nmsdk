@@ -8,6 +8,18 @@ from . import test_recording_audit
 
 
 class RecordingRunTest(unittest.TestCase):
+    def test_calibration_and_posttune_share_the_explicit_envelope_contract(self):
+        from ..recording_policy import _signed
+        for mode,kind in (('calibrate','timelearner_native_calibration_job'),('posttune','timelearner_native_post_tune_job')):
+            with self.subTest(mode=mode):
+                job=_signed(dict(kind=kind,schema_version=1,synthetic_codec_fixture=True))
+                value=prepare(job,default_policy(),mode,dict(help_text='recording-envelope-v1 nmrec-v1'),
+                              contained=True,file_source=False)
+                self.assertEqual(value['job'],job)
+                with self.assertRaisesRegex(ValueError,'requires_contained'):
+                    prepare(job,default_policy(),mode,dict(help_text='recording-envelope-v1 nmrec-v1'),
+                            contained=False,file_source=False)
+
     def test_preflight_refuses_missing_capability_unsupported_mode_and_diagnostics(self):
         job = dict(kind='timelearner_native_probe_job', schema_version=1)
         from ..recording_policy import _signed

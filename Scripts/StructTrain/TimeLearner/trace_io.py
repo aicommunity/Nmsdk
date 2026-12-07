@@ -241,9 +241,16 @@ class TraceSessionWriter:
         self.streams[identity] = schema
         return identity
 
-    def begin_trial(self, stream, identity, *, revision=0):
+    def begin_trial(self, stream, identity, *, revision=0,model_revision=None):
         if stream not in self.streams or stream in self.active:
             raise TraceError('recording_trial_sequence')
+        if model_revision is not None:
+            if revision!=0 or 'model_revision_sha256' in identity and identity['model_revision_sha256']!=model_revision:
+                raise TraceError('recording_model_revision_identity_changed')
+            from .recording_index import ModelRevisionIndex
+            if not hasattr(self,'model_revisions'):self.model_revisions=ModelRevisionIndex()
+            revision=self.model_revisions.intern(model_revision)
+            identity=dict(identity,model_revision_sha256=model_revision)
         self.trials += 1
         self.active[stream] = dict(trial=self.trials, revision=revision, rows=0)
         self._json(3, identity, stream)
@@ -298,6 +305,7 @@ class TraceSessionWriter:
         self.writer.finish()
         self.closed = True
         if hasattr(self,'member_paths'):self.member_paths.close()
+        if hasattr(self,'model_revisions'):self.model_revisions.close()
 
 
 def iter_trace_records(stream, *, diagnostic=False):
@@ -331,6 +339,7 @@ def _iter_trace_records(stream, *, diagnostic=False):
     last_trial = 0
     observations = samples = 0
     members = None
+    revisions = None
 
     def require(value, reason):
         if not value:
@@ -414,6 +423,10 @@ def _iter_trace_records(stream, *, diagnostic=False):
         elif frame.kind == 3:
             require(frame.stream in schemas and frame.stream not in active and
                     frame.trial == last_trial+1, 'recording_trial_sequence')
+            if 'model_revision_sha256' in value:
+                from .recording_index import ModelRevisionIndex
+                if revisions is None:revisions=ModelRevisionIndex()
+                require(revisions.intern(value['model_revision_sha256'])==frame.revision,'recording_model_revision_binding')
             last_trial = frame.trial
             active[frame.stream] = dict(trial=frame.trial, revision=frame.revision,
                                        rows=0, offset=0, timestamp=None,
@@ -490,6 +503,12 @@ def probe_rows(path, packet):
         with path.open(newline='', encoding='utf-8') as stream:
             yield from csv.reader(stream)
         return
+    from .artifact_context import artifact_scope
+    with artifact_scope(path if path.suffix=='.nmrec' else reference) as scope:
+        yield from _binary_probe_rows(path,reference,packet,scope)
+
+
+def _binary_probe_rows(path,reference,packet,scope):
     expected_stream = None
     observation = packet.get('observation')
     spec = observation['specification'] if observation else packet['requested_specification']
@@ -507,40 +526,80 @@ def probe_rows(path, packet):
         if (type(name) is not str or '\\' in name or ':' in name or
                 PurePosixPath(name).is_absolute() or any(p in ('', '.', '..') for p in name.split('/'))):
             raise TraceError('probe_container_escape')
-        path = reference.parent/name
-        if not path.resolve(strict=True).is_relative_to(reference.parent.resolve(strict=True)):
+        root=scope.root if scope is not None and not reference.is_file() else reference.parent.resolve(strict=True)
+        path = root/name
+        if not path.resolve(strict=True).is_relative_to(root):
             raise TraceError('probe_container_escape')
         expected_stream = value['stream']
-    selected = None
-    schemas = {}
-    matched = closed = 0
-    row = bytearray()
-    with path.open('rb') as stream:
-        for record in iter_trace_records(stream):
-            if record['kind'] == 'record' and record['type'] == 2:
-                schemas[record['stream']] = record['value']
-            elif record['kind'] == 'record' and record['type'] == 3:
-                if record['value'].get('trial_id') == trial_id and (
-                        expected_stream is None or expected_stream == record['stream']):
-                    matched += 1
-                    if matched != 1:
-                        raise TraceError('ambiguous_probe_trace_trial')
-                    selected = record['stream'], record['trial']
-                    schema = schemas[record['stream']]
-                    if schema['value_type'] != 'float64':
-                        raise TraceError('probe_requires_binary64')
-                    yield ['time'] + [c['name'] for c in schema['channels']]
-            elif record['kind'] == 'sample_tile' and selected == (record['stream'], record['trial']):
-                row.extend(record['values'])
-                if record['offset'] + len(record['values'])//8 == record['total']:
-                    yield [record['time'], *struct.unpack('<'+'d'*record['total'], row)]
-                    row.clear()
-            elif record['kind'] == 'record' and record['type'] == 7 and selected == (record['stream'], record['trial']):
-                if record['value'].get('packet') != packet:
-                    raise TraceError('probe_packet_disagrees_with_recording')
-                closed += 1
-    if matched != 1 or closed != 1 or row:
-        raise TraceError('probe_trace_not_closed')
+    # A recorded job shares one verification/index pass across all observations.
+    # Standalone converter fixtures retain an explicit, local resolver lifetime.
+    from .artifact_context import artifact_scope
+    from .artifact_ref import ArtifactResolver,_identity
+    from .runtime import file_record
+    with artifact_scope(path) as scope:
+        owned=scope is None
+        if owned:
+            record=file_record(path);resolver=ArtifactResolver(path.parent,[dict(path=path.name,bytes=record['size'],sha256=record['sha256'])])
+            container=path.name
+        else:
+            resolver=scope.resolver;container=path.resolve(strict=True).relative_to(scope.root).as_posix()
+        try:
+            if expected_stream is None:
+                # Direct .nmrec compatibility has no explicit stream binding.
+                # The disk query must still identify exactly one physical trial.
+                bound=resolver.records[container]
+                _,table=resolver._container(container,bound['sha256'])
+                matches=table.paths.database.execute('SELECT stream FROM trials WHERE external_id=? LIMIT 2',(trial_id,)).fetchall()
+                if len(matches)!=1:raise TraceError('ambiguous_probe_trace_trial')
+                expected_stream=matches[0][0]
+            source,table,ref,schema=resolver.trace_source(container,expected_stream,trial_id)
+            if schema['value_type']!='float64' or 'dimensions' in schema:raise TraceError('probe_requires_binary64_vector')
+            yield ['time']+[c['name'] for c in schema['channels']]
+            with source.open('rb') as data:
+                yield from _probe_rows_at(data,ref,schema,packet,table.frames)
+            if _identity(source)!=table.identity:raise TraceError('probe_container_changed')
+        finally:
+            if owned:resolver.close()
+
+
+def _probe_rows_at(data,reference,schema,packet,checksums):
+    """Read one pinned trial, including its actual closing packet."""
+    from .native_evidence import parse_json_bytes
+    reader=FrameReader(data,position=tuple(reference[k] for k in ('offset','sequence','preceding_raw_bytes')))
+    first=True;row=bytearray();rows=0;timestamp=None;channels=len(schema['channels'])
+    for frame in reader:
+        if checksums.get(frame.sequence)!=frame.checksum:raise TraceError('probe_recording_source_changed')
+        if first:
+            if frame.kind!=3 or (frame.stream,frame.trial)!=(reference['stream'],reference['trial']):
+                raise TraceError('probe_trial_position_changed')
+            identity=parse_json_bytes(frame.payload)
+            if 'model_revision_sha256' in identity:
+                context=packet.get('observation')
+                expected=(context['specification'] if context else packet.get('requested_specification',{})).get('effective_model_revision')
+                if identity['model_revision_sha256']!=expected:raise TraceError('probe_model_revision_changed')
+            first=False;continue
+        if (frame.stream,frame.trial)!=(reference['stream'],reference['trial']):continue
+        if frame.kind==4:
+            at=0
+            while at<len(frame.payload):
+                if at+4>len(frame.payload):raise TraceError('probe_sample_length')
+                size,=struct.unpack_from('<I',frame.payload,at);at+=4
+                if size<PART.size or at+size>len(frame.payload):raise TraceError('probe_sample_length')
+                ordinal,time,offset,total,count=PART.unpack_from(frame.payload,at)
+                bits=frame.payload[at+8:at+16]
+                if (size!=PART.size+count*8 or count==0 or ordinal!=rows or total!=channels or
+                    offset*8!=len(row) or offset+count>total or offset and bits!=timestamp):
+                    raise TraceError('probe_sample_order_or_shape')
+                timestamp=bits;row.extend(frame.payload[at+PART.size:at+size]);at+=size
+                if offset+count==total:
+                    yield [time,*struct.unpack('<'+'d'*total,row)];row.clear();rows+=1
+        elif frame.kind==7:
+            value=parse_json_bytes(frame.payload)
+            if row or value.get('packet')!=packet or value.get('sample_count')!=rows:
+                raise TraceError('probe_packet_disagrees_with_recording')
+            return
+        elif frame.kind not in (5,6):raise TraceError('probe_unexpected_record')
+    raise TraceError('probe_trace_not_closed')
 
 
 def probe_trace_path(packet_path):
@@ -571,9 +630,11 @@ def iter_recognition_samples(stream, reference, schema, packet, expected_checksu
             raise TraceError('recorded_recognition_source_changed')
         if first:
             first = False
+            identity=json.loads(frame.payload) if frame.kind==3 else {}
             if (frame.kind != 3 or (frame.stream, frame.trial, frame.schema) !=
                     (reference['stream'], reference['trial'], reference['stream']) or
-                    json.loads(frame.payload).get('trial_id') != packet['trial_id']):
+                    identity.get('trial_id') != packet['trial_id'] or
+                    'model_revision_sha256' in identity and identity['model_revision_sha256']!=packet['model_before']):
                 raise TraceError('recorded_recognition_trial_identity')
             continue
         if (frame.stream, frame.trial) != (reference['stream'], reference['trial']):

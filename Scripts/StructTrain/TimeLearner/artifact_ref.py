@@ -27,6 +27,9 @@ class _Container:
     def __init__(self):
         self.paths=MemberPaths();self.frames=VerificationIndex()
         self.paths.database.execute('CREATE TABLE members(id INTEGER PRIMARY KEY,path TEXT UNIQUE,position TEXT,metadata TEXT,total INTEGER)')
+        self.paths.database.execute('CREATE TABLE schemas(stream INTEGER PRIMARY KEY,definition TEXT)')
+        self.paths.database.execute('CREATE TABLE trials(trial INTEGER PRIMARY KEY,stream INTEGER,external_id TEXT,position TEXT)')
+        self.paths.database.execute('CREATE INDEX trial_external_id ON trials(stream,external_id)')
 
 
 class ArtifactResolver:
@@ -70,9 +73,34 @@ class ArtifactResolver:
                 elif record['kind']=='artifact_part' and record['offset']==0:
                     table.paths.database.execute('INSERT INTO members VALUES(?,?,?,?,?)',
                         (record['member'],record['metadata']['path'],json.dumps(position),json.dumps(record['metadata']),record['total']))
+                elif record['kind']=='record' and record['type']==2:
+                    table.paths.database.execute('INSERT INTO schemas VALUES(?,?)',
+                        (record['stream'],json.dumps(record['value'])))
+                elif record['kind']=='record' and record['type']==3:
+                    external=record['value'].get('trial_id')
+                    table.paths.database.execute('INSERT INTO trials VALUES(?,?,?,?)',
+                        (record['trial'],record['stream'],external if type(external) is str else None,json.dumps(position)))
         _require(_identity(path)==identity,'artifact_container_changed_during_verification')
         table.frames.seal();table.paths.database.commit();self.containers[name]=table
         return path,table
+
+    def trace_source(self,container,stream,external_id):
+        """Seek a logical observation using the same verified disk index.
+
+        No per-trial scan of the entire job and no in-memory trial dictionary.
+        The consumer still checks pinned frames and the actual closing packet.
+        """
+        record=self.records.get(check_path(container))
+        _require(record is not None,'artifact_container_binding_missing')
+        _require(type(stream) is int and stream>0 and type(external_id) is str,'artifact_trace_identity')
+        path,table=self._container(container,record['sha256'])
+        _require(record['bytes']==table.identity[2],'artifact_container_size')
+        rows=table.paths.database.execute('SELECT trial,position FROM trials WHERE stream=? AND external_id=? LIMIT 2',
+                                          (stream,external_id)).fetchall()
+        _require(len(rows)==1,'artifact_trace_missing_or_ambiguous')
+        schema=table.paths.database.execute('SELECT definition FROM schemas WHERE stream=?',(stream,)).fetchone()
+        _require(schema is not None,'artifact_trace_schema_missing')
+        return path,table,dict(stream=stream,trial=rows[0][0],**json.loads(rows[0][1])),json.loads(schema[0])
 
     def reference_for(self,path,container):
         """Resolve a logical path using the explicitly bound container manifest."""

@@ -10,9 +10,9 @@ import xml.etree.ElementTree as ET
 
 MODULES = ('test_recording_foundation','test_recording_session','test_recording_conversion',
            'test_recorded_observations','test_model_transport','test_recording_recognition_conversion',
-           'test_recording_export','test_recording_audit','test_recording_index','test_streaming_probe','test_recording_run','test_recording_histories','test_recording_members','test_artifact_ref','test_artifact_context')
+           'test_recording_export','test_recording_audit','test_recording_index','test_streaming_probe','test_recording_run','test_recording_histories','test_recording_members','test_artifact_ref','test_artifact_context','test_recording_materialize','test_recording_probe_index')
 CPP_TESTS = frozenset(('recording_model_store','recording_contract','recording_file_exclusivity',
-    'recording_faults','recording_semantic_session','recording_tiled_matrix','recording_recognition_reader','recording_artifacts','recording_semantic_reader'))
+    'recording_faults','recording_semantic_session','recording_tiled_matrix','recording_recognition_reader','recording_artifacts','recording_semantic_reader','recording_interleaved_streams','recording_model_revisions'))
 
 
 def main(argv=None):
@@ -44,8 +44,21 @@ def main(argv=None):
             raise RuntimeError('recording_validation_binary_missing_or_ambiguous:'+name)
         binary=candidates[0]
         binaries.append(dict(name=name,bytes=binary.stat().st_size,sha256=hashlib.sha256(binary.read_bytes()).hexdigest()))
+    root=Path(__file__).resolve().parents[3]
+    cpp_sources=list((root/'Rdk/Core/Utilities/Recording').glob('*'))
+    cpp_sources+=list((root/'Rdk/Tests/Recording').glob('*.cpp'))
+    cpp_sources+=list((root/'App/NeuroModelerConsole').glob('TimeLearner*.h'))
+    cpp_sources+=list((root/'App/NeuroModelerConsole').glob('TimeLearner*.cpp'))
+    cpp_sources += [root/name for name in (
+        'Libraries/Rdk-BasicLib/Core/UStatistic.cpp','Libraries/Rdk-BasicLib/Core/UStatistic.h',
+        'Libraries/Nmsdk-PulseLib/Core/TimeLearner/CanonicalModelData.cpp',
+        'Libraries/Nmsdk-PulseLib/Core/TimeLearner/StrictNativeJson.cpp')]
+    from .validation import package_fingerprint
     report=dict(kind='nmsdk_recording_technical_validation',schema_version=1,
         platform=platform.platform(),python_version=platform.python_version(),contract_binaries=binaries,
+        python_package_fingerprint=package_fingerprint(),
+        cpp_sources=[dict(path=p.relative_to(root).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+                     for p in sorted(cpp_sources) if p.is_file()],
         python=dict(test_ids=names,testsRun=result.testsRun,skipped=[(t.id(),reason) for t,reason in result.skipped],
                     failures=[(t.id(),reason) for t,reason in result.failures],errors=[(t.id(),reason) for t,reason in result.errors]),
         cpp=dict(test_ids=cpp,testsRun=len(cpp),junit_sha256=hashlib.sha256(raw).hexdigest()),

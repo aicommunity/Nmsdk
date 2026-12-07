@@ -6,7 +6,7 @@ from .recording_policy import wrap_job, unwrap_job
 from .model_identity import canonical_model_sha256
 
 CAPABILITIES = ('recording-envelope-v1', 'nmrec-v1')
-OPERATIONS = frozenset(('train', 'probe', 'evaluate', 'diagnostic-evaluate', 'physical-model-evaluate'))
+OPERATIONS = frozenset(('train', 'probe', 'evaluate', 'diagnostic-evaluate', 'physical-model-evaluate','calibrate','posttune'))
 
 
 def prepare(job, policy, mode, cli, *, contained, file_source):

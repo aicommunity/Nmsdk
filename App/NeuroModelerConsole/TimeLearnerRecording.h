@@ -1,6 +1,8 @@
 #pragma once
 #include "TimeLearnerJobSupport.h"
 #include "../../Rdk/Core/Utilities/Recording/FileRecording.h"
+#include <algorithm>
+#include <set>
 
 namespace NmsdkWorker {
 class RecordingArrayInput: public std::streambuf {
@@ -16,6 +18,7 @@ class NativeJobRecording {
     bool failureReported=false;
     QJsonValue jobSha,envelopeSha;
     std::map<QByteArray,std::pair<QByteArray,std::uint64_t>> schemas;
+    std::vector<RDK::Recording::IRecordingSessionClient*> clients;
 public:
     NativeJobRecording(const QString& directory,const QJsonObject& envelope,
                        RDK::Recording::RecordingPolicy policy)
@@ -32,6 +35,20 @@ public:
         catch(...){Session().Invalidate("recording_unknown_exception");}
     }
     RDK::Recording::RecordingSession& Session(){return file.Session();}
+    void AttachClient(RDK::Recording::IRecordingSessionClient& client,const std::shared_ptr<NativeJobRecording>& owner) {
+        Require(owner.get()==this,"recording_client_owner_mismatch");
+        Boundary([&] {
+            Require(!closed && clients.size()<4096 && std::find(clients.begin(),clients.end(),&client)==clients.end(),
+                    "recording_client_duplicate_or_budget");
+            client.SetRecordingSession(std::shared_ptr<RDK::Recording::RecordingSession>(owner,&Session()));
+            clients.push_back(&client);
+        });Check();
+    }
+    void DetachClient(RDK::Recording::IRecordingSessionClient& client) noexcept {
+        const auto found=std::find(clients.begin(),clients.end(),&client);
+        if(found!=clients.end())clients.erase(found);
+        client.DetachRecordingSession();
+    }
     QJsonObject WriteMember(const QString& name,const QByteArray& bytes,const QString& sourceStatus="stored") {
         const auto sha=QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());
         Boundary([&] {
@@ -75,6 +92,7 @@ public:
     }
     QJsonArray Close(const QString& execution) {
         Require(!closed,"recording_already_closed");Check();
+        for(auto* client:clients)Boundary([&]{client->FinishRecording();});Check();
         Boundary([&]{file.Close({{"execution",execution}});closed=true;});Check();
         QJsonArray records;
         Boundary([&] {
@@ -100,6 +118,44 @@ public:
         });Check();
         return records;
     }
+};
+
+// The binding retains the actual clients while callbacks may use them. Its
+// destructor always breaks session aliases, including an aborted native job.
+class RecordingGraphBinding {
+    std::shared_ptr<NativeJobRecording> owner;
+    std::vector<RDK::UEPtr<RDK::UContainer>> clients;
+    std::vector<RDK::Recording::IRecordingSessionClient*> attached;
+public:
+    RecordingGraphBinding(const RDK::UEPtr<RDK::UContainer>& root,std::shared_ptr<NativeJobRecording> recording)
+        :owner(std::move(recording)) {
+        if(!owner)return;
+        owner->Boundary([&] {
+            std::set<RDK::UContainer*> seen;
+            const auto collect=[&](auto&& self,const RDK::UEPtr<RDK::UContainer>& node)->void {
+                Require(bool(node),"recording_client_graph_null_node");
+                if(!seen.insert(node.Get()).second)return;
+                Require(seen.size()<=65536,"recording_client_graph_budget");
+                if(auto* client=dynamic_cast<RDK::Recording::IRecordingSessionClient*>(node.Get()))if(client->RecordingRequested()) {
+                    Require(clients.size()<4096,"recording_client_budget");client->ValidateRawRecording();clients.push_back(node);
+                }
+                std::vector<std::string> names;node->GetComponentsList(names);
+                for(const auto& name:names)self(self,node->GetComponent(name,true));
+            };
+            collect(collect,root);
+        });owner->Check();
+        // A constructor failure must detach all earlier clients too.
+        try {
+            attached.reserve(clients.size());
+            for(const auto& node:clients) {
+                auto* client=dynamic_cast<RDK::Recording::IRecordingSessionClient*>(node.Get());
+                attached.push_back(client);owner->AttachClient(*client,owner);
+            }
+        }catch(...) {for(auto* client:attached)owner->DetachClient(*client);throw;}
+    }
+    ~RecordingGraphBinding(){if(owner)for(auto* client:attached)owner->DetachClient(*client);}
+    RecordingGraphBinding(const RecordingGraphBinding&)=delete;
+    RecordingGraphBinding& operator=(const RecordingGraphBinding&)=delete;
 };
 inline std::shared_ptr<NativeJobRecording> BeginJobRecording(const QString& directory,
     const std::optional<RDK::Recording::RecordingPolicy>& policy,const QJsonObject& envelope,QJsonArray& artifacts)

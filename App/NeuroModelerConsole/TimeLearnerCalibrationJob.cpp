@@ -77,12 +77,15 @@ template<class Owner> int Execute(const Job& declaration,const QString& output)
     owner->Build();owner->Init();model->Init();model->Reset();
     Require(owner->ExportNativeRecognitionState(job.implementation)==job.source,"job_source_effective_readback_changed");
     QJsonArray artifacts;std::shared_ptr<NativeJobRecording> recording;
+    std::unique_ptr<RecordingGraphBinding> recordingComponents;
     if(job.recording) {
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");
         artifacts.append(Write(output,"job.json",job.document));
         recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
-        const auto factory=[recording,branch=job.ownerClass=="NNeuronTimeLearnerBranch"](const NativeRecognitionTrialRequest& request) {
-            return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),recording);
+        recordingComponents=std::make_unique<RecordingGraphBinding>(model,recording);
+        const auto factory=[recording,branch=job.ownerClass=="NNeuronTimeLearnerBranch",source=owner.Get()](const NativeRecognitionTrialRequest& request) {
+            return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),recording,
+                [source]{return ReadLTRecordingSource(source);});
         };
         job.grid.recordingFactory=factory;job.postTune.calibration.recordingFactory=factory;
     }

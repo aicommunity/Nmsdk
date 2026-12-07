@@ -7,6 +7,8 @@
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannel.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NConstGenerator.h"
 #include "../Support/ConsoleLikeInit.h"
+#include "../../../Rdk/Core/Utilities/Recording/ModelObjectStore.h"
+#include "../../../Rdk/Core/Utilities/Recording/TraceSemanticReader.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QCryptographicHash>
@@ -334,6 +336,45 @@ TEST_P(NativeArchive, TransfersHighPrecisionStorageAndLearnedStateIntoFreshNativ
 TEST_P(NativeArchive, TransfersHighPrecisionStateAndExternalStimulusIntoFreshNativeProcess) { TransferFixture(GetParam(),true,true); }
 TEST_P(NativeArchive, TransfersHighPrecisionMatrixIntoFreshNativeProcess) { TransferFixture(GetParam(),false,true,true); }
 TEST_P(NativeArchive, TransfersHighPrecisionMatrixAndExternalStimulusIntoFreshNativeProcess) { TransferFixture(GetParam(),true,true,true); }
+TEST_P(NativeArchive, FactoredTransportPreservesNativeGraphAndRejectsBadObjects) {
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();const auto frequency=GetParam();
+    auto model=Prepared(frequency,true,true);
+    const auto archive=NmsdkTools::ExportModelArchive(model,Metadata());
+    QTemporaryDir directory;ASSERT_TRUE(directory.isValid());
+    RDK::Recording::ModelObjectStore store(directory.path());
+    const auto envelope=store.Encode(archive);
+    const auto decode=[&](const QJsonObject& value) {
+        return store.Decode(value,[](const QByteArray& raw){return RDK::Recording::RecordingJson::Decode(raw);});
+    };
+    EXPECT_EQ(decode(envelope),archive);
+    const auto before=QDir(directory.filePath("model-objects")).entryList(QDir::Files);
+    ASSERT_GT(before.size(),1);
+    const QJsonObject repeated{{"before",archive},{"after",archive}};
+    const auto pair=store.Encode(repeated);EXPECT_EQ(decode(pair),repeated);
+    // Both snapshots share the exact serialized objects; only the outer root
+    // is new. This is byte-object reuse, not a semantic rewrite of XML/images.
+    EXPECT_EQ(QDir(directory.filePath("model-objects")).entryList(QDir::Files).size(),before.size()+1);
+    const auto restoredArchive=decode(pair)["after"].toObject();
+    auto restored=NmsdkTools::ImportModelArchive(restoredArchive,core.storage,core.environment,"native-archive-fixture-v1");
+    const auto identity=archive["graph"].toObject()["identity"].toObject();
+    EXPECT_TRUE(NmsdkTools::VerifyModelIdentity(identity,restored)["match"].toBool());
+    QJsonArray originalInputs,originalSoma,originalClock,restoredInputs,restoredSoma,restoredClock;
+    const auto originalWave=Waveform(model,frequency,nullptr,&originalInputs,&originalSoma,&originalClock);
+    const auto restoredWave=Waveform(restored,frequency,nullptr,&restoredInputs,&restoredSoma,&restoredClock);
+    EXPECT_EQ(originalWave,restoredWave);EXPECT_EQ(originalInputs,restoredInputs);
+    EXPECT_EQ(originalSoma,restoredSoma);EXPECT_EQ(originalClock,restoredClock);
+    EXPECT_TRUE(NmsdkTools::VerifyModelIdentity(identity,restored)["match"].toBool());
+    const auto path=directory.filePath("model-objects/"+before.front());
+    QFile object(path);ASSERT_TRUE(object.rename(path+".missing"));
+    EXPECT_THROW(decode(envelope),RDK::Recording::TraceError);
+    ASSERT_TRUE(object.rename(path));ASSERT_TRUE(object.open(QIODevice::ReadWrite));
+    const auto exact=object.readAll();ASSERT_FALSE(exact.isEmpty());auto corrupt=exact;corrupt[0]=char(corrupt[0]^1);
+    ASSERT_TRUE(object.seek(0));ASSERT_EQ(object.write(corrupt),corrupt.size());ASSERT_TRUE(object.flush());object.close();
+    EXPECT_THROW(decode(envelope),RDK::Recording::TraceError);
+    ASSERT_TRUE(object.open(QIODevice::WriteOnly|QIODevice::Truncate));ASSERT_EQ(object.write(exact),exact.size());object.close();
+    EXPECT_EQ(decode(envelope),archive);
+    core.storage->ReturnObject(restored);core.storage->ReturnObject(model);
+}
 INSTANTIATE_TEST_SUITE_P(SingleRate,NativeArchive,::testing::Values(2000u,20000u));
 
 void TelemetryFixture(unsigned int frequency)

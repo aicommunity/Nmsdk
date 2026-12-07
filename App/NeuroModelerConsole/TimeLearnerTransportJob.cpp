@@ -102,13 +102,15 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts,design;
         artifacts.append(Write(output,"job.json",job.document));
         auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        RecordingGraphBinding recordingComponents(model,recording);
         artifacts.append(recording?recording->WriteModel("model.json",frozen):Write(output,"model.json",frozen));
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0,index=0;std::string execution="completed";
         for(const auto& request:job.trials)
         {
             Require(currentModel()==frozen,"evaluation_frozen_model_changed");
             auto nativeRequest=request;
-            if(recording)nativeRequest.recording=RecordRecognitionTrial(request,job.ownerClass=="NNeuronTimeLearnerBranch"?1:std::size_t(request.pattern.GetRows()),recording);
+            if(recording)nativeRequest.recording=RecordRecognitionTrial(request,job.ownerClass=="NNeuronTimeLearnerBranch"?1:std::size_t(request.pattern.GetRows()),recording,
+                [source=owner.Get()]{return ReadLTRecordingSource(source);});
             owner->QueueNativeRecognitionTrial(std::move(nativeRequest));std::optional<NativeRecognitionTrialObservation> result;
             while(!result)
             {

@@ -1,4 +1,5 @@
 #pragma once
+#include "TimeLearnerLTRecording.h"
 #include "TimeLearnerRecording.h"
 #include "RecordingEventHistories.h"
 #include "TimeLearner/NativeRecognitionTrial.h"
@@ -11,7 +12,7 @@ namespace NmsdkWorker {
 class RecordedRecognitionReader: public NMSDK::TimeLearner::NativeRecognitionSampleReader {
     std::ifstream input;
     RDK::Recording::ChunkTraceReader reader;
-    std::uint64_t stream,trial,rows=0,timeBits=0;
+    std::uint64_t stream,trial,revision=0,rows=0,timeBits=0;
     std::size_t channels;
     bool threshold,closed=false;
     QJsonObject expected;
@@ -48,8 +49,11 @@ public:
          stream(stream),trial(trial),channels(channels),threshold(threshold),expected(std::move(expected)) {
         RDK::Recording::Frame first;
         Require(reader.Next(first) && first.type==RDK::Recording::RecordType::Trial &&
-                first.stream==stream && first.trial==trial &&
+                first.stream==stream && first.schema==stream && first.trial==trial &&
                 Json(first.payload)["trial_id"]==this->expected["trial_id"],"recorded_recognition_trial_identity");
+        revision=first.revision;const auto identity=Json(first.payload);
+        Require(!identity.contains("model_revision_sha256") || identity["model_revision_sha256"]==this->expected["model_before"],
+                "recorded_recognition_model_revision_changed");
     }
     bool Next(NMSDK::TimeLearner::NativeRecognitionTrialSample& sample) override {
         if(closed)return false;
@@ -73,7 +77,7 @@ public:
             }
             RDK::Recording::Frame frame;Require(reader.Next(frame),"recorded_recognition_observation_not_closed");
             if(frame.stream!=stream || frame.trial!=trial)continue;
-            Require(frame.schema==stream,"recorded_recognition_schema_changed");
+            Require(frame.schema==stream && frame.revision==revision,"recorded_recognition_schema_or_revision_changed");
             if(frame.type==RDK::Recording::RecordType::Sample){batch=std::move(frame.payload);cursor=0;Require(!batch.isEmpty(),"empty_recorded_recognition_batch");}
             else if(frame.type==RDK::Recording::RecordType::Event) {
                 const auto event=Json(frame.payload);if(histories.Apply(event))continue;
@@ -92,7 +96,7 @@ public:
 
 inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRecognitionTrial(
     const NMSDK::TimeLearner::NativeRecognitionTrialRequest& request,std::size_t channels,
-    const std::shared_ptr<NativeJobRecording>& recording)
+    const std::shared_ptr<NativeJobRecording>& recording,LTRecordingSource source={})
 {
     using namespace NMSDK::TimeLearner;
     struct State {
@@ -101,8 +105,10 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
         RDK::Recording::TracePosition position;
         EventHistoryEncoder histories;
         QJsonObject packet;
+        LTRecordingSink readout;
     };
     auto state=std::make_shared<State>();state->recording=recording;
+    state->readout=LTRecordingSink(recording,std::move(source));
     RDK::Recording::TraceSchema schema;
     const auto channel=[&](const QString& name,const QString& source) {
         schema.channels.append(QJsonObject{{"name",name},{"units","model_units_SI_unverified"},{"source",source}});
@@ -111,28 +117,45 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
     for(std::size_t i=0;i<channels;++i)channel("soma"+QString::number(qulonglong(i)),"native_soma.SumPotential");
     channel("lt_output","LTZone.Output");if(request.recordThresholdPotential)channel("lt_potential","LTZone.Potential");
     auto& session=recording->Session();state->stream=recording->RegisterSharedStream(schema);recording->Check();
-    session.BeginTrial(state->stream,{{"trial_id",QString::fromStdString(request.trialId)}});recording->Check();
-    state->trial=session.TrialId(state->stream);state->position=session.TrialPosition(state->stream);
     auto hooks=std::make_shared<NativeRecognitionRecording>();
-    hooks->reference={{"kind","nmsdk_recorded_recognition_samples"},{"schema_version",1},{"container","recording.nmrec"},
-        {"stream",double(state->stream)},{"trial",double(state->trial)},{"channels",double(channels)},
-        {"offset",double(state->position.offset)},{"sequence",double(state->position.sequence)},
-        {"preceding_raw_bytes",double(state->position.rawBytes)}};
+    const auto begin=[state,weak=std::weak_ptr<NativeRecognitionRecording>(hooks),channels,trial=QString::fromStdString(request.trialId)](const std::string& revision) {
+        if(state->trial)return;
+        auto& session=state->recording->Session();QJsonObject identity{{"trial_id",trial}};
+        QJsonObject readoutIdentity{{"physical_trial_id",trial}};
+        if(revision.empty())session.BeginTrial(state->stream,identity);
+        else {
+            session.BeginTrialWithRevision(state->stream,identity,QString::fromStdString(revision));
+            readoutIdentity["model_revision_sha256"]=QString::fromStdString(revision);
+        }
+        state->recording->Check();state->readout.Begin(readoutIdentity);
+        state->trial=session.TrialId(state->stream);state->position=session.TrialPosition(state->stream);
+        const auto target=weak.lock();Require(bool(target),"recorded_recognition_adapter_expired");
+        target->reference={{"kind","nmsdk_recorded_recognition_samples"},{"schema_version",1},{"container","recording.nmrec"},
+            {"stream",double(state->stream)},{"trial",double(state->trial)},{"channels",double(channels)},
+            {"offset",double(state->position.offset)},{"sequence",double(state->position.sequence)},
+            {"preceding_raw_bytes",double(state->position.rawBytes)}};
+    };
+    hooks->onPrepared=[state,begin](const std::string& revision) {
+        state->recording->Boundary([&]{begin(revision);});
+    };
     const bool threshold=request.recordThresholdPotential;
     hooks->onSample=[state,channels,threshold](const NativeRecognitionTrialSample& sample) {
         state->recording->Boundary([&] {
+        Require(state->trial!=0,"recorded_recognition_sample_before_preparation");
         Require(sample.somaPotentials.size()==channels,"recorded_recognition_channel_shape_changed");
         state->histories.Append(state->recording->Session(),state->stream,sample.time,
                                 sample.stimulusHistory,sample.spikeHistory);
         state->recording->Session().AppendDoubleSource(state->stream,sample.time,channels+2+(threshold?1:0),[&](std::size_t i) {
             if(i==0)return sample.stimulus;if(i<=channels)return sample.somaPotentials[i-1];
             return i==channels+1?sample.ltOutput:sample.thresholdPotential;
-        });state->recording->Check();
+        });state->readout.Sample(sample.time);state->recording->Check();
         });
     };
-    hooks->onObservation=[state](const NativeRecognitionTrialObservation& observation) {
+    hooks->onObservation=[state,begin](const NativeRecognitionTrialObservation& observation) {
         state->recording->Boundary([&] {
+        begin(observation.modelBefore);
         state->packet=NativeRecognitionTrialJson(observation);
+        state->readout.End(observation.complete,observation.valid,QString::fromStdString(observation.reason));
         state->recording->Session().EndObservation(state->stream,{{"complete",observation.complete},{"valid",observation.valid},
             {"reason",QString::fromStdString(observation.reason)},{"packet",state->packet}});
         state->recording->Check();state->recording->Flush();

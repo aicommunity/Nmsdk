@@ -10,6 +10,27 @@ from pathlib import Path
 from .trace_io import TraceError
 
 
+class ModelRevisionIndex:
+    def __init__(self):
+        from .recording_members import MemberPaths
+        self.paths=MemberPaths();self.count=0
+        self.paths.database.execute('CREATE TABLE revisions(sha TEXT PRIMARY KEY,ordinal INTEGER UNIQUE)')
+
+    def intern(self,sha):
+        import re
+        if type(sha) is not str or re.fullmatch('[0-9a-f]{64}',sha) is None:
+            raise TraceError('recording_model_revision_digest')
+        found=self.paths.database.execute('SELECT ordinal FROM revisions WHERE sha=?',(sha,)).fetchone()
+        if found is not None:return found[0]
+        self.count+=1;self.paths.database.execute('INSERT INTO revisions VALUES(?,?)',(sha,self.count))
+        return self.count
+
+    def close(self):self.paths.close()
+
+    def __del__(self):
+        if hasattr(self,'paths'):self.paths.close()
+
+
 class VerificationIndex:
     def __init__(self):
         self.directory=tempfile.TemporaryDirectory(prefix='nmrec-index-')

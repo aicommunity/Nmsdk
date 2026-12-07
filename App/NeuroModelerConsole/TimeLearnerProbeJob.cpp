@@ -239,6 +239,7 @@ template<class Owner> int Execute(const Job& j,const QString& output)
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
         artifacts.append(Write(output,"job.json",j.document));
         auto recording=BeginJobRecording(output,j.recording,j.recordingEnvelope,artifacts);
+        RecordingGraphBinding recordingComponents(model,recording);
         artifacts.append(Write(output,"owner-configuration.json",EncodeConfiguredNativeTraining(ParseConfiguredNativeTraining(owner->ControllerConfiguration.GetData()))));
         if(imported) {
             const bool composite=owner->NativeTrainingController().Plan().protocol.schemaVersion>=4;
@@ -321,7 +322,8 @@ template<class Owner> int Execute(const Job& j,const QString& output)
             // Native edits require ownership at a consumed probe boundary. Use
             // a real source-state probe, even if its measured peak is invalid.
             // Do not invent a completed observation or modify executor state.
-            EvidenceWriter baseline(output,j.model.branch?1:built.effective.size(),recording);
+            EvidenceWriter baseline(output,j.model.branch?1:built.effective.size(),recording,
+                [source=owner.Get()]{return ReadLTRecordingSource(source);});
             auto measured=runProbe(configurationFor(built.effective),j.trialId+"/source-baseline",restoredIdentity,baseline);
             for(const auto& record:baseline.FinalizeWithPrefix("baseline_trial_"))artifacts.append(record);
             Require(idle(),"probe_intervention_baseline_started_training");
@@ -375,7 +377,8 @@ template<class Owner> int Execute(const Job& j,const QString& output)
         artifacts.append(Write(output,"initial-state.json",Signed({{"kind","native_probe_initial_state"},{"schema_version",1},
             {"identity",initial},{"parameters",Parameters(parameters)},{"training_started",false},{"search_executed",false},{"dynamics_checkpoint",false}})));
         if(!terminalResult) {
-            EvidenceWriter evidence(output,j.model.branch?1:parameters.size(),recording);
+            EvidenceWriter evidence(output,j.model.branch?1:parameters.size(),recording,
+                [source=owner.Get()]{return ReadLTRecordingSource(source);});
             terminalResult=runProbe(configuration,j.trialId,initial,evidence);
             for(const auto& record:evidence.FinalizeWithPrefix("probe_trial_"))artifacts.append(record);
         }

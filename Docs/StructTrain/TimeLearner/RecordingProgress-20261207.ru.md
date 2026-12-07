@@ -248,3 +248,32 @@ LT readouts/адресная component diagnostics и project save-point dedup �
 Нужны обновлённая полная SDK/native проверка producers, scientific A/B матрица,
 пять пар local/SMB, измерение памяти и Data4 restore. Default остаётся legacy;
 интеграционные merge --no-ff в dendr_timelearner ещё не выполнялись.
+
+
+Следующий checkpoint: [v14](RecordingTechnicalValidation-20261207-v14.json) —
+70 Python + 11 C++ tests, failures/errors/skipped=0. Добавлены disk ordinals
+полных SHA model revisions и [двунаправленный cross-read](RecordingRevisionCrossLanguage-20261207.json).
+RecordingGraphBinding подключает raw UStatistic к общей сессии, закрывает
+observations до EndRun и снимает привязку при любом выходе. LT readout сохраняет
+actual potential/output/threshold с mask доступности без дополнительного Calculate.
+Отсутствующий сигнал имеет unavailable source и NaN ordinate, а не физический 0.
+Interleaved streams используют общий ограниченный пул batches. Эти новые native
+пути проверены contracts/Windows syntax; полная SDK/native проверка ещё впереди.
+
+Python probe reader разделяет один verified disk index между logical observations;
+100 trials больше не вызывают 100 полных проходов контейнера. Добавлен явный
+recording_materialize с бюджетом и receipt; Calibration/PostTune runner поддерживает
+опциональную оболочку и manifest6. Их реальный native end-to-end ещё не принят.
+Добавлены два native model-store roundtrip теста (2000/20000 Hz); пока пройдена
+компиляция, исполнение не засчитывается. Default остаётся legacy.
+
+На предшествующем замыкании root72b5a846/Rdkf2a81a69 выполнены полная Linux SDK,
+[107 Python tests](RecordingLinuxValidation-20261207-v3.json), повторные
+[18 recording regressions](RecordingNative18-20261207-v2.json) и
+[8 native A/B пар](RecordingProbeAB-20261207-v1.json): 158408 samples каждого
+протокола совпали по binary64 после legacy CSV decode, physical packets и expanded
+snapshots совпали. Это не сравнение до текстового экспорта и не пять performance
+пар: на отдельных high-rate cells время хуже 5%, gate не пройден. Число файлов
+на одно-trial jobs выросло 7→9; уменьшение файлов на крупном корпусе ещё не доказано.
+Все собственные remote groups закрыты и Main leases освобождены; чужие исследовательские
+задачи не изменялись. Полная R1–R4 приёмка и интеграционные merges остаются впереди.

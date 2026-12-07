@@ -1,6 +1,7 @@
 #pragma once
 #include "TimeLearnerJobSupport.h"
 #include "TimeLearnerRecording.h"
+#include "TimeLearnerLTRecording.h"
 #include "TimeLearner/ProbeEvidenceJson.h"
 #include <iomanip>
 #include <locale>
@@ -16,6 +17,7 @@ class EvidenceWriter {
     QFile csv;
     bool pending=false;
     std::shared_ptr<NativeJobRecording> recording;
+    LTRecordingSink ltReadout;
     std::uint64_t stream=0;
     std::vector<std::pair<QString,QString>> files;
     std::unique_ptr<QTemporaryFile> observations;
@@ -40,8 +42,8 @@ class EvidenceWriter {
         Require(csv.write(header)==header.size(),"training_trace_write_failed");
     }
 public:
-    EvidenceWriter(QString directory,std::size_t channels,std::shared_ptr<NativeJobRecording> recording={})
-        :directory(std::move(directory)),channels(channels),recording(std::move(recording)) {
+    EvidenceWriter(QString directory,std::size_t channels,std::shared_ptr<NativeJobRecording> recording={},LTRecordingSource readout={})
+        :directory(std::move(directory)),channels(channels),recording(std::move(recording)),ltReadout(this->recording,std::move(readout)) {
         if(this->recording) {
             observations=std::make_unique<QTemporaryFile>(QDir(this->directory).filePath(".nmrec-observations-XXXXXX"));
             observations->setAutoRemove(false);Require(observations->open(),"recording_observation_spool_open");
@@ -54,9 +56,11 @@ public:
     }
     void Prepared(const NMSDK::TimeLearner::PreparedVerificationProbe& prepared,const NMSDK::TimeLearner::ProbeSpec& spec) {
         Open();if(recording){
-            recording->Session().BeginTrial(stream,{{"trial_id",QString::fromStdString(spec.trialId)},
+            ltReadout.Begin({{"physical_trial_id",QString::fromStdString(spec.trialId)},
+                {"model_revision_sha256",QString::fromStdString(spec.modelRevision)}});
+            recording->Session().BeginTrialWithRevision(stream,{{"trial_id",QString::fromStdString(spec.trialId)},
                 {"spec",NMSDK::TimeLearner::EncodeNativeProbeSpecification(spec)},
-                {"preparation",NMSDK::TimeLearner::EncodeNativeProbePreparation(prepared)}});
+                {"preparation",NMSDK::TimeLearner::EncodeNativeProbePreparation(prepared)}},QString::fromStdString(spec.modelRevision));
             recording->Check();
         }
     }
@@ -66,6 +70,7 @@ public:
         if(recording) {
             recording->Session().AppendDoubleSource(stream,sample.time,channels+1,
                 [&](std::size_t i){return i?sample.potentials[i-1]:sample.stimulus;});
+            ltReadout.Sample(sample.time);
             for(const auto& event:sample.newStimuli)recording->Session().AppendEventAt(stream,event.time,
                 {{"kind","input"},{"id",QString::fromStdString(event.id)},{"time",event.time}});
             recording->Check();++sampledFrames;return;
@@ -82,6 +87,7 @@ public:
         if(recording) {
             const auto packet=NMSDK::TimeLearner::EncodeNativeProbeEvidence(result);
             const auto observation=packet["observation"].toObject();
+            ltReadout.End(observation["complete"].toBool(),observation["valid"].toBool(),packet["native_status"].toString());
             if(!pending){Open();recording->Session().BeginTrial(stream,{{"unarmed",true},
                 {"trial_id",packet["requested_specification"].toObject()["trial_id"]}});}
             recording->Session().EndObservation(stream,{{"complete",observation["complete"].toBool()},

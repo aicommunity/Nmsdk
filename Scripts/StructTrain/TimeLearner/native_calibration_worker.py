@@ -292,14 +292,25 @@ def _audit_execution_in_scope(directory,job,source_case,*,post_tune=False):
 
 
 @_evidence_boundary
-def run_job(job_path, source_path, runtime_path, output, maximum_wall_seconds, *, post_tune=False, process_policy=None):
+def run_job(job_path, source_path, runtime_path, output, maximum_wall_seconds, *, post_tune=False, process_policy=None,recording_policy=None):
     job_path, source_path = Path(job_path).resolve(strict=True), Path(source_path).resolve(strict=True)
     job = load(job_path)
+    if job.get('kind')=='timelearner_recorded_job':
+        from .recording_policy import unwrap_job
+        from .recording_run import CAPABILITIES
+        job,supplied_policy=unwrap_job(job,CAPABILITIES)
+        require(recording_policy is None or recording_policy==supplied_policy,'recording_conflicting_policy')
+        recording_policy=supplied_policy
     preflight = validate_job(job, load_case(source_path), post_tune=post_tune)
     policy = validate_policy(process_policy, maximum_wall_seconds)
     runtime = load(Path(runtime_path).resolve(strict=True)); executable = verify_runtime(runtime)
     from .native_cli import inspect_native_cli
     cli = inspect_native_cli(runtime, ['posttune' if post_tune else 'calibrate'])
+    recording_envelope=None
+    if recording_policy is not None:
+        from .recording_run import prepare
+        recording_envelope=prepare(job,recording_policy,'posttune' if post_tune else 'calibrate',cli,
+                                   contained=policy is not None,file_source=False)
     require(number(maximum_wall_seconds) > 0, "invalid_worker_wall_budget")
     output = Path(output).resolve();output.mkdir(parents=True, exist_ok=False)
     _write(output/"runtime-cli-interface.json", cli)
@@ -307,7 +318,7 @@ def run_job(job_path, source_path, runtime_path, output, maximum_wall_seconds, *
     if (source_path.parent/'recording-envelope.json').is_file():
         from .recording_audit import copy_recorded_source
         copy_recorded_source(source_path,primaries)
-    elif load(source_path).get('schema_version') == 5:
+    elif load(source_path).get('schema_version') in (5,6,7,8):
         from .native_pipeline_worker import _snapshot_source
         _snapshot_source(source_path, primaries)
     else:
@@ -322,20 +333,31 @@ def run_job(job_path, source_path, runtime_path, output, maximum_wall_seconds, *
     source_case = load_case(primaries/source_path.name)
     require(validate_job(job, source_case, post_tune=post_tune) == preflight, "worker_source_changed_during_snapshot")
     _write(inputs/"job.json", job)
+    native_job_path=inputs/'job.json'
+    if recording_envelope is not None:
+        native_job_path=inputs/'recorded-job.json';_write(native_job_path,recording_envelope)
     if policy is not None:
         _write(inputs/"process-policy.json", policy)
     executor = execute if policy is None else execute_native
     options = {} if policy is None else {"policy": policy}
     process = executor(runtime, ["--app-ini", str(Path(runtime["app_ini"]["path"]).resolve(strict=True)),
-        "--timelearner-posttune" if post_tune else "--timelearner-calibrate", str(inputs/"job.json"), "--timelearner-output", str(output/"native")],
+        "--timelearner-posttune" if post_tune else "--timelearner-calibrate", str(native_job_path), "--timelearner-output", str(output/"native")],
         executable.parent, output/"process", maximum_wall_seconds, **options)
     verify_runtime(runtime)
     require(process["execution"] != "completed" or process["runtime_provenance"] == "loaded_files_captured",
             "worker_loaded_runtime_provenance_missing")
-    audit = audit_execution(output/"native", job, source_case, post_tune=post_tune) if process["execution"] == "completed" else None
+    from .operational_diagnostics import permits_positive_audit
+    auditable=process['execution']=='completed' and (recording_envelope is None or
+        permits_positive_audit(output/'process',process.get('operational_diagnostics')))
+    audit = audit_execution(output/"native", job, source_case, post_tune=post_tune) if auditable else None
     analysis_code = [{"path": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
                      for p in sorted(Path(__file__).parent.glob("*.py"))]
-    result = {"kind": "timelearner_post_tune_run_manifest" if post_tune else "timelearner_calibration_run_manifest", "schema_version": 2 if policy is not None else 1,
+    recording_record={}
+    if recording_envelope is not None:
+        from .recording_run import summary
+        recording_record={'recording':summary(output/'native',job,recording_envelope,auditable=audit is not None)}
+    result = {"kind": "timelearner_post_tune_run_manifest" if post_tune else "timelearner_calibration_run_manifest", **recording_record,
+              "schema_version": 6 if recording_envelope is not None else 2 if policy is not None else 1,
               **({"process_policy": policy} if policy is not None else {}),
               "execution": process["execution"], "validity": "valid" if audit else "unverified_execution",
               "attempt_id": job["specification"]["attempt_id"], "job_sha256": job["sha256"],
@@ -353,12 +375,13 @@ def audit_run_manifest(path, *, post_tune=False):
     """Portable artifact audit; does not attest an arbitrary process record."""
     path = Path(path).resolve(strict=True);root = path.parent
     manifest = load(path);_digest(manifest)
-    contained = type(manifest.get("schema_version")) is int and manifest["schema_version"] == 2
+    contained = type(manifest.get("schema_version")) is int and manifest["schema_version"] in (2,6)
+    recorded=manifest.get('schema_version')==6
     require(set(manifest) == {"kind", "schema_version", "execution", "validity", "attempt_id", "job_sha256",
             "source_package_path", "runtime_fingerprint", "source_closure", "preflight", "analysis", "analysis_code",
-            "artifacts", "independent_partition_verified", "evaluation_verdict", "sha256"} | ({"process_policy"} if contained else set()) and
+            "artifacts", "independent_partition_verified", "evaluation_verdict", "sha256"} | ({"process_policy"} if contained else set()) | ({'recording'} if recorded else set()) and
             manifest["kind"] == ("timelearner_post_tune_run_manifest" if post_tune else "timelearner_calibration_run_manifest") and type(manifest["schema_version"]) is int and
-            manifest["schema_version"] in (1, 2) and manifest["independent_partition_verified"] is False and
+            manifest["schema_version"] in (1, 2,6) and manifest["independent_partition_verified"] is False and
             manifest["evaluation_verdict"] is None, "unknown_calibration_run_manifest")
     records = manifest["artifacts"]
     require(type(records) is list and all(type(r) is dict and set(r) == {"path", "bytes", "sha256"} and
@@ -378,6 +401,17 @@ def audit_run_manifest(path, *, post_tune=False):
             PurePosixPath(manifest["source_package_path"]).parent == PurePosixPath("input/source"),
             "worker_source_package_path_changed")
     job = load(root/"input/job.json");source_case = load_case(root/manifest["source_package_path"])
+    native_job_relative='input/job.json';recording_envelope=None
+    if recorded:
+        from .recording_policy import unwrap_job
+        from .recording_run import CAPABILITIES,prepare
+        native_job_relative='input/recorded-job.json'
+        require(native_job_relative in names,'recording_envelope_missing')
+        recording_envelope=load(root/native_job_relative)
+        inner,effective=unwrap_job(recording_envelope,CAPABILITIES)
+        require(inner==job and prepare(job,effective,'posttune' if post_tune else 'calibrate',
+            load(root/'runtime-cli-interface.json'),contained=True,file_source=False)==recording_envelope,
+            'recording_calibration_envelope_changed')
     require(validate_job(job, source_case, post_tune=post_tune) == manifest["preflight"] and manifest["job_sha256"] == job["sha256"] and
             manifest["attempt_id"] == job["specification"]["attempt_id"], "worker_run_job_scope_changed")
     process, runtime = load(root/"process/result.json"), load(root/"process/runtime.json")
@@ -397,7 +431,7 @@ def audit_run_manifest(path, *, post_tune=False):
             arguments[1] == runtime["app_ini"]["path"], "worker_run_process_arguments_changed")
     original_output = PurePosixPath(arguments[5])
     require(original_output.is_absolute() and original_output.name == "native" and
-            PurePosixPath(arguments[3]) == original_output.parent/"input/job.json" and
+            PurePosixPath(arguments[3]) == original_output.parent/native_job_relative and
             request["working_directory"] == str(PurePosixPath(runtime["executable"]["path"]).parent) and
             number(request["maximum_wall_seconds"]) > 0 and request["model_time"] is None,
             "worker_run_process_scope_changed")
@@ -410,7 +444,14 @@ def audit_run_manifest(path, *, post_tune=False):
                 owned["runtime_fingerprint"] == runtime["runtime_fingerprint"] and count(owned["pid"]) > 0 and
                 type(loaded) is list and expected_executable in loaded and process["returncode"] == 0 and
                 process["ownership_scope"] == ("bound_cgroup" if contained else "launched_executable_only"), "worker_run_owned_runtime_changed")
-    audit = audit_execution(root/"native", job, source_case, post_tune=post_tune) if process["execution"] == "completed" else None
+    from .operational_diagnostics import permits_positive_audit
+    auditable=process['execution']=='completed' and (not recorded or
+        permits_positive_audit(root/'process',process.get('operational_diagnostics')))
+    audit = audit_execution(root/"native", job, source_case, post_tune=post_tune) if auditable else None
+    if recorded:
+        from .recording_run import summary
+        require(manifest['recording']==summary(root/'native',job,recording_envelope,auditable=audit is not None),
+                'recording_manifest_changed')
     require(manifest["analysis"] == audit and manifest["validity"] == ("valid" if audit else "unverified_execution") and
             (not audit or process["runtime_provenance"] == "loaded_files_captured"), "worker_run_analysis_changed")
     return {"run_evidence_consistent": True, "full_grid_model_binding_verified": bool(audit and

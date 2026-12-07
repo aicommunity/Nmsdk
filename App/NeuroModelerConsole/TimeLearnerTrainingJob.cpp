@@ -172,9 +172,10 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             owner->PostTrainTipSearchIters=int(spec.searchPasses);
             if(spec.weightProbeThreshold)owner->PostTrainSilentThreshold=*spec.weightProbeThreshold;
             auto finalization=*job.finalization;
-            if(job.recording)finalization.postTune.calibration.recordingFactory=[recordingHolder,branch=job.configuration.model.branch](const NativeRecognitionTrialRequest& request) {
+            if(job.recording)finalization.postTune.calibration.recordingFactory=[recordingHolder,branch=job.configuration.model.branch,source=owner.Get()](const NativeRecognitionTrialRequest& request) {
                 Require(bool(*recordingHolder),"live_finalization_recording_not_ready");
-                return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),*recordingHolder);
+                return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),*recordingHolder,
+                    [source]{return ReadLTRecordingSource(source);});
             };
             owner->ConfigureNativeFinalization(std::move(finalization));
         }
@@ -233,8 +234,10 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             return 0;
         }
         auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        RecordingGraphBinding recordingComponents(model,recording);
         *recordingHolder=recording;
-        auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size(),recording);
+        auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size(),recording,
+            [source=owner.Get()]{return ReadLTRecordingSource(source);});
         auto physicalArtifacts=std::make_shared<QJsonArray>();
         auto physicalHashes=std::make_shared<std::set<QString>>();
         ConfiguredNativeEvidenceSinks sinks;
