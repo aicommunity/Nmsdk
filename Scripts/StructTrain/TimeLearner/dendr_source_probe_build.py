@@ -43,7 +43,7 @@ def run(controls):
     assert all(not p.exists() for p in (output,runtime,cache))
     assert json.loads((old_output/'failure.json').read_bytes())['error']=='build_failed'
     sys.dont_write_bytecode=True;sys.path.insert(0,str(sdk))
-    from Scripts.StructTrain.TimeLearner.native_evidence import load,require
+    from Scripts.StructTrain.TimeLearner.native_evidence import load,load_json,require
     from Scripts.StructTrain.TimeLearner.runtime import source_closure,file_record,snapshot
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
@@ -94,7 +94,8 @@ def run(controls):
             ttl_seconds=3600,demands=dict(disk_bytes=2*GIB))
         write(output/'reservations.json',dict(worker=lease,primary=disk_lease))
         cache.mkdir();runtime.mkdir();thread=threading.Thread(target=monitor,daemon=True);thread.start()
-        recipes=load(old_cache/'compile_commands.json');recipe_record=file_record(old_cache/'compile_commands.json')
+        recipes=load_json(old_cache/'compile_commands.json');recipe_record=file_record(old_cache/'compile_commands.json')
+        require(type(recipes) is list,'source_probe_compile_database_not_array')
         build_record=file_record(old_cache/'build.ninja')
         ninja=BASE/'tools/ninja-1.11.1-r1/ninja';require(file_record(ninja)['sha256']==q['ninja_sha256'],'source_probe_ninja_changed')
         # -t commands only prints the old exact build recipe. No old build runs.
