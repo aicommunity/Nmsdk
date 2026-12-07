@@ -90,7 +90,8 @@ def worker():
             output=REVIEW/'unqualified-cli-job',memory_bytes=512*1024**2,maximum_processes=8,maximum_wall_seconds=120) as owned:job=owned.wait()
         error=(REVIEW/'unqualified-cli-job/stderr.log').read_text(encoding='utf-8')
         assert job['execution']=='process_error' and job['validity']=='valid' and job['returncode']==1 and job['all_processes_closed'] and not job['descendants_terminated']
-        assert 'FileNotFoundError' in error and str(REVIEW/'verification.json') in error
+        expected_missing=str(REVIEW/'verification.json')
+        assert 'FileNotFoundError' in error and (expected_missing in error or repr(expected_missing)[1:-1] in error)
         assert not any(p.exists() for p in protected)
         try:
             e.authorize_boundary(C/'native-sequence288-owner-01/result.json','35ee1a4c2909782d3baa9004df34222483933b04')
