@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_shared_m4_runtime_contract": 80,
     "axone_bank_feedback_targeted_contract": 13,
     "axone_shared_training_foundations_contract": 216,
     "axone_interleaved_foundations_contract": 195,
@@ -263,9 +264,10 @@ def run(args) -> dict:
         recipe = json.loads(protocol.read_bytes())
         require_executable_recipe(recipe)
         cohort_admission = None
-        if recipe.get('kind') in ('axone_bank_feedback_targeted_contract','axone_controller_feedback_foundations_contract','axone_private_peer_foundations_contract','axone_interleaved_foundations_contract','axone_shared_training_foundations_contract'):
+        if recipe.get('kind') in ('axone_shared_m4_runtime_contract','axone_bank_feedback_targeted_contract','axone_controller_feedback_foundations_contract','axone_private_peer_foundations_contract','axone_interleaved_foundations_contract','axone_shared_training_foundations_contract'):
             import importlib.util
-            cohort_helper = {'axone_bank_feedback_targeted_contract':'bank_feedback_targeted_contract.py',
+            cohort_helper = {'axone_shared_m4_runtime_contract':'shared_m4_runtime_contract.py',
+                             'axone_bank_feedback_targeted_contract':'bank_feedback_targeted_contract.py',
                              'axone_shared_training_foundations_contract':'shared_training_foundations_contract.py',
                              'axone_interleaved_foundations_contract':'interleaved_foundations_contract.py',
                              'axone_private_peer_foundations_contract':'private_peer_foundations_contract.py',
@@ -580,6 +582,9 @@ def run(args) -> dict:
             growth_dispatch=growth.h.load('growth_primary_native_admission',source/growth_dispatch_name)
             growth_dispatch.admit_native(main_condition,growth_actual['parents'],args.expected_root_commit,output)
         write_new(output / "gate-specification.json", specification)
+        if recipe.get('kind') == 'axone_shared_m4_runtime_contract':
+            claim = cohort_contract.consume_primary(recipe, cohort_admission['condition_id'], output)
+            write_new(output / 'shared-m4-primary-claim.json', claim)
         if output_guard is None:
             gate = run_native_gate(output / "gate-specification.json", output / "native-gate")
         else:
