@@ -1,3 +1,10 @@
+Срез296: [принята явная групповая привязка внешнего контрольного протокола](ExternalControlGroupBinding-20261207.ru.md).
+На .15 прошли15/15 новых checks;3 настоящие Windows Job группы,
+12 Python-слотов в сумме/10 одновременно,5 AST/пять SDK неизменны.
+Реальный protocol293 отдельно проверен по Git/owner/source-proof.
+Job естественно закрылся0 за30.6с. Фиктивные PE не исполнялись,
+production slot/dispatcher и настоящий1+10 ещё нужны. Прежние12/43,
+compiler/list/модели не повторялись; runtime и научная очередь не менялись.
 Оперативный срез7 декабря02:02UTC: исходный Native195/PID10588
 прошёл CompletesSixteenTeacherSessionsWithExactPerReceiverCosts
 за5518778мс и перешёл к SelectedReceiverActivityDrivesTwoSequentialSessions.

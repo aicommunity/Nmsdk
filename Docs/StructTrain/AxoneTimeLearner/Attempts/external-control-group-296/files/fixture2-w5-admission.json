@@ -1,0 +1,60 @@
+{
+  "admission": {
+    "caller_kernel_job_membership_verified": true,
+    "caller_pid": 10404,
+    "case_id": "parallel_5",
+    "coordinator_lock_observed_held": true,
+    "execution_scope": "native_qualification_only",
+    "external_data_inputs": [
+      {
+        "bytes": 1984,
+        "name": "group_ticket",
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\cdc40f5817cc\\registry\\groups\\c02d5599-87c2-4b92-a30e-9f9686a1d1b3\\native-5.json",
+        "sha256": "8d353ab12bf5e4a16b118ad17b0aa48e6a6822087e3194550ffc400b0587cb32"
+      },
+      {
+        "bytes": 12320,
+        "name": "group_manifest",
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\cdc40f5817cc\\registry\\groups\\c02d5599-87c2-4b92-a30e-9f9686a1d1b3\\manifest.json",
+        "sha256": "f961073bffe2c038e54080bada7d98507cc56f51fbcac7358e3f38a34ac1d762"
+      },
+      {
+        "bytes": 1028,
+        "name": "group_slot_registration",
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\cdc40f5817cc\\registry\\groups\\c02d5599-87c2-4b92-a30e-9f9686a1d1b3\\registration-5.json",
+        "sha256": "e9951aaad6ef4f7849c5bb5f86392b428b3b3ed6c43e399f0fc51ac59cb5cd68"
+      },
+      {
+        "bytes": 832,
+        "name": "group_capability",
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\cdc40f5817cc\\registry\\capability.json",
+        "sha256": "da1b88568430c26d05b87c53305ed7b8674181287b9445cae6d48e6232226f2c"
+      },
+      {
+        "bytes": 283,
+        "name": "group_runtime_inventory",
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\cdc40f5817cc\\registry\\groups\\c02d5599-87c2-4b92-a30e-9f9686a1d1b3\\runtime-5.json",
+        "sha256": "8c7e1416c1451c26fe857364298aca872b4566fe44fe65f4b03aeb6dbf81510a"
+      }
+    ],
+    "group_id": "c02d5599-87c2-4b92-a30e-9f9686a1d1b3",
+    "kind": "axone_native_group_slot_admission",
+    "owner": {
+      "creation_filetime": "134410830894902517",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "pid": 7932
+    },
+    "schema_version": 1,
+    "scientific_execution_authorized": false,
+    "slot_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\cdc40f5817cc\\registry\\groups\\c02d5599-87c2-4b92-a30e-9f9686a1d1b3\\native-5.lock",
+    "worker_binding": {
+      "creation_filetime": "134410831065616212",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "job_name": "Local\\AxoneWorker-46a0222f-218a-4349-a322-dc1748f66315",
+      "pid": 10404
+    }
+  },
+  "admitted": true,
+  "kind": "fake_external_m4_control_probe",
+  "native_model_executed": false
+}

@@ -1,0 +1,42 @@
+{
+  "available_memory_bytes_before": 25572413440,
+  "created_utc": "2026-12-07T02:11:44.313408+00:00",
+  "group_id": "9ae60912-4411-44af-a34a-647bd4f08a5a",
+  "kind": "axone_windows_group_manifest",
+  "owner": {
+    "creation_filetime": "134410830894902517",
+    "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "pid": 7932
+  },
+  "pool_id": "6f593dde-cdf6-40f1-a2a8-0750ea7ece25",
+  "reserved_memory_bytes": 1879048192,
+  "reserved_output_bytes": 8388608,
+  "schema_version": 1,
+  "scientific_execution_authorized": false,
+  "workers": [
+    {
+      "arguments": [
+        "--request",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\4c4381b812bd\\request-0.json",
+        "--native-group-ticket",
+        "../native-0.json"
+      ],
+      "case_id": "parallel_0",
+      "entry": {
+        "bytes": 1622,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\frozen_m4_control_group_probe.py",
+        "sha256": "18b300fd84b84e172526d95378a053f81f053a7f18d8f093d3f95becbcaa51ab"
+      },
+      "job_name": "Local\\AxoneWorker-836a7e4a-91d2-4808-b514-ed8c26d872f0",
+      "maximum_processes": 8,
+      "maximum_wall_seconds": 4200,
+      "memory_bytes": 1342177280,
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\4c4381b812bd\\registry\\groups\\9ae60912-4411-44af-a34a-647bd4f08a5a\\w0",
+      "python": {
+        "bytes": 105696,
+        "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+      }
+    }
+  ]
+}
