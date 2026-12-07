@@ -68,3 +68,33 @@ admission. Подготовленный qualifier329 использует точ
 модели. До его результата код не объявляется проверенным. Новые семь
 физических окон пока не выполнялись; готовность readiness21 и observer34
 сохраняет отдельные критерии приёмки.
+
+## Закрытая серверная проверка исходников
+
+Qualifier329 по Root682f5fe10c25a500310b86c56677635539b81295 и
+Bin0e55e4bcf10d67a164e4aafd17a40781bc2b0267 принят на .15. Проверены
+семь отдельных conditions и точные семь fixture ID. Настоящий managed
+translation unit со всеми семью TEST_F прошёл MSVC /Zs с returncode0.
+Object files не создавались,линковки и исполнения моделей не было.
+Все восемь прежних SDK и исходные build.ninja/CMakeCache сохранились.
+
+Worker13540,creation_filetime134411263109649826,
+exit_filetime134411276043961945,Job81d5abbf-555a-44eb-8ba6-4d095c2f11c0:
+1293.5421183с,completed/valid,returncode0,all_processes_closed=true,
+descendants_terminated=false. VCTIP вышел естественно; console helper
+закрылся с worker. Лимиты Job:3GiB/16 процессов/2400с.
+
+Owner C:\Projects\nmsdk-axone-control\feedback329-owner-01\result.json:
+1214B,SHA2563da47db74207567f9efec1384202e831350dbe30527f7072dc7a45a45e6116c2.
+Proof E:\Nmsdk-AxoneTimeLearner-Data\Reviews\feedback329-source-01\verification.json:
+49582B,SHA2566ce7a7b8cba3dab9d9b7d547efed2fb436a2ae870dddbb27629f3e1bdd64c52e.
+В Attempts/feedback-feasibility-329 сохранены14 точных технических файлов
+64956B,manifest и .gitattributes. Compiler stderr пуст. В общем stderr
+сохранены32 сообщения Git об игнорировании слишком глубоко вложенных
+alternate stores; иных строк нет. Необходимые Git-команды и проверки
+объявленных source closures завершились успешно. Эти сообщения не
+удалены и не выданы за пустой журнал.
+
+Принят только исходник/синтаксис. Отдельная сборка нового runtime,
+проверка linked inventory,семь физических окон и их независимое чтение
+остаются необходимыми. Это не результат gain-эксперимента или обучения.
