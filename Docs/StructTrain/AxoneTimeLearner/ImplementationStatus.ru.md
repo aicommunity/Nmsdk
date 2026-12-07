@@ -1,3 +1,10 @@
+Оперативный срез7 декабря02:02UTC: исходный Native195/PID10588
+прошёл CompletesSixteenTeacherSessionsWithExactPerReceiverCosts
+за5518778мс и перешёл к SelectedReceiverActivityDrivesTwoSequentialSessions.
+Это отдельная инженерная проверка M=2; full195 ещё работает, научная M=4
+успешность не утверждается. Ожидающий288/PID16464 имеет пустые stages,
+контроли216/13 ещё не начинались. Authority272/PID12972 жива; на .8
+подтверждены те же10 Native g10. Финитный snapshot сохранён в Attempts.
 Срез294/295: [проверены20 закрытых Jobs исходной g09](RetainedGroup09Audit-20261207.ru.md);
 [консолидация остановлена до копирования из-за открытого alias E:](RetainedGroup09Consolidation-20261207.ru.md).
 Все10 original Native checks положительны, SDKb80 неизменен. Неудачные
