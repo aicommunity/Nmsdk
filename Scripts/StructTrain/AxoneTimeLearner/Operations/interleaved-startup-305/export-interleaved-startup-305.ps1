@@ -25,7 +25,6 @@ foreach($role in @('observer','admission')){
  $v=[IO.File]::ReadAllText($owner)|ConvertFrom-Json
  if(-not($v.finished -and $v.complete -and $v.owned_job.all_processes_closed -and $v.owned_job.returncode -eq 0) -or $v.owned_job.descendants_terminated){throw 'closed_metadata_admission_required'}
  $paths[$role+'-owner.json']=$owner
- $paths[$role+'-entry.py']=Join-Path $ctl ($role.Substring(0,$role.Length - 1)+'e-interleaved-startup-305.py')
  foreach($pair in @(@('job.json','result.json'),@('request.json','request.json'),@('process.json','owned-process.json'),@('limits-before.json','limits-before-exec.json'),@('stdout.log','stdout.log'),@('stderr.log','stderr.log'))){
   $paths[$role+'-'+$pair[0]]=Join-Path $data ('Reviews\interleaved-startup305-'+$role+'-job-01\'+$pair[1])
  }
