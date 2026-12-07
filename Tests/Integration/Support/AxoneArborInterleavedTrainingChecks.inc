@@ -119,6 +119,65 @@ protected:
         EXPECT_TRUE(report["independent_Cal_Test_required"].toBool());EXPECT_FALSE(report["full_P8_accepted"].toBool());
     }
 };
+TEST_F(AxoneArborInterleavedTrainingCheck, NativeDatasetRebuildRestoresReadinessWithoutResettingPhysicalPeers){
+    Plan(2,false,true);const auto time=environment->GetTime().GetTime();
+    const auto datasetIdentity=dataset->ObserveIdentity(),treeIdentity=bound.tree->ObserveIdentity();
+    const auto source=dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(source);
+    const auto sourceIdentity=source->ObserveIdentity();const auto sourceLife=source->ObserveLifecycle();
+    const auto datasetLife=dataset->ObserveLifecycle(),treeLife=bound.tree->ObserveLifecycle(),rootLife=model->ObserveLifecycle();
+    const auto receiverLife=bound.receivers[0].receiver->ObserveLifecycle();
+    ASSERT_TRUE(NmsdkTools::IdentifyModel(model)["valid"].toBool());
+    MDMatrix<double> packet;packet.Assign(2,1,0.);packet(0,0)=.01;packet(1,0)=.07;dataset->MatrixData=packet;
+    ASSERT_FALSE(dataset->IsReady());const auto invalid=NmsdkTools::IdentifyModel(model);
+    ASSERT_FALSE(invalid["valid"].toBool());bool found=false;
+    for(const auto& item:invalid["diagnostics"].toArray())
+        found|=item.toString()==QString::fromStdString("$."+dataset->GetName()+": model_not_ready_or_initialized");
+    EXPECT_TRUE(found);
+    const auto marker=model->OperationFailureSequence();dataset->Build();
+    NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+    EXPECT_TRUE(dataset->IsReady());EXPECT_TRUE(dataset->IsInit());EXPECT_TRUE(NmsdkTools::IdentifyModel(model)["valid"].toBool());
+    EXPECT_EQ(dataset->MatrixData(0,0),.01);EXPECT_EQ(dataset->MatrixData(1,0),.07);
+    EXPECT_TRUE(datasetIdentity.IsCurrent());EXPECT_TRUE(sourceIdentity.IsCurrent());EXPECT_TRUE(treeIdentity.IsCurrent());
+    EXPECT_FALSE(datasetLife.IsCurrent());EXPECT_FALSE(sourceLife.IsCurrent());
+    EXPECT_TRUE(rootLife.IsCurrent());EXPECT_TRUE(treeLife.IsCurrent());EXPECT_TRUE(receiverLife.IsCurrent());
+    EXPECT_EQ(environment->GetTime().GetTime(),time);
+}
+TEST_F(AxoneArborInterleavedTrainingCheck, OwnedPacketSelectionRebuildsSourceAndPreservesPeersBeforeAnyPresentation){
+    auto plan=Plan(2,false,true);const auto time=environment->GetTime().GetTime();
+    const auto rootLife=model->ObserveLifecycle(),treeLife=bound.tree->ObserveLifecycle();
+    const auto firstLife=bound.receivers[0].receiver->ObserveLifecycle(),secondLife=bound.receivers[1].receiver->ObserveLifecycle();
+    AxoneArborInterleavedTraining training("owned_packet_readiness",bound,plan);ASSERT_NO_THROW(training.Start());
+    auto report=training.Report();ASSERT_EQ(report["initialized_sessions"].toInt(),2);
+    ASSERT_EQ(report["source_packet_selections"].toArray().size(),2);
+    EXPECT_FALSE(report["source_packet_selections"].toArray()[0].toObject()["source_rebuilt"].toBool());
+    EXPECT_TRUE(report["source_packet_selections"].toArray()[1].toObject()["source_rebuilt"].toBool());
+    EXPECT_TRUE(dataset->IsReady());EXPECT_EQ(dataset->MatrixData(1,0),.07);
+    ASSERT_TRUE(training.Next());EXPECT_TRUE(dataset->IsReady());EXPECT_EQ(dataset->MatrixData(1,0),.08);
+    EXPECT_TRUE(rootLife.IsCurrent());EXPECT_TRUE(treeLife.IsCurrent());EXPECT_TRUE(firstLife.IsCurrent());EXPECT_TRUE(secondLife.IsCurrent());
+    EXPECT_EQ(environment->GetTime().GetTime(),time);
+    for(const auto& item:plan){auto node=model->GetComponentL<NNeuronAxoneTimeLearner>(item.controller.controllerName,true);ASSERT_TRUE(node);
+        EXPECT_EQ(node->ActualPresentations.GetData(),0);EXPECT_EQ(node->CompletedObservations.GetData(),0);}
+    training.Stop("owned_readiness_checked");
+}
+TEST_F(AxoneArborInterleavedTrainingCheck, ForeignUnreadyPacketIsRejectedWithoutNativeRebuild){
+    auto plan=Plan(2,false,true);AxoneArborInterleavedTraining training("foreign_unready_packet",bound,plan);
+    const auto time=environment->GetTime().GetTime();const auto life=dataset->ObserveLifecycle();
+    MDMatrix<double> foreign;foreign.Assign(2,1,.02);dataset->MatrixData=foreign;
+    EXPECT_THROW(training.Start(),std::invalid_argument);EXPECT_FALSE(dataset->IsReady());EXPECT_TRUE(life.IsCurrent());
+    const auto report=training.Report();EXPECT_EQ(report["initialized_sessions"].toInt(),0);
+    EXPECT_FALSE(report["invalid_whole_model_diagnostics"].toArray().isEmpty());
+    EXPECT_EQ(environment->GetTime().GetTime(),time);
+    for(const auto& item:plan)EXPECT_FALSE(model->GetComponentL<NNeuronAxoneTimeLearner>(item.controller.controllerName,true));
+    training.Stop("foreign_readiness_rejected");
+}
+TEST_F(AxoneArborInterleavedTrainingCheck, ForeignReceiverUninitializationIsNeverRepairedByPacketSelection){
+    auto plan=Plan(2,false,true);AxoneArborInterleavedTraining training("foreign_receiver_readiness",bound,plan);
+    const auto time=environment->GetTime().GetTime();const auto sourceLife=dataset->ObserveLifecycle();
+    bound.receivers[0].receiver->UnInit();EXPECT_THROW(training.Start(),std::invalid_argument);
+    EXPECT_FALSE(bound.receivers[0].receiver->IsInit());EXPECT_TRUE(sourceLife.IsCurrent());
+    EXPECT_EQ(training.Report()["initialized_sessions"].toInt(),0);EXPECT_EQ(environment->GetTime().GetTime(),time);
+    training.Stop("foreign_receiver_rejected");
+}
 TEST_F(AxoneArborInterleavedTrainingCheck, DifferentManagedPacketsAreSelectedBeforeSessionInitialization){CheckDifferentPacketStartup(false);}
 TEST_F(AxoneArborInterleavedTrainingCheck, DifferentLocalPacketsAreSelectedBeforeSessionInitialization){CheckDifferentPacketStartup(true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, DifferentMixedPacketsAreSelectedBeforeSessionInitialization){CheckDifferentPacketStartup(false,true);}

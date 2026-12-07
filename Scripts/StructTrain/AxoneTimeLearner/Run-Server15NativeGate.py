@@ -15,6 +15,7 @@ import sys
 import traceback
 
 OBSERVATION_COUNTS = {
+    "axone_interleaved_packet_readiness_runtime_contract": 21,
     "axone_interleaved_startup_targeted_contract": 17,
     "axone_shared_m4_runtime_contract": 80,
     "axone_bank_feedback_targeted_contract": 13,
