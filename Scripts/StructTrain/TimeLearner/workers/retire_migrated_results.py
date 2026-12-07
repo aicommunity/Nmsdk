@@ -67,6 +67,7 @@ def main(spec):
         verified = set()
         total = dict(cases=0, deleted_files=0, deleted_bytes=0, missing=0, retained={})
         catalogue = json.loads(Path(spec['catalogue']).read_bytes())
+        (output / 'cases').mkdir(exist_ok=False)
         for i, case in enumerate(catalogue['cases']):
             receipt = output / 'cases' / ('case-' + str(i) + '.json')
             if receipt.exists():
