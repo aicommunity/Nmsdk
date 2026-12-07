@@ -1,0 +1,110 @@
+{
+  "kind": "axone_frozen_control_execution_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "previous_tests_repeated": false,
+  "compiler_repeated": false,
+  "native_processes_stopped": false,
+  "runtime_1plus10_qualified": false,
+  "metadata_handoff_performed": false,
+  "full_P8_accepted": false,
+  "original_negative_owner_promoted": false,
+  "actual_old_boundary_refusal": "shared_m4_controls_sequence_not_at_closed_boundary",
+  "producer_root": "00cd3d87431e65f5dea44a0d049d540979ae4dcc",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_metadata.py",
+      "bytes": 6464,
+      "sha256": "dffff28229cb63661ebfc88bafd972a4ea222b910b6f60ed1ebc90895b40e337"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_group.py",
+      "bytes": 8339,
+      "sha256": "fbbdacff77abc4f3ec3633eb9b1fb5dbb5a3238b1e07110ab43f8801087f4475"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_execution.py",
+      "bytes": 10953,
+      "sha256": "6c02fe0a2ad23ea7f2c1de251ee02498c4daff344d567ba1c958a4de0cf280a7"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_frozen_m4_control_slot.py",
+      "bytes": 4243,
+      "sha256": "1c4780036110d08456d507e0fed5235287ae818d793ae1163f4faf44c7ab3cfc"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15FrozenM4Controls.py",
+      "bytes": 12815,
+      "sha256": "aa66abfe61463dae7c6321f98d6befa2aabb2d1abaf4582578d30ad0fa4dfc13"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_frozen_m4_control_execution.py",
+      "bytes": 6112,
+      "sha256": "d5569d2f4aa16ed8e0ace9d65a5a62c1423133e65af54ba347365dc345d2af52"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/frozen-control-execution-297/admit-retained-frozen-control-297-02.py",
+      "bytes": 10279,
+      "sha256": "ca24322dbd69491833a30087c64193281f60931d66e1f140c27261a386261a1e"
+    }
+  ],
+  "ast_files": 7,
+  "all_five_sdks_unchanged": true,
+  "source_tests": {
+    "tests_run": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_tests_reused_not_repeated": true,
+  "source_tests_origin": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\frozen-control297-source-01\\verification.json",
+    "bytes": 1247,
+    "sha256": "4c962472cab0ca5061ec2eb31f30619abba89e673504a9fa5f9115d484c7f330"
+  },
+  "metadata_checks": {
+    "new_qualification_location_bound": true,
+    "new_cli_rejected_before_outputs": true
+  },
+  "original_negative_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\frozen-control297-owner-01\\result.json",
+    "bytes": 1740,
+    "sha256": "1e277817d2d4e3e5646d45b8c9f9429ae03cb31cbcbd86bbcc16c1b3c6e24795"
+  },
+  "unchanged_runtime_functions_checked": true,
+  "old_cli_refusal_independently_read": true,
+  "new_metadata_location_cli_rejected": true,
+  "unqualified_cli_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-627e68e0-b4b6-49b0-9fd8-29af3ca9020d",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410841633132238",
+      "exit_filetime": "134410841635672101",
+      "kernel_time_100ns": "625000",
+      "user_time_100ns": "1250000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.36668799992185086
+  },
+  "proposed_execution_plan": {
+    "bytes": 4113,
+    "sha256": "878b95ac4c9cb94c1123055337e5d93d34c61818ed0496ec342b3d8a2cbb40fb"
+  },
+  "original_attempts_tickets_runtimes_created": false,
+  "source_execution_adapter_accepted": true,
+  "runtime_execution_requires_bin_publication_and_reserved_pipeline": true
+}
