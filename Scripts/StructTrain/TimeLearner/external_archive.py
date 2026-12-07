@@ -17,8 +17,8 @@ ARCHIVE_KIND = 'nmsdk_structtrain_external_experiment_archive'
 REFERENCE_KIND = 'nmsdk_structtrain_external_object'
 DEFAULT_ROOT = '/media/user/Data/Nmsdk-StructTrainExpArchive'
 ROOT_ENV = 'NMSDK_STRUCTTRAIN_ARCHIVE_ROOT'
-SMB_WINDOWS_ROOT = '//10.245.1.12/Nmsdk-StructTrainExpArchive'
-SMB_LINUX_ROOT = '/mnt/nmsdk-structtrain-archive'
+SMB_WINDOWS_ROOT = '//10.245.1.17/disk4tb/Nmsdk-StructTrainExpArchive'
+SMB_LINUX_ROOT = '/mnt/disk4tb/Nmsdk-StructTrainExpArchive'
 DATA_KIND = 'nmsdk_structtrain_shared_working_data'
 DATA_STORAGE_ID = '53aa6baa-14da-4688-b16c-7bbd52b8dae3'
 DATA_ENV = 'NMSDK_STRUCTTRAIN_DATA_ROOT'
@@ -124,12 +124,53 @@ def resolve(record, root=None, *, data_root=None):
     record = validate_reference(record)
     if record['schema_version'] == 1:
         return _resolve_at_root(record, _root(_configured_root(root)))
-    # An explicitly supplied primary root keeps its existing meaning. It never
-    # substitutes for the independently identified data volume. Without it, a
-    # schema2 object can also be read while only disk2tb is mounted.
-    if root is not None:
-        _root(root)
+    # A recorded, fully verified relocation can make an old schema2 reference
+    # independent of disk2tb. Mere presence of a same-named primary object is
+    # insufficient; without the relocation record the original contract holds.
+    candidate = Path(_configured_root(root)).absolute()
+    index = candidate/'relocations'/('data2-'+DATA_STORAGE_ID+'.json')
+    if root is not None or index.exists():
+        primary = _root(candidate)
+        relocated = _relocated_data2(record, primary)
+        if relocated is not None:
+            return relocated
     return _resolve_at_root(record, _data_root(data_root))
+
+
+def _relocated_data2(record, root):
+    index = root/'relocations'/('data2-'+DATA_STORAGE_ID+'.json')
+    if not index.exists():
+        return None
+    require(not any(p.is_symlink() or getattr(p, 'is_junction', lambda: False)()
+                    for p in (index, *index.parents)), 'archive_relocation_alias')
+    require(index.stat().st_size <= 4096, 'archive_relocation_index_budget')
+    value = load(index)
+    require(type(value) is dict and set(value) == {'kind', 'schema_version', 'source_storage', 'inventory'}
+            and value['kind'] == 'nmsdk_archive_storage_relocation' and value['schema_version'] == 1
+            and value['source_storage'] == record['storage'], 'archive_relocation_index_schema')
+    inventory = validate_reference(value['inventory'])
+    require(inventory['schema_version'] == 1 and inventory['bytes'] <= 16*1024**2,
+            'archive_relocation_inventory_schema')
+    manifest = load(_resolve_at_root(inventory, root))
+    require(manifest.get('kind') == 'nmsdk_verified_storage_mirror' and
+            manifest.get('schema_version') == 1 and manifest.get('source_storage') == record['storage']
+            and manifest.get('target_archive_root') == DEFAULT_ROOT and
+            manifest.get('all_destinations_verified') is True and
+            type(manifest.get('objects')) is list, 'archive_relocation_inventory_schema')
+    require(all(type(r) is dict and set(r) == {'source', 'target'} and
+                type(r['source']) is dict and type(r['target']) is dict
+                for r in manifest['objects']), 'archive_relocation_mapping_schema')
+    for row in manifest['objects']:
+        validate_reference(row['source']);validate_reference(row['target'])
+    matches = [r for r in manifest['objects'] if r['source']['sha256'] == record['sha256']]
+    require(len(matches) <= 1, 'archive_relocation_duplicate_identity')
+    if not matches:
+        return None
+    row = matches[0];target = validate_reference(row['target'])
+    require(row['source'] == record and target['schema_version'] == 1 and
+            target['sha256'] == record['sha256'] and target['bytes'] == record['bytes'],
+            'archive_relocation_reference_identity')
+    return _resolve_at_root(target, root)
 
 
 def store(source, root=None):
