@@ -79,8 +79,8 @@ def worker():
         marker=b"    rows=state['groups'];readers={}"
         assert coordinator[coordinator.index(marker):]==original[original.index(marker):]
         registrar=tools/'register-closed-reader319.ps1'
-        command='$t=$null;$e=$null;$null=[Management.Automation.Language.Parser]::ParseFile($args[0],[ref]$t,[ref]$e);if($e.Count){exit 1}'
-        done=subprocess.run(['powershell.exe','-NoProfile','-Command',command,str(registrar)],capture_output=True,creationflags=0x08000000)
+        command="$t=$null;$e=$null;$null=[Management.Automation.Language.Parser]::ParseFile('"+str(registrar)+"',[ref]$t,[ref]$e);if($e.Count){exit 1}"
+        done=subprocess.run(['powershell.exe','-NoProfile','-Command',command],capture_output=True,creationflags=0x08000000)
         (OUT/'registrar-parser.stdout.log').write_bytes(done.stdout);(OUT/'registrar-parser.stderr.log').write_bytes(done.stderr)
         assert done.returncode==0
         sys.path[:0]=[str(tools),str(LEGACY),str(SCIENCE)]
