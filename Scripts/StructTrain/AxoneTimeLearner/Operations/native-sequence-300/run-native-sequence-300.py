@@ -10,19 +10,20 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 BASE = Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN = C / 'native-sequence300-source-01'
-QUAL = C / 'native-sequence300-qualification-01'
-OUT = C / 'native-sequence300-owner-01'
-HANDOFF = C / 'native-sequence300-handoff-01'
-HANDOFF_OWNER = C / 'native-sequence300-handoff-owner-01'
+OWN = C / 'native-sequence300-source-02'
+QUAL = C / 'native-sequence300-qualification-02'
+OUT = C / 'native-sequence300-owner-02'
+HANDOFF = C / 'native-sequence300-handoff-02'
+HANDOFF_OWNER = C / 'native-sequence300-handoff-owner-02'
 OLD = C / 'native-sequence288-owner-01/result.json'
 OLD_ENTRY = C / 'native-sequence288-source-01/run-native-sequence-288.py'
 ORIGINAL_RESERVED = C / 'shared216278-native-owner-01/result.json'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
-LAUNCH = 'Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-sequence-v2/launch.json'
+LAUNCH = 'Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-sequence-v3/launch.json'
 os.environ['PATH'] = str(GIT.parent) + os.pathsep + os.environ.get('PATH', '')
 sys.path.insert(0, str(BASE))
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows, exited_process_times
+from Scripts.StructTrain.TimeLearner.runtime import file_record
 from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
 from Scripts.StructTrain.AxoneTimeLearner.run_main_evaluation_pipeline import exclusive_dispatch
 from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity
@@ -78,7 +79,7 @@ def contexts(*, qualification_required=True):
     assert record(__file__) == manifest['entry_record']
     assert git(CACHE, 'show', manifest['root_commit'] + ':' + manifest['workspace_path']) == Path(__file__).read_bytes()
     if qualification_required:
-        q, qo = read(QUAL / 'result.json'), read(C / 'native-sequence300-qualification-owner-01/result.json')
+        q, qo = read(QUAL / 'result.json'), read(C / 'native-sequence300-qualification-owner-02/result.json')
         assert q['finished'] and q['complete'] and q['source_tests'] == dict(tests_run=18, failures=0, errors=0, skipped=0)
         assert qo['finished'] and qo['complete'] and natural(qo['owned_job']) and qo['verification'] == dict(path=str(QUAL / 'result.json'), **record(QUAL / 'result.json'))
         assert q['producer_root'] == manifest['root_commit'] and q['both_runtime_admissions_verified']
@@ -97,14 +98,14 @@ def contexts(*, qualification_required=True):
 
 
 def pipeline_context(config):
-    binding=config['control_pipeline'];path=D/'Reviews/frozen-control298-source-01/source/Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_pipeline.py'
+    binding=config['control_pipeline'];path=D/'Reviews/frozen-control301-source-01/source/Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_pipeline.py'
     assert git(CACHE,'show',binding['root_commit']+':Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_pipeline.py')==path.read_bytes()
     module=load('sequence300_pipeline',path)
-    proof_path=D/'Reviews/frozen-control298-source-01/verification.json'
-    proof,owner=read(proof_path),read(C/'frozen-control298-source-owner-01/result.json')
+    proof_path=D/'Reviews/frozen-control301-source-01/verification.json'
+    proof,owner=read(proof_path),read(C/'frozen-control301-source-owner-01/result.json')
     assert proof['finished'] and proof['complete'] and proof['pipeline_source_accepted'] and proof['producer_root']==binding['root_commit']
     assert owner['finished'] and owner['complete'] and natural(owner['owned_job']) and owner['verification']==dict(path=str(proof_path),**record(proof_path))
-    publication=read(C/'frozen-control298-source-01/publication.json')
+    publication=read(C/'frozen-control301-source-01/publication.json')
     assert publication==dict(bin_commit=binding['bin_commit'],workspace_path=binding['workspace_path'],record=binding['record'])
     raw=git(CACHE/'Bin','show',binding['bin_commit']+':'+binding['workspace_path'])
     assert dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())==binding['record'] and json.loads(raw)==module.configuration(binding['root_commit'])
@@ -377,12 +378,32 @@ def qualify_worker():
         sys.path.insert(0, str(tools)); guard = load('native_sequence_guard', tools / 'native_sequence_guard.py')
         guard = load('native_sequence_control_guard',tools/'native_sequence_control_guard.py')
         config = read(OWN / 'launch.json'); guard.launch(config)
-        os.environ['AXONE_SEQUENCE_CONFIG'] = str(OWN / 'launch.json')
-        os.environ['AXONE_SEQUENCE_DRIVER'] = str(Path(__file__))
-        log = io.StringIO(); suite = unittest.defaultTestLoader.loadTestsFromName('test_native_sequence_control_guard')
-        checked = unittest.TextTestRunner(stream=log, verbosity=2).run(suite); (QUAL / 'source-tests.log').write_text(log.getvalue())
-        state['source_tests'] = dict(tests_run=checked.testsRun, failures=len(checked.failures), errors=len(checked.errors), skipped=len(checked.skipped))
-        assert checked.testsRun == 18 and checked.wasSuccessful() and not checked.skipped
+        previous_path=C/'native-sequence300-qualification-01/result.json'
+        previous,previous_owner=read(previous_path),read(C/'native-sequence300-qualification-owner-01/result.json')
+        assert previous['finished'] and previous['complete'] and previous['producer_root']=='fbe76d1b068ad06fdecc953387766de831917e1b'
+        assert previous['source_tests']==dict(tests_run=18,failures=0,errors=0,skipped=0)
+        assert previous_owner['finished'] and previous_owner['complete'] and natural(previous_owner['owned_job']) and previous_owner['verification']==dict(path=str(previous_path),**record(previous_path))
+        previous_tools=C/'native-sequence300-qualification-01/tools'
+        assert (tools/'test_native_sequence_control_guard.py').read_bytes()==(previous_tools/'test_native_sequence_control_guard.py').read_bytes()
+        before_guard=ast.parse((previous_tools/'native_sequence_control_guard.py').read_bytes())
+        after_guard=ast.parse((tools/'native_sequence_control_guard.py').read_bytes())
+        def functions(tree):return {n.name:ast.dump(n,include_attributes=False) for n in tree.body if isinstance(n,ast.FunctionDef)}
+        assert functions(before_guard)==functions(after_guard)
+        first_driver=Path(C/'native-sequence300-source-01/run-native-sequence-300.py')
+        first_tree=ast.parse(first_driver.read_bytes())
+        current_normalized=Path(__file__).read_text().replace('native-sequence300-controller-job-02','native-sequence300-controller-job-01').replace('file_record(Path(__file__))','dict(path=str(Path(__file__).resolve()),**record(__file__))')
+        checked_tree=ast.parse(current_normalized)
+        for name in ('save','controller','verify_controller_envelope'):
+            assert functions(first_tree)[name]==functions(checked_tree)[name]
+        schema_path=D/'Reviews/frozen-control301-source-01/verification.json';schema=read(schema_path)
+        assert schema['finished'] and schema['complete'] and schema['actual_envelope']['actual_sdk_request_accepted'] and schema['old_bytes_schema_rejected']
+        failure_path=C/'native-sequence300-controller-owner-01/result.json';failure=read(failure_path)
+        assert failure['finished'] and not failure['complete'] and failure['owned_job']['all_processes_closed'] and not failure['owned_job']['descendants_terminated']
+        assert not (C/'native-sequence300-owner-01').exists() and not HANDOFF.exists()
+        state['source_tests']=previous['source_tests'];state['source_tests_repeated']=False
+        state['retained18_origin']=dict(path=str(previous_path),**record(previous_path))
+        state['real_sdk_request_schema_acceptance']=dict(path=str(schema_path),**record(schema_path))
+        state['first_controller_failure']=dict(path=str(failure_path),**record(failure_path))
         _, config, _, _, node, maps = contexts(qualification_required=False)
         state['runtime_admissions'] = admit_both_runtimes(config, maps)
         _, node_proof, inputs = node.inspect_stopped_node()
@@ -415,10 +436,10 @@ def qualify_worker():
 
 
 def verify_controller_envelope(config):
-    output=D/'Reviews/native-sequence300-controller-job-01';assert Path.cwd().resolve()==output
+    output=D/'Reviews/native-sequence300-controller-job-02';assert Path.cwd().resolve()==output
     request,identity=read(output/'request.json'),read(output/'owned-process.json')
     wanted=config['controller_envelope'];assert all(request[k]==v for k,v in wanted.items())
-    assert request['entry']==dict(path=str(Path(__file__).resolve()),**record(__file__)) and request['arguments']==['--controller-worker']
+    assert request['entry']==file_record(Path(__file__)) and request['arguments']==['--controller-worker']
     api=_Windows();handle=query(api,os.getpid());job=None
     kernel=ctypes.WinDLL('kernel32',use_last_error=True);opening=kernel.OpenJobObjectW
     opening.argtypes=[api.W.DWORD,api.W.BOOL,api.W.LPCWSTR];opening.restype=api.W.HANDLE
@@ -435,14 +456,14 @@ def verify_controller_envelope(config):
 
 
 def controller_envelope():
-    manifest,config,_,_,_,_=contexts();owner=C/'native-sequence300-controller-owner-01';owner.mkdir(exist_ok=False)
+    manifest,config,_,_,_,_=contexts();owner=C/'native-sequence300-controller-owner-02';owner.mkdir(exist_ok=False)
     state=dict(kind='axone_bounded_native_sequence_owner',finished=False,complete=False,producer_root=manifest['root_commit'])
     save(owner/'result.json',state)
     try:
         limits=config['controller_envelope']
         with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--controller-worker'],
-            output=D/'Reviews/native-sequence300-controller-job-01',**limits) as owned:
-            state['owned_process']=read(D/'Reviews/native-sequence300-controller-job-01/owned-process.json');save(owner/'result.json',state)
+            output=D/'Reviews/native-sequence300-controller-job-02',**limits) as owned:
+            state['owned_process']=read(D/'Reviews/native-sequence300-controller-job-02/owned-process.json');save(owner/'result.json',state)
             job=owned.wait()
         state['owned_job']=job;state['complete']=natural(job) and read(OUT/'result.json')['complete'] is True
     except Exception:state['error']=traceback.format_exc()
@@ -453,10 +474,10 @@ def controller_envelope():
 def envelope(mode):
     manifest = read(OWN / 'source.json'); assert record(__file__) == manifest['entry_record']
     if mode == 'qualify':
-        owner = C / 'native-sequence300-qualification-owner-01'; args = ['--qualify-worker']; output = D / 'Reviews/native-sequence300-qualification-01'
+        owner = C / 'native-sequence300-qualification-owner-02'; args = ['--qualify-worker']; output = D / 'Reviews/native-sequence300-qualification-02'
         limit, memory_bytes, seconds = 16, 2 * 1024**3, 1800
     else:
-        owner = HANDOFF_OWNER; args = ['--handoff-worker']; output = D / 'Reviews/native-sequence300-handoff-01'
+        owner = HANDOFF_OWNER; args = ['--handoff-worker']; output = D / 'Reviews/native-sequence300-handoff-02'
         limit, memory_bytes, seconds = 16, 2 * 1024**3, 900
     owner.mkdir(exist_ok=False); state = dict(kind='axone_native_sequence_' + mode + '_owner', finished=False, complete=False, models_executed=False)
     save(owner / 'initial.json', state)

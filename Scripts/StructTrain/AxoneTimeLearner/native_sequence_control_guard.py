@@ -3,10 +3,10 @@ import copy
 import native_sequence_guard as original
 
 OLD_ROOT='35ee1a4c2909782d3baa9004df34222483933b04'
-PIPELINE_ROOT='4262eac2ec9e4948c3b96d2bf908b0d8e8487b10'
-PIPELINE_BIN='2525fceb33117681f3ee5b5687cd8bcaffadce51'
-PIPELINE_WORKSPACE='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-group-control-2d04abb4-v3/pipeline.json'
-PIPELINE_RECORD=dict(bytes=1291,sha256='176023dc7b3025c027d522933fcccf5db0c019c7faaba1379a1d79c360701a15')
+PIPELINE_ROOT='a155e212f21d8d2f7847331b9efd0e6bab2da0f2'
+PIPELINE_BIN='f94c893bdeed94ad000f4343c2ccc73d7d256f8b'
+PIPELINE_WORKSPACE='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-group-control-2d04abb4-v3/pipeline301.json'
+PIPELINE_RECORD=dict(bytes=1291,sha256='8b6e78ab5c228b7349081b3d5ae0abf0f310a1066636c0410e3b478535a5af7f')
 closed_stage=original.closed_stage
 
 

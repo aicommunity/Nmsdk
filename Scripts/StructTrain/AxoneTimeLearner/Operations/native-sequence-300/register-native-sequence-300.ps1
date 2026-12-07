@@ -3,19 +3,19 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'server15_only'}
 $ctl='C:\Projects\nmsdk-axone-control'
-$source=Join-Path $ctl 'native-sequence300-source-01'
+$source=Join-Path $ctl 'native-sequence300-source-02'
 $entry=Join-Path $source 'run-native-sequence-300.py'
-$qualification=Join-Path $ctl 'native-sequence300-qualification-owner-01\result.json'
+$qualification=Join-Path $ctl 'native-sequence300-qualification-owner-02\result.json'
 if((Get-Item -LiteralPath $qualification).Length -gt 1MB){throw 'oversize_qualification'}
 $q=ConvertFrom-Json ([IO.File]::ReadAllText($qualification))
 if(-not $q.finished -or -not $q.complete -or -not $q.owned_job.all_processes_closed){throw 'qualified_source_required'}
 if($Mode -eq 'Controller'){
- $name='AX300-Native-Sequence-n15-01';$argument='--controller';$limit='PT96H'
- $output=Join-Path $ctl 'native-sequence300-owner-01'
+ $name='AX300-Native-Sequence-n15-02';$argument='--controller';$limit='PT96H'
+ $output=Join-Path $ctl 'native-sequence300-owner-02'
 }else{
- $name='AX300-Idle-Handoff-n15-01';$argument='--handoff';$limit='PT1H'
- $output=Join-Path $ctl 'native-sequence300-handoff-owner-01'
- $ready=Join-Path $ctl 'native-sequence300-owner-01\ready.json'
+ $name='AX300-Idle-Handoff-n15-02';$argument='--handoff';$limit='PT1H'
+ $output=Join-Path $ctl 'native-sequence300-handoff-owner-02'
+ $ready=Join-Path $ctl 'native-sequence300-owner-02\ready.json'
  if((Get-Item -LiteralPath $ready).Length -gt 1MB){throw 'oversize_ready'}
  $r=ConvertFrom-Json ([IO.File]::ReadAllText($ready))
  if(-not $r.awaiting_metadata_handoff -or -not $r.source_admission_verified){throw 'ready_controller_required'}
