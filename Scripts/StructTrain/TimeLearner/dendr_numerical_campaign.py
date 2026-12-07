@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import time
 import traceback
@@ -28,11 +29,30 @@ def write(path, value):
 def run(controls):
     controls = Path(controls).resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['kind'] == 'dendr_timelearner2_numerical_campaign' and q['schema_version'] == 1
+    assert q['kind'] == 'dendr_timelearner2_numerical_campaign' and q['schema_version'] in (1, 2)
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == q['worker_sha256']
     group = Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2]
     assert group.endswith('/'+q['unit']+'.service')
+    if q['schema_version'] == 2:
+        # Queue preparation only: no SDK import, Native process or heavy read
+        # occurs before the declared build is closed. The actual work below
+        # acquires the ordinary shared Main slot and full quantity reservation.
+        assert q['wait_for_build_job'] == 'm40-sdk-20261207-a2'
+        assert q['maximum_build_wait_seconds'] == 3600
+        build = BASE/'readbacks'/q['wait_for_build_job']; deadline = time.monotonic()+3600
+        print('Waiting for the declared SDK build; no Native process started', flush=True)
+        while True:
+            observed = subprocess.run(['systemctl', '--user', 'show', 'dendr-timelearner2-'+q['wait_for_build_job'],
+                '-p', 'LoadState', '-p', 'ActiveState'], capture_output=True, text=True, timeout=30)
+            if observed.returncode == 0:
+                state = dict(line.split('=', 1) for line in observed.stdout.splitlines() if '=' in line)
+                if state.get('ActiveState') in ('inactive', 'failed') or state.get('LoadState') == 'not-found':break
+            if time.monotonic() >= deadline:raise RuntimeError('dendr_admission_build_wait_budget_exhausted')
+            time.sleep(10)
+        terminal = json.loads((build/'terminal.json').read_bytes())
+        assert terminal['execution'] == 'completed' and terminal['validity'] == 'valid' and terminal['source_unchanged'] is True
+        assert not (build/'failure.json').exists()
     sdk = Path(q['sdk']).resolve(strict=True); assert sdk.parent == BASE/'sdk'
     sys.dont_write_bytecode = True; sys.path.insert(0, str(sdk))
     from Scripts.StructTrain.TimeLearner.native_evidence import load, require
