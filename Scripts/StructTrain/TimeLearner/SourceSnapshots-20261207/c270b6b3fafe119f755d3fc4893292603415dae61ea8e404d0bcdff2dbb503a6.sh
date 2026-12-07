@@ -1,0 +1,26 @@
+set -euo pipefail
+base=/home/user/timelearner-refactor
+reader="$base/source-calibrated-state-audit-a1"
+out="$base/readbacks/s08-calibrated-state-audit-normal-a1"
+native="$base/readbacks/s08-calibrated-state-normal-a1"
+trap 'exit 143' TERM
+trap 'exit 130' INT
+trap 'echo $? > "$out/process-exit-status.txt"' EXIT
+while kill -0 1130930 2>/dev/null; do sleep 15; done
+test "$(cat "$native/process-exit-status.txt")" = 0
+test -f "$native/validation.json"
+cd "$reader"
+export PYTHONDONTWRITEBYTECODE=1
+export TIMELEARNER_CALIBRATED_STATE_DIR="$native/native"
+export AUDIT_OUTPUT="$out"
+python3 - <<'PY' > "$out/tests.log" 2>&1
+import json,os,sys,unittest
+from pathlib import Path
+names=['test_calibrated_evidence']
+suite=unittest.defaultTestLoader.loadTestsFromNames(['Scripts.StructTrain.TimeLearner.tests.'+name for name in names])
+assert suite.countTestCases()==5,suite.countTestCases()
+result=unittest.TextTestRunner(verbosity=2).run(suite)
+record={'reader_revision':'14949e46ee91f9df658b9951656fd789875cfe55','tests':result.testsRun,'errors':len(result.errors),'failures':len(result.failures),'skips':len(result.skipped),'scientific_verdict':None}
+Path(os.environ['AUDIT_OUTPUT'],'validation.json').write_text(json.dumps(record,indent=2)+'\n')
+sys.exit(0 if result.wasSuccessful() and result.testsRun==5 and not result.skipped else 1)
+PY

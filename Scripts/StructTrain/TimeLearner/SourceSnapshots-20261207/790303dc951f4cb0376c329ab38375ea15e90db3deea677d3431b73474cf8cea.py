@@ -1,0 +1,9 @@
+from pathlib import Path
+import os,sys,json,subprocess,hashlib,ast
+T=Path(os.environ['TEMP']);R=Path('E:/Science-Repo/nmsdk-probe-budget-boundary');sys.path.insert(0,str(T));from tl_remote_api_20261130 import control_dispatch
+job='Elder-final-current-CLI-routes-20261205-r1';C=T/(job+'-controls');assert not C.exists();C.mkdir()
+worker=(T/'tl_final_current_cli_routes_worker_20261205.py').read_bytes();ast.parse(worker,feature_version=(3,10));(C/'worker.py').write_bytes(worker)
+rev='f95a0daef25a2622c18a01e1f08d21bbfc8a0ef8';path='Scripts/StructTrain/TimeLearner/__main__.py';raw=subprocess.check_output(['git','-C',str(R),'show',rev+':'+path]);blob=subprocess.check_output(['git','-C',str(R),'rev-parse',rev+':'+path],text=True).strip()
+q=dict(kind='timelearner_current_CLI_route_acceptance_request',schema_version=1,job_id=job,unit='tl-'+job,base='/home/user/timelearner-refactor',actor='/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204',actor_commit='485c2ee51047cc7fc4931d96ce7c1eb20835f9a1',accepted_root=rev,main_git_blob=blob,accepted_main_sha256=hashlib.sha256(raw).hexdigest(),required_commands=['inventory','preflight','prepare','train','export','calibrate','evaluate','analyze','publish','history'],worker_sha256=hashlib.sha256(worker).hexdigest(),purpose='Bounded current CLI structural/import/help/required-input acceptance from empty cwd against exact accepted Root main bytes (same blob in frozen485 actor). No assertions about numeric execution, no model/Train calls or historical scripts.512MiB Main/cgroup,8MiB new local metadata; preserve1.5GiB Elder floor. Existing real467CLI/16component cases retain separate runtime evidence.')
+(C/'request.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
+v=control_dispatch('11',q['base'],job,C,memory=512*1024**2,wall=420);(T/(job+'-dispatch.json')).write_text(json.dumps(v,indent=2),'utf8');print(json.dumps(v))

@@ -1,0 +1,3 @@
+from pathlib import Path
+import json,base64,hashlib
+c=Path('C:/Projects/TimeLearnerWorker/controls/windows-large-Branch-primary-after-eight-di44');t=json.loads((c/'terminal.json').read_bytes());p=c/'package/bundle.json';raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()==t['bundle']['sha256']and len(raw)==t['bundle']['size'];print(json.dumps(dict(kind='timelearner_Windows_full_DATA3_native43_archive_transfer_header',schema_version=1,terminal=t,bundle_base64=base64.b64encode(raw).decode())))

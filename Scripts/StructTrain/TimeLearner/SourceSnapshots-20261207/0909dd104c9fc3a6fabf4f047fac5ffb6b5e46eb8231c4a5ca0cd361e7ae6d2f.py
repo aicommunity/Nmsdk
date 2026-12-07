@@ -1,0 +1,13 @@
+from tl_remote_api_20261130 import *
+old=T/'Elder-ClassicRs-pair-independent-reader4-20261130-controls';q=json.loads((old/'request.json').read_bytes());j=q['job_id']+'-r2';D=T/(j+'-controls');assert not D.exists();D.mkdir();w=(old/'worker.py').read_text('utf8');needle="metrics['pooled_counts']==expected";assert w.count(needle)==1;w=w.replace(needle,"all(metrics['pooled_counts'][key]==value for key,value in expected.items())")
+start=w.index(' restorations={};catalogues={}');end=w.index(" R=O/'restored-primary';",start)
+replacement=r''' restorations={};catalogues={};previous=B/'readbacks'/q['previous_reader'];assert load(previous/'failure.json')['no_Native_retry'];owner=load(previous/'owner.json');stat=Path('/proc')/str(owner['pid'])/'stat';assert not stat.exists()or stat.read_text().rsplit(')',1)[1].split()[19]!=str(owner['start_ticks'])or stat.read_text().rsplit(')',1)[1].split()[0]in ['Z','X']
+ for role,item in q['catalogues'].items():
+  p=arc/item['relative'];record=file_record(p);assert record['sha256']==item['sha256'];cat=load(p);catalogues[role]=dict(record=record,receipt=cat);meta=load(resolve(cat['bundle'],arc));assert meta==load(previous/('packet-'+role)/'bundle.json');root=previous/('restored-'+role);seen=set()
+  for folder,dirs,names in os.walk(root):
+   assert all(not(Path(folder)/d).is_symlink()for d in dirs)
+   for name in names:
+    path=Path(folder)/name;rel=path.relative_to(root).as_posix();assert not path.is_symlink()and rel in meta['members'];r=file_record(path);expected=meta['members'][rel];assert r['size']==expected['bytes']and r['sha256']==expected['sha256'];seen.add(rel)
+  assert seen==set(meta['members'])and len(seen)==cat['members'];proof=dict(kind='timelearner_closed_restoration_reverified',archive_members_verified=len(seen),source_restoration=file_record(previous/('restoration-'+role+'.json')),all_member_bytes_freshly_reverified=True,restored_directory=str(root),new_native_calls=0);restorations[role]=proof;write(O/('restoration-'+role+'.json'),proof);guard()
+'''
+w=w[:start]+replacement+w[end:];w=w.replace(" R=O/'restored-primary';"," R=previous/'restored-primary';");w=w.replace("(arc,'read'),(O,'write')","(arc,'read'),(B/'readbacks'/q['previous_reader'],'read'),(O,'write')");ast.parse(w,feature_version=(3,10));(D/'worker.py').write_text(w,'utf8');q.update(job_id=j,unit='timelearner-'+j,previous_reader=q['job_id'],prior_failure_preserved=True,prior_failure='Expected four classification counts were compared to the enriched pooled metrics dictionary; no Native was called',worker_sha256=hashlib.sha256((D/'worker.py').read_bytes()).hexdigest());(D/'request.json').write_text(json.dumps(q,indent=2)+chr(10),'utf8');print(control_dispatch('4',q['base'],j,D,memory=7*1024**3,wall=19000))

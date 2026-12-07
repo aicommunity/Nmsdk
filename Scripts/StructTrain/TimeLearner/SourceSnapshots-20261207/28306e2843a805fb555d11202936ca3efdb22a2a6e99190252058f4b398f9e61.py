@@ -1,0 +1,42 @@
+from pathlib import Path
+from copy import deepcopy
+import datetime,gc,hashlib,json,os,shutil,subprocess,sys,time,traceback
+sys.dont_write_bytecode=True
+C=Path(__file__).resolve().parent;q=json.loads((C/'request.json').read_bytes());B,A,SDK=map(Path,[q[k]for k in ['base','actor','sdk']]);O=B/'readbacks'/q['job_id'];S=Path(q['source_confirmation']);sys.path.insert(0,str(A))
+from Scripts.StructTrain.TimeLearner.runtime import file_record,source_closure
+from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot,_allocated_output_bytes
+from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations,coalesce_resource_requests
+from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
+from Scripts.StructTrain.TimeLearner.contained_process import inspect
+from Scripts.StructTrain.TimeLearner.native_pipeline_worker import audit_execution,run_job
+from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
+from Scripts.StructTrain.TimeLearner.recognition_metrics import load_physical_model_data_evaluation
+from Scripts.StructTrain.TimeLearner.trial_response_timing import summarize_trial_timing
+from Scripts.StructTrain.TimeLearner.trial_response_comparison import trial_response_comparison
+from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
+from Scripts.StructTrain.TimeLearner.job_source_transport import TRANSPORT
+def load(p):return json.loads(Path(p).read_bytes())
+def require(v,why):
+ if not v:raise RuntimeError(why)
+def write(p,v):return write_json_record(p,v,output_root=O)['file']
+require(file_record(C/'worker.py')['sha256']==q['worker_sha256']and not O.exists(),'new_followup_required');before=_source_snapshot(A,q['actor_commit']);runtime=Path(q['runtime']);rt=load(runtime);require(file_record(runtime)['sha256']==q['runtime_sha256']and source_closure(SDK)==rt['source_closure'],'unchanged_runtime_required');pool=Reservations.open_existing(B/'resource-reservations.sqlite3');begun=time.monotonic()
+while pool.inspect()['reserved']['slots']:
+ require(time.monotonic()-begun<q['maximum_wait_seconds']and not(C/'cancel.request').exists(),'preceding_metadata_slot_wait_limit');time.sleep(5)
+require(inspect(S/'process/contained')['all_processes_closed'],'source_process_still_live');prior=load(S/'process/result.json');require(prior['execution']=='process_error'and prior['reason']=='phase_output_budget','source_failure_scope_changed');require(file_record(S/'native/execution.json')['sha256']==q['source_native_execution_sha256'],'source_native_execution_changed');require(shutil.disk_usage(B).free>=q['minimum_free_bytes']+q['maximum_output_bytes'],'followup_disk_admission');lease=pool.reserve(q['job_id'],coalesce_resource_requests([dict(path=str(p),access=a)for p,a in [(A,'read'),(SDK,'read'),(C,'read'),(S,'read'),(Path(q['source_model']).parent,'read'),(runtime.parent,'read'),(Path(rt['executable']['path']).parent,'read'),(O,'write')]]),ttl_seconds=1200,demands=dict(slots=1,memory_bytes=10*1024**3,disk_bytes=q['maximum_output_bytes']));O.mkdir();write(O/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit']));started=time.monotonic();last=[0.];out=O/'frozen-test'
+def guard(state=None):
+ if time.monotonic()-last[0]<2:return
+ last[0]=time.monotonic();require(time.monotonic()-started<18000 and not(C/'cancel.request').exists(),'followup_wall_or_cancel');require(shutil.disk_usage(B).free>=q['minimum_free_bytes']and _allocated_output_bytes(O)<=q['maximum_output_bytes'],'followup_disk_bound')
+ if out.exists():require(_allocated_output_bytes(out)<=q['per_phase_output_bytes'],'followup_phase_output_bound')
+ pool.heartbeat(lease['token'],ttl_seconds=1200)
+try:
+ sourcejob=load(S/'native/job.json');model=sourcejob['source_model_data'];model_path=Path(q['source_model']);mr=file_record(model_path);require(load(model_path)==model and model['model_revision']=='a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c','actual_threshold_model_changed');require(audit_physical_model_data(model,frozen=True)['effective_threshold']==.018309197125642718,'fixed_threshold_changed');audited=audit_execution('physical-model-evaluate',S/'native',sourcejob,(model,));require(audited['frozen_model_verified']and len(audited['metrics']['trials'])==8,'all_8_original_observations_required');write(O/'retained-confirmation-production-audit.json',audited);spec,observations=load_physical_model_data_evaluation(S/'native/evaluation.json');write(O/'retained-confirmation-timing.json',summarize_trial_timing(spec,observations,audited['metrics']));write(O/'original-process-status.json',dict(result=file_record(S/'process/result.json'),original_execution=prior['execution'],original_reason=prior['reason'],runtime_provenance=prior['runtime_provenance'],source_native_execution=file_record(S/'native/execution.json'),original_status_not_relabelled=True,all_8_primary_observations_valid=True,runtime_execution_not_reattested=True));del spec,observations;gc.collect()
+ job=deepcopy(sourcejob);job.pop('sha256');job['run_id']=q['job_id'];job['trials']=[dict(t,run_id=q['job_id'],trial_id=q['job_id']+'/trial-'+str(i))for i,t in enumerate(job['trials'])];job['sha256']=digest(job);jp=O/'frozen-job.json'
+ with jp.open('x',encoding='utf8')as f:json.dump(job,f,indent=2,allow_nan=False);f.write(chr(10));f.flush();os.fsync(f.fileno())
+ write(O/'experiment-declaration.json',dict(new_Train=False,new_threshold_selection=False,new_recognition_model=False,source_original_process_error_retained=True,operation='one new frozen Test using unchanged actual threshold candidate',source_native_execution=q['source_native_execution_sha256'],source_model=mr,threshold=.018309197125642718,maximum_phase_output_bytes=q['per_phase_output_bytes'],reserved_total_new_output_bytes=q['maximum_output_bytes'],all_failed_original_primary_retained=True,scientific_verdict=None));guard();result=run_job('physical-model-evaluate',jp,model_path,runtime,out,q['native_wall_seconds'],process_policy=dict(kind='timelearner_native_process_policy',schema_version=1,backend='bound_cgroup',memory_bytes=8*1024**3,tasks=64,cooperative_capture=True),job_source_transport=TRANSPORT,monitor=guard);require(result['execution']=='completed'and result['validity']=='valid'and result['analysis']['frozen_model_verified']and len(result['analysis']['metrics']['trials'])==8,'complete_new_frozen_Test_required');require(file_record(model_path)==mr,'frozen_model_source_changed');spec,observations=load_physical_model_data_evaluation(out/'native/evaluation.json');write(O/'new-frozen-Test-timing.json',summarize_trial_timing(spec,observations,result['analysis']['metrics']));pairs=[]
+ with trial_response_comparison(model,physical_data=True)as compare:
+  for i in range(8):
+   p=compare(load(S/'native'/('trial-'+str(i)+'.json')),load(out/'native'/('trial-'+str(i)+'.json')));pairs.append(dict(trial=i,result=p))
+ write(O/'eight-recorded-response-comparisons.json',dict(pairs=pairs,all_8_responses_preserved=all(p['result']['response_preserved']for p in pairs)));require(_source_snapshot(A,q['actor_commit'])==before and source_closure(SDK)==rt['source_closure'],'source_changed');write(O/'terminal.json',dict(execution='completed',counts=result['analysis']['metrics']['pooled_counts'],model_revision=model['model_revision'],threshold=.018309197125642718,complete_observations=8,frozen_model_verified=True,original_confirmation_execution='process_error',original_confirmation_reason='phase_output_budget',original_confirmation_status_not_relabelled=True,all_8_recorded_confirmation_Test_responses_preserved=all(p['result']['response_preserved']for p in pairs),new_Train=False,new_threshold_selection=False,Same_Matrix=True,independent_holdout=False,full_primary_archive_pending=True,visual_QA_pending=True,scientific_verdict=None,UTC=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+except BaseException as e:write(O/'failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),new_Train=False,source_primary_retained=True,no_automatic_retry=True));raise
+finally:
+ if not(out/'process/contained/request.json').exists()or inspect(out/'process/contained')['all_processes_closed']:pool.release(lease['token'],note='Retained-data audit and one frozen Test ended; original process error and all source observations retained.')

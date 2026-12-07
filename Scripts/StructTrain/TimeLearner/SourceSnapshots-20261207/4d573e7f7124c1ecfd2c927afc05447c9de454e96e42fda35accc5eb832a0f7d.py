@@ -1,0 +1,57 @@
+from pathlib import Path
+import os,sys,json,time,traceback,subprocess,threading,shutil
+sys.dont_write_bytecode=True;C=Path(__file__).resolve().parent;q=json.loads((C/'request.json').read_bytes());B,A,D,AR=map(Path,[q[k]for k in('base','actor','data','archive')]);O=B/'readbacks'/q['job_id'];W=D/'workspaces/cold-comparison-primary'/q['job_id'];assert not O.exists()and not W.exists();O.mkdir();W.mkdir(parents=True);log=(O/'worker.log').open('x',encoding='utf8',buffering=1);sys.stdout=sys.stderr=log;sys.path.insert(0,str(A))
+from Scripts.StructTrain.TimeLearner.runtime import file_record
+from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record,_write_new_encoded_json_record
+from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot,_allocated_output_bytes
+from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+from Scripts.StructTrain.TimeLearner.external_archive import _data_root,store_data2,resolve,store
+from Scripts.StructTrain.TimeLearner.portable_primary import create_native_bundle,ALIASES
+from Scripts.StructTrain.TimeLearner.archive_retirement import snapshot
+from Scripts.StructTrain.TimeLearner.closed_native_collection import verify_closed_namespace
+from Scripts.StructTrain.TimeLearner.contained_process import inspect
+main=disk=lease=dl=thread=None;stop=threading.Event();errors=[];begun=time.monotonic()
+def req(v,r):
+ if not v:raise ValueError(r)
+def load(p):return json.loads(Path(p).read_bytes())
+def write(n,v):return write_json_record(O/n,v,output_root=O)
+def guard():
+ req(not errors and time.monotonic()-begun<7200 and not(C/'cancel.request').exists(),'cold_primary_cancel_wall_or_monitor');req(shutil.disk_usage(B).free>=8*1024**3 and _allocated_output_bytes(O)<=32*1024**2,'cold_primary_metadata_bound');req(shutil.disk_usage(D).free>=32*1024**3 and _allocated_output_bytes(W)<=1024**3,'cold_primary_shared_bound')
+ if lease:main.heartbeat(lease['token'],ttl_seconds=1200)
+ if dl:disk.heartbeat(dl['token'],ttl_seconds=1200)
+try:
+ req(file_record(C/'worker.py')['sha256']==q['worker_sha256'],'cold_primary_worker_changed');_data_root(D);before=_source_snapshot(A,q['actor_commit']);roots={k:Path(v)for k,v in q['roots'].items()};gate=load(roots['gate-metadata']/'terminal.json');req(gate['all_pairs_admitted']and gate['native_assertion_status']=='passed','cold_primary_gate_not_passed')
+ for name in q['source_jobs']:
+  state=subprocess.check_output(['systemctl','--user','show','tl-'+name,'-p','MainPID','-p','ActiveState'],text=True);req('MainPID=0\n'in state,'cold_primary_controller_live')
+ closure=inspect(roots['gate-output']/'gate/process/contained');req(closure['all_processes_closed'],'cold_primary_Native_live');write('source-closure.json',closure)
+ main=Reservations.open_existing(B/'resource-reservations.sqlite3');disk=Reservations.open_existing(B/'resource-reservations-disk2tb.sqlite3');lease=main.reserve(q['job_id'],[dict(path=str(p),access=a)for p,a in[(A,'read'),(C,'read'),(AR,'write'),(B/'requests','read'),(O,'write')]+[(v,'read')for v in roots.values()]],ttl_seconds=1200,demands=dict(slots=1,memory_bytes=2*1024**3,disk_bytes=32*1024**2));dl=disk.reserve(q['job_id'],[dict(path=str(p),access='write')for p in(W,D/'archive')],ttl_seconds=1200,demands=dict(disk_bytes=2*1024**3));write('reservations.json',dict(main=lease,shared=dl));write('owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unit=q['unit']))
+ def watch():
+  while not stop.wait(10):
+   try:guard()
+   except BaseException as e:errors.append(repr(e));import _thread;_thread.interrupt_main();return
+ thread=threading.Thread(target=watch,daemon=True);thread.start();guard();files={};checks=[]
+ for label,R in roots.items():
+  row=snapshot(R.parent,[R.name]);regular={n:dict(bytes=v['bytes'],sha256=v['sha256'])for n,v in row['regular'][R.name].items()};links=row['links'][R.name];declarations=[dict(root=str(R),relative_path=n,expected_bytes=v['bytes'],expected_sha256=v['sha256'])for n,v in regular.items()];verify_closed_namespace(R,declarations,links);checks.append((R,declarations,links))
+  for n in regular:files[label+'/'+n]=R/n
+  for n in links:
+   p=R/n;target=p.resolve(strict=True);req(p.name in ALIASES and target.is_relative_to(R)and target.is_file(),'cold_primary_unsupported_alias');files[label+'/'+n]=target
+  guard()
+ for name in q['source_jobs']:
+  source=B/'requests'/name;head=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip();dest=W/(name+'-controls.bundle');subprocess.run(['git','-C',str(source),'bundle','create',str(dest),'HEAD'],check=True,capture_output=True,timeout=120);subprocess.run(['git','-C',str(source),'bundle','verify',str(dest)],check=True,capture_output=True);files['control-Git/'+dest.name]=dest
+  for folder,dirs,names in os.walk(source):
+   dirs[:]=[n for n in dirs if n!='.git']
+   for n in names:
+    p=Path(folder)/n
+    if n!='.git':req(not p.is_symlink(),'cold_primary_control_alias');files['controls/'+name+'/'+p.relative_to(source).as_posix()]=p
+  req(subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()==head,'cold_primary_control_Git_changed')
+ files['producer/worker.py']=C/'worker.py';files['producer/request.json']=C/'request.json';files['producer/source-closure.json']=O/'source-closure.json';req(sum(p.stat().st_size for p in files.values())<=512*1024**2,'cold_primary_source_bound');bundle=create_native_bundle(files,W/'primary',dictionary_bytes=8*1024**2,deduplicate_content=True);objects={n:store_data2(W/'primary'/n,D)for n in('bundle.json','primary.tar.xz')}
+ for ref in objects.values():resolve(ref,AR,data_root=D)
+ for R,declarations,links in checks:verify_closed_namespace(R,declarations,links);guard()
+ req(_source_snapshot(A,q['actor_commit'])==before,'cold_primary_actor_changed');cat=dict(kind='timelearner_native_cold_pair_graph_burst_gate_complete_primary',schema_version=1,objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],gate=gate,compiled_fixture_Git=gate['compiled_fixture_Git'],production_library_source_closure=gate['production_library_source_closure'],assertion_scope='four cold physical graph/Dataset comparisons and sixteen paired burst waveforms; no legacy/V2 Train',new_Train=False,source_files_deleted=False,independent_restoration_complete=False,scientific_verdict=None);write('catalogue.json',cat);ref=store(O/'catalogue.json',AR);named=AR/'experiments/2026-12-04/M40-cold-comparison-physical-gate4-complete-primary-20261204.json';named.parent.mkdir(parents=True,exist_ok=True);_write_new_encoded_json_record(named,(O/'catalogue.json').read_bytes(),output_root=AR);req(file_record(named)['sha256']==ref['sha256'],'cold_primary_named_catalogue_changed');guard();write('terminal.json',dict(execution='completed',validity='valid_complete_native_cold_gate_primary',catalogue=ref,named_catalogue=file_record(named),objects=objects,members=len(bundle['members']),expanded_bytes=bundle['expanded_bytes'],compressed_bytes=(W/'primary/primary.tar.xz').stat().st_size,independent_restoration_complete=False,new_Train=False,scientific_verdict=None))
+except BaseException as e:
+ write('failure.json',dict(reason=repr(e),traceback=traceback.format_exc(),no_automatic_retry=True,new_Train=False));raise
+finally:
+ stop.set()
+ if thread:thread.join(timeout=15)
+ if dl:disk.release(dl['token'],note='Cold physical gate complete primary ended; source retained')
+ if lease:main.release(lease['token'],note='Cold physical gate archive ended; no new Native')

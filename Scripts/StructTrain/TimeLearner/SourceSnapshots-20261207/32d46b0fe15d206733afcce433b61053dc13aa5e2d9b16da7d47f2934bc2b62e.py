@@ -1,0 +1,8 @@
+from pathlib import Path
+import os,sys,json,hashlib,ast
+T=Path(os.environ['TEMP']);sys.path.insert(0,str(T));from tl_remote_api_20261130 import control_dispatch
+job='M40-final-current-CLI-routes-independent-20261205-r1';C=T/(job+'-controls');assert not C.exists();C.mkdir()
+worker=(T/'tl_final_cli_routes_primary_reader_20261205.py').read_bytes();ast.parse(worker,feature_version=(3,10));(C/'worker.py').write_bytes(worker);cat=json.loads((T/'tl-final-current-CLI-primary-r2-current-20261205.json').read_bytes())['terminal.json']['catalogue']
+q=dict(kind='timelearner_current_CLI_routes_independent_reader_request',schema_version=1,job_id=job,unit='tl-'+job,base='/media/user/Data/TimeLearnerRefactor',actor='/media/user/Data/TimeLearnerRefactor/operators/matched-physical-485c2ee51047-20261204',actor_commit='485c2ee51047cc7fc4931d96ce7c1eb20835f9a1',data='/mnt/disk2tb/Nmsdk-StructTrainExpData',archive='/media/user/Data/Nmsdk-StructTrainExpArchive',data_registry='/media/user/Data/TimeLearnerRefactor/Data2-gallery-volume-20261201.sqlite3',catalogue=cat,worker_sha256=hashlib.sha256(worker).hexdigest(),purpose='Restore all47 archived source/log/control files of actual17 accepted CLI import/help/required-input checks. Rehash34 logs, exact accepted main.py and verify original Git bundle. No original Elder paths or repeated CLI/model checks.512MiB Main/8MiB metadata/16MiB shared;8GiB M40 and32GiB shared floors.')
+(C/'request.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
+v=control_dispatch('17',q['base'],job,C,memory=512*1024**2,wall=420);(T/(job+'-dispatch.json')).write_text(json.dumps(v,indent=2),'utf8');print(json.dumps(v))

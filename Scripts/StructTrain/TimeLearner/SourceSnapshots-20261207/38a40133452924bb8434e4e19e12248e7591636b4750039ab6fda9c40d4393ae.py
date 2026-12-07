@@ -1,0 +1,3 @@
+from pathlib import Path
+import json,datetime
+b=Path('C:/Projects/TimeLearnerWorker/controls');names=['classic-policy4-primary-analysis-di55','classic-policy4-primary-analysis-di57'];print(json.dumps(dict(observed_host_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),scopes={n:dict(exists=(b/n).exists(),files=[str(p.relative_to(b/n))for p in(b/n).rglob('*')if p.is_file()]if(b/n).exists()else[])for n in names},analysis_launch_not_attempted=True)))

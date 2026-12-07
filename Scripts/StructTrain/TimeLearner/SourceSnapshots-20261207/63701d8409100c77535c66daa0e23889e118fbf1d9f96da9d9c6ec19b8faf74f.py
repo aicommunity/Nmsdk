@@ -1,0 +1,28 @@
+from pathlib import Path
+import os,sys,json,traceback,shutil,xml.etree.ElementTree as ET
+sys.dont_write_bytecode=True;actor=Path('/home/user/Nmsdk-operators/Classic-fourth-fr41');sys.path.insert(0,str(actor))
+from Scripts.StructTrain.TimeLearner.runtime import file_record
+from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bundle,create_native_bundle,RETAIN_ALIASES
+from Scripts.StructTrain.TimeLearner.external_archive import materialize,store
+nas=Path('/mnt/nmsdk-structtrain-archive');out=Path('/home/user/Nmsdk-experiments/Portable-native-Linux-independent-fr80');out.mkdir();log=(out/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
+def load(p):return json.loads(p.read_bytes())
+def write(p,v):
+ with p.open('x',encoding='utf-8')as f:json.dump(v,f,indent=2,allow_nan=False);f.write('\n')
+try:
+ write(out/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),invocation_id=os.environ.get('INVOCATION_ID')))
+ assert shutil.disk_usage(out).free>=40*1024**3;cp=nas/'experiments/2026-11-27/Portable-native-Linux-observed-gates-fr77.json';r=file_record(cp);assert(r['size'],r['sha256'])==(10170,'f4630d0d290e3053a28f0157b1ed43592ff6cea5197dbce2af2860ca883a2b5f');cat=load(cp);assert not cat['candidate_accepted'];assert cat['expanded_bytes']+sum(x['bytes']for x in cat['objects'].values())<shutil.disk_usage(out).free-33*1024**3
+ for n,r in cat['objects'].items():materialize(r,out/'package'/n,nas)
+ restored=restore_native_bundle(out/'package/bundle.json',out/'restored',compatibility=RETAIN_ALIASES);assert restored['archive_members_verified']==cat['members'];write(out/'restoration.json',restored);root=out/'restored'
+ for item in load(root/'loaded-files-inventory.json'):
+  r=item['record'];actual=file_record(root/item['primary_member']);assert(actual['size'],actual['sha256'])==(r['size'],r['sha256'])
+ def junit(relative,total,failed):
+  path=root/relative;cases=list(ET.parse(path).getroot().iter('testcase'));assert len(cases)==total and not any(x.tag=='skipped'for c in cases for x in c);observed={c.attrib['classname']+'.'+c.attrib['name']for c in cases if any(x.tag in ['failure','error']for x in c)};assert observed==set(failed);return dict(file=file_record(path),total=total,passed=total-len(observed),failed=sorted(observed),skips=0)
+ checks=[junit('scopes/portable-data-native-tests-fr46/portable10.xml',10,[]),junit('scopes/portable-data-native-regression-fr54/archive-regression.xml',23,[]),junit('scopes/portable-native-fresh-process-fr61/archive-fresh-process.xml',16,['NativeImageRestSnapshot.RepeatedArchiveAndPoolReuseAt2000','NativeImageRestSnapshot.RepeatedArchiveAndPoolReuseAt20000'])]
+ for item in load(root/'closed-process-results.json'):
+  rec=item['record'];member='scopes/'+str(Path(rec['path']).relative_to('/media/user/Data/TimeLearnerRefactor/readbacks'));actual=file_record(root/member);assert(actual['size'],actual['sha256'])==(rec['size'],rec['sha256']);assert load(root/member)['all_processes_closed']and item['execution']in ['completed','process_error']
+ ab=load(root/'scopes/native-image-rest-AB-fr67/terminal.json')['observations'];assert[len(x['failed'])for x in ab]==[1,1,2,2]
+ single=load(root/'scopes/native-image-rest-fresh-single-fr75/terminal.json')['observations'];assert len(single)==2 and all(not x['failed']for x in single)
+ p=load(root/'scopes/original-Windows-DATA-import-fr64/baseline/run/process/result.json');assert p['all_processes_closed']and p['returncode']==2 and p['execution']=='process_error';assert not list((root/'scopes/original-Windows-DATA-import-fr64/baseline/run/native').glob('trial-*.json'))
+ for item in load(root/'glog-aliases.json'):assert file_record(root/item['logical_member'])['sha256']==item['verified_target']['sha256']
+ write(out/'independent-reader.json',dict(kind='timelearner_portable_native_positive_negative_gates_independent_readback',schema_version=1,members=cat['members'],source_catalog=dict(relative_path=str(cp.relative_to(nas)),bytes=10170,sha256='f4630d0d290e3053a28f0157b1ed43592ff6cea5197dbce2af2860ca883a2b5f'),all_actual_loaded_file_bytes_verified=True,JUnit=checks,old_new_frequency_order_failures_preserved=True,isolated_single_frequency_passes_preserved=True,original_MSVC_DATA2_direct_import_failure_preserved=True,source_model_training_outcome_not_reclassified=True,candidate_accepted=False,scientific_verdict=None));objects=dict(cat['objects']);objects['independent-reader.json']=store(out/'independent-reader.json',nas);objects['restoration.json']=store(out/'restoration.json',nas);objects['reader.py']=store(Path(__file__),nas);catalog=nas/'experiments/2026-11-27/Portable-native-Linux-observed-gates-independent-fr80.json';write(catalog,dict(kind='timelearner_portable_native_observed_gates_independent_acceptance',schema_version=1,objects=objects,members=cat['members'],source_catalog=load(out/'independent-reader.json')['source_catalog'],all_members_independently_restored=True,all_actual_loaded_file_bytes_verified=True,positive_tests=dict(new=10,archive_regressions=23,additional_fresh_parent_cases=14),remaining_order_dependent_image_rest_failures=True,original_MSVC_DATA2_direct_import_still_failed=True,candidate_accepted=False,scientific_verdict=None));assert shutil.disk_usage(out).free>=33*1024**3;write(out/'terminal.json',dict(execution='completed',catalog=file_record(catalog),candidate_accepted=False))
+except BaseException as e:write(out/'failure.json',dict(error=str(e),traceback=traceback.format_exc()));traceback.print_exc();raise

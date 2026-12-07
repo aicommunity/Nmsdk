@@ -1,0 +1,46 @@
+from pathlib import Path
+import datetime,json,shutil,sys
+b=Path('C:/Projects/TimeLearnerWorker')
+sys.path.insert(0,str(b/'source-physical-threshold-DATA3-sdk43-win-dg21'));sys.dont_write_bytecode=True
+from Scripts.StructTrain.TimeLearner.windows_stopped_recognition_study import _kernel,live,task
+api,k=_kernel();r=dict(observed_host_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),scopes={})
+for name,taskname in [('heldout-report-isolated-dm5','TimeLearner-Heldout-report-isolated-dm5'),
+                      ('heldout-cache-archive-dm10','TimeLearner-Heldout-cache-archive-dm10'),
+                      ('dimension-lifecycle-native-dn2','TimeLearner-Dimension-lifecycle-native-dn2'),
+                      ('classic-third-pulse-sensitivity-dn7','TimeLearner-Classic-third-pulse-sensitivity-dn7'),
+                      ('heldout-cache-validated-archive-dn10','TimeLearner-Heldout-cache-validated-archive-dn10'),
+                      ('dimension-lifecycle-native-dn12','TimeLearner-Dimension-lifecycle-native-dn12'),
+                      ('classic-third-pulse-sensitivity-dn13','TimeLearner-Classic-third-pulse-sensitivity-dn13')]:
+    c=b/'controls'/name;d=dict(task=task(taskname),files={},owners=[])
+    for leaf in ['owner.json','terminal.json','exception.json','waiting.json','install-result.json',
+                 'render-process-result.json','report-result.json','render-exception.json',
+                 'pack-process-result.json','package-result.json','capacity.json','prepared.json','validation.json']:
+        p=c/leaf
+        if p.is_file():
+            value=json.loads(p.read_bytes());d['files'][leaf]=value
+            if leaf=='owner.json':d['controller_live']=live(api,k,value)
+    for p in c.rglob('owned-process.json'):
+        value=json.loads(p.read_bytes());d['owners'].append(dict(path=str(p),owner=value,live=live(api,k,value)))
+    r['scopes'][name]=d
+cache=b/'report-cache/Classic-policy4-heldout-eight-dm5'
+r['cache_png_files']=len(list(cache.rglob('*.png'))) if cache.exists() else 0
+r['cache_bytes']=sum(p.stat().st_size for p in cache.rglob('*')if p.is_file()) if cache.exists() else 0
+r['free_bytes']=shutil.disk_usage(b).free
+
+r['native_jobs']={}
+for name in ['native-dimension-lifecycle-closure-dn12','classic-policy4-third-pulse-eight-dn13']:
+    out=b/'jobs'/name;row=dict(exists=out.exists(),files={},owners=[])
+    for leaf in ['terminal.json','exception.json','gate-result.json','process-result.json']:
+        p=out/leaf
+        if p.is_file():row['files'][leaf]=json.loads(p.read_bytes())
+    for p in out.rglob('owned-process.json'):
+        value=json.loads(p.read_bytes());row['owners'].append(dict(path=str(p),owner=value,live=live(api,k,value)))
+    r['native_jobs'][name]=row
+
+r['public_pack_error_tail']={}
+for name in ['heldout-cache-validated-archive-dn10']:
+    root=b/'controls'/name
+    if (root/'exception.json').exists():
+        p=root/'pack-process/stderr.log'
+        if p.exists():r['public_pack_error_tail'][name]=p.read_bytes()[-3500:].decode(errors='replace')
+print(json.dumps(r))

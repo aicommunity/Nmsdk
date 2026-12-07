@@ -1,0 +1,6 @@
+from pathlib import Path
+import json,sys,importlib.util
+sys.dont_write_bytecode=True
+C=Path(__file__).resolve().parent;q=json.loads((C/'request.json').read_bytes());sys.path.insert(0,q['actor'])
+import Scripts.StructTrain.TimeLearner
+spec=importlib.util.spec_from_file_location('Scripts.StructTrain.TimeLearner.bound_cold_rs_budget',C/'controller-module.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.run(C/'request.json')

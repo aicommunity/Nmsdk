@@ -1,0 +1,8 @@
+from pathlib import Path
+import os,sys,json,hashlib,ast
+T=Path(os.environ['TEMP']);sys.path.insert(0,str(T));from tl_remote_api_20261130 import control_dispatch
+prior=T/'Worker4-migration467-primary-multiple-source-controls-20261205-r1-controls';source='Worker4-migration467-final-production-cli-20261205-r1';job='Worker4-migration467-final-primary-20261205-r1';C=T/(job+'-controls');assert not C.exists();C.mkdir()
+q=json.loads((prior/'request.json').read_bytes());sourceq=json.loads((T/(source+'-controls/request.json')).read_bytes());worker=(prior/'worker.py').read_bytes();ast.parse(worker,feature_version=(3,10));(C/'worker.py').write_bytes(worker)
+q.update(job_id=job,unit='tl-'+job,source_job=source,source_control_commit='5ae286ec1cb1bbbce5d43f19dbb2494c12e5942a',reused_control_directories=[sourceq[k]for k in ('reused400_controls','reused463_controls','reused467_controls')],prepare_actor=False,worker_sha256=hashlib.sha256(worker).hexdigest(),purpose='Production accepted multi-source collector for final467 CLI at Root8541953c19, complete=True declaration, exact source identities and restored CSV negative. Explicit3 original packet parents400/463/467; immutable existing collector484a code same as current candidate. Full code/metadata/controls needed for independent exact CLI rebuild, no old scripts or model execution.1GiB Main/128MiB local and Data2,32GiB floor.')
+(C/'request.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
+v=control_dispatch('4',q['base'],job,C,memory=1024**3,wall=2400);(T/(job+'-dispatch.json')).write_text(json.dumps(v,indent=2),'utf8');print(json.dumps(v))

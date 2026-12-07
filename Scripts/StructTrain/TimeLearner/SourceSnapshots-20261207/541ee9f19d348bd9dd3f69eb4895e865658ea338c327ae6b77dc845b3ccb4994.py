@@ -1,0 +1,8 @@
+from pathlib import Path
+import os,sys,json,hashlib,ast
+T=Path(os.environ['TEMP']);sys.path.insert(0,str(T));from tl_remote_api_20261130 import control_dispatch
+job='Elder-final-current-CLI-routes-primary-20261205-r1';C=T/(job+'-controls');assert not C.exists();C.mkdir()
+worker=(T/'tl_final_cli_routes_primary_worker_20261205.py').read_bytes();ast.parse(worker,feature_version=(3,10));(C/'worker.py').write_bytes(worker)
+q=dict(kind='timelearner_current_CLI_routes_primary_request',schema_version=1,job_id=job,unit='tl-'+job,base='/home/user/timelearner-refactor',actor='/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204',actor_commit='485c2ee51047cc7fc4931d96ce7c1eb20835f9a1',data='/mnt/disk2tb/Nmsdk-StructTrainExpData',data_registry='/home/user/timelearner-refactor/resource-reservations-disk2tb.sqlite3',source_job='Elder-final-current-CLI-routes-20261205-r1',source_control_commit='1c9fb7583699af0eee680c9a4bfb3aba60cf8142',worker_sha256=hashlib.sha256(worker).hexdigest(),purpose='Archive all original17 actual CLI import/help/required-input checks, complete raw stdout/stderr and source control Git bundle plus exact main.py accepted f95a blob; closed metadata controller witness explicitly administrative, no contained Native binding claim.8MiB original bytes/local reserve,64MiB shared,512MiB Main;1.5GiB Elder floor. No scientific rerun or model calls.')
+(C/'request.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
+v=control_dispatch('11',q['base'],job,C,memory=512*1024**2,wall=420);(T/(job+'-dispatch.json')).write_text(json.dumps(v,indent=2),'utf8');print(json.dumps(v))

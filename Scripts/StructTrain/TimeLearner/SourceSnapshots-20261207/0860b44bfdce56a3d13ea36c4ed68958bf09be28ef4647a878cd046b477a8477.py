@@ -1,0 +1,6 @@
+from tl_remote_api_20261130 import *
+s=r'''from pathlib import Path
+import json,sys
+B=Path('/media/user/Data/TimeLearnerRefactor');libs=B/'plot-venv-a1/lib/python3.12/site-packages';assert libs.is_dir();sys.path.insert(0,str(libs));import matplotlib;matplotlib.use('Agg');import matplotlib.backends.backend_agg;print(json.dumps(dict(libs=str(libs),python=sys.version,matplotlib=matplotlib.__version__,backend=matplotlib.get_backend())))
+'''
+r=remote('COn-M40-matplotlib-existing-runtime','17',s);print(r);old=T/'COn-frozen-Test-Soma-LT-gallery-17-20261130-controls';q=json.loads((old/'request.json').read_bytes());j=q['job_id']+'-r2';D=T/(j+'-controls');assert not D.exists();D.mkdir();w=(old/'worker.py').read_text('utf8');w=w.replace("libs=Path('/home/user/.local/lib/python3.10/site-packages')","libs=Path(q['matplotlib_libs'])");ast.parse(w);(D/'worker.py').write_text(w,'utf8');q.update(job_id=j,unit='timelearner-'+j,matplotlib_libs=r['libs'],matplotlib_preflight=r,previous_attempt=q['job_id'],previous_failure='system Python has no Matplotlib; original figures not drawn and model not recalculated',worker_sha256=hashlib.sha256((D/'worker.py').read_bytes()).hexdigest());(D/'request.json').write_text(json.dumps(q,indent=2)+chr(10),'utf8');print(control_dispatch('17',q['base'],j,D,memory=5*1024**3,wall=14500))

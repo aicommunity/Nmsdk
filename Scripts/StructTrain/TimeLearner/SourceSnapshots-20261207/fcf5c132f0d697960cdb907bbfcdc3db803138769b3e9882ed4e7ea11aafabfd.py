@@ -1,0 +1,24 @@
+from tl_remote_api_20261130 import *
+j='Win14-ClassicRs-roundrobin-cold-independent-full-audit4-20261130';D=T/(j+'-controls');assert not D.exists();D.mkdir()
+w=(T/'Elder-ClassicRs-pair-independent-reader4-20261130-controls/worker.py').read_text('utf8');start=w.index(' R=O/\'restored-primary\'');end=w.index('except BaseException as e:',start)
+body=r''' R=O/'restored-primary';G=O/'verified-parent-control-Git';G.mkdir()
+ def git(*args):return subprocess.check_output(['git','-C',str(G),*args],stderr=subprocess.STDOUT,timeout=90)
+ git('init','-q');packet=R/'parent-control-Git.bundle';git('bundle','verify',str(packet));git('fetch','--no-recurse-submodules','--quiet',str(packet),'HEAD');head=git('rev-parse','FETCH_HEAD').decode().strip();assert head==q['parent_control_commit'];git('update-ref','refs/heads/verified',head);tracked=git('ls-tree','-r','--name-only',head).decode().splitlines()
+ for name in tracked:assert (R/'parent-controls'/name).read_bytes()==git('show',head+':'+name)
+ audits={}
+ for phase in ['preflight','train']:
+  N=R/'closed-case'/phase/'native';original=file_record(N/'execution.json');job=load(N/'job.json');(O/'progress.json').write_text(json.dumps(dict(phase='full-production-audit',operation=phase))+chr(10));audit=audit_execution(phase,N,job);assert file_record(N/'execution.json')==original;write(O/(phase+'-production-audit.json'),audit);audits[phase]={k:v for k,v in audit.items()if k in ['training_outcome','completed_boundary','native_execution_verified','training_certificate_verified']}
+  if phase=='train':assert audit['training_outcome']=='budget_exhausted'and audit['completed_boundary']is False and audit['training_audit']['package_digest_verified']
+  for rec in load(R/'closed-case'/phase/'process/loaded-files.json'):
+   actual=file_record(R/'actual-loaded-files'/rec['sha256']/Path(rec['path']).name);assert actual['size']==rec['size']and actual['sha256']==rec['sha256']
+  del audit,job;gc.collect();guard()
+ assert _source_snapshot(A,q['actor_commit'])==before
+ for item in catalogues.values():assert file_record(Path(item['record']['path']))==item['record']
+ report=dict(kind='timelearner_Classic_Rs_round_robin_cold_independent_primary_reader',schema_version=1,source_catalogues=catalogues,restorations=restorations,parent_control_Git=dict(commit=head,tracked_bytes_verified=len(tracked)),audits=audits,full_primary_audit_passed=True,training_outcome='budget_exhausted',original_training_outcome_preserved=True,classification_not_performed=True,all_actual_loaded_bytes_verified=True,original_native_ownership_reattested=False,new_native_model_calls=0,scientific_verdict=None);write(O/'report.json',report)
+ files={'producer/request.json':C/'request.json','producer/worker.py':C/'worker.py'}
+ for p in O.glob('*.json'):files['reader/'+p.name]=p
+ body=create_native_bundle(files,O/'bundle',dictionary_bytes=8*1024**2,deduplicate_content=True);receipt=dict(kind=report['kind'],schema_version=1,bundle=store(O/'bundle/bundle.json',arc),primary=store(O/'bundle/primary.tar.xz',arc),members=len(files),expanded_bytes=body['expanded_bytes'],source_catalogues={k:v['record']for k,v in catalogues.items()},archive_members_verified=sum(r['archive_members_verified']for r in restorations.values()),full_primary_audit_passed=True,training_outcome='budget_exhausted',classification_not_performed=True,new_native_model_calls=0,scientific_verdict=None);friendly=arc/'experiments/2026-11-30'/(q['job_id']+'.json');raw=(json.dumps(receipt,indent=2,allow_nan=False)+chr(10)).encode('utf8');friendly.write_bytes(raw);time.sleep(2);record=file_record(friendly);assert record['size']==len(raw)and record['sha256']==hashlib.sha256(raw).hexdigest();guard();write(O/'terminal.json',dict(execution='completed',catalogue=record,receipt=receipt,new_native_model_calls=0,UTC=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+'''
+w=w[:start]+body+w[end:];w=w.replace('memory_bytes=6*1024**3','memory_bytes=10*1024**3');ast.parse(w,feature_version=(3,10));(D/'worker.py').write_text(w,'utf8')
+q=dict(job_id=j,unit='timelearner-'+j,base='/home/user/Nmsdk-experiments',actor='/home/user/Nmsdk-experiments/operators/source-links-66a869be4-20261130',actor_commit='66a869be4622363cc57ba444b81cf61b89010be1',archive='/mnt/disk4tb/Nmsdk-StructTrainExpArchive',archive_marker_sha256='86826b6ef14dd302a29daa7ec93a5075df0e2962f4397d550d19f52d9d615189',catalogues=dict(primary=dict(relative='experiments/2026-11-30/Win14-ClassicRs-roundrobin-cold-full-primary-20261130.json',sha256='55a07e8c7b1481753170eab1f0a1c8ddf14788565e7428a12c4d0d7eae88698a')),parent_control_commit='4b08785b56420effb22743f348db4c23b66a9cee',minimum_free_bytes=16*1024**3,maximum_output_bytes=3*1024**3,worker_sha256=hashlib.sha256((D/'worker.py').read_bytes()).hexdigest());(D/'request.json').write_text(json.dumps(q,indent=2)+chr(10),'utf8')
+print(control_dispatch('4',q['base'],j,D,memory=11*1024**3,wall=19000))

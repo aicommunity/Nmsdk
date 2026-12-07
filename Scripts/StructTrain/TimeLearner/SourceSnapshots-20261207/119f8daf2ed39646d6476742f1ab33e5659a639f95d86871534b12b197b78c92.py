@@ -1,0 +1,8 @@
+from pathlib import Path
+import os,json,datetime
+T=Path(os.environ['TEMP']);R=Path('E:/Science-Repo/nmsdk-probe-budget-boundary');D=R/'Docs/StructTrain/TimeLearner'
+def load(name):
+ e=json.loads((T/name).read_bytes());assert e['rc']==0;return json.loads(e['stdout'])
+value=dict(kind='timelearner_balanced_order_archive_reader_and_parallel_admission_followup',schema_version=1,UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),parallel_admission=load('tl-cycle-Jump12-long7-and-admission-current-20261201-20261130.json'),archive_dispatch=load('tl-cycle-Jump12-BranchRs-balanced-short16-Data2-full-primary-20261201-dispatch-20261130.json'),archive_request=json.loads((T/'Jump12-BranchRs-balanced-short16-Data2-full-primary-20261201-controls/request.json').read_bytes()),archive_live_readback=load('tl-cycle-balanced16-archive-current-20261201-20261130.json'),reader_metadata_dispatch=load('tl-cycle-M40-closed-order-archive-reader-metadata-20261201-dispatch-20261130.json'),reader_metadata_completed=load('tl-cycle-M40-order-reader-metadata-current-20261201-20261130.json'),fleet=json.loads((T/'tl-fleet-further-parallel-20261201-a1.json').read_bytes()),full_balanced16_archive_complete=False,full_balanced16_independent_reader_complete=False,full_mode_matrix_complete=False,scientific_verdict=None)
+path=D/'BalancedOrderArchiveAndReader-20261201.verification.json';assert not path.exists();path.write_text(json.dumps(value,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)+'\n','utf-8')
+print('Saved exact 18/18 and 11/11 receipts, actual two-process start, bounded archive queue and unchanged source identity; full archive still pending.')

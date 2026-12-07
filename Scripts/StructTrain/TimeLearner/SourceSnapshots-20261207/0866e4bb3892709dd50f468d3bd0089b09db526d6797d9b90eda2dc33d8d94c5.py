@@ -1,0 +1,7 @@
+from pathlib import Path
+import os,sys,json,ast,hashlib,shutil
+T=Path(os.environ['TEMP']).resolve();sys.path.insert(0,str(T));from tl_remote_api_20261130 import control_dispatch
+old=T/'Elder-inhibition-ClassicNs-Both-complete-recognition-primary-20261203-r3-controls';w=(old/'worker.py').read_text('utf8');needle="(AR,'write')";assert w.count(needle)==1;w=w.replace(needle,"(AR,'read')");ast.parse(w,feature_version=(3,10))
+j='Elder-inhibition-ClassicNs-Both-complete-recognition-primary-20261203-r4';D=T/(j+'-controls');D.mkdir();shutil.copyfile(old/'source-controls.pack',D/'source-controls.pack')
+q=json.loads((old/'request.json').read_bytes());q.update(job_id=j,unit='tl-'+j,worker_sha256=hashlib.sha256(w.encode()).hexdigest(),reservation_scope='Main reserves2GiB memory,slot1 and32MiB OS metadata; DATA2 ledger reserves1GiB; existing archive publication disk-only ledger device97 reserves1MiB and both archive writes. Main only reads archive input paths; no CPU/RAM or host lock bypass.',previous_refusal='r3 archive write was also declared to OS-volume Main; rejected by filesystem check before source collection; corrected exact separate-volume writer declarations')
+(D/'worker.py').write_bytes(w.encode());(D/'request.json').write_text(json.dumps(q,indent=2)+'\n','utf8');r=control_dispatch('11',q['base'],j,D,memory=2*1024**3,wall=7800);(T/(j+'-dispatch.json')).write_text(json.dumps(r,indent=2)+'\n','utf8');print(json.dumps(r))

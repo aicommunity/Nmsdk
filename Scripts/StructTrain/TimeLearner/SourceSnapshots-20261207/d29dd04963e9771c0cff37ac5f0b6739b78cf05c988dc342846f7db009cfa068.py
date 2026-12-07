@@ -1,0 +1,9 @@
+import sys,json,unittest
+from pathlib import Path
+if __name__=='__main__':
+ sys.path.insert(0,'/home/user/timelearner-refactor/readbacks/s10-contained-process-elder-a1/source')
+ suite=unittest.defaultTestLoader.loadTestsFromName('Scripts.StructTrain.TimeLearner.tests.test_contained_process.ContainedProcessTest')
+ with Path('/home/user/timelearner-refactor/readbacks/s10-contained-process-elder-a1/tests.log').open('w') as log:r=unittest.TextTestRunner(stream=log,verbosity=2).run(suite)
+ value={'tests':r.testsRun,'failures':len(r.failures),'errors':len(r.errors),'skipped':len(r.skipped)}
+ Path('/home/user/timelearner-refactor/readbacks/s10-contained-process-elder-a1/tests.json').write_text(json.dumps(value,indent=2)+'\n')
+ sys.exit(0 if r.wasSuccessful() and r.testsRun==12 and not r.skipped else 2)

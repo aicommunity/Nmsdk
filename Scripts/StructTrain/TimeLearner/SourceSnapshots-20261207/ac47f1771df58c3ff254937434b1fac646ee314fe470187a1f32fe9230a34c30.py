@@ -1,0 +1,4 @@
+from pathlib import Path
+import ctypes,json,shutil,sys
+class Memory(ctypes.Structure):_fields_=[('length',ctypes.c_uint32),('load',ctypes.c_uint32),('total_physical',ctypes.c_uint64),('available_physical',ctypes.c_uint64),('total_page',ctypes.c_uint64),('available_page',ctypes.c_uint64),('total_virtual',ctypes.c_uint64),('available_virtual',ctypes.c_uint64),('extended',ctypes.c_uint64)]
+m=Memory();m.length=ctypes.sizeof(m);assert ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m));print(json.dumps(dict(total_physical=m.total_physical,available_physical=m.available_physical,available_page=m.available_page,free_bytes=shutil.disk_usage('C:/Projects/TimeLearnerWorker').free,python=sys.executable)))

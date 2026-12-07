@@ -1,0 +1,12 @@
+from pathlib import Path
+import sys,os,json,traceback,datetime,ctypes
+sys.dont_write_bytecode=True;b=Path('D:/Projects/TimeLearnerWorker');actor=b/'source-data-conversion-diagnostic-fn34';head='1e605fd6ef8dba76a42970739805d454a2411734';c=b/'controls/branch-a71-repeat-launch-fn66';sys.path.insert(0,str(actor));log=(c/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
+
+def write(p,v):
+ with p.open('x',encoding='utf-8',newline='\n')as f:json.dump(v,f,indent=2,ensure_ascii=False,allow_nan=False);f.write(chr(10));f.flush();os.fsync(f.fileno())
+try:
+ k=ctypes.WinDLL('kernel32',use_last_error=True);k.GetCurrentProcess.restype=ctypes.c_void_p;k.GetProcessTimes.argtypes=[ctypes.c_void_p]+[ctypes.POINTER(ctypes.c_ulonglong)]*4;times=[ctypes.c_ulonglong()for _ in range(4)];assert k.GetProcessTimes(k.GetCurrentProcess(),*[ctypes.byref(x)for x in times]);write(c/'owner.json',dict(pid=os.getpid(),creation_filetime=str(times[0].value),executable=sys.executable,task='TimeLearner-Branch-a71-repeat-win8-fn66'))
+ from Scripts.StructTrain.TimeLearner import prepared_physical_repeat as repeat
+ source=b/'controls/branch-a71-native-transfer-baseline-win8-fn42';comparison=json.loads((b/'controls/branch-a71-native-transfer-launch-fn42/response-comparison.json').read_bytes());assert comparison['all_eight_waveforms_and_events_preserved']and comparison['compared_observations']==8
+ declaration=dict(kind='timelearner_physical_repeat_preparation',schema_version=2,worker_root=str(b),source_controls=str(source),run_id='branch-a71-native-transfer-repeat-win8-fn66',python_source=str(actor),python_root=head);write(c/'declaration.json',declaration);controls=repeat.prepare(declaration);write(c/'prepared.json',dict(controls=str(controls),expected_trials=8,source_crosshost_response_comparison_verified=True));result=repeat.run(controls);write(c/'result.json',result);write(c/'controller-terminal.json',dict(execution='completed',all_eight_waveforms_and_events_preserved=result['all_eight_waveforms_and_events_preserved'],fourth_pulse_series_not_started=True,scientific_verdict=None,utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+except BaseException as e:write(c/'failure.json',dict(error=str(e),traceback=traceback.format_exc(),utc=datetime.datetime.now(datetime.timezone.utc).isoformat()));traceback.print_exc();raise

@@ -1,0 +1,6 @@
+from tl_remote_api_20261130 import *
+s=r'''from pathlib import Path
+import json,subprocess,os
+B=Path('C:/Projects/TimeLearnerWorker');C=B/'controls/classic-nsgen-cap32-robustness-win14-20261130-r2';O=B/'jobs/classic-nsgen-cap32-robustness-win14-20261130-r2-new-foils';r=dict(control_files=[p.name for p in C.iterdir()],output_exists=O.exists(),output_files=[p.name for p in O.iterdir()]if O.exists()else [],worker_log=(C/'worker.log').read_text(errors='replace')[-2000:]);r['task']=subprocess.run(['powershell','-NoProfile','-NonInteractive','-Command',"$taskName='TimeLearner-classic-nsgen-cap32-robustness-win14-20261130-r2'; Get-ScheduledTask -TaskName $taskName | Select-Object TaskName,State | ConvertTo-Json -Compress; Get-ScheduledTaskInfo -TaskName $taskName | Select-Object LastRunTime,LastTaskResult | ConvertTo-Json -Compress; Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'python|NeuroModelerConsole' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json -Compress"],capture_output=True,text=True).stdout;print(json.dumps(r))
+'''
+print(json.dumps(remote('Win14-r2-task-native-inventory','14',s,py='C:/Users/User/AppData/Local/Python/pythoncore-3.14-64/python.exe')))

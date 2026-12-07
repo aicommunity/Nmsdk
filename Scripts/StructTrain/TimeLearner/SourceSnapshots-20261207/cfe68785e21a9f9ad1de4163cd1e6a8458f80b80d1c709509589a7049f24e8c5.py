@@ -1,0 +1,8 @@
+from pathlib import Path
+import os,sys,json,ast,hashlib
+T=Path(os.environ['TEMP']).resolve();sys.path.insert(0,str(T));from tl_remote_api_20261130 import control_dispatch
+state=json.loads((T/'tl-user-status-11-20261203.json').read_bytes())['Elder-inhibition-Classic-Preinh-Train-primaries-20261203-r1'];term=state['terminal.json'];assert term['execution']=='completed'and'MainPID=0\n'in state['unit']and len(term['cases'])==2
+tree=ast.parse((T/'tl-Worker4-two-ClassicNs-Train-archive-reader-20261203.py').read_text('utf8'));w=next(ast.literal_eval(n.value)for n in tree.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='w'for t in n.targets));ast.parse(w,feature_version=(3,10))
+job='Worker4-Classic-Preinh-Train-independent-reader-20261203-r1';D=T/(job+'-controls');D.mkdir();(D/'worker.py').write_bytes(w.encode())
+q=dict(kind='timelearner_two_Train_archives_independent_restored_reader',schema_version=1,job_id=job,unit='tl-'+job,base='/home/user/Nmsdk-experiments',actor='/home/user/Nmsdk-experiments/operators/inhibition-science-a95ea782c641-20261203',actor_commit='a95ea782c641c5f39c886106b803f2b7fa33124d',data='/mnt/disk2tb/Nmsdk-StructTrainExpData',cases=term['cases'],worker_sha256=hashlib.sha256(w.encode()).hexdigest(),producer_control=json.loads((T/'Elder-inhibition-Classic-Preinh-Train-primaries-20261203-r1-dispatch.json').read_bytes()),purpose='Independently restore both complete Classic Preinh Train archives and recompute the production Train/physical audits. No Native, Train or Test repeats.')
+(D/'request.json').write_text(json.dumps(q,indent=2)+'\n','utf8');r=control_dispatch('4',q['base'],job,D,memory=6*1024**3,wall=7800);(T/(job+'-dispatch.json')).write_text(json.dumps(r,indent=2)+'\n','utf8');print(json.dumps(r))

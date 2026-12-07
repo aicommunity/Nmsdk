@@ -1,0 +1,13 @@
+@echo off
+setlocal
+call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" > C:\Projects\TimeLearnerWorker\jobs\windows-domain-fixture-identity-a1\vcvars.log 2>&1
+if errorlevel 1 exit /b 11
+set VCPKG_ROOT=C:\vcpkg
+set VCPKG_MAX_CONCURRENCY=1
+set CMAKE_BUILD_PARALLEL_LEVEL=1
+set VCPKG_DOWNLOADS=C:\Projects\TimeLearnerWorker\downloads
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -S C:\Projects\TimeLearnerWorker\source-fixture-identity-windows-a1 -B C:\Projects\TimeLearnerWorker\build-fixture-identity-windows-a1 -G Ninja "-DCMAKE_MAKE_PROGRAM=C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe" -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_MANIFEST_DIR=C:\Projects\TimeLearnerWorker\source-fixture-identity-windows-a1\Scripts\StructTrain\TimeLearner\workers\windows-vs2026 -DVCPKG_OVERLAY_TRIPLETS=C:\Projects\TimeLearnerWorker\source-fixture-identity-windows-a1\Scripts\StructTrain\TimeLearner\workers\windows-vs2026\triplets -DVCPKG_TARGET_TRIPLET=x64-windows-tl -DVCPKG_INSTALLED_DIR=C:\Projects\TimeLearnerWorker\build-fixture-identity-windows-a1\vcpkg_installed -DVCPKG_INSTALL_OPTIONS=--x-buildtrees-root=C:\Projects\TimeLearnerWorker\bt-fixture-identity-win-a1;--x-packages-root=C:\Projects\TimeLearnerWorker\pkg-fixture-identity-win-a1 -DQT_MAJOR=5 -DRDK_USE_LLM=OFF -DRDK_USE_OPENCV=OFF -DRDK_USE_PYTHON=OFF -DRDK_USE_ODESOLVER=OFF -DBUILD_TESTING=ON -DRDK_BUILD_LEGACY_ENGINE_UNIT_TESTS=OFF -DNMSDK_BUILD_PARALLEL_JOBS=1 -DNMSDK_DEPLOY_ROOT=C:\Projects\TimeLearnerWorker\runtime-fixture-identity-windows-a1 -DNMSDK_RESOURCE_ROOT=C:\Projects\TimeLearnerWorker\source-fixture-identity-windows-a1\Bin
+if errorlevel 1 exit /b 12
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" --build C:\Projects\TimeLearnerWorker\build-fixture-identity-windows-a1 --target NeuroModelerConsole Test_PulseLib_StorageComponents --parallel 1
+if errorlevel 1 exit /b 13
+exit /b 0

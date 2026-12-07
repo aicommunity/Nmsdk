@@ -1,0 +1,12 @@
+from pathlib import Path
+import subprocess,os,json
+R=Path('E:/Science-Repo/nmsdk-bin-integrate-20261205');T=Path(os.environ['TEMP']);proof=json.loads((Path('E:/Science-Repo/nmsdk-probe-budget-boundary')/'Docs/StructTrain/TimeLearner/HistoricalScriptLinkRepair-20261205.json').read_bytes());files=[x['path']for x in proof['changed_documents']if x['repository']=='Bin'];env={**os.environ,'GIT_TERMINAL_PROMPT':'0','GCM_INTERACTIVE':'never'}
+def git(*args):
+ p=subprocess.run(['git','-c','submodule.recurse=false','-C',str(R),*args],capture_output=True,text=True,env=env,timeout=60)
+ if p.returncode:raise RuntimeError(str(args)+':'+p.stderr[-2000:])
+ return p.stdout.strip()
+assert git('branch','--show-current')=='codex/timelearner-retired-document-links-20261205'
+assert set(git('diff','--name-only').splitlines())==set(files)
+git('diff','--check');git('fetch','--no-tags','--no-recurse-submodules','origin','refs/heads/develop:refs/remotes/origin/develop','refs/heads/dendr_timelearner:refs/remotes/origin/dendr_timelearner');old='caee178328f5ed934c961093de2a28e10cc9b326';assert all(git('rev-parse',name)==old for name in ('develop','dendr_timelearner','origin/develop','origin/dendr_timelearner'))
+git('add','--',*files);git('-c','user.name=TimeLearner','-c','user.email=timelearner@local','commit','-m','Fix historical links to retired experiment scripts without restoring launchers');feature=git('rev-parse','HEAD');git('switch','develop');git('-c','user.name=TimeLearner','-c','user.email=timelearner@local','merge','--no-ff','--no-edit','codex/timelearner-retired-document-links-20261205');head=git('rev-parse','HEAD');parents=git('rev-list','--parents','-n','1','HEAD').split()[1:];assert parents==[old,feature];git('update-ref','refs/heads/dendr_timelearner',head,old);git('push','--atomic','origin','develop:develop','dendr_timelearner:dendr_timelearner','codex/timelearner-retired-document-links-20261205:codex/timelearner-retired-document-links-20261205');remote=git('ls-remote','--heads','origin','develop','dendr_timelearner');assert all(line.startswith(head+'\t')for line in remote.splitlines())
+v=dict(repository='Bin',previous=old,feature=feature,merge=head,parents=parents,changed_documents=len(files),links_repaired=21,published=True,remote_refs=remote,executable_or_configuration_changes=False,new_tests=False,whole_plan_complete=False);(T/'tl-Bin-historical-document-links-integration-20261205.json').write_text(json.dumps(v,indent=2),'utf8');print(json.dumps(v))

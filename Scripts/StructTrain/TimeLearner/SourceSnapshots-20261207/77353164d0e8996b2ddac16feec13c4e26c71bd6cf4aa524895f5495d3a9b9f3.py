@@ -1,0 +1,8 @@
+from pathlib import Path
+import os,sys,json,hashlib,ast
+T=Path(os.environ['TEMP']);sys.path.insert(0,str(T));from tl_remote_api_20261130 import control_dispatch
+job='Elder-final-direct-PostTune-GUI16-postcheck-recovery-primary-20261205-r2';C=T/(job+'-controls');assert not C.exists();C.mkdir()
+worker=(T/'tl_direct_component_postcheck_recovery_worker_20261205.py').read_bytes();ast.parse(worker,feature_version=(3,10));(C/'worker.py').write_bytes(worker)
+q=dict(kind='timelearner_direct_component16_postcheck_recovery',schema_version=1,job_id=job,unit='tl-'+job,base='/home/user/timelearner-refactor',actor='/home/user/timelearner-refactor/operators/matched-physical-485c2ee51047-20261204',actor_commit='485c2ee51047cc7fc4931d96ce7c1eb20835f9a1',source_job='Elder-final-direct-PostTune-GUI16-retirement-20261205-r1',dependency_root='/home/user/timelearner-refactor/framework-initial-threshold-normal-a4',data_root='/mnt/disk2tb/Nmsdk-StructTrainExpData',worker_sha256=hashlib.sha256(worker).hexdigest(),purpose='Recover original16 passed PostTune/GUI cases after a finalizer read unselected policy .gitattributes; validate production selected prefixes, exact unchanged source/dependency, original command results, no new tests/model calls. Archive all original/control/proof/GTest physical sources externally. Preserve original failure and missing upstream Git alternates provenance.512MiB/slot,16MiB local+32MiB Data2 reserve,1.5GiB Elder floor.')
+(C/'request.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
+v=control_dispatch('11',q['base'],job,C,memory=512*1024**2,wall=900);(T/(job+'-dispatch.json')).write_text(json.dumps(v,indent=2),'utf8');print(json.dumps(v))

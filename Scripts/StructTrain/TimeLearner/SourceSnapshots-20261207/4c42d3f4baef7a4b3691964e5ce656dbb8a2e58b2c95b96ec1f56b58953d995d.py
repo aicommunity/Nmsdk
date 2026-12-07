@@ -1,0 +1,6 @@
+from pathlib import Path
+import os,sys,json,datetime
+T=Path(os.environ['TEMP']);R=Path('E:/Science-Repo/nmsdk-probe-budget-boundary');sys.path.insert(0,str(R))
+from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
+def saved(n):return json.loads(json.loads((T/n).read_bytes())['stdout'])
+v=saved('tl-cycle-Worker4-six-and-Ns-queue-cycle13-20261201-20261130.json');r=v['jobs'][0];assert r['declared_conditions']['count']==32 and r['owned_native_group']['execution']=='running'and not r['owned_native_group']['all_processes_closed'];e=saved('tl-cycle-Elder-six-and-Ns-queue-cycle13-20261201-20261130.json');dest=R/'Docs/StructTrain/TimeLearner/ClassicNsCadenceStarted-20261201.json';print(json.dumps(write_json_record(dest,dict(kind='timelearner_Classic_Ns_native_cadence_started',schema_version=1,UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),worker4=v,Elder_existing_and_queued=e,preflight='ClassicNsCadencePrepared-20261201.json',admission='ClassicNsCadenceAdmission-20261201.json',source_outcome_unchanged='budget_exhausted',new_Train=False,new_threshold_selection=False,all32_complete=False,full_mode_matrix_accepted=False,scientific_verdict=None),output_root=dest.parent)['file']))

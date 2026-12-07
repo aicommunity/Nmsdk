@@ -1,0 +1,29 @@
+from pathlib import Path
+import datetime,hashlib,json,sys
+b=Path('C:/Projects/TimeLearnerWorker');s=b/'source-physical-threshold-DATA3-sdk43-win-dg21';sys.path.insert(0,str(s));sys.dont_write_bytecode=True
+from Scripts.StructTrain.TimeLearner.native_evidence import load,number,equal
+from Scripts.StructTrain.TimeLearner.native_pipeline_worker import _artifact_records
+from Scripts.StructTrain.TimeLearner.recognition_metrics import load_physical_model_data_evaluation
+from Scripts.StructTrain.TimeLearner.trial_response_comparison import compare_trial_responses
+from Scripts.StructTrain.TimeLearner.trial_response_timing import summarize_trial_timing
+from Scripts.StructTrain.TimeLearner.portable_primary import create_native_bundle
+from Scripts.StructTrain.TimeLearner.runtime import file_record
+from Scripts.StructTrain.TimeLearner.windows_stopped_recognition_study import _kernel,live
+api,k=_kernel();parent=b/'controls/classic-policy4-heldout-dk19';names=['classic-policy4-data3-midgap-eight-dk10','classic-policy4-data3-matched-duration-heldout-dk19'];roots=[b/'jobs'/n for n in names];assert(parent/'terminal.json').exists()and not live(api,k,load(parent/'owner.json'));c=b/'controls/classic-policy4-heldout-proof-archive-dl7';assert not c.exists();c.mkdir();rows=[];groups={};targets=[];sources=[];timings={};model=None
+for out in roots:
+ terminal=load(out/'terminal.json');assert terminal['execution']=='completed'and terminal['validity']=='valid'and terminal['complete_observations']==8 and terminal['frozen_model_verified'];assert all(not live(api,k,load(p))for p in out.rglob('owned-process.json'));native=out/'native';before=file_record(native/'execution.json');execution=load(native/'execution.json');_artifact_records(native,execution);audited=load(out/'audit.json');metrics=audited['metrics'];assert metrics['validity']=='valid'and audited['frozen_model_verified']and metrics['model_revision']=='eee84b64692115508ccd8ca7e69b29477d29198b9b0758e69f16a781f4093367'and metrics['effective_threshold']==0.02620777717403984
+ spec,observations=load_physical_model_data_evaluation(native/'evaluation.json');timings[out.name]=summarize_trial_timing(spec,observations,metrics);sources.append(dict(execution=before,audit=file_record(out/'audit.json'),counts=metrics['pooled_counts']))
+ if model is None:model=load(native/'model.json')
+ for observation in observations:
+  assert observation['complete']and observation['valid']and len(observation['samples'])==4001 and observation['frequency_hz']==2000 and observation['reset_policy']=='reset_per_trial';scored=next(t for t in metrics['trials']if t['trial_id']==observation['trial_id']);signal=tuple(number(x['stimulus'])for x in observation['samples']);identity=hashlib.sha256(json.dumps(signal,allow_nan=False).encode()).hexdigest();row=dict(trial_id=observation['trial_id'],sample_id=observation['sample_id'],label=observation['label'],classification=scored['classification'],sampled_input_sha256=identity,actual_stimulus_from_begin=[t-observation['begin']for t in observation['stimulus_times']],actual_spikes_from_last_input=[t-observation['stimulus_times'][-1]for t in observation['spike_times']]);rows.append(row);groups.setdefault(identity,[]).append(row)
+  if observation['label']=='target':targets.append(observation)
+ _artifact_records(native,execution);assert before==file_record(native/'execution.json')
+assert len(targets)==2;comparison=compare_trial_responses(targets[0],targets[1],model,physical_data=True);assert len(rows)==16 and len(groups)==15;assert all(len({(r['label'],r['classification'])for r in group})==1 for group in groups.values());duplicates=[group for group in groups.values()if len(group)>1];assert len(duplicates)==1 and len(duplicates[0])==2 and duplicates[0][0]['label']=='target';counts={key:sum(group[0]['classification']==key for group in groups.values())for key in ('TP','FP','FN','TN')}
+proof=dict(kind='timelearner_Classic_policy4_actual_heldout_and_unique_input_proof',schema_version=1,observed_host_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),source_runs=sources,target_comparison=comparison,actual_event_timing=timings,unique_input_counts=counts,unique_sampled_inputs=len(groups),observations=len(rows),positive_unique_patterns=1,negative_unique_patterns=14,original_FP_retained=True,fixed_threshold=0.02620777717403984,model_revision=model['model_revision'],independence='seven predeclared negative patterns only; original target is repeated control',new_Train=False,source_training_outcome='budget_exhausted',calibration_performed=False,whole_plan_complete=False,members=rows,scientific_verdict=None)
+(c/'proof.json').write_bytes((json.dumps(proof,indent=2)+'\n').encode());files={'proof.json':c/'proof.json'}
+for rel in ('controls/classic-policy4-heldout-dk19','controls/classic-policy4-data3-matched-duration-heldout-dk19','jobs/classic-policy4-data3-matched-duration-heldout-dk19','jobs/classic-policy4-data3-matched-duration-heldout-dk19-inputs'):
+ root=b/rel
+ for p in root.rglob('*'):
+  assert not p.is_symlink()and not p.is_junction()
+  if p.is_file():files[rel+'/'+p.relative_to(root).as_posix()]=p
+package=create_native_bundle(files,c/'package',dictionary_bytes=32*1024**2,deduplicate_content=True);record=dict(kind='timelearner_Classic_policy4_heldout_closed_archive_prepared',schema_version=1,primary=file_record(c/'package/primary.tar.xz'),bundle=file_record(c/'package/bundle.json'),proof=file_record(c/'proof.json'),members=len(files),expanded_bytes=package['expanded_bytes'],heldout_counts=sources[1]['counts'],unique_input_counts=counts,target_response_preserved=comparison['response_preserved'],maximum_absolute_signal_difference=comparison['maximum_absolute_signal_difference'],all_source_native_owners_closed=True,source_data_deleted=False,scientific_verdict=None);(c/'terminal.json').write_bytes((json.dumps(record,indent=2)+'\n').encode());print(json.dumps(record))

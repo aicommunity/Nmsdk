@@ -1,0 +1,10 @@
+from pathlib import Path
+import os,sys,json,ast,hashlib,importlib.util,shutil
+T=Path(os.environ['TEMP']).resolve();sys.path.insert(0,str(T));from tl_remote_api_20261130 import remote,pack_controls
+sp=importlib.util.spec_from_file_location('prev',T/'tl-next-inhibition-evaluations-20261203.py');prev=importlib.util.module_from_spec(sp);sp.loader.exec_module(prev)
+old=T/'win14-inhibition-segei-complete-primary-20261203-r1-prepare-controls';q=json.loads((old/'bootstrap.json').read_bytes());job='win14-inhibition-classicrs-segei-complete-primary-20261203-r1';D=T/(job+'-prepare-controls');D.mkdir();w=(old/'worker.py').read_bytes();ast.parse(w,feature_version=(3,10));(D/'worker.py').write_bytes(w)
+q.update(job_id=job,cases=[dict(case_id='Classic-Rs-Gen-segment_ei',source_job='Win14-inhibition-Classic-Rs-Gen-segei-20261203-r1',audit_job='win14-inhibition-classicrs-segei-recognition-20261203-r1-audit',recognition_job='win14-inhibition-classicrs-segei-recognition-20261203-r1')],catalogue_relative_path='experiments/2026-12-03/Win14-inhibition-ClassicRs-SegEI-complete-primary-20261203.json',worker_sha256=hashlib.sha256(w).hexdigest(),retained_archive_wait_refusals=[]);q.pop('preserved_previous_failure',None)
+(D/'bootstrap.json').write_text(json.dumps(q,indent=2)+'\n','utf8')
+for n in ['archive-template.json','external_archive_selected.py','start-hidden-python-task.ps1']:shutil.copyfile(old/n,D/n)
+launch=json.loads((old/'launch.json').read_bytes());launch.update(task_name='TimeLearner-'+job+'-prepare',worker_script=q['base']+'/controls/'+job+'-prepare/worker.py',worker_sha256=q['worker_sha256']);(D/'launch.json').write_text(json.dumps(launch,indent=2)+'\n','utf8')
+p=pack_controls(D,'Preserve complete actual Classic Rs SegEI Train calibration and Test; no Native');p.update(base=q['base'],job_id=job);r=remote(job+'-dispatch','14',prev.dispatch.replace('PAYLOAD',repr(p)),py=prev.configs[0]['python']+' -X utf8');(T/(job+'-dispatch.json')).write_text(json.dumps(r,indent=2)+'\n','utf8');print(json.dumps(r))

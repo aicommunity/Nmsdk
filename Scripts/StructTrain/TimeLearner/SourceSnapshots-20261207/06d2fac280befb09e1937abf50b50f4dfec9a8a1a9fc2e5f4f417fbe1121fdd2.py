@@ -1,0 +1,33 @@
+from pathlib import Path
+import os,sys,json,traceback
+sys.dont_write_bytecode=True
+actor=Path('/home/user/Nmsdk-operators/closed-gallery-fr6');head='73268d4d1c7169e2d8ab62b764e80568d0a0eb03';sys.path.insert(0,str(actor));out=Path('/home/user/Nmsdk-experiments/Classic-fourth320-gallery-fr165');out.mkdir();log=(out/'worker.log').open('x',encoding='utf-8',buffering=1);sys.stdout=log;sys.stderr=log
+from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bundle,create_native_bundle,RETAIN_ALIASES
+from Scripts.StructTrain.TimeLearner.runtime import file_record,resolved_libraries,runtime_content_identity,digest_json
+from Scripts.StructTrain.TimeLearner.contained_runner import execute
+from Scripts.StructTrain.TimeLearner.owned_python_job import _source_snapshot
+def load(p):return json.loads(p.read_bytes())
+def write(p,v):
+ with p.open('x',encoding='utf-8')as f:json.dump(v,f,ensure_ascii=False,indent=2,allow_nan=False);f.write('\n')
+try:
+ write(out/'owner.json',dict(pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),invocation_id=os.environ.get('INVOCATION_ID')));before=_source_snapshot(actor,head);write(out/'source-before.json',before)
+ inputs=Path('/home/user/Nmsdk-experiments/Classic-fourth320-gallery-inputs-fr165');cp=inputs/'catalog.json';r=file_record(cp);assert(r['size'],r['sha256'])==(10571,'df469b3f8832e4c6324161290a9c711bb5b65e5c902adf3cbc90131ceb92e1ed');cat=load(cp)
+ for n in ['bundle.json','primary.tar.xz']:
+  a=file_record(inputs/n);r=cat['objects'][n];assert(a['size'],a['sha256'])==(r['bytes'],r['sha256'])
+ restored=restore_native_bundle(inputs/'bundle.json',out/'restored',compatibility=RETAIN_ALIASES);assert restored['archive_members_verified']==cat['members'];write(out/'restoration.json',restored);root=out/'restored';cases=[];binding=dict(relative_path='experiments/2026-11-27/Classic-fourth320-independent-fr159.json',bytes=10571,sha256='df469b3f8832e4c6324161290a9c711bb5b65e5c902adf3cbc90131ceb92e1ed')
+ for phase in ['reference-reset','reference-preserve','t640-reset','t640-preserve']:
+  prefix='original-run/'+phase+'/run/native';cases.append(dict(id=phase,scale_group='classic-fourth320',title_mode='fourth_time',native_directory=str(root/prefix),bundle=file_record(inputs/'bundle.json'),primary=cat['objects']['primary.tar.xz'],primary_member_prefix=prefix,source_catalog=binding))
+ write(out/'plan.json',dict(kind='timelearner_closed_physical_gallery_plan',schema_version=1,cases=cases));environment=Path('/home/user/Nmsdk-tools/plot-runtime-fr4');site=environment/'venv/lib/python3.10/site-packages';assert site.is_dir();wrapper=out/'worker.py';wrapper.write_text('import sys,os,runpy\nsys.dont_write_bytecode=True\nsys.path.insert(0,'+repr(str(site))+')\nsys.path.insert(0,'+repr(str(actor))+')\nos.environ["MPLCONFIGDIR"]='+repr(str(out/'mpl-cache'))+'\nmodule=sys.argv[1];sys.argv=sys.argv[1:];runpy.run_module(module,run_name="__main__")\n');runtime=dict(schema_version=2,source_closure=dict(role='closed_Classic_fourth320_gallery',operator_root=head),executable=file_record(Path(sys.executable)),app_ini=file_record(out/'plan.json'),compiler=file_record(Path(sys.executable)),resolved_libraries=resolved_libraries(Path(sys.executable)),loaded_process_files=None,loader_environment={},build_flags=dict(worker=file_record(wrapper),python_packages=file_record(environment/'requirements.lock.txt')));runtime['runtime_identity']=runtime_content_identity(runtime);runtime['runtime_fingerprint']=digest_json(runtime['runtime_identity']);write(out/'runtime.json',runtime)
+ for phase,args,seconds in [('prepare',['Scripts.StructTrain.TimeLearner.closed_physical_gallery','--plan',str(out/'plan.json'),'--output',str(out/'report')],1800),('render',['Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials','--sources',str(out/'report/sources.json'),'--output',str(out/'report/figures')],3600)]:
+  result=execute(runtime,['-B',str(wrapper),*args],actor,out/(phase+'-process'),seconds,memory_bytes=4*1024**3,tasks=128,cooperative_capture=False);write(out/(phase+'-process-result.json'),result);assert result['execution']=='completed'and result['returncode']==0 and result['all_processes_closed']and result['runtime_provenance']=='loaded_files_captured'
+ prepared=load(out/'report/preparation.json');assert prepared['observations']==32 and len(prepared['cases'])==4
+ for case in prepared['cases']:assert case['counts']==next(x['counts']for x in cat['analyses']if x['phase']==case['id'])and case['model_revision']=='2783e83684eef31e0a258e271e0c2c3acf30a9a9ab175fc20632577b5b9028a6'
+ assert len(list((out/'report/figures').glob('*.png')))==64 and len(list((out/'report/figures').glob('*.svg')))==64 and _source_snapshot(actor,head)==before;files={}
+ for p in out.rglob('*'):
+  if p.is_file()and not p.is_symlink()and not p.is_relative_to(out/'restored')and not p.is_relative_to(out/'mpl-cache')and p!=out/'worker.log':files[p.relative_to(out).as_posix()]=p
+ files['coordinator.py']=Path(__file__)
+ for phase in ['prepare','render']:
+  for r in load(out/(phase+'-process/loaded-files.json')):
+   p=Path(r['path']);assert file_record(p)==r;files['actual-reader-loaded-bytes/'+r['sha256']]=p
+ write(out/'plot-environment-reference.json',dict(catalog=dict(relative_path='experiments/2026-11-27/Branch-fourth-all16-figures-accepted-fr12.json',bytes=3774,sha256='a2934d167c952e1117d1813b6378608a54ad08f5f544e7941a7f463bb1fb3c6f'),member_prefix='plot-environment',local_requirements=file_record(environment/'requirements.lock.txt')));files['plot-environment-reference.json']=out/'plot-environment-reference.json';packed=create_native_bundle(files,out/'packed',dictionary_bytes=8*1024**2,deduplicate_content=True);write(out/'producer-result.json',dict(kind='timelearner_Classic_fourth320_closed_gallery_preparation',schema_version=1,members=len(packed['members']),expanded_bytes=packed['expanded_bytes'],objects={n:file_record(out/'packed'/n)for n in ['bundle.json','primary.tar.xz']},source_catalog=binding,source_members=cat['members'],observations=32,PNG=64,SVG=64,cases=prepared['cases'],all_actual_reader_loaded_bytes_preserved=True,all_reader_processes_closed=True,visual_review_complete=False,new_native_experiment=False,scientific_verdict=None));write(out/'terminal.json',dict(execution='completed',members=len(packed['members']),observations=32,PNG=64,SVG=64,independent_readback_and_visual_review_pending=True))
+except BaseException as e:write(out/'failure.json',dict(error=str(e),traceback=traceback.format_exc()));raise
