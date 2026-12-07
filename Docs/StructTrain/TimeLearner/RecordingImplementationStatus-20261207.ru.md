@@ -1,5 +1,8 @@
 # Реализация R1–R4: состояние рабочего дерева
 
+Это исторический срез первого foundation commit. Актуальное продолжение:
+[RecordingProgress-20261207.ru.md](RecordingProgress-20261207.ru.md).
+
 Основание: [согласованный план](NeuroModelerRecordingReductionPlan-20261206.ru.md)
 и его детализация в чате реализации. Приоритет — скорость; общий формат
 NeuroModeler, TimeLearner и UStatistic. R0 существует независимо от новой записи.

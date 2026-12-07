@@ -34,7 +34,7 @@ public:
             schema.channels.append(QJsonObject{{"name","stimulus"},{"units","model_units_SI_unverified"},{"source","native_generator.Output"}});
             for(std::size_t i=0;i<channels;++i)schema.channels.append(QJsonObject{{"name","soma"+QString::number(qulonglong(i))},
                 {"units","model_units_SI_unverified"},{"source","native_soma.SumPotential"}});
-            stream=this->recording->Session().RegisterStream(schema);this->recording->Check();
+            stream=this->recording->RegisterSharedStream(schema);this->recording->Check();
         }
     }
     void Prepared(const NMSDK::TimeLearner::PreparedVerificationProbe& prepared,const NMSDK::TimeLearner::ProbeSpec& spec) {
@@ -49,10 +49,9 @@ public:
     {
         Require(pending && sample.potentials.size()==channels,"training_trace_shape_or_order_changed");
         if(recording) {
-            std::vector<double> values;values.reserve(channels+1);values.push_back(sample.stimulus);
-            values.insert(values.end(),sample.potentials.begin(),sample.potentials.end());
-            recording->Session().AppendSample(stream,sample.time,values);
-            for(const auto& event:sample.newStimuli)recording->Session().AppendEvent(stream,
+            recording->Session().AppendDoubleSource(stream,sample.time,channels+1,
+                [&](std::size_t i){return i?sample.potentials[i-1]:sample.stimulus;});
+            for(const auto& event:sample.newStimuli)recording->Session().AppendEventAt(stream,event.time,
                 {{"kind","input"},{"id",QString::fromStdString(event.id)},{"time",event.time}});
             recording->Check();++sampledFrames;return;
         }
@@ -75,11 +74,11 @@ public:
             recording->Check();
             const QString stem="raw-trial-"+QString::number(qulonglong(count));
             Write(directory,stem+".json",packet);
-            Write(directory,stem+".trace.json",{{"kind","nmsdk_trace_reference"},{"schema_version",1},
+            Write(directory,stem+".nmtrace",{{"kind","nmsdk_trace_reference"},{"schema_version",1},
                 {"container","recording.nmrec"},{"stream",double(stream)},
                 {"packet_trial_id",packet["observation"].isObject()?observation["specification"].toObject()["trial_id"]:
                     packet["requested_specification"].toObject()["trial_id"]}});
-            files.emplace_back(stem+".json",stem+".trace.json");pending=false;return;
+            files.emplace_back(stem+".json",stem+".nmtrace");pending=false;return;
         }
         if(!pending)Open(); // An unarmed cancellation still has a declared empty CSV.
         Require(csv.flush(),"training_trace_flush_failed");csv.close();
@@ -95,7 +94,7 @@ public:
         for(const auto& pair:files)
         {
             const QString stem=prefix+QString::number(qulonglong(++index));
-            for(const auto& entry:{std::make_pair(pair.first,stem+".json"),std::make_pair(pair.second,stem+(recording?".trace.json":".csv"))})
+            for(const auto& entry:{std::make_pair(pair.first,stem+".json"),std::make_pair(pair.second,stem+(recording?".nmtrace":".csv"))})
             {
                 QFile source(QDir(directory).filePath(entry.first));Require(source.rename(QDir(directory).filePath(entry.second)),"training_trace_finalize_failed");
                 Require(source.open(QIODevice::ReadOnly),"training_trace_readback_failed");const auto size=source.size();

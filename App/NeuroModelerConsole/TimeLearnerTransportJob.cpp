@@ -1,5 +1,6 @@
 #include "TimeLearnerTransportJob.h"
 #include "TimeLearnerJobSupport.h"
+#include "TimeLearnerRecognitionRecording.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
 #include "TimeLearner/NativeCalibratedState.h"
@@ -20,6 +21,8 @@ using namespace NmsdkWorker;
 void Header(const QJsonObject& d,const char* kind,int version=1)
 {Require(d["kind"]==QJsonValue(kind) && Number(d["schema_version"])==double(version),"unsupported_transport_job");Require(Signed(d)==d,"job_digest_mismatch");}
 struct EvaluationJob {
+    std::optional<RDK::Recording::RecordingPolicy> recording;
+    QJsonObject recordingEnvelope;
     QJsonObject document,source,criterion;
     std::string implementation,ownerClass,runId,coverage;
     std::vector<NativeRecognitionTrialRequest> trials;
@@ -28,7 +31,8 @@ struct EvaluationJob {
 };
 EvaluationJob ReadEvaluation(const QString& path,bool diagnostic=false,bool physicalData=false)
 {
-    EvaluationJob j;j.diagnostic=diagnostic;j.physicalData=physicalData;j.document=ReadDocument(path);const auto& d=j.document;
+    EvaluationJob j;j.diagnostic=diagnostic;j.physicalData=physicalData;
+    j.document=ReadRecordingDocument(path,j.recording,j.recordingEnvelope);const auto& d=j.document;
     const bool thresholdCandidate=diagnostic && d["schema_version"]==QJsonValue(2);
     if(physicalData)Keys(d,{"kind","schema_version","owner_class","implementation_id","source_model_data","maximum_model_ticks",
         "run_id","coverage_policy","criterion","trials","sha256"});
@@ -96,12 +100,16 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
             owner->ExportNativeRecognitionState(job.implementation);};
         Require(currentModel()==frozen,"evaluation_initial_model_changed");
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts,design;
-        artifacts.append(Write(output,"job.json",job.document));artifacts.append(Write(output,"model.json",frozen));
+        artifacts.append(Write(output,"job.json",job.document));
+        auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        artifacts.append(recording?recording->WriteModel("model.json",frozen):Write(output,"model.json",frozen));
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0,index=0;std::string execution="completed";
         for(const auto& request:job.trials)
         {
             Require(currentModel()==frozen,"evaluation_frozen_model_changed");
-            owner->QueueNativeRecognitionTrial(request);std::optional<NativeRecognitionTrialObservation> result;
+            auto nativeRequest=request;
+            if(recording)nativeRequest.recording=RecordRecognitionTrial(request,job.ownerClass=="NNeuronTimeLearnerBranch"?1:std::size_t(request.pattern.GetRows()),recording);
+            owner->QueueNativeRecognitionTrial(std::move(nativeRequest));std::optional<NativeRecognitionTrialObservation> result;
             while(!result)
             {
                 if(QFileInfo::exists(QDir(output).filePath("cancel.request")) || ticks==job.maximumTicks)
@@ -134,7 +142,8 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
         if(job.diagnostic){evaluation["diagnostic_only"]=true;evaluation["source_stopped_sha256"]=job.source["sha256"];evaluation["training_outcome"]=job.source["training_outcome"];}
         if(job.physicalData){evaluation["data_only"]=true;evaluation["source_boundary"]=job.source["source_boundary"];}
         artifacts.append(Write(output,"evaluation.json",evaluation));
-        artifacts.append(Write(output,"model-after.json",currentModel()));
+        artifacts.append(recording?recording->WriteModel("model-after.json",currentModel()):Write(output,"model-after.json",currentModel()));
+        if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
         QJsonObject executionRecord{{"kind",job.physicalData?"timelearner_native_physical_model_evaluation_execution":job.diagnostic?"timelearner_native_diagnostic_evaluation_execution":"timelearner_native_evaluation_execution"},{"schema_version",1},
             {"execution",QString::fromStdString(execution)},{"job_sha256",job.document["sha256"]},{"run_id",QString::fromStdString(job.runId)},
             {"model_sha256",frozen["sha256"]},{"model_revision",frozen["model_revision"]},

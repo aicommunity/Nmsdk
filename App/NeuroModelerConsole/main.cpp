@@ -26,12 +26,12 @@
 #include "TimeLearnerTransportJob.h"
 #include "TimeLearner/ModelInspection.h"
 #include "TimeLearner/ModelIdentity.h"
-#include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
-#include "../../../Rdk/Core/Application/UAppCore.h"
+#include "../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
+#include "../../Rdk/Core/Application/UAppCore.h"
 // Use base RDK classes without Qt dependencies for console build
-#include "../../../Rdk/Core/Application/UEngineControl.h"
-#include "../../../Rdk/Core/Application/UServerTransportTcp.h"
-#include "../../../Rdk/Core/Application/UProjectDeployer.h"
+#include "../../Rdk/Core/Application/UEngineControl.h"
+#include "../../Rdk/Core/Application/UServerTransportTcp.h"
+#include "../../Rdk/Core/Application/UProjectDeployer.h"
 using namespace std;
 
 //namespace po = boost::program_options;

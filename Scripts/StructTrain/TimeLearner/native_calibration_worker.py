@@ -224,9 +224,13 @@ def audit_execution(directory, job, source_case, *, post_tune=False):
             "unknown_native_calibration_execution")
     _digest(execution)
     owned_phase = post_tune and execution["schema_version"] == 2
-    require(type(execution["artifacts"]) is list and len(execution["artifacts"]) == (4 if owned_phase else 3),
+    auxiliary=set()
+    if (directory/'recording-envelope.json').is_file():
+        from .recording_audit import audit_recording_artifacts
+        auxiliary=set(audit_recording_artifacts(directory,execution)['auxiliary_paths'])
+    require(type(execution["artifacts"]) is list and len(execution["artifacts"])-len(auxiliary) == (4 if owned_phase else 3),
             "worker_artifact_closure_incomplete")
-    records = {r["path"]: r for r in execution["artifacts"]}
+    records = {r["path"]: r for r in execution["artifacts"] if r['path'] not in auxiliary}
     require(set(records) == {"job.json", "model.json", "transaction.json"} | ({"phase-execution.json"} if owned_phase else set()) and
             all(records[name] == _record(directory/name, directory) for name in records), "worker_artifact_content_changed")
     require(load(directory/"job.json") == job and execution["job_sha256"] == job["sha256"] and
@@ -294,7 +298,10 @@ def run_job(job_path, source_path, runtime_path, output, maximum_wall_seconds, *
     output = Path(output).resolve();output.mkdir(parents=True, exist_ok=False)
     _write(output/"runtime-cli-interface.json", cli)
     inputs = output/"input";inputs.mkdir();primaries = inputs/"source"
-    if load(source_path).get('schema_version') == 5:
+    if (source_path.parent/'recording-envelope.json').is_file():
+        from .recording_audit import copy_recorded_source
+        copy_recorded_source(source_path,primaries)
+    elif load(source_path).get('schema_version') == 5:
         from .native_pipeline_worker import _snapshot_source
         _snapshot_source(source_path, primaries)
     else:

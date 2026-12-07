@@ -10,6 +10,7 @@
 #include <cmath>
 #include <set>
 #include <stdexcept>
+#include "../../Rdk/Core/Utilities/Recording/ModelObjectStore.h"
 
 namespace NmsdkWorker {
 // A transport indirection, not a smaller learned-state schema. The complete
@@ -28,6 +29,13 @@ inline QJsonObject ReadNativeJobDocument(const QString& path)
     QFile file(path);JobSourceRequire(file.open(QIODevice::ReadOnly),"job_input_unreadable");
     JobSourceRequire(file.size()>0 && file.size()<=NativeJobMaximumBytes,"job_input_size_out_of_range");
     auto document=NMSDK::TimeLearner::ParseStrictNativeJsonBytes(file.readAll(),NativeJobMaximumBytes);
+    const auto expand=[&](const QJsonObject& value,const QString& sourcePath) {
+        if(value["kind"]!=QJsonValue("nmsdk_model_transport"))return value;
+        return RDK::Recording::ModelObjectStore(QFileInfo(sourcePath).absolutePath()).Decode(value,[](const QByteArray& bytes) {
+            return NMSDK::TimeLearner::ParseStrictNativeJsonBytes(bytes,NativeJobMaximumBytes);
+        });
+    };
+    document=expand(document,path);
     if(document["kind"]!=QJsonValue("timelearner_checked_file_source_job"))return document;
     JobSourceKeys(document,{"kind","schema_version","job","source","sha256"});
     JobSourceRequire(document["schema_version"]==QJsonValue(1) && document["job"].isObject() &&
@@ -68,7 +76,7 @@ inline QJsonObject ReadNativeJobDocument(const QString& path)
     JobSourceRequire(raw.size()==qint64(declared) && input.atEnd(),"job_source_size_changed");
     const auto digest=QString::fromLatin1(QCryptographicHash::hash(raw,QCryptographicHash::Sha256).toHex());
     JobSourceRequire(source["sha256"]==QJsonValue(digest),"job_source_bytes_changed");
-    const auto package=NMSDK::TimeLearner::ParseStrictNativeJsonBytes(raw,std::size_t(declared));
+    const auto package=expand(NMSDK::TimeLearner::ParseStrictNativeJsonBytes(raw,std::size_t(declared)),actual);
     JobSourceRequire(package["sha256"]==source["package_sha256"],"job_source_package_changed");
     job[field]=package;
     const auto jobSignature=job["sha256"];auto jobBody=job;jobBody.remove("sha256");

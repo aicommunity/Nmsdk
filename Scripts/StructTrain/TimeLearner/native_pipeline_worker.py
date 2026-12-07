@@ -209,6 +209,10 @@ def validate_job(mode, job, source_case=None):
 
 
 def _artifact_records(directory, execution):
+    if (Path(directory)/'recording-envelope.json').is_file():
+        from .recording_audit import audit_recording_artifacts
+        recording=audit_recording_artifacts(directory,execution)
+        return {r['path'] for r in execution['artifacts']}-set(recording['auxiliary_paths'])
     records = execution["artifacts"]
     require(type(records) is list and all(type(r) is dict and set(r) == {"path", "bytes", "sha256"} and
             type(r["path"]) is str for r in records), "pipeline_artifact_schema")
@@ -485,6 +489,9 @@ def _structured_training_exit(mode, job, process, directory):
 
 def _snapshot_source(source, destination, *, diagnostic=False, physical_data=False):
     source = Path(source).resolve(strict=True)
+    if (source.parent/'recording-envelope.json').is_file():
+        from .recording_audit import copy_recorded_source
+        return copy_recorded_source(source,destination)
     if physical_data:
         from .physical_model_data_evidence import audit_physical_model_data
         audit_physical_model_data(load(source), frozen=True)

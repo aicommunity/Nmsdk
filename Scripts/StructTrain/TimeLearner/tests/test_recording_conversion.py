@@ -26,10 +26,10 @@ class RecordingConversionTest(unittest.TestCase):
             self.assertEqual(file_hash(source), source_hash)
             ref = dict(kind='nmsdk_trace_reference', schema_version=1, container='recording.nmrec',
                        stream=1, packet_trial_id='native-trial')
-            (root/'converted/probe.trace.json').write_text(json.dumps(ref), encoding='utf-8')
+            (root/'converted/probe.nmtrace').write_text(json.dumps(ref), encoding='utf-8')
             self.assertEqual(list(probe_rows(root/'converted/probe.csv', packet)), rows)
             ref['container']='../probe.csv'
-            (root/'converted/probe.trace.json').write_text(json.dumps(ref), encoding='utf-8')
+            (root/'converted/probe.nmtrace').write_text(json.dumps(ref), encoding='utf-8')
             with self.assertRaisesRegex(TraceError, 'escape'):
                 list(probe_rows(root/'converted/probe.csv', packet))
 

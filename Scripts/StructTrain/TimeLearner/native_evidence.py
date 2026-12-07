@@ -92,7 +92,11 @@ def load_json(path: Path) -> Any:
             raw = gzip.decompress(raw)
         except (gzip.BadGzipFile, EOFError, zlib.error) as error:
             raise EvidenceError("invalid_compressed_json") from error
-    return parse_json_bytes(raw)
+    value = parse_json_bytes(raw)
+    if isinstance(value, dict) and value.get('kind') == 'nmsdk_model_transport':
+        from .model_transport import resolve_model_transport
+        return resolve_model_transport(value, path.parent)
+    return value
 
 
 def load(path: Path) -> dict[str, Any]:

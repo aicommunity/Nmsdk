@@ -11,6 +11,7 @@ import hashlib
 import struct
 import zlib
 import json
+import math
 from pathlib import Path, PurePosixPath
 
 MAGIC = b'NMRREC01'
@@ -32,6 +33,7 @@ class Frame:
     schema: int
     revision: int
     payload: bytes
+    checksum: bytes = b''
 
 
 class FrameWriter:
@@ -102,11 +104,12 @@ class FrameWriter:
 
 class FrameReader:
     """A diagnostic prefix never sets complete; errors retain their reason."""
-    def __init__(self, stream, *, diagnostic=False):
+    def __init__(self, stream, *, diagnostic=False, position=None):
         self.stream, self.diagnostic = stream, diagnostic
         self.complete = False
         self.error = None
         self.started = False
+        self.position = position
 
     def __iter__(self):
         if self.started:
@@ -129,6 +132,11 @@ class FrameReader:
         if self._exact(len(MAGIC)) != MAGIC:
             raise TraceError('unknown_recording_magic')
         sequence = total = 0
+        if self.position is not None:
+            offset, sequence, total = self.position
+            if any(type(n) is not int or not 0 <= n < 2**64 for n in self.position) or offset < len(MAGIC):
+                raise TraceError('invalid_recording_position')
+            self.stream.seek(offset)
         while True:
             header = self._exact(HEADER.size)
             seq, kind, codec, stream, trial, schema, revision, raw, stored = HEADER.unpack(header)
@@ -154,12 +162,28 @@ class FrameReader:
                     raise TraceError('recording_trailing_bytes')
                 self.complete = True
                 return
-            yield Frame(seq, kind, stream, trial, schema, revision, payload)
+            yield Frame(seq, kind, stream, trial, schema, revision, payload, digest)
             sequence += 1
             total += raw
 
 
 PART = struct.Struct('<QdQQI')
+
+
+def schema_elements(schema):
+    base = {'channels','value_type','rest_convention'}
+    if set(schema) == base:
+        return len(schema['channels'])
+    if (set(schema) != base | {'dimensions','layout'} or schema['layout'] != 'row-major' or
+            len(schema['channels']) != 1 or type(schema['dimensions']) is not list or
+            not 1 <= len(schema['dimensions']) <= 8):
+        raise TraceError('recording_matrix_schema')
+    total = 1
+    for size in schema['dimensions']:
+        if type(size) is not int or size <= 0 or size > (2**53-1)//total:
+            raise TraceError('recording_matrix_dimension_bound')
+        total *= size
+    return total
 
 
 class TraceSessionWriter:
@@ -190,7 +214,7 @@ class TraceSessionWriter:
                                            separators=(',', ':')).encode(), stream=stream,
                            schema=stream, trial=state.get('trial', 0), revision=state.get('revision', 0))
 
-    def register_stream(self, channels, *, value_type='float64', rest_convention='raw_native'):
+    def register_stream(self, channels, *, value_type='float64', rest_convention='raw_native', dimensions=None):
         if not channels or value_type not in ('float64', 'int32'):
             raise TraceError('invalid_recording_schema')
         names = set()
@@ -201,6 +225,14 @@ class TraceSessionWriter:
             names.add(channel['name'])
         identity = len(self.streams)+1
         schema = dict(channels=channels, value_type=value_type, rest_convention=rest_convention)
+        if dimensions is not None:
+            schema.update(dimensions=dimensions,layout='row-major')
+        schema_elements(schema)
+        charge = len(json.dumps(schema,ensure_ascii=False,separators=(',',':')).encode())+128
+        used = getattr(self,'schema_bytes',0)
+        if len(self.streams)>=256 or used+charge>min(128*1024,self.policy['buffer_bytes']//8):
+            raise TraceError('recording_schema_memory_budget')
+        self.schema_bytes = used+charge
         self._json(2, schema, identity)
         self.streams[identity] = schema
         return identity
@@ -214,7 +246,7 @@ class TraceSessionWriter:
 
     def append_sample(self, stream, timestamp, values):
         state, schema = self.active[stream], self.streams[stream]
-        if len(values) != len(schema['channels']):
+        if len(values) != schema_elements(schema):
             raise TraceError('recording_sample_shape')
         width, code = (8, 'd') if schema['value_type'] == 'float64' else (4, 'i')
         tile = (self.policy['chunk_bytes']-40)//width
@@ -233,6 +265,11 @@ class TraceSessionWriter:
     def append_event(self, stream, event):
         if stream not in self.active:
             raise TraceError('recording_trial_not_active')
+        event = dict(event)
+        if type(event.get('time')) in (int, float):
+            event['time_binary64_le'] = struct.pack('<d', event['time']).hex()
+            if not math.isfinite(event['time']):
+                event['time'] = None
         self._json(5, event, stream)
 
     def end_observation(self, stream, *, complete, valid, reason, **metadata):
@@ -253,6 +290,24 @@ class TraceSessionWriter:
 
 
 def iter_trace_records(stream, *, diagnostic=False):
+    samples=observations=0
+    try:
+        for record in _iter_trace_records(stream,diagnostic=diagnostic):
+            if record['kind']=='sample_tile':
+                width=8 if record['value_type']=='float64' else 4
+                if record['offset']+len(record['values'])//width==record['total']:
+                    samples+=1
+            elif record['kind']=='record' and record['type']==7:
+                observations+=1
+            yield record
+    except TraceError as error:
+        if not diagnostic:
+            raise
+        yield dict(kind='recording_status',physical_complete=False,lifecycle_closed=False,
+                   error=str(error),samples=samples,observations=observations,scientific_verdict=None)
+
+
+def _iter_trace_records(stream, *, diagnostic=False):
     """Validate semantic lifecycle and yield bounded sample tiles, never a verdict.
 
     Sample chunks contain repeated uint32 length + <QdQQI + typed values:
@@ -270,6 +325,8 @@ def iter_trace_records(stream, *, diagnostic=False):
             raise TraceError(reason)
 
     for frame in reader:
+        require(frame.kind!=8,'recording_artifact_payload_not_supported')
+        yield dict(kind='frame_integrity', sequence=frame.sequence, checksum=frame.checksum)
         if frame.kind in (1, 2, 3, 5, 7):
             try:
                 def unique(pairs):
@@ -285,6 +342,16 @@ def iter_trace_records(stream, *, diagnostic=False):
             except (ValueError, UnicodeError) as error:
                 raise TraceError('invalid_recording_json') from error
             require(type(value) is dict, 'recording_json_object_required')
+            if frame.kind == 5 and 'time_binary64_le' in value:
+                try:
+                    bits = bytes.fromhex(value['time_binary64_le'])
+                    require(len(bits) == 8, 'recording_event_time_bits')
+                    actual, = struct.unpack('<d', bits)
+                    require(value.get('time') == actual or value.get('time') is None and not math.isfinite(actual),
+                            'recording_event_time_disagrees')
+                    value['time'] = actual
+                except (TypeError, ValueError) as error:
+                    raise TraceError('recording_event_time_bits') from error
         if frame.kind == 1:
             require(frame.stream == frame.trial == frame.schema == frame.revision == 0,
                     'recording_run_identity')
@@ -292,6 +359,8 @@ def iter_trace_records(stream, *, diagnostic=False):
                 require(set(value) == {'identity', 'recording'}, 'recording_run_header')
                 from .recording_policy import validate_policy
                 validate_policy(value['recording'])
+                schema_budget = min(128*1024,value['recording']['buffer_bytes']//8)
+                schema_bytes = 0
                 run = True
             else:
                 require(not active and not ended and set(value) == {'terminal', 'samples', 'observations'}
@@ -304,7 +373,10 @@ def iter_trace_records(stream, *, diagnostic=False):
         if frame.kind == 2:
             require(frame.stream not in schemas and frame.trial == frame.revision == 0,
                     'recording_duplicate_schema')
-            require(set(value) == {'channels', 'value_type', 'rest_convention'} and
+            schema_bytes += len(frame.payload)+128
+            require(len(schemas)<256 and schema_bytes<=schema_budget,'recording_schema_memory_budget')
+            require(set(value) in ({'channels', 'value_type', 'rest_convention'},
+                    {'channels', 'value_type', 'rest_convention','dimensions','layout'}) and
                     value['value_type'] in ('float64', 'int32') and
                     type(value['channels']) is list and value['channels'], 'recording_schema')
             names = set()
@@ -314,12 +386,14 @@ def iter_trace_records(stream, *, diagnostic=False):
                         channel['name'] not in names, 'recording_channel')
                 names.add(channel['name'])
             schemas[frame.stream] = value
+            schema_elements(value)
         elif frame.kind == 3:
             require(frame.stream in schemas and frame.stream not in active and
                     frame.trial > last_trial, 'recording_trial_sequence')
             last_trial = frame.trial
             active[frame.stream] = dict(trial=frame.trial, revision=frame.revision,
-                                       rows=0, offset=0, timestamp=None)
+                                       rows=0, offset=0, timestamp=None,
+                                       snapshot_offset=0, snapshot_total=None)
         elif frame.kind in (4, 5, 6, 7):
             state = active.get(frame.stream)
             require(state is not None and (frame.trial, frame.revision) ==
@@ -335,7 +409,7 @@ def iter_trace_records(stream, *, diagnostic=False):
                     require(length >= PART.size and cursor + length <= len(frame.payload), 'sample_tile_length')
                     row, timestamp, offset, total, count = PART.unpack_from(frame.payload, cursor)
                     require(length == PART.size + count * width and count > 0 and
-                            total == len(schema['channels']) and row == state['rows'] and
+                            total == schema_elements(schema) and row == state['rows'] and
                             offset == state['offset'] and offset + count <= total, 'sample_tile_shape_or_order')
                     # Preserve timestamp bits, including signed zero and NaN payload.
                     bits = frame.payload[cursor+8:cursor+16]
@@ -349,8 +423,21 @@ def iter_trace_records(stream, *, diagnostic=False):
                     if state['offset'] == total:
                         state['offset'] = 0; state['rows'] += 1; samples += 1
                     cursor += length
+            elif frame.kind == 6:
+                require(len(frame.payload) >= 16, 'truncated_snapshot_part')
+                offset, total = struct.unpack_from('<QQ', frame.payload)
+                size = len(frame.payload)-16
+                require(offset == state['snapshot_offset'] and offset+size <= total and
+                        (size > 0 or total == 0), 'snapshot_part_order_or_length')
+                require(state['snapshot_total'] is None or total == state['snapshot_total'],
+                        'snapshot_total_changed')
+                state['snapshot_total'] = total
+                state['snapshot_offset'] += size
+                if state['snapshot_offset'] == total:
+                    state['snapshot_total'] = None; state['snapshot_offset'] = 0
             elif frame.kind == 7:
-                require(state['offset'] == 0 and value.get('sample_count') == state['rows'] and
+                require(state['offset'] == 0 and state['snapshot_total'] is None and
+                        value.get('sample_count') == state['rows'] and
                         type(value.get('complete')) is bool and type(value.get('valid')) is bool and
                         type(value.get('reason')) is str, 'recording_observation_closure')
                 del active[frame.stream]; observations += 1
@@ -371,7 +458,7 @@ def probe_rows(path, packet):
     the closing packet to the requested packet and require the complete container.
     """
     path = Path(path)
-    reference = path.with_suffix('.trace.json')
+    reference = path.with_suffix('.nmtrace')
     if path.suffix != '.nmrec' and path.exists():
         import csv
         with path.open(newline='', encoding='utf-8') as stream:
@@ -427,3 +514,83 @@ def probe_rows(path, packet):
                 closed += 1
     if matched != 1 or closed != 1 or row:
         raise TraceError('probe_trace_not_closed')
+
+
+def iter_recognition_samples(stream, reference, schema, packet, expected_checksums):
+    """Seek a verified container's trial; validate every selected row and closure."""
+    reader = FrameReader(stream, position=(reference['offset'], reference['sequence'], reference['preceding_raw_bytes']))
+    first = True
+    rows = 0
+    pending = bytearray()
+    timestamp_bits = None
+    histories = dict(stimulus_history=[], spike_history=[])
+    expected_names = ['stimulus']+[f'soma{i}' for i in range(reference['channels'])]+['lt_output']
+    threshold = packet['source_observation_schema'] == 2
+    if threshold:
+        expected_names.append('lt_potential')
+    if schema['value_type'] != 'float64' or [c['name'] for c in schema['channels']] != expected_names:
+        raise TraceError('recorded_recognition_schema')
+    for frame in reader:
+        if expected_checksums.get(frame.sequence) != frame.checksum:
+            raise TraceError('recorded_recognition_source_changed')
+        if first:
+            first = False
+            if (frame.kind != 3 or (frame.stream, frame.trial, frame.schema) !=
+                    (reference['stream'], reference['trial'], reference['stream']) or
+                    json.loads(frame.payload).get('trial_id') != packet['trial_id']):
+                raise TraceError('recorded_recognition_trial_identity')
+            continue
+        if (frame.stream, frame.trial) != (reference['stream'], reference['trial']):
+            continue
+        if frame.schema != reference['stream']:
+            raise TraceError('recorded_recognition_schema_changed')
+        if frame.kind == 4:
+            cursor = 0
+            while cursor < len(frame.payload):
+                if cursor+4 > len(frame.payload):
+                    raise TraceError('recorded_recognition_part_length')
+                length, = struct.unpack_from('<I', frame.payload, cursor); cursor += 4
+                if length < PART.size or cursor+length > len(frame.payload):
+                    raise TraceError('recorded_recognition_part_length')
+                row, time, offset, total, count = PART.unpack_from(frame.payload, cursor)
+                bits = frame.payload[cursor+8:cursor+16]
+                if (row != rows or offset != len(pending)//8 or total != len(expected_names) or
+                        count <= 0 or offset+count > total or length != PART.size+count*8 or
+                        (offset and bits != timestamp_bits)):
+                    raise TraceError('recorded_recognition_sample_order_or_shape')
+                timestamp_bits = bits
+                pending.extend(frame.payload[cursor+PART.size:cursor+length]); cursor += length
+                if offset+count == total:
+                    values = struct.unpack('<'+'d'*total, pending); pending.clear()
+                    sample = dict(time=time, stimulus=values[0], soma=list(values[1:reference['channels']+1]),
+                                  lt_output=values[reference['channels']+1],
+                                  stimulus_history=list(histories['stimulus_history']), spike_history=list(histories['spike_history']))
+                    if threshold:
+                        sample['lt_potential'] = values[-1]
+                    rows += 1
+                    yield sample
+        elif frame.kind == 5:
+            event = json.loads(frame.payload)
+            if event.get('kind') != 'raw_event_histories':
+                raise TraceError('unknown_recorded_recognition_event')
+            for name in histories:
+                if type(event.get(name)) is not list:
+                    raise TraceError('recorded_recognition_history_required')
+                histories[name] = event[name]
+                if name+'_binary64_le' in event:
+                    raw = bytes.fromhex(event[name+'_binary64_le'])
+                    if len(raw)%8:
+                        raise TraceError('recorded_recognition_history_bits')
+                    exact = list(struct.unpack('<'+'d'*(len(raw)//8), raw))
+                    if exact != histories[name]:
+                        raise TraceError('recorded_recognition_history_bits_disagree')
+                    histories[name] = exact
+        elif frame.kind == 7:
+            footer = json.loads(frame.payload)
+            if (pending or footer.get('packet') != packet or footer.get('sample_count') != rows or
+                    rows != packet['sample_count']):
+                raise TraceError('recorded_recognition_closure_changed')
+            return
+        else:
+            raise TraceError('unexpected_recorded_recognition_frame')
+    raise TraceError('recorded_recognition_observation_not_closed')

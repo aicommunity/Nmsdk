@@ -1,12 +1,13 @@
 #pragma once
 #include "TimeLearnerJobSupport.h"
-#include "../../../Rdk/Core/Utilities/Recording/FileRecording.h"
+#include "../../Rdk/Core/Utilities/Recording/FileRecording.h"
 
 namespace NmsdkWorker {
 class NativeJobRecording {
     QString directory;
     RDK::Recording::FileRecording file;
     bool closed=false;
+    std::map<QByteArray,std::pair<QByteArray,std::uint64_t>> schemas;
 public:
     NativeJobRecording(const QString& directory,const QJsonObject& envelope,
                        RDK::Recording::RecordingPolicy policy)
@@ -14,12 +15,33 @@ public:
                                    QJsonObject{{"job_sha256",envelope["job"].toObject()["sha256"]},
                                                {"envelope_sha256",envelope["sha256"]}},std::move(policy)) {}
     RDK::Recording::RecordingSession& Session(){return file.Session();}
+    QJsonObject WriteModel(const QString& name,const QJsonObject& model,bool staged=false) {
+        Require(!closed,"recording_already_closed");
+        const auto transport=RDK::Recording::ModelObjectStore(directory).Encode(model);
+        return staged?WriteStaged(directory,name,transport):Write(directory,name,transport);
+    }
+    void Flush(){Check();file.Flush();}
+    QString Path() const {return QDir(directory).filePath("recording.nmrec");}
+    std::uint64_t RegisterSharedStream(const RDK::Recording::TraceSchema& schema) {
+        const auto bytes=QJsonDocument(schema.Encode()).toJson(QJsonDocument::Compact);
+        const auto hash=QCryptographicHash::hash(bytes,QCryptographicHash::Sha256);
+        const auto found=schemas.find(hash);
+        if(found!=schemas.end()){Require(found->second.first==bytes,"recording_schema_hash_collision");return found->second.second;}
+        const auto stream=Session().RegisterStream(schema);Check();schemas.emplace(hash,std::make_pair(bytes,stream));return stream;
+    }
     void Check() {
         Require(!Session().Status().invalid,Session().Status().reason.c_str());
     }
     QJsonArray Close(const QString& execution) {
         Require(!closed,"recording_already_closed");Check();file.Close({{"execution",execution}});closed=true;
         QJsonArray records;
+        for(const auto& name:QDir(QDir(directory).filePath("model-objects")).entryList(QDir::Files,QDir::Name)) {
+            QFile object(QDir(directory).filePath("model-objects/"+name));
+            Require(object.open(QIODevice::ReadOnly),"model_object_readback_failed");QCryptographicHash hash(QCryptographicHash::Sha256);
+            Require(hash.addData(&object),"model_object_readback_failed");
+            records.append(QJsonObject{{"path","model-objects/"+name},{"bytes",double(object.size())},
+                {"sha256",QString::fromLatin1(hash.result().toHex())}});
+        }
         for(const auto& name:{QString("recording.nmrec"),QString("recording.nmrec.index")}) {
             QFile source(QDir(directory).filePath(name));Require(source.open(QIODevice::ReadOnly),"recording_readback_failed");
             const auto bytes=source.size();QCryptographicHash hash(QCryptographicHash::Sha256);

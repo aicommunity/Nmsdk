@@ -123,7 +123,8 @@ def _audit_recognition_observation(observation, model):
         begin, end, closed = (number(o[k]) for k in ("begin", "end", "closed_at"))
         frequency = number(o["frequency_hz"])
         budget = count(o["maximum_samples"])
-        require(budget >= 2 and type(o["samples"]) is list and len(o["samples"]) <= budget, "invalid_recognition_budget")
+        from .recording_observations import RecordedFrames
+        require(budget >= 2 and type(o["samples"]) in (list, RecordedFrames) and len(o["samples"]) <= budget, "invalid_recognition_budget")
         channels = 1 if model.branch else len(o["pattern_isi"])
         if o["armed"]:
             require(frequency > 0 and frequency == number(model.frequency_hz) and end > begin,

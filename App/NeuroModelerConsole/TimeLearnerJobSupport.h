@@ -2,7 +2,7 @@
 #include "TimeLearner/ConfiguredNativeTraining.h"
 #include "TimeLearner/ModelIdentity.h"
 #include "TimeLearnerJobSource.h"
-#include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
+#include "../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
@@ -12,7 +12,7 @@
 #include <cmath>
 #include <functional>
 #include <set>
-#include "../../../Rdk/Core/Utilities/Recording/RecordingSession.h"
+#include "../../Rdk/Core/Utilities/Recording/RecordingSession.h"
 
 namespace NmsdkWorker {
 inline void Require(bool value,const char* why){if(!value)throw std::invalid_argument(why);}

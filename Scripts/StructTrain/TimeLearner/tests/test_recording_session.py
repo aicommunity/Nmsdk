@@ -6,6 +6,22 @@ from ..trace_io import TraceSessionWriter, iter_trace_records, TraceError, Frame
 
 
 class RecordingSessionTest(unittest.TestCase):
+    def test_matrix_shape_is_metadata_and_large_rows_remain_tiled(self):
+        output=io.BytesIO();writer=TraceSessionWriter(output,{'synthetic_codec_fixture':True})
+        stream=writer.register_stream([dict(name='matrix',source='fixture',units='raw')],
+                                     value_type='int32',dimensions=[257,1024])
+        writer.begin_trial(stream,{'trial_id':'wide-matrix'})
+        values=range(-131584,131584)
+        writer.append_sample(stream,-0.,values)
+        writer.end_observation(stream,complete=False,valid=False,reason='fixture');writer.end_run({'execution':'completed'})
+        rows=list(iter_trace_records(io.BytesIO(output.getvalue())))
+        tiles=[r for r in rows if r['kind']=='sample_tile']
+        self.assertGreater(len(tiles),1)
+        digest=b''.join(r['values'] for r in tiles)
+        self.assertEqual(digest,struct.pack('<'+'i'*len(values),*values))
+        schema=next(r['value'] for r in rows if r['kind']=='record' and r['type']==2)
+        self.assertEqual(schema['dimensions'],[257,1024]);self.assertEqual(len(schema['channels']),1)
+
     def writer(self, width=17, scalar='float64'):
         output = io.BytesIO(); policy = default_policy(); policy['chunk_bytes'] = 4096
         writer = TraceSessionWriter(output, {'run_id': 'test'}, policy=policy)
@@ -74,3 +90,12 @@ class RecordingSessionTest(unittest.TestCase):
         self.assertFalse(rows[-1]['physical_complete'])
         self.assertFalse(rows[-1]['lifecycle_closed'])
         self.assertIsNone(rows[-1]['scientific_verdict'])
+
+    def test_semantically_corrupt_prefix_remains_explicitly_incomplete(self):
+        output,writer,stream=self.writer(1)
+        writer.append_sample(stream,0.,[0.]);writer._flush()
+        writer.writer.append(8,b'not_a_supported_artifact',stream=stream,schema=stream,trial=1)
+        records=list(iter_trace_records(io.BytesIO(output.getvalue()),diagnostic=True))
+        self.assertEqual(records[-1]['samples'],1)
+        self.assertIn('artifact_payload_not_supported',records[-1]['error'])
+        self.assertFalse(records[-1]['lifecycle_closed'])

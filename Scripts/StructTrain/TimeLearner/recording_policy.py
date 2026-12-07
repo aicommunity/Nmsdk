@@ -36,6 +36,8 @@ def validate_policy(policy):
     _require(type(paths) is list and all(type(p) is str and p.strip() and
              not any(ord(c) < 32 for c in p) for p in paths) and len(paths) == len(set(paths)),
              'recording_diagnostic_components')
+    _require(len(paths)<=256 and all(len(p.encode('utf-8'))<=4096 for p in paths) and
+             sum(len(p.encode('utf-8')) for p in paths)<=65536, 'recording_component_metadata_budget')
     size, duration = diagnostic['maximum_bytes'], diagnostic['maximum_model_seconds']
     _require(type(size) is int and 0 <= size <= 2**53-1 and
              type(duration) in (int, float) and math.isfinite(duration) and duration >= 0,

@@ -1,6 +1,7 @@
 #include "TimeLearnerTrainingJob.h"
 #include "TimeLearnerJobSupport.h"
 #include "TimeLearnerProbeEvidenceWriter.h"
+#include "TimeLearnerRecognitionRecording.h"
 #include "TimeLearnerCompositeArtifacts.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
@@ -101,7 +102,6 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
     const auto phaseStatus=live["post_tune"].toObject()["status"].toString();
     if(execution=="completed" && (live["status"]==QJsonValue("failed") || live["status"]==QJsonValue("recovery_required") ||
         live["status"]==QJsonValue("interrupted") || phaseStatus=="failed" || phaseStatus=="recovery_required"))execution="finalization_failed";
-    if(evidence->Recording())for(const auto& record:evidence->Recording()->Close(QString::fromStdString(execution)))artifacts.append(record);
     for(const auto& record:*physicalArtifacts)artifacts.append(record);
     owner->SetConfiguredNativeEvidenceSinks({});
     QJsonValue packagePath(QJsonValue::Null),packageSha(QJsonValue::Null),revision(QJsonValue::Null),outcome(QJsonValue::Null);
@@ -111,18 +111,18 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         publication.emplace(PublishCheckedNativeCompositeArchive(output,solo,artifacts));
         compositeArchive=publication->Descriptor();
         const QString name=completed?"train_learned_state.json":"train_stopped_state.json";
-        artifacts.append(Write(output,name,solo));
+        artifacts.append(evidence->Recording()?evidence->Recording()->WriteModel(name,solo):Write(output,name,solo));
         artifacts.append(Write(output,completed?"train_learned_summary.json":"train_stopped_summary.json",summary));
         packagePath=name;packageSha=solo["sha256"];revision=solo["model_revision"];outcome=solo["training_outcome"];
     } else Require(summary.isEmpty(),"training_live_summary_without_source");
-    artifacts.append(Write(output,"finalization.json",live));
+    artifacts.append(evidence->Recording()?evidence->Recording()->WriteModel("finalization.json",live):Write(output,"finalization.json",live));
     const bool recognitionAvailable=execution=="completed" && completed && live["status"]==QJsonValue("completed") &&
         (phaseStatus=="weights_selected" || phaseStatus=="calibrated" || phaseStatus=="search_unresolved" || phaseStatus=="budget_exhausted");
     QJsonValue recognitionPath(QJsonValue::Null),recognitionSha(QJsonValue::Null),recognitionRevision(QJsonValue::Null);
     if(recognitionAvailable) {
         Require(owner->HasNativeRecognitionState(),"training_live_final_graph_missing");
         const auto final=owner->ExportNativeRecognitionState(job.implementation);
-        artifacts.append(Write(output,"recognition-model.json",final));
+        artifacts.append(evidence->Recording()?evidence->Recording()->WriteModel("recognition-model.json",final):Write(output,"recognition-model.json",final));
         recognitionPath="recognition-model.json";recognitionSha=final["sha256"];recognitionRevision=final["model_revision"];
     }
     // Keep the exact external request as an artifact, without rewriting it.
@@ -132,6 +132,7 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         const auto bytes=file.readAll();artifacts.append(QJsonObject{{"path","cancel.request"},{"bytes",double(bytes.size())},
             {"sha256",QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex())}});
     }
+    if(evidence->Recording())for(const auto& record:evidence->Recording()->Close(QString::fromStdString(execution)))artifacts.append(record);
     Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,{{"kind","timelearner_native_training_execution"},{"schema_version",2},
         {"execution",QString::fromStdString(execution)},{"job_sha256",job.document["sha256"]},{"attempt_id",QString::fromStdString(job.configuration.runId)},
         {"training_started",started},{"package_path",packagePath},{"package_sha256",packageSha},{"model_revision",revision},
@@ -145,6 +146,7 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
 }
 template<class Owner> int Execute(const Job& job,const QString& output,const bool preflight=false)
 {
+    auto recordingHolder=std::make_shared<std::shared_ptr<NativeJobRecording>>();
     const auto frequency=job.configuration.model.frequencyHz;
     return WithFreshOwner<Owner>(job.ownerClass,frequency,"TrainingOwner",[&](auto,auto environment,auto model,auto owner) {
         const double preparationBegin=environment->GetTime().GetDoubleTime();
@@ -166,7 +168,12 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             owner->TipResistanceCanonFloor=spec.canonicalFloor;owner->TipResistanceCanonLast=spec.canonicalLast;
             owner->PostTrainTipSearchIters=int(spec.searchPasses);
             if(spec.weightProbeThreshold)owner->PostTrainSilentThreshold=*spec.weightProbeThreshold;
-            owner->ConfigureNativeFinalization(*job.finalization);
+            auto finalization=*job.finalization;
+            if(job.recording)finalization.postTune.calibration.recordingFactory=[recordingHolder,branch=job.configuration.model.branch](const NativeRecognitionTrialRequest& request) {
+                Require(bool(*recordingHolder),"live_finalization_recording_not_ready");
+                return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),*recordingHolder);
+            };
+            owner->ConfigureNativeFinalization(std::move(finalization));
         }
         const auto encoded=QJsonDocument(EncodeConfiguredNativeTraining(job.configuration)).toJson(QJsonDocument::Compact).toStdString();
         owner->ControllerConfiguration=encoded;owner->IsNeedToTrain=false;
@@ -223,6 +230,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             return 0;
         }
         auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        *recordingHolder=recording;
         auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size(),recording);
         auto physicalArtifacts=std::make_shared<QJsonArray>();
         auto physicalHashes=std::make_shared<std::set<QString>>();
@@ -230,13 +238,13 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         sinks.onPrepared=[evidence](const auto& p,const auto& s){evidence->Prepared(p,s);};
         sinks.onSample=[evidence](const auto& sample){evidence->Sample(sample);};
         sinks.onObservation=[evidence](const auto& result){evidence->Observation(result);};
-        sinks.onPhysicalModelSnapshot=[physicalArtifacts,physicalHashes,output](const QJsonObject& snapshot) {
+        sinks.onPhysicalModelSnapshot=[physicalArtifacts,physicalHashes,output,recording](const QJsonObject& snapshot) {
             const auto sha=snapshot["sha256"].toString();
             Require(!sha.isEmpty(),"training_physical_snapshot_missing_identity");
             if(physicalHashes->count(sha))return;
             const QString name=physicalArtifacts->isEmpty()?"train_physical_model_data.json":
                 "train_physical_model_data-"+QString::number(physicalArtifacts->size())+".json";
-            physicalArtifacts->append(WriteStaged(output,name,snapshot));physicalHashes->insert(sha);
+            physicalArtifacts->append(recording?recording->WriteModel(name,snapshot,true):WriteStaged(output,name,snapshot));physicalHashes->insert(sha);
         };
         owner->SetConfiguredNativeEvidenceSinks(sinks);
         if(job.finalization)return ExecuteLive(job,output,owner,model,environment,evidence,artifacts,physicalArtifacts);
@@ -254,7 +262,6 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         Require(service.State()==NativeTrainingState::Finished ||
             (job.configuration.composite && service.CompositeSourceBinding().isEmpty()),"training_job_not_at_export_boundary");
         for(const auto& record:evidence->Finalize(stopped))artifacts.append(record);
-        if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
         // Stop measurement delivery, retaining the closed physical saver until
         // the owner reaches its export hook. It runs before history allocation.
         ConfiguredNativeEvidenceSinks closedSinks;closedSinks.onPhysicalModelSnapshot=sinks.onPhysicalModelSnapshot;
@@ -275,6 +282,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
                 {"schema_version",1},{"outcome",TrainingStatusName(failedOutcome)},{"reason",QString::fromStdString(failureReason)},
                 {"model_revision",identity["sha256"]},{"dynamic_checkpoint",false},{"source_origin",QJsonValue(QJsonValue::Null)},
                 {"measurement_archive",QJsonValue(QJsonValue::Null)},{"certificate",QJsonValue(QJsonValue::Null)},{"contains_evaluation_verdict",false}})));
+            if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
             Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,{{"kind","timelearner_native_training_execution"},{"schema_version",1},
                 {"execution","training_start_failed"},{"job_sha256",job.document["sha256"]},{"attempt_id",QString::fromStdString(job.configuration.runId)},
                 {"package_path",QJsonValue(QJsonValue::Null)},{"package_sha256",QJsonValue(QJsonValue::Null)},{"model_revision",identity["sha256"]},
@@ -290,7 +298,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         QJsonObject savedPackage;
         const auto exported=owner->ExportNativeLearnedBoundary(job.implementation,[&](const QJsonObject& ready) {
             Require(savedPackage.isEmpty(),"training_job_duplicate_state_delivery");
-            artifacts.append(WriteStaged(output,packageName,ready));savedPackage=ready;
+            artifacts.append(recording?recording->WriteModel(packageName,ready,true):WriteStaged(output,packageName,ready));savedPackage=ready;
         });
         const auto& package=exported.learnedState;
         for(const auto& record:*physicalArtifacts)artifacts.append(record);
@@ -299,6 +307,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         const auto publication=PublishCheckedNativeCompositeArchive(output,package,artifacts);
         const auto compositeArchive=publication.Descriptor();
         artifacts.append(Write(output,stopped?"train_stopped_summary.json":"train_learned_summary.json",exported.summary));
+        if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
         Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,{{"kind","timelearner_native_training_execution"},{"schema_version",1},
             {"execution",QString::fromStdString(execution)},{"job_sha256",job.document["sha256"]},{"attempt_id",QString::fromStdString(job.configuration.runId)},
             {"package_path",packageName},{"package_sha256",package["sha256"]},{"model_revision",package["model_revision"]},

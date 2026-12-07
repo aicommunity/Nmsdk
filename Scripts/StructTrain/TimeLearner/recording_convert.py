@@ -7,6 +7,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import struct
 
@@ -26,6 +27,17 @@ def require(value, reason):
         raise TraceError(reason)
 
 
+def numeric_token(token, *, decimal_comma=False):
+    value = token.strip()
+    if decimal_comma:
+        value = value.replace(',', '.')
+    require(re.fullmatch(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?', value)
+            is not None, 'invalid_legacy_numeric_token')
+    result = float(value)
+    require(math.isfinite(result), 'nonfinite_legacy_numeric_token')
+    return result
+
+
 def _rows(source, layout, width, packet):
     if layout == 'native-probe-csv':
         with source.open(newline='', encoding='utf-8') as stream:
@@ -34,7 +46,7 @@ def _rows(source, layout, width, packet):
                     'unknown_probe_csv_schema')
             for fields in reader:
                 require(len(fields) == width+1, 'ragged_legacy_trace')
-                yield [float(v) for v in fields]
+                yield [numeric_token(v) for v in fields]
     else:
         indexed = layout == 'index-time-values'
         with source.open(encoding='utf-8-sig') as stream:
@@ -44,11 +56,16 @@ def _rows(source, layout, width, packet):
                 if indexed:
                     require(fields[0] == str(index), 'legacy_statistic_index_changed')
                     fields = fields[1:]
-                yield [float(v.replace(',', '.')) for v in fields]
+                yield [numeric_token(v, decimal_comma=True) for v in fields]
 
 
 def convert(source, output, *, layout, expected_sha256, packet_path=None,
             width=None, dry_run=False):
+    if layout in ('recognition-observation-1','recognition-observation-2'):
+        from .recording_recognition_convert import convert_recognition
+        require(packet_path is None, 'recognition_packet_is_source')
+        return convert_recognition(source,output,expected_sha256=expected_sha256,
+                                   schema=int(layout[-1]),width=width,dry_run=dry_run)
     require(layout in ('native-probe-csv', 'time-values', 'index-time-values'), 'unknown_legacy_layout')
     source = Path(source).resolve(strict=True)
     before = source.stat()
@@ -135,7 +152,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--layout', required=True, choices=('native-probe-csv', 'time-values', 'index-time-values'))
+    parser.add_argument('--layout', required=True, choices=('native-probe-csv', 'time-values', 'index-time-values',
+                                                         'recognition-observation-1','recognition-observation-2'))
     parser.add_argument('--expected-sha256', required=True)
     parser.add_argument('--packet', type=Path)
     parser.add_argument('--width', type=int)

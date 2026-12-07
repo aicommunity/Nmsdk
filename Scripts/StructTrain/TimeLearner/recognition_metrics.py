@@ -254,6 +254,7 @@ def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_dat
             and type(spec.get("trials")) is list, "unknown_evaluation_spec")
     root = path.resolve(strict=True).parent
     observations = []
+    verified_recordings = {}
     for trial in spec.get("trials", []):
         require(type(trial) is dict, "invalid_evaluation_trial")
         relative = trial.get("observation")
@@ -264,7 +265,8 @@ def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_dat
         if diagnostic and missing is not None and not actual.exists():
             missing.append(trial["trial_id"])
             continue
-        observations.append(load(actual))
+        from .recording_observations import load_recorded_observation
+        observations.append(load_recorded_observation(actual, verified=verified_recordings))
     return spec, observations
 
 

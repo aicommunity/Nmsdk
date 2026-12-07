@@ -1,11 +1,12 @@
 #include "TimeLearnerCalibrationJob.h"
 #include "TimeLearnerJobSupport.h"
+#include "TimeLearnerRecognitionRecording.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
 #include "TimeLearner/NativeThresholdCalibrationTransaction.h"
 #include "TimeLearner/NativePostTuneTransaction.h"
 #include "TimeLearner/NativePostTuneConfiguration.h"
-#include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
+#include "../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include <QCryptographicHash>
 #include <QFile>
 #include <QFileInfo>
@@ -21,6 +22,8 @@ using namespace NMSDK;
 using namespace NMSDK::TimeLearner;
 using namespace NmsdkWorker;
 struct Job {
+    std::optional<RDK::Recording::RecordingPolicy> recording;
+    QJsonObject recordingEnvelope;
     QJsonObject document,source;
     NativeThresholdGridSpec grid;
     NativePostTuneTransactionSpec postTune;
@@ -31,9 +34,7 @@ struct Job {
 };
 Job Read(const QString& path,bool postTune=false)
 {
-    QFile file(path);Require(file.open(QIODevice::ReadOnly),"job_input_unreadable");
-    Require(file.size()>0 && file.size()<=256*1024*1024,"job_input_size_out_of_range");
-    Job j;j.document=ParseStrictNativeJsonObject(file.readAll().toStdString(),256*1024*1024);
+    Job j;j.document=ReadRecordingDocument(path,j.recording,j.recordingEnvelope);
     const auto& d=j.document;
     std::set<QString> keys{"kind","schema_version","owner_class","implementation_id","frequency_hz",
         "maximum_model_ticks","source_recognition","thresholds","maximum_candidates","specification","trials","sha256"};
@@ -66,14 +67,25 @@ Job Read(const QString& path,bool postTune=false)
     }
     return j;
 }
-template<class Owner> int Execute(const Job& job,const QString& output)
+template<class Owner> int Execute(const Job& declaration,const QString& output)
 {
+    auto job=declaration;
     return WithFreshOwner<Owner>(job.ownerClass,job.frequency,"CalibrationOwner",[&](auto storage,auto environment,auto model,auto owner) {
     const auto imported=owner->ImportNativeRecognitionState(job.source,job.implementation);
     if(imported.status!=NativeModelBuildStatus::Adopted)throw std::invalid_argument("job_import_failed:"+imported.reason);
     Require(owner->GetTimeStep()==job.frequency,"job_import_frequency_mismatch");
     owner->Build();owner->Init();model->Init();model->Reset();
     Require(owner->ExportNativeRecognitionState(job.implementation)==job.source,"job_source_effective_readback_changed");
+    QJsonArray artifacts;std::shared_ptr<NativeJobRecording> recording;
+    if(job.recording) {
+        Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");
+        artifacts.append(Write(output,"job.json",job.document));
+        recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        const auto factory=[recording,branch=job.ownerClass=="NNeuronTimeLearnerBranch"](const NativeRecognitionTrialRequest& request) {
+            return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),recording);
+        };
+        job.grid.recordingFactory=factory;job.postTune.calibration.recordingFactory=factory;
+    }
     std::unique_ptr<NativeThresholdCalibrationTransaction<Owner>> calibration;
     if(job.isPostTune)owner->BeginNativePostTunePhase(job.postTune,job.implementation);
     else calibration=std::make_unique<NativeThresholdCalibrationTransaction<Owner>>(*owner,job.grid,job.implementation);
@@ -82,8 +94,7 @@ template<class Owner> int Execute(const Job& job,const QString& output)
         if(job.isPostTune)owner->CancelNativePostTunePhase(reason);else calibration->Cancel(reason);
     };
     // Validate the effective model and entire declared design before reserving output.
-    Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");
-    QJsonArray artifacts;artifacts.append(Write(output,"job.json",job.document));
+    if(!recording){Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");artifacts.append(Write(output,"job.json",job.document));}
     const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0;
     std::string execution="completed";
     if(calibration)calibration->Advance();
@@ -104,8 +115,10 @@ template<class Owner> int Execute(const Job& job,const QString& output)
         "job_calibrated_effective_readback_changed");
     Require(report["status"]!=QJsonValue("weights_selected") || after==report["selected_package"].toObject(),
         "job_selected_effective_readback_changed");
-    artifacts.append(Write(output,"transaction.json",report));artifacts.append(Write(output,"model.json",after));
+    artifacts.append(recording?recording->WriteModel("transaction.json",report):Write(output,"transaction.json",report));
+    artifacts.append(recording?recording->WriteModel("model.json",after):Write(output,"model.json",after));
     if(job.isPostTune)artifacts.append(Write(output,"phase-execution.json",owner->NativePostTunePhaseExecution()));
+    if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
     QJsonObject result{{"kind",job.isPostTune?"timelearner_native_post_tune_execution":"timelearner_native_calibration_execution"},{"schema_version",job.isPostTune?2:1},
         {"execution",QString::fromStdString(execution)},{"job_sha256",job.document["sha256"]},
         {"attempt_id",QString::fromStdString(job.grid.confirmation.attemptId)},

@@ -384,6 +384,8 @@ def audit_execution(directory):
     if (directory/'cancel.request').exists():
         require((directory/'cancel.request').stat().st_size <= 65536, 'characterization_cancel_request_too_large')
         expected_files.add('cancel.request')
+    if (directory/'recording-envelope.json').is_file():
+        expected_files={n[:-4]+'.nmtrace' if n.endswith('.csv') else n for n in expected_files}
     require(_artifact_records(directory, execution) == expected_files, 'characterization_artifact_closure_changed')
     require(all(execution[k] is False for k in ('training_started', 'search_executed', 'certificate_available')) and
             execution['evaluation_verdict'] is None, 'characterization_claims_training')
