@@ -50,13 +50,18 @@ def publish_closed_tree(roots,package_output,published,materialized,context,*,ma
 
 def run(controls):
     controls=Path(controls).resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
+    version=q['schema_version'];assert version in (1,2)
+    BASE=Path('/home/user/dendr-timelearner2') if version==1 else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
+    HOST=Path('/home/user/timelearner-refactor') if version==1 else Path('/media/user/Data/TimeLearnerRefactor')
     assert sys.platform=='linux' and controls.parent==BASE/'controls'
-    assert q['kind']=='dendr_timelearner2_closed_publication' and q['schema_version']==1
+    assert q['kind']=='dendr_timelearner2_closed_publication'
+    assert version==1 or q['worker_host']=='M40'
     assert q['job_id']==controls.name and q['unit']=='dendr-timelearner2-'+controls.name
     group=Path('/proc/self/cgroup').read_text().strip().split(':',2)[2]
     assert group.endswith('/'+q['unit']+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256']
-    sdk=BASE/'sdk/native-sdk-20261207-a4';sys.dont_write_bytecode=True;sys.path.insert(0,str(sdk))
+    sdk=BASE/'sdk'/('native-sdk-20261207-a4' if version==1 else 'm40-sdk-20261207-a2')
+    sys.dont_write_bytecode=True;sys.path.insert(0,str(sdk))
     from Scripts.StructTrain.TimeLearner.native_evidence import load,require
     from Scripts.StructTrain.TimeLearner.runtime import source_closure,file_record
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
@@ -68,7 +73,8 @@ def run(controls):
     materialized=PRIMARY/'historical-input-cache'/source.name;package_copy=materialized.with_name(materialized.name+'-package')
     require(not output.exists() and not published.exists() and not materialized.exists() and not package_copy.exists(),
             'study_publication_requires_new_outputs')
-    owner=load(source/'owner.json');proc=Path('/proc')/str(owner['pid'])
+    owner=load(source/'owner.json') if version==1 else load(source/'reservation.json')['owner']
+    proc=Path('/proc')/str(owner['pid'])
     if proc.exists() and Path('/proc/sys/kernel/random/boot_id').read_text().strip()==owner['boot_id']:
         fields=(proc/'stat').read_text().rsplit(')',1)[1].split()
         require(fields[19]!=str(owner['start_ticks']) or fields[0] in ('Z','X'),'study_publication_controller_still_live')
@@ -76,12 +82,14 @@ def run(controls):
     observed=[]
     for row in closure['cases']:
         case=Path(row['output']).resolve(strict=True)
-        require(case.is_relative_to(source/'source-primary/cases'),'study_publication_foreign_case_scope')
+        require(case.is_relative_to(source/('source-primary/cases' if version==1 else 'cases')),'study_publication_foreign_case_scope')
         state=inspect(case/'process/contained');require(state['all_processes_closed'],'study_publication_native_still_live')
         observed.append(dict(case=str(case),state=state))
     context=ArchiveContext(PRIMARY,'dendr-timelearner2',q['archive_id'],q['storage_id'],'primary');context.checked()
     before=source_closure(sdk)
-    require(shutil.disk_usage(BASE).free>=18*GIB and shutil.disk_usage(PRIMARY).free>=68*GIB,'study_publication_free_floor')
+    local_floor=(16 if version==1 else 64)*GIB;primary_reservation=4*GIB if version==1 else GIB//2
+    require(shutil.disk_usage(BASE).free>=local_floor+2*GIB and
+            shutil.disk_usage(PRIMARY).free>=64*GIB+primary_reservation,'study_publication_free_floor')
     output.mkdir();host=Reservations.open_existing(HOST/'resource-reservations.sqlite3')
     volume=Reservations.open_existing(HOST/'resource-reservations-disk2tb.sqlite3');lease=disk=None
     try:
@@ -89,10 +97,10 @@ def run(controls):
             [(controls,'read'),(source,'read'),(sdk,'read'),(output,'write')]],ttl_seconds=1800,
             demands=dict(slots=1,memory_bytes=2*GIB,disk_bytes=2*GIB))
         disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in (published,materialized,package_copy)],
-            ttl_seconds=1800,demands=dict(disk_bytes=4*GIB))
+            ttl_seconds=1800,demands=dict(disk_bytes=primary_reservation))
         write(output/'reservations.json',dict(worker=lease,primary=disk))
         write(output/'fresh-native-closures.json',dict(all_processes_closed=True,cases=observed))
-        require(shutil.disk_usage(BASE).free>=16*GIB and shutil.disk_usage(PRIMARY).free>=64*GIB,'study_publication_free_floor')
+        require(shutil.disk_usage(BASE).free>=local_floor and shutil.disk_usage(PRIMARY).free>=64*GIB,'study_publication_free_floor')
         # This standalone entry imports the frozen production helpers above;
         # the publication function is loaded as part of this pinned module.
         publication=publish_closed_tree({'controller':source},output/'package',published,materialized,context)
@@ -102,6 +110,7 @@ def run(controls):
             primary_materialized_controller=str(materialized/'controller'),
             fresh_native_closures=file_record(output/'fresh-native-closures.json'),
             native_operations_repeated=0,replica_publication='pending',scientific_verdict=None)
+        if version==2:result['source_operation_validity']=load(source/'terminal.json')['validity']
         write(output/'terminal.json',result)
     except BaseException as error:
         write(output/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),scientific_verdict=None));raise
