@@ -1,3 +1,8 @@
+Принят source preflight333: namespace619/declared351/targeted7,
+восемь SDK неизменны,Job естественный0/allclosed за231.7348312с.
+[Подготовка private gain-SDK продолжается](FeedbackFullSdk-20261207.ru.md);
+компиляция,actual linked inventory и Native7 ещё не приняты.
+
 Срез333: на .15 запущена [последовательность подготовки и полной сборки gain-SDK](FeedbackFullSdk-20261207.ru.md).
 Первая стадия — source preflight; успех компиляции и linked351 ещё
 не объявляется. Native7 и отдельный readiness21 сохраняют свои допуски.
