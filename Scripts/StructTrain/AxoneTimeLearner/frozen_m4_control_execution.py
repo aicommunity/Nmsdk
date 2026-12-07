@@ -23,8 +23,8 @@ from Scripts.StructTrain.TimeLearner.windows_process import _Windows
 
 C=g.C;D=g.D;GIT=g.GIT;ROOT=g.h.ROOT
 ARCHIVE='7d37d9df-beda-4bdd-9cc2-7068e364f154'
-OWN=C/'frozen-control297-source-01'
-REVIEW=D/'Reviews/frozen-control297-source-01'
+OWN=C/'frozen-control297-source-02'
+REVIEW=D/'Reviews/frozen-control297-source-02'
 PREPARED=D/'Reviews/frozen-m4-control293-source-01/plan.json'
 PLAN_RECORD=dict(bytes=3562,sha256='8dcb2e984ceb91d5b3a9eea4b5a6c63a1439b15a9e9ec5fc3a0922777be4ead1')
 WORKSPACE='Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-group-control-2d04abb4-v3/plan.json'
@@ -76,7 +76,7 @@ def module(name,path):
 def context():
     """Require both a closed source qualification and exact Bin publication."""
     declaration=read(OWN/'source.json');root=declaration['root_commit']
-    proof_path=REVIEW/'verification.json';proof=read(proof_path);owner=read(C/'frozen-control297-owner-01/result.json')
+    proof_path=REVIEW/'verification.json';proof=read(proof_path);owner=read(C/'frozen-control297-owner-02/result.json')
     need(proof['finished'] and proof['complete'] and proof['producer_root']==root and
         owner['finished'] and owner['complete'] and natural(owner['owned_job']) and
         owner['verification']==record(proof_path),'qualified_sources')
