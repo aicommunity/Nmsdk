@@ -97,5 +97,5 @@ class RecordingSessionTest(unittest.TestCase):
         writer.writer.append(8,b'not_a_supported_artifact',stream=stream,schema=stream,trial=1)
         records=list(iter_trace_records(io.BytesIO(output.getvalue()),diagnostic=True))
         self.assertEqual(records[-1]['samples'],1)
-        self.assertIn('artifact_payload_not_supported',records[-1]['error'])
+        self.assertIn('member_identity_or_header',records[-1]['error'])
         self.assertFalse(records[-1]['lifecycle_closed'])

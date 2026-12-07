@@ -108,7 +108,17 @@ class RecordedFrames(list):
 
 
 def load_recorded_observation(path, *, verified=None):
-    path = Path(path).resolve(strict=True)
+    path=Path(path)
+    if path.is_file():
+        path=path.resolve(strict=True)
+        return _load_recorded_observation(path,verified=verified,container_root=path.parent)
+    from .artifact_context import artifact_scope,_logical_path
+    with artifact_scope(path) as scope:
+        require(scope is not None,'recorded_observation_missing')
+        return _load_recorded_observation(_logical_path(path),verified=verified,container_root=scope.root)
+
+
+def _load_recorded_observation(path,*,verified,container_root):
     packet = load(path)
     if packet.get('schema_version') != 3 or packet.get('kind') != 'native_recognition_trial':
         return packet
@@ -134,8 +144,8 @@ def load_recorded_observation(path, *, verified=None):
     require(type(name) is str and name and '\\' not in name and ':' not in name and
             not PurePosixPath(name).is_absolute() and all(p not in ('', '.', '..') for p in name.split('/')),
             'recorded_container_path')
-    container = (path.parent/name).resolve(strict=True)
-    require(container.is_relative_to(path.parent), 'recorded_container_escape')
+    container = (container_root/name).resolve(strict=True)
+    require(container.is_relative_to(container_root), 'recorded_container_escape')
     frames = RecordedFrames(container, packet, {} if verified is None else verified)
     result = {k:v for k,v in packet.items() if k not in ('source_observation_schema','samples_ref','sample_count')}
     result['schema_version'] = version

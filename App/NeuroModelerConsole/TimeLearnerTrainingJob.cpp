@@ -111,7 +111,7 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
     QJsonValue compositeArchive(QJsonValue::Null);
     std::optional<NativeCompositePublication> publication;
     if(!solo.isEmpty()) {
-        publication.emplace(PublishCheckedNativeCompositeArchive(output,solo,artifacts));
+        publication.emplace(PublishCheckedNativeCompositeArchive(output,solo,artifacts,evidence->Recording()));
         compositeArchive=publication->Descriptor();
         const QString name=completed?"train_learned_state.json":"train_stopped_state.json";
         artifacts.append(evidence->Recording()?evidence->Recording()->WriteModel(name,solo):Write(output,name,solo));
@@ -317,7 +317,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         for(const auto& record:*physicalArtifacts)artifacts.append(record);
         owner->SetConfiguredNativeEvidenceSinks({});
         Require(!savedPackage.isEmpty() && savedPackage==package,"training_job_saved_state_boundary_changed");
-        const auto publication=PublishCheckedNativeCompositeArchive(output,package,artifacts);
+        const auto publication=PublishCheckedNativeCompositeArchive(output,package,artifacts,recording);
         const auto compositeArchive=publication.Descriptor();
         artifacts.append(Write(output,stopped?"train_stopped_summary.json":"train_learned_summary.json",exported.summary));
         if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);

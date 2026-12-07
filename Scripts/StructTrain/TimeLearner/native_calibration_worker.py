@@ -215,6 +215,12 @@ def validate_job(job, source_case, *, post_tune=False):
 
 @_evidence_boundary
 def audit_execution(directory, job, source_case, *, post_tune=False):
+    from .artifact_context import artifact_scope
+    with artifact_scope(directory):
+        return _audit_execution_in_scope(directory,job,source_case,post_tune=post_tune)
+
+
+def _audit_execution_in_scope(directory,job,source_case,*,post_tune=False):
     directory = Path(directory)
     execution = load(directory/"execution.json")
     fields = (EXECUTION_FIELDS-{"calibration_status"})|{"post_tune_status"} if post_tune else EXECUTION_FIELDS

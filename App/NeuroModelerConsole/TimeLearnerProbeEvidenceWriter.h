@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <locale>
 #include <sstream>
+#include <QTemporaryFile>
 
 namespace NmsdkWorker {
 // Streams every native sample; only one row is formatted in memory at a time.
@@ -17,6 +18,18 @@ class EvidenceWriter {
     std::shared_ptr<NativeJobRecording> recording;
     std::uint64_t stream=0;
     std::vector<std::pair<QString,QString>> files;
+    std::unique_ptr<QTemporaryFile> observations;
+    void Spool(const QByteArray& bytes) {
+        QByteArray size;for(int i=0;i<8;++i)size.append(char((std::uint64_t(bytes.size())>>(i*8))&255));
+        Require(observations->write(size)==8 && observations->write(bytes)==bytes.size(),"recording_observation_spool_write");
+    }
+    QByteArray Unspool() {
+        const auto header=observations->read(8);Require(header.size()==8,"recording_observation_spool_header");
+        std::uint64_t size=0;for(int i=0;i<8;++i)size|=std::uint64_t(static_cast<unsigned char>(header[i]))<<(8*i);
+        Require(size<=RDK::Recording::MaximumChunkBytes,"recording_observation_spool_bound");
+        const auto bytes=observations->read(qint64(size));Require(std::uint64_t(bytes.size())==size,"recording_observation_spool_truncated");
+        return bytes;
+    }
     void Open()
     {
         Require(!pending,"training_trace_already_open");pending=true;++count;
@@ -30,6 +43,8 @@ public:
     EvidenceWriter(QString directory,std::size_t channels,std::shared_ptr<NativeJobRecording> recording={})
         :directory(std::move(directory)),channels(channels),recording(std::move(recording)) {
         if(this->recording) {
+            observations=std::make_unique<QTemporaryFile>(QDir(this->directory).filePath(".nmrec-observations-XXXXXX"));
+            observations->setAutoRemove(false);Require(observations->open(),"recording_observation_spool_open");
             RDK::Recording::TraceSchema schema;
             schema.channels.append(QJsonObject{{"name","stimulus"},{"units","model_units_SI_unverified"},{"source","native_generator.Output"}});
             for(std::size_t i=0;i<channels;++i)schema.channels.append(QJsonObject{{"name","soma"+QString::number(qulonglong(i))},
@@ -72,13 +87,12 @@ public:
             recording->Session().EndObservation(stream,{{"complete",observation["complete"].toBool()},
                 {"valid",observation["valid"].toBool()},{"reason",packet["native_status"]},{"packet",packet}});
             recording->Check();
-            const QString stem="raw-trial-"+QString::number(qulonglong(count));
-            Write(directory,stem+".json",packet);
-            Write(directory,stem+".nmtrace",{{"kind","nmsdk_trace_reference"},{"schema_version",1},
+            const QJsonObject reference{{"kind","nmsdk_trace_reference"},{"schema_version",1},
                 {"container","recording.nmrec"},{"stream",double(stream)},
                 {"packet_trial_id",packet["observation"].isObject()?observation["specification"].toObject()["trial_id"]:
-                    packet["requested_specification"].toObject()["trial_id"]}});
-            files.emplace_back(stem+".json",stem+".nmtrace");pending=false;return;
+                    packet["requested_specification"].toObject()["trial_id"]}};
+            Spool(packet["native_status"].toString().toUtf8());
+            Spool(QJsonDocument(packet).toJson());Spool(QJsonDocument(reference).toJson());pending=false;return;
         }
         if(!pending)Open(); // An unarmed cancellation still has a declared empty CSV.
         Require(csv.flush(),"training_trace_flush_failed");csv.close();
@@ -91,6 +105,18 @@ public:
     QJsonArray FinalizeWithPrefix(const QString& prefix)
     {
         Require(!pending,"training_observation_not_closed");QJsonArray records;std::size_t index=0;
+        if(recording) {
+            Require(observations->flush() && observations->seek(0),"recording_observation_spool_flush");
+            for(std::size_t i=0;i<count;++i) {
+                const auto status=Unspool();const auto sourceStatus=QString::fromUtf8(status);
+                Require(!status.isEmpty() && status.size()<=4096 && sourceStatus.toUtf8()==status,"recording_observation_spool_status");
+                const QString stem=prefix+QString::number(qulonglong(i+1));
+                const auto packet=Unspool();records.append(recording->WriteMember(stem+".json",packet,sourceStatus));
+                const auto reference=Unspool();records.append(recording->WriteMember(stem+".nmtrace",reference,sourceStatus));
+            }
+            Require(observations->atEnd(),"recording_observation_spool_trailing_bytes");observations->close();
+            Require(observations->remove(),"recording_observation_spool_remove");observations.reset();return records;
+        }
         for(const auto& pair:files)
         {
             const QString stem=prefix+QString::number(qulonglong(++index));

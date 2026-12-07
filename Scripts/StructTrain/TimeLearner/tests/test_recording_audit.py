@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -9,19 +10,25 @@ from ..recording_audit import audit_recording_artifacts,copy_recorded_source
 
 
 class RecordingAuditTest(unittest.TestCase):
-    def fixture(self,root):
+    def fixture(self,root,member=None):
         job=_signed(dict(kind='timelearner_native_probe_job',schema_version=1,synthetic_codec_fixture=True))
         envelope=wrap_job(job)
         (root/'job.json').write_text(json.dumps(job))
         (root/'recording-envelope.json').write_text(json.dumps(envelope))
         with (root/'recording.nmrec').open('xb') as data,(root/'recording.nmrec.index').open('xb') as index:
             session=TraceSessionWriter(data,dict(job_sha256=job['sha256'],envelope_sha256=envelope['sha256']),index=index)
+            if member:
+                raw=b'{"precise":1.00}\r\n'
+                session.append_member(member,io.BytesIO(raw),len(raw),hashlib.sha256(raw).hexdigest(),'censored')
             session.end_run(dict(execution='cancelled'))
         status=dict(kind='nmsdk_recording_status',schema_version=1,closed=True,invalid=False,samples=0,
                     observations=0,scientific_verdict=None)
+        if member:status['artifacts']=1
         (root/'recording-status.json').write_text(json.dumps(status))
         execution=dict(job_sha256=job['sha256'],execution='cancelled')
         self.records(root,execution)
+        if member and member not in {r['path'] for r in execution['artifacts']}:
+            execution['artifacts'].append(dict(path=member,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
         return execution
 
     def records(self,root,execution):
@@ -59,3 +66,24 @@ class RecordingAuditTest(unittest.TestCase):
             for path in root.rglob('*'):
                 if path.is_file():
                     self.assertEqual(path.read_bytes(),(copied.parent/path.relative_to(root)).read_bytes())
+
+    def test_logical_members_are_audited_and_snapshot_copies_container_once(self):
+        from ..native_evidence import load
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name);root=base/'source';root.mkdir()
+            execution=_signed(self.fixture(root,'nested/trial.json'))
+            (root/'execution.json').write_text(json.dumps(execution))
+            self.assertEqual(audit_recording_artifacts(root,execution)['status']['artifacts'],1)
+            copied=copy_recorded_source(root/'job.json',base/'copy')
+            self.assertFalse((copied.parent/'nested').exists())
+            self.assertEqual(load(copied.parent/'nested/trial.json'),dict(precise=1.))
+            self.assertEqual((root/'recording.nmrec').read_bytes(),(copied.parent/'recording.nmrec').read_bytes())
+
+    def test_member_binding_and_file_collision_are_rejected(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);execution=self.fixture(root,'nested/trial.json')
+            execution['artifacts'][-1]['sha256']='0'*64
+            with self.assertRaisesRegex(ValueError,'member_binding_changed'):audit_recording_artifacts(root,execution)
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);execution=self.fixture(root,'job.json')
+            with self.assertRaisesRegex(ValueError,'member_file_collision'):audit_recording_artifacts(root,execution)

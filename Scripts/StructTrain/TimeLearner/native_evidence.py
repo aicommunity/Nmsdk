@@ -86,7 +86,11 @@ def load_json(path: Path) -> Any:
     if not path.is_file() and path.with_name(path.name+'.archive.json').is_file():
         from .external_archive import locate
         physical = locate(path)
-    raw = physical.read_bytes()
+    if physical.is_file():
+        raw = physical.read_bytes()
+    else:
+        from .artifact_context import read_member
+        raw = read_member(path)
     if path.suffix == ".gz":
         try:
             raw = gzip.decompress(raw)

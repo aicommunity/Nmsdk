@@ -34,6 +34,8 @@ class Frame:
     revision: int
     payload: bytes
     checksum: bytes = b''
+    offset: int = 0
+    preceding_raw_bytes: int = 0
 
 
 class FrameWriter:
@@ -103,7 +105,7 @@ class FrameWriter:
 
 
 class FrameReader:
-    """A diagnostic prefix never sets complete; errors retain their reason."""
+    """A checked terminal establishes physical closure; diagnostic errors do not."""
     def __init__(self, stream, *, diagnostic=False, position=None):
         self.stream, self.diagnostic = stream, diagnostic
         self.complete = False
@@ -132,6 +134,7 @@ class FrameReader:
         if self._exact(len(MAGIC)) != MAGIC:
             raise TraceError('unknown_recording_magic')
         sequence = total = 0
+        offset=len(MAGIC)
         if self.position is not None:
             offset, sequence, total = self.position
             if any(type(n) is not int or not 0 <= n < 2**64 for n in self.position) or offset < len(MAGIC):
@@ -162,9 +165,10 @@ class FrameReader:
                     raise TraceError('recording_trailing_bytes')
                 self.complete = True
                 return
-            yield Frame(seq, kind, stream, trial, schema, revision, payload, digest)
+            yield Frame(seq, kind, stream, trial, schema, revision, payload, digest,offset,total)
             sequence += 1
             total += raw
+            offset += HEADER.size+32+stored
 
 
 PART = struct.Struct('<QdQQI')
@@ -262,6 +266,10 @@ class TraceSessionWriter:
         state['rows'] += 1
         self.samples += 1
 
+    def append_member(self,path,source,size,sha256,source_status='stored'):
+        from .recording_members import append_member
+        return append_member(self,path,source,size,sha256,source_status)
+
     def append_event(self, stream, event):
         if stream not in self.active:
             raise TraceError('recording_trial_not_active')
@@ -284,9 +292,12 @@ class TraceSessionWriter:
     def end_run(self, status):
         if self.active:
             raise TraceError('recording_observation_not_closed')
-        self._json(1, dict(terminal=status, samples=self.samples, observations=self.observations))
+        terminal=dict(terminal=status,samples=self.samples,observations=self.observations)
+        if getattr(self,'members',0):terminal['artifacts']=self.members
+        self._json(1,terminal)
         self.writer.finish()
         self.closed = True
+        if hasattr(self,'member_paths'):self.member_paths.close()
 
 
 def iter_trace_records(stream, *, diagnostic=False):
@@ -319,14 +330,26 @@ def _iter_trace_records(stream, *, diagnostic=False):
     run = ended = False
     last_trial = 0
     observations = samples = 0
+    members = None
 
     def require(value, reason):
         if not value:
             raise TraceError(reason)
 
+    def counter(value,expected):
+        return type(value) in (int,float) and value==expected
+
     for frame in reader:
-        require(frame.kind!=8,'recording_artifact_payload_not_supported')
-        yield dict(kind='frame_integrity', sequence=frame.sequence, checksum=frame.checksum)
+        yield dict(kind='frame_integrity', sequence=frame.sequence, checksum=frame.checksum,
+                   offset=frame.offset,preceding_raw_bytes=frame.preceding_raw_bytes)
+        if frame.kind==8:
+            require(run and not ended,'recording_outside_run')
+            if members is None:
+                from .recording_members import MemberValidator
+                members=MemberValidator()
+            yield members.feed(frame)
+            continue
+        if members is not None:members.check_closed()
         if frame.kind in (1, 2, 3, 5, 7):
             try:
                 def unique(pairs):
@@ -363,8 +386,9 @@ def _iter_trace_records(stream, *, diagnostic=False):
                 schema_bytes = 0
                 run = True
             else:
-                require(not active and not ended and set(value) == {'terminal', 'samples', 'observations'}
-                        and value['samples'] == samples and value['observations'] == observations,
+                count=members.count if members is not None else 0
+                require(not active and not ended and set(value) == {'terminal', 'samples', 'observations'} | ({'artifacts'} if count else set())
+                        and counter(value.get('artifacts',0),count) and counter(value['samples'],samples) and counter(value['observations'],observations),
                         'recording_run_terminal')
                 ended = True
         else:
@@ -437,18 +461,20 @@ def _iter_trace_records(stream, *, diagnostic=False):
                     state['snapshot_total'] = None; state['snapshot_offset'] = 0
             elif frame.kind == 7:
                 require(state['offset'] == 0 and state['snapshot_total'] is None and
-                        value.get('sample_count') == state['rows'] and
+                        counter(value.get('sample_count'),state['rows']) and
                         type(value.get('complete')) is bool and type(value.get('valid')) is bool and
                         type(value.get('reason')) is str, 'recording_observation_closure')
                 del active[frame.stream]; observations += 1
         if frame.kind != 4:
             yield dict(kind='record', type=frame.kind, stream=frame.stream, trial=frame.trial,
                        revision=frame.revision, value=value if frame.kind in (1, 2, 3, 5, 7) else frame.payload)
+    if members is not None:members.check_closed()
     if not diagnostic:
         require(reader.complete and run and ended and not active, 'recording_semantic_incomplete')
     yield dict(kind='recording_status', physical_complete=reader.complete,
                lifecycle_closed=run and ended and not active, error=reader.error,
-               samples=samples, observations=observations, scientific_verdict=None)
+               samples=samples, observations=observations, scientific_verdict=None,
+               **({'artifacts':members.count} if members is not None else {}))
 
 
 def probe_rows(path, packet):
@@ -459,7 +485,7 @@ def probe_rows(path, packet):
     """
     path = Path(path)
     reference = path.with_suffix('.nmtrace')
-    if path.suffix != '.nmrec' and path.exists():
+    if path.suffix not in ('.nmrec','.nmtrace') and path.exists():
         import csv
         with path.open(newline='', encoding='utf-8') as stream:
             yield from csv.reader(stream)
@@ -469,7 +495,8 @@ def probe_rows(path, packet):
     spec = observation['specification'] if observation else packet['requested_specification']
     trial_id = spec['trial_id']
     if path.suffix != '.nmrec':
-        value = json.loads(reference.read_bytes())
+        from .native_evidence import load
+        value = load(reference)
         if (type(value) is not dict or set(value) !=
                 {'kind', 'schema_version', 'container', 'stream', 'packet_trial_id'} or
                 value['kind'] != 'nmsdk_trace_reference' or type(value['schema_version']) is not int or
@@ -514,6 +541,13 @@ def probe_rows(path, packet):
                 closed += 1
     if matched != 1 or closed != 1 or row:
         raise TraceError('probe_trace_not_closed')
+
+
+def probe_trace_path(packet_path):
+    """Use a declared binary reference when present; retain legacy CSV layout."""
+    from .artifact_context import artifact_exists
+    reference=Path(packet_path).with_suffix('.nmtrace')
+    return reference if artifact_exists(reference) else Path(packet_path).with_suffix('.csv')
 
 
 def iter_recognition_samples(stream, reference, schema, packet, expected_checksums):

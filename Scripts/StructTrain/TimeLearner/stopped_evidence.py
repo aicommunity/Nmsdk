@@ -77,7 +77,8 @@ def audit_stopped_state(package: dict, summary: dict, packets: dict, traces: dic
     require(set(expected) == set(packets), "primary_packet_set_mismatch")
     audits = {}
     for trial,packet in expected.items():
-        require(packets[trial]==packet and traces[trial].is_file(),'missing_or_changed_primary_trace')
+        from .artifact_context import artifact_exists
+        require(packets[trial]==packet and artifact_exists(traces[trial]),'missing_or_changed_primary_trace')
         audits[trial]=audit_probe(packet,traces[trial])
     protocol = package["protocol"]
     require(protocol["schema_version"] == 3, "unknown_protocol_schema")
@@ -145,6 +146,14 @@ def audit_stopped_state(package: dict, summary: dict, packets: dict, traces: dic
 
 
 def load_case(path: Path) -> tuple[dict, dict, dict, dict]:
+    from .artifact_context import artifact_scope
+    with artifact_scope(path):
+        return _load_case_in_scope(path)
+
+
+def _load_case_in_scope(path):
+    from .artifact_context import artifact_paths
+    from .trace_io import probe_trace_path
     require(path.name.endswith("_stopped_state.json"), "unexpected_stopped_filename")
     stem = path.name.removesuffix("_stopped_state.json")
     package = load(path)
@@ -153,10 +162,10 @@ def load_case(path: Path) -> tuple[dict, dict, dict, dict]:
         summary_path = path.with_name(stem + '_stopped_summary.json')
         return package, load(summary_path) if summary_path.exists() else None, {}, {}
     packets, traces = {}, {}
-    for trial_path in sorted(path.parent.glob(stem + "_stopped_trial_*.json")):
+    for trial_path in artifact_paths(path.parent,stem + "_stopped_trial_*.json"):
         packet = load(trial_path); trial = packet["requested_specification"]["trial_id"]
         require(trial not in packets, "duplicate_primary_trial")
-        packets[trial], traces[trial] = packet, trial_path.with_suffix(".csv")
+        packets[trial], traces[trial] = packet, probe_trace_path(trial_path)
     return load(path), load(path.with_name(stem + "_stopped_summary.json")), packets, traces
 
 

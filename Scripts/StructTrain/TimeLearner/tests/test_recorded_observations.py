@@ -77,3 +77,33 @@ class RecordedObservationTest(unittest.TestCase):
                 else:packet['samples_ref']['container']='../recording.nmrec'
                 (root/'trial.json').write_text(json.dumps(packet),encoding='utf-8')
                 with self.assertRaises(ValueError):load_recorded_observation(root/'trial.json')
+
+    def test_logical_packet_restores_the_same_streamed_observation(self):
+        from ..trace_io import FrameReader,FrameWriter
+        from ..recording_members import PART
+        from ..recording_policy import _signed,wrap_job
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name).resolve(strict=True);legacy,packet=self.fixture(root)
+            path=root/'recording.nmrec'
+            with path.open('rb') as source:frames=list(FrameReader(source))
+            raw=(root/'trial.json').read_bytes();metadata=dict(path='nested/trial.json',
+                sha256=hashlib.sha256(raw).hexdigest(),source_status='valid')
+            encoded=json.dumps(metadata).encode()
+            import io
+            data=io.BytesIO();writer=FrameWriter(data)
+            for frame in frames[:-1]:
+                writer.append(frame.kind,frame.payload,stream=frame.stream,trial=frame.trial,schema=frame.schema,revision=frame.revision)
+            writer.append(8,PART.pack(0,len(raw),len(encoded))+encoded+raw,trial=1)
+            terminal=json.loads(frames[-1].payload);terminal['artifacts']=1
+            writer.append(1,json.dumps(terminal).encode());writer.finish()
+            path.write_bytes(data.getvalue());(root/'trial.json').unlink()
+            (root/'recording-envelope.json').write_text(json.dumps(wrap_job(_signed(
+                dict(kind='timelearner_native_probe_job',schema_version=1,synthetic_codec_fixture=True)))))
+            execution=_signed(dict(artifacts=[dict(path=path.name,bytes=path.stat().st_size,
+                sha256=hashlib.sha256(path.read_bytes()).hexdigest()),
+                dict(path=metadata['path'],bytes=len(raw),sha256=metadata['sha256'])]))
+            (root/'execution.json').write_text(json.dumps(execution))
+            restored=load_recorded_observation(root/'nested/trial.json')
+            self.assertEqual(list(restored['samples']),legacy['samples'])
+            self.assertEqual(sha(restored),sha(legacy))
+            self.assertFalse((root/'nested').exists())

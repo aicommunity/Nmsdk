@@ -124,7 +124,8 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
             }
             Require(bool(result),"evaluation_result_missing");
             const QString filename="trial-"+QString::number(qulonglong(index))+".json";
-            artifacts.append(Write(output,filename,NativeRecognitionTrialJson(*result)));
+            artifacts.append(recording?recording->WriteMember(filename,NativeRecognitionTrialJson(*result),
+                result->valid?"valid":result->complete?"invalid":"censored"):Write(output,filename,NativeRecognitionTrialJson(*result)));
             auto trial=EncodeNativeCalibrationRequest(request);
             for(const auto& key:{"run_id","pattern_isi","maximum_samples","record_threshold_potential"})trial.remove(key);
             trial["presentation_index"]=double(index++);trial["observation"]=filename;design.append(trial);

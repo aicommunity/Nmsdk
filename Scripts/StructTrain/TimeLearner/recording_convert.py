@@ -86,10 +86,16 @@ def convert(source, output, *, layout, expected_sha256, packet_path=None,
         require(packet_path is not None, 'probe_packet_required')
         packet_path = Path(packet_path).resolve(strict=True)
         packet_hash = file_hash(packet_path)
-        packet = json.loads(packet_path.read_bytes())
+        from .native_evidence import parse_json_bytes
+        packet = parse_json_bytes(packet_path.read_bytes())
         require(packet.get('kind') == 'timelearner_native_probe_evidence' and
-                packet.get('evidence_schema_version') in (1, 2), 'unknown_legacy_probe_packet')
+                type(packet.get('evidence_schema_version')) is int and
+                packet['evidence_schema_version'] in (1, 2), 'unknown_legacy_probe_packet')
         observation = packet.get('observation')
+        require(observation is None or type(observation) is dict and
+                type(observation.get('complete')) is bool and type(observation.get('valid')) is bool and
+                type(observation.get('sample_count')) is int and observation['sample_count']>=0,
+                'unknown_legacy_probe_observation')
         spec = observation['specification'] if observation else packet['requested_specification']
         width = len(spec['baseline'])+1
         trial = spec['trial_id']

@@ -29,6 +29,7 @@ class RecordingConversionTest(unittest.TestCase):
                        stream=1, packet_trial_id='native-trial')
             (root/'converted/probe.nmtrace').write_text(json.dumps(ref), encoding='utf-8')
             self.assertEqual(list(probe_rows(root/'converted/probe.csv', packet)), rows)
+            self.assertEqual(list(probe_rows(root/'converted/probe.nmtrace', packet)), rows)
             ref['container']='../probe.csv'
             (root/'converted/probe.nmtrace').write_text(json.dumps(ref), encoding='utf-8')
             with self.assertRaisesRegex(TraceError, 'escape'):
@@ -92,3 +93,18 @@ class RecordingConversionTest(unittest.TestCase):
                     convert(source,root/'converted',layout='time-values',width=1,
                         expected_sha256=file_hash(source),value_type='int32',dimensions=dimensions,units=units)
                 self.assertFalse((root/'converted').exists())
+
+    def test_probe_ambiguous_json_and_boolean_counters_refuse_before_output(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);source=root/'probe.csv';source.write_text('time,stimulus,soma0\n0,1,0\n')
+            packet=dict(kind='timelearner_native_probe_evidence',evidence_schema_version=2,native_status='completed',
+                observation=dict(complete=True,valid=True,sample_count=1,specification=dict(trial_id='fixture',baseline=[0.])))
+            variants=[json.dumps(packet).replace('"evidence_schema_version": 2','"evidence_schema_version": 1,"evidence_schema_version": 2'),
+                json.dumps(packet).replace('"sample_count": 1','"sample_count": true'),
+                json.dumps(packet).replace('"complete": true','"complete": "true"')]
+            for i,text in enumerate(variants):
+                path=root/'packet.json';path.write_text(text)
+                with self.subTest(case=i),self.assertRaises(ValueError):
+                    convert(source,root/('output'+str(i)),layout='native-probe-csv',
+                            expected_sha256=file_hash(source),packet_path=path)
+                self.assertFalse((root/('output'+str(i))).exists())

@@ -246,6 +246,12 @@ def score_threshold_candidate(spec, observations, package):
 
 
 def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_data=False):
+    from .artifact_context import artifact_scope
+    with artifact_scope(path):
+        return _load_evaluation_in_scope(path,diagnostic=diagnostic,missing=missing,physical_data=physical_data)
+
+
+def _load_evaluation_in_scope(path,*,diagnostic=False,missing=None,physical_data=False):
     spec = load(path)
     extra = {"data_only", "source_boundary"} if physical_data else {"diagnostic_only", "source_stopped_sha256", "training_outcome"} if diagnostic else set()
     kind = "timelearner_physical_model_data_evaluation_spec" if physical_data else "timelearner_diagnostic_recognition_evaluation_spec" if diagnostic else "timelearner_recognition_evaluation_spec"
@@ -262,7 +268,8 @@ def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_dat
                 and not Path(relative).is_absolute() and ".." not in Path(relative).parts, "invalid_evaluation_artifact_path")
         actual = (root/relative).resolve()
         require(actual.is_relative_to(root), "evaluation_artifact_outside_root")
-        if diagnostic and missing is not None and not actual.exists():
+        from .artifact_context import artifact_exists
+        if diagnostic and missing is not None and not artifact_exists(actual):
             missing.append(trial["trial_id"])
             continue
         from .recording_observations import load_recorded_observation

@@ -244,6 +244,12 @@ def _artifact_records(directory, execution):
 
 @_evidence_boundary
 def _audit_execution(mode, directory, job, source_case=None, *, historical_evaluation_reset=False):
+    from .artifact_context import artifact_scope
+    with artifact_scope(directory):
+        return _audit_execution_in_scope(mode,directory,job,source_case,historical_evaluation_reset=historical_evaluation_reset)
+
+
+def _audit_execution_in_scope(mode,directory,job,source_case=None,*,historical_evaluation_reset=False):
     _validate_job(mode,job,source_case,historical_evaluation_reset=historical_evaluation_reset)
     if mode == "probe":
         from .native_characterization import audit_execution as audit_probe_execution

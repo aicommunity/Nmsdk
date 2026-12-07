@@ -3,6 +3,12 @@
 #include "../../Rdk/Core/Utilities/Recording/FileRecording.h"
 
 namespace NmsdkWorker {
+class RecordingArrayInput: public std::streambuf {
+public:
+    explicit RecordingArrayInput(const QByteArray& bytes) {
+        auto* begin=const_cast<char*>(bytes.constData());setg(begin,begin,begin+bytes.size());
+    }
+};
 class NativeJobRecording {
     QString directory;
     RDK::Recording::FileRecording file;
@@ -26,6 +32,17 @@ public:
         catch(...){Session().Invalidate("recording_unknown_exception");}
     }
     RDK::Recording::RecordingSession& Session(){return file.Session();}
+    QJsonObject WriteMember(const QString& name,const QByteArray& bytes,const QString& sourceStatus="stored") {
+        const auto sha=QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());
+        Boundary([&] {
+            Require(!closed,"recording_already_closed");RecordingArrayInput buffer(bytes);std::istream source(&buffer);
+            Session().AppendArtifact(name,source,std::uint64_t(bytes.size()),sha,sourceStatus);
+        });Check();
+        return {{"path",name},{"bytes",double(bytes.size())},{"sha256",sha}};
+    }
+    QJsonObject WriteMember(const QString& name,const QJsonObject& value,const QString& sourceStatus="stored") {
+        return WriteMember(name,QJsonDocument(value).toJson(),sourceStatus);
+    }
     QJsonObject WriteModel(const QString& name,const QJsonObject& model,bool staged=false) {
         QJsonObject record;
         Boundary([&] {
@@ -34,7 +51,7 @@ public:
             record=staged?WriteStaged(directory,name,transport):Write(directory,name,transport);
         });Check();return record;
     }
-    void Flush(){Check();file.Flush();}
+    void Flush(){Check();Boundary([&]{file.Flush();});Check();}
     QString Path() const {return QDir(directory).filePath("recording.nmrec");}
     std::uint64_t RegisterSharedStream(const RDK::Recording::TraceSchema& schema) {
         const auto bytes=QJsonDocument(schema.Encode()).toJson(QJsonDocument::Compact);
@@ -57,8 +74,10 @@ public:
         throw std::runtime_error("recording_invalid:"+reason);
     }
     QJsonArray Close(const QString& execution) {
-        Require(!closed,"recording_already_closed");Check();file.Close({{"execution",execution}});closed=true;
+        Require(!closed,"recording_already_closed");Check();
+        Boundary([&]{file.Close({{"execution",execution}});closed=true;});Check();
         QJsonArray records;
+        Boundary([&] {
         for(const auto& name:QDir(QDir(directory).filePath("model-objects")).entryList(QDir::Files,QDir::Name)) {
             QFile object(QDir(directory).filePath("model-objects/"+name));
             Require(object.open(QIODevice::ReadOnly),"model_object_readback_failed");QCryptographicHash hash(QCryptographicHash::Sha256);
@@ -73,9 +92,12 @@ public:
             records.append(QJsonObject{{"path",name},{"bytes",double(bytes)},{"sha256",QString::fromLatin1(hash.result().toHex())}});
         }
         const auto& s=Session().Status();
-        records.append(Write(directory,"recording-status.json",QJsonObject{{"kind","nmsdk_recording_status"},{"schema_version",1},
+        QJsonObject status{{"kind","nmsdk_recording_status"},{"schema_version",1},
             {"closed",s.closed},{"invalid",s.invalid},{"samples",double(s.samples)},{"observations",double(s.observations)},
-            {"scientific_verdict",QJsonValue(QJsonValue::Null)}}));
+            {"scientific_verdict",QJsonValue(QJsonValue::Null)}};
+        if(s.artifacts)status["artifacts"]=double(s.artifacts);
+        records.append(Write(directory,"recording-status.json",status));
+        });Check();
         return records;
     }
 };

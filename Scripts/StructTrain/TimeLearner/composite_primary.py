@@ -109,8 +109,15 @@ def filesystem_primary_resolver(directory):
         for part in name.split('/'):
             path = path/part
             require(not path.is_symlink(), 'composite_primary_symlink')
-        require(path.is_file() and path.resolve(strict=True).is_relative_to(root), 'composite_primary_missing_or_escape')
-        return path.read_bytes()
+        if path.is_file():
+            require(path.resolve(strict=True).is_relative_to(root), 'composite_primary_missing_or_escape')
+            return path.read_bytes()
+        # A recorded job may retain this exact mirror as a checked member.
+        # Embedded primary remains mandatory in capture_primary_blobs.
+        from .artifact_context import read_member
+        try:return read_member(path,maximum_bytes=1024**3)
+        except FileNotFoundError as error:
+            raise EvidenceError('composite_primary_missing_or_escape') from error
     return resolve
 
 

@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import re
 
-from .native_evidence import load, require
+from .native_evidence import load, require, count
 from .recording_policy import unwrap_job
 from .trace_io import iter_trace_records
 
@@ -20,6 +20,7 @@ def audit_recording_artifacts(directory, execution):
             type(r['path']) is str for r in records), 'recording_artifact_schema')
     names = {r['path'] for r in records}
     require(len(names)==len(records) and required<=names,'recording_artifact_closure')
+    deferred=[]
     for r in records:
         parts=r['path'].split('/')
         require(all(p not in ('','.','..') for p in parts) and '\\' not in r['path'] and ':' not in r['path']
@@ -29,6 +30,9 @@ def audit_recording_artifacts(directory, execution):
         path=directory
         for part in parts:
             path=path/part;require(not path.is_symlink(),'recording_artifact_symlink')
+        if not path.is_file():
+            require(not path.exists() and r['path'] not in required,'recording_artifact_not_file')
+            deferred.append(r);continue
         require(path.resolve(strict=True).is_relative_to(directory),'recording_artifact_escape')
         digest=hashlib.sha256()
         with path.open('rb') as data:
@@ -41,13 +45,15 @@ def audit_recording_artifacts(directory, execution):
         require(not path.is_symlink(),'recording_artifact_symlink')
         if path.is_file() and path!=directory/'execution.json':
             actual.add(path.relative_to(directory).as_posix())
-    require(names==actual,'recording_artifact_closure')
+    require(required<=actual,'recording_artifact_closure')
     status=load(directory/'recording-status.json')
-    require(set(status)=={'kind','schema_version','closed','invalid','samples','observations','scientific_verdict'} and
+    require(set(status)=={'kind','schema_version','closed','invalid','samples','observations','scientific_verdict'} |
+            ({'artifacts'} if 'artifacts' in status else set()) and
             status['kind']=='nmsdk_recording_status' and type(status['schema_version']) is int and status['schema_version']==1 and
             status['closed'] is True and status['invalid'] is False and status['scientific_verdict'] is None,
             'recording_invalid')
-    begin=end=summary=None
+    count(status['samples']);count(status['observations']);count(status.get('artifacts',0))
+    begin=end=summary=None;members=set()
     with (directory/'recording.nmrec').open('rb') as data:
         for record in iter_trace_records(data):
             if record['kind']=='record' and record['type']==1:
@@ -57,10 +63,22 @@ def audit_recording_artifacts(directory, execution):
                     end=record['value']
             elif record['kind']=='recording_status':
                 summary=record
+            elif record['kind']=='artifact_part' and record['offset']==0:
+                name=record['metadata']['path']
+                require(name not in actual,'recording_member_file_collision');members.add(name)
+    require(names==actual|members,'recording_artifact_closure')
+    if deferred:
+        from .artifact_ref import ArtifactResolver
+        resolver=ArtifactResolver(directory,[next(r for r in records if r['path']=='recording.nmrec')])
+        for r in deferred:
+            ref=resolver.reference_for(r['path'],'recording.nmrec')
+            require(type(r['bytes']) in (int,float) and not isinstance(r['bytes'],bool) and
+                    r['bytes']==ref['bytes'] and r['sha256']==ref['sha256'],'recording_member_binding_changed')
     require(begin is not None and begin['recording']==policy and begin['identity']==
             dict(job_sha256=job['sha256'],envelope_sha256=envelope['sha256']), 'recording_run_identity')
     require(end is not None and end['terminal']==dict(execution=execution['execution']) and
-            summary['samples']==status['samples'] and summary['observations']==status['observations'],
+            summary['samples']==status['samples'] and summary['observations']==status['observations'] and
+            summary.get('artifacts',0)==status.get('artifacts',0),
             'recording_counters_or_execution_changed')
     extras=required|{n for n in names if n.startswith('model-objects/')}
     return dict(policy=policy,status=status,auxiliary_paths=sorted(extras),
@@ -79,7 +97,9 @@ def copy_recorded_source(source,destination):
     require(source.name in {r['path'] for r in execution['artifacts']},'recording_source_not_in_execution')
     destination.mkdir()
     for record in [*execution['artifacts'],dict(path='execution.json')]:
-        relative=record['path']; target=destination/relative;target.parent.mkdir(parents=True,exist_ok=True)
+        relative=record['path']; target=destination/relative
+        if not (source.parent/relative).is_file():continue # Already verified logical member; copy its container once.
+        target.parent.mkdir(parents=True,exist_ok=True)
         with (source.parent/relative).open('rb') as data,target.open('xb') as output:
             shutil.copyfileobj(data,output,1048576)
     require(load(destination/'execution.json')==execution,'recording_execution_changed_during_copy')

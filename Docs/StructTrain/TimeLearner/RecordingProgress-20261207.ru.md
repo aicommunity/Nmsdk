@@ -164,3 +164,87 @@ fault boundary, отдельный physical_result=null и независимы�
 [Проверка v7](RecordingTechnicalValidation-20261207-v7.json): 49 Python + 7 C++,
 нет failures/errors/skipped; записаны также SHA трёх contract executables.
 Полная native IO fault/physics матрица остаётся обязательной до выпуска.
+
+
+Полная Linux SDK сборка Qt6/GNU13.3 на M40 завершилась на замыкании
+root b74f7ed2a51aca12d2c1ff27d170591c66e11d4f (Rdk105562ac, Pulse6535dc5,
+Basic368670d, Binc16b5a3). Оба targets Console/StorageComponents собраны;
+source/framework/actor guards прошли. На этом runtime выполнены все 18
+recording regressions: testsRun=18, skipped=0, failed=0, JUnit time=73.282 s,
+полная cgroup closure, Main lease освобождена. [Квитанция](RecordingNative18-20261207.json).
+Native inventory повторно проверил 88 физических packet/CSV pairs и 6 aliases;
+138 пар trial/Soma доступны для графиков. data_complete=false сохраняется из-за
+заданных отрицательных/незавершённых наблюдений; это не замена их результатов.
+Две stderr-строки — ожидаемые runtime provenance из ConsoleLikeInit.cpp;
+они просмотрены по фактическому исходнику. Это legacy/default native gate,
+а не новая nmrec A/B приёмка и не полная сборка более поздних изменений.
+
+На .4 повторён набор из опубликованного c47c5483: все 80 Python tests
+(49 recording + 12 statistic + 19 owned Python), skipped/failures/errors=0,
+6.75 s, memory limit 1 ГиБ. [Результат](RecordingLinuxValidation-20261207-v2.json).
+Резерв Main освобождён, процессы закрыты. Ожидаемый stderr от collision-test
+совпадает с прежним проверенным отрицательным CLI сценарием.
+
+Начата инфраструктура R4: Python append_member и semantic reader для type8,
+точные raw bytes, части с offsets и SHA, уникальные пути в дисковом SQLite,
+общий ArtifactRef для обычного файла и nmrec member, дисковый cache проверок
+и явный materialize. Проверяются изменённые binding/bytes, missing parts,
+перестановки/дубли, источник короче/длиннее и изменение CRC при сохранённых stat.
+[Техническая проверка v8](RecordingTechnicalValidation-20261207-v8.json) содержит
+56 Python tests и прежний неизменённый C++ JUnit v7. C++ member API/readback,
+подключение producers/consumers и уменьшение числа файлов ещё не выполнены;
+это инфраструктурная часть, а не завершённый R4.
+
+
+C++ common API получил AppendArtifact и ArtifactMemberReader. Метаданные type8
+содержат path/sha256/source_status; payload parts имеют offset/total/meta length.
+Уникальность logical paths обеспечивается временной дисковой hash table,
+расположенной в каталоге job. Память списка путей не растёт с числом members.
+Close проверяет все member bytes/SHA/границы/итоговый счётчик вместе с frame index.
+Двунаправленный [cross-read](RecordingMemberCrossLanguage-20261207.json) проверил
+2003 members (1200016 bytes), пустые и Unicode-данные, большой member и отказы
+при missing/repeated/interleaved/content-changed/duplicate-path frames с новыми
+корректными frame SHA. Fixture имеет ровно два физических файла после Close.
+
+В Windows contract CMake явно включён /utf-8 и добавлен hex assertion пути.
+Первоначальные символы замены в выводе оказались code-page отображением stdout:
+сырые UTF-8 bytes исходного и нового контейнера совпадают. Предыдущий контейнер
+также прошёл независимую hex-сверку; данные не были повреждены.
+[Проверка v9](RecordingTechnicalValidation-20261207-v9.json): 57 Python + 8 C++,
+нет failures/errors/skipped. C++ consumers, рабочие producers и публикация
+logical members ещё не подключены. Полная scientific/performance приёмка впереди.
+
+
+R4 producer/consumer checkpoint: Evaluate per-trial JSON, Train/Probe packets
+и `.nmtrace`, composite group/index JSON и точные CSV mirrors публикуются как
+members общего контейнера только при явной новой политике. Train/Probe до
+выбора terminal prefix используют один дисковый spool; после успешной упаковки
+он удаляется, при сбое сохраняется для диагностики. Legacy путь прежний.
+Общий scoped resolver обслуживает JSON loaders, recognition metrics,
+learned/stopped/characterization auditors и composite primary mirrors.
+Readback/copy переносит контейнер один раз без автоматического materialize.
+Проверяются namespace collisions, подпись execution и каждый member binding.
+
+В C++ добавлен TraceSemanticReader: проверка policy/schema/trial lifecycle,
+типов и размеров tiles, точных timestamp bits между частями, snapshot parts,
+event timestamps, observation/run counters, members и duplicate JSON keys.
+FileRecording::Close использует его до публикации. Новый CTest
+`recording_semantic_reader` отвергает 16 semantic mutations с пересчитанными
+frame SHA/footer. [Проверка v11](RecordingTechnicalValidation-20261207-v11.json):
+63 Python и 9 C++ tests, без failures/errors/skipped в этом объявленном наборе.
+Отдельный `test_composite_primary` локально: 12 passed, 1 error — Windows
+WinError1314 при создании symlink. Этот сценарий не засчитан как пройденный;
+требуется выполнение на Linux вместе с обновлённым исходным замыканием.
+
+UStatistic: явное подключение общей сессии проверяет raw settings до записи;
+замена владельца закрывает прежнюю собственную сессию. Ошибка raw averaging,
+skip/interval/manual settings и IO делает общую сессию invalid, сохраняя
+успешный возврат lifecycle метода; Double/Int template compile проверен.
+Автоматическое подключение компонентов графа к job ещё не реализовано.
+
+Полная приёмка R1–R4 не объявлена. В частности, composite native archive пока
+содержит embedded CSV, proof export распознавания сохраняет inline массивы,
+LT readouts/адресная component diagnostics и project save-point dedup впереди.
+Нужны обновлённая полная SDK/native проверка producers, scientific A/B матрица,
+пять пар local/SMB, измерение памяти и Data4 restore. Default остаётся legacy;
+интеграционные merge --no-ff в dendr_timelearner ещё не выполнялись.
