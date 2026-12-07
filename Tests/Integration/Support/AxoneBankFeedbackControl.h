@@ -5,7 +5,7 @@
 
 namespace NmsdkTests {
 // Engineering control selected from retained TRAIN traces, before any new run.
-// The original passive control has a 1 V threshold and a 4.602 mV LT maximum.
+// Potentials use model units: passive threshold 1, LT maximum about 0.004602.
 // This changes only the ACTOR's physical threshold before references/ownership.
 inline void ApplyAxoneBankFeedbackControl(RDK::UEPtr<NMSDK::NPulseNeuron> receiver) {
     auto zone=receiver->GetComponentL<NMSDK::NPulseLTZoneCommon>("LTZone",true);

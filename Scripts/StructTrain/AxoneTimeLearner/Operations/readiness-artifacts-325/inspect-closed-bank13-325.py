@@ -76,7 +76,7 @@ def trace(path):
         maxima = [i for i in range(1,len(rows)-1) if values[i] > values[i-1] and values[i] >= values[i+1]]
         top = sorted(maxima, key=lambda i:(-values[i],i))[:8]
         result['potentials'].append(dict(name=name, minimum=min(values), maximum=max(values), final=values[-1],
-            above_1uV_samples=sum(value > 1e-6 for value in values),
+            above_1e_minus_6_model_units_samples=sum(value > 1e-6 for value in values),
             numerical_local_maximum_count=len(maxima),
             largest_local_maxima=[dict(tick=i,time_s=rows[i][1],value=values[i]) for i in sorted(top)]))
     return result
