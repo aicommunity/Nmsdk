@@ -82,9 +82,10 @@ def main(spec):
                 raise RuntimeError('source disk free-space floor reached')
             roots = case['original_source_roots']
             members = index['members']
+            links = case.get('filesystem_links', {})
             if 'original-paths.json' in case['package_files']:
                 mapping = json.loads(ar.resolve(case['package_files']['original-paths.json'], archive).read_bytes())
-                roots, members = {}, {}
+                roots, members, links = {}, {}, {}
                 for j, (name, selected) in enumerate(mapping['selected'].items()):
                     # Checkpointed SQLite copies are historical snapshots, not the live DB.
                     if selected.get('representation') == 'metadata_only':
@@ -94,13 +95,16 @@ def main(spec):
                         continue
                     label = 'selected-' + str(j)
                     roots[label] = str(p.parent)
-                    members[label + '/' + p.name] = index['members'][name]
+                    member = label + '/' + p.name
+                    members[member] = index['members'][name]
+                    if selected.get('original_link_target') is not None:
+                        links[member] = dict(target=selected['original_link_target'])
             norm = lambda p: os.path.normcase(os.path.abspath(p)).removeprefix('\\\\?\\')
             result = retire_members(
                 roots=roots, members=members, allowed_roots=allowed,
                 protected_roots=protected, preserved_sources=preserved,
                 external_source_exemptions=frozenset(spec.get('external_source_exemptions', [])),
-                filesystem_links=case.get('filesystem_links'),
+                filesystem_links=links,
                 clear_readonly=spec.get('clear_readonly', False),
                 is_tracked=lambda p: norm(p) in tracked,
                 keep=lambda p: any(s.lower().startswith('axone') or 'nmsdk-axone' in s.lower()
