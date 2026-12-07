@@ -124,3 +124,29 @@ ZIP собирается из этого SDK и отдельных runtime/attes
 пакета; оба SHA и сам index связаны явно. Пустые Git directories создаются
 до проверки клонированных roots; файлы пакета не переписываются.
 Ни один node-stage пока не запускался; файлы01/02 только доставлены.
+
+## Фактическое продолжение03
+
+Подготовка03 запущена на .15 из Root14980499984ca7bceb37f9a42f5ae6784187baae,
+Bin3bb8e111d808f38d7d60f77be89f11f227bbefe1. Task
+AX234-Portable-Startup310-n15-03 использует новый entry12412B,SHA256
+6d0e3a271a01cd0e0afac7a912e270ca6003e3b1b662816fdb175203837f7dfb.
+Worker1320 имеет creation_filetime134411075316096220 и Job
+Local\AxoneWorker-b70faa14-ee6f-4495-8d17-84ab63984031. Живой процесс
+подтверждён при опросе7 декабря; завершение упаковки ещё не установлено.
+
+Node-source04 доставлен в собственный C:\Projects\nmsdk-axone-control\
+startup17-node310-source-04 на .14. Он ещё не запускался: нужны закрытый
+положительный bundle03 и его точный index. AST entry9455B,SHA256
+6b80c27eccb3fd201d18c5d3e17c3ffd0233fee9d76e0d5359461678a1e78da9
+проверен на .15. Метаданные инструмента содержат9 явно переданных Git
+objects, pack35318B,SHA256
+e9cfa9763631e91447413db0d64b44a3f66c62d5da65dc25bdf96cfb0aecbb12.
+Producer инструмента и будущего bundle03 — Root14980499984ca7bceb37f9a42f5ae6784187baae.
+
+Закрытый отказ02 сохранён отдельно в Attempts/portable-startup-310-path-refusal:
+11 точных технических файлов22526B, manifest4239B,SHA256
+682d590b8d86b01b96a9934261132a58d4702192eb32eaac50f50c40da992e91.
+Job завершился естественно с1 и all_processes_closed=true; forced descendants
+отсутствуют. Это отказ транспортной подготовки, не научный результат.
+Native17, Train и компилятор этим продолжением не запускались.
