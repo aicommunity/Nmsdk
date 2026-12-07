@@ -1,0 +1,36 @@
+{
+  "kind": "axone_retained_g09_readonly_audit_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-21d6d6ab-e969-4c2a-842b-cab0008df325",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410817893396821",
+      "exit_filetime": "134410817966145481",
+      "kernel_time_100ns": "3750000",
+      "user_time_100ns": "5781250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 7.303148999810219
+  },
+  "verification": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\retained-g09-audit294-03\\verification.json",
+    "bytes": 20538,
+    "sha256": "839c2c5d125de9ecd1f3f3c1a492440a961be71689d8e2d0094e648dcdfb0605"
+  }
+}

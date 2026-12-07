@@ -1,0 +1,128 @@
+{
+  "kind": "axone_peer_main_queue_node",
+  "execution_node": "RYZEN7-5825U",
+  "finished": true,
+  "complete": false,
+  "models_executed_by_poller": false,
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "queue_source_commit": "174170e8c61427766897a4c3b658dc0b8ef3a3a1",
+  "scientific_producer_root": "2d04f864c50668c291dc60a165a0fe94d2f7835a",
+  "groups": [
+    {
+      "group_ordinal": 4,
+      "group_name": "peer-main-b80d969b-g04-n14-01",
+      "finished": true,
+      "group_exit_observed": true,
+      "output": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-node-n14-01\\peer-main-b80d969b-g04-n14-01",
+      "ticket_record": {
+        "bytes": 1183,
+        "sha256": "dd4bd5917448157d5846ae510db99b05028f826ea073bccea3e0290b4efa1d57"
+      },
+      "pid": 8924,
+      "arguments": [
+        "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "-I",
+        "-S",
+        "-B",
+        "C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Run-AxonePeerMainEvaluationGroup.py",
+        "--contract-directory",
+        "\\\\10.245.1.15\\E\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-b80d969b-g04-n14-01"
+      ],
+      "process_identity": {
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "creation_filetime": "134410025228794820"
+      },
+      "returncode": 0,
+      "process_times": {
+        "creation_filetime": "134410025228794820",
+        "exit_filetime": "134410263905796150",
+        "kernel_time_100ns": "59755468750",
+        "user_time_100ns": "17339375000"
+      },
+      "consolidated_closed_group": true
+    },
+    {
+      "group_ordinal": 7,
+      "group_name": "peer-main-b80d969b-g07-n14-01",
+      "finished": true,
+      "group_exit_observed": true,
+      "output": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-node-n14-01\\peer-main-b80d969b-g07-n14-01",
+      "ticket_record": {
+        "bytes": 1199,
+        "sha256": "8ea1e642e02daf0b14bfe110af838051453ecfe84859ee3d43a1c2db23c6bbe8"
+      },
+      "pid": 16516,
+      "arguments": [
+        "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "-I",
+        "-S",
+        "-B",
+        "C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Run-AxonePeerMainEvaluationGroup.py",
+        "--contract-directory",
+        "\\\\10.245.1.15\\E\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-b80d969b-g07-n14-01"
+      ],
+      "process_identity": {
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "creation_filetime": "134410282582183408"
+      },
+      "returncode": 0,
+      "process_times": {
+        "creation_filetime": "134410282582183408",
+        "exit_filetime": "134410527139036419",
+        "kernel_time_100ns": "68493750000",
+        "user_time_100ns": "19227031250"
+      },
+      "consolidated_closed_group": true
+    },
+    {
+      "group_ordinal": 9,
+      "group_name": "peer-main-b80d969b-g09-n14-01",
+      "finished": true,
+      "group_exit_observed": true,
+      "output": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-node-n14-01\\peer-main-b80d969b-g09-n14-01",
+      "ticket_record": {
+        "bytes": 1181,
+        "sha256": "0a9ee869c4edb5783690b2373d193bbb9685d5f12c202232b27558194df5e775"
+      },
+      "pid": 16580,
+      "arguments": [
+        "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "-I",
+        "-S",
+        "-B",
+        "C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Run-AxonePeerMainEvaluationGroup.py",
+        "--contract-directory",
+        "\\\\10.245.1.15\\E\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-b80d969b-g09-n14-01"
+      ],
+      "process_identity": {
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "creation_filetime": "134410528358676314"
+      },
+      "returncode": 1,
+      "process_times": {
+        "creation_filetime": "134410528358676314",
+        "exit_filetime": "134410775739344145",
+        "kernel_time_100ns": "75995468750",
+        "user_time_100ns": "21078750000"
+      },
+      "consolidated_closed_group": false
+    }
+  ],
+  "last_availability": {
+    "kind": "axone_peer_main_queue_node_availability",
+    "execution_node": "RYZEN7-5825U",
+    "queue_source_commit": "174170e8c61427766897a4c3b658dc0b8ef3a3a1",
+    "runtime_fingerprint": "446b76f922fd7dff17c929759c10225e83a60565ba1f5ba6e2092d0b534be1c8",
+    "utc_unix": 1796579235.6393952,
+    "minimum_c_bytes": 101647125514,
+    "minimum_archive_bytes": 100931731456,
+    "free_c_bytes": 814582484992,
+    "free_archive_bytes": 1664373018624,
+    "available_physical_bytes": 16847515648,
+    "total_physical_bytes": 32107872256,
+    "monotonic_seconds": 2177112.9032963,
+    "utc": "2026-12-06T17:47:15.642413+00:00",
+    "ready": true
+  },
+  "phase": "closed_group_requires_review_no_automatic_model_retry"
+}

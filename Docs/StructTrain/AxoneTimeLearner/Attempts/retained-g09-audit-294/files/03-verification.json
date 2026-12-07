@@ -1,0 +1,499 @@
+{
+  "kind": "axone_retained_g09_readonly_audit",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "native_repeated": false,
+  "training_repeated": false,
+  "original_failure_promoted": false,
+  "mapping_changed": false,
+  "full_numeric_reading_attested": false,
+  "consolidation_executed": false,
+  "scientific_matrix_complete": false,
+  "producer_root": "942091216467f515ec6954454eb2b2618e116f54",
+  "original_documents": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-node-n14-01\\result.json",
+      "bytes": 4964,
+      "sha256": "b60b7d0a3fbfcb4a01da87565616e8f42000e92ae27b3e946f953b2b1b22956d"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\result.json",
+      "bytes": 14685,
+      "sha256": "c560c7a94fc13b667a9a6b7e9dcd7bb1616c340a66236ab1017221bdbd4b5c9d"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "axone_span200_c25pf_ns_hetero_s09_b2048",
+      "attempt_id": "peer-main-b80d969b-090-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w0\\result.json",
+        "bytes": 817,
+        "sha256": "5c74921f13abcafaddfe4a7bf06d36cc69cf607354a27cd9c492e2f261a88698"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-090-01\\result.json",
+        "bytes": 2421,
+        "sha256": "7503a368de1a60158671c95448731539ed114f22c7fdaabdfe23cb19ee98d859"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-090-01\\native-gate\\process\\result.json",
+        "bytes": 1141,
+        "sha256": "14c4fd606230332b800324f8b333a980e40dc24cfac5424e40bd949372b8965f"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-090-01\\runtime.json",
+        "bytes": 14269,
+        "sha256": "0a9039bbb0dee20f6e2e1ea81c5b4f1cfad5ce0c76cd2d748212a48903f9fc8c"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_canonical_b128",
+      "attempt_id": "peer-main-b80d969b-091-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w1\\result.json",
+        "bytes": 817,
+        "sha256": "e4b5c77208f7eca1bfa048306a1572262cb1bf2aefa9f41be94372980b7cc742"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-091-01\\result.json",
+        "bytes": 2419,
+        "sha256": "4c8cfcb010fa4bc216abe4f5af81a1d7aaf229dcde48725d6bd25b1480ab3a56"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-091-01\\native-gate\\process\\result.json",
+        "bytes": 1141,
+        "sha256": "6574ba878fe744e71a92435d0c646117f6ca8a52c823897d322f2c951a82e43e"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-091-01\\runtime.json",
+        "bytes": 14229,
+        "sha256": "71b1de8b3f50d9240ed7492fb4705b56bd6b87ae7fa4550bc985451675db91a6"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_canonical_b2048",
+      "attempt_id": "peer-main-b80d969b-092-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w2\\result.json",
+        "bytes": 817,
+        "sha256": "d92c9b9f93f31721b3c3cb7c4d9f67306c5c8e8e9114d8f2df00b7e81cdc2373"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-092-01\\result.json",
+        "bytes": 2420,
+        "sha256": "bb38e2b0fb8811158fee64e6f73bff07264a0a52463b556aed6a57abfd4184d0"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-092-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "16fa1a4c634b2ea64b7a533b0733cec4b2417824768a3451082d998557fc6fc5"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-092-01\\runtime.json",
+        "bytes": 14249,
+        "sha256": "224cab5c7aac765d7ca5f22e6f4bfaa371ce912ea51bea50ac848732415201fb"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_canonical_b512",
+      "attempt_id": "peer-main-b80d969b-093-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w3\\result.json",
+        "bytes": 816,
+        "sha256": "b4af1ac37cf0b4e8e2ac1d824975d000eaeb7dfefaf1fcf1f6e520d5bea173e1"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-093-01\\result.json",
+        "bytes": 2419,
+        "sha256": "d9c706d758b2b3a3fc395f1b1d8daed67cfdbef0ced54774c91044f769b3eb43"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-093-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "b4f58dbd793c3a07a6b61e9f87119b426d84273d1fceeb068cab047067ea380c"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-093-01\\runtime.json",
+        "bytes": 14229,
+        "sha256": "6ad316ee8945c6d00107aedceacdbf6034bba8a14e24da3a29676c2adb84faf2"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_hetero_s00_b2048",
+      "attempt_id": "peer-main-b80d969b-094-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w4\\result.json",
+        "bytes": 816,
+        "sha256": "fd8518e4649bbf926a666d8bf3da41c4a1824efbacf5043a867e0d8f8a0e4a66"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-094-01\\result.json",
+        "bytes": 2421,
+        "sha256": "6e58397fdd04540071085b29276592ebbcbce135ed5c5388bc6703736c62b788"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-094-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "3a443a6aef6389fb8db14d66ee4ab1678c6ebb521e8579e57894a5139d2c2fb4"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-094-01\\runtime.json",
+        "bytes": 14269,
+        "sha256": "53fe1d9dcc4b5434aae2b903b7c8589a064fab365df6c0795c63573c5869b697"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_hetero_s01_b2048",
+      "attempt_id": "peer-main-b80d969b-095-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w5\\result.json",
+        "bytes": 817,
+        "sha256": "cad742d6719f562ee670bce1112dcfcb0cda5cba9f20f404a0c5c7258d28a491"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-095-01\\result.json",
+        "bytes": 2421,
+        "sha256": "da1a78923c0ddb9a5cf7f4582aade6a73c361bd9e79768d9dde1d55c0ce00ed1"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-095-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "7da2ebe43b5c0bcd0d13f4a42ad07828c014cd3f7eefe5dbaaf6065434117b7e"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-095-01\\runtime.json",
+        "bytes": 14269,
+        "sha256": "5b6d9bf916e46c62406da27d63fc270d6c115fcf77a08505be3940fb24834071"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_hetero_s02_b2048",
+      "attempt_id": "peer-main-b80d969b-096-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w6\\result.json",
+        "bytes": 817,
+        "sha256": "6eb35d3a208876bc6cb8b8013497990ebe68882715b18423a3362eafc1ea139b"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-096-01\\result.json",
+        "bytes": 2421,
+        "sha256": "c8fb7a69eb8adccd79eb0efad51f15d9def6bcab9156078f95a589161d05be50"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-096-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "f17e5cc2b93d57b2cf5cf3e4878b616c9330103c668bdbe1fe733cad4db9e7c5"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-096-01\\runtime.json",
+        "bytes": 14269,
+        "sha256": "4e66c87aad405129adbf95660090eccd6f4be13219d0416e806dc7176e8f4cbc"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_hetero_s03_b2048",
+      "attempt_id": "peer-main-b80d969b-097-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w7\\result.json",
+        "bytes": 816,
+        "sha256": "67a625c66a4bc8c4ff19815723fe22891eb33aad169f01a0ec6ca638999481c7"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-097-01\\result.json",
+        "bytes": 2421,
+        "sha256": "c61107605c23e835267e52d76b42b37b424b104e180e6c310cde0cf48138b70c"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-097-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "3dca7d7fd8caf78bfc97aa9b4bf4e81d54986a1111682abe2725092a4bb5e83f"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-097-01\\runtime.json",
+        "bytes": 14269,
+        "sha256": "e42a28613cca7ebe5369d28cf40430248e02453d80ed7c334976d9d1a477e509"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_hetero_s04_b2048",
+      "attempt_id": "peer-main-b80d969b-098-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w8\\result.json",
+        "bytes": 816,
+        "sha256": "dbf70a3048fb91fee1bb7f4350ae8ab223221cb1789df1e6c4bda20e1a2cf6b8"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-098-01\\result.json",
+        "bytes": 2421,
+        "sha256": "236eb5b32ec2ce668fe0b14e1501b9528f7e4d3ce24038b01d64cbadc9ca0f1a"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-098-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "26790298b1f24c57de194baae29604f4110a93ed18824db66dfb6b5e18819199"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-098-01\\runtime.json",
+        "bytes": 14269,
+        "sha256": "46ad5922daf6415d7525a11fa62a6ade0b3f3ff2bd74f7316c9d6e50a891753c"
+      }
+    },
+    {
+      "case_id": "axone_span200_c25pf_rs_hetero_s05_b2048",
+      "attempt_id": "peer-main-b80d969b-099-01",
+      "native_checks_passed": true,
+      "outer_job": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-b80d969b-g09-n14-01\\groups\\25658295-7e38-42f6-b068-16e8e520de47\\w9\\result.json",
+        "bytes": 816,
+        "sha256": "cdaa88b17f7da0553ed191dc54402de39cc1a76a4a959d368f285e14eda56f1f"
+      },
+      "native": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-099-01\\result.json",
+        "bytes": 2421,
+        "sha256": "3e82eff6016a5bcbc93036bd3058efbad685417acf10b748a7dd942f45223197"
+      },
+      "inner_job": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-099-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "a07aeebf0b0debf56aeb16951bf2f05aeed2ee9e45aca8e7d7b8038099c75d76"
+      },
+      "runtime": {
+        "path": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g09-n14-01\\NativeChecks\\peer-main-b80d969b-099-01\\runtime.json",
+        "bytes": 14269,
+        "sha256": "0f7e95e3d6bd1bd53d2511cac67ba114312772b0616c8d5f2ffbfc44ffd1b9a6"
+      }
+    }
+  ],
+  "actual_native_passes": 10,
+  "natural_outer_jobs": 10,
+  "natural_inner_jobs": 10,
+  "kernel_snapshots": [
+    [
+      {
+        "job_name": "Local\\AxoneWorker-d97d48b4-d518-4538-a210-03e44a150fe4",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-1cb2f873-da24-42a7-a199-ab0966594cdd",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-cd52d177-638c-479b-bc66-4f9fc387d481",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-4c825286-5b97-4fa6-b46f-7a1c402d052e",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-93fd260a-fe43-4f34-ba98-a18795d9a182",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-d11bd057-e5ca-4889-a8df-fc4b562c51eb",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-a3cd9f93-c082-4ce4-b72a-fb1c77411671",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-06a492a0-e4dd-4080-accf-bced06f69c57",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-8afa970c-b466-4179-9c52-35e7cc575035",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-2cf23ea0-920d-476b-b064-e0d952392ac3",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-ec7bff12-0a82-4ade-8ea9-735022786229",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-ef0bbb23-1950-4f8e-a7e7-d4b6bc4f6ab1",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-1c112c6d-7132-4518-b7d1-f51753e9af37",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-b1a6f66e-8f55-47b3-bac4-3729c81fb66c",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-96f2f5bf-44e5-4cb3-b1d8-4f8f8adbad7a",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-b4c13998-dbcd-41d8-92c6-72daf6353ddb",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-6b86cacd-af51-4a18-96dd-a5cc12e52fa3",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-67414940-eee8-46e3-a222-5c04a68c19ad",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-e00884b4-546f-4436-b99f-b5b6d647214d",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-3eae9ff1-2e4f-49ae-84a3-16b743d2f9cb",
+        "kernel_state": "object_absent",
+        "pids": []
+      }
+    ],
+    [
+      {
+        "job_name": "Local\\AxoneWorker-d97d48b4-d518-4538-a210-03e44a150fe4",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-1cb2f873-da24-42a7-a199-ab0966594cdd",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-cd52d177-638c-479b-bc66-4f9fc387d481",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-4c825286-5b97-4fa6-b46f-7a1c402d052e",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-93fd260a-fe43-4f34-ba98-a18795d9a182",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-d11bd057-e5ca-4889-a8df-fc4b562c51eb",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-a3cd9f93-c082-4ce4-b72a-fb1c77411671",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-06a492a0-e4dd-4080-accf-bced06f69c57",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-8afa970c-b466-4179-9c52-35e7cc575035",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-2cf23ea0-920d-476b-b064-e0d952392ac3",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-ec7bff12-0a82-4ade-8ea9-735022786229",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-ef0bbb23-1950-4f8e-a7e7-d4b6bc4f6ab1",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-1c112c6d-7132-4518-b7d1-f51753e9af37",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-b1a6f66e-8f55-47b3-bac4-3729c81fb66c",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-96f2f5bf-44e5-4cb3-b1d8-4f8f8adbad7a",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-b4c13998-dbcd-41d8-92c6-72daf6353ddb",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-6b86cacd-af51-4a18-96dd-a5cc12e52fa3",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-67414940-eee8-46e3-a222-5c04a68c19ad",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\AxoneWorker-e00884b4-546f-4436-b99f-b5b6d647214d",
+        "kernel_state": "object_absent",
+        "pids": []
+      },
+      {
+        "job_name": "Local\\TimeLearner-3eae9ff1-2e4f-49ae-84a3-16b743d2f9cb",
+        "kernel_state": "object_absent",
+        "pids": []
+      }
+    ]
+  ],
+  "all_twenty_jobs_currently_closed": true,
+  "drive": {
+    "local_drive": "E:",
+    "error": 0,
+    "remote": "\\\\10.245.1.15\\E",
+    "mapping_changed": false,
+    "forced_disconnect": false
+  },
+  "original_mapping_failure": 2401,
+  "compiled_sdk_unchanged": true,
+  "source_ast_checked": true,
+  "next_action": "explicit_postclosure_mapping_release_and_consolidation_no_native_retry"
+}
