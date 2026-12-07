@@ -60,3 +60,19 @@ E:\Nmsdk-AxoneTimeLearner-Data\Reviews\feedback-sdk333-qualify-01\verification.j
 Четыре компактных технических файла включены в
 Attempts/feedback-sdk333-qualification. После source preflight началась
 отдельная bounded подготовка private SDK; её итог и сборка ещё впереди.
+
+## Подготовленная отдельная копия
+
+Подготовка SDKae208e34 закрыта положительно: namespace619 и все48
+исторических длинных путей проверены в настоящем checkout; созданы
+отдельные ветки root/Bin/PulseLib/Rdk. Прежние восемь SDK сохранены.
+Worker5696,creation_filetime134411293993659200,
+exit_filetime134411301133229816,Job6e88b80c-c9e0-4152-9d52-6c3e4c02f406:
+714.1602861с,естественный0,allclosed,без forced descendants.
+Console helper12088 при сигнале main вышел естественно в grace.
+Proof12676B,SHA2565ed85ed6b16819d803ef17f3d538c14ef3b7f30def3754afcb03aed3f0831f04.
+Закрытые proof/Job включены в Attempts/first-reference334-accepted.
+После этого началась полная сборка в новом ограниченном Job.
+Её PID13540 имеет новую creation_filetime134411301137252036;
+это повторно выданный номер,не прежний закрытый reader/source worker.
+Пока полный build,actual linked inventory и Native7 не приняты.

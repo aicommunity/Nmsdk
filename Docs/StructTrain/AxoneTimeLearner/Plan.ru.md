@@ -1,3 +1,8 @@
+Принят [читатель первых окон334](FeedbackFirstReferenceReader-20261207.ru.md):
+19 fault checks и1202 прежних отсчёта,естественный0/allclosed.
+[Private gain-SDK подготовлен](FeedbackFullSdk-20261207.ru.md),началась
+полная сборка; actual351 и новые Native7/21 ещё не приняты.
+
 Срез334: подготовлен [независимый численный reader семи первых окон](FeedbackFirstReferenceReader-20261207.ru.md).
 Он проверяет CSV,actual parameters и native wave diagnostics;
 19 fault checks и два старых отрицательных окна требуют серверной приёмки.
