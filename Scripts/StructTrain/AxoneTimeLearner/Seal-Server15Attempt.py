@@ -175,7 +175,7 @@ def terminal(attempt, role):
         return status
     if role == "analysis":
         document = read(attempt/"result.json")
-        require(document.get("kind") in ("axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+        require(document.get("kind") in ("axone_feedback_first_reference_independent_reading", "axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
                                         "axone_main_case_pipeline", "axone_main_matrix_dispatch",
                                         "axone_capture_failed_training_payload_analysis",
                                         "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
