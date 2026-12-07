@@ -70,6 +70,28 @@ protected:
         EXPECT_EQ(packets,unsigned(training.Report()["receiver_training_count"].toInt()));EXPECT_TRUE(training.Complete());EXPECT_FALSE(training.RecoveryRequired());
     }
     std::function<void(const AxoneArborSample&)> JointSink(){return [this](const AxoneArborSample& sample){EXPECT_EQ(sample.tick,jointSamples++);JointRow(sample,jointCsv);};}
+    void CheckDifferentPacketStartup(bool local,bool mixed=false){
+        auto items=Plan(2,local,true,mixed);const auto time=environment->GetTime().GetTime();
+        AxoneArborInterleavedTraining training("different_packet_startup",bound,items,JointSink());
+        ASSERT_NO_THROW(training.Start());const auto report=training.Report();
+        EXPECT_EQ(environment->GetTime().GetTime(),time);EXPECT_EQ(report["initialized_sessions"].toInt(),2);
+        EXPECT_TRUE(report["presentations"].toArray().isEmpty());EXPECT_FALSE(training.RecoveryRequired());
+        const auto selections=report["source_packet_selections"].toArray();ASSERT_EQ(selections.size(),2);
+        for(int i=0;i<2;++i){const auto row=selections[i].toObject();
+            EXPECT_EQ(row["receiver_id"].toString(),QString::fromStdString(items[i].controller.receiverId));
+            EXPECT_EQ(row["selection_boundary"].toString(),QString("SessionInitialization"));
+            EXPECT_EQ(row["source_isi_s"].toArray(),(i?QJsonArray{.01,.07}:QJsonArray{.01,.08}));
+            EXPECT_TRUE(row["only_declared_matrix_data_changed"].toBool());EXPECT_EQ(row["physical_steps"].toInt(),0);
+            auto node=model->GetComponentL<NNeuronAxoneTimeLearner>(items[i].controller.controllerName,true);ASSERT_TRUE(node);
+            EXPECT_EQ(node->RequestedPresentations.GetData(),0);EXPECT_EQ(node->ActualPresentations.GetData(),0);
+            EXPECT_EQ(node->CompletedObservations.GetData(),0);EXPECT_FALSE(node->IsPresentationOpen());}
+        // The last initialized target differs from the first scheduled one.
+        // Next must select the first full packet without restarting sessions.
+        EXPECT_EQ(dataset->MatrixData(1,0),.07);const auto request=training.Next();ASSERT_TRUE(request);
+        EXPECT_EQ(request->receiverOrdinal,0u);EXPECT_EQ(dataset->MatrixData(1,0),.08);
+        EXPECT_EQ(environment->GetTime().GetTime(),time);EXPECT_EQ(request->purpose,"CapturingReferences");
+        training.Stop("startup_boundary_verified");Save("different-packet-startup.json",QJsonDocument(training.Report()).toJson());
+    }
     void CompleteScale(unsigned count,bool local,bool different=false,bool mixed=false,
         AxoneLocalFeedbackMode feedback=AxoneLocalFeedbackMode::PhysicalTeacher,
         Normalization normalization=Normalization::SynapseCount,unsigned budget=6,bool requireBank=false,bool forbidBank=false){
@@ -97,6 +119,17 @@ protected:
         EXPECT_TRUE(report["independent_Cal_Test_required"].toBool());EXPECT_FALSE(report["full_P8_accepted"].toBool());
     }
 };
+TEST_F(AxoneArborInterleavedTrainingCheck, DifferentManagedPacketsAreSelectedBeforeSessionInitialization){CheckDifferentPacketStartup(false);}
+TEST_F(AxoneArborInterleavedTrainingCheck, DifferentLocalPacketsAreSelectedBeforeSessionInitialization){CheckDifferentPacketStartup(true);}
+TEST_F(AxoneArborInterleavedTrainingCheck, DifferentMixedPacketsAreSelectedBeforeSessionInitialization){CheckDifferentPacketStartup(false,true);}
+TEST_F(AxoneArborInterleavedTrainingCheck, AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment){
+    auto plan=Plan(2,false,true);AxoneArborInterleavedTraining training("foreign_start_packet",bound,plan);
+    MDMatrix<double> foreign;foreign.Assign(2,1,.02);dataset->MatrixData=foreign;
+    EXPECT_THROW(training.Start(),std::invalid_argument);EXPECT_TRUE(training.RecoveryRequired());
+    EXPECT_EQ(dataset->MatrixData(0,0),.02);EXPECT_EQ(training.Report()["initialized_sessions"].toInt(),0);
+    for(const auto& item:plan)EXPECT_FALSE(model->GetComponentL<NNeuronAxoneTimeLearner>(item.controller.controllerName,true));
+    training.Stop("fixture_closed");
+}
 TEST_F(AxoneArborInterleavedTrainingCheck, OneManagedRecipientReachesTheFreshPassiveBarrier){CompleteScale(1,false);}
 TEST_F(AxoneArborInterleavedTrainingCheck, TwoManagedRecipientsUseTheirDifferentCompletePackets){CompleteScale(2,false,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, FourManagedRecipientsKeepEveryOriginalReferenceFamily){CompleteScale(4,false,true);}
