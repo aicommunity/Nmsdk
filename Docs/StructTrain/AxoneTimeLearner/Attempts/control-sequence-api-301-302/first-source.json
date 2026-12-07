@@ -1,0 +1,30 @@
+{
+  "root_commit": "fbe76d1b068ad06fdecc953387766de831917e1b",
+  "bin_commit": "0d20017287eb27ce998a7778be4d68c8d0fd1ddd",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/native-sequence-300/run-native-sequence-300.py",
+  "entry_record": {
+    "bytes": 33495,
+    "sha256": "763fa61485d528fadcfc22cd71b37b6cba58e10845df11318ec25972cf86b89c"
+  },
+  "packs": [
+    {
+      "name": "native-sequence300-root.pack",
+      "bytes": 290996,
+      "sha256": "ad57fd24213314a6c1d28212116b7bc5e555670a3f1c763bbc7d389becfb070a",
+      "repository_path": "."
+    },
+    {
+      "name": "native-sequence300-bin.pack",
+      "bytes": 5477,
+      "sha256": "b8054f11fc3bb4bba46b86f548579456a06fc5a1398ee56689db2fd59939f660",
+      "repository_path": "Bin"
+    }
+  ],
+  "files": [
+    "Scripts/StructTrain/AxoneTimeLearner/native_sequence_guard.py",
+    "Scripts/StructTrain/AxoneTimeLearner/native_sequence_control_guard.py",
+    "Scripts/StructTrain/AxoneTimeLearner/test_native_sequence_control_guard.py",
+    "Scripts/StructTrain/AxoneTimeLearner/windows_metadata_fence.py",
+    "Scripts/StructTrain/AxoneTimeLearner/Operations/native-sequence-300/register-native-sequence-300.ps1"
+  ]
+}
