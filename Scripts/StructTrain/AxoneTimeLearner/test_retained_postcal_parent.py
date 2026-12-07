@@ -1,5 +1,9 @@
 """Corruption fixtures for the metadata join, not scientific executions."""
 import copy
+import hashlib
+import json
+import os
+from pathlib import Path
 import unittest
 from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
 import retained_postcal_parent as p
@@ -53,7 +57,7 @@ def fixture():
     for key in ('model_executed','new_training','new_calibration','native_execution_verified',
                 'complete_test_attested','classification_attested','new_native_execution_authorized',
                 'missing_samples_reconstructed'): partial[key] = False
-    return [condition, dict(frequency_hz=20000, span_ms=200),
+    return [condition, dict(frequency_hz=20000, nominal_span_ms=200),
             dict(kind='axone_main_evaluation_observation', id=name, complete=False),
             copy.deepcopy(identity), lock, archive, report, partial, physical, records]
 
@@ -122,7 +126,7 @@ class RetainedPostCal(unittest.TestCase):
             with self.assertRaises(ValueError):audit(v)
 
     def test_11_frequency_span_and_source_cannot_change(self):
-        for index, field, value in ((0,'frequency_hz',40000),(1,'span_ms',100),
+        for index, field, value in ((0,'frequency_hz',40000),(1,'nominal_span_ms',100),
                                     (3,'source',{}),(3,'tree_sha256','f'*64)):
             v=fixture();v[index][field]=value
             with self.assertRaises(ValueError):audit(v)
@@ -165,6 +169,17 @@ class RetainedPostCal(unittest.TestCase):
         self.assertEqual(audit(v)['original_reconstruction_field'],'not_recorded_in_prefix_schema')
         v[7].update(kind='axone_retained_noncontiguous_main_evaluation_analysis',schema_version=2)
         with self.assertRaises((ValueError,KeyError)):audit(v)
+
+    def test_18_actual_published_corpus_is_used_without_invented_span_field(self):
+        path=Path(os.environ['AXONE_RETAINED_REAL_CORPUS'])
+        raw=path.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),os.environ['AXONE_RETAINED_REAL_CORPUS_SHA256'])
+        corpus=json.loads(raw)
+        self.assertNotIn('span_ms',corpus)
+        self.assertEqual(corpus['nominal_span_ms'],200)
+        self.assertEqual(corpus['frequency_hz'],20000)
+        values=fixture();values[1]=corpus
+        self.assertTrue(audit(values)['calibration_measurements_verified'])
 
 
 if __name__ == '__main__':unittest.main()

@@ -99,7 +99,7 @@ def audit_documents(condition, corpus, study, imported, lock, archive,
          'same_pretest_classifier_status')
     need(condition['frequency_hz'] == corpus['frequency_hz']
          == lock['identity']['frequency_hz'] == 20000
-         and corpus['span_ms'] == 200,
+         and corpus['nominal_span_ms'] == 200,
          'original_g06_corpus_and_clock')
     need(imported['frequency_hz'] == 20000
          and imported['tree_sha256'] == lock['identity']['tree_sha256']
