@@ -41,7 +41,7 @@ def main(spec):
             resources += [dict(path=str(output), access='write'),
                           dict(path=str(archive), access='read'), dict(path=str(actor), access='read')]
             lease = registry.reserve(spec['job'], resources, ttl_seconds=1200,
-                                     demands=dict(slots=1, memory_bytes=2 * 1024**3,
+                                     demands=dict(slots=1, memory_bytes=spec.get('memory_bytes', 2 * 1024**3),
                                                   disk_bytes=1024**3))
             volumes = {}
             for p in allowed:
