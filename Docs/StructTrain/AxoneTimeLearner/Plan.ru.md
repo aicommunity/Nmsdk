@@ -1,3 +1,6 @@
+Срез337: подготовлен [read-only опрос E:/Y: в интерактивной Task .14](RetainedGroup09AliasQuery-20261207.ru.md).
+Прежний root SMB handle .15 не виден; это не доказывает освобождения alias.
+Опрос не меняет подключения и не повторяет модели. P6 остаётся90/260.
 Принят [parser первичного capture336](FeedbackFirstReferenceArchiveReader-20261207.ru.md):
 22/22,естественный0/allclosed за74,3721197с. Recipe335 и SDK686
 неизменны. Проверка синтетическая; настоящие Native7,seal/quantity
