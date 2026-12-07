@@ -78,7 +78,8 @@ def run(controls):
     assert q['maximum_local_bytes'] == (8 if version == 1 else 24)*GIB
     assert q['maximum_primary_bytes'] == (16 if version == 1 else 0)*GIB
     assert q['memory_bytes'] == 16*GIB
-    assert shutil.disk_usage(BASE).free >= 16*GIB+q['maximum_local_bytes']
+    local_floor = (16 if version == 1 else 64)*GIB
+    assert shutil.disk_usage(BASE).free >= local_floor+q['maximum_local_bytes']
     assert shutil.disk_usage(PRIMARY).free >= 64*GIB+q['maximum_primary_bytes']
     output.mkdir()
     def progress(stage):
@@ -96,7 +97,7 @@ def run(controls):
     local_lease = disk_lease = None; thread = None; stop = threading.Event(); errors = []
     def guard():
         context.checked()
-        assert shutil.disk_usage(BASE).free >= 16*GIB, 'study_build_local_floor'
+        assert shutil.disk_usage(BASE).free >= local_floor, 'study_build_local_floor'
         assert shutil.disk_usage(PRIMARY).free >= 64*GIB, 'study_build_primary_floor'
         local_scopes = (output, sdk, runtime) if version == 1 else (output, sdk, runtime, cache)
         assert sum(_allocated_output_bytes(p) for p in local_scopes if p.exists()) <= q['maximum_local_bytes'], 'study_build_local_ceiling'
@@ -178,13 +179,15 @@ def run(controls):
             assert 'NMSDK_REAL_MAKE_PROGRAM:FILEPATH=/usr/bin/gmake' in profile_text
             assert 'CMAKE_GENERATOR:INTERNAL=Unix Makefiles' in profile_text
             assert 'FETCHCONTENT_SOURCE_DIR_GOOGLETEST:PATH='+str(framework) in profile_text
+            assert 'Qt6_DIR:PATH=/usr/lib/x86_64-linux-gnu/cmake/Qt6' in profile_text
         # The primary SMB mount is noexec. Ninja avoids executing the generated
         # make wrapper there; runnable targets remain on the local filesystem.
         options = [cmake, '-S', str(sdk), '-B', str(cache), '-G', 'Ninja' if version == 1 else 'Unix Makefiles',
             '-DCMAKE_MAKE_PROGRAM='+str(tool), '-DCMAKE_CXX_COMPILER='+compiler,
             '-DCMAKE_BUILD_TYPE=Release', '-DNMSDK_BUILD_PARALLEL_JOBS=2',
             '-DNMSDK_DEPLOY_ROOT='+str(runtime), '-DNMSDK_RESOURCE_ROOT='+str(sdk/'Bin'),
-            '-DBUILD_TESTING=ON', '-DQT_MAJOR=5', '-DQt5_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt5',
+            '-DBUILD_TESTING=ON', '-DQT_MAJOR='+('5' if version == 1 else '6'),
+            '-DQt'+('5' if version == 1 else '6')+'_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt'+('5' if version == 1 else '6'),
             '-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST='+str(framework),
             '-DFETCHCONTENT_UPDATES_DISCONNECTED=ON', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
             '-DNMSDK_FORCE_QT_FROM_VCPKG=OFF', '-DNO_MOTION_CONTROL=ON',
