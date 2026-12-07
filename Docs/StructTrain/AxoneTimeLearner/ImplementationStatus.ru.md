@@ -1,3 +1,16 @@
+Срез308: [полный build306, source307 и точная публикация Native17 приняты](StartupTargetedNative-20261207.ru.md).
+Авторитетная source-ветка work/axone_timelearner/308-startup17-publication,
+Root8bd03ca5c; compiled SDKRootd23db61e/Pulse20ba64b2 не изменён.
+Build0/3459.51с, реальные306 имён присутствуют в сохранённом inventory;
+source12/12 без skips, отдельный runtime23 файла/60010717B принят.
+Точный recipe9559B/SHA256e77bf44204848f04013ffaec05e03baf1343ae44fd9e27027d7c927b366ee276
+опубликован в Bin575f8e3d и независимо сверен с Git. Publisher Job0/37.69с,
+все процессы закрыты,7 SDK сохранены. Повторов build/source12/inventory
+не было. В этот clone зеркалированы только новые технические документы
+и точные квитанции startup-completed-307/startup17-publication-308;
+его собственная история Plan/ImplementationStatus сохранена. Native17
+ещё не исполнен; живая216→13→frozen1+10 и научные очереди неизменны.
+Полная P8 и основная P6 остаются открыты.
 Срез306 после подготовки: [source-preflight и отдельный clone SDK приняты](InterleavedStartupFullSdk-20261207.ru.md).
 Job source0/55.46с,prepare0/144.75с;615 физических файлов и48 дополнительных
 путей проверены,6 прежних SDK сохранены. Новый SDKd23db61e готов;

@@ -1,0 +1,64 @@
+{
+  "kind": "axone_startup_targeted307_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compiler_repeated": false,
+  "inventory_command_repeated": false,
+  "original_build_owner_promoted": false,
+  "runtime_artifacts_accessed": false,
+  "native17_executed": false,
+  "full_P8_accepted": false,
+  "source_tests": {
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "producer_root": "cb3650d2622411c0a478aec9640f71da1a4e8674",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "staged_name": "Run-Server15NativeGate.py",
+      "bytes": 48564,
+      "sha256": "8a98331269191fa03eb188e4ffdba9f910ad5b96da9891fa203bc1706c8d8f29"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/startup_targeted_contract.py",
+      "staged_name": "startup_targeted_contract.py",
+      "bytes": 17867,
+      "sha256": "bf8b12ce11b8b40d3466d9a0df750e68620f95d910c411b5580bc870c2bfd0be"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_startup_targeted_contract.py",
+      "staged_name": "test_startup_targeted_contract.py",
+      "bytes": 5508,
+      "sha256": "25243963d6cdd414a3343e075788b0fa35167819abad9778796323ec85fcdb61"
+    }
+  ],
+  "compiled_root": "d23db61ea8a51d341b88c1be1fb756560437b141",
+  "targeted_ids": [
+    "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment",
+    "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+    "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+    "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+    "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+    "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+    "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+    "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+    "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+    "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+    "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+    "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+    "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+    "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection"
+  ],
+  "parsed_python_sources": 3,
+  "CPP_namespace_unchanged": true,
+  "all_six_previous_SDKs_unchanged": true,
+  "completed_build_and_artifact_admission_still_required": true,
+  "source_only_not_native_execution": true
+}
