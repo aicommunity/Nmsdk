@@ -1,0 +1,46 @@
+{
+  "kind": "TimeLearner_worker4_cleanup_verification",
+  "date": "2026-12-07",
+  "main_pass": {
+    "cases": 586,
+    "catalogue": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/maintenance/2026-12-06/host-4-closed-result-pack-a1.json",
+    "deleted_bytes": 248154523463,
+    "deleted_files": 481045,
+    "free_bytes_after": 255881084928,
+    "host": "4",
+    "kind": "TimeLearner_migrated_source_retirement",
+    "missing": 181,
+    "native_experiments_run": false,
+    "recursive_delete_used": false,
+    "retained": {
+      "nonregular_or_link": 145,
+      "protected_root_or_git_metadata": 9485,
+      "source_not_published_by_retirement": 94285,
+      "working_file": 14072
+    },
+    "schema_version": 1,
+    "source_history_commit": "1ae73c0c8055d3db32786d79a2730c9d8fea9160",
+    "unique_verified_package_objects": 1758
+  },
+  "main_processes_closed": true,
+  "source_review_counts": {
+    "published_source": 89738,
+    "recorded_link": 145,
+    "archived_third_party": 461,
+    "reviewed_external": 3810,
+    "archived_generated_build_source": 276
+  },
+  "new_unpublished_project_source_found": false,
+  "body_observations": 286,
+  "body_sha256_matches_archive_checked": true,
+  "generated_build_sources_manually_reviewed": 36,
+  "tail_pass_state": "running",
+  "tail_cases": 72,
+  "tail_last_observed": {
+    "cases": 6,
+    "free_bytes": 255943237632
+  },
+  "global_cleanup_complete": false,
+  "existing_user_source_trees_not_switched": true,
+  "new_native_calls": 0
+}
