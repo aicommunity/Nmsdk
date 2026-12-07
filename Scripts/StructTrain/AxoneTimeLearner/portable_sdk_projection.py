@@ -4,13 +4,13 @@ import shutil
 import subprocess
 
 
-def copy_current_sdk(source,target,closure,*,git_program,inventory,functional,maximum_bytes,temporary):
+def copy_current_sdk(source,target,closure,*,git_program,inventory,functional,maximum_bytes,temporary,io_path):
     source,target,temporary=map(Path,(source,target,temporary))
     before=inventory(source);files=functional(before)
     assert not target.exists() and not temporary.exists()
     target.mkdir();temporary.mkdir()
     for name in files:
-        dest=target/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/name,dest)
+        dest=io_path(target/name);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(io_path(source/name),dest)
     assert functional(inventory(target))==files
 
     def run(repo,*args):
@@ -32,7 +32,7 @@ def copy_current_sdk(source,target,closure,*,git_program,inventory,functional,ma
         def local(*args):
             return subprocess.check_output([str(git_program),'--git-dir='+str(meta),'--work-tree='+str(dest),*args],creationflags=0x08000000)
         local('config','core.bare','false');local('config','core.worktree','..');local('config','core.filemode','false')
-        for key,allowed,default in (('core.autocrlf',{'true','false','input'},'false'),('core.eol',{'lf','crlf','native'},'native'),('core.ignorecase',{'true','false'},'false')):
+        for key,allowed,default in (('core.autocrlf',{'true','false','input'},'false'),('core.eol',{'lf','crlf','native'},'native'),('core.ignorecase',{'true','false'},'false'),('core.longpaths',{'true','false'},'false')):
             result=subprocess.run([str(git_program),'-C',str(origin),'config','--get',key],capture_output=True,creationflags=0x08000000)
             assert result.returncode in (0,1)
             value=result.stdout.decode().strip() if result.returncode==0 else default

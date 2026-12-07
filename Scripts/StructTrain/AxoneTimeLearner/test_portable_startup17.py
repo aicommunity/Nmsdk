@@ -1,6 +1,11 @@
 """Artifact-shape fault cases; these fixtures never stand in for neural data."""
 import copy
+import os
+from pathlib import Path
+import shutil
+import tempfile
 import unittest
+from unittest import mock
 import portable_startup17 as p
 
 
@@ -19,6 +24,34 @@ def value():
 
 
 class Contract(unittest.TestCase):
+    def test_long_archive_member_is_bounded_without_truncating_real_paths(self):
+        name='sdk/'+('/'.join(['a'*50]*6))+'/probe.json'
+        self.assertGreater(len(name),260)
+        self.assertEqual(p.member(name)[0],'sdk')
+        for invalid in ('sdk/'+'a'*256,'sdk/'+('/'.join(['a'*100]*11))):
+            with self.subTest(path_length=len(invalid)),self.assertRaises(ValueError):p.member(invalid)
+    def test_inventory_and_hash_preserve_a_real_long_windows_file(self):
+        if os.name!='nt':self.skipTest('actual extended Windows path fixture')
+        root=Path(tempfile.mkdtemp())
+        try:
+            name='/'.join(['long-path-fixture-'+str(i)+'x'*35 for i in range(6)])+'/probe.json'
+            path=p.io_path(root/name);path.parent.mkdir(parents=True);path.write_bytes(b'actual-long-path-fixture\n')
+            self.assertGreater(len(str(root/name)),300)
+            actual=p.inventory(root)
+            self.assertEqual(set(actual),{name})
+            self.assertEqual(actual[name],p.record(path))
+        finally:shutil.rmtree(p.io_path(root))
+    def test_inventory_retains_empty_regular_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'empty';path.write_bytes(b'')
+            self.assertEqual(p.inventory(temporary)['empty']['bytes'],0)
+    def test_inventory_cannot_silently_drop_an_unreadable_entry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            entry=mock.Mock();entry.path=str(Path(temporary)/'unreadable')
+            entry.is_dir.return_value=False;entry.is_file.return_value=False
+            scanned=mock.MagicMock();scanned.__enter__.return_value=iter([entry])
+            with mock.patch.object(p.os,'scandir',return_value=scanned),self.assertRaisesRegex(ValueError,'source_entry_kind'):
+                p.inventory(temporary)
     def test_exact_shape_is_staging_only(self):self.assertEqual(p.validate(value())['targeted_count'],17)
     def test_path_escape_and_absolute_paths_are_rejected(self):
         for name in ('sdk/../outside','/sdk/a','sdk/C:/a','sdk/a\\b','sdk//a','sdk/./a'):
