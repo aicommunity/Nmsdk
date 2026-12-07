@@ -104,3 +104,21 @@ Task AX317-Startup17-Native-n14-01 стартовал в интерактивн�
 На этом наблюдении он проверял полный inventory; фактический Native17
 ещё не наблюдался. Результат дальнейшего gate устанавливается по
 реальному процессу и закрытым первичным документам, а не по Task state.
+
+## Наблюдавшийся физический старт
+
+После полного preflight реально стартовал Test_PulseLib_StorageComponents.exe:
+PID14708, creation_filetime134411160332300254, собственный runtime
+C:/Projects/nmsdk-axone-runtimes/d23db61e-startup17-n14-01.
+Job Local\\TimeLearner-0e23fc17-60b2-4a3f-a169-7fb44d527cd7 имеет
+memory_bytes8589934592/maximum_processes8. Его identity и применённые
+limits получены из штатного backend. Runtime fingerprint
+6595e2a9133327bdc818b24adf3dd006980cbbd24b530d64590630bf04ba423e.
+Внешний owner сохраняет прежний10GiB/32/87000с.
+
+В Attempts/portable-native-317-start сохранены7 технических файлов18524B:
+фактические process identities/limits, полный preflight, runtime manifest
+и постоянная отметка первого запуска. Это свидетельство старта,
+не закрытия, успешных17 assertions или полной научной P8. Действующий
+Native не перезапускается; его консолидация, seal/accounting и независимый
+engineering reader выполняются после подтверждённого закрытия Job.
