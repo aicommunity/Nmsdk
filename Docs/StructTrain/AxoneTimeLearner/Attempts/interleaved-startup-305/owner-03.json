@@ -1,0 +1,41 @@
+{
+  "kind": "axone_interleaved_startup305_source_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-e8e93f1b-bf26-498e-8f98-ba2a66d593d9",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410921895403660",
+      "exit_filetime": "134410924473798158",
+      "kernel_time_100ns": "10937500",
+      "user_time_100ns": "9375000"
+    },
+    "job_pids_after_main_signal": [
+      9056
+    ],
+    "descendants_at_main_exit": [
+      9056
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 258.1671986000147
+  },
+  "verification": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved-startup305-source-03\\verification.json",
+    "bytes": 53906,
+    "sha256": "24ad639a0a571332dff57c6295d0229f84eeead660fd08f686182c561e569df1"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-interleaved-startup-305-03.py\", line 262, in main\n    assert job['execution'] == 'completed' and job['validity'] == 'valid' and job['returncode'] == 0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
