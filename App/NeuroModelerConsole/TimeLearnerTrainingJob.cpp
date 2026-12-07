@@ -140,7 +140,7 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         solo,compositeArchive,revision,evidence->NativeTrials(),evidence->SampledFrames(),false,publication?&*publication:nullptr));
     return execution=="completed"?0:2;
 }
-template<class Owner> int Execute(const Job& job,const QString& output,const bool preflight=false)
+template<class Owner> int Execute(const Job& job,const QString& output,const bool preflight=false,const bool numericalAdmission=false)
 {
     const auto frequency=job.configuration.model.frequencyHz;
     return WithFreshOwner<Owner>(job.ownerClass,frequency,"TrainingOwner",[&](auto,auto environment,auto model,auto owner) {
@@ -190,7 +190,10 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         else ValidateBoundedTrainingInputs(plan.protocol,plan.search,parameters);
         NMSDK::TimeLearner::RequireNativeCalculationSchedule(*owner);
         const auto integration=AssessNativeIntegration(neuron,source->Amplitude.GetData());
-        Require(integration.valid,integration.reason.c_str());
+        // The separate read-only admission operation preserves a rejected
+        // numerical model as evidence. Ordinary preflight/Train retain their
+        // existing strict rejection and never calculate an unsafe channel.
+        Require(integration.valid || numericalAdmission,integration.reason.c_str());
         const auto& control=owner->NativeTrainingController();
         Require(environment->GetTime().GetDoubleTime()==preparationBegin &&
             control.State()==NativeTrainingState::Idle && control.IssuedReferenceProbes()==0 &&
@@ -209,12 +212,12 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             for(const auto& channel:integration.channels)channels.append(QJsonObject{
                 {"path",QString::fromStdString(channel.path)},
                 {"maximum_conductance",channel.maximumConductance},{"maximum_step_gain",channel.maximumStepGain}});
-            Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,{{"kind","timelearner_native_preflight_execution"},{"schema_version",1},
+            Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,{{"kind",numericalAdmission?"timelearner_native_numerical_admission_execution":"timelearner_native_preflight_execution"},{"schema_version",1},
                 {"execution","completed"},{"job_sha256",job.document["sha256"]},{"model_revision",initial["sha256"]},
                 {"model_ticks",0},{"frequency_hz",double(frequency)},{"model_time_begin",preparationBegin},
                 {"model_time_end",environment->GetTime().GetDoubleTime()},{"training_started",false},
                 {"controller_state",NativeTrainingStateName(control.State())},{"reference_probes",0},{"observed_probes",0},
-                {"integration",QJsonObject{{"valid",true},{"reason",""},{"channels",channels}}},
+                {"integration",QJsonObject{{"valid",integration.valid},{"reason",QString::fromStdString(integration.reason)},{"channels",channels}}},
                 {"artifacts",artifacts},{"evaluation_verdict",QJsonValue(QJsonValue::Null)}},
                 {},QJsonValue(QJsonValue::Null),initial["sha256"],0,0,true));
             return 0;
@@ -323,4 +326,11 @@ int RunTimeLearnerPreflightJob(const QString& input,const QString& output)
         return job.configuration.model.branch?Execute<NNeuronTimeLearnerBranch>(job,output,true):
             Execute<NNeuronTimeLearner>(job,output,true);}
     catch(const std::exception& error){std::cerr<<"TimeLearner preflight job: "<<error.what()<<'\n';return 2;}
+}
+int RunTimeLearnerNumericalAdmissionJob(const QString& input,const QString& output)
+{
+    try{const auto job=Read(input);Require(!output.isEmpty(),"job_output_required");
+        return job.configuration.model.branch?Execute<NNeuronTimeLearnerBranch>(job,output,true,true):
+            Execute<NNeuronTimeLearner>(job,output,true,true);}
+    catch(const std::exception& error){std::cerr<<"TimeLearner numerical admission job: "<<error.what()<<'\n';return 2;}
 }
