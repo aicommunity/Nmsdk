@@ -38,3 +38,25 @@ post-Cal graph/lock/typed identities, исходный b80 archive graph auditor
 admission памяти: в audit-worker до архивного I/O явно требуется4ГиБ
 доступной физической памяти и64ГиБ свободного диска. Первоначальная
 подготовкаa0d5cb2d не запускалась; исправление сделано до регистрации.
+
+## Фактический запуск
+
+Source330aa62370da43acf2d2a693e739ad605716b472 и
+Bin55be0c1021471ee984a9b267b5c53f83cce7146b опубликованы до запуска.
+Подготовленный a0d-снимок source.json/entry сохранён отдельно на .15;
+его Task/owner/output не создавались. Перед регистрацией финального
+AX355-PostCal-Full-g06-n15-01 проверены транспортные hashes, три AST
+и настоящий formatted wrapper в ValidateOnly. Run1/Hidden/PT0S.
+
+Parent13296/creation134411600018857853 и
+worker16756/creation134411600036310631 подтверждены живыми23:35:23UTC
+7 декабря. Проверки публикации, квалификации354, закрытия353 и начального
+admission пройдены: полный audit инициализировал verification и читает
+первый архив. Finished/complete=false, подтверждённых случаев пока0/10.
+Сами модели и численные readbacks не рассчитываются повторно.
+
+В Attempts/control-progress355 сохранены8 компактных файлов/30005байт
+с transport manifest: закрытый отрицательный353, действительные source/
+protocol355 и живой owner/verification/kernel snapshot. Байты совпадают
+в обеих локальных копиях; прежние snapshots в354 остаются историческими.
+Текущая P6 и ожидающий first-reference347 не менялись.
