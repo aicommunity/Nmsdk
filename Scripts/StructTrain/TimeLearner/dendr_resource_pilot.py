@@ -82,6 +82,11 @@ def run(controls, *, preflight=False):
     require(gates['numerics']['validity'] == 'valid' and len(gates['numerics']['cases']) == 16 and
         all(r['validity'] == 'valid' for r in gates['numerics']['cases']) and
         gates['resolution']['all_declared_profiles_admitted'], 'pilot_frequency_gate_missing')
+    require(gates['resources']['validity'] == 'valid' and gates['resources']['full_runner_and_loaded_files_checked'] and
+        gates['resources']['source_unchanged'] and gates['resources']['recorded_kernel_peak_bytes'] >=
+        gates['resources']['maximum_fixture_allocation_bytes'] and gates['reservations']['validity'] == 'valid' and
+        gates['reservations']['tests'] == 7 and gates['reservations']['failures'] == gates['reservations']['errors'] ==
+        gates['reservations']['skipped'] == 0, 'pilot_resource_protocol_gate_missing')
     prefix = condition['id'].rsplit('_b2048_f', 1)[0]+'_b128_b-f'+str(corpus['frequency_hz'])
     numerical = next(r for r in gates['numerics']['cases'] if r['id'] == prefix)
     require(numerical['numerical_status'] == 'admissible' and numerical['model_revision'] == q['initial_model_revision'],
