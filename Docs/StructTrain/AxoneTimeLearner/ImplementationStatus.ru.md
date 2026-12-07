@@ -1,3 +1,11 @@
+P6: принято100/260 после закрытия g11 — все десять case reader_complete=true,
+finalizer complete=true,31443байта/SHA256
+2bf79ef3f8d6ca4922c87352c80f4e335563e406c49aad434599aafced49f826.
+G09 проходит обычный reader; transport-complete8974байта/SHA256
+bec6ffd2c9efe40fe2c6f102b0bd2a93107811611eb6ff84f257b6e6fadd07fd.
+Сборка333 слинковала обязательные351 ID/7 gain-условий,но Job и observer
+ещё не закрыты. Следующий шаг .14 — новый экземпляр неизменённого poller236
+со свежим output,после проверки старых permanent claims; они не повторяются.
 Принята [консолидация338](RetainedGroup09Recovery338-20261207.ru.md):
 10 Native/10040 файлов/2285634263байта сверены,Job естественный0/allclosed
 за1096,6324902с. E: освобождён,Y: неизменен,старая ошибка сохранена.
