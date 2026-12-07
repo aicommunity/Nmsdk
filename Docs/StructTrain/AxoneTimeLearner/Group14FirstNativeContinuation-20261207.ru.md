@@ -47,3 +47,37 @@ Task UserInteractive/RunLevel0 скрыта и имеет PT0S, чтобы её 
 после проверки полных копий; штатные seal/quantity/full-reader остаются
 обязательными. Возобновление poller выполняется отдельно после закрытия
 этого controller; четыре прежних poller claims сохраняются.
+
+## Фактический запуск346
+
+Первое формирование Task отказало до регистрации из-за фигурных скобок
+в -f шаблоне. Предыдущая декларация и отказ сохранены; f3b41e442 добавил
+ValidateOnly с parser готового wrapper. До исправления Task/wrapper/owner/
+registry/claim отсутствовали. После исправления проверка прошла без регистрации.
+
+Task AX346-First-Native-g14-n14-01 зарегистрирована UserRun0/PT0S.
+Coordinator PID19784/creation134411470975954634. Квалификация:
+18/18,failures0/errors0/skipped0,Job1a3a2f09-f608-40ea-b3be-799a8db69308,
+PID13452/creation134411470983548934/exit134411471221999020,
+23,8581319с,естественный0/allclosed,без принудительного завершения.
+Численная приёмка подтверждена; исходники и десять готовых runtime сохранены.
+Proof1369байт/SHA49c6f7406c7ff0c9228ca2858333d4fa8b723538317286e29f164cc45a62f9ec.
+
+После повторной проверки памяти и O_EXCL claim фактически запущены десять
+C++ Native140–149. В snapshot20:06:17UTC все десять PID/creation совпадают
+с их owned-process.json и имеют379–380с CPU. Это живое исполнение,не итог
+приёмки и не подтверждение научного качества. Snapshot и точные identity
+файлы сохранены в Attempts/g14-first-native346-live. Статус capture/seal и
+полнота независимого чтения устанавливаются после закрытия процессов.
+
+Исторический1221байт/result.json остался с исходным SHA b4411dff… .
+Четыре poller claims не удалены. Новые Native не повторяют старый расчёт:
+до этого все десять primary.started и Native outputs отсутствовали.
+После закрытия coordinator выполняет bounded консолидацию на .15; затем
+потребуется отдельно вернуть неизменённый poller в новом output.
+
+Параллельно .15 завершила все десять reader g09: finalizer complete=true,
+all_owned_native_jobs_closed=true,в каждой строке native_accounted,
+transport_audit_complete и reader_complete=true. Finalizer31421байт/
+SHAda761555310b6caefa5045e713aea78613f631f8a0e0ee331bb6bc76a18561dd.
+Основной принятый P6 теперь110/260. Это не включает действующие g12/g13/g14.
