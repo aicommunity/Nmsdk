@@ -135,6 +135,11 @@ TEST_F(AxoneArborRecognitionCaptureCheck, ACompletedWindowIdentityCannotBeReused
     const auto b=Arbor(2);const auto plan=Plan(b);AxoneArborRecognitionCapture capture;capture.Queue(b,plan);model->Reset();capture.Begin();
     ASSERT_TRUE(Drain(capture).captureComplete);EXPECT_THROW(capture.Queue(b,plan),std::invalid_argument);
 }
+TEST_F(AxoneArborRecognitionCaptureCheck, AReinitializedNativeZoneCannotReuseTheQueuedObservation){
+    const auto b=Arbor(2);AxoneArborRecognitionCapture capture;capture.Queue(b,Plan(b));
+    auto zone=b.receivers[1].receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+    zone->UnInit();zone->Init();model->Reset();EXPECT_THROW(capture.Begin(),std::invalid_argument);EXPECT_FALSE(capture.Running());
+}
 class AxoneArborRecognitionM4Check:public AxoneArborSharedM4Check {};
 TEST_P(AxoneArborRecognitionM4Check, CapturesTheOriginalM4PacketForAllActualReceivers){
     auto physical=JointRequest(arbor,"historical_m4_native_capture");physical.sourceIsi.clear();physical.expectedSourceTicks.clear();physical.endTick=30000;

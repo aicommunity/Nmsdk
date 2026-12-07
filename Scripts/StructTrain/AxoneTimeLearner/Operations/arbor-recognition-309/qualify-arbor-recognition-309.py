@@ -21,13 +21,13 @@ D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\d23db61e')
 BUILD = Path(r'C:\Projects\nmsdk-axone-builds\d23db61e-axone-startup-release-01')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN = C/'arbor-recognition309-source-01'
-OWNER = C/'arbor-recognition309-owner-01'
-OUT = D/'Reviews/arbor-recognition309-source-01'
+OWN = C/'arbor-recognition309-source-02'
+OWNER = C/'arbor-recognition309-owner-02'
+OUT = D/'Reviews/arbor-recognition309-source-02'
 BASE_ROOT = 'd23db61ea8a51d341b88c1be1fb756560437b141'
 BASE_PULSE = '20ba64b25c398c3c7c57d77d3eebcd8b6073463e'
-PULSE = '1c380b5ae1f921d82859c8a88fb59ed7a1f3096c'
-PROTO = 'Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-recognition-capture-source-v1.json'
+PULSE = '7b6f3e48f74b2a31f08a3163866ec966764ced57'
+PROTO = 'Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-recognition-capture-source-v2.json'
 CORE = 'Libraries/Nmsdk-PulseLib/Core/'
 UNIT = 'Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp'
 INC = 'Tests/Integration/Support/AxoneArborRecognitionCaptureChecks.inc'
@@ -156,9 +156,10 @@ def worker():
             records.append(dict(workspace_path=name, **record(path)))
         raw = git(CACHE/'Bin', 'show', own['bin_commit']+':'+PROTO);protocol = json.loads(raw)
         assert not protocol['runtime_execution_allowed'] and protocol['new_pulse_source']==PULSE
-        assert protocol['CPP_namespace_files']==618 and protocol['requested_native_fixture_count']==33
+        assert protocol['CPP_namespace_files']==618 and protocol['requested_native_fixture_count']==34
+        assert protocol['queued_native_zone_identity_required'] is True
         names = re.findall(r'TEST_F\(AxoneArborRecognitionCaptureCheck,\s*(\w+)\)', (source/INC).read_text())
-        assert names==protocol['fixed_M2_fixture_names'] and len(names)==len(set(names))==23
+        assert names==protocol['fixed_M2_fixture_names'] and len(names)==len(set(names))==24
         assert (source/INC).read_text().count('TEST_P(AxoneArborRecognitionM4Check,')==1
         assert '#include "../Support/AxoneArborRecognitionCaptureChecks.inc"' in (source/UNIT).read_text()
         for span in (25,50,100,200,480):
@@ -177,7 +178,7 @@ def worker():
         parser = module('arbor309_argv', SDK/'Scripts/StructTrain/AxoneTimeLearner/Run-Server15ArborSyntaxPreflight.py')
         helper = module('arbor309_retained_syntax', source/HELPER);helper.SDK=SDK;helper.REVIEW=OUT
         state.update(producer_root=root, pulse_source=PULSE, bin_commit=own['bin_commit'], source_records=records,
-                     CPP_namespace_files=618, native_fixture_count=33, linked_or_executed_native_fixture_count=0,
+                     CPP_namespace_files=618, native_fixture_count=34, linked_or_executed_native_fixture_count=0,
                      retained_cache=cache_before, retained_build_ninja=ninja_before, phase='actual_two_unit_syntax')
         save(OUT/'verification.json', state)
         for target, template in ((CORE+NEW[1], CORE+'TimeLearner/AxoneRecognitionCapture.cpp'), (UNIT, UNIT)):
@@ -209,7 +210,7 @@ def main():
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_arbor_recognition309_source_owner', finished=False, complete=False, models_executed=False)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=D/'Reviews/arbor-recognition309-job-01', memory_bytes=3*1024**3,
+                         output=D/'Reviews/arbor-recognition309-job-02', memory_bytes=3*1024**3,
                          maximum_processes=16, maximum_wall_seconds=2400) as owned:
             job=owned.wait()
         state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'), **record(OUT/'verification.json'))

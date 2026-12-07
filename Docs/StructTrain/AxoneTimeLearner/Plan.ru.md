@@ -1,3 +1,10 @@
+Срез309/v2: [совместный native observer уточнён по use-identity](ArborRecognitionCapture-20261207.ru.md).
+Первая ревизия прошла обе /Zs; её owner ещё ожидает свой compiler auxiliary.
+Для границы Queue→Reset→Begin добавлена проверка точных source/LTZone
+objects,24-й M=2 тест. Актуальны Pulse7b6f3e48/Bin67cdbdb0,34=24+10
+Native-сценариев при прежнем namespace618. Новая ревизия требует отдельной
+source-попытки02; прежние source/Native/Train не переписываются и не
+повторяются ради метаданных. Научные P8 и основная P6 ещё открыты.
 Срез309: [добавлен совместный native capture для научных Cal/Test P8](ArborRecognitionCapture-20261207.ru.md).
 Один физический проход записывает все получатели, реальные Generator/LTZone
 histories и LTZone.Potential; метки не выбирают входные спайки. Полный Reset
