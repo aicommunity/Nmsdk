@@ -1,0 +1,29 @@
+{
+  "kind": "axone_closed_authority_metadata_recovery",
+  "schema_version": 1,
+  "original_authority": "peer-main-queue272-authority-n15-01",
+  "original_authority_must_be_terminal": true,
+  "source_tests_required": 14,
+  "positive_source_qualification_required": true,
+  "runtime_execution_allowed": true,
+  "metadata_only": true,
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "scientific_producer_root": "2d04f864c50668c291dc60a165a0fe94d2f7835a",
+  "original_native_retries_allowed": false,
+  "training_repeated": false,
+  "g06_technical_uncertainty_preserved": true,
+  "maximum_nodes": 3,
+  "maximum_readers": 2,
+  "maximum_outer_memory_bytes": 12884901888,
+  "maximum_outer_processes": 64,
+  "original_observation_deadline_unix": 1797738443.414,
+  "closure_grace_seconds": 1800,
+  "atomic_replace_retry_seconds": 5,
+  "atomic_replace_retry_winerrors": [
+    5,
+    32,
+    33
+  ],
+  "new_publication_overwrite_allowed": false,
+  "full_numeric_reading_still_required": true
+}

@@ -1,0 +1,111 @@
+{
+  "kind": "axone_closed_queue299_launch_readmission",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "Native_repeated": false,
+  "authority_started": false,
+  "old_source_tests_repeated": false,
+  "original_result_modified": false,
+  "new_outer_wall_checks": 3,
+  "actual_old_authority_closure": {
+    "task_state": 3,
+    "last_task_result": 1,
+    "matching_processes": [],
+    "utc": "2026-12-07T03:11:08.5950099Z"
+  },
+  "producer_root": "8425a6c40bb49066b34d1d4b5e8e947673725c1b",
+  "source_accepted": true,
+  "source_files": 7,
+  "tests": {
+    "tests_run": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "retained14_origin": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\closed-queue299-source-01\\verification.json",
+    "bytes": 3576,
+    "sha256": "ced36a8045169ec732e187b411e74a77d4c375e3376615fa5c09926ec77e9b3e"
+  },
+  "predecessor": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue272-authority-n15-01\\result.json",
+    "bytes": 166441,
+    "sha256": "77b29bb9f58d33d224229393601f6f3b74a51afa43b6677d4723f323ec3a2c0f"
+  },
+  "retained_dispatch_tickets": {
+    "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\n15\\g06.json": {
+      "bytes": 1197,
+      "sha256": "5803dd1315ef5b47d07f66443ba4d81c2796dc12b7b02d2045f0940ec0825aeb"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\n08\\g05.json": {
+      "bytes": 1191,
+      "sha256": "0771757c2d46b9202a700835488fe9098e5c0fa95c85475f4fa8a12833ab7900"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\n08\\g08.json": {
+      "bytes": 1178,
+      "sha256": "733f04e85ede250f7b9f5c166a7b1f9da8fd62e0cbd08fec4ef684adb809826f"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\n08\\g10.json": {
+      "bytes": 1182,
+      "sha256": "76b8491f70408e3855d12db393e5935e5362ff62d84696c60c9ef7ea67460b43"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\n14\\g04.json": {
+      "bytes": 1183,
+      "sha256": "dd4bd5917448157d5846ae510db99b05028f826ea073bccea3e0290b4efa1d57"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\n14\\g07.json": {
+      "bytes": 1199,
+      "sha256": "8ea1e642e02daf0b14bfe110af838051453ecfe84859ee3d43a1c2db23c6bbe8"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\n14\\g09.json": {
+      "bytes": 1181,
+      "sha256": "0a9ee869c4edb5783690b2373d193bbb9685d5f12c202232b27558194df5e775"
+    }
+  },
+  "completed_numeric_groups": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+  ],
+  "all_existing_conditions_retained": true,
+  "g06_retry_permitted": false,
+  "previous_runtime_failure": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\closed-queue299-runtime-owner-01\\result.json",
+    "bytes": 1651,
+    "sha256": "439c6fb75cae8d2ccd5f2c87b4d8c1ce7670d962d1663edc57bd72e48a06bf07"
+  },
+  "first_failure_before_any_worker_created": true,
+  "original_sdk_and_controller_unchanged": true,
+  "original_fourteen_day_observation_deadline_preserved": true,
+  "separate_metadata_session_maximum_wall_seconds": 604800,
+  "unqualified_cli_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-ff422215-a941-41e9-ac49-3148e23500d2",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410866687317932",
+      "exit_filetime": "134410866688473278",
+      "kernel_time_100ns": "312500",
+      "user_time_100ns": "312500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.20011269999668002
+  }
+}
