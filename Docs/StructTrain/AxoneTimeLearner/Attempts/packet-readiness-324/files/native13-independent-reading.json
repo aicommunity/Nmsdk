@@ -1,0 +1,76 @@
+{
+    "native_repeated":  false,
+    "kind":  "axone_closed_native13_small_independent_reading",
+    "passed":  7,
+    "failed":  6,
+    "skipped":  0,
+    "input_records":  {
+                          "native-gate\\native.xml":  {
+                                                          "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\native-gate\\native.xml",
+                                                          "sha256":  "6745d789e26c6cc358f20531b9a89fcb4f4b7a1565da8620339858fbfdd70281",
+                                                          "bytes":  7168
+                                                      },
+                          "native-gate\\process\\owned-process.json":  {
+                                                                           "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\native-gate\\process\\owned-process.json",
+                                                                           "sha256":  "e11436d614c9692abc6ca0ded80bb0b0ab08a618d825649b508ceb1b22a98f69",
+                                                                           "bytes":  405
+                                                                       },
+                          "source-protocol.json":  {
+                                                       "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\source-protocol.json",
+                                                       "sha256":  "0654fef60e873fb52945e69f10bf0029e793855584e19bda978ccec2c6ff40dc",
+                                                       "bytes":  13652
+                                                   },
+                          "native-gate\\process\\result.json":  {
+                                                                    "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\native-gate\\process\\result.json",
+                                                                    "sha256":  "baedd603165637e0cda8a875b2fd3531e747a8773d0e1df2907bf67666f34cea",
+                                                                    "bytes":  1143
+                                                                },
+                          "gate-specification.json":  {
+                                                          "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\gate-specification.json",
+                                                          "sha256":  "3a6214830551cf9bc22620d895e08a1b13114bcdfc5433c46a026afe0004bebd",
+                                                          "bytes":  1801
+                                                      },
+                          "result.json":  {
+                                              "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\result.json",
+                                              "sha256":  "f50a7953a51e8d1e6315e12d9d83a3b57d965040e17ceba0b7f89582eeaccb24",
+                                              "bytes":  1530
+                                          }
+                      },
+    "tests":  13,
+    "original_negative_outcome_preserved":  true,
+    "full_P8_accepted":  false,
+    "models_executed":  false,
+    "failures":  [
+                     {
+                         "assertion_count":  1,
+                         "test_id":  "AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+                         "first_message":  "unknown file\nC++ exception with description \"private_managed_next\" thrown in the test body.\n"
+                     },
+                     {
+                         "assertion_count":  1,
+                         "test_id":  "AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+                         "first_message":  "unknown file\nC++ exception with description \"private_managed_next\" thrown in the test body.\n"
+                     },
+                     {
+                         "assertion_count":  1,
+                         "test_id":  "AxoneArborInterleavedTrainingCheck.ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+                         "first_message":  "unknown file\nC++ exception with description \"arbor_interleaved_failed_participant\" thrown in the test body.\n"
+                     },
+                     {
+                         "assertion_count":  1,
+                         "test_id":  "AxoneArborInterleavedTrainingCheck.ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+                         "first_message":  "unknown file\nC++ exception with description \"arbor_interleaved_failed_participant\" thrown in the test body.\n"
+                     },
+                     {
+                         "assertion_count":  1,
+                         "test_id":  "AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain",
+                         "first_message":  "unknown file\nC++ exception with description \"managed_fixture_invalid_physical_measurement\" thrown in the test body.\n"
+                     },
+                     {
+                         "assertion_count":  1,
+                         "test_id":  "AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain",
+                         "first_message":  "unknown file\nC++ exception with description \"managed_fixture_invalid_physical_measurement\" thrown in the test body.\n"
+                     }
+                 ],
+    "complete":  true
+}
