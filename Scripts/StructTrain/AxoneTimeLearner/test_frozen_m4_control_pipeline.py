@@ -16,7 +16,8 @@ class FrozenControlPipeline(unittest.TestCase):
             parent_pid=22,python=dict(path='python.exe'),job_name=self.identity['job_name'])
         self.limits=dict(flags=0x2000|0x200|0x8,memory_bytes=24*1024**3,maximum_processes=64,peak_job_memory_bytes=1024**2)
     def check(self):p.validate_outer_envelope(self.request,self.identity,self.actual,self.limits,11,22,self.owner,self.root,self.entry)
-    def test_exact_bound_outer_job_is_accepted(self):self.check()
+    def test_exact_bound_outer_job_is_accepted(self):
+        self.check();self.actual['executable']='PYTHON.EXE';self.check()
     def test_dynamic_peak_is_observed_without_changing_the_limit(self):
         self.limits['peak_job_memory_bytes']=2*1024**2
         self.check()

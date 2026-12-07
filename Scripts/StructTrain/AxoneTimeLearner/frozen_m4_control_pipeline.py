@@ -107,7 +107,7 @@ def validate_outer_envelope(request,identity,actual,limits,pid,sequence_pid,sequ
         'outer_exact_entry_and_arguments')
     need(type(sequence_pid) is int and sequence_pid>0 and request['parent_pid']==sequence_pid,'outer_actual_sequence_parent')
     need(identity['pid']==pid and identity['creation_filetime']==actual['creation_filetime'] and
-        identity['executable']==actual['executable'] and request['python']['path']==actual['executable'],
+        Path(identity['executable'])==Path(actual['executable']) and Path(request['python']['path'])==Path(actual['executable']),
         'outer_process_identity')
     need(request['job_name']==identity['job_name'] and re.fullmatch(r'Local\\AxoneWorker-[0-9a-f-]{36}',request['job_name']),
         'outer_job_binding')
