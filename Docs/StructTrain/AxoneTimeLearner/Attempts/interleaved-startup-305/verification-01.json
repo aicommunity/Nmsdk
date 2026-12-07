@@ -1,0 +1,12 @@
+{
+  "kind": "axone_interleaved_startup305_source_and_syntax",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "native_tests_executed": false,
+  "object_files_emitted": false,
+  "runtime_linked": false,
+  "full_P8_accepted": false,
+  "syntax": [],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-interleaved-startup-305.py\", line 114, in worker\n    old_tests, tests = tree(CACHE, ROOT_BASE, 'Tests/Integration'), tree(CACHE, root, 'Tests/Integration')\n                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-interleaved-startup-305.py\", line 75, in tree\n    for row in git(repo, 'ls-tree', '-r', '-z', commit, '--', prefix).split(b'\\0'):\n               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-interleaved-startup-305.py\", line 69, in git\n    return subprocess.check_output([str(GIT), '-c', 'gc.auto=0', '-c', 'maintenance.auto=false',\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                   '-C', str(repo), *args], creationflags=0x08000000)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 473, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\Common7\\\\IDE\\\\CommonExtensions\\\\Microsoft\\\\TeamFoundation\\\\Team Explorer\\\\Git\\\\cmd\\\\git.exe', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-C', 'C:\\\\Projects\\\\nmsdk-axone-timelearner', 'ls-tree', '-r', '-z', '4860e3b1db0ddcc8705e8ba00d5b626109b4389d', '--', 'Tests/Integration']' returned non-zero exit status 128.\n"
+}
