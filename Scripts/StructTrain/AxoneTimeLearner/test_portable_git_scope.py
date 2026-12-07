@@ -32,8 +32,12 @@ class SparseScope(unittest.TestCase):
             path=self.target/name;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(self.source/name,path)
 
     def run_git(self,repo,*args):
-        return subprocess.check_output([self.git,'-c','core.hooksPath='+str(self.root/'no-hooks'),'-C',str(repo),'--work-tree='+str(repo),*args],stderr=subprocess.PIPE,
-            creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        try:
+            return subprocess.check_output([self.git,'-c','core.hooksPath='+str(self.root/'no-hooks'),'-C',str(repo),
+                '--git-dir='+str(repo/'.git'),'--work-tree='+str(repo),*args],stderr=subprocess.PIPE,
+                creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        except subprocess.CalledProcessError as error:
+            raise RuntimeError(error.stderr.decode('utf-8',errors='replace')) from error
 
     def test_exact_original_sparse_flags_and_working_bytes_are_preserved(self):
         self.assertIn(b'omit/absent.txt',self.run_git(self.target,'status','--porcelain','--untracked-files=no'))
