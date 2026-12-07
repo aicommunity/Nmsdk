@@ -50,17 +50,18 @@ def publish_closed_tree(roots,package_output,published,materialized,context,*,ma
 
 def run(controls):
     controls=Path(controls).resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
-    version=q['schema_version'];assert version in (1,2)
-    BASE=Path('/home/user/dendr-timelearner2') if version==1 else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
-    HOST=Path('/home/user/timelearner-refactor') if version==1 else Path('/media/user/Data/TimeLearnerRefactor')
+    version=q['schema_version'];assert version in (1,2,3)
+    elder=version in (1,3)
+    BASE=Path('/home/user/dendr-timelearner2') if elder else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
+    HOST=Path('/home/user/timelearner-refactor') if elder else Path('/media/user/Data/TimeLearnerRefactor')
     assert sys.platform=='linux' and controls.parent==BASE/'controls'
     assert q['kind']=='dendr_timelearner2_closed_publication'
-    assert version==1 or q['worker_host']=='M40'
+    if version!=1:assert q['worker_host']==('Elder' if elder else 'M40')
     assert q['job_id']==controls.name and q['unit']=='dendr-timelearner2-'+controls.name
     group=Path('/proc/self/cgroup').read_text().strip().split(':',2)[2]
     assert group.endswith('/'+q['unit']+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256']
-    sdk=BASE/'sdk'/('native-sdk-20261207-a4' if version==1 else 'm40-sdk-20261207-a2')
+    sdk=BASE/'sdk'/({1:'native-sdk-20261207-a4',2:'m40-sdk-20261207-a2',3:'elder-console-20261207-a1'}[version])
     sys.dont_write_bytecode=True;sys.path.insert(0,str(sdk))
     from Scripts.StructTrain.TimeLearner.native_evidence import load,require
     from Scripts.StructTrain.TimeLearner.runtime import source_closure,file_record
@@ -87,7 +88,7 @@ def run(controls):
         observed.append(dict(case=str(case),state=state))
     context=ArchiveContext(PRIMARY,'dendr-timelearner2',q['archive_id'],q['storage_id'],'primary');context.checked()
     before=source_closure(sdk)
-    local_floor=(16 if version==1 else 64)*GIB;primary_reservation=4*GIB if version==1 else GIB//2
+    local_floor=(16 if elder else 64)*GIB;primary_reservation=4*GIB if elder else GIB//2
     require(shutil.disk_usage(BASE).free>=local_floor+2*GIB and
             shutil.disk_usage(PRIMARY).free>=64*GIB+primary_reservation,'study_publication_free_floor')
     output.mkdir();host=Reservations.open_existing(HOST/'resource-reservations.sqlite3')
@@ -110,7 +111,7 @@ def run(controls):
             primary_materialized_controller=str(materialized/'controller'),
             fresh_native_closures=file_record(output/'fresh-native-closures.json'),
             native_operations_repeated=0,replica_publication='pending',scientific_verdict=None)
-        if version==2:result['source_operation_validity']=load(source/'terminal.json')['validity']
+        if version!=1:result['source_operation_validity']=load(source/'terminal.json')['validity']
         write(output/'terminal.json',result)
     except BaseException as error:
         write(output/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),scientific_verdict=None));raise

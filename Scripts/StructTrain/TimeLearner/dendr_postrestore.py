@@ -32,6 +32,7 @@ def validate_job(job):
     require(type(job['run_id']) is str and bool(job['run_id']) and len(source['parameters']) == 4 and
             0 < number(job['maximum_wall_seconds']) <= 21600 and 0 < count(job['maximum_model_ticks']) <= 1000000000,
             'postrestore_job_scope_or_budget')
+    reference_amplitudes(source)
     return source
 
 

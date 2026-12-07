@@ -32,6 +32,44 @@ for key in ('LD_LIBRARY_PATH','QT_PLUGIN_PATH','QT_QPA_PLATFORM'):env.pop(key,No
 env.update(request['environment'])
 os.execve(request['executable'],[request['executable'],*request['arguments']],env)
 '''
+_RESOURCE_HELPER = '''import json,os,sys,time
+from pathlib import Path
+p=Path(sys.argv[1]);request=json.loads((p/'request.json').read_bytes())
+binding=json.loads((p/'owned-unit.json').read_bytes())
+relative=Path('/proc/self/cgroup').read_text().strip().split(':',2)[2]
+expected=binding['control_group']
+assert relative in (expected,expected+'/.control') and expected.endswith('/'+request['unit'])
+assert os.environ['INVOCATION_ID']==binding['invocation_id']
+group=Path('/sys/fs/cgroup')/expected.lstrip('/')
+ready=dict(unit=request['unit'],invocation_id=binding['invocation_id'],collector_pid=os.getpid(),
+    main_pid=binding['initial_main_pid'],main_start_ticks=binding['initial_start_ticks'])
+with (p/'resource-usage-ready.json').open('x') as stream:json.dump(ready,stream)
+deadline=time.monotonic()+request['maximum_wall_seconds']+10
+while True:
+    try:
+        fields=Path('/proc',str(ready['main_pid']),'stat').read_text().rsplit(') ',1)[1].split()
+        if fields[19]!=ready['main_start_ticks'] or fields[0] in ('Z','X'):break
+    except (FileNotFoundError,ProcessLookupError):break
+    assert time.monotonic()<deadline
+    time.sleep(.02)
+values={name:(group/name).read_text() if (group/name).exists() else None
+        for name in ['memory.current','memory.peak','memory.events','cpu.stat','io.stat','pids.peak']}
+assert values['memory.peak'] is not None and int(values['memory.peak'])>0
+record=dict(kind='timelearner_closed_cgroup_resource_usage',schema_version=2,
+    unit=request['unit'],invocation_id=binding['invocation_id'],control_group=expected,collector_control_group=relative,
+    recorded_unix=time.time(),kernel_values=values,collector_pid=os.getpid(),
+    main_pid=ready['main_pid'],main_start_ticks=ready['main_start_ticks'],
+    includes_observer=True,observer_kept_cgroup_alive=True,scientific_verdict=None)
+with (p/'resource-usage.json').open('x') as stream:
+    json.dump(record,stream,indent=2);stream.write('\\n')
+'''
+_RESOURCE_LAUNCH = '''import subprocess
+subprocess.Popen([sys.executable,'-B',str(p/'resource-usage-helper.py'),str(p)])
+deadline=time.monotonic()+10
+while not (p/'resource-usage-ready.json').exists():
+    if time.monotonic()>=deadline:raise RuntimeError('resource_observer_not_ready')
+    time.sleep(.01)
+'''
 _PROPERTIES = ('LoadState', 'ActiveState', 'SubState', 'InvocationID', 'ControlGroup', 'MainPID',
                'Result', 'ExecMainCode', 'ExecMainStatus', 'Description', 'KillMode', 'Restart',
                'MemoryMax', 'TasksMax', 'Type', 'RemainAfterExit')
@@ -151,26 +189,27 @@ class _ManagedLaunch:
 
 
 def start(manifest, arguments, working_directory, output, *, memory_bytes, tasks, maximum_wall_seconds,
-          environment=None, managed_reservation=None):
+          environment=None, managed_reservation=None, resource_usage=False):
     """Optional schema3 lease context registers and binds before native exec.
 
     An ambiguous submitted launch stays reserved for explicit recovery. Existing
     callers and their ledgers keep the original interface and evidence schema.
     """
     require(sys.platform == 'linux', 'contained_linux_required')
+    require(type(resource_usage) is bool, 'contained_resource_usage_flag')
     validate_limits(memory_bytes, tasks, maximum_wall_seconds)
     launch = _ManagedLaunch(managed_reservation) if managed_reservation is not None else None
     try:
         return _start(manifest, arguments, working_directory, output, memory_bytes=memory_bytes,
                       tasks=tasks, maximum_wall_seconds=maximum_wall_seconds,
-                      environment=environment, managed_launch=launch)
+                      environment=environment, managed_launch=launch, resource_usage=resource_usage)
     finally:
         if launch is not None:
             launch.abort_unsubmitted()
 
 
 def _start(manifest, arguments, working_directory, output, *, memory_bytes, tasks, maximum_wall_seconds,
-           environment=None, managed_launch=None):
+           environment=None, managed_launch=None, resource_usage=False):
     require(sys.platform == 'linux', 'contained_linux_required')
     validate_limits(memory_bytes, tasks, maximum_wall_seconds)
     require(type(arguments) is list and all(type(a) is str and '\0' not in a for a in arguments), 'contained_arguments_invalid')
@@ -201,7 +240,11 @@ def _start(manifest, arguments, working_directory, output, *, memory_bytes, task
         'maximum_wall_seconds': maximum_wall_seconds,
         'environment': {**loader, **environment}})
     _write(output/'request.json', request);_write(output/'runtime.json', manifest)
-    (output/'launcher.py').write_text(_HELPER, encoding='utf-8')
+    launcher = _HELPER
+    if resource_usage:
+        (output/'resource-usage-helper.py').write_text(_RESOURCE_HELPER, encoding='utf-8')
+        launcher = launcher.replace('os.execve(', _RESOURCE_LAUNCH+'os.execve(')
+    (output/'launcher.py').write_text(launcher, encoding='utf-8')
     command = ['systemd-run', '--user', '--quiet', '--unit='+unit,
         '--property=Description=TimeLearner contained attempt '+attempt, '--property=Type=exec',
         '--property=RemainAfterExit=yes', '--property=KillMode=control-group', '--property=Restart=no',
@@ -276,3 +319,26 @@ def stop(directory):
     require(result.returncode == 0, 'contained_stop_failed')
     after = inspect(directory);require(after['all_processes_closed'], 'contained_processes_still_present')
     return after
+
+
+def resource_usage(directory):
+    """Verify the opt-in collector and its exact owned invocation after stop.
+
+    The cgroup peak includes the small observer, so it is conservative
+    for Native memory. Missing kernel counters cannot become a zero peak.
+    """
+    directory, request = _request(directory); binding = adopt(directory)
+    require(inspect(directory)['all_processes_closed'], 'contained_resource_group_still_live')
+    require((directory/'resource-usage-helper.py').read_text(encoding='utf-8') == _RESOURCE_HELPER,
+            'contained_resource_helper_changed')
+    value = load(directory/'resource-usage.json')
+    ready = load(directory/'resource-usage-ready.json')
+    require(value['kind'] == 'timelearner_closed_cgroup_resource_usage' and value['schema_version'] == 2 and
+            value['unit'] == request['unit'] == binding['unit'] and value['invocation_id'] == binding['invocation_id'] and
+            value['control_group'] == binding['control_group'] and value['includes_observer'] is True and
+            value['observer_kept_cgroup_alive'] is True and value['collector_pid'] == ready['collector_pid'] and
+            value['main_pid'] == ready['main_pid'] == binding['initial_main_pid'] and
+            value['main_start_ticks'] == ready['main_start_ticks'] == binding['initial_start_ticks'] and
+            int(value['kernel_values']['memory.peak']) > 0 and value['scientific_verdict'] is None,
+            'contained_resource_usage_binding_changed')
+    return value
