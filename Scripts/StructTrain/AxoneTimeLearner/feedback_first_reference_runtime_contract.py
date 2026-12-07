@@ -113,7 +113,7 @@ def contract(source, tools):
     need(len(selected)==len(set(selected))==7 and actual==selected, 'actual_test_inventory')
     need('#include "../Support/AxoneFeedbackFeasibilityChecks.inc"' in
         (source/'Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp').read_text(encoding='utf-8'), 'translation_unit_include')
-    return dict(kind=KIND,schema_version=2,protocol_id='P8-feedback-first-reference7-ae208e34-v2',
+    return dict(kind=KIND,schema_version=1,protocol_id='P8-feedback-first-reference7-ae208e34-v2',
         runtime_execution_allowed=True,compiled_root_commit=ROOT,metadata_tools=tools,
         build_metadata_recovery=dict(proof=RECOVERY_PROOF_RECORD,owner=RECOVERY_OWNER_RECORD,
             original_build_owner_complete=False,individual_auxiliary_same_handle_exit_attested=False,
