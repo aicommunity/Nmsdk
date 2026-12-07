@@ -1,0 +1,156 @@
+{
+  "kind": "axone_shared_m4_physical_control_pipeline",
+  "finished": true,
+  "complete": true,
+  "models_executed": null,
+  "source_root": "a155e212f21d8d2f7847331b9efd0e6bab2da0f2",
+  "compiled_root": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+  "original_native_repeated": false,
+  "safe_to_resume_original_science": true,
+  "all_owned_jobs_closed": true,
+  "outer_envelope": {
+    "job_name": "Local\\AxoneWorker-11ee33ee-662d-4bc1-95dd-5a46904da270",
+    "pid": 6380,
+    "identity": {
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "creation_filetime": "134411217218197808"
+    },
+    "parent_pid": 9092,
+    "actual_limits": {
+      "flags": 8712,
+      "memory_bytes": 25769803776,
+      "maximum_processes": 64,
+      "peak_job_memory_bytes": 69115904
+    },
+    "maximum_wall_seconds": 48000,
+    "caller_kernel_job_membership_verified": true
+  },
+  "preflight": {
+    "compiled_root": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+    "execution_root": "00cd3d87431e65f5dea44a0d049d540979ae4dcc",
+    "plan": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\frozen-control297-source-02\\plan.json",
+      "bytes": 4113,
+      "sha256": "878b95ac4c9cb94c1123055337e5d93d34c61818ed0496ec342b3d8a2cbb40fb"
+    },
+    "external_protocol": {
+      "bytes": 970351,
+      "sha256": "65a0103ec45c5e184fad992d16bf90c5583aa90e586ec0d67a96f118ae9ccb43"
+    },
+    "baseline": {
+      "bytes": 1047,
+      "sha256": "c51c642c9486bb454453b9dca6a9c919ce9a53e34296c43793e95458427f1f8b"
+    },
+    "quantities": {
+      "reserved_bytes": 0,
+      "committed_bytes": 0,
+      "capacity_bytes": 68719476736
+    },
+    "runtime_files": 23,
+    "models_executed": false
+  },
+  "phase": "analysis",
+  "execution_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-1931369c-6590-4607-a492-c210a6574d8e",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411217409494055",
+      "exit_filetime": "134411229706811321",
+      "kernel_time_100ns": "1791250000",
+      "user_time_100ns": "842187500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 1229.986264499952
+  },
+  "execution_closure": {
+    "pointer": {
+      "bytes": 827,
+      "sha256": "7a3d2be8b4b6147dde68d193737ffabf39b5f6ee76f8d6118e28c0c5098ec4ba"
+    },
+    "quantity": {
+      "reserved_bytes": 268435456,
+      "committed_bytes": 52295533,
+      "capacity_bytes": 68719476736,
+      "exceeded_reservation": false,
+      "over_capacity": false,
+      "native_execution_attested": false
+    }
+  },
+  "analysis_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-ce9422bb-4d91-40dc-8940-f1c7d31ac49e",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411229714104426",
+      "exit_filetime": "134411229766807985",
+      "kernel_time_100ns": "8437500",
+      "user_time_100ns": "20468750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 6.085611500078812
+  },
+  "analysis_closure": {
+    "pointer": {
+      "bytes": 823,
+      "sha256": "6e9f49f40c2109d6554fc47137560f635604fd1e4b321dbedf22223bc77bfb13"
+    },
+    "quantity": {
+      "reserved_bytes": 0,
+      "committed_bytes": 52315590,
+      "capacity_bytes": 68719476736,
+      "exceeded_reservation": false,
+      "over_capacity": false,
+      "native_execution_attested": false
+    }
+  },
+  "physical_control_admission": {
+    "kind": "axone_main_group_control_admission",
+    "schema_version": 1,
+    "control_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-2d04abb4-analysis-01\\pointer.archive.json",
+      "bytes": 823,
+      "sha256": "6e9f49f40c2109d6554fc47137560f635604fd1e4b321dbedf22223bc77bfb13"
+    },
+    "control_manifest_sha256": "fb801a18f796e511740b7b48cb7a32ecb6c36dc504ee42c6b5c165cea3f0b240",
+    "execution_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-2d04abb4-execution-01\\pointer.archive.json",
+      "bytes": 827,
+      "sha256": "7a3d2be8b4b6147dde68d193737ffabf39b5f6ee76f8d6118e28c0c5098ec4ba"
+    },
+    "current_root_commit": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+    "control_root_commit": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+    "workers": 10,
+    "windows": 99,
+    "compiled_cpp_records_compared": 186,
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "7febb88cfa3ba06e9ba98f544979e8765ef5e881",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "models_executed_by_verifier": false
+  }
+}

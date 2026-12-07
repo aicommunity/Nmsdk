@@ -1,3 +1,9 @@
+Срез328: [контроль M=4/1+10 закрыт и независимо принят](ClosedFrozenM4Controls-20261207.ru.md).
+11 Native cases/99 окон,все трассы совпали; execution,analysis и внешний
+Job завершились естественно с0,без forced descendants. Sequence300
+возобновил исходный poller .15; прежние отрицательные216/13 не повторялись.
+Основная P6 пока90/260,готовность нового21 и полные P7/P8 ещё открыты.
+
 Срез325: [оригинальная сборка322 и runtime21 приняты](ReadinessArtifactsAndBankPhysics-20261207.ru.md):
 полный compile/link/deploy,344 actual linked ID,closed natural0 Job,
 23 runtime-файла60191585B. Точная recipe21 опубликована в Bin до native.
