@@ -122,7 +122,9 @@ def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, ex
     """
     import copy
     require(archive.get('kind') == 'timelearner_built_native_runtime_archive' and
-            archive.get('schema_version') == 1, 'runtime_deployment_archive_schema')
+            archive.get('schema_version') in (1, 2), 'runtime_deployment_archive_schema')
+    console_only = archive['schema_version'] == 2
+    require(not console_only or archive.get('console_only') is True, 'runtime_deployment_console_catalogue_scope')
     sdk, directory = Path(sdk).resolve(strict=True), Path(runtime_directory)
     require(directory.is_absolute() and directory.resolve() == directory and not directory.exists(),
             'runtime_deployment_fresh_directory')
@@ -130,12 +132,13 @@ def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, ex
     require(variant in ('baseline','candidate'), 'runtime_deployment_variant')
     originals = {name.split('/',1)[1]:row['original'] for name,row in archive['manifests'].items()
                  if name.startswith(variant+'/')}
-    require(set(originals) == {'NeuroModelerConsole','Test_PulseLib_StorageComponents'} and
+    expected = {'NeuroModelerConsole'} if console_only else {'NeuroModelerConsole','Test_PulseLib_StorageComponents'}
+    require(set(originals) == expected and
             all(r['source_closure'] == closure for r in originals.values()),
             'runtime_deployment_source_profile_changed')
     # Console-only scientific workers do not need a second large test binary.
-    # Both original manifests remain archived and source-bound; the default
-    # deployment still contains the original two executables.
+    # Available original manifests remain archived and source-bound; the
+    # schema1 default still contains the original two executables.
     names = tuple(originals) if executables is None else executables
     require(type(names) is tuple and names and len(set(names)) == len(names) and
             set(names) <= set(originals) and 'NeuroModelerConsole' in names,
@@ -199,3 +202,68 @@ def deploy_variant(archive, variant, sdk, runtime_directory, archive_root, *, ex
         verify_runtime(runtime)
         deployed[name] = runtime
     return deployed
+
+
+def retain_transferred_console(manifest_path, namespace_path, source_before_path, build_terminal_path,
+                               staged_files, sdk, archive_root, *, maximum_unique_bytes):
+    """Retain verified transferred bytes from a closed Console-only build.
+
+    Original paths and compiler provenance are unchanged. The receiving worker
+    verifies a complete matching source namespace, every transferred file and
+    resource byte. It does not claim to have rebuilt or freshly observed the
+    producing worker's former kernel process.
+    """
+    manifest_path, namespace_path, sdk = Path(manifest_path), Path(namespace_path), Path(sdk).resolve(strict=True)
+    original = load(manifest_path); namespace = load(namespace_path)
+    terminal = load(Path(build_terminal_path)); before = load(Path(source_before_path))
+    require(terminal['execution'] == 'completed' and terminal['validity'] == 'valid' and terminal['source_unchanged'] and
+            terminal['built_targets'] == ['NeuroModelerConsole'] and
+            before == original['source_closure'] == source_closure(sdk), 'runtime_transfer_closed_build_source')
+    require(original['runtime_identity'] == runtime_content_identity(original) and
+            original['runtime_fingerprint'] == digest_json(original['runtime_identity']), 'runtime_transfer_original_fingerprint')
+    actual = {}
+    for folder, directories, names in os.walk(sdk):
+        directories[:] = [n for n in directories if n != '.git']
+        for name in names:
+            if name == '.git':continue
+            path = Path(folder)/name
+            require(not path.is_symlink(), 'runtime_transfer_source_alias')
+            record = file_record(path)
+            actual[path.relative_to(sdk).as_posix()] = dict(bytes=record['size'], sha256=record['sha256'])
+    require(actual == namespace, 'runtime_transfer_complete_source_namespace_changed')
+    resources = resource_source(sdk/'Bin')
+    require(resources['files'] == {name[4:]:row for name,row in namespace.items() if name.startswith('Bin/')},
+            'runtime_transfer_resource_namespace_changed')
+    staged = Path(staged_files).resolve(strict=True); files = {}
+    for role, records in [('executable',[original['executable']]), ('app_ini',[original['app_ini']]),
+                          ('compiler',[original['compiler']]), ('resolved_library',original['resolved_libraries'])]:
+        for record in records:
+            digest = record['sha256']; require(re.fullmatch('[0-9a-f]{64}', digest) is not None, 'runtime_transfer_digest')
+            path = staged/digest
+            require(not path.is_symlink() and path.resolve(strict=True).parent == staged, 'runtime_transfer_file_alias')
+            observed = file_record(path)
+            require((observed['size'],observed['sha256']) == (record['size'],digest), 'runtime_transfer_file_changed')
+            row = files.setdefault(digest, dict(size=record['size'], source_paths=[], roles=[]))
+            if record['path'] not in row['source_paths']:row['source_paths'].append(record['path'])
+            if role not in row['roles']:row['roles'].append(role)
+            if role == 'resolved_library':
+                name = soname(path)
+                require(row.get('soname',name) == name, 'runtime_transfer_soname_collision')
+                row.update(soname=name, deploy_private=name not in SYSTEM_SONAMES)
+    require(type(maximum_unique_bytes) is int and 0 < sum(v['size'] for v in files.values()) <= maximum_unique_bytes,
+            'runtime_transfer_byte_budget')
+    for digest, row in files.items():
+        row['object'] = store(staged/digest, archive_root)
+        require((row['object']['bytes'],row['object']['sha256']) == (row['size'],digest), 'runtime_transfer_stored_bytes')
+    proof = {name:store(Path(path),archive_root) for name,path in dict(
+        original_runtime=manifest_path, closed_build_namespace=namespace_path,
+        closed_build_source=source_before_path, closed_build_terminal=build_terminal_path).items()}
+    require(source_closure(sdk) == before, 'runtime_transfer_source_changed_after_copy')
+    return dict(kind='timelearner_built_native_runtime_archive', schema_version=2, console_only=True,
+        manifests={'baseline/NeuroModelerConsole':dict(original=original, object=proof['original_runtime'],
+            compiled_source_root=str(Path(original['build_flags']['NMSDK_RESOURCE_ROOT']).parent),
+            verified_source_copy=str(sdk), resource_source=resources)}, files=files,
+        unique_bytes=sum(v['size'] for v in files.values()), retained_closed_build=proof,
+        original_compiler_bytes_retained=True, deploy_system_loader_and_libc=False,
+        full_process_loaded_library_closure_attested=False, relocated_runtime_admitted=False,
+        new_native_model_execution=False, scientific_verdict=None)

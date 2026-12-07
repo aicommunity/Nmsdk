@@ -50,18 +50,19 @@ def publish_closed_tree(roots,package_output,published,materialized,context,*,ma
 
 def run(controls):
     controls=Path(controls).resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
-    version=q['schema_version'];assert version in (1,2,3)
+    version=q['schema_version'];assert version in (1,2,3,4)
     elder=version in (1,3)
-    BASE=Path('/home/user/dendr-timelearner2') if elder else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
-    HOST=Path('/home/user/timelearner-refactor') if elder else Path('/media/user/Data/TimeLearnerRefactor')
+    worker4=version==4
+    BASE=Path('/home/user/dendr-timelearner2') if elder or worker4 else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
+    HOST=Path('/home/user/Nmsdk-experiments') if worker4 else (Path('/home/user/timelearner-refactor') if elder else Path('/media/user/Data/TimeLearnerRefactor'))
     assert sys.platform=='linux' and controls.parent==BASE/'controls'
     assert q['kind']=='dendr_timelearner2_closed_publication'
-    if version!=1:assert q['worker_host']==('Elder' if elder else 'M40')
+    if version!=1:assert q['worker_host']==('Worker4' if worker4 else ('Elder' if elder else 'M40'))
     assert q['job_id']==controls.name and q['unit']=='dendr-timelearner2-'+controls.name
     group=Path('/proc/self/cgroup').read_text().strip().split(':',2)[2]
     assert group.endswith('/'+q['unit']+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256']
-    sdk=BASE/'sdk'/({1:'native-sdk-20261207-a4',2:'m40-sdk-20261207-a2',3:'elder-console-20261207-a1'}[version])
+    sdk=BASE/'sdk'/({1:'native-sdk-20261207-a4',2:'m40-sdk-20261207-a2',3:'elder-console-20261207-a1',4:'historical-python-support-20261207-a1'}[version])
     sys.dont_write_bytecode=True;sys.path.insert(0,str(sdk))
     from Scripts.StructTrain.TimeLearner.native_evidence import load,require
     from Scripts.StructTrain.TimeLearner.runtime import source_closure,file_record
@@ -88,7 +89,7 @@ def run(controls):
         observed.append(dict(case=str(case),state=state))
     context=ArchiveContext(PRIMARY,'dendr-timelearner2',q['archive_id'],q['storage_id'],'primary');context.checked()
     before=source_closure(sdk)
-    local_floor=(16 if elder else 64)*GIB;primary_reservation=4*GIB if elder else GIB//2
+    local_floor=(16 if elder or worker4 else 64)*GIB;primary_reservation=4*GIB if elder or worker4 else GIB//2
     require(shutil.disk_usage(BASE).free>=local_floor+2*GIB and
             shutil.disk_usage(PRIMARY).free>=64*GIB+primary_reservation,'study_publication_free_floor')
     output.mkdir();host=Reservations.open_existing(HOST/'resource-reservations.sqlite3')

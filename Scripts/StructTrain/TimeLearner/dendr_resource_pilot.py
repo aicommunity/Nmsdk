@@ -1,4 +1,4 @@
-"""One declared F/480ms/2048 resource pilot, counted in the 640-condition study.
+"""One declared F/480ms/2048 resource pilot or its conditional cold control.
 
 There is no automatic retry, frequency promotion, calibration or Test here.
 Train and the 60 post-restoration windows share the original 24-hour limit.
@@ -34,7 +34,9 @@ def tree_bytes(root):
 def run(controls, *, preflight=False):
     controls = controls.resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['kind'] == 'dendr_timelearner2_resource_pilot' and q['schema_version'] == 1
+    assert q['schema_version'] in (1, 2)
+    cold_control = q['schema_version'] == 2
+    assert q['kind'] == ('dendr_timelearner2_frequency_control' if cold_control else 'dendr_timelearner2_resource_pilot')
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     unit = q['unit']+('-preflight' if preflight else '')
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+unit+'.service')
@@ -73,8 +75,37 @@ def run(controls, *, preflight=False):
     require(condition['variant'] == 'F' and condition['nominal_span_ms'] == 480 and
         condition['training']['physical_packet_limit'] == 2048 and condition['initial_state']['kind'] == 'canonical' and
         q['condition_id'] == condition['id'] and job == native_job(condition, corpus, kernel, archive, q['job_id']) and
-        job['configuration']['model']['frequency_hz'] == (2000 if condition['receiver_capacity_f'] == 1e-9 else 20000),
+        job['configuration']['model']['frequency_hz'] == (20000 if cold_control or condition['receiver_capacity_f'] != 1e-9 else 2000),
         'pilot_not_declared_condition_or_primary_frequency')
+    if cold_control:
+        require(condition['receiver_capacity_f'] == 1e-9 and corpus['frequency_hz'] == 20000 and
+            q['resource_pilot'] is False and q['technical_repeat'] is False,
+            'frequency_control_not_a_primary_pilot_or_retry')
+        previous = load(resolve(q['primary_result'], context))
+        closed = load(resolve(q['primary_terminal'], context))
+        require(closed['kind'] == 'dendr_timelearner2_resource_pilot_result' and closed['execution'] == 'completed' and
+            closed['validity'] == 'valid' and closed['condition_id'] == condition['id'] and closed['frequency_hz'] == 2000 and
+            previous['condition_id'] == condition['id'] and previous['frequency_hz'] == 2000 and
+            previous['full_source_join_verified'] and previous['scientific_trains'] == 1 and
+            previous['study_converged'] is False and previous['frequency_control_20000_eligible'] is True and
+            previous['frequency_decision_before_cal_or_test'] is True and previous['calibration_or_test_executed'] is False,
+            'frequency_control_requires_valid_pre_test_algorithm_stop')
+        index_ref = closed['publication']['references']['bundle/bundle.json']
+        index = load(resolve(index_ref, context))
+        require(index['members']['controller/result.json'] ==
+            dict(bytes=q['primary_result']['bytes'], sha256=q['primary_result']['sha256']) and
+            index['members']['controller/cases/train/native/job.json'] ==
+            dict(bytes=q['primary_job']['bytes'], sha256=q['primary_job']['sha256']) and
+            closed['publication']['packing']['verification']['all_original_bytes_verified'] and
+            closed['publication']['restoration']['source_archive_modified'] is False,
+            'frequency_control_primary_source_binding')
+        original_job = load(resolve(q['primary_job'], context))
+        original_corpus = load(controls/'original-corpus.json')
+        require(original_corpus['frequency_hz'] == 2000 and
+            original_job == native_job(condition, original_corpus, kernel, archive, original_job['configuration']['run_id']) and
+            corpus['patterns'][0]['isi_s'] == original_corpus['patterns'][0]['isi_s'] and
+            job['configuration']['search'] == original_job['configuration']['search'],
+            'frequency_control_changed_physics_inputs_or_search_budget')
     gates = {name:load(resolve(ref, context)) for name,ref in q['admissions'].items()}
     require(gates['source']['source_generator_admitted'] and gates['source']['all_actual_traces_independently_read'] and
         gates['source']['scientific_source_windows'] == 5600 and gates['source']['source_conditions'] == 20,
@@ -161,8 +192,9 @@ def run(controls, *, preflight=False):
         write(intents/(condition['id']+'-f'+str(corpus['frequency_hz'])+'.json'),
             dict(condition_id=condition['id'], frequency_hz=corpus['frequency_hz'], job_id=q['job_id'],
                 job_sha256=job['sha256'], native_train_launch_reserved=True, actual_started_not_yet_attested=True,
-                technical_retry=False, resource_pilot=True, maximum_physical_windows=2048,
-                runtime_fingerprint=runtime['runtime_fingerprint']))
+                technical_retry=False, resource_pilot=not cold_control, maximum_physical_windows=2048,
+                runtime_fingerprint=runtime['runtime_fingerprint'], conditional_frequency_control=cold_control,
+                primary_result=q.get('primary_result')))
         deadline = time.monotonic()+86400
         native(['--timelearner-train', str(controls/'job.json')], case, deadline-time.monotonic())
         execution = load(case/'native/execution.json')
@@ -213,6 +245,7 @@ def run(controls, *, preflight=False):
             final_windows=60 if final is not None else 0, physical_windows=count+(60 if final is not None else 0),
             postrestore_status=post_status, study_converged=converged,
             original_criterion_satisfied_after_restoration=converged,
+            conditional_frequency_control=cold_control, primary_result=q.get('primary_result'),
             baseline_native_certificate_present=package['certificate'] is not None,
             frequency_control_20000_eligible=corpus['frequency_hz'] == 2000 and not converged,
             frequency_decision_before_cal_or_test=True, calibration_or_test_executed=False,
@@ -230,7 +263,8 @@ def run(controls, *, preflight=False):
         controller_resources = {name:(group/name).read_text() if (group/name).exists() else None
             for name in ('memory.peak', 'cpu.stat', 'io.stat')}
         require(controller_resources['memory.peak'] is not None, 'pilot_controller_peak_missing')
-        write(output/'terminal.json', dict(kind='dendr_timelearner2_resource_pilot_result', schema_version=1,
+        write(output/'terminal.json', dict(kind=('dendr_timelearner2_frequency_control_result' if cold_control else
+            'dendr_timelearner2_resource_pilot_result'), schema_version=1,
             execution='completed', validity='valid', condition_id=condition['id'], frequency_hz=corpus['frequency_hz'],
             primary_bytes=primary_bytes, working_disk_peak_observed_bytes=max(working_peak[0], tree_bytes(output)),
             native_resources=resource_records, controller_resources=controller_resources,
