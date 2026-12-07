@@ -1,3 +1,11 @@
+Срез309: [добавлен совместный native capture для научных Cal/Test P8](ArborRecognitionCapture-20261207.ru.md).
+Один физический проход записывает все получатели, реальные Generator/LTZone
+histories и LTZone.Potential; метки не выбирают входные спайки. Полный Reset
+проверяется после Queue. Подготовлены23 M=2+10 M=4 проверок пяти длительностей
+и Ns/Rs; это33 ещё не исполненных инженерных теста. Pulse1c380b5a добавляет
+2 production файла, namespace618; Bin7d4401b2 source-only. Компиляция /Zs,
+линковка, все33 Native и полный научный фазовый исполнитель ещё требуются.
+Живые216/13/frozen1+10, main P6 и готовый startup17 не изменяются.
 Срез308 после публикации: [точный executable recipe17 принят серверным reader](StartupTargetedNative-20261207.ru.md).
 Bin575f8e3d,9559B/SHA256e77bf44204848f04013ffaec05e03baf1343ae44fd9e27027d7c927b366ee276;
 проверены исходный admission и сохранность7 SDK. Publisher Job естественно
