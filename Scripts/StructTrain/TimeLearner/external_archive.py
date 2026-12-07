@@ -129,7 +129,16 @@ def resolve(record, root=None, *, data_root=None):
     # insufficient; without the relocation record the original contract holds.
     candidate = Path(_configured_root(root)).absolute()
     index = candidate/'relocations'/('data2-'+DATA_STORAGE_ID+'.json')
-    if root is not None or index.exists():
+    relocation_available = root is not None
+    if not relocation_available:
+        try:
+            relocation_available = index.exists()
+        except OSError:
+            # An optional primary mount must not make an explicitly selected,
+            # independently verified Data2 volume unusable. Explicit primary
+            # roots and any present-but-invalid relocation still fail closed.
+            relocation_available = False
+    if relocation_available:
         primary = _root(candidate)
         relocated = _relocated_data2(record, primary)
         if relocated is not None:
