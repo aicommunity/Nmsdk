@@ -1,3 +1,10 @@
+Срез315: [закрытая подготовка SDK положительна](PortableStartup17Recovery-20261207.ru.md).
+4/4 Git fixtures, полный hash-каталог и исходные7 SDK проверены; owner
+закрыт natural0 за220.98с. Новый архив/manifest остаются на .15 E:, index
+и node-source опубликованы в Bin6fbfe0aa. На .14 реально идёт node-stage314
+(PID12572/134411123621443007); его итоговый допуск пока не подтверждён.
+Native17 не запускался. Полные P6/P8 и metadata-допуск g10 ещё открыты.
+
 Срез315-02: [подготовительный SDK и пакет приняты](PortableStartup17Recovery-20261207.ru.md).
 4/4 Git fixtures, точная исходная sparse-область Bin, все113160 functional
 файлов и семь исходных SDK проверены. Index/точный node-source опубликованы

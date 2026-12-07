@@ -113,3 +113,17 @@ Node C: source314-01 содержит entry9473B,SHA256
 1e5fbba059f9adcc6206c48d68abd8a8e77aa46feb05832cad1de2773dd144ff
 и ранее проверенный extended-path helper. Следующий Task node314 ещё
 не подтверждён как исполненный. Этот перенос не является Native-admission.
+
+Owner315-02: natural0,all_processes_closed=true,descendants_terminated=false,
+220.9792018000735с. Verification SHA256
+bbcdd3c44e9051d08fc49d955b483a3f11b650159b8b05ba957945c03cbae0d7.
+В Attempts/portable-startup-315 сохранены13 точных технических файлов21496B
+и manifest; исходный315-01 с4 setup errors сохраняется отдельно в том же
+receipt. ZIP, полный manifest и тяжёлые Git indices остаются вне Git.
+
+Node-stage314 фактически запущен на .14 Task AX314-Startup17-Stage-n14-01,
+RunLevel0. Worker12572/creation_filetime134411123621443007 подтверждён
+живым. Инструменты и source/index уже совпали с заранее опубликованным
+Bin6fbfe0aa. SDK извлекается в C:\Projects\nmsdk-axone-sdks\d23db61e;
+полная последующая closure и сравнение ещё не подтверждены. Ни DLL как
+нейронная модель, ни gtest, ни Native17 этим стадированием не выполняются.
