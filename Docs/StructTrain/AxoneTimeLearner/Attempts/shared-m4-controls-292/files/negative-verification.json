@@ -1,0 +1,19 @@
+{
+  "kind": "axone_shared_m4_control_pipeline_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "compiler_repeated": false,
+  "inventory_command_repeated": false,
+  "source291_tests_repeated": false,
+  "physical_1plus10_executed": false,
+  "full_P8_accepted": false,
+  "native_processes_stopped": false,
+  "source_tests": {
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-shared-m4-controls-292.py\", line 82, in worker\n    preflight, _, _, _ = helper.preflight(); state['preflight'] = preflight\n                         ~~~~~~~~~~~~~~~~^^\n  File \"E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-controls292-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\shared_m4_control_pipeline.py\", line 115, in preflight\n    need(quantities['capacity_bytes'] - quantities['reserved_bytes'] - quantities['committed_bytes'] >= needed, 'control_quantity_capacity')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-controls292-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\shared_m4_control_pipeline.py\", line 41, in need\n    if not value: raise ValueError('shared_m4_controls_' + reason)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: shared_m4_controls_control_quantity_capacity\n"
+}
