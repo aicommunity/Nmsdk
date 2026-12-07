@@ -1,0 +1,36 @@
+{
+  "kind": "axone_server15_native_gate",
+  "schema_version": 1,
+  "source_commit": "4429c5d86a709e7a4d0b319f7756944dc9347958",
+  "partition": "all",
+  "selected_test_id": null,
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "scientific_verdict": null,
+  "complete": true,
+  "native_checks_passed": false,
+  "expected_cases": 13,
+  "gate": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "process_error",
+    "validity": "valid",
+    "assertion_status": "failed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 13,
+      "observed": 13,
+      "failed_test_ids": [
+        "AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+        "AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+        "AxoneArborInterleavedTrainingCheck.ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+        "AxoneArborInterleavedTrainingCheck.ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+        "AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain",
+        "AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain"
+      ],
+      "assertion_status": "failed",
+      "sha256": "6745d789e26c6cc358f20531b9a89fcb4f4b7a1565da8620339858fbfdd70281"
+    },
+    "scientific_verdict": null
+  },
+  "runtime_fingerprint": "0a82f4c9e6ef9ece6285e5af4f7e4498dcb3d719f29ad138665d18396de73546"
+}

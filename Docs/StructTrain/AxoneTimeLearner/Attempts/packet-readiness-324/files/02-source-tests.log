@@ -1,0 +1,43 @@
+test_all_old_gate_counts_are_retained (readiness324_source_checks.PacketReadinessRuntimeContract.test_all_old_gate_counts_are_retained) ... ok
+test_build_owner_waiting_for_auxiliaries_cannot_admit_runtime (readiness324_source_checks.PacketReadinessRuntimeContract.test_build_owner_waiting_for_auxiliaries_cannot_admit_runtime) ... ok
+test_case_selector_is_rejected_before_artifact_access (readiness324_source_checks.PacketReadinessRuntimeContract.test_case_selector_is_rejected_before_artifact_access) ... ok
+test_changed_budget_is_rejected_before_artifact_access (readiness324_source_checks.PacketReadinessRuntimeContract.test_changed_budget_is_rejected_before_artifact_access) ... ok
+test_d23_cannot_be_selected_as_the_compiled_source (readiness324_source_checks.PacketReadinessRuntimeContract.test_d23_cannot_be_selected_as_the_compiled_source) ... ok
+test_equivalent_text_EOLs_preserve_the_canonical_recipe (readiness324_source_checks.PacketReadinessRuntimeContract.test_equivalent_text_EOLs_preserve_the_canonical_recipe) ... ok
+test_exact21_keep_old17_and_all_four_native_guards (readiness324_source_checks.PacketReadinessRuntimeContract.test_exact21_keep_old17_and_all_four_native_guards) ... ok
+test_forced_build_job_cannot_be_promoted_by_a_completed_controller (readiness324_source_checks.PacketReadinessRuntimeContract.test_forced_build_job_cannot_be_promoted_by_a_completed_controller) ... ok
+test_foreign_readiness_policy_cannot_be_changed (readiness324_source_checks.PacketReadinessRuntimeContract.test_foreign_readiness_policy_cannot_be_changed) ... ok
+test_invalid_metadata_digest_is_rejected (readiness324_source_checks.PacketReadinessRuntimeContract.test_invalid_metadata_digest_is_rejected) ... ok
+test_metadata_helper_cannot_be_omitted (readiness324_source_checks.PacketReadinessRuntimeContract.test_metadata_helper_cannot_be_omitted) ... ok
+test_native_source_build_cannot_disappear (readiness324_source_checks.PacketReadinessRuntimeContract.test_native_source_build_cannot_disappear) ... ok
+test_new_kind_requires_the_artifact_helper_before_native (readiness324_source_checks.PacketReadinessRuntimeContract.test_new_kind_requires_the_artifact_helper_before_native) ... ERROR
+test_old17_cannot_replace_the_new_gate (readiness324_source_checks.PacketReadinessRuntimeContract.test_old17_cannot_replace_the_new_gate) ... ok
+test_partial_partition_cannot_select_another_inventory (readiness324_source_checks.PacketReadinessRuntimeContract.test_partial_partition_cannot_select_another_inventory) ... ok
+test_readiness_guard_fixture_cannot_be_omitted (readiness324_source_checks.PacketReadinessRuntimeContract.test_readiness_guard_fixture_cannot_be_omitted) ... ok
+test_reused_build_pid_with_another_creation_time_is_rejected (readiness324_source_checks.PacketReadinessRuntimeContract.test_reused_build_pid_with_another_creation_time_is_rejected) ... ok
+test_safe_steps_cannot_be_promoted_to_full_scientific_P8 (readiness324_source_checks.PacketReadinessRuntimeContract.test_safe_steps_cannot_be_promoted_to_full_scientific_P8) ... ok
+
+======================================================================
+ERROR: test_new_kind_requires_the_artifact_helper_before_native (readiness324_source_checks.PacketReadinessRuntimeContract.test_new_kind_requires_the_artifact_helper_before_native)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\packet-readiness324-source-02\tools\test_packet_readiness_runtime_contract.py", line 128, in test_new_kind_requires_the_artifact_helper_before_native
+    self.assertEqual(ast.literal_eval(binding.value)[contract.KIND], 'packet_readiness_runtime_contract.py')
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\ast.py", line 110, in literal_eval
+    return _convert(node_or_string)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\ast.py", line 109, in _convert
+    return _convert_signed_num(node)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\ast.py", line 83, in _convert_signed_num
+    return _convert_num(node)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\ast.py", line 74, in _convert_num
+    _raise_malformed_node(node)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\ast.py", line 71, in _raise_malformed_node
+    raise ValueError(msg + f': {node!r}')
+ValueError: malformed node or string on line 271: <ast.Subscript object at 0x000001FF81244D10>
+
+----------------------------------------------------------------------
+Ran 18 tests in 4.103s
+
+FAILED (errors=1)

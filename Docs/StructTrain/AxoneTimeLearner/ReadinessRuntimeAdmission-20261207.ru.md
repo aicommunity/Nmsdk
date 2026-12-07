@@ -74,3 +74,21 @@ P6 или новые дендритные эксперименты. Их рез�
 и console helper. До закрытия build owner новый runtime не допускается.
 Первые21 native, отдельный observer34, общая научная P8 и основная P6
 90/260 сохраняются в оставшихся работах.
+
+## Закрытая source-приёмка03
+
+Заключительная сверка завершена: все восемь source closures совпали.
+Owner03 положительный; Job5cd4e8b4-f7fc-4cc5-bc77-fc1905b6d34d,
+creation_filetime134411224651679823,exit_filetime134411226182731198,
+153.216269с,returncode0,valid/completed/allclosed,без forced descendants.
+Proof3035B,SHA256baf9f276f4f311b290bc91f341b377a9b1af9e31683b999b07cbf7cbc5ae04b1.
+Source18/18 принят; ни build artifact admission, ни Native21 этим
+не исполнялись и не принимались. Compiled SDK322 остаётся отдельным.
+
+В Attempts/packet-readiness-324 включены25 точных технических файлов34968B
+иmanifest: все три source-попытки,полные небольшие source-test logs,
+их requests/owners/identities и отдельный закрытый Native13. Архив13
+содержит215 файлов106899888B; manifest49523B,
+SHA2561ab614883c7e8a3d876e22d55dafa839c896b4a035e300667ce666b6e4e4f6fa.
+Raw научные/модельные файлы в Git не переносились. Сохранены оба source-
+отказа; положительная03 не меняет их статусы.
