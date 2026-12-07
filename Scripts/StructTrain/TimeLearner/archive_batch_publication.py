@@ -12,7 +12,7 @@ import time
 from . import external_archive as archive
 from .generated_metadata import write_json_record
 
-GRANT_BYTE_LIMITS = {1: 2*1024**3, 2: 8*1024**3}
+GRANT_BYTE_LIMITS = {1: 2*1024**3, 2: 8*1024**3, 3: 8*1024**3}
 
 
 def _require(value, reason):
@@ -21,16 +21,27 @@ def _require(value, reason):
 
 
 def publish(grant_path, archive_root, source_root, output, *, source_host):
-    primary = archive._root(archive_root)
+    from .study_archive import ArchiveContext
+    context = archive_root if isinstance(archive_root, ArchiveContext) else None
+    primary = context.checked() if context is not None else archive._root(archive_root)
     grant_path = Path(grant_path).absolute()
     _require(grant_path.resolve(strict=True) == grant_path and
              grant_path.is_relative_to(primary/'operations') and not grant_path.is_symlink(),
              'archive_batch_grant_location')
     grant = json.loads(grant_path.read_bytes())
     version = grant.get('schema_version')
-    _require(grant.get('kind') == 'nmsdk_Data4_publication_grant' and
-             type(version) is int and version in GRANT_BYTE_LIMITS and
-             grant.get('archive_root') == archive.DEFAULT_ROOT and
+    if context is None:
+        identity = (grant.get('kind') == 'nmsdk_Data4_publication_grant' and
+                    type(version) is int and version in (1, 2) and
+                    grant.get('archive_root') == archive.DEFAULT_ROOT)
+    else:
+        identity = (grant.get('kind') == 'nmsdk_study_publication_grant' and
+                    type(version) is int and version == 3 and
+                    'archive_root' not in grant and
+                    grant.get('study_id') == context.study_id and
+                    grant.get('archive_id') == context.archive_id and
+                    grant.get('target_storage_id') == context.storage_id)
+    _require(identity and
              grant.get('source_host') == source_host and grant.get('requires_foreign_writer_closure') is True and
              type(grant.get('expires_unix')) in (int,float) and time.time() < grant['expires_unix'],
              'archive_batch_grant_schema_or_expiry')
@@ -53,9 +64,12 @@ def publish(grant_path, archive_root, source_root, output, *, source_host):
         p = root/row['relative_path']
         _require(p.resolve(strict=True) == p and p.is_relative_to(root) and p.is_file()
                  and not p.is_symlink(), 'archive_batch_source_alias')
-        archive.validate_reference(dict(kind=archive.REFERENCE_KIND,schema_version=1,
-            archive_root=archive.DEFAULT_ROOT,object='objects/sha256/'+row['sha256'][:2]+'/'+row['sha256'],
-            sha256=row['sha256'],bytes=row['bytes']))
+        if context is not None:
+            context.reference(row['sha256'], row['bytes'])
+        else:
+            archive.validate_reference(dict(kind=archive.REFERENCE_KIND,schema_version=1,
+                archive_root=archive.DEFAULT_ROOT,object='objects/sha256/'+row['sha256'][:2]+'/'+row['sha256'],
+                sha256=row['sha256'],bytes=row['bytes']))
         _require(p.stat().st_size == row['bytes'] and archive._sha(p) == row['sha256'],
                  'archive_batch_source_preimage')
         paths.append(p)
@@ -63,7 +77,7 @@ def publish(grant_path, archive_root, source_root, output, *, source_host):
     records = []
     for row,p in zip(items, paths):
         _require(time.time() < grant['expires_unix'], 'archive_batch_grant_expired')
-        reference = archive.store(p, primary)
+        reference = archive.store(p, context if context is not None else primary)
         _require((reference['sha256'],reference['bytes']) == (row['sha256'],row['bytes']),
                  'archive_batch_published_identity')
         records.append(dict(relative_path=row['relative_path'],reference=reference))
@@ -72,6 +86,10 @@ def publish(grant_path, archive_root, source_root, output, *, source_host):
         grant_schema_version=version,
         all_destinations_verified=True,source_files_deleted=0,
         source_worker_closure_attested=False,scientific_verdict=None)
+    if context is not None:
+        context.checked()
+        result.update(study_id=context.study_id, archive_id=context.archive_id,
+                      target_storage_id=context.storage_id)
     write_json_record(output/'result.json',result,output_root=output)
     # One producer serialization for local evidence and the named acknowledgement.
     target=grant_path.parent/'acknowledgement.json'
