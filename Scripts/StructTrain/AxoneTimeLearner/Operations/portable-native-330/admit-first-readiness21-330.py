@@ -20,7 +20,7 @@ SDK=Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1');CACHE=Path(r'C:\Projects\nmsd
 OWN=C/'portable-native330-admission-source-01';OWNER=C/'portable-native330-admission-owner-01'
 OUT=D/'Reviews/portable-native330-admission-01';ATTEMPT=D/'NativeChecks/readiness21-686-n14-01'
 PERMANENT=C/'portable-readiness21-first-native-claim.json'
-EXCHANGE=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Readiness21\326-01')
+EXCHANGE=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Readiness21\326-02')
 PREFIX='Scripts/StructTrain/AxoneTimeLearner/'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(GIT_NO_LAZY_FETCH='1',PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
@@ -97,14 +97,15 @@ def worker():
         stage_proof,stage_owner=tools/'node-stage-verification.json',tools/'node-stage-owner.json'
         stage,owner=read(stage_proof),read(stage_owner)
         assert stage['finished'] and stage['complete'] and stage['complete_functional_inventory_verified'] and stage['stage_is_not_native_admission']
-        assert stage['compiled_root']==contract.ROOT and stage['bundle_producer_root']=='627619b24a0234ae0268dc661b61fd68f7b6e75a'
+        assert stage['compiled_root']==contract.ROOT and stage['bundle_producer_root']=='82d3d59d69e0dd59f4b81cc4d45fd2b0c29feb74'
         assert stage['index_record']==contract.INDEX and stage['all_four_previous_axonal_sdks_unchanged'] is True
         assert owner['finished'] and owner['complete'] and natural(owner['owned_job'])
         assert record(EXCHANGE/'index.json')==contract.INDEX
-        bundle_proof=D/'Reviews/portable-readiness326-bundle-01/verification.json'
-        bundle_owner=C/'portable-readiness326-owner-01/result.json'
+        assert read(EXCHANGE/'index.json')['producer_root']==contract.BUNDLE_PRODUCER
+        bundle_proof=D/'Reviews/portable-readiness331-bundle-01/verification.json'
+        bundle_owner=C/'portable-readiness331-owner-01/result.json'
         bp,bo=read(bundle_proof),read(bundle_owner)
-        assert bp['finished'] and bp['complete'] and bp['all_eight_sdks_unchanged'] and bp['producer_root']=='627619b24a0234ae0268dc661b61fd68f7b6e75a'
+        assert bp['finished'] and bp['complete'] and bp['all_eight_sdks_unchanged'] and bp['producer_root']=='82d3d59d69e0dd59f4b81cc4d45fd2b0c29feb74'
         assert bo['finished'] and bo['complete'] and natural(bo['owned_job'])
         assert bo['verification']==dict(path=str(bundle_proof),**record(bundle_proof))
         artifact=D/'Reviews/packet-readiness324-artifacts-01/verification.json'

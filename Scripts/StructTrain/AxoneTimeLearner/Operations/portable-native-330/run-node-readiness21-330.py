@@ -23,7 +23,7 @@ PACKAGE=Path(r'C:\Projects\nmsdk-axone-readiness21-326-01')
 OWN=C/'portable-native330-source-01'; OWNER=C/'portable-native330-owner-01'
 OUT=Path(r'C:\Projects\nmsdk-axone-staging\readiness21-686-n14-01')
 CENTRAL=Path(r'Y:\Nmsdk-AxoneTimeLearner-Data\NativeChecks\readiness21-686-n14-01')
-EXCHANGE=Path(r'Y:\Nmsdk-AxoneTimeLearner-Exchange\Readiness21\326-01')
+EXCHANGE=Path(r'Y:\Nmsdk-AxoneTimeLearner-Exchange\Readiness21\326-02')
 GIT=Path(r'C:\Program Files\Git\cmd\git.exe')
 META=C/'portable-native330-git-01'
 os.environ.update(GIT_NO_LAZY_FETCH='1',PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
@@ -128,6 +128,7 @@ def worker():
         assert stage_owner['finished'] and stage_owner['complete'] and natural(stage_owner['owned_job'])
         assert record(EXCHANGE/'index.json')==contract.INDEX
         index=read(EXCHANGE/'index.json');assert record(EXCHANGE/'contents.json')=={k:index['contents'][k] for k in ('bytes','sha256')}
+        assert index['producer_root']==contract.BUNDLE_PRODUCER
         value=portable.validate(read(EXCHANGE/'contents.json',64*1024**2))
         before={name:source_closure(SDK.parent/name) for name in ('0af2f8e0','2afbe214','b80d969b','d23db61e','686dbaf1')}
         actual={}

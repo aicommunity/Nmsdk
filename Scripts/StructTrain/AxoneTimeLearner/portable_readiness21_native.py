@@ -3,6 +3,7 @@ import copy
 from pathlib import Path, PureWindowsPath
 
 ROOT='686dbaf1267f2844f9eab939038617f0e9f7ae5c'
+BUNDLE_PRODUCER='82d3d59d69e0dd59f4b81cc4d45fd2b0c29feb74'
 NODE='RYZEN7-5825U'
 KIND='axone_windows_portable_readiness21_native_gate'
 SCOPE='windows_portable_readiness21_v1'
