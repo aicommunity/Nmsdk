@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include "TimeLearner/ModelArchive.h"
+#include "TimeLearner/NativeRecognitionTrial.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseMembrane.h"
@@ -27,6 +28,35 @@ namespace {
 using namespace RDK;
 using namespace NMSDK;
 using namespace NMSDK::TimeLearner;
+
+TEST(NativeRecordingLifecycle, DeferredRevisionReferenceCanQueueAndCancelBeforePrepare)
+{
+    NativeRecognitionTrialRequest request;
+    request.runId="recording-unprepared";request.trialId="cancelled";request.sampleId="target";request.label="target";
+    request.pattern.Resize(1,1);request.pattern(0,0)=.1;request.duration=.2;request.maximumSamples=401;
+    request.patternHash=NmsdkTools::CanonicalModelDataSha256(QJsonArray{.1}).toStdString();
+    auto hooks=std::make_shared<NativeRecognitionRecording>();request.recording=hooks;
+    int prepared=0,observations=0,opened=0;
+    hooks->onPrepared=[&](const std::string&){++prepared;};
+    hooks->onSample=[](const NativeRecognitionTrialSample&){ADD_FAILURE()<<"sample before preparation";};
+    struct EmptyReader: NativeRecognitionSampleReader {bool Next(NativeRecognitionTrialSample&) override{return false;}};
+    hooks->openSamples=[&]()->std::unique_ptr<NativeRecognitionSampleReader>{++opened;return std::make_unique<EmptyReader>();};
+    hooks->onObservation=[&,weak=std::weak_ptr<NativeRecognitionRecording>(hooks)](const NativeRecognitionTrialObservation& value) {
+        ++observations;EXPECT_FALSE(value.armed);EXPECT_FALSE(value.complete);EXPECT_FALSE(value.valid);
+        EXPECT_EQ(value.recordedSampleCount,0u);EXPECT_TRUE(value.samples.empty());
+        const auto owner=weak.lock();ASSERT_TRUE(owner);owner->reference={{"unprepared",true}};
+    };
+    NativeRecognitionTrialExecutor executor;
+    EXPECT_TRUE(hooks->reference.isEmpty());ASSERT_NO_THROW(executor.Queue(request));
+    EXPECT_TRUE(executor.Busy());executor.Cancel("cancelled_before_preparation");
+    const auto result=executor.TakeResult();ASSERT_TRUE(result);EXPECT_FALSE(executor.Busy());
+    const auto packet=NativeRecognitionTrialJson(*result);
+    EXPECT_EQ(packet["schema_version"],QJsonValue(3));EXPECT_EQ(packet["sample_count"],QJsonValue(0));
+    EXPECT_EQ(packet["samples_ref"],QJsonValue(QJsonObject{{"unprepared",true}}));
+    EXPECT_EQ(prepared,0);EXPECT_EQ(observations,1);EXPECT_EQ(opened,0);
+    hooks->onObservation={};NativeRecognitionTrialExecutor incomplete;
+    EXPECT_THROW(incomplete.Queue(request),std::runtime_error);
+}
 
 QJsonObject Metadata()
 {

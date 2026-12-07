@@ -153,3 +153,22 @@ python -B -m Scripts.StructTrain.TimeLearner.recording_materialize JOB_DIRECTORY
 Приёмка исходного native run выполняется по исходному контейнеру: наличие
 одновременно member и физической копии в native output по-прежнему отвергается
 как неоднозначная публикация. Экспорт не является повторным native выполнением.
+
+
+## LT readouts и borrowed recognition histories
+
+`recording_readouts.iter_lt_readouts(resolver, container, physical_trial_id)`
+возвращает actual samples и отдельный закрывающий status каждого LT segment.
+Float64 поток potential/output/threshold связан с int32 availability stream;
+mask bits 1/2/4 обозначают наличие соответствующего native сигнала. Отсутствие
+передаётся как None в convenience values и NaN в точных raw_values; источник,
+sample phase и external potential source сохраняются в metadata. Пары проходят
+проверку точных timestamp bits и одинакового terminal status. Результат не
+содержит собственного scientific verdict. Iterator требуется исчерпать.
+
+`NativeRecognitionEventHistoryView` заимствует count/getter исключительно на
+время synchronous callback. Sink не сохраняет getter и не копирует полные
+матрицы histories в NativeRecognitionTrialSample; delta encoder хранит только
+счётчики/SHA и bounded parts. Vector callback и schema1/2 остаются совместимыми.
+Queued reference может быть пустой до onPrepared; unarmed cancellation получает
+собственную явную неполную observation, без фиктивных samples или model revision.

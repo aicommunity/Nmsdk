@@ -8,20 +8,21 @@ namespace NmsdkWorker {
 class EventHistoryEncoder {
     struct Previous {std::size_t count=0;QByteArray hash;bool initialized=false;};
     Previous stimuli,spikes;
-    static QByteArray Bits(const std::vector<double>& values,std::size_t offset,std::size_t count) {
+    template<class Values> static QByteArray Bits(const Values& values,std::size_t offset,std::size_t count) {
         QByteArray bytes;bytes.reserve(int(count*8));
         for(std::size_t i=offset;i<offset+count;++i) {
-            std::uint64_t raw;std::memcpy(&raw,&values[i],8);
+            const double value=values[i];std::uint64_t raw;std::memcpy(&raw,&value,8);
             for(int j=0;j<8;++j)bytes.append(char((raw>>(8*j))&255));
         }
         return bytes;
     }
-    static QByteArray Hash(const std::vector<double>& values,std::size_t count) {
+    template<class Values> static QByteArray Hash(const Values& values,std::size_t count) {
         QCryptographicHash hash(QCryptographicHash::Sha256);
         for(std::size_t offset=0;offset<count;) {
             const auto n=std::min<std::size_t>(4096,count-offset);
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
-            hash.addData(reinterpret_cast<const char*>(values.data()+offset),int(n*8));
+            if constexpr(requires {values.data();})hash.addData(reinterpret_cast<const char*>(values.data()+offset),int(n*8));
+            else hash.addData(Bits(values,offset,n));
 #else
             hash.addData(Bits(values,offset,n));
 #endif
@@ -29,8 +30,8 @@ class EventHistoryEncoder {
         }
         return hash.result();
     }
-    static void Write(RDK::Recording::RecordingSession& session,std::uint64_t stream,double time,
-        const char* name,const std::vector<double>& values,Previous& previous) {
+    template<class Values> static void Write(RDK::Recording::RecordingSession& session,std::uint64_t stream,double time,
+        const char* name,const Values& values,Previous& previous) {
         if(values.size()>9007199254740991ULL)throw RDK::Recording::TraceError("recorded_history_size");
         const bool append=previous.initialized && previous.count<=values.size() &&
                           (previous.count==0 || Hash(values,previous.count)==previous.hash);
@@ -49,6 +50,17 @@ class EventHistoryEncoder {
         previous={values.size(),Hash(values,values.size()),true};
     }
 public:
+    void AppendSources(RDK::Recording::RecordingSession& session,std::uint64_t stream,double time,
+        std::size_t inputs,const std::function<double(std::size_t)>& input,
+        std::size_t outputs,const std::function<double(std::size_t)>& output) {
+        struct View {
+            std::size_t count;const std::function<double(std::size_t)>& get;
+            std::size_t size() const{return count;}
+            double operator[](std::size_t i) const{return get(i);}
+        };
+        Write(session,stream,time,"stimulus_history",View{inputs,input},stimuli);
+        Write(session,stream,time,"spike_history",View{outputs,output},spikes);
+    }
     void Append(RDK::Recording::RecordingSession& session,std::uint64_t stream,double time,
                 const std::vector<double>& input,const std::vector<double>& output) {
         Write(session,stream,time,"stimulus_history",input,stimuli);

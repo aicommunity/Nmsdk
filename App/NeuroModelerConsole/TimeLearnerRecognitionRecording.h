@@ -139,16 +139,30 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
         state->recording->Boundary([&]{begin(revision);});
     };
     const bool threshold=request.recordThresholdPotential;
-    hooks->onSample=[state,channels,threshold](const NativeRecognitionTrialSample& sample) {
+    const auto sampleValues=[state,channels,threshold](const NativeRecognitionTrialSample& sample) {
+        state->recording->Session().AppendDoubleSource(state->stream,sample.time,channels+2+(threshold?1:0),[&](std::size_t i) {
+            if(i==0)return sample.stimulus;if(i<=channels)return sample.somaPotentials[i-1];
+            return i==channels+1?sample.ltOutput:sample.thresholdPotential;
+        });state->readout.Sample(sample.time);state->recording->Check();
+    };
+    hooks->onSample=[state,channels,sampleValues](const NativeRecognitionTrialSample& sample) {
         state->recording->Boundary([&] {
         Require(state->trial!=0,"recorded_recognition_sample_before_preparation");
         Require(sample.somaPotentials.size()==channels,"recorded_recognition_channel_shape_changed");
         state->histories.Append(state->recording->Session(),state->stream,sample.time,
                                 sample.stimulusHistory,sample.spikeHistory);
-        state->recording->Session().AppendDoubleSource(state->stream,sample.time,channels+2+(threshold?1:0),[&](std::size_t i) {
-            if(i==0)return sample.stimulus;if(i<=channels)return sample.somaPotentials[i-1];
-            return i==channels+1?sample.ltOutput:sample.thresholdPotential;
-        });state->readout.Sample(sample.time);state->recording->Check();
+        sampleValues(sample);
+        });
+    };
+    hooks->onSampleHistoryView=[state,channels,sampleValues](const NativeRecognitionTrialSample& sample,
+        const NativeRecognitionEventHistoryView& input,const NativeRecognitionEventHistoryView& output) {
+        state->recording->Boundary([&] {
+        Require(state->trial!=0,"recorded_recognition_sample_before_preparation");
+        Require(sample.somaPotentials.size()==channels && bool(input.value) && bool(output.value),
+                "recorded_recognition_channel_shape_changed");
+        state->histories.AppendSources(state->recording->Session(),state->stream,sample.time,
+                                      input.count,input.value,output.count,output.value);
+        sampleValues(sample);
         });
     };
     hooks->onObservation=[state,begin](const NativeRecognitionTrialObservation& observation) {

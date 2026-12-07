@@ -277,3 +277,25 @@ snapshots совпали. Это не сравнение до текстовог
 на одно-trial jobs выросло 7→9; уменьшение файлов на крупном корпусе ещё не доказано.
 Все собственные remote groups закрыты и Main leases освобождены; чужие исследовательские
 задачи не изменялись. Полная R1–R4 приёмка и интеграционные merges остаются впереди.
+
+
+[Linux v4](RecordingLinuxValidation-20261207-v4.json) на rootd9b3febb:
+114 tests, skipped/errors/failures=0; источник восстановлен в отдельный actor,
+SDK source не использовался одновременно для записи сборки и Python проверки.
+После whole-cgroup closure Main lease освобождена. Stderr collision fixture
+проверен как ожидаемый отрицательный CLI результат.
+
+[Техническая v15](RecordingTechnicalValidation-20261207-v15.json): 73 Python +
+11 C++ tests. LT consumer получает paired float64/int32 observations из общего
+дискового индекса, проверяет actual timestamp bits, source bindings и обе closure;
+unavailable не превращается в 0 и не даёт положительный scientific verdict.
+Изменение external potential source закрывает LT segment и открывает следующий.
+
+Исправлено преждевременное требование готовой recording reference в recognition
+Queue: actual model revision известен только после подготовки. Добавлена native
+регрессия cancellation before prepare (пока Windows syntax, выполнение ожидается).
+Новый synchronous borrowed-history callback исключает временное копирование полных
+stimulus/spike histories в каждом recorded native sample; старый vector path сохранён.
+Сегментированный encoder сравнен на одних исходных bits через vector и getters:
+контейнеры побайтно одинаковы, включая reset, signed zero и широкую историю.
+Полные proof JSON exports пока остаются отдельным незавершённым направлением.

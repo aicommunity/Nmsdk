@@ -28,8 +28,9 @@ class _Container:
         self.paths=MemberPaths();self.frames=VerificationIndex()
         self.paths.database.execute('CREATE TABLE members(id INTEGER PRIMARY KEY,path TEXT UNIQUE,position TEXT,metadata TEXT,total INTEGER)')
         self.paths.database.execute('CREATE TABLE schemas(stream INTEGER PRIMARY KEY,definition TEXT)')
-        self.paths.database.execute('CREATE TABLE trials(trial INTEGER PRIMARY KEY,stream INTEGER,external_id TEXT,position TEXT)')
+        self.paths.database.execute('CREATE TABLE trials(trial INTEGER PRIMARY KEY,stream INTEGER,external_id TEXT,position TEXT,role TEXT,physical_id TEXT,metadata TEXT)')
         self.paths.database.execute('CREATE INDEX trial_external_id ON trials(stream,external_id)')
+        self.paths.database.execute('CREATE INDEX trial_physical_id ON trials(physical_id,role,trial)')
 
 
 class ArtifactResolver:
@@ -78,8 +79,10 @@ class ArtifactResolver:
                         (record['stream'],json.dumps(record['value'])))
                 elif record['kind']=='record' and record['type']==3:
                     external=record['value'].get('trial_id')
-                    table.paths.database.execute('INSERT INTO trials VALUES(?,?,?,?)',
-                        (record['trial'],record['stream'],external if type(external) is str else None,json.dumps(position)))
+                    metadata=record['value'];role=metadata.get('role');physical=metadata.get('physical_trial_id')
+                    table.paths.database.execute('INSERT INTO trials VALUES(?,?,?,?,?,?,?)',
+                        (record['trial'],record['stream'],external if type(external) is str else None,json.dumps(position),
+                         role if type(role) is str else None,physical if type(physical) is str else None,json.dumps(metadata)))
         _require(_identity(path)==identity,'artifact_container_changed_during_verification')
         table.frames.seal();table.paths.database.commit();self.containers[name]=table
         return path,table

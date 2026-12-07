@@ -37,6 +37,7 @@ class LTRecordingSink {
     LTRecordingSource source;
     std::uint64_t values=0,availability=0;
     bool active=false;
+    bool potentialExternal=false;
     QJsonObject identity;
     QString path,componentClass;
 public:
@@ -50,9 +51,10 @@ public:
         const auto readout=source?source():LTRecordingReadout{};
         auto& session=recording->Session();
         const auto actualPath=readout.path.isEmpty()?QString("unavailable:LTZone"):readout.path;
-        if(active && (actualPath!=path || readout.componentClass!=componentClass))End(false,false,"lt_source_changed");
+        if(active && (actualPath!=path || readout.componentClass!=componentClass ||
+                      readout.potentialExternal!=potentialExternal))End(false,false,"lt_source_changed");
         if(!active) {
-            path=actualPath;componentClass=readout.componentClass;
+            path=actualPath;componentClass=readout.componentClass;potentialExternal=readout.potentialExternal;
             RDK::Recording::TraceSchema schema;
             const char* names[]={"lt_potential","lt_output","lt_threshold"};
             const char* properties[]={"Potential","Output","Threshold"};
