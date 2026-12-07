@@ -103,7 +103,9 @@ def run(controls):
                 subprocess.run(['systemctl', '--user', 'kill', '--kill-whom=all', '--signal=SIGTERM', q['unit']+'.service'], check=True)
                 return
     def command(name, arguments, timeout):
-        guard(); write(output/(name+'-command.json'), dict(arguments=arguments, timeout=timeout))
+        guard()
+        assert file_record(BASE/'tools/ninja-1.11.1-r1/ninja')['sha256'] == q['ninja_sha256']
+        write(output/(name+'-command.json'), dict(arguments=arguments, timeout=timeout))
         with (output/(name+'-stdout.log')).open('xb') as stdout, (output/(name+'-stderr.log')).open('xb') as stderr:
             result = subprocess.run(arguments, cwd=cache, stdout=stdout, stderr=stderr, timeout=timeout,
                 env=dict(os.environ, GIT_NO_LAZY_FETCH='1', PYTHONDONTWRITEBYTECODE='1',
@@ -124,7 +126,8 @@ def run(controls):
     try:
         local_lease = host.reserve('dtl2-'+job, [dict(path=str(p), access=a) for p,a in
             [(controls,'read'), (output,'write'), (sdk,'write'), (runtime,'write'),
-             (HOST_BASE/'framework-initial-threshold-normal-a4','read'), (Path(q['profile_cache']).parent,'read')]],
+             (HOST_BASE/'framework-initial-threshold-normal-a4','read'), (Path(q['profile_cache']).parent,'read'),
+             (BASE/'tools/ninja-1.11.1-r1','read')]],
             ttl_seconds=18000, demands=dict(slots=1, memory_bytes=q['memory_bytes'], disk_bytes=q['maximum_local_bytes']))
         disk_lease = volume.reserve('dtl2-'+job, [dict(path=str(cache), access='write'),
             dict(path=str(packets), access='read')], ttl_seconds=18000, demands=dict(disk_bytes=q['maximum_primary_bytes']))
@@ -150,8 +153,10 @@ def run(controls):
         before_namespace = namespace(sdk); write(output/'source-namespace-before.json', before_namespace)
         framework = HOST_BASE/'framework-initial-threshold-normal-a4'
         framework_before = namespace(framework); write(output/'framework-before.json', framework_before)
-        cmake = '/usr/bin/cmake'; compiler = '/usr/bin/c++'; ninja = '/usr/bin/ninja'
+        cmake = '/usr/bin/cmake'; compiler = '/usr/bin/c++'
+        ninja = str(BASE/'tools/ninja-1.11.1-r1/ninja')
         assert Path(ninja).is_file() and os.access(ninja, os.X_OK)
+        assert file_record(Path(ninja))['sha256'] == q['ninja_sha256']
         profile_cache = Path(q['profile_cache'])
         assert profile_cache == HOST_BASE/'build-traversal-native213-elder-du47/CMakeCache.txt'
         assert file_record(profile_cache)['sha256'] == q['profile_cache_sha256']
