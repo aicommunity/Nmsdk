@@ -23,8 +23,8 @@ SDK = Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4')
 ROOT = '2d04abb47fb0feca0782f0986bd7c254aa43c8aa'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
-OWN = C / 'frozen-control298-source-01'
-OUT = C / 'frozen-control298-owner-01'
+OWN = C / 'frozen-control301-source-01'
+OUT = C / 'frozen-control301-owner-01'
 EXECUTION = 'native-group-control-2d04abb4-execution-01'
 ANALYSIS = 'native-group-control-2d04abb4-analysis-01'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
@@ -35,7 +35,7 @@ from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorke
 from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity
 from Scripts.StructTrain.AxoneTimeLearner.run_main_evaluation_pipeline import exclusive_dispatch
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
-from Scripts.StructTrain.TimeLearner.runtime import source_closure
+from Scripts.StructTrain.TimeLearner.runtime import source_closure, file_record
 
 
 def need(value, reason):
@@ -127,7 +127,7 @@ def require_outer_envelope(sequence_owner,expected_root,sequence_pid):
         actual=api.identity(process);limits=api.limits(job);belongs=api.W.BOOL()
         api.check(api.in_job(process,job,ctypes.byref(belongs)));need(bool(belongs.value),'outer_kernel_membership')
         validate_outer_envelope(request,identity,actual,limits,os.getpid(),sequence_pid,sequence_owner,expected_root,
-            dict(path=str(Path(__file__).resolve()),**record(__file__)))
+            file_record(Path(__file__)))
     finally:
         if job:api.close(job)
         api.close(process)
@@ -186,8 +186,8 @@ def execute(sequence_owner, expected_root):
     published = subprocess.check_output([str(GIT), '-C', r'C:\Projects\nmsdk-axone-timelearner', 'show',
         manifest['root_commit'] + ':' + SCRIPTS + 'frozen_m4_control_pipeline.py'], creationflags=0x08000000)
     need(published == Path(__file__).read_bytes(), 'published_driver')
-    qualified_path = D / 'Reviews/frozen-control298-source-01/verification.json'
-    q, qo = read(qualified_path), read(C / 'frozen-control298-source-owner-01/result.json')
+    qualified_path = D / 'Reviews/frozen-control301-source-01/verification.json'
+    q, qo = read(qualified_path), read(C / 'frozen-control301-source-owner-01/result.json')
     need(q['finished'] and q['complete'] and q['producer_root'] == manifest['root_commit'] and
         qo['finished'] and qo['complete'] and natural(qo['owned_job']) and
         qo['verification'] == dict(path=str(qualified_path), **record(qualified_path)), 'qualified_driver')
