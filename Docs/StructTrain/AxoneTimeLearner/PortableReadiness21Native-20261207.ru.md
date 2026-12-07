@@ -52,6 +52,12 @@ cpp_metadata_only не разрешает такой физический зап
 
 Подготовлены contract,14 fault checks,node controller,registrar и
 первичный admission coordinator. Пакет326 ещё формируется.
+На .15 для источника8a6e6af79a0b31791e6194d8ec0821af134d7bde проверен
+синтаксис пяти Python-файлов и PowerShell registrar. После усиления
+проверки собственного Git entry и policy bytes отдельно разобран
+controller497a5ec6e56fee6a27d1dac61f01660dda1cd0a6,15172B,
+SHA256aa138a5fda493d0fabf9405c1139dd6cff361dfb221886a80f2578121ebe321a.
+Это parser checks,не исполнение14 fault checks и не допуск моделей.
 INDEX=None является явным запрещающим состоянием:claim и terminal
 отказывают до публикации настоящего pin. Launch-policy и постоянная
 claim ещё не созданы; новый Native21 не начат. Код этой ветки не является
