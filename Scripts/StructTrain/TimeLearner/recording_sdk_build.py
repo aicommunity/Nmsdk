@@ -38,6 +38,7 @@ def build(request_path):
             q['memory_bytes']>0,'recording_sdk_budget')
     require(type(q['parallel_jobs']) is int and 1<=q['parallel_jobs']<=2,'recording_sdk_parallel_limit')
     os.nice(10)
+    os.sched_setaffinity(0,{max(os.sched_getaffinity(0))})
     for role,record in q['tools'].items():
         require(file_record(Path(record['path']))==record,'recording_sdk_tool_changed:'+role)
     require(set(q['tools'])=={'cmake','compiler','build_tool'} and
@@ -56,6 +57,18 @@ def build(request_path):
     def write(name,value):
         with (output/name).open('x',encoding='utf-8') as stream:
             json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n')
+    def namespace(root):
+        result={}
+        for parent,children,files in os.walk(root):
+            children[:]=[n for n in children if n!='.git']
+            for name in children+files:
+                path=Path(parent)/name
+                require(not path.is_symlink(),'recording_sdk_source_symlink')
+            for name in files:
+                if name=='.git':continue
+                path=Path(parent)/name;row=file_record(path)
+                result[path.relative_to(root).as_posix()]=dict(size=row['size'],sha256=row['sha256'])
+        return result
     def guard():
         used=sum(_allocated_output_bytes(p) for p in (source,cache,runtime,output) if p.exists())
         require(used<=q['maximum_new_bytes'],'recording_sdk_output_budget')
@@ -80,7 +93,8 @@ def build(request_path):
         write(name+'-result.json',dict(returncode=code));require(code==0,'recording_sdk_'+name+'_failed')
         guard()
     try:
-        write('owner.json',dict(pid=os.getpid(),unit=unit,request=file_record(request_path),native_experiment=False))
+        write('owner.json',dict(pid=os.getpid(),unit=unit,request=file_record(request_path),native_experiment=False,
+                               cpu_affinity=sorted(os.sched_getaffinity(0)),nice=os.nice(0)))
         before_actor=_source_snapshot(actor,q['actor_commit'])
         registry=Reservations.open_existing(base/'resource-reservations.sqlite3')
         policy=registry.inspect();demands=dict(slots=1,memory_bytes=q['memory_bytes'],disk_bytes=q['maximum_new_bytes'])
@@ -95,12 +109,14 @@ def build(request_path):
             target=source if role['relative']=='root' else source/role['relative']
             restore_repository(target,role['projection'],packets);guard()
         closure=source_closure(source);write('source-closure.json',closure)
+        source_before=namespace(source);write('source-namespace.json',source_before)
         framework_before={p.relative_to(framework).as_posix():file_record(p) for p in framework.rglob('*') if p.is_file()}
         cache.mkdir();(cache/'tmp').mkdir()
         cmake=q['tools']['cmake']['path']
         args=[cmake,'-S',str(source),'-B',str(cache),'-G',q['generator'],
             '-DCMAKE_MAKE_PROGRAM='+q['tools']['build_tool']['path'],'-DCMAKE_CXX_COMPILER='+q['tools']['compiler']['path'],
             '-DCMAKE_BUILD_TYPE=Release','-DNMSDK_BUILD_PARALLEL_JOBS='+str(q['parallel_jobs']),'-DNMSDK_DEPLOY_ROOT='+str(runtime),
+            '-DCMAKE_AUTOGEN_PARALLEL=1',
             '-DNMSDK_RESOURCE_ROOT='+str(source/'Bin'),'-DBUILD_TESTING=ON','-DQT_MAJOR='+str(q['qt_major']),
             '-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST='+str(framework),'-DFETCHCONTENT_UPDATES_DISCONNECTED=ON',
             '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DNMSDK_FORCE_QT_FROM_VCPKG=OFF','-DNO_MOTION_CONTROL=ON',
@@ -110,6 +126,7 @@ def build(request_path):
         command('build',[cmake,'--build',str(cache),'--target','NeuroModelerConsole','Test_PulseLib_StorageComponents',
                          '--parallel',str(q['parallel_jobs'])],10800)
         require(source_closure(source)==closure,'recording_sdk_source_changed')
+        require(namespace(source)==source_before,'recording_sdk_physical_namespace_changed')
         require(_source_snapshot(actor,q['actor_commit'])==before_actor,'recording_sdk_actor_changed')
         require({p.relative_to(framework).as_posix():file_record(p) for p in framework.rglob('*') if p.is_file()}==framework_before,
                 'recording_sdk_framework_changed')

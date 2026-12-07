@@ -55,6 +55,15 @@ testsRun=19, skipped=0, 4 failures и 11 errors (включая subtests). Он 
 проверки используют /proc, st_blocks, POSIX paths и symlink privileges.
 Его результат не включён в положительные 36; нужен реальный запуск Linux.
 
+Продолжение: на .4 из отдельного замороженного каталога b74f7ed2a51a…
+выполнены все 67 tests (36 recording + 12 legacy statistic + 19 owned Python),
+skipped=0, failures=0, errors=0. [Фактические IDs и результат](RecordingLinuxValidation-20261207.json).
+Cgroup ограничена 1 ГиБ/64 tasks; wall 4,90 с, все процессы закрыты,
+Main reservation освобождена. Единственный stderr process_error — ожидаемый
+отказ повторной записи result.json в
+test_cli_from_another_directory_preserves_source_and_refuses_output_collision.
+Он просмотрен вместе с исходником теста; scientific verdict не выдавался.
+
 На архивном Classic-пакете source SHA
 1c8d50628e7eea87c2bad230428526000802ec73e9627bd5d7d7f414bb69e05c
 (4 812 359 исходных байт) выполнены C++ → Python и Python → C++ transport
