@@ -70,6 +70,8 @@ def worker():
         old_owner_path=C/'frozen-control297-owner-01/result.json';old_owner=read(old_owner_path);old_proof=read(OLD/'verification.json')
         protected={str(p):record(p) for p in (old_owner_path,OLD/'verification.json',OLD/'source-tests.log',OLD/'unqualified-cli-job/result.json',OLD/'unqualified-cli-job/stderr.log')}
         assert old_owner['finished'] and not old_owner['complete'] and old_owner['owned_job']['all_processes_closed'] and old_owner['owned_job']['returncode']==1
+        assert old_owner['verification']==dict(path=str(OLD/'verification.json'),**record(OLD/'verification.json'))
+        assert record(OLD/'verification.json')['sha256']=='4c962472cab0ca5061ec2eb31f30619abba89e673504a9fa5f9115d484c7f330'
         assert old_proof['source_tests']==dict(tests_run=18,failures=0,errors=0,skipped=0) and 'UnicodeDecodeError' in old_proof['error']
         expected_refusal(read(OLD/'unqualified-cli-job/result.json'),(OLD/'unqualified-cli-job/stderr.log').read_bytes(),OLD/'verification.json')
         before={n:source_closure(SDK.parent/n) for n in ('2d04abb4','4429c5d8','3fad7436','732244a2','ce7def2e')}
@@ -116,7 +118,7 @@ def worker():
         assert all(record(p)==v for p,v in protected.items())
         state.update(complete=True,producer_root=own['root_commit'],source_records=rows,ast_files=len(rows),all_five_sdks_unchanged=True,
             source_tests=old_proof['source_tests'],source_tests_reused_not_repeated=True,source_tests_origin=dict(path=str(OLD/'verification.json'),**record(OLD/'verification.json')),
-            metadata_checks=dict(tests_run=2,failures=0,errors=0,skipped=0),original_negative_owner=dict(path=str(old_owner_path),**record(old_owner_path)),
+            metadata_checks=dict(new_qualification_location_bound=True,new_cli_rejected_before_outputs=True),original_negative_owner=dict(path=str(old_owner_path),**record(old_owner_path)),
             unchanged_runtime_functions_checked=True,old_cli_refusal_independently_read=True,new_metadata_location_cli_rejected=True,
             unqualified_cli_owned_job=job,proposed_execution_plan=record(REVIEW/'plan.json'),original_attempts_tickets_runtimes_created=False,
             source_execution_adapter_accepted=True,runtime_execution_requires_bin_publication_and_reserved_pipeline=True)
