@@ -1,3 +1,4 @@
+Подготовлено [продолжение неизменённого poller236 на .14](QualifiedNode14Resumption-20261207.ru.md): новый output/Task339, три старых claims пропускаются после проверки закрытия. Native/Train не повторяются. Сборка333 фактически завершилась естественным0/allclosed, компиляция и линковка351/7 прошли; итоговый owner отрицателен из-за incomplete_windows_job_membership у observer. Пересборка не назначается; требуется отдельная проверка сохранённых свидетельств.
 P6: принято100/260 после закрытия g11 — все десять case reader_complete=true,
 finalizer complete=true,31443байта/SHA256
 2bf79ef3f8d6ca4922c87352c80f4e335563e406c49aad434599aafced49f826.
