@@ -177,7 +177,8 @@ def accepted(config,sdk=None):
 
 def winio(path):
     path=Path(path);name=str(path.absolute())
-    return Path(name if name.startswith('\\?\') else '\\?\'+name)
+    prefix=chr(92)*2+'?'+chr(92)
+    return Path(name if name.startswith(prefix) else prefix+name)
 
 
 
