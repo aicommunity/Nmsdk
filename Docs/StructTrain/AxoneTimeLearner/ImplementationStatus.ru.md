@@ -1,3 +1,11 @@
+Срез318: [16/16 проверок g10 successor приняты](ClosedReaderSuccessor-20261207.ru.md).
+Настоящие queue299 и закрытый reader312 проверены readonly; owner
+закрыт natural0/allclosed. Рабочий coordinator и idle fence ещё нужны:
+основная P6 пока80/260. [На .14 реально стартовал Native17](PortableStartup17Native-20261207.ru.md),
+PID14708/134411160332300254, отдельный bound Job8GiB/8. Его закрытие,
+консолидация и независимое чтение ещё не приняты. Текущие Native216
+на .15 и десять P6 g11 на .8 сохраняются. Полная P8 остаётся открытой.
+
 Срез317: [первичный допуск startup17 создан](PortableStartup17Native-20261207.ru.md).
 12/12 повторных checks, controller syntax и metadata owner приняты
 natural0/allclosed; permanent claim и reservation8GiB сохранены. Точный
