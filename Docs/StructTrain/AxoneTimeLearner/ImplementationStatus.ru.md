@@ -1,3 +1,7 @@
+Принят [parser первичного capture336](FeedbackFirstReferenceArchiveReader-20261207.ru.md):
+22/22,естественный0/allclosed за74,3721197с. Recipe335 и SDK686
+неизменны. Проверка синтетическая; настоящие Native7,seal/quantity
+и научная P8 ещё не приняты. Действующие вычисления не менялись.
 Срез336: подготовлен [контракт чтения первичных наблюдений](FeedbackFirstReferenceArchiveReader-20261207.ru.md).
 Он связывает все семь окон с XML,actual process/runtime и первым claim;
 22 синтетические проверки предстоит выполнить на .15. Сам parser не
