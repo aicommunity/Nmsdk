@@ -85,12 +85,15 @@ def closed_inputs(b,policy):
     return documents
 
 
-def run_owned(b,entry,owner,out,job_path,*,memory,wall,maximum_bytes):
+def run_owned(b,entry,owner,out,job_path,*,memory,wall,maximum_bytes,
+              kind='axone_retained353_readonly_owner',producer_root=None,save_func=None):
     owner.mkdir(exist_ok=False);out.mkdir(exist_ok=False)
-    state=dict(kind='axone_retained353_readonly_owner',complete=False,finished=False,
+    writer=save_func or b.save
+    state=dict(kind=kind,complete=False,finished=False,
                models_executed=False,numeric_trace_audit_repeated=False,p7_parent_admitted=False,
                pid=os.getpid(),entry=str(entry))
-    b.save(owner/'result.json',state)
+    if producer_root is not None:state['producer_root']=producer_root
+    writer(owner/'result.json',state)
     try:
         with b.OwnedWorker(python=sys.executable,entry=entry,arguments=['--worker'],output=job_path,
                 memory_bytes=memory,maximum_processes=16,maximum_wall_seconds=wall) as child:
@@ -109,5 +112,5 @@ def run_owned(b,entry,owner,out,job_path,*,memory,wall,maximum_bytes):
             state['complete']=b.natural(job) and read(proof)['complete'] is True and stop is None
         else:state['verification_missing']=True
     except Exception:state['error']=b.traceback.format_exc()
-    state['finished']=True;b.save(owner/'result.json',state)
+    state['finished']=True;writer(owner/'result.json',state)
     return 0 if state['complete'] else 1
