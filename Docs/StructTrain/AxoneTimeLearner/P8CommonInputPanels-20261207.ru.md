@@ -73,3 +73,30 @@ Cal/Test contamination, частичная матрица и попытки вк
 или снять Test freeze. Генерация/проверки выполняются только на .15 в
 Job3GiB/16 процессов/1800с. На момент объявления они ещё не выполнены;
 после приёмки точные панели и index должны быть опубликованы в Bin/Configs.
+
+## Принятая проверка и публикация
+
+Источник1984573c8f8e7b2ffb9c4635a46f622f2c2c0b75 прошёл20/20 source
+checks:0 failures/errors/skipped. Двойная генерация дала одинаковые
+байты400 панелей,360 различных input rosters. Панели2596210B и
+index125771B,SHA256807ec055e685d086eb9700c5c46e6e4e48a153eada8a8c0e70839ca5bdfb24b2
+сформированы на .15 из пяти точных Git-корпусов. Оба этапа не запускали
+модели, Train/Cal/Test и не исполняли compiler. Все пять прежних SDK
+сохранены. Source Job4808aec1-e16f-44d0-9390-2b3cf8ce68ca естественно
+закрылся с0 за48.8813819с, без остатков/принудительной остановки.
+Proof2916B,SHA256bb1d070628ce970aa0053c7f1bb30c5bdce095512fe38f04a3bba7e3c82b9af0.
+
+401 файл опубликован в Bin a40f25aae9da4d1d324d49e760682099330e3ac2:
+Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/common-input-panels-v1/.
+Publisher2500dd13861f0f83b46f3310fd4e229981ecdd6f прочитал все400
+Git blobs и index, сверил SHA/размеры с принятым generated package,
+проверил исходные пять корпусов и сохранность SDK. Он не повторял20
+тестов/генерацию/модели. Job23326f61-a41c-4e8a-9550-49d9c09db759
+естественно закрылся с0 за62.9046689с. Proof1091B,SHA256
+1eeee11dacec5272d8dd725433a07f75fb215ef5e607568dcba56159acc575d7.
+
+В Attempts/p8-common-inputs-304 сохранены21 технический файл18221B
+и manifest7924B,SHA25645268aa5f154f8252e105a6611174eda64a4fca929bfab8745ca14c26b1bcc68.
+Ни400 панели, ни360 rosters не считаются выполненными экспериментами.
+runtime_execution_allowed=false сохраняется во всех401 опубликованных
+файлах. Научные исполнители/матрица, Native и независимый reader ещё нужны.
