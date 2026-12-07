@@ -1,3 +1,4 @@
+param([switch]$ValidateOnly)
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'RYZEN7-5825U'){throw 'node14_only'}
@@ -20,13 +21,14 @@ $process=Start-Process -FilePath '{0}' -ArgumentList @('-I','-S','-B','{1}') -Wo
 $retainedHandle=$process.Handle
 $process.WaitForExit()
 $code=$process.ExitCode
-if($null -eq $code){throw 'wrapper_exit_status_unknown'}
+if($null -eq $code){{throw 'wrapper_exit_status_unknown'}}
 exit $code
 '@ -f $python,$entry,$control,(Join-Path $control ($task+'.stdout.log')),(Join-Path $control ($task+'.stderr.log'))
-[IO.File]::WriteAllText($wrapper,$text,[Text.UTF8Encoding]::new($false))
 $tokens=$null;$errors=$null
-$null=[Management.Automation.Language.Parser]::ParseFile($wrapper,[ref]$tokens,[ref]$errors)
+$null=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$errors)
 if($errors.Count){throw 'wrapper_syntax'}
+if($ValidateOnly){[ordered]@{complete=$true;formatted_wrapper_parser_errors=$errors.Count;task_registered=$false}|ConvertTo-Json -Compress;exit 0}
+[IO.File]::WriteAllText($wrapper,$text,[Text.UTF8Encoding]::new($false))
 $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\')
 $definition=$service.NewTask(0);$definition.Principal.UserId='user';$definition.Principal.LogonType=3;$definition.Principal.RunLevel=0
 $definition.Settings.Hidden=$true;$definition.Settings.MultipleInstances=2;$definition.Settings.ExecutionTimeLimit='PT0S'
