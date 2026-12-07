@@ -124,7 +124,7 @@ def run(controls):
     try:
         local_lease = host.reserve('dtl2-'+job, [dict(path=str(p), access=a) for p,a in
             [(controls,'read'), (output,'write'), (sdk,'write'), (runtime,'write'),
-             (HOST_BASE/'framework-initial-threshold-normal-a4','read'), (Path(q['profile_cache']),'read')]],
+             (HOST_BASE/'framework-initial-threshold-normal-a4','read'), (Path(q['profile_cache']).parent,'read')]],
             ttl_seconds=18000, demands=dict(slots=1, memory_bytes=q['memory_bytes'], disk_bytes=q['maximum_local_bytes']))
         disk_lease = volume.reserve('dtl2-'+job, [dict(path=str(cache), access='write'),
             dict(path=str(packets), access='read')], ttl_seconds=18000, demands=dict(disk_bytes=q['maximum_primary_bytes']))
