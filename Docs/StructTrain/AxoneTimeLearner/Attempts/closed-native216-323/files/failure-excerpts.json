@@ -1,0 +1,402 @@
+{
+  "excerpts_are_not_full_primary": true,
+  "failed_test_count": 23,
+  "failure_families": {
+    "AxoneArborInterleavedTrainingCheck": 15,
+    "AxoneArborSharedTrainingCheck": 3,
+    "AxoneArborTrainingCohortCheck": 1,
+    "AxonePrivateMutationManagedCheck": 2,
+    "AxonePrivatePeerContinuationCheck": 2
+  },
+  "failures": [
+    {
+      "assertion_count": 5,
+      "assertion_excerpts_truncated": true,
+      "assertions": [
+        {
+          "excerpt_truncated": true,
+          "full_element_bytes": 2648309,
+          "full_element_sha256": "e090b7a9c40d85011e3cc88261eef5971f761004bd8ba4296b65b0ea2c2d57d7",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborSharedTrainingChecks.inc:59\nValue of: attempt[\"physical_commit_performed\"].toBool()\n  Actual: false\nExpected: true\n{\n    \"any_trial_improved\": false,\n    \"baseline\": [\n        {\n            \"complete\": true,\n            \"correct\": false,\n            \"early\": 1,\n            \"hit\": false,\n            \"inside\": 0,\n            \"label\": \"target\",\n            \"late\": 0,\n            \"model_sha256\": \"56704f3e4c2c6bf99caec960679d08f99b8b3ff5cbdd3c6796bb7af8b1977947\",\n            \"pattern_sha256\": \"0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b\",\n            \"receiver\": \"r1\",\n            \"response_begin_s\": 0.01625,\n            \"response_end_s\": 0.01675,\n            \"samples\": 601,\n            \"spike_times_s\": [\n                0.016\n            ],\n            \"stimulus_times_s\": [\n                0.01,\n                0.09\n            ],\n            \"trial\": \"target\"\n        },\n        {\n            \"complete\": true,\n            \"correct\": false,\n            \"early\": 1,\n            \"hit\": false,\n            \"inside\": 0,\n            \"label\": \"target\",\n            \"late\": 0,\n            \"model_sha256\": \"56704f3e4c2c6bf99caec960679d08f99b8b3ff5cbdd3c6796bb7af8b1977947\",\n            \"pattern_sha256\": \"0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b\",\n            \"receiver\": \"r2\",\n            \"response_begin_s\": 0.01625,\n            \"response_end_s\": 0.01675,\n            \"samples\": 601,\n            \"spike_times_s\": [\n                0.016\n            ],\n            \"stimulus_times_s\": [\n                0.01,\n                0.09\n            ],\n            \"trial\": \"target\"\n        },\n        {\n            \"complete\": true,\n            \"correct\": false,\n            \"early\": 1,\n            \"hit\": true,\n            \"inside\": 0,\n            \"label\": \"foil\",\n            \"late\": 0,\n            \"model_sha256\": \"56704f3e4c2c6bf99caec960679d08f99b8b3ff5cbdd3c6796bb7af8b1977947\",\n            \"pattern_sha256\": \"afbc50e0811efb0a83c1af509bcde6f9d5994d6a1a681afc1b746ba6b759cc9b\",\n            \"receiver\": \"r1\",\n            \"response_begin_s\": 0.01625,\n            \"response_end_s\": 0.01675,\n            \"samples\": 601,\n            \"spike_times_s\": [\n                0.016\n            ],\n            \"stimulus_times_s\": [\n                0.01,\n                0.05,\n                0.13\n            ],\n            \"trial\": \"foil\"\n        },\n        {\n            \"complete\": true,\n            \"correct\": false,\n            \"early\": 1,\n            \"hit\": true,\n            \"inside\": 0,\n            \"label\": \"foil\",\n            \"late\": 0,\n            \"model_sha256\": \"56704f3e4c2c6bf99caec960679d08f99b8b3ff5cbdd3c6796bb7af8b1977947\",\n            \"pattern_sha256\": \"afbc50e0811efb0a83c1af509bcde6f9d5994d6a1a681afc1b746ba6b759cc9b\",\n            \"receiver\": \"r2\",\n            \"response_begin_s\": 0.01625,\n            \"response_end_s\": 0.01675,\n            \"samples\": 601,\n            \"spike_times_s\": [\n                0.016\n            ],\n            \"stimulus_times_s\": [\n                0.01,\n                0.05,\n                0.13\n            ],\n            \"trial\": \"foil\"\n        }\n    ],\n    \"baseline_all_correct\": false,\n    \"bindings\": {\n        \"dataset\": \"DatasetMatrix\",\n        \"receivers\": [\n            {\n                \"id\": \"r1\",\n                \"paths\": [\n                    {\n                        \"id\": \"path0\",\n                        \"membrane\": \"Dendrite1_1\",\n                        \"port\": \"first\",\n                        \"soma\": \"Soma1\",\n                        \"source_endpoint\": \"section_output\"\n                    },\n                    {\n                        \"id\": \"path1\",\n                        \"membrane\": \"Dendrite2_1\",\n                        \"port\": \"last\",\n                        \"soma\": \"Soma2\",\n                        \"source_endpoint\": \"section_output\"\n                    }\n                ],\n                \"receiver\": \"Neuron\"\n            },\n            {\n                \"id\": \"r2\",\n                \"paths\": [\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborSharedTrainingChecks.inc:59\nValue of: attempt[\"physical_commit_performed\"].toBool()\n  Actual: false\nExpected: true\n{\n    \"any_trial_improved\": false,\n    \"baseline\": [\n        {\n            \"complete\": true,\n            \"correct\": false,\n            \"early\": 1,\n            \"hit\": false,\n            \"inside\": 0,\n            \"label\": \"target\",\n            \"late\": 0,\n            \"model_sha256\": \"56704f3e4c2c6bf99caec960679d08f99b8b3ff5cbdd3c6796bb7af8b1977947\",\n            \"pattern_sha256\": \"0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b\",\n            \"receiver\": \"r1\",\n            \"response_begin_s\": 0.01625,\n            \"response_end_s\": 0.01675,\n            \"samples\": 601,\n            \"spike_times_s\": [\n                0.016\n            ],\n            \"stimulus_times_s\": [\n                0.01,\n                0.09\n            ],\n            \"trial\": \"target\"\n        },\n        {\n            \"complete\": true,\n            \"correct\": false,\n            \"early\": 1,\n            \"hit\": false,\n            \"inside\": 0,\n            \"label\": \"target\",\n            \"late\": 0,\n            \"model_sha256\": \"56704f3e4c2c6bf99caec960679d08f99b8b3ff5cbdd3c6796bb7af8b1977947\",\n            \"pattern_sha256\": \"0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b\",\n            \"receiver\": \"r2\",\n            \"response_begin_s\": 0.01625,\n            \"response_end_s\": 0.01675,\n            \"samples\": 601,\n            \"spike_times_s\": [\n                0.016\n            ],\n            \"stimulus_times_s\": [\n                0.01,\n                0.09\n            ],\n            \"trial\": \"target\"\n        },\n        {\n            \"complete\": true,\n            \"correct\": false,\n            \"early\": 1,\n            \"hit\": true,\n            \"inside\": 0,\n            \"label\": \"foil\",\n            \"late\": 0,\n            \"model_sha256\": \"56704f3e4c2c6bf99caec960679d08f99b8b3ff5cbdd3c6796bb7af8b1977947\",\n            \"pattern_sha256\": \"afbc50e0811efb0a83c1af509bcde6f9d5994d6a1a681afc1b746ba6b759cc9b\",\n            \"receiver\": \"r1\",\n            \"response_begin_s\": 0.01625,\n            \"response_end_s\": 0.01675,\n            \"samples\": 601,\n            \"spike_times_s\": [\n                0.016\n            ],\n            \"stimulus_times_s\": [\n                0.01,\n                0.05,\n                0.13\n            ],\n            \"trial\": \"foil\"\n        },\n        {\n            \"complete\": true,\n            \"correct\": false,\n            \"early\": 1,\n            \"hit\": true,\n            \"inside\": 0,\n            \"label\": \"foil\",\n            \"late\": 0,\n            \"model_sha256\": \"56704f3e4c2c6bf99caec960679d08f99b8b3ff5cbdd3c6796bb7af8b1977947\",\n            \"pattern_sha256\": \"afbc50e0811efb0a83c1af509bcde6f9d5994d6a1a681afc1b746ba6b759cc9b\",\n            \"receiver\": \"r2\",\n            \"response_begin_s\": 0.01625,\n            \"response_end_s\": 0.01675,\n            \"samples\": 601,\n            \"spike_times_s\": [\n                0.016\n            ],\n            \"stimulus_times_s\": [\n                0.01,\n                0.05,\n                0.13\n            ],\n            \"trial\": \"foil\"\n        }\n    ],\n    \"baseline_all_correct\": false,\n    \"bindings\": {\n        \"dataset\": \"DatasetMatrix\",\n        \"receivers\": [\n            {\n                \"id\": \"r1\",\n                \"paths\": [\n                    {\n                        \"id\": \"path0\",\n                        \"membrane\": \"Dendrite1_1\",\n                        \"port\": \"first\",\n                        \"soma\": \"Soma1\",\n                        \"source_endpoint\": \"section_output\"\n                    },\n                    {\n                        \"id\": \"path1\",\n                        \"membrane\": \"Dendrite2_1\",\n                        \"port\": \"last\",\n                        \"soma\": \"Soma2\",\n                        \"source_endpoint\": \"section_output\"\n                    }\n                ],\n                \"receiver\": \"Neuron\"\n            },\n            {\n                \"id\": \"r2\",\n                \"paths\": [\n"
+        },
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 461,
+          "full_element_sha256": "3fb23cad9867eb0ecf6df18196888a4beaaea4c22b663caa60e3eb5b9510c9e9",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborSharedTrainingChecks.inc:60\nValue of: attempt[\"any_trial_improved\"].toBool()\n  Actual: false\nExpected: true\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborSharedTrainingChecks.inc:60\nValue of: attempt[\"any_trial_improved\"].toBool()\n  Actual: false\nExpected: true\n"
+        },
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 3133,
+          "full_element_sha256": "1cce83c2a0d5b260404ad3ddb5027a39359dcddbde88241c90d681f4618099f4",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborSharedTrainingChecks.inc:61\nExpected: (NmsdkTools::IdentifyModel(model.Get())) != (before), actual: { 24-byte object <01-00 00-00 00-00 00-00 40-2C F4-4C 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 80-00 00-00 F7-7F 00-00>, 24-byte object <05-00 00-00 00-00 00-00 40-2C F4-4C 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <FF-FF FF-FF FF-FF FF-FF F0-32 59-4C 68-01 00-00 A0-00 00-00 F7-7F 00-00>, 24-byte object <01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 F7-7F 00-00>, 24-byte object <0B-00 00-00 00-00 00-00 40-2C F4-4C 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 15-01 00-00 F7-7F 00-00> } vs { 24-byte object <01-00 00-00 00-00 00-00 70-B4 EE-49 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 80-00 00-00 F7-7F 00-00>, 24-byte object <05-00 00-00 00-00 00-00 70-B4 EE-49 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <FF-FF FF-FF FF-FF FF-FF C0-D6 61-4D 68-01 00-00 A0-00 00-00 F7-7F 00-00>, 24-byte object <01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 F7-7F 00-00>, 24-byte object <0B-00 00-00 00-00 00-00 70-B4 EE-49 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 15-01 00-00 F7-7F 00-00> }\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborSharedTrainingChecks.inc:61\nExpected: (NmsdkTools::IdentifyModel(model.Get())) != (before), actual: { 24-byte object <01-00 00-00 00-00 00-00 40-2C F4-4C 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 80-00 00-00 F7-7F 00-00>, 24-byte object <05-00 00-00 00-00 00-00 40-2C F4-4C 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <FF-FF FF-FF FF-FF FF-FF F0-32 59-4C 68-01 00-00 A0-00 00-00 F7-7F 00-00>, 24-byte object <01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 F7-7F 00-00>, 24-byte object <0B-00 00-00 00-00 00-00 40-2C F4-4C 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 15-01 00-00 F7-7F 00-00> } vs { 24-byte object <01-00 00-00 00-00 00-00 70-B4 EE-49 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 80-00 00-00 F7-7F 00-00>, 24-byte object <05-00 00-00 00-00 00-00 70-B4 EE-49 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <FF-FF FF-FF FF-FF FF-FF C0-D6 61-4D 68-01 00-00 A0-00 00-00 F7-7F 00-00>, 24-byte object <01-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 F7-7F 00-00>, 24-byte object <0B-00 00-00 00-00 00-00 70-B4 EE-49 68-01 00-00 60-00 00-00 F7-7F 00-00>, 24-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 15-01 00-00 F7-7F 00-00> }\n"
+        }
+      ],
+      "full_elements_sha256": "d4e57ebd76527ab7880ed6942e94c32dff7916a0adb119aea3eaa6428009a6ef",
+      "test_id": "AxoneArborSharedTrainingCheck.RelativeSearchCanCommitOnlyANativeStrictImprovement"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 257,
+          "full_element_sha256": "5916f8d18919ce6a0f6a402e5441ac8861e972135e612051bf007495c7c46002",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_probe_fixture_output\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_probe_fixture_output\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "5916f8d18919ce6a0f6a402e5441ac8861e972135e612051bf007495c7c46002",
+      "test_id": "AxoneArborSharedTrainingCheck.DuplicateAndOffGridPathsFailBeforeCalculation"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 773,
+          "full_element_sha256": "09ac47f329000817f1c9a7a61a7ca8e7b751eb38f1487e30e7fb04d41d829b77",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborSharedTrainingChecks.inc:28\nExpected: training.Start() throws an exception of type std::invalid_argument.\n  Actual: it throws NmsdkTools::ModelArchiveError with description \"invalid_axone_arbor_context: closed passive top-level network at the native clock required\".\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborSharedTrainingChecks.inc:28\nExpected: training.Start() throws an exception of type std::invalid_argument.\n  Actual: it throws NmsdkTools::ModelArchiveError with description \"invalid_axone_arbor_context: closed passive top-level network at the native clock required\".\n"
+        }
+      ],
+      "full_elements_sha256": "09ac47f329000817f1c9a7a61a7ca8e7b751eb38f1487e30e7fb04d41d829b77",
+      "test_id": "AxoneArborSharedTrainingCheck.OmittedActualReceiversCannotBeHiddenByTheCallerRoster"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 257,
+          "full_element_sha256": "5916f8d18919ce6a0f6a402e5441ac8861e972135e612051bf007495c7c46002",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_probe_fixture_output\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_probe_fixture_output\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "5916f8d18919ce6a0f6a402e5441ac8861e972135e612051bf007495c7c46002",
+      "test_id": "AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 389,
+          "full_element_sha256": "4264067b79f5139147026599e959491fb00ceaa670d4e8abfaf924052396ccb2",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxonePrivatePeerContinuationChecks.inc:75\nValue of: bank\n  Actual: false\nExpected: true\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxonePrivatePeerContinuationChecks.inc:75\nValue of: bank\n  Actual: false\nExpected: true\n"
+        }
+      ],
+      "full_elements_sha256": "4264067b79f5139147026599e959491fb00ceaa670d4e8abfaf924052396ccb2",
+      "test_id": "AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 389,
+          "full_element_sha256": "4264067b79f5139147026599e959491fb00ceaa670d4e8abfaf924052396ccb2",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxonePrivatePeerContinuationChecks.inc:75\nValue of: bank\n  Actual: false\nExpected: true\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxonePrivatePeerContinuationChecks.inc:75\nValue of: bank\n  Actual: false\nExpected: true\n"
+        }
+      ],
+      "full_elements_sha256": "4264067b79f5139147026599e959491fb00ceaa670d4e8abfaf924052396ccb2",
+      "test_id": "AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 265,
+          "full_element_sha256": "ef0ebf40356cfb18badef292020f41a354dcd49f39c9121fcb44689b1c525111",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_training_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_training_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "ef0ebf40356cfb18badef292020f41a354dcd49f39c9121fcb44689b1c525111",
+      "test_id": "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 265,
+          "full_element_sha256": "ef0ebf40356cfb18badef292020f41a354dcd49f39c9121fcb44689b1c525111",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_training_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_training_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "ef0ebf40356cfb18badef292020f41a354dcd49f39c9121fcb44689b1c525111",
+      "test_id": "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 265,
+          "full_element_sha256": "ef0ebf40356cfb18badef292020f41a354dcd49f39c9121fcb44689b1c525111",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_training_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_training_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "ef0ebf40356cfb18badef292020f41a354dcd49f39c9121fcb44689b1c525111",
+      "test_id": "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 265,
+          "full_element_sha256": "ef0ebf40356cfb18badef292020f41a354dcd49f39c9121fcb44689b1c525111",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_training_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_training_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "ef0ebf40356cfb18badef292020f41a354dcd49f39c9121fcb44689b1c525111",
+      "test_id": "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 391,
+          "full_element_sha256": "ff7234cd614d3813b93052a9e83169d90c0f91555f00b126a1b91cd65daa0992",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborInterleavedTrainingChecks.inc:86\nValue of: bank\n  Actual: false\nExpected: true\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborInterleavedTrainingChecks.inc:86\nValue of: bank\n  Actual: false\nExpected: true\n"
+        }
+      ],
+      "full_elements_sha256": "ff7234cd614d3813b93052a9e83169d90c0f91555f00b126a1b91cd65daa0992",
+      "test_id": "AxoneArborInterleavedTrainingCheck.ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 391,
+          "full_element_sha256": "ff7234cd614d3813b93052a9e83169d90c0f91555f00b126a1b91cd65daa0992",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborInterleavedTrainingChecks.inc:86\nValue of: bank\n  Actual: false\nExpected: true\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxoneArborInterleavedTrainingChecks.inc:86\nValue of: bank\n  Actual: false\nExpected: true\n"
+        }
+      ],
+      "full_elements_sha256": "ff7234cd614d3813b93052a9e83169d90c0f91555f00b126a1b91cd65daa0992",
+      "test_id": "AxoneArborInterleavedTrainingCheck.ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 273,
+          "full_element_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+          "kind": "failure",
+          "message": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n",
+          "text_excerpt": "unknown file\nC++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body.\n"
+        }
+      ],
+      "full_elements_sha256": "8ea7e6998d7a458c9fdcd3f7f2e0d6362e99af66c33292a72cc74eabfd3a37ff",
+      "test_id": "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 389,
+          "full_element_sha256": "e07801963aebfdc4ca34a70241cf4d3cd86405e429eae1f13ca5955ab6c6fbd4",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxonePrivateMutationManagedChecks.inc:25\nValue of: banks\n  Actual: false\nExpected: true\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxonePrivateMutationManagedChecks.inc:25\nValue of: banks\n  Actual: false\nExpected: true\n"
+        }
+      ],
+      "full_elements_sha256": "e07801963aebfdc4ca34a70241cf4d3cd86405e429eae1f13ca5955ab6c6fbd4",
+      "test_id": "AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain"
+    },
+    {
+      "assertion_count": 1,
+      "assertion_excerpts_truncated": false,
+      "assertions": [
+        {
+          "excerpt_truncated": false,
+          "full_element_bytes": 389,
+          "full_element_sha256": "e07801963aebfdc4ca34a70241cf4d3cd86405e429eae1f13ca5955ab6c6fbd4",
+          "kind": "failure",
+          "message": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxonePrivateMutationManagedChecks.inc:25\nValue of: banks\n  Actual: false\nExpected: true\n",
+          "text_excerpt": "C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries\\../Support/AxonePrivateMutationManagedChecks.inc:25\nValue of: banks\n  Actual: false\nExpected: true\n"
+        }
+      ],
+      "full_elements_sha256": "e07801963aebfdc4ca34a70241cf4d3cd86405e429eae1f13ca5955ab6c6fbd4",
+      "test_id": "AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain"
+    }
+  ],
+  "kind": "axone_closed_native216_bounded_failure_excerpts",
+  "original_xml_record": {
+    "bytes": 2790194,
+    "sha256": "45630ec4236af1a2220fd935a520dadf024e51d837c73c6bca58e178810a3cc1"
+  }
+}

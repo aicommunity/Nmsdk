@@ -1,0 +1,53 @@
+{
+  "kind": "axone_server15_native_gate",
+  "schema_version": 1,
+  "source_commit": "3fad74364933325d415c4dc6bfb25d9ec74f8eb8",
+  "partition": "all",
+  "selected_test_id": null,
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "scientific_verdict": null,
+  "complete": true,
+  "native_checks_passed": false,
+  "expected_cases": 216,
+  "gate": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "process_error",
+    "validity": "valid",
+    "assertion_status": "failed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 216,
+      "observed": 216,
+      "failed_test_ids": [
+        "AxoneArborSharedTrainingCheck.RelativeSearchCanCommitOnlyANativeStrictImprovement",
+        "AxoneArborSharedTrainingCheck.DuplicateAndOffGridPathsFailBeforeCalculation",
+        "AxoneArborSharedTrainingCheck.OmittedActualReceiversCannotBeHiddenByTheCallerRoster",
+        "AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion",
+        "AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+        "AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+        "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+        "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+        "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+        "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+        "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+        "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+        "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+        "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+        "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+        "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+        "AxoneArborInterleavedTrainingCheck.ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+        "AxoneArborInterleavedTrainingCheck.ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+        "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+        "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+        "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection",
+        "AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain",
+        "AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain"
+      ],
+      "assertion_status": "failed",
+      "sha256": "45630ec4236af1a2220fd935a520dadf024e51d837c73c6bca58e178810a3cc1"
+    },
+    "scientific_verdict": null
+  },
+  "runtime_fingerprint": "dbeb304a50c7250cc06fdb3ddf88be0e6983e7de42f9182c4c2e819cdb89de57"
+}

@@ -76,3 +76,36 @@ prepare3GiB/3600с, build8GiB/21600с с natural auxiliary wait1800с.
 gtest_list_tests после новой линковки. Целевой gate21 и observer34 не
 исполняются самой сборкой; для них нужны дальнейшие artifact admission,
 точные executable configs и самостоятельные закрытые Native evidence.
+
+## Закрытая source-приёмка321-02 и фактическая сборка322
+
+Owner321-02 теперь завершён положительно: Job52749c94-7e05-42b8-86f1-bfacc242d643,
+creation_filetime134411190179950464,exit_filetime134411199987262666,
+980.770313с,returncode0,valid/completed/allclosed,без принудительного
+завершения потомков. Обе /Zs-invocation вернули0; namespace618 и семь
+прежних SDK сохранены. Proof56663B,SHA256
+8757c732212e9e48b619fb4570c7d92267e0e8a036e79d3d586ee9b18f5aa96d.
+В Attempts/packet-readiness-321-accepted включены17 точных технических
+файлов78251B,manifest и правило сохранения исходных байтов. Сюда входят
+реальные compiler commands, response files, stdout/stderr и оба результата.
+Это source-приёмка, не выполнение21 native-регрессии.
+
+Первая подготовленная передача322-01 была остановлена серверной AST-
+проверкой до регистрации Task и создания owner/SDK: ошибочно записан
+литерал extended-path prefix. Исходный текст сохранён в root0bc7b8615.
+Исправленная версия с prefix, построенным через chr(92), объявлена как
+новая передача02 в root686dbaf1267f2844f9eab939038617f0e9f7ae5c.
+Модели и компилятор первой передачей не запускались.
+
+TaskAX234-Packet-Ready-SDK322-n15-02 прошёл source preflight и подготовку:
+оба Job закрыты естественно с0,39.976022с и129.534324с. Полная компиляция
+реально начата в отдельном SDK C:\Projects\nmsdk-axone-sdks\686dbaf1.
+Build-worker5904,creation_filetime134411203940100265,
+Job47b912bc-040a-4d76-94be-e883792570e7. Обе object-preflight стадии
+пройдены; на последнем наблюдении выполняется полный target build.
+Linked inventory344, artifact admission и реальный Native21 пока не приняты.
+
+Следующая физическая версия должна проверять именно новый21-case набор,
+а не повторять неизменный d23 Native17. Его отрицательный результат и
+первая native-claim сохраняются. Результат закрытого старого Native216
+разобран отдельно: [193passed/23failed](ClosedNative216-20261207.ru.md).
