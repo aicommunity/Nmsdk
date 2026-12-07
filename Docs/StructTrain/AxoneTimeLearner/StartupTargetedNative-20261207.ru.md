@@ -87,3 +87,21 @@ PolicyBin50a8ce57; compiled SDKRootd23db61e/Bin512fd636 не изменяетс�
 в Job2GiB/16/900с. Он не запускает Native17 и не занимает научный слот.
 Первое адресное исполнение требует собственного bounded owner, Native
 mutex и quantity reservation8GiB. Живую216/13/frozen1+10 не изменять.
+## Принятая публикация308
+
+Publisher Roota0af2fdec сверил точные9559B recipe с Bin575f8e3d и
+закрытым artifact package307. Повторный admission подтвердил runtime,
+cache, первичные build-документы, Gate/helper Rootcb3650d2 и сохранность
+7 SDK. Owner complete=true; Job завершился естественно с0, без дочернего
+остатка. Proof8213B,SHA256d76beddf535eb07c7b60ed897531669ded10cd89f6d64baebfae3f766a8fceff.
+Сборка,12 source-тестов и gtest_list_tests не повторялись. Первое
+обращение к Task registrar было отклонено execution policy до создания
+Task/worker; последующий штатный -ExecutionPolicy Bypass создал единственное
+задание AX234-Startup17-Publication308-n15-01. Модель не исполнялась.
+
+В Attempts/startup17-publication-308 сохранены13 точных технических
+файлов25291B и manifest4986B,SHA256
+273ba4156ccd584625d37ef89c0ea9c4c0b70b937b60a0fa7e6c1d59e3f89654.
+Публикационный результат не является результатом17 Native-тестов.
+Их первый запуск ещё нужен после допуска собственного свободного
+Native-слота; исходная последовательность216→13→frozen1+10 сохраняется.

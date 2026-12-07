@@ -1,3 +1,9 @@
+Срез308 после публикации: [точный executable recipe17 принят серверным reader](StartupTargetedNative-20261207.ru.md).
+Bin575f8e3d,9559B/SHA256e77bf44204848f04013ffaec05e03baf1343ae44fd9e27027d7c927b366ee276;
+проверены исходный admission и сохранность7 SDK. Publisher Job естественно
+закрылся с0,без повторения build/source12/inventory. Квитанции сохранены
+в Attempts/startup17-publication-308. Native17 ещё не запускался; активная
+216→13→frozen1+10 не изменяется. Полная P8 и основная P6 остаются открыты.
 Срез308: [полный build306, source307 и runtime-проекция приняты](StartupTargetedNative-20261207.ru.md).
 Build Job8e323439 завершился естественно0,3459.51с; реальные306 имён
 присутствуют в сохранённом exe inventory. Source-контракт12/12 без skips;
