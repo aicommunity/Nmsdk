@@ -66,3 +66,24 @@ P8 M=4, пять длительностей, общая пластичность
 сохраняются в плане. Старые полные195/216 ради этого изменения не повторяются.
 На момент объявления новые12 source-проверок и Native17 ещё не выполнены;
 первый полный build306 продолжает работу.
+
+## Фактическая приёмка исходников и артефактов
+
+После первоначального объявления source307 выполнен:12 тестов,0 failures,
+0 errors,0 skips. Job02657fc6 завершился естественно0 за37.31с.
+Source-proof3244B,SHA256ffae1622225278858371ea57355e5e4375e4a9404362ddc5e26b821e47f96ec3.
+Полный build306 также закрыт положительно. Artifact worker принял
+реальные306 имён и создал отдельную проекцию23 файла/60010717B.
+Proof10162B,SHA2563b4963cf1440f1e4a0c34c9fbf4fb02b0cb8f8a5fd5d44239a40c36eafe4cfa4.
+Все исходные SDK сохранены; компиляция, source12 и inventory не повторены.
+Квитанции находятся в Attempts/startup-completed-307.
+
+Точный executable recipe9559B опубликован в Bin575f8e3d,
+P8/startup17-d23db61e-v1/diagnostic-contract.json,
+SHA256e77bf44204848f04013ffaec05e03baf1343ae44fd9e27027d7c927b366ee276.
+Его metadata Gate/helper остаются из квалифицированного Rootcb3650d2,
+PolicyBin50a8ce57; compiled SDKRootd23db61e/Bin512fd636 не изменяется.
+Публикационный worker308 проверяет точные Git bytes и исходный admission
+в Job2GiB/16/900с. Он не запускает Native17 и не занимает научный слот.
+Первое адресное исполнение требует собственного bounded owner, Native
+mutex и quantity reservation8GiB. Живую216/13/frozen1+10 не изменять.
