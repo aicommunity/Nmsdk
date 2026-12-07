@@ -1,0 +1,41 @@
+{
+  "kind": "axone_retained_postcal352_owner",
+  "complete": false,
+  "finished": true,
+  "models_executed": false,
+  "numeric_trace_audit_repeated": false,
+  "phase": "waiting_for_package350_closure",
+  "pid": 17756,
+  "producer_root": "fd904b1e2558ddc6e6a08ceb23534eb530333afb",
+  "qualification_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-3e73781d-2e91-48ea-b5ef-560822478c25",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411571421476647",
+      "exit_filetime": "134411571774312732",
+      "kernel_time_100ns": "4375000",
+      "user_time_100ns": "7812500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 35.36759959999472
+  },
+  "qualification": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-postcal352-01\\qualification.json",
+    "bytes": 331,
+    "sha256": "5468552d5f97cac7098b18d26b35813e99cda69e442a2d834f9feb3c95da1c12"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\audit-retained-postcal352.py\", line 283, in main\n    assert natural(package['owned_job']) and package['complete'], 'package350_not_positive_closed'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: package350_not_positive_closed\n"
+}
