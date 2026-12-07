@@ -47,6 +47,10 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.owned_python_job import _allocated_output_bytes
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
     from Scripts.StructTrain.TimeLearner.contained_process import inspect
+    from Scripts.StructTrain.TimeLearner.tree_primary_bundle import create as pack_tree
+    from Scripts.StructTrain.TimeLearner.portable_primary import restore_native_bundle
+    from Scripts.StructTrain.TimeLearner.external_archive import store
+    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
     context = ArchiveContext(PRIMARY, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary')
     context.checked()
     runtime = load(runtime_path); before = source_closure(sdk)
@@ -57,8 +61,9 @@ def run(controls):
     require(file_record(requests/'index.json')['sha256'] == q['request_index_sha256'] and
             index['source_conditions'] == 10 and index['windows'] == 80 and
             index['runtime_execution_allowed'] is False, 'dendr_source_campaign_index')
-    output = PRIMARY/'runs'/q['job_id']; local = BASE/'readbacks'/q['job_id']
-    assert not output.exists() and not local.exists() and output.parent.is_dir()
+    local = BASE/'readbacks'/q['job_id']; output = local/'source-primary'
+    published = PRIMARY/'runs'/q['job_id']
+    assert not published.exists() and not local.exists() and published.parent.is_dir()
     assert shutil.disk_usage(BASE).free >= 16*GIB+GIB and shutil.disk_usage(PRIMARY).free >= 64*GIB+4*GIB
     local.mkdir()
     write(local/'owner.json', dict(pid=os.getpid(), start_ticks=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],
@@ -70,7 +75,7 @@ def run(controls):
         context.checked()
         require(shutil.disk_usage(BASE).free >= 16*GIB and shutil.disk_usage(PRIMARY).free >= 64*GIB,
                 'dendr_source_campaign_disk_floor')
-        require(_allocated_output_bytes(output) <= 4*GIB and _allocated_output_bytes(local) <= GIB,
+        require((not published.exists() or _allocated_output_bytes(published) <= 4*GIB) and _allocated_output_bytes(local) <= GIB,
                 'dendr_source_campaign_output_ceiling')
         host.heartbeat(lease['token'], ttl_seconds=10800)
         volume.heartbeat(disk_lease['token'], ttl_seconds=10800)
@@ -87,7 +92,7 @@ def run(controls):
         lease = host.reserve('dtl2-'+q['job_id'], [dict(path=str(p),access=a) for p,a in
             [(controls,'read'),(sdk,'read'),(runtime_path.parent,'read'),(local,'write')]],
             ttl_seconds=10800, demands=dict(slots=1,memory_bytes=4*GIB,disk_bytes=GIB))
-        disk_lease = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(output),access='write')],
+        disk_lease = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(published),access='write')],
             ttl_seconds=10800, demands=dict(disk_bytes=4*GIB))
         write(local/'reservations.json', dict(worker=lease,primary=disk_lease))
         output.mkdir();(output/'specifications').mkdir();(output/'cases').mkdir();(output/'intents').mkdir()
@@ -125,7 +130,21 @@ def run(controls):
         terminal=dict(kind='dendr_timelearner2_historical_source_campaign_result',schema_version=1,
             execution='completed',validity='valid',source_conditions=10,physical_windows=80,
             observations=observations,neuron_instantiated=False,scientific_trains=0,scientific_verdict=None)
-        write(output/'terminal.json',terminal);write(local/'terminal.json',terminal)
+        write(output/'terminal.json',terminal)
+        # Native writes and their strict immediate readbacks use the local
+        # owned tree. Publish only closed bytes to the primary SMB archive;
+        # delayed SMB attributes must never cause a repeat of Native windows.
+        packed=pack_tree({'source':output},local/'publication',maximum_files=20000,maximum_bytes=512*1024**2)
+        context.checked();published.mkdir();references={}
+        for name in ['bundle.json','primary.tar.xz']:
+            reference=store(local/'publication/bundle'/name,context);references[name]=reference
+            write_json_record(published/(name+'.archive.json'),reference,output_root=published)
+        materialized=PRIMARY/'historical-input-cache'/q['job_id']
+        restored=restore_native_bundle(published/'bundle.json',materialized,archive_root=context)
+        guard()
+        write(local/'terminal.json',dict(terminal,primary_references=references,
+            primary_materialized_source=str(materialized/'source'),lossless_publication=packed,
+            primary_restore=restored,replica_publication='pending',local_temporary_source_retained=True))
     except BaseException as error:
         write(local/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),scientific_verdict=None));raise
     finally:
