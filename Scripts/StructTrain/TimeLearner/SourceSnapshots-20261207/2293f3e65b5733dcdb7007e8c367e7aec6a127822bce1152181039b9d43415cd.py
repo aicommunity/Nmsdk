@@ -1,4 +1,0 @@
-from pathlib import Path
-import json,hashlib
-D=Path('E:/Science-Repo/nmsdk-probe-budget-boundary/Docs/StructTrain/TimeLearner');p=D/'Core12IndependentReader-20261203.ru.md';s=p.read_text('utf8');assert 'bounding box художников' in s;s=s.replace('полный bounding box художников Matplotlib','полные границы графических объектов Matplotlib');p.write_text(s,'utf8')
-p=D/'Core12GalleryDeclaration-20261203.json';g=json.loads(p.read_bytes());Q=Path('E:/Science-Repo/TimeLearner-Documents/2026-12-03-core12-gen4-selected-qa-r2');f=Q/'Classic-Rs-Gen-lt-target-positive-full.png';b=f.read_bytes();g['layout_correction_visual_acceptance']['reviewed_png']={'path':str(f),'size':len(b),'sha256':hashlib.sha256(b).hexdigest()};meta=(Q/'source.json').read_bytes();g['layout_correction_visual_acceptance']['review_metadata']={'path':str(Q/'source.json'),'size':len(meta),'sha256':hashlib.sha256(meta).hexdigest()};p.write_text(json.dumps(g,ensure_ascii=False,indent=2)+'\n','utf8')

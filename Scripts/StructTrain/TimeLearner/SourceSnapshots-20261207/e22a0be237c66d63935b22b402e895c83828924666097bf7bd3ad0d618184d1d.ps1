@@ -1,6 +1,0 @@
-[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference='Stop'
-$service=New-Object -ComObject Schedule.Service;$service.Connect();$folder=$service.GetFolder('\');$name='TimeLearner-Classic-cap24-projection-fr654'
-try{$old=$folder.GetTask($name)}catch{$old=$null};if($old){throw 'Task exists'}
-$task=$service.NewTask(0);$task.Principal.UserId=[System.Security.Principal.WindowsIdentity]::GetCurrent().Name;$task.Principal.LogonType=3;$task.Principal.RunLevel=0;$task.Settings.Hidden=$true;$task.Settings.ExecutionTimeLimit='PT20M';$task.Settings.MultipleInstances=2;$task.Settings.DisallowStartIfOnBatteries=$false;$task.Settings.StopIfGoingOnBatteries=$false
-$action=$task.Actions.Create(0);$action.Path='C:\Projects\TimeLearnerWorker\downloads\tools\python\python-3.14.2-x64-1\pythonw.exe';$action.Arguments='-B -X utf8 "C:\Projects\TimeLearnerWorker\controls\classic-cap24-projection-fr654\worker.py"';$action.WorkingDirectory='C:\Projects\TimeLearnerWorker'
-$registered=$folder.RegisterTaskDefinition($name,$task,2,$task.Principal.UserId,$null,3,$null);$run=$registered.Run($null);@{task=$name;instance=$run.InstanceGuid;interactive_token=$true;state=$registered.State}|ConvertTo-Json -Compress

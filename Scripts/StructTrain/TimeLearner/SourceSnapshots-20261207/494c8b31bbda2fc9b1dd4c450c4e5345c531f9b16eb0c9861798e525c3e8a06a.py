@@ -1,8 +1,0 @@
-from pathlib import Path
-import os,sys,json,hashlib,ast
-T=Path(os.environ['TEMP']).resolve();sys.path.insert(0,str(T));from tl_remote_api_20261130 import control_dispatch
-proof=json.loads((T/'tl-accepted-order-Jump12-scientific-gate-state-20261203.json').read_bytes());terminal=proof['terminal.json'];assert terminal['execution']=='completed'and terminal['validity']=='valid'and terminal['result']['native_calls']==60 and terminal['all_Native_groups_closed']and'MainPID=0\n'in proof['unit']
-old=T/'Jump12-H1-inhibition-runtime-graph20-response32-gate-20261203-r1-controls';q=json.loads((old/'request.json').read_bytes());job='Jump12-inhibition-Classic-Ns-Gen-off-20261203-r1';D=T/(job+'-controls');D.mkdir();w=(old/'worker.py').read_bytes();ast.parse(w,feature_version=(3,10));(D/'worker.py').write_bytes(w)
-q.update(operation='train',job_id=job,unit='tl-'+job,case_ids=['Classic-Ns-Gen-off'],metadata_output=q['registry_root']+'/readbacks/'+job,primary_output='/mnt/disk2tb/Nmsdk-StructTrainExpData/workspaces/Jump12-structural-inhibition-H1-20261203/'+job,accepted_gate=terminal['result']['gate'],worker_sha256=hashlib.sha256(w).hexdigest(),new_cold_Train=True,not_a_repeat_Train=True,purpose='First of the four remaining predeclared Off scientific cases after actual new-runtime60 gate. Original source code, CapturedPerInput goals, tolerances and budgets unchanged.',new_scientific_Train=True)
-q.pop('declared_Native_calls',None);(D/'request.json').write_text(json.dumps(q,indent=2)+'\n','utf8');r=control_dispatch('12',q['control_root'],job,D,memory=4*1024**3,wall=43800,cpu_quota_percent=100)
-(T/(job+'-dispatch.json')).write_text(json.dumps(r,indent=2)+'\n','utf8');print(json.dumps(r))

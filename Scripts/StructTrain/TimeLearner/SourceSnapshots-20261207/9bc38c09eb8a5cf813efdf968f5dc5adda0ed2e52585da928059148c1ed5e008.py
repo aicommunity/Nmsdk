@@ -1,3 +1,0 @@
-import json,os,datetime
-from pathlib import Path
-T=Path(os.environ['TEMP']);D=Path('E:/Science-Repo/nmsdk-probe-budget-boundary/Docs/StructTrain/TimeLearner');p=D/'PlanStatus-20261204.json';x=json.loads(p.read_bytes());f=json.loads((T/'tl-fleet-after-corrected-Train-launch-20261204.json').read_bytes());x.update(active_plan_Native_Trains=1,active_plan_frozen_evaluations=0,active_plan_builds=0,fleet_verified_at=f['UTC'],all_six_hosts_reachable=all(v['access']=='ok'for v in f['workers']),latest_scientific_details_verified_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),other_work_observed='Win14 has a build not attributed to this plan; do not modify it.');p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n','utf8')

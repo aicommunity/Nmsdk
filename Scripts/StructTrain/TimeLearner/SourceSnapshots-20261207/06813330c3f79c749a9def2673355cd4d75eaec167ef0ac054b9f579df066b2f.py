@@ -1,5 +1,0 @@
-from tl_remote_api_20261130 import *
-job='Ctrim-four-native-preflights-M40-20261130-r2';D=T/(job+'-controls');assert not D.exists();D.mkdir()
-old=T/'Ctrim-declaration-tests-and-four-native-preflights-M40-20261130-controls';worker=(old/'worker.py').read_text('utf8');worker=worker.replace("pool=Reservations.open_existing(B/'resource-reservations.sqlite3');lease=", "before=_source_snapshot(A,q['actor_commit']);pool=Reservations.open_existing(B/'resource-reservations.sqlite3');lease=")
-worker=worker.replace(";before=_source_snapshot(A,q['actor_commit']);start=time.monotonic()", ";start=time.monotonic()")
-ast.parse(worker,feature_version=(3,10));(D/'worker.py').write_text(worker,'utf8');q=json.loads((old/'request.json').read_bytes());q.update(job_id=job,unit='timelearner-'+job,actor='/media/user/Data/TimeLearnerRefactor/operators/capacitance-admission-ad97-r2-20261130',worker_sha256=hashlib.sha256((D/'worker.py').read_bytes()).hexdigest(),previous_pre_native_import_failure_retained=True);(D/'request.json').write_text(json.dumps(q,indent=2)+'\n','utf8');print(control_dispatch('17','/media/user/Data/TimeLearnerRefactor',job,D,memory=10*1024**3,wall=7300))

@@ -1,8 +1,0 @@
-from pathlib import Path
-import json,os,subprocess,sys,unittest
-c=Path(sys.argv[1]);d=json.loads((c/'specification.json').read_bytes());actor=Path(d['actor']);sys.path.insert(0,str(actor));sys.dont_write_bytecode=True;output=Path(d['output']);os.environ.update(TIMELEARNER_WINDOWS_SDK_SOURCE=d['sdk_source'],TIMELEARNER_WINDOWS_PROCESS_OUTPUT=str(output/'process-evidence'),TIMELEARNER_WINDOWS_NATIVE_RUNTIME=d['native_runtime'],TIMELEARNER_WINDOWS_CLI_OUTPUT=str(output/'cli-evidence'))
-modules=['Scripts.StructTrain.TimeLearner.tests.test_windows_process.WindowsProcessTest','Scripts.StructTrain.TimeLearner.tests.test_windows_native_cli.WindowsNativeCliTest'];suite=unittest.defaultTestLoader.loadTestsFromNames(modules)
-def ids(t):
- if isinstance(t,unittest.TestSuite):return [i for z in t for i in ids(z)]
- return [t.id()]
-expected=ids(suite);assert len(expected)==d['expected_tests'] and len(set(expected))==len(expected);(output/'expected-test-ids.json').write_text(json.dumps(expected,indent=2)+'\n');result=unittest.TextTestRunner(verbosity=2).run(suite);status=subprocess.check_output(['git','-C',str(actor),'status','--porcelain=v1','--untracked-files=normal']).decode();record=dict(kind='timelearner_actual_windows_physical_export_runner_validation',source_root=d['source_root'],executed=result.testsRun,expected_test_ids=expected,skipped=result.skipped,failures=[dict(test=t.id(),traceback=s) for t,s in result.failures],errors=[dict(test=t.id(),traceback=s) for t,s in result.errors],source_clean_after=not status,assertions_passed=result.wasSuccessful() and result.testsRun==len(expected) and not result.skipped and not status,scientific_verdict=None);(output/'test-result.json').write_text(json.dumps(record,indent=2)+'\n');assert record['assertions_passed']

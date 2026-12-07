@@ -1,5 +1,0 @@
-$ErrorActionPreference='Stop'
-$s=New-Object -ComObject Schedule.Service;$s.Connect();$f=$s.GetFolder('\');$name='TimeLearner-Win14-PrivateImageBuild-fr943'
-foreach($t in $f.GetTasks(0)){if($t.Name -eq $name){throw 'Attempt already registered'};if($t.Name -like 'TimeLearner-*' -and $t.GetInstances(0).Count -gt 0){throw ('Prior owned task active: '+$t.Name)}}
-$d=$s.NewTask(0);$u=[Security.Principal.WindowsIdentity]::GetCurrent().Name;$d.Principal.UserId=$u;$d.Principal.LogonType=3;$d.Principal.RunLevel=0;$d.Settings.Enabled=$true;$d.Settings.AllowDemandStart=$true;$d.Settings.ExecutionTimeLimit='PT4H';$d.Settings.MultipleInstances=2;$d.Settings.DisallowStartIfOnBatteries=$false;$d.Settings.StopIfGoingOnBatteries=$false
-$a=$d.Actions.Create(0);$a.Path='C:\Projects\TimeLearnerWorker\downloads\tools\python\python-3.14.2-x64-1\pythonw.exe';$a.Arguments='-B -X utf8 "C:/Projects/TimeLearnerWorker/controls/private-image-source-build-fr943/worker.py"';$a.WorkingDirectory='C:/Projects/TimeLearnerWorker';$task=$f.RegisterTaskDefinition($name,$d,2,$u,$null,3,$null);$instance=$task.Run($null);@{task=$name;instance=$instance.InstanceGuid;new_Train=$false}|ConvertTo-Json

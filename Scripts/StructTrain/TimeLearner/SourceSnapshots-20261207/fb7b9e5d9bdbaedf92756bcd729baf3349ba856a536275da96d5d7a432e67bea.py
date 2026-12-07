@@ -1,3 +1,0 @@
-from pathlib import Path
-import os,json,datetime
-T=Path(os.environ['TEMP']);R=Path('E:/Science-Repo/nmsdk-probe-budget-boundary');e=json.loads((T/'tl-cycle-Win8-link-complete-cache-live-handle-20261201-20261130.json').read_bytes());assert e['rc']==0;r=json.loads(e['stdout']);assert r['kernel_identity_live']is False and r['files']['terminal.json']['execution']=='completed';p=R/'Docs/StructTrain/TimeLearner/ReportCacheAndTimingGate-20261201.json';v=json.loads(p.read_bytes());v['UTC']=datetime.datetime.now(datetime.timezone.utc).isoformat();v['new_caches_pending']=False;v['new_caches']=r['files']['terminal.json'];v['copy_controller_kernel_identity_closed']=r['owner'];p.write_text(json.dumps(v,ensure_ascii=False,indent=2,allow_nan=False)+chr(10),'utf8')

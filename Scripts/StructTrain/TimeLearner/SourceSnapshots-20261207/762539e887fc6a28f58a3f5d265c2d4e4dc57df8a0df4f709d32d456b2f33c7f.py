@@ -1,8 +1,0 @@
-from pathlib import Path
-import os,sys,json,datetime
-T=Path(os.environ['TEMP']);R=Path('E:/Science-Repo/nmsdk-probe-budget-boundary');sys.path.insert(0,str(R))
-from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
-values=json.loads(json.loads((T/'tl-cycle-Worker4-Ns-effective-parameters-20261201-20261130.json').read_bytes())['stdout']);assert len(values)==2
-v=dict(kind='timelearner_effective_Ns_recognition_parameters',schema_version=1,UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),readback='exact archived physical model bytes, bound to completed Test in GoalProgress-20261201-ClassicNs-And-LT.json',cases=values,source_training_completed=False,all_input_sync_verified=False,source_execution_reattested=False,neuron_rerun=False,scientific_verdict=None)
-dest=R/'Docs/StructTrain/TimeLearner/ClassicNsEffectiveParameters-20261201.json';print(json.dumps(write_json_record(dest,v,output_root=dest.parent)['file']))
-edition=R/'Docs/StructTrain/TimeLearner/AlgorithmDescriptions/revision7/edition-inputs.json';v=json.loads(edition.read_bytes());c=next(c for c in v['new_cases']if c['id']=='classic-ns-cquarter-20261201');m=next(c for c in values if c['profile']=='tau_h0_cquarter');c.update(morphology_readback_pending=False,lengths=[x['length']for x in m['effective_input_parameters']],tip_resistance_ohms=[x['resistance']for x in m['effective_input_parameters']],synapse_counts=[x['synapses']for x in m['effective_input_parameters']],parameters_source='../../ClassicNsEffectiveParameters-20261201.json',effective_model_file=m['model_file']);v['evidence'].append('../../ClassicNsEffectiveParameters-20261201.json');edition.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n','utf8')

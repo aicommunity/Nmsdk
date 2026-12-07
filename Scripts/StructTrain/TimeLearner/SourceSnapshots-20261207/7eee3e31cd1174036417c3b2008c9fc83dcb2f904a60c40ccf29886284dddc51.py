@@ -1,5 +1,0 @@
-from tl_data4_ops_20261206 import *
-w=(T/'tl_retained_runtime_capsule_worker_20261207.py').read_text();old="result=create(roots,O/'payload'";assert w.count(old)==1
-extra="import stat\n modes={label+'/'+p.relative_to(Path(root)).as_posix():stat.S_IMODE(p.stat().st_mode)for label,root in roots.items()for p in Path(root).rglob('*')if p.is_file()}\n write_json_record(O/'source-file-modes.json',dict(kind='TimeLearner_runtime_file_modes',schema_version=1,modes=modes,original_source_roots=roots),output_root=O)\n result=create(roots,O/'payload'"
-w=w.replace(old,extra,1);compile(w,'runtime11-worker','exec');h=11;A=BASE[h]+'/operators/data4-storage-3e06363af0c7-20261206';O=BASE[h]+'/maintenance/Data4Consolidation-20261207-a1/retained-runtime-capsule-a1';cfg=dict(base=BASE[h],actor=A,output=O,host=str(h),expected=388,budget=1536*1024**2,floor=4*1024**3)
-x=launch(h,A,O,'CFG='+repr(cfg)+'\n'+w,'Data4-retained-runtime-capsule',memory=2*1024**3,wall=14400);save('tl-data4-runtime-capsule-'+str(h)+'-launch-20261207.json',x);print(json.dumps(x))
