@@ -1,3 +1,9 @@
+Наблюдение Native17: процесс на .14 жив, уже есть отказы
+arbor_interleaved_invalid_whole_model в startup и managed cases.
+[Разбор места отказа](PortableStartup17Native-20261207.ru.md) отделён
+от научного результата; полный17-case итог и закрытие ещё ожидаются.
+Работающая версия не меняется и повторный Native не назначается.
+
 Срез318: [16/16 проверок g10 successor приняты](ClosedReaderSuccessor-20261207.ru.md).
 Настоящие queue299 и закрытый reader312 проверены readonly; owner
 закрыт natural0/allclosed. Рабочий coordinator и idle fence ещё нужны:
