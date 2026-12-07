@@ -13,7 +13,7 @@ import sys
 import threading
 import traceback
 
-from .native_evidence import load,require
+from .native_evidence import load,load_json,require
 from .resource_reservations import Reservations
 from .git_source_restore import restore_repository
 from .runtime import source_closure,file_record,snapshot
@@ -45,8 +45,8 @@ def build(request_path):
             q['generator'] in ('Ninja','Unix Makefiles') and type(q['qt_major']) is int and q['qt_major'] in (5,6),
             'recording_sdk_tools')
     require(file_record(request_path.parent/'sources.json')['sha256']==q['sources_sha256'],'recording_sdk_sources_changed')
-    declarations=load(request_path.parent/'sources.json')
-    require(type(declarations) is list and {r['relative'] for r in declarations}==
+    declarations=load_json(request_path.parent/'sources.json')
+    require(type(declarations) is list and len(declarations)==8 and {r['relative'] for r in declarations}==
         {'root','Rdk','Bin','Libraries/Rdk-BasicLib','Libraries/Rdk-CvBasicLib',
          'Libraries/Rdk-HardwareLib','Libraries/Nmsdk-MotionControlLib','Libraries/Nmsdk-PulseLib'},
          'recording_sdk_source_roles')
