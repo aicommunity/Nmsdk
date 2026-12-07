@@ -9,7 +9,7 @@ from pathlib import Path
 
 KIND = 'axone_shared_m4_runtime_contract'
 COMPILED_ROOT = '2d04abb47fb0feca0782f0986bd7c254aa43c8aa'
-TOOLS_BIN = 'a677f2bf92df7222a8b8d5a2c398d3470e76b89d'
+TOOLS_BIN = '37e55788ece99d91267f80f742b1838c20677f01'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 INDEX = BASE + 'P8/shared-m4-physical-v1/index.json'
@@ -19,6 +19,7 @@ PROJECTION_NAME = '2d04abb4-shared-m4-projection-01'
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
 CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
 CLAIMS = CONTROL / 'shared-m4-primary-claims-v1'
+CAPACITY = CONTROL / 'shared-m4-primary-capacity-v1'
 DATA = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 READER_DEPENDENCIES = (SCRIPTS + 'shared_m4_observation.py', SCRIPTS + 'archived_axone_wiring.py',
     'Scripts/StructTrain/TimeLearner/model_identity.py', 'Scripts/StructTrain/TimeLearner/native_evidence.py')
@@ -109,7 +110,7 @@ def contract(source, tools):
     expected = [native_id(i) for i in ids()]
     need(built['new_M4_inventory_count'] == 80 and built['required_linked_inventory_count'] == 296 and
          built['expected_test_ids'][-80:] == expected, 'compiled_eighty_inventory')
-    return dict(kind=KIND, schema_version=1, protocol_id='P8-shared-m4-runtime-v1', runtime_execution_allowed=True,
+    return dict(kind=KIND, schema_version=1, protocol_id='P8-shared-m4-runtime-v2', runtime_execution_allowed=True,
         compiled_root_commit=COMPILED_ROOT, metadata_tools=tools, test_target='Test_PulseLib_StorageComponents',
         expected_test_ids=expected, condition_records=conditions, source_records=[source_record(source, n) for n in names],
         maximum_wall_seconds=86400, maximum_memory_bytes=8 * 1024**3, maximum_expected_primary_bytes=8 * 1024**3,
@@ -182,7 +183,7 @@ def claim_value(value, condition_id):
     need(condition_id in ids(), 'claim_condition')
     return dict(kind='axone_shared_m4_primary_claim', schema_version=1, compiled_root=COMPILED_ROOT,
         protocol_id=value['protocol_id'], condition_id=condition_id, condition_record=value['condition_records'][condition_id],
-        native_test_id=native_id(condition_id), attempt_id='shared-m4-' + condition_id + '-01',
+        native_test_id=native_id(condition_id), attempt_id='shared-m4-' + condition_id.replace('_', '-') + '-01',
         expiry_releases_claim=False, metadata_change_releases_claim=False, automatic_native_retry=False)
 
 
@@ -225,18 +226,26 @@ def consume_primary(value, condition_id, output, registry=CLAIMS, data_root=DATA
     return dict(primary_claim=original, consumption=receipt)
 
 
-def capacity_claim(condition_id):
+def capacity_claim(condition_id, *, claims_registry=CLAIMS, capacity_registry=CAPACITY, expected_data_root=DATA):
     from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity
-    declaration = claim_path(condition_id).with_name('capacity.json')
-    value = read(declaration); ticket = Path(value['path']).resolve(strict=True)
-    registry = CONTROL / 'shared-m4-primary-capacity-v1'
-    need(ticket.is_relative_to(registry.resolve(strict=True)) and raw_record(ticket) == value['record'], 'quantity_ticket')
+    declaration = claim_path(condition_id, claims_registry).with_name('capacity.json')
+    value = read(declaration); original = Path(value['path']); ticket = original.resolve(strict=True)
+    need(not Path(capacity_registry).is_symlink() and not Path(capacity_registry).is_junction(), 'quantity_registry_reparse')
+    registry = Path(capacity_registry).resolve(strict=True)
     pool = DiskCapacity(registry)
+    ticket_root = Path(pool.capability['disk_root']) / 'Reservations/MainDisk'
+    need(not original.is_symlink() and ticket.parent == ticket_root.resolve(strict=True) and
+         raw_record(ticket) == value['record'], 'quantity_ticket')
     need(pool.capability['storage_id'] == '7d37d9df-beda-4bdd-9cc2-7068e364f154' and
          pool.capability['volume_serial'] == 'CC129017' and
-         Path(pool.capability['disk_root']).resolve() == Path(r'E:\Nmsdk-AxoneTimeLearner-Data'), 'quantity_volume')
-    return pool.admit(ticket, case_id=condition_id, root_commit=COMPILED_ROOT,
+         Path(pool.capability['disk_root']).resolve() == Path(expected_data_root).resolve(strict=True), 'quantity_volume')
+    admitted = pool.admit(ticket, case_id=condition_id, root_commit=COMPILED_ROOT,
         storage_id=pool.capability['storage_id'], minimum_bytes=8 * 1024**3)
+    # Global quantities MUST be validated anew but cannot be part of this
+    # condition's immutable before/after identity: other cases change them.
+    return dict(kind='axone_shared_m4_quantity_admission', schema_version=1,
+        ticket=admitted['ticket'], ticket_record=admitted['ticket_record'],
+        capability=record(registry / 'capability.json'), global_quantities_revalidated=True)
 
 
 def admit_runtime(value, source, producer, *, data, runtime, cache, wall_seconds, memory_bytes, partition, case_id):

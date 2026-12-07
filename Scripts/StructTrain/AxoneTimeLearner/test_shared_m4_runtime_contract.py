@@ -26,7 +26,7 @@ class SharedM4Runtime(unittest.TestCase):
     def acquire(self): return h.acquire_claim(self.value, self.identity, self.registry)
     def consume(self, output=None):
         return h.consume_primary(self.value, self.identity,
-            self.registry / 'NativeChecks' / (output or ('shared-m4-' + self.identity + '-01')),
+            self.registry / 'NativeChecks' / (output or h.claim_value(self.value, self.identity)['attempt_id']),
             self.registry, data_root=self.registry)
     def test_exact_one_of_all_eighty(self): self.assertEqual(self.select(), self.identity)
     def test_all_eighty_cannot_be_one_job(self):
