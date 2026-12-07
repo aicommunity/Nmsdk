@@ -1,3 +1,13 @@
+Срез309: [совместный native observer P8 принят по исходникам и /Zs](ArborRecognitionCapture-20261207.ru.md).
+Авторитетная source-ветка work/axone_timelearner/309-arbor-recognition-capture;
+исполнен Root22c3df1a/Pulse7b6f3e48/Bin67cdbdb0, namespace618.
+Две /Zs дали0; Source Job2fa54357 естественно0/68.34с,все процессы закрыты,
+7 старых SDK/cache/ninja сохранены. Подготовлены34=24+10 Native-сценариев,
+M=4 использует прежние пять длительностей × Ns/Rs. Самих Native/Cal/Test
+не было; линковка и полная научная P8 ещё нужны. В этот clone зеркалированы
+только новый технический документ и точные syntax/closure-квитанции,
+собственная история Plan/ImplementationStatus сохранена. Действующие216/
+13/frozen1+10, основная P6 и готовый startup17 не изменяются.
 Срез308: [полный build306, source307 и точная публикация Native17 приняты](StartupTargetedNative-20261207.ru.md).
 Авторитетная source-ветка work/axone_timelearner/308-startup17-publication,
 Root8bd03ca5c; compiled SDKRootd23db61e/Pulse20ba64b2 не изменён.
