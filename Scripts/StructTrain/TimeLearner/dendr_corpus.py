@@ -274,6 +274,121 @@ def confirmation_request(corpus, clock):
         neuron_instantiated=False, scientific_verdict=None)
 
 
+def _digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
+                                    allow_nan=False).encode()).hexdigest()
+
+
+def audit_corpus_confirmation(corpora, historical_cases, confirmation_cases):
+    """Re-read every actual trace; source admission alone cannot admit Train.
+
+    Directories must already have been restored/verified from their lossless
+    primary inventories by the caller. Saved kernel evidence is portable;
+    fresh kernel inspection, when required, belongs on the original executor.
+    No flags in the coordinator's aggregate result substitute for these reads.
+    """
+    corpora = Path(corpora).resolve(strict=True)
+    historical_cases, confirmation_cases = [Path(p).resolve(strict=True)
+                                            for p in (historical_cases, confirmation_cases)]
+    index = load(corpora/'index.json')
+    expected = {f'span{s}-f{f}' for s in SPANS for f in (2000, 20000)}
+    require(index['kind'] == 'dendr_timelearner2_measured_corpus_index' and
+            index['schema_version'] == 1 and set(index['corpora']) == expected,
+            'dendr_confirmation_complete_corpus_index')
+    require({p.name for p in confirmation_cases.iterdir()} == {
+        f'span{s}-f{f}-{c}-confirmation' for s in SPANS for f in (2000, 20000) for c in CLOCKS},
+        'dendr_confirmation_complete_case_set')
+    require({p.name for p in historical_cases.iterdir()} == {
+        f'span{s}-f2000-{c}-historical' for s in SPANS for c in CLOCKS},
+        'dendr_confirmation_complete_historical_set')
+    rows = []; fingerprints = {}
+    for span in SPANS:
+        normalized = []
+        for frequency in (2000, 20000):
+            key = f'span{span}-f{frequency}'; ref = index['corpora'][key]
+            require(ref['path'] == key+'.json', 'dendr_confirmation_corpus_path')
+            path = corpora/ref['path']; binding = file_record(path)
+            require((binding['size'], binding['sha256']) == (ref['bytes'], ref['sha256']),
+                    'dendr_confirmation_corpus_changed')
+            corpus = load(path); patterns = corpus['patterns']; scale = frequency//2000
+            require(corpus['kind'] == 'dendr_timelearner2_measured_common_corpus' and
+                    corpus['schema_version'] == 1 and corpus['nominal_span_ms'] == span and
+                    corpus['frequency_hz'] == frequency and corpus['grid_hz'] == 2000 and
+                    corpus['M'] == 4 and len(patterns) == 280 and
+                    [p['id'] for p in patterns] == [*[f'matrix_{i}' for i in range(8)],
+                        *[f'cal_{i:03}' for i in range(16)], *[f'test_{i:03}' for i in range(256)]],
+                    'dendr_confirmation_corpus_contract')
+            signature = dict(M=4, grid_hz=2000, pulse_width_grid_ticks=2, amplitude=1,
+                patterns=[{k:p[k] for k in ('id', 'role', 'group', 'actual_source_ticks_2000')}
+                          for p in patterns])
+            fingerprint = _digest(signature)
+            require(fingerprint == ref['physical_input_fingerprint_sha256'] ==
+                    corpus['physical_input_fingerprint_sha256'], 'dendr_confirmation_fingerprint')
+            excluded = {tuple(p['actual_source_ticks_2000']) for p in patterns[:8]}
+            for name, count, start in [('Cal', 16, 8), ('Test', 256, 24)]:
+                negatives, recipe = _negative_group(span, name, count,
+                    tuple(patterns[0]['actual_source_ticks_2000']), excluded)
+                require([tuple(p['actual_source_ticks_2000']) for p in patterns[start:start+count]] == negatives and
+                        corpus['sampler_groups'][name] == recipe and
+                        all(p['role'] == 'negative' and p['group'] == name for p in patterns[start:start+count]),
+                        'dendr_confirmation_negative_sampling')
+            for clock in CLOCKS:
+                case_id = key+'-'+clock+'-confirmation'
+                final = audit_source_gate(confirmation_cases/case_id)
+                require(final['request'] == confirmation_request(corpus, clock),
+                        'dendr_confirmation_request_corpus_binding')
+                audits = [final]; observations = final['observations']
+                if frequency == 2000:
+                    initial = audit_source_gate(historical_cases/(key+'-'+clock+'-historical'))
+                    require(initial['request']['stage'] == 'historical_measurement' and
+                            initial['request']['clock_policy'] == clock and initial['request']['frequency_hz'] == frequency and
+                            initial['request']['nominal_span_ms'] == span and
+                            len(initial['request']['patterns']) == 8,
+                            'dendr_confirmation_historical_identity')
+                    proof = corpus['historical_source_proofs'][list(CLOCKS).index(clock)]
+                    require(initial['native_observations']['sha256'] == proof['native_observations']['sha256'] and
+                            initial['gate_result']['sha256'] == proof['gate_result']['sha256'],
+                            'dendr_confirmation_historical_proof_changed')
+                    for actual, declared in zip(initial['request']['patterns'], patterns[:8]):
+                        require(all(actual[k] == declared[k] for k in
+                            ('id', 'role', 'isi_s', 'historical_isi_decimal_s')),
+                            'dendr_confirmation_historical_program_changed')
+                    observations = initial['observations']+observations; audits.insert(0, initial)
+                require(len(observations) == 280, 'dendr_confirmation_280_actual_windows')
+                waveform = []; inventory = []
+                for pattern, measured in zip(patterns, observations):
+                    require(pattern['id'] == measured['id'] and pattern['isi_s'] == measured['isi_s'] and
+                            pattern['expected_source_ticks'] == measured['actual_pulse_start_ticks'] and
+                            pattern['expected_rising_edge_ticks'] == measured['actual_onset_ticks'] and
+                            pattern['expected_pulse_high_sample_counts'] == measured['pulse_high_sample_counts'],
+                            'dendr_confirmation_actual_waveform_changed')
+                    for name in ('actual_pulse_start_ticks', 'actual_onset_ticks', 'pulse_high_sample_counts'):
+                        require(all(t % scale == 0 for t in measured[name]),
+                                'dendr_confirmation_noncommon_grid')
+                    require([t//scale for t in measured['actual_pulse_start_ticks']] ==
+                            pattern['actual_source_ticks_2000'], 'dendr_confirmation_actual_common_ticks')
+                    waveform.append(dict(id=measured['id'], **{k:[t//scale for t in measured[k]] for k in
+                        ('actual_pulse_start_ticks', 'actual_onset_ticks', 'pulse_high_sample_counts')}))
+                    inventory.append(dict(id=measured['id'], bytes=measured['trace_bytes'], sha256=measured['trace_sha256']))
+                normalized.append((fingerprint, waveform))
+                rows.append(dict(id=case_id, frequency_hz=frequency, clock_policy=clock, nominal_span_ms=span,
+                    actual_windows=280, corpus=binding, physical_input_fingerprint_sha256=fingerprint,
+                    actual_normalized_waveforms_sha256=_digest(waveform), trace_inventory_sha256=_digest(inventory),
+                    trace_bytes=sum(o['trace_bytes'] for o in observations),
+                    gates=[{k:a[k] for k in ('gate_result', 'native_observations', 'runtime')} for a in audits]))
+            require(file_record(path) == binding, 'dendr_confirmation_corpus_changed_during_audit')
+        require(all(item == normalized[0] for item in normalized),
+                'dendr_confirmation_frequency_or_clock_pair_disagrees')
+        fingerprints[str(span)] = normalized[0][0]
+    require(len(rows) == 20 and sum(r['actual_windows'] for r in rows) == 5600,
+            'dendr_confirmation_complete_scientific_coverage')
+    return dict(kind='dendr_timelearner2_source_admission', schema_version=1,
+        source_conditions=20, scientific_source_windows=5600, complete_gate_reads=30,
+        all_actual_traces_independently_read=True, source_generator_admitted=True,
+        neural_training_admitted=False, scientific_trains=0, source_files_deleted=0,
+        physical_input_fingerprints_by_span=fingerprints, conditions=rows, scientific_verdict=None)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('prepare-historical', 'audit-gate'))
