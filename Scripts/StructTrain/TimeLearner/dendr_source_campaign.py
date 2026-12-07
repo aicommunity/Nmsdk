@@ -13,6 +13,7 @@ import shutil
 import sys
 import threading
 import traceback
+from xml.etree import ElementTree as ET
 
 BASE = Path('/home/user/dendr-timelearner2')
 HOST_BASE = Path('/home/user/timelearner-refactor')
@@ -29,7 +30,7 @@ def run(controls):
     controls = Path(controls).resolve(strict=True)
     q = json.loads((controls/'request.json').read_bytes())
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['kind'] == 'dendr_timelearner2_historical_source_campaign' and q['schema_version'] == 1
+    assert q['kind'] == 'dendr_timelearner2_historical_source_campaign' and q['schema_version'] in (1,2)
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     group = Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2]
     assert group.endswith('/'+q['unit']+'.service')
@@ -48,6 +49,7 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
     from Scripts.StructTrain.TimeLearner.contained_process import inspect
     from Scripts.StructTrain.TimeLearner.dendr_closed_publication import publish_closed_tree
+    from Scripts.StructTrain.TimeLearner.external_archive import resolve
     context = ArchiveContext(PRIMARY, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary')
     context.checked()
     runtime = load(runtime_path); before = source_closure(sdk)
@@ -58,6 +60,49 @@ def run(controls):
     require(file_record(requests/'index.json')['sha256'] == q['request_index_sha256'] and
             index['source_conditions'] == 10 and index['windows'] == 80 and
             index['runtime_execution_allowed'] is False, 'dendr_source_campaign_index')
+    prior=None;reused={};technical=[]
+    if q['schema_version']==2:
+        prior=Path(q['prior_controller']).resolve(strict=True)
+        require(prior.parent.parent==PRIMARY/'historical-input-cache' and prior.name=='controller',
+                'dendr_source_resume_prior_scope')
+        bundle=load(resolve(q['prior_bundle_reference'],context))
+        require(bundle['kind']=='compact_native_primary' and bundle['schema_version']==2,
+                'dendr_source_resume_prior_wire')
+        # Match every restored original byte to the scoped published index.
+        for name,record in bundle['members'].items():
+            path=prior.parent/name
+            require(path.resolve(strict=True).is_relative_to(prior) and not path.is_symlink(),
+                    'dendr_source_resume_prior_member_scope')
+            actual=file_record(path)
+            require(actual['sha256']==record['sha256'] and actual['size']==record['bytes'],
+                    'dendr_source_resume_prior_bytes_changed')
+        allowed=q['technical_repeat_conditions']
+        require(type(allowed) is list and len(allowed)<=1 and len(set(allowed))==len(allowed),
+                'dendr_source_resume_technical_scope')
+        for case_id in index['conditions']:
+            case=prior/'source-primary/cases'/case_id
+            if not case.exists():continue
+            gate=load(case/'result.json')
+            if gate['validity']=='valid' and gate['assertion_status']=='passed':
+                audit_source_gate(case);reused[case_id]=case
+            else:
+                require(case_id in allowed and gate['validity']=='valid' and gate['assertion_status']=='failed',
+                        'dendr_source_resume_undeclared_repeat')
+                failures=[f.text or '' for f in ET.parse(case/'native.xml').iter('failure')]
+                require(len(failures)==1 and 'source_incomplete_or_repeated_packet' in failures[0],
+                        'dendr_source_resume_unexpected_native_failure')
+                technical.append(case_id)
+        require(set(technical)==set(allowed) and len(reused)==4,'dendr_source_resume_expected_coverage')
+        slot=q['technical_repeat_slot']
+        require(type(slot) is int and 1<=slot<=8,'dendr_source_resume_technical_slot')
+        slot_path=PRIMARY/'runs/study-control/technical-repeats'/f'{slot:03}.json'
+        require(file_record(slot_path)['sha256']==q['technical_repeat_slot_sha256'],
+                'dendr_source_resume_technical_slot_changed')
+        slot_record=load(slot_path)
+        require(slot_record['kind']=='dendr_timelearner2_technical_repeat_slot' and
+                slot_record['study_id']==context.study_id and slot_record['archive_id']==context.archive_id and
+                slot_record['slot']==slot and slot_record['original_case_id']==technical[0] and
+                slot_record['original_run']==prior.parent.name,'dendr_source_resume_technical_slot_binding')
     local = BASE/'readbacks'/q['job_id']; output = local/'source-primary'
     published = PRIMARY/'runs'/q['job_id']
     assert not published.exists() and not local.exists() and published.parent.is_dir()
@@ -90,13 +135,28 @@ def run(controls):
             [(controls,'read'),(sdk,'read'),(runtime_path.parent,'read'),(local,'write')]],
             ttl_seconds=10800, demands=dict(slots=1,memory_bytes=4*GIB,disk_bytes=GIB))
         materialized=PRIMARY/'historical-input-cache'/q['job_id']
-        disk_lease = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(p),access='write')
-            for p in (published,materialized,materialized.with_name(materialized.name+'-package'))],
+        disk_resources=[dict(path=str(p),access='write')
+            for p in (published,materialized,materialized.with_name(materialized.name+'-package'))]
+        if prior is not None:disk_resources.append(dict(path=str(prior),access='read'))
+        disk_lease = volume.reserve('dtl2-'+q['job_id'],disk_resources,
             ttl_seconds=10800, demands=dict(disk_bytes=4*GIB))
         write(local/'reservations.json', dict(worker=lease,primary=disk_lease))
         output.mkdir();(output/'specifications').mkdir();(output/'cases').mkdir();(output/'intents').mkdir()
         thread = threading.Thread(target=monitor,daemon=True);thread.start();observations=[]
+        for case_id,source in sorted(reused.items()):
+            destination=output/'cases'/case_id
+            shutil.copytree(source,destination)
+            independent=audit_source_gate(destination)
+            (output/'reused-readbacks').mkdir(exist_ok=True)
+            record_path=output/'reused-readbacks'/(case_id+'.json');write(record_path,independent)
+            observations.append(dict(case_id=case_id,independent_readback=file_record(record_path),
+                native_repeated=False,original_published_source=str(source)))
+        if prior is not None:
+            write(output/'prior-publication.json',dict(controller=str(prior),bundle_reference=q['prior_bundle_reference'],
+                reused_conditions=sorted(reused),technical_repeat_conditions=technical,
+                global_technical_repeat_slots_consumed=1,previous_physical_windows_executed=37))
         for case_id, ref in sorted(index['conditions'].items()):
+            if case_id in reused:continue
             guard();require(not errors, 'dendr_source_campaign_resource_stop')
             input_path = requests/ref['path']; binding = file_record(input_path)
             require(input_path.parent == requests and binding['sha256'] == ref['sha256'] and
@@ -128,6 +188,9 @@ def run(controls):
         verify_runtime(runtime)
         terminal=dict(kind='dendr_timelearner2_historical_source_campaign_result',schema_version=1,
             execution='completed',validity='valid',source_conditions=10,physical_windows=80,
+            reused_conditions=len(reused),this_attempt_native_windows=8*(10-len(reused)),
+            actual_physical_windows_including_prior_failure=85 if prior is not None else 80,
+            global_technical_repeat_slots_consumed=1 if prior is not None else 0,
             observations=observations,neuron_instantiated=False,scientific_trains=0,scientific_verdict=None)
         write(output/'terminal.json',terminal)
         # Native writes and their strict immediate readbacks use the local
