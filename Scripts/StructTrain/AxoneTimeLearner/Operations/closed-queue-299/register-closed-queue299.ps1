@@ -1,7 +1,7 @@
 $ErrorActionPreference='Stop'
 if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'server15_only'}
-$ctl='C:\Projects\nmsdk-axone-control';$name='AX299-Closed-Queue-Recovery-n15-01'
-$source='E:\Nmsdk-AxoneTimeLearner-Data\Reviews\closed-queue299-source-01\source'
+$ctl='C:\Projects\nmsdk-axone-control';$name='AX299-Closed-Queue-Recovery-n15-02'
+$source='E:\Nmsdk-AxoneTimeLearner-Data\Reviews\closed-queue299-source-02\source'
 $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\')
 try{$existing=$folder.GetTask($name)}catch{$existing=$null}
 if($null -ne $existing){throw 'own_task_already_exists'}

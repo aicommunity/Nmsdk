@@ -9,8 +9,8 @@ import time
 
 C=Path(r'C:\Projects\nmsdk-axone-control')
 D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-OWN=C/'closed-queue299-source-01'
-REVIEW=D/'Reviews/closed-queue299-source-01'
+OWN=C/'closed-queue299-source-02'
+REVIEW=D/'Reviews/closed-queue299-source-02'
 PRIOR=C/'peer-main-queue272-authority-n15-01/result.json'
 ORIGINAL_SOURCE=C/'technical-queue272-source-qualification-01/source'
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b')
@@ -45,7 +45,7 @@ $p=@(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {$
 
 def admit_runtime(directory):
     directory=Path(directory).resolve();assert directory==REVIEW/'source'
-    own=read(OWN/'source.json');proof=read(REVIEW/'verification.json');owner=read(C/'closed-queue299-source-owner-01/result.json')
+    own=read(OWN/'source.json');proof=read(REVIEW/'verification.json');owner=read(C/'closed-queue299-source-owner-02/result.json')
     assert owner['finished'] and owner['complete'] and natural(owner['owned_job'])
     assert owner['verification']==dict(path=str(REVIEW/'verification.json'),**record(REVIEW/'verification.json'))
     assert proof['finished'] and proof['complete'] and proof['source_accepted'] and proof['producer_root']==own['root_commit']
@@ -57,6 +57,11 @@ def admit_runtime(directory):
     return dict(producer_root=own['root_commit'],qualification=dict(path=str(REVIEW/'verification.json'),**record(REVIEW/'verification.json')))
 
 
+def outer_wall_seconds(remaining):
+    assert remaining>0
+    return min(int(remaining)+1800,7*86400)
+
+
 def main():
     assert not sys.argv[1:];sys.dont_write_bytecode=True
     own=read(OWN/'source.json');directory=REVIEW/'source'
@@ -64,7 +69,7 @@ def main():
     sys.path.insert(0,str(SDK))
     from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
     from Scripts.StructTrain.AxoneTimeLearner.run_main_evaluation_pipeline import exclusive_dispatch
-    output=C/'closed-queue299-runtime-owner-01';assert not output.exists();output.mkdir()
+    output=C/'closed-queue299-runtime-owner-02';assert not output.exists();output.mkdir()
     remaining=1796528843.414+14*86400-time.time();assert remaining>0
     state=dict(kind='axone_closed_queue299_runtime_owner',finished=False,complete=False,models_executed_by_owner=False,producer_root=own['root_commit'])
     def save():
@@ -73,12 +78,12 @@ def main():
     try:
         with exclusive_dispatch(C/'closed-queue299-launch.lock'):
             with OwnedWorker(python=sys.executable,entry=directory/'Run-Server15PeerMainClosedQueue.py',
-                arguments=['--output',str(C/'peer-main-queue299-authority-n15-01')],output=D/'Reviews/closed-queue299-authority-job-01',
-                memory_bytes=12*1024**3,maximum_processes=64,maximum_wall_seconds=int(remaining)+1800) as worker:
-                state['owned_process']=read(D/'Reviews/closed-queue299-authority-job-01/owned-process.json');save()
+                arguments=['--output',str(C/'peer-main-queue299-authority-n15-02')],output=D/'Reviews/closed-queue299-authority-job-02',
+                memory_bytes=12*1024**3,maximum_processes=64,maximum_wall_seconds=outer_wall_seconds(remaining)) as worker:
+                state['owned_process']=read(D/'Reviews/closed-queue299-authority-job-02/owned-process.json');save()
                 job=worker.wait()
         state['owned_job']=job
-        state['complete']=natural(job) and read(C/'peer-main-queue299-authority-n15-01/result.json')['complete'] is True
+        state['complete']=natural(job) and read(C/'peer-main-queue299-authority-n15-02/result.json')['complete'] is True
     except Exception:
         import traceback
         state['error']=traceback.format_exc()
