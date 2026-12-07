@@ -26,6 +26,7 @@ def main(spec):
     lease = None
     registry = None
     heartbeat = None
+    volume_leases = []
     allowed = [Path(p) for p in spec['allowed_roots']]
     protected = [Path(p) for p in spec['protected_roots']]
     tracked = {os.path.normcase(os.path.abspath(p)) for p in
@@ -35,15 +36,30 @@ def main(spec):
         if os.name != 'nt':
             from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
             registry = Reservations.open_existing(Path(spec['base']) / 'resource-reservations.sqlite3')
-            resources = [dict(path=str(p), access='write') for p in allowed]
+            resources = [dict(path=str(p), access='write' if p.stat().st_dev == registry.disk_device
+                              else 'read') for p in allowed]
             resources += [dict(path=str(output), access='write'),
                           dict(path=str(archive), access='read'), dict(path=str(actor), access='read')]
             lease = registry.reserve(spec['job'], resources, ttl_seconds=1200,
                                      demands=dict(slots=1, memory_bytes=2 * 1024**3,
                                                   disk_bytes=1024**3))
+            volumes = {}
+            for p in allowed:
+                if p.stat().st_dev != registry.disk_device:
+                    volumes.setdefault(p.stat().st_dev, []).append(p)
+            for device, paths in volumes.items():
+                volume_root = Path(os.path.commonpath(paths))
+                volume = Reservations(output / ('volume-' + str(device) + '.sqlite3'),
+                                      capacity=dict(disk_bytes=8 * 1024**2), disk_root=volume_root)
+                held = volume.reserve(spec['job'] + '-volume-' + str(device),
+                                      [dict(path=str(p), access='write') for p in paths],
+                                      ttl_seconds=1200, demands=dict(disk_bytes=1024**2))
+                volume_leases.append((volume, held))
             def beat():
                 while not stop.wait(10):
                     registry.heartbeat(lease['token'], ttl_seconds=1200)
+                    for volume, held in volume_leases:
+                        volume.heartbeat(held['token'], ttl_seconds=1200)
             heartbeat = threading.Thread(target=beat, daemon=True)
             heartbeat.start()
 
@@ -100,6 +116,8 @@ def main(spec):
         if heartbeat:
             heartbeat.join(15)
         if lease:
+            for volume, held in reversed(volume_leases):
+                volume.release(held['token'], note='Verified external-volume source retirement closed')
             registry.release(lease['token'], note='Verified source retirement worker closed')
 
 
