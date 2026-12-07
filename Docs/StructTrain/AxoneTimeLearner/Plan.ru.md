@@ -1,3 +1,8 @@
+Принят [читатель первых окон334](FeedbackFirstReferenceReader-20261207.ru.md):
+19 fault checks и1202 прежних отсчёта,естественный0/allclosed.
+[Private gain-SDK подготовлен](FeedbackFullSdk-20261207.ru.md),началась
+полная сборка; actual351 и новые Native7/21 ещё не приняты.
+
 Принят source preflight333: namespace619/declared351/targeted7,
 восемь SDK неизменны,Job естественный0/allclosed за231.7348312с.
 [Подготовка private gain-SDK продолжается](FeedbackFullSdk-20261207.ru.md);

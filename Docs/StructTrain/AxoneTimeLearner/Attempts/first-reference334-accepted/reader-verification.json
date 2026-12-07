@@ -1,0 +1,425 @@
+{
+  "complete": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "inputs": {
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\native-gate\\native\\AxoneManagedTraining\\ActualNsNormalizationWritesHaveADistinctDomain\\probe0.csv": {
+      "bytes": 54186,
+      "sha256": "25849919577785d06850946b0a626d898835dadb97665fbdf3af1d59404cd54f"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\native-gate\\native\\AxoneManagedTraining\\ActualNsNormalizationWritesHaveADistinctDomain\\probe0.json": {
+      "bytes": 430520,
+      "sha256": "209904d88a65edc4a45735e9e05f43dc9ea19244cd539f01356c1938a0575721"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\native-gate\\native\\AxoneManagedTraining\\ActualRsNormalizationWritesHaveADistinctDomain\\probe0.csv": {
+      "bytes": 54186,
+      "sha256": "25849919577785d06850946b0a626d898835dadb97665fbdf3af1d59404cd54f"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\native-gate\\native\\AxoneManagedTraining\\ActualRsNormalizationWritesHaveADistinctDomain\\probe0.json": {
+      "bytes": 430520,
+      "sha256": "9badcda3f8d88ece2f5c93af05584d18bf4f402169638d41921ffa821a5b0f8e"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\native-gate\\process\\result.json": {
+      "bytes": 1143,
+      "sha256": "baedd603165637e0cda8a875b2fd3531e747a8773d0e1df2907bf67666f34cea"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\bank-targeted13-4429c5d8-01\\result.json": {
+      "bytes": 1530,
+      "sha256": "f50a7953a51e8d1e6315e12d9d83a3b57d965040e17ceba0b7f89582eeaccb24"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\bank13-diagnostics325-02\\verification.json": {
+      "bytes": 67459,
+      "sha256": "6b3449566c242f94b1ff340ff54f99a97bcbda963a1b95fd96b70a05869d9cca"
+    }
+  },
+  "kind": "axone_first_reference334_reader_qualification",
+  "models_executed": false,
+  "native7_executed": false,
+  "old_native13_promoted": false,
+  "original_input_files_unchanged": true,
+  "producer_root": "750ea3da59fa4cfbd185aaece07ff02cbf237060",
+  "readings": [
+    {
+      "mode": "Ns",
+      "reading": {
+        "classification_evaluated": false,
+        "columns": 9,
+        "events": {
+          "first_terminal": [
+            {
+              "end_tick": 34,
+              "onset_tick": 32,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 194,
+              "onset_tick": 192,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "last_terminal": [
+            {
+              "end_tick": 34,
+              "onset_tick": 32,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 194,
+              "onset_tick": 192,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "receiver_output": [
+            {
+              "end_tick": 44,
+              "onset_tick": 42,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "source": [
+            {
+              "end_tick": 22,
+              "onset_tick": 20,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 182,
+              "onset_tick": 180,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ]
+        },
+        "execution_attested": false,
+        "native_burst_assignments": [
+          {
+            "channel": 0,
+            "validity": "missing",
+            "waves": [
+              {
+                "amplitude": 0.003907896352007945,
+                "plateau_end": 0.0215,
+                "raw_potential": 0.003907896352007945,
+                "relative_to_trial_start": 0.0215,
+                "stimulus_id": "",
+                "time": 0.0215
+              }
+            ]
+          },
+          {
+            "channel": 1,
+            "validity": "missing",
+            "waves": [
+              {
+                "amplitude": 0.003907896352007945,
+                "plateau_end": 0.0215,
+                "raw_potential": 0.003907896352007945,
+                "relative_to_trial_start": 0.0215,
+                "stimulus_id": "",
+                "time": 0.0215
+              }
+            ]
+          }
+        ],
+        "native_observation_valid": false,
+        "native_peaks": [
+          {
+            "amplitude": null,
+            "candidate_count": 0,
+            "delay_from_stimulus": null,
+            "input_id": "axon_first",
+            "plateau_end": null,
+            "raw_potential": null,
+            "relative_to_trial_start": null,
+            "stimulus_id": "pulse0",
+            "time": null,
+            "validity": "missing"
+          },
+          {
+            "amplitude": null,
+            "candidate_count": 0,
+            "delay_from_stimulus": null,
+            "input_id": "axon_last",
+            "plateau_end": null,
+            "raw_potential": null,
+            "relative_to_trial_start": null,
+            "stimulus_id": "pulse1",
+            "time": null,
+            "validity": "missing"
+          }
+        ],
+        "native_reasons": [
+          "burst_missing:0",
+          "burst_missing:1",
+          "peak_missing:axon_first",
+          "peak_missing:axon_last"
+        ],
+        "numerical_extrema_are_not_native_wave_assignments": true,
+        "potential_units": "arbitrary_model_units",
+        "potentials": [
+          {
+            "final": -0.012073812226410796,
+            "largest_local_maxima": [
+              {
+                "tick": 43,
+                "time_s": 0.0215,
+                "value": 0.003907896352007945
+              }
+            ],
+            "maximum": 0.003907896352007945,
+            "minimum": -0.3857962259470452,
+            "name": "soma_first",
+            "numerical_local_maximum_count": 1
+          },
+          {
+            "final": -0.012073812226410796,
+            "largest_local_maxima": [
+              {
+                "tick": 43,
+                "time_s": 0.0215,
+                "value": 0.003907896352007945
+              }
+            ],
+            "maximum": 0.003907896352007945,
+            "minimum": -0.3857962259470452,
+            "name": "soma_last",
+            "numerical_local_maximum_count": 1
+          },
+          {
+            "final": -0.012073812226410796,
+            "largest_local_maxima": [
+              {
+                "tick": 43,
+                "time_s": 0.0215,
+                "value": 0.003907896352007945
+              }
+            ],
+            "maximum": 0.003907896352007945,
+            "minimum": -0.38579622594704516,
+            "name": "lt_input",
+            "numerical_local_maximum_count": 1
+          }
+        ],
+        "receiver": {
+          "actual_gains": {
+            "Dendrite1_1": 2.0,
+            "Dendrite2_1": 2.0,
+            "Soma1": 2.0,
+            "Soma2": 2.0
+          },
+          "comparison_exclusions": [
+            "four FeedbackGain values",
+            "declared class-image namespace prefix"
+          ],
+          "fixed_receiver_signature": "e4b44a46108be75a275178b09f8845b3b4857c2c5234d39dd45a3d318a50760a",
+          "threshold": 0.0035
+        },
+        "samples": 601,
+        "source_and_terminal_signature": "8c6655147a572a3fded5446c0d08192a313c96bb1f928c252c3d407bd96e9163",
+        "training_attested": false
+      }
+    },
+    {
+      "mode": "Rs",
+      "reading": {
+        "classification_evaluated": false,
+        "columns": 9,
+        "events": {
+          "first_terminal": [
+            {
+              "end_tick": 34,
+              "onset_tick": 32,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 194,
+              "onset_tick": 192,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "last_terminal": [
+            {
+              "end_tick": 34,
+              "onset_tick": 32,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 194,
+              "onset_tick": 192,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "receiver_output": [
+            {
+              "end_tick": 44,
+              "onset_tick": 42,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "source": [
+            {
+              "end_tick": 22,
+              "onset_tick": 20,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 182,
+              "onset_tick": 180,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ]
+        },
+        "execution_attested": false,
+        "native_burst_assignments": [
+          {
+            "channel": 0,
+            "validity": "missing",
+            "waves": [
+              {
+                "amplitude": 0.003907896352007945,
+                "plateau_end": 0.0215,
+                "raw_potential": 0.003907896352007945,
+                "relative_to_trial_start": 0.0215,
+                "stimulus_id": "",
+                "time": 0.0215
+              }
+            ]
+          },
+          {
+            "channel": 1,
+            "validity": "missing",
+            "waves": [
+              {
+                "amplitude": 0.003907896352007945,
+                "plateau_end": 0.0215,
+                "raw_potential": 0.003907896352007945,
+                "relative_to_trial_start": 0.0215,
+                "stimulus_id": "",
+                "time": 0.0215
+              }
+            ]
+          }
+        ],
+        "native_observation_valid": false,
+        "native_peaks": [
+          {
+            "amplitude": null,
+            "candidate_count": 0,
+            "delay_from_stimulus": null,
+            "input_id": "axon_first",
+            "plateau_end": null,
+            "raw_potential": null,
+            "relative_to_trial_start": null,
+            "stimulus_id": "pulse0",
+            "time": null,
+            "validity": "missing"
+          },
+          {
+            "amplitude": null,
+            "candidate_count": 0,
+            "delay_from_stimulus": null,
+            "input_id": "axon_last",
+            "plateau_end": null,
+            "raw_potential": null,
+            "relative_to_trial_start": null,
+            "stimulus_id": "pulse1",
+            "time": null,
+            "validity": "missing"
+          }
+        ],
+        "native_reasons": [
+          "burst_missing:0",
+          "burst_missing:1",
+          "peak_missing:axon_first",
+          "peak_missing:axon_last"
+        ],
+        "numerical_extrema_are_not_native_wave_assignments": true,
+        "potential_units": "arbitrary_model_units",
+        "potentials": [
+          {
+            "final": -0.012073812226410796,
+            "largest_local_maxima": [
+              {
+                "tick": 43,
+                "time_s": 0.0215,
+                "value": 0.003907896352007945
+              }
+            ],
+            "maximum": 0.003907896352007945,
+            "minimum": -0.3857962259470452,
+            "name": "soma_first",
+            "numerical_local_maximum_count": 1
+          },
+          {
+            "final": -0.012073812226410796,
+            "largest_local_maxima": [
+              {
+                "tick": 43,
+                "time_s": 0.0215,
+                "value": 0.003907896352007945
+              }
+            ],
+            "maximum": 0.003907896352007945,
+            "minimum": -0.3857962259470452,
+            "name": "soma_last",
+            "numerical_local_maximum_count": 1
+          },
+          {
+            "final": -0.012073812226410796,
+            "largest_local_maxima": [
+              {
+                "tick": 43,
+                "time_s": 0.0215,
+                "value": 0.003907896352007945
+              }
+            ],
+            "maximum": 0.003907896352007945,
+            "minimum": -0.38579622594704516,
+            "name": "lt_input",
+            "numerical_local_maximum_count": 1
+          }
+        ],
+        "receiver": {
+          "actual_gains": {
+            "Dendrite1_1": 2.0,
+            "Dendrite2_1": 2.0,
+            "Soma1": 2.0,
+            "Soma2": 2.0
+          },
+          "comparison_exclusions": [
+            "four FeedbackGain values",
+            "declared class-image namespace prefix"
+          ],
+          "fixed_receiver_signature": "e4b44a46108be75a275178b09f8845b3b4857c2c5234d39dd45a3d318a50760a",
+          "threshold": 0.0035
+        },
+        "samples": 601,
+        "source_and_terminal_signature": "8c6655147a572a3fded5446c0d08192a313c96bb1f928c252c3d407bd96e9163",
+        "training_attested": false
+      }
+    }
+  ],
+  "retained_negative_windows": 2,
+  "retained_samples_read": 1202,
+  "scientific_gain_series_read": false,
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 19
+  },
+  "two_baselines_are_not_the_new_seven_condition_gain_series": true
+}
