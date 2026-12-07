@@ -20,11 +20,12 @@ D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
 BUILD = Path(r'C:\Projects\nmsdk-axone-builds\2d04abb4-axone-shared-release-01')
-OWN = C / 'interleaved-startup305-source-01'
-OWNER = C / 'interleaved-startup305-owner-01'
-REVIEW = D / 'Reviews/interleaved-startup305-source-01'
+OWN = C / 'interleaved-startup305-source-02'
+OWNER = C / 'interleaved-startup305-owner-02'
+REVIEW = D / 'Reviews/interleaved-startup305-source-02'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH'] = str(GIT.parent) + os.pathsep + os.environ.get('PATH', '')
+os.environ['GIT_NO_LAZY_FETCH'] = '1'
 sys.path.insert(0, str(SDK))
 from Scripts.StructTrain.TimeLearner.runtime import source_closure
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
@@ -96,6 +97,16 @@ def worker():
     try:
         own = small(OWN / 'source.json')
         assert record(__file__) == own['entry_record']
+        prior_owner = small(C / 'interleaved-startup305-owner-01/result.json')
+        prior = small(D / 'Reviews/interleaved-startup305-source-01/verification.json')
+        assert prior_owner['finished'] and not prior_owner['complete'] and prior['finished'] and not prior['complete']
+        assert prior_owner['owned_job']['all_processes_closed'] and prior_owner['owned_job']['returncode'] == 1
+        assert not prior_owner['owned_job']['descendants_terminated'] and prior['syntax'] == []
+        assert ROOT_BASE in prior['error'] and 'ls-tree' in prior['error']
+        state['prior_precompiler_refusal'] = dict(
+            owner=record(C / 'interleaved-startup305-owner-01/result.json'),
+            verification=record(D / 'Reviews/interleaved-startup305-source-01/verification.json'),
+            compiler_repeated=False, original_failure_preserved=True)
         for item in own['packs']:
             path = C / item['name']
             assert record(path) == {k: item[k] for k in ('bytes', 'sha256')}
@@ -224,7 +235,7 @@ def main():
     state = dict(kind='axone_interleaved_startup305_source_owner', finished=False, complete=False, models_executed=False)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=D / 'Reviews/interleaved-startup305-job-01', memory_bytes=3 * 1024**3,
+                         output=D / 'Reviews/interleaved-startup305-job-02', memory_bytes=3 * 1024**3,
                          maximum_processes=16, maximum_wall_seconds=1800) as owned:
             job = owned.wait()
         state['owned_job'] = job
