@@ -1,3 +1,8 @@
+Срез334: подготовлен [независимый численный reader семи первых окон](FeedbackFirstReferenceReader-20261207.ru.md).
+Он проверяет CSV,actual parameters и native wave diagnostics;
+19 fault checks и два старых отрицательных окна требуют серверной приёмки.
+Это не новые gain-опыты и не завершение P8.
+
 Принят source preflight333: namespace619/declared351/targeted7,
 восемь SDK неизменны,Job естественный0/allclosed за231.7348312с.
 [Подготовка private gain-SDK продолжается](FeedbackFullSdk-20261207.ru.md);
