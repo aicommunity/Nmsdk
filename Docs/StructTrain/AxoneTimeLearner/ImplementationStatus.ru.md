@@ -1,3 +1,10 @@
+Оперативный срез7 декабря02:02UTC: исходный Native195/PID10588
+прошёл CompletesSixteenTeacherSessionsWithExactPerReceiverCosts
+за5518778мс и перешёл к SelectedReceiverActivityDrivesTwoSequentialSessions.
+Это отдельная инженерная проверка M=2; full195 ещё работает, научная M=4
+успешность не утверждается. Ожидающий288/PID16464 имеет пустые stages,
+контроли216/13 ещё не начинались. Authority272/PID12972 жива; на .8
+подтверждены те же10 Native g10. Финитный snapshot сохранён в Attempts.
 Срез295: [сохранён повторный отказ освобождения собственного E: перед консолидацией g09](RetainedGroup09Consolidation-20261207.ru.md).
 После фактической проверки закрытия20 Jobs нефорсированный WNet cancel
 вернул2401. Job естественно закрылся1 за2.3с; все процессы закрыты.
