@@ -1,3 +1,8 @@
+Срез329: объявлена [семиусловная проверка первого reference по FeedbackGain](FeedbackFirstReferenceProtocol-20261207.ru.md).
+C++ fixtures и семь Bin/Configs подготовлены; серверная синтаксическая
+проверка ещё требуется. Новые модели не запускались,bank-нормализация
+этой серией не проверяется. Параметры основной матрицы сохранены.
+
 Срез328: [контроль M=4/1+10 закрыт и независимо принят](ClosedFrozenM4Controls-20261207.ru.md).
 11 Native cases/99 окон,все трассы совпали; execution,analysis и внешний
 Job завершились естественно с0,без forced descendants. Sequence300

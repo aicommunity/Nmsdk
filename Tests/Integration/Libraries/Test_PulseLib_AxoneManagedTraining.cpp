@@ -41,6 +41,7 @@ protected:
     UEPtr<NDatasetMatrix> dataset;UEPtr<NPulseGeneratorTransit> source;UEPtr<NPulseNeuron> receiver;
     UEPtr<NAxoneTreeChain> tree;UEPtr<NNeuronAxoneTimeLearner> trainer;ULongTime originalTime=0;
     std::ostringstream csv;unsigned artifact=0;
+    virtual double ReceiverFeedbackGain()const{return 2.;}
     template<class T> UEPtr<T> Take(const char* image,const char* name){
         auto result=dynamic_pointer_cast<T>(storage->TakeObject(image));Need(bool(result),"managed_fixture_factory");
         result->Name=name;result->SetEnvironment(environment);result->SetGlobalTimeStep(2000);
@@ -53,7 +54,7 @@ protected:
         model=dynamic_pointer_cast<UNet>(environment->GetModel());ASSERT_TRUE(model);model->SetGlobalTimeStep(2000);environment->GetTime().SetTime(0);
         const std::string suffix=::testing::UnitTest::GetInstance()->current_test_info()->name();
         StorageProfileSpec profile;profile.name="AxoneManaged_"+suffix;profile.neuronBaseClass="NSPNeuronGen";profile.frequencyHz=2000;
-        profile.initialThreshold=1.;profile.body.feedbackGain=2.;profile.body.excChannel.capacity=1e-9;profile.body.inhChannel.capacity=1e-9;
+        profile.initialThreshold=1.;profile.body.feedbackGain=ReceiverFeedbackGain();profile.body.excChannel.capacity=1e-9;profile.body.inhChannel.capacity=1e-9;
         const auto images=RegisterStorageProfile(storage,environment,profile);
         NativeModelSpec spec;spec.frequencyHz=2000;spec.neuronClass=images.neuronClass;spec.initialIsi={.01,.08};
         spec.inputs={{1,1,86e6},{1,1,86e6}};spec.allocatedCableLengths={1,1};spec.editPolicy.maximumCableLength=1;
@@ -195,6 +196,7 @@ TEST_F(AxoneManagedTrainingCheck, ResistanceSearchRetainsOneSynapseAndFixedRefer
     ASSERT_TRUE(report["final_certificate"].isObject());
 }
 
+#include "../Support/AxoneFeedbackFeasibilityChecks.inc"
 #include "../Support/AxonePrivateMutationManagedChecks.inc"
 
 QString LearnedBytesSha(const QByteArray& bytes){return QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());}
