@@ -29,16 +29,16 @@ def write(path, value):
 def run(controls):
     controls = Path(controls).resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['kind'] == 'dendr_timelearner2_numerical_campaign' and q['schema_version'] in (1, 2, 3)
+    assert q['kind'] == 'dendr_timelearner2_numerical_campaign' and q['schema_version'] in (1, 2, 3, 4)
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == q['worker_sha256']
     group = Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2]
     assert group.endswith('/'+q['unit']+'.service')
-    if q['schema_version'] == 2:
+    if q['schema_version'] in (2, 4):
         # Queue preparation only: no SDK import, Native process or heavy read
         # occurs before the declared build is closed. The actual work below
         # acquires the ordinary shared Main slot and full quantity reservation.
-        assert q['wait_for_build_job'] == 'm40-sdk-20261207-a2'
+        assert q['wait_for_build_job'] == ('m40-sdk-20261207-a2' if q['schema_version'] == 2 else 'm40-sdk-20261207-a4')
         assert q['maximum_build_wait_seconds'] == 3600
         build = BASE/'readbacks'/q['wait_for_build_job']; deadline = time.monotonic()+3600
         print('Waiting for the declared SDK build; no Native process started', flush=True)
@@ -84,8 +84,10 @@ def run(controls):
     require({(r['method'], r['normalization'], r['capacity_f'], r['frequency_hz']) for r in index['cases'].values()} == expected,
             'dendr_admission_condition_coverage')
     reused = {}; repeated = set()
-    if q['schema_version'] == 3:
-        require(sdk.name == 'm40-sdk-20261207-a3' and q['previous_job'] == 'numerical-admission-20261207-a1',
+    deferred = set()
+    if q['schema_version'] in (3, 4):
+        require(sdk.name == ('m40-sdk-20261207-a3' if q['schema_version'] == 3 else 'm40-sdk-20261207-a4') and
+                q['previous_job'] == 'numerical-admission-20261207-a1',
                 'dendr_admission_resume_scope')
         previous = BASE/'readbacks'/q['previous_job']
         require(file_record(previous/'terminal.json')['sha256'] == q['previous_terminal_sha256'],
@@ -120,6 +122,13 @@ def run(controls):
             reused[case_id] = dict(old, reused_from=str(case), original_native_runtime='m40-sdk-20261207-a2',
                                   independent_reaudit=True)
         require(len(reused) == 5 and len(repeated) == 2, 'dendr_admission_resume_expected_inventory')
+        if q['schema_version'] == 4:
+            # Prove the complete Console path on nine never-launched cases
+            # before assigning any further slot to the two earlier failures.
+            # These omissions are explicit unresolved conditions, not PASS.
+            require(q['defer_previously_attempted_cases'] is True and
+                    q['technical_repeat_authorizations'] == {}, 'dendr_admission_unrun_phase_scope')
+            deferred = repeated.copy(); repeated.clear()
         require(set(q['technical_repeat_authorizations']) == repeated, 'dendr_admission_repeats_not_authorized')
         for case_id, reference in q['technical_repeat_authorizations'].items():
             from Scripts.StructTrain.TimeLearner.external_archive import resolve
@@ -153,6 +162,7 @@ def run(controls):
         for case_id, row in sorted(index['cases'].items()):
             if case_id in reused:
                 rows.append(reused[case_id]); continue
+            if case_id in deferred:continue
             require(row['path'] == case_id+'.json' and '/' not in case_id and '\\' not in case_id,
                     'dendr_admission_case_path')
             original = requests/row['path']; binding = file_record(original)
@@ -183,6 +193,8 @@ def run(controls):
             cases=rows, declared_cases=16, actual_model_ticks=0, scientific_trains=0,
             reused_verified_cases=len(reused), new_native_cases=len(attempts),
             additional_technical_executions=len(repeated),
+            deferred_previously_unverified_cases=sorted(deferred),
+            declared_phase_completed=len(rows) == 16-len(deferred) and all(r['validity'] == 'valid' for r in rows),
             primary_publication='pending', neural_training_admitted=False, scientific_verdict=None))
     except BaseException as error:
         write(output/'failure.json', dict(error=str(error), exception_type=type(error).__name__,
