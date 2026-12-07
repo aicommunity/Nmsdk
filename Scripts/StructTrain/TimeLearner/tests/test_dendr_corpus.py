@@ -1,5 +1,6 @@
 """Finite unbiased corpus sampling and independent actual-waveform parsing."""
 import csv
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -83,6 +84,29 @@ class DendrCorpusTests(unittest.TestCase):
             self.assertEqual(value['pulse_high_sample_counts'],[4,2,2])
             self.assertEqual(value['total_high_sample_count'],8)
             self.assertTrue(value['adjacent_pulses_form_continuous_high_segment'])
+
+    def test_retained_measured_corpora_share_physical_inputs_and_separate_Cal_Test(self):
+        root=SNAPSHOT.parent/'measured-corpus-v1'
+        for span in corpus.SPANS:
+            pair={f:json.loads((root/f'span{span}-f{f}.json').read_bytes()) for f in (2000,20000)}
+            self.assertEqual(pair[2000]['physical_input_fingerprint_sha256'],pair[20000]['physical_input_fingerprint_sha256'])
+            a,b=pair[2000]['patterns'],pair[20000]['patterns']
+            self.assertEqual(len(a),280)
+            self.assertEqual([p['expected_source_ticks'] for p in b],[[t*10 for t in p['expected_source_ticks']] for p in a])
+            historical={tuple(p['expected_source_ticks']) for p in a[:8]}
+            cal=[p for p in a if p['group']=='Cal'];test=[p for p in a if p['group']=='Test']
+            self.assertEqual((len(cal),len(test)),(16,256))
+            negatives=[tuple(p['expected_source_ticks']) for p in cal+test]
+            self.assertEqual(len(set(negatives)),272)
+            self.assertTrue(set(negatives).isdisjoint(historical))
+            target=a[0]['expected_source_ticks']
+            for ticks in negatives:
+                self.assertEqual((ticks[0],ticks[-1]),(target[0],target[-1]))
+                self.assertTrue(all(y-x>=4 for x,y in zip(ticks,ticks[1:])))
+            if span==25:
+                self.assertEqual(len(a[4]['expected_source_ticks']),4)
+                self.assertEqual(len(a[4]['expected_rising_edge_ticks']),3)
+                self.assertEqual(a[4]['expected_pulse_high_sample_counts'],[4,2,2])
 
 
 if __name__ == '__main__':

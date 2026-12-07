@@ -254,6 +254,11 @@ def corpus_pair(reset_gate, continuous_gate):
         pair[frequency] = dict(common, frequency_hz=frequency, patterns=patterns,
             historical_2000_uses_original_measured_program=True,
             historical_20000_uses_measured_coarse_tick_program=True)
+    signature=dict(M=4,grid_hz=2000,pulse_width_grid_ticks=2,amplitude=1,
+        patterns=[{k:p[k] for k in ('id','role','group','actual_source_ticks_2000')}
+                  for p in pair[2000]['patterns']])
+    fingerprint=hashlib.sha256(json.dumps(signature,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+    for corpus in pair.values():corpus['physical_input_fingerprint_sha256']=fingerprint
     return pair
 
 
