@@ -1,3 +1,13 @@
+Срез310: [перенос неизменного startup17 SDK](PortableStartup17-20261207.ru.md)
+готовится на .15 из Root14980499, с коротким staging S03. Закрытые
+отказы01/02 сохранены в Git; на .14 доставлены, но ещё не запускались
+инструменты node04. Native17, Train и компилятор не повторялись.
+[Группа P6 g10](MainGroup10ReaderClosure-20261207.ru.md) закрыта на .8;
+девять reader приняты отдельно, один требует проверки закрытия Job.
+Группа остаётся review; полная P8 и основная P6 ещё открыты.
+В этот clone зеркалированы только новые технические документы и receipts;
+собственные истории Plan/ImplementationStatus сохранены.
+
 Срез309: [совместный native observer P8 принят по исходникам и /Zs](ArborRecognitionCapture-20261207.ru.md).
 Авторитетная source-ветка work/axone_timelearner/309-arbor-recognition-capture;
 исполнен Root22c3df1a/Pulse7b6f3e48/Bin67cdbdb0, namespace618.
