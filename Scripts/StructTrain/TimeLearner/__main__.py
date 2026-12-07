@@ -171,6 +171,10 @@ def _process_policy(args):
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="TimeLearner reproducible experiment tools")
     commands = parser.add_subparsers(dest="command", required=True)
+    dendr_matrix = commands.add_parser('dendr-matrix', help='retain pinned input declarations or prepare the finite source-only study matrix')
+    dendr_matrix.add_argument('action', choices=('snapshot', 'prepare'))
+    dendr_matrix.add_argument('source', type=Path)
+    dendr_matrix.add_argument('output', type=Path)
     dendr = commands.add_parser('dendr-study', help='prepare explicitly scoped DendrTimeLearner-2 storage; never start Native')
     dendr.add_argument('action', choices=('initialize-storage', 'verify-storage'))
     dendr.add_argument('configuration', type=Path)
@@ -399,6 +403,9 @@ def main(argv: list[str] | None = None) -> int:
     scales.add_argument("--frequency-hz", type=float)
     scales.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
+    if args.command == 'dendr-matrix':
+        from .dendr_matrix import main as matrix_main
+        return matrix_main([args.action, str(args.source), str(args.output)])
     if args.command == 'dendr-study':
         from .dendr_study import main as dendr_main
         try:
