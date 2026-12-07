@@ -36,7 +36,7 @@ def run(controls):
     controls = Path(controls).resolve(strict=True)
     q = read(controls/'request.json'); job = controls.name
     version = q['schema_version']
-    assert version in (1, 2)
+    assert version in (1, 2, 3)
     BASE = Path('/home/user/dendr-timelearner2') if version == 1 else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
     HOST_BASE = Path('/home/user/timelearner-refactor') if version == 1 else Path('/media/user/Data/TimeLearnerRefactor')
     framework = HOST_BASE/('framework-initial-threshold-normal-a4' if version == 1 else 'framework-configured-probe-ownership-asan-h14')
@@ -174,7 +174,7 @@ def run(controls):
         expected_profile = 'build-traversal-native213-elder-du47' if version == 1 else 'build-terminal-portable-sdk-a8'
         assert profile_cache == HOST_BASE/expected_profile/'CMakeCache.txt'
         assert file_record(profile_cache)['sha256'] == q['profile_cache_sha256']
-        if version == 2:
+        if version in (2, 3):
             profile_text = profile_cache.read_text()
             assert 'NMSDK_REAL_MAKE_PROGRAM:FILEPATH=/usr/bin/gmake' in profile_text
             assert 'CMAKE_GENERATOR:INTERNAL=Unix Makefiles' in profile_text
@@ -197,17 +197,17 @@ def run(controls):
             '-DNMSDK_TEST_CLASSIC_INPUT_ROUND_ROBIN=OFF', '-DRDK_BUILD_LEGACY_ENGINE_UNIT_TESTS=OFF']
         options += ['-DRDK_USE_'+name+'=OFF' for name in ['CUDA','DARKNET','LLM','MATLAB','ODESOLVER','OPENCV','PYTHON','SQL','TENSORFLOW']]
         progress('configure'); command('configure', options, 1800)
-        progress('build'); command('build', [cmake, '--build', str(cache), '--target',
-            'NeuroModelerConsole', 'Test_PulseLib_StorageComponents', '--parallel', '2'], 10800)
+        targets = ['NeuroModelerConsole'] if version == 3 else ['NeuroModelerConsole', 'Test_PulseLib_StorageComponents']
+        progress('build'); command('build', [cmake, '--build', str(cache), '--target', *targets, '--parallel', '2'], 10800)
         assert source_closure(sdk) == before
         assert namespace(sdk) == before_namespace and namespace(framework) == framework_before
         assert file_record(profile_cache)['sha256'] == q['profile_cache_sha256']
-        for target in ['NeuroModelerConsole','Test_PulseLib_StorageComponents']:
+        for target in targets:
             write(output/(target+'-runtime.json'), snapshot(sdk, runtime/target,
                   runtime/'NeuroModelerConsole.ini', cache/'CMakeCache.txt'))
         progress('built_not_admitted')
         write(output/'terminal.json', dict(execution='completed', validity='valid',
-            source_unchanged=True, native_tests_executed=False, scientific_trains=0, scientific_verdict=None))
+            source_unchanged=True, built_targets=targets, native_tests_executed=False, scientific_trains=0, scientific_verdict=None))
     except BaseException as error:
         write(output/'failure.json', dict(error=str(error), traceback=traceback.format_exc(), scientific_verdict=None))
         raise
