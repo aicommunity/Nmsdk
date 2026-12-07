@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import socket
@@ -20,9 +21,9 @@ D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
 BUILD = Path(r'C:\Projects\nmsdk-axone-builds\2d04abb4-axone-shared-release-01')
-OWN = C / 'interleaved-startup305-source-02'
-OWNER = C / 'interleaved-startup305-owner-02'
-REVIEW = D / 'Reviews/interleaved-startup305-source-02'
+OWN = C / 'interleaved-startup305-source-03'
+OWNER = C / 'interleaved-startup305-owner-03'
+REVIEW = D / 'Reviews/interleaved-startup305-source-03'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH'] = str(GIT.parent) + os.pathsep + os.environ.get('PATH', '')
 os.environ['GIT_NO_LAZY_FETCH'] = '1'
@@ -107,6 +108,16 @@ def worker():
             owner=record(C / 'interleaved-startup305-owner-01/result.json'),
             verification=record(D / 'Reviews/interleaved-startup305-source-01/verification.json'),
             compiler_repeated=False, original_failure_preserved=True)
+        prior02_owner = small(C / 'interleaved-startup305-owner-02/result.json')
+        prior02 = small(D / 'Reviews/interleaved-startup305-source-02/verification.json')
+        assert prior02_owner['finished'] and not prior02_owner['complete'] and prior02['finished'] and not prior02['complete']
+        assert prior02_owner['owned_job']['all_processes_closed'] and prior02_owner['owned_job']['returncode'] == 1
+        assert not prior02_owner['owned_job']['descendants_terminated'] and prior02['syntax'] == []
+        assert 'test_text.count' in prior02['error']
+        state['prior_fixture_count_refusal'] = dict(
+            owner=record(C / 'interleaved-startup305-owner-02/result.json'),
+            verification=record(D / 'Reviews/interleaved-startup305-source-02/verification.json'),
+            compiler_repeated=False, original_failure_preserved=True)
         for item in own['packs']:
             path = C / item['name']
             assert record(path) == {k: item[k] for k in ('bytes', 'sha256')}
@@ -148,7 +159,13 @@ def worker():
         records.append(dict(workspace_path='Bin/' + PROTOCOL, **record(path)))
         test_text = (source / TEST).read_text()
         assert all(test_text.count('TEST_F(AxoneArborInterleavedTrainingCheck, ' + name + ')') == 1 for name in NEW_TESTS)
-        assert test_text.count('TEST_F(AxoneArborInterleavedTrainingCheck, ') == 24
+        pattern = r'TEST_F\(AxoneArborInterleavedTrainingCheck,\s*(\w+)\)'
+        base_ids = re.findall(pattern, git(CACHE, 'show', ROOT_BASE + ':' + TEST).decode())
+        current_ids = re.findall(pattern, test_text)
+        assert len(base_ids) == len(set(base_ids)) == 22
+        assert len(current_ids) == len(set(current_ids)) == 26
+        assert set(current_ids) - set(base_ids) == set(NEW_TESTS) and set(base_ids) <= set(current_ids)
+        assert protocol['expected_interleaved_fixture_count'] == len(current_ids)
         assert '#include "../Support/AxoneArborInterleavedTrainingChecks.inc"' in (source / UNIT).read_text()
         helper = load_module('startup305_retained_syntax', source / HELPER)
         helper.REVIEW = REVIEW
@@ -185,7 +202,8 @@ def worker():
             context = dict(source_root=str(SDK), commands=matches)
             contexts.append(context)
         state.update(source_root=root, pulse_source_commit=PULSE_NEW, bin_commit=own['bin_commit'],
-                     source_records=records, new_native_tests=list(NEW_TESTS), interleaved_fixture_count=24,
+                     source_records=records, new_native_tests=list(NEW_TESTS), interleaved_fixture_count=len(current_ids),
+                     retained_interleaved_fixture_count=len(base_ids),
                      unchanged_production_headers=True, phase='actual_two_translation_unit_syntax',
                      retained_build=dict(cache=cache_before, build_ninja=ninja_before,
                                          printed_commands=record(REVIEW / 'retained-ninja-commands.txt')))
@@ -235,7 +253,7 @@ def main():
     state = dict(kind='axone_interleaved_startup305_source_owner', finished=False, complete=False, models_executed=False)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=D / 'Reviews/interleaved-startup305-job-02', memory_bytes=3 * 1024**3,
+                         output=D / 'Reviews/interleaved-startup305-job-03', memory_bytes=3 * 1024**3,
                          maximum_processes=16, maximum_wall_seconds=1800) as owned:
             job = owned.wait()
         state['owned_job'] = job
