@@ -1,0 +1,146 @@
+{
+  "kind": "TimeLearner_worker4_cleanup_verification",
+  "date": "2026-12-07",
+  "main_pass": {
+    "cases": 586,
+    "catalogue": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/maintenance/2026-12-06/host-4-closed-result-pack-a1.json",
+    "deleted_bytes": 248154523463,
+    "deleted_files": 481045,
+    "free_bytes_after": 255881084928,
+    "host": "4",
+    "kind": "TimeLearner_migrated_source_retirement",
+    "missing": 181,
+    "native_experiments_run": false,
+    "recursive_delete_used": false,
+    "retained": {
+      "nonregular_or_link": 145,
+      "protected_root_or_git_metadata": 9485,
+      "source_not_published_by_retirement": 94285,
+      "working_file": 14072
+    },
+    "schema_version": 1,
+    "source_history_commit": "1ae73c0c8055d3db32786d79a2730c9d8fea9160",
+    "unique_verified_package_objects": 1758
+  },
+  "main_processes_closed": true,
+  "source_review_counts": {
+    "published_source": 89738,
+    "recorded_link": 145,
+    "archived_third_party": 461,
+    "reviewed_external": 3810,
+    "archived_generated_build_source": 276
+  },
+  "new_unpublished_project_source_found": false,
+  "body_observations": 286,
+  "body_sha256_matches_archive_checked": true,
+  "generated_build_sources_manually_reviewed": 36,
+  "tail_pass_state": "completed",
+  "tail_cases": 72,
+  "global_cleanup_complete": false,
+  "existing_user_source_trees_not_switched": true,
+  "new_native_calls": 0,
+  "tail_pass": {
+    "cases": 72,
+    "catalogue": "/home/user/Nmsdk-experiments/maintenance/PostMigrationClosure-20261207-a1/tail-selected-catalogue-a1.json",
+    "deleted_bytes": 883563955,
+    "deleted_files": 94449,
+    "free_bytes_after": 256713957376,
+    "host": "4",
+    "kind": "TimeLearner_migrated_source_retirement",
+    "missing": 319137,
+    "native_experiments_run": false,
+    "recursive_delete_used": false,
+    "retained": {
+      "protected_root_or_git_metadata": 1161
+    },
+    "schema_version": 1,
+    "source_history_commit": "b63ed4b01e8a8f050b2c91d61ead4230ba31121c",
+    "unique_verified_package_objects": 217
+  },
+  "all_host4_cleanup_processes_closed": true,
+  "original_source_retirement_totals": {
+    "deleted_files": 575675,
+    "deleted_bytes": 249250535508,
+    "basis": "unlinked/unlinked_link receipts from all passes; caches excluded; logical bytes, not measured physical release"
+  },
+  "post_delete_restore": {
+    "verified_files": 8,
+    "verified_bytes": 3342746,
+    "source_fallback_used": false,
+    "new_native_calls": 0,
+    "source_case": "prefix/case-123"
+  },
+  "authoritative_proof": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 1512,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/9e/9e12e4c5835f66233a9b6fd3db5e4eebfc547ce437099894843debd02d418091",
+    "schema_version": 1,
+    "sha256": "9e12e4c5835f66233a9b6fd3db5e4eebfc547ce437099894843debd02d418091"
+  },
+  "cache_closure": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 93808,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/93/931b341c0ebf77ebab7ba512e0f9eaeb31975fa49ebdf0e6edd25630bbd44aa8",
+    "schema_version": 1,
+    "sha256": "931b341c0ebf77ebab7ba512e0f9eaeb31975fa49ebdf0e6edd25630bbd44aa8"
+  },
+  "host4_cleanup_complete": true,
+  "host4_free_bytes_after": 256719294464,
+  "verification_and_publication_caches_removed": true,
+  "final_cache_closure": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 3922760,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/1c/1c78176e69a69861473ba9c17d0859983917fe20fbb4fbf3419d9716c696218e",
+    "schema_version": 1,
+    "sha256": "1c78176e69a69861473ba9c17d0859983917fe20fbb4fbf3419d9716c696218e"
+  },
+  "preflight_proof": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 3027,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/bb/bb0f6be70367b18ce2126f42ad6d9a09e253ec4f9c7cad4b3b288de15c82ae97",
+    "schema_version": 1,
+    "sha256": "bb0f6be70367b18ce2126f42ad6d9a09e253ec4f9c7cad4b3b288de15c82ae97"
+  },
+  "preflight_and_transport_cache_retirement": {
+    "authoritative_proof": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1512,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9e/9e12e4c5835f66233a9b6fd3db5e4eebfc547ce437099894843debd02d418091",
+      "schema_version": 1,
+      "sha256": "9e12e4c5835f66233a9b6fd3db5e4eebfc547ce437099894843debd02d418091"
+    },
+    "host": "4",
+    "kind": "TimeLearner_verified_disposable_cache_retirement",
+    "original_experiment_sources_touched": false,
+    "results": [
+      {
+        "deleted_bytes": 8489248,
+        "deleted_files": 4,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/Nmsdk-experiments/maintenance/PostMigrationClosure-20261207-a1"
+      },
+      {
+        "deleted_bytes": 82289,
+        "deleted_files": 2,
+        "missing": 0,
+        "retained": {},
+        "root": "/home/user/Nmsdk-experiments/maintenance/PostMigrationClosure-20261207-a1/final-preflight-proof-a1/bundle"
+      }
+    ]
+  },
+  "postcheck": {
+    "free_bytes": 256719294464,
+    "held_cleanup_leases": [],
+    "remaining_preflight_copies": [],
+    "restore_verified_files": 8,
+    "restore_verified_bytes": 3342746,
+    "source_fallback_used": false,
+    "new_native_calls": 0
+  }
+}

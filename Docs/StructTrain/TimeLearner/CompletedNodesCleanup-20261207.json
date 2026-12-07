@@ -1,0 +1,139 @@
+{
+  "kind": "TimeLearner_completed_nodes_cleanup_acceptance",
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "completed_nodes": [
+    "17",
+    "12",
+    "8",
+    "14",
+    "local"
+  ],
+  "global_cleanup_complete": false,
+  "source_retirement_journal_totals": {
+    "17": {
+      "deleted_files": 143315,
+      "deleted_bytes": 15441647316,
+      "actions": {
+        "unlink_intent": 143185,
+        "unlinked": 143185,
+        "unlink_link_intent": 130,
+        "unlinked_link": 130,
+        "retained": 1294452
+      }
+    },
+    "12": {
+      "deleted_files": 120096,
+      "deleted_bytes": 113512002022,
+      "actions": {
+        "unlink_link_intent": 438,
+        "unlinked_link": 438,
+        "unlink_intent": 119658,
+        "unlinked": 119658,
+        "retained": 24369
+      }
+    },
+    "8": {
+      "deleted_files": 41502,
+      "deleted_bytes": 54437912954,
+      "actions": {
+        "unlink_intent": 41502,
+        "unlinked": 41502,
+        "retained": 16224
+      }
+    },
+    "14": {
+      "deleted_files": 238172,
+      "deleted_bytes": 219023372814,
+      "actions": {
+        "unlink_intent": 238175,
+        "unlinked": 238172,
+        "readonly_attribute_clear_intent": 3,
+        "retained": 115308
+      }
+    },
+    "local": {
+      "deleted_files": 84232,
+      "deleted_bytes": 2148953910
+    }
+  },
+  "additional_retirement_this_stage": {
+    "17": {
+      "deleted_files": 9750,
+      "deleted_bytes": 98790886,
+      "retained": {
+        "protected_root_or_git_metadata": 1751,
+        "working_file": 777
+      }
+    },
+    "12": {
+      "deleted_files": 2950,
+      "deleted_bytes": 22426195,
+      "retained": {
+        "protected_root_or_git_metadata": 201
+      }
+    },
+    "14": {
+      "deleted_files": 52690,
+      "deleted_bytes": 549598440,
+      "retained": {
+        "protected_root_or_git_metadata": 13053
+      }
+    }
+  },
+  "proof_reference": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 5064,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/56/564cb7eb2cf278fc63ae35b1d89f6830c2098ede07ebb5e14c9745bf2adf376b",
+    "schema_version": 1,
+    "sha256": "564cb7eb2cf278fc63ae35b1d89f6830c2098ede07ebb5e14c9745bf2adf376b"
+  },
+  "proof_stable_path": "/media/user/Data/Nmsdk-StructTrainExpArchive/maintenance/2026-12-07/completed-node-cleanup-a1.json",
+  "disposable_cache_closure": {
+    "reference": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 5321,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9d/9d0e949ecdd3ad9b86528d500d4a53d35f1b0a1520eaeb9445080df559f03323",
+      "schema_version": 1,
+      "sha256": "9d0e949ecdd3ad9b86528d500d4a53d35f1b0a1520eaeb9445080df559f03323"
+    },
+    "stable_path": "/media/user/Data/Nmsdk-StructTrainExpArchive/maintenance/2026-12-07/completed-node-cache-retirement-a1.json"
+  },
+  "post_delete_restore": {
+    "hosts": [
+      "17",
+      "12",
+      "8",
+      "14"
+    ],
+    "files": 130,
+    "source_fallback_used": false,
+    "new_native_calls": 0
+  },
+  "validation": {
+    "tests_run": 21,
+    "skipped": 1,
+    "historical_Rdk_files_restored_from_Git_exactly": 19
+  },
+  "intentional_retention": [
+    "working Git files and metadata",
+    "working SDK dependencies",
+    "live SQLite registries",
+    "editable OneDrive documents and comments",
+    "operational metadata"
+  ],
+  "remaining_global_work": [
+    "retire verified Data2 compatibility duplicates after final shared-reader closure checks",
+    "final global consolidation reconciliation"
+  ],
+  "subsequent_completed_nodes": {
+    "4": "Worker4CleanupVerification-20261207.json",
+    "11": "ElderCleanupVerification-20261207.json"
+  },
+  "remaining": [
+    "retire verified Data2 compatibility duplicates after final shared-reader closure checks",
+    "final global consolidation reconciliation"
+  ]
+}
