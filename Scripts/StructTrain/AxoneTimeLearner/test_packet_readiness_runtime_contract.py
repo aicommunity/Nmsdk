@@ -125,7 +125,12 @@ class PacketReadinessRuntimeContract(unittest.TestCase):
         tree = ast.parse((self.tools/'Run-Server15NativeGate.py').read_bytes())
         binding = next(node for node in ast.walk(tree) if isinstance(node, ast.Assign) and
             any(isinstance(target, ast.Name) and target.id == 'cohort_helper' for target in node.targets))
-        self.assertEqual(ast.literal_eval(binding.value)[contract.KIND], 'packet_readiness_runtime_contract.py')
+        self.assertIsInstance(binding.value, ast.Subscript)
+        self.assertEqual(ast.literal_eval(binding.value.value)[contract.KIND], 'packet_readiness_runtime_contract.py')
+        guard = next(node for node in ast.walk(tree) if isinstance(node, ast.If) and
+            any(child is binding for child in ast.walk(node)) and isinstance(node.test, ast.Compare) and
+            any(isinstance(op, ast.In) for op in node.test.ops))
+        self.assertIn(contract.KIND, ast.literal_eval(guard.test.comparators[0]))
 
     def build_read_values(self):
         job = dict(execution='completed', validity='valid', returncode=0,
