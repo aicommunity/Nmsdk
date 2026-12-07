@@ -523,7 +523,9 @@ def iter_recognition_samples(stream, reference, schema, packet, expected_checksu
     rows = 0
     pending = bytearray()
     timestamp_bits = None
-    histories = dict(stimulus_history=[], spike_history=[])
+    from .recording_histories import HistoryReader
+    history_reader=HistoryReader()
+    histories=history_reader.values
     expected_names = ['stimulus']+[f'soma{i}' for i in range(reference['channels'])]+['lt_output']
     threshold = packet['source_observation_schema'] == 2
     if threshold:
@@ -545,6 +547,7 @@ def iter_recognition_samples(stream, reference, schema, packet, expected_checksu
         if frame.schema != reference['stream']:
             raise TraceError('recorded_recognition_schema_changed')
         if frame.kind == 4:
+            history_reader.check_closed()
             cursor = 0
             while cursor < len(frame.payload):
                 if cursor+4 > len(frame.payload):
@@ -571,6 +574,9 @@ def iter_recognition_samples(stream, reference, schema, packet, expected_checksu
                     yield sample
         elif frame.kind == 5:
             event = json.loads(frame.payload)
+            if history_reader.apply(event):
+                continue
+            history_reader.check_closed()
             if event.get('kind') != 'raw_event_histories':
                 raise TraceError('unknown_recorded_recognition_event')
             for name in histories:
@@ -586,6 +592,7 @@ def iter_recognition_samples(stream, reference, schema, packet, expected_checksu
                         raise TraceError('recorded_recognition_history_bits_disagree')
                     histories[name] = exact
         elif frame.kind == 7:
+            history_reader.check_closed()
             footer = json.loads(frame.payload)
             if (pending or footer.get('packet') != packet or footer.get('sample_count') != rows or
                     rows != packet['sample_count']):

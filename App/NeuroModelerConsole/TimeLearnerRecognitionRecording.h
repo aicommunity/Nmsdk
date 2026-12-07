@@ -1,5 +1,6 @@
 #pragma once
 #include "TimeLearnerRecording.h"
+#include "RecordingEventHistories.h"
 #include "TimeLearner/NativeRecognitionTrial.h"
 #include "TimeLearner/StrictNativeJson.h"
 #include <filesystem>
@@ -16,7 +17,7 @@ class RecordedRecognitionReader: public NMSDK::TimeLearner::NativeRecognitionSam
     QJsonObject expected;
     QByteArray batch,values;
     int cursor=0;
-    std::vector<double> stimuli,spikes;
+    EventHistoryDecoder histories;
     static std::uint64_t Get(const QByteArray& bytes,int& at,int count) {
         Require(at>=0 && at+count<=bytes.size(),"truncated_recorded_recognition_value");std::uint64_t result=0;
         for(int i=0;i<count;++i)result|=std::uint64_t(static_cast<unsigned char>(bytes[at++]))<<(8*i);
@@ -54,6 +55,7 @@ public:
         if(closed)return false;
         for(;;) {
             if(cursor<batch.size()) {
+                histories.CheckClosed();
                 const auto length=Get(batch,cursor,4);Require(length>=36 && length<=std::uint64_t(batch.size()-cursor),"recorded_recognition_part_length");
                 const auto end=cursor+int(length);const auto row=Get(batch,cursor,8),bits=Get(batch,cursor,8);
                 const auto offset=Get(batch,cursor,8),total=Get(batch,cursor,8),count=Get(batch,cursor,4);
@@ -65,7 +67,7 @@ public:
                     int at=0;sample={};sample.time=Double(timeBits);sample.stimulus=Double(Get(values,at,8));
                     for(std::size_t i=0;i<channels;++i)sample.somaPotentials.push_back(Double(Get(values,at,8)));
                     sample.ltOutput=Double(Get(values,at,8));if(threshold)sample.thresholdPotential=Double(Get(values,at,8));
-                    sample.stimulusHistory=stimuli;sample.spikeHistory=spikes;values.clear();++rows;return true;
+                    sample.stimulusHistory=histories.Stimuli();sample.spikeHistory=histories.Spikes();values.clear();++rows;return true;
                 }
                 continue;
             }
@@ -74,9 +76,11 @@ public:
             Require(frame.schema==stream,"recorded_recognition_schema_changed");
             if(frame.type==RDK::Recording::RecordType::Sample){batch=std::move(frame.payload);cursor=0;Require(!batch.isEmpty(),"empty_recorded_recognition_batch");}
             else if(frame.type==RDK::Recording::RecordType::Event) {
-                const auto event=Json(frame.payload);Require(event["kind"]==QJsonValue("raw_event_histories"),"unknown_recorded_recognition_event");
-                stimuli=History(event,"stimulus_history");spikes=History(event,"spike_history");
+                const auto event=Json(frame.payload);if(histories.Apply(event))continue;
+                Require(event["kind"]==QJsonValue("raw_event_histories"),"unknown_recorded_recognition_event");
+                histories.Legacy(History(event,"stimulus_history"),History(event,"spike_history"));
             } else if(frame.type==RDK::Recording::RecordType::Observation) {
+                histories.CheckClosed();
                 const auto packet=Json(frame.payload);
                 Require(values.isEmpty() && packet["sample_count"]==QJsonValue(double(rows)) &&
                         packet["packet"]==QJsonValue(expected),"recorded_recognition_closure_changed");
@@ -95,8 +99,7 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
         std::shared_ptr<NativeJobRecording> recording;
         std::uint64_t stream=0,trial=0;
         RDK::Recording::TracePosition position;
-        std::vector<double> stimuli,spikes;
-        bool haveHistory=false;
+        EventHistoryEncoder histories;
         QJsonObject packet;
     };
     auto state=std::make_shared<State>();state->recording=recording;
@@ -118,19 +121,8 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
     const bool threshold=request.recordThresholdPotential;
     hooks->onSample=[state,channels,threshold](const NativeRecognitionTrialSample& sample) {
         Require(sample.somaPotentials.size()==channels,"recorded_recognition_channel_shape_changed");
-        const auto sameBits=[](const std::vector<double>& first,const std::vector<double>& second) {
-            return first.size()==second.size() && (first.empty() || std::memcmp(first.data(),second.data(),first.size()*sizeof(double))==0);
-        };
-        if(!state->haveHistory || !sameBits(state->stimuli,sample.stimulusHistory) || !sameBits(state->spikes,sample.spikeHistory)) {
-            const auto numbers=[](const auto& values){QJsonArray array;for(double value:values)array.append(value);return array;};
-            const auto bits=[](const auto& values){QByteArray bytes;for(double value:values){
-                std::uint64_t raw;std::memcpy(&raw,&value,8);for(int i=0;i<8;++i)bytes.append(char((raw>>(8*i))&255));
-            }return QString::fromLatin1(bytes.toHex());};
-            state->recording->Session().AppendEventAt(state->stream,sample.time,{{"kind","raw_event_histories"},{"time",sample.time},
-                {"stimulus_history",numbers(sample.stimulusHistory)},{"spike_history",numbers(sample.spikeHistory)},
-                {"stimulus_history_binary64_le",bits(sample.stimulusHistory)},{"spike_history_binary64_le",bits(sample.spikeHistory)}});
-            state->stimuli=sample.stimulusHistory;state->spikes=sample.spikeHistory;state->haveHistory=true;
-        }
+        state->histories.Append(state->recording->Session(),state->stream,sample.time,
+                                sample.stimulusHistory,sample.spikeHistory);
         state->recording->Session().AppendDoubleSource(state->stream,sample.time,channels+2+(threshold?1:0),[&](std::size_t i) {
             if(i==0)return sample.stimulus;if(i<=channels)return sample.somaPotentials[i-1];
             return i==channels+1?sample.ltOutput:sample.thresholdPotential;

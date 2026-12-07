@@ -96,14 +96,11 @@ def convert_recognition(source, output, *, expected_sha256, schema, width=None, 
         packet = {k:v for k,v in legacy.items() if k != 'samples'}
         packet.update(schema_version=3,source_observation_schema=schema,sample_count=len(samples),samples_ref=reference)
         session.begin_trial(stream,dict(trial_id=legacy['trial_id']))
-        histories = None
+        from .recording_histories import HistoryWriter
+        histories=HistoryWriter()
         for row in samples:
-            current = tuple(struct.pack('<'+'d'*len(row[k]),*row[k]) for k in ('stimulus_history','spike_history'))
-            if histories != current:
-                session.append_event(stream,dict(kind='raw_event_histories',time=row['time'],
-                    stimulus_history=row['stimulus_history'],spike_history=row['spike_history'],
-                    stimulus_history_binary64_le=current[0].hex(),spike_history_binary64_le=current[1].hex()))
-                histories = current
+            histories.append(session,stream,row['time'],stimulus_history=row['stimulus_history'],
+                             spike_history=row['spike_history'])
             values = [row['stimulus'],*row['soma'],row['lt_output']]+([row['lt_potential']] if schema==2 else [])
             session.append_sample(stream,row['time'],values)
         session.end_observation(stream,complete=legacy['complete'],valid=legacy['valid'],reason=legacy['reason'],packet=packet)

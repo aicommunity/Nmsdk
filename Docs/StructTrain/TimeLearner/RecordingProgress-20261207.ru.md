@@ -136,3 +136,16 @@ C++ и Python model store повторно используют существу
 одна закреплённая CPU, nice=10, MemoryMax 4 ГиБ и Main reservation.
 Попытка a3 остановилась на 66%: проекция PulseLib не содержала Deploy/Include.
 Ошибка сохранена; a4 включает Deploy библиотек. Задания исследования не менялись.
+
+
+Сегментированные истории recognition подключены к writer/reader C++ и Python.
+Writer хранит count+SHA двух префиксов, добавляет изменившиеся элементы частями,
+при изменении прежних битов выполняет явный reset. Устранены копии предыдущих
+историй в recording adapter и риск одного event больше chunk. Сами исходные
+native histories и одна реконструированная научная проба относятся к отдельному
+бюджету execution/reader. Sample callbacks executor пока получают временные vectors.
+[Двунаправленная проверка](RecordingHistoryCrossLanguage-20261207.json): пять
+samples, история до 140001 элементов, append/prefix rewrite/clear/signed zero.
+[Проверка v5](RecordingTechnicalValidation-20261207-v5.json): 48 Python + 7 C++,
+нет failures/errors/skipped. Фактический [реестр sinks](RecordingSinkRegistry-20261207.ru.md)
+содержит также неподключённые legacy writers и ограничения измерений корпуса.
