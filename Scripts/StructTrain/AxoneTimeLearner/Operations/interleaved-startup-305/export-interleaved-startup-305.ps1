@@ -11,7 +11,7 @@ foreach($attempt in @('01','02','03')){
  if(-not($v.finished -and $v.owned_job.all_processes_closed)){throw 'owner_not_closed'}
  if($attempt -ne '03'){
   if($v.complete -or $v.owned_job.returncode -ne 1 -or $v.owned_job.descendants_terminated){throw 'original_failure_not_preserved'}
- }elseif(-not($v.complete -and $v.owned_job.returncode -eq 0) -or $v.owned_job.descendants_terminated){throw 'qualification_not_accepted'}
+ }elseif($v.complete -or $v.owned_job.returncode -ne 0 -or -not $v.owned_job.descendants_terminated -or $v.owned_job.execution -ne 'descendants_remaining'){throw 'original_auxiliary_refusal_not_preserved'}
  $paths['owner-'+$attempt+'.json']=$owner
  $paths['source-'+$attempt+'.json']=Join-Path $ctl ('interleaved-startup305-source-'+$attempt+'\source.json')
  $paths['verification-'+$attempt+'.json']=Join-Path $data ('Reviews\interleaved-startup305-source-'+$attempt+'\verification.json')
@@ -19,6 +19,22 @@ foreach($attempt in @('01','02','03')){
   $paths[$attempt+'-'+$pair[0]]=Join-Path $data ('Reviews\interleaved-startup305-job-'+$attempt+'\'+$pair[1])
  }
 }
+foreach($role in @('observer','admission')){
+ $owner=Join-Path $ctl ('interleaved-startup305-'+$role+'-owner-01\result.json')
+ if((Get-Item -LiteralPath $owner).Length -gt 65536){throw 'oversize_owner'}
+ $v=[IO.File]::ReadAllText($owner)|ConvertFrom-Json
+ if(-not($v.finished -and $v.complete -and $v.owned_job.all_processes_closed -and $v.owned_job.returncode -eq 0) -or $v.owned_job.descendants_terminated){throw 'closed_metadata_admission_required'}
+ $paths[$role+'-owner.json']=$owner
+ $paths[$role+'-entry.py']=Join-Path $ctl ($role.Substring(0,$role.Length - 1)+'e-interleaved-startup-305.py')
+ foreach($pair in @(@('job.json','result.json'),@('request.json','request.json'),@('process.json','owned-process.json'),@('limits-before.json','limits-before-exec.json'),@('stdout.log','stdout.log'),@('stderr.log','stderr.log'))){
+  $paths[$role+'-'+$pair[0]]=Join-Path $data ('Reviews\interleaved-startup305-'+$role+'-job-01\'+$pair[1])
+ }
+}
+$paths['observer-entry.py']=Join-Path $ctl 'observe-interleaved-startup-305.py'
+$paths['admission-entry.py']=Join-Path $ctl 'admit-interleaved-startup-305.py'
+$paths['observer-verification.json']=Join-Path $ctl 'interleaved-startup305-observer-01\verification.json'
+$paths['admission-verification.json']=Join-Path $data 'Reviews\interleaved-startup305-admission-01\verification.json'
+$paths['admission-source.json']=Join-Path $ctl 'interleaved-startup305-admission-source-01\source.json'
 foreach($unit in @('AxoneArborInterleavedTraining','Test_PulseLib_AxoneNativeProbe')){
  foreach($name in @('syntax.json','stdout.log','stderr.log')){
   $paths[$unit+'-'+$name]=Join-Path $data ('Reviews\interleaved-startup305-source-03\'+$unit+'\'+$name)
