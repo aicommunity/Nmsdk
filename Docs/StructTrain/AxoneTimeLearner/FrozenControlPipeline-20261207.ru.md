@@ -41,3 +41,39 @@ Source-проверки .15 ограничены3GiB/64 процесса/1800с.
 На момент объявления новые11 и фактический preflight ещё не выполнены;
 launch не опубликован и физические1+10 не запускались. Native195/288,
 g10/.8 и отложенное межметодное сравнение сохраняют текущую постановку.
+
+## Принятая проверка и публикация
+
+Источник4262eac2ec9e4948c3b96d2bf908b0d8e8487b10 прошёл11/11 новых
+проверок:0 failures/errors/skipped. Фактический preflight подтвердил23
+runtime-файла, baseline, отдельный64GiB allocator293 без allocations и
+принятый executor297. AST функции boundary совпадает с исходной292;
+её12 прежних проверок сохранены, без повторного исполнения. Настоящий
+неквалифицированный CLI естественно отказал с1 до создания runtime owner.
+Все пять SDK сохранены. Основной Job28119708-ab64-4df7-a4fa-41ae22260bea
+естественно завершился с0 за45.8797026с, без остатков/принудительной остановки.
+
+Owner C:\Projects\nmsdk-axone-control\frozen-control298-source-owner-01\result.json
+положителен. Proof E:\Nmsdk-AxoneTimeLearner-Data\Reviews\frozen-control298-source-01\verification.json:
+3812B,SHA256 f3b93a449e051f655cc67e4419bc06fa7e643ff676d7ee8994920091a7e7ae00.
+
+Launch1291B,SHA256176023dc7b3025c027d522933fcccf5db0c019c7faaba1379a1d79c360701a15
+опубликован в Bin2525fceb33117681f3ee5b5687cd8bcaffadce51 по пути
+Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-group-control-2d04abb4-v3/pipeline.json.
+Publisher4fbe4f23d0757ff1003fb3761ae3eaab7facb206 повторно проверил
+preflight и точные Git launch bytes, сохранил publication.json и подтвердил
+отказ текущей незакрытой boundary. Pipeline.execute не вызывался.
+Job9705f3d1-9598-4b12-bbe3-c41dbd768200 естественно завершился с0 за29.8644751с,
+без остатков. Publication proof1803B,SHA256
+c28aebc1094b73cf72c112a49c69c384df1c6cc4af3fb1423c7de626adae48b8.
+
+В Attempts/frozen-control-pipeline-298 сохранены28 технических файлов27208B
+и manifest10475B,SHA256 b5d8725a4f68409fd85cb88673983c023def9b1c7f370ee28e9a2260fd6227ad.
+Первый exporter сохранил часть файлов, затем отказал из-за ошибочного
+имени job-limits-before.json. Второй exporter прочитал фактический
+limits-before-exec.json, сохранив первый скрипт. Проверки/модели не повторялись.
+
+Это приёмка координатора и воспроизводимой конфигурации, не физический
+допуск1+10 и не завершение P8. Дальше требуется проверенный sequence handoff,
+исходные216/13, контроль1+10/99 и независимое чтение, затем80 инженерных
+M=4 и полная научная матрица. Ожидающий288 и действующий195 не менялись.
