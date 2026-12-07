@@ -73,13 +73,15 @@ def worker():
         name='Scripts/StructTrain/AxoneTimeLearner/portable_sdk_projection.py'
         raw=git(CACHE,'show',own['root_commit']+':'+name);ast.parse(raw);(tools/'portable_sdk_projection.py').write_bytes(raw)
         projection=load('portable_sdk_projection',tools/'portable_sdk_projection.py')
+        name='Scripts/StructTrain/AxoneTimeLearner/portable_git_scope.py'
+        raw=git(CACHE,'show',own['root_commit']+':'+name);ast.parse(raw);(tools/'portable_git_scope.py').write_bytes(raw)
         name='Scripts/StructTrain/AxoneTimeLearner/test_portable_startup17.py'
         raw=git(CACHE,'show',own['root_commit']+':'+name);ast.parse(raw);(tools/'test_portable_startup17.py').write_bytes(raw)
         tests=load('test_portable_startup17',tools/'test_portable_startup17.py');stream=io.StringIO()
         result=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(tests))
         (OUT/'source-tests.log').write_text(stream.getvalue());state['source_tests']=dict(tests_run=result.testsRun,
             failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped))
-        assert state['source_tests']==dict(tests_run=10,failures=0,errors=0,skipped=0)
+        assert state['source_tests']==dict(tests_run=14,failures=0,errors=0,skipped=0)
         for workspace in portable.FILES:
             ast.parse(git(CACHE,'show',own['root_commit']+':'+workspace))
         before={n:source_closure(BASE.parent/n) for n in ('2d04abb4','4429c5d8','3fad7436','732244a2','ce7def2e','b80d969b','d23db61e')}
@@ -99,7 +101,7 @@ def worker():
         namespace += [r for r in git(portable.SDK/'Libraries/Nmsdk-PulseLib','ls-tree','-r','-z','HEAD','--','Core').split(b'\0') if r]
         assert len(namespace)==615
         projected=projection.copy_current_sdk(portable.SDK,SHORT_SDK,before['d23db61e'],git_program=GIT,
-            inventory=portable.inventory,functional=portable.functional,maximum_bytes=portable.MAX_BYTES,temporary=OUT/'git-packs')
+            inventory=portable.inventory,functional=portable.functional,maximum_bytes=portable.MAX_BYTES,temporary=OUT/'git-packs',io_path=portable.io_path)
         assert source_closure(SHORT_SDK)==before['d23db61e']
         shutil.copytree(runtime,stage/'runtime');assert portable.inventory(stage/'runtime')==portable.inventory(runtime)==admission['runtime_files']
         attestation=stage/'attestation';attestation.mkdir();compiler_dir=stage/'compiler';compiler_dir.mkdir()
@@ -131,7 +133,7 @@ def worker():
         portable.validate(value);save(PUBLISH/'contents.json',value)
         package=PUBLISH/'startup17.zip'
         with zipfile.ZipFile(package,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=1) as archive:
-            for name in sorted(files):archive.write(SHORT_SDK/name[4:] if name.startswith('sdk/') else stage/name,name)
+            for name in sorted(files):archive.write(portable.io_path(SHORT_SDK/name[4:] if name.startswith('sdk/') else stage/name),name)
         assert record(package)['bytes']<=portable.MAX_BYTES and portable.inventory(stage)==stage_files and portable.inventory(SHORT_SDK)==sdk_files
         assert source_closure(portable.SDK)==before['d23db61e'] and before=={n:source_closure(BASE.parent/n) for n in before}
         index=dict(kind='axone_portable_startup17_bundle_index',schema_version=1,producer_root=own['root_commit'],

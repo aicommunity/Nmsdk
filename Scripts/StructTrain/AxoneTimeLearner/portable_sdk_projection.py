@@ -49,6 +49,12 @@ def copy_current_sdk(source,target,closure,*,git_program,inventory,functional,ma
         assert done.returncode==0
         (meta/'HEAD').write_text(current+'\n',encoding='ascii');(meta/'shallow').write_text(current+'\n',encoding='ascii')
         local('read-tree',current)
+        sparse=subprocess.run([str(git_program),'-C',str(origin),'--work-tree='+str(origin),'config','--get','core.sparseCheckout'],capture_output=True,creationflags=0x08000000)
+        assert sparse.returncode in (0,1)
+        if sparse.returncode==0 and sparse.stdout.decode().strip()=='true':
+            from importlib import import_module
+            restore_sparse_scope=import_module((__package__+'.' if __package__ else '')+'portable_git_scope').restore_sparse_scope
+            restore_sparse_scope(origin,dest,temporary/(str(ordinal)+'.scope-backup'),git_program=git_program)
         records.append(dict(repository=name,head=current,tree_objects_and_blobs=len(objects),pack_bytes=package.stat().st_size,
             independent_git_directory=True,explicit_shallow_boundary=current,published_history_rewritten=False))
     assert functional(inventory(target))==files and inventory(source)==before

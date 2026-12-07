@@ -43,3 +43,40 @@ Source/native admission разделены. Этот этап не запуск�
 Первый unsplit17 требует нового Native-owner, первичного claim и admission;
 его24ч/8GiB RAM/8GiB primary и все17 условий сохраняются. Полная P8,
 независимые Cal/Test, общая научная матрица и финальная интеграция открыты.
+
+## Закрытый отказ314 после восстановления шести файлов
+
+Root7223406a86b3a2f1cb8733656552cb81a33ef59f/Binf941bc67.
+Task AX234-Portable-Startup314-n15-01 завершился естественно с1 за
+56.7899952000007с, все процессы закрыты, без принудительного завершения.
+Шесть файлов восстановлены по hashes, прежние config bytes сохранены,
+core.longpaths унаследован. Полная root closure всё ещё отказала из-за Bin.
+ZIP/index/Native17 не создавались; отрицательная proof314 сохранена в
+Attempts/portable-startup-314-refusal вместе с before-mutation/owner/job/source.
+
+Обнаружена исходная область checkout Bin: core.sparseCheckout=true,
+core.sparseCheckoutCone=true,index.sparse=true,extensions.worktreeConfig=true.
+ArduinoFirmware/README.md в оригинале имеет индексный флаг S. Частная
+копия имела полный индекс и флаг H, поэтому Git показывал15248 удалений
+вне исходной физической области. Исходный index1161955B и sparse patterns289B
+находятся в метаданных исходного Bin; тяжёлый индекс не переносится в Git.
+
+## Новый этап315
+
+Source-v2 допускает ноль отсутствующих/изменённых/дополнительных working
+файлов; все113160 должны совпасть с принятым hash-каталогом. Меняются
+только метаданные частного Bin. Перед записью сохраняются точные config,
+config.worktree,index и sparse patterns назначения. Эффективные исходные
+bool-параметры, исходный индекс и patterns переносятся в независимый Git
+store без внешних object paths. Обязательны идентичные исходным индексные
+флаги, чистый status, полная closure и неизменные physical functional hashes.
+Флаги не ослабляются по сравнению с исходником, отсутствующие исторические
+каталоги не создаются ради получения clean status.
+
+Перед настоящей правкой выполняются4 реальные Git sparse-index fixtures:
+сохранение flags/working bytes, отказ alias, отказ dirty original, сохранность
+существующего backup. Они не содержат нейронных данных. Приёмка требует
+4 testsRun и0failures/errors/skips. Общие лимиты315 —3GiB/16/3600с;
+после реального восстановления повторно проверяется и публикуется тот же
+новый перенос310-04. Его node-stage314 ещё не запускался. Компиляция,
+gtest_list_tests, Train и Native по-прежнему не вызываются.
