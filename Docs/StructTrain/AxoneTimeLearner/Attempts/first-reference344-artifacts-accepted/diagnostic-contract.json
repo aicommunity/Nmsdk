@@ -1,0 +1,161 @@
+{
+  "all_seven_before_profile_selection": true,
+  "artifact_admission_required": true,
+  "automatic_profile_selection": false,
+  "bank_writes": false,
+  "build_metadata_recovery": {
+    "auxiliary_exit_times_status": "unknown",
+    "compiler_or_inventory_retry_allowed": false,
+    "individual_auxiliary_same_handle_exit_attested": false,
+    "original_build_owner_complete": false,
+    "owner": {
+      "bytes": 1254,
+      "sha256": "9761d164c8c6f6f27aa2802a2e9941f1fcdc82d55b1247166dd1ac31937f68ba"
+    },
+    "proof": {
+      "bytes": 4828,
+      "sha256": "8793edc34a4fc3c5c3f974c291ef5509737af1303f70048b3e1d27a8909167dc"
+    }
+  },
+  "calibrated_SI_potential_scale": false,
+  "classification_attested": false,
+  "compiled_root_commit": "ae208e3474da72f928e032abf939c2508440160b",
+  "delay_writes": false,
+  "expected_test_ids": [
+    "AxoneFeedbackGain0000Check.Gain0FirstReference",
+    "AxoneFeedbackGain0005Check.Gain0p005FirstReference",
+    "AxoneFeedbackGain0020Check.Gain0p02FirstReference",
+    "AxoneFeedbackGain0050Check.Gain0p05FirstReference",
+    "AxoneFeedbackGain0100Check.Gain0p1FirstReference",
+    "AxoneFeedbackGain0200Check.Gain0p2FirstReference",
+    "AxoneFeedbackGain0500Check.Gain0p5FirstReference"
+  ],
+  "first_reference_only": true,
+  "frequency_hz": 2000,
+  "full_P8_completed": false,
+  "full_training_executed": false,
+  "gains": [
+    0,
+    0.005,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "independent_Cal_Test_required": true,
+  "independent_sealed_numeric_reading_required": true,
+  "kind": "axone_feedback_first_reference_runtime_contract",
+  "main_M4_scientific_matrix": false,
+  "maximum_expected_primary_bytes": 1073741824,
+  "maximum_memory_bytes": 4294967296,
+  "maximum_presentations_per_condition": 1,
+  "maximum_wall_seconds": 3600,
+  "metadata_tools": {
+    "records": [
+      {
+        "canonical_lf_bytes": 49039,
+        "canonical_lf_sha256": "01e4053a32ef9db21f42dc3fa8693423a9b9805040412f11ba9ff069c6348878",
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py"
+      },
+      {
+        "canonical_lf_bytes": 22631,
+        "canonical_lf_sha256": "80c8639f5f97a0ec948673d72aad03b210fa8d5372ec2bb5b4857910055ecb2a",
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/feedback_first_reference_runtime_contract.py"
+      }
+    ],
+    "root_commit": "c21421f0c46e206d0c442114436d181c9b43bebe"
+  },
+  "negative_native_wave_verdict_is_retained": true,
+  "old_native13_repeated": false,
+  "old_native216_repeated": false,
+  "ordinary_pulse_source": true,
+  "peak_selection": "AssignedBurstWave",
+  "potential_units": "arbitrary_model_units",
+  "protocol_id": "P8-feedback-first-reference7-ae208e34-v2",
+  "pulse_router_used": false,
+  "runtime_execution_allowed": true,
+  "samples_per_condition": 601,
+  "schema_version": 1,
+  "source_M": 2,
+  "source_records": [
+    {
+      "canonical_lf_bytes": 17861,
+      "canonical_lf_sha256": "e94736bc40d7a0eb0a1fef3ecbfd164bfc323809528992c23618d201dc9c41c0",
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt"
+    },
+    {
+      "canonical_lf_bytes": 47306,
+      "canonical_lf_sha256": "830f9516187f0a3daba51dd451704c3f201b86b18c8438fc36d6af17399faa63",
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp"
+    },
+    {
+      "canonical_lf_bytes": 4415,
+      "canonical_lf_sha256": "45ea208517f6aa94b91105008c2a399a16e3137c8be049c223f665ffedc2105e",
+      "workspace_path": "Tests/Integration/Support/AxoneFeedbackFeasibilityChecks.inc"
+    },
+    {
+      "canonical_lf_bytes": 1560,
+      "canonical_lf_sha256": "c35f9b8576fa22cf9414af045f9827385c852e55c02d48a172826af2c5d95a1e",
+      "workspace_path": "Tests/Integration/Support/AxoneBankFeedbackControl.h"
+    },
+    {
+      "canonical_lf_bytes": 4339,
+      "canonical_lf_sha256": "aad6805dd2230d13067d215b002696be13ae9131c8842b88ee5482ad8b2c3264",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h"
+    },
+    {
+      "canonical_lf_bytes": 55276,
+      "canonical_lf_sha256": "c60d8b34e906fe353f4e9e8c078872a4b517b7759243ec3eab21b79da68769d2",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp"
+    },
+    {
+      "canonical_lf_bytes": 2474,
+      "canonical_lf_sha256": "ec3ba3d2674883cb8647017b7ebc5edd182a4be0a66ede5dcbe277a90d163c25",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.h"
+    },
+    {
+      "canonical_lf_bytes": 17074,
+      "canonical_lf_sha256": "98df881694fd00aef29568578160a96e218dc102981505b5918ecff24cdc0f97",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp"
+    },
+    {
+      "canonical_lf_bytes": 2318,
+      "canonical_lf_sha256": "4a136d80c521350ae2a58f5d0ab03a3f83093cf0ca09700d0a31800e587370d9",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.h"
+    },
+    {
+      "canonical_lf_bytes": 24052,
+      "canonical_lf_sha256": "1c347e3a3e18cf1812dfb1ed2dc97fc3900520b820616b0ba203d2b884afa8ed",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp"
+    },
+    {
+      "canonical_lf_bytes": 31290,
+      "canonical_lf_sha256": "56b041eb3567c7b3f3d106cfca2bff27b91bb35e975269eab50d4a2e4864e200",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeProbe.cpp"
+    },
+    {
+      "canonical_lf_bytes": 23333,
+      "canonical_lf_sha256": "cf799a3dec1ae5da7fba4b4b665b17272ce4873eda5ed997ec253a10b8cf3b03",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp"
+    },
+    {
+      "canonical_lf_bytes": 15184,
+      "canonical_lf_sha256": "fe78363d4f3739cff6c6d00f0e90d274f0240f726d1f54e8975b3515ee8771f7",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.cpp"
+    },
+    {
+      "canonical_lf_bytes": 3466,
+      "canonical_lf_sha256": "f147cfa4cc5b09992af42d65c52d0f474afd825bc9be0ff8dfbcfeb000ce62e7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/feedback-first-reference-gain-v1/protocol.json"
+    },
+    {
+      "canonical_lf_bytes": 2911,
+      "canonical_lf_sha256": "911152d6e36dce597928a4a833c467d2c3c9ca8c36afc622965faf6c0db4df5c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-feedback-first-reference-full-sdk-v1.json"
+    }
+  ],
+  "test_target": "Test_PulseLib_StorageComponents",
+  "wave_assignment": "OrderedWholeBurst",
+  "whole_packet_on_every_branch": true
+}
