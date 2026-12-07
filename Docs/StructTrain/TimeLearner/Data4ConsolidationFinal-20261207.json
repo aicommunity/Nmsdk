@@ -1,4 +1,29 @@
 {
+  "Data2_duplicate_retirement": {
+    "all_remaining_payload_SHA_verified": true,
+    "data_root_marker_preserved": true,
+    "inventory_reference": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 384662,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/65/65c0ae0f4ac9647ccd447898504bba43fa1a6dc2f1741aa343c6ec71c9595e2e",
+      "schema_version": 1,
+      "sha256": "65c0ae0f4ac9647ccd447898504bba43fa1a6dc2f1741aa343c6ec71c9595e2e"
+    },
+    "kind": "TimeLearner_Data2_duplicate_retirement",
+    "native_calls": 0,
+    "old_references_resolved_after_delete": 399,
+    "original_reference_records_changed": false,
+    "other_Data2_directories_untouched": true,
+    "retirement": {
+      "deleted_bytes": 2520707002,
+      "deleted_files": 399,
+      "missing": 0,
+      "retained": {}
+    },
+    "schema_version": 1,
+    "source_commit": "d7d16a8a00fc12502c8236183f5c5f0a285589f0"
+  },
   "additional_replay_runtimes": {
     "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
     "bytes": 9591,
@@ -128,11 +153,88 @@
     "unique_primary_compressed_bytes": 56708369052,
     "unique_primary_objects": 5533
   },
+  "catalogue_reconciliation": {
+    "host_cases": 5623,
+    "kind": "TimeLearner_Data4_final_catalogue_reconciliation",
+    "legacy_Data2_references_resolved_on_Data4": 0,
+    "metadata_objects_full_SHA_verified": 11181,
+    "named_catalogues": [
+      {
+        "cases": 2717,
+        "host": "11",
+        "named_sha256": "bac5ae6e5d0b9615f66599e5909523b8c2c401534e20e28d48c502baee0bafb2"
+      },
+      {
+        "cases": 280,
+        "host": "17",
+        "named_sha256": "572f3f64b24641e13dcaddeb2b4149e7cfeabdd97449313f787e773cb6dfcce6"
+      },
+      {
+        "cases": 724,
+        "host": "12",
+        "named_sha256": "b9bc6dedb8b461c1601e5ba5ed6c41d5d20e8574378af257ec89570fc404ab2f"
+      },
+      {
+        "cases": 586,
+        "host": "4",
+        "named_sha256": "8fa8b1bf85de127b1b24c517e94dcd169dd0db7d028e6b2697acaad2d4d25237"
+      },
+      {
+        "cases": 571,
+        "host": "8",
+        "named_sha256": "248abaa2db00a78c2c547e6c546a9bb1784cc0f10efc067da4fff93fe3329241"
+      },
+      {
+        "cases": 745,
+        "host": "14",
+        "named_sha256": "015b32170946f1178538ef57262f9b431a2738b7804690e09233de51cf33924a"
+      }
+    ],
+    "new_native_calls": 0,
+    "primary_payload_full_SHA_and_stream_checks": "retained prior immutable publication/restoration proofs; not all payloads reread in this pass",
+    "references_missing": 0,
+    "references_present_and_size_verified": 16997,
+    "schema_version": 1,
+    "source_files_modified": false
+  },
+  "cleanup_proofs": {
+    "completed_nodes": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 5064,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/56/564cb7eb2cf278fc63ae35b1d89f6830c2098ede07ebb5e14c9745bf2adf376b",
+      "schema_version": 1,
+      "sha256": "564cb7eb2cf278fc63ae35b1d89f6830c2098ede07ebb5e14c9745bf2adf376b"
+    },
+    "elder": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 4364,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/1f/1f70b5b43e04f7966dcdff7e2fd63185c329092be24a9c02cc7610164cf2d91d",
+      "schema_version": 1,
+      "sha256": "1f70b5b43e04f7966dcdff7e2fd63185c329092be24a9c02cc7610164cf2d91d"
+    },
+    "last_cache_closure": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 3922760,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/1c/1c78176e69a69861473ba9c17d0859983917fe20fbb4fbf3419d9716c696218e",
+      "schema_version": 1,
+      "sha256": "1c78176e69a69861473ba9c17d0859983917fe20fbb4fbf3419d9716c696218e"
+    },
+    "worker4": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 1512,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9e/9e12e4c5835f66233a9b6fd3db5e4eebfc547ce437099894843debd02d418091",
+      "schema_version": 1,
+      "sha256": "9e12e4c5835f66233a9b6fd3db5e4eebfc547ce437099894843debd02d418091"
+    }
+  },
+  "compatibility_Data2_objects_remaining": 0,
   "compatibility_originals_retained": [
-    "Old Data2 objects for immutable readers",
-    "Original closed experiment trees",
-    "Original replay runtimes",
-    "Current working SDK/source copies"
+    "Current working Git/source/SDK and replay runtime copies intentionally retained",
+    "User working DOCX and comments in OneDrive"
   ],
   "data_result_acceptance": {
     "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
@@ -142,6 +244,19 @@
     "schema_version": 1,
     "sha256": "7d885792362fe8df72d2aa5dc04d85d21628475002dd43885aab874837d0a000"
   },
+  "document_catalogue_reconciliation": {
+    "host_cases": 0,
+    "kind": "TimeLearner_Data4_final_document_catalogue_reconciliation",
+    "legacy_Data2_references_resolved_on_Data4": 0,
+    "metadata_objects_full_SHA_verified": 5,
+    "named_catalogues": [],
+    "new_native_calls": 0,
+    "primary_payload_full_SHA_and_stream_checks": "retained prior immutable publication/restoration proofs; not all payloads reread in this pass",
+    "references_missing": 0,
+    "references_present_and_size_verified": 20,
+    "schema_version": 1,
+    "source_files_modified": false
+  },
   "explicit_support_files": {
     "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
     "bytes": 10995,
@@ -150,38 +265,66 @@
     "schema_version": 1,
     "sha256": "f33634a0cdf8716a16f8b1cd28573fb937cea1e142e062fc4db6a49d2903b504"
   },
+  "final_closure_proofs": {
+    "12": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 7973,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/28/28ac9acea25a781f9be13ed60fe6cbde1b4a89ac1e7014c0afc0dd2fb22fe54e",
+      "schema_version": 1,
+      "sha256": "28ac9acea25a781f9be13ed60fe6cbde1b4a89ac1e7014c0afc0dd2fb22fe54e"
+    },
+    "4": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 7533,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/08/08e198cb9a47b9d3570bc0425d21308195e5c472c64fff11dc1b06e9c57495d9",
+      "schema_version": 1,
+      "sha256": "08e198cb9a47b9d3570bc0425d21308195e5c472c64fff11dc1b06e9c57495d9"
+    },
+    "Data2": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 8430,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/99/9917cdef3e3276c1a9581e3d4978340f2259c95baa6183e24b259255050fee29",
+      "schema_version": 1,
+      "sha256": "9917cdef3e3276c1a9581e3d4978340f2259c95baa6183e24b259255050fee29"
+    }
+  },
   "final_physical_measurement_reference": {
     "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-    "bytes": 3634,
+    "bytes": 3640,
     "kind": "nmsdk_structtrain_external_object",
-    "object": "objects/sha256/b6/b6730c97e6a2871ffbf73a0c03f4f9bf32aa1f83352e0dac10044cd83b09346b",
+    "object": "objects/sha256/38/38b66ba60f8baec20d65983f69b799b066a4f967313388530f12c7aebb08a23d",
     "schema_version": 1,
-    "sha256": "b6730c97e6a2871ffbf73a0c03f4f9bf32aa1f83352e0dac10044cd83b09346b"
+    "sha256": "38b66ba60f8baec20d65983f69b799b066a4f967313388530f12c7aebb08a23d"
   },
   "generated_Data4_staging_duplicate_allocated_bytes_retired": 2135314432,
+  "global_cleanup_complete": true,
   "historical_duplicate_allocated_bytes_reclaimed": 646291107840,
   "kind": "TimeLearner_Data4_storage_consolidation_acceptance",
-  "maintained_scripts_commit": "1d52086108c501f7689058d694346ab5ff52d0cc",
+  "maintained_scripts_commit": "fc74711594e5cf45dee158f4e590454180269561",
   "neuroModeler_native_experiments_started_for_this_task": 0,
+  "new_native_calls": 0,
   "old_git_commits_rewritten": false,
-  "original_experiment_sources_deleted": 0,
+  "original_experiment_sources_deleted": 1774104,
   "per_operation_source_actor_in_contained_manifests": true,
   "physical_footprint": {
     "all_hardlinked_inodes_counted_once": true,
-    "completed_unix": 1796604225.2585692,
+    "completed_unix": 1796643820.1866372,
     "du_version": "du (GNU coreutils) 9.4",
     "exclusions": [],
     "filesystem_after": {
-      "allocated_bytes": 3136464396288,
-      "available_user_bytes": 600300208128,
-      "free_including_reserved_bytes": 800356335616,
+      "allocated_bytes": 3138065321984,
+      "available_user_bytes": 598699282432,
+      "free_including_reserved_bytes": 798755409920,
       "reserved_free_bytes": 200056127488,
       "total_bytes": 3936820731904
     },
     "filesystem_before": {
-      "allocated_bytes": 3136464322560,
-      "available_user_bytes": 600300281856,
-      "free_including_reserved_bytes": 800356409344,
+      "allocated_bytes": 3138064527360,
+      "available_user_bytes": 598700077056,
+      "free_including_reserved_bytes": 798756204544,
       "reserved_free_bytes": 200056127488,
       "total_bytes": 3936820731904
     },
@@ -204,81 +347,81 @@
     "roots": [
       {
         "allocated_bytes": 629961228288,
-        "completed_unix": 1796602825.4605527,
+        "completed_unix": 1796642265.969628,
         "path": "/media/user/Data/TLAgent-offload",
-        "started_unix": 1796602025.317557
+        "started_unix": 1796641202.4995837
       },
       {
         "allocated_bytes": 844158709760,
-        "completed_unix": 1796602975.3488605,
+        "completed_unix": 1796642432.6513834,
         "path": "/media/user/Data/NmsdkRuntime",
-        "started_unix": 1796602825.5025227
+        "started_unix": 1796642266.2655654
       },
       {
         "allocated_bytes": 221175771136,
-        "completed_unix": 1796602975.9009037,
+        "completed_unix": 1796642436.5512047,
         "path": "/media/user/Data/from-11-offload-20261020",
-        "started_unix": 1796602975.3819244
+        "started_unix": 1796642433.0733755
       },
       {
         "allocated_bytes": 150234800128,
-        "completed_unix": 1796603043.978161,
+        "completed_unix": 1796642514.9808547,
         "path": "/media/user/Data/TLAgent-20261020",
-        "started_unix": 1796602975.921701
+        "started_unix": 1796642436.7014072
       },
       {
         "allocated_bytes": 114182180864,
-        "completed_unix": 1796603058.5958521,
+        "completed_unix": 1796642529.5314658,
         "path": "/media/user/Data/NmsdkStructTrainArchive",
-        "started_unix": 1796603044.0008671
+        "started_unix": 1796642515.176074
       },
       {
         "allocated_bytes": 101088428032,
-        "completed_unix": 1796603070.409075,
+        "completed_unix": 1796642541.736409,
         "path": "/media/user/Data/inh_grid_offload_20261023T1752Z",
-        "started_unix": 1796603058.6176562
+        "started_unix": 1796642529.5526774
       },
       {
         "allocated_bytes": 20549824512,
-        "completed_unix": 1796603070.8306057,
+        "completed_unix": 1796642542.1522021,
         "path": "/media/user/Data/from-11-offload-inh_20261023T1752Z",
-        "started_unix": 1796603070.4252493
+        "started_unix": 1796642541.7785878
       },
       {
         "allocated_bytes": 1177632768,
-        "completed_unix": 1796603071.7359421,
+        "completed_unix": 1796642542.995894,
         "path": "/media/user/Data/Nmsdk-GitCodeCache",
-        "started_unix": 1796603070.8498757
+        "started_unix": 1796642542.1688943
       },
       {
         "allocated_bytes": 258048,
-        "completed_unix": 1796603071.771353,
+        "completed_unix": 1796642543.0989993,
         "path": "/media/user/Data/readback_ElderBin_20261031",
-        "started_unix": 1796603071.75768
+        "started_unix": 1796642543.0807374
       },
       {
         "allocated_bytes": 4096,
-        "completed_unix": 1796603071.8034165,
+        "completed_unix": 1796642543.1393304,
         "path": "/media/user/Data/RTlibs",
-        "started_unix": 1796603071.7840178
+        "started_unix": 1796642543.1304662
       },
       {
-        "allocated_bytes": 596358234112,
-        "completed_unix": 1796604139.1120036,
+        "allocated_bytes": 597744717824,
+        "completed_unix": 1796643721.0972831,
         "path": "/media/user/Data/TimeLearnerRefactor",
-        "started_unix": 1796603071.822401
+        "started_unix": 1796642543.1802852
       },
       {
-        "allocated_bytes": 456700133376,
-        "completed_unix": 1796604225.044171,
+        "allocated_bytes": 456914575360,
+        "completed_unix": 1796643819.9706771,
         "path": "/media/user/Data/Nmsdk-StructTrainExpArchive",
-        "started_unix": 1796604139.209433
+        "started_unix": 1796643721.3825417
       }
     ],
     "schema_version": 1,
     "source_files_deleted": 0,
-    "started_unix": 1796602025.3101249,
-    "total_research_allocated_bytes": 3135587205120,
+    "started_unix": 1796641202.4913316,
+    "total_research_allocated_bytes": 3137188130816,
     "unrelated_top_names": [
       "user_Downloads",
       "DevLine",
@@ -292,7 +435,47 @@
   },
   "schema_version": 1,
   "scientific_verdict": null,
-  "scope": "TimeLearner research result datasets and replay artifacts declared by the audited producer inventories; original working/compatibility copies retained",
-  "status": "complete",
-  "submodule_gitlinks_changed": false
+  "scope": "Declared TimeLearner result datasets and replay artifacts; post-retirement catalogue closure and fresh physical allocation accounting; user/current SDK work retained",
+  "source_copy_retirement_by_host": {
+    "11": {
+      "deleted_bytes": 200888441428,
+      "deleted_files": 571112
+    },
+    "12": {
+      "deleted_bytes": 113512002022,
+      "deleted_files": 120096
+    },
+    "14": {
+      "deleted_bytes": 219023372814,
+      "deleted_files": 238172
+    },
+    "17": {
+      "deleted_bytes": 15441647316,
+      "deleted_files": 143315
+    },
+    "4": {
+      "basis": "unlinked/unlinked_link receipts from all passes; caches excluded; logical bytes, not measured physical release",
+      "deleted_bytes": 249250535508,
+      "deleted_files": 575675
+    },
+    "8": {
+      "deleted_bytes": 54437912954,
+      "deleted_files": 41502
+    },
+    "local": {
+      "deleted_bytes": 2148953910,
+      "deleted_files": 84232
+    }
+  },
+  "source_copy_retirement_logical_bytes": 854702865952,
+  "status": "complete_after_verified_source_and_Data2_duplicate_retirement",
+  "submodule_gitlinks_changed": false,
+  "final_after_retirement_reference": {
+    "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+    "bytes": 17698,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/8c/8cd4a84360b034a24768856aab9edb0badaacb02ff0063f2da05f3a5f4ab871e",
+    "schema_version": 1,
+    "sha256": "8cd4a84360b034a24768856aab9edb0badaacb02ff0063f2da05f3a5f4ab871e"
+  }
 }
