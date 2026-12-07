@@ -498,9 +498,10 @@ def probe_rows(path, packet):
     """
     path = Path(path)
     reference = path.with_suffix('.nmtrace')
-    if path.suffix not in ('.nmrec','.nmtrace') and path.exists():
+    from .artifact_context import artifact_exists,open_artifact
+    if path.suffix not in ('.nmrec','.nmtrace') and artifact_exists(path):
         import csv
-        with path.open(newline='', encoding='utf-8') as stream:
+        with open_artifact(path,newline='', encoding='utf-8') as stream:
             yield from csv.reader(stream)
         return
     from .artifact_context import artifact_scope

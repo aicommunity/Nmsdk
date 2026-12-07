@@ -97,7 +97,16 @@ def convert(source, output, *, layout, expected_sha256, packet_path=None,
                 type(observation.get('sample_count')) is int and observation['sample_count']>=0,
                 'unknown_legacy_probe_observation')
         spec = observation['specification'] if observation else packet['requested_specification']
-        width = len(spec['baseline'])+1
+        if observation is None:
+            # Rejected before preparation has no measured baseline. Its exact
+            # declared CSV header still names the writer's actual columns; do
+            # not replace those with the empty requested baseline dimensions.
+            with source.open(newline='',encoding='utf-8') as data:
+                header=next(csv.reader(data),None)
+            require(type(header) is list and len(header)>=2 and header==
+                    ['time','stimulus']+[f'soma{i}' for i in range(len(header)-2)],'unknown_probe_csv_schema')
+            width=len(header)-1
+        else:width = len(spec['baseline'])+1
         trial = spec['trial_id']
     else:
         require(type(width) is int and width > 0, 'statistic_width_required')

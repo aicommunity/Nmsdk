@@ -8,6 +8,20 @@ from ..trace_io import probe_rows, iter_trace_records, TraceError
 
 
 class RecordingConversionTest(unittest.TestCase):
+    def test_unprepared_empty_probe_keeps_declared_header_without_baseline_or_context(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);source=root/'rejected.csv';source.write_bytes(b'time,stimulus,soma0,soma1\r\n')
+            packet=dict(kind='timelearner_native_probe_evidence',evidence_schema_version=2,native_status='rejected',
+                observation=None,requested_specification=dict(trial_id='unprepared',baseline=[]))
+            path=root/'packet.json';path.write_text(json.dumps(packet))
+            result=convert(source,root/'converted',layout='native-probe-csv',expected_sha256=file_hash(source),packet_path=path)
+            self.assertEqual(result['channels'],3);self.assertEqual(result['samples'],0)
+            with (root/'converted/recording.nmrec').open('rb') as data:records=list(iter_trace_records(data))
+            schema=next(r['value'] for r in records if r.get('type')==2)
+            self.assertEqual([c['name'] for c in schema['channels']],['stimulus','soma0','soma1'])
+            closure=next(r['value'] for r in records if r.get('type')==7)
+            self.assertFalse(closure['complete']);self.assertFalse(closure['valid']);self.assertEqual(closure['packet'],packet)
+
     def test_probe_bit_roundtrip_and_explicit_reference(self):
         with tempfile.TemporaryDirectory() as root:
             root = Path(root)

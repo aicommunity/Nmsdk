@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import io
+from contextlib import contextmanager
 from .recording_members import check_path,MemberPaths,MemberValidator
 from .trace_io import FrameReader,TraceError,iter_trace_records
 from .recording_index import VerificationIndex
@@ -21,6 +23,27 @@ def _identity(path):
 def _digest(value):
     _require(type(value) is str and re.fullmatch('[0-9a-f]{64}',value),'artifact_reference_digest')
     return value
+
+
+class _ArtifactStream(io.RawIOBase):
+    def __init__(self,chunks):
+        super().__init__();self.chunks=iter(chunks);self.pending=memoryview(b'')
+
+    def readable(self):return True
+
+    def readinto(self,target):
+        if self.closed:raise ValueError('read of closed artifact')
+        if not len(target):return 0
+        while not self.pending:
+            try:self.pending=memoryview(next(self.chunks))
+            except StopIteration:return 0
+        size=min(len(target),len(self.pending));target[:size]=self.pending[:size];self.pending=self.pending[size:]
+        return size
+
+    def close(self):
+        try:
+            if hasattr(self.chunks,'close'):self.chunks.close()
+        finally:super().close()
 
 
 class _Container:
@@ -174,6 +197,12 @@ class ArtifactResolver:
         _require(type(reference) is dict and type(maximum_bytes) is int and maximum_bytes>=0 and
                  type(reference.get('bytes')) is int and reference['bytes']<=maximum_bytes,'artifact_read_budget')
         return b''.join(self.iter_bytes(reference))
+
+    @contextmanager
+    def open(self,reference):
+        """Bounded sequential access. Exhaust to verify final file/member SHA."""
+        with io.BufferedReader(_ArtifactStream(self.iter_bytes(reference))) as stream:
+            yield stream
 
     def materialize(self,reference,output):
         output=Path(output);_require(not output.exists() and not output.is_symlink(),'artifact_export_exists')

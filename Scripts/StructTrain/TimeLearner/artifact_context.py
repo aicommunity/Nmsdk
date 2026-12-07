@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
 from fnmatch import fnmatchcase
+import io
 from .artifact_ref import ArtifactResolver
 from .trace_io import TraceError
 
@@ -71,6 +72,26 @@ def read_member(path,*,maximum_bytes=16*1024**2):
         if scope is None:raise FileNotFoundError(path)
         ref=scope.reference(path)
         return scope.resolver.read_bytes(ref,maximum_bytes=maximum_bytes)
+
+
+@contextmanager
+def open_artifact(path,*,encoding=None,newline=None):
+    """Read an ordinary file or verified member without materializing its bytes."""
+    path=_logical_path(path)
+    with artifact_scope(path) as scope:
+        if path.is_file() and (scope is None or path.relative_to(scope.root).as_posix() not in scope.records):
+            with path.open('rb' if encoding is None else 'r',**({} if encoding is None else dict(encoding=encoding,newline=newline))) as data:
+                yield data
+            return
+        if scope is None:raise FileNotFoundError(path)
+        relative=path.relative_to(scope.root).as_posix()
+        if path.is_file():
+            ref=dict(kind='nmsdk_artifact_ref',schema_version=1,storage='file',**scope.records[relative])
+        else:ref=scope.reference(path)
+        with scope.resolver.open(ref) as data:
+            if encoding is None:yield data
+            else:
+                with io.TextIOWrapper(data,encoding=encoding,newline=newline) as text:yield text
 
 
 def artifact_exists(path):

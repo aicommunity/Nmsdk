@@ -299,3 +299,16 @@ stimulus/spike histories в каждом recorded native sample; старый ve
 Сегментированный encoder сравнен на одних исходных bits через vector и getters:
 контейнеры побайтно одинаковы, включая reset, signed zero и широкую историю.
 Полные proof JSON exports пока остаются отдельным незавершённым направлением.
+
+
+Пауза 07.12.2026 по явному указанию пользователя. Изменения зафиксированы в
+feature branches; незавершённых интеграционных merges нет. Точка продолжения,
+версии, проверки, cache paths и незакрытые обязательства:
+[RecordingPauseCheckpoint-20261207.ru.md](RecordingPauseCheckpoint-20261207.ru.md).
+Обе собственные SDK build groups a7/a8 остановлены, whole-cgroup closure проверена,
+Main leases освобождены. Их partial outputs сохранены без SDK/native PASS.
+[v17](RecordingTechnicalValidation-20261207-v17.json): 78 Python + 11 C++;
+[88 migrations](RecordingMigrationNative88-20261207.json) с 529 exact local restores.
+Probe report loader читает nmrec и logical CSV members через общий streaming IO;
+явный portable report копирует бинарный контейнер вместо автоматического CSV.
+Data4 publication/performance/последняя native scientific матрица ещё впереди.
