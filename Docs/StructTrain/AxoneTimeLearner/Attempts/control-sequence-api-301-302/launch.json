@@ -1,0 +1,75 @@
+{
+  "kind": "axone_reserved_native_sequence_launch",
+  "schema_version": 1,
+  "execution_node": "AQUA3060",
+  "runtime_execution_allowed": true,
+  "source_qualification_required": true,
+  "metadata_only_handoff_required": true,
+  "maximum_wait_seconds": 172800,
+  "scheduler_limit": "PT96H",
+  "capacity_policy": {
+    "capability_record": {
+      "bytes": 443,
+      "sha256": "e52a2fe02135f4f3031b1f637fd44a7b413fce67bc02cb36a6aba4fd9fdd6ee6"
+    },
+    "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1"
+  },
+  "stages": [
+    {
+      "id": "shared216",
+      "root_commit": "3fad74364933325d415c4dc6bfb25d9ec74f8eb8",
+      "attempt": "shared-training-foundations216-3fad7436-01",
+      "expected_count": 216,
+      "native_wall_seconds": 86400,
+      "native_memory_bytes": 8589934592,
+      "maximum_primary_bytes": 8589934592,
+      "outer_wall_seconds": 87000
+    },
+    {
+      "id": "targeted13",
+      "root_commit": "4429c5d86a709e7a4d0b319f7756944dc9347958",
+      "attempt": "bank-targeted13-4429c5d8-01",
+      "expected_count": 13,
+      "native_wall_seconds": 21600,
+      "native_memory_bytes": 8589934592,
+      "maximum_primary_bytes": 2147483648,
+      "outer_wall_seconds": 22200
+    }
+  ],
+  "targeted_protocol": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\bank-sdk287-artifacts-01\\diagnostic-contract.json",
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-bank-feedback-targeted-4429c5d8-v1.json",
+    "bytes": 13652,
+    "sha256": "0654fef60e873fb52945e69f10bf0029e793855584e19bda978ccec2c6ff40dc"
+  },
+  "original_waiter_pid": 16464,
+  "original_waiter_creation_unix_ms": 1796602288170,
+  "original_195_pid": 10588,
+  "original_195_creation_unix_ms": 1796592816864,
+  "stop_only_exact_waiting_metadata": true,
+  "stop_running_native": false,
+  "original_g06_replayed": false,
+  "full_P8_accepted": false,
+  "resume_original_poller_after_both_closed": true,
+  "old_sequence_producer": "35ee1a4c2909782d3baa9004df34222483933b04",
+  "controller_envelope": {
+    "memory_bytes": 34359738368,
+    "maximum_processes": 64,
+    "maximum_wall_seconds": 345000
+  },
+  "control_pipeline": {
+    "root_commit": "a155e212f21d8d2f7847331b9efd0e6bab2da0f2",
+    "bin_commit": "f94c893bdeed94ad000f4343c2ccc73d7d256f8b",
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-group-control-2d04abb4-v3/pipeline301.json",
+    "record": {
+      "bytes": 1291,
+      "sha256": "8b6e78ab5c228b7349081b3d5ae0abf0f310a1066636c0410e3b478535a5af7f"
+    },
+    "memory_bytes": 25769803776,
+    "maximum_processes": 64,
+    "maximum_wall_seconds": 48000,
+    "direct_sequence_parent_required": true,
+    "after_original216_and_targeted13": true,
+    "before_original_poller_resume": true
+  }
+}

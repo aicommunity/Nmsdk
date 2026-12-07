@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\native-sequence300-source-01\run-native-sequence-300.py", line 479, in <module>
+    elif args == ['--controller-worker']: result = controller()
+                                                   ~~~~~~~~~~^^
+  File "C:\Projects\nmsdk-axone-control\native-sequence300-source-01\run-native-sequence-300.py", line 218, in controller
+    envelope_proof=verify_controller_envelope(config)
+  File "C:\Projects\nmsdk-axone-control\native-sequence300-source-01\run-native-sequence-300.py", line 421, in verify_controller_envelope
+    assert request['entry']==dict(path=str(Path(__file__).resolve()),**record(__file__)) and request['arguments']==['--controller-worker']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

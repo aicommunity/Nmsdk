@@ -1,0 +1,121 @@
+{
+  "kind": "axone_frozen_control301_sdk_entry_readmission",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "old_boundary_tests_repeated": false,
+  "old_outer_tests_repeated": false,
+  "compiler_repeated": false,
+  "physical_1plus10_qualified": false,
+  "producer_root": "a155e212f21d8d2f7847331b9efd0e6bab2da0f2",
+  "pipeline_source_accepted": true,
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_pipeline.py",
+      "bytes": 19200,
+      "sha256": "639d26d073821e4cf0b6cc717515d07811761098818f0945bc0e7f30506f58c4"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/frozen-control-pipeline-301/qualify-frozen-control-301.py",
+      "bytes": 10299,
+      "sha256": "25b63849e36ed2cda839285d29ec4a8294da6f78dc7e48b6f2a59432422d6b0a"
+    }
+  ],
+  "inherited_boundary_and_eleven_fault_checks_unchanged": true,
+  "retained_outer_tests": {
+    "tests_run": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "retained_tests_origin": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\frozen-control298-source-01\\verification.json",
+    "bytes": 3812,
+    "sha256": "f3b93a449e051f655cc67e4419bc06fa7e643ff676d7ee8994920091a7e7ae00"
+  },
+  "preflight": {
+    "compiled_root": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+    "execution_root": "00cd3d87431e65f5dea44a0d049d540979ae4dcc",
+    "plan": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\frozen-control297-source-02\\plan.json",
+      "bytes": 4113,
+      "sha256": "878b95ac4c9cb94c1123055337e5d93d34c61818ed0496ec342b3d8a2cbb40fb"
+    },
+    "external_protocol": {
+      "bytes": 970351,
+      "sha256": "65a0103ec45c5e184fad992d16bf90c5583aa90e586ec0d67a96f118ae9ccb43"
+    },
+    "baseline": {
+      "bytes": 1047,
+      "sha256": "c51c642c9486bb454453b9dca6a9c919ce9a53e34296c43793e95458427f1f8b"
+    },
+    "quantities": {
+      "reserved_bytes": 0,
+      "committed_bytes": 0,
+      "capacity_bytes": 68719476736
+    },
+    "runtime_files": 23,
+    "models_executed": false
+  },
+  "launch": {
+    "bytes": 1291,
+    "sha256": "8b6e78ab5c228b7349081b3d5ae0abf0f310a1066636c0410e3b478535a5af7f"
+  },
+  "actual_envelope_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-b3bdcd4d-2af7-4f91-8360-334a21327b20",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410879113980561",
+      "exit_filetime": "134410879116743594",
+      "kernel_time_100ns": "468750",
+      "user_time_100ns": "1093750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.3322381000034511
+  },
+  "actual_envelope": {
+    "complete": true,
+    "models_executed": false,
+    "actual_kernel_job_membership_verified": true,
+    "actual_limits": {
+      "flags": 8712,
+      "memory_bytes": 25769803776,
+      "maximum_processes": 64,
+      "peak_job_memory_bytes": 25903104
+    },
+    "actual_process": {
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "creation_filetime": "134410879113980561"
+    },
+    "pid": 15680,
+    "parent_pid": 13356,
+    "sdk_entry_record": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\qualify-frozen-control-301.py",
+      "sha256": "25b63849e36ed2cda839285d29ec4a8294da6f78dc7e48b6f2a59432422d6b0a",
+      "size": 10299
+    },
+    "actual_sdk_request_accepted": true,
+    "old_bytes_descriptor_rejected": true
+  },
+  "old_bytes_schema_rejected": true,
+  "all_five_sdks_unchanged": true,
+  "retained_controller_failure": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\native-sequence300-controller-owner-01\\result.json",
+    "bytes": 1334,
+    "sha256": "f7118eb4f18fbd4965ba588637fbb56e2e447b480eff1338d3177fcbeab036ae"
+  },
+  "physical_attempts_unchanged": true
+}

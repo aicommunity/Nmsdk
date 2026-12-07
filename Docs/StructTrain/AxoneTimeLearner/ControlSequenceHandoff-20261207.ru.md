@@ -1,5 +1,10 @@
 # Контроль1+10 между исходными216/13 и возвратом научной очереди
 
+Текущий принятый вариант302 и исправление реального SDK entry contract
+описаны в [протоколе приёмки](OwnedWorkerEntryContract-20261207.ru.md).
+Фактический handoff выполнен: новый9092 ждёт175/195 с пустым stages;
+остановлен только старый ожидающий16464. Native195 сохранён.
+
 Этап300 заменяет только ожидающий metadata-координатор288. Исходный
 Native19510588,его версия732244a2, лимиты и первое исполнение сохраняются.
 Стадии216/13, attempts, SDK, протоколы, бюджеты и алгоритмы запечатывания
@@ -31,8 +36,10 @@ Pipeline вновь получает исходные reservations и сам п�
 boundary, exact parent handle, внешний kernel Job, готовые297/293 и
 неизменённые SDK. Proxy-контроллер и запуск из предиката guard не используются.
 
-Pipeline root4262eac2 и launch Bin2525fceb закреплены в новом
-Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-sequence-v2/launch.json.
+Pipeline roota155e212 и launch Bin f94c893b закреплены в
+Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/native-sequence-v3/launch.json
+из Bin e3fffd3f. Первоначальный вариант300 сохраняется в истории вместе
+с его отказом metadata-entry до ready; старый pipeline298 не исполняется.
 После его закрытия возврат прежнего poller разрешён только при finished,
 all_owned_jobs_closed и safe_to_resume_original_science, подтверждённом
 закрытом внешнем Job без принудительного удаления потомков. Отрицательный
@@ -47,5 +54,7 @@ qualification сравнивает AST исходных run_stage/seal/admission
 оба готовых runtime и preflight298, фактические живые handles16464/195,
 исходные node documents и все пять SDK до/после. Она не исполняет модели.
 
-На момент объявления source qualification и фактический handoff300 ещё
-не выполнены. Действующие195, очередь299 и десять g10/.8 сохраняются.
+Первые18 source checks прошли; повторная приёмка302 сохранила их без
+повтора и проверила фактический ABI отдельным Windows Job301. Handoff
+закрыт естественно с0; исходные195, очередь299 и g10/.8 сохраняются.
+Первые216/13, физический1+10/99 и независимое чтение ещё не выполнены.
