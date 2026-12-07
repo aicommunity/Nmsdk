@@ -1,3 +1,10 @@
+Срез316: [перенос на .14 и source-contract приняты](PortableStartup17Native-20261207.ru.md).
+113381 файл/1.47GB проверены, stage закрыт natural0/allclosed за1157.93с.
+12/12 source checks и пассивная проверка runtime положительны; прежние
+SDK неизменны. Native17 и first-claim ещё не запускались: нужны bounded
+controller, центральная reservation и фактический Native на .14. Полные
+P6/P8 и metadata-допуск g10 остаются открытыми.
+
 Срез314/315: [подготовительный SDK восстановлен и пакет проверен](PortableStartup17Recovery-20261207.ru.md).
 Сохранены6 файлов и исходная sparse-область Bin; 4/4 Git fixtures прошли,
 весь functional hash-каталог и7 исходных SDK проверены. Index и точный
