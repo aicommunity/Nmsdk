@@ -94,26 +94,43 @@ def prepare_historical(snapshot, output):
 def _trace_observation(path, frequency):
     before = file_record(path)
     require(before['size'] <= 2*1024**2, 'dendr_source_trace_byte_limit')
-    edges = []; widths = []; was_high = False; high_count = 0; count = 0
+    edges = []; widths = []; firings = []; was_high = False; high_count = 0; count = 0
+    total_high = 0; previous_end = 0.; last_index = 0
     with path.open(newline='', encoding='ascii') as stream:
         reader = csv.reader(stream)
-        require(next(reader) == ['tick', 'relative_time_s', 'stimulus'], 'dendr_source_trace_columns')
+        columns = next(reader)
+        require(columns in (['tick', 'relative_time_s', 'stimulus'],
+            ['tick','relative_time_s','stimulus','one_shot_end_time_s','next_spike_index']), 'dendr_source_trace_columns')
+        telemetry = len(columns) == 5
         for count, row in enumerate(reader, 1):
-            require(len(row) == 3 and row[0] == str(count-1), 'dendr_source_trace_tick')
+            require(len(row) == len(columns) and row[0] == str(count-1), 'dendr_source_trace_tick')
             time = float(row[1]); value = float(row[2]); tick = count-1
             require(math.isfinite(time) and abs(time-tick/frequency) <= 1e-12 and value in (0., 1.),
                     'dendr_source_trace_grid_or_value')
             high = value == 1.
+            if telemetry:
+                end = float(row[3]); index = int(row[4])
+                require(math.isfinite(end) and end >= 0 and str(index) == row[4] and
+                        last_index <= index <= 4, 'dendr_source_playback_telemetry')
+                if end > 0 and end != previous_end:
+                    require(index == len(firings) and high, 'dendr_source_firing_telemetry_disagrees')
+                    firings.append(tick)
+                previous_end = end; last_index = index
             if high and not was_high:
                 edges.append(tick); high_count = 0
-            if high: high_count += 1
+            if high: high_count += 1; total_high += 1
             if not high and was_high: widths.append(high_count)
             was_high = high
-    require(count == frequency*3//2+1 and not was_high and len(edges) == 4 and
-            widths == [frequency//1000]*4, 'dendr_source_trace_incomplete_packet')
+    if not telemetry:
+        require(len(edges) == 4 and widths == [frequency//1000]*4, 'dendr_source_trace_incomplete_packet')
+        firings = list(edges)
+    require(count == frequency*3//2+1 and not was_high and len(firings) == 4 and
+            (not telemetry or last_index == 4) and total_high == 4*(frequency//1000) and
+            all(w > 0 and w % (frequency//1000) == 0 for w in widths), 'dendr_source_trace_incomplete_packet')
     require(file_record(path) == before, 'dendr_source_trace_changed')
     return dict(actual_onset_ticks=edges, pulse_high_sample_counts=widths, sample_count=count,
-                trace_bytes=before['size'], trace_sha256=before['sha256'])
+                trace_bytes=before['size'], trace_sha256=before['sha256'], actual_pulse_start_ticks=firings,
+                total_high_sample_count=total_high, adjacent_pulses_form_continuous_high_segment=len(edges)<4)
 
 
 def audit_source_gate(directory):
@@ -138,7 +155,7 @@ def audit_source_gate(directory):
     expected_count = {'historical_measurement':8, 'remaining_corpus':272, 'full_corpus':280}.get(request['stage'])
     require(len(patterns) == expected_count and len({p['id'] for p in patterns}) == len(patterns),
             'dendr_source_declared_windows')
-    require(result['kind'] == 'dendr_timelearner2_source_observations' and result['schema_version'] == 1 and
+    require(result['kind'] == 'dendr_timelearner2_source_observations' and result['schema_version'] in (1, 2) and
             result['complete'] is True and result['request_sha256'] == hashlib.sha256(request_raw).hexdigest() and
             all(result[k] == request[k] for k in ('frequency_hz','clock_policy','stage','nominal_span_ms')) and
             result['source'] == dict(dataset_class='NDatasetMatrix', generator_class='NPulseGeneratorTransit',
@@ -155,11 +172,17 @@ def audit_source_gate(directory):
         require(path.resolve(strict=True).parent == (root/'native').resolve(strict=True) and not path.is_symlink(),
                 'dendr_source_trace_alias')
         trace = _trace_observation(path, frequency)
-        require(all(observed[k] == value for k, value in trace.items()), 'dendr_source_trace_disagrees_with_native_summary')
+        base_fields = {'actual_onset_ticks','pulse_high_sample_counts','sample_count','trace_bytes','trace_sha256'}
+        require(all(observed[k] == trace[k] for k in (base_fields if result['schema_version'] == 1 else set(trace))),
+                'dendr_source_trace_disagrees_with_native_summary')
         expected_origin = 0 if clock == 'reset_per_trial' else 86400*1000000+index*(frequency*3//2+1)*(1000000//frequency)
         require(observed['origin_microseconds'] == str(expected_origin), 'dendr_source_clock_policy_changed')
         if 'expected_source_ticks' in pattern:
-            require(pattern['expected_source_ticks'] == trace['actual_onset_ticks'], 'dendr_source_actual_ticks_not_declared')
+            require(pattern['expected_source_ticks'] == trace['actual_pulse_start_ticks'], 'dendr_source_actual_ticks_not_declared')
+        for expected_key, observed_key in [('expected_rising_edge_ticks','actual_onset_ticks'),
+                                          ('expected_pulse_high_sample_counts','pulse_high_sample_counts')]:
+            if expected_key in pattern:
+                require(pattern[expected_key] == trace[observed_key], 'dendr_source_physical_waveform_not_declared')
         traces.append(dict(id=pattern['id'], isi_s=pattern['isi_s'], trace_record=file_record(path), **trace))
     return dict(kind='dendr_timelearner2_independent_source_readback', schema_version=1,
         request=request, observations=traces, gate_result=file_record(root/'result.json'),
@@ -192,10 +215,12 @@ def corpus_pair(reset_gate, continuous_gate):
     span = first['request']['nominal_span_ms']
     require(second['request']['nominal_span_ms'] == span and
             first['request']['patterns'] == second['request']['patterns'] and
-            [o['actual_onset_ticks'] for o in first['observations']] ==
-            [o['actual_onset_ticks'] for o in second['observations']], 'dendr_historical_clock_measurements_disagree')
+            [(o['actual_pulse_start_ticks'],o['actual_onset_ticks'],o['pulse_high_sample_counts']) for o in first['observations']] ==
+            [(o['actual_pulse_start_ticks'],o['actual_onset_ticks'],o['pulse_high_sample_counts']) for o in second['observations']],
+            'dendr_historical_clock_measurements_disagree')
     historical = first['request']['patterns']
-    measured = {o['id']:tuple(o['actual_onset_ticks']) for o in first['observations']}
+    measured = {o['id']:tuple(o['actual_pulse_start_ticks']) for o in first['observations']}
+    waves = {o['id']:o for o in first['observations']}
     require({p['role'] for p in historical if p['id'] == 'matrix_0'} == {'target'}, 'dendr_historical_target_role')
     target = measured['matrix_0']; excluded = set(measured.values()); groups = {}; recipes = {}
     for name, count in [('Cal',16), ('Test',256)]:
@@ -216,12 +241,16 @@ def corpus_pair(reset_gate, continuous_gate):
             isi = list(old['isi_s']) if frequency == 2000 else [t/2000 for t in (ticks[0], *(b-a for a,b in zip(ticks,ticks[1:])))]
             patterns.append(dict(id=old['id'], role=old['role'], group='Historical', isi_s=isi,
                 historical_isi_decimal_s=old['historical_isi_decimal_s'],
-                actual_source_ticks_2000=list(ticks), expected_source_ticks=[t*scale for t in ticks]))
+                actual_source_ticks_2000=list(ticks), expected_source_ticks=[t*scale for t in ticks],
+                expected_rising_edge_ticks=[t*scale for t in waves[old['id']]['actual_onset_ticks']],
+                expected_pulse_high_sample_counts=[w*scale for w in waves[old['id']]['pulse_high_sample_counts']]))
         for group, values in groups.items():
             for index, ticks in enumerate(values):
                 isi = [t/2000 for t in (ticks[0], *(b-a for a,b in zip(ticks,ticks[1:])))]
                 patterns.append(dict(id=group.lower()+f'_{index:03}', role='negative', group=group, isi_s=isi,
-                    actual_source_ticks_2000=list(ticks), expected_source_ticks=[t*scale for t in ticks]))
+                    actual_source_ticks_2000=list(ticks), expected_source_ticks=[t*scale for t in ticks],
+                    expected_rising_edge_ticks=[t*scale for t in ticks],
+                    expected_pulse_high_sample_counts=[frequency//1000]*4))
         pair[frequency] = dict(common, frequency_hz=frequency, patterns=patterns,
             historical_2000_uses_original_measured_program=True,
             historical_20000_uses_measured_coarse_tick_program=True)

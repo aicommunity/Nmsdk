@@ -66,6 +66,24 @@ class DendrCorpusTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'incomplete_packet'):
                 corpus._trace_observation(path, 2000)
 
+    def test_adjacent_physical_pulses_keep_four_real_firings_and_three_edges(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory).resolve()/'adjacent.csv';starts=(2,4,27,52)
+            with path.open('w',newline='',encoding='ascii') as stream:
+                writer=csv.writer(stream)
+                writer.writerow(['tick','relative_time_s','stimulus','one_shot_end_time_s','next_spike_index'])
+                for tick in range(3001):
+                    active=next((i for i,t in enumerate(starts) if t<=tick<t+2),None)
+                    index=sum(t+2<=tick for t in starts)
+                    end=0 if active is None else (starts[active]+2)/2000
+                    writer.writerow([tick,tick/2000,int(active is not None),end,index])
+            value=corpus._trace_observation(path,2000)
+            self.assertEqual(value['actual_pulse_start_ticks'],list(starts))
+            self.assertEqual(value['actual_onset_ticks'],[2,27,52])
+            self.assertEqual(value['pulse_high_sample_counts'],[4,2,2])
+            self.assertEqual(value['total_high_sample_count'],8)
+            self.assertTrue(value['adjacent_pulses_form_continuous_high_segment'])
+
 
 if __name__ == '__main__':
     unittest.main()
