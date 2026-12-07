@@ -6,6 +6,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
@@ -63,6 +64,13 @@ def natural(job):
 def source():
     own=read(OWN/'source.json');assert record(__file__)==own['entry_record']
     assert own['compiled_root']=='686dbaf1267f2844f9eab939038617f0e9f7ae5c'
+    assert re.fullmatch('[0-9a-f]{40}',own['root_commit'])
+    prefix='Scripts/StructTrain/AxoneTimeLearner/'
+    assert [(r['name'],r['workspace_path']) for r in own['files']]==[
+        ('run-node-readiness21-330.py',prefix+'Operations/portable-native-330/run-node-readiness21-330.py'),
+        ('portable_readiness21.py',prefix+'portable_readiness21.py'),
+        ('portable_readiness21_native.py',prefix+'portable_readiness21_native.py')]
+    assert re.fullmatch(r'portable-native330-node-[0-9]{2}\.pack',own['pack']['name'])
     for row in own['files']:
         path=OWN/row['name'];assert record(path)=={k:row[k] for k in ('bytes','sha256')}
         ast.parse(path.read_bytes())
@@ -90,11 +98,13 @@ def worker():
         pack=OWN/own['pack']['name'];assert record(pack)=={k:own['pack'][k] for k in ('bytes','sha256')}
         with pack.open('rb') as stream:done=subprocess.run([str(GIT),'-C',str(META),'index-pack','--stdin'],stdin=stream,capture_output=True,creationflags=0x08000000)
         assert done.returncode==0;(META/'shallow').write_text(own['root_commit']+'\n',encoding='ascii')
+        assert git('show',own['root_commit']+':Scripts/StructTrain/AxoneTimeLearner/Operations/portable-native-330/run-node-readiness21-330.py')==Path(__file__).read_bytes()
         for row in own['files']:
             assert git('show',own['root_commit']+':'+row['workspace_path'])==(OWN/row['name']).read_bytes()
         policy=read(OWN/'launch-policy.json');assert record(OWN/'launch-policy.json')==own['policy_record']
         assert policy['kind']=='axone_first_portable_readiness21_launch' and policy['schema_version']==1
         assert policy['compiled_root_commit']==contract.ROOT and policy['execution_node']==contract.NODE
+        assert policy['controller_record']==record(__file__)
         assert policy['expected_test_ids']==list(contract.TESTS) and policy['original_recipe_record']==contract.RECIPE
         assert policy['bundle_index_record']==contract.INDEX and policy['automatic_native_retry_allowed'] is False
         assert policy['native_limits']==dict(maximum_wall_seconds=86400,maximum_memory_bytes=8*1024**3,maximum_primary_bytes=8*1024**3)
