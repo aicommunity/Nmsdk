@@ -76,3 +76,41 @@ checks;39 неизменных reader-checks и compiler/list/модели не 
 исполняемого recipe, координатор/квоты/резервация узла и полный reader
 каждого первого исполнения. Научные сессии M=4 и независимые Cal/Test всей
 P8 сохраняют свой отдельный обязательный объём.
+
+## Фактическая серверная приёмка
+
+Producer210d208361c82052355e62afa020a20f01121952 с исходным Bin35ef4781
+прошёл отдельную задачу AX234-Shared-M4-Gate-291-n15-01. Все43/43
+без ошибок/пропусков:28 регрессий изменённого ресурса/claim и15 новых
+проверок группового допуска. Из последних3 используют настоящие Windows
+Job; всего12 процессов fixtures:10 одновременно и две отдельные проверки.
+Сохранены их реальные manifest, ledger, kernel identities, результаты
+OwnedWorker и admissions. Физические PE/привязки в fixtures явно фиктивные;
+они не являются ни одним из11 требуемых Native нового контроля1+10.
+
+Разобраны14 Python-файлов, проверены точные неизменённые backend4,
+main_capacity.py и пять старых SDK, прежний runtime23 и proof283.
+Job Local\AxoneWorker-e626558e-3687-4571-ab0e-a259d9ef2cde,
+creation_filetime134410787970282879, естественно завершён с кодом0
+за36.54542300000321с, all_processes_closed, без остатков/принудительного
+завершения потомков. Нейромодели, compiler/list и39 reader-checks
+не исполнялись. Настоящие group/primary reservations не создавались.
+
+Подготовленныйv3-source сформирован на .15:61746B/SHA
+e96a0cee9792402e870bf13bd8583b4239454a2976d14a5bf4e42f7199a572af.
+Он опубликован в Bin217a786cbea127fbd60bc507ba05558645af4a59,
+Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/
+P8-shared-m4-runtime-2d04abb4-v3-source.json. Проверены точные сырые
+Git байты. Флаг runtime_execution_allowed остаётсяfalse, control_admission
+и verified_control отсутствуют по смыслу/null. Их нельзя заменить одним
+положительным source-флагом. Metadata-tools producer внутри пакета остаётся
+210d2083 с первоначальным gitlink35ef4781.
+
+В Attempts/shared-m4-gate-291/files включены54 технических файла171386B
+и manifest23638B/SHA
+bd03bcf89046f6fb5a907685b7e0dcc267219f101e06017d5be565c327d520da.
+Все доставленные bytes/SHA проверены. Здесь только краткие квитанции
+и сохранённые kernel-fixtures; фиктивные PE и тяжёлые данные не включены.
+Нужны реальный1+10 compiled-root2d04abb4, включённый и опубликованный
+recipe, ограниченный координатор и первые80 с полным независимым чтением.
+Научная P8 и действующая последовательность288 не изменены.
