@@ -72,3 +72,33 @@ min(исходный остаток+1800с,7суток), а исходный с�
 Task Scheduler ограничен170ч, чтобы не прервать этот7-дневный bound раньше.
 Handoff owner ограничен1GiB/16/8ч+1800с. Перед остановкой весь преемник уже
 опубликован и проверен; смена authority сама не является полной приёмкой P6.
+
+## Фактическая приёмка319 и продолжение P6
+
+Source Rootd0ca39fd8e95b111ef01ef1bc8917c61a395c8c1 прошёл18/18 checks,
+0failures/errors/skipped; две проверки использовали настоящие собственные
+Windows metadata-процессы. Source Job закрыт natural0/allclosed за7.61с.
+Proof1313B/SHA95ff20711cfafa9aaf8edfbf10f091cf5ad948ca7afa41d601767baa9eed6efc.
+
+Реальный idle fence прошёл с первой попытки. Точный PID5868 и FILETIME
+134410866969650568 закрыты одним удерживаемым handle с кодом9002;
+worker children отсутствовали, console закрылась штатно, прежние state,
+contracts, claims и Bin сохранились. Fence owner закрыт natural0/allclosed
+за3.82с. Старый внешний metadata Job закрыт с ожидаемым9002 без
+принудительного завершения потомков. Рабочие научные процессы не были
+целями этой операции.
+
+Преемник действительно стартовал: PID10720/creation_filetime134411169634910052,
+Job Local\\AxoneWorker-cf95cc11-5a29-4e95-abce-4fbb366a8d5d,
+Task AX319-Queue-Successor-n15-01. В его настоящем state g10=complete,
+g06=technical_closed, g09/g11=published; остальные прежние rows сохранены.
+Исходный отказ g10, его Job и полный row сохранены отдельно внутри нового
+row; failures не очищались. Основная независимая P6 теперь90/260,
+а не80/260. Это не завершение всей матрицы. Native216 на .15 и научные
+процессы g11 на .8 продолжили работу.
+
+В Attempts/closed-reader-319 сохранены13 точных технических файлов277950B:
+source proof/owner/tests, настоящий fence/его Job, прежний owner с9002 и
+начальный snapshot/identity/limits нового authority. Полные inventories
+contracts/claims и исходные snapshot остаются в C:/Projects/nmsdk-axone-control/
+closed-reader319-fence-01. Новый source не редактируется во время работы.
