@@ -29,7 +29,7 @@ def write(path, value):
 def run(controls):
     controls = Path(controls).resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['kind'] == 'dendr_timelearner2_numerical_campaign' and q['schema_version'] in (1, 2, 3, 4)
+    assert q['kind'] == 'dendr_timelearner2_numerical_campaign' and q['schema_version'] in (1, 2, 3, 4, 5)
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == q['worker_sha256']
     group = Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2]
@@ -85,9 +85,9 @@ def run(controls):
             'dendr_admission_condition_coverage')
     reused = {}; repeated = set()
     deferred = set()
-    if q['schema_version'] in (3, 4):
+    if q['schema_version'] in (3, 4, 5):
         require(sdk.name == ('m40-sdk-20261207-a3' if q['schema_version'] == 3 else 'm40-sdk-20261207-a4') and
-                q['previous_job'] == 'numerical-admission-20261207-a1',
+                q['previous_job'] == ('numerical-admission-unrun-20261207-a1' if q['schema_version'] == 5 else 'numerical-admission-20261207-a1'),
                 'dendr_admission_resume_scope')
         previous = BASE/'readbacks'/q['previous_job']
         require(file_record(previous/'terminal.json')['sha256'] == q['previous_terminal_sha256'],
@@ -101,13 +101,28 @@ def run(controls):
                 'dendr_admission_previous_sdk_changed')
         old_closures = load(previous/'native-closures.json')
         require(old_closures['all_processes_closed'], 'dendr_admission_previous_native_live')
+        if q['schema_version'] == 5:
+            require(old_terminal['declared_phase_completed'] and len(old_terminal['cases']) == 14 and
+                    q['failed_job'] == 'numerical-admission-20261207-a2', 'dendr_admission_final_phase_scope')
+            failed = BASE/'readbacks'/q['failed_job']
+            require(file_record(failed/'terminal.json')['sha256'] == q['failed_terminal_sha256'],
+                    'dendr_admission_failed_terminal_changed')
+            failed_terminal = load(failed/'terminal.json')
+            require(failed_terminal['validity'] == 'incomplete' and load(failed/'native-closures.json')['all_processes_closed'],
+                    'dendr_admission_failed_phase_not_closed')
+            repeated = {r['id'] for r in failed_terminal['cases'] if r['validity'] != 'valid'}
+            require(repeated == set(old_terminal['deferred_previously_unverified_cases']), 'dendr_admission_pending_conditions_changed')
+            for case_id in repeated:
+                require(inspect(failed/'cases'/case_id/'process/contained')['all_processes_closed'], 'dendr_admission_failed_group_live')
         for old in old_terminal['cases']:
             case_id = old['id']; require(case_id in index['cases'], 'dendr_admission_previous_foreign_case')
-            case = previous/'cases'/case_id
+            case = Path(old.get('reused_from', previous/'cases'/case_id)).resolve(strict=True)
+            require(case in (BASE/'readbacks'/'numerical-admission-20261207-a1'/'cases'/case_id,
+                             previous/'cases'/case_id), 'dendr_admission_reused_case_scope')
             require(inspect(case/'process/contained')['all_processes_closed'], 'dendr_admission_previous_group_live')
             if old['validity'] != 'valid':
                 repeated.add(case_id); continue
-            original = previous/'input'/(case_id+'.json'); row = index['cases'][case_id]
+            original = case.parent.parent/'input'/(case_id+'.json'); row = index['cases'][case_id]
             record = file_record(original)
             require((record['size'], record['sha256']) == (row['bytes'], row['sha256']),
                     'dendr_admission_previous_job_changed')
@@ -119,9 +134,11 @@ def run(controls):
             admission = reader.audit(case/'native', load(original))
             require(admission['numerical_status'] == old['numerical_status'] and
                     admission['model_revision'] == old['model_revision'], 'dendr_admission_previous_verdict_changed')
-            reused[case_id] = dict(old, reused_from=str(case), original_native_runtime='m40-sdk-20261207-a2',
+            reused[case_id] = dict(old, reused_from=str(case), original_native_runtime=old.get('original_native_runtime',
+                'm40-sdk-20261207-a4' if q['schema_version'] == 5 else 'm40-sdk-20261207-a2'),
                                   independent_reaudit=True)
-        require(len(reused) == 5 and len(repeated) == 2, 'dendr_admission_resume_expected_inventory')
+        require(len(reused) == (14 if q['schema_version'] == 5 else 5) and len(repeated) == 2,
+                'dendr_admission_resume_expected_inventory')
         if q['schema_version'] == 4:
             # Prove the complete Console path on nine never-launched cases
             # before assigning any further slot to the two earlier failures.
@@ -135,8 +152,8 @@ def run(controls):
             authorization = load(resolve(reference, context))
             require(authorization['kind'] == 'dendr_timelearner2_technical_repeat_authorization' and
                     authorization['schema_version'] == 1 and authorization['case_id'] == case_id and
-                    authorization['previous_job'] == q['previous_job'] and
-                    authorization['replacement_job'] == q['job_id'] and authorization['slot'] in (2, 3) and
+                    authorization['previous_job'] == q.get('failed_job', q['previous_job']) and
+                    authorization['replacement_job'] == q['job_id'] and authorization['slot'] in ((4, 5) if q['schema_version'] == 5 else (2, 3)) and
                     authorization['maximum_additional_native_executions'] == 1 and
                     authorization['scientific_trains'] == 0, 'dendr_admission_repeat_authorization_scope')
     output = BASE/'readbacks'/q['job_id']; require(not output.exists(), 'dendr_admission_new_output')

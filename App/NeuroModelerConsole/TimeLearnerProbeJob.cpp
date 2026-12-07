@@ -2,6 +2,7 @@
 #include "TimeLearnerProbeEvidenceWriter.h"
 #include "TimeLearnerProbeChannelDiagnostics.h"
 #include "TimeLearnerFeedbackProfileImport.h"
+#include "TimeLearnerPostRestoreJob.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
 #include "TimeLearner/NativeCalculationPolicy.h"
@@ -432,7 +433,10 @@ template<class Owner> int Execute(const Job& j,const QString& output)
 }
 int RunTimeLearnerProbeJob(const QString& input,const QString& output)
 {
-    try {const auto j=Read(input);Require(!output.isEmpty(),"job_output_required");
+    try {Require(!output.isEmpty(),"job_output_required");
+        const auto header=ReadDocument(input);
+        if(header["kind"]==QJsonValue("timelearner_native_postrestore_probe_job"))return NmsdkWorker::PostRestore::Execute(header,output);
+        const auto j=Read(input);
         return j.model.branch?Execute<NNeuronTimeLearnerBranch>(j,output):Execute<NNeuronTimeLearner>(j,output);}
     catch(const std::exception& error){std::cerr<<"TimeLearner probe job: "<<error.what()<<'\n';return 2;}
 }
