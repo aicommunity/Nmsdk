@@ -61,6 +61,7 @@ def retire_members(*, roots: Mapping[str, str], members: Mapping[str, dict],
                    preserved_sources: frozenset[str] = frozenset(),
                    external_source_exemptions: frozenset[str] = frozenset(),
                    filesystem_links: Mapping[str, dict] | None = None,
+                   clear_readonly: bool = False,
                    keep: Callable[[Path], bool] = lambda _: False) -> dict:
     """Hash each current regular member, then unlink only that unchanged member.
 
@@ -68,7 +69,7 @@ def retire_members(*, roots: Mapping[str, str], members: Mapping[str, dict],
     ``external_source_exemptions`` is an explicit reviewed set of third-party or
     generated transport files which belong in the external archive instead of Git.
     No recursive delete, symlink following or inferred deletion of new files occurs.
-    A durable intent precedes each unlink; a durable receipt follows it. A changed
+    A durable intent precedes each unlink; receipts are synced at case completion. A changed
     source, protected file or IO failure is an explicit retained exception.
     """
     allowed_roots = tuple(allowed_roots)
@@ -135,7 +136,22 @@ def retire_members(*, roots: Mapping[str, str], members: Mapping[str, dict],
                     continue
                 record(dict(action='unlink_intent', member=name, source=str(p),
                             sha256=expected['sha256'], bytes=before.st_size))
-                io_path.unlink()
+                try:
+                    io_path.unlink()
+                except PermissionError:
+                    if not (clear_readonly and os.name == 'nt' and not before.st_mode & stat.S_IWRITE):
+                        raise
+                    record(dict(action='readonly_attribute_clear_intent', member=name,
+                                source=str(p), sha256=expected['sha256']))
+                    io_path.chmod(before.st_mode | stat.S_IWRITE)
+                    try:
+                        if sha256_file(io_path) != expected['sha256']:
+                            raise ValueError('source changed after clearing read-only attribute')
+                        io_path.unlink()
+                    except BaseException:
+                        if io_path.exists():
+                            io_path.chmod(before.st_mode)
+                        raise
                 record(dict(action='unlinked', member=name, source=str(p),
                             bytes=before.st_size, last_link=before.st_nlink == 1), durable=False)
                 result['deleted_files'] += 1

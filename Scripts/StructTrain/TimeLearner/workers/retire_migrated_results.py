@@ -101,6 +101,7 @@ def main(spec):
                 protected_roots=protected, preserved_sources=preserved,
                 external_source_exemptions=frozenset(spec.get('external_source_exemptions', [])),
                 filesystem_links=case.get('filesystem_links'),
+                clear_readonly=spec.get('clear_readonly', False),
                 is_tracked=lambda p: norm(p) in tracked,
                 keep=lambda p: any(s.lower().startswith('axone') or 'nmsdk-axone' in s.lower()
                                    for s in p.parts),

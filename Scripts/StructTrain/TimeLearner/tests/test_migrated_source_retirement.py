@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import os
+import stat
 
 from Scripts.StructTrain.TimeLearner.migrated_source_retirement import (
     member_path, retire_members,
@@ -94,6 +96,19 @@ class MigratedSourceRetirementTests(unittest.TestCase):
         result = self.retire()
         self.assertEqual(result['deleted_files'], 1, result)
         self.assertFalse(path.exists())
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows read-only attribute semantics')
+    def test_readonly_cleanup_requires_explicit_opt_in(self):
+        path = self.add('readonly.dat')
+        path.chmod(stat.S_IREAD)
+        try:
+            self.assertEqual(self.retire()['deleted_files'], 0)
+            self.assertTrue(path.exists())
+            self.assertEqual(self.retire(clear_readonly=True)['deleted_files'], 1)
+            self.assertFalse(path.exists())
+        finally:
+            if path.exists():
+                path.chmod(stat.S_IWRITE | stat.S_IREAD)
 
 
 if __name__ == '__main__':
