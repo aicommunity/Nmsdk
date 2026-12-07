@@ -1,3 +1,11 @@
+Срез317: [первичный допуск startup17 создан](PortableStartup17Native-20261207.ru.md).
+12/12 повторных checks, controller syntax и metadata owner приняты
+natural0/allclosed; permanent claim и reservation8GiB сохранены. Точный
+node-source опубликован в Bin85ab6c4a. На .14 жив worker23736/
+134411154951430295: пока проверяется полный inventory, реальный Native17
+на этом срезе ещё не наблюдался. P6 на .8 и Native216 на .15 живы.
+Полные P6/P8, консолидация g09 и metadata-допуск g10 остаются открытыми.
+
 Срез316: [перенос на .14 и source-contract приняты](PortableStartup17Native-20261207.ru.md).
 113381 файл/1.47GB проверены, stage закрыт natural0/allclosed за1157.93с.
 12/12 source checks и пассивная проверка runtime положительны; прежние

@@ -1,0 +1,90 @@
+{
+  "automatic_native_retry_allowed": false,
+  "bundle_index_record": {
+    "bytes": 725,
+    "sha256": "343f08d1f8e48dc035d0133b9c4d9842339219e2a243580419a8524917c62b76"
+  },
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 12410263996,
+      "reserved_bytes": 17179869184
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "startup17-d23-n14-01",
+      "case_id": "portable_startup17_full",
+      "created_utc_unix": 1796641835.3979437,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "aaef6b39a41e4acb93b415c296874bdd",
+      "owner_pid_at_reservation": 8016,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "d23db61ea8a51d341b88c1be1fb756560437b141",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "d63da842-b9d2-4079-9850-acee50c4f501",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 739,
+      "sha256": "9c8714fc5f3ff045629e4329a4b92e0fedbf4e3f6ce9c36be6e0d7c4ade9f5c4"
+    }
+  },
+  "central_attempt_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\startup17-d23-n14-01",
+  "compiled_root_commit": "d23db61ea8a51d341b88c1be1fb756560437b141",
+  "execution_node": "RYZEN7-5825U",
+  "expected_test_ids": [
+    "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment",
+    "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+    "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+    "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+    "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+    "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+    "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+    "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+    "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+    "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+    "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+    "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+    "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+    "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection"
+  ],
+  "kind": "axone_first_portable_startup17_claim",
+  "launch_policy_record": {
+    "bytes": 3662,
+    "sha256": "9e02eaf553c8c6665f78b4a9f5472ba664de1651e44e993367cfe66ff36f013c"
+  },
+  "maximum_memory_bytes": 8589934592,
+  "maximum_primary_bytes": 8589934592,
+  "maximum_wall_seconds": 86400,
+  "node_attempt_path": "C:\\Projects\\nmsdk-axone-staging\\startup17-d23-n14-01",
+  "node_stage_owner_record": {
+    "bytes": 1226,
+    "sha256": "3dc8be5ac48a18cb1a65186ffc2539d634ad4f04bd484a356055bc3e86a9b2e7"
+  },
+  "node_stage_proof_record": {
+    "bytes": 2426,
+    "sha256": "41cbce9149e6d02d58b02e2be049009ff3b95e71d700455e7c7df9369090f287"
+  },
+  "original_recipe_record": {
+    "bytes": 9559,
+    "sha256": "e77bf44204848f04013ffaec05e03baf1343ae44fd9e27027d7c927b366ee276"
+  },
+  "permanent_registry_path": "C:\\Projects\\nmsdk-axone-control\\portable-startup17-first-native-claim.json",
+  "producer_root_commit": "cb92d7d724793dc6a0851b6a1c50a194c81ed26c",
+  "schema_version": 1,
+  "selected_test_id": null,
+  "source_qualification_record": {
+    "bytes": 645,
+    "sha256": "98eebf23bf419424cc32a2ff1b0c97a4d0406ff0eb9aba264bc35d1b3aacce36"
+  }
+}

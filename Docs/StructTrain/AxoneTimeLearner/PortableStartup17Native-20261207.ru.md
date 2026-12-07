@@ -85,3 +85,22 @@ seal, reader или другого metadata-исправления. Неизве
 или приёмки317. Консолидация, seal/accounting и независимый engineering
 reader следуют после подтверждённого закрытия Job; полная научная P8
 остаётся отдельной незавершённой задачей.
+
+## Фактический допуск317
+
+Metadata admission Rootcb92d7d724793dc6a0851b6a1c50a194c81ed26c закрыт
+natural0/allclosed за5.37с, без принудительного завершения потомков.
+Повторные12/12 source checks и синтаксис controller положительны.
+Proof2070B/SHAefd693e44a0b4fd53d3f7da29ad1d7bcbca66c3952a01c6599f8a9bbc90c8f3f.
+Создан постоянный claim4415B/SHA14a202b09da0e2d3655f4a8ccb321b9ca94bffe880e7c5bb595a060cfd14012f
+и reservation8GiB. Ни claim, ни reservation не освобождаются по возрасту.
+В Attempts/portable-native-317-admission сохранены8 технических файлов13953B.
+
+Точный node-source2059B/SHA069294e647b94fc78c9159df76dfb42bb3f3a859999104398e5eded868c1a6d3
+опубликован в Bin85ab6c4a63b36f239facc1bef06a133c91855224 до исполнения.
+Task AX317-Startup17-Native-n14-01 стартовал в интерактивном User/RunLevel0.
+Предварительный worker PID23736/creation_filetime134411154951430295
+реально наблюдался живым в Job ea260703-def1-4e8b-8276-7de257797545.
+На этом наблюдении он проверял полный inventory; фактический Native17
+ещё не наблюдался. Результат дальнейшего gate устанавливается по
+реальному процессу и закрытым первичным документам, а не по Task state.
