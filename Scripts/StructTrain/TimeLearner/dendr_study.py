@@ -16,7 +16,7 @@ from .native_evidence import load, require
 from .study_archive import ArchiveContext, initialize, replicate
 
 STUDY_ID = 'dendr-timelearner2'
-BASELINE_ROOT = 'c4d4ea59c49d62c3f0384cc4334334aaf4fef7e4'
+BASELINE_ROOT = 'e51baba427c31b67e6784bf2499a93b06c14f62e'
 DISK_FLOOR_BYTES = 64*1024**3
 
 
