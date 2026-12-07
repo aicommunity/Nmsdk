@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
@@ -14,8 +15,8 @@ import zipfile
 
 assert socket.gethostname().upper()=='RYZEN7-5825U';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');BASE=Path(r'C:\Projects\nmsdk-axone-sdks\b80d969b')
-OWN=C/'startup17-node310-source-03';OWNER=C/'startup17-node310-owner-03';OUT=C/'startup17-node310-stage-03'
-META=C/'startup17-node310-git-03';SHARED=Path(r'Y:\Nmsdk-AxoneTimeLearner-Exchange\Startup17\310-02')
+OWN=C/'startup17-node310-source-04';OWNER=C/'startup17-node310-owner-04';OUT=C/'startup17-node310-stage-04'
+META=C/'startup17-node310-git-04';SHARED_BASE=Path(r'Y:\Nmsdk-AxoneTimeLearner-Exchange\Startup17')
 GIT=Path(r'C:\Program Files\Git\cmd\git.exe')
 os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','');os.environ['GIT_NO_LAZY_FETCH']='1'
 sys.path[:0]=[str(OWN),str(BASE)]
@@ -51,6 +52,8 @@ def worker():
         scientific_numeric_equivalence_attested=False,full_P8_accepted=False)
     try:
         own=read(OWN/'source.json');assert record(__file__)==own['entry_record'];ast.parse(Path(__file__).read_bytes())
+        assert type(own['bundle_directory']) is str and re.fullmatch(r'310-[0-9]{2}',own['bundle_directory'])
+        shared=SHARED_BASE/own['bundle_directory']
         assert not META.exists()
         done=subprocess.run([str(GIT),'init','--bare','--initial-branch=axone_metadata',str(META)],capture_output=True,creationflags=0x08000000);assert done.returncode==0
         pack=OWN/own['pack']['name'];assert record(pack)=={k:own['pack'][k] for k in ('bytes','sha256')}
@@ -64,13 +67,13 @@ def worker():
         import portable_startup17 as portable
         assert Path(portable.__file__).resolve()==(OWN/'portable_startup17.py').resolve()
         old={n:source_closure(BASE.parent/n) for n in ('0af2f8e0','2afbe214','b80d969b')}
-        assert record(OWN/'expected-index.json')==own['index_record']==record(SHARED/'index.json')
+        assert record(OWN/'expected-index.json')==own['index_record']==record(shared/'index.json')
         index=read(OWN/'expected-index.json')
         assert index['kind']=='axone_portable_startup17_bundle_index' and index['producer_root']==own['bundle_root_commit'] and index['compiled_root']==portable.ROOT
         assert index['models_executed'] is index['native17_started'] is index['runtime_execution_allowed'] is False
         assert index['contents']['name']=='contents.json' and index['package']['name']=='startup17.zip'
-        assert record(SHARED/'contents.json')=={k:index['contents'][k] for k in ('bytes','sha256')}
-        value=portable.validate(read(SHARED/'contents.json',64*1024**2))
+        assert record(shared/'contents.json')=={k:index['contents'][k] for k in ('bytes','sha256')}
+        value=portable.validate(read(shared/'contents.json',64*1024**2))
         assert value['producer_root']==own['bundle_root_commit'] and len(value['files'])==index['member_count'] and value['total_bytes']==index['uncompressed_bytes']
         marker=read(Path(r'Y:\Nmsdk-AxoneTimeLearner-Data\archive.root.json'))
         assert marker['archive_id']==portable.ARCHIVE and marker['volume_serial']=='CC129017' and marker['computer']=='AQUA3060'
@@ -78,7 +81,7 @@ def worker():
         for path in (portable.SDK,portable.RUNTIME,portable.PACKAGE):
             assert not path.exists()
             for parent in path.parents:assert not parent.is_symlink() and not parent.is_junction()
-        archive=OUT/'startup17.zip';shutil.copyfile(SHARED/'startup17.zip',archive)
+        archive=OUT/'startup17.zip';shutil.copyfile(shared/'startup17.zip',archive)
         assert record(archive)=={k:index['package'][k] for k in ('bytes','sha256')}
         for path in (portable.SDK,portable.RUNTIME,portable.PACKAGE):path.mkdir(parents=True,exist_ok=False)
         total=0
@@ -128,7 +131,7 @@ def main():
     assert not sys.argv[1:];own=read(OWN/'source.json');assert record(__file__)==own['entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_portable_startup310_node_stage_owner',finished=False,complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'startup17-node310-stage-job-03',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'startup17-node310-stage-job-04',
             memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=3600) as owned:job=owned.wait()
         state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**record(OUT/'verification.json'))
         assert natural(job) and read(OUT/'verification.json')['complete'];state['complete']=True

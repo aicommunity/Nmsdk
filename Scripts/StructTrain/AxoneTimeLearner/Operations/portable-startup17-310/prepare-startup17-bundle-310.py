@@ -17,8 +17,9 @@ import zipfile
 assert socket.gethostname().upper()=='AQUA3060';sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 BASE=Path(r'C:\Projects\nmsdk-axone-sdks\2d04abb4');CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN=C/'portable-startup310-source-02';OWNER=C/'portable-startup310-owner-02';OUT=D/'Reviews/portable-startup310-bundle-02'
-PUBLISH=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Startup17\310-02')
+OWN=C/'portable-startup310-source-03';OWNER=C/'portable-startup310-owner-03';OUT=D/'Reviews/portable-startup310-bundle-03'
+PUBLISH=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Startup17\310-03')
+SHORT_SDK=D/'S03'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ['PATH']=str(GIT.parent)+os.pathsep+os.environ.get('PATH','');os.environ['GIT_NO_LAZY_FETCH']='1'
 sys.path.insert(0,str(BASE))
@@ -97,9 +98,9 @@ def worker():
         namespace=[r for r in git(portable.SDK,'ls-tree','-r','-z','HEAD','--','Tests/Integration').split(b'\0') if r]
         namespace += [r for r in git(portable.SDK/'Libraries/Nmsdk-PulseLib','ls-tree','-r','-z','HEAD','--','Core').split(b'\0') if r]
         assert len(namespace)==615
-        projected=projection.copy_current_sdk(portable.SDK,stage/'sdk',before['d23db61e'],git_program=GIT,
+        projected=projection.copy_current_sdk(portable.SDK,SHORT_SDK,before['d23db61e'],git_program=GIT,
             inventory=portable.inventory,functional=portable.functional,maximum_bytes=portable.MAX_BYTES,temporary=OUT/'git-packs')
-        assert source_closure(stage/'sdk')==before['d23db61e']
+        assert source_closure(SHORT_SDK)==before['d23db61e']
         shutil.copytree(runtime,stage/'runtime');assert portable.inventory(stage/'runtime')==portable.inventory(runtime)==admission['runtime_files']
         attestation=stage/'attestation';attestation.mkdir();compiler_dir=stage/'compiler';compiler_dir.mkdir()
         compiler,info=gate.compiler_record(cache,file_record)
@@ -118,7 +119,8 @@ def worker():
             compiler=compiler,build_flags=build_flags(cache),resolved_libraries=[file_record(runtime/n) for n in admission['runtime_files'] if n.lower().endswith('.dll')],
             loaded_process_files=None,windows_backend=file_record(backend))
         save(attestation/'runtime-template.json',template);save(attestation/'build-provenance.json',dict(cache=file_record(cache),compiler_info=info))
-        files=portable.inventory(stage)
+        stage_files=portable.inventory(stage);sdk_files=portable.inventory(SHORT_SDK)
+        files={'sdk/'+name:row for name,row in sdk_files.items()}|stage_files
         value=dict(kind='axone_portable_startup17_bundle',schema_version=1,producer_root=own['root_commit'],
             compiled_root=portable.ROOT,compiled_pulse=portable.PULSE,compiled_bin=portable.BIN,
             source_CPP_namespace_files=615,linked_required_inventory=306,targeted_count=17,
@@ -129,8 +131,8 @@ def worker():
         portable.validate(value);save(PUBLISH/'contents.json',value)
         package=PUBLISH/'startup17.zip'
         with zipfile.ZipFile(package,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=1) as archive:
-            for name in sorted(files):archive.write(stage/name,name)
-        assert record(package)['bytes']<=portable.MAX_BYTES and portable.inventory(stage)==files
+            for name in sorted(files):archive.write(SHORT_SDK/name[4:] if name.startswith('sdk/') else stage/name,name)
+        assert record(package)['bytes']<=portable.MAX_BYTES and portable.inventory(stage)==stage_files and portable.inventory(SHORT_SDK)==sdk_files
         assert source_closure(portable.SDK)==before['d23db61e'] and before=={n:source_closure(BASE.parent/n) for n in before}
         index=dict(kind='axone_portable_startup17_bundle_index',schema_version=1,producer_root=own['root_commit'],
             compiled_root=portable.ROOT,contents=dict(name='contents.json',**record(PUBLISH/'contents.json')),
@@ -149,7 +151,7 @@ def main():
     assert not sys.argv[1:];own=read(OWN/'source.json');assert record(__file__)==own['entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_portable_startup310_bundle_owner',finished=False,complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=D/'Reviews/portable-startup310-bundle-job-02',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=D/'Reviews/portable-startup310-bundle-job-03',
             memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=3600) as owned:job=owned.wait()
         state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**record(OUT/'verification.json'))
         assert natural(job) and read(OUT/'verification.json')['complete'];state['complete']=True

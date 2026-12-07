@@ -101,3 +101,26 @@ producer инструментов распаковки. Source03 сохраня�
 которые file-only ZIP не содержит. Содержимое HEAD/index/pack не меняется.
 Node source01/02 только доставлены, ни Task, ни Native ими не запускались.
 Исходный .15 bundle02/Rootabe6e121 не перепаковывается ради этой правки.
+В Attempts/portable-startup-310-refusal сохранены19 точных технических
+файлов35783B и manifest7139B,SHA256
+037efac3b7ebb6b613b4d07ed56f6bc3bd07b24a62f3dcf1adc3e585d5fa00cb.
+Это первый закрытый отказ и readonly-аудит размеров, не Native-данные.
+
+## Короткий staging-путь после отказа02
+
+02 завершилась до упаковки/передачи с FileNotFoundError при копировании
+длинного исторического Docs-пути. Глубокий E:\...\Reviews\...\package\sdk
+удлинил рабочий путь относительно исходного SDK. Исходные файлы и
+namespace не изменены; частичная02 сохранена, Native/компилятор не запускались.
+
+03 использует новый короткий E:\Nmsdk-AxoneTimeLearner-Data\S03,
+который короче исходного C:\Projects\nmsdk-axone-sdks\d23db61e.
+Рабочие файлы не исключаются, Windows long-path policy не меняется.
+ZIP собирается из этого SDK и отдельных runtime/attestation каталогов;
+перемещения обратно в длинный путь нет. Все пределы source-v2 сохраняются.
+
+Будущий node-stage04 получает отдельные bundle_directory и producer SHA
+из точного source manifest. Его инструменты могут быть новее producer
+пакета; оба SHA и сам index связаны явно. Пустые Git directories создаются
+до проверки клонированных roots; файлы пакета не переписываются.
+Ни один node-stage пока не запускался; файлы01/02 только доставлены.

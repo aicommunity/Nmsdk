@@ -1,0 +1,37 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-startup17-bundle-310.py\", line 152, in main\n    assert natural(job) and read(OUT/'verification.json')['complete'];state['complete']=True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "kind": "axone_portable_startup310_bundle_owner",
+  "models_executed": false,
+  "owned_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\AxoneWorker-ac834213-dc5d-4983-913e-83d758a13e5c",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134411049733316873",
+      "exit_filetime": "134411052521998057",
+      "kernel_time_100ns": "190625000",
+      "user_time_100ns": "129218750"
+    },
+    "reason": "main_exited",
+    "returncode": 1,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 278.95601299998816
+  },
+  "verification": {
+    "bytes": 1215,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup310-bundle-01\\verification.json",
+    "sha256": "38dd8ba839610dd70b05488ce868a60aebc7274287bb371566803fbb8e16aacb"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-startup17-bundle-310.py\", line 94, in worker\n    src=portable.inventory(portable.SDK);assert not any(n.endswith('/objects/info/alternates') for n in src)\n  File \"E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup310-bundle-01\\tools\\portable_startup17.py\", line 49, in inventory\n    need(len(rows)<MAX_MEMBERS and size<=MAX_BYTES-total,'source_budget')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup310-bundle-01\\tools\\portable_startup17.py\", line 23, in need\n    if not condition:raise ValueError('portable_startup17_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: portable_startup17_source_budget\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "kind": "axone_portable_startup310_bundle_preparation",
+  "models_executed": false,
+  "native17_started": false,
+  "old_inventory_repeated": false,
+  "source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 10
+  }
+}

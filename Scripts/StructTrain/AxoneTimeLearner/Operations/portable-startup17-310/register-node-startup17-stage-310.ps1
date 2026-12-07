@@ -1,14 +1,14 @@
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 if($env:COMPUTERNAME -ne 'RYZEN7-5825U'){throw 'server14_only'}
-$ctl='C:\Projects\nmsdk-axone-control';$name='AX310-Startup17-Stage-n14-03'
-$source=Join-Path $ctl 'startup17-node310-source-03'
+$ctl='C:\Projects\nmsdk-axone-control';$name='AX310-Startup17-Stage-n14-04'
+$source=Join-Path $ctl 'startup17-node310-source-04'
 $entry=Join-Path $source 'stage-node-startup17-310.py'
 $python='C:\Projects\nmsdk-axone-tools\python313-3.13.17\python.exe'
 $manifest=Join-Path $source 'source.json'
 if((Get-Item -LiteralPath $manifest).Length -gt 1MB){throw 'source_size_budget'}
 $value=[IO.File]::ReadAllText($manifest)|ConvertFrom-Json
 if((Get-Item -LiteralPath $entry).Length -ne $value.entry_record.bytes -or (Get-FileHash -LiteralPath $entry -Algorithm SHA256).Hash.ToLowerInvariant() -ne $value.entry_record.sha256){throw 'entry_differs'}
-if(Test-Path -LiteralPath (Join-Path $ctl 'startup17-node310-owner-03')){throw 'fresh_owner_required'}
+if(Test-Path -LiteralPath (Join-Path $ctl 'startup17-node310-owner-04')){throw 'fresh_owner_required'}
 $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\')
 try{$existing=$folder.GetTask($name)}catch{$existing=$null}
 if($existing){throw 'fresh_task_required'}
