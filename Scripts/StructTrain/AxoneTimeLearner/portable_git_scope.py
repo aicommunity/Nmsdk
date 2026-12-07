@@ -5,6 +5,14 @@ import shutil
 import subprocess
 
 
+def shallow_boundary(raw,expected):
+    """Keep exact Git text bytes while accepting the producer's LF or CRLF."""
+    if type(raw) is not bytes or raw not in ((expected+'\n').encode('ascii'),(expected+'\r\n').encode('ascii')):
+        raise ValueError('portable_shallow_boundary')
+    return dict(head=expected,line_ending='CRLF' if raw.endswith(b'\r\n') else 'LF',
+        raw_record=dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+
+
 def record(path):
     path=Path(path)
     with path.open('rb') as stream:
