@@ -1,0 +1,30 @@
+{
+  "aliases_not_independent": [
+    "E: and Y: map to the same volume"
+  ],
+  "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+  "configuration_host": "10.245.1.14",
+  "kind": "dendr_timelearner2_storage_configuration",
+  "locations": {
+    "primary": {
+      "root": "E:\\Nmsdk-DendrTimeLearner-2-Data",
+      "storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+      "volume_evidence": {
+        "provider": "\\\\10.245.1.15\\E",
+        "volume_serial": "CC129017"
+      }
+    },
+    "replica": {
+      "root": "X:\\Nmsdk-DendrTimeLearner-2-Data",
+      "storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+      "volume_evidence": {
+        "provider": "\\\\10.245.1.17\\disk4tb",
+        "volume_serial": "70C38DE5"
+      }
+    }
+  },
+  "native_execution_allowed": false,
+  "replica_canonical_posix_root": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Data",
+  "schema_version": 1,
+  "study_id": "dendr-timelearner2"
+}

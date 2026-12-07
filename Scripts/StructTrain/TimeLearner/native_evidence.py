@@ -80,12 +80,12 @@ def parse_json_bytes(raw: bytes) -> Any:
     return result
 
 
-def load_json(path: Path) -> Any:
+def load_json(path: Path, *, archive_root=None) -> Any:
     """Strict JSON value reader, including runtime mapping arrays."""
     physical = path
     if not path.is_file() and path.with_name(path.name+'.archive.json').is_file():
         from .external_archive import locate
-        physical = locate(path)
+        physical = locate(path, archive_root)
     raw = physical.read_bytes()
     if path.suffix == ".gz":
         try:
@@ -95,8 +95,8 @@ def load_json(path: Path) -> Any:
     return parse_json_bytes(raw)
 
 
-def load(path: Path) -> dict[str, Any]:
-    result = load_json(path)
+def load(path: Path, *, archive_root=None) -> dict[str, Any]:
+    result = load_json(path, archive_root=archive_root)
     require(isinstance(result, dict), "not_an_object")
     return result
 
