@@ -516,6 +516,8 @@ def run(args) -> dict:
             output_guard = OutputBudgetGuard(output, output/'resource-cancel.json', study_limits)
             write_new(output/'resource-preflight.json', output_guard.preflight())
         group_ticket = getattr(args,'native_group_ticket',None)
+        require(recipe.get('kind') != 'axone_shared_m4_runtime_contract' or group_ticket is not None,
+                'shared_m4_private_group_slot_required')
         group_admission = None
         if group_ticket is not None:
             group_ticket = group_ticket.resolve(strict=True)
@@ -523,7 +525,13 @@ def run(args) -> dict:
                 data_root=data,archive_id=args.archive_id,runtime=runtime,protocol=protocol,
                 selected_test_id=expected[0],output=output,memory_bytes=args.memory_bytes,wall_seconds=args.wall_seconds)
             require(len(expected) == 1, 'native_group_one_declared_native_case_required')
-            if main_condition is not None and recipe.get('kind')=='axone_main_training_contract':
+            if recipe.get('kind') == 'axone_shared_m4_runtime_contract':
+                import importlib.util
+                sys.path.insert(0,str(producer.parent))
+                spec = importlib.util.spec_from_file_location('shared_m4_gate_group',producer.with_name('shared_m4_group_admission.py'))
+                shared_group = importlib.util.module_from_spec(spec);spec.loader.exec_module(shared_group)
+                admit_group = shared_group.admit
+            elif main_condition is not None and recipe.get('kind')=='axone_main_training_contract':
                 from Scripts.StructTrain.AxoneTimeLearner.main_group_admission import admit as admit_group
                 require(any(r['workspace_path']=='Scripts/StructTrain/AxoneTimeLearner/main_group_admission.py'
                             for r in recipe['source_records']), 'main_group_verifier_not_declared')

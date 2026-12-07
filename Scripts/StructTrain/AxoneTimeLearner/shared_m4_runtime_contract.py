@@ -9,7 +9,7 @@ from pathlib import Path
 
 KIND = 'axone_shared_m4_runtime_contract'
 COMPILED_ROOT = '2d04abb47fb0feca0782f0986bd7c254aa43c8aa'
-TOOLS_BIN = '37e55788ece99d91267f80f742b1838c20677f01'
+TOOLS_BIN = '35ef4781a3d7d64a6aaf86b342cbeed44175decf'
 SCRIPTS = 'Scripts/StructTrain/AxoneTimeLearner/'
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/'
 INDEX = BASE + 'P8/shared-m4-physical-v1/index.json'
@@ -21,10 +21,13 @@ CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
 CLAIMS = CONTROL / 'shared-m4-primary-claims-v1'
 CAPACITY = CONTROL / 'shared-m4-primary-capacity-v1'
 DATA = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
+PROFILE = 'shared-m4-ten-native-1GiB-v1'
+NATIVE_MEMORY = 1024**3
+OUTER_MEMORY = 5 * 1024**3 // 4
 READER_DEPENDENCIES = (SCRIPTS + 'shared_m4_observation.py', SCRIPTS + 'archived_axone_wiring.py',
     'Scripts/StructTrain/TimeLearner/model_identity.py', 'Scripts/StructTrain/TimeLearner/native_evidence.py')
 TOOLS = (SCRIPTS + 'Run-Server15NativeGate.py', SCRIPTS + 'shared_m4_runtime_contract.py',
-         SCRIPTS + 'Run-Server15SharedM4Reader.py', *READER_DEPENDENCIES)
+         SCRIPTS + 'Run-Server15SharedM4Reader.py', SCRIPTS + 'shared_m4_group_admission.py', *READER_DEPENDENCIES)
 ARTIFACT_PROOF = dict(bytes=9238, sha256='c1bd938bce20e1aba2c92d6b21cee46016f1a75606b6e22277b511dfd3878ff3')
 ARTIFACT_OWNER = dict(bytes=1394, sha256='6773441ff848fc6cf92fc79df796e8b42f87564511f9a1813b6448a6e0b3b318')
 READER_PROOF = dict(bytes=2178, sha256='8d12934bd34a9aba6dfbda7c11a9f15cce99f708d5e4f492d9591c890b4cb247')
@@ -75,11 +78,27 @@ def selection(value, *, wall_seconds, memory_bytes, partition, case_id):
     need(value['expected_test_ids'] == [native_id(i) for i in ids()], 'complete_original_eighty')
     need(case_id in value['expected_test_ids'], 'one_exact_condition_required')
     need(wall_seconds == value['maximum_wall_seconds'] == 86400 and
-         memory_bytes == value['maximum_memory_bytes'] == 8 * 1024**3, 'per_condition_limits')
+         memory_bytes == value['maximum_memory_bytes'] == NATIVE_MEMORY and value['group_resource_profile'] == PROFILE, 'per_condition_limits')
     return case_id.rsplit('/', 1)[1]
 
 
-def contract(source, tools):
+def control_admission(source, control):
+    import importlib.util
+    from Scripts.StructTrain.AxoneTimeLearner.main_group_admission import verify_control
+    path = DATA / 'Seals/native-group-control-2d04abb4-analysis-01/pointer.archive.json'
+    need(type(control) is dict and set(control) == {'pointer'} and control['pointer'] == record(path), 'exact_new_control_pointer')
+    spec = importlib.util.spec_from_file_location('shared_m4_resource_control_seal',
+        Path(source) / (SCRIPTS + 'Seal-Server15Attempt.py'))
+    seal = importlib.util.module_from_spec(spec); spec.loader.exec_module(seal)
+    return verify_control(DATA, source, COMPILED_ROOT, seal, path)
+
+
+def slot_runtime(data, condition_id):
+    need(condition_id in ids(), 'slot_condition')
+    return Path(data) / 'Runtime/2d04abb4-shared-m4-slots-v1' / condition_id
+
+
+def contract(source, tools, control=None):
     source = Path(source)
     need(type(tools) is dict and set(tools) == {'root_commit', 'records'} and
          re.fullmatch('[0-9a-f]{40}', tools['root_commit']) is not None, 'tools_commit')
@@ -110,11 +129,15 @@ def contract(source, tools):
     expected = [native_id(i) for i in ids()]
     need(built['new_M4_inventory_count'] == 80 and built['required_linked_inventory_count'] == 296 and
          built['expected_test_ids'][-80:] == expected, 'compiled_eighty_inventory')
-    return dict(kind=KIND, schema_version=1, protocol_id='P8-shared-m4-runtime-v2', runtime_execution_allowed=True,
+    qualified_control = control_admission(source, control) if control is not None else None
+    return dict(kind=KIND, schema_version=1, protocol_id='P8-shared-m4-runtime-v3', runtime_execution_allowed=control is not None,
         compiled_root_commit=COMPILED_ROOT, metadata_tools=tools, test_target='Test_PulseLib_StorageComponents',
         expected_test_ids=expected, condition_records=conditions, source_records=[source_record(source, n) for n in names],
-        maximum_wall_seconds=86400, maximum_memory_bytes=8 * 1024**3, maximum_expected_primary_bytes=8 * 1024**3,
-        maximum_simultaneous_conditions=1, one_exact_condition_required=True, permanent_primary_claim_required=True,
+        maximum_wall_seconds=86400, maximum_memory_bytes=NATIVE_MEMORY, maximum_expected_primary_bytes=8 * 1024**3,
+        maximum_simultaneous_conditions=10, group_execution_allowed=True, group_resource_profile=PROFILE,
+        control_admission=control, verified_control=qualified_control, group_slot_required=True,
+        outer_memory_bytes=OUTER_MEMORY, outer_maximum_processes=32, outer_wall_seconds=87000,
+        one_exact_condition_required=True, permanent_primary_claim_required=True,
         whole_packet_on_every_branch=True, normalization_parameter_location='receiving_neuron',
         axonal_mutation_parameter='DelayTime', independent_reader_required=True,
         reader=dict(entry=SCRIPTS + 'Run-Server15SharedM4Reader.py', memory_bytes=2 * 1024**3,
@@ -125,7 +148,7 @@ def contract(source, tools):
 
 def admit_source(value, source, producer):
     need(git(source, 'rev-parse', 'HEAD').decode().strip() == COMPILED_ROOT, 'compiled_source')
-    need(value == contract(source, value.get('metadata_tools')), 'recipe_changed')
+    need(value == contract(source, value.get('metadata_tools'), value.get('control_admission')), 'recipe_changed')
     tools = value['metadata_tools']; root = Path(producer).resolve(strict=True).parents[3]
     need(git(CACHE, 'rev-parse', tools['root_commit'] + ':Bin').decode().strip() == TOOLS_BIN, 'tools_bin_gitlink')
     for row in tools['records']:
@@ -148,7 +171,7 @@ def inventory(root):
     return result
 
 
-def artifacts(source, *, data, runtime, cache, tools_root):
+def artifacts(source, *, data, runtime, cache, tools_root, condition_id=None):
     data = Path(data)
     path = data / 'Reviews/shared-m4-artifacts283-01/verification.json'
     owner_path = CONTROL / 'shared-m4-artifacts283-owner-01/result.json'
@@ -158,7 +181,9 @@ def artifacts(source, *, data, runtime, cache, tools_root):
          proof['linked_required_inventory'] == 296 and proof['new_M4_declarations'] == 80 and
          owner['finished'] and owner['complete'] and natural(owner['owned_job']) and
          owner['verification'] == record(path), 'closed_artifact_admission')
-    need(Path(runtime).resolve() == (data / 'Runtime' / PROJECTION_NAME).resolve() and
+    allowed = [(data / 'Runtime' / PROJECTION_NAME).resolve()]
+    if condition_id is not None: allowed.append(slot_runtime(data, condition_id).resolve())
+    need(Path(runtime).resolve() in allowed and
          inventory(runtime) == proof['runtime_files'], 'projection_changed')
     need(Path(cache).resolve() == (Path(r'C:\Projects\nmsdk-axone-builds') / BUILD_NAME / 'CMakeCache.txt').resolve(), 'wrong_cache')
     for row in proof['evidence']:
@@ -250,8 +275,10 @@ def capacity_claim(condition_id, *, claims_registry=CLAIMS, capacity_registry=CA
 
 def admit_runtime(value, source, producer, *, data, runtime, cache, wall_seconds, memory_bytes, partition, case_id):
     condition_id = selection(value, wall_seconds=wall_seconds, memory_bytes=memory_bytes, partition=partition, case_id=case_id)
+    need(value['runtime_execution_allowed'] is True and value['verified_control'] is not None, 'new_1plus10_physical_control_required')
+    need(Path(runtime).resolve() == slot_runtime(data, condition_id).resolve(), 'private_group_runtime_required')
     result = admit_source(value, source, producer)
-    result.update(artifacts(source, data=data, runtime=runtime, cache=cache, tools_root=Path(producer).resolve().parents[3]))
+    result.update(artifacts(source, data=data, runtime=runtime, cache=cache, tools_root=Path(producer).resolve().parents[3], condition_id=condition_id))
     result.update(condition_id=condition_id, original_primary_claim=verify_claim(value, condition_id), quantity=capacity_claim(condition_id),
                   independent_reader_required=True, classification_attested=False, full_P8_accepted=False)
     return result

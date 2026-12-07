@@ -21,7 +21,7 @@ class SharedM4Runtime(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(); self.registry = Path(self.temp.name)
         self.addCleanup(self.temp.cleanup)
     def select(self, **kw):
-        return h.selection(self.value, wall_seconds=kw.get('wall', 86400), memory_bytes=8 * 1024**3,
+        return h.selection(self.value, wall_seconds=kw.get('wall', 86400), memory_bytes=h.NATIVE_MEMORY,
             partition='all', case_id=kw.get('case', h.native_id(self.identity)))
     def acquire(self): return h.acquire_claim(self.value, self.identity, self.registry)
     def consume(self, output=None):
@@ -68,7 +68,7 @@ class SharedM4Runtime(unittest.TestCase):
         job = dict(execution='completed', validity='valid', returncode=0, all_processes_closed=True,
                    descendants_terminated=False, job_name='same-job', process_times=dict(creation_filetime='1234'))
         request = dict(entry=dict(path=str(entry), size=entry.stat().st_size, sha256=h.raw_record(entry)['sha256']),
-            arguments=['original'], memory_bytes=10 * 1024**3, maximum_processes=32, maximum_wall_seconds=87000,
+            arguments=['original'], memory_bytes=h.OUTER_MEMORY, maximum_processes=32, maximum_wall_seconds=87000,
             job_name='same-job')
         process = dict(pid=77, job_name='same-job', creation_filetime='1234')
         return entry, job, request, process
