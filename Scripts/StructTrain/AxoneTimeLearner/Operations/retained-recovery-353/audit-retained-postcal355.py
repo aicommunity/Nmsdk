@@ -243,6 +243,9 @@ def audit():
 
 def qualified_inputs(own,policy):
     assert policy['schema_version']==2 and policy['source_tests_repeated'] is False
+    assert policy['minimum_available_physical_bytes']==4*1024**3
+    assert available_memory()>=policy['minimum_available_physical_bytes']
+    assert shutil.disk_usage(D).free>=64*1024**3
     documents={}
     for key,row in policy['qualification354'].items():
         assert record(row['path'])=={k:row[k] for k in ('bytes','sha256')}
