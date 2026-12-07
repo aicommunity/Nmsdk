@@ -150,12 +150,15 @@ def run(controls):
         before_namespace = namespace(sdk); write(output/'source-namespace-before.json', before_namespace)
         framework = HOST_BASE/'framework-initial-threshold-normal-a4'
         framework_before = namespace(framework); write(output/'framework-before.json', framework_before)
-        cmake = '/usr/bin/cmake'; compiler = '/usr/bin/c++'; make = '/usr/bin/gmake'
+        cmake = '/usr/bin/cmake'; compiler = '/usr/bin/c++'; ninja = '/usr/bin/ninja'
+        assert Path(ninja).is_file() and os.access(ninja, os.X_OK)
         profile_cache = Path(q['profile_cache'])
         assert profile_cache == HOST_BASE/'build-traversal-native213-elder-du47/CMakeCache.txt'
         assert file_record(profile_cache)['sha256'] == q['profile_cache_sha256']
-        options = [cmake, '-S', str(sdk), '-B', str(cache), '-G', 'Unix Makefiles',
-            '-DCMAKE_MAKE_PROGRAM='+make, '-DCMAKE_CXX_COMPILER='+compiler,
+        # The primary SMB mount is noexec. Ninja avoids executing the generated
+        # make wrapper there; runnable targets remain on the local filesystem.
+        options = [cmake, '-S', str(sdk), '-B', str(cache), '-G', 'Ninja',
+            '-DCMAKE_MAKE_PROGRAM='+ninja, '-DCMAKE_CXX_COMPILER='+compiler,
             '-DCMAKE_BUILD_TYPE=Release', '-DNMSDK_BUILD_PARALLEL_JOBS=2',
             '-DNMSDK_DEPLOY_ROOT='+str(runtime), '-DNMSDK_RESOURCE_ROOT='+str(sdk/'Bin'),
             '-DBUILD_TESTING=ON', '-DQT_MAJOR=5', '-DQt5_DIR=/usr/lib/x86_64-linux-gnu/cmake/Qt5',
