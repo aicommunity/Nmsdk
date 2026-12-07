@@ -1,0 +1,31 @@
+{
+  "kind": "axone_packet_readiness321_source",
+  "root_commit": "89b0afc9db06a9c090b92210cf34d965d60c498a",
+  "bin_commit": "3117bf8e5bca3981ec8d098d81419ca5d6d78473",
+  "pulse_commit": "6845c58f6f3745514e5f96bde36164a142a4eeed",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/packet-readiness-321/qualify-packet-readiness-321.py",
+  "entry_record": {
+    "bytes": 10689,
+    "sha256": "ad9c9a21df838eef8533f6eadbd4c6386815121735fcb3f9a35e29a201481ada"
+  },
+  "packs": [
+    {
+      "bytes": 305061,
+      "sha256": "31f118f997d7c79a4d5da87be5143153596255492b42e477efe46a2647ee322d",
+      "name": "packet-readiness321-root-01.pack",
+      "repository_path": "."
+    },
+    {
+      "bytes": 31849,
+      "sha256": "81fdba04eb2f9a2ca95b409f42dd5fcabbe23315c8acf6336356e67dddfe11e0",
+      "name": "packet-readiness321-pulse-01.pack",
+      "repository_path": "Libraries/Nmsdk-PulseLib"
+    },
+    {
+      "bytes": 7376,
+      "sha256": "e87f2120663f3ee602e70e812ddfdd9d1f653ce35647c7c6e27fc250762e2b0e",
+      "name": "packet-readiness321-bin-01.pack",
+      "repository_path": "Bin"
+    }
+  ]
+}
