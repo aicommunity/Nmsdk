@@ -1,3 +1,10 @@
+Срез309 принят по исходникам: [совместный native observer прошёл обе /Zs](ArborRecognitionCapture-20261207.ru.md).
+Root22c3df1a/Pulse7b6f3e48/Bin67cdbdb0, namespace618; актуальны34=24+10
+Native-сценариев. Job2fa54357 естественно0/68.34с,все процессы закрыты,
+7 SDK и старые cache/ninja сохранены. Квитанции syntax/closure в Attempts.
+Это не линковка и не исполнение34 тестов. Научный фазовый Cal/Test
+controller, case matrix/native decoder, полная P8 и основная P6 ещё нужны.
+Живые216/13/frozen1+10 и первый startup17 не изменяются.
 Срез309/v2: [совместный native observer уточнён по use-identity](ArborRecognitionCapture-20261207.ru.md).
 Первая ревизия прошла обе /Zs; её owner ещё ожидает свой compiler auxiliary.
 Для границы Queue→Reset→Begin добавлена проверка точных source/LTZone

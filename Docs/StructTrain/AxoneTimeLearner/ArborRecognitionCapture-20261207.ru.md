@@ -95,3 +95,31 @@ Pulse7b6f3e48, Bin67cdbdb0, новый source-протокол v2; первон�
 первая компиляция не выдаётся за проверку нового кода. Это не повтор
 Native или Train. Все34 runtime-проверки, полная линковка и научные
 Cal/Test остаются нужны.
+
+## Принятая проверка актуальной ревизии
+
+Source Root22c3df1a/Pulse7b6f3e48/Bin67cdbdb0 принят попыткой02.
+Обе настоящие MSVC /Zs дали0: новый production cpp и полная тестовая
+translation unit с24 M=2 и10 M=4 сценариями. Namespace618 и точные
+10 прежних M=4 condition blobs подтверждены. Все7 старых SDK, CMakeCache
+и build.ninja сохранены. Объектные файлы и executables не создавались;
+модели и34 Native-проверки не исполнялись.
+
+Job2fa54357-c2db-4bfa-ab33-9ccd4763bd22, worker4876,
+creation134411028365330948,exit134411029048311186,wall68.3361672с.
+Естественный0,valid,all_processes_closed=true,descendants_terminated=false;
+owner02 finished/complete=true. У попытки02 был только собственный
+conhost, ожидание VCTIP другой попытки ей не приписывается.
+
+В Attempts/arbor-recognition-309-syntax сохранён31 точный технический
+файл149201B и manifest15157B,SHA256
+f9ca639fa05676718ae3bc2d55dd1d65794773a12132e932c8defca90727cc10.
+Первый proof является снимком ещё работающего owner01; его итог не
+повышается. Закрытие актуальной02 отдельно хранится в
+Attempts/arbor-recognition-309-closure:9 файлов60818B,
+manifest3612B,SHA2563e09c16c52bdfaf542c2ac0fe8f98004d30831a8a342319f57db6f63df374972.
+
+Приняты только исходники и синтаксическая компиляция. Нужны новый
+отдельный SDK/runtime, все34 Native и затем научный Cal/Test controller,
+полная P8 матрица/исполнитель/независимый reader. Действующие216/13/
+frozen1+10 и основная P6 сохраняют прежние версии и первые исполнения.

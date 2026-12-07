@@ -1,0 +1,30 @@
+{
+  "kind": "axone_arbor_recognition309_source",
+  "root_commit": "4e1242ebd00e03943eb48ab44e9bb295b10962fb",
+  "bin_commit": "7d4401b2a3997b749764f72a34c5a3dc69175a03",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/arbor-recognition-309/qualify-arbor-recognition-309.py",
+  "entry_record": {
+    "bytes": 13593,
+    "sha256": "62b2834f55938ac59a73074be2c53d5007362cce8d186b802ce56fc3008828bd"
+  },
+  "packs": [
+    {
+      "name": "arbor-recognition309-root.pack",
+      "bytes": 262395,
+      "sha256": "1064a56386997a3927f66bc121dfa5d2bf963a0f2db3bcf8bf9c6076504a02d1",
+      "repository_path": ""
+    },
+    {
+      "name": "arbor-recognition309-bin.pack",
+      "bytes": 16020,
+      "sha256": "eea28e0bc0110daab53ae2650f440d2ffcf246e5790ce887800ce26ec8c10742",
+      "repository_path": "Bin"
+    },
+    {
+      "name": "arbor-recognition309-pulse.pack",
+      "bytes": 25745,
+      "sha256": "34156bec39df34667f4b24dc65f3b2b0c9ab0297c5ac417f79bf8c6f04f5d4b2",
+      "repository_path": "Libraries/Nmsdk-PulseLib"
+    }
+  ]
+}
