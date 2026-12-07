@@ -1,0 +1,58 @@
+{
+  "kind": "axone_g14_first_native346_owner",
+  "finished": false,
+  "complete": false,
+  "models_executed": null,
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "producer_root": "f3b41e442685972cb8760c8a84d4241341f46e96",
+  "phase": "first_ten_native_dispatch",
+  "all_owned_worker_jobs_closed": false,
+  "original_negative_result_preserved": true,
+  "new_native_retry_allowed": false,
+  "pid": 19784,
+  "process_identity": {
+    "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+    "creation_filetime": "134411470975954634"
+  },
+  "qualification_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-1a3a2f09-f608-40ea-b3be-799a8db69308",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411470983548934",
+      "exit_filetime": "134411471221999020",
+      "kernel_time_100ns": "39843750",
+      "user_time_100ns": "15468750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 23.858131899964064
+  },
+  "qualification": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\g14-first-native346-qualify-01\\verification.json",
+    "bytes": 1369,
+    "sha256": "49c6f7406c7ff0c9228ca2858333d4fa8b723538317286e29f164cc45a62f9ec"
+  },
+  "last_memory": {
+    "available_physical_bytes": 16449044480,
+    "total_physical_bytes": 32107872256,
+    "monotonic_seconds": 2271399.4998875,
+    "utc": "2026-12-07T19:58:42.239192+00:00"
+  },
+  "continuation_claim": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-g14-first-native-continuation-v1.json",
+    "bytes": 1284,
+    "sha256": "01250803d6aa14c686cfa0929c35f586114828a40e14628e1cad36748d49a85c"
+  }
+}
