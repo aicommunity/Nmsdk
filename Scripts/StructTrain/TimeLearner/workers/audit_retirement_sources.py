@@ -22,7 +22,7 @@ def run(spec):
         seen.add(row['original'])
         path = _native_path(Path(row['original']), long_descendants=True)
         if not path.is_file() or path.is_symlink():
-            rows.append(dict(**row, classification='missing_or_nonregular'))
+            rows.append(dict(row, classification='missing_or_nonregular'))
             continue
         before = path.stat()
         raw = path.read_bytes()
@@ -53,7 +53,7 @@ def run(spec):
                 if stored > 128 * 1024**2:
                     raise RuntimeError('source bank budget exceeded')
                 destination.write_bytes(raw)
-        rows.append(dict(**row, classification=classification, sha256=digest, bytes=len(raw),
+        rows.append(dict(row, classification=classification, sha256=digest, bytes=len(raw),
                          published_blob=oid if oid in known else normalized if normalized in known else None))
     counts = {}
     for row in rows:
