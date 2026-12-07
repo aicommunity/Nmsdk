@@ -1,3 +1,9 @@
+Срез315-02: [подготовительный SDK и пакет приняты](PortableStartup17Recovery-20261207.ru.md).
+4/4 Git fixtures, точная исходная sparse-область Bin, все113160 functional
+файлов и семь исходных SDK проверены. Index/точный node-source опубликованы
+в Bin6fbfe0aa; новый пакет113381 файл1.47GB готов к stage314 на .14.
+Native17 не запускался; новый Native-owner и полная P8 ещё нужны.
+
 Срез315: [исходная sparse-область Bin](PortableStartup17Recovery-20261207.ru.md)
 учтена после закрытого отказа314. Шесть файлов уже восстановлены; новая
 операция не пишет working files, переносит точные исходные sparse flags,

@@ -88,3 +88,28 @@ gtest_list_tests, Train и Native по-прежнему не вызываютс�
 обе независимые .git/work-tree paths и сохраняет stderr команды в ошибке.
 Новая попытка315-02 имеет отдельные entry/source/owner/output/Job; политика
 v2, scientific SDK и все ограничения прежние. Native/Train не запускались.
+
+## Положительная подготовка315-02
+
+Rooteb61c8fbbc271ff2549b75c938ee801bce278c8e, исходный Bin policy d05eeace.
+Все4 Git fixtures прошли без errors/failures/skips. Реальный Bin восстановил
+точные исходные sparse flags; полная closure S03 совпала с d23. Functional
+байты всех113160 файлов совпали с исходным каталогом. Дополнительные
+working files не создавались; семь исходных SDK не изменились.
+Owner315-02 и worker закрыты положительно. Компиляция/gtests/Native не выполнялись.
+
+Новый пакет Exchange/Startup17/310-04:113381 файл1471320650B,
+23 runtime files; ZIP701718848B,SHA256
+2fc973ca61fd11a699d0ac4d5cddc8714add2457bdabff9395ea8a860183ae7b.
+Manifest28942332B,SHA256
+5e0fad318f189389f719df5e867dc0831bdac6a74754884bc8777fd53aa38968.
+Index725B,SHA256
+343f08d1f8e48dc035d0133b9c4d9842339219e2a243580419a8524917c62b76.
+
+В Bin6fbfe0aa заранее опубликованы точный index и node-stage-source в
+P8/startup17-portable-d23db61e-n14-v1. Инструменты node314 имеют
+Root7223406a, bundle producer Rooteb61c8fb; оба SHA связаны отдельно.
+Node C: source314-01 содержит entry9473B,SHA256
+1e5fbba059f9adcc6206c48d68abd8a8e77aa46feb05832cad1de2773dd144ff
+и ранее проверенный extended-path helper. Следующий Task node314 ещё
+не подтверждён как исполненный. Этот перенос не является Native-admission.
