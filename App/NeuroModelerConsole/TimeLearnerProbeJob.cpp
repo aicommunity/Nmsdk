@@ -18,6 +18,8 @@ using namespace NMSDK;
 using namespace NMSDK::TimeLearner;
 using namespace NmsdkWorker;
 struct Job {
+    std::optional<RDK::Recording::RecordingPolicy> recording;
+    QJsonObject recordingEnvelope;
     QJsonObject document;
     QJsonObject stopped;
     std::vector<std::pair<std::size_t,double>> resistanceIntervention;
@@ -35,7 +37,7 @@ struct Job {
 bool Boolean(const QJsonValue& v){Require(v.isBool(),"probe_boolean_required");return v.toBool();}
 Job Read(const QString& path)
 {
-    Job j;j.document=ReadDocument(path);const auto& d=j.document;
+    Job j;j.document=ReadRecordingDocument(path,j.recording,j.recordingEnvelope);const auto& d=j.document;
     const auto version=Count(d["schema_version"],1,7);
     j.burstReadback=version==7;
     std::set<QString> fields{"kind","schema_version","owner_class","implementation_id","model","profile_archives",
@@ -236,6 +238,7 @@ template<class Owner> int Execute(const Job& j,const QString& output)
         Require(idle() && environment->GetTime().GetDoubleTime()==0. && owner->NativeProbeState()==NativeProbeStatus::Idle,"probe_preparation_started_training");
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
         artifacts.append(Write(output,"job.json",j.document));
+        auto recording=BeginJobRecording(output,j.recording,j.recordingEnvelope,artifacts);
         artifacts.append(Write(output,"owner-configuration.json",EncodeConfiguredNativeTraining(ParseConfiguredNativeTraining(owner->ControllerConfiguration.GetData()))));
         if(imported) {
             const bool composite=owner->NativeTrainingController().Plan().protocol.schemaVersion>=4;
@@ -316,7 +319,7 @@ template<class Owner> int Execute(const Job& j,const QString& output)
             // Native edits require ownership at a consumed probe boundary. Use
             // a real source-state probe, even if its measured peak is invalid.
             // Do not invent a completed observation or modify executor state.
-            EvidenceWriter baseline(output,j.model.branch?1:built.effective.size());
+            EvidenceWriter baseline(output,j.model.branch?1:built.effective.size(),recording);
             auto measured=runProbe(configurationFor(built.effective),j.trialId+"/source-baseline",restoredIdentity,baseline);
             for(const auto& record:baseline.FinalizeWithPrefix("baseline_trial_"))artifacts.append(record);
             Require(idle(),"probe_intervention_baseline_started_training");
@@ -370,7 +373,7 @@ template<class Owner> int Execute(const Job& j,const QString& output)
         artifacts.append(Write(output,"initial-state.json",Signed({{"kind","native_probe_initial_state"},{"schema_version",1},
             {"identity",initial},{"parameters",Parameters(parameters)},{"training_started",false},{"search_executed",false},{"dynamics_checkpoint",false}})));
         if(!terminalResult) {
-            EvidenceWriter evidence(output,j.model.branch?1:parameters.size());
+            EvidenceWriter evidence(output,j.model.branch?1:parameters.size(),recording);
             terminalResult=runProbe(configuration,j.trialId,initial,evidence);
             for(const auto& record:evidence.FinalizeWithPrefix("probe_trial_"))artifacts.append(record);
         }
@@ -414,6 +417,10 @@ template<class Owner> int Execute(const Job& j,const QString& output)
             executionRecord["channel_diagnostic_files"]=diagnosticFiles;
         }
         if(derived)executionRecord["profile_intervention_applied"]=true;
+        if(recording) {
+            for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
+            executionRecord["artifacts"]=artifacts;
+        }
         Write(output,"execution.json",Signed(executionRecord));
         return execution=="completed"?0:2;
     };

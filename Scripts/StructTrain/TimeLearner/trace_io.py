@@ -10,6 +10,8 @@ from dataclasses import dataclass
 import hashlib
 import struct
 import zlib
+import json
+from pathlib import Path, PurePosixPath
 
 MAGIC = b'NMRREC01'
 HEADER = struct.Struct('<QHHQQQQII')
@@ -155,3 +157,273 @@ class FrameReader:
             yield Frame(seq, kind, stream, trial, schema, revision, payload)
             sequence += 1
             total += raw
+
+
+PART = struct.Struct('<QdQQI')
+
+
+class TraceSessionWriter:
+    """Python conversion counterpart of the native RecordingSession."""
+    def __init__(self, stream, identity, *, policy=None, index=None):
+        from .recording_policy import default_policy, validate_policy
+        self.policy = validate_policy(default_policy() if policy is None else policy)
+        self.writer = FrameWriter(stream, chunk_bytes=self.policy['chunk_bytes'], index=index)
+        self.streams, self.active = {}, {}
+        self.trials = self.samples = self.observations = 0
+        self.batch, self.batch_ids = bytearray(), None
+        self.closed = False
+        self._json(1, dict(identity=identity, recording=self.policy))
+
+    def _flush(self):
+        if self.batch:
+            stream, trial, revision = self.batch_ids
+            self.writer.append(4, bytes(self.batch), stream=stream, trial=trial,
+                               schema=stream, revision=revision)
+            self.batch.clear()
+
+    def _json(self, kind, value, stream=0):
+        if self.closed:
+            raise TraceError('recording_session_closed')
+        self._flush()
+        state = self.active.get(stream, {})
+        self.writer.append(kind, json.dumps(value, ensure_ascii=False, allow_nan=False,
+                                           separators=(',', ':')).encode(), stream=stream,
+                           schema=stream, trial=state.get('trial', 0), revision=state.get('revision', 0))
+
+    def register_stream(self, channels, *, value_type='float64', rest_convention='raw_native'):
+        if not channels or value_type not in ('float64', 'int32'):
+            raise TraceError('invalid_recording_schema')
+        names = set()
+        for channel in channels:
+            if (type(channel) is not dict or set(channel) != {'name', 'units', 'source'} or
+                    not all(type(v) is str and v for v in channel.values()) or channel['name'] in names):
+                raise TraceError('invalid_recording_channel')
+            names.add(channel['name'])
+        identity = len(self.streams)+1
+        schema = dict(channels=channels, value_type=value_type, rest_convention=rest_convention)
+        self._json(2, schema, identity)
+        self.streams[identity] = schema
+        return identity
+
+    def begin_trial(self, stream, identity, *, revision=0):
+        if stream not in self.streams or stream in self.active:
+            raise TraceError('recording_trial_sequence')
+        self.trials += 1
+        self.active[stream] = dict(trial=self.trials, revision=revision, rows=0)
+        self._json(3, identity, stream)
+
+    def append_sample(self, stream, timestamp, values):
+        state, schema = self.active[stream], self.streams[stream]
+        if len(values) != len(schema['channels']):
+            raise TraceError('recording_sample_shape')
+        width, code = (8, 'd') if schema['value_type'] == 'float64' else (4, 'i')
+        tile = (self.policy['chunk_bytes']-40)//width
+        ids = stream, state['trial'], state['revision']
+        for offset in range(0, len(values), tile):
+            count = min(tile, len(values)-offset)
+            part = PART.pack(state['rows'], timestamp, offset, len(values), count)
+            part += struct.pack('<'+code*count, *values[offset:offset+count])
+            if ids != self.batch_ids or len(self.batch)+4+len(part) > self.policy['chunk_bytes']:
+                self._flush()
+            self.batch_ids = ids
+            self.batch += struct.pack('<I', len(part)) + part
+        state['rows'] += 1
+        self.samples += 1
+
+    def append_event(self, stream, event):
+        if stream not in self.active:
+            raise TraceError('recording_trial_not_active')
+        self._json(5, event, stream)
+
+    def end_observation(self, stream, *, complete, valid, reason, **metadata):
+        if type(complete) is not bool or type(valid) is not bool or type(reason) is not str:
+            raise TraceError('recording_observation_status_required')
+        state = self.active[stream]
+        self._json(7, dict(metadata, complete=complete, valid=valid, reason=reason,
+                           sample_count=state['rows']), stream)
+        del self.active[stream]
+        self.observations += 1
+
+    def end_run(self, status):
+        if self.active:
+            raise TraceError('recording_observation_not_closed')
+        self._json(1, dict(terminal=status, samples=self.samples, observations=self.observations))
+        self.writer.finish()
+        self.closed = True
+
+
+def iter_trace_records(stream, *, diagnostic=False):
+    """Validate semantic lifecycle and yield bounded sample tiles, never a verdict.
+
+    Sample chunks contain repeated uint32 length + <QdQQI + typed values:
+    row ordinal, actual time, channel offset, total channels, tile channels.
+    Callers must consume the iterator to establish physical closure.
+    """
+    reader = FrameReader(stream, diagnostic=diagnostic)
+    schemas, active = {}, {}
+    run = ended = False
+    last_trial = 0
+    observations = samples = 0
+
+    def require(value, reason):
+        if not value:
+            raise TraceError(reason)
+
+    for frame in reader:
+        if frame.kind in (1, 2, 3, 5, 7):
+            try:
+                def unique(pairs):
+                    result = {}
+                    for key, value in pairs:
+                        require(key not in result, 'duplicate_recording_json_key')
+                        result[key] = value
+                    return result
+                def invalid_constant(value):
+                    raise TraceError('nonfinite_recording_json')
+                value = json.loads(frame.payload, object_pairs_hook=unique,
+                                   parse_constant=invalid_constant)
+            except (ValueError, UnicodeError) as error:
+                raise TraceError('invalid_recording_json') from error
+            require(type(value) is dict, 'recording_json_object_required')
+        if frame.kind == 1:
+            require(frame.stream == frame.trial == frame.schema == frame.revision == 0,
+                    'recording_run_identity')
+            if not run:
+                require(set(value) == {'identity', 'recording'}, 'recording_run_header')
+                from .recording_policy import validate_policy
+                validate_policy(value['recording'])
+                run = True
+            else:
+                require(not active and not ended and set(value) == {'terminal', 'samples', 'observations'}
+                        and value['samples'] == samples and value['observations'] == observations,
+                        'recording_run_terminal')
+                ended = True
+        else:
+            require(run and not ended, 'recording_outside_run')
+            require(frame.stream > 0 and frame.schema == frame.stream, 'recording_stream_identity')
+        if frame.kind == 2:
+            require(frame.stream not in schemas and frame.trial == frame.revision == 0,
+                    'recording_duplicate_schema')
+            require(set(value) == {'channels', 'value_type', 'rest_convention'} and
+                    value['value_type'] in ('float64', 'int32') and
+                    type(value['channels']) is list and value['channels'], 'recording_schema')
+            names = set()
+            for channel in value['channels']:
+                require(type(channel) is dict and set(channel) == {'name', 'units', 'source'} and
+                        all(type(v) is str and v for v in channel.values()) and
+                        channel['name'] not in names, 'recording_channel')
+                names.add(channel['name'])
+            schemas[frame.stream] = value
+        elif frame.kind == 3:
+            require(frame.stream in schemas and frame.stream not in active and
+                    frame.trial > last_trial, 'recording_trial_sequence')
+            last_trial = frame.trial
+            active[frame.stream] = dict(trial=frame.trial, revision=frame.revision,
+                                       rows=0, offset=0, timestamp=None)
+        elif frame.kind in (4, 5, 6, 7):
+            state = active.get(frame.stream)
+            require(state is not None and (frame.trial, frame.revision) ==
+                    (state['trial'], state['revision']), 'recording_inactive_trial')
+            if frame.kind == 4:
+                schema = schemas[frame.stream]
+                width = 8 if schema['value_type'] == 'float64' else 4
+                cursor = 0
+                require(bool(frame.payload), 'empty_sample_chunk')
+                while cursor < len(frame.payload):
+                    require(cursor + 4 <= len(frame.payload), 'truncated_sample_length')
+                    length, = struct.unpack_from('<I', frame.payload, cursor); cursor += 4
+                    require(length >= PART.size and cursor + length <= len(frame.payload), 'sample_tile_length')
+                    row, timestamp, offset, total, count = PART.unpack_from(frame.payload, cursor)
+                    require(length == PART.size + count * width and count > 0 and
+                            total == len(schema['channels']) and row == state['rows'] and
+                            offset == state['offset'] and offset + count <= total, 'sample_tile_shape_or_order')
+                    # Preserve timestamp bits, including signed zero and NaN payload.
+                    bits = frame.payload[cursor+8:cursor+16]
+                    require(offset == 0 or bits == state['timestamp'], 'sample_tile_timestamp')
+                    state['timestamp'] = bits
+                    yield dict(kind='sample_tile', stream=frame.stream, trial=frame.trial,
+                               revision=frame.revision, row=row, time=timestamp, offset=offset,
+                               total=total, value_type=schema['value_type'],
+                               values=frame.payload[cursor+PART.size:cursor+length])
+                    state['offset'] += count
+                    if state['offset'] == total:
+                        state['offset'] = 0; state['rows'] += 1; samples += 1
+                    cursor += length
+            elif frame.kind == 7:
+                require(state['offset'] == 0 and value.get('sample_count') == state['rows'] and
+                        type(value.get('complete')) is bool and type(value.get('valid')) is bool and
+                        type(value.get('reason')) is str, 'recording_observation_closure')
+                del active[frame.stream]; observations += 1
+        if frame.kind != 4:
+            yield dict(kind='record', type=frame.kind, stream=frame.stream, trial=frame.trial,
+                       revision=frame.revision, value=value if frame.kind in (1, 2, 3, 5, 7) else frame.payload)
+    if not diagnostic:
+        require(reader.complete and run and ended and not active, 'recording_semantic_incomplete')
+    yield dict(kind='recording_status', physical_complete=reader.complete,
+               lifecycle_closed=run and ended and not active, error=reader.error,
+               samples=samples, observations=observations, scientific_verdict=None)
+
+
+def probe_rows(path, packet):
+    """Known probe columns for legacy CSV or an explicit binary trace reference.
+
+    Callers retain the ordinary packet scientific validation. Binary sources bind
+    the closing packet to the requested packet and require the complete container.
+    """
+    path = Path(path)
+    reference = path.with_suffix('.trace.json')
+    if path.suffix != '.nmrec' and path.exists():
+        import csv
+        with path.open(newline='', encoding='utf-8') as stream:
+            yield from csv.reader(stream)
+        return
+    expected_stream = None
+    observation = packet.get('observation')
+    spec = observation['specification'] if observation else packet['requested_specification']
+    trial_id = spec['trial_id']
+    if path.suffix != '.nmrec':
+        value = json.loads(reference.read_bytes())
+        if (type(value) is not dict or set(value) !=
+                {'kind', 'schema_version', 'container', 'stream', 'packet_trial_id'} or
+                value['kind'] != 'nmsdk_trace_reference' or type(value['schema_version']) is not int or
+                value['schema_version'] != 1 or value['packet_trial_id'] != trial_id or
+                type(value['stream']) is not int or value['stream'] <= 0):
+            raise TraceError('invalid_probe_trace_reference')
+        name = value['container']
+        if (type(name) is not str or '\\' in name or ':' in name or
+                PurePosixPath(name).is_absolute() or any(p in ('', '.', '..') for p in name.split('/'))):
+            raise TraceError('probe_container_escape')
+        path = reference.parent/name
+        if not path.resolve(strict=True).is_relative_to(reference.parent.resolve(strict=True)):
+            raise TraceError('probe_container_escape')
+        expected_stream = value['stream']
+    selected = None
+    schemas = {}
+    matched = closed = 0
+    row = bytearray()
+    with path.open('rb') as stream:
+        for record in iter_trace_records(stream):
+            if record['kind'] == 'record' and record['type'] == 2:
+                schemas[record['stream']] = record['value']
+            elif record['kind'] == 'record' and record['type'] == 3:
+                if record['value'].get('trial_id') == trial_id and (
+                        expected_stream is None or expected_stream == record['stream']):
+                    matched += 1
+                    if matched != 1:
+                        raise TraceError('ambiguous_probe_trace_trial')
+                    selected = record['stream'], record['trial']
+                    schema = schemas[record['stream']]
+                    if schema['value_type'] != 'float64':
+                        raise TraceError('probe_requires_binary64')
+                    yield ['time'] + [c['name'] for c in schema['channels']]
+            elif record['kind'] == 'sample_tile' and selected == (record['stream'], record['trial']):
+                row.extend(record['values'])
+                if record['offset'] + len(record['values'])//8 == record['total']:
+                    yield [record['time'], *struct.unpack('<'+'d'*record['total'], row)]
+                    row.clear()
+            elif record['kind'] == 'record' and record['type'] == 7 and selected == (record['stream'], record['trial']):
+                if record['value'].get('packet') != packet:
+                    raise TraceError('probe_packet_disagrees_with_recording')
+                closed += 1
+    if matched != 1 or closed != 1 or row:
+        raise TraceError('probe_trace_not_closed')

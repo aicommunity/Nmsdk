@@ -1,0 +1,76 @@
+import io
+import struct
+import unittest
+from ..recording_policy import default_policy
+from ..trace_io import TraceSessionWriter, iter_trace_records, TraceError, FrameWriter
+
+
+class RecordingSessionTest(unittest.TestCase):
+    def writer(self, width=17, scalar='float64'):
+        output = io.BytesIO(); policy = default_policy(); policy['chunk_bytes'] = 4096
+        writer = TraceSessionWriter(output, {'run_id': 'test'}, policy=policy)
+        channels = [dict(name=str(i), source='native', units='model_units_SI_unverified') for i in range(width)]
+        stream = writer.register_stream(channels, value_type=scalar)
+        writer.begin_trial(stream, {'trial_id': 'first'})
+        return output, writer, stream
+
+    def test_many_chunks_and_reset_keep_actual_times_and_counts(self):
+        output, writer, stream = self.writer()
+        for row in range(1000):
+            writer.append_sample(stream, row/20000, [float(row)]*17)
+        writer.end_observation(stream, complete=True, valid=True, reason='window_closed')
+        writer.begin_trial(stream, {'trial_id': 'after_reset'}, revision=1)
+        writer.append_sample(stream, -0., [-0.]*17)
+        writer.end_observation(stream, complete=False, valid=False, reason='cancelled')
+        writer.end_run({'execution': 'cancelled'})
+        records = list(iter_trace_records(io.BytesIO(output.getvalue())))
+        rows = [r for r in records if r['kind']=='sample_tile']
+        self.assertEqual(len(rows), 1001)
+        self.assertEqual(rows[900]['time'], 900/20000)
+        self.assertEqual(rows[-1]['values'], struct.pack('<d', -0.)*17)
+        self.assertEqual(rows[-1]['trial'], 2)
+        self.assertTrue(records[-1]['lifecycle_closed'])
+        self.assertEqual(records[-1]['samples'], 1001)
+
+    def test_int32_values_are_not_cast_through_double(self):
+        output, writer, stream = self.writer(2, 'int32')
+        writer.append_sample(stream, .1, [-2**31, 2**31-1])
+        writer.end_observation(stream, complete=True, valid=True, reason='closed')
+        writer.end_run({'execution': 'completed'})
+        rows = list(iter_trace_records(io.BytesIO(output.getvalue())))
+        tile = next(r for r in rows if r['kind']=='sample_tile')
+        self.assertEqual(struct.unpack('<ii', tile['values']), (-2**31, 2**31-1))
+
+    def test_wide_sample_is_tiled_without_missing_or_repeating_columns(self):
+        output = io.BytesIO(); writer = TraceSessionWriter(output, {'run_id': 'wide'})
+        stream = writer.register_stream([dict(name=str(i), source='native', units='raw') for i in range(700)])
+        writer.begin_trial(stream, {'trial_id': 'wide'})
+        # Force early batch flushing/tiling below the declared maximum chunk size.
+        writer.policy['chunk_bytes'] = 4096
+        writer.append_sample(stream, 1., list(map(float, range(700))))
+        writer.end_observation(stream, complete=True, valid=True, reason='closed')
+        writer.end_run({'execution': 'completed'})
+        tiles = [r for r in iter_trace_records(io.BytesIO(output.getvalue())) if r['kind']=='sample_tile']
+        self.assertEqual(len(tiles), 2)
+        self.assertEqual(tiles[0]['offset'], 0)
+        self.assertEqual(tiles[1]['offset'], len(tiles[0]['values'])//8)
+        self.assertEqual(b''.join(t['values'] for t in tiles), struct.pack('<700d', *range(700)))
+
+    def test_physical_footer_does_not_manufacture_semantic_completeness(self):
+        output = io.BytesIO(); writer = FrameWriter(output); writer.finish()
+        with self.assertRaisesRegex(TraceError, 'semantic_incomplete'):
+            list(iter_trace_records(io.BytesIO(output.getvalue())))
+
+    def test_open_observation_cannot_close_run(self):
+        _, writer, _ = self.writer()
+        with self.assertRaises(TraceError):
+            writer.end_run({'execution': 'completed'})
+
+    def test_truncated_diagnostic_is_not_a_complete_run(self):
+        output, writer, stream = self.writer()
+        writer.append_sample(stream, 0., [0.]*17)
+        writer._flush()
+        rows = list(iter_trace_records(io.BytesIO(output.getvalue()), diagnostic=True))
+        self.assertFalse(rows[-1]['physical_complete'])
+        self.assertFalse(rows[-1]['lifecycle_closed'])
+        self.assertIsNone(rows[-1]['scientific_verdict'])

@@ -235,8 +235,8 @@ def _audit_probe(packet: dict[str, Any], trace: Path | None = None) -> dict[str,
     else:
         require(observation["spike_count"] is None and not observation["spikes"], "unknown_spikes_became_zero")
     require(trace is not None, "missing_primary_trace")
-    with trace.open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.reader(stream))
+    from .trace_io import probe_rows
+    rows = list(probe_rows(trace, packet))
     require(bool(rows) and rows[0] == ["time", "stimulus"] + [f"soma{i}" for i in range(len(baseline))], "unknown_trace_schema")
     require(all(len(row) == len(rows[0]) for row in rows[1:]), "ragged_trace")
     try:

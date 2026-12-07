@@ -22,6 +22,8 @@ using namespace NMSDK;
 using namespace NMSDK::TimeLearner;
 using namespace NmsdkWorker;
 struct Job {
+    std::optional<RDK::Recording::RecordingPolicy> recording;
+    QJsonObject recordingEnvelope;
     QJsonObject document;
     ConfiguredNativeTraining configuration;
     QJsonArray profiles;
@@ -32,7 +34,7 @@ struct Job {
 };
 Job Read(const QString& path)
 {
-    Job j;j.document=ReadDocument(path);const auto& d=j.document;
+    Job j;j.document=ReadRecordingDocument(path,j.recording,j.recordingEnvelope);const auto& d=j.document;
     const auto version=Count(d["schema_version"],1,2);
     std::set<QString> fields{"kind","schema_version","owner_class","implementation_id","configuration",
         "profile_archives","optional_modes","calculate_mode","structure_build_mode","maximum_model_ticks","sha256"};
@@ -96,6 +98,10 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
     const bool completed=!solo.isEmpty() && solo["kind"]==QJsonValue("timelearner_completed_state");
     if(!solo.isEmpty())Require(live["boundary"].toObject()["source_solo"].toObject()==solo,"training_live_source_changed");
     for(const auto& record:evidence->Finalize(!completed))artifacts.append(record);
+    const auto phaseStatus=live["post_tune"].toObject()["status"].toString();
+    if(execution=="completed" && (live["status"]==QJsonValue("failed") || live["status"]==QJsonValue("recovery_required") ||
+        live["status"]==QJsonValue("interrupted") || phaseStatus=="failed" || phaseStatus=="recovery_required"))execution="finalization_failed";
+    if(evidence->Recording())for(const auto& record:evidence->Recording()->Close(QString::fromStdString(execution)))artifacts.append(record);
     for(const auto& record:*physicalArtifacts)artifacts.append(record);
     owner->SetConfiguredNativeEvidenceSinks({});
     QJsonValue packagePath(QJsonValue::Null),packageSha(QJsonValue::Null),revision(QJsonValue::Null),outcome(QJsonValue::Null);
@@ -110,7 +116,6 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         packagePath=name;packageSha=solo["sha256"];revision=solo["model_revision"];outcome=solo["training_outcome"];
     } else Require(summary.isEmpty(),"training_live_summary_without_source");
     artifacts.append(Write(output,"finalization.json",live));
-    const auto phaseStatus=live["post_tune"].toObject()["status"].toString();
     const bool recognitionAvailable=execution=="completed" && completed && live["status"]==QJsonValue("completed") &&
         (phaseStatus=="weights_selected" || phaseStatus=="calibrated" || phaseStatus=="search_unresolved" || phaseStatus=="budget_exhausted");
     QJsonValue recognitionPath(QJsonValue::Null),recognitionSha(QJsonValue::Null),recognitionRevision(QJsonValue::Null);
@@ -120,8 +125,6 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         artifacts.append(Write(output,"recognition-model.json",final));
         recognitionPath="recognition-model.json";recognitionSha=final["sha256"];recognitionRevision=final["model_revision"];
     }
-    if(execution=="completed" && (live["status"]==QJsonValue("failed") || live["status"]==QJsonValue("recovery_required") ||
-        live["status"]==QJsonValue("interrupted") || phaseStatus=="failed" || phaseStatus=="recovery_required"))execution="finalization_failed";
     // Keep the exact external request as an artifact, without rewriting it.
     const QString cancelPath=QDir(output).filePath("cancel.request");
     if(QFileInfo::exists(cancelPath)) {
@@ -219,7 +222,8 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
                 {},QJsonValue(QJsonValue::Null),initial["sha256"],0,0,true));
             return 0;
         }
-        auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size());
+        auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size(),recording);
         auto physicalArtifacts=std::make_shared<QJsonArray>();
         auto physicalHashes=std::make_shared<std::set<QString>>();
         ConfiguredNativeEvidenceSinks sinks;
@@ -250,6 +254,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         Require(service.State()==NativeTrainingState::Finished ||
             (job.configuration.composite && service.CompositeSourceBinding().isEmpty()),"training_job_not_at_export_boundary");
         for(const auto& record:evidence->Finalize(stopped))artifacts.append(record);
+        if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
         // Stop measurement delivery, retaining the closed physical saver until
         // the owner reaches its export hook. It runs before history allocation.
         ConfiguredNativeEvidenceSinks closedSinks;closedSinks.onPhysicalModelSnapshot=sinks.onPhysicalModelSnapshot;

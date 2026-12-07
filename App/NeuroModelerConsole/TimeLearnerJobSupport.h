@@ -12,6 +12,7 @@
 #include <cmath>
 #include <functional>
 #include <set>
+#include "../../../Rdk/Core/Utilities/Recording/RecordingSession.h"
 
 namespace NmsdkWorker {
 inline void Require(bool value,const char* why){if(!value)throw std::invalid_argument(why);}
@@ -55,6 +56,19 @@ inline QJsonObject ReadDocument(const QString& path)
 {return ReadNativeJobDocument(path);}
 inline void Keys(const QJsonObject& object,const std::set<QString>& keys)
 {Require(object.size()==int(keys.size()),"job_field_set_mismatch");for(const auto& key:keys)Require(object.contains(key),"job_missing_field");}
+inline QJsonObject ReadRecordingDocument(const QString& path,
+    std::optional<RDK::Recording::RecordingPolicy>& policy,QJsonObject& envelope)
+{
+    const auto document=ReadDocument(path);
+    if(document["kind"]!=QJsonValue("timelearner_recorded_job"))return document;
+    Keys(document,{"kind","schema_version","job","recording","sha256"});
+    Require(document["schema_version"]==QJsonValue(1) && Signed(document)==document,"invalid_recording_envelope");
+    const auto job=Object(document["job"]);
+    Require(Signed(job)==job && job["kind"].toString().startsWith("timelearner_native_"),"invalid_recording_inner_job");
+    policy=RDK::Recording::RecordingPolicy::Decode(Object(document["recording"]));
+    Require(policy->diagnosticComponents.empty(),"addressed_component_recording_not_yet_supported");
+    envelope=document;return job;
+}
 struct ModelScope {
     RDK::UEPtr<RDK::UEnvironment> environment;
     ~ModelScope(){if(auto net=RDK::dynamic_pointer_cast<RDK::UNet>(environment->GetModel()))net->BreakLinks();environment->DestroyModel();}
