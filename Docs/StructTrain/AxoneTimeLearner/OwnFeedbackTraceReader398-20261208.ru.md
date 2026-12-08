@@ -1,3 +1,18 @@
+Принято8.12.2026,20:03UTC. Source qualification398 реально закрыта:
+13 tests_run,0 failures/errors/skipped; natural0/valid/allclosed/noforce
+43.34876с, FT134412337128799763→134412337561774101.
+Proof456B SHA921c3273be2a823577edb8b84f5f9cb91b34f0e6f2a1f40029ad01283b8c178b.
+Проверены13/14 columns, свой actor и peer, вся форма feedback, аналитические
+отдельные/одновременные события, подмены журналов, дробные/rounded/clipped
+edits и last-fixed path. Не вызывались compiler/EXE/neuron models.
+Старые390/392/393 и378 модели/тесты не повторялись. SDK closure неизменна.
+Raw receipts10ф/10529B,manifest4033B
+SHAc7dbed9713a2399e4be1c519da3f19a79ee5a89113c914f8b35d4b81f6ebedc5.
+Это source qualification: actual Native23 traces ещё не прочитаны.
+Следующий шаг — связать этот reader с внешними actor/run/trial/packet,
+нативными observations, physical profiles, joint windows и closed lifecycle.
+Классификация/fullP8 не принимаются данным модулем.
+
 # Независимое чтение собственного feedback одного и двух получателей
 
 Подготовка8.12.2026. own_feedback_trace_reading.py закрывает отдельный пробел

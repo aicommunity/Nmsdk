@@ -1,3 +1,11 @@
+Срез8.12.2026,20:03UTC: independent own-feedback reader398 принят
+13/13 source checks,natural0/allclosed/noforce43.349с. Реальные13/14 columns,
+actor/origin/delivery, trace events и delay edits проверяются без fake padding.
+Это аналитические source fixtures, не новые наблюдения моделей. Full Native23
+reader ещё требует closed lifecycle/Cal390/392/393 и actual physical windows.
+Native396 уже зарегистрирован один раз, ждёт host slot; P6 не меняется.
+См. OwnFeedbackTraceReader398-20261208.ru.md. P7/научнаяP8 ещё впереди.
+
 Срез8.12.2026,19:50UTC: store artifact397 принят53.541с/natural0/allclosed/
 noforce:228 Git blobs,1451 headers,124 inputs,3compile/link/list5 и новый
 backend-bound runtime подтверждены без compiler/EXE/model. Whole394 ранее
