@@ -1,3 +1,13 @@
+## 8.12.2026: runtime388 принят; первый Native23 ожидает host
+
+Whole build388 natural0/allclosed/no force1268.361с: оба TU0/link0/list23.
+Actual artifact reader389 принят53.698с:225 Git blobs/124 inputs/1443headers.
+В Bin опубликован реальный runtime fingerprint и exact records; nonmodel
+preflight391 принят29.759с. Первый контроллер Native23 жив18:11UTC,
+parent13228/FT134412270709702060,worker4088/FT134412270746526733,
+ожидает P6 host/fence,claim ещё отсутствует. Не повторять controller/Native.
+См. [проверенную привязку391](FirstNative23Runtime391-20261208.ru.md).
+Scientific P8 и независимое чтение23 не объявляются выполненными.
 ## 8.12.2026: первый codegen388 и независимый frame reader390
 
 Cal.cpp и полный NativeProbe TU скомпилированы0; link0 и все23 linked IDs.
