@@ -25,8 +25,6 @@ os.environ.update(PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''),GIT_
 sys.path[:0]=[str(OWN),str(SDK/'Scripts/StructTrain/AxoneTimeLearner'),str(SDK)]
 from Scripts.StructTrain.TimeLearner.runtime import source_closure
 from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
-from Scripts.StructTrain.TimeLearner.windows_process import _Windows
-from Scripts.StructTrain.TimeLearner.native_evidence import EvidenceError
 from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
 
 
@@ -83,17 +81,8 @@ def compile_probe():
 
 
 def wait_auxiliaries():
-    windows=_Windows();deadline=time.monotonic()+900;last=[]
-    while True:
-        try:
-            pids=windows.pids(None)
-            assert os.getpid() in pids
-            last=[pid for pid in pids if pid!=os.getpid()]
-            if not last:return dict(all_auxiliaries_closed_naturally=True,last_owned_pids=pids)
-        except EvidenceError as error:
-            if 'incomplete_windows_job_membership' not in str(error):raise
-        assert time.monotonic()<deadline,'metadata_auxiliary_natural_exit_wait_expired'
-        time.sleep(2)
+    from owned_compiler_auxiliaries import wait_nonconsole_auxiliaries
+    return wait_nonconsole_auxiliaries()
 
 
 def worker():
