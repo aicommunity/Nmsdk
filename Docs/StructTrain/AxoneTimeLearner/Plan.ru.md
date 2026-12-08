@@ -1,3 +1,10 @@
+[Первая машинная Cal/runtime380](JointCalibrationRuntime380-20261208.ru.md):
+подготовлен scoped compile двух новых/изменённых TU с неизменными124
+link-inputs base686, профилем361 и lifecycle373. Предусмотрен настоящий
+MSVC sourceDependencies для потреблённых заголовков и inventory23 новых
+целевых checks без исполнения тел. Компиляция ещё не начата; Native23,
+положительный M4 Cal/Test и полная P8 остаются обязательными.
+
 [Source review03 Cal376 закрыт](JointArborThresholdCalibration376-20261208.ru.md):
 естественный process_error1/valid/allclosed без force за3481,986с:
 полный SDK-обход достиг лимита100000 файлов среди исторических Reports,
