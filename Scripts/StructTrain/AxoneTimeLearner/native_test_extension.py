@@ -471,7 +471,8 @@ def build(own, policy, output, executable, cache, source_closure):
                 if line.startswith('  RestoresExactPersistentGraphIntoResetDynamics/')]
     assert sorted(observed) == sorted('RestoresExactPersistentGraphIntoResetDynamics/'+case for case in policy['case_ids'])
     from owned_compiler_auxiliaries import wait_nonconsole_auxiliaries
-    auxiliary = wait_nonconsole_auxiliaries(timeout_seconds=policy['compiler_auxiliary_wait_seconds'])
+    auxiliary = wait_nonconsole_auxiliaries(timeout_seconds=policy['compiler_auxiliary_wait_seconds'],
+                                          observation_path=output/'compiler-auxiliary-timeout.json')
     assert all(record(path) == ref for path, ref in dependencies.items())
     assert all(record(path) == ref for path, ref in deployed.items())
     assert all(record(scope/name) == ref for name, ref in root_scope.items())

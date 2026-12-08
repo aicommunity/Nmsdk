@@ -67,3 +67,19 @@ probe, десять full parent readers или136 tests ради изменен�
 Подготовлен отдельный closed reader для независимой проверки сохранённых
 положительных metadata results. Он не переименовывает отрицательный исход,
 не восстанавливает неизвестную identity7484 и не допускает full P7.
+
+Независимый closed reader e0f8123ed завершился natural0/allclosed без force
+за33,6996511с. Он подтвердил исходные Git blobs,136/136, все10 сохранённых
+binding/capsule и10/18 C++ results, не повторяя compiler, probe и full parent
+readers. Proof2317байт/SHA256
+9e0fe73e73c3967b7582e9899a594855e72d19e388f8dd0abb38aee091348ea6
+сохранён в Attempts/postcal-binding367-closed-review. При этом
+original_whole_qualification_accepted=false и individual identity7484=unknown.
+Сохранённый metadata-probe EXE143872байта имеет SHA256
+0748abe825ef1425e89c7528cfea977b0149a080923ffcc9ec790301e0148aca.
+
+Для действительно следующих новых TU добавлена запись наблюдённых PID,
+image и creation_filetime compiler helpers перед исключением timeout.
+Это улучшает будущую диагностику; прежние source/SDK/owners не меняются,
+имя7484 задним числом не устанавливается. Новый observer ещё должен быть
+проверен в последующем compiler workflow; сам по себе он ничего не принимает.
