@@ -1,0 +1,36 @@
+{
+    "kind":  "axone_accounted_parent_publication_deployment_observation",
+    "schema_version":  1,
+    "observed_utc":  "2026-12-08T10:23:24.3969965Z",
+    "producer_root":  "28c710e1d545d6f470d2fade115a9ef0d831b4a8",
+    "bin_commit":  "83969be242a231ef64eb60c109fcfc4753f4dc3f",
+    "task":  "AX375-Accounted-Catalogue-Publication-n15-01",
+    "phase":  "waiting_for_original319",
+    "processes":  [
+                      {
+                          "pid":  14376,
+                          "creation":  "134411986918572284",
+                          "cpu":  2.953125
+                      },
+                      {
+                          "pid":  12500,
+                          "creation":  "134411986942315849",
+                          "cpu":  1.25
+                      },
+                      {
+                          "pid":  10720,
+                          "creation":  "134411169634910052",
+                          "cpu":  257.75
+                      }
+                  ],
+    "original_identity":  {
+                              "creation_filetime":  "134411169634910052",
+                              "executable":  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                              "pid":  10720
+                          },
+    "original_process_not_adopted":  true,
+    "experiment_created":  false,
+    "capacity_created":  false,
+    "publication_created":  false,
+    "models_executed_by_observer":  false
+}

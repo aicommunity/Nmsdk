@@ -1,3 +1,10 @@
+Актуализация8.12.2026:дочерняя375 приняла12/12 и настоящий read-only handle
+исходной319. На .15 publisher14376/worker12500 ждёт original10720;
+Experiment/квота/publication ещё не созданы. После его terminal gate
+предусмотрены настоящий310/seal/handoff и публикация после Job closure.
+Это не завершение P7. См. AccountedParentPublication375-20261208.ru.md.
+Оригинальные научные P6/P8 и Train не повторять.
+
 Актуализация8.12.2026: полный production TU373 natural0/allclosed без force
 за1125,0174063с:compile0/link0/list10, EXE08907bba, VCTIP4196 natural exit.
 Дочерняя374:34/34 и реальный отказ допуска живой319 до collector; Job55,2378с
