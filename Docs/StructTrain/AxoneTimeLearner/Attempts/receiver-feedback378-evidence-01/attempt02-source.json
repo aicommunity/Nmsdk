@@ -1,0 +1,44 @@
+{
+  "kind": "axone_retained_receiver_feedback_diagnosis_source",
+  "root_commit": "0455b97e7e2107913fc5934a53bb90d3c532a140",
+  "bin_commit": "272770d22c13b642f6f9c7b6e8380c2d0ce29ec6",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/receiver-feedback-378/read-retained-receiver-feedback378.py",
+  "entry_record": {
+    "sha256": "021386c1ff05ac7f9e4d678147810d91b938075c34358e0c037520b525678372",
+    "bytes": 21187
+  },
+  "files": [
+    {
+      "name": "read-retained-receiver-feedback378-02.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/receiver-feedback-378/read-retained-receiver-feedback378.py",
+      "bytes": 21187,
+      "sha256": "021386c1ff05ac7f9e4d678147810d91b938075c34358e0c037520b525678372"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "receiver-feedback378-root-02.pack",
+      "repository_path": "",
+      "bytes": 81639,
+      "sha256": "94011d6b3eee769d12c034f4e3ea664e4b526bdb62fc7c65c37d0d4600879621"
+    },
+    {
+      "name": "receiver-feedback378-bin-02.pack",
+      "repository_path": "Bin",
+      "bytes": 17439,
+      "sha256": "0db10d1febd387870bd3d6e658034161d3b282ef3745b208d7f0a13f81f6a10b"
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-retained-receiver-feedback-diagnosis-v1.json",
+  "policy_record": {
+    "sha256": "55459e55fbcedc02dc9de0f7c56279d6740102f4aa691c6ec0e705921076874d",
+    "bytes": 2661
+  },
+  "models_executed": false
+}
