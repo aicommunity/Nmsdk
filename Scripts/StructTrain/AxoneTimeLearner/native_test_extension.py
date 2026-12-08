@@ -1,0 +1,410 @@
+"""Build a declared test TU against immutable, previously accepted libraries.
+
+This is a composite build, not a new complete SDK. Original build directories
+are inputs only; all compiler/linker outputs and corpus files belong to out.
+No test body, training, calibration or model Calculate is executed here.
+"""
+import ctypes
+from ctypes import wintypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tarfile
+import time
+
+
+def record(path):
+    path = Path(path)
+    with path.open('rb') as stream:
+        return dict(bytes=path.stat().st_size,
+                    sha256=hashlib.file_digest(stream, 'sha256').hexdigest())
+
+
+def read(path, maximum=1024**2):
+    path = Path(path)
+    assert 0 < path.stat().st_size <= maximum
+    return json.loads(path.read_bytes())
+
+
+def save(path, value):
+    raw = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False)+'\n').encode()
+    assert len(raw) <= 8*1024**2
+    with Path(path).open('xb') as stream:
+        stream.write(raw)
+    return record(path)
+
+
+def argv(command):
+    shell = ctypes.WinDLL('shell32', use_last_error=True)
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    parse = shell.CommandLineToArgvW
+    parse.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(ctypes.c_int)]
+    parse.restype = ctypes.POINTER(wintypes.LPWSTR)
+    kernel.LocalFree.argtypes = [ctypes.c_void_p]
+    kernel.LocalFree.restype = ctypes.c_void_p
+    count = ctypes.c_int()
+    pointer = parse(command, ctypes.byref(count))
+    assert pointer
+    try:
+        return [pointer[i] for i in range(count.value)]
+    finally:
+        kernel.LocalFree(ctypes.cast(pointer, ctypes.c_void_p))
+
+
+def git(executable, repository, *arguments):
+    return subprocess.check_output(
+        [str(executable), '--no-optional-locks', '-c', 'gc.auto=0',
+         '-c', 'maintenance.auto=false', '-C', str(repository),
+         '--work-tree='+str(repository), *arguments], creationflags=0x08000000)
+
+
+def files(executable, repository, commit, scope=''):
+    raw = git(executable, repository, 'ls-tree', '-rz', '--full-tree', commit,
+              '--', scope) if scope else git(executable, repository, 'ls-tree', '-rz', '--full-tree', commit)
+    result = {}
+    for row in raw.split(b'\0'):
+        if not row:
+            continue
+        metadata, name = row.split(b'\t', 1)
+        mode, kind, oid = metadata.decode().split()
+        result[name.decode()] = dict(mode=mode, kind=kind, oid=oid)
+    return result
+
+
+def materialize(executable, repository, commit, scope, destination):
+    expected = files(executable, repository, commit, scope)
+    assert expected and all(row['kind'] == 'blob' and row['mode'] in ('100644', '100755')
+                            for row in expected.values())
+    process = subprocess.Popen([str(executable), '-C', str(repository),
+                                'archive', '--format=tar', commit, '--', scope],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               creationflags=0x08000000)
+    observed = {}
+    try:
+        with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
+            for member in archive:
+                if member.isdir():
+                    continue
+                assert member.isfile() and member.name in expected and 0 <= member.size <= 1024**2
+                path = destination / member.name
+                assert path.is_relative_to(destination) and '..' not in path.parts
+                path.parent.mkdir(parents=True, exist_ok=True)
+                raw = archive.extractfile(member).read()
+                oid = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+                assert oid == expected[member.name]['oid'] and member.name not in observed
+                with path.open('xb') as stream:
+                    stream.write(raw)
+                observed[member.name] = record(path)
+        assert process.wait() == 0, process.stderr.read().decode(errors='replace')
+    finally:
+        process.stdout.close()
+        process.stderr.close()
+    assert set(observed) == set(expected)
+    return observed
+
+
+def source_bridge(executable, sdks, output):
+    # Compare committed source blobs, never infer numerical equivalence from
+    # an archive identity or from the serial/parallel control301 alone.
+    base = sdks['main']
+    newer = sdks['new']
+    root_before = files(executable, base, 'HEAD')
+    root_after = files(executable, newer, 'HEAD')
+    root_changes = sorted(p for p in set(root_before) | set(root_after)
+                          if root_before.get(p) != root_after.get(p))
+    assert all(p.startswith(('Docs/', 'Scripts/', 'Tests/')) or p in
+               ('.gitattributes', 'AGENTS.md', 'Bin', 'Libraries/Nmsdk-PulseLib', 'Rdk')
+               for p in root_changes), 'unexpected_root_physics_change'
+    rdk_trees = {name: git(executable, sdk/'Rdk', 'rev-parse', 'HEAD^{tree}').decode().strip()
+                 for name, sdk in sdks.items()}
+    assert len(set(rdk_trees.values())) == 1, 'Rdk_source_tree_changed'
+    local = files(executable, sdks['local']/'Libraries/Nmsdk-PulseLib', 'HEAD')
+    main = files(executable, base/'Libraries/Nmsdk-PulseLib', 'HEAD')
+    changed_local = sorted(p for p in set(local) | set(main) if local.get(p) != main.get(p))
+    assert changed_local == ['Core/TimeLearner/AxoneArchiveLineage.h']
+    new = files(executable, newer/'Libraries/Nmsdk-PulseLib', 'HEAD')
+    changed = sorted(p for p in set(main) | set(new) if main.get(p) != new.get(p))
+    allowed = {'Core/NNeuronAxoneTimeLearner.cpp', 'Core/NNeuronAxoneTimeLearner.h',
+               'Core/TimeLearner/AxoneLocalTraining.cpp', 'Core/TimeLearner/AxoneLocalTraining.h',
+               'Core/TimeLearner/AxoneManagedTraining.cpp', 'Core/TimeLearner/AxoneManagedTraining.h',
+               'Core/TimeLearner/AxonePeerContinuation.h', 'Core/TimeLearner/AxonePrivateMutation.h'}
+    allowed.update('Core/TimeLearner/'+name+suffix for name in
+                   ('AxoneArborInterleavedTraining', 'AxoneArborLocalSequence',
+                    'AxoneArborManagedSequence', 'AxoneArborRecognitionCapture',
+                    'AxoneArborSharedTraining', 'AxoneArborTrainingBinding') for suffix in ('.h', '.cpp'))
+    allowed.add('Core/TimeLearner/AxoneArborFeedbackCohort.inc')
+    assert all(p in allowed or p.startswith('Docs/') for p in changed), 'unexpected_inference_source_change'
+    result = dict(kind='axone_inference_source_bridge', root_changes=root_changes,
+                  main_to_new_changes=[dict(path=p, before=main.get(p), after=new.get(p)) for p in changed],
+                  local_to_main_changes=changed_local, rdk_trees=rdk_trees,
+                  inference_source_blobs_unchanged=True, training_source_unchanged=False,
+                  numerical_cross_runtime_comparison_executed=False,
+                  scientific_P7_admitted=False)
+    save(output, result)
+    return result
+
+
+def resource_admission(output):
+    class Memory(ctypes.Structure):
+        _fields_ = [('length', wintypes.DWORD), ('load', wintypes.DWORD)] + [
+            (name, ctypes.c_ulonglong) for name in ('total', 'available', 'page_total',
+            'page_available', 'virtual_total', 'virtual_available', 'extended')]
+    memory = Memory(); memory.length = ctypes.sizeof(memory)
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.GlobalMemoryStatusEx.argtypes = [ctypes.POINTER(Memory)]
+    assert kernel.GlobalMemoryStatusEx(ctypes.byref(memory))
+    free = shutil.disk_usage(output.parent).free
+    assert memory.available >= 8*1024**3, 'native_extension_memory_admission'
+    assert free >= 33*1024**3, 'native_extension_disk_admission'
+    return dict(available_physical_bytes=memory.available, disk_free_bytes=free,
+                required_memory_with_reserve_bytes=8*1024**3,
+                required_disk_with_reserve_bytes=33*1024**3)
+
+
+def ninja_tokens(text):
+    tokens = []; current = []; i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == '$':
+            i += 1
+            assert i < len(text) and text[i] in (' ', ':', '$'), 'unexpanded_ninja_variable'
+            current.append(text[i])
+        elif ch.isspace():
+            if current:
+                tokens.append(''.join(current)); current = []
+        else:
+            current.append(ch)
+        i += 1
+    if current:
+        tokens.append(''.join(current))
+    return tokens
+
+
+def ninja_value(text):
+    output = []; i = 0
+    while i < len(text):
+        if text[i] == '$':
+            i += 1
+            assert i < len(text) and text[i] in (' ', ':', '$'), 'unexpanded_ninja_link_variable'
+        output.append(text[i]); i += 1
+    return ''.join(output)
+
+
+def link_inputs(build, target, environment):
+    path = build/'build.ninja'
+    assert path.stat().st_size <= 16*1024**2
+    lines = path.read_text().replace('$\n', '').splitlines()
+    selected = []
+    for index, line in enumerate(lines):
+        if not line.startswith('build ') or ': ' not in line:
+            continue
+        outputs, edge = line[6:].split(': ', 1)
+        if str(target).replace('\\', '/').lower() not in [p.replace('\\', '/').lower() for p in ninja_tokens(outputs)]:
+            continue
+        tokens = ninja_tokens(edge)
+        assert tokens[0].startswith('CXX_EXECUTABLE_LINKER__Test_PulseLib_StorageComponents_')
+        dependencies = []
+        for token in tokens[1:]:
+            if token in ('|', '||'):
+                break
+            dependencies.append(token)
+        values = {}
+        for row in lines[index+1:]:
+            if not row.startswith('  '):
+                break
+            key, separator, value = row.strip().partition(' =')
+            assert separator
+            values[key] = value.lstrip()
+        selected.append((dependencies, values))
+    assert len(selected) == 1, 'single_declared_link_edge_required'
+    inputs, values = selected[0]
+    assert inputs and all(p.lower().endswith('.obj') for p in inputs)
+    libraries = argv(ninja_value(values.get('LINK_PATH', '')+' '+values['LINK_LIBRARIES']).strip())
+    paths = [build/Path(p) for p in inputs]
+    search = [build] + [Path(v[len('/libpath:'):]) for v in libraries if v.lower().startswith('/libpath:')]
+    search += [Path(v) for v in environment['LIB'].split(';') if v]
+    resolved = []
+    for value in libraries:
+        if value.lower().endswith('.lib'):
+            path = Path(value)
+            if not path.is_absolute():
+                matches = [directory/path for directory in search if (directory/path).is_file()]
+                assert matches, 'missing_system_link_library:'+value
+                path = matches[0]
+            paths.append(path)
+            resolved.append(str(path))
+        else:
+            assert value.lower().startswith('/libpath:'), 'unexpected_link_response_flag'
+            resolved.append(value)
+    assert all(path.is_file() for path in paths)
+    return inputs, resolved, {str(p): record(p) for p in paths}
+
+
+def compiler_environment(vcvars):
+    # Capture environment in memory only: never publish a complete env dump.
+    environment = dict(os.environ, VSCMD_SKIP_SENDTELEMETRY='1')
+    for variable in ('CL', '_CL_', 'LINK'):
+        environment.pop(variable, None)
+    assert not any(c in str(vcvars) for c in ('%', '!', '&', '\n', '\r', '"'))
+    raw = subprocess.check_output([os.environ['COMSPEC'], '/d', '/c',
+        'call "'+str(vcvars)+'" -vcvars_ver=14.40 >nul && set'],
+        env=environment, creationflags=0x08000000)
+    result = {}
+    for line in raw.decode('mbcs').splitlines():
+        if '=' in line and not line.startswith('='):
+            key, value = line.split('=', 1)
+            result[key.upper()] = value
+    assert result['VCTOOLSVERSION'].startswith('14.40.33807') and result['VSCMD_ARG_TGT_ARCH'] == 'x64'
+    assert 'LIB' in result and 'PATH' in result and not any(v in result for v in ('CL', '_CL_', 'LINK'))
+    return result
+
+
+def run_command(arguments, output, stem, environment, cwd):
+    # subprocess owns argv quoting; compiler alone consumes a response file.
+    assert all('\n' not in str(a) and '\r' not in str(a) for a in arguments)
+    invoked = arguments
+    response = None
+    if Path(arguments[0]).name.lower() == 'cl.exe':
+        rsp = output/(stem+'.rsp')
+        rsp.write_text(subprocess.list2cmdline(arguments[1:])+'\n', encoding='utf-8')
+        invoked = [arguments[0], '@'+str(rsp)]
+        response = record(rsp)
+    with (output/(stem+'.stdout.log')).open('xb') as stdout, (output/(stem+'.stderr.log')).open('xb') as stderr:
+        done = subprocess.run(invoked,
+                              cwd=cwd, env=environment, stdout=stdout, stderr=stderr,
+                              creationflags=0x08000000)
+    return dict(returncode=done.returncode, response=response)
+
+
+def build(own, policy, output, executable, cache, source_closure):
+    admitted = resource_admission(output)
+    output.mkdir(exist_ok=False)
+    scope = output/'source'; scope.mkdir()
+    base = Path(policy['sdk']); build_dir = Path(policy['build'])
+    before = source_closure(base)
+    closure_record = save(output/'base-source-before.json', before)
+    assert before['root']['head'] == policy['compiled_base_root']
+    for name, sdk in policy['source_sdks'].items():
+        for module, expected in policy['source_versions'][name].items():
+            assert git(executable, Path(sdk)/module, 'rev-parse', 'HEAD').decode().strip() == expected
+    source_bridge(executable, {k: Path(v) for k, v in policy['source_sdks'].items()}, output/'source-bridge.json')
+    root_scope = materialize(executable, cache, own['root_commit'], 'Tests/Integration', scope)
+    bin_scope = {}
+    for subtree in policy['corpus_scopes']:
+        bin_scope.update(materialize(executable, cache/'Bin', own['bin_commit'], subtree, scope/'Bin'))
+    save(output/'extension-source-files.json', dict(root=root_scope, Bin=bin_scope))
+    profile = read(Path(policy['compile_profile']['path']))
+    assert record(policy['compile_profile']['path']) == policy['compile_profile']['record']
+    link_profile = read(Path(policy['link_profile']['path']))
+    assert record(policy['link_profile']['path']) == policy['link_profile']['record']
+    assert record(build_dir/'CMakeCache.txt') == profile['cache_record']
+    original = argv(profile['command'])
+    compiler = Path(original[0]); vcvars = Path(policy['vcvars'])
+    source_name = 'Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp'
+    assert Path(original[-1]) == base/source_name
+    assert compiler.resolve() == Path(policy['compiler']).resolve()
+    arguments = [str(compiler)]; corpus_macros = 0; source_arguments = 0
+    for value in original[1:]:
+        low = value.lower()
+        assert not value.startswith('@') and not low.startswith(('/yc', '/yu', '/fa', '/fr'))
+        if low.startswith(('/fo', '/fd')) or low in ('/showincludes', '/fs'):
+            continue
+        assert low not in ('/link', '/ld', '/e', '/ep', '/p', '/zs')
+        if value.startswith('-DNMSDK_AXONE_CORPUS_ROOT='):
+            corpus_macros += 1
+            value = '-DNMSDK_AXONE_CORPUS_ROOT="'+scope.as_posix()+'"'
+        if Path(value) == base/source_name:
+            source_arguments += 1
+            value = str(scope/source_name)
+        arguments.append(value)
+    assert corpus_macros == source_arguments == 1
+    obj = output/'canonical-extension.obj'
+    arguments += ['/Fo'+str(obj), '/Fd'+str(output/'compiler.pdb'),
+                  '/I'+str(base/'Tests/Integration/Libraries'), '/I'+str(base/'Tests/Integration/Support')]
+    old_target = Path(policy['base_runtime'])/'Test_PulseLib_StorageComponents.exe'
+    environment = compiler_environment(vcvars)
+    inputs, libraries, dependencies = link_inputs(build_dir, old_target, environment)
+    replaced = 0; objects = []
+    for value in inputs:
+        if value.replace('\\', '/').endswith('/Test_PulseLib_AxoneCanonicalStudy.cpp.obj'):
+            objects.append(str(obj)); replaced += 1
+        else:
+            objects.append(str(build_dir/Path(value)))
+    assert replaced == 1
+    # Resolve relative .lib inputs before changing the working directory.
+    libraries = [str(build_dir/Path(v)) if v.lower().endswith('.lib') else v for v in libraries]
+    runtime = output/'runtime'; runtime.mkdir()
+    exe = runtime/old_target.name
+    command = link_profile['commands']; assert len(command) == 1
+    pieces = command[0].split(' && ', 2)
+    assert len(pieces) == 3 and pieces[0].lower().endswith(' /c "cd .')
+    link = argv(pieces[1]); assert link[1:3] == ['-E', 'vs_link_exe'] and '--' in link
+    output_switches = set(); responses = 0; directories = 0
+    for index, value in enumerate(link):
+        low = value.lower()
+        if value.startswith('--intdir='):
+            link[index] = '--intdir='+str(output/'link'); directories += 1
+        elif value.startswith('@'):
+            assert value == '@CMakeFiles\\Test_PulseLib_StorageComponents.rsp'
+            link[index] = '@'+str(output/'link-inputs.rsp'); responses += 1
+        else:
+            for prefix, destination in (('/out:', exe), ('/pdb:', output/'extension.pdb'),
+                                        ('/implib:', output/'extension.lib')):
+                if low.startswith(prefix):
+                    link[index] = prefix+str(destination); output_switches.add(prefix)
+    assert output_switches == {'/out:', '/pdb:', '/implib:'} and responses == directories == 1
+    (output/'link').mkdir()
+    (output/'link-inputs.rsp').write_text(subprocess.list2cmdline(objects+libraries)+'\n', encoding='utf-8')
+    save(output/'build-inputs.json', dict(compiler=dict(path=str(compiler), **record(compiler)),
+         vcvars=dict(path=str(vcvars), **record(vcvars)), dependencies=dependencies,
+         compile_arguments=arguments, link_arguments=link, base_source=closure_record))
+    started = time.monotonic()
+    compiled = run_command(arguments, output, 'compile', environment, output)
+    save(output/'compile-result.json', compiled)
+    assert compiled['returncode'] == 0 and obj.is_file(), 'native_TU_compile_failed'
+    linked = run_command(link, output, 'link', environment, output)
+    save(output/'link-result.json', linked)
+    assert linked['returncode'] == 0 and exe.is_file(), 'native_extension_link_failed'
+    deployed = {}
+    for path in Path(policy['base_runtime']).rglob('*'):
+        if not path.is_file() or path.suffix.lower() != '.dll':
+            continue
+        destination = runtime/path.relative_to(policy['base_runtime'])
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, destination)
+        assert record(path) == record(destination)
+        deployed[str(path)] = record(path)
+    assert len(deployed) >= 20
+    with (output/'linked-tests.stdout.log').open('xb') as stdout, (output/'linked-tests.stderr.log').open('xb') as stderr:
+        listed = subprocess.run([str(exe), '--gtest_list_tests', '--gtest_filter=P7PostcalCold/*'],
+                                cwd=runtime, env=environment, stdout=stdout, stderr=stderr,
+                                creationflags=0x08000000)
+    assert listed.returncode == 0, 'linked_inventory_failed'
+    text = (output/'linked-tests.stdout.log').read_text(encoding='utf-8', errors='strict')
+    assert 'P7PostcalCold/AxoneRetainedPostCalColdImport.' in text
+    observed = [line.strip().split('  #', 1)[0] for line in text.splitlines()
+                if line.startswith('  RestoresExactPersistentGraphIntoResetDynamics/')]
+    assert sorted(observed) == sorted('RestoresExactPersistentGraphIntoResetDynamics/'+case for case in policy['case_ids'])
+    from owned_compiler_auxiliaries import wait_nonconsole_auxiliaries
+    auxiliary = wait_nonconsole_auxiliaries(timeout_seconds=policy['compiler_auxiliary_wait_seconds'])
+    assert all(record(path) == ref for path, ref in dependencies.items())
+    assert all(record(path) == ref for path, ref in deployed.items())
+    assert all(record(scope/name) == ref for name, ref in root_scope.items())
+    assert all(record(scope/'Bin'/name) == ref for name, ref in bin_scope.items())
+    assert record(build_dir/'CMakeCache.txt') == profile['cache_record']
+    assert source_closure(base) == before
+    assert sum(p.stat().st_size for p in output.rglob('*') if p.is_file()) <= policy['maximum_output_bytes']
+    return dict(kind='axone_composite_native_test_extension_build', complete=True,
+                root_commit=own['root_commit'], bin_commit=own['bin_commit'],
+                compiled_base_root=policy['compiled_base_root'], base_sdk_unchanged=True,
+                base_build_inputs_unchanged=True, new_native_TU_compiled=True, new_executable_linked=True,
+                actual_cold_import_executed=False, model_calculate_calls=0,
+                test_bodies_executed=False, training_performed=False, calibration_performed=False,
+                full_P7_accepted=False, global_accounted_catalog_supplied=False,
+                linked_cold_import_cases=len(observed), potential_units='arbitrary_model_units',
+                initial_resource_admission=admitted,
+                executable=dict(path=str(exe), **record(exe)), compile_result=compiled,
+                link_result=linked, auxiliary=auxiliary, wall_seconds=time.monotonic()-started)
