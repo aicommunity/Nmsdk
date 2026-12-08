@@ -1,3 +1,19 @@
+Принято8.12.2026,21:10UTC. Own-feedback case reader401 прошёл15/15,
+0 failures/errors/skipped; natural0/valid/allclosed/noforce41.6563119с,
+FT134412377504953675→134412377920514765.
+Proof459B SHAd826764a194028f4f6a61ec550dc13635193df5c3ecdea929d75d22496635859.
+Проверены quiet2/active1/active2, measured negative, все physical delay edits,
+точное дробное состояние peers, native revisions и fresh joint images.
+Различие boundary labels разрешено только по заранее объявленной проекции
+после фактического schema-inspection; физические endpoint maps проверяются.
+Старые модели/Native/компилятор и прежние source suites не повторялись.
+Retained schema inspection и source qualification вместе:20 raw receipt,
+18736B,manifest7553B
+SHA08df369cd04653471e9753597dbbf639ca92930d41140aca0963a61ee3e1fb14.
+Actual Native23 ещё ожидает host slot, его три own-feedback случая ещё
+не прочитаны. Это компонент независимого анализа, не научная fullP8.
+
+
 # Объединённое чтение трёх own-feedback случаев Native23
 
 Подготовка8.12.2026UTC. native23_own_feedback_case_reading.py связывает

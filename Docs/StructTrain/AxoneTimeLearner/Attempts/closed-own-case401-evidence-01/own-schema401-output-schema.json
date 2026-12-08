@@ -1,0 +1,199 @@
+{
+  "comparisons": [
+    {
+      "all_differences_included": true,
+      "difference_count": 4,
+      "differences": [
+        {
+          "after": "path0",
+          "before": "axon_first",
+          "path": [
+            "bindings",
+            0,
+            "source"
+          ]
+        },
+        {
+          "after": "path1",
+          "before": "axon_last",
+          "path": [
+            "bindings",
+            5,
+            "source"
+          ]
+        },
+        {
+          "after": "path0",
+          "before": "axon_first",
+          "path": [
+            "stimulus_ports",
+            0,
+            "id"
+          ]
+        },
+        {
+          "after": "path1",
+          "before": "axon_last",
+          "path": [
+            "stimulus_ports",
+            1,
+            "id"
+          ]
+        }
+      ],
+      "receiver": "r1",
+      "training_paths": [
+        {
+          "bank": "Dendrite1_1",
+          "id": "axon_first",
+          "port": "first",
+          "soma": "Soma1"
+        },
+        {
+          "bank": "Dendrite2_1",
+          "id": "axon_last",
+          "port": "last",
+          "soma": "Soma2"
+        }
+      ]
+    },
+    {
+      "all_differences_included": true,
+      "difference_count": 4,
+      "differences": [
+        {
+          "after": "path0",
+          "before": "axon_Train2_first",
+          "path": [
+            "bindings",
+            0,
+            "source"
+          ]
+        },
+        {
+          "after": "path1",
+          "before": "axon_Train2_last",
+          "path": [
+            "bindings",
+            5,
+            "source"
+          ]
+        },
+        {
+          "after": "path0",
+          "before": "axon_Train2_first",
+          "path": [
+            "stimulus_ports",
+            0,
+            "id"
+          ]
+        },
+        {
+          "after": "path1",
+          "before": "axon_Train2_last",
+          "path": [
+            "stimulus_ports",
+            1,
+            "id"
+          ]
+        }
+      ],
+      "receiver": "r2",
+      "training_paths": [
+        {
+          "bank": "Dendrite1_1",
+          "id": "axon_Train2_first",
+          "port": "Train2_first",
+          "soma": "Soma1"
+        },
+        {
+          "bank": "Dendrite2_1",
+          "id": "axon_Train2_last",
+          "port": "Train2_last",
+          "soma": "Soma2"
+        }
+      ]
+    }
+  ],
+  "joint_bindings": {
+    "dataset": "DatasetMatrix",
+    "receivers": [
+      {
+        "id": "r1",
+        "paths": [
+          {
+            "id": "path0",
+            "membrane": "Dendrite1_1",
+            "port": "first",
+            "soma": "Soma1",
+            "source_endpoint": "section_output"
+          },
+          {
+            "id": "path1",
+            "membrane": "Dendrite2_1",
+            "port": "last",
+            "soma": "Soma2",
+            "source_endpoint": "section_output"
+          }
+        ],
+        "receiver": "Neuron"
+      },
+      {
+        "id": "r2",
+        "paths": [
+          {
+            "id": "path0",
+            "membrane": "Dendrite1_1",
+            "port": "Train2_first",
+            "soma": "Soma1",
+            "source_endpoint": "section_output"
+          },
+          {
+            "id": "path1",
+            "membrane": "Dendrite2_1",
+            "port": "Train2_last",
+            "soma": "Soma2",
+            "source_endpoint": "section_output"
+          }
+        ],
+        "receiver": "TrainingReceiver2"
+      }
+    ],
+    "tree": "Axon"
+  },
+  "joint_stimulus": {
+    "amplitude": 1,
+    "begin_s": 0,
+    "end_s": 0.3,
+    "end_tick": 600,
+    "expected_source_ticks": [
+      20,
+      180
+    ],
+    "frequency_hz": 2000,
+    "maximum_recorded_events": 200000,
+    "maximum_samples": 200001,
+    "maximum_scalar_samples": 16000000,
+    "output_event_threshold": 0.5,
+    "pulse_width_s": 0.001,
+    "run_id": "interleaved_fixture_joint",
+    "signals_per_sample": 13,
+    "source_isi_s": [
+      0.01,
+      0.08
+    ],
+    "trial_id": "packet_0"
+  },
+  "joint_tree_keys": [
+    "canonical_encoding",
+    "diagnostics",
+    "kind",
+    "model",
+    "schema_version",
+    "sha256",
+    "valid"
+  ],
+  "models_executed": false,
+  "old_native_outcome_not_reassessed": true,
+  "raw_inputs_unchanged": true
+}
