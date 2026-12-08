@@ -1,0 +1,56 @@
+{
+  "actual_cold_import_verified": false,
+  "actual_python_parents_verified": 10,
+  "compiler_profile": {
+    "cache_path": "C:\\Projects\\nmsdk-axone-builds\\b80d969b-main-peer-host-release-01\\CMakeCache.txt",
+    "cache_record": {
+      "bytes": 43756,
+      "sha256": "9a39c63b711283f03219e90f2630b7022b481eb13aaded26a94ddd4e6d0c7f6c"
+    },
+    "compiler": {
+      "bytes": 851936,
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+      "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+    },
+    "qt_core": {
+      "bytes": 6023664,
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+    },
+    "qt_link_library": {
+      "bytes": 2965236,
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Core.lib",
+      "sha256": "745b11319d24cac1d2427ffb52bdba6aed7ad51fc1b62e7d8f7aaecbd54b360c"
+    },
+    "vcvars": {
+      "bytes": 39,
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+      "sha256": "6b516d8fcf543c14b2d861e1f45661e0029230fe0dc48e86ce78522801822209"
+    }
+  },
+  "compiler_scope": "QtCore_metadata_probe_only",
+  "complete": false,
+  "cpp_probe": {
+    "actual_parents": 10,
+    "cold_import_verified": false,
+    "complete": true,
+    "loaded_qt_core": "C:/Qt/5.15.2/msvc2019_64/bin/Qt5Core.dll",
+    "models_executed": false,
+    "p7_parent_admitted": false,
+    "refusals": 18
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-postcal-import359.py\", line 167, in worker\n    result['cpp_probe']=cpp;result['auxiliary_closure']=wait_auxiliaries()\n                                                        ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-postcal-import359.py\", line 95, in wait_auxiliaries\n    assert time.monotonic()<deadline,'metadata_auxiliary_natural_exit_wait_expired'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: metadata_auxiliary_natural_exit_wait_expired\n",
+  "finished": true,
+  "full_P7_accepted": false,
+  "kind": "axone_retained_postcal_import_source_qualification",
+  "models_executed": false,
+  "native_recorder_translation_unit_compiled": false,
+  "numeric_trace_audit_repeated": false,
+  "p7_parent_admitted": false,
+  "python_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 18
+  }
+}

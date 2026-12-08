@@ -1,3 +1,10 @@
+[Импорт359](RetainedPostCalImport359-20261208.ru.md): Python18/18,
+actual10 metadata parents и C++10/18 пройдены. Общий owner359 отрицателен
+из-за ожидания auxiliaries/принудительного закрытия только vctip; результаты
+сохраняются для заключительного read-only review без повторов. Console fix360
+принят actual Windows/natural0/allclosed47,231853с. Полный native TU/runtime,
+реальный cold import и общий accounted catalog310/16740 ещё обязательны.
+
 [Состояния post-Cal358](RetainedPostCalState358-20261208.ru.md): приняты20/20
 проверок, включая настоящие закрытые документы355 и все10 g06 родителей.
 На .15 порождены10 воспроизводимых state configs и index; Job естественный
