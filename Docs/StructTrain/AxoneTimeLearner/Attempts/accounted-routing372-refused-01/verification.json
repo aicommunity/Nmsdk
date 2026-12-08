@@ -1,0 +1,27 @@
+{
+  "actual310_catalogue_generated": false,
+  "calibration_performed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-accounted-routing372.py\", line 125, in worker\n    assert tested.testsRun==policy['expected_source_tests']==sum(counts.values()) and not tested.failures and not tested.errors and not tested.skipped\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "full_P7_accepted": false,
+  "kind": "axone_accounted_parent_routing_qualification",
+  "models_executed": false,
+  "original_unknown_auxiliary_preserved": true,
+  "production_Native_executed": false,
+  "source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": {
+      "test_accounted_parent_catalog": 20,
+      "test_accounted_parent_routing": 34,
+      "test_retained_p7_parent": 14,
+      "test_retained_postcal_p7_parent": 16,
+      "test_robustness_batch_reader": 33,
+      "test_robustness_native_contract": 24
+    },
+    "tests_run": 141
+  },
+  "training_repeated": false
+}

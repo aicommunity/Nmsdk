@@ -16,10 +16,10 @@ assert socket.gethostname().upper()=='AQUA3060'
 sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1')
-OLD=C/'postcal-binding367-source-01';OWN=C/'accounted-routing372-source-01'
+OLD=C/'postcal-binding367-source-01';OWN=C/'accounted-routing372-source-02'
 SOURCE=OWN/'source';AX=SOURCE/'Scripts/StructTrain/AxoneTimeLearner'
-META=C/'accounted-routing372-git-01';OUT=D/'Reviews/accounted-routing372-01'
-OWNER=C/'accounted-routing372-owner-01'
+META=C/'accounted-routing372-git-02';OUT=D/'Reviews/accounted-routing372-02'
+OWNER=C/'accounted-routing372-owner-02'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''),GIT_NO_LAZY_FETCH='1',AXONE_READER_SOURCE_ROOT=str(SOURCE))
 sys.path.insert(0,str(SDK))
@@ -63,6 +63,17 @@ def declaration():
     assert subprocess.check_output([str(GIT),'-C',str(META),'rev-parse',own['root_commit']+':Bin'],creationflags=0x08000000).decode().strip()==own['bin_commit']
     policy=read(OWN/'protocol.json');assert policy['kind']=='axone_accounted_parent_routing_qualification_protocol'
     assert policy['schema_version']==1 and policy['model_execution_allowed'] is False
+    previous=policy['previous_python_observation']
+    for key in ('proof','owner','log'):
+        ref=previous[key];assert record(ref['path'])=={k:ref[k] for k in ('bytes','sha256')}
+    prior=read(previous['proof']['path']);prior_owner=read(previous['owner']['path']);job=prior_owner['owned_job']
+    assert prior['finished'] and not prior['complete'] and prior_owner['finished'] and not prior_owner['complete']
+    assert job['execution']=='process_error' and job['validity']=='valid' and job['returncode']==1
+    assert job['all_processes_closed'] and not job['descendants_terminated']
+    assert prior['source_tests']==dict(tests_run=141,failures=0,errors=0,skipped=0,suites={
+        'test_accounted_parent_catalog':20,'test_accounted_parent_routing':34,'test_retained_p7_parent':14,
+        'test_retained_postcal_p7_parent':16,'test_robustness_native_contract':24,'test_robustness_batch_reader':33})
+    assert 'tested.testsRun' in prior['error'] and 'cpp_probe' not in prior
     proof=D/'Reviews/postcal-binding367-closed-review-01/verification.json'
     assert record(proof)==policy['closed_projection_review'];assert read(proof)['complete']
     old=read(OLD/'source.json');assert old['root_commit']=='0876b31443b08f9822a10947f12544d60a5326d1'
@@ -72,7 +83,7 @@ def declaration():
         destination=OWN/row['name'];destination.parent.mkdir(parents=True,exist_ok=True)
         with destination.open('xb') as stream:stream.write(source.read_bytes())
     for row in own['files']:
-        if row['name'] in ('qualify-accounted-routing372.py','Register-AxoneOwnedPipeline.ps1'):continue
+        if row['workspace_path']==own['workspace_path'] or row['name']=='Register-AxoneOwnedPipeline.ps1':continue
         destination=SOURCE/row['workspace_path'];destination.parent.mkdir(parents=True,exist_ok=True)
         destination.write_bytes((OWN/row['name']).read_bytes())
     sys.path[:0]=[str(AX),str(SOURCE)]
@@ -142,6 +153,7 @@ def worker():
         assert source_closure(SDK)==before and record(actual)==policy['actual210_progress_inventory']
         assert sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())<=policy['maximum_output_bytes']
         state.update(complete=True,producer_root=own['root_commit'],compiled_sdk_unchanged=True,source_tests_only=True,
+            previous_141_passed_with_20_duplicate_imported_fixture_tests=True,previous_whole_qualification_accepted=False,
             full_production_TU_actual310_catalogue_and_scientific_P7_still_required=True)
     except Exception:state['error']=traceback.format_exc()
     state['finished']=True;save(OUT/'verification.json',state)
@@ -153,7 +165,7 @@ def main():
     assert not sys.argv[1:];own=read(OWN/'source.json');assert record(__file__)==own['entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_accounted_parent_routing_owner',complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'accounted-routing372-job-01',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'accounted-routing372-job-02',
             memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=1800) as owned:job=owned.wait()
         state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**record(OUT/'verification.json'))
         state['complete']=natural(job) and read(OUT/'verification.json')['complete']

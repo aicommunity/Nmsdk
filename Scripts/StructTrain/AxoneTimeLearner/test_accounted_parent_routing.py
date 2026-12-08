@@ -12,7 +12,8 @@ import bind_robustness_batches as b
 import retained_p7_parent as retained
 import robustness_native_contract as native
 import robustness_runtime_projection as runtime
-from test_accounted_parent_catalog import AccountedCatalogue, pointer
+import test_accounted_parent_catalog as catalogue_fixture
+from test_accounted_parent_catalog import pointer
 from test_retained_p7_parent import declaration as composite_declaration
 
 
@@ -34,7 +35,7 @@ class AccountedRouting(unittest.TestCase):
         cls.selection=native.selectors(cls.files.__getitem__)
         cls.shared=[native.canonical_record(name,(cls.source/name).read_bytes()) for name in native.OWN]
         cls.recipes=[native.recipe(cls.load,cls.shared,i,cls.selection) for i in range(66)]
-        AccountedCatalogue.setUpClass();cls.catalogue=AccountedCatalogue.fixture
+        catalogue_fixture.AccountedCatalogue.setUpClass();cls.catalogue=catalogue_fixture.AccountedCatalogue.fixture
 
     @classmethod
     def load(cls,name):return cls.files[name] if name in cls.files else (cls.source/name).read_bytes()
