@@ -204,8 +204,8 @@ def main():
     inputs = b.source_inputs(source)
     reader = b.h.load('P7_resource_parent_reader', source/(b.h.SCRIPTS+'Analyze-Server15RobustnessBatch.py'))
     codec = b.h.load('P7_resource_codec', source/(b.h.SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
-    parents = [b.resolve_parent(data, item, inputs, seal, codec, reader) for item in request['parents']]
-    bound = b.declaration_files(parents, inputs, request['scope'])
+    import bound_p7_authoring as authoring
+    parents, bound, catalogue_gate = authoring.bind_request(data, request, inputs, seal, codec, reader)
     import robustness_native_contract as native
     shared = [native.canonical_record(name, b.h.member(source, name).read_bytes()) for name in native.OWN]
     files = projection_files(bound, lambda name: b.h.member(source, name).read_bytes(), shared,
@@ -214,6 +214,10 @@ def main():
          policy['capability_record'] == file_record(pool.directory/'capability.json') and source_closure(source) == closure, 'source_or_registry_changed')
     for item, parent in zip(request['parents'], parents):
         need(b.resolve_parent(data, item, inputs, seal, codec, reader) == parent, 'parent_changed_during_projection')
+    authoring.unchanged(catalogue_gate)
+    need(inputs == b.source_inputs(source) and request_raw == args.request.read_bytes() and
+         policy['capability_record'] == file_record(pool.directory/'capability.json') and source_closure(source) == closure,
+         'source_or_registry_changed_after_full_parent_recheck')
     output.mkdir()
     for name, raw in files.items():
         path = output/name;path.parent.mkdir(parents=True, exist_ok=True)

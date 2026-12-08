@@ -20,6 +20,7 @@ OWN = [h.SCRIPTS+name for name in (
     'robustness_native_contract.py', 'bind_robustness_batches.py', 'robustness_batch_reader.py',
     'robustness_parent_corpus.py',
     'accounted_parent_catalog.py', 'accounted_parent_collection.py',
+    'bound_p7_authoring.py', 'accounted_parent_publication.py',
     'peer_main_evaluation.py', 'peer_main_queue.py', 'peer_main_pipeline_queue.py', 'peer_main_technical_closure.py',
     'retained_p7_parent.py',
     'retained_postcal_p7_parent.py', 'retained_postcal_import.py', 'retained_postcal_state.py', 'retained_postcal_parent.py',
