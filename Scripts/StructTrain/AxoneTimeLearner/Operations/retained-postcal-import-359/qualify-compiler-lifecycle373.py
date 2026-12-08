@@ -16,8 +16,8 @@ assert socket.gethostname().upper()=='AQUA3060'
 sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1')
-OWN=C/'compiler-lifecycle373-source-01';META=C/'compiler-lifecycle373-git-01'
-OUT=D/'Reviews/compiler-lifecycle373-01';OWNER=C/'compiler-lifecycle373-owner-01'
+OWN=C/'compiler-lifecycle373-source-02';META=C/'compiler-lifecycle373-git-02'
+OUT=D/'Reviews/compiler-lifecycle373-02';OWNER=C/'compiler-lifecycle373-owner-02'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''),GIT_NO_LAZY_FETCH='1')
 sys.path[:0]=[str(OWN),str(SDK)]
@@ -60,7 +60,10 @@ def declaration():
     assert record(OWN/'protocol.json')==own['policy_record']
     assert subprocess.check_output([str(GIT),'-C',str(META),'rev-parse',own['root_commit']+':Bin'],creationflags=0x08000000).decode().strip()==own['bin_commit']
     policy=read(OWN/'protocol.json');assert policy['kind']=='axone_compiler_lifecycle_qualification_protocol'
-    assert policy['expected_source_tests']==8 and policy['compiler_execution_allowed'] is False
+    assert policy['expected_source_tests']==11 and policy['compiler_execution_allowed'] is False
+    for ref in policy['previous_refusal'].values():assert record(ref['path'])=={k:ref[k] for k in ('bytes','sha256')}
+    prior=read(policy['previous_refusal']['owner']['path']);job=prior['owned_job']
+    assert prior['finished'] and not prior['complete'] and job['returncode']==1 and job['all_processes_closed'] and not job['descendants_terminated']
     return own,policy
 
 
@@ -77,7 +80,7 @@ def worker():
         tested=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
         (OUT/'source-tests.log').write_bytes(stream.getvalue().encode())
         state['source_tests']=dict(tests_run=tested.testsRun,failures=len(tested.failures),errors=len(tested.errors),skipped=len(tested.skipped))
-        assert tested.testsRun==8 and not tested.failures and not tested.errors and not tested.skipped
+        assert tested.testsRun==11 and not tested.failures and not tested.errors and not tested.skipped
         profile=policy['compiler_environment_record'];compiler=Path(policy['compiler']['path'])
         assert record(compiler)=={k:policy['compiler'][k] for k in ('bytes','sha256')}
         environment=extension.saved_compiler_environment(profile,compiler,OUT)
@@ -109,7 +112,7 @@ def main():
     assert not sys.argv[1:];own=read(OWN/'source.json');assert record(__file__)==own['entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_compiler_lifecycle_qualification_owner',complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'compiler-lifecycle373-job-01',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'compiler-lifecycle373-job-02',
             memory_bytes=512*1024**2,maximum_processes=8,maximum_wall_seconds=600) as owned:job=owned.wait()
         state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**record(OUT/'verification.json'))
         state['complete']=natural(job) and read(OUT/'verification.json')['complete']

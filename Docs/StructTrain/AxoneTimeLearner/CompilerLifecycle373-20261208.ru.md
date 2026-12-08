@@ -33,3 +33,23 @@ vcpkg/Ninja не запускается. Прежняя ветвь получе�
 EXE361 и metadata probe372-02 ради упаковки не пересобираются. Наличие
 compile/link и списка cold10 не означает повторного cold10, законченного
 каталога310 или полного научного P7. Живые P6/P8 не меняются.
+
+## Сохранённый отказ реального наблюдения01
+
+373-01 выполнил8/8 без failures/errors/skips, но реальный fault-child
+выявил PermissionError/WinError5 в QueryFullProcessImageNameW. Исходная
+ошибка и ошибка observer обе сохранены. Job25,5703997с завершился
+process_error1/allclosed естественно, без force. Компилятора/модели не было;
+whole qualification не принята. Байты — Attempts/compiler-lifecycle373-refused-01.
+
+Observer переработан на удерживаемые kernel handles: установленная identity
+повторно не запрашивается, handle остаётся до natural exit, ошибки query
+фиксируются с PID и повторяются в рамках исходного deadline. Недоступное имя
+не объявляется conhost или успешно закрытым процессом. Persistent unknown
+приводит к отрицательному timeout с наблюдениями. Смена/повтор PID не
+подменяет identity удерживаемого процесса. Три новые fixtures проверяют
+одноразовый query, transient error и запрет повышения persistent unknown.
+
+Протоколv2 требует11 tests и тот же настоящий fault-child в отдельных
+source/output/owner/Job/private Git02. Старый отказ01 сохраняется; никакие
+научные расчёты и прежние компиляции не повторяются. Приёмка02 ещё не заявлена.

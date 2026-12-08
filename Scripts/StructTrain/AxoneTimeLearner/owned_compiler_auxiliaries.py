@@ -49,43 +49,57 @@ def wait_nonconsole_auxiliaries(timeout_seconds=900, observation_path=None):
     open_process.argtypes=[ctypes.c_ulong,ctypes.c_int,ctypes.c_ulong]
     open_process.restype=ctypes.c_void_p
     expected=Path(os.environ['SystemRoot'])/'System32/conhost.exe'
-    deadline=time.monotonic()+timeout_seconds;consoles={};observed={};other=[]
-    while True:
-        try:
-            pids=windows.pids(None)
-            if os.getpid() not in pids:raise RuntimeError('own_worker_missing_from_current_job')
-            other=[]
-            for pid in pids:
-                if pid==os.getpid():continue
-                handle=open_process(0x1000|0x100000,False,pid)
-                if not handle:
-                    if pid not in windows.pids(None):continue
-                    raise ctypes.WinError(ctypes.get_last_error())
-                try:
-                    try:identity=windows.identity(handle)
-                    except OSError:
-                        if windows.wait(handle,0)==0:continue
-                        raise
-                    if os.path.samefile(identity['executable'],expected):
-                        consoles[pid]=dict(pid=pid,**identity)
+    deadline=time.monotonic()+timeout_seconds;consoles={};observed={};other=[];active={};query_errors={}
+    def failed_query(pid,error):
+        key=(pid,type(error).__name__,getattr(error,'winerror',None))
+        if key not in query_errors:query_errors[key]=dict(pid=pid,error_type=type(error).__name__,message=str(error),attempts=0)
+        query_errors[key]['attempts']+=1
+    try:
+        while True:
+            try:
+                pids=windows.pids(None)
+                if os.getpid() not in pids:raise RuntimeError('own_worker_missing_from_current_job')
+                other=[]
+                for pid in pids:
+                    if pid==os.getpid() or pid in active:continue
+                    handle=open_process(0x1000|0x100000,False,pid)
+                    if handle:active[pid]=dict(handle=handle,identity=None)
                     else:
-                        row=dict(pid=pid,**identity);other.append(row)
-                        observed[(pid,identity['creation_filetime'])]=row
-                finally:windows.close(handle)
-            if not other:
-                return dict(all_nonconsole_auxiliaries_closed_naturally=True,
-                    console_hosts_deferred_to_enclosing_owned_worker=list(consoles.values()),
-                    observed_nonconsole_auxiliary_identities=list(observed.values()),
-                    entire_job_closure_still_required=True,processes_terminated_by_this_helper=False)
-        except EvidenceError as error:
-            if 'incomplete_windows_job_membership' not in str(error):raise
-        if time.monotonic()>=deadline:
-            if observation_path is not None:
-                document=dict(kind='axone_compiler_auxiliary_wait_expired',worker_pid=os.getpid(),
-                    observed_nonconsole_auxiliary_identities=list(observed.values()),
-                    last_nonconsole_auxiliaries=other,console_hosts_deferred_to_enclosing_owned_worker=list(consoles.values()),
-                    identities_captured_from_retained_process_handles=True,processes_terminated_by_this_helper=False)
-                with Path(observation_path).open('x',encoding='utf-8',newline='\n') as stream:
-                    json.dump(document,stream,indent=2,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
-            raise RuntimeError('compiler_nonconsole_auxiliary_natural_exit_wait_expired')
-        time.sleep(.1)
+                        error=ctypes.WinError(ctypes.get_last_error())
+                        if pid in windows.pids(None):
+                            failed_query(pid,error);other.append(dict(pid=pid,identity_unavailable=True))
+                for pid,item in list(active.items()):
+                    handle=item['handle'];status=windows.wait(handle,0)
+                    if status==0:
+                        windows.close(handle);del active[pid];continue
+                    if status!=258:raise ctypes.WinError(ctypes.get_last_error())
+                    if item['identity'] is None:
+                        try:item['identity']=windows.identity(handle)
+                        except OSError as error:
+                            # A retained handle prevents PID reuse. An image query
+                            # can fail during process exit before its handle signals;
+                            # retry observation without inventing an executable name.
+                            failed_query(pid,error);other.append(dict(pid=pid,identity_unavailable=True));continue
+                    identity=item['identity'];row=dict(pid=pid,**identity)
+                    if os.path.samefile(identity['executable'],expected):consoles[(pid,identity['creation_filetime'])]=row
+                    else:
+                        other.append(row);observed[(pid,identity['creation_filetime'])]=row
+                if not other:
+                    return dict(all_nonconsole_auxiliaries_closed_naturally=True,
+                        console_hosts_deferred_to_enclosing_owned_worker=list(consoles.values()),
+                        observed_nonconsole_auxiliary_identities=list(observed.values()),identity_query_errors=list(query_errors.values()),
+                        entire_job_closure_still_required=True,processes_terminated_by_this_helper=False)
+            except EvidenceError as error:
+                if 'incomplete_windows_job_membership' not in str(error):raise
+            if time.monotonic()>=deadline:
+                if observation_path is not None:
+                    document=dict(kind='axone_compiler_auxiliary_wait_expired',worker_pid=os.getpid(),
+                        observed_nonconsole_auxiliary_identities=list(observed.values()),identity_query_errors=list(query_errors.values()),
+                        last_nonconsole_auxiliaries=other,console_hosts_deferred_to_enclosing_owned_worker=list(consoles.values()),
+                        identities_captured_from_retained_process_handles=True,processes_terminated_by_this_helper=False)
+                    with Path(observation_path).open('x',encoding='utf-8',newline='\n') as stream:
+                        json.dump(document,stream,indent=2,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
+                raise RuntimeError('compiler_nonconsole_auxiliary_natural_exit_wait_expired')
+            time.sleep(.1)
+    finally:
+        for item in active.values():windows.close(item['handle'])

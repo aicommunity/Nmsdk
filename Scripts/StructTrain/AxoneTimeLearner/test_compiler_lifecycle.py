@@ -3,8 +3,9 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import native_test_extension as extension
 import owned_compiler_auxiliaries as auxiliary
@@ -77,6 +78,47 @@ class CompilerLifecycle(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary,patch.dict(os.environ,{'CL':'bad','_CL_':'bad','LINK':'bad'}):
             reference,compiler,output=self.profile(Path(temporary));result=extension.saved_compiler_environment(reference,compiler,output)
             self.assertTrue(all(key not in result for key in ('CL','_CL_','LINK')))
+
+    def observe_fixture(self,identity,close_at,timeout,output=None):
+        phase={'value':0};backend=Mock();backend.pids.return_value=[999,42]
+        backend.wait.side_effect=lambda handle,delay:0 if phase['value']>=close_at else 258
+        backend.identity.side_effect=identity
+        kernel=SimpleNamespace(OpenProcess=Mock(return_value=12345))
+        def sleep(seconds):phase['value']+=1
+        with patch.object(auxiliary,'_Windows',return_value=backend),patch.object(auxiliary.ctypes,'WinDLL',return_value=kernel),\
+             patch.object(auxiliary.os,'getpid',return_value=999),patch.object(auxiliary.os.path,'samefile',return_value=False),\
+             patch.object(auxiliary.time,'monotonic',side_effect=lambda:phase['value']),patch.object(auxiliary.time,'sleep',side_effect=sleep):
+            value=auxiliary.wait_nonconsole_auxiliaries(timeout,output)
+        return value,backend,kernel
+
+    def test_09_retained_identity_is_not_queried_again_during_exit(self):
+        identity=dict(executable='fixture-cl.exe',creation_filetime='1234')
+        value,backend,kernel=self.observe_fixture(lambda handle:identity,1,10)
+        self.assertEqual(value['observed_nonconsole_auxiliary_identities'],[dict(pid=42,**identity)])
+        backend.identity.assert_called_once_with(12345);backend.close.assert_called_once_with(12345)
+        kernel.OpenProcess.assert_called_once()
+
+    def test_10_transient_identity_error_retries_the_same_retained_handle(self):
+        identities=iter([PermissionError('declared transient query failure'),dict(executable='fixture-cl.exe',creation_filetime='1234')])
+        def identity(handle):
+            value=next(identities)
+            if isinstance(value,Exception):raise value
+            return value
+        value,backend,kernel=self.observe_fixture(identity,2,10)
+        self.assertEqual(backend.identity.call_count,2);kernel.OpenProcess.assert_called_once()
+        self.assertEqual(value['identity_query_errors'][0]['pid'],42)
+        self.assertTrue(value['all_nonconsole_auxiliaries_closed_naturally'])
+
+    def test_11_persistent_unknown_identity_cannot_be_promoted_to_closed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output=Path(temporary)/'observation.json'
+            def identity(handle):raise PermissionError('declared persistent query failure')
+            with self.assertRaisesRegex(RuntimeError,'compiler_nonconsole_auxiliary_natural_exit_wait_expired'):
+                self.observe_fixture(identity,100,1,output)
+            value=json.loads(output.read_bytes())
+            self.assertEqual(value['last_nonconsole_auxiliaries'],[dict(pid=42,identity_unavailable=True)])
+            self.assertEqual(value['observed_nonconsole_auxiliary_identities'],[])
+            self.assertFalse(value['processes_terminated_by_this_helper'])
 
 
 if __name__=='__main__':unittest.main()
