@@ -10,6 +10,7 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
+import time
 import traceback
 
 assert socket.gethostname().upper()=='AQUA3060'
@@ -17,8 +18,8 @@ sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1');CACHE=C.parent/'nmsdk-axone-timelearner'
 OLD=C/'joint-calibration376-source-01';RETAINED=D/'Reviews/joint-calibration376-01'
-OWN=C/'joint-calibration376-closed-review-source-02';OUT=D/'Reviews/joint-calibration376-closed-review-02'
-OWNER=C/'joint-calibration376-closed-review-owner-02'
+OWN=C/'joint-calibration376-closed-review-source-03';OUT=D/'Reviews/joint-calibration376-closed-review-03'
+OWNER=C/'joint-calibration376-closed-review-owner-03'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''),GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0')
 sys.path.insert(0,str(SDK))
@@ -72,16 +73,25 @@ class Blobs:
         finally:self.errors.close()
 
 
-def namespace():
+def progress(phase,**values):
+    raw=(json.dumps(dict(phase=phase,**values),sort_keys=True)+'\n').encode();assert len(raw)<16384
+    temp=OUT/'progress.tmp';temp.write_bytes(raw);os.replace(temp,OUT/'progress.json')
+
+
+def namespace(phase):
     # Current reader boundaries, NOT a reconstruction of a missing old snapshot.
-    digest=hashlib.sha256();count=0;total=0
+    digest=hashlib.sha256();count=0;total=0;last=0.
     for folder,dirs,files in os.walk(SDK):
         dirs[:]=sorted(d for d in dirs if d!='.git')
         assert '__pycache__' not in dirs,'frozen_sdk_bytecode_namespace'
         for name in sorted(files):
             if name=='.git':continue
-            path=Path(folder)/name;assert path.suffix!='.pyc';row=rec(path)
+            path=Path(folder)/name;assert path.suffix!='.pyc'
+            size=path.stat().st_size;assert count<100000 and total+size<=8*1024**3
             relative=path.relative_to(SDK).as_posix()
+            if time.monotonic()-last>=1.:
+                progress(phase,files=count,bytes=total,current_file=relative,current_file_bytes=size);last=time.monotonic()
+            row=rec(path)
             digest.update((relative+'\0'+str(row['bytes'])+'\0'+row['sha256']+'\n').encode())
             count+=1;total+=row['bytes'];assert count<=100000 and total<=8*1024**3
     return dict(files=count,bytes=total,sha256=digest.hexdigest())
@@ -132,9 +142,11 @@ def worker():
             for row in original['files']:
                 assert rec(OLD/row['name'])=={k:row[k] for k in ('bytes','sha256')}
                 assert (OLD/row['name']).read_bytes()==root.get(original['root_commit'],row['workspace_path'])
+            progress('current_sdk_git_closure_before')
             before=source_closure(SDK);assert before['root']['head']=='686dbaf1267f2844f9eab939038617f0e9f7ae5c'
-            ns=namespace();source=RETAINED/'source';records=read(RETAINED/'source-records.json')['records']
-            for name,reference in records.items():
+            ns=namespace('sdk_namespace_before');source=RETAINED/'source';records=read(RETAINED/'source-records.json')['records']
+            for ordinal,(name,reference) in enumerate(records.items()):
+                if ordinal%25==0:progress('retained_source_git_blobs',done=ordinal,total=len(records),current_file=name)
                 path=source/name;assert rec(path)==reference
                 if name.startswith('Bin/'):raw=bin.get(original['bin_commit'],name[4:])
                 elif name.startswith('Libraries/Nmsdk-PulseLib/'):raw=pulse.get(original['pulse_commit'],name[len('Libraries/Nmsdk-PulseLib/'):])
@@ -156,7 +168,9 @@ def worker():
             for row in index['files']:
                 name=row['workspace_path'];assert name.startswith(base) and '..' not in name and '\\' not in name
                 path=RETAINED/'generated'/name;assert rec(path)=={k:row[k] for k in ('bytes','sha256')}
-            assert namespace()==ns and source_closure(SDK)==before
+            assert namespace('sdk_namespace_after')==ns
+            progress('current_sdk_git_closure_after')
+            assert source_closure(SDK)==before
             state.update(complete=True,review_producer_root=own['root_commit'],source_producer_root=original['root_commit'],
                 original_source_checks=proof['source_tests'],actual_existing_syntax_units=2,configurations=400,
                 reviewed_git_blobs=root.reads+bin.reads+pulse.reads,private_source_files=len(records),
@@ -173,9 +187,11 @@ def main():
     assert not sys.argv[1:];own=read(OWN/'source.json');assert rec(__file__)==own['entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_joint_calibration_closed_source_review_owner',complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'joint-calibration376-closed-review-job-02',
-            memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=900) as owned:job=owned.wait()
-        state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**rec(OUT/'verification.json'))
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'joint-calibration376-closed-review-job-03',
+            memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=3600) as owned:job=owned.wait()
+        state['owned_job']=job
+        if not (OUT/'verification.json').is_file():raise RuntimeError('reader_worker_has_no_final_verification; preserve original job outcome')
+        state['verification']=dict(path=str(OUT/'verification.json'),**rec(OUT/'verification.json'))
         state['complete']=job['execution']=='completed' and job['validity']=='valid' and job['returncode']==0 and job['all_processes_closed'] and not job['descendants_terminated'] and read(OUT/'verification.json')['complete']
     except Exception:state['error']=traceback.format_exc()
     state['finished']=True;save(OWNER/'result.json',state)
