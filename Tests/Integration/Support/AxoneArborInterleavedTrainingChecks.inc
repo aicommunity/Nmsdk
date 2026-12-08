@@ -118,6 +118,84 @@ protected:
         EXPECT_FALSE(report["sessions_restarted"].toBool());EXPECT_FALSE(report["classifier_accepted"].toBool());
         EXPECT_TRUE(report["independent_Cal_Test_required"].toBool());EXPECT_FALSE(report["full_P8_accepted"].toBool());
     }
+    void OwnFeedbackControl(unsigned count,bool active){
+        auto items=Plan(count,true,true,false,AxoneLocalFeedbackMode::ReceiverActivity);
+        QJsonArray profiles;
+        for(const auto& item:bound.receivers){
+            auto zone=item.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);ASSERT_TRUE(zone);
+            if(active)zone->Threshold=.0035;
+            EXPECT_DOUBLE_EQ(zone->Threshold.GetData(),active?.0035:1.);
+            QJsonArray gains;
+            for(const auto* path:{"Dendrite1_1","Dendrite2_1","Soma1","Soma2"}){
+                auto membrane=item.receiver->GetComponentL<NPulseMembrane>(path,true);ASSERT_TRUE(membrane)<<path;
+                if(active)membrane->FeedbackGain=.02;
+                EXPECT_DOUBLE_EQ(membrane->FeedbackGain.GetData(),active?.02:2.);
+                gains.append(QJsonObject{{"path",path},{"value",membrane->FeedbackGain.GetData()}});
+            }
+            profiles.append(QJsonObject{{"receiver_id",QString::fromStdString(item.id)},
+                {"threshold",zone->Threshold.GetData()},{"membrane_feedback_gains",gains}});
+        }
+        InitDependencies();
+        for(const auto& item:bound.receivers){
+            ASSERT_DOUBLE_EQ(item.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true)->Threshold.GetData(),active?.0035:1.);
+            for(const auto* path:{"Dendrite1_1","Dendrite2_1","Soma1","Soma2"})
+                ASSERT_DOUBLE_EQ(item.receiver->GetComponentL<NPulseMembrane>(path,true)->FeedbackGain.GetData(),active?.02:2.);
+        }
+        Save("receiver-activity-control.json",QJsonDocument(QJsonObject{
+            {"kind","axone_receiver_activity_engineering_control"},{"schema_version",1},
+            {"active_control",active},{"potential_units","arbitrary_model_units"},
+            {"frequency_hz",2000},{"end_tick",600},{"source_M",2},
+            {"physical_profiles",profiles},{"teacher_added",false},
+            {"whole_burst_criterion_changed",false},{"full_P8_accepted",false}}).toJson());
+        std::vector<unsigned> origins(count,0);
+        std::vector<std::vector<unsigned>> deliveries(count,std::vector<unsigned>(2,0));
+        std::vector<bool> originHigh(count,false);
+        std::vector<std::vector<bool>> deliveredHigh(count,std::vector<bool>(2,false));
+        for(unsigned i=0;i<count;++i){auto& c=std::get<AxoneLocalTrainingConfig>(items[i].training);const auto sink=c.onSample;
+            c.onSample=[&,i,sink](const AxoneLocalSample& sample){
+                sink(sample);ASSERT_EQ(sample.feedback.size(),2u);
+                EXPECT_DOUBLE_EQ(sample.feedbackOrigin,bound.receivers[i].receiver->Output.GetData()(0,0));
+                if(sample.physical.tick==0){originHigh[i]=false;deliveredHigh[i].assign(2,false);}
+                const bool high=sample.feedbackOrigin>.5;if(high&&!originHigh[i])++origins[i];originHigh[i]=high;
+                for(unsigned path=0;path<2;++path){const bool back=sample.feedback[path]>.5;
+                    if(back&&!deliveredHigh[i][path])++deliveries[i][path];deliveredHigh[i][path]=back;}
+            };
+        }
+        AxoneArborInterleavedTraining training("own_feedback_control",bound,items,JointSink());training.Start();DrainTraining(training);
+        auto report=training.Report();ASSERT_TRUE(report["original_reference_barrier_complete"].toBool());
+        ASSERT_EQ(report["presentations"].toArray().size(),int(6*count));
+        for(const auto& value:report["presentations"].toArray())EXPECT_TRUE(value.toObject()["observation_valid"].toBool());
+        Joint(training);report=training.Report();const auto cohort=report["cohort"].toObject();
+        ASSERT_EQ(cohort["sessions"].toArray().size(),int(count));
+        ASSERT_EQ(cohort["feedback_attachments"].toArray().size(),int(count));
+        for(const auto& value:cohort["feedback_attachments"].toArray()){
+            EXPECT_EQ(value.toObject()["mode"].toString(),QString("receiver_activity"));
+            EXPECT_FALSE(value.toObject()["teacher_added"].toBool());}
+        for(const auto& value:cohort["sessions"].toArray()){
+            const auto session=value.toObject();const auto local=session["training"].toObject();
+            EXPECT_EQ(session["stage"].toString(),QString("before_detach"));
+            EXPECT_EQ(local["feedback_context"].toObject()["mode"].toString(),QString("receiver_activity"));
+            EXPECT_FALSE(local["classification_evaluated"].toBool());
+            unsigned feedbackEdges=0;bool nonzeroProposal=false,physicalChange=false;
+            for(const auto& entry:local["journal"].toArray())for(const auto& event:entry.toObject()["local_events"].toArray())
+                feedbackEdges+=unsigned(event.toObject()["feedback_edge"].toBool());
+            const auto edits=local["edit_journal"].toArray();ASSERT_EQ(edits.size(),2);
+            for(const auto& entry:edits){const auto edit=entry.toObject();const auto increments=edit["increments_s"].toArray();
+                ASSERT_EQ(increments.size(),2);nonzeroProposal|=increments[0].toDouble()!=0.;physicalChange|=edit["changed"].toBool();
+                EXPECT_EQ(edit["before_ticks"].toArray()[1],edit["after_ticks"].toArray()[1]);
+                if(!active){EXPECT_EQ(increments,QJsonArray({0.,0.}));EXPECT_FALSE(edit["changed"].toBool());
+                    EXPECT_EQ(edit["before_ticks"],edit["after_ticks"]);EXPECT_EQ(edit["before_latent_ticks"],edit["latent_ticks"]);}}
+            if(active){EXPECT_GT(feedbackEdges,0u);EXPECT_TRUE(nonzeroProposal);EXPECT_TRUE(physicalChange);}
+            else{EXPECT_EQ(feedbackEdges,0u);EXPECT_FALSE(nonzeroProposal);EXPECT_FALSE(physicalChange);}
+        }
+        QJsonArray measured;
+        for(unsigned i=0;i<count;++i){if(active)EXPECT_GT(origins[i],0u);else EXPECT_EQ(origins[i],0u);
+            EXPECT_EQ(deliveries[i][0],origins[i]);EXPECT_EQ(deliveries[i][1],origins[i]);
+            measured.append(QJsonObject{{"receiver_id",QString::fromStdString(bound.receivers[i].id)},
+                {"origin_events",int(origins[i])},{"delivered_events",QJsonArray{int(deliveries[i][0]),int(deliveries[i][1])}}});}
+        report["receiver_activity_events"]=measured;Save("interleaved-training.json",QJsonDocument(report).toJson());
+        EXPECT_FALSE(report["classifier_accepted"].toBool());EXPECT_FALSE(report["full_P8_accepted"].toBool());
+    }
 };
 TEST_F(AxoneArborInterleavedTrainingCheck, NativeDatasetRebuildRestoresReadinessWithoutResettingPhysicalPeers){
     Plan(2,false,true);const auto time=environment->GetTime().GetTime();
@@ -199,7 +277,9 @@ TEST_F(AxoneArborInterleavedTrainingCheck, TwoLocalRecipientsAlternateDifferentW
 TEST_F(AxoneArborInterleavedTrainingCheck, FourLocalRecipientsKeepTheirFractionalState){CompleteScale(4,true,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, EightLocalRecipientsReachJointPassiveReadout){CompleteScale(8,true,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, SixteenLocalRecipientsRetainAllPhysicalReceivers){CompleteScale(16,true,true);}
-TEST_F(AxoneArborInterleavedTrainingCheck, ReceiverDrivenFeedbackNeedsNoTeacherRoster){CompleteScale(2,true,true,false,AxoneLocalFeedbackMode::ReceiverActivity);}
+TEST_F(AxoneArborInterleavedTrainingCheck, ReceiverDrivenFeedbackNeedsNoTeacherRoster){OwnFeedbackControl(2,false);}
+TEST_F(AxoneArborInterleavedTrainingCheck, ActiveReceiverFeedbackCausesPhysicalDelayUpdatesWithoutTeacher){OwnFeedbackControl(1,true);}
+TEST_F(AxoneArborInterleavedTrainingCheck, TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates){OwnFeedbackControl(2,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, ManagedAndLocalAlgorithmsShareOneClosedStepSchedule){CompleteScale(2,false,true,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes){CompleteScale(2,false,false,true,AxoneLocalFeedbackMode::PhysicalTeacher,Normalization::SynapseCount,64,true);}
 TEST_F(AxoneArborInterleavedTrainingCheck, ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes){CompleteScale(2,false,false,true,AxoneLocalFeedbackMode::PhysicalTeacher,Normalization::TipResistance,64,true);}
