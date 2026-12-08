@@ -66,7 +66,7 @@ def source_inputs(source):
     return result
 
 
-def declaration_files(bindings, inputs, scope=FULL):
+def declaration_files(bindings, inputs, scope=FULL, accounted_reference=None):
     """Produce source configs, without claiming native/evidence admission."""
     need(scope in (FULL, ENGINEERING) and type(bindings) is list, 'explicit_scope')
     universe = expected_parents()
@@ -76,6 +76,9 @@ def declaration_files(bindings, inputs, scope=FULL):
     need((scope == FULL and set(names) == set(universe)) or
          (scope == ENGINEERING and len(names) == 1), 'scope_requires_all_outcomes')
     need(set(inputs) == set(SPANS), 'all_five_source_durations')
+    if accounted_reference is not None:
+        from accounted_parent_catalog import reference_contract
+        reference_contract(accounted_reference)
     files, tasks, parents = {}, [], []
 
     def put(name, value):
@@ -97,6 +100,9 @@ def declaration_files(bindings, inputs, scope=FULL):
         if retained:
             from retained_p7_parent import shape
             shape(binding)
+            inner=binding['retained_parent_evidence']['completed_main_catalog']
+            if inner.get('kind') == 'axone_accounted_frozen_parent_catalog_reference':
+                need(accounted_reference == inner,'same_accounted_composite_reference')
         if postcal:
             from retained_postcal_p7_parent import shape
             shape(binding)
@@ -114,6 +120,7 @@ def declaration_files(bindings, inputs, scope=FULL):
                          'parent_binding_record': parent_record,
                          **{key: source[key] for key in ('corpus_record', 'plan_record', 'batch_source_record')},
                          **{key: batch[key] for key in ('group_indices', 'samples', 'root_windows')}}
+            if accounted_reference is not None:condition['accounted_parent_catalog'] = accounted_reference
             tasks.append({'id': case, 'record': put(OUTPUT+'conditions/'+case+'.json', condition)})
     shards = []
     for offset in range(0, len(tasks), SHARD_SIZE):
@@ -124,13 +131,16 @@ def declaration_files(bindings, inputs, scope=FULL):
              'runtime_execution_allowed': True, 'scope': scope, 'model_count': len(bindings),
              'task_count': len(tasks), 'shards': shards, 'scientific_matrix_complete': False,
              'native_resource_admission_complete': False}
+    if accounted_reference is not None:index['accounted_parent_catalog'] = accounted_reference
     put(OUTPUT+'index.json', index)
-    put(OUTPUT+'manifest.json', {
+    manifest = {
         'kind': 'axone_robustness_parent_binding_manifest', 'schema_version': 1, 'scope': scope,
         'model_count': len(bindings), 'task_count': len(tasks), 'shard_count': len(shards),
         'maximum_tasks_per_shard': SHARD_SIZE, 'parents': parents, 'index_record': record(OUTPUT+'index.json', files[OUTPUT+'index.json']),
         'full_parent_inventory_declared': scope == FULL, 'scientific_matrix_complete': False,
-        'native_resource_admission_complete': False, 'training_performed': False, 'calibration_performed': False})
+        'native_resource_admission_complete': False, 'training_performed': False, 'calibration_performed': False}
+    if accounted_reference is not None:manifest['accounted_parent_catalog'] = accounted_reference
+    put(OUTPUT+'manifest.json', manifest)
     need(len(tasks) == 54*len(bindings) and len(shards) == math.ceil(len(tasks)/SHARD_SIZE), 'all_batches_and_shards')
     return files
 
@@ -174,10 +184,14 @@ def resolve_parent(data, request, inputs, seal, codec, reader):
         import retained_p7_parent as retained
         import distributed_main_completion as completed
         adapter = retained.input_adapter();reference = request['completed_main_catalog']
-        completed.handoff(data,reference,seal,adapter)
+        retained.catalog_handoff(data,reference,seal,adapter)
         proof = completed.pointer(data,reference['pointer'],seal,'analysis',full=False)
-        catalog = completed.read(completed.member(data,proof['attempt_relative'])/'result.json');completed.inventory(catalog)
-        selected = [row for row in catalog['cases'] if row['case_id'] == name]
+        catalog = completed.read(completed.member(data,proof['attempt_relative'])/'result.json')
+        if reference.get('kind') == 'axone_accounted_frozen_parent_catalog_reference':
+            import accounted_parent_catalog as accounted
+            row=accounted.selected(catalog,name);selected=[row['retained_outcome']] if row['evidence_kind']=='retained_composite' else []
+        else:
+            completed.inventory(catalog);selected = [row for row in catalog['cases'] if row['case_id'] == name]
         need(family == 'P4' and len(selected) == 1 and selected[0]['evidence_kind'] == 'retained_composite','requested_composite_case')
         context = retained.read_parent(data,{key:selected[0]['references'][key]for key in retained.REFS},adapter,codec,full=True)
         result = retained.binding(context,reference)
@@ -247,7 +261,12 @@ def main():
     reader = h.load('P7_binding_reader', source/(h.SCRIPTS+'Analyze-Server15RobustnessBatch.py'))
     codec = h.load('P7_binding_codec', source/(h.SCRIPTS+'Analyze-Server15CanonicalStudy.py'))
     bindings = [resolve_parent(data, value, inputs, seal, codec, reader) for value in request['parents']]
-    files = declaration_files(bindings, inputs, request['scope'])
+    reference=request.get('accounted_parent_catalog')
+    if reference is not None:
+        import accounted_parent_catalog as accounted
+        from retained_p7_parent import input_adapter
+        accounted.handoff(data,reference,seal,input_adapter())
+    files = declaration_files(bindings, inputs, request['scope'],reference)
     # Re-read full sealed evidence and source before materializing any config.
     need(inputs == source_inputs(source) and args.request.read_bytes() == request_raw, 'source_or_request_changed')
     for value, binding in zip(request['parents'], bindings):

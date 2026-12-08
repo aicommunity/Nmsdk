@@ -2,6 +2,7 @@
 #include "AxoneRobustnessWindowPlan.h"
 #include "AxoneRetainedP7ParentPlan.h"
 #include "AxoneRetainedPostCalP7ParentPlan.h"
+#include "AxoneAccountedParentCatalogPlan.h"
 #include "TimeLearner/AxoneNativeReadout.h"
 namespace {
 const QString RobustnessBase="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/";
@@ -44,6 +45,7 @@ class AxoneRobustnessWindowBatch:public AxoneLocalM4Evaluation {
 protected:
     virtual std::string SelectedCaseId()const{return GetParam();}
     QJsonObject condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus;
+    QJsonObject accountedCatalog,accountedRow;
     QByteArray conditionRaw,bindingRaw,archiveRaw;
     QJsonObject ReadParentPointer(const QDir& data,const QJsonObject& record,unsigned role){
         NmsdkTests::AxoneRetainedP7Plan::PointerReference(record);
@@ -92,6 +94,83 @@ protected:
             {"encoding","identity"},{"stored_bytes",declared["bytes"]},{"stored_sha256",declared["sha256"]},
             {"raw_bytes",declared["bytes"]},{"raw_sha256",declared["sha256"]}});
     }
+    void AccountedParent(const QDir& root,const QDir& data,const QJsonObject& reference){
+        namespace a=NmsdkTests::AxoneAccountedCatalogue;
+        NmsdkTests::AxoneAccountedReference::Shape(reference);
+        const auto pointer=ParentPointer(data,reference["pointer"].toObject(),false);
+        accountedCatalog=Json(PlainParentResult(data,pointer));
+        const auto originalPlan=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-matrix-26x10-v1/plan.json")));
+        accountedRow=a::Catalog(accountedCatalog,reference,originalPlan,binding["model_id"].toString());
+        auto source=Read(root.filePath("Scripts/StructTrain/AxoneTimeLearner/accounted_parent_catalog.py"));source.replace("\r\n","\n");
+        Need(Sha(source)==accountedCatalog["reader_canonical_lf_sha256"].toString(),"P7_accounted_published_reader");
+        const auto controls=accountedCatalog["control_records"].toObject();Need(controls.size()==6,"P7_accounted_six_controls");
+        const QMap<QString,QString> expected{
+            {"queue","C:/Projects/nmsdk-axone-control/peer-main-queue319-authority-n15-01/result.json"},
+            {"owner","C:/Projects/nmsdk-axone-control/closed-reader319-runtime-owner-01/result.json"},
+            {"plan","E:/Nmsdk-AxoneTimeLearner-Exchange/Control/peer-main-queue-v1/plan.json"},
+            {"authority_source","C:/Projects/nmsdk-axone-control/closed-reader319-source-01/source.json"},
+            {"authority_qualification","E:/Nmsdk-AxoneTimeLearner-Data/Reviews/closed-reader319-source-01/verification.json"},
+            {"authority_qualification_owner","C:/Projects/nmsdk-axone-control/closed-reader319-source-owner-01/result.json"}};
+        QMap<QString,QJsonObject> documents;
+        for(auto it=expected.cbegin();it!=expected.cend();++it){const auto r=controls[it.key()].toObject();
+            Need(QDir::fromNativeSeparators(r["path"].toString())==it.value(),"P7_accounted_exact_control_path");
+            documents[it.key()]=Json(PostcalRecord(r));}
+        const auto queue=documents["queue"],owner=documents["owner"],frozenPlan=documents["plan"];
+        a::Terminal(queue,owner,frozenPlan);
+        const auto producer=documents["authority_source"],qualified=documents["authority_qualification"],qualOwner=documents["authority_qualification_owner"];
+        Need(producer["root_commit"]==queue["authority_implementation_commit"] && qualified["producer_root"]==producer["root_commit"] &&
+            qualified["complete"]==QJsonValue(true) && qualified["tests"]==QJsonValue(QJsonObject{{"tests_run",18},{"failures",0},{"errors",0},{"skipped",0}}) &&
+            qualOwner["complete"]==QJsonValue(true) && a::Natural(qualOwner["owned_job"].toObject()),"P7_accounted_actual319_qualification");
+        const auto proofRef=controls["authority_qualification"].toObject(),ownerRef=qualOwner["verification"].toObject();
+        Need(proofRef["bytes"]==ownerRef["bytes"] && proofRef["sha256"]==ownerRef["sha256"] &&
+            QDir::fromNativeSeparators(proofRef["path"].toString())==QDir::fromNativeSeparators(ownerRef["path"].toString()),"P7_accounted_qualification_bound");
+        unsigned matchedEntry=0;for(const auto& item:producer["files"].toArray()){const auto r=item.toObject();
+            if(r["name"]==QJsonValue("Run-Server15PeerMainClosedReaderQueue.py")){
+                Need(r["bytes"]==QJsonValue(14525) && r["sha256"]==QJsonValue("5d373f967ed4f270b471d4cfb6fe68bc25c597c3c44f302f7cf1ebb4a87ac271"),
+                    "P7_accounted_exact319_entry");++matchedEntry;}}
+        Need(matchedEntry==1,"P7_accounted_unique319_entry");
+        QMap<QString,QJsonObject> finals;
+        for(const auto& item:queue["groups"].toArray()){const auto g=item.toObject();
+            if(g["phase"]==QJsonValue("technical_closed")){
+                Need(Json(PostcalRecord(g["technical_closure_reference"].toObject()))==g["technical_closure_evidence"].toObject(),"P7_accounted_technical_receipt");continue;}
+            const auto final=Json(PostcalRecord(g["finalizer"].toObject()));a::Group(g,final);
+            for(const auto& value:final["cases"].toArray()){const auto c=value.toObject();finals[c["case_id"].toString()]=c;}}
+        for(const auto& item:accountedCatalog["parents"].toArray()){const auto row=item.toObject();const auto kind=row["evidence_kind"].toString();
+            if(kind=="retained_composite"){
+                const auto outcome=row["retained_outcome"].toObject(),refs=outcome["references"].toObject();
+                ReadParentPointer(data,refs["original_native_pointer"].toObject(),2);
+                const auto partial=Json(PlainParentResult(data,ParentPointer(data,refs["partial_analysis_pointer"].toObject(),false)));
+                ParentPointer(data,refs["tail_native_pointer"].toObject(),true);
+                const auto tail=Json(PlainParentResult(data,ParentPointer(data,refs["tail_analysis_pointer"].toObject(),false)));
+                Need(outcome["calibration"]==partial["calibration"] && outcome["independent_counts"]==tail["independent_counts"] &&
+                    outcome["historical_counts"]==tail["historical_counts"] && outcome["actual_samples"]==tail["composite_samples"] &&
+                    outcome["quantities"].toObject()["original_windows"]==partial["actual_windows"] &&
+                    outcome["quantities"].toObject()["new_windows"]==tail["new_windows"],"P7_accounted_actual_composite_values");
+            }else{
+                const auto b=row["parent_binding"].toObject();
+                if(kind=="retained_postcal_partial"){
+                    const auto e=b["retained_postcal_parent_evidence"].toObject(),s=e["state"].toObject();
+                    PostcalOriginalPointer(data,b["evaluation_native_pointer"].toObject(),NmsdkTests::AxoneRobustnessPlan::Integer(s["ordinal"]));
+                    ParentPointer(data,b["evaluation_analysis_pointer"].toObject(),false);
+                }else{
+                    ParentPointer(data,b["evaluation_native_pointer"].toObject(),true);
+                    const auto actual=Json(PlainParentResult(data,ParentPointer(data,b["evaluation_analysis_pointer"].toObject(),false)));
+                    a::DirectValues(row,actual);
+                    if(row["source_family"]==QJsonValue("P4")){const auto final=finals[row["model_id"].toString()];
+                        for(const auto& pair:{std::pair<const char*,const char*>{"evaluation_native_pointer","native_pointer"},{"evaluation_analysis_pointer","analysis_pointer"}})
+                            for(const auto& key:{"archive_relative","bytes","sha256"})Need(b[pair.first].toObject()[key]==final[pair.second].toObject()[key],"P7_accounted_same_finalizer_parent");}
+                }
+            }
+        }
+        if(NmsdkTests::AxoneRobustnessPlan::Integer(binding["schema_version"])==2){
+            Need(accountedRow["evidence_kind"]==QJsonValue("retained_composite"),"P7_accounted_selected_composite");
+            const auto refs=accountedRow["retained_outcome"].toObject()["references"].toObject();
+            const auto evidence=binding["retained_parent_evidence"].toObject();
+            Need(evidence["completed_main_catalog"]==QJsonValue(reference),"P7_accounted_same_inner_reference");
+            for(const auto& key:{"original_native_pointer","partial_analysis_pointer","tail_native_pointer","tail_analysis_pointer"})
+                Need(refs[key]==evidence["pointers"].toObject()[key],"P7_accounted_same_selected_composite");
+        }else Need(accountedRow["parent_binding"]==QJsonValue(binding),"P7_accounted_exact_selected_binding");
+    }
     void RetainedParent(const QDir& root,const QDir& data,const QJsonObject& native){
         namespace retained=NmsdkTests::AxoneRetainedP7Plan;
         retained::Shape(binding);const auto evidence=binding["retained_parent_evidence"].toObject(),pointers=evidence["pointers"].toObject();
@@ -127,6 +206,11 @@ protected:
             trainingResult["native_execution_verified"]==QJsonValue(true) && trainingResult["case_id"]==binding["model_id"] &&
             trainingResult["input_manifest_sha256"]==trainingNative["manifest"].toObject()["sha256"],"P7_retained_independent_original_train");
         const auto catalogReference=evidence["completed_main_catalog"].toObject(),catalogPointer=ParentPointer(data,catalogReference["pointer"].toObject(),false);
+        if(NmsdkTests::AxoneAccountedReference::Is(catalogReference)){
+            Need(condition["accounted_parent_catalog"]==QJsonValue(catalogReference) && !accountedRow.isEmpty(),"P7_accounted_global_admission_required");
+            retained::SelectedCoreOutcome(accountedRow["retained_outcome"].toObject(),continuation,original,partial,evaluationAnalysis);
+            retained::Runtime(condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus,continuation,original,partial);return;
+        }
         const auto catalog=Json(PlainParentResult(data,catalogPointer));
         const auto originalPlan=Json(Read(root.filePath("Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-matrix-26x10-v1/plan.json")));
         const auto selected=retained::Catalog(catalog,binding,originalPlan);retained::SelectedOutcome(selected,continuation,original,partial,evaluationAnalysis);
@@ -215,6 +299,10 @@ protected:
         partition=Json(RobustnessDeclared(root,condition["batch_source_record"].toObject()));
         corpus=Json(RobustnessDeclared(root,condition["corpus_record"].toObject()));
         Need(condition["data_root"]==QJsonValue("E:\\Nmsdk-AxoneTimeLearner-Data"),"P7_data_root_changed");const QDir data(condition["data_root"].toString());
+        const auto index=Json(Read(root.filePath(RobustnessBase+"window-batches-v1/index.json")));
+        Need(index.contains("accounted_parent_catalog")==condition.contains("accounted_parent_catalog") &&
+            index["accounted_parent_catalog"]==condition["accounted_parent_catalog"],"P7_accounted_index_condition_reference");
+        if(condition.contains("accounted_parent_catalog"))AccountedParent(root,data,condition["accounted_parent_catalog"].toObject());
         if(NmsdkTests::AxoneRobustnessPlan::Integer(binding["schema_version"])==3){
             PostcalParent(root,data);AxoneCanonicalStudy::SetUp();return;
         }

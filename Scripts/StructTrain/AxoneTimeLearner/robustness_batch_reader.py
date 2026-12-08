@@ -27,6 +27,9 @@ def declaration(condition, binding, plan, partition, corpus, locked):
          type(condition.get('schema_version')) is int and condition['schema_version'] == 1 and
          condition.get('runtime_execution_allowed') is True and
          condition.get('data_root') == r'E:\Nmsdk-AxoneTimeLearner-Data', 'bound_condition')
+    if 'accounted_parent_catalog' in condition:
+        from accounted_parent_catalog import reference_contract
+        reference_contract(condition['accounted_parent_catalog'])
     retained = type(binding.get('schema_version')) is int and binding['schema_version'] == 2 and binding.get('evidence_kind') == 'retained_main_composite'
     postcal = type(binding.get('schema_version')) is int and binding['schema_version'] == 3 and binding.get('evidence_kind') == 'retained_postcal_partial'
     need(binding.get('kind') == 'axone_robustness_frozen_parent_binding' and
@@ -37,6 +40,9 @@ def declaration(condition, binding, plan, partition, corpus, locked):
     if retained:
         from retained_p7_parent import shape
         shape(binding)
+        ref=binding['retained_parent_evidence']['completed_main_catalog']
+        if ref.get('kind') == 'axone_accounted_frozen_parent_catalog_reference':
+            need(condition.get('accounted_parent_catalog') == ref,'same_accounted_composite_reference')
     if postcal:
         from retained_postcal_p7_parent import shape
         shape(binding)

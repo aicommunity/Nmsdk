@@ -1,5 +1,6 @@
 #pragma once
 #include "AxoneRobustnessWindowPlan.h"
+#include "AxoneAccountedParentReference.h"
 #include <QMap>
 
 namespace NmsdkTests::AxoneRetainedP7Plan {
@@ -38,7 +39,8 @@ inline void Shape(const QJsonObject& binding){
     Need(binding["evaluation_native_pointer"]==pointers["tail_native_pointer"] &&
         binding["evaluation_analysis_pointer"]==pointers["tail_analysis_pointer"],"P7_retained_tail_not_original");
     const auto catalog=e["completed_main_catalog"].toObject();
-    Need(catalog["kind"]==QJsonValue("axone_distributed_main_completion_reference") && Integer(catalog["schema_version"])==1 &&
+    if(NmsdkTests::AxoneAccountedReference::Is(catalog))NmsdkTests::AxoneAccountedReference::Shape(catalog);
+    else Need(catalog["kind"]==QJsonValue("axone_distributed_main_completion_reference") && Integer(catalog["schema_version"])==1 &&
         catalog["complete_original_runtime_attestation"]==QJsonValue(false) && catalog["original_runtime_uncertainty_preserved"]==QJsonValue(true) &&
         QRegularExpression("^[0-9a-f]{40}$").match(catalog["reader_producer_root"].toString()).hasMatch(),"P7_retained_typed_catalog");
     PointerReference(catalog["pointer"].toObject());
@@ -163,15 +165,19 @@ inline QJsonObject Catalog(const QJsonObject& value,const QJsonObject& binding,c
         Need(refs[key]==pointers[key],"P7_retained_catalog_selected_four_pointers");
     return selected;
 }
-inline void SelectedOutcome(const QJsonObject& row,const QJsonObject& continuation,const QJsonObject& original,const QJsonObject& partial,const QJsonObject& tail){
+inline void SelectedCoreOutcome(const QJsonObject& row,const QJsonObject& continuation,const QJsonObject& original,const QJsonObject& partial,const QJsonObject& tail){
     const auto quantities=row["quantities"].toObject(),references=row["references"].toObject();
     Need(row["case_id"]==continuation["id"] && row["source_training_complete"]==original["training_binding"].toObject()["training_complete"] &&
         row["source_training_native_execution_verified"]==QJsonValue(true) && row["training_parent_provenance"]==QJsonValue("direct_training_v1") &&
         row["calibration"]==partial["calibration"] && row["independent_counts"]==tail["independent_counts"] && row["historical_counts"]==tail["historical_counts"] &&
         Integer(quantities["original_windows"])==Integer(partial["actual_windows"]) && Integer(quantities["new_windows"])==Integer(tail["new_windows"]) &&
         Integer(quantities["complete_windows"])==283 && Integer(quantities["original_samples"],1000000000)==Integer(partial["actual_samples"],1000000000) &&
-        Integer(quantities["new_samples"],1000000000)==Integer(tail["new_samples"],1000000000) && Integer(quantities["complete_samples"],1000000000)==283*30001 &&
-        references["post_cal_archive"]==continuation["post_cal_archive"] && references["pre_test_lock"]==continuation["pre_test_lock"] &&
+        Integer(quantities["new_samples"],1000000000)==Integer(tail["new_samples"],1000000000) && Integer(quantities["complete_samples"],1000000000)==283*30001,
+        "P7_retained_catalog_same_observations_and_model");
+}
+inline void SelectedOutcome(const QJsonObject& row,const QJsonObject& continuation,const QJsonObject& original,const QJsonObject& partial,const QJsonObject& tail){
+    SelectedCoreOutcome(row,continuation,original,partial,tail);const auto references=row["references"].toObject();
+    Need(references["post_cal_archive"]==continuation["post_cal_archive"] && references["pre_test_lock"]==continuation["pre_test_lock"] &&
         references["original_configuration_record"]==continuation["original_configuration_record"] && references["corpus_record"]==continuation["corpus_record"],
         "P7_retained_catalog_same_observations_and_model");
 }

@@ -19,6 +19,8 @@ PREFIX = 'P7Windows/AxoneRobustnessWindowBatch.ExecutesEveryWholeDeclaredConditi
 OWN = [h.SCRIPTS+name for name in (
     'robustness_native_contract.py', 'bind_robustness_batches.py', 'robustness_batch_reader.py',
     'robustness_parent_corpus.py',
+    'accounted_parent_catalog.py', 'accounted_parent_collection.py',
+    'peer_main_evaluation.py', 'peer_main_queue.py', 'peer_main_pipeline_queue.py', 'peer_main_technical_closure.py',
     'retained_p7_parent.py',
     'retained_postcal_p7_parent.py', 'retained_postcal_import.py', 'retained_postcal_state.py', 'retained_postcal_parent.py',
     'robustness_runtime_projection.py',
@@ -45,6 +47,8 @@ OWN += ['Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp',
         'Tests/Integration/Support/AxoneRobustnessWindow.inc',
         'Tests/Integration/Support/AxoneRobustnessWindowPlan.h',
         'Tests/Integration/Support/AxoneRetainedP7ParentPlan.h',
+        'Tests/Integration/Support/AxoneAccountedParentReference.h',
+        'Tests/Integration/Support/AxoneAccountedParentCatalogPlan.h',
         'Tests/Integration/Support/AxoneRetainedPostCalImportPlan.h',
         'Tests/Integration/Support/AxoneRetainedPostCalP7ParentPlan.h',
         'Tests/Integration/Support/AxoneStudyArtifacts.h']
@@ -77,6 +81,9 @@ def selectors(load):
     need(index.get('kind') == 'axone_robustness_runtime_index' and
          type(index.get('schema_version')) is int and index['schema_version'] == 1 and
          index.get('runtime_execution_allowed') is True and index.get('scope') in (FULL, ENGINEERING), 'bound_index')
+    if 'accounted_parent_catalog' in index:
+        from accounted_parent_catalog import reference_contract
+        reference_contract(index['accounted_parent_catalog'])
     refs = {index_name: canonical_record(index_name, index_raw)}
     shards, tasks = [], []
     need(type(index.get('shards')) is list and index['shards'], 'nonempty_shards')
@@ -141,18 +148,22 @@ def recipe(load, shared_records, shard_index, selected=None):
         condition = declared(task['record'])
         need(condition.get('kind') == 'axone_robustness_window_batch_configuration' and
              condition.get('runtime_execution_allowed') is True and condition.get('id') == task['id'], 'bound_task')
+        need(condition.get('accounted_parent_catalog') == index.get('accounted_parent_catalog') and
+             ('accounted_parent_catalog' in condition) == ('accounted_parent_catalog' in index),'same_catalogue_in_every_task')
         for key in ('parent_binding_record', 'plan_record', 'batch_source_record', 'corpus_record'):
             declared(condition[key])
         if 'source_condition_record' in condition:
             declared(condition['source_condition_record'])
         ids.append(task['id'])
-    return {'kind': KIND, 'schema_version': 1, 'protocol_id': PROTOCOL,
+    value = {'kind': KIND, 'schema_version': 1, 'protocol_id': PROTOCOL,
             'runtime_execution_allowed': True, 'scope': index['scope'],
             'shard_index': shard_index, 'shard_count': len(shards), 'model_count': index['model_count'],
             'total_task_count': index['task_count'], 'bound_condition_ids': ids,
             'expected_test_ids': [PREFIX+case for case in ids],
             'source_records': [refs[name] for name in sorted(refs)],
             'recipe_is_not_resource_or_parallel_admission': True}
+    if 'accounted_parent_catalog' in index:value['accounted_parent_catalog'] = index['accounted_parent_catalog']
+    return value
 
 
 def declared_tests(value, partition='all'):
@@ -160,6 +171,9 @@ def declared_tests(value, partition='all'):
          type(value.get('schema_version')) is int and value['schema_version'] == 1 and
          value.get('protocol_id') == PROTOCOL and value.get('runtime_execution_allowed') is True and
          value.get('scope') in (FULL, ENGINEERING) and partition == 'all', 'recipe_scope')
+    if 'accounted_parent_catalog' in value:
+        from accounted_parent_catalog import reference_contract
+        reference_contract(value['accounted_parent_catalog'])
     ids = value.get('bound_condition_ids')
     need(type(ids) is list and 0 < len(ids) <= 256 and all(identifier(case) for case in ids) and
          ids == sorted(set(ids)) and value.get('expected_test_ids') == [PREFIX+case for case in ids], 'one_bounded_partition')
@@ -184,6 +198,8 @@ def condition_valid(value, condition, selected):
          condition.get('runtime_execution_allowed') is True and condition.get('id') in value['bound_condition_ids'] and
          selected == PREFIX+condition['id'] and condition.get('archive_id') == h.ARCHIVE and
          condition.get('data_root') == DATA, 'guarded_condition_selection')
+    need(condition.get('accounted_parent_catalog') == value.get('accounted_parent_catalog') and
+         ('accounted_parent_catalog' in condition) == ('accounted_parent_catalog' in value),'same_runtime_catalogue')
     from robustness_runtime_projection import configuration_valid
     configuration_valid(condition)
 
@@ -216,8 +232,20 @@ def merge_external_inputs(existing, added):
     return result
 
 
-def completed_main_inputs(scope):
-    """The full310-parent program keeps the same actual closed P6 boundary."""
+def completed_main_inputs(scope, accounted_reference=None, data=None, seal=None):
+    """Use explicit accounted310 evidence or retain the strict legacy full260 guard."""
+    if accounted_reference is not None:
+        import accounted_parent_catalog as accounted
+        from retained_p7_parent import input_adapter
+        need(data is not None and seal is not None,'accounted_handoff_context')
+        result=accounted.handoff(data,accounted_reference,seal,input_adapter())
+        proof=accounted.archive_pointer(data,accounted_reference['pointer'],seal,'analysis',full=False)
+        paths={'P7_accounted_catalogue_pointer':h.member(data,accounted_reference['pointer']['archive_relative']),
+               'P7_accounted_catalogue_manifest':h.member(data,proof['manifest_relative']),
+               'P7_accounted_catalogue_result':h.member(data,proof['attempt_relative'])/'result.json'}
+        for key,ref in result['control_records'].items():paths['P7_accounted_control_'+key]=Path(ref['path'])
+        for i,ref in enumerate(result.get('finalizer_records',[])):paths['P7_accounted_finalizer_'+str(i)]=Path(ref['path'])
+        return paths
     if scope == ENGINEERING:return {}
     need(scope == FULL, 'completed_main_scope')
     import distributed_main_completion as completed
@@ -248,7 +276,7 @@ def recheck(source, data, value, condition, selected, seal):
         ('parent_binding_record', 'plan_record', 'batch_source_record', 'corpus_record')]
     locked, _, parents = reader.parent(data, binding, corpus, seal, codec)
     groups = declaration(condition, binding, plan, partition, corpus, locked)
-    paths = {'archive_marker': data/'archive.root.json', **completed_main_inputs(value['scope'])}
+    paths = {'archive_marker': data/'archive.root.json', **completed_main_inputs(value['scope'],value.get('accounted_parent_catalog'),data,seal)}
     if 'source_corpus_path' in parents:paths['P7_parent_published_source_corpus'] = parents['source_corpus_path']
     for key,path in parents.get('additional_external_inputs',{}).items():paths['P7_retained_'+key] = path
     for kind in ('native', 'analysis'):

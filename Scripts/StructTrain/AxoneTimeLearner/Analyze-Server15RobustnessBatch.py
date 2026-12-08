@@ -225,6 +225,12 @@ def readback(data, path, seal, group_pointer=None):
     need(len(selected) == 1, 'unique_selected_task')
     condition = source_document(source, declared, selected[0])
     need(condition['id'] == native['case_id'], 'selected_condition')
+    need(('accounted_parent_catalog' in condition) == ('accounted_parent_catalog' in index) and
+         condition.get('accounted_parent_catalog') == index.get('accounted_parent_catalog'), 'same_accounted_catalogue')
+    if 'accounted_parent_catalog' in condition:
+        import accounted_parent_catalog as accounted
+        from retained_p7_parent import input_adapter
+        accounted.handoff(data,condition['accounted_parent_catalog'],seal,input_adapter())
     from robustness_runtime_projection import source_condition, source_provenance
     source_document(source, declared, condition['source_condition_record'])
     source_condition(source, condition)

@@ -1,3 +1,9 @@
+Актуализация8.12.2026: подготовлен явный accounted310-route P7 в Python/C++,
+с единой ссылкой во всех16740 условиях и строгим сохранением старого full260.
+Серверная квалификация121 tests и QtCore-only probe ещё не принята;
+полный production TU, настоящий каталог310 и научный P7 остаются обязательны.
+См. AccountedParentRouting372-20261208.ru.md. Живые P6/P8 не меняются.
+
 [Собраны210/310 настоящих metadata parents371](AccountedParentCollection371-20261208.ru.md):23/23, natural0/allclosed436,852с,140 direct P4+50 P5+10 g00+10 partial g06;100 pending. Снимок1,073МБ только на .15 E; full310/global P7 admission=false. Основная P6 остаётся150/260. Первый P8: промежуточно16 managed и2/4 local passed, идёт8 local; финальная приёмка21 ещё не заявляется. Python/C++ route, production TU и16740 партий обязательны.
 
 [Подготовлен сбор настоящих закрытых родителей371](AccountedParentCollection371-20261208.ru.md): реальные sealed метаданные основной и локальной P6, g00/g06, отдельный неполный snapshot с pending из310. Без повторов модели/CSV и без global P7 admission. Требуется23 source tests и actual210+; полный каталог310, Python/C++ route и16740 партий остаются обязательными.

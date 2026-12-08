@@ -16,6 +16,16 @@ ROLES=('original_failed_native','analysis','accepted_native','analysis')
 def need(value,reason):
     if not value:raise ValueError('P7_retained_parent_'+reason)
 
+def reference_contract(value):
+    import accounted_parent_catalog as accounted
+    if value.get('kind') == accounted.REFERENCE:return accounted.reference_contract(value)
+    return c.reference_contract(value)
+
+def catalog_handoff(data,reference,output_adapter,adapter):
+    import accounted_parent_catalog as accounted
+    if reference.get('kind') == accounted.REFERENCE:return accounted.handoff(data,reference,output_adapter,adapter)
+    return c.handoff(data,reference,output_adapter,adapter)
+
 def shape(binding):
     """Declaration only; every byte and actual pointer is checked by admission."""
     need(binding.get('kind')=='axone_robustness_frozen_parent_binding'and type(binding.get('schema_version'))is int and
@@ -29,7 +39,7 @@ def shape(binding):
         evidence.get('new_tail_native_execution_verified')is True and evidence.get('original_runtime_uncertainty_preserved')is True,'unpromoted_evidence')
     need(set(evidence['pointers'])==set(REFS)and binding['evaluation_native_pointer']==evidence['pointers']['tail_native_pointer']and
         binding['evaluation_analysis_pointer']==evidence['pointers']['tail_analysis_pointer'],'tail_is_not_original')
-    c.reference_contract(evidence['completed_main_catalog'])
+    reference_contract(evidence['completed_main_catalog'])
 
 def member_record(data,proof,path,artifact=None):
     """Bind compressed or identity metadata to its actual sealed inventory."""
@@ -115,7 +125,7 @@ def read_parent(data,references,adapter,codec,full=True):
 
 def binding(context,catalog_reference):
     """Build a declaration; caller must also verify the real complete catalog."""
-    c.reference_contract(catalog_reference);name=context['summary']['case_id'];refs=context['artifacts'];pointers=context['pointers']
+    reference_contract(catalog_reference);name=context['summary']['case_id'];refs=context['artifacts'];pointers=context['pointers']
     value=dict(kind='axone_robustness_frozen_parent_binding',schema_version=2,evidence_kind=EVIDENCE,model_id=name,source_family='P4',span_ms=100,
         classifier_accepted_before_test=False,evaluation_native_pointer=pointers['tail_native_pointer'],evaluation_analysis_pointer=pointers['tail_analysis_pointer'],
         **{k:refs[k]for k in('evaluation_archive','pre_test_lock','evaluation_corpus','evaluation_native_study','evaluation_analysis_result')},
@@ -134,8 +144,14 @@ def input_adapter():
     return h.load('P7_retained_parent_input_archive',path)
 
 def catalog_case(value,name,pointers):
-    """Require the actual complete260 matrix and this exact four-pointer row."""
-    c.inventory(value);selected=[r for r in value['cases']if r['case_id']==name]
+    """Use an explicitly typed full catalogue; never admit a progress snapshot."""
+    import accounted_parent_catalog as accounted
+    if value.get('kind') == accounted.KIND:
+        row=accounted.selected(value,name)
+        need(row['evidence_kind']=='retained_composite','selected_accounted_composite')
+        selected=[row['retained_outcome']]
+    else:
+        c.inventory(value);selected=[r for r in value['cases']if r['case_id']==name]
     need(len(selected)==1 and selected[0]['evidence_kind']=='retained_composite'and
         {k:selected[0]['references'][k]for k in REFS}==pointers,'selected_catalog_parent')
     return selected[0]
@@ -159,7 +175,7 @@ def admitted_outcome(row,context,p7corpus):
 def admit(data,declaration,p7corpus,output_adapter,codec):
     """Full actual admission; no file creation or model execution."""
     shape(declaration);data=Path(data).resolve(strict=True);evidence=declaration['retained_parent_evidence'];adapter=input_adapter()
-    handoff=c.handoff(data,evidence['completed_main_catalog'],output_adapter,adapter)
+    handoff=catalog_handoff(data,evidence['completed_main_catalog'],output_adapter,adapter)
     catalog_proof=c.pointer(data,evidence['completed_main_catalog']['pointer'],output_adapter,'analysis',full=False)
     catalog_path=c.member(data,catalog_proof['attempt_relative'])/'result.json';before=c.record(catalog_path)
     value=c.read(catalog_path);row=catalog_case(value,declaration['model_id'],evidence['pointers'])
@@ -176,8 +192,10 @@ def admit(data,declaration,p7corpus,output_adapter,codec):
         paths[key]=c.member(data,all_refs[key]['archive_relative']);paths[key+'_manifest']=c.member(data,proof['manifest_relative'])
     paths.update(completed_main_catalog_pointer=c.member(data,evidence['completed_main_catalog']['pointer']['archive_relative']),
         completed_main_catalog_manifest=c.member(data,catalog_proof['manifest_relative']),completed_main_catalog_result=catalog_path)
-    for i,control in enumerate(handoff['control_records']):paths['completed_main_control_'+str(i)]=Path(control['path'])
-    for i,control in enumerate(handoff['authority_evidence_records']):paths['main_authority_evidence_'+str(i)]=Path(control['path'])
+    controls=handoff['control_records']
+    for i,control in (controls.items() if isinstance(controls,dict) else enumerate(controls)):
+        paths['completed_main_control_'+str(i)]=Path(control['path'])
+    for i,control in enumerate(handoff.get('authority_evidence_records',[])):paths['main_authority_evidence_'+str(i)]=Path(control['path'])
     for key,ref in context['artifacts'].items():paths[key]=c.member(data,ref['data_relative_path'])
     for key,ref in [('original_post_cal_archive',context['condition']['post_cal_archive']),('original_pre_test_lock',context['condition']['pre_test_lock'])]:
         paths[key]=c.member(data,ref['data_relative_path'])

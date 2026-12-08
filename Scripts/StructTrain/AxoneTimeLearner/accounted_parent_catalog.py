@@ -55,7 +55,9 @@ def pointer_shape(ref):
 
 
 def reference_contract(value):
-    need(type(value) is dict and value.get('kind') == REFERENCE and type(value.get('schema_version')) is int and
+    need(type(value) is dict and set(value) == {'kind','schema_version','parent_count','complete_numeric_parent_count',
+         'partial_numeric_parent_count','p6_full_numeric_completion','original_runtime_uncertainty_preserved','reader_producer_root','pointer'} and
+         value.get('kind') == REFERENCE and type(value.get('schema_version')) is int and
          value['schema_version'] == 1 and value.get('parent_count') == 310 and
          value.get('complete_numeric_parent_count') == 300 and value.get('partial_numeric_parent_count') == 10 and
          value.get('p6_full_numeric_completion') is False and value.get('original_runtime_uncertainty_preserved') is True and
@@ -305,12 +307,13 @@ def handoff(data, reference, seal, input_adapter):
     need(len(entry) == 1 and {k:entry[0][k] for k in ('bytes','sha256')} == AUTHORITY_ENTRY,'actual319_entry')
     # Each complete group's real reader remains an indispensable prerequisite.
     import peer_main_pipeline_queue as scheduling
-    completed = {}
+    completed = {};finalizer_records=[]
     for group in documents['queue']['groups']:
         if group['phase'] == 'technical_closed':continue
         ref = group['finalizer'];need(legacy.record(ref['path']) == {k:ref[k] for k in ('bytes','sha256')},'finalizer_bytes')
         final = read(ref['path'],1024**2)
         scheduling.reader_closed(documents['plan'],group['group_ordinal'],group['execution_node'],final,group['finalizer_owned_job'])
+        finalizer_records.append(copy.deepcopy(ref))
         completed.update({r['case_id']:r for r in final['cases']})
     import main_evaluation_lineage as lineage
     codec = lineage.load('accounted_catalogue_metadata_codec',Path(__file__).with_name('Analyze-Server15CanonicalStudy.py'))
@@ -352,4 +355,4 @@ def handoff(data, reference, seal, input_adapter):
         partial_numeric_parent_count=10,p6_full_numeric_completion=False,original_runtime_uncertainty_preserved=True,
         global_parent_catalog_admitted=True,selected_parent_still_requires_full_archive_verification=True,
         training_repeated=False,p7_computations_executed=False,scientific_matrix_complete=False,
-        control_records=copy.deepcopy(controls),pointer=copy.deepcopy(reference['pointer']))
+        control_records=copy.deepcopy(controls),finalizer_records=finalizer_records,pointer=copy.deepcopy(reference['pointer']))
