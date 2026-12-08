@@ -1,3 +1,11 @@
+Актуализация8.12.2026: полный production TU373 natural0/allclosed без force
+за1125,0174063с:compile0/link0/list10, EXE08907bba, VCTIP4196 natural exit.
+Дочерняя374:34/34 и реальный отказ допуска живой319 до collector; Job55,2378с
+natural0/allclosed без force. Все исходные false/unknown сохраняются.
+Настоящие producer/310/seal/reference, связанный runtime и научная P7 ещё
+не завершены. См. CompilerLifecycle373-20261208.ru.md и
+AccountedParentFinalization374-20261208.ru.md. Живые P6/P8 не повторять.
+
 Актуализация8.12.2026: дочерняя373 квалифицировала compiler lifecycle на .15:
 11/11 + реальный fault-child, natural0/allclosed без force за43,5792286с.
 Изменённый production TU372 скомпилирован/слинкован:0/0, перечислены cold10 ID

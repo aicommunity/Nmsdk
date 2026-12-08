@@ -1,0 +1,70 @@
+{
+  "actual_cold_import_executed": false,
+  "auxiliary": {
+    "entire_job_closure_still_required": true,
+    "kind": "axone_compiler_auxiliary_lifecycle",
+    "observation": {
+      "all_nonconsole_auxiliaries_closed_naturally": true,
+      "console_hosts_deferred_to_enclosing_owned_worker": [
+        {
+          "creation_filetime": "134411951430284913",
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "pid": 18200
+        }
+      ],
+      "entire_job_closure_still_required": true,
+      "identity_query_errors": [],
+      "observed_nonconsole_auxiliary_identities": [
+        {
+          "creation_filetime": "134411952552257583",
+          "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "pid": 4196
+        }
+      ],
+      "processes_terminated_by_this_helper": false
+    },
+    "operation_completed": true,
+    "processes_terminated_by_this_scope": false
+  },
+  "base_build_inputs_unchanged": true,
+  "base_sdk_unchanged": true,
+  "bin_commit": "3bfa7aeb3730caff3182da8e6e8e0367a54fbad9",
+  "calibration_performed": false,
+  "compile_result": {
+    "response": {
+      "bytes": 3246,
+      "sha256": "a90add10396a32441e66aad8af6f3ac6d0e35ec522bdc67e4fbbb1f80e7cece3"
+    },
+    "returncode": 0
+  },
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "complete": true,
+  "executable": {
+    "bytes": 34082816,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native-extension373-build-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+    "sha256": "08907bba8fd3ea7ef802cdf7fdcb8dd21b278a44e2de82cb908f05c85b122de0"
+  },
+  "finished": true,
+  "full_P7_accepted": false,
+  "global_accounted_catalog_supplied": false,
+  "initial_resource_admission": {
+    "available_physical_bytes": 23834939392,
+    "disk_free_bytes": 1710789300224,
+    "required_disk_with_reserve_bytes": 35433480192,
+    "required_memory_with_reserve_bytes": 8589934592
+  },
+  "kind": "axone_composite_native_test_extension_build",
+  "link_result": {
+    "response": null,
+    "returncode": 0
+  },
+  "linked_cold_import_cases": 10,
+  "model_calculate_calls": 0,
+  "new_executable_linked": true,
+  "new_native_TU_compiled": true,
+  "potential_units": "arbitrary_model_units",
+  "root_commit": "4bd84ca765e4967d3cc3cab9c016a2702af1ff8e",
+  "test_bodies_executed": false,
+  "training_performed": false,
+  "wall_seconds": 1082.967389000114
+}

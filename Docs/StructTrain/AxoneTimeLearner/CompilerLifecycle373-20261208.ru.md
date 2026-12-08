@@ -116,3 +116,30 @@ link42байта/SHA256
 compile0/link0/list10, но не закрытие всей группы. В09:26:26,1358017UTC
 VCTIP4196 с прежней creation134411952552257583 ещё жив. Файлы EXE/PDB,
 полный build/source/runtime и тяжёлые зависимости остаются на .15E.
+
+## Полная приёмка сборки373-01
+
+Исходный Job373 завершился natural0/allclosed без force за1125,0174063с.
+Worker12552 creation134411951429770359/exit134411962678237478; VCTIP4196
+и conhost18200 закрылись естественно. Удерживаемые handles сохранили
+настоящие identities, identity_query_errors=[]; исходники SDK686,
+объекты/библиотеки, materialized Tests/Integration и входные конфиги
+после компиляции не изменились. Compile0/link0 и список10 ID подтверждены.
+Bootstrap окружения, повтор361, повтор probe372 и тела моделей отсутствовали.
+
+Новый EXE34082816байт/SHA256
+08907bba8fd3ea7ef802cdf7fdcb8dd21b278a44e2de82cb908f05c85b122de0
+находится в .15E/Reviews/native-extension373-build-01/runtime. Его не
+пересобирать ради метаданных или упаковки. Root4bd84ca765e4967d3cc3cab9c016a2702af1ff8e/
+Bin3bfa7aeb3730caff3182da8e6e8e0367a54fbad9 — точные источники компиляции.
+
+Настоящие owner/proof/lifecycle/source bridge/build inputs/source records
+сохранены в Attempts/native-extension373-accepted-01. Proof2466байт/SHA256
+0e0eac048b1fc5ec97510a4d608abcf11206cfe3f6e8baf65d06dd5b77f3630b,
+owner1274байт/SHA256
+d1fae078e3cdabf11be45fc450bf08afc1314e3e6be44ec02e082e054aaafd12.
+
+Приняты полный изменённый production TU и composite build; полнота
+научной P7, фактическое исполнение моделей и численная меж-runtime
+эквивалентность этим не подтверждаются. Законченный310/bound runtime,
+научные16740 партий и независимое чтение остаются обязательными.
