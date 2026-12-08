@@ -1,3 +1,12 @@
+## 8.12.2026: reader полных Cal-серий392 проверен
+
+На.15 пройдены8 новых tests,natural0/allclosed48.227с: все окна/recipients,
+journal hashes, primary projection и решения Candidate/Confirmation
+сверены по native histories. Старые12 reader390 tests не повторялись.
+Characterization proposal и физическое владение отдельно не аттестованы.
+См. [reader392](JointCalibrationSeriesReader392-20261208.ru.md).
+18:32 исходные319/375/g19 и ожидающий391 подтверждены kernel FT;
+P6/Native23 не перезапускались. Full independent23/scientific P8 ещё нужны.
 ## 8.12.2026: предварительная оценка времени P7
 
 По опубликованным plans P7 содержит7.935млрд отсчётов. На.15 прочитаны
