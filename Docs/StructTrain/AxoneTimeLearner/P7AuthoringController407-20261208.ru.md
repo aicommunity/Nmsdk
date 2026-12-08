@@ -1,3 +1,26 @@
+Принято8.12.2026UTC:11/11 новых source tests,0failures/errors/skipped,
+natural0/valid/allclosed/noforce348.1304061с,
+FT134412456128582512→134412459609094444.
+Root62958d6cf95685d2c7fe38d64f24dfd1fa516fb0,
+Bin2f09cf6903fb52332e266d990309c97661f5a661.
+Proof1139B SHA8cc67042e013c970a32fad2b7da24e10b89f2de175274647f2b3bb95bd501ee0.
+На .15 реально материализованы2241 root files +1067 Bin files,32938492B.
+Inventory700355B SHAb1be740b2b2da5f33e6c80bdf3ff4ffae8ce14b347e09d534655e4e43db1b584
+остаётся на .15E. Все9 declared CPP files совпали с accepted373 inventory и
+Git373; bridge1907B SHAfda5f5b31acb4592947a80b25cede0c60c57c3cb87fbe49cf0e5c4995650efcc.
+11raw receipts12743B/manifest4597B
+SHA83ddd9da5bc42c4c520d89373bc5d9f6a0e7e24da8c4efab7365cceb4e058d17 сохранены.
+Ни старые suites, ни compiler, ни модель не исполнялись. SDK686 неизменен.
+
+Для следующего actual-owned authoring квалификация и source hashes подставлены
+в Bin policy. Перед регистрацией требуется отдельный Git audit равенства всех
+Scripts AxoneTimeLearner/TimeLearner и9 CPP scopes с квалифицированным root,
+а Bin/P6/P7 — с квалифицированным Bin. Source snapshot actual исполняется
+из точного зафиксированного Git commit; новые policy/docs находятся вне этих
+скопированных scopes. Это связывает всю фактическую source graph с прошедшей
+проверкой, не только четыре entry/helper файла. Рабочий контроллер на момент
+этого среза ещё не зарегистрирован; реальные310 конфигов не сформированы.
+
 # Контроллер полной подготовки P7 после публикации375
 
 Подготовка8.12.2026UTC; новая проверка ещё не выполнялась. Живые319/375/396/404,
