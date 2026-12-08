@@ -1,3 +1,21 @@
+[Закрытый readiness21 и возврат .14/377](ClosedReadinessQueueResume377-20261208.ru.md):
+первый21 завершён20/21 без повторения, естественный process_error1/allclosed
+без force; отрицательная plasticity в ReceiverActivity сохранена. Export368
+и independent reader369 закрыты natural0,1174 файла/2,631ГБ запечатаны,
+резерв8ГиБ закрыт. engineering gate/full P8=false. Неизменный poller236
+на .14 действительно возобновлён; все4 claims4/7/9/14 сохранены. Новая
+g20 выполняет10 Native. Основная P6 пока150/260, g16/g17 в independent reading;
+группы18/19/20 переданы трём узлам. Локальная P6 остаётся50/50.
+
+[Совместная Cal376 и400 конфигов](JointArborThresholdCalibration376-20261208.ru.md):
+14/14 checks, оба /Zs с0;401 точный raw Git blob опубликован в Bin81b54701.
+Конфиги source-only, runtime=false. Исходная qualification отрицательна:
+VCTIP5996 не закрылся за900с и был закрыт оболочкой. Source review01 сохранён
+с ошибкой Git pointers, review02 с timeout900с. Полная проверка03 с progress
+и лимитом3600с выполняется отдельно, без повторения tests/generation/compiler.
+20 новых C++ тел, положительный M4 Cal, scientific P8, полный P7, итоговая
+интеграция/чистый повтор и научный отчёт ещё обязательны. Цель не завершена.
+
 [Совместная Cal376 реализована](JointArborThresholdCalibration376-20261208.ru.md):
 на .15 проверены14/14 source checks,400 точных Cal-конфигов, двойная
 генерация одинакова; оба изменённых C++ units прошли /Zs с0. Контроллер

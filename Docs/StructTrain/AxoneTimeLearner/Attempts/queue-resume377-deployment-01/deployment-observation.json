@@ -1,0 +1,62 @@
+{
+    "kind":  "axone_node14_queue_resumption_deployment_observation",
+    "utc":  "2026-12-08T12:03:35.5749754Z",
+    "snapshot_is_not_terminal_result":  true,
+    "source_root":  "c2249153ada65d7f454ce3939498fb32132d737e",
+    "source_bin":  "90315b93a1f7db4bdaf1e9ad493c93dc587a3278",
+    "phase":  "qualified_poller_running",
+    "poller_pid":  22884,
+    "poller_creation":  "134412040496983181",
+    "old_claims":  [
+                       "peer-main-b80d969b-g04-n14-01.json",
+                       "peer-main-b80d969b-g07-n14-01.json",
+                       "peer-main-b80d969b-g09-n14-01.json",
+                       "peer-main-b80d969b-g14-n14-01.json"
+                   ],
+    "old_claim_bytes_unchanged":  true,
+    "new_native_group":  20,
+    "actual_live_native":  [
+                               {
+                                   "pid":  23504,
+                                   "creation_filetime":  "134412042998269701"
+                               },
+                               {
+                                   "pid":  2264,
+                                   "creation_filetime":  "134412042998313530"
+                               },
+                               {
+                                   "pid":  10720,
+                                   "creation_filetime":  "134412042999153878"
+                               },
+                               {
+                                   "pid":  9020,
+                                   "creation_filetime":  "134412042999391200"
+                               },
+                               {
+                                   "pid":  13692,
+                                   "creation_filetime":  "134412043000100030"
+                               },
+                               {
+                                   "pid":  28224,
+                                   "creation_filetime":  "134412043000370478"
+                               },
+                               {
+                                   "pid":  808,
+                                   "creation_filetime":  "134412043000942069"
+                               },
+                               {
+                                   "pid":  28492,
+                                   "creation_filetime":  "134412043001267859"
+                               },
+                               {
+                                   "pid":  19580,
+                                   "creation_filetime":  "134412043001938496"
+                               },
+                               {
+                                   "pid":  28300,
+                                   "creation_filetime":  "134412043002258783"
+                               }
+                           ],
+    "models_executed_by_observer":  false,
+    "original_engineering_failure_preserved":  true
+}

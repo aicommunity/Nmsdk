@@ -1,0 +1,79 @@
+{
+  "bin_source": "7f861f28c9ac29cf81fe21578c86f7e0be36c1f8",
+  "complete": false,
+  "declared_cpp_fixtures": 20,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-joint-calibration376.py\", line 189, in worker\n    with compiler_auxiliary_scope(OUT,timeout_seconds=900):\n         ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 148, in __exit__\n    next(self.gen)\n    ~~~~^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\joint-calibration376-source-01\\owned_compiler_auxiliaries.py\", line 36, in compiler_auxiliary_scope\n    state['observation']=wait_nonconsole_auxiliaries(timeout_seconds=timeout_seconds,\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        observation_path=output/'compiler-auxiliary-timeout.json')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\joint-calibration376-source-01\\owned_compiler_auxiliaries.py\", line 102, in wait_nonconsole_auxiliaries\n    raise RuntimeError('compiler_nonconsole_auxiliary_natural_exit_wait_expired')\nRuntimeError: compiler_nonconsole_auxiliary_natural_exit_wait_expired\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "full_runtime_linked": false,
+  "generated_conditions": 400,
+  "generated_index": {
+    "bytes": 105842,
+    "sha256": "f552aa1117135f9d2e822fdac3b4470bb15eaccb57d1dac79794b95ed7158783"
+  },
+  "independent_Cal_Test_performed": false,
+  "kind": "axone_p8_joint_calibration_source_qualification",
+  "models_executed": false,
+  "native_fixture_bodies_executed": false,
+  "producer_root": "e00bd9b3b91fb0700cfeddb323035884d97ebc86",
+  "pulse_source": "7e24d4f51883000d89be211dd0a5af9cdea19ef5",
+  "source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 14
+  },
+  "syntax": [
+    {
+      "compiler": {
+        "bytes": 851936,
+        "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+        "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+      },
+      "response": {
+        "bytes": 2076,
+        "sha256": "2e14da40d02bb0af52858285c41e7dd58e87d5652127f80d8beecbccecffb94f"
+      },
+      "returncode": 0,
+      "source": {
+        "bytes": 18755,
+        "sha256": "313f08bfb9014753c15074f17f2c1111450ae9959121c680bdd1f508aa4a5858"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "b9bfd7874c40494a1115faee28e71f8fedab16efc8ebd70fb0621d88bfbddb63"
+      },
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborThresholdCalibration.cpp"
+    },
+    {
+      "compiler": {
+        "bytes": 851936,
+        "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+        "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+      },
+      "response": {
+        "bytes": 3173,
+        "sha256": "ae1d3488f2aa1c1118e87a28c287d774d31df9bc005cba5fd00608998f5f8821"
+      },
+      "returncode": 0,
+      "source": {
+        "bytes": 116039,
+        "sha256": "5d4c841fe7fbf8c4f53c2e2c0be4d14d481ea1142a341969ce0348149d8c5d52"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3051,
+        "sha256": "581228e6e88870340284eb06dc17a8100cca2ed81fbaccee55be00c546e8b542"
+      },
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp"
+    }
+  ],
+  "training_repeated": false
+}

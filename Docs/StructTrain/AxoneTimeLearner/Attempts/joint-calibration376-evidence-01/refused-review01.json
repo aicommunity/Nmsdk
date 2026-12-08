@@ -1,0 +1,15 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 97, in worker\n    assert (OWN/'protocol.json').read_bytes()==bin.get(own['bin_commit'],own['policy_workspace_path'])\n                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 54, in get\n    self.p.stdin.write((commit+':'+path+'\\n').encode());self.p.stdin.flush()\n                                                        ~~~~~~~~~~~~~~~~~~^^\nOSError: [Errno 22] Invalid argument\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 92, in worker\n    with Blobs(CACHE) as root,Blobs(CACHE/'Bin') as bin,Blobs(CACHE/'Libraries/Nmsdk-PulseLib') as pulse:\n                                                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 61, in __exit__\n    self.p.stdout.close();self.p.stderr.close();assert code==0 and len(stderr)<=65536\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 92, in worker\n    with Blobs(CACHE) as root,Blobs(CACHE/'Bin') as bin,Blobs(CACHE/'Libraries/Nmsdk-PulseLib') as pulse:\n                              ~~~~~^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 60, in __exit__\n    self.p.stdin.close();code=self.p.wait(timeout=30);stderr=self.p.stderr.read(65537)\n    ~~~~~~~~~~~~~~~~~~^^\nOSError: [Errno 22] Invalid argument\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "generation_repeated": false,
+  "kind": "axone_joint_calibration_closed_source_artifact_review",
+  "models_executed": false,
+  "native_fixture_bodies_executed": false,
+  "original_forced_helper_preserved": true,
+  "original_whole_qualification_accepted": false,
+  "scientific_Cal_Test_performed": false,
+  "tests_repeated": false
+}
