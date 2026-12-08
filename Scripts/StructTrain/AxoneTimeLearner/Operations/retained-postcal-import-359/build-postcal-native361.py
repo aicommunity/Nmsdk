@@ -10,9 +10,9 @@ assert socket.gethostname().upper() == 'AQUA3060'
 sys.dont_write_bytecode = True
 C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-OWN = C/'native-extension361-source-02'
-OWNER = C/'native-extension361-owner-02'
-OUT = D/'Reviews/native-extension361-build-02'
+OWN = C/'native-extension361-source-03'
+OWNER = C/'native-extension361-owner-03'
+OUT = D/'Reviews/native-extension361-build-03'
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
@@ -74,7 +74,7 @@ def main():
                  actual_cold_import_executed=False, test_bodies_executed=False)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=D/'Reviews/native-extension361-build-job-02',
+                         output=D/'Reviews/native-extension361-build-job-03',
                          memory_bytes=6*1024**3, maximum_processes=16,
                          maximum_wall_seconds=7200) as child:
             job = child.wait()

@@ -198,8 +198,15 @@ def link_inputs(build, target, environment):
     assert path.stat().st_size <= 16*1024**2
     lines = path.read_text().replace('$\n', '').splitlines()
     selected = []
+    target_text = str(target).replace('\\', '/')
+    encoded_target = target_text.replace('$', '$$').replace(':', '$:').replace(' ', '$ ')
     for index, line in enumerate(lines):
         if not line.startswith('build ') or ': ' not in line:
+            continue
+        # CMake also emits unrelated ${cmake_ninja_workdir} phony edges.
+        # Only the literal, declared executable edge is our input grammar.
+        if not (line.startswith('build '+encoded_target+': ') or
+                line.startswith('build '+encoded_target+' ')):
             continue
         outputs, edge = line[6:].split(': ', 1)
         if str(target).replace('\\', '/').lower() not in [p.replace('\\', '/').lower() for p in ninja_tokens(outputs)]:
@@ -223,6 +230,8 @@ def link_inputs(build, target, environment):
     inputs, values = selected[0]
     assert inputs and all(p.lower().endswith('.obj') for p in inputs)
     libraries = argv(ninja_value(values.get('LINK_PATH', '')+' '+values['LINK_LIBRARIES']).strip())
+    if environment is None:
+        return inputs, libraries, {}
     paths = [build/Path(p) for p in inputs]
     search = [build] + [Path(v[len('/libpath:'):]) for v in libraries if v.lower().startswith('/libpath:')]
     search += [Path(v) for v in environment['LIB'].split(';') if v]
@@ -265,6 +274,13 @@ def compiler_environment(vcvars, output):
             result[key.upper()] = value
     assert result['VCTOOLSVERSION'].startswith('14.40.33807') and result['VSCMD_ARG_TGT_ARCH'] == 'x64'
     assert 'LIB' in result and 'PATH' in result and not any(v in result for v in ('CL', '_CL_', 'LINK'))
+    whitelist = ('PATH', 'INCLUDE', 'LIB', 'LIBPATH', 'VCINSTALLDIR', 'VSINSTALLDIR',
+                 'VCTOOLSINSTALLDIR', 'VCTOOLSVERSION', 'WINDOWSSDKDIR', 'WINDOWSSDKVERSION',
+                 'UNIVERSALCRTSDKDIR', 'UCRTVERSION', 'VSCMD_ARG_TGT_ARCH')
+    save(output/'compiler-environment.json', dict(kind='axone_compiler_environment_paths',
+         vcvars=dict(path=str(vcvars), **record(vcvars)),
+         variables={key: result[key] for key in whitelist if key in result},
+         complete_environment_dump=False))
     return result
 
 
@@ -377,8 +393,7 @@ def build(own, policy, output, executable, cache, source_closure):
     arguments += ['/Fo'+str(obj), '/Fd'+str(output/'compiler.pdb'),
                   '/I'+str(base/'Tests/Integration/Libraries'), '/I'+str(base/'Tests/Integration/Support')]
     old_target = Path(policy['base_runtime'])/'Test_PulseLib_StorageComponents.exe'
-    environment = compiler_environment(vcvars, output)
-    inputs, libraries, dependencies = link_inputs(build_dir, old_target, environment)
+    inputs, libraries, _ = link_inputs(build_dir, old_target, None)
     replaced = 0; objects = []
     for value in inputs:
         if value.replace('\\', '/').endswith('/Test_PulseLib_AxoneCanonicalStudy.cpp.obj'):
@@ -386,8 +401,6 @@ def build(own, policy, output, executable, cache, source_closure):
         else:
             objects.append(str(build_dir/Path(value)))
     assert replaced == 1
-    # Resolve relative .lib inputs before changing the working directory.
-    libraries = [str(build_dir/Path(v)) if v.lower().endswith('.lib') else v for v in libraries]
     runtime = output/'runtime'; runtime.mkdir()
     exe = runtime/old_target.name
     command = link_profile['commands']; assert len(command) == 1
@@ -409,6 +422,12 @@ def build(own, policy, output, executable, cache, source_closure):
                     link[index] = prefix+str(destination); output_switches.add(prefix)
     assert output_switches == {'/out:', '/pdb:', '/implib:'} and responses == directories == 1
     (output/'link').mkdir()
+    save(output/'build-plan.json', dict(compile_arguments=arguments, link_arguments=link,
+         object_inputs=objects, library_arguments=libraries,
+         compiler_executed=False, linker_executed=False))
+    environment = compiler_environment(vcvars, output)
+    resolved_inputs, libraries, dependencies = link_inputs(build_dir, old_target, environment)
+    assert resolved_inputs == inputs
     (output/'link-inputs.rsp').write_text(subprocess.list2cmdline(objects+libraries)+'\n', encoding='utf-8')
     save(output/'build-inputs.json', dict(compiler=dict(path=str(compiler), **record(compiler)),
          vcvars=dict(path=str(vcvars), **record(vcvars)), dependencies=dependencies,
