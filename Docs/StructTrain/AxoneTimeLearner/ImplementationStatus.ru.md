@@ -1,3 +1,10 @@
+Актуализация8.12.2026:375-qualified12 и read-only original319 приняты
+natural0/allclosed. На .15 запущен watcher14376/worker12500 с retained handle
+исходного10720; подтверждён waiting_for_original319. Нет Experiment/квоты/
+publication. После terminal gate он сам соберёт/запечатает настоящий310 и
+опубликует ссылку после своего закрытия. Это не готовая научная P7.
+См. AccountedParentPublication375-20261208.ru.md. P6/P8 не повторять.
+
 Актуализация8.12.2026:375 готовит watcher/publisher настоящего310 после
 исходной319: retained read-only handle, seal/verify в Job, capacity settlement
 после его natural closure и publication последним. Квалификация12 fixtures

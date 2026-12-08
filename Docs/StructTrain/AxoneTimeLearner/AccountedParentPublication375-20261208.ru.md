@@ -55,3 +55,27 @@ db59363996700442dd8b30e524fe8784939bdba83a257d7a23b469c8dd6c0f1a.
 описанные72ч/3ГиБ/16process,32МиБ archive/100files,128МиБ analysis pool и
 свежий375 Experiment. Научные процессы не запускаются. Ожидающий publisher
 ещё должен быть зарегистрирован; реальный каталог310 ещё не создан.
+
+## Фактический запуск ожидающего publisher
+
+На .15 зарегистрирован AX375-Accounted-Catalogue-Publication-n15-01,
+Root28c710e1d545d6f470d2fade115a9ef0d831b4a8/
+Bin83969be242a231ef64eb60c109fcfc4753f4dc3f. До запуска проверены точные
+байты19 файлов, AST18 Python, main(--worker) через пустой spy и реальный
+разбор сформированного PS-wrapper. Оба qualification gate12/34 и hashes
+общих модулей проверены в настоящем worker до ожидания.
+
+Controller14376/creation134411986918572284 и worker12500/
+creation134411986942315849 живы. Progress сообщает waiting_for_original319,
+retained original10720/creation134411169634910052/Python313,
+original_process_not_adopted=true. Experiment, registry/reservation и
+publication ещё отсутствуют. Исходная очередь и Native не повторяются.
+Фактическая фиксация этих наблюдений выполнена на .15; observation1521байт/
+SHA256d2a60155ad9e7e01719719653fe450cee7da0c151af28bb6fffb0d963d386e7c
+сохранён в Attempts/accounted-publication375-deployment-01.
+
+Дальнейшие terminal collector, seal/verify, handoff, естественное закрытие
+этого Job и publication ещё не выполнены. Их завершение нельзя выводить
+из одного запуска watcher или отсутствия owner/result.json. Ожидание
+проверяется по тем же настоящим kernel identities. Старый compiler373,
+все научные Native и Train не повторяются.
