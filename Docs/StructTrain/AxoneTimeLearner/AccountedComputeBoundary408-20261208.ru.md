@@ -1,3 +1,30 @@
+Принято8.12.2026UTC:16/16 новых checks,0failures/errors/skipped,
+natural0/valid/allclosed/noforce157.5745326с,
+FT134412475416351240→134412476991786963.
+Rootе296e13ce5870207b97ebee7cfe43519cea2538e,
+Binba792f2f39d71a1b43858ccd990b6ce37c399cd7.
+Proof666B SHA8edf047b4824be392f7e89ac063425601ae1dcccd3d1af1e1c301bdde122e92e.
+10raw receipts11220B, manifest4131B
+SHA55c6566d4ec157594380c0c11560583ea72e40053f9bb2bed06f830066b13410.
+Source SDK686 неизменен; compiler/Native/model и прежние suites не запускались.
+
+В полном private derivative35601 доказана неизменность всех16740conditions,
+16740source copies,310parents и остальных scientific index/shards. Обновлены
+ровно1743 technical members,66recipes/1674groups/control11 связаны с новым
+predecessor и новыми source hashes. Actual407 не изменялся, настоящий
+derivative не генерировался: сначала нужны actual closed375/closed407 и
+инвентаризация всех настоящих конфигов. Исходный407 набор следует сохранить
+отдельным Bin commit, derivative — следующим; живой source не переписывать.
+
+Дополнение к проектированию runtime: до первого full bound codegen выбрать
+одинаковый собственный corpus path C:\Projects на .15/.14/.8, чтобы новый
+compile-time NMSDK_AXONE_CORPUS_ROOT не оказался привязан только к .15E.
+Это каталог source/config, не размещение тяжёлых результатов; compiler/raw
+data остаются на .15E. Все peer-копии, загрузка runtime и численное совпадение
+нового P7 всё равно требуют реальной отдельной приёмки. Старый P6 control
+не удостоверяет новый P7 window-batch. Старые373/388/394 не пересобираются.
+
+
 # Явный compute boundary каталога310 для P7
 
 Подготовка8.12.2026UTC; новая квалификация ещё не выполнена. Действующие

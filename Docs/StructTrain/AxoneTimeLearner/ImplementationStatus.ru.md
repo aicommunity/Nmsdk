@@ -1,3 +1,17 @@
+Срез8.12.2026UTC:408 compute boundary принят16/16,natural0/allclosed/noforce
+157.575с. Schema5 явно связывает local50 закрытие и accounted310(300numeric/
+10partial), сохраняет strict legacy2–4 и monitoring всех закрытых документов/
+finalizers. Проверен source-only derivative35601:33858 scientific files,
+включая16740conditions+310parents, побайтно прежние;1743служебных members
+и новый predecessor перепривязаны. Это private fixture, не научная P7.
+Actual407 продолжает ждать375 без изменения source; actual derivative после
+его закрытия ещё требуется. Новые runtime/exec root обязаны явно отделить
+шесть library links SDK686 от нового Bin/control code и предусмотреть общий
+C:\Projects corpus path для трёх peer узлов до первого full bound codegen.
+P6/P7/P8/интеграция/чистая воспроизводимость/научный отчёт сохраняются.
+См. AccountedComputeBoundary408-20261208.ru.md.
+
+
 Срез8.12.2026UTC:407 source controller принят11/11 новых checks,
 natural0/allclosed/noforce348.130с. Реально3308 source/input files32938492B
 материализованы;9 declared CPP побайтно совпали с accepted373. Целый поздний
