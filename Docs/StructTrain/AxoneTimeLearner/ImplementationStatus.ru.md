@@ -1,3 +1,12 @@
+## 8.12.2026: Characterization proposal независимо пересчитывается393
+
+На.15 пройдены12 новых tests,natural0/allclosed54.674с. По всем native
+frames заново строятся comparator extrema/binary64 bracket, проверяются
+полный signed report, NoMeasuredGap, BudgetExhausted и selected threshold.
+Старые390/392 tests не повторялись. См.
+[численный reader393](IndependentThresholdProposal393-20261208.ru.md).
+Это source qualification; реальные данные Native23 ещё не прочитаны.
+Первый391 продолжает ожидать P6 host/fence,claim=false18:43UTC.
 ## 8.12.2026: reader полных Cal-серий392 проверен
 
 На.15 пройдены8 новых tests,natural0/allclosed48.227с: все окна/recipients,
