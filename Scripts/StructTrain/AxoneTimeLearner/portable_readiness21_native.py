@@ -3,12 +3,13 @@ import copy
 from pathlib import Path, PureWindowsPath
 
 ROOT='686dbaf1267f2844f9eab939038617f0e9f7ae5c'
-BUNDLE_PRODUCER='82d3d59d69e0dd59f4b81cc4d45fd2b0c29feb74'
+BUNDLE_PRODUCER='43cad54766f8b73a145c70b4623736d01dd714cb'
+PAYLOAD_PRODUCER='ab92c207037ad6cb9b34869aea2ce2c52c709204'
 NODE='RYZEN7-5825U'
 KIND='axone_windows_portable_readiness21_native_gate'
 SCOPE='windows_portable_readiness21_v1'
 RECIPE=dict(bytes=9793,sha256='0bf360db4ecfe8dcb89e31d193fd238fc85e4a33d70e51be532edcd96f0407eb')
-INDEX=None # Fail closed until the completed bundle index is pinned.
+INDEX=dict(bytes=1503,sha256='d53e919de12b2df69d23c0ae45cf2c534d6ede6e6e827435209ec7b46c3452f2')
 WALL=86400
 MEMORY=PRIMARY=8*1024**3
 SUITE='AxoneArborInterleavedTrainingCheck.'

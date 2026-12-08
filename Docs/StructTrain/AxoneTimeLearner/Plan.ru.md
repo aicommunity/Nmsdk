@@ -1,3 +1,5 @@
+[Подготовлен первый readiness21/364](RecoveredReadiness21FirstLaunch364-20261208.ru.md): настоящие356/357 и schema2,20 source-проверок и отдельный реальный node preflight без модели/claim; Native21 ещё не начат. Исходные21 ID/recipe/лимиты сохранены. Полные P7/P8 и основная P6 ещё не завершены.
+
 [Полный TU и EXE P7 скомпилированы](NativeTestExtension361-20261208.ru.md): compile0/link0 в361-04; весь owner отрицателен из-за неверного числа DLL и force-close оставшегося PID1900 с неизвестной image. Сборку не повторять: нужны проверка закрытых входов/EXE, новая runtime projection со startup files и список10 ID, затем actual cold import. [Stage357 на .14 принят](Readiness21Stage357Accepted-20261208.ru.md); первый Native21 требует привязки к356/357/schema2. Полные P7/P8 и основная P6 ещё не завершены.
 
 [Составная сборка361](NativeTestExtension361-20261208.ru.md): source bridge и точная Git-выгрузка готовы; первая попытка отказала до компилятора при подготовке cmd-окружения, process_error1/allclosed без force. Исправление362 переиспользует готовые файлы с проверкой Git blobs; первый compiler/linker и actual cold import пока не приняты. Активные P6 неизменны.
