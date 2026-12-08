@@ -1,3 +1,25 @@
+Production observer зарегистрирован однократно8.12.2026:
+AX404-Observe-Native396-Kernel-Witness-n15-01,
+source Root7f88be7fa4719ca72ddbac331dcc1de4541606f7,
+Bindc8b1c422d2dfb1d76a0ea3f64d6a43add0dc488.
+До регистрации проверены transport bytes и точное равенство entry/module
+квалифицированным11140/4297B; новый actual formatted wrapper прошёл parser.
+Старые8 tests не повторялись. Native/controller396 не перезапускались.
+
+В живом snapshot подтверждены parent14180/FT134412408044443404 и
+worker13228/FT134412408066081954. Phase waiting_for_original396_native_identity,
+query-only original17860/FT134412325386635700 сохранён; native witness=false.
+Owner/result=null при работающем наблюдателе не трактуется как отказ.
+Не регистрировать вторую копию по отсутствующему owner, disconnect или timeout
+опроса: сначала проверять именно эти kernel identities и terminal metadata.
+
+Launch receipts7/6717B,manifest4177B
+SHA771ea347fdfc3a21d1c29e07d1d7aae5564d26ee2dc3249bfbfab13bad2d48e1
+в Attempts/native396-witness404-launch-evidence-01. Progress — snapshot
+изменяемого файла, не sealed законченный Job. Actual Native/kernel witness,
+closed403 reading, Store5 и полные научныеP7/P8 остаются pending.
+
+
 Принято8.12.2026,21:56UTC: qualifier404 прошёл8/8,0failures/errors/skipped,
 natural0/valid/allclosed/noforce33.1495176с,
 FT134412405593282490→134412405924277293.
