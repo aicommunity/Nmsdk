@@ -1,3 +1,14 @@
+Срез8.12.2026UTC: полное соединение resource authoring406 принято:
+14 сохранённых незатронутых проверок02 +4 адресных12–15 в03, всего18.
+Private projection310/16740/66/1674/control11 сохраняет accounted reference
+и10partial. Закрытая publication375 обязательна до selected archive readers;
+полные родители сверяются повторно, source/control hashes проверяются перед
+записью. Actual375 пока отсутствует; ни реальные конфиги310, ни bound runtime,
+ни actual1+10 этим шагом не созданы. Обе отрицательные технические попытки
+и исправления загрузки Git/Python сохранены. P6=250full/310+10partial+50pending;
+319/375/396/404 продолжаются без перезапуска. Полный объём P7/P8/интеграции
+сохраняется. См. BoundP7Authoring406-20261208.ru.md.
+
 Срез8.12.2026,22:29UTC: bound P7 build sources405 принят15/15,
 natural0/allclosed/noforce47.556с. Реально218 CPP files/3917279B из frozen373
 скопированы в отдельный scope и сопоставлены с принятым inventory. Wrapper/
