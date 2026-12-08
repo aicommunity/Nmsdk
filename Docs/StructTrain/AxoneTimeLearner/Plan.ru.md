@@ -1,3 +1,11 @@
+Срез8.12.2026,19:50UTC: store artifact397 принят53.541с/natural0/allclosed/
+noforce:228 Git blobs,1451 headers,124 inputs,3compile/link/list5 и новый
+backend-bound runtime подтверждены без compiler/EXE/model. Whole394 ранее
+принят; повтор этой компиляции запрещён. Native396 после принятого preflight
+зарегистрирован один раз, ждёт host slot P6. Store5 ждёт его закрытия и
+независимого учёта. Полные P6/P7/научнаяP8 ещё не завершены.
+См. ClosedStoreRuntime397-20261208.ru.md и FirstActualNative396-20261208.ru.md.
+
 Срез8.12.2026,19:43UTC: новый preflight396 принят28.555с/natural0/
 allclosed/noforce на точных root/Bin/backend395. Production396 зарегистрирован
 один раз; kernel parent14408/FT134412325351584753,worker17860/
