@@ -45,3 +45,12 @@ owner и proof — Attempts/first-reference347-closed. Полный научны
 
 На момент публикации controller366 подготовлен; его preflight и десять
 реальных холодных импортов ещё не приняты. Активный Native21 не меняется.
+
+Первый настоящий preflight366-01 отказал до backend/claim/reservation:
+runtime.file_record требует Path, а compiler path из JSON был передан
+строкой. Job25,9901242с закрылся process_error1/allclosed без force;
+никакие тела тестов и NModel не исполнялись. Отрицательные owner/proof
+сохранены в Attempts/postcal-cold366-preflight-refused-01. Преобразование
+в Path исправлено; новая отдельная366-02 сохраняет исходные десять ID,
+лимиты и ещё не использованную first-native identity. Готовые артефакты
+и первый preflight не изменяются.

@@ -15,11 +15,11 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1')
 CACHE = Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN = C/'postcal-cold366-source-01'
-PREFLIGHT = Path(__file__).name == 'qualify-postcal-cold366.py'
-OWNER = C/('postcal-cold366-preflight-owner-01' if PREFLIGHT else 'postcal-cold366-owner-01')
+OWN = C/'postcal-cold366-source-02'
+PREFLIGHT = Path(__file__).name == 'qualify-postcal-cold366-02.py'
+OWNER = C/('postcal-cold366-preflight-owner-02' if PREFLIGHT else 'postcal-cold366-owner-01')
 ATTEMPT = 'postcal-cold10-11f9820c-n15-01'
-PREFLIGHT_OUT = D/'Reviews/postcal-cold366-preflight-01'
+PREFLIGHT_OUT = D/'Reviews/postcal-cold366-preflight-02'
 OUT = PREFLIGHT_OUT if PREFLIGHT else D/'NativeChecks'/ATTEMPT
 ARTIFACT = D/'Reviews/postcal-artifact365-02'
 PREP = D/'Reviews/native-extension361-build-01'
@@ -73,7 +73,7 @@ def worker():
     OUT.mkdir(exist_ok=False)
     state = dict(kind='axone_retained_postcal_actual_cold_native_preflight' if PREFLIGHT else 'axone_server15_native_gate',
                  schema_version=1, complete=False, finished=False,
-                 native_checks_passed=False, models_executed=None, training_performed=False,
+                 native_checks_passed=False, models_executed=False if PREFLIGHT else None, training_performed=False,
                  calibration_performed=False, model_calculate_calls=0, full_P7_accepted=False,
                  original_p6_native_execution_verified=False, original_p6_complete_test_attested=False,
                  scientific_verdict=None, expected_cases=10, selected_test_id=None, partition='all')
@@ -126,7 +126,7 @@ def worker():
                      windows_backend_sha256=file_record(SDK/'Scripts/StructTrain/TimeLearner/windows_process.py')['sha256'])
         manifest = dict(schema_version=2, source_closure=before, windows_source_root=str(SDK),
                         executable=file_record(exe), app_ini=file_record(runtime/'NeuroModelerConsole.ini'),
-                        compiler=file_record(compiler['path']), build_flags=flags,
+                        compiler=file_record(Path(compiler['path'])), build_flags=flags,
                         resolved_libraries=[file_record(p) for p in sorted(runtime.rglob('*.dll'))],
                         loaded_process_files=None, windows_backend=file_record(SDK/'Scripts/StructTrain/TimeLearner/windows_process.py'),
                         loader_environment=dict(PATH=str(runtime)+';'+str(GIT.parent)+r';C:\Windows\System32',
@@ -157,7 +157,7 @@ def worker():
             assert not CLAIM.exists()
             state.update(complete=True, models_executed=False, native_launch_consumed=False)
             return 0
-        preflight_owner = read(C/'postcal-cold366-preflight-owner-01/result.json')
+        preflight_owner = read(C/'postcal-cold366-preflight-owner-02/result.json')
         preflight = read(PREFLIGHT_OUT/'result.json')
         assert preflight_owner['finished'] and preflight_owner['complete'] and natural(preflight_owner['owned_job'])
         assert preflight_owner['native_result'] == dict(path=str(PREFLIGHT_OUT/'result.json'), **record(PREFLIGHT_OUT/'result.json'))
@@ -213,7 +213,7 @@ def main():
                  model_calculate_calls=0, training_performed=False, full_P7_accepted=False, preflight_only=PREFLIGHT)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=D/('Reviews/postcal-cold366-preflight-job-01' if PREFLIGHT else 'Reviews/postcal-cold366-job-01'), memory_bytes=4*1024**3,
+                         output=D/('Reviews/postcal-cold366-preflight-job-02' if PREFLIGHT else 'Reviews/postcal-cold366-job-01'), memory_bytes=4*1024**3,
                          maximum_processes=32, maximum_wall_seconds=4500) as owned:
             job = owned.wait()
         state['owned_job'] = job
