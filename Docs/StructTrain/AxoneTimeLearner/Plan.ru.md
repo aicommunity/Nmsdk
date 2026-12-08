@@ -1,3 +1,5 @@
+[Stage357 на .14 принят](Readiness21Stage357Accepted-20261208.ru.md):113762 файла/1,47ГБ,471,5755638с natural0/allclosed без force; Native21 ещё не начат, launcher330 требует привязки к настоящим356/357/schema2. [Составная сборка P7](NativeTestExtension361-20261208.ru.md) использует неизменённые библиотеки686; три precompiler отказа сохранены, новая04 проверила build-plan и выполняется на .15. Компиляция/cold import ещё не приняты. G13 reading6/10, G14 consolidation, G15/G16 Native; основной счёт120/260.
+
 [Составная сборка361](NativeTestExtension361-20261208.ru.md): source bridge и точная Git-выгрузка готовы; первая попытка отказала до компилятора при подготовке cmd-окружения, process_error1/allclosed без force. Исправление362 переиспользует готовые файлы с проверкой Git blobs; первый compiler/linker и actual cold import пока не приняты. Активные P6 неизменны.
 
 [Импорт359](RetainedPostCalImport359-20261208.ru.md): Python18/18,
