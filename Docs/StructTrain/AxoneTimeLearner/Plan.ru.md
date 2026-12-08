@@ -1,3 +1,12 @@
+[Первый Native23, source384](FirstNative23Pipeline384-20261208.ru.md):
+подготовлен контроллер штатного native_gate7: exact closed runtime383,
+немодельный preflight, P6 host/fence/native lock, quantity/permanent claim,
+ровно23 IDs, сохранение отрицательных результатов, whole Job, bounded seal
+и settlement. В Bin только отключённый template с null artifact records.
+Controller/AST/preflight/Native ещё не исполнялись, серверных задач не создано.
+Frozen380 и watcher381 неизменны; чужой процесс не трогаем. После запуска
+необходимо независимое чтение всех23 и всех физических окон; full P8 false.
+
 [Приёмка закрытого runtime383](ClosedRuntimeArtifactAdmission383-20261208.ru.md):
 подготовлен source-only reader первой380 с проверкой Git blobs,124 inputs,
 consumed headers,objects,EXE и roster DLL; EXE/компилятор он не запускает.
