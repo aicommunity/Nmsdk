@@ -14,10 +14,15 @@ RECOVERY_PRODUCER = '510ccec28cb7fbec7bc2ae39b91b5077d85a4923'
 RECOVERY_SOURCE = CONTROL/'p6-frozen-matrix-recovery-producers-03'
 RECOVERY_FILES = {'p6_frozen_reader_bootstrap.py','Resume-Server15P6FrozenMatrix.py',
                   'Own-Server15P6FrozenMatrix.py','Launch-Server15P6FrozenMatrix.ps1'}
+COMPLETED_MODES = ('closed_training_matrix_read_back', 'completed_main_evaluation_read_back',
+                   'completed_distributed_main_evaluation_read_back', 'accounted_310_parent_catalogue_read_back')
 
 
 def contract(value):
     """Check the published request shape only; this never admits execution."""
+    if type(value.get('schema_version')) is int and value['schema_version'] == 5:
+        import accounted_compute_handoff as accounted
+        return accounted.contract(value)
     if type(value.get('schema_version')) is int and value['schema_version'] == 4:
         need('completed_main_evaluation' not in value, 'ambiguous_main_handoff')
         previous = dict(value,schema_version=2);previous.pop('completed_distributed_main_evaluation',None)
@@ -203,6 +208,14 @@ def ready(data, specification, seal):
     pointer_path = h.member(data, p6['matrix_pointer_relative'])
     pointer = h.verified_pointer(data, pointer_path, seal, False)
     matrix = h.read(h.member(data, pointer['attempt_relative'])/'result.json');matrix_valid(matrix, p6['root_commit'])
+    if specification['schema_version'] == 5:
+        import accounted_compute_handoff as accounted
+        main = accounted.readback(data, specification, seal)
+        return {'kind':'axone_robustness_engineering_handoff_observation','schema_version':4,
+                'P6_manifest_sha256':pointer['manifest']['sha256'],'P6_owner_instance_closed':True,
+                'P6_recovery_owner':closure,'P4_terminal_readback':main,
+                'P4_barrier_mode':accounted.MODE,'actual_process_inventory':rows,'models_or_builds_observed':0,
+                'this_snapshot_is_not_a_global_future_launch_lease':True}
     if specification['schema_version'] == 4:
         main = distributed_readback(data,specification['completed_distributed_main_evaluation'],seal)
         return {'kind':'axone_robustness_engineering_handoff_observation','schema_version':3,
@@ -259,6 +272,9 @@ def distributed_readback(data,specification,seal):
 
 def handoff_changed(observation):
     """Stop our own P7 work if its actual predecessor boundary changes."""
+    if observation['P4_barrier_mode'] == 'accounted_310_parent_catalogue_read_back':
+        import accounted_compute_handoff as accounted
+        return accounted.changed(observation)
     if observation['P4_barrier_mode'] in ('completed_main_evaluation_read_back','completed_distributed_main_evaluation_read_back'):
         from main_capacity import record
         value = observation['P4_terminal_readback']

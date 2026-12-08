@@ -114,7 +114,7 @@ def preflight(args, x):
     control = admission.verify_control(x.data,x.source,args.root_commit,x.seal,args.control_analysis_pointer,args.control_execution_pointer)
     execution = h.member(x.data,h.read(args.control_execution_pointer)['attempt_relative'])
     handoff = h.read(execution/'result.json')['handoff_before_serial']
-    need(handoff['P4_barrier_mode'] in ('closed_training_matrix_read_back','completed_main_evaluation_read_back','completed_distributed_main_evaluation_read_back') and
+    need(handoff['P4_barrier_mode'] in compute.COMPLETED_MODES and
          compute.handoff_changed(handoff) is None, 'unchanged_completed_P4_boundary')
     inventory = admission.common.inventory(args.runtime.resolve(strict=True))
     need(inventory == control['runtime_inventory'] and (os.cpu_count() or 0) >= 10, 'qualified_runtime_and_ten_CPUs')
