@@ -1,3 +1,15 @@
+Срез8.12.2026,22:29UTC: bound P7 build sources405 принят15/15,
+natural0/allclosed/noforce47.556с. Реально218 CPP files/3917279B из frozen373
+скопированы в отдельный scope и сопоставлены с принятым inventory. Wrapper/
+CPP/data origins разделены; full listing16740+11 и контроль глобального
+максимума проверены на private fixtures, без compiler/Native/model execution.
+Конечный CPP pack237objects исключает lazy fetch. Full bound data310 ещё нет;
+full_bound_build_allowed=false. Actual scientific build и1+10 не запускались.
+Witness404 прежний14180/13228 жив, ждёт396, witness отсутствует; P6=250full/
+310,+10partial,+50open. Все этапыP7/P8/интеграции сохраняют прежний объём.
+См. P7BoundBuildSources405-20261208.ru.md.
+
+
 Срез8.12.2026,22:04UTC: P6=250/310 full,+10partial,+50pending. G18 закрыта:
 все10 IDs совпали с319, все10 native/transport/readers accounted, reader Jobs
 natural0/valid/allclosed/noforce, каждый317 окон/9510317 отсчётов. Сохранены

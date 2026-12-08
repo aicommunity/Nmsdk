@@ -1,3 +1,27 @@
+Принято8.12.2026,22:29UTC:15/15 новых tests,0failures/errors/skipped,
+natural0/valid/allclosed/noforce47.5555598с,
+FT134412425213634849→134412425688722278.
+Proof1021B SHA8ff8fe40b0b11dadcf65e84335d3839c033d898b3877a89d22cb4f08ebe964a3.
+Source Rootdf50363ac33382b7b80e184feb9c62c188129cc6,
+Bin0d0dddf31f2f8c8168fe2bc53aa9ea39d7c7d84e.
+
+Новым selector/materialize реально прочитаны closed373 owner/proof и Git
+scope tree7be5429f03512cf3de779e35a6e3b6aa5f4e2719. В собственной fresh
+копии на .15E218 файлов/3917279B точно совпали со всем accepted CPP inventory.
+Передан отдельный конечный pack237objects/921582B для старого CPP scope:
+не требуются скрытые lazy fetch или изменение старого SDK/materialized tree.
+Cpp-source-origin1156B
+SHA758019e7a72775bc6c25058e58546d795a37c64056cb5c92c6e8e00d809d8cdb.
+Корни wrapper/CPP/data различены; source closure SDK686 неизменна.
+
+Full registration fixture16740+11 проверена без модели и codegen, все исходные
+данные fixture остаются синтетическими. Исходные suites/cold10/compilers/
+Native не повторялись. Полная scientific parent publication310, реальные bound
+конфиги и actual1+10 ещё отсутствуют. full_bound_build_allowed=false сохраняется.
+Future bound build controller должен проверить настоящую publication375/319 и
+полный authoring/resource admission перед активацией этих opt-in полей.
+
+
 # Источники и полный список регистрации будущего bound P7
 
 Подготовка8.12.2026UTC. В новый opt-in режим native_test_extension добавлены
