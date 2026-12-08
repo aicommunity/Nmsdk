@@ -37,13 +37,17 @@ def identity(condition, binding):
          int(science['batch_id'][5:]) < 54 and
          science['id'] == science['model_id']+'__'+science['batch_id'], 'condition_id')
     retained = type(binding.get('schema_version')) is int and binding['schema_version'] == 2 and binding.get('evidence_kind') == 'retained_main_composite'
+    postcal = type(binding.get('schema_version')) is int and binding['schema_version'] == 3 and binding.get('evidence_kind') == 'retained_postcal_partial'
     need(binding.get('kind') == 'axone_robustness_frozen_parent_binding' and
-         type(binding.get('schema_version')) is int and (binding['schema_version'] == 1 or retained) and
+         type(binding.get('schema_version')) is int and (binding['schema_version'] == 1 or retained or postcal) and
          binding.get('model_id') == science['model_id'] and binding.get('source_family') in ('P4', 'P5') and
          type(binding.get('span_ms')) is int and binding['span_ms'] in (25, 50, 100, 200, 480) and
          type(binding.get('classifier_accepted_before_test')) is bool, 'parent_identity')
     if retained:
         from retained_p7_parent import shape
+        shape(binding)
+    if postcal:
+        from retained_postcal_p7_parent import shape
         shape(binding)
     indices = science['group_indices']
     need(type(indices) is list and indices and all(type(i) is int and i >= 0 for i in indices) and

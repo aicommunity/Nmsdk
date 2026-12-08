@@ -88,13 +88,17 @@ def declaration_files(bindings, inputs, scope=FULL):
         model = binding['model_id']
         family, span = universe[model]
         retained = type(binding.get('schema_version')) is int and binding['schema_version'] == 2 and binding.get('evidence_kind') == 'retained_main_composite'
+        postcal = type(binding.get('schema_version')) is int and binding['schema_version'] == 3 and binding.get('evidence_kind') == 'retained_postcal_partial'
         need(binding.get('kind') == 'axone_robustness_frozen_parent_binding' and
-             type(binding.get('schema_version')) is int and (binding['schema_version'] == 1 or retained) and
+             type(binding.get('schema_version')) is int and (binding['schema_version'] == 1 or retained or postcal) and
              binding.get('source_family') == family and type(binding.get('span_ms')) is int and
              binding['span_ms'] == span and type(binding.get('classifier_accepted_before_test')) is bool,
              'parent_identity_or_outcome')
         if retained:
             from retained_p7_parent import shape
+            shape(binding)
+        if postcal:
+            from retained_postcal_p7_parent import shape
             shape(binding)
         parent_record = put(OUTPUT+'parents/'+model+'.json', binding)
         parents.append({'model_id': model, 'source_family': family, 'span_ms': span,
@@ -154,7 +158,18 @@ def resolve_parent(data, request, inputs, seal, codec, reader):
     name = request['model_id']
     need(name in expected_parents(), 'requested_unknown_model')
     family, span = expected_parents()[name]
-    need(request.get('evidence_kind') in (None,'retained_main_composite'),'requested_evidence_kind')
+    need(request.get('evidence_kind') in (None,'retained_main_composite','retained_postcal_partial'),'requested_evidence_kind')
+    if request.get('evidence_kind') == 'retained_postcal_partial':
+        import retained_postcal_p7_parent as postcal
+        import retained_postcal_import as imported
+        from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as canonical
+        state = request['retained_postcal_state']
+        need(family == 'P4' and span == 200 and state['model_id'] == name, 'requested_postcal_case')
+        imported.actual(postcal.POLICY)
+        context = imported.read_parent(data,state,imported.read(postcal.POLICY['path']),canonical,full=True)
+        result = postcal.binding(context)
+        reader.parent(data,result,inputs[span]['corpus'],seal,codec)
+        return result
     if request.get('evidence_kind') == 'retained_main_composite':
         import retained_p7_parent as retained
         import distributed_main_completion as completed

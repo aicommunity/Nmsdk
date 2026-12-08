@@ -1,6 +1,7 @@
 // Actual P7 execution. Parent admission and all declarations precede NModel.
 #include "AxoneRobustnessWindowPlan.h"
 #include "AxoneRetainedP7ParentPlan.h"
+#include "AxoneRetainedPostCalP7ParentPlan.h"
 #include "TimeLearner/AxoneNativeReadout.h"
 namespace {
 const QString RobustnessBase="Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/";
@@ -141,6 +142,70 @@ protected:
         retained::AuthorityEvidence(queue,documents,records,originalPlan);
         retained::Runtime(condition,binding,plan,partition,corpus,locked,evaluationAnalysis,evaluationArchive,p6Study,p6Corpus,continuation,original,partial);
     }
+    QByteArray PostcalRecord(const QJsonObject& ref){
+        const auto path=QDir::fromNativeSeparators(ref["path"].toString());
+        Need(QDir::isAbsolutePath(path) && !path.contains("..") &&
+            NmsdkTests::AxoneRobustnessPlan::Integer(ref["bytes"],1048576)>0 &&
+            NmsdkTests::AxoneRobustnessPlan::Hash(ref["sha256"]),"P7_postcal_absolute_record");
+        const auto raw=Read(path);Need(raw.size()==ref["bytes"].toInt() && Sha(raw)==ref["sha256"].toString(),"P7_postcal_record_changed");
+        return raw;
+    }
+    QJsonObject PostcalOriginalPointer(const QDir& data,const QJsonObject& record,unsigned ordinal){
+        NmsdkTests::AxoneRetainedP7Plan::PointerReference(record);
+        const auto path=RobustnessRelative(record["archive_relative"],"Seals/");
+        Need(path.endsWith("/pointer.archive.json"),"P7_postcal_pointer_name");
+        const auto raw=Read(data.filePath(path));const auto p=Json(raw);
+        Need(raw.size()==record["bytes"].toInt() && Sha(raw)==record["sha256"].toString() &&
+            p["manifest"].toObject()["sha256"]==record["manifest_sha256"] &&
+            p["archive_id"]==QJsonValue("7d37d9df-beda-4bdd-9cc2-7068e364f154") &&
+            p["volume_serial"]==QJsonValue("CC129017"),"P7_postcal_pointer_changed");
+        NmsdkTests::AxoneRetainedPostCalImport::OriginalStatus(p["status"].toObject(),ordinal);return p;
+    }
+    void PostcalParent(const QDir& root,const QDir& data){
+        namespace typed=NmsdkTests::AxoneRetainedPostCalP7;
+        typed::Shape(binding);
+        const auto e=binding["retained_postcal_parent_evidence"].toObject(),state=e["state"].toObject();
+        const auto ordinal=NmsdkTests::AxoneRobustnessPlan::Integer(state["ordinal"]);
+        const auto native=PostcalOriginalPointer(data,binding["evaluation_native_pointer"].toObject(),ordinal);
+        const auto analysis=ParentPointer(data,binding["evaluation_analysis_pointer"].toObject(),false);
+        evaluationAnalysis=Json(ParentFile(data,analysis,binding["evaluation_analysis_result"].toObject()));
+        archiveRaw=ParentFile(data,native,binding["evaluation_archive"].toObject());evaluationArchive=Json(archiveRaw);
+        locked=Json(ParentFile(data,native,binding["pre_test_lock"].toObject()));
+        p6Study=Json(ParentFile(data,native,binding["evaluation_native_study"].toObject()));
+        p6Corpus=Json(ParentFile(data,native,binding["evaluation_corpus"].toObject()));
+        const auto cold=e["cold_import_admission"].toObject();
+        const auto coldOwner=Json(PostcalRecord(cold["owner"].toObject())),coldProof=Json(PostcalRecord(cold["proof"].toObject()));
+        typed::Cold(coldOwner,coldProof);Need(coldOwner["verification"]==cold["proof"],"P7_postcal_exact_cold_reader_record");
+        const auto coldRef=cold["pointer"].toObject();const auto coldRaw=PostcalRecord(coldRef);const auto coldValue=Json(coldRaw);
+        const auto coldPath=data.relativeFilePath(QDir::fromNativeSeparators(coldRef["path"].toString()));
+        const auto coldNative=ParentPointer(data,QJsonObject{{"archive_relative",coldPath},{"bytes",coldRef["bytes"]},
+            {"sha256",coldRef["sha256"]},{"manifest_sha256",coldValue["manifest"].toObject()["sha256"]}},true);
+        const auto coldFolder="native-gate/native/AxoneRetainedPostCalColdImport/"+state["model_id"].toString()+"/";
+        const auto studyRef=coldProof["cases"].toArray()[int(ordinal)-60].toObject()["study_record"].toObject();
+        const auto coldStudy=Json(ParentFile(data,coldNative,QJsonObject{
+            {"data_relative_path",coldNative["attempt_relative"].toString()+"/"+coldFolder+"study.json"},{"encoding","identity"},
+            {"raw_bytes",studyRef["bytes"]},{"stored_bytes",studyRef["bytes"]},
+            {"raw_sha256",studyRef["sha256"]},{"stored_sha256",studyRef["sha256"]}}));
+        QJsonObject stateRef;unsigned statesFound=0;
+        for(const auto& item:coldStudy["artifacts"].toArray())if(item.toObject()["path"]==QJsonValue("parent-state.json")){
+            stateRef=item.toObject();++statesFound;}
+        Need(statesFound==1 && stateRef["encoding"]==QJsonValue("identity"),"P7_postcal_unique_cold_source_state");
+        stateRef["data_relative_path"]=coldNative["attempt_relative"].toString()+"/"+coldFolder+"parent-state.json";stateRef.remove("path");
+        Need(Json(ParentFile(data,coldNative,stateRef))==state,"P7_postcal_exact_cold_source_state");
+        const auto audit=state["audit_reference"].toObject();
+        const auto policy=Json(PostcalRecord(e["audit_policy"].toObject()));
+        Need(policy["kind"]==QJsonValue("axone_retained_postcal_documents_audit_protocol") &&
+            policy["schema_version"]==QJsonValue(2) && policy["compiled_root_commit"]==state["original_compiled_root_commit"],
+            "P7_postcal_original_audit_policy");
+        const QJsonObject capsule{{"state",state},{"native_status",native["status"]},
+            {"original_job",Json(ParentFile(data,native,e["original_native_job_record"].toObject()))},
+            {"partial",evaluationAnalysis},{"condition",Json(ParentFile(data,native,e["original_configuration"].toObject()))},
+            {"corpus",p6Corpus},{"study",p6Study},{"lock",locked},{"archive",evaluationArchive},
+            {"calibration",Json(ParentFile(data,native,e["calibration"].toObject()))},
+            {"audit_owner",Json(PostcalRecord(audit["owner"].toObject()))},{"audit_proof",Json(PostcalRecord(audit["proof"].toObject()))}};
+        NmsdkTests::AxoneRobustnessPlan::ParentCorpus(Read(root.filePath(NmsdkTests::AxoneRobustnessPlan::CorpusPath(corpus))),corpus,p6Corpus);
+        typed::Runtime(condition,binding,plan,partition,corpus,capsule);
+    }
     void SetUp()override{
         const QDir root(QString::fromUtf8(NMSDK_AXONE_CORPUS_ROOT));
         conditionRaw=RobustnessDeclared(root,RobustnessTaskRecord(root,SelectedCaseId()));condition=Json(conditionRaw);
@@ -150,6 +215,9 @@ protected:
         partition=Json(RobustnessDeclared(root,condition["batch_source_record"].toObject()));
         corpus=Json(RobustnessDeclared(root,condition["corpus_record"].toObject()));
         Need(condition["data_root"]==QJsonValue("E:\\Nmsdk-AxoneTimeLearner-Data"),"P7_data_root_changed");const QDir data(condition["data_root"].toString());
+        if(NmsdkTests::AxoneRobustnessPlan::Integer(binding["schema_version"])==3){
+            PostcalParent(root,data);AxoneCanonicalStudy::SetUp();return;
+        }
         const auto native=ParentPointer(data,binding["evaluation_native_pointer"].toObject(),true);
         const auto analysis=ParentPointer(data,binding["evaluation_analysis_pointer"].toObject(),false);
         Need(binding["evaluation_analysis_result"].toObject()["data_relative_path"].toString()==analysis["attempt_relative"].toString()+"/result.json",

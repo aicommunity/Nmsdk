@@ -118,7 +118,7 @@ inline void RuntimeDeclaration(const QJsonObject& c,const QJsonObject& binding,c
         c["runtime_execution_allowed"]==QJsonValue(true) && Id(c["id"].toString()) &&
         c["data_root"]==QJsonValue("E:\\Nmsdk-AxoneTimeLearner-Data"),"P7_bound_runtime_required");
     const auto family=binding["source_family"].toString();const bool main=family=="P4";
-    Need((bindingSchema==1 || bindingSchema==2) && binding["kind"]==QJsonValue("axone_robustness_frozen_parent_binding") && Integer(binding["schema_version"])==bindingSchema &&
+    Need((bindingSchema==1 || bindingSchema==2 || bindingSchema==3) && binding["kind"]==QJsonValue("axone_robustness_frozen_parent_binding") && Integer(binding["schema_version"])==bindingSchema &&
         (main || family=="P5") && Id(binding["model_id"].toString()) && binding["model_id"]==c["model_id"] &&
         Span(binding["span_ms"]) && binding["span_ms"]==plan["span_ms"] && plan["span_ms"]==corpus["span_ms"] &&
         plan["kind"]==QJsonValue("axone_all_spans_robustness_execution_source_plan") &&
