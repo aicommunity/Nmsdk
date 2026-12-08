@@ -89,6 +89,13 @@ def inventory(attempt, maximum_bytes, maximum_files):
 
 
 def terminal(attempt, role):
+    if role == 'analysis' and read(attempt/'result.json').get('kind') == 'axone_accounted_frozen_parent_catalog':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('accounted_catalog_archive',Path(__file__).with_name('accounted_parent_catalog.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        module.inventory(read(attempt/'result.json'))
+        return dict(role='analysis',analysis_complete=True,process_closure='not_captured_for_auxiliary_analysis_process',
+            all_parent_models_accounted=True,p6_full_numeric_completion=False,p7_matrix_admitted=False,scientific_verdict=None)
     if role == 'analysis' and read(attempt/'result.json').get('kind') == 'axone_completed_distributed_main_evaluation_matrix':
         import importlib.util
         spec=importlib.util.spec_from_file_location('distributed_completion_terminal',Path(__file__).with_name('distributed_main_completion.py'))
