@@ -1,0 +1,118 @@
+{
+  "artifact_proof_record": {
+    "bytes": 11218,
+    "sha256": "eff6016d7b5b6a739e456f808ed2f4e04fa2426009152e895b9b17cb2279859f"
+  },
+  "automatic_native_retry_allowed": false,
+  "bundle_index_record": {
+    "bytes": 1503,
+    "sha256": "d53e919de12b2df69d23c0ae45cf2c534d6ede6e6e827435209ec7b46c3452f2"
+  },
+  "bundle_proof_record": {
+    "bytes": 1668,
+    "sha256": "e504b66a0427be48efd3e85c05249112dfde98e621af96a0bb7ccbe01faf963a"
+  },
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 18861136905,
+      "reserved_bytes": 8589934592
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "readiness21-686-n14-01",
+      "case_id": "portable_readiness21_full",
+      "created_utc_unix": 1796702198.8996313,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "185db70907e943faac6604dc86e00a0e",
+      "owner_pid_at_reservation": 2784,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "1931d94a-9085-4cd0-8d5e-723b333bf263",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 743,
+      "sha256": "2bb996e1166dc156a4fdb68ffd51541e5f7365ff2cefdbbbc654ccff3c15efe3"
+    }
+  },
+  "central_attempt_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\readiness21-686-n14-01",
+  "compiled_root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "execution_node": "RYZEN7-5825U",
+  "expected_test_ids": [
+    "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment",
+    "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+    "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+    "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+    "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+    "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+    "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+    "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+    "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+    "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+    "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+    "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+    "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+    "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection",
+    "AxoneArborInterleavedTrainingCheck.NativeDatasetRebuildRestoresReadinessWithoutResettingPhysicalPeers",
+    "AxoneArborInterleavedTrainingCheck.OwnedPacketSelectionRebuildsSourceAndPreservesPeersBeforeAnyPresentation",
+    "AxoneArborInterleavedTrainingCheck.ForeignUnreadyPacketIsRejectedWithoutNativeRebuild",
+    "AxoneArborInterleavedTrainingCheck.ForeignReceiverUninitializationIsNeverRepairedByPacketSelection"
+  ],
+  "kind": "axone_first_portable_readiness21_claim",
+  "launch_policy_record": {
+    "bytes": 5490,
+    "sha256": "b2c22501ec36ded89d95154004651ae9c02cf4a540ac10d0bc37446df263d06a"
+  },
+  "maximum_memory_bytes": 8589934592,
+  "maximum_primary_bytes": 8589934592,
+  "maximum_wall_seconds": 86400,
+  "node_attempt_path": "C:\\Projects\\nmsdk-axone-staging\\readiness21-686-n14-01",
+  "node_preflight_records": {
+    "owner": {
+      "bytes": 1201,
+      "sha256": "b4b2cfff617d67c65f009ffa141fc0f98f706abb5e2e66be5c3ec84c5f0abb5f"
+    },
+    "proof": {
+      "bytes": 4686,
+      "sha256": "f6e8df0762f170c44aeac8692e2c0908eb54b35c4e92e2131483ecf3c897082c"
+    }
+  },
+  "node_stage_owner_record": {
+    "bytes": 1251,
+    "sha256": "59a880b12b43b3d7c1a20288da7887868dd00bba60f0c8d4ac14c8757a8ad791"
+  },
+  "node_stage_proof_record": {
+    "bytes": 3113,
+    "sha256": "a27ba730ff5346c3d08a27bbb14862fcfc8be64b8c39a16eb058e47eef5f20aa"
+  },
+  "original_recipe_record": {
+    "bytes": 9793,
+    "sha256": "0bf360db4ecfe8dcb89e31d193fd238fc85e4a33d70e51be532edcd96f0407eb"
+  },
+  "permanent_registry_path": "C:\\Projects\\nmsdk-axone-control\\portable-readiness21-first-native-claim.json",
+  "producer_root_commit": "28f28b7450c00f073ebcdc96400889c3250bc365",
+  "recovered_bundle_provenance": {
+    "full_P8_accepted": false,
+    "independent_closed_payload_verified": true,
+    "index_schema_version": 2,
+    "index_writer_root": "43cad54766f8b73a145c70b4623736d01dd714cb",
+    "native_execution_admitted": false,
+    "original_failure_reclassified": false,
+    "original_preparation_complete": false,
+    "payload_producer_root": "ab92c207037ad6cb9b34869aea2ce2c52c709204"
+  },
+  "schema_version": 1,
+  "selected_test_id": null
+}

@@ -1,0 +1,19 @@
+{
+  "calibration_performed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-postcal-cold366.py\", line 129, in worker\n    compiler=file_record(compiler['path']), build_flags=flags,\n             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\TimeLearner\\runtime.py\", line 71, in file_record\n    path = path.resolve(strict=True)\n           ^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'resolve'\n",
+  "expected_cases": 10,
+  "finished": true,
+  "full_P7_accepted": false,
+  "kind": "axone_retained_postcal_actual_cold_native_preflight",
+  "model_calculate_calls": 0,
+  "models_executed": null,
+  "native_checks_passed": false,
+  "original_p6_complete_test_attested": false,
+  "original_p6_native_execution_verified": false,
+  "partition": "all",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "selected_test_id": null,
+  "training_performed": false
+}
