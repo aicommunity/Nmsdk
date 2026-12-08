@@ -1,3 +1,18 @@
+Принято8.12.2026,20:11UTC. Source qualification399 реально закрыта:
+13 tests_run,0 failures/errors/skipped; natural0/valid/allclosed/noforce
+48.5846533с, FT134412341912371827→134412342397051461.
+Proof459B SHAd999f4177bcebb38477a2bb216ae3a598236d542899cdd804158e86612289d89.
+Подтверждён scoped6GiB/16/28800 contract, mismatch прежних readiness budgets,
+PID reuse/FT, closed negative exit1, Job/runtime/backend, фильтр и пути.
+Compiler/EXE/OS Native/нейромодели не запускались, старые21/23 не повторялись.
+SDK closure неизменна. Actual Native396 process ещё не прочитан.
+Raw receipts10ф/10528B,manifest4117B
+SHA06789f9c6d01dccd93e9ed0b656567fbddd11146fa45dad91ba7b9428d825fe9.
+Это source qualification; полное независимое чтение23 и научнаяP8 впереди.
+В20:11UTC исходные controller14408/FT134412325351584753 и worker17860/
+FT134412325386635700 живы, phase=waiting_for_existing_host_slot;
+Native child ещё не создан. Повтор регистрации/старого claim запрещён.
+
 # Независимая привязка процесса scoped Native23
 
 Подготовка8.12.2026. Прежний readiness21_closed_reading.process_binding
