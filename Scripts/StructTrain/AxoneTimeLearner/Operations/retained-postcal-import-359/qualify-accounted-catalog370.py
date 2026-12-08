@@ -17,8 +17,8 @@ sys.dont_write_bytecode = True
 C = Path(r'C:\Projects\nmsdk-axone-control');D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1')
 OLD = C/'postcal-binding367-source-01';SOURCE = OLD/'source'
-OWN = C/'accounted-catalog370-source-01';META = C/'accounted-catalog370-git-01'
-OUT = D/'Reviews/accounted-catalog370-01';OWNER = C/'accounted-catalog370-owner-01'
+OWN = C/'accounted-catalog370-source-02';META = C/'accounted-catalog370-git-02'
+OUT = D/'Reviews/accounted-catalog370-02';OWNER = C/'accounted-catalog370-owner-02'
 CAPSULES = D/'Reviews/postcal-binding367-source-01/capsules'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''),GIT_NO_LAZY_FETCH='1',
@@ -71,6 +71,9 @@ def declaration():
     policy = read(OWN/'protocol.json');assert policy['kind'] == 'axone_accounted_parent_catalog_source_protocol' and policy['schema_version'] == 1
     assert policy['expected_source_tests'] == 20 and policy['actual_saved_postcal_bindings'] == 10
     assert policy['limits'] == dict(memory_bytes=2*1024**3,maximum_processes=16,maximum_wall_seconds=900)
+    for name,ref in policy['registered_scheduler_sources'].items():
+        expected = {key:ref[key] for key in ('bytes','sha256')}
+        assert record(ref['path']) == record(OWN/name) == expected
     review_path = D/'Reviews/postcal-binding367-closed-review-01/verification.json'
     assert record(review_path) == policy['closed_metadata_review']
     review = read(review_path);owner = read(C/'postcal-binding367-review-owner-01/result.json')
@@ -153,7 +156,7 @@ def main():
     assert not sys.argv[1:];own = read(OWN/'source.json');assert record(__file__) == own['entry_record']
     OWNER.mkdir(exist_ok=False);state = dict(kind='axone_accounted_parent_catalog_source_owner',complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'accounted-catalog370-job-01',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'accounted-catalog370-job-02',
             memory_bytes=2*1024**3,maximum_processes=16,maximum_wall_seconds=900) as owned:job = owned.wait()
         state['owned_job'] = job;state['verification'] = dict(path=str(OUT/'verification.json'),**record(OUT/'verification.json'))
         state['complete'] = natural(job) and read(OUT/'verification.json')['complete']
