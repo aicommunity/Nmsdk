@@ -1,3 +1,36 @@
+Принято8.12.2026,21:44UTC:403-02 natural0/valid/allclosed/noforce52.706388с,
+FT134412397397935008→134412397924273559.
+Proof1310B SHA1882ebf31055d6236a56042519e7fbb9e0fe97b2d558037fabf20c98cdb1c995.
+Source Root5ee575ffd8502ff62a39b675d67cb44401ebea9e,
+Binbaec0efcebe5c89566d117b745b50420dac1d363.
+Qualified16 cases =15 прежних ok +1 исправленный targeted test. Исходные
+16/e1 остаются в proof как original_source_tests; повторён1/e0. AST проверил,
+что изменены только closing import/fixture mutate_row, вызываемый единственным
+упавшим test; production module побайтно равен303b9117. Старый suite не повторён.
+
+Новый код реально прочитал accepted395→389→388 chain и настоящий sealed391:
+14 файлов/133345B, два полных SHA inventories, marker/root volume, committed
+capacity row в read-only SQLite. Исходные models=null/negative и permanent
+claim неизменны. Это не новый Native23 и не numerical replay старого опыта.
+Whole SDK686 closure неизменна. Raw accepted receipts10/9204B,
+manifest4116B SHA38ce419a91d84164d4e8045553b2ff44f74ba1e80b522172e1ddb72cfb9be1a7.
+Исходные отказ10/11194B и manifest4118B сохранены отдельно.
+
+Квалифицированный production module24334B
+SHA9dad07e2d7bad19634f49ef95a49ecccc1a130ac430ddea5383b6a0ea546366a;
+actual reader entry9021B
+SHA1db53908828f5ea27f38bbd0da8e3bf121f5094fbb6053456ef10823ba8d68e0.
+Source-only actual-reading template теперь содержит настоящие refs403-02,
+но остаётся disabled: ещё нет closed396 owner/pointer и внешнего live kernel
+witness Native. На21:45UTC original396/14408/17860 жив и ждёт host slot,
+новый EXE child не создан; P6=240full/310,+10partial,+60open.
+
+Дальше: независимо получить live PID/FT после фактического старта Native,
+после closed396 опубликовать заполненный read-only recipe и выполнить
+полный read всех23 physical cases/lifecycle/archive/quantity. Затем Store5.
+НаучныеP7/P8, интеграция и финальный отчёт остаются обязательными.
+
+
 Исходная403-01 завершилась8.12.2026 natural process_error1/valid/allclosed,
 без force,40.3087584с. Все16 test bodies прошли assertions; у последнего
 возник cleanup ERROR WinError32: sqlite3.Connection context manager закрывает
