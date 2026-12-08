@@ -75,6 +75,16 @@ def declaration():
     assert qualified['source_tests']==dict(tests_run=12,failures=0,errors=0,skipped=0)
     assert qualified['actual_original_authority_observed_read_only']
     for name,ref in policy['qualification']['source_records'].items():assert record(OWN/name)==ref
+    gate=policy['finalization_qualification']
+    for key in ('proof','owner'):
+        ref=gate[key];assert record(ref['path'])=={k:ref[k] for k in ('bytes','sha256')}
+    checked=read(gate['proof']['path']);closed=read(gate['owner']['path'])
+    assert checked['complete'] and closed['complete'] and publication.natural(closed['owned_job'])
+    assert checked['source_tests']==dict(tests_run=34,failures=0,errors=0,skipped=0)
+    assert checked['actual_live319_refused_before_any_parent_access']
+    for name,ref in gate['source_records'].items():assert record(OWN/name)==ref
+    assert policy['maximum_archive_bytes']==32*1024**2 and policy['maximum_archive_files']==100
+    assert policy['analysis_pool_bytes']==128*1024**2 and policy['data_attempt']==str(ATTEMPT)
     proof=D/'Reviews/postcal-binding367-closed-review-01/verification.json'
     assert record(proof)==policy['closed_projection_review'] and read(proof)['complete']
     old=read(OLD/'source.json');assert old['root_commit']=='0876b31443b08f9822a10947f12544d60a5326d1'
@@ -149,6 +159,7 @@ def worker():
         assert handed['global_parent_catalog_admitted'] and handed['selected_parent_still_requires_full_archive_verification']
         save(OUT/'draft-reference.json',reference)
         assert source_closure(SDK)==before
+        assert sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())<=policy['maximum_review_output_bytes']
         state.update(complete=True,producer_root=own['root_commit'],parent_count=310,complete_numeric_parent_count=300,
             partial_numeric_parent_count=10,global_parent_catalog_admitted=True,compiled_sdk_unchanged=True,
             archive_pointer=dict(path=str(pointer_path),**record(pointer_path)),draft_reference_record=record(OUT/'draft-reference.json'),

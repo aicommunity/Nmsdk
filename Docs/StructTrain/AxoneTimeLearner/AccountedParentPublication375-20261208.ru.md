@@ -33,3 +33,25 @@ read-only захват ещё живой319 на .15. Проверяются clo
 science promotion, capacity, большие метаданные и повтор PID. Синтетические
 fixtures не создают архивов или publication. Компиляции и модели нет.
 На момент подготовки квалификация ещё не принята; фактического каталога310 нет.
+
+## Фактическая квалификация375-01
+
+На .15 Root9e1579211a2cb8389dee8c1da0022bc3ba22b79b/
+Binfe9b61c96d1c125d0861ff4216254562ed764483 прошли12/12 без ошибок,
+отказов и пропусков. Настоящий original319/10720/creation134411169634910052
+подтверждён read-only handle; он остаётся чужим исходным процессом и
+не присваивается этому Job. SDK686 неизменен, архива/publication/модели/
+compiler эта квалификация не создавала.
+
+Whole Job45,2913233с завершился natural0/allclosed без force; worker
+creation134411979862699358/exit134411980315147539. Байты в
+Attempts/accounted-publication375-qualification-01. Proof821байт/SHA256
+6cbe95503d7f01b3ec2db720e67cce7e9dc0eec68d2d3ad9c1bbbc006718dcc6,
+owner1253байт/SHA256
+db59363996700442dd8b30e524fe8784939bdba83a257d7a23b469c8dd6c0f1a.
+
+Протокол P7-accounted-parent-publication-v1.json требует эти proof/owner,
+принятую34-test qualification374 и точные hashes общих модулей. Он задаёт
+описанные72ч/3ГиБ/16process,32МиБ archive/100files,128МиБ analysis pool и
+свежий375 Experiment. Научные процессы не запускаются. Ожидающий publisher
+ещё должен быть зарегистрирован; реальный каталог310 ещё не создан.
