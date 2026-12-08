@@ -45,3 +45,25 @@ handoff этого каталога, все16740 партий/1674 группы 
 На момент публикации исходники и протокол подготовлены. Серверный результат
 семи suites,10 actual admissions и18 C++ refusals пока не заявляется.
 Потенциалы и пороги выражены в у.е. модели, без пересчёта в вольты.
+
+## Закрытые результаты367-01 и исходная отрицательная группа
+
+На .15 прошли все136 Python tests семи suites без errors/failures/skips.
+Проверены все10 настоящих выбранных родителей с full archive inventories,
+actual355 и cold366. Скомпилированный QtCore probe подтвердил10 actual
+metadata contexts и18 ожидаемых отказов. При этом ни NModel, ни новый
+Train/Cal/Calculate не запускались; полный production TU ещё не собирался.
+
+После положительного probe ожидание вспомогательного процесса компилятора
+истекло через30с. Внешний Job950,5072615с завершился descendants_remaining1,
+allclosed с forced PID7484. Его image/creation не сохранены; называть его
+vctip либо другим конкретным процессом нельзя. Весь исходный owner остаётся
+complete=false. Compiler bootstrap/vcvars/vcpkg в этой попытке не вызывались.
+
+Настоящие owner, proof, журналы136 tests, C++ probe, compiler profile и
+компактный index сохранены в Attempts/postcal-binding367-original-negative.
+Capsules около51МБ и бинарник остаются только на .15 E. Не повторять compiler,
+probe, десять full parent readers или136 tests ради изменения оформления.
+Подготовлен отдельный closed reader для независимой проверки сохранённых
+положительных metadata results. Он не переименовывает отрицательный исход,
+не восстанавливает неизвестную identity7484 и не допускает full P7.
