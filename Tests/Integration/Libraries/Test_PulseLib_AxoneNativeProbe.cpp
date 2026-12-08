@@ -7,6 +7,7 @@
 #include "TimeLearner/AxoneArborSandbox.h"
 #include "TimeLearner/AxoneArborReadout.h"
 #include "TimeLearner/AxoneArborRecognitionCapture.h"
+#include "TimeLearner/AxoneArborThresholdCalibration.h"
 #include "TimeLearner/NativeRecognitionObservationValidation.h"
 #include "TimeLearner/AxoneSharedDelayTransaction.h"
 #include "TimeLearner/AxoneArborSharedTraining.h"
@@ -829,6 +830,7 @@ TEST_F(AxoneArborAttachmentCheck, DifferentPreparedClockCannotBeSilentlyResample
 #include "../Support/AxonePrivatePeerContinuationChecks.inc"
 #include "../Support/AxoneArborInterleavedTrainingChecks.inc"
 #include "../Support/AxoneArborRecognitionCaptureChecks.inc"
+#include "../Support/AxoneArborThresholdCalibrationChecks.inc"
 
 TEST_F(AxoneNativeProbeCheck, TypedSourceGuardAllowsNativeResetAndOnlyDefersTwoLiveValues){
     NmsdkTools::OneShotPulseSourceGuard guard;EXPECT_FALSE(guard.Unchanged(source.Get()));
