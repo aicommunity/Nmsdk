@@ -1,3 +1,10 @@
+Актуализация8.12.2026: в дочерней372 подготовлен accounted310-route P7.
+На .15 e88c8fb04/Bin026c4e69:15/15 Python, C++210 реальных строк/4 synthetic-типа/
+21 отказ; natural0/allclosed без force за78,107462с, без повторного compiler.
+Исходные отрицательные01/02 сохранены. Production TU/runtime, настоящий310
+и полный научный P7 остаются обязательны. P8 промежуточно15 успешных из21,
+начат16-local, первый Native жив. См. AccountedParentRouting372-20261208.ru.md.
+
 [Собраны210/310 настоящих metadata parents371](AccountedParentCollection371-20261208.ru.md):23/23, natural0/allclosed436,852с,140 direct P4+50 P5+10 g00+10 partial g06;100 pending. Снимок1,073МБ только на .15 E; full310/global P7 admission=false. Основная P6 остаётся150/260. Первый P8: промежуточно16 managed и2/4 local passed, идёт8 local; финальная приёмка21 ещё не заявляется. Python/C++ route, production TU и16740 партий обязательны.
 
 [Контракт каталога310/370 квалифицирован](AccountedParentCatalog370-20261208.ru.md):20/20, настоящие10 g00+10 g06 metadata и отказ ещё живой319; natural0/allclosed43,468с. Прежние false/unknown и full260 guard сохранены. Настоящий полный каталог310, интеграция typed reference/global guard/C++ route, production TU и16740 партий ещё обязательны. P6/P8 продолжаются; модели не повторялись.
