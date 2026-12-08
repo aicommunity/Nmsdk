@@ -1,0 +1,12 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-accounted-catalog370.py\", line 95, in worker\n    tests = load('accounted_catalogue_tests370',OWN/'test_accounted_parent_catalog.py')\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-accounted-catalog370.py\", line 53, in load\n    sys.modules[name] = module;spec.loader.exec_module(module);return module\n                               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"C:\\Projects\\nmsdk-axone-control\\accounted-catalog370-source-01\\test_accounted_parent_catalog.py\", line 12, in <module>\n    import test_peer_main_pipeline_queue as scheduling_fixture\n  File \"C:\\Projects\\nmsdk-axone-control\\postcal-binding367-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\test_peer_main_pipeline_queue.py\", line 5, in <module>\n    import peer_main_pipeline_queue as q\n  File \"C:\\Projects\\nmsdk-axone-control\\postcal-binding367-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\peer_main_pipeline_queue.py\", line 3, in <module>\n    import peer_main_evaluation as p\nModuleNotFoundError: No module named 'peer_main_evaluation'\n",
+  "finished": true,
+  "full_P7_completed": false,
+  "global_P7_dispatch_admitted": false,
+  "kind": "axone_accounted_parent_catalog_source_qualification",
+  "models_executed": false,
+  "real_310_catalogue_generated": false,
+  "training_repeated": false
+}
