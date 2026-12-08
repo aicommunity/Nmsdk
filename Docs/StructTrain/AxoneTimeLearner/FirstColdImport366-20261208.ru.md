@@ -54,3 +54,31 @@ runtime.file_record требует Path, а compiler path из JSON был пе�
 в Path исправлено; новая отдельная366-02 сохраняет исходные десять ID,
 лимиты и ещё не использованную first-native identity. Готовые артефакты
 и первый preflight не изменяются.
+
+## Фактический результат366
+
+Исправленный настоящий preflight366-02 принят natural0/allclosed без force
+за20,3696515с. Первый и единственный Native10 выполнен на .15 из того же
+сохранённого EXE361: все10 JUnit cases прошли, cooperative capture завершён,
+загруженные файлы захвачены. C++ PID11712 имел kernel creation_filetime
+134411778145699698. Внешний Job завершился natural0/allclosed без force
+за190,7021445с; повторной компиляции или обучения не было.
+
+Независимый reader39d881857 проверил все10 study, исходные и повторно
+экспортированные physical/graph identities, нулевое время reset и отсутствие
+Calculate/Train/Cal. Оба полных чтения seal совпали;512МиБ reservation
+учтена по фактическому объёму. Сам reader завершился natural0/allclosed без
+force за35,5514916с. Proof5927байт/SHA256
+d57e6f831f347cdabe652648a0cc71319034322e32b9b5694cedbce0de6f574c
+явно содержит actual_cold_import_verified=true для каждого из10 случаев.
+Pointer1055байт/SHA256
+bf7fb032fc494069396ae6fbc8427d9615b2dc7a4ad2697fb65f714b271bd17c
+ссылается на Seals/postcal-cold10-11f9820c-n15-01. Первичные графы остаются
+во внешнем архиве .15; в Attempts/postcal-cold366-accepted сохранены только
+компактные технические документы и JUnit.
+
+Таким образом, настоящий перенос persistent state в reset dynamics принят.
+Исходный неполный P6 и classifier=false не изменились. Это ещё не execution
+всей матрицы P7: требуются production binding нового типа родителей,
+accounted catalog всех310 и все16740 партий/1674 группы устойчивости.
+Для P8 первый readiness21 на .14 продолжает отдельное исполнение.
