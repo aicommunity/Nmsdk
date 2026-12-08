@@ -205,8 +205,9 @@ def link_inputs(build, target, environment):
             continue
         # CMake also emits unrelated ${cmake_ninja_workdir} phony edges.
         # Only the literal, declared executable edge is our input grammar.
-        if not (line.startswith('build '+encoded_target+': ') or
-                line.startswith('build '+encoded_target+' ')):
+        normalized_line = line.replace('\\', '/').lower()
+        if not (normalized_line.startswith('build '+encoded_target.lower()+': ') or
+                normalized_line.startswith('build '+encoded_target.lower()+' ')):
             continue
         outputs, edge = line[6:].split(': ', 1)
         if str(target).replace('\\', '/').lower() not in [p.replace('\\', '/').lower() for p in ninja_tokens(outputs)]:
