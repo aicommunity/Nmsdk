@@ -1,3 +1,11 @@
+[Подготовка source385 на .15](NativeControlSourceQualification385-20261208.ru.md):
+payload02 root1c567e6f5/Binb69eae39 доставлен в3 изолированных source-dir,
+bytes/SHA проверены, formatted wrapper ValidateOnly parser0. Task385 не
+создана: допуск2ГиБ памяти пока не пройден (1229918208 bytes). Probes9
+ещё не исполнялись; настоящий source383/384 свободен для будущего runtime.
+Raw receipts Attempts/native-control385-source-deployment-01 сохранены.
+Frozen380/watcher381 и текущие P6 не менялись, чужой процесс не трогаем.
+
 [Source qualification385](NativeControlSourceQualification385-20261208.ru.md):
 подготовлены9 немодельных probes: source/Git declaration383, отказ disabled384,
 main-dispatch limits/flags и worker/preflight/seal routing через non-spawning
