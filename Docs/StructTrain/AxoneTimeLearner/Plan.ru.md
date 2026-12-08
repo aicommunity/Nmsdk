@@ -1,3 +1,14 @@
+## 8.12.2026: отрицательная387 до compiler; cache parser388
+
+387 natural process_error1/valid/allclosed/no force64.289с; отсутствуют
+compiler templates, build-plan, obj/compile/link/EXE. Реальный CMake cache
+имеет MAKE_PROGRAM:UNINITIALIZED, исходный parser380 ожидал FILEPATH.
+Новый controller388 исправляет чтение типа cache, сохраняя compiled
+9475/Pulse7e24/Bin27ff, MSVC/math flags и прежние source/tests/SDK.
+Новая проверка parser+реальных2 templates предшествует первой компиляции;
+старые успешные проверки/расчёты не повторяются. См.
+[CMakeCacheProgram388](CMakeCacheProgram388-20261208.ru.md).
+P6 main170+local50=220/310; original319/375 и g19 Native живы17:37UTC.
 [Связь восстановлена; codegen387](FirstMachineCode387-20261208.ru.md):
 с17:15UTC .15/.14 отвечают, .8 черезjump15. FT319/375 и20Native.14/.8
 прежние, CPU растёт; очереди не перезапускались. Scoped recovery386 реально
