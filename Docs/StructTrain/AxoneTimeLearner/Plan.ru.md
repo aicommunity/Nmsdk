@@ -1,3 +1,13 @@
+Production witness404 зарегистрирован один раз: source7f88be7f/Bin dc8b1c42.
+Реальные parent14180/FT134412408044443404 и worker13228/FT134412408066081954
+живы; наблюдатель ждёт original396 Native identity с query-only правами.
+Новый Native этим не создаётся/не перезапускается; witness пока отсутствует.
+Launch raw snapshot7/6717B сохранён, source8 tests не повторялись.
+Опрос owner=null/timeout не разрешает повторную регистрацию. Далее capture
+actual Native kernel identity и closed403 read, Store5; полныеP7/P8 впереди.
+См. Native396KernelWitness404-20261208.ru.md.
+
+
 Срез8.12.2026,21:56UTC: query-only Native396 witness404 квалифицирован8/8,
 natural0/allclosed/noforce33.150с. Реальные self/current original17860
 kernel samples подтверждены с rights0x101000; исходные процессы не усыновлены
