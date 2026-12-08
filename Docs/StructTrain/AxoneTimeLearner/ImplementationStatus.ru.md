@@ -1,3 +1,10 @@
+[AST двух controller-файлов384](FirstNative23Pipeline384-20261208.ru.md):
+на .15 в14:53UTC два точных Git source383/384 разобраны ast.parse, exit0,
+0.2074101с. Модули не импортировались; main-dispatch/wrapper/preflight и
+Native23 не исполнены. Raw receipts Attempts/source-syntax384-01 сохранены
+без newline-нормализации. Whole Job ownership для короткого AST не заявлена.
+Frozen380/watcher381 неизменны, память для сборки ещё ожидается.
+
 [Первый Native23, source384](FirstNative23Pipeline384-20261208.ru.md):
 подготовлен контроллер штатного native_gate7: exact closed runtime383,
 немодельный preflight, P6 host/fence/native lock, quantity/permanent claim,
