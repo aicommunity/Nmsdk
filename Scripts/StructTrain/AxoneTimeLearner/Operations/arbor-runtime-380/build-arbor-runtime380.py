@@ -280,6 +280,9 @@ def build(own, policy):
         materialized.update({'Bin/'+key: value for key, value in rows.items()})
     save(OUT/'materialized-source.json', materialized)
     compiler = Path(policy['compiler'])
+    admitted_compiler = bound(policy['accepted_base_extension']['inputs'])['compiler']
+    assert os.path.samefile(compiler, admitted_compiler['path'])
+    assert record(compiler) == {key: admitted_compiler[key] for key in ('bytes', 'sha256')}
     selected, wanted = templates(build_dir, compiler)
     native_obj, cal_obj = OUT/'native-probe.obj', OUT/'joint-calibration.obj'
     compiles = {'core': compile_arguments(selected['core'], wanted['core'], pulse/CAL, scope, cal_obj, 'core', policy),
