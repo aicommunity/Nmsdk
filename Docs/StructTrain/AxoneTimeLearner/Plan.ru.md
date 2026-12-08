@@ -1,3 +1,17 @@
+Срез8.12.2026,21:44UTC: operational archive reader403 квалифицирован.
+Original403-01 сохраняет16/e1; исправлен только SQLite cleanup fixture,
+15 прежних ok сохранены, targeted1/e0 принят52.706с/natural0/allclosed.
+Production module не менялся. Реально read-only прочитаны14 файлов/133345B
+закрытого negative391, committed capacity row и395→389→388 artifact chain.
+Проверены два full SHA inventories, исходные null/negative/claim не изменены.
+Actual reader entry/module SHA опубликованы, template привязан к accepted403-02
+и остаётся disabled до closed396 owner/pointer и внешнего live kernel witness.
+На21:45UTC original39614408/17860 жив, child ещё не создан. P6=240/310full,
+10partial,60open; старые Native/source suites/компиляторы не повторялись.
+Full actual23/Store5, научныеP7/P8 и интеграция остаются впереди.
+См. Native23ArchiveReading403-20261208.ru.md.
+
+
 Срез8.12.2026,21:20UTC: full23 case/lifecycle composition402 принят17/17,
 natural0/allclosed/noforce119.858с. Полные synthetic cases12projection+
 8Cal+3own связываются с JUnit; negative/missing/partial не повышаются до pass.
