@@ -22,9 +22,9 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = C.parent/'nmsdk-axone-sdks/686dbaf1'
 CACHE = C.parent/'nmsdk-axone-timelearner'
-OWN = C/'receiver-feedback378-source-01'
-OWNER = C/'receiver-feedback378-owner-01'
-OUT = D/'Reviews/receiver-feedback378-01'
+OWN = C/'receiver-feedback378-source-02'
+OWNER = C/'receiver-feedback378-owner-02'
+OUT = D/'Reviews/receiver-feedback378-02'
 NATIVE = D/'NativeChecks/readiness21-686-n14-01'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0',
@@ -314,14 +314,19 @@ def worker():
         manifest = read(policy['closed_records']['seal_manifest']['path'])
         assert manifest['file_count'] == 1174 and manifest['total_bytes'] == 2630807425
         assert isinstance(manifest['files'], dict)
-        cases = [analyze_case(name, manifest, inputs) for name in policy['cases']]
+        cases = []
+        for index, name in enumerate(policy['cases']):
+            case = analyze_case(name, manifest, inputs)
+            # Retain each completed numerical read even if a later comparison fails.
+            save(OUT/('case-'+str(index)+'.json'), case)
+            cases.append(case)
         assert len(cases) == 2
         quiet, teacher = cases
         assert quiet['feedback_mode'] == 'receiver_activity' and teacher['feedback_mode'] == 'physical_teacher'
         for receiver in ('r1', 'r2'):
             for key in ('source_isi_s', 'rules'):
                 assert quiet['sessions'][receiver][key] == teacher['sessions'][receiver][key]
-            assert quiet['sessions'][receiver]['edits'][0]['before_ticks'] == teacher['sessions'][receiver]['edits'][0]['before_ticks'] == [4, 4]
+            assert quiet['sessions'][receiver]['edits'][0]['before_ticks'] == teacher['sessions'][receiver]['edits'][0]['before_ticks'] == policy['initial_delay_ticks'][receiver]
         assert all(record(path) == expected for path, expected in inputs.items())
         save(OUT/'case-reading.json', dict(cases=cases, inputs=inputs, potential_units='arbitrary_model_units'))
         state.update(complete=True, producer_root=own['root_commit'], files_verified=66,
@@ -356,7 +361,7 @@ def main():
     state = dict(kind='axone_retained_receiver_feedback_diagnosis_owner', complete=False, models_executed=False)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=C/'receiver-feedback378-job-01', memory_bytes=3*1024**3,
+                         output=C/'receiver-feedback378-job-02', memory_bytes=3*1024**3,
                          maximum_processes=8, maximum_wall_seconds=900) as owned:
             job = owned.wait()
         state['owned_job'] = job
