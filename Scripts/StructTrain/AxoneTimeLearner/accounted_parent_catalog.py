@@ -132,6 +132,11 @@ def direct_row(binding, analysis, locked):
 
 def composite_row(context):
     need(context.get('full_archive_inventories_verified') is True,'full_composite_reader_required')
+    return composite_metadata_row(context)
+
+
+def composite_metadata_row(context):
+    """Describe retained metadata; this never grants full parent or Native admission."""
     refs = copy.deepcopy(context['pointers'])
     outcome = legacy.retained_row(context['condition'],context['original'],context['partial'],context['tail'],refs)
     row = common(outcome['case_id'],'retained_composite')
