@@ -100,6 +100,16 @@ receipts пишутся только после завершённой пров�
 Полный blob closure всего repo не заявляется; working tree/refs не меняются.
 Запуска compiler/EXE/модели/Native и повторной380 в этом коде нет.
 
+Исполняемый payload уже подготовлен локально вне Git:
+E:/Science-Repo/nmsdk-axone-review/arbor-source386-recovery-payload-01,
+control root96bf73b91/Binfbc54cc1. Entry12850 bytes,
+SHA `8ab0f716658d8d2d4543a5d0e90dcacc1a0e15d2a2cf8a4822153ec6b78c14cd`;
+source descriptor3226 bytes,
+SHA `f9b69527afeb7df6830857d5ef21a073396105b672a0e897337631469b4bb380`.
+В нём2 control packs и6 recovery assets (3 object packs+3 OID lists).
+Payload ещё не развёрнут и не исполнялся. Наличие локального пакета не
+означает восстановленный серверный cache или выполненную компиляцию.
+
 Ни одна успешная machine-code compile380 пока не существует. Если в следующей
 попытке появятся хорошие objects/link, metadata-отказ должен исправляться
 с сохранением этих bytes, без повторной компиляции ради оформления.
