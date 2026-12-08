@@ -1,3 +1,20 @@
+Срез8.12.2026,19:43UTC. Non-model preflight396 действительно принят:
+natural0/valid/allclosed/noforce28.5550652с, FT134412324772073944→
+134412325056711226. Оба новых Python файла прошли AST, оба реально
+отформатированных registrar wrapper прошли Parser. Proof1945B
+SHA4770718b9c81ef4c92940eaec4afbe35e0d0c9f5119b0f2d364e42d86672114a.
+Проверены exact root4bb03dcdf36b257132849efe243b4d8bed7d0dc0/Bin
+f8c2b8245a474329072d585e41d74a61eed0877d/runtime72fa63d5…449972 и
+negative391 proof, модели и claim в preflight не создавались.
+Production AX396-First-Actual-Joint-Native23-n15-01 зарегистрирован один раз.
+В19:43 parent14408/FT134412325351584753 и worker17860/
+FT134412325386635700 живы, phase=waiting_for_existing_host_slot,
+native-gate/process/owned-process.json отсутствует: Native ещё не создан.
+Не повторять регистрацию/launch при отсутствии owner-result во время ожидания.
+Raw preflight receipts11ф/10034B +manifest4586B
+SHAf15ee5e3616c459f9d0f6544fce1676587399529ee823403810b48f987e2ae4d.
+Это допуск инженерного controller, ещё не результат23 checks или научнаяP8.
+
 # Первый фактический Native23 после pre-create failure391
 
 Подготовка8.12.2026. Скомпилированный9475/7e24/27ff EXE388 не меняется.

@@ -1,3 +1,11 @@
+Срез8.12.2026,19:43UTC: новый preflight396 принят28.555с/natural0/
+allclosed/noforce на точных root/Bin/backend395. Production396 зарегистрирован
+один раз; kernel parent14408/FT134412325351584753,worker17860/
+FT134412325386635700 живы и ждут host slot, Native пока не создан.
+Исходный отказ391/claim не повторяется. Whole394/store compiled/link/list5
+и metadata395 приняты; Native23/Store5/полная научнаяP8 ещё впереди.
+См. FirstActualNative396-20261208.ru.md; P6 работает без вмешательства.
+
 Срез8.12.2026,19:37UTC: whole394 реально принят1174.226с,3compile0/link0/
 list5/allclosed/noforce; повтор компиляции запрещён. Metadata-only395-v3
 принят48.480с: доказан pre-create failure391, исходные claim/архив/null
