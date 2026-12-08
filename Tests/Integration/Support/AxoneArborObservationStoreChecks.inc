@@ -104,6 +104,11 @@ TEST_F(AxoneArborObservationStoreCheck, ReopensRealJointCalDataAndRejectsCorrupt
     AxoneArborObservationStore budget(QDir(folder).filePath("budget-refusal-store"),tiny);
     EXPECT_THROW(budget.DeclareWindow("Characterization",0,declarations.at("Characterization/0")),std::invalid_argument);
     EXPECT_TRUE(budget.Report()["faulted"].toBool());EXPECT_EQ(budget.Report()["written_files"].toInt(),1);
+    AxoneArborObservationStore inconsistent(QDir(folder).filePath("inconsistent-common-packet-store"));
+    auto foreignPacket=declarations.at("Characterization/0");foreignPacket[1].trial.sampleId+="_foreign";
+    EXPECT_THROW(inconsistent.DeclareWindow("Characterization",0,foreignPacket),std::invalid_argument);
+    EXPECT_FALSE(inconsistent.Report()["faulted"].toBool());
+    EXPECT_EQ(inconsistent.Report()["written_files"].toInt(),1);
     EXPECT_TRUE(AxoneArborObservationStore::AuditWindow(root,firstReference)["complete"].toBool());
     EXPECT_EQ(environment->GetTime().GetTime(),time);EXPECT_EQ(NmsdkTools::IdentifyModel(model.Get()),identity);
     Save("durable-store-summary.json",QJsonDocument(store.Report()).toJson());

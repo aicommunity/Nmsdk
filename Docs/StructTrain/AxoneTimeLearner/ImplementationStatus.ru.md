@@ -1,3 +1,11 @@
+[Приёмка закрытого runtime383](ClosedRuntimeArtifactAdmission383-20261208.ru.md):
+подготовлен source-only reader первой380 с проверкой Git blobs,124 inputs,
+consumed headers,objects,EXE и roster DLL; EXE/компилятор он не запускает.
+Код reader/AST не исполнялись. Будущий manifest требует публикации actual
+records в Bin и Native preflight/единственного запуска23. Frozen380 и
+watcher381 не меняются; чужой процесс не трогаем. Уточнено, что dense
+terminal traces при необходимости пишутся через onSample отдельно от events.
+
 [Durable наблюдения382](DurableArborObservations382-20261208.ru.md):
 реализованы AxoneArborObservationStore и независимый pure request-builder,
 общий с Cal.Queue. Сжатые без потери JSON сохраняют полный native/physical
