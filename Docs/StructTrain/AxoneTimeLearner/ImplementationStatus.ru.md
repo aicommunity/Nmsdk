@@ -1,3 +1,11 @@
+Актуализация8.12.2026: полный production TU373 принят natural0/allclosed
+без force за1125,0174063с; VCTIP4196 закрылся естественно, compile0/link0.
+EXE08907bba сохраняется без повторной компиляции. Финализация374:34/34,
+реальная живая319 отклонена до collector, Job55,2378с natural0/allclosed.
+Настоящие terminal producer/310/seal/reference, связанный runtime и научный
+P7 ещё обязательны. См. CompilerLifecycle373-20261208.ru.md и
+AccountedParentFinalization374-20261208.ru.md. P6/P8 не повторять.
+
 Актуализация8.12.2026:374 подготовил terminal-финализацию310 с общей проверкой
 шести controls до collector и после него. Pending/живая319 запрещают выпуск;
 300 numeric +10 partial не объявляются полным численным P6 или научным P7.
