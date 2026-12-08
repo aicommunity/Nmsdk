@@ -1,0 +1,37 @@
+{
+  "kind": "axone_retained_postcal_parent_state_source_protocol",
+  "schema_version": 1,
+  "execution_node": "AQUA3060",
+  "expected_source_tests": 20,
+  "actual_cases_required": 10,
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "model_execution_allowed": false,
+  "compiler_executed": false,
+  "numeric_trace_audit_repeated": false,
+  "actual_cold_import_verified": false,
+  "p7_parent_admitted": false,
+  "full_p7_scope_parents": 310,
+  "full_p7_scope_batches": 16740,
+  "restoration": "persistent_parameters_into_reset_dynamics",
+  "dynamic_checkpoint": false,
+  "potential_units": "arbitrary_model_units",
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "maximum_output_bytes": 8388608,
+  "audit_reference": {
+    "producer_root": "330aa62370da43acf2d2a693e739ad605716b472",
+    "owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\retained-postcal355-owner-01\\result.json",
+      "bytes": 1443,
+      "sha256": "4e742bba50f7e065948584d90a26d9c6c6d17b284212c3a4e055148467f03863"
+    },
+    "proof": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-postcal355-01\\verification.json",
+      "bytes": 50840,
+      "sha256": "8b689cbb3e86d1aea12a4b09bf3b7e6e1eebf5f59e193beccd63aeac10a845bb"
+    }
+  }
+}
