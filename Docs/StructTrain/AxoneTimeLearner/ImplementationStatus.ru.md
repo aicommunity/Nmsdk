@@ -1,3 +1,12 @@
+[Durable наблюдения382](DurableArborObservations382-20261208.ru.md):
+реализованы AxoneArborObservationStore и независимый pure request-builder,
+общий с Cal.Queue. Сжатые без потери JSON сохраняют полный native/physical
+результат по получателям, SHA manifest и декларации до модели; partial/
+negative bytes сохраняются. Подготовлены5 C++ checks с реальным round-trip,
+cold relocation и fault copies. Код ещё не компилирован и tests не исполнены.
+Frozen380 остаётся root9475/Pulse7e24 в ожидании ресурсов381; чужой процесс
+не трогать. Реальная M4 Cal/Test, P7/P8 и финальная интеграция ещё нужны.
+
 [Следующие Native23 и durable store](Native23AndDurableStoreDesign381-20261208.ru.md):
 сохранён план прямого использования штатного native_gate specification7
 (как cold366) и существующего ParseNativeRecognitionObservation. Новые
