@@ -1,3 +1,22 @@
+Срез8.12.2026,19:37UTC: whole394 реально принят1174.226с,3compile0/link0/
+list5/allclosed/noforce; повтор компиляции запрещён. Metadata-only395-v3
+принят48.480с: доказан pre-create failure391, исходные claim/архив/null
+сохранены, новый runtime добавляет только обязательный backend SHA.
+Отрицательные readers395-01/02 сохранены; модели ими не запускались.
+Далее отдельный первый фактический Native23/396 с новым preflight и
+постоянным claim. P6 работает; P7 и научнаяP8 ещё не завершены.
+См. BackendRuntimeProjection395-20261208.ru.md и DurableObservationRuntime394-20261208.ru.md.
+
+Срез8.12.2026,19:22UTC: Native391 закрыт process_error1/allclosed/noforce
+на обязательном backend guard до CreateProcess; исходные claim/архив/поле
+models_executed=null сохранены. Физический backend не менялся, runtime389
+не содержит windows_backend_sha256. Подготовлена отдельная metadata-only
+проекция395 и доказательство pre-create failure; повтор старого контроллера,
+Native, compiler или успешных388/394 объектов запрещён.
+394 preflight реально принят21.853с; все3 TU compile0/link0/list5,
+whole owner ещё ждёт естественного MSVC auxiliary exit.
+См. BackendRuntimeProjection395-20261208.ru.md. P6/P7/P8 не объявлены завершёнными.
+
 ## 8.12.2026: Characterization proposal независимо пересчитывается393
 
 На.15 пройдены12 новых tests,natural0/allclosed54.674с. По всем native

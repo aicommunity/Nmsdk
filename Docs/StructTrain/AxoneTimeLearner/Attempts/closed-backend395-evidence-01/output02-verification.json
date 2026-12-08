@@ -1,0 +1,12 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\project-backend-runtime395-v2.py\", line 225, in worker\n    state = audit(own, policy)\n  File \"C:\\Projects\\nmsdk-axone-control\\project-backend-runtime395-v2.py\", line 180, in audit\n    failed = negative(policy, backend)\n  File \"C:\\Projects\\nmsdk-axone-control\\project-backend-runtime395-v2.py\", line 114, in negative\n    guard, = guards\n    ^^^^^^\nValueError: too many values to unpack (expected 1)\n",
+  "executable_invoked": false,
+  "finished": true,
+  "full_P8_accepted": false,
+  "kind": "axone_backend_bound_arbor_runtime_admission",
+  "models_executed": false,
+  "native_execution_allowed": false,
+  "prior_native_repeated": false
+}
