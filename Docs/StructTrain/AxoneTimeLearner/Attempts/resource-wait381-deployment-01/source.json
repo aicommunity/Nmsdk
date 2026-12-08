@@ -1,0 +1,44 @@
+{
+  "kind": "axone_memory_wait_first_build_dispatch_source",
+  "root_commit": "dc7ba9689e7891b9ff1e72e7494bfdef4613281b",
+  "bin_commit": "34c1b9ce19051cefebf8dcef4afac9ddd478cc86",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/resource-wait-381/wait-for-build-resources381.py",
+  "entry_record": {
+    "sha256": "b490957cb485eab2f0bbf5beffbe60bdea4c8f7bb465acdbbd1a25f5042bc043",
+    "bytes": 10532
+  },
+  "files": [
+    {
+      "name": "wait-for-build-resources381.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/resource-wait-381/wait-for-build-resources381.py",
+      "bytes": 10532,
+      "sha256": "b490957cb485eab2f0bbf5beffbe60bdea4c8f7bb465acdbbd1a25f5042bc043"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "resource-wait381-root-01.pack",
+      "repository_path": "",
+      "bytes": 216593,
+      "sha256": "fb3b13ee52f81f25c203edd0190ab58a5b275fb73e973f11fb38c3ce98dd814f"
+    },
+    {
+      "name": "resource-wait381-bin-01.pack",
+      "repository_path": "Bin",
+      "bytes": 17158,
+      "sha256": "b62f17ed4543171893d2ca4553de5e8f16d146eea997e0144d7d9206d876d8f2"
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-resource-wait-first-build-v1.json",
+  "policy_record": {
+    "sha256": "bd34978b363146411a0bdc18ebef3ab8d173350eec6fcea3bf3210c0e59912fb",
+    "bytes": 2256
+  },
+  "models_executed": false
+}
