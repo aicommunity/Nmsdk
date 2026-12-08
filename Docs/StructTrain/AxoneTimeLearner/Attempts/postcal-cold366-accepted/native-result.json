@@ -1,0 +1,53 @@
+{
+  "base_sdk_unchanged": true,
+  "calibration_performed": false,
+  "compiled_test_root": "11f9820cfd236dd2a78c01fe90fdc6590a239f69",
+  "complete": true,
+  "controller_record": {
+    "bytes": 15167,
+    "sha256": "21cd3a552e76fa9f196c68fd1485fd69eb4c8d2c255b1c56be3d2881691b6861"
+  },
+  "expected_cases": 10,
+  "finished": true,
+  "first_native_claim_record": {
+    "bytes": 3555,
+    "sha256": "55be0049b660d0b4f65df31a0f844073d5a194fc4be34017b930e811f2a8d442"
+  },
+  "full_P7_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 10,
+      "failed_test_ids": [],
+      "observed": 10,
+      "sha256": "29ae784ba275bbf9d3add5b6afe13f5e221c88186c118bf83cda53b3f63f6c20"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "kind": "axone_server15_native_gate",
+  "model_calculate_calls": 0,
+  "models_executed": true,
+  "native_checks_passed": true,
+  "native_launch_consumed": true,
+  "original_p6_complete_test_attested": false,
+  "original_p6_native_execution_verified": false,
+  "original_uncertainty_preserved": true,
+  "partition": "all",
+  "policy_record": {
+    "bytes": 4025,
+    "sha256": "3bb3f298858c1708020277234b975b94a0a52663dc2293bcd42168b60f02eee0"
+  },
+  "producer_root": "d9d217d6926291d99ef010b659b5430c6e696911",
+  "runtime_fingerprint": "6cf60088c5619577ddb0a319d24fa3f1767f714e21839347f92a2b7e91f41c66",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "selected_test_id": null,
+  "source_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "training_performed": false
+}
