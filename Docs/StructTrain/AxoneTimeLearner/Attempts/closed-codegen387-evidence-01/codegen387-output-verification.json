@@ -1,0 +1,9 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-arbor-codegen387.py\", line 123, in worker\n    state = module.build(original, original_policy)\n  File \"C:\\Projects\\nmsdk-axone-control\\build-arbor-runtime380.py\", line 286, in build\n    selected, wanted = templates(build_dir, compiler)\n                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\build-arbor-runtime380.py\", line 138, in templates\n    assert len(programs) == 1 and Path(programs[0]).name.lower() == 'ninja.exe'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "kind": "axone_first_cal_machine_codegen_after_recovery",
+  "models_executed": false,
+  "test_bodies_executed": false
+}

@@ -51,3 +51,30 @@ P6 main170/260 полных + local50 =220/310; g18/19/20 ещё published.
 Это не завершение P6/P7/P8. После новой сборки остаются actual artifact
 admission, единственный Native23 и независимое чтение всех результатов,
 затем durable store382/383, основные научные Cal/Test, P7/P8 и интеграция.
+## Действительная проверка388 и запуск
+
+Новая AST и formatted-wrapper parser прошли на.15. Ограниченный preflight
+закрылся natural0/valid/allclosed/no force9.3562592с, FT
+134412253315756557/134412253408561958. Все9 parser cases приняты, две реальные
+команды из неизменённого build.ninja извлечены и связаны с заданным MSVC.
+Proof1022 bytes SHA
+64cd23e3e291d00e23b69f8f525956d83e3c0c8109abe9cfc2e8c1b6c8a5ab92.
+Отдельный conhost на момент main signal ещё присутствовал, затем Job закрылся
+естественно; принудительного закрытия не было. Это не выполнение compiler
+или моделей. Повторять пройденный preflight ради упаковки не требуется.
+
+Задача AX388-First-Cal-Machine-Code-n15-01 зарегистрирована один раз после
+закрытия preflight и свежей проверки памяти. Факт регистрации сам по себе
+не является результатом сборки; проверять kernel/owner/compile results.
+При staging две проверки регистратора были отвергнуты до создания задач:
+первоначально было унаследовано имя старой AX387; затем source descriptor
+компилятора был ошибочно использован для qualifier. Для preflight создан
+отдельный exact descriptor. Старые388 production source bytes не изменялись;
+последующие оба ValidateOnly дали parser_errors0, настоящий preflight выполнен
+только один раз.
+
+Receipts386 (preflight/recovery) и387 (preflight/отрицательный build) сохранены
+в Attempts/closed-codegen387-evidence-01:51 исходный файл,67332 bytes;
+manifest SHA41f6ad3e92fd5018f11e1d7d05ff4dd04f65d36570d63d11b5eb6bd4990fc7f2.
+Транспортные размеры/SHA проверены. Архивы исходников и научные данные
+в Git не включаются.

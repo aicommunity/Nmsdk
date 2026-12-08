@@ -1,0 +1,33 @@
+{
+  "actual_source_declaration": true,
+  "codegen_executed": false,
+  "compiler_executed": false,
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "new_controller_ast": true,
+  "probes": [
+    {
+      "expected_returncode": 1,
+      "note": "Synthetic non-spawning backend; not an actual Job or model result.",
+      "passed": true,
+      "probe": "codegen387_main"
+    },
+    {
+      "body_invoked": false,
+      "passed": true,
+      "probe": "codegen387_worker_route"
+    }
+  ],
+  "producer_root": "6f0a27d265af2e4f3c0189c39a6be0ec5843df43",
+  "qualified_spy_helper_record": {
+    "bytes": 12696,
+    "sha256": "9c65614678d44174d658d568650ecaf6f5c75f3e8d34cb4a437a32332fd81168"
+  },
+  "real_recovery_paths_still_absent": true,
+  "source385_nine_repeated": false,
+  "source_entry_record": {
+    "bytes": 9153,
+    "sha256": "3916e5b1108a64f8ae2957d943af5a2bbf7c3e6b27285b1222e61f81a8d472ce"
+  }
+}
