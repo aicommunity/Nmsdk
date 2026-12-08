@@ -3,10 +3,14 @@ param(
     [Parameter(Mandatory=$true)][string]$RootCommit,
     [Parameter(Mandatory=$true)][string]$BinRepository,
     [Parameter(Mandatory=$true)][string]$BinCommit,
-    [Parameter(Mandatory=$true)][string]$OutputDirectory
+    [Parameter(Mandatory=$true)][string]$OutputDirectory,
+    [string[]]$RootPaths,
+    [string[]]$BinPaths,
+    [string]$PackageName='readiness21-node349-metadata.pack'
 )
 $ErrorActionPreference='Stop'
 if($RootCommit -notmatch '^[0-9a-f]{40}$' -or $BinCommit -notmatch '^[0-9a-f]{40}$'){throw 'scope_commit'}
+if($PackageName -notmatch '^[a-z0-9-]+\.pack$'){throw 'scope_package_name'}
 if(Test-Path -LiteralPath $OutputDirectory){throw 'scope_fresh_output'}
 $env:GIT_NO_LAZY_FETCH='1';$env:GIT_OPTIONAL_LOCKS='0'
 $git=(Get-Command git).Source
@@ -58,11 +62,13 @@ function Import-AxScopePack([string]$Path){
     $process.WaitForExit();if($process.ExitCode){throw $errorTask.Result}
 }
 $prefix='Scripts/StructTrain/AxoneTimeLearner/'
-$rootPaths=@($prefix+'Operations/portable-readiness21-349/stage-node-readiness21-349.py')
-foreach($name in @('portable_readiness21.py','portable_parallel_inventory.py','portable_index_cache.py','Register-AxoneOwnedPipeline.ps1')){$rootPaths+=($prefix+$name)}
-$binPaths=@('Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-readiness21-node-stage-v2.json')
+if(!$RootPaths){
+    $RootPaths=@($prefix+'Operations/portable-readiness21-349/stage-node-readiness21-349.py')
+    foreach($name in @('portable_readiness21.py','portable_parallel_inventory.py','portable_index_cache.py','Register-AxoneOwnedPipeline.ps1')){$RootPaths+=($prefix+$name)}
+}
+if(!$BinPaths){$BinPaths=@('Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-readiness21-node-stage-v2.json')}
 if((Invoke-AxScopeGit $root @('rev-parse',($RootCommit+':Bin'))) -ne $BinCommit){throw 'scope_gitlink'}
-$rootScope=Get-AxScope $root $RootCommit $rootPaths;$binScope=Get-AxScope $bin $BinCommit $binPaths
+$rootScope=Get-AxScope $root $RootCommit $RootPaths;$binScope=Get-AxScope $bin $BinCommit $BinPaths
 & $git init --bare --object-format=sha1 --initial-branch=axone_metadata $store|Out-Null
 if($LASTEXITCODE){throw 'scope_store_init'}
 Write-AxScopePack $root $rootScope.objects (Join-Path $out 'root-scope.pack')
@@ -77,7 +83,7 @@ foreach($scope in @($rootScope,$binScope)){
     }
 }
 $all=@(@($rootScope.objects)+@($binScope.objects)|Sort-Object -Unique)
-$package=Join-Path $out 'readiness21-node349-metadata.pack'
+$package=Join-Path $out $PackageName
 Write-AxScopePack $store $all $package
 $value=[ordered]@{kind='axone_git_metadata_scope_transport';root_commit=$RootCommit;bin_commit=$BinCommit;
     object_count=$all.Count;root_files=$rootScope.files;bin_files=$binScope.files;

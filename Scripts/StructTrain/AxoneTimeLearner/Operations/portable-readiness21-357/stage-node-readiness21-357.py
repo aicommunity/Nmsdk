@@ -111,10 +111,13 @@ def worker():
         assert own['payload_root_commit']==recovered.PAYLOAD
         assert record(OWN/'expected-index.json')==own['index_record']==record(shared/'index.json')
         index=read(OWN/'expected-index.json')
+        assert own['index_record']=={k:policy['actual_bundle_records']['index'][k] for k in ('bytes','sha256')}
         for name in ('bundle-owner.json','bundle-verification.json','original-preparation-owner.json'):
             assert record(OWN/name)==own['bundle_records'][name]
         bundle_owner=read(OWN/'bundle-owner.json');bundle_proof=read(OWN/'bundle-verification.json')
         original_owner=read(OWN/'original-preparation-owner.json')
+        for field,name in (('owner','bundle-owner.json'),('proof','bundle-verification.json'),('original','original-preparation-owner.json')):
+            assert own['bundle_records'][name]=={k:policy['actual_bundle_records'][field][k] for k in ('bytes','sha256')}
         assert index['contents']['name']=='contents.json' and index['package']['name']=='readiness21.zip'
         assert record(shared/'contents.json')=={k:index['contents'][k] for k in ('bytes','sha256')}
         value=portable.validate(read(shared/'contents.json',64*1024**2))

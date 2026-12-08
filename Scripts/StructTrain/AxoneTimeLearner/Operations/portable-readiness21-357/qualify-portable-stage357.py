@@ -74,6 +74,7 @@ def worker():
         assert state['source_tests']==dict(tests_run=47,failures=0,errors=0,skipped=0)
         # Exercise the new adapter on real closed356 documents before node I/O.
         expected=own['actual_bundle_records']
+        assert expected==policy['actual_bundle_records']
         for row in expected.values():assert record(row['path'])=={k:row[k] for k in ('bytes','sha256')}
         index=read(expected['index']['path'])
         contents_path=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Readiness21\326-03\contents.json')
