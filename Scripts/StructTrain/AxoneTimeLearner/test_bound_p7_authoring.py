@@ -161,7 +161,7 @@ class BoundP7Authoring(unittest.TestCase):
         code = Path(os.environ['AXONE_AUTHORING_CODE_ROOT'])
         def source_bytes(name):
             path = code/Path(name).name
-            return path.read_bytes() if path.is_file() and name.startswith(bindings.h.SCRIPTS) else (source/name).read_bytes()
+            return path.read_bytes() if path.is_file() and (name.startswith(bindings.h.SCRIPTS) or name.startswith('Tests/')) else (source/name).read_bytes()
         shared = [native.canonical_record(name, source_bytes(name)) for name in native.OWN]
         policy = dict(registry_directory=r'C:\Projects\nmsdk-axone-control\unit-P7-capacity',
                       capability_record=dict(bytes=3, sha256='0'*64))

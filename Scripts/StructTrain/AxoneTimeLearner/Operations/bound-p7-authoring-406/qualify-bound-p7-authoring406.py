@@ -17,9 +17,9 @@ SDK = C.parent/'nmsdk-axone-sdks/686dbaf1'
 CACHE = C.parent/'nmsdk-axone-timelearner'
 OLD = C/'postcal-binding367-source-01'
 SOURCE = OLD/'source'
-OWN = C/'bound-p7-authoring406-source-01'
-OWNER = C/'bound-p7-authoring406-owner-01'
-OUT = D/'Reviews/bound-p7-authoring406-01'
+OWN = C/'bound-p7-authoring406-source-02'
+OWNER = C/'bound-p7-authoring406-owner-02'
+OUT = D/'Reviews/bound-p7-authoring406-02'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0', PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
 sys.path[:0] = [str(OWN), str(SOURCE/'Scripts/StructTrain/AxoneTimeLearner'), str(SOURCE), str(SDK)]
@@ -113,7 +113,7 @@ def main():
     state = dict(complete=False, models_executed=False, scientific_P7_admitted=False)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=C/'bound-p7-authoring406-job-01', memory_bytes=1024**3,
+                         output=C/'bound-p7-authoring406-job-02', memory_bytes=1024**3,
                          maximum_processes=16, maximum_wall_seconds=900) as owned:
             job = owned.wait()
         state['owned_job'] = job
