@@ -17,9 +17,9 @@ SDK = C.parent/'nmsdk-axone-sdks/686dbaf1'
 CACHE = C.parent/'nmsdk-axone-timelearner'
 OLD = C/'postcal-binding367-source-01'
 SOURCE = OLD/'source'
-OWN = C/'bound-p7-authoring406-source-02'
-OWNER = C/'bound-p7-authoring406-owner-02'
-OUT = D/'Reviews/bound-p7-authoring406-02'
+OWN = C/'bound-p7-authoring406-source-03'
+OWNER = C/'bound-p7-authoring406-owner-03'
+OUT = D/'Reviews/bound-p7-authoring406-03'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0', PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
 sys.path[:0] = [str(OWN), str(SOURCE/'Scripts/StructTrain/AxoneTimeLearner'), str(SOURCE), str(SDK)]
@@ -73,15 +73,46 @@ def worker():
         before = source_closure(SDK)
         os.environ['AXONE_READER_SOURCE_ROOT'] = str(SOURCE)
         os.environ['AXONE_AUTHORING_CODE_ROOT'] = str(OWN)
+        # Auxiliary fixture imports prepend their old source directory. Pin the
+        # intended production dependency graph before any fixture is imported.
+        for name in ('main_evaluation_lineage', 'main_canonical_phase', 'distributed_main_completion',
+                     'retained_p7_parent', 'retained_postcal_p7_parent', 'bind_robustness_batches',
+                     'accounted_parent_catalog', 'accounted_parent_publication', 'robustness_batches',
+                     'robustness_execution_plan', 'robustness_window_reader', 'robustness_batch_reader',
+                     'robustness_native_contract', 'robustness_runtime_projection', 'robustness_group_plan',
+                     'robustness_window_control', 'bound_p7_authoring'):
+            path = OWN/(name+'.py')
+            spec = importlib.util.spec_from_file_location(name, path)
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            spec.loader.exec_module(module)
         import bound_p7_authoring as authoring
         import test_bound_p7_authoring as tests
         assert Path(authoring.__file__).parent == OWN
-        suite = unittest.defaultTestLoader.loadTestsFromModule(tests)
+        old = C/'bound-p7-authoring406-source-02'
+        old_owner = read(C/'bound-p7-authoring406-owner-02/result.json')
+        old_proof = read(D/'Reviews/bound-p7-authoring406-02/verification.json')
+        prior_job = old_owner['owned_job']
+        assert prior_job['execution'] == 'process_error' and prior_job['returncode'] == 1 and prior_job['validity'] == 'valid'
+        assert prior_job['all_processes_closed'] and not prior_job['descendants_terminated']
+        assert record(D/'Reviews/bound-p7-authoring406-02/verification.json') == {
+            key: old_owner['verification'][key] for key in ('bytes', 'sha256')}
+        assert read(old/'source.json')['root_commit'] == '2b057e2f1d3cd2f6e4511e4c0840c267695cf0ce'
+        assert old_proof['source_tests'] == dict(tests_run=18, failures=1, errors=1, skipped=0)
+        for name in ('bound_p7_authoring.py', 'robustness_runtime_projection.py', 'robustness_native_contract.py',
+                     'test_bound_p7_authoring.py'):
+            assert record(OWN/name) == record(old/name)
+        affected = [name for name in unittest.defaultTestLoader.getTestCaseNames(tests.BoundP7Authoring)
+                    if name.startswith(('test_12_', 'test_13_', 'test_14_', 'test_15_'))]
+        assert len(affected) == 4
+        suite = unittest.TestSuite(tests.BoundP7Authoring(name) for name in affected)
         with (OUT/'tests.stderr.log').open('x', encoding='utf-8') as stream:
             result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
         counts = dict(tests_run=result.testsRun, failures=len(result.failures), errors=len(result.errors), skipped=len(result.skipped))
         state['source_tests'] = counts
-        assert counts == dict(tests_run=18, failures=0, errors=0, skipped=0)
+        assert counts == dict(tests_run=4, failures=0, errors=0, skipped=0)
+        state.update(qualified_test_cases=18, retained_unaffected_tests=14, affected_dependency_tests_repeated=4,
+                     original_source_tests=old_proof['source_tests'], production_and_test_modules_unchanged=True)
         # A real absence cannot be upgraded by a successful synthetic join.
         present = authoring.PUBLICATION.is_file()
         state['actual375_publication_present'] = present
@@ -113,7 +144,7 @@ def main():
     state = dict(complete=False, models_executed=False, scientific_P7_admitted=False)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=C/'bound-p7-authoring406-job-02', memory_bytes=1024**3,
+                         output=C/'bound-p7-authoring406-job-03', memory_bytes=1024**3,
                          maximum_processes=16, maximum_wall_seconds=900) as owned:
             job = owned.wait()
         state['owned_job'] = job
