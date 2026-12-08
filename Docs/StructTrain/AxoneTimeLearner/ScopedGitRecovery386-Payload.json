@@ -1,0 +1,71 @@
+{
+  "kind": "axone_scoped_git_metadata_object_recovery",
+  "schema_version": 1,
+  "reason": "Git archive traverses missing tree metadata outside Tests; complete trees and attributes plus exact source scopes only.",
+  "known_missing_tree": "cad850fc372b2d553a80266ad2f26008f21bf8f7",
+  "known_missing_tree_path": "Docs/StructTrain/AxoneTimeLearner/Attempts/accounted-finalization374-accepted-01",
+  "pack_uses_recursive_history": false,
+  "unscoped_scientific_blob_payload": false,
+  "compiler_executed": false,
+  "models_executed": false,
+  "server_imported": false,
+  "roles": [
+    {
+      "role": "root",
+      "repository_path": "",
+      "compiled_commit": "9475c9f5406d809cd0c29889cdd97baacafb2674",
+      "tree_paths": 7098,
+      "attribute_paths": 530,
+      "scoped_source_files": 219,
+      "direct_objects": 6793,
+      "pack": {
+        "file": "root-objects.pack",
+        "bytes": 3714435,
+        "sha256": "1f5644205e98f4b0f8f63af85a81fd16c7d2245620d060d2e97b54aa4cb720e8"
+      },
+      "object_list": {
+        "file": "root-objects.txt",
+        "bytes": 278513,
+        "sha256": "6600623232c94166a98e5fe7e8741cfff014f5edd39d6d699331d7e4f962f2d1"
+      }
+    },
+    {
+      "role": "pulse",
+      "repository_path": "Libraries/Nmsdk-PulseLib",
+      "compiled_commit": "7e24d4f51883000d89be211dd0a5af9cdea19ef5",
+      "tree_paths": 13,
+      "attribute_paths": 1,
+      "scoped_source_files": 2,
+      "direct_objects": 18,
+      "pack": {
+        "file": "pulse-objects.pack",
+        "bytes": 31313,
+        "sha256": "957ceee89237bea0dfb7a5238dc7edf465dbf4089fce562f4e41f2a1314fa474"
+      },
+      "object_list": {
+        "file": "pulse-objects.txt",
+        "bytes": 738,
+        "sha256": "dab5469d1c492081141674e3e6004d89b23e770026536100531a569e5f2bc0e6"
+      }
+    },
+    {
+      "role": "bin",
+      "repository_path": "Bin",
+      "compiled_commit": "27ff560bdefb4a0a8a59b607efb66f64ffefc3c3",
+      "tree_paths": 3737,
+      "attribute_paths": 8,
+      "scoped_source_files": 4,
+      "direct_objects": 3159,
+      "pack": {
+        "file": "bin-objects.pack",
+        "bytes": 687930,
+        "sha256": "9d95cc97723aa26ce607dcef8228046db91214ebcd0d9be3b8027656c130c156"
+      },
+      "object_list": {
+        "file": "bin-objects.txt",
+        "bytes": 129519,
+        "sha256": "a6f797ff48ea1faeb705f7c94e902f1b50901160fd694565ab05711dc8c3b925"
+      }
+    }
+  ]
+}

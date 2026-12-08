@@ -1,3 +1,16 @@
+[Память освобождена; metadata386](ScopedGitRecovery386-20261208.ru.md):
+на .15 проверено26.3ГиБ RAM свободно, C238ГиБ/E1.54ТиБ. Source385 реально
+закрыл9 probes natural0/valid/allclosed/no force18.49с; не повторять ради raw.
+Первая380 закрылась до compiler: git archive128, missing treecad850fc из
+Docs/Attempts/accounted-finalization374-accepted-01. Это metadata cache,
+не C++/модельный отказ. Локально подготовлены3 direct-OID packs trees/attrs
+и точных source scopes (~4.4МБ), в Git только compact manifest/protocol.
+Пакеты ещё не импортированы: SSH .15/.14 стал давать connect timeout;
+расчёты не считать остановленными и не перезапускать. После связи собрать
+raw380/381/385, восстановить object metadata и выполнить первую настоящую
+Cal+NativeProbe компиляцию в новом namespace с9475/Pulse7e24/Bin27ff.
+Старые380/373/AST/9probes не повторять; Native23/P7/P8 ещё не выполнены.
+
 [Подготовка source385 на .15](NativeControlSourceQualification385-20261208.ru.md):
 payload02 root1c567e6f5/Binb69eae39 доставлен в3 изолированных source-dir,
 bytes/SHA проверены, formatted wrapper ValidateOnly parser0. Task385 не
