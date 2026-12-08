@@ -243,15 +243,21 @@ def link_inputs(build, target, environment):
     return inputs, resolved, {str(p): record(p) for p in paths}
 
 
-def compiler_environment(vcvars):
+def compiler_environment(vcvars, output):
     # Capture environment in memory only: never publish a complete env dump.
     environment = dict(os.environ, VSCMD_SKIP_SENDTELEMETRY='1')
     for variable in ('CL', '_CL_', 'LINK'):
         environment.pop(variable, None)
     assert not any(c in str(vcvars) for c in ('%', '!', '&', '\n', '\r', '"'))
-    raw = subprocess.check_output([os.environ['COMSPEC'], '/d', '/c',
-        'call "'+str(vcvars)+'" -vcvars_ver=14.40 >nul && set'],
-        env=environment, creationflags=0x08000000)
+    wrapper = output/'compiler-environment.cmd'
+    wrapper.write_bytes(('@echo off\r\ncall "'+str(vcvars)+'" -vcvars_ver=14.40 >nul\r\n'
+                         'if errorlevel 1 exit /b %errorlevel%\r\nset\r\n').encode('ascii'))
+    with (output/'compiler-environment.stderr.log').open('xb') as stderr:
+        done = subprocess.run([os.environ['COMSPEC'], '/d', '/c', str(wrapper)],
+                              env=environment, stdout=subprocess.PIPE, stderr=stderr,
+                              creationflags=0x08000000)
+    assert done.returncode == 0, 'compiler_environment_failed'
+    raw = done.stdout
     result = {}
     for line in raw.decode('mbcs').splitlines():
         if '=' in line and not line.startswith('='):
@@ -260,6 +266,49 @@ def compiler_environment(vcvars):
     assert result['VCTOOLSVERSION'].startswith('14.40.33807') and result['VSCMD_ARG_TGT_ARCH'] == 'x64'
     assert 'LIB' in result and 'PATH' in result and not any(v in result for v in ('CL', '_CL_', 'LINK'))
     return result
+
+
+def retained_preparation(own, policy, output, executable, cache, before):
+    retained = policy['retained_preparation']
+    directory = Path(retained['directory'])
+    for name, reference in retained['records'].items():
+        assert record(directory/name) == reference, 'retained_preparation_changed'
+    assert read(directory/'base-source-before.json') == before, 'retained_base_source_changed'
+    assert read(directory/'source-bridge.json')['inference_source_blobs_unchanged'] is True
+    previous = read(retained['owner']['path'])
+    assert record(retained['owner']['path']) == retained['owner']['record']
+    job = previous['owned_job']
+    assert previous['finished'] is True and previous['complete'] is False
+    assert job['execution'] == 'process_error' and job['returncode'] == 1
+    assert job['all_processes_closed'] and not job['descendants_terminated']
+    failure = read(directory/'verification.json')
+    assert failure['complete'] is False and 'compiler_environment' in failure['error']
+    assert not (directory/'build-inputs.json').exists() and not (directory/'compile-result.json').exists()
+    for repository, old, new, prefixes in (
+            (cache, retained['root_commit'], own['root_commit'], ['Tests/Integration']),
+            (cache/'Bin', retained['bin_commit'], own['bin_commit'], policy['corpus_scopes'])):
+        for prefix in prefixes:
+            assert git(executable, repository, 'rev-parse', old+':'+prefix) == git(
+                executable, repository, 'rev-parse', new+':'+prefix), 'retained_scope_tree_changed'
+    scope = directory/'source'
+    observed = read(directory/'extension-source-files.json')
+    for family, repository, commit, prefixes in (
+            ('root', cache, own['root_commit'], ['Tests/Integration']),
+            ('Bin', cache/'Bin', own['bin_commit'], policy['corpus_scopes'])):
+        expected = {}
+        for prefix in prefixes:
+            expected.update(files(executable, repository, commit, prefix))
+        assert set(expected) == set(observed[family])
+        for name, ref in observed[family].items():
+            path = scope/name if family == 'root' else scope/'Bin'/name
+            assert record(path) == ref
+            raw = path.read_bytes()
+            assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == expected[name]['oid']
+    save(output/'retained-preparation.json', dict(kind='axone_closed_precompiler_scope_reuse',
+         original_failed_attempt_preserved=True, source_copied_again=False,
+         compiler_previously_started=False, original_root=retained['root_commit'],
+         original_bin=retained['bin_commit'], source_files=record(directory/'extension-source-files.json')))
+    return scope, observed['root'], observed['Bin']
 
 
 def run_command(arguments, output, stem, environment, cwd):
@@ -282,7 +331,6 @@ def run_command(arguments, output, stem, environment, cwd):
 def build(own, policy, output, executable, cache, source_closure):
     admitted = resource_admission(output)
     output.mkdir(exist_ok=False)
-    scope = output/'source'; scope.mkdir()
     base = Path(policy['sdk']); build_dir = Path(policy['build'])
     before = source_closure(base)
     closure_record = save(output/'base-source-before.json', before)
@@ -290,11 +338,15 @@ def build(own, policy, output, executable, cache, source_closure):
     for name, sdk in policy['source_sdks'].items():
         for module, expected in policy['source_versions'][name].items():
             assert git(executable, Path(sdk)/module, 'rev-parse', 'HEAD').decode().strip() == expected
-    source_bridge(executable, {k: Path(v) for k, v in policy['source_sdks'].items()}, output/'source-bridge.json')
-    root_scope = materialize(executable, cache, own['root_commit'], 'Tests/Integration', scope)
-    bin_scope = {}
-    for subtree in policy['corpus_scopes']:
-        bin_scope.update(materialize(executable, cache/'Bin', own['bin_commit'], subtree, scope/'Bin'))
+    if 'retained_preparation' in policy:
+        scope, root_scope, bin_scope = retained_preparation(own, policy, output, executable, cache, before)
+    else:
+        scope = output/'source'; scope.mkdir()
+        source_bridge(executable, {k: Path(v) for k, v in policy['source_sdks'].items()}, output/'source-bridge.json')
+        root_scope = materialize(executable, cache, own['root_commit'], 'Tests/Integration', scope)
+        bin_scope = {}
+        for subtree in policy['corpus_scopes']:
+            bin_scope.update(materialize(executable, cache/'Bin', own['bin_commit'], subtree, scope/'Bin'))
     save(output/'extension-source-files.json', dict(root=root_scope, Bin=bin_scope))
     profile = read(Path(policy['compile_profile']['path']))
     assert record(policy['compile_profile']['path']) == policy['compile_profile']['record']
@@ -325,7 +377,7 @@ def build(own, policy, output, executable, cache, source_closure):
     arguments += ['/Fo'+str(obj), '/Fd'+str(output/'compiler.pdb'),
                   '/I'+str(base/'Tests/Integration/Libraries'), '/I'+str(base/'Tests/Integration/Support')]
     old_target = Path(policy['base_runtime'])/'Test_PulseLib_StorageComponents.exe'
-    environment = compiler_environment(vcvars)
+    environment = compiler_environment(vcvars, output)
     inputs, libraries, dependencies = link_inputs(build_dir, old_target, environment)
     replaced = 0; objects = []
     for value in inputs:
