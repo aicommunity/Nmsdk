@@ -1,0 +1,9 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\build-arbor-runtime380.py\", line 394, in worker\n    state = build(own, policy)\n  File \"C:\\Projects\\nmsdk-axone-control\\build-arbor-runtime380.py\", line 273, in build\n    materialized = materialize(GIT, CACHE, own['root_commit'], 'Tests/Integration', scope)\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-runtime380-source-01\\native_test_extension.py\", line 87, in materialize\n    with tarfile.open(fileobj=process.stdout, mode='r|') as archive:\n         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\tarfile.py\", line 1983, in open\n    t = cls(name, filemode, stream, **kwargs)\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\tarfile.py\", line 1859, in __init__\n    self.firstmember = self.next()\n                       ~~~~~~~~~^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\tarfile.py\", line 2876, in next\n    raise ReadError(\"empty file\") from None\ntarfile.ReadError: empty file\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "kind": "axone_arbor_runtime380_build_worker",
+  "models_executed": false,
+  "test_bodies_executed": false
+}
