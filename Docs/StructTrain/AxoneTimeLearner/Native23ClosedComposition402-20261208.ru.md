@@ -1,3 +1,32 @@
+Принято8.12.2026,21:20UTC: новая qualification402 прошла17/17,
+0 failures/errors/skipped; natural0/valid/allclosed/noforce119.8578095с,
+FT134412382935304629→134412384133328260.
+Proof455B SHA56055f3a3a5834d65be36c01065d9b0e527d79e70c6bf505bf0a8773b426043c.
+Source Root5172a4e7d1f413daaf49fbc5df9124c550c549dd,
+Bin896fb55ab24b23c3bdedd555a48aed1be5cfa519.
+Полные fixtures23 охватили5 Cal scales иquiet2/active1/active2, независимое
+чтение продолжилось после corrupt case; missing/skipped/duplicate/malformed
+JUnit не повышены до pass. Закрытый failed process сохраняет models unknown.
+Старые399/400/401 suites и модели не повторялись; builders использованы
+только для нового composition fixture. Source closure SDK686 неизменна.
+Raw receipts11/42767B,manifest4467B
+SHAcf89bb8e2167185a1ebde9389b7208c820b44ac8f58f15d09bd31f8944ca80cc.
+
+В receipts также сохранён настоящий finalizer основной P6 g19:
+31318B SHA02ed4fe2c8c62b36f12b638ec9e641f4f67625e225a8b6531ea40b30614da658.
+На21:20UTC все10 IDs совпали с319; native accounted/transport/reader true,
+все10 reader Jobs natural0/valid/allclosed/noforce. У каждого317 полных окон/
+9510317 отсчётов, classifier_accepted_before_test=true. Это не утверждение
+об отсутствии FP/FN в Test. Повторный численный CSV-аудит не выполнялся.
+Итого P6=240/310 полных,+10partial,+60open. Original319/10720 и publisher375/
+14376 подтверждены живыми по прежним kernel FILETIME, не перезапускались.
+
+Actual Native39623 ещё не выполнялся: прежние14408/17860 ждут host slot.
+Функции402 не заменяют операционный full archive/source/owner/quantity
+binding. Далее нужен этот reader и фактическое чтение первого Native23,
+после него Store5; научныеP7/P8 остаются обязательными и незавершёнными.
+
+
 # Единое чтение всех23 случаев Native23 и закрытого процесса
 
 Подготовка8.12.2026UTC. native23_closed_composition.py объединяет12 pure
