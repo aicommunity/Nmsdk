@@ -1,3 +1,11 @@
+[Source qualification385](NativeControlSourceQualification385-20261208.ru.md):
+подготовлены9 немодельных probes: source/Git declaration383, отказ disabled384,
+main-dispatch limits/flags и worker/preflight/seal routing через non-spawning
+spy. Реальные attempt/job/claim каталоги должны оставаться отсутствующими.
+Код ещё не исполнялся; planned Job512МиБ/16/1200с. AST384 не повторяется,
+compiler/Native не запускаются. Frozen380 и watcher381 неизменны, чужой
+процесс не трогаем. Actual artifact/preflight/Native23 и весь P7/P8 ещё нужны.
+
 [AST двух controller-файлов384](FirstNative23Pipeline384-20261208.ru.md):
 на .15 в14:53UTC два точных Git source383/384 разобраны ast.parse, exit0,
 0.2074101с. Модули не импортировались; main-dispatch/wrapper/preflight и
