@@ -23,6 +23,14 @@ def reference():
         reader_producer_root='a'*40,pointer=pointer('accounted-routing'))
 
 
+def cpp_fixture():
+    """Explicitly synthetic producer fields for the C++ contract fixture only."""
+    catalogue_fixture.AccountedCatalogue.setUpClass()
+    value=copy.deepcopy(catalogue_fixture.AccountedCatalogue.fixture)
+    value.update(reader_producer_root=reference()['reader_producer_root'],reader_canonical_lf_sha256='b'*64)
+    return value
+
+
 class AccountedRouting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -152,6 +160,12 @@ class AccountedRouting(unittest.TestCase):
         files=b.declaration_files([self.bindings[0]],self.inputs,b.ENGINEERING)
         self.assertNotIn('accounted_parent_catalog',json.loads(files[b.OUTPUT+'index.json']))
         self.assertNotIn('accounted_parent_catalog',json.loads(files[b.OUTPUT+'manifest.json']))
+
+    def test_15_cpp_fixture_has_explicit_synthetic_producer_binding(self):
+        value=cpp_fixture();a.inventory(value)
+        self.assertEqual(value['reader_producer_root'],reference()['reader_producer_root'])
+        self.assertEqual(value['reader_canonical_lf_sha256'],'b'*64)
+        self.assertFalse(value['p7_matrix_admitted'])
 
 
 if __name__=='__main__':unittest.main()
