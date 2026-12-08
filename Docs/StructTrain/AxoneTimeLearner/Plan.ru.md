@@ -1,3 +1,11 @@
+[Source review03 Cal376 закрыт](JointArborThresholdCalibration376-20261208.ru.md):
+естественный process_error1/valid/allclosed без force за3481,986с:
+полный SDK-обход достиг лимита100000 файлов среди исторических Reports,
+до artifact Git binding не дошёл. Отказ сохранён; новой полной namespace-
+попытки не запущено. SourceArtifactsFullyAdmitted=false. Следующая реальная
+сборка379 проверит свои исходники и переносимые объекты; прежние source
+checks/генерацию/компиляции ради оформления не повторять.
+
 [Собственные feedback-контроли379](OwnReceiverFeedbackControls379-20261208.ru.md):
 подготовлены усиленный quiet-контроль и два активных (1/2 получателя)
 с gain0,02, выбранным по завершённой серии347. Три точных конфига в Bin;
