@@ -5,12 +5,42 @@ It must not be required to exit before its client does. The enclosing
 OwnedWorker still has to attest natural closure of the ENTIRE Job.
 """
 import ctypes
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
 import time
 from Scripts.StructTrain.TimeLearner.windows_process import _Windows
 from Scripts.StructTrain.TimeLearner.native_evidence import EvidenceError
+
+
+@contextmanager
+def compiler_auxiliary_scope(output,timeout_seconds=900):
+    """Drain our compiler children on successful AND exceptional control flow.
+
+    This never terminates a process or substitutes for the enclosing Job's
+    natural closure. A failure retains the original operation error alongside
+    any independent error while observing its remaining children.
+    """
+    output=Path(output)
+    state=dict(kind='axone_compiler_auxiliary_lifecycle',operation_completed=False,
+        processes_terminated_by_this_scope=False,entire_job_closure_still_required=True)
+    try:
+        yield state
+        state['operation_completed']=True
+    except BaseException as error:
+        state['operation_error']=dict(type=type(error).__name__,message=str(error))
+        raise
+    finally:
+        try:
+            state['observation']=wait_nonconsole_auxiliaries(timeout_seconds=timeout_seconds,
+                observation_path=output/'compiler-auxiliary-timeout.json')
+        except BaseException as error:
+            state['observation_error']=dict(type=type(error).__name__,message=str(error))
+            raise
+        finally:
+            with (output/'compiler-auxiliary-lifecycle.json').open('x',encoding='utf-8',newline='\n') as stream:
+                json.dump(state,stream,indent=2,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
 
 
 def wait_nonconsole_auxiliaries(timeout_seconds=900, observation_path=None):

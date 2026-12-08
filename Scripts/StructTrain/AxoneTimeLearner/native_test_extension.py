@@ -285,6 +285,26 @@ def compiler_environment(vcvars, output):
     return result
 
 
+def saved_compiler_environment(reference,compiler,output):
+    """Reuse a byte-bound path-only profile; never bootstrap a new shell."""
+    path=Path(reference['path'])
+    assert set(reference)=={'path','bytes','sha256'} and record(path)=={k:reference[k] for k in ('bytes','sha256')},'saved_compiler_profile_bytes'
+    profile=read(path);assert profile['kind']=='axone_compiler_environment_paths'
+    variables=profile['variables']
+    allowed={'PATH','INCLUDE','LIB','LIBPATH','VCINSTALLDIR','VSINSTALLDIR','VCTOOLSINSTALLDIR','VCTOOLSVERSION',
+        'WINDOWSSDKDIR','WINDOWSSDKVERSION','UNIVERSALCRTSDKDIR','UCRTVERSION','VSCMD_ARG_TGT_ARCH'}
+    required={'PATH','INCLUDE','LIB','VCTOOLSINSTALLDIR','VCTOOLSVERSION','VSCMD_ARG_TGT_ARCH'}
+    assert type(variables) is dict and required<=set(variables)<=allowed,'saved_compiler_profile_variables'
+    assert all(type(v) is str and v and '\0' not in v and '\n' not in v and '\r' not in v for v in variables.values()),'saved_compiler_profile_values'
+    assert variables['VCTOOLSVERSION'].startswith('14.40.33807') and variables['VSCMD_ARG_TGT_ARCH']=='x64','saved_compiler_architecture'
+    assert os.path.samefile(Path(variables['VCTOOLSINSTALLDIR'])/'bin/Hostx64/x64/cl.exe',compiler),'saved_compiler_identity'
+    environment=dict(os.environ,**variables,VSCMD_SKIP_SENDTELEMETRY='1')
+    for key in ('CL','_CL_','LINK'):environment.pop(key,None)
+    save(Path(output)/'compiler-environment.json',dict(kind='axone_compiler_environment_paths',variables=variables,
+        reused_profile=reference,complete_environment_dump=False,environment_bootstrap_executed=False))
+    return environment
+
+
 def retained_preparation(own, policy, output, executable, cache, before):
     retained = policy['retained_preparation']
     directory = Path(retained['directory'])
@@ -445,34 +465,34 @@ def build(own, policy, output, executable, cache, source_closure):
     save(output/'build-plan.json', dict(compile_arguments=arguments, link_arguments=link,
          object_inputs=objects, library_arguments=libraries,
          compiler_executed=False, linker_executed=False))
-    environment = compiler_environment(vcvars, output)
-    resolved_inputs, libraries, dependencies = link_inputs(build_dir, old_target, environment)
-    assert resolved_inputs == inputs
-    (output/'link-inputs.rsp').write_text(subprocess.list2cmdline(objects+libraries)+'\n', encoding='utf-8')
-    save(output/'build-inputs.json', dict(compiler=dict(path=str(compiler), **record(compiler)),
-         vcvars=dict(path=str(vcvars), **record(vcvars)), dependencies=dependencies,
-         compile_arguments=arguments, link_arguments=link, base_source=closure_record))
     started = time.monotonic()
-    compiled = run_command(arguments, output, 'compile', environment, output)
-    save(output/'compile-result.json', compiled)
-    assert compiled['returncode'] == 0 and obj.is_file(), 'native_TU_compile_failed'
-    linked = run_command(link, output, 'link', environment, output)
-    save(output/'link-result.json', linked)
-    assert linked['returncode'] == 0 and exe.is_file(), 'native_extension_link_failed'
-    deployed = deploy_runtime_assets(policy['base_runtime'], runtime)
-    with (output/'linked-tests.stdout.log').open('xb') as stdout, (output/'linked-tests.stderr.log').open('xb') as stderr:
-        listed = subprocess.run([str(exe), '--gtest_list_tests', '--gtest_filter=P7PostcalCold/*'],
-                                cwd=runtime, env=environment, stdout=stdout, stderr=stderr,
-                                creationflags=0x08000000)
-    assert listed.returncode == 0, 'linked_inventory_failed'
-    text = (output/'linked-tests.stdout.log').read_text(encoding='utf-8', errors='strict')
-    assert 'P7PostcalCold/AxoneRetainedPostCalColdImport.' in text
-    observed = [line.strip().split('  #', 1)[0] for line in text.splitlines()
-                if line.startswith('  RestoresExactPersistentGraphIntoResetDynamics/')]
-    assert sorted(observed) == sorted('RestoresExactPersistentGraphIntoResetDynamics/'+case for case in policy['case_ids'])
-    from owned_compiler_auxiliaries import wait_nonconsole_auxiliaries
-    auxiliary = wait_nonconsole_auxiliaries(timeout_seconds=policy['compiler_auxiliary_wait_seconds'],
-                                          observation_path=output/'compiler-auxiliary-timeout.json')
+    from owned_compiler_auxiliaries import compiler_auxiliary_scope
+    with compiler_auxiliary_scope(output,timeout_seconds=policy['compiler_auxiliary_wait_seconds']) as auxiliary:
+        environment = (saved_compiler_environment(policy['compiler_environment_record'],compiler,output)
+            if 'compiler_environment_record' in policy else compiler_environment(vcvars,output))
+        resolved_inputs, libraries, dependencies = link_inputs(build_dir, old_target, environment)
+        assert resolved_inputs == inputs
+        (output/'link-inputs.rsp').write_text(subprocess.list2cmdline(objects+libraries)+'\n', encoding='utf-8')
+        save(output/'build-inputs.json', dict(compiler=dict(path=str(compiler), **record(compiler)),
+             vcvars=dict(path=str(vcvars), **record(vcvars)), dependencies=dependencies,
+             compile_arguments=arguments, link_arguments=link, base_source=closure_record))
+        compiled = run_command(arguments, output, 'compile', environment, output)
+        save(output/'compile-result.json', compiled)
+        assert compiled['returncode'] == 0 and obj.is_file(), 'native_TU_compile_failed'
+        linked = run_command(link, output, 'link', environment, output)
+        save(output/'link-result.json', linked)
+        assert linked['returncode'] == 0 and exe.is_file(), 'native_extension_link_failed'
+        deployed = deploy_runtime_assets(policy['base_runtime'], runtime)
+        with (output/'linked-tests.stdout.log').open('xb') as stdout, (output/'linked-tests.stderr.log').open('xb') as stderr:
+            listed = subprocess.run([str(exe), '--gtest_list_tests', '--gtest_filter=P7PostcalCold/*'],
+                                    cwd=runtime, env=environment, stdout=stdout, stderr=stderr,
+                                    creationflags=0x08000000)
+        assert listed.returncode == 0, 'linked_inventory_failed'
+        text = (output/'linked-tests.stdout.log').read_text(encoding='utf-8', errors='strict')
+        assert 'P7PostcalCold/AxoneRetainedPostCalColdImport.' in text
+        observed = [line.strip().split('  #', 1)[0] for line in text.splitlines()
+                    if line.startswith('  RestoresExactPersistentGraphIntoResetDynamics/')]
+        assert sorted(observed) == sorted('RestoresExactPersistentGraphIntoResetDynamics/'+case for case in policy['case_ids'])
     assert all(record(path) == ref for path, ref in dependencies.items())
     assert all(record(path) == ref for path, ref in deployed.items())
     assert all(record(scope/name) == ref for name, ref in root_scope.items())
