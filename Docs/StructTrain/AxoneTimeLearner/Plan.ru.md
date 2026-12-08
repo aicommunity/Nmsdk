@@ -1,3 +1,13 @@
+Срез8.12.2026,20:27UTC: Cal composition reader400 принят12/12 source
+checks,natural0/allclosed/noforce60.313с. Разделены5 полных scale cases,
+2 guard-only и mutation с2 сохранёнными исходными окнами. Пересчитаны
+601-frame series/proposals/decisions; typed threshold-only image edits
+связаны с native observation hashes. Old390/392/393 suites не повторялись.
+Full actual Native23 reader ещё требует общего archive/lifecycle/JUnit и
+own-feedback/physical joint чтения. Native396 не перерегистрируется.
+P6 остаётся230/310full,+10partial,+70open; полныеP7/научнаяP8 впереди.
+См. Native23CalibrationReader400-20261208.ru.md.
+
 Срез8.12.2026,20:15UTC: P6g20 действительно закрыт: все10 ID совпали
 с authority319, все10 native/transport/reader flags=true и reader Job
 natural0/allclosed/noforce. Восемь Cal-accepted имеют317 окон,два

@@ -1,3 +1,18 @@
+Принято8.12.2026,20:27UTC. Composite calibration reader400 реально прошёл
+12 tests_run,0 failures/errors/skipped; natural0/valid/allclosed/noforce
+60.3126239с, FT134412351526337261→134412352128083927.
+Proof459B SHA2e1da19e6d87e81a99c288aa55b92b7cebf3f4329851f7d6c0c73bc00144db19.
+Полные1/2/16 negative-series601-frame fixtures, independent declared native
+inputs, guard/mutation scopes и actual typed threshold-image edits проверены.
+Старые390/392/393 suites не повторялись, использованы только их builders.
+Ни compiler/EXE/neuron models, ни oldNative не запускались; SDK closure
+неизменна. Actual Cal cases из настоящего Native23 ещё не прочитаны.
+Raw receipts10ф/10379B,manifest4033B
+SHAaed78043567658157c57c459323210089aaf804c0030c0186622ba5cc0062d43.
+Далее общий reader должен связать все8 Cal cases с12 projection и3
+own-feedback cases, lifecycle399, capture/JUnit, физическими окнами,
+sealed files и quantity. Этот source-check не является fullP8.
+
 # Объединённое чтение восьми Cal-кейсов Native23
 
 Подготовка8.12.2026. native23_calibration_reading.py объединяет source-qualified
