@@ -1,3 +1,13 @@
+Срез8.12.2026,21:10UTC: own-feedback reader401 принят15/15,natural0/
+allclosed/noforce41.656с. Связаны полные CSV/journals, integer physical
+delay readbacks, exact peer fractional state и fresh joint windows.
+Schema inspection401 подтверждён отдельно; raw receipts20/18736B сохранены.
+Actual Native396 прежний14408/17860 жив и ждёт host slot, не перезапускался.
+P6=240/310 полных,+10partial,+60open: g19 reader закрыт, g18 ещё reading.
+Full actual Native23 reader/lifecycle/capture/seal и научныеP7/P8 впереди.
+См. Native23OwnCaseReader401-20261208.ru.md.
+
+
 Срез8.12.2026,20:27UTC: Cal composition reader400 принят12/12 source
 checks,natural0/allclosed/noforce60.313с. Разделены5 полных scale cases,
 2 guard-only и mutation с2 сохранёнными исходными окнами. Пересчитаны
