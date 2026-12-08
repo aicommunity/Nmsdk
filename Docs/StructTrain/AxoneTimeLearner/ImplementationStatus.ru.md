@@ -1,3 +1,16 @@
+Срез8.12.2026,21:20UTC: full23 case/lifecycle composition402 принят17/17,
+natural0/allclosed/noforce119.858с. Полные synthetic cases12projection+
+8Cal+3own связываются с JUnit; negative/missing/partial не повышаются до pass.
+Physical traces/Cal proposals/own delay edits читаются компонентами400/401;
+external kernel witness, scoped6GiB/16/28800s и actual capture —399/369.
+Это не actual Native23 и не полный operational archive/quantity reader.
+P6=240/310 полных,+10partial,+60open; g19 все10 closed readers подтверждены,
+raw finalizer сохранён. .8/.14 продолжают10 своих Native каждая; Native396
+прежний controller ждёт .15host slot, повторов не было. Source/config/docs/
+raw receipts11/42767B сохранены. Full scientificP7/P8 остаются в работе.
+См. Native23ClosedComposition402-20261208.ru.md.
+
+
 Срез8.12.2026,21:10UTC: own-feedback reader401 принят15/15,natural0/
 allclosed/noforce41.656с. Связаны полные CSV/journals, integer physical
 delay readbacks, exact peer fractional state и fresh joint windows.
