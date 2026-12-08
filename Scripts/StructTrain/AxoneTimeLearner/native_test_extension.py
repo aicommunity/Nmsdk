@@ -345,6 +345,25 @@ def run_command(arguments, output, stem, environment, cwd):
     return dict(returncode=done.returncode, response=response)
 
 
+def deploy_runtime_assets(base_runtime, runtime):
+    """Copy the actual DLL roster and startup files; no guessed DLL count."""
+    base_runtime, runtime = Path(base_runtime), Path(runtime)
+    sources = sorted(p for p in base_runtime.rglob('*')
+                     if p.is_file() and p.suffix.lower() == '.dll')
+    assert sources and any(p.name.lower() == 'qt5core.dll' for p in sources)
+    sources += [base_runtime/name for name in ('NeuroModelerConsole.ini', 'qt.conf')]
+    assert all(p.is_file() for p in sources)
+    deployed = {}
+    for path in sources:
+        destination = runtime/path.relative_to(base_runtime)
+        assert not destination.exists(), 'fresh_runtime_asset_required'
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, destination)
+        assert record(path) == record(destination)
+        deployed[str(path)] = record(path)
+    return deployed
+
+
 def build(own, policy, output, executable, cache, source_closure):
     admitted = resource_admission(output)
     output.mkdir(exist_ok=False)
@@ -440,16 +459,7 @@ def build(own, policy, output, executable, cache, source_closure):
     linked = run_command(link, output, 'link', environment, output)
     save(output/'link-result.json', linked)
     assert linked['returncode'] == 0 and exe.is_file(), 'native_extension_link_failed'
-    deployed = {}
-    for path in Path(policy['base_runtime']).rglob('*'):
-        if not path.is_file() or path.suffix.lower() != '.dll':
-            continue
-        destination = runtime/path.relative_to(policy['base_runtime'])
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, destination)
-        assert record(path) == record(destination)
-        deployed[str(path)] = record(path)
-    assert len(deployed) >= 20
+    deployed = deploy_runtime_assets(policy['base_runtime'], runtime)
     with (output/'linked-tests.stdout.log').open('xb') as stdout, (output/'linked-tests.stderr.log').open('xb') as stderr:
         listed = subprocess.run([str(exe), '--gtest_list_tests', '--gtest_filter=P7PostcalCold/*'],
                                 cwd=runtime, env=environment, stdout=stdout, stderr=stderr,
