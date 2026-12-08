@@ -77,6 +77,8 @@ def compile_probe():
     assert Path((build/'compiler-path.txt').read_text(encoding='utf-8-sig').splitlines()[0])==compiler
     return exe,qt,dict(cache_path=str(cache),cache_record=cache_record,
         compiler=dict(path=str(compiler),**record(compiler)),
+        vcvars=dict(path=str(vcvars),**record(vcvars)),
+        qt_link_library=dict(path=str(qt/'lib/Qt5Core.lib'),**record(qt/'lib/Qt5Core.lib')),
         qt_core=dict(path=str(qt/'bin/Qt5Core.dll'),**record(qt/'bin/Qt5Core.dll')))
 
 
@@ -121,6 +123,7 @@ def worker():
         policy=read(OWN/'protocol.json')
         assert policy['expected_python_tests']==18 and policy['expected_cpp_refusals']==18 and policy['actual_parent_count']==10
         assert policy['model_execution_allowed'] is False and policy['maximum_output_bytes']==128*1024**2
+        assert policy['limits']==dict(memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=1800)
         before=source_closure(SDK)
         spec=importlib.util.spec_from_file_location('test_retained_postcal_import',OWN/'test_retained_postcal_import.py')
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
@@ -132,6 +135,11 @@ def worker():
         assert Path(parent.__file__).resolve().parent==OWN
         import retained_postcal_state as states
         state_index=read(OWN/'states-index.json');assert len(state_index['states'])==10
+        cold=read(OWN/'cold-plan.json')
+        assert cold['kind']=='axone_retained_postcal_cold_import_plan' and cold['engineering_only'] is True
+        assert cold['runtime_execution_allowed'] is True and cold['primary_scientific_replicates']==0 and cold['model_calculate_calls']==0
+        assert cold['training_performed'] is False and cold['calibration_performed'] is False and cold['full_P7_accepted'] is False
+        assert cold['cases']==[dict(model_id=r['model_id'],state_record={k:r[k] for k in ('workspace_path','bytes','sha256')}) for r in state_index['states']]
         original_policy=read(OWN/'audit-policy355.json')
         capsules=OUT/'capsules';capsules.mkdir();rows=[]
         for ordinal,row in enumerate(state_index['states'],60):
