@@ -88,6 +88,18 @@ payload01 остановился на проверке grammar Gitlink ещё д
 5. Проверить настоящее полное закрытие новой сборки, actual artifacts,
    manifest/recipe и немодельный preflight перед единственным Native23.
 
+Для первых двух действий подготовлен
+`Operations/source-recovery-386/recover-arbor-source386.py`.
+Его код ещё не исполнялся и не прошёл server AST/dispatch qualification.
+Он требует собственный Job512МиБ/16/1800с и2ГиБ начальной свободной памяти.
+Проверяет source/policy/manifest, SHA всех assets, direct object lists,
+наличие/типы каждого OID до/после additive index-pack, неизменность cache HEAD
+и все225 source blobs в архивах3 repositories. Git stderr сохраняется до
+проверки tar, чтобы отказ не скрывался под empty file. Отдельные scope
+receipts пишутся только после завершённой проверки данного repository.
+Полный blob closure всего repo не заявляется; working tree/refs не меняются.
+Запуска compiler/EXE/модели/Native и повторной380 в этом коде нет.
+
 Ни одна успешная machine-code compile380 пока не существует. Если в следующей
 попытке появятся хорошие objects/link, metadata-отказ должен исправляться
 с сохранением этих bytes, без повторной компиляции ради оформления.
