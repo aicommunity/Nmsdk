@@ -1,0 +1,48 @@
+{
+  "kind": "axone_memory_wait_first_build_dispatch_protocol",
+  "schema_version": 1,
+  "target_task": "AX380-Joint-Cal-Own-Feedback-Build-n15-01",
+  "target_source_directory": "C:/Projects/nmsdk-axone-control/arbor-runtime380-source-01",
+  "target_source_root": "9475c9f5406d809cd0c29889cdd97baacafb2674",
+  "target_source_record": {
+    "bytes": 2546,
+    "sha256": "59a1575e6d0ef80f110f5b754cbf476e684520adb1e1f58505c3b0cb8497f28e"
+  },
+  "required_available_memory_bytes": 10737418240,
+  "required_free_disk_bytes": 35433480192,
+  "maximum_wait_seconds": 84600,
+  "interval_seconds": 15,
+  "limits": {
+    "maximum_wall_seconds": 86400,
+    "memory_bytes": 536870912,
+    "maximum_processes": 8
+  },
+  "target_limits_unchanged": {
+    "target_memory_admission_bytes": 8589934592,
+    "maximum_wall_seconds": 7200,
+    "compiler_auxiliary_wait_seconds": 1800,
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16
+  },
+  "foreign_processes_may_be_modified": false,
+  "target_builder_job_may_be_adopted": false,
+  "automatic_target_retry_allowed": false,
+  "user_instruction": "Do not touch the unrelated memory-heavy PowerShell; wait until memory is available. The resource watcher never stops a process or edits P6/runtime/limits.",
+  "first_380_preflight_observation": {
+    "raw_closed_job_receipt_exists": false,
+    "main_dispatch_spy_completed_in_that_preflight": false,
+    "later_available_physical_bytes": 3607339008,
+    "compiler_started": false,
+    "later_observation_utc": "2026-12-08T13:13:40.4655400Z",
+    "wrapper_parser_completed_in_that_preflight": false,
+    "available_bytes_at_actual_refusal": null,
+    "status": "native_extension_memory_admission_refused",
+    "target_scheduled_task_registered": false,
+    "producer_root": "9475c9f5406d809cd0c29889cdd97baacafb2674"
+  },
+  "scope": "Bounded low-memory watcher completes remaining target source/main-dispatch/wrapper preflight, waits unchanged foreign jobs, then registers the immutable first380 builder once. Its successful dispatch never accepts the target build. No compiler, native model, source tests or 400-config generation in the watcher.",
+  "models_executed": false,
+  "compiler_executed": false,
+  "target_build_accepted": false,
+  "full_P8_accepted": false
+}

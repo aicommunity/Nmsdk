@@ -35,5 +35,27 @@ Task/owner не сбрасываются. Цель380 по-прежнему то
 Протокол: `Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-resource-wait-first-build-v1.json`.
 Исходник: `Scripts/StructTrain/AxoneTimeLearner/Operations/resource-wait-381/wait-for-build-resources381.py`.
 Перед запуском фиксируются точные bytes descriptor сборки380 с root9475c9f5;
-чужая задача не является частью её provenance. Контроллер381 ещё требует
-серверной проверки и реального запуска.
+чужая задача не является частью её provenance.
+
+## Развёртывание
+
+На .15 выполнены точная проверка двух watcher-файлов по Git, AST,
+main-dispatch spy watcher и target380, проверка descriptor380 и реальная
+форматировка/parsing обеих Scheduler-оболочек. Task
+`AX381-Memory-Wait-First-Build-n15-01` запущен. Worker1556,
+creation_filetime134412097782428242, родитель14804,
+creation_filetime134412097765029632.
+
+Снимок13:29:58UTC подтверждает живой worker с20,16МБ private memory,
+`ready=false`, отсутствие task380 и неизменное ожидание. Свободно
+895430656B памяти; это наблюдение текущего ресурса, не причина для
+изменения порога или чужого процесса. Снимок не является terminal receipt.
+Точные семь технических файлов и manifest сохранены в
+`Attempts/resource-wait381-deployment-01`. Manifest2608B,
+SHA256 `e46303e8c131f0ee71cb0ecde104d86ec18ea22ab834629921aae0d454fd2466`.
+
+P6 к13:27UTC закрыла170/260 основной матрицы. Во всех10 случаях новой
+группы17 независимо проверены native accounting, transport и reader:
+каждый reader завершился natural0/valid/allclosed без force,317 окон.
+Локальная часть50/50: суммарно220 полных результатов,10 частичных и80
+ещё незакрытых. Новые Native23/совместная научная P8 ещё не выполнены.
