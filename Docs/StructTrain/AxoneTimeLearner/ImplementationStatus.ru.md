@@ -1,4 +1,4 @@
-[Stage357 на .14 принят](Readiness21Stage357Accepted-20261208.ru.md):113762 файла/1,47ГБ,471,5755638с natural0/allclosed без force; Native21 ещё не начат, launcher330 требует привязки к настоящим356/357/schema2. [Составная сборка P7](NativeTestExtension361-20261208.ru.md) использует неизменённые библиотеки686; три precompiler отказа сохранены, новая04 проверила build-plan и выполняется на .15. Компиляция/cold import ещё не приняты. G13 reading6/10, G14 consolidation, G15/G16 Native; основной счёт120/260.
+[Полный TU и EXE P7 скомпилированы](NativeTestExtension361-20261208.ru.md): compile0/link0 в361-04; весь owner отрицателен из-за неверного числа DLL и force-close оставшегося PID1900 с неизвестной image. Сборку не повторять: нужны проверка закрытых входов/EXE, новая runtime projection со startup files и список10 ID, затем actual cold import. [Stage357 на .14 принят](Readiness21Stage357Accepted-20261208.ru.md); первый Native21 требует привязки к356/357/schema2. Полные P7/P8 и основная P6 ещё не завершены.
 
 [Импорт359](RetainedPostCalImport359-20261208.ru.md): Python18/18,
 actual10 metadata parents и C++10/18 пройдены. Общий owner359 отрицателен
