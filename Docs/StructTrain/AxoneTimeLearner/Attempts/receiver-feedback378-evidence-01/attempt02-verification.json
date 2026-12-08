@@ -1,0 +1,54 @@
+{
+  "all_four_sessions_remain_outside_tolerance": true,
+  "cases": [
+    {
+      "case": "ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+      "changed_steps": 0,
+      "delivered_events": 0,
+      "feedback_mode": "receiver_activity",
+      "local_event_records": 16,
+      "origin_events": 0,
+      "selected_receiver_events": 0,
+      "source_events": 24
+    },
+    {
+      "case": "TwoLocalRecipientsAlternateDifferentWholePackets",
+      "changed_steps": 3,
+      "delivered_events": 24,
+      "feedback_mode": "physical_teacher",
+      "local_event_records": 24,
+      "origin_events": 12,
+      "selected_receiver_events": 0,
+      "source_events": 24
+    }
+  ],
+  "complete": true,
+  "files_verified": 66,
+  "finished": true,
+  "full_P8_accepted": false,
+  "kind": "axone_retained_receiver_feedback_diagnosis",
+  "limitations": [
+    "Engineering M2/2kHz, not M4/20kHz scientific training.",
+    "No retained active own-receiver positive plasticity control in this pair.",
+    "Original 20/21 JUnit outcome and failed unconditional plasticity assertion remain unchanged.",
+    "A new declared active own-feedback control is still required."
+  ],
+  "models_executed": false,
+  "original_engineering_gate_accepted": false,
+  "original_failure_preserved": true,
+  "physical_windows_read": 24,
+  "producer_root": "0455b97e7e2107913fc5934a53bb90d3c532a140",
+  "quiet_receiver_zero_feedback_zero_update": true,
+  "raw_inputs_unchanged": true,
+  "report_journals_cross_read_against_raw_csv": true,
+  "retained_detail_record": {
+    "bytes": 69738,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\receiver-feedback378-02\\case-reading.json",
+    "sha256": "15db39ed1d4d3ba27649e0ddc8ab90b33289bc2f619fcd8f3fbfe0bf03f92bf9"
+  },
+  "rule_replay_checked_against_native_event_and_edit_journals": true,
+  "samples_read": 14424,
+  "teacher_control_has_actual_delay_changes": true,
+  "teacher_control_has_feedback": true,
+  "training_repeated": false
+}
