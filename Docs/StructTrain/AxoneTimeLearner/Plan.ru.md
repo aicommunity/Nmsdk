@@ -1,3 +1,10 @@
+[Следующие Native23 и durable store](Native23AndDurableStoreDesign381-20261208.ru.md):
+сохранён план прямого использования штатного native_gate specification7
+(как cold366) и существующего ParseNativeRecognitionObservation. Новые
+backend/общий parser не нужны. Для store нужен независимый request catalog
+до Queue и SHA-связанные окна; target380/7e24 при этой будущей API-доработке
+не меняется. Watcher381 остаётся в ожидании памяти; чужой процесс не трогать.
+
 [Ожидание первой сборки380/381](ResourceWaitBuild381-20261208.ru.md):
 watcher реально запущен на .15, PID1556/FT134412097782428242, собственный
 Job512МиБ/8/24ч. Проверены exact blobs, AST, оба main-dispatch и wrapper;
