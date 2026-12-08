@@ -1,3 +1,17 @@
+Принято8.12.2026,19:50UTC. Независимый artifact reader397 действительно
+закрылся natural0/valid/allclosed/noforce53.5411571с,
+FT134412329169136253→134412329703697937. Proof11797B
+SHAe419fbb24d01aa39b2ee6dd2f2e3ce5319fd86cd981c91073d37b64b8d3ac4e4.
+Проверены228 materialized Git blobs,1451 consumed headers,124 carried inputs,
+все3 compile/link/list5, EXE/DLL/startup/namespace/source closure.
+Новый runtime14275B SHAc463f8c79c0ad8befe60fca7766ff3358c1ddf766b116cd38609486aa430caa9,
+fingerprint79626e44a67a8dab2e4512175bdfd6a34d80d37f96845914d5106fedd1e7d6d7.
+Backend flag включён и явно проверен. Compiler/EXE/models не вызваны.
+Raw receipts10ф/33744B,manifest4091B
+SHA486a8e8adb2194714e93a272cdf020c9f40f82baf801121965363a97953e9908.
+Native5 не разрешён до закрытого фактического23 и его независимого учёта.
+Ни успешный scoped build, ни artifact admission не являются full scientificP8.
+
 # Чтение закрытой3TU сборки Store394 без повторной компиляции
 
 Подготовка8.12.2026. Сборка394 уже принята natural0/valid/allclosed/noforce,
