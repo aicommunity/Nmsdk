@@ -1,3 +1,34 @@
+Принято8.12.2026,21:56UTC: qualifier404 прошёл8/8,0failures/errors/skipped,
+natural0/valid/allclosed/noforce33.1495176с,
+FT134412405593282490→134412405924277293.
+Proof1420B SHAa0c1233bcf30da64b59f201a3445820dda7e9ef5bac8c06e8313a513afe227c9.
+Source Root555cda9b29abe4ebef92833d70823596bf955119,
+Bin1c4787eeb545ffed0ca6d4c5f64cc117b66377ca.
+Проверены реальные self sample860/FT134412405593282490 и foreign original
+17860/FT134412325386635700, Python313.exe, query/synchronize access1052672.
+Actual Native не наблюдался, kernel witness не создавался, SDK686 неизменен.
+Квалифицированные entry11140B
+SHA6830df97a062357975f335965cdc5498c8a1b789373d20c99cf13edfe12ee064,
+module4297B SHAec2d58af003012ee6e8c149223bb6ee79d9321cdd12eb486e1cd34a51341adac.
+
+Первый ValidateOnly остановился entry_bytes до создания wrapper/task:
+registrar сравнивает entry_record непосредственно запускаемого launcher,
+а main descriptor описывает observe-native396-404.py. Оба файла заранее
+опубликованы и имеют разные SHA. Создан отдельный registration descriptor
+с workspace/entry_record объявленного launcher; первоначальный source.json
+main не изменялся. Перед реальной регистрацией подтверждены отсутствие
+wrapper/task и выполнен успешный actual formatted-wrapper parser. Task
+AX404-Qualify-Native396-Kernel-Witness-n15-01 зарегистрирован один раз.
+Ни observer production, ни Native этим исправлением не повторялись.
+
+Raw receipts12/14925B,manifest5189B
+SHA9ddc82217a279c5543a33efe8d8d8a0ee9df8824f06e5bd9522ed4f48079ab5d;
+сохранены также generated registration descriptor и реальный PS-wrapper.
+Отдельный admitted protocol публикует настоящие qualification refs, разрешая
+только read-only observer с теми же entry/module bytes. Реальный default
+observer ещё требуется зарегистрировать один раз; witness остаётся pending.
+
+
 # Независимое наблюдение живого kernel процесса первого Native396
 
 Подготовка8.12.2026UTC. Native396 уже зарегистрирован один раз, его worker

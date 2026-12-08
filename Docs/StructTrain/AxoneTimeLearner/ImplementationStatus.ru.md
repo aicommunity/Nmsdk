@@ -1,3 +1,16 @@
+Срез8.12.2026,21:56UTC: query-only Native396 witness404 квалифицирован8/8,
+natural0/allclosed/noforce33.150с. Реальные self/current original17860
+kernel samples подтверждены с rights0x101000; исходные процессы не усыновлены
+и не останавливались. Source-only launch descriptor сохранён, ошибка первой
+ValidateOnly entry_bytes исправлена отдельным descriptor для launcher до
+регистрации; фактическая qualification task зарегистрирована один раз.
+Точные entry/module SHA и12 raw receipts сохранены. Admitted observer recipe
+с closed refs опубликован; production observer/witness ещё pending.
+Native396 original14408/17860 ждёт hostslot; P6=240full/310,+10partial,+60open.
+ScientificP7/P8, actual23 read403 и Store5 не объявляются завершёнными.
+См. Native396KernelWitness404-20261208.ru.md.
+
+
 Срез8.12.2026,21:44UTC: operational archive reader403 квалифицирован.
 Original403-01 сохраняет16/e1; исправлен только SQLite cleanup fixture,
 15 прежних ok сохранены, targeted1/e0 принят52.706с/natural0/allclosed.
