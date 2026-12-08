@@ -29,6 +29,14 @@ synthetic_source_spy. Его owner-файлы пишутся только вну
 output. При отсутствии реального result main обязан остаться incomplete;
 фиктивного Native PASS/Job proof не появляется.
 
+Source descriptors для этих probes размещаются в отдельных каталогах
+native-control385-artifact383-source-01 и native-control385-native384-source-01.
+У импортированного target-модуля только OWN перенаправляется на такую копию;
+исходные controller bytes не меняются. Настоящие arbor-artifacts383-source-01
+и arbor-native384-source-01 остаются свободными для будущей приёмки и
+активированного actual recipe. Отключённый template не занимает их навсегда
+и не требует переписывания замороженного источника при активации.
+
 Настоящие attempt/owner/job/claim каталоги383/384 должны отсутствовать до
 и после проверок. Если настоящий этап уже начат, этот source-check не следует
 повторять. Собственный qualification Job, напротив, должен закрыться реально

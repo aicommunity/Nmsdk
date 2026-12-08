@@ -67,7 +67,7 @@ def declaration():
     assert set(own['targets']) == {'artifact383', 'native384'}
     for name, row in own['targets'].items():
         path = Path(row['directory'])
-        assert path == C/('arbor-artifacts383-source-01' if name == 'artifact383' else 'arbor-native384-source-01')
+        assert path == C/('native-control385-'+name+'-source-01')
         assert record(path/'source.json') == row['descriptor_record']
         target = read(path/'source.json')
         assert target['root_commit'] == own['root_commit'] and target['bin_commit'] == own['bin_commit']
@@ -84,16 +84,21 @@ def declaration():
 
 def load_target(name, row, arguments):
     saved = sys.argv[:]
+    saved_path = sys.path[:]
     path = Path(row['directory'])/row['entry_name']
     try:
         sys.argv = [str(path), *arguments]
+        sys.path.insert(0, str(path.parent))
         spec = importlib.util.spec_from_file_location(name, path)
         module = importlib.util.module_from_spec(spec)
         sys.modules[name] = module
         spec.loader.exec_module(module)
+        module.DECLARED_PRODUCTION_OWN = module.OWN
+        module.OWN = path.parent  # Isolated metadata, never occupy actual OWN01.
         return module
     finally:
         sys.argv = saved
+        sys.path[:] = saved_path
 
 
 def main_spy(module, label, arguments, expected):
@@ -172,10 +177,12 @@ def worker():
         state['initial_available_physical_bytes'] = memory()['available_physical_bytes']
         assert state['initial_available_physical_bytes'] >= 1280*1024**2, 'wait_for_memory_before_source_probes'
         own, policy = declaration()
+        assert not (C/'arbor-artifacts383-source-01').exists() and not (C/'arbor-native384-source-01').exists(), 'production_source_already_staged_do_not_requalify'
         artifact = load_target('artifact383_source_qualification', own['targets']['artifact383'], [])
         native = load_target('native384_source_qualification', own['targets']['native384'], [])
         preflight = load_target('native384_preflight_source_qualification', own['targets']['native384'], ['--preflight'])
-        real_paths = [artifact.OWNER, artifact.OUT, native.OWNER, native.PREFLIGHT_OWNER, native.OUT,
+        real_paths = [artifact.DECLARED_PRODUCTION_OWN, native.DECLARED_PRODUCTION_OWN,
+                      artifact.OWNER, artifact.OUT, native.OWNER, native.PREFLIGHT_OWNER, native.OUT,
                       native.PREFLIGHT_OUT, native.CLAIM.parent, C/'arbor-artifacts383-job-01',
                       C/'arbor-native384-job-01', C/'arbor-native384-preflight-job-01', C/'arbor-native384-seal-job-01']
         assert all(not path.exists() for path in real_paths), 'actual_controller_attempt_already_exists_do_not_qualify_it_again'
@@ -205,6 +212,7 @@ def worker():
         assert [row['probe'] for row in state['probes']] == policy['expected_probes']
         state.update(complete=True, producer_root=own['root_commit'],
                      actual_attempt_paths_still_absent=True, source_only=True,
+                     isolated_source_descriptor_copies=True,
                      ast_repeated=False, full_main_preflight_still_required=True,
                      physical_windows_checked=0)
     except Exception:
