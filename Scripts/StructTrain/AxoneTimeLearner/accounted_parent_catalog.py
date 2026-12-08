@@ -20,6 +20,11 @@ AUTHORITY = 'd0ca39fd8e95b111ef01ef1bc8917c61a395c8c1'
 AUTHORITY_ENTRY = dict(bytes=14525,sha256='5d373f967ed4f270b471d4cfb6fe68bc25c597c3c44f302f7cf1ebb4a87ac271')
 QUEUE_PATH = legacy.CTL/'peer-main-queue319-authority-n15-01/result.json'
 OWNER_PATH = legacy.CTL/'closed-reader319-runtime-owner-01/result.json'
+CONTROL_PATHS = dict(queue=QUEUE_PATH,owner=OWNER_PATH,
+    plan=Path(r'E:\Nmsdk-AxoneTimeLearner-Exchange\Control\peer-main-queue-v1\plan.json'),
+    authority_source=legacy.CTL/'closed-reader319-source-01/source.json',
+    authority_qualification=Path(r'E:\Nmsdk-AxoneTimeLearner-Data\Reviews\closed-reader319-source-01\verification.json'),
+    authority_qualification_owner=legacy.CTL/'closed-reader319-source-owner-01/result.json')
 SPANS = (25,50,100,200,480)
 REFS = ('original_native_pointer','partial_analysis_pointer','tail_native_pointer','tail_analysis_pointer')
 
@@ -269,12 +274,31 @@ def metadata(data, proof, ref, codec):
     return json.loads(codec.payload(path.parent,dict(ref,path=path.name)))
 
 
-def handoff(data, reference, seal, input_adapter):
-    """Recheck an actual sealed catalogue, closed queue and every metadata pointer.
+def read_controls(controls):
+    """Read exact actual319 controls before any parent traversal or publication."""
+    need(type(controls) is dict and set(controls) == set(CONTROL_PATHS),
+         'actual_control_inventory')
+    documents = {}
+    for key,ref in controls.items():
+        need(type(ref) is dict and set(ref) == {'path','bytes','sha256'} and type(ref['bytes']) is int and 0 < ref['bytes'] <= 1024**2,
+             'bounded_control_record')
+        need(ref['path'] == str(CONTROL_PATHS[key]),'exact319_control_path')
+        item = Path(ref['path']);need(legacy.record(item) == {k:ref[k] for k in ('bytes','sha256')},'control_bytes')
+        documents[key] = read(item,1024**2)
+    terminal_queue(documents['queue'],documents['owner'],documents['plan'])
+    source = documents['authority_source'];qualification = documents['authority_qualification'];owner = documents['authority_qualification_owner']
+    need(source['root_commit'] == AUTHORITY and qualification['producer_root'] == AUTHORITY and qualification['complete'] is True and
+         qualification['tests'] == dict(tests_run=18,failures=0,errors=0,skipped=0) and owner['complete'] is True and
+         legacy.natural(owner['owned_job']),'actual319_source_qualification')
+    need({k:owner['verification'][k] for k in ('bytes','sha256')} == {k:controls['authority_qualification'][k] for k in ('bytes','sha256')},
+         'authority_qualification_binding')
+    entry = [r for r in source['files'] if r['name'] == 'Run-Server15PeerMainClosedReaderQueue.py']
+    need(len(entry) == 1 and {k:entry[0][k] for k in ('bytes','sha256')} == AUTHORITY_ENTRY,'actual319_entry')
+    return documents
 
-    This does not substitute for the selected parent's full P7 admission, and
-    is not yet a full scientific execution or numerical equivalence proof.
-    """
+
+def handoff(data, reference, seal, input_adapter):
+    """Recheck sealed catalogue and closed controls; selected full audit remains."""
     reference_contract(reference);data = Path(data).resolve(strict=True)
     proof = archive_pointer(data,reference['pointer'],seal,'analysis',full=True)
     path = legacy.member(data,proof['attempt_relative'])/'result.json';before = legacy.record(path)
@@ -286,25 +310,7 @@ def handoff(data, reference, seal, input_adapter):
         ':Scripts/StructTrain/AxoneTimeLearner/accounted_parent_catalog.py'],creationflags=0x08000000)
     need(hashlib.sha256(published).hexdigest() == value['reader_canonical_lf_sha256'] and
          Path(__file__).read_bytes().replace(b'\r\n',b'\n') == published,'published_catalogue_reader')
-    controls = value['control_records']
-    need(set(controls) == {'queue','owner','plan','authority_source','authority_qualification','authority_qualification_owner'},
-         'actual_control_inventory')
-    documents = {}
-    for key,ref in controls.items():
-        need(type(ref) is dict and set(ref) == {'path','bytes','sha256'} and type(ref['bytes']) is int and 0 < ref['bytes'] <= 1024**2,
-             'bounded_control_record')
-        item = Path(ref['path']);need(legacy.record(item) == {k:ref[k] for k in ('bytes','sha256')},'control_bytes')
-        documents[key] = read(item,1024**2)
-    need(controls['queue']['path'] == str(QUEUE_PATH) and controls['owner']['path'] == str(OWNER_PATH),'exact319_controls')
-    terminal_queue(documents['queue'],documents['owner'],documents['plan'])
-    source = documents['authority_source'];qualification = documents['authority_qualification'];owner = documents['authority_qualification_owner']
-    need(source['root_commit'] == AUTHORITY and qualification['producer_root'] == AUTHORITY and qualification['complete'] is True and
-         qualification['tests'] == dict(tests_run=18,failures=0,errors=0,skipped=0) and owner['complete'] is True and
-         legacy.natural(owner['owned_job']),'actual319_source_qualification')
-    need({k:owner['verification'][k] for k in ('bytes','sha256')} == {k:controls['authority_qualification'][k] for k in ('bytes','sha256')},
-         'authority_qualification_binding')
-    entry = [r for r in source['files'] if r['name'] == 'Run-Server15PeerMainClosedReaderQueue.py']
-    need(len(entry) == 1 and {k:entry[0][k] for k in ('bytes','sha256')} == AUTHORITY_ENTRY,'actual319_entry')
+    controls = value['control_records'];documents = read_controls(controls)
     # Each complete group's real reader remains an indispensable prerequisite.
     import peer_main_pipeline_queue as scheduling
     completed = {};finalizer_records=[]

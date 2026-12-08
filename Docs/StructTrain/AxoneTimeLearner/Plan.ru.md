@@ -1,3 +1,9 @@
+Актуализация8.12.2026:374 подготовил terminal-финализацию310 с общей проверкой
+шести controls до collector и после него. Pending/живая319 запрещают выпуск;
+300 numeric +10 partial не объявляются полным численным P6 или научным P7.
+Квалификация34 tests и live-refusal ещё не принята; source-only, без моделей.
+См. AccountedParentFinalization374-20261208.ru.md. C++373 не пересобирать.
+
 Актуализация8.12.2026:373-02 на .15 принят:11/11 и настоящий fault-child,
 natural0/allclosed без force за43,5792286с. Общий observer удерживает handles.
 Полный production TU372 впервые скомпилирован и слинкован в373:compile0/link0,
