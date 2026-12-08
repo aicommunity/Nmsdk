@@ -29,9 +29,9 @@ def read(path, maximum=1024**2):
     return json.loads(path.read_bytes())
 
 
-def save(path, value):
+def save(path, value, maximum=8*1024**2):
     raw = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False)+'\n').encode()
-    assert len(raw) <= 8*1024**2
+    assert type(maximum) is int and 0<maximum<=32*1024**2 and len(raw) <= maximum
     with Path(path).open('xb') as stream:
         stream.write(raw)
     return record(path)
@@ -384,7 +384,22 @@ def deploy_runtime_assets(base_runtime, runtime):
     return deployed
 
 
+def extension_sources(own,policy,executable,cache):
+    from native_extension_sources import select
+    def bound(ref):
+        assert record(ref['path'])=={key:ref[key] for key in ('bytes','sha256')}
+        return read(ref['path'],8*1024**2)
+    return select(own,policy,bound=bound,
+        tree=lambda commit,scope:git(executable,cache,'rev-parse',commit+':'+scope).decode().strip(),
+        gitlink=lambda commit,name:git(executable,cache,'rev-parse',commit+':'+name).decode().strip())
+
+
 def build(own, policy, output, executable, cache, source_closure):
+    split_mode='frozen_test_source' in policy or 'bound_p7_listing' in policy
+    selected=extension_sources(own,policy,executable,cache) if split_mode else None
+    if split_mode:
+        assert policy.get('full_bound_build_allowed') is True, 'bound_build_not_admitted'
+        assert 'retained_preparation' not in policy, 'bound_scope_requires_fresh_preparation'
     admitted = resource_admission(output)
     output.mkdir(exist_ok=False)
     base = Path(policy['sdk']); build_dir = Path(policy['build'])
@@ -399,11 +414,31 @@ def build(own, policy, output, executable, cache, source_closure):
     else:
         scope = output/'source'; scope.mkdir()
         source_bridge(executable, {k: Path(v) for k, v in policy['source_sdks'].items()}, output/'source-bridge.json')
-        root_scope = materialize(executable, cache, own['root_commit'], 'Tests/Integration', scope)
+        cpp_root=selected['cpp_root_commit'] if selected else own['root_commit']
+        root_scope = materialize(executable, cache, cpp_root, 'Tests/Integration', scope)
         bin_scope = {}
         for subtree in policy['corpus_scopes']:
             bin_scope.update(materialize(executable, cache/'Bin', own['bin_commit'], subtree, scope/'Bin'))
-    save(output/'extension-source-files.json', dict(root=root_scope, Bin=bin_scope))
+    if selected:
+        from native_extension_sources import materialized
+        source_origin=materialized(selected,root_scope)
+        save(output/'extension-source-origin.json',source_origin)
+    else:source_origin=None
+    save(output/'extension-source-files.json', dict(root=root_scope, Bin=bin_scope),
+         maximum=32*1024**2 if selected else 8*1024**2)
+    listing=None
+    if selected:
+        from p7_build_listing import plan
+        def source_bytes(name):
+            path=scope/name
+            assert 0<path.stat().st_size<=1024**2, 'bounded_listing_input'
+            return path.read_bytes()
+        listing=plan(policy['bound_p7_listing'],source_bytes)
+        raw=json.dumps(listing['source_records'],sort_keys=True,separators=(',',':')).encode()
+        save(output/'listing-source-plan.json',dict(index_record=listing['index_record'],
+            control_plan_record=listing['control_plan_record'],scientific_cases=16740,control_cases=11,
+            source_records=len(listing['source_records']),source_records_sha256=hashlib.sha256(raw).hexdigest(),
+            native_admission_performed=False))
     profile = read(Path(policy['compile_profile']['path']))
     assert record(policy['compile_profile']['path']) == policy['compile_profile']['record']
     link_profile = read(Path(policy['link_profile']['path']))
@@ -484,15 +519,21 @@ def build(own, policy, output, executable, cache, source_closure):
         assert linked['returncode'] == 0 and exe.is_file(), 'native_extension_link_failed'
         deployed = deploy_runtime_assets(policy['base_runtime'], runtime)
         with (output/'linked-tests.stdout.log').open('xb') as stdout, (output/'linked-tests.stderr.log').open('xb') as stderr:
-            listed = subprocess.run([str(exe), '--gtest_list_tests', '--gtest_filter=P7PostcalCold/*'],
+            listed = subprocess.run([str(exe), '--gtest_list_tests', listing['filter'] if listing else '--gtest_filter=P7PostcalCold/*'],
                                     cwd=runtime, env=environment, stdout=stdout, stderr=stderr,
                                     creationflags=0x08000000)
         assert listed.returncode == 0, 'linked_inventory_failed'
         text = (output/'linked-tests.stdout.log').read_text(encoding='utf-8', errors='strict')
-        assert 'P7PostcalCold/AxoneRetainedPostCalColdImport.' in text
-        observed = [line.strip().split('  #', 1)[0] for line in text.splitlines()
-                    if line.startswith('  RestoresExactPersistentGraphIntoResetDynamics/')]
-        assert sorted(observed) == sorted('RestoresExactPersistentGraphIntoResetDynamics/'+case for case in policy['case_ids'])
+        if listing:
+            from p7_build_listing import audit
+            inventory=audit(text,listing)
+            save(output/'linked-inventory.json',dict(inventory,listing_record=record(output/'linked-tests.stdout.log')))
+            observed=[]
+        else:
+            assert 'P7PostcalCold/AxoneRetainedPostCalColdImport.' in text
+            observed = [line.strip().split('  #', 1)[0] for line in text.splitlines()
+                        if line.startswith('  RestoresExactPersistentGraphIntoResetDynamics/')]
+            assert sorted(observed) == sorted('RestoresExactPersistentGraphIntoResetDynamics/'+case for case in policy['case_ids'])
     assert all(record(path) == ref for path, ref in dependencies.items())
     assert all(record(path) == ref for path, ref in deployed.items())
     assert all(record(scope/name) == ref for name, ref in root_scope.items())
@@ -508,6 +549,8 @@ def build(own, policy, output, executable, cache, source_closure):
                 test_bodies_executed=False, training_performed=False, calibration_performed=False,
                 full_P7_accepted=False, global_accounted_catalog_supplied=False,
                 linked_cold_import_cases=len(observed), potential_units='arbitrary_model_units',
+                compiled_test_source_origin=source_origin,
+                linked_bound_p7_inventory=inventory if listing else None,
                 initial_resource_admission=admitted,
                 executable=dict(path=str(exe), **record(exe)), compile_result=compiled,
                 link_result=linked, auxiliary=auxiliary, wall_seconds=time.monotonic()-started)
