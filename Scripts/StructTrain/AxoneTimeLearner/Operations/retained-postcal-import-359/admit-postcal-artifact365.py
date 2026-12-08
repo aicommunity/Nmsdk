@@ -13,8 +13,8 @@ sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1')
 CACHE=Path(r'C:\Projects\nmsdk-axone-timelearner')
-OWN=C/'postcal-artifact365-source-01';OWNER=C/'postcal-artifact365-owner-01'
-OUT=D/'Reviews/postcal-artifact365-01'
+OWN=C/'postcal-artifact365-source-02';OWNER=C/'postcal-artifact365-owner-02'
+OUT=D/'Reviews/postcal-artifact365-02'
 OLD=D/'Reviews/native-extension361-build-04'
 PREP=D/'Reviews/native-extension361-build-01'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
@@ -127,8 +127,8 @@ def main():
         compiler_executed=False,test_bodies_executed=False,actual_cold_import_executed=False)
     try:
         with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],
-            output=D/'Reviews/postcal-artifact365-job-01',memory_bytes=3*1024**3,
-            maximum_processes=16,maximum_wall_seconds=1800) as worker:job=worker.wait()
+            output=D/'Reviews/postcal-artifact365-job-02',memory_bytes=3*1024**3,
+            maximum_processes=16,maximum_wall_seconds=1800) as owned:job=owned.wait()
         state['owned_job']=job
         proof=OUT/'verification.json'
         if proof.exists():
