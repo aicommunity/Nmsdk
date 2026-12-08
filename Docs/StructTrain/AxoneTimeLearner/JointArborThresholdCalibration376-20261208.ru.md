@@ -141,3 +141,29 @@ Review02 достиг своего лимита900с, execution=timeout/1460, al
 проверка размера ДО хеширования файла и отдельный лимит3600с/3ГиБ.
 Это тот же полный объём проверки, без скрытого сокращения до одного blob.
 Работа reader не разрешает запуск неподтверждённой научной конфигурации.
+
+## Закрытие source review03
+
+8.12 в12:53UTC попытка03 закрылась естественно с process_error1,
+valid/allclosed, без force, за3481,9861259с. Worker17484,
+creation_filetime134412045080014816, exit_filetime134412079899255751.
+Первый обход полной физической namespace достиг объявленного предела
+100000 файлов. Последний checkpoint —99996 файлов/940063614B внутри
+исторического Reports; это checkpoint перед пределом, не итоговый digest.
+До сопоставления source-artifact Git blobs читатель не дошёл.
+
+Verification992B SHA256
+`f2acd6dcdfe11fda2d333d3b881640cd7d422a0b0815efd5aaff67dfda91e0f0`;
+owner1254B SHA256
+`f0afc17098d4bbdf8ca7c51bc8727716f46bc7e0081cb5068675ed80e69a411c`.
+Raw receipts: Attempts/joint-calibration376-review03-evidence-01.
+Исходная qualification376 и последующие reviews01/02/03 остаются
+отрицательными; sourceArtifactsFullyAdmitted=false. Полученные14 source
+checks,400 конфигов и два /Zs не исполняются повторно из-за этого аудита.
+
+Повторять весь исторический Reports ради метаданных следующей сборки
+не следует. Новая настоящая машинная сборка Cal.cpp и изменённого NativeProbe
+должна проверить точные входные Git blobs и переносимые объекты/библиотеки,
+сохранить явную scoped-extension lineage и естественное закрытие Job.
+Такой новый runtime не объявляется полным rebuild текущего SDK; финальная
+чистая сборка и научные Cal/Test остаются обязательными.
