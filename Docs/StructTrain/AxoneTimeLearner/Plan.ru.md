@@ -1,8 +1,9 @@
-[Импорт359](RetainedPostCalImport359-20261208.ru.md): подготовлены Python-reader,
-C++ validator и настоящий cold-import recorder всех10 g06. Девять захваченных
-runtime и неизвестный69 сохраняются раздельно. До Native нужны18 Python
-проверок, actual10/C++18 metadata refusals, затем полный TU/runtime и реальный
-cold import. Общий accounted catalog310/16740 и научный допуск ещё обязательны.
+[Импорт359](RetainedPostCalImport359-20261208.ru.md): Python18/18,
+actual10 metadata parents и C++10/18 пройдены. Общий owner359 отрицателен
+из-за ожидания auxiliaries/принудительного закрытия только vctip; результаты
+сохраняются для заключительного read-only review без повторов. Console fix360
+принят actual Windows/natural0/allclosed47,231853с. Полный native TU/runtime,
+реальный cold import и общий accounted catalog310/16740 ещё обязательны.
 
 [Состояния post-Cal358](RetainedPostCalState358-20261208.ru.md): приняты20/20
 проверок, включая настоящие закрытые документы355 и все10 g06 родителей.

@@ -74,3 +74,42 @@ kernel image identity/System32 и сохраняет PID/creation. Закрыт�
 внешний OwnedWorker. Подготовлен реальный Windows fixture360 с коротким
 дочерним Python, существующей консолью и обязательным natural0/allclosed
 всего Job. Пока fixture не принят, исправление не считается проверенным.
+
+## Закрытые результаты359 и360
+
+359 закончил worker с ошибкой внутреннего ожидания через1437,5130617с.
+Его owner1289байт/SHA2563b1d705dcc4920cd69978b572ea463b99017439fad942a2473c00437ec6d96eb
+остаётся complete=false. При выходе сохранялся только compiler helper
+vctip12248/creation134411678027278937; внешний OwnedWorker закрыл его
+принудительно и записал execution=descendants_remaining,
+descendants_terminated=true/all_processes_closed=true, returncode1.
+Это не natural0 и не положительная общая квалификация. Нейронные модели
+этим заданием не создавались и не останавливались. Проверенные18 Python,
+10 настоящих metadata parents и C++10/18 сохранены отдельно от отказа;
+их verification2531байт/SHA256ae366ae39e19893fb28440f327e041bf70245340d8d8a09f394dd02de3d0dc38.
+Компиляцию/probe/parent-reader повторять ради этого отказа не нужно.
+Нужна независимая заключительная проверка сохранённых результатов/SDK,
+которая явно сохранит отрицательный исход359 и принудительное закрытие
+только вспомогательного vctip. До неё общий source admission не повышается.
+
+Fixture360 sourceb0963010375b3c66313e907bd06b07508d4d4f8d /
+Bin49b673ce2fb347ef1fd24c1c587a737e949144a5 принят в Windows:
+короткий child Python завершился естественным0, kernel identities двух
+собственных conhost распознаны, повторное ожидание успешно. Внешний
+Job975067f5-ff8c-48e8-9783-fbdeef18d03c закрыл ВСЮ группу natural0/allclosed
+без force за47,23185270000249с, creation134411688480707682/
+exit134411688951826898. SDKb80 неизменен.
+Owner1214байт/SHA2569fa69d4f6ac364b5c95c50aaca41ddabb331cb09dbda72bb93c510e6623e9606;
+proof1220байт/SHA2563a5d5747181d1d3bd55f57d1a9c32daaec7a5ad8270170d67dd4d6069f27c643.
+Это подтверждает правильность отложенного закрытия console hosts.
+Fixture не устанавливает время жизни vctip: его ожидание в будущем
+должно соответствовать отдельному профилю сборки. Сам helper ничего
+не завершает принудительно; полнота внешнего Job остаётся обязательной.
+
+В Attempts/control-progress360 — только компактные подлинные документы,
+source manifests, logs и index hashes; capsules с графами/EXE/OBJ/PDB
+остаются в Reviews/postcal-import359-source-01 на .15E. Записан также
+точный native compile command закрытой сборки686, прочитанный через
+Ninja -t commands без новой компиляции и изменения cache. Следующий
+существенный шаг — полный native TU/runtime и фактический cold import;
+общий accounted catalog310/16740 также ещё требуется.
