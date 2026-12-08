@@ -1,3 +1,13 @@
+Срез8.12.2026,22:04UTC: P6=250/310 full,+10partial,+50pending. G18 закрыта:
+все10 IDs совпали с319, все10 native/transport/readers accounted, reader Jobs
+natural0/valid/allclosed/noforce, каждый317 окон/9510317 отсчётов. Сохранены
+raw31391B/SHA0d10102d5ea711f4d3eca10fa7e8376ccb268c681a89b7028496491baf9b3929,
+без повторных CSV-аудитов/Train/Native. Данные не означают отсутствие FP/FN.
+Witness404 production жив14180/13228, ждёт original396; witness ещё отсутствует.
+P7 audit подтвердил compile-time corpus root и только cold scopes в373:
+полный bound runtime310/16740/control1+10 ещё обязателен, старый373 не менять.
+См. ClosedMainGroup18-20261208.ru.md и P7BoundRuntimeRequirements-20261208.ru.md.
+
 Production witness404 зарегистрирован один раз: source7f88be7f/Bin dc8b1c42.
 Реальные parent14180/FT134412408044443404 и worker13228/FT134412408066081954
 живы; наблюдатель ждёт original396 Native identity с query-only правами.
