@@ -1,0 +1,27 @@
+{
+    "kind":  "axone_source_archive_materialization_diagnostic",
+    "schema_version":  1,
+    "utc":  "2026-12-08T15:31:44.6947811Z",
+    "source_root":  "9475c9f5406d809cd0c29889cdd97baacafb2674",
+    "commands":  [
+                     {
+                         "mode":  "original",
+                         "pid":  1772,
+                         "creation_filetime":  "134412175042505484",
+                         "exit_code":  128,
+                         "archive_bytes":  0,
+                         "stderr":  "fatal: unable to read tree (cad850fc372b2d553a80266ad2f26008f21bf8f7)\n"
+                     },
+                     {
+                         "mode":  "explicit-worktree",
+                         "pid":  12504,
+                         "creation_filetime":  "134412175044909321",
+                         "exit_code":  128,
+                         "archive_bytes":  0,
+                         "stderr":  "fatal: unable to read tree (cad850fc372b2d553a80266ad2f26008f21bf8f7)\n"
+                     }
+                 ],
+    "compiler_executed":  false,
+    "models_executed":  false,
+    "old_build_restarted":  false
+}

@@ -1,3 +1,14 @@
+[Связь восстановлена; codegen387](FirstMachineCode387-20261208.ru.md):
+с17:15UTC .15/.14 отвечают, .8 черезjump15. FT319/375 и20Native.14/.8
+прежние, CPU растёт; очереди не перезапускались. Scoped recovery386 реально
+natural0/valid/allclosed/no force44.39с; все225source blobs и заявленные
+OIDs проверены. Full repo blob closure не заявляется (2unscoped warnings).
+Подготовлен thin wrapper первой Cal+NativeProbe компиляции: immutable380
+build(), новый387OUT/owner, compiled9475/Pulse7e24/Bin27ff,6ГиБ/16/7200,
+list23 без моделей. Wrapper пока не исполнялся. Raw40closed receipts380/
+381/385+manifest сохранены в Attempts/closed-source386-evidence-01.
+Goalactive; actualcodegen/artifact/preflight/Native23/P6/P7/P8 ещё нужны.
+
 [Блокировка серверного доступа16:57UTC](ConnectivityBlock-20261208.ru.md):
 SSH .15/.14/.8 даёт connect timeout; тот же внешний блок повторился3хода.
 Готовый recovery386/payload нужно проверить и выполнить на .15; локальные
