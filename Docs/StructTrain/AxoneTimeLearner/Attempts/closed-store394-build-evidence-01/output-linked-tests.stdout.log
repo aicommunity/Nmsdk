@@ -1,0 +1,7 @@
+AxoneArborCalibrationDeclaration.
+  ExposesIndependentWholePacketsBeforeCapture
+  RejectsForeignPacketAndWrongPhaseBeforeAnyObservation
+  UsesDeclaredDurationAtEveryCompletePass
+AxoneArborObservationStoreCheck.
+  ReopensRealJointCalDataAndRejectsCorruptColdCopies
+  RetainsPartialCaptureWithoutAdmittingItAsCalibration

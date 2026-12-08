@@ -1,3 +1,12 @@
+Принято8.12.2026: вся настоящая3TU сборка394 закрыта natural0/valid/
+allclosed/noforce1174.2256995с. FT134412303414342050→134412315153404178.
+Все3 compile0/link0/list5; whole proof2987B
+SHA29d09024277ae4bf864deac2f82df7cdfb41e76f6c55459b9949094b6afd8378.
+В19:31UTC исходных parent/worker/VCTIP уже нет. Модели и тела пяти checks
+ещё не запускались. Не повторять эту версию компиляции ради runtime/metadata.
+Raw technical receipts: Attempts/closed-store394-build-evidence-01.
+Будущий runtime должен содержать backend/build_flags coupling, выявленный395.
+
 # Первая компиляция durable ObservationStore и изменённого Cal394
 
 Runtime388 принят и остаётся неизменным источником ожидающего первого

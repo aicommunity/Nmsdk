@@ -1,3 +1,12 @@
+Срез8.12.2026,19:37UTC: whole394 реально принят1174.226с,3compile0/link0/
+list5/allclosed/noforce; повтор компиляции запрещён. Metadata-only395-v3
+принят48.480с: доказан pre-create failure391, исходные claim/архив/null
+сохранены, новый runtime добавляет только обязательный backend SHA.
+Отрицательные readers395-01/02 сохранены; модели ими не запускались.
+Далее отдельный первый фактический Native23/396 с новым preflight и
+постоянным claim. P6 работает; P7 и научнаяP8 ещё не завершены.
+См. BackendRuntimeProjection395-20261208.ru.md и DurableObservationRuntime394-20261208.ru.md.
+
 Срез8.12.2026,19:22UTC: Native391 закрыт process_error1/allclosed/noforce
 на обязательном backend guard до CreateProcess; исходные claim/архив/поле
 models_executed=null сохранены. Физический backend не менялся, runtime389

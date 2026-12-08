@@ -1,0 +1,78 @@
+{
+  "capacity_settlement": {
+    "capacity_bytes": 103079215104,
+    "committed_bytes": 21493985128,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "reserved_bytes": 0
+  },
+  "complete": false,
+  "finished": true,
+  "full_P8_accepted": false,
+  "independent_physical_reading_complete": false,
+  "kind": "axone_arbor_native384_owner",
+  "models_executed": null,
+  "native_checks_passed": false,
+  "owned_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\AxoneWorker-c8212717-5465-4e21-856c-7d6b0027a461",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134412270746526733",
+      "exit_filetime": "134412298163157862",
+      "kernel_time_100ns": "19218750",
+      "user_time_100ns": "29843750"
+    },
+    "reason": "main_exited",
+    "returncode": 1,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 2741.610337899998
+  },
+  "preflight_only": false,
+  "quantity_settled": true,
+  "seal_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-7f06a18f-d6f9-4ba8-966f-984f911f6407",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134412298163552518",
+      "exit_filetime": "134412298176359086",
+      "kernel_time_100ns": "937500",
+      "user_time_100ns": "1875000"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 1.3033509000670165
+  },
+  "seal_verification": {
+    "bytes": 479,
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-native384-seal-job-01\\verification.json",
+    "sha256": "74c46d2edc8185a45c0af96cb32c48e3ab01f6125e5d97c82e11dad9b404ad7a"
+  },
+  "verification": {
+    "bytes": 5770,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\joint-cal-own-feedback23-9475c9f5-n15-01\\result.json",
+    "sha256": "4f5f44ad5ad4d27af8b59068fbd858e3ad51041f97f09ba7699f1bf78be3100d"
+  }
+}
