@@ -73,3 +73,36 @@ Attempts/accounted-routing372-refused-02. Этот отказ не повыша�
 owner/proof. Компиляция в03 запрещена. Исполняются15 tests и metadata probe
 в новых собственных source/output/owner/Job/private Git03. Приёмка03 пока
 не заявляется; production TU и настоящие scientific parents остаются отдельно.
+
+## Фактическая приёмка372-03
+
+На .15 Root e88c8fb04682df5f483b136cdf4ca59102c56a19/Bin026c4e6936763e43a4dde462ac4abd9c8b0693dc
+прошли15/15 без failures/errors/skips. Повторно использованный EXE02 принял
+четыре типа выбора из явно синтетической fixture310, проверил форму всех210
+настоящих сохранённых строк371 и подтвердил21 ожидаемый отказ, включая
+запрет допуска progress210. Синтетическая terminal319 проверяет контракт,
+а не завершение настоящей ещё живой очереди.
+
+Job78,107462с завершился natural0/allclosed без force. Compiler/linker/
+vcvars/vcpkg/Ninja в03 не вызывались; модель, Train, Cal и научный Native
+не исполнялись. SDK686 и исходный снимок371 неизменны. Исторические
+отрицательные01/02 и неизвестный forced17676 сохранены.
+
+Настоящие байты owner/proof/15 tests/C++ stdout — в
+Attempts/accounted-routing372-accepted-03. Proof1891байт/SHA256
+bb4067c50d0df7a3a4532ea0447d1fac42a22a65c929f3c652c49b6b082ec7de,
+owner1221байт/SHA256
+69856a0e8e3e3cd44e219d20caa28d317b56727b0250e707735d883d0e92e84d.
+
+Это приёмка Python-авторинга и metadata-header C++; весь изменённый
+production TU/AxoneRobustnessWindow.inc ещё не скомпилирован. Настоящий
+законченный каталог310, production runtime и16740 научных партий остаются
+обязательными. Перед новой компиляцией ожидание/фиксацию auxiliaries надо
+выполнять также на отрицательной ветви, до выхода worker:02 выявил этот
+дефект жизненного цикла. Старые EXE361 и probe02 для метаданных не пересобирать.
+
+Независимое промежуточное наблюдение .14 в08:54:02UTC: прежний Native5712/
+creation134411766234287930 жив, EightLocalRecipientsReachJointPassiveReadout
+прошёл за2367002мс; начат SixteenLocalRecipientsRetainAllPhysicalReceivers.
+В stdout15 успешных тестов, итогового JUnit/закрытия21 ещё нет. Первый21
+не повторяется, автоматические exporter368/reader369 сохраняются.
