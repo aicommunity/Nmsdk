@@ -17,8 +17,8 @@ sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control');D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK=Path(r'C:\Projects\nmsdk-axone-sdks\686dbaf1');CACHE=C.parent/'nmsdk-axone-timelearner'
 OLD=C/'joint-calibration376-source-01';RETAINED=D/'Reviews/joint-calibration376-01'
-OWN=C/'joint-calibration376-closed-review-source-01';OUT=D/'Reviews/joint-calibration376-closed-review-01'
-OWNER=C/'joint-calibration376-closed-review-owner-01'
+OWN=C/'joint-calibration376-closed-review-source-02';OUT=D/'Reviews/joint-calibration376-closed-review-02'
+OWNER=C/'joint-calibration376-closed-review-owner-02'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''),GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0')
 sys.path.insert(0,str(SDK))
@@ -44,10 +44,13 @@ def save(path,value):
 class Blobs:
     """One read-only Git process per repository, bounded one blob at a time."""
     def __init__(self,repo):
-        self.repo=Path(repo);self.p=None;self.reads=0
+        self.repo=Path(repo);self.p=None;self.reads=0;self.errors=None
     def __enter__(self):
-        self.p=subprocess.Popen([str(GIT),'--git-dir='+str(self.repo/'.git'),'--work-tree='+str(self.repo),
-            'cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x08000000)
+        # -C lets Git resolve submodule gitdir pointer files at THEIR own path.
+        # The explicit work tree still prevents common core.worktree aliases.
+        self.error_path=OUT/('git-'+self.repo.name+'-stderr.log');self.errors=self.error_path.open('xb')
+        self.p=subprocess.Popen([str(GIT),'-C',str(self.repo),'--work-tree='+str(self.repo),
+            'cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.errors,creationflags=0x08000000)
         return self
     def get(self,commit,path):
         assert len(commit)==40 and '\n' not in path and '\r' not in path and not path.startswith('/') and '..' not in path
@@ -57,8 +60,16 @@ class Blobs:
         value=self.p.stdout.read(size);assert len(value)==size and self.p.stdout.read(1)==b'\n'
         self.reads+=1;return value
     def __exit__(self,kind,error,tb):
-        self.p.stdin.close();code=self.p.wait(timeout=30);stderr=self.p.stderr.read(65537)
-        self.p.stdout.close();self.p.stderr.close();assert code==0 and len(stderr)<=65536
+        try:
+            try:self.p.stdin.close()
+            finally:self.p.stdout.close()
+            code=self.p.wait(timeout=30)
+            self.errors.flush();assert self.error_path.stat().st_size<=65536
+            if kind is None:assert code==0,self.error_path.read_text(errors='replace')
+        except Exception:
+            if kind is None:raise
+            # Keep the original operation error; exact OS stderr remains saved.
+        finally:self.errors.close()
 
 
 def namespace():
@@ -162,7 +173,7 @@ def main():
     assert not sys.argv[1:];own=read(OWN/'source.json');assert rec(__file__)==own['entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(kind='axone_joint_calibration_closed_source_review_owner',complete=False,models_executed=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'joint-calibration376-closed-review-job-01',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'joint-calibration376-closed-review-job-02',
             memory_bytes=3*1024**3,maximum_processes=16,maximum_wall_seconds=900) as owned:job=owned.wait()
         state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**rec(OUT/'verification.json'))
         state['complete']=job['execution']=='completed' and job['validity']=='valid' and job['returncode']==0 and job['all_processes_closed'] and not job['descendants_terminated'] and read(OUT/'verification.json')['complete']

@@ -12,8 +12,8 @@ $proof=[IO.File]::ReadAllText($proofPath)|ConvertFrom-Json
 if(!$owner.finished -or $owner.complete -ne $false -or !$proof.finished -or $proof.complete -ne $false){throw 'original_negative_qualification_required'}
 $job=$owner.owned_job
 if($job.execution -ne 'descendants_remaining' -or $job.validity -ne 'valid' -or $job.returncode -ne 1 -or !$job.all_processes_closed -or !$job.descendants_terminated -or @($job.job_pids_after_main_signal).Count -ne 1 -or $job.job_pids_after_main_signal[0] -ne 5996){throw 'original_known_helper_failure_preserved'}
-$reviewPath='E:\Nmsdk-AxoneTimeLearner-Data\Reviews\joint-calibration376-closed-review-01\verification.json'
-$reviewOwnerPath=Join-Path $ctl 'joint-calibration376-closed-review-owner-01\result.json'
+$reviewPath='E:\Nmsdk-AxoneTimeLearner-Data\Reviews\joint-calibration376-closed-review-02\verification.json'
+$reviewOwnerPath=Join-Path $ctl 'joint-calibration376-closed-review-owner-02\result.json'
 foreach($p in @($reviewPath,$reviewOwnerPath)){if((Get-Item -LiteralPath $p).Length -gt 1MB){throw 'bounded_review_metadata'}}
 $review=[IO.File]::ReadAllText($reviewPath)|ConvertFrom-Json
 $reviewOwner=[IO.File]::ReadAllText($reviewOwnerPath)|ConvertFrom-Json
@@ -35,12 +35,14 @@ $paths=[ordered]@{
  'compiler-auxiliary-timeout.json'=(Join-Path $base 'compiler-auxiliary-timeout.json')
  'closed-review.json'=$reviewPath
  'closed-review-owner.json'=$reviewOwnerPath
- 'closed-review-source.json'=(Join-Path $ctl 'joint-calibration376-closed-review-source-01\source.json')
+ 'closed-review-source.json'=(Join-Path $ctl 'joint-calibration376-closed-review-source-02\source.json')
+ 'refused-review01.json'='E:\Nmsdk-AxoneTimeLearner-Data\Reviews\joint-calibration376-closed-review-01\verification.json'
+ 'refused-review01-owner.json'=(Join-Path $ctl 'joint-calibration376-closed-review-owner-01\result.json')
  'export-joint-calibration376.ps1'=$PSCommandPath
 }
 foreach($name in @('result.json','request.json','owned-process.json','limits-before-exec.json','stdout.log','stderr.log')){
  $paths['job-'+$name]=Join-Path $ctl ('joint-calibration376-job-01\'+$name)
- $paths['review-job-'+$name]=Join-Path $ctl ('joint-calibration376-closed-review-job-01\'+$name)
+ $paths['review-job-'+$name]=Join-Path $ctl ('joint-calibration376-closed-review-job-02\'+$name)
 }
 foreach($unit in @('AxoneArborThresholdCalibration','Test_PulseLib_AxoneNativeProbe')){
  foreach($name in @('syntax.json','syntax.rsp','stdout.log','stderr.log')){$paths[$unit+'-'+$name]=Join-Path $base ($unit+'\'+$name)}
