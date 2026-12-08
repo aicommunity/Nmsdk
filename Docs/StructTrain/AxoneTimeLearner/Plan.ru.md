@@ -1,3 +1,9 @@
+Актуализация8.12.2026:375 готовит watcher/publisher настоящего310 после
+исходной319: retained read-only handle, seal/verify в Job, capacity settlement
+после его natural closure и publication последним. Квалификация12 fixtures
+и реального handle ещё не принята; модели/компиляции не запускаются.
+См. AccountedParentPublication375-20261208.ru.md. Старые Native не повторять.
+
 Актуализация8.12.2026: полный production TU373 принят natural0/allclosed
 без force за1125,0174063с; VCTIP4196 закрылся естественно, compile0/link0.
 EXE08907bba сохраняется без повторной компиляции. Финализация374:34/34,
