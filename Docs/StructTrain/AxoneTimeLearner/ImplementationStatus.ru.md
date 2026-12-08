@@ -1,3 +1,17 @@
+Срез8.12.2026UTC:407 source controller принят11/11 новых checks,
+natural0/allclosed/noforce348.130с. Реально3308 source/input files32938492B
+материализованы;9 declared CPP побайтно совпали с accepted373. Целый поздний
+Tests scope373 не подменяется P8 HEAD. После полного Git scope admission
+зарегистрирован один actual authoring407, original12176/15080 жив23:32UTC.
+Его sourceRoot9ed7994e/Binf8cc369f; создаёт собственный snapshot, затем
+ждёт закрытую публикацию375. Настоящие310 configs ещё не сформированы.
+Compiler/Native/model отсутствуют. Все исходники, два Bin policy, qualification
+и launch receipts опубликованы. P6=250full/310+10partial+50pending;319/375/
+396/404 не перезапускались. FullP7/P8/интеграция/чистая воспроизводимость/
+научный отчёт сохраняют весь прежний объём.
+См. P7AuthoringController407-20261208.ru.md.
+
+
 Срез8.12.2026UTC: полное соединение resource authoring406 принято:
 14 сохранённых незатронутых проверок02 +4 адресных12–15 в03, всего18.
 Private projection310/16740/66/1674/control11 сохраняет accounted reference

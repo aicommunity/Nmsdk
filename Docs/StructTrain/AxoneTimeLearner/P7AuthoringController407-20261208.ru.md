@@ -1,3 +1,35 @@
+Actual authoring407 зарегистрирован ОДИН раз8.12.2026UTC:
+AX407-Author-Full-P7-After-Closed375-n15-01.
+Producer root9ed7994e74f0931f733c37d3fc6412c8ee77b518,
+Binf8cc369fe6e333377fdde8fd492258724dc339e1.
+Полные qualified scopes проверены Git diff на .15 перед регистрацией:
+Scripts AxoneTimeLearner/TimeLearner и9 CPP против62958d6c;
+Bin/P6/P7 против2f09cf69. Все scoped diffs пусты. Правки admission policy/docs
+находятся вне этих scopes, source snapshot привязан к точным Git commits.
+
+На23:32UTC настоящие процессы живы:
+parent12176/FT134412462280178717,
+worker15080/FT134412462303764100. OWN C:\Projects\nmsdk-axone-control\
+bound-p7-author407-source-01, OWNER bound-p7-author407-owner-01,
+job bound-p7-author407-job-01, output .15E Reviews/bound-p7-author407-01.
+Пока выполняется подготовка собственной копии источников; далее код ждёт
+оригинальную375. Отсутствие owner-result не является основанием повторной
+регистрации. Ни Native/model, ни compiler эта задача не запускает.
+
+Launch snapshot9raw/15736B, manifest3486B
+SHAe91c10bbfd698b5b8c044537685ef552ddc7e6ef32e05469f61f32f2f417880a.
+Включены source descriptor, full-scope audit, actual policy, точный
+stage script, зарегистрированный wrapper, initial Job/kernel records.
+Служебный сбор launch-квитанций сначала превысил лимит длины SSH command
+line до выполнения server script; затем тот же collector передан файлом.
+Task/worker из-за этого не повторялись. Тяжёлый source inventory700355B
+и source snapshot32938492B оставлены на .15E; raw Git receipts компактны.
+
+Все35601 настоящих config files должны быть опубликованы в Bin только
+после реального closed authoring; затем full bound build/artifact, actual1+10,
+все16740 партий и независимый reader. Цель не завершена.
+
+
 Принято8.12.2026UTC:11/11 новых source tests,0failures/errors/skipped,
 natural0/valid/allclosed/noforce348.1304061с,
 FT134412456128582512→134412459609094444.
