@@ -1,3 +1,12 @@
+## 8.12.2026: первый codegen388 и независимый frame reader390
+
+Cal.cpp и полный NativeProbe TU скомпилированы0; link0 и все23 linked IDs.
+Whole owner388 ещё ожидает естественный exit MSVC helper; успешный codegen
+не повторять. Artifact controller389 source preflight принят, actual read
+ждёт closed388. Новый независимый reader всех schema3 frames390 прошёл
+12/12 на.15,natural0/allclosed45.495с. Реальные Native23 ещё не выполнялись.
+См. [reader390](JointCalibrationObservationReader390-20261208.ru.md).
+P6 остаётся220 полных/310,10 partial,80 открытых; очереди не менялись.
 ## 8.12.2026: отрицательная387 до compiler; cache parser388
 
 387 natural process_error1/valid/allclosed/no force64.289с; отсутствуют
