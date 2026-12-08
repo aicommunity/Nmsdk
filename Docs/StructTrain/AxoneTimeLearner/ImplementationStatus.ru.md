@@ -1,3 +1,13 @@
+[Исполняемый recovery386, source-only](ScopedGitRecovery386-20261208.ru.md):
+подготовлен recover-arbor-source386.py для Job512МиБ/16/1800с с guard2ГиБ.
+Он проверит225 scoped source blobs и все заявленные Git OIDs3 repositories,
+сохранит stderr archive и неизменность cache HEAD. Compiler/EXE/модели не
+запускает; код ещё не исполнялся/не проходил AST/dispatch на .15. SSH .15/
+.14 всё ещё даёт timeout, задания не перезапускались. Маршрут локально
+существует; причину недоступности не устанавливаем по одному timeout.
+Три object packs02 готовы вне Git; после связи — raw385/380/381, recovery,
+затем первая настоящая Cal+NativeProbe компиляция с frozen9475/7e24/27ff.
+
 [Память освобождена; metadata386](ScopedGitRecovery386-20261208.ru.md):
 на .15 проверено26.3ГиБ RAM свободно, C238ГиБ/E1.54ТиБ. Source385 реально
 закрыл9 probes natural0/valid/allclosed/no force18.49с; не повторять ради raw.
