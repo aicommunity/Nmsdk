@@ -27,6 +27,7 @@ os.environ.update(GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0',
 sys.path[:0] = [str(OWN), str(SDK)]
 from native_test_extension import git, read, record, save
 from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
+from Scripts.StructTrain.AxoneTimeLearner.node_group_control import memory
 
 
 def natural(job):
@@ -62,6 +63,7 @@ def declaration():
     assert policy['kind'] == 'axone_native_control_source_qualification_protocol' and policy['schema_version'] == 1
     assert policy['models_allowed'] is False and policy['native_execution_allowed'] is False
     assert policy['limits'] == dict(memory_bytes=512*1024**2, maximum_processes=16, maximum_wall_seconds=1200)
+    assert policy['minimum_available_physical_bytes'] == 1280*1024**2
     assert set(own['targets']) == {'artifact383', 'native384'}
     for name, row in own['targets'].items():
         path = Path(row['directory'])
@@ -167,6 +169,8 @@ def worker():
                  models_executed=False, compiler_executed=False, native_executed=False,
                  full_P8_accepted=False, native_or_artifact_runtime_admitted=False, probes=[])
     try:
+        state['initial_available_physical_bytes'] = memory()['available_physical_bytes']
+        assert state['initial_available_physical_bytes'] >= 1280*1024**2, 'wait_for_memory_before_source_probes'
         own, policy = declaration()
         artifact = load_target('artifact383_source_qualification', own['targets']['artifact383'], [])
         native = load_target('native384_source_qualification', own['targets']['native384'], [])
