@@ -1,3 +1,22 @@
+Исходная403-01 завершилась8.12.2026 natural process_error1/valid/allclosed,
+без force,40.3087584с. Все16 test bodies прошли assertions; у последнего
+возник cleanup ERROR WinError32: sqlite3.Connection context manager закрывает
+transaction, но fixture mutate_row оставил соединение открытым. Результат
+официально16 tests_run/0failures/1error/0skipped, whole qualification=false.
+Новые actual archive/artifact reads после assertion счётчиков не выполнялись.
+Сохранены10 raw receipt/11194B,manifest4118B
+SHA1556e772df231f7c42cb472f4afd716cf95faaba0dbf57e1a1d63bb3e5372f70.
+
+Fixture исправлен явным closing соединения; production archive module
+не менялся. Отдельная403-02 должна сохранить15 предыдущих ok, проверить
+исходный error/natural closure/raw log и AST diff исключительно closing import
+и mutate_row. Этот helper вызывался только упавшим test. Повторяется ровно
+один исправленный test; старый suite16 не повторяется. Затем впервые
+выполняются real negative391 archive/quantity и artifact-chain checks.
+Acceptance хранит original16/e1, targeted1/e0 и qualified_cases16 раздельно;
+исходный отрицательный owner не повышается до принятого. Серверный результат
+исправленного продолжения пока не заявляется.
+
 # Операционное чтение запечатанного Native23 без изменения архивов и квот
 
 Подготовка8.12.2026UTC. native23_archive_reading.py соединяет compositor402

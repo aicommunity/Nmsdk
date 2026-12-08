@@ -91,7 +91,10 @@ def worker():
         proof=module.bound(policy['qualification_proof'],1024**2)
         assert qowner['finished'] and qowner['complete'] and natural(qowner['owned_job'])
         assert qowner['verification']==policy['qualification_proof'] and proof['complete']
-        assert proof['source_tests']==dict(tests_run=16,failures=0,errors=0,skipped=0)
+        assert proof['qualified_test_cases']==16 and proof['retained_passed_test_cases']==15
+        assert proof['original_source_tests']==dict(tests_run=16,failures=0,errors=1,skipped=0)
+        assert proof['targeted_source_tests']==dict(tests_run=1,failures=0,errors=0,skipped=0)
+        assert proof['only_failed_fixture_test_repeated'] is True and proof['production_module_unchanged'] is True
         assert proof['actual_negative391_archive_and_quantity_read'] and proof['actual_artifact_chain_read']
         assert proof['qualified_reader_entry_record']==record(__file__)
         assert proof['qualified_archive_module_record']==record(OWN/'native23_archive_reading.py')

@@ -1,5 +1,6 @@
 """Private file/SQLite fixtures; no global pool, model, Native or old suite."""
 import copy
+from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
@@ -74,7 +75,8 @@ class Native23ArchiveReadingTests(unittest.TestCase):
         return a.allocation(self.root,self.policy,self.pointer,self.ticket_ref)
 
     def mutate_row(self,sql,arguments):
-        with sqlite3.connect(self.base/'registry/capacity.sqlite3') as db:db.execute(sql,arguments)
+        with closing(sqlite3.connect(self.base/'registry/capacity.sqlite3')) as db:
+            with db:db.execute(sql,arguments)
 
     def source_fixture(self):
         blobs = {};rows = []
