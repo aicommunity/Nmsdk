@@ -1,0 +1,118 @@
+{
+  "actual_required_linked_ids": 23,
+  "auxiliary": {
+    "entire_job_closure_still_required": true,
+    "kind": "axone_compiler_auxiliary_lifecycle",
+    "observation": {
+      "all_nonconsole_auxiliaries_closed_naturally": true,
+      "console_hosts_deferred_to_enclosing_owned_worker": [
+        {
+          "creation_filetime": "134412253894300844",
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "pid": 17392
+        }
+      ],
+      "entire_job_closure_still_required": true,
+      "identity_query_errors": [],
+      "observed_nonconsole_auxiliary_identities": [
+        {
+          "creation_filetime": "134412254901485250",
+          "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "pid": 10768
+        }
+      ],
+      "processes_terminated_by_this_helper": false
+    },
+    "operation_completed": true,
+    "processes_terminated_by_this_scope": false
+  },
+  "base_tracked_source_closure_unchanged": true,
+  "bin_commit": "27ff560bdefb4a0a8a59b607efb66f64ffefc3c3",
+  "cache_make_program_parser_corrected": true,
+  "calibration_performed": false,
+  "carried_inputs_unchanged": true,
+  "changed_native_probe_TU_compiled": true,
+  "compile_results": {
+    "core": {
+      "response": {
+        "bytes": 2254,
+        "sha256": "08c3469d0d2d64165ef8545bc8ead8872a36185a76f7668021f8e0d136004595"
+      },
+      "returncode": 0
+    },
+    "native": {
+      "response": {
+        "bytes": 3384,
+        "sha256": "37772245ffe12214fa9f8d1c7e210636951bb9bc9ec330103de95ac76f0fd043"
+      },
+      "returncode": 0
+    }
+  },
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "complete": true,
+  "consumed_headers_rechecked": true,
+  "executable": {
+    "bytes": 34030592,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-codegen388-build-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+    "sha256": "caad557a5e067d806f703c6717f5b7778cbf908e04e8ef940c3bba40cd988e4c"
+  },
+  "finished": true,
+  "full_P8_accepted": false,
+  "full_current_sdk_rebuilt": false,
+  "initial_resource_admission": {
+    "available_physical_bytes": 27883491328,
+    "disk_free_bytes": 1693751992320,
+    "required_disk_with_reserve_bytes": 35433480192,
+    "required_memory_with_reserve_bytes": 8589934592
+  },
+  "kind": "axone_joint_calibration_own_feedback_scoped_build",
+  "link_result": {
+    "response": null,
+    "returncode": 0
+  },
+  "models_executed": false,
+  "new_attempt_namespace": true,
+  "new_executable_linked": true,
+  "new_joint_calibration_object_compiled": true,
+  "original380_restarted": false,
+  "original_controller_record": {
+    "bytes": 23524,
+    "sha256": "5d170f6d70ca6b83fb9a509903977222805fd51348f92d221142274bce41d854"
+  },
+  "original_source_descriptor": {
+    "bytes": 2546,
+    "sha256": "59a1575e6d0ef80f110f5b754cbf476e684520adb1e1f58505c3b0cb8497f28e"
+  },
+  "prior387_failed_owner": {
+    "bytes": 1216,
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-codegen387-owner-01\\result.json",
+    "sha256": "f0980c41aa97a79f172d8c5f60749464e60604dded6f77f53ee7ec4d23ac6ee6"
+  },
+  "prior387_restarted": false,
+  "prior_failed_owner": {
+    "bytes": 1224,
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-runtime380-owner-01\\result.json",
+    "sha256": "85b3e5da0e9b41e22fa3f639c46b19b7eb0c8091e6ef7018169a605e6e053deb"
+  },
+  "producer_root": "9475c9f5406d809cd0c29889cdd97baacafb2674",
+  "pulse_commit": "7e24d4f51883000d89be211dd0a5af9cdea19ef5",
+  "recovery_owner": {
+    "bytes": 1224,
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-source386-recovery-owner-01\\result.json",
+    "sha256": "3748d58e1863c461115c2df49637fec149e74ac8d23afabb4e1746eb7614d6ec"
+  },
+  "recovery_proof": {
+    "bytes": 5602,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-source386-recovery-01\\verification.json",
+    "sha256": "d33bfd87b8e3cb6c59112a00ce30ae52ceb452411f734cff05d761a2812a33c9"
+  },
+  "successful_prior_codegen_repeated": false,
+  "test_bodies_executed": false,
+  "training_performed": false,
+  "wall_seconds": 1215.4187673999695,
+  "wrapper_producer_root": "a943b070088a652471756bdde92ce4249c6ac064",
+  "wrapper_record": {
+    "bytes": 12801,
+    "sha256": "1d5e5a370cb664b717ddf73b8c302829d9deddbae35dbdbcbbb05434640760e8"
+  }
+}
