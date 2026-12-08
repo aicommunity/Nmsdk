@@ -1,3 +1,11 @@
+Срез8.12.2026,20:11UTC: lifecycle reader399 принят13/13 source checks,
+natural0/allclosed/noforce48.585с. Own-feedback398 ранее принят13/13.
+Это два необходимых компонента полного Native23 reader; реальные23 ещё
+не прочитаны. Controller396 жив с исходными PID/FT, ждёт host slot.
+На.15/.14 по10 Native текущихP6g22/g21,на.8g18 остаются3 исходных Native.
+Queue319 и publisher375 не перезапускались. FullP6/P7/научнаяP8 остаются
+незавершёнными. См. ScopedNativeProcessReader399-20261208.ru.md.
+
 Срез8.12.2026,20:03UTC: independent own-feedback reader398 принят
 13/13 source checks,natural0/allclosed/noforce43.349с. Реальные13/14 columns,
 actor/origin/delivery, trace events и delay edits проверяются без fake padding.
