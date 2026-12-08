@@ -1,0 +1,204 @@
+{
+  "kind": "axone_first_reference347_pipeline_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": true,
+  "pid": 6924,
+  "process_identity": {
+    "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "creation_filetime": "134411497035265310"
+  },
+  "producer_root": "828b1d935734df85fa0ea994dc7b4fa8564f3864",
+  "phase": "seven_first_references_sealed_read_accounted",
+  "steps": {
+    "preflight": {
+      "job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-aea8934c-03a3-4032-a49f-4b7df1f1de91",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411497057401520",
+          "exit_filetime": "134411497638138201",
+          "kernel_time_100ns": "7187500",
+          "user_time_100ns": "9218750"
+        },
+        "job_pids_after_main_signal": [
+          5032
+        ],
+        "descendants_at_main_exit": [
+          5032
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 58.17110630008392
+      },
+      "verification": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\first-reference347-preflight-01\\verification.json",
+        "bytes": 8190,
+        "sha256": "0aa9c6ad2875dc84ba7922c582a19feb9e9e0fc364fe726dac535e3bce1eb007"
+      }
+    },
+    "admit": {
+      "job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-67b8e2d6-8b39-43e7-a4be-fe86b0f4aadc",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411751981694724",
+          "exit_filetime": "134411752080392491",
+          "kernel_time_100ns": "2343750",
+          "user_time_100ns": "3750000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 10.004966400098056
+      },
+      "verification": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\first-reference347-admit-01\\verification.json",
+        "bytes": 7887,
+        "sha256": "72379b932dadfd1daab944d0e0563a0d7910501407d46adff6139e8511054176"
+      }
+    },
+    "seal": {
+      "job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-73ddb394-324c-4063-8c60-1e1fff354b85",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411752795550196",
+          "exit_filetime": "134411752813916128",
+          "kernel_time_100ns": "1875000",
+          "user_time_100ns": "1718750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.9309413000009954
+      },
+      "verification": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\first-reference347-seal-01\\verification.json",
+        "bytes": 171,
+        "sha256": "4979a2e35bb8d5f587f9e2d876b15fcb724dddd897c49d4564b8ee9333bd5cb2"
+      }
+    },
+    "read": {
+      "job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-438bfcf4-a522-44df-9f61-42c8b435739b",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411752815420676",
+          "exit_filetime": "134411752830823553",
+          "kernel_time_100ns": "1250000",
+          "user_time_100ns": "3281250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.6237326000118628
+      },
+      "verification": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\first-reference347-read-01\\verification.json",
+        "bytes": 314,
+        "sha256": "b38c277b7eb6092d06701ad4c73e270ad0bdaa681a555a60b50d1339b017e1f8"
+      }
+    }
+  },
+  "claim": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\first-reference7-native-claims-v1\\first-reference7-ae208e34-n15-01\\claim.json",
+    "bytes": 2489,
+    "sha256": "fc5405c4ffc0b1f65b78d125f4f0a63f5da8954a5c32048b5067d296da045a25"
+  },
+  "native_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-c19280d8-ddbb-49d4-973f-77ec7f5e2b68",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411752081901932",
+      "exit_filetime": "134411752786404640",
+      "kernel_time_100ns": "40000000",
+      "user_time_100ns": "24843750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 71.35097799997311
+  },
+  "stop_reason": null,
+  "native_quantity_settlement": {
+    "reserved_bytes": 0,
+    "committed_bytes": 18861082215,
+    "capacity_bytes": 103079215104,
+    "exceeded_reservation": false,
+    "over_capacity": false
+  },
+  "native_harness_passed": true,
+  "execution_closed": true,
+  "scientific_success_attested": false,
+  "analysis_quantity_settlement": {
+    "reserved_bytes": 0,
+    "committed_bytes": 18861136905,
+    "capacity_bytes": 103079215104,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "native_execution_attested": false
+  },
+  "analysis_result": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\first-reference7-ae208e34-n15-01-analysis347-01\\result.json",
+    "bytes": 54690,
+    "sha256": "a1243ec887412dffd53cefc7b9ffd325b6608fcddf26e33931abe7822522fed5"
+  },
+  "classification_evaluated": false,
+  "training_attested": false,
+  "full_P8_accepted": false
+}
