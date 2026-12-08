@@ -1,0 +1,67 @@
+{
+  "kind": "axone_portable_readiness21_node_stage",
+  "schema_version": 3,
+  "qualification_node": "AQUA3060",
+  "execution_node": "RYZEN7-5825U",
+  "compiled_root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "bundle_producer_root": "43cad54766f8b73a145c70b4623736d01dd714cb",
+  "bundle_directory": "326-03",
+  "bundle_owner_natural_closed_zero_required": true,
+  "expected_index_record_required_before_staging": true,
+  "expected_source_tests": 47,
+  "qualification_limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "limits": {
+    "memory_bytes": 3221225472,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 3600
+  },
+  "maximum_wait_for_p6_host_seconds": 172800,
+  "scheduler_limit": "PT0S",
+  "worker_priority": "BELOW_NORMAL_PRIORITY_CLASS",
+  "hash_threads": 8,
+  "verify_sha_during_member_extraction": true,
+  "complete_destination_inventory_required": true,
+  "only_new_private_index_stat_caches_may_change": true,
+  "all_working_bytes_heads_and_sparse_flags_unchanged": true,
+  "previous_sdks_unchanged": true,
+  "minimum_free_c_bytes": 68719476736,
+  "maximum_package_bytes": 2147483648,
+  "maximum_uncompressed_bytes": 2147483648,
+  "maximum_members": 150000,
+  "runtime_execution_allowed": false,
+  "compiler_executed": false,
+  "native21_started": false,
+  "old_native17_repeated": false,
+  "full_P8_accepted": false,
+  "potential_units": "arbitrary_model_units",
+  "payload_producer_root": "ab92c207037ad6cb9b34869aea2ce2c52c709204",
+  "bundle_index_schema_version": 2,
+  "actual_closed_bundle_admission_required_before_node_staging": true,
+  "original_failed_preparation_must_remain_negative": true,
+  "actual_bundle_records": {
+    "index": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Readiness21\\326-03\\index.json",
+      "bytes": 1503,
+      "sha256": "d53e919de12b2df69d23c0ae45cf2c534d6ede6e6e827435209ec7b46c3452f2"
+    },
+    "owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\closed-readiness356-owner-01\\result.json",
+      "bytes": 1482,
+      "sha256": "8c94011d048053eca5963ce1df0ea8562ad9f171d6409323578720b5de2e7fe8"
+    },
+    "proof": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\closed-readiness356-01\\verification.json",
+      "bytes": 1668,
+      "sha256": "e504b66a0427be48efd3e85c05249112dfde98e621af96a0bb7ccbe01faf963a"
+    },
+    "original": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\retained-readiness350-owner-01\\result.json",
+      "bytes": 1263,
+      "sha256": "fa116c2f945ab3d5de631dc233b3b7e1d4793806fe9b5943e7eb37b430a148c4"
+    }
+  }
+}

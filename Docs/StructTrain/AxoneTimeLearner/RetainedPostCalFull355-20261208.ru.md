@@ -60,3 +60,24 @@ admission пройдены: полный audit инициализировал ve
 protocol355 и живой owner/verification/kernel snapshot. Байты совпадают
 в обеих локальных копиях; прежние snapshots в354 остаются историческими.
 Текущая P6 и ожидающий first-reference347 не менялись.
+
+## Фактическое завершение всех десяти случаев
+
+Полный audit355 завершён natural0/allclosed за822,195538100088с без force.
+Jobcf86faa4-ef3d-4354-b7d4-fba8cba8f505:
+creation134411600036310631/exit134411608252801788.
+Owner finished=true/complete=true. Его настоящий verification:
+50840байт/SHA2568b689cbb3e86d1aea12a4b09bf3b7e6e1eebf5f59e193beccd63aeac10a845bb.
+
+Для всех ordinal60–69 подтверждены frozen_postcal_documents_verified,
+документы калибровки и реальные Train/native evidence; SDKb80 неизменен.
+Это не восстанавливает отсутствующие Test-окна и не превращает g06 в
+полный P6: NoMeasuredGap/classifier_accepted_before_test=false сохранены.
+Cold import и p7_parent_admitted остаются false.
+
+Опубликованный corpus и corpus внутри архива семантически совпадают,
+но их исходные байты/размеры различаются. В дальнейшем сохранять оба
+подлинных record, не утверждать byte identity. Следующий шаг P7 — явный
+тип retained-calibration parent, Python/C++ binding и реальный cold-import
+admission. Train/whole Native повторно не назначаются. Raw owner/proof —
+Attempts/control-progress357; тяжёлые архивы остаются на .15E.

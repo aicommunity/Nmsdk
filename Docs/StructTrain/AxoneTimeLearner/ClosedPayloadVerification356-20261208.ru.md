@@ -48,4 +48,23 @@ staging до первого Native21. Прежние source349/351 snapshots с�
 P8-closed-readiness21-verification-v1.json. Потенциалы не пересчитываются
 в SI и остаются у.е. модели. Сам Native21 и научная P8 ещё не выполнены.
 
-На момент подготовки источник356 ещё не принят реальным исполнением.
+## Фактическое завершение
+
+Source43cad54766f8b73a145c70b4623736d01dd714cb и
+Bin3f648da2e2456629d87220690f5dd153e6693e2c опубликованы до запуска.
+AX356-Closed-Readiness-Payload-n15-01 завершён natural0/allclosed
+за780,7443314000266с без force. Job4116e6b8-5d5b-4ec8-8604-ff6ff80812d7:
+creation134411617218282579/exit134411625017613887.
+Пройдены14/14 тестов без ошибок/пропусков и SHA/CRC всех113762 членов ZIP.
+ZIP703972974байта/SHA256781376a95dc4ea5ec7f5d855bdf4acaeb3f53c7c034f11ea752d18757a7696cf;
+распакованный объём1471023110байт. Все113542 functional files SDK686
+совпали с исходной картой; retained signatures353, runtime metadata
+admission и свидетельства восьми Git stores сохранены.
+
+Index schema2 опубликован последним в Exchange/Readiness21/326-03/index.json:
+1503байта/SHA256d53e919de12b2df69d23c0ae45cf2c534d6ede6e6e827435209ec7b46c3452f2.
+Owner1482байта/SHA2568c94011d048053eca5963ce1df0ea8562ad9f171d6409323578720b5de2e7fe8;
+proof1668байт/SHA256e504b66a0427be48efd3e85c05249112dfde98e621af96a0bb7ccbe01faf963a.
+Writer43cad и payload producerab92 различены. Отрицательный350 и неизвестная
+причина его namespace assertion сохранены. Native21/P8 ещё не приняты.
+Компактные подлинные документы — Attempts/control-progress357; карты/ZIP — .15E.
