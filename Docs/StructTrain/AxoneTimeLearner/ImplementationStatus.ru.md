@@ -1,3 +1,12 @@
+Срез8.12.2026,20:15UTC: P6g20 действительно закрыт: все10 ID совпали
+с authority319, все10 native/transport/reader flags=true и reader Job
+natural0/allclosed/noforce. Восемь Cal-accepted имеют317 окон,два
+диагностических283; диагностические не превращаются в classifier accepted.
+Main180/260 full; с local50 всего230/310 full,+10partial,+70open.
+См. ClosedMainGroup20-20261208.ru.md и raw closed-main-g20 receipt.
+Source readers398/399 приняты13+13 checks; full actual Native23 ещё не прочитан.
+Контроллер396 с исходными PID/FT ждёт host slot; повтор регистрации запрещён.
+
 Срез8.12.2026,20:11UTC: lifecycle reader399 принят13/13 source checks,
 natural0/allclosed/noforce48.585с. Own-feedback398 ранее принят13/13.
 Это два необходимых компонента полного Native23 reader; реальные23 ещё
