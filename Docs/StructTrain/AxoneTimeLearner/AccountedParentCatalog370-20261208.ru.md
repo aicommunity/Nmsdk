@@ -70,3 +70,23 @@ peer_main_queue.py3935/e2fc4a65. Их исходные каталоги не м�
 физику или алгоритм: это прежний код планировщика и его валидации.
 Повторная попытка имеет отдельные source/output/owner/Job/META02.
 20 tests и чтение сохранённых родителей ещё не приняты.
+## Фактическая квалификация370-02
+
+На .15 Root594307346/Binb342d402 прошли20/20 без пропусков. Проверены
+все10 настоящих сохранённых post-Cal binding capsules367 и10 сохранённых
+численных составных g00. Исторические runtime captured_failed9/unknown1
+и false Test/classifier g06 сохранены. Настоящая живая319 отклонена по
+read-only handle с исходным PID/creation. Весь Job завершился natural0/
+allclosed без force за43,4681946с. SDK686 и исходные capsules неизменны;
+compiler, модель, Train, Cal, Native и численные аудиты не повторялись.
+
+Proof837байт/SHA256
+22cdd1f79f3aea60721cdc01b13445091beb898ccda53d0ad027370a54a02ccf,
+owner1225байт/SHA256
+f6dbabd4ead93761d4cd2b062b6fc499778f116fbfbf72ee5c3229183ade0088
+и настоящий журнал20 tests сохранены в Attempts/accounted-catalog370-accepted-02.
+Предыдущий отрицательный370-01 остаётся отдельно. Синтетическая fixture310
+не является реальным каталогом; actual_310_collector_typed_runtime_handoff_
+and_cpp_route_still_required=true. Вызов handoff по настоящему закончённому
+каталогу, ветвь sealer этого реального комплекта и C++ runtime ещё не проверены.
+Полные научные P7/P8 и основная P6 не объявляются завершёнными.
