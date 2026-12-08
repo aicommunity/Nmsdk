@@ -895,4 +895,5 @@ INSTANTIATE_TEST_SUITE_P(P4Main,AxoneMainStudy,::testing::ValuesIn(MainAxoneIds(
 #include "../Support/AxoneMainPhysicalRecovery.inc"
 #include "../Support/AxoneTrainedArborTransfer.inc"
 #include "../Support/AxoneRobustnessWindow.inc"
+#include "../Support/AxoneRetainedPostCalColdImport.inc"
 #include "../Support/AxoneTrainedArborGrowth.inc"

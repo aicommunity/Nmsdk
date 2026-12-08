@@ -1,3 +1,9 @@
+[Импорт359](RetainedPostCalImport359-20261208.ru.md): подготовлены Python-reader,
+C++ validator и настоящий cold-import recorder всех10 g06. Девять захваченных
+runtime и неизвестный69 сохраняются раздельно. До Native нужны18 Python
+проверок, actual10/C++18 metadata refusals, затем полный TU/runtime и реальный
+cold import. Общий accounted catalog310/16740 и научный допуск ещё обязательны.
+
 [Состояния post-Cal358](RetainedPostCalState358-20261208.ru.md): приняты20/20
 проверок, включая настоящие закрытые документы355 и все10 g06 родителей.
 На .15 порождены10 воспроизводимых state configs и index; Job естественный
