@@ -1,0 +1,126 @@
+{
+  "kind": "axone_P8_closed_evaluation27_physical_reading_source",
+  "schema_version": 1,
+  "root_commit": "22d4c1dc73172fc459027c32cd2b7d16a13e9627",
+  "bin_commit": "2b65c54441356fa18fb51c7ffce430234a1ae945",
+  "archive_primitive_root": "3ac76dc98329add901a867baf29ae702ead54c88",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading441/read-evaluation-native441.py",
+  "entry_record": {
+    "sha256": "e7a6a76bd4fe5dae2a82914b4f30223edd4a99e22fe7170f53934000f2bb33ec",
+    "bytes": 13322
+  },
+  "files": [
+    {
+      "name": "read-evaluation-native441.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading441/read-evaluation-native441.py",
+      "bytes": 13322,
+      "sha256": "e7a6a76bd4fe5dae2a82914b4f30223edd4a99e22fe7170f53934000f2bb33ec"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "independent_evaluation_case_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/independent_evaluation_case_reading.py",
+      "bytes": 14390,
+      "sha256": "248e8dcb07a699f515253aa8158ed0af73832115af72df23ed1b02752c9f46fb"
+    },
+    {
+      "name": "joint_calibration_observation.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/joint_calibration_observation.py",
+      "bytes": 9133,
+      "sha256": "06d87d5507f83ed023244ab98e579a414fd1ab1e40ff3313fa8d22064de2c41c"
+    },
+    {
+      "name": "durable_arbor_store_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/durable_arbor_store_reading.py",
+      "bytes": 17566,
+      "sha256": "a65149f564275ee50c00e4cb15d4ea07b3bb445c5be293ed9cfddf893b56ff67"
+    },
+    {
+      "name": "readiness21_closed_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/readiness21_closed_reading.py",
+      "bytes": 11270,
+      "sha256": "7e683766457f7c00e14e141e67e07154240416b310a249a61e204f056a8e234d"
+    },
+    {
+      "name": "scoped_native_process_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/scoped_native_process_reading.py",
+      "bytes": 6460,
+      "sha256": "422084cf248139373d685809e2f68a4e03bc5572a2987e1776625a972cc83016"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 31933,
+      "sha256": "fe8268c65c2ce384242331bc546881b3d6b078c86b9664809f091cdda71f4efc",
+      "source_commit": "3c054b1aa13182a8afb0d99f3c4603c349a8d5a6"
+    },
+    {
+      "name": "qualified_archive_primitives.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/store5_archive_reading.py",
+      "bytes": 31723,
+      "sha256": "fabb5f1cc29edb4a5d2ee151f56f3a47a35dbcb55470e843cf5bfefb78e4a5d0",
+      "source_commit": "3ac76dc98329add901a867baf29ae702ead54c88"
+    }
+  ],
+  "packs": [
+    {
+      "name": "current-root.pack",
+      "repository_path": "",
+      "bytes": 5840708,
+      "sha256": "00b3dd7318e596ab9fafd103a2af1e2d6748d76e247a2cc1f15ab3f6618a01d5",
+      "finite_named_files": 2319,
+      "descendant_trees": 202,
+      "objects": 2522,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualified417-root.pack",
+      "repository_path": "",
+      "bytes": 37503,
+      "sha256": "88908b5302b8ce9d158adb2a5b803671d3818231176421b6c0a56c724d3f0d9d",
+      "finite_named_files": 1,
+      "descendant_trees": 3,
+      "objects": 6,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "current-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20218,
+      "sha256": "d4da9265f347a2258703b7ee280a05bd7f55bf14ac97e9d6f1b7891eb794382d",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualified422-archive-root.pack",
+      "repository_path": "",
+      "bytes": 37111,
+      "sha256": "fdfb394a495b34f07bcf13bed83cf89f5c5897751d0151a4ea0f5f4ae391937e",
+      "finite_named_files": 1,
+      "descendant_trees": 3,
+      "objects": 6,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-closed-independent-evaluation27-reading-v1.json",
+  "policy_record": {
+    "sha256": "6c605ac9929061658d40e8af9e30806ff0d083bc0305f249ef0926a4a338dee6",
+    "bytes": 6507
+  },
+  "packet_verification": {
+    "name": "isolated-packet-verification.json",
+    "bytes": 1904,
+    "sha256": "581bad3a400b58bfc8760b8920788d00b79ae4b64470fb3bf59744be823eb796"
+  }
+}

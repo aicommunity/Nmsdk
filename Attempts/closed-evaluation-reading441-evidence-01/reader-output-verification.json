@@ -1,0 +1,2384 @@
+{
+  "allocation": {
+    "actual_bytes": 5904083,
+    "capacity_registry_changed_by_reader": false,
+    "complete": true,
+    "current_quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21604214952,
+      "reserved_bytes": 0
+    },
+    "pointer": {
+      "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "attempt_relative": "NativeChecks/independent-eval27-dbb6-c63c-n15-01",
+      "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "computer": "AQUA3060",
+      "file_count": 153,
+      "integrity": "two_equal_full_inventories",
+      "kind": "axone_server15_archive_pointer",
+      "manifest": {
+        "bytes": 40079,
+        "sha256": "fb5933d00bf7daa6b09c044bef07fe864903b688c3f2f73b226f339eb288ee8f"
+      },
+      "manifest_relative": "Seals/independent-eval27-dbb6-c63c-n15-01/manifest.json",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": {
+        "assertion_status": "passed",
+        "complete": true,
+        "native_checks_passed": true,
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "cooperative_capture": "completed",
+          "execution": "completed",
+          "runtime_provenance": "loaded_files_captured",
+          "validity": "valid"
+        },
+        "role": "native",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "total_bytes": 5904083,
+      "volume_serial": "CC129017"
+    },
+    "registry_read_only": true,
+    "requested_bytes": 6442450944,
+    "state": "committed",
+    "ticket_record": {
+      "bytes": 769,
+      "sha256": "1e5e90694eb74b8e832a0d86a781ceb4078c5fed2085a54317c998257b796721"
+    },
+    "token": "688f65b2-2588-43a0-8186-2de11de8c77d"
+  },
+  "archive_bytes": 5904083,
+  "archive_files": 153,
+  "base_sdk_unchanged": true,
+  "capture": {
+    "boundary_files": 46,
+    "complete": true,
+    "cooperative_handshake_bound": true,
+    "declared_runtime_files_not_observed": [
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\boost_atomic-vc143-mt-x64-1_92.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\boost_chrono-vc143-mt-x64-1_92.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\boost_container-vc143-mt-x64-1_92.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\boost_date_time-vc143-mt-x64-1_92.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\gmock.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\gmock_main.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\gtest_main.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\libcurl.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\p8-evaluation438-build-02\\runtime\\z.dll"
+    ],
+    "declared_runtime_files_observed": 9,
+    "lifetime_loader_closure_attested": false,
+    "node_file_existence_checked_on_server15": false,
+    "observed_files": 46
+  },
+  "classification_evaluated": false,
+  "compiler_executed": false,
+  "complete": true,
+  "declared_physical_cases": 9,
+  "engineering_execution": {
+    "classification_evaluated": false,
+    "engineering_gate_accepted": true,
+    "execution_junit_consistent": true,
+    "full_P8_accepted": false,
+    "independent_reading_complete": true,
+    "models_executed_by_reader": false,
+    "original_models_executed": true,
+    "original_native_checks_passed": true
+  },
+  "engineering_gate_accepted": true,
+  "external_kernel_handle_retained_by_this_reader": false,
+  "finished": true,
+  "full_P8_accepted": false,
+  "immutable_archive_checked_twice": true,
+  "independent_physical_reading_complete": true,
+  "junit": {
+    "all_tests_passed": true,
+    "complete": true,
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 27,
+      "failed_test_ids": [],
+      "observed": 27,
+      "sha256": "c521a4c4d5466bb1485eeada6418fe627f7c3a8eb9ba2d2c0b52e7c011e411b4"
+    },
+    "status": "complete"
+  },
+  "models_executed": false,
+  "mutation_controls": {
+    "bytes": 927,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-reading441-01\\mutation-controls.json",
+    "sha256": "5739267c7c49e30dc6f20c515d4d3f39bee7d95553335de4b9187b8815f05d50"
+  },
+  "native_repeated": false,
+  "original_controller_and_qualified_archive_AST_bound": true,
+  "physical_cases": [
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 3,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "not_applicable",
+        "source_profile_full_image_persisted": false,
+        "windows": [
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "b185c6c3691ee0a2491f3713319d9af2b69596674b334ae974d72431515f1dc9",
+              "every_native_frame_compared": true,
+              "rows": 601,
+              "scalars": 9015,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 0,
+            "partial": false,
+            "store": {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38391,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 0,
+              "phase": "IndependentTest",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "20a67969ffd8bd3b7476517e1ac95905e573bbd720f313bc9b62ff79b7d43c42",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "e84100af15160ea8739416eae7a856f6427f824402d4408078613413473f58c1",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f827f010d9d1cdf0902eb36e06fd534fc1246d9549cd08b9cd9ffbfed4394ac6",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "20a67969ffd8bd3b7476517e1ac95905e573bbd720f313bc9b62ff79b7d43c42",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "3fff3d31e10bc9c9e568f8c503e1cb1b91607dd9e0109e9a34da88f76ade8695",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f827f010d9d1cdf0902eb36e06fd534fc1246d9549cd08b9cd9ffbfed4394ac6",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "1844906d14443c410af1487a42549623f540cf2f31d25289a0d52e8dd0cbd662"
+              },
+              "reference": "54896dbed0d1ea90f4272dc381cb559e9b45d7a841dcf884fdd2815618d5b7b6",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 553255
+            }
+          },
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "b1a6cd956e27e62d67ac79ede85f38164638ee9bf2379fefc04f01653dc9def4",
+              "every_native_frame_compared": true,
+              "rows": 601,
+              "scalars": 9015,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 1,
+            "partial": false,
+            "store": {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38238,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 1,
+              "phase": "IndependentTest",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "20a67969ffd8bd3b7476517e1ac95905e573bbd720f313bc9b62ff79b7d43c42",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "aef8c23e81e7f672420b60f37eef98ba63f380efc678d325ef2435750ef9e980",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f827f010d9d1cdf0902eb36e06fd534fc1246d9549cd08b9cd9ffbfed4394ac6",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "20a67969ffd8bd3b7476517e1ac95905e573bbd720f313bc9b62ff79b7d43c42",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "727e2eae2c05b9564d12e1803d1306791858f712c3b6511d235ff0d3dcea2bf0",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f827f010d9d1cdf0902eb36e06fd534fc1246d9549cd08b9cd9ffbfed4394ac6",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "1844906d14443c410af1487a42549623f540cf2f31d25289a0d52e8dd0cbd662"
+              },
+              "reference": "b0591e186fd9380b3656f85004f9e8191020948b9e6c6f3a4920c4d71e891428",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 553251
+            }
+          },
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "edede46894292a810b5564236fc8cee7ec83e8e6d1d97b63f8b67ab3c9d745bb",
+              "every_native_frame_compared": true,
+              "rows": 601,
+              "scalars": 9015,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 2,
+            "partial": false,
+            "store": {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38658,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 2,
+              "phase": "IndependentTest",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "20a67969ffd8bd3b7476517e1ac95905e573bbd720f313bc9b62ff79b7d43c42",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "e17aeb077b0e21491e7c44d1aa5ec4c4da7d8eee66a3d584ea4534ec4e6a4ef0",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f827f010d9d1cdf0902eb36e06fd534fc1246d9549cd08b9cd9ffbfed4394ac6",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "20a67969ffd8bd3b7476517e1ac95905e573bbd720f313bc9b62ff79b7d43c42",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "353f3a940bab423aa59167e52fba7cdd4a87d4908205e20d2e8c7dd2520a21b0",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f827f010d9d1cdf0902eb36e06fd534fc1246d9549cd08b9cd9ffbfed4394ac6",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "1844906d14443c410af1487a42549623f540cf2f31d25289a0d52e8dd0cbd662"
+              },
+              "reference": "ecedc449992d1a0d1a9fa809a96958c8fcbfa22be31c54e3fd22ed6e0e98929b",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 553259
+            }
+          }
+        ]
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.TwoRecipientsCaptureFullPacketsWithoutThresholdEdits"
+    },
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 3,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "not_applicable",
+        "source_profile_full_image_persisted": false,
+        "windows": [
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "32cb35364a9ea472b4444eed4ebd14f2390ebd3ec022fea55ddec0df6c65300a",
+              "every_native_frame_compared": true,
+              "rows": 601,
+              "scalars": 59499,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 0,
+            "partial": false,
+            "store": {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 264067,
+              "full_P8_accepted": false,
+              "members_read": 17,
+              "models_executed": false,
+              "ordinal": 0,
+              "phase": "IndependentTest",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 9616,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "7ee2ee729cefff9c4e85a30adcbbbdc6f83c432806f8ca116baf8b515531671d",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r10": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "2eea3aa1717ead88a8814fcbbbf44c345a377034d5c7094217b1954c114ffb3b",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r11": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "757314ca4973fa72e3f1164890e21e78eefd7e1f5fee547403f300cf2c724adb",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r12": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "c5df6f5290e106c645067ec03ddd66b442db717a3c775716ea6114cd06a15a21",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r13": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "3be1748c7cb8da639a56474fe412f4f2062a2b1a4ef7187056d4a7ac4c6e1204",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r14": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "b830b6769a4941109f05c7af96f657abce03a13bb1bf441ab6b8d00a93ff1265",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r15": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "69e6f30cd0ead68aba25574d4211e3655c12588c84f8f50722e7e9b894cea744",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r16": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "0e3811d3e18d92012be8c5de5766daa54858f19a989be650673f3a4e4cbae6fe",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "aa2bb0f9f68a3ade317c2b5fa101137eff1e5f0e46084ecad9a9e1940759a518",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r3": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "f2d01ad955530ccb41bcd78a4abbbcb0bd1cb6b8b84bd21c710427e3e8874541",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r4": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "36a486d6e4d92f9cfda4f52141285fde1e2413bf2fad8ff0d67f70698431579b",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r5": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "3e232e0248c528b34df3a72a415bd995526d1580e52ed449bd79222b4288ff56",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r6": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "44bce8a82022c271d9a01483c008d758fa0cee3e305db2a86a14be16944f6dc7",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r7": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "4a6d62ae40b0a3222b171039512885304fb59815816c008ab95f11dd268e4c26",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r8": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "ced42e79201a5b4d8edccb9a78f333f011f2f90a517b267623df788355d45563",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r9": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "eb4f3ce07484f368fa5cf1b6bf66e9ea61285b42190631a4d7d0c8eeb49c5ea7",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "66d409a0844ccd56b44102cc44aa1c48b91788a149e838614e86cc465a7ee4a4"
+              },
+              "reference": "5172408a3548e86bac5331e0d9e566c99314578ba4cb7b6a3aa1636e8be12270",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 3129491
+            }
+          },
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "b7c48c32a317d06a152b4bbbe5bec30b35c13b2e6e0e3b67de9c750e34b2b652",
+              "every_native_frame_compared": true,
+              "rows": 601,
+              "scalars": 59499,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 1,
+            "partial": false,
+            "store": {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 262827,
+              "full_P8_accepted": false,
+              "members_read": 17,
+              "models_executed": false,
+              "ordinal": 1,
+              "phase": "IndependentTest",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 9616,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "201f850302390984a57fcac076f83d79ac5d598d0741a009c19db67b281d0d6c",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r10": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "842bb72bda1a4f3e32f23b7ac6a4f66fc5bea0b4af488f1ce252e880e944c584",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r11": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "a11bec693f0e54d36697310946cf2ea0995ab9d6ce4be8a3622d3306fd35fccd",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r12": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "0075f312338e0e3ebec7af8fa7112c24a8a12780cb4466e547ec4f6037382ce6",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r13": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "e9e02a7ad789e67f99688d9c59cf9a8ea9e0270af389608a0c62529fae257adc",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r14": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "fe42cf3d9a91545af0a1a0d382de6bee08f44af0c904d9b70c680432e5e29ac9",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r15": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "2a1ebb85d63cce7bbdef3f9c5cb71e35cba8c5ed6709e26fab07f2f4a1216c34",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r16": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "69722ea4023cab3557ab37f7f9db31e617fb9934e4e0c9c871d11799411fdadb",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "c33f246f58fe96a7f259bcbc2330dc839f06da1248907d6b8d1de2ab01632cd1",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r3": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "799d906525249bd4ffc92531cab838e2e44e6d70d1eba5c0c08f5e4d5e42dabc",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r4": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "d8b70b67ead4f7172a64d378fe0a061d7335008f8cb583f23592de678418ef65",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r5": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "621b60eb3ae4b82b582b1a3c029ba6ddc7e8c0123bbc64468923821d5aba01c8",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r6": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "18add936e1131502509f109b1a08a463d6b6f75030853e1d079626dd7f3b9a43",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r7": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "f8e07a83f797772ba12c4d1988d7c9015d80bedc5b7605acae73cdbad6103237",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r8": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "6d2f74a84b8082ce0c7e23850465b5aedf824871f7df484cfcefc5f213f5e13c",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r9": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4005
+                    ],
+                    "observation_sha256": "2e93054c374213a897754a295bed6fbc187fa0968c4736e1b2a325ca1311bdd6",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      200
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.0045950794355955615,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "66d409a0844ccd56b44102cc44aa1c48b91788a149e838614e86cc465a7ee4a4"
+              },
+              "reference": "f2e87ad573b11f246eb717f95a0be9fbd90cf6a7fe84a7cdbfacd731bd30bc81",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 3129403
+            }
+          },
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "94fdb0f64abc82d295ce9ac8758d52941bb649be118722e397093010c55e44df",
+              "every_native_frame_compared": true,
+              "rows": 601,
+              "scalars": 59499,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 2,
+            "partial": false,
+            "store": {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 266203,
+              "full_P8_accepted": false,
+              "members_read": 17,
+              "models_executed": false,
+              "ordinal": 2,
+              "phase": "IndependentTest",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 9616,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "5c3ca1bc2ef2c15f7149f729d50406db289ee24997eb7e07d28b03a72751cbd1",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r10": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "f2b604eef80775a38e35e386898c19b0cf22506fcba32a206485428450c290b4",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r11": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "d8edb20c7fbfcd3a291ae48cba09ce138799344879197ca8a600d52a28c1b70e",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r12": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "f318a3e6169426fa7169bc5847e7eb280d96998c8361eb8c03361ab663e6b35c",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r13": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "d94d41f6fabdeb6f4eed29aa0385abe8f24db8206b67fae180bd7252b33495d4",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r14": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "9e4cad6d6d4033ae63ac44e2d17aad71ff32dcea054c9fe3afe107e9897ab95d",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r15": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "a4eab268efbcf6e14472ea0ffe4e335c8c621e01d4c34e786baa3e93fddb5338",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r16": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "cd7b4d73661bb1e470c1d973bb751d818c566a07666a2ddf35af36e0824c1cbf",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "fff34e88841f971c357cce2996cd7a86e24729847d6597c5b03104f9fe34a23d",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r3": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "9c35342b9a5ac06fbf77fdda521464b9cd459b17a76cf59c989ba78fb2fb69dc",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r4": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "ac1f5ca10f3621531c685f2b14cc6c6a56ab6492d4ecbe4855d0f5f451b17218",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r5": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "864313a983d6bc0fc545212effc75258db1d13e20f955fd7d847329bc2ebf010",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r6": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "5f40d17f1873190a01d0041f53bb3243bec77dccd6f36c0d12c68ee97f1e9fde",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r7": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "b31dd6d6585178720528702c6d56d0c5fabcfb453a45bc13d58ece67593a74ec",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r8": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "83d2dc6e1c02502d72ea826e24eabe72ff23ed72657d046fab1a04b2222f7d7b",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r9": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a76d9a66a5b2050d8f8274d8ffdcfb6fd0c5451b09fdff36f1c4efe8509f1895",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.721
+                    ],
+                    "observation_sha256": "fe3706a0ce475e709c9dace26ce85faa2b8ac059cc81d16cf68eb713e787af83",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "f34ca5708f101e53697c6440f44cd818157eecc2930043798082c4c03a728c87",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      240
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004591190725529604,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "66d409a0844ccd56b44102cc44aa1c48b91788a149e838614e86cc465a7ee4a4"
+              },
+              "reference": "463c4c13167773e4378e23eb4a124aa0198b2b09cc732afa8fb0e9f1375e0195",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 3129481
+            }
+          }
+        ]
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.SixteenRecipientsShareOneCalculationPerTick"
+    },
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 0,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "compiled_source_and_junit_only",
+        "source_profile_full_image_persisted": false,
+        "windows": []
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.RejectsForeignFrozenReceiverBeforeCalculation"
+    },
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 1,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "compiled_source_and_junit_only",
+        "source_profile_full_image_persisted": false,
+        "windows": [
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "b185c6c3691ee0a2491f3713319d9af2b69596674b334ae974d72431515f1dc9",
+              "every_native_frame_compared": true,
+              "rows": 601,
+              "scalars": 9015,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 0,
+            "partial": false,
+            "store": {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38244,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 0,
+              "phase": "IndependentTest",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "9305867da24fb1fa0ff36b7017380d7bdde062a82e109c8bb3e5c1a5b510cef1",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "f5d44e122ff406bb446e555466af1ad106e8d996b13e56e48e3916cd3cf542be",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "e4788d512e0f566ff97ce188042640b8ed20f10c63d2fa140a58da7698a73b32",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "9305867da24fb1fa0ff36b7017380d7bdde062a82e109c8bb3e5c1a5b510cef1",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "4c75276b2c629879d8cabed5284912d4577409d14d9bf21327bc7e87fed4bd61",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "e4788d512e0f566ff97ce188042640b8ed20f10c63d2fa140a58da7698a73b32",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "9a9b7445d72a10310d57650f8344d51af985583c3a6510b1365c55c6cc2b5f15"
+              },
+              "reference": "33d2bea21d3169b93c726002205ed1df70536a760131623e109d7d2c9b1b5eb6",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 550287
+            }
+          }
+        ]
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.RejectsThresholdMutationBetweenWindows"
+    },
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 1,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "compiled_source_and_junit_only",
+        "source_profile_full_image_persisted": false,
+        "windows": []
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.RequiresWholeRootResetAfterQueue"
+    },
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 1,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "compiled_source_and_junit_only",
+        "source_profile_full_image_persisted": false,
+        "windows": [
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "827a4a991b8cd401de9827f0a5ef4a6d43c1773708a484e075f7d3e8a24b820a",
+              "every_native_frame_compared": true,
+              "rows": 6,
+              "scalars": 90,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 0,
+            "partial": true,
+            "store": {
+              "calibration_loadable": false,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 14835,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 0,
+              "phase": "IndependentTest",
+              "physical": {
+                "complete": false,
+                "full_native_frames_read": 0,
+                "incomplete_capture_retained": true,
+                "physical_binding_complete": false
+              },
+              "reference": "428a28654d432312a17693c4ab9780a4bfb17361f9ffaeb7b76021cc12afcd0b",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 347358
+            }
+          }
+        ]
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.PersistsPartialWindowWithoutAdvancingThePhase"
+    },
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 1,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "compiled_source_and_junit_only",
+        "source_profile_full_image_persisted": false,
+        "windows": []
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.RejectsSwappedSourcePacketBeforeCapture"
+    },
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 0,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "compiled_source_and_junit_only",
+        "source_profile_full_image_persisted": false,
+        "windows": []
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.RejectsChangedGeneratorAmplitude"
+    },
+    {
+      "complete": true,
+      "physical": {
+        "classification_evaluated": false,
+        "complete": true,
+        "declaration_count": 1,
+        "dynamic_checkpoint_attested": false,
+        "engineering_only": true,
+        "full_P8_accepted": false,
+        "refusal_cause_evidence": "compiled_source_and_junit_only_for_old_binding_refusal",
+        "source_profile_full_image_persisted": false,
+        "windows": [
+          {
+            "dense": {
+              "complete": true,
+              "csv_sha256": "b185c6c3691ee0a2491f3713319d9af2b69596674b334ae974d72431515f1dc9",
+              "every_native_frame_compared": true,
+              "rows": 601,
+              "scalars": 9015,
+              "terminal_and_neuron_events_reconstructed": true
+            },
+            "ordinal": 0,
+            "partial": false,
+            "store": {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38375,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 0,
+              "phase": "ColdTargetReplay",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "c49875de1c71f7842a3938b787b31773721be33bde45feccd8bc5e0ee46346b9",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "6c985222acb2cc3dcd19ef5fe4d6f2f82525ad4cdddf1f1cf8932c5ed1bd293c",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "6079c7d26045a3e39fabb7df234bff80749569dc7562232b82ba6f22021509e0",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "c49875de1c71f7842a3938b787b31773721be33bde45feccd8bc5e0ee46346b9",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "30a56654c1176946a8dd3443c9738d1b960047721d0543c785febc6dc09f140f",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "6079c7d26045a3e39fabb7df234bff80749569dc7562232b82ba6f22021509e0",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "c70f8e69f9cd6fc46aa761b81f102546f71f8580dabdb883e123c367d6789384"
+              },
+              "reference": "90f6e11b6f3ed53aec14558fb37bcc637bbad734951e377d6e67e200557150d9",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 552198
+            }
+          }
+        ]
+      },
+      "test_id": "AxoneArborIndependentEvaluationCheck.ColdImportUsesNewBindingsAndTheSameFrozenImages"
+    }
+  ],
+  "process": {
+    "actual_pid": 18420,
+    "all_processes_closed": true,
+    "complete": true,
+    "creation_filetime": "134412976935165062",
+    "exact_runtime_and_process_records_bound": true,
+    "execution": "completed",
+    "full_P8_accepted": false,
+    "junit_and_scientific_windows_verified_by_this_component": false,
+    "loaded_module_capture_verified_by_this_component": false,
+    "native_executed_by_reader": false,
+    "native_limits": {
+      "maximum_processes": 16,
+      "maximum_wall_seconds": 3600,
+      "memory_bytes": 6442450944
+    },
+    "physical_runtime_bytes_verified_by_this_component": false,
+    "returncode": 0,
+    "unforced": true
+  },
+  "producer_root": "22d4c1dc73172fc459027c32cd2b7d16a13e9627",
+  "pure_design_cases": 18,
+  "scientific_P8_accepted": false,
+  "unchanged_archive_primitives": [
+    "need",
+    "private",
+    "record",
+    "read",
+    "bound",
+    "member",
+    "snapshot",
+    "allocation"
+  ]
+}
