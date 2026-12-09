@@ -80,7 +80,9 @@ def own_binding():
          policy['compiler_execution_allowed'] is False and policy['model_execution_allowed'] is False and
          policy['full_scientific_P7_admitted'] is False and policy['scientific_recipes']==66,
          'published_readonly_policy')
-    return dict(root_commit=source['root_commit'],bin_commit=source['bin_commit'],entry=dict(path=str(path),**record(path)),
+    actual_entry=Path(__file__).resolve(strict=True)
+    return dict(root_commit=source['root_commit'],bin_commit=source['bin_commit'],entry=dict(path=str(actual_entry),**record(actual_entry)),
+                source_file=dict(path=str(path),**record(path)),
                 source_descriptor=dict(path=str(OWN/'source.json'),**record(OWN/'source.json')),
                 policy=dict(path=str(OWN/'protocol.json'),**record(OWN/'protocol.json')))
 
