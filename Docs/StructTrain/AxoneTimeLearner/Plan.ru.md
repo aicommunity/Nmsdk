@@ -1,3 +1,5 @@
+9.12.2026UTC: Подготовлен strict typed decoder442 JSON→AxoneArborEvaluationConfig и6 новых pure C++ checks,безмоделей/архивногоadmission. Требуются .15 compile/native6,real400 request bridge иполныйscientific case runner/матрица. 440/441 приняты;P7/434/436 live. См. P8ScientificEvaluationDecoder442-20261209.ru.md.
+
 9.12.2026UTC: Independent441 принятnatural0/19.127с:все153 files5904083B,9physical scopes/8full+1partial окна,4814 shared ticks/34858full+12partial frames/223662CSV scalars,6corruptions rejected. Source/runtime/quantity/capture/JUnit/архив проверены;12raw вGit. Engineering27 принят,scientific400/P7/интеграция остаются. См. P8IndependentEvaluationNativeReading441-20261209.ru.md.
 
 9.12.2026UTC: Подготовлен441 independent reader дляclosed440/27:full sealed bytes/quantity/source/process/capture/9physical store+dense и6 actual-data corruption controls;partial6 не становится Test. Native/compiler/старые suites не повторяются. AST/actual reading ещё нужны;scientific400/P7/интеграция остаются. См. P8IndependentEvaluationNativeReading441-20261209.ru.md.
