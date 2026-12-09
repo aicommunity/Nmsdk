@@ -1,7 +1,7 @@
 9.12.2026UTC: whole Store5 reader421/422 source-приёмка завершена
 как11 retained tests421+1 targeted422,без повторного full12-run.
 Initial421 negative: FileNotFoundError при263character fixture path и
-LongPathsEnabled0; source/model не выполнялись. Original owner/proof/log
+LongPathsEnabled0; Native/модели/compiler не запускались. Original owner/proof/log
 сохранены. На.15 DWORD0→1, без reboot/остановки/рестартов задач.
 Новый Python1564/FT134412622245044548 выполнил исходный target:
 natural0/valid/allclosed/noforce66.599с, production/test bytes неизменны.
