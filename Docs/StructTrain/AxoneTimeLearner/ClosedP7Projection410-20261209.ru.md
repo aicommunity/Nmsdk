@@ -1,3 +1,23 @@
+Квалификация410 принята9.12.2026UTC:15/15,0failures/errors/skipped,
+natural0/valid/allclosed/noforce50.1743897с,
+FT134412503600157049→134412504101111775.
+Root794429b092006d542f864c5db9c5762145e6895d,
+Bindbd455978757715ff1a77872186275892f071a07.
+Proof921B SHA56729eb0250db9154f7992cc29bdeac3e70b782a68c815cc0fb4f53fc620251f;
+owner1250B SHA9ba4e31ebb5545c3614ff4658444a54a77b724c9300396d979745e19e56a1846.
+10raw receipts11061B;manifest4264B
+SHAc111c4172d55f2ce02b5698c3aff04122504ad3fbd1b887fb053a683870a6616.
+SDK686 неизменен; прежние source suites/compiler/Native/model не повторялись.
+
+Квалификация проверила full-cardinality tiny fixture35601 и отказ на последнем
+member, точное происхождение original407, pre/post write boundary и запрет
+публикации после изменения входа. Настоящий407 marker пока отсутствует;
+projection в квалификации не читался и derivative не создавался. Сохранены
+Git tree IDs двух полных Scripts scopes для будущего actual controller.
+Принята только source orchestration; собственная actual регистрация410,
+настоящий closed407 и полный source readback/derivative ещё требуются.
+
+
 # Производная конфигурация P7 только после закрытия исходного407
 
 Подготовка9.12.2026UTC. Новый код ещё не проверен на .15. Действующие

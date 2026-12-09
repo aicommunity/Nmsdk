@@ -1,3 +1,16 @@
+Срез9.12.2026UTC:410 closed-source orchestration принята15/15,natural0/
+allclosed/noforce50.174с. До первого write проверяются оригинальные closed407
+publication/owner/workerFT/proof, все35601 конфигов и настоящий closed375
+catalogue/handoff. Квалификация использовала только tiny fixture полного
+размера, source SDK686 неизменен, compiler/Native/model не запускались.
+Обработчик следующего metadata-only derivative использует неизменённый408
+constructor;33858 scientific files/16740conditions/310parents сохраняются,
+300numeric/10partial и false полного P6 не повышаются. Actual регистрация,
+реальный407 пакет/derivative и их Bin публикация ещё нужны; затем execution
+SDK/runtime,actual1+10/peer admission, вся P7/P8/интеграция/чистая
+воспроизводимость/научный отчёт. См. ClosedP7Projection410-20261209.ru.md.
+
+
 Срез9.12.2026UTC:409 common corpus принят12/12,natural0/allclosed/noforce
 43.129с. Для первого full bound P7 подготовлен единый immutable C:\Projects
 путь .15/.14/.8 по Bin/attempt, проверяются полные bytes/inventory и внешний
