@@ -22,7 +22,7 @@ FILES=('run_robustness_control_controller.py','run_robustness_control_slot.py',
 PHASES=('preflight','control','aggregate','postflight')
 QUALIFIED_TEST_CASES=21
 GIB=1024**3
-LIMITS={'preflight':(GIB,16,3600),'control':(26*GIB,128,391000),
+LIMITS={'preflight':(GIB,16,3600),'control':(26*GIB,64,391000),
         'aggregate':(4*GIB,32,5400),'postflight':(3*GIB,16,7200)}
 
 
@@ -71,7 +71,7 @@ def plan(before, source_binding, python):
         'control':dict(entry=str(root/(SCRIPTS+'run_robustness_control_controller.py')),
             arguments=['--source-root',str(root),'--data-root',str(D),'--runtime',str(guard.bridge.ARTIFACT_RUNTIME),
                        '--cache',before['input_references']['cache']['path'],'--root-commit',ctx['execution_root']],
-            memory_bytes=24*GIB,maximum_processes=96,maximum_wall_seconds=216600),
+            memory_bytes=24*GIB,maximum_processes=64,maximum_wall_seconds=216600),
         'aggregate':dict(entry=str(root/(SCRIPTS+'run_robustness_control_aggregate.py')),
             arguments=['--source-root',str(root),'--data-root',str(D),'--execution-pointer',str(execution),'--analysis-number','1'],
             memory_bytes=3*GIB,maximum_processes=16,maximum_wall_seconds=3900)}
@@ -82,14 +82,14 @@ def plan(before, source_binding, python):
         execution_root=ctx['execution_root'],control_family=family,controlled_condition_id=condition,
         original_execution_pointer=str(execution),original_analysis_pointer=str(aggregate),
         source_binding=copy.deepcopy(source_binding),commands=commands,phases=list(PHASES),
-        permanent_claim_directory=str(C/'p7-recovered-control452-claims-v1'/family),
+        permanent_claim_directory=str(C/'p7-recovered-control453-claims-v1'/family),
         control_counts=dict(serial=1,parallel=10,scientific_primary_replicates=0),
         automatic_native_retry_allowed=False,scientific_P7_admitted=False)
 
 
 def phase_paths(phase):
     need(phase in PHASES,'known_phase')
-    prefix='p7-recovered-control452-'+phase
+    prefix='p7-recovered-control453-'+phase
     return dict(source=str(C/(prefix+'-source-01')),owner=str(C/(prefix+'-owner-01/result.json')),
         job=str(C/(prefix+'-job-01')),output=str(D/'Reviews'/(prefix+'-01')))
 

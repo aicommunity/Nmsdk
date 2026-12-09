@@ -21,9 +21,9 @@ D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 CACHE=C.parent/'nmsdk-axone-timelearner'
 BASE=C.parent/'nmsdk-axone-sdks/686dbaf1'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
-ENTRY={'preflight':'prepare-recovered-p7-control452.py','control':'run-recovered-p7-control452.py',
-       'aggregate':'aggregate-recovered-p7-control452.py','postflight':'read-recovered-p7-control452.py'}
-LIMITS={'preflight':(1024**3,16,3600),'control':(26*1024**3,128,391000),
+ENTRY={'preflight':'prepare-recovered-p7-control453.py','control':'run-recovered-p7-control453.py',
+       'aggregate':'aggregate-recovered-p7-control453.py','postflight':'read-recovered-p7-control453.py'}
+LIMITS={'preflight':(1024**3,16,3600),'control':(26*1024**3,64,391000),
         'aggregate':(4*1024**3,32,5400),'postflight':(3*1024**3,16,7200)}
 TREES={'Scripts/StructTrain/AxoneTimeLearner':'56eabfdfa6e783e172d514bd23e579268942c138',
        'Scripts/StructTrain/TimeLearner':'157a8b40b502ad46a979c2006601d86af0692eaf'}
@@ -66,7 +66,7 @@ def load(name,path):
 
 
 def locations(phase):
-    stem='p7-recovered-control452-'+phase
+    stem='p7-recovered-control453-'+phase
     return C/(stem+'-source-01'),C/(stem+'-owner-01'),C/(stem+'-job-01'),D/'Reviews'/(stem+'-01')
 
 
@@ -121,7 +121,7 @@ def imports(own_dir,execution):
 
 
 def qualifications(policy,own_dir,io,guard,phase):
-    assert policy['expected_recovered_tests']==10
+    assert policy['expected_retained_tests']==10 and policy['new_budget_tests']==2
     for name,expected in (('guard425',22),('caller426',21)):
         q=policy['qualifications'][name];owner=io.bound(q['owner']);proof=io.bound(q['proof'])
         assert owner['complete'] and owner['finished'] and guard.natural(owner['owned_job'])
@@ -130,19 +130,33 @@ def qualifications(policy,own_dir,io,guard,phase):
         assert proof['models_executed'] is False and proof['compiler_executed'] is False
         if name=='caller426':assert proof['source_tests']==dict(tests_run=21,failures=0,errors=0,skipped=0)
     if phase=='preflight':
+        unstarted=io.bound(policy['unstarted_control_owner'])
+        assert unstarted['finished'] and not unstarted['complete'] and 'owned_job' not in unstarted
+        assert unstarted['error'].rstrip().endswith('RuntimeError: owned_worker_process_limit')
+        assert not (C/'p7-recovered-control452-control-job-01').exists()
+        prior=policy['retained_preflight'];prior_owner=io.bound(prior['owner']);prior_proof=io.bound(prior['proof'])
+        assert prior_owner['complete'] and prior_owner['finished'] and guard.natural(prior_owner['owned_job'])
+        assert prior_owner['verification']==prior['proof'] and prior_proof['complete'] and prior_proof['finished']
+        assert prior_proof['source_qualification']==dict(source_tests=dict(tests_run=10,failures=0,errors=0,skipped=0),old_source_suites_repeated=False)
+        prior_source=io.bound(prior['source'])
+        assert prior_source['root_commit']=='6b918603f679917efb9f5a4a604d738410374231'
+        for name in ('p7_recovered_control_runtime_guard.py','p7_recovered_control_runtime_bridge.py','test_p7_recovered_control.py'):
+            old=next(row for row in prior_source['files'] if row['name']==name)
+            assert record(own_dir/name)=={key:old[key] for key in ('bytes','sha256')}
         os.environ['AXONE_P7_RECOVERED_POLICY']=str(own_dir/'protocol.json')
-        tests=load('targeted_recovered_P7_controls',own_dir/'test_p7_recovered_control.py')
+        tests=load('targeted_supported_P7_budgets',own_dir/'test_p7_control_supported_budget.py')
         suite=unittest.defaultTestLoader.loadTestsFromModule(tests)
         out=locations(phase)[3]
         with (out/'new-source-tests.log').open('x',encoding='utf-8') as stream:
             result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
         counts=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped))
         save(out/'source-test-counts.json',counts)
-        assert counts==dict(tests_run=10,failures=0,errors=0,skipped=0)
-        return dict(source_tests=counts,old_source_suites_repeated=False)
+        assert counts==dict(tests_run=2,failures=0,errors=0,skipped=0)
+        return dict(source_tests=counts,retained_source_tests=prior_proof['source_qualification']['source_tests'],old_source_suites_repeated=False)
     paths=locations('preflight');owner=io.json(paths[1]/'result.json');proof=io.bound(owner['verification'])
     assert owner['complete'] and owner['finished'] and guard.natural(owner['owned_job']) and proof['complete'] and proof['finished']
-    assert proof['source_qualification']==dict(source_tests=dict(tests_run=10,failures=0,errors=0,skipped=0),old_source_suites_repeated=False)
+    assert proof['source_qualification']==dict(source_tests=dict(tests_run=2,failures=0,errors=0,skipped=0),
+        retained_source_tests=dict(tests_run=10,failures=0,errors=0,skipped=0),old_source_suites_repeated=False)
     assert proof['policy_record']==policy['_policy_record']
     return proof['source_qualification']
 
@@ -171,7 +185,7 @@ def previous(phase,policy,plan,before,io,op,recipe):
 
 def claim(plan,phase,policy):
     parent=Path(plan['permanent_claim_directory'])
-    assert parent.parent==C/'p7-recovered-control452-claims-v1'
+    assert parent.parent==C/'p7-recovered-control453-claims-v1'
     parent.mkdir(parents=True,exist_ok=True)
     assert parent.resolve(strict=True)==parent and not parent.is_symlink() and not parent.is_junction()
     path=parent/(phase+'.json')
