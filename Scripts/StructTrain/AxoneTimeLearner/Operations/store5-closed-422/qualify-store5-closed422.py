@@ -116,12 +116,9 @@ def worker():
         assert previous_owner['verification']==policy['rejected421_proof']
         assert previous_proof['source_tests']==dict(tests_run=12,failures=0,errors=1,skipped=0)
         target='test_full_case_reading_rejects_onset_only_fixture_and_accepts_exact_pulse_width'
-        statuses=re.findall(r'^(test_[A-Za-z0-9_]+) \([^\\r\\n]*\) \\.\\.\\. (ok|ERROR)$',
-                            previous_log.read_text(encoding='utf-8'),re.MULTILINE)
         # Match literal dots; this qualification never runs the eleven old tests.
-        if not statuses:
-            statuses=re.findall(r'^(test_[A-Za-z0-9_]+) \([^\r\n]*\) \.\.\. (ok|ERROR)$',
-                                previous_log.read_text(encoding='utf-8'),re.MULTILINE)
+        statuses=re.findall(r'^(test_[A-Za-z0-9_]+) \([^\r\n]*\) \.\.\. (ok|ERROR)$',
+                            previous_log.read_text(encoding='utf-8'),re.MULTILINE)
         assert len(statuses)==12 and len(dict(statuses))==12
         assert dict(statuses)[target]=='ERROR' and sum(status=='ok' for _,status in statuses)==11
         for name in ('store5_archive_reading.py','test_store5_archive_reading.py'):
