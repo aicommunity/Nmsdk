@@ -103,6 +103,8 @@ def production_delta(own, policy):
     expected = ['M\tScripts/StructTrain/AxoneTimeLearner/bound_p7_authoring.py']
     changed = git(GIT, CACHE, 'diff', '--name-status', frozen, own['root_commit'], '--', *(names+cpp)).decode().splitlines()
     assert changed == expected, changed
+    timeline_tree = git(GIT, CACHE, 'rev-parse', frozen+':Scripts/StructTrain/TimeLearner').decode().strip()
+    assert git(GIT, CACHE, 'rev-parse', own['root_commit']+':Scripts/StructTrain/TimeLearner').decode().strip() == timeline_tree
     records = {}
     for name in names+cpp:
         old = git(GIT, CACHE, 'show', frozen+':'+name)
@@ -120,6 +122,7 @@ def production_delta(own, policy):
     result = dict(complete=True, frozen_execution_root=frozen, current_root=own['root_commit'],
         declared_python_files=len(names), declared_cpp_files=len(cpp), changed_production_paths=expected,
         unchanged_full_admission_functions=list(unchanged), records=records,
+        unchanged_TimeLearner_scripts_tree=timeline_tree,
         entire_Scripts_trees_claimed_equal=False, models_executed=False)
     save(OUT/'qualified-production-delta.json', result)
     return result
