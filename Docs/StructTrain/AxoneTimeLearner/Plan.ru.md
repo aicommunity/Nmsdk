@@ -1,3 +1,18 @@
+Срез9.12.2026UTC: originalNative396 закрыт;22/23 JUnit cases прошли, один
+TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates имеет6
+EXPECT_TRUE observation_valid=false. Повтор Native/Train запрещён.
+Отдельный actual413 reader завершён natural0/allclosed/noforce90.10с:
+154файла/103014695B, два inventories равны, volume/runtime/source/quantity
+проверены,45 loaded files rehashed, SDK686 неизменен. Models=null сохранён.
+Физическая приёмка пока false: настоящий Save использует AxoneNativeProbe/
+test_name, compositor ожидал JUnit suite; lifecycle reader ошибочно требует
+int wall вместо реального backend float28800.0. Это отдельные ошибки чтения;
+исходный модельный отказ остаётся. Следующая414 исправляет только reading,
+без старых suites/Native/compiler. Original413/396/404 receipts сохранены.
+P6/407/410 и полный объёмP7/P8/Store5/интеграции сохраняются.
+См. Native23ActualReading413-20261209.ru.md.
+
+
 Срез9.12.2026UTC:412 artifact source принят по retained16/16 и новым4/4,
 без повторения прежних tests. Whole01 честно process_error из-за ошибочного
 разбора конечного LF response-файла; архив сохранён. Whole02 natural0/

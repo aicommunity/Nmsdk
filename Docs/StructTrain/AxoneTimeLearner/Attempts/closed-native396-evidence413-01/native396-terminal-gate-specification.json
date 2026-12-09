@@ -1,0 +1,40 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "expected_test_ids": [
+    "AxoneArborCalibrationProjection.ExcludesOtherRecipientsTargetsForEveryRoster",
+    "AxoneArborCalibrationProjection.RejectsUndeclaredTestRow",
+    "AxoneArborCalibrationProjection.RejectsTargetAsItsOwnFoil",
+    "AxoneArborCalibrationProjection.RejectsDuplicatePhysicalTicks",
+    "AxoneArborCalibrationProjection.RejectsRepeatedPacketUnderAnotherId",
+    "AxoneArborCalibrationProjection.RejectsIncompletePacket",
+    "AxoneArborCalibrationProjection.RejectsReorderedCommonFoils",
+    "AxoneArborCalibrationProjection.RejectsDuplicateRecipient",
+    "AxoneArborCalibrationProjection.RejectsMissingDurableSink",
+    "AxoneArborCalibrationProjection.RejectsMissingOriginalObservationReader",
+    "AxoneArborCalibrationProjection.RejectsIncompleteCharacterizationBudget",
+    "AxoneArborCalibrationProjection.RejectsNonfiniteThresholdBounds",
+    "AxoneArborThresholdCalibrationCheck.OneRecipientUsesTheSamePrimaryCalProjection",
+    "AxoneArborThresholdCalibrationCheck.TwoRecipientsShareOneActualWindow",
+    "AxoneArborThresholdCalibrationCheck.FourRecipientsPreserveEveryPrimaryProjection",
+    "AxoneArborThresholdCalibrationCheck.EightRecipientsKeepSeparateThresholdDecisions",
+    "AxoneArborThresholdCalibrationCheck.SixteenRecipientsRetainOnePrimaryMatrixAtATime",
+    "AxoneArborThresholdCalibrationCheck.MissingWholeRootResetFailsBeforeCalculation",
+    "AxoneArborThresholdCalibrationCheck.StoredObservationMutationCannotSelectAThreshold",
+    "AxoneArborThresholdCalibrationCheck.OmittingAPhysicalRecipientFailsBeforeMutation",
+    "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+    "AxoneArborInterleavedTrainingCheck.ActiveReceiverFeedbackCausesPhysicalDelayUpdatesWithoutTeacher",
+    "AxoneArborInterleavedTrainingCheck.TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 28800,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 6442450944
+  },
+  "runtime_manifest": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-backend395-03\\runtime.json",
+  "schema_version": 7,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\686dbaf1",
+  "worker_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\native-worker.lock"
+}
