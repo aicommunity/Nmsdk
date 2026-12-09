@@ -400,6 +400,11 @@ def build(own, policy, output, executable, cache, source_closure):
     if split_mode:
         assert policy.get('full_bound_build_allowed') is True, 'bound_build_not_admitted'
         assert 'retained_preparation' not in policy, 'bound_scope_requires_fresh_preparation'
+    location=dict(directory=output/'source',external_to_build_output=False,contract=None)
+    if split_mode or policy.get('common_corpus') is not None:
+        from p7_common_corpus import plan as corpus_plan, preflight as corpus_preflight
+        location=corpus_plan(own,policy,selected,output)
+        corpus_preflight(location)
     admitted = resource_admission(output)
     output.mkdir(exist_ok=False)
     base = Path(policy['sdk']); build_dir = Path(policy['build'])
@@ -412,7 +417,7 @@ def build(own, policy, output, executable, cache, source_closure):
     if 'retained_preparation' in policy:
         scope, root_scope, bin_scope = retained_preparation(own, policy, output, executable, cache, before)
     else:
-        scope = output/'source'; scope.mkdir()
+        scope = location['directory']; scope.mkdir()
         source_bridge(executable, {k: Path(v) for k, v in policy['source_sdks'].items()}, output/'source-bridge.json')
         cpp_root=selected['cpp_root_commit'] if selected else own['root_commit']
         root_scope = materialize(executable, cache, cpp_root, 'Tests/Integration', scope)
@@ -426,6 +431,11 @@ def build(own, policy, output, executable, cache, source_closure):
     else:source_origin=None
     save(output/'extension-source-files.json', dict(root=root_scope, Bin=bin_scope),
          maximum=32*1024**2 if selected else 8*1024**2)
+    common_inventory=None
+    if location['external_to_build_output']:
+        from p7_common_corpus import inventory as common_corpus_inventory
+        common_inventory=common_corpus_inventory(location,root_scope,bin_scope)
+        save(output/'common-corpus-binding.json',common_inventory)
     listing=None
     if selected:
         from p7_build_listing import plan
@@ -540,7 +550,12 @@ def build(own, policy, output, executable, cache, source_closure):
     assert all(record(scope/'Bin'/name) == ref for name, ref in bin_scope.items())
     assert record(build_dir/'CMakeCache.txt') == profile['cache_record']
     assert source_closure(base) == before
-    assert sum(p.stat().st_size for p in output.rglob('*') if p.is_file()) <= policy['maximum_output_bytes']
+    if common_inventory is not None:
+        assert common_corpus_inventory(location,root_scope,bin_scope)==common_inventory
+        from p7_common_corpus import total_output_bytes
+        combined_output_bytes=total_output_bytes(output,common_inventory)
+    else:combined_output_bytes=sum(p.stat().st_size for p in output.rglob('*') if p.is_file())
+    assert combined_output_bytes <= policy['maximum_output_bytes']
     return dict(kind='axone_composite_native_test_extension_build', complete=True,
                 root_commit=own['root_commit'], bin_commit=own['bin_commit'],
                 compiled_base_root=policy['compiled_base_root'], base_sdk_unchanged=True,
@@ -550,6 +565,7 @@ def build(own, policy, output, executable, cache, source_closure):
                 full_P7_accepted=False, global_accounted_catalog_supplied=False,
                 linked_cold_import_cases=len(observed), potential_units='arbitrary_model_units',
                 compiled_test_source_origin=source_origin,
+                materialized_source_directory=str(scope),common_corpus=common_inventory,
                 linked_bound_p7_inventory=inventory if listing else None,
                 initial_resource_admission=admitted,
                 executable=dict(path=str(exe), **record(exe)), compile_result=compiled,
