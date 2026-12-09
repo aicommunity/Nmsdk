@@ -96,19 +96,24 @@ def admit_artifact(manifest, admission, build, *, base_flags, supervisor, compil
     need(build['kind'] == 'axone_composite_native_test_extension_build' and build['complete'] is True and
          build['finished'] is True and build['compiled_base_root'] == full.BASE_ROOT and
          build['models_executed'] is False and build['model_calculate_calls'] == 0 and
-         build['test_bodies_executed'] is False and build['scientific_P7_admitted'] is False,
+         build['test_bodies_executed'] is False and build['scientific_P7_admitted'] is False and
+         build['training_performed'] is False and build['calibration_performed'] is False and build['full_P7_accepted'] is False,
          'closed_full_build_scope')
     listed = build['linked_bound_p7_inventory']
     need(listed['complete'] is True and listed['scientific_cases'] == 16740 and listed['control_cases'] == 11 and
          listed['total_cases'] == 16751 and listed['test_bodies_executed'] is False, 'full_bound_ids')
     root,bin_head = full.commit(build['root_commit']),full.commit(build['bin_commit'])
+    cpp = build['compiled_test_source_origin']
+    need(root != full.BASE_ROOT and cpp['cpp_root_commit'] == '4bd84ca765e4967d3cc3cab9c016a2702af1ff8e' and
+         cpp['cpp_tree_oid'] == '7be5429f03512cf3de779e35a6e3b6aa5f4e2719' and cpp['control_root_commit'] == root and
+         cpp['bin_commit'] == bin_head and cpp['frozen_cpp_scope_reused'] is True, 'frozen_compiled_cpp_origin')
     source = manifest['source_closure']
     execution = build['execution_source_identity']
     need(set(source) == {'root','Bin',*full.LIBRARIES} and
          all(row['status'] == '' and (name == 'root' or row['recorded_gitlink'] == row['head'])
              for name,row in source.items()) and source['root']['head'] == root and source['Bin']['head'] == bin_head and
          all(source[name]['head'] == value for name,value in full.LIBRARIES.items()) and
-         execution['execution_root'] == root and execution['bin_commit'] == bin_head and
+         execution['execution_root'] == root and execution['bin_commit'] == bin_head and execution['compiled_base_root'] == full.BASE_ROOT and
          execution['execution_source_closure'] == source and execution['compiled_library_links'] == full.LIBRARIES and
          execution['full_current_sdk_rebuilt'] is False and admission['execution_source_identity'] == execution,
          'exact_execution_source_and_six_library_links')

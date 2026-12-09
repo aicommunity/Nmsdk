@@ -9,8 +9,7 @@ Run-Server15NativeGate создаёт axon_engineering_native_gate с други
 набором служебных flags; оба fingerprint сохраняются и независимо проверяются.
 Совпадение или различие этих SHA само по себе не связывает physical content.
 
-Новый pure component проверяет full listing16740+11, исходный EXE394-independent
-full411, точный runtime roster EXE/INI/qt.conf/DLL с relative paths,
+Новый pure component проверяет full listing16740+11, исходный EXE первой полной сборки411, точный runtime roster EXE/INI/qt.conf/DLL с relative paths,
 источник execution root/Bin и все6 library linksSDK686(Pulse a4ea, не d497),
 physical compiler/backend records, все base CMake flags и только заранее
 объявленные role-specific flags, compiled common corpus path и Qt config.

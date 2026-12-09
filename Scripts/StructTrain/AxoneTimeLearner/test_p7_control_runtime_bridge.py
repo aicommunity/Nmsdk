@@ -86,11 +86,12 @@ class P7ControlRuntimeBridgeTests(unittest.TestCase):
         self.assertTrue(bridge.gate_binding(ctx,gate(ctx),ctx['runtime_inventory'])['complete'])
 
     def test_partial_listing_or_model_executing_build_cannot_supply_context(self):
-        for mode in ('listing','model','artifact'):
+        for mode in ('listing','model','artifact','cpp_origin'):
             m,a,b,args = fixture()
             if mode == 'listing':b['linked_bound_p7_inventory']['scientific_cases'] = 54
             elif mode == 'model':b['model_calculate_calls'] = 1
-            else:a['models_executed'] = True
+            elif mode == 'artifact':a['models_executed'] = True
+            else:b['compiled_test_source_origin']['cpp_tree_oid'] = '0'*40
             with self.assertRaises(ValueError):bridge.admit_artifact(m,a,b,**args)
 
     def test_all_six_library_links_are_bound_including_frozen_pulse_version(self):
