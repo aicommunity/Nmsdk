@@ -1,3 +1,11 @@
+9.12.2026UTC: в дочерней429 реализован AxoneArborIndependentEvaluation,
+пассивный исполнитель замороженных Test/historical/cold фаз с общим источником,
+внешним durable store, проверкой fingerprints и27 новыми C++ fixtures.
+Серверная /Zs qualification ещё не выполнена;27 тел/модели не запускались.
+Старые428 tests/генерация и373/388/394 builds не повторяются.
+Далее новая compilation/runtime/actual27 и полноценная научная матрицаP8.
+См. P8NativeIndependentEvaluation429-20261209.ru.md. P6/P7 продолжаются.
+
 9.12.2026UTC: P8 independent evaluation428 source принят14/14 новых checks,
 natural0/allclosed/noforce437.694с. Все400 деклараций70410576B воспроизведены
 дважды и опубликованы в Bin161c4c52. Отдельный publication reader проверил
