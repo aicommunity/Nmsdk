@@ -1,3 +1,5 @@
+9.12.2026UTC: Whole442 codegen принятnatural0/998.914с,2TU0/link0/list6,92старыхobjs сохранены;443 source принят10/10 natural0/93.694с,400panels/1920requests/807inputs74049309B. 57raw receiptsвGit. ТелаNative6/real freeze/scientific cases400/P7/интеграция остаются. См. P8ScientificEvaluationDecoder442-20261209.ru.md иP8NativeEvaluationRequestBridge443-20261209.ru.md.
+
 9.12.2026UTC: Подготовлен443 actual400 source→typed request bridge,10 новых checks/1920 phase requests,уникальные cold ordinals;физическийfreeze/Cal не заявлены. 442 compile2/link/list6 уже0,wholeJob live. AST/actual443,artifact/Native6,scientific cases/P7/интеграция остаются. См. P8NativeEvaluationRequestBridge443-20261209.ru.md.
 
 9.12.2026UTC: Подготовлен strict typed decoder442 JSON→AxoneArborEvaluationConfig и6 новых pure C++ checks,безмоделей/архивногоadmission. Требуются .15 compile/native6,real400 request bridge иполныйscientific case runner/матрица. 440/441 приняты;P7/434/436 live. См. P8ScientificEvaluationDecoder442-20261209.ru.md.

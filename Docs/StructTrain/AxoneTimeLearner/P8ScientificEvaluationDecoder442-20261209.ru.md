@@ -54,3 +54,25 @@ MSVC header dependencies сверяются с Git и замороженнымSD
 закрытия≤1800с. Каждый успешно созданныйobj иEXE сохраняется немедленно;
 ошибка последующего оформления не разрешает его пересборку.
 Источник/конфиг уже вGit;AST/upload/actual запуск ещё требуются.
+
+## Закрытая первая сборка
+
+9.12.2026 UTC: controller297733cd/Pulsee9d93b80/Binca7760f0,
+descriptor5366B/SHA8a97f3e565b18df30996ad81aa4acf4e640f8e06fb89b36267e402fd5a7973b5.
+Перед отправкой7 полных scopes проверены изолированно;4 Python AST на .15.
+TaskAX442-First-Evaluation-Decoder-Codegen-n15-01 зарегистрирован один раз.
+
+Worker14008/creation134412998566885432/exit134413008555929681:
+natural0/valid/allclosed/noforce998.9143448с. Толькоdecoder иновый
+отдельныйtestTU скомпилированы0/0;линковка0,список6 подтверждён.
+Все92 прежнихобъектов438 сохранены;всего94 link inputs.
+Реальные643 materialized Git blobs,включая640 прежнихи3 новых,
+а также consumed headers повторно сверены. Тела6 тестов ещё не исполнялись.
+
+Proof4064B/SHA256
+23a0a76894615f1f460e09b340e3030e68efaa85cb5f173bb845eac352679ea5.
+44raw494256B+manifest17412B/SHA256
+103abbf2a1fdfc4737ad9e1750e3de21fd3f968bb90223e66d581b42d77bb73d
+сохранены в Attempts/closed-evaluation-decoder442-evidence-01 корня/Bin.
+Новыйobj/EXE не пересобирать ради оформления. Далее runtime artifact
+admission ипервыйNative6;научнаяфизика400 этимне выполнена.
