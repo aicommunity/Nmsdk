@@ -121,6 +121,29 @@ def library_packet(source,head,label,maximum):
     return package,len(ids)
 
 
+def measured_git_scope(repository,head,scopes=None):
+    arguments=['ls-tree','-r','-l','-z',head]
+    if scopes is not None:arguments+=['--',*scopes]
+    raw=git(GIT,repository,*arguments);assert 0<len(raw)<=32*MIB
+    count,total=0,0
+    for item in raw.split(b'\0'):
+        if not item:continue
+        header,name=item.split(b'\t',1);mode,kind,oid,size=header.decode().split()
+        assert kind=='blob' and mode in ('100644','100755','120000') and len(oid)==40
+        length=int(size);assert 0<=length<=64*MIB
+        total+=length;count+=1
+    if scopes is not None:
+        # Cone checkout includes ordinary root files in addition to directories.
+        top=git(GIT,repository,'ls-tree','-l','-z',head)
+        for item in top.split(b'\0'):
+            if not item:continue
+            header,name=item.split(b'\t',1);mode,kind,oid,size=header.decode().split()
+            if kind=='blob':
+                length=int(size);assert 0<=length<=64*MIB
+                total+=length;count+=1
+    return dict(commit=head,files=count,Git_blob_bytes=total,scopes=scopes)
+
+
 def physical_inventory(root,maximum):
     rows={};total=0
     for directory,dirs,names in os.walk(root,followlinks=False):
@@ -152,7 +175,12 @@ def worker():
         assert inputs_owner['verification']==p['inputs446']['proof'] and inputs['qualified_dependency_records']==79
         assert inputs['actual_source_quotas']['measured_common_source_bytes']==147811791
         target=C.parent/'nmsdk-axone-sdks'/own['root_commit'][:8]
-        assert not target.exists() and shutil.disk_usage(target.parent).free>=5*GIB and shutil.disk_usage(D).free>=64*GIB
+        assert not target.exists() and shutil.disk_usage(target.parent).free>=7*GIB and shutil.disk_usage(D).free>=66*GIB
+        source_plan={'root':measured_git_scope(CACHE,own['root_commit'],p['root_sparse_scopes']),
+                     'Bin':measured_git_scope(CACHE/'Bin',own['bin_commit'],p['bin_sparse_scopes'])}
+        source_plan.update({name:measured_git_scope(BASE/name,head) for name,head in links.items()})
+        assert sum(row['Git_blob_bytes'] for row in source_plan.values())<=p['maximum_working_source_bytes']
+        save(OUT/'measured-sdk-source-plan.json',source_plan)
         root_packages=[OWN/row['name'] for row in own['packs'] if row.get('execution_snapshot_role')=='root']
         bin_packages=[OWN/row['name'] for row in own['packs'] if row.get('execution_snapshot_role')=='Bin']
         assert root_packages and bin_packages
@@ -176,7 +204,7 @@ def worker():
         assert source_closure(target)==execution and source_closure(BASE)==before
         state.update(complete=True,producer_root=own['root_commit'],bin_commit=own['bin_commit'],
             execution_sdk=str(target),execution_source_identity=identity,independent_libraries=libraries,
-            working_source_files=inventory['file_count'],working_source_bytes=inventory['total_bytes'],
+            working_source_files=inventory['file_count'],working_source_bytes=inventory['total_bytes'],source_plan=source_plan,
             working_inventory=dict(path=str(OUT/'working-files.json'),**inventory_ref),temporary_library_pack_bytes=pack_bytes,
             all_eight_repositories_independent=True,source_closure_verified=True,
             library_physical_bytes_are_declared_Git_checkout_with_LF_policy=True,

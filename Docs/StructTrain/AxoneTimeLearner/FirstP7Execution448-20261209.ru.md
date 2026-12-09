@@ -22,7 +22,9 @@ stores и не имеет remotes; shallow boundary фиксирует толь�
 файлов. Политика LF относится к новой копии; побайтное равенство с прежними
 CRLF рабочими файлами не заявляется. Git heads и чистота проверяются явно.
 Лимиты: OwnJob2GiB/16process/7200с,2GiB working source и2GiB временных
-module packs; свободно минимум5GiB наC перед началом и64GiB наE.
+module packs; до копирования измеряются Git sizes всех восьми scope.
+Свободно минимум7GiB наC и66GiB наE перед началом; после отдельных
+module snapshots сохраняются минимум2GiB наC и64GiB наE.
 Compiler/models запрещены. Это копия исходников исполнения,не новая сборка SDK.
 
 ## Первый full bound build
