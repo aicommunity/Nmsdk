@@ -1,3 +1,18 @@
+Срез9.12.2026UTC: actual414 завершён natural0/allclosed/noforce108.24с;
+7/7 новых targeted tests,122 actual artifact paths связаны,unassigned0.
+Lifecycle/capture/Job/JUnit complete, два inventories154файла/103014695B
+равны,SDK686/quantity неизменны. Original396 отрицателен22/23,models=null.
+15/23 cases физически прочитаны;6Cal full_soma_roster и2 active-feedback
+physical_edit_resulting_revision пока требуют адресного reader415.
+Static source показывает NumSomaMembraneParts и nextafter при delay edit;
+нужно проверить реальный профиль/точные binary64 edits, не ослаблять hashes.
+Уr2 сохранено6 неоднозначных whole-burst observations, уr1 6valid; это
+содержательный отрицательный контроль, не потеря сырых данных.
+Все raw/negative receipts сохранены, старые suites/Native/Train/compiler
+не повторялись. Полные P7/P8/Store5/интеграция остаются.
+См. Native23RecordedLayout414-20261209.ru.md.
+
+
 Срез9.12.2026UTC: originalNative396 закрыт;22/23 JUnit cases прошли, один
 TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates имеет6
 EXPECT_TRUE observation_valid=false. Повтор Native/Train запрещён.
