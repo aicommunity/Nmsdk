@@ -1,3 +1,25 @@
+Принято9.12.2026UTC:12/12 новых проверок,0failures/errors/skipped,
+natural0/valid/allclosed/noforce43.1289173с,
+FT134412495654852854→134412496084729259.
+Rootddd914665b84419970826980c5143c38d1f84a6b,
+Bin2e6f519b31d422ab9ef56376a2e56cb81966439f.
+Proof950B SHA56deba53d200f38b75a934dc2fd77537fa7c43922743bf67d8a39e9193f148f9,
+owner1233B SHA49af7ee4a32e1cb2c8ea85cdc0cf5e55b8ac635f15ae475653a574302989155d.
+11raw receipts10922B,manifest4444B
+SHAbddb623a9d5ffadb44c95a8b6c79bb2fbe08a93e89b35e2e2e74a821a021ce65.
+SDK686 неизменен; старые suites/compiler/EXE/model не повторялись.
+
+Физический helper373 сверён по28418B/SHA2e12eca8...; AST девяти compiler/link
+functions и всего compile/link execution prefix идентичны. Изменения выбора
+source scope/materialization/listing отдельно сохраняются; эквивалентность
+всего нового builder не заявлена. Реальная read-only preflight C:\Projects
+прошла для qualification Bin, общий namespace не создан. Копии на .14/.8,
+численный peer admission, реальная bound data и actual1+10 этим не приняты.
+Следующие шаги: closed375/closed407, публикация исходного Bin и derivative408,
+явный execution root с шестью library links SDK686, первый full bound codegen,
+runtime/backend admission, затем actual1+10 и16740 научных партий.
+
+
 # Общий compile-time corpus для трёх Windows-узлов
 
 Подготовка9.12.2026UTC; новая квалификация ещё не выполнена. Действующие
