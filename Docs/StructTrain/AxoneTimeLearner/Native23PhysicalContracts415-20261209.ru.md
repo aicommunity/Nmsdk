@@ -1,3 +1,45 @@
+Actual415 закрыт9.12.2026UTC natural0/valid/allclosed/noforce101.9577777с,
+FT134412571061714729→134412572080623978. Source5fca645dff45f002b4ca661ec7f971832cb3521f,
+Bin9c67496b3cfd60f1e50b1c592f576f8a9e65b16e.
+10/10 новых targeted tests,0failures/errors/skipped; старые suites не повторялись.
+Proof894B SHAbb7c48f0f9600a0fc426f7479a82b60292090065aa22cb8eeb339a4c2184b9eb;
+reading60443B SHA29e7d97a0a17818bedd7df33551e97f76a7ff24f2aae30201d59f5afa7189325.
+Owner1227B SHA987c24c4c12b10c4fd29e848fe28fd1b9d01dcea2e0d555591b531665bc943fb.
+
+Archive154файла/103014695B прочитан двумя равными inventories; lifecycle/
+capture/loaded45/quantity/source binding подтверждены, SDK686 неизменен.
+Физически прочитаны18/23 cases: все3 own-feedback и mutation Cal теперь
+завершены в объявленной области доказательств. Exact native nextafter bits,
+model hashes, edits и peer transitions проверены; допуск на1ULP не вводился.
+
+Active1:r1 имеет6 valid windows,6origin,6/6delivered,4feedback edges,
+ненулевое предложение и1изменённый private step. Active2:r1 аналогичен;
+r2 имеет0 valid windows при12origin,12/12delivered,8feedback edges и1изменении.
+Таким образом собственная обратная связь и пластичность реально работают,
+но whole-burst criterion уr2 не выполнен. Native22/23 и fullP8=false сохранены.
+
+Остались5Cal случаев по native_cal_edit_observation_binding. Source review
+обнаружил, что AxoneArborRecognitionCapture::Revision — hash объекта
+{tree:tree_sha256,receiver:receiver_sha256,frequency_hz:2000}, а reader ошибочно
+сравнивал его с receiver_sha256 отдельно. Summary сохраняет threshold before/
+after images, journal и observations, но не tree fingerprint/image. Нельзя
+выдумать отсутствующий tree hash или объявить прямую привязку доказанной.
+
+Следующее адресное чтение должно раздельно подтвердить все доступные frames,
+proposal/response/journal и физическое изменение только LTZone.Threshold;
+временную согласованность composite revisions следует проверить отдельно.
+Полная независимая привязка receiver image к composite observation остаётся
+неподтверждённой без сохранённого tree fingerprint. Этот недостаток не
+закрывается повтором старого Native. Новые научные Cal будут использовать
+durable store с полными physical windows; Store5 ещё обязателен.
+
+11 raw receipts75276B;manifest4540B
+SHA79895cf71a09f1f1c1185dcc5e177fc085cc865fe097e00fe7600aa142b3c5ac.
+Original396/413/414/415 сохраняются, модели и compiler не повторялись.
+P6=260full/310+10partial+40pending по последнему закрытому учёту; остальная
+P7/P8/интеграция/воспроизводимость/научный отчёт остаются в полном объёме.
+
+
 # Физические контракты чтения Native23: soma2 и точная история delay
 
 Этап415 продолжает закрытый отрицательный414. Модели, archived CPP/JSON/CSV,
