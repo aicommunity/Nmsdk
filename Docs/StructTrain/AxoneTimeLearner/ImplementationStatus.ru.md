@@ -1,3 +1,15 @@
+9.12.2026UTC: P7 artifact→control runtime bridge424 принят17/17 новых tests,
+natural0/valid/allclosed/noforce40.285с,producer9ed2d9145/Bin1f471204.
+Проверены обе role identities, relative EXE/INI/DLL иqt.conf, compiled source/
+six library links/backend/compiler/base flags/corpus, loaded snapshots и
+все11 отдельных runtime copies. Старые suites/compiler/EXE/models не запускались,
+SDK686 unchanged. Это source qualification, actual412/1+10 ещё не выполнены.
+Далее operational binding до первого1+10 и после его полного independent
+aggregate, затем16740 scientific batches. Actual reader423 live ждёт417/418;
+P6/407/410 и старые builds не перезапускались.
+См. P7ControlRuntimeBridge424-20261209.ru.md.
+
+
 9.12.2026UTC: operational Store5 reader423 preflight принят
 natural0/valid/allclosed/noforce20.916с. Exact9 qualified modules/runtime397/
 original observer418 source и live parent5688/9984 checked; SDK686 unchanged.

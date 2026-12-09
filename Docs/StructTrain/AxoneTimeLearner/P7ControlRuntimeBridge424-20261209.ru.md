@@ -1,3 +1,40 @@
+Квалификация424 принята9.12.2026UTC:17/17 новых tests,
+0failures/errors/skipped,natural0/valid/allclosed/noforce40.285153с.
+Worker17700/FT134412641863983865→134412642266268264.
+Producer9ed2d9145b75cdf0faa928db2b68249c0f98c66b,
+Bin1f471204cb0297e3159d4796125ee63abfa0f259.
+Owner1278B SHA4f0b3e58e93990ac73f2fb5650b4d35d96f476713a104dfe67a8f550fbe68efc,
+proof657B SHA0a33cb6507740733ebb65c1460dad840d32e4e033b4c758b0be2e70e9805aae4.
+10raw receipts12433B;manifest4173B
+SHA80d2d94a6e22054a77eba5b403744581e29185e50205fd0cac78f9270fb07150.
+
+Перед fixture imports закреплены production dependencies. Прежние artifact
+fixture functions использованы как генераторы сериализованных документов;
+их TestCase/suites не исполнялись. Все17 tests новые, old_source_suites_repeated=false.
+SDK686 unchanged; frozen3ea producer files и qualified411/412 helper bytes
+проверены. Compiler/EXE/Native/model не запускались.
+
+Проверены разные role fingerprints без переписывания, exact relative DLL
+roster против SHA multiset, qt.conf вне legacy identity, six library links,
+frozen373 CPP origin, source/Bin/cache flags/backend/compiler/common corpus,
+явное loader environment, foreign DLL с тем же SHA, boundary/loaded
+несогласованность, все11 отдельных копий одной family и запрет неполного
+контроля. ConsoleEXE не добавлялся, runtime_execution_capsule не применялся.
+
+Это source qualification, не actual412 artifact admission и не1+10.
+Для operational425 ещё нужны bound closed412/411 owners/proofs, реальные
+rehash source/runtime/compiler/cache/qt.conf/common corpus до контроля,
+затем exact11 manifests/captures вместе с прежним independent aggregate.
+Нельзя считать file/metadata bridge подтверждением lifecycle/parity или
+scientific P7; новый component оставляет scientific_P7_admitted=false.
+
+Actual reader423 продолжает ждать оригинальные417/418; в04:31UTC его
+parent11672/worker8812 подтверждены kernel FT, phasewaiting_for_original417_
+and418_terminal_records. P6/407/410 и accepted builds не перезапускались.
+Вся матрица310/16740/1674, scientificP8/400Cal/transfer/growth, интеграция
+и финальный научный отчёт остаются.
+
+
 # Привязка full-P7 runtime412 к контролю1+10
 
 Разработка424: только source qualification17 новых тестов на .15.
