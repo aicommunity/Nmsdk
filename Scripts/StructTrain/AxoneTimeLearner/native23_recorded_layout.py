@@ -25,13 +25,15 @@ def recorded_names(file_names):
     return mapping
 
 
-def audit_recorded_cases(policy, file_names, load_json, load_csv, junit):
+def audit_recorded_cases(policy, file_names, load_json, load_csv, junit, *, native_runtime_profile=False):
     declaration(policy)
     mapping = recorded_names(file_names)
+    options = dict(native_runtime_profile=True) if native_runtime_profile else {}
     result = audit_cases(policy, list(mapping),
-        lambda name: load_json(mapping[name]), lambda name: load_csv(mapping[name]), junit)
+        lambda name: load_json(mapping[name]), lambda name: load_csv(mapping[name]), junit,**options)
     result['recorded_directory_layout'] = dict(
         kind='inherited_axone_native_probe', original_names_preserved=True,
         mapped_members=len(mapping), mapping=mapping,
-        junit_suite_names_unchanged=True, numerical_case_readers_unchanged=True)
+        junit_suite_names_unchanged=True, numerical_case_readers_unchanged=not native_runtime_profile,
+        actual_two_soma_and_exact_delay_profile=native_runtime_profile)
     return result

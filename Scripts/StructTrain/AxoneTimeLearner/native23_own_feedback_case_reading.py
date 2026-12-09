@@ -80,7 +80,7 @@ def delay_paths(count):
             for rid,prefix in [('r1','$.')]+([('r2','$.Train2_')] if count == 2 else [])}
 
 
-def delay_blueprint(baseline, ticks):
+def delay_blueprint(baseline, ticks, delay_values=None):
     value = copy.deepcopy(baseline['model'])
     paths = delay_paths(len(ticks))
     nodes = {n['path']: n for n in value['nodes']}
@@ -91,16 +91,41 @@ def delay_blueprint(baseline, ticks):
             expected[path[:-1]+'2'] = 4
     actual = {name for name,node in nodes.items() if 'DelayTime' in node['parameters']}
     need(actual == set(expected), 'complete_delay_node_roster')
+    if delay_values is not None:
+        need(set(delay_values) == actual, 'native_delay_value_roster')
     for name,tick in expected.items():
         p = nodes[name]['parameters']['DelayTime']
         scalar(p)
-        p['data']['value'] = struct.pack('>d',tick/2000.).hex()
+        seconds = tick/2000. if delay_values is None else number(delay_values[name])
+        if delay_values is not None:
+            need(math.floor(seconds*2000.) == tick, 'native_delay_value_tick')
+        p['data']['value'] = struct.pack('>d',seconds).hex()
     return value
 
 
-def audit_tree(snapshot, baseline, ticks):
+def initial_delay_values(baseline, ticks):
+    model(baseline)
+    need(baseline['model'] == delay_blueprint(baseline, ticks), 'declared_initial_delay_bits')
+    return {node['path']: scalar(node['parameters']['DelayTime'])
+            for node in baseline['model']['nodes'] if 'DelayTime' in node['parameters']}
+
+
+def advance_native_delays(values, rid, after_ticks, count):
+    """Exactly reproduce CommitProposedDelays, retaining unchanged binary64 bits."""
+    need(type(after_ticks) is list and len(after_ticks) == 2 and
+         all(type(tick) is int and 1 <= tick <= 1200 for tick in after_ticks), 'native_delay_candidate')
+    result = dict(values)
+    for path, tick in zip(delay_paths(count)[rid], after_ticks):
+        current = number(result[path])
+        if math.floor(current*2000.) != tick:
+            result[path] = math.nextafter(tick/2000., math.inf)
+        need(math.floor(result[path]*2000.) == tick, 'native_delay_candidate_readback')
+    return result
+
+
+def audit_tree(snapshot, baseline, ticks, delay_values=None):
     model(snapshot)
-    need(snapshot['model'] == delay_blueprint(baseline,ticks), 'physical_tree_readback_or_unowned_change')
+    need(snapshot['model'] == delay_blueprint(baseline,ticks,delay_values), 'physical_tree_readback_or_unowned_change')
 
 
 def source_profile(identity):
@@ -164,7 +189,7 @@ def audit_profile_document(value, ids, active):
              'control_profile_values')
 
 
-def audit_joint(rows, value, ids, packet, active, baseline, ticks, receiver_images):
+def audit_joint(rows, value, ids, packet, active, baseline, ticks, receiver_images, delay_values=None):
     rows_check(rows,3+6*len(ids))
     need(value['kind'] == 'axone_arbor_readout_check' and value['schema_version'] == 1 and
          value['capture_complete'] is True and value['samples'] == 601 and value['reasons'] == [] and
@@ -179,7 +204,7 @@ def audit_joint(rows, value, ids, packet, active, baseline, ticks, receiver_imag
          'joint_declared_packet_and_clock')
     need(onsets(rows,2) == expected and value['source_events'] == pulses(rows,2), 'joint_actual_source_events')
     need(value['tree_before'] == value['tree_after'], 'joint_tree_changed_during_window')
-    audit_tree(value['tree_before'],baseline,ticks)
+    audit_tree(value['tree_before'],baseline,ticks,delay_values)
     bindings = value['bindings']
     need(bindings['dataset'] == 'DatasetMatrix' and bindings['tree'] == 'Axon' and
          [r['id'] for r in bindings['receivers']] == ids, 'joint_physical_binding_roster')
@@ -199,8 +224,9 @@ def audit_joint(rows, value, ids, packet, active, baseline, ticks, receiver_imag
                 physical_images_unchanged=True,declared_boundary_name_projection_checked=True)
 
 
-def audit_case(case_name, file_names, load_json, load_csv):
+def audit_case(case_name, file_names, load_json, load_csv, *, native_delay_rounding=False):
     need(case_name in CASES and callable(load_json) and callable(load_csv), 'declared_case')
+    need(type(native_delay_rounding) is bool, 'native_delay_rounding_mode')
     count,active = CASES[case_name]
     ids = ['r'+str(i+1) for i in range(count)]
     names = set(file_names)
@@ -247,6 +273,7 @@ def audit_case(case_name, file_names, load_json, load_csv):
     latent = {rid:list(map(float,value)) for rid,value in ticks.items()}
     epochs = {rid:0 for rid in ids};local = {rid:0 for rid in ids};serial = {rid:0 for rid in ids}
     peer_serial = {rid:0 for rid in ids};revisions = {};descriptors = {};images = {};baseline = None
+    delay_values = None
     measured = {rid:dict(origins=0,delivered=[0,0],feedback_edges=0,nonzero_proposal=False,changed=0,
                         native_reported_valid_windows=0) for rid in ids}
     step_index = 0;open_actor = None;open_size = 0;step_edit = None
@@ -267,8 +294,10 @@ def audit_case(case_name, file_names, load_json, load_csv):
              value['capture_complete'] is True and value['packet_preserved'] is True, 'physical_probe_document')
         tree,receiver = value['tree_model_identity'],value['receiver_model_identity']
         model(tree);receiver_profile(receiver,active)
-        if baseline is None:baseline = tree
-        audit_tree(tree,baseline,ticks)
+        if baseline is None:
+            baseline = tree
+            if native_delay_rounding:delay_values = initial_delay_values(baseline,ticks)
+        audit_tree(tree,baseline,ticks,delay_values)
         if rid in images:need(receiver == images[rid],'frozen_receiving_bank_changed')
         else:images[rid] = receiver
         identity = value['identity'];source_profile(identity)
@@ -302,9 +331,11 @@ def audit_case(case_name, file_names, load_json, load_csv):
                  edit['before_revision'] == revision,'edit_learning_boundary')
             checked = audit_edit(edit,replay['increments_s'],ticks[rid],latent[rid],1200)
             need(edit['before_latent_ticks'] == latent[rid], 'fractional_history_changed_before_edit')
+            if native_delay_rounding:
+                delay_values = advance_native_delays(delay_values,rid,checked['after_ticks'],count)
             local[rid] += 1;ticks[rid] = checked['after_ticks'];latent[rid] = list(edit['latent_ticks'])
             epochs[rid] += int(checked['changed'])
-            after_descriptor = copy.deepcopy(identity);after_descriptor['tree_sha256'] = digest(delay_blueprint(baseline,ticks))
+            after_descriptor = copy.deepcopy(identity);after_descriptor['tree_sha256'] = digest(delay_blueprint(baseline,ticks,delay_values))
             revisions[rid] = digest(after_descriptor)
             need(edit['resulting_revision'] == revisions[rid], 'physical_edit_resulting_revision')
             m['changed'] += int(checked['changed']);m['nonzero_proposal'] |= replay['increments_s'][0] != 0.
@@ -330,7 +361,7 @@ def audit_case(case_name, file_names, load_json, load_csv):
                          transition['local_epochs'] == local[peer] and transition['latent_ticks'] == latent[peer] and
                          all(transition[f] is False for f in ('references_recaptured','learning_restarted','certificate_rewritten')),
                          'peer_algorithm_history_changed')
-                    descriptor = copy.deepcopy(descriptors[peer]);descriptor['tree_sha256'] = digest(delay_blueprint(baseline,ticks))
+                    descriptor = copy.deepcopy(descriptors[peer]);descriptor['tree_sha256'] = digest(delay_blueprint(baseline,ticks,delay_values))
                     revisions[peer] = digest(descriptor)
                     need(transition['after_revision'] == revisions[peer],'peer_physical_revision')
                 open_actor = None
@@ -352,11 +383,11 @@ def audit_case(case_name, file_names, load_json, load_csv):
              row['trial_id'] == 'packet_'+str(packet) and row['samples'] == 601 and row['observed_receivers'] == count and
              row['capture_complete'] is True and row['classifier_accepted'] is False, 'fresh_joint_report')
         stem = 'interleaved_joint'+str(packet)
-        joint.append(audit_joint(load_csv(stem+'.csv'),load_json(stem+'.json'),ids,packet,active,baseline,ticks,images))
+        joint.append(audit_joint(load_csv(stem+'.csv'),load_json(stem+'.json'),ids,packet,active,baseline,ticks,images,delay_values))
     conditions = {rid: (m['native_reported_valid_windows'] == 6 and m['origins'] > 0 and m['feedback_edges'] > 0 and m['nonzero_proposal'] and m['changed'] > 0)
                   if active else (m['native_reported_valid_windows'] == 6 and m['origins'] == m['feedback_edges'] == m['changed'] == 0 and not m['nonzero_proposal'])
                   for rid,m in measured.items()}
-    return dict(complete=True,case=case_name,receivers=count,active_control=active,
+    result = dict(complete=True,case=case_name,receivers=count,active_control=active,
                 physical_training_windows=6*count,fresh_joint_windows=count,samples_read=7*count*601,
                 measured=measured,measured_control_expectations=conditions,
                 all_control_expectations_met=all(conditions.values()),
@@ -364,3 +395,8 @@ def audit_case(case_name, file_names, load_json, load_csv):
                 prepared_and_attachment_archive_content_scope='caller_sealed_hash_only',
                 somatic_assignment_algorithm_independently_recomputed=False,classification_evaluated=False,
                 models_executed_by_reader=False,full_P8_accepted=False)
+    if native_delay_rounding:
+        result['exact_native_delay_bits_checked'] = True
+        result['final_delay_parameter_binary64'] = {
+            path: struct.pack('>d', seconds).hex() for path, seconds in delay_values.items()}
+    return result

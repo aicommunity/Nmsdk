@@ -314,7 +314,7 @@ def loaded_bytes(records):
 
 def read_closed_bundle(data_root,policy,*,owner_ref,pointer_ref,permanent_claim,witness_ref,
                        source_root,git_blob,gitlink,verify_runtime,source_closure,root_identity,
-                       case_directory_layout='declared_suite'):
+                       case_directory_layout='declared_suite',native_runtime_profile=False):
     """Operational read: two full inventories, read-only quantity, all23 cases.
 
     root_identity is the standard server15 volume check, never a JSON flag.
@@ -323,6 +323,8 @@ def read_closed_bundle(data_root,policy,*,owner_ref,pointer_ref,permanent_claim,
     """
     declaration(policy)
     need(case_directory_layout in ('declared_suite','inherited_axone_native_probe'), 'declared_case_directory_layout')
+    need(type(native_runtime_profile) is bool and
+         (not native_runtime_profile or case_directory_layout=='inherited_axone_native_probe'), 'native_runtime_profile')
     root_identity(data_root,policy['archive_id'])
     first = snapshot(data_root,policy,pointer_ref);attempt = first['attempt']
     owner,document = closed_owner(attempt,owner_ref,policy,pointer_ref)
@@ -365,8 +367,9 @@ def read_closed_bundle(data_root,policy,*,owner_ref,pointer_ref,permanent_claim,
     if case_directory_layout == 'inherited_axone_native_probe':
         from Scripts.StructTrain.AxoneTimeLearner.native23_recorded_layout import audit_recorded_cases
         case_reader = audit_recorded_cases
+    options = dict(native_runtime_profile=True) if native_runtime_profile else {}
     cases = case_reader(policy,names,lambda name:read(member(native,name)),
-                        lambda name:csv_rows(member(native,name)),junit_cases(gate/'native.xml'))
+                        lambda name:csv_rows(member(native,name)),junit_cases(gate/'native.xml'),**options)
     quantity_after = allocation(data_root,policy,first['pointer'],document['capacity_ticket'])
     # Other allocations may advance meanwhile; this immutable completed row may not.
     need({k:v for k,v in quantity_before.items() if k!='current_quantities'}==

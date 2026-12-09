@@ -24,10 +24,11 @@ EMPTY_GUARDS = frozenset(('MissingWholeRootResetFailsBeforeCalculation',
 MUTATION = 'StoredObservationMutationCannotSelectAThreshold'
 
 
-def native_design(count):
+def native_design(count, *, soma_channels=4):
     need(type(count) is int and count in (1, 2, 4, 8, 16), 'native_cal_roster')
+    need(type(soma_channels) is int and soma_channels in (2, 4), 'native_cal_soma_profile')
     return dict(run_id='joint_calibration_engineering', frequency_hz=2000, end_tick=600,
-                soma_channels=4, maximum_global_presentations=6,
+                soma_channels=soma_channels, maximum_global_presentations=6,
                 response_anchor='last_stimulus', response_begin_offset=0., response_end_offset=None,
                 reject_target_outside_window=True, foil_sample_ids=['cal_foil'],
                 trials=[dict(sample_id='target0', pattern_isi=[.01, .08], source_ticks=[20, 180]),
@@ -53,7 +54,19 @@ def identity(value):
     return zones[0], parameter, scalar
 
 
-def audit_threshold_edits(summary, observations):
+def audit_soma_count(snapshot, channels):
+    """Bind the requested full soma count to typed, hashed physical images."""
+    identity(snapshot)
+    nodes = snapshot['model']['nodes']
+    root, = [node for node in nodes if node['path'] == '$']
+    parameter = root['parameters']['NumSomaMembraneParts']
+    need(parameter['binding'] is False and parameter['data'] ==
+         dict(type='signed_integer', value=str(channels)), 'native_cal_typed_soma_count')
+    somas = {node['path'] for node in nodes if re.fullmatch(r'\$\.Soma[1-9][0-9]*', node['path'])}
+    need(somas == {'$.Soma'+str(i+1) for i in range(channels)}, 'native_cal_physical_soma_nodes')
+
+
+def audit_threshold_edits(summary, observations, *, soma_channels=None):
     """Verify actual physical before/after model images, including NoGap peers."""
     edits = summary['threshold_edits']
     recipients = summary['recipients']
@@ -76,6 +89,9 @@ def audit_threshold_edits(summary, observations):
         before, after = edit['before'], edit['after']
         _, before_parameter, first = identity(before)
         _, after_parameter, final = identity(after)
+        if soma_channels is not None:
+            audit_soma_count(before, soma_channels)
+            audit_soma_count(after, soma_channels)
         need(first == edit['initial_threshold'] and final == edit['proposed_threshold'],
              'native_cal_actual_threshold_value')
         restored_parameter = copy.deepcopy(after_parameter)
@@ -95,17 +111,17 @@ def audit_threshold_edits(summary, observations):
                 whole_tree_physical_images_available_in_this_fixture=False)
 
 
-def mutation_requests(ordinal):
-    declaration = native_design(2)
+def mutation_requests(ordinal, *, soma_channels=4):
+    declaration = native_design(2, soma_channels=soma_channels)
     trial = declaration['trials'][ordinal]
     return [dict(receiver_id=r['receiver_id'], run_id=declaration['run_id']+'/Characterization/'+r['receiver_id'],
                  trial_id='window'+str(ordinal), sample_id=trial['sample_id'],
                  label='target' if ordinal == 0 else 'foil', pattern_isi=trial['pattern_isi'],
-                 source_ticks=trial['source_ticks'], frequency_hz=2000, end_tick=600, soma_channels=4)
+                 source_ticks=trial['source_ticks'], frequency_hz=2000, end_tick=600, soma_channels=soma_channels)
             for r in declaration['recipients']]
 
 
-def audit_native_cal_case(case_name, file_names, load_json):
+def audit_native_cal_case(case_name, file_names, load_json, *, soma_channels=4, bind_soma_images=False):
     """Read exactly one frozen case; load_json receives a safe relative filename."""
     need(type(case_name) is str and callable(load_json), 'native_cal_case')
     names = set(file_names)
@@ -120,7 +136,8 @@ def audit_native_cal_case(case_name, file_names, load_json):
     if case_name == MUTATION:
         expected = ['joint-cal-Characterization_'+str(i)+'.json' for i in (0, 1)]
         need(names == set(expected), 'native_cal_mutation_saved_roster')
-        rows = [audit_shared_window(load_json(name), mutation_requests(i)) for i, name in enumerate(expected)]
+        rows = [audit_shared_window(load_json(name), mutation_requests(i, soma_channels=soma_channels))
+                for i, name in enumerate(expected)]
         return dict(complete=True, case=case_name, evidence_scope='original_stored_observations_before_mutated_load',
                     saved_joint_windows=2, full_frames_read=sum(sum(r['samples'] for r in row['receivers'].values()) for row in rows),
                     calibration_series_read=False, threshold_selected_by_reader=False,
@@ -130,7 +147,7 @@ def audit_native_cal_case(case_name, file_names, load_json):
     summary_name = 'joint-calibration-summary.json'
     need(summary_name in names, 'native_cal_missing_summary')
     summary = load_json(summary_name)
-    declaration = native_design(SCALES[case_name])
+    declaration = native_design(SCALES[case_name], soma_channels=soma_channels)
     need(all(r['initial_threshold'] == 1. for r in summary['recipients']), 'native_cal_initial_fixture_profile')
     windows = {}
     for name in sorted(names-{summary_name}):
@@ -138,7 +155,8 @@ def audit_native_cal_case(case_name, file_names, load_json):
         need(match is not None, 'native_cal_unexpected_file')
         windows[match.group(1)] = load_json(name)
     result = audit_series_characterization(summary, windows, declaration)
-    edits = audit_threshold_edits(summary, result['observations'])
+    edits = audit_threshold_edits(summary, result['observations'],
+                                  soma_channels=soma_channels if bind_soma_images else None)
     # Keep compact scientific outcomes without returning the full frame matrices.
     return dict(complete=True, case=case_name, evidence_scope='complete_cal_series',
                 saved_joint_windows=result['windows'], full_frames_read=result['full_frames_read'],

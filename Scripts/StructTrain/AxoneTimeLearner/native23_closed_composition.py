@@ -89,9 +89,10 @@ def safe_member(value):
     return path
 
 
-def audit_cases(policy, file_names, load_json, load_csv, junit):
+def audit_cases(policy, file_names, load_json, load_csv, junit, *, native_runtime_profile=False):
     """Names are relative to native-gate/native, from the verified full inventory."""
     declaration(policy)
+    need(type(native_runtime_profile) is bool, 'native_runtime_profile')
     need(type(file_names) is list and len(set(file_names))==len(file_names) and
          callable(load_json) and callable(load_csv), 'artifact_roster')
     by_case = {name:[] for name in EXPECTED}
@@ -120,9 +121,11 @@ def audit_cases(policy, file_names, load_json, load_csv, junit):
                 reading = dict(complete=True, evidence_scope='cpp_junit_only',
                                physical_model_observations_available=False)
             elif suite==SUITES[1]:
-                reading = audit_native_cal_case(name,files,lambda f:load_json(prefix+f))
+                options = dict(soma_channels=2,bind_soma_images=True) if native_runtime_profile else {}
+                reading = audit_native_cal_case(name,files,lambda f:load_json(prefix+f),**options)
             else:
-                reading = audit_case(name,files,lambda f:load_json(prefix+f),lambda f:load_csv(prefix+f))
+                options = dict(native_delay_rounding=True) if native_runtime_profile else {}
+                reading = audit_case(name,files,lambda f:load_json(prefix+f),lambda f:load_csv(prefix+f),**options)
             row.update(reading=reading,physical_reading_complete=reading['complete'])
         except (ValueError, KeyError, TypeError, IndexError, OSError, ArithmeticError) as error:
             row['physical_reading_error'] = type(error).__name__+': '+str(error)
