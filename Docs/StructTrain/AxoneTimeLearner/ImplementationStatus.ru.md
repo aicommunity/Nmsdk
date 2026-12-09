@@ -1,3 +1,18 @@
+Срез9.12.2026UTC: actual416 закрыт natural0/allclosed/noforce108.76с,
+4/4 новых targeted tests. Все доступные23 case scopes прочитаны без reader
+exceptions; два inventories154файла/103014695B равны,SDK686/quantity неизменны.
+Все31 инженерныеCal decisions1/2/4/8/16receivers имеютConfirmed по полным
+native frames/proposal/response/journal; M2/2000Гц не заменяетM4/20000Гц.
+У5Cal всё ещё нет persisted_tree_fingerprint: independent composite binding
+и общийphysical_reading_complete остаютсяfalse, хотяavailable reading=true.
+Истинный negative Native22/23 иr2ambiguous whole-burst,models=null сохранены.
+Далее первыйStore5 на принятом397/394 без compile/replay23, независимое
+чтение durable joint physical windows и полная научнаяP8. P7/16740 и финальная
+интеграция остаются. В02:45 подтверждены по10 AX Native на .15/.14/.8,
+g22reader работает;P6=260full+10partial+40pending по последнемуclosedучёту.
+См. Native23CompositeScope416-20261209.ru.md.
+
+
 Срез9.12.2026UTC: actual415 закрыт natural0/allclosed/noforce101.96с,
 10/10 новых targeted tests. Exact nextafter history/model hashes/peer edits
 подтверждены. Теперь18/23 cases физически прочитаны, включая3 own-feedback
