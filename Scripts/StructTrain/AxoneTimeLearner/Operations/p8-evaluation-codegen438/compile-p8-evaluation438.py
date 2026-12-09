@@ -147,6 +147,11 @@ def build(own, policy, state):
     assert owner['finished'] and owner['complete'] and natural(owner['owned_job']) and accepted['complete']
     assert owner['verification'] == policy['accepted394']['proof'] and accepted['new_executable_linked']
     assert accepted['test_bodies_executed'] is False
+    lifecycle = policy['compiler_lifecycle_qualification']
+    lifecycle_owner, lifecycle_proof = bound(lifecycle['owner']), bound(lifecycle['proof'])
+    assert lifecycle_owner['complete'] and lifecycle_owner['finished'] and natural(lifecycle_owner['owned_job'])
+    assert lifecycle_owner['verification'] == lifecycle['proof'] and lifecycle_proof['complete']
+    assert lifecycle_proof['source_tests'] == dict(tests_run=11, failures=0, errors=0, skipped=0)
     read_owner, syntax = bound(policy['syntax429']['owner']), bound(policy['syntax429']['proof'])
     assert read_owner['complete'] and read_owner['finished'] and natural(read_owner['owned_job'])
     assert read_owner['verification'] == policy['syntax429']['proof'] and syntax['complete'] and syntax['cpp_syntax_scope_verified']
@@ -168,6 +173,8 @@ def build(own, policy, state):
     build_dir = Path(policy['build']); before_build = {str(path): record(path) for path in (build_dir/'CMakeCache.txt', build_dir/'build.ninja')}
     compiler = Path(policy['compiler']); assert record(compiler) == policy['compiler_record']
     selected, wanted = helper.templates(build_dir, compiler)
+    templates = bound(policy['carried394_templates'])
+    assert selected == templates['commands'] and record(build_dir/'CMakeCache.txt') == templates['cache_record']
     native_obj, evaluation_obj = OUT/'native-probe.obj', OUT/'independent-evaluation.obj'
     units = [('evaluation', scope/'Libraries/Nmsdk-PulseLib'/CORE, evaluation_obj, 'core'), ('native', scope/NATIVE, native_obj, 'native')]
     commands = {stem: helper.compile_arguments(selected[role], wanted[role], source, scope, obj, stem, policy)
