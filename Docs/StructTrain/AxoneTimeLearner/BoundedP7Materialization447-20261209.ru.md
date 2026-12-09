@@ -46,3 +46,25 @@ setUp/run_git/materialize; они не вызывают изменённый own
 Успех02 должен сообщать actual2 и retained7 отдельно,не testsRun9.
 Новаяnamespace/source/protocolv2; compiler/модели/SDK creation по-прежнему
 запрещены. Actual02 ещё не выполнен.
+## Материализатор принят по сохранённым7 и новым2 проверкам
+
+AX447-Qualify-Two-Windows-Git-Fixtures-n15-02 зарегистрирован один раз.
+SourceRoot50a3870c5083426c5d93c75a21ee7804a5b81a4b,
+Bin6400ea780f72cf4864a9760df2b14a49064168fa; descriptor3411B/
+SHA1bc1f45e286ef8aa10ae229ecb68f754c11144da08e5c775ea4a4276e7aab9cb.
+3 source scopes приняты isolated Git receivers;4Python AST на.15.
+Worker6996/creation134413091691807242/exit134413091761398565,
+natural0/valid/allclosed/noforce6.9713953с;actual2/2,0failures/errors/skipped.
+
+Семь прежнихpassed методов и общиеsetUp/run_git/materialize совпали AST;
+их исходные7ok подтверждены логом01. Ониневызываютизменённый own_blob.
+Production moduleпобайтнотождествен01. Итоговаяприёмка9cases состоитиз
+retained7+actual2,неодного testsRun9. Original01 process_error остаётся
+отрицательным. Тринадцать compact raw/source receipts02 сохранены в
+Attempts/closed-p7-materializer447-evidence-02.
+Proof1310B/SHA795c76b720d8f5a1fc5cddaf2fd6021edf6d98d8c7e6b63f73862f0d77edf021.
+SDK686 неизменен; compiler/models/старые7tests/fullscientificsource не исполнялись.
+
+Материализаторещёнужноподключитьвновыйcanonicalfirstbuildcontroller.
+РеальныйexecutionSDKсsixlinks686,первыйbuild/list16751,artifact/runtime,
+control1+10/16740,independent444/scientificP8/интеграция/отчёт остаются.
