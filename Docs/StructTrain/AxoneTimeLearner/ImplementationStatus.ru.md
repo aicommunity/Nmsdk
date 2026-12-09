@@ -1,3 +1,16 @@
+9.12.2026UTC: P7 physical runtime guard425 source qualification принята:
+13 затронутых methods03+9 retained02=22; целый suite не повторялся.
+Original01 pre-test cache path refusal и02 6failure/8error сохранены.
+Проверены closed411/412 binding, физические input/source/corpus hashes,
+все11 private copies/captures, обязательный прежний independent aggregate
+и стабильность metadata во время его чтения. SDK686 unchanged; моделей,
+Native/compiler/Train/Cal не запускали. Это ещё не actual411/412/1+10.
+Далее operational caller/request с настоящими closed refs, первый1+10,
+все16740 scientific batches/1674groups, scientificP8 и интеграция.
+P6=270full+10partial+30pending; original jobs не перезапускались.
+См. P7ControlRuntimeGuard425-20261209.ru.md.
+
+
 Срез9.12.2026,04:35UTC: на.8 уg23 осталось6 живых AX Native.
 Оригинальные local sidecars попыток peer-main-b80d969b-230-01..233-01
 проверены по C:\Projects\nmsdk-axone-staging\peer-main-b80d969b-g23-n08-01\
