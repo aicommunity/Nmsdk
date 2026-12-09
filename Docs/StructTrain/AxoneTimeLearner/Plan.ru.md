@@ -1,3 +1,15 @@
+Срез9.12.2026,02:22UTC: P6group21 закрыта и независимо прочитана.
+Все10 readers natural0/valid/allclosed/noforce;283окна/8490283отсчёта
+по каждому. Все10 — diagnostic50мс/1000пФ/ns, accepted_before_test=false;
+полнота данных не означает успешного классификатора. Raw31298B
+SHAf39ccbd36932f683ccfa76cdd6321fd429dae3f6d9a1b1ae7db5e1aef94548a8 сохранён.
+Итого260full/310 (210main+50local), отдельно10partial+40pending.
+G22reading,g23/g24/g25published. Original319/375/407/410 живы, не перезапускались.
+См. P6Group21Accounting-20261209.ru.md. P8 reader415 ещё должен проверить
+реальный soma2 fixture и точные nextafter binary64 histories; полнаяP8/P7
+и финальная интеграция остаются открытыми.
+
+
 Срез9.12.2026UTC: actual414 завершён natural0/allclosed/noforce108.24с;
 7/7 новых targeted tests,122 actual artifact paths связаны,unassigned0.
 Lifecycle/capture/Job/JUnit complete, два inventories154файла/103014695B
