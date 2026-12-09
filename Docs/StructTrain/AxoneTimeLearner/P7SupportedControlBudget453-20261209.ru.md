@@ -32,3 +32,23 @@ preflight452. Все последующие фазы требуют закрыт
 сохраняют прежние роли. Полный1+10, peer numeric admission,16740/1674,
 независимые читатели и весь P8 остаются обязательными. На момент объявления
 новые2 budget cases и фактический control453 ещё не выполнялись.
+
+Preflight453 принят:2/2 новых cases,10 прежних сохранены без повторения.
+Настоящий64-process-limit inert Job завершился естественно с0.
+Worker18332 FT134413176732713163→134413177289202229,
+natural0/valid/allclosed/noforce55.6801732с. Proof28161B
+SHA0d04b9c88c0bb1abfdf39ebbe53d555e06e2fcaad9da27e9fb4ddeded68d6dac.
+Producer9a4587ff508381c389b7b69c8fd50655d2aaaac1,
+Bin36fce2aa55e5de5447086feee221c21abab0b82c. Все18 исходных файлов,
+3 пакета и17 Python AST проверены на .15 перед запуском. Каждый из4
+phase descriptors проверен отдельно; Native не запускался в preflight.
+
+Control453 зарегистрирован один раз: AX453-P7-Recovered-Control-Native-n15-01.
+Worker6028/FT134413177637655970,
+Job Local\AxoneWorker-5605309a-2eed-48e5-9f1e-7d86ec19c978 подтверждён живым.
+На19:24:34UTC Native ещё не стартовал: observed active_processes=[],
+available_physical_bytes=25696604160 при требовании26ГиБ. Это действующий
+ограниченный ресурсный wait, не закрытый control и не приёмка1+10.
+Задание не перезапускать только из-за ожидания; чужие процессы не трогать.
+Далее реальный control, owned aggregate и postflight должны закрыться
+по своим actual owners. Научные16740 условий не начаты.

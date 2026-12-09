@@ -1,0 +1,167 @@
+{
+  "kind": "axone_recovered_full_P7_control_phase_source",
+  "schema_version": 1,
+  "phase": "preflight",
+  "root_commit": "9a4587ff508381c389b7b69c8fd50655d2aaaac1",
+  "bin_commit": "36fce2aa55e5de5447086feee221c21abab0b82c",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-controls453/prepare-recovered-p7-control453.py",
+  "entry_record": {
+    "bytes": 268,
+    "sha256": "6949f07f64a38babced991186326242d1ceffa477f274e8068a10ada67bab30f"
+  },
+  "files": [
+    {
+      "name": "closed_p7_projection.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/closed_p7_projection.py",
+      "bytes": 11660,
+      "sha256": "deadd774532f3208bde989bf8ff5041e815008a19e81cb513d161fc74255acbd"
+    },
+    {
+      "name": "p7_common_corpus.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_common_corpus.py",
+      "bytes": 7147,
+      "sha256": "d33e407d7314776618543f94d630d0ee32787879ca7d3a694360859d67cbac5b"
+    },
+    {
+      "name": "full_bound_p7_build.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_build.py",
+      "bytes": 18740,
+      "sha256": "f123c5a190c7ce07d50edb9d2910633ead7078fe555b5f5e990c9073ef4df3ef"
+    },
+    {
+      "name": "full_bound_p7_artifacts.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_artifacts.py",
+      "bytes": 10193,
+      "sha256": "0e5f1d82519b54d613545aac5aaa3be783ce90c3ccc3a9e465962c44b2d2f5e8"
+    },
+    {
+      "name": "full_bound_p7_repaired_artifacts.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_repaired_artifacts.py",
+      "bytes": 9370,
+      "sha256": "0c50b9a500fd6c8f25cec76f868e9ce8e8660353c1c0373780b7d487302ef6b7"
+    },
+    {
+      "name": "full_bound_p7_codegen_recovery.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_codegen_recovery.py",
+      "bytes": 5369,
+      "sha256": "650c4b5009805927c3e1a5088b92ae8b18d4d4d38ab211bc9d95cdcf8e197b9f"
+    },
+    {
+      "name": "p7_recovered_control_runtime_bridge.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_recovered_control_runtime_bridge.py",
+      "bytes": 18350,
+      "sha256": "6cccb69dcbd9260439c2a614be9d983674e85a366a8e2a61c5604b68c729f9b9"
+    },
+    {
+      "name": "p7_recovered_control_runtime_guard.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_recovered_control_runtime_guard.py",
+      "bytes": 19992,
+      "sha256": "be3bf4cecbd2623c4ae2c121dd74dc29240ba5a2b7bfd375bf0d39c9aa8b194b"
+    },
+    {
+      "name": "p7_recovered_control_operational.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_recovered_control_operational.py",
+      "bytes": 10054,
+      "sha256": "46671d7ec17a459aee3c805010c88e39f1f5eea0fabdbe1df801031c387eca1c"
+    },
+    {
+      "name": "p7_recovered_control_operational_entry.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_recovered_control_operational_entry.py",
+      "bytes": 20259,
+      "sha256": "ca21801f0043428d9c265456fb7dc8cb71d46ba40c2125ed97ac704254b2ef7b"
+    },
+    {
+      "name": "test_p7_recovered_control.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_recovered_control.py",
+      "bytes": 7633,
+      "sha256": "e7cecdf7f525ff3598e6fcd42e0c56695704d468945af71e341b3fa54397131f"
+    },
+    {
+      "name": "test_p7_control_supported_budget.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_control_supported_budget.py",
+      "bytes": 3302,
+      "sha256": "165634d535d183cc383508c3d44e27751c8f8d675a8e06a8d74ae7c13ad25188"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "prepare-recovered-p7-control453.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-controls453/prepare-recovered-p7-control453.py",
+      "bytes": 268,
+      "sha256": "6949f07f64a38babced991186326242d1ceffa477f274e8068a10ada67bab30f"
+    },
+    {
+      "name": "run-recovered-p7-control453.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-controls453/run-recovered-p7-control453.py",
+      "bytes": 264,
+      "sha256": "8b5985fd8df87b0307ab8cfd469c23abde2f85000c9d21af4429c257a4556cad"
+    },
+    {
+      "name": "aggregate-recovered-p7-control453.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-controls453/aggregate-recovered-p7-control453.py",
+      "bytes": 268,
+      "sha256": "750f41d2ef3963cee9d7824cfb6385c4ff2b5f4627139fe02d533772e1a122f1"
+    },
+    {
+      "name": "read-recovered-p7-control453.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-controls453/read-recovered-p7-control453.py",
+      "bytes": 270,
+      "sha256": "f2176e49307f44841a48e73354cfd72ddefc88e7797f4160ebe769b0a3153b44"
+    },
+    {
+      "name": "owned-budget-probe453.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-controls453/owned-budget-probe453.py",
+      "bytes": 20,
+      "sha256": "0e0e7eaed7cbb486356c6101499ffe3dfbb88d49e884aaa1d604f970fb8c214c"
+    }
+  ],
+  "packs": [
+    {
+      "name": "control-root.pack",
+      "repository_path": "",
+      "bytes": 80370,
+      "sha256": "d8ba97ee22deb8ab5e6feaefe3c83ce9ba22ac82468c521be4a089f490113535",
+      "finite_named_files": 18,
+      "descendant_trees": 5,
+      "objects": 25,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "control-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22253,
+      "sha256": "fae4ed283a341979ad61c55415c7062a5278dfff15a823bff641cc743e332834",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "frozen-producers.pack",
+      "repository_path": "",
+      "bytes": 65079,
+      "sha256": "5442a87d8cd29a427bee91bc4bdbea0b4f87aeafcef0e4db133d14f4f4121610",
+      "finite_named_files": 8,
+      "descendant_trees": 3,
+      "objects": 13,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-recovered-supported-control-operational-v2.json",
+  "policy_record": {
+    "bytes": 9883,
+    "sha256": "288d1385b4b01e29e0fe3f4893d7ce9d18b6cc6f82d04f98e91bd4976d629a5b"
+  },
+  "packet_verification": {
+    "name": "isolated-packet-verification.json",
+    "bytes": 3570,
+    "sha256": "39b5d0381c2a0bc962dd8e6777d5b345c8029dabc5e4a591cadbbf29b88046c7"
+  }
+}
