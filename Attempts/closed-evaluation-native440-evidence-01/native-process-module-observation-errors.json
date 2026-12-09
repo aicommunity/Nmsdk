@@ -1,0 +1,41 @@
+[
+  {
+    "phase": "poll",
+    "detail": {
+      "operation": "GetModuleFileNameExW",
+      "winerror": 299,
+      "module_base": "0x7ffa17830000",
+      "partial_paths": [
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation438-build-02\\runtime\\Test_PulseLib_StorageComponents.exe",
+        "C:\\Windows\\System32\\ntdll.dll",
+        "C:\\Windows\\System32\\kernel32.dll",
+        "C:\\Windows\\System32\\KernelBase.dll",
+        "C:\\Windows\\System32\\ws2_32.dll",
+        "C:\\Windows\\System32\\rpcrt4.dll",
+        "C:\\Windows\\System32\\ucrtbase.dll",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation438-build-02\\runtime\\Qt5SerialPort.dll",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation438-build-02\\runtime\\gtest.dll",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation438-build-02\\runtime\\boost_program_options-vc143-mt-x64-1_92.dll",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation438-build-02\\runtime\\boost_thread-vc143-mt-x64-1_92.dll",
+        "C:\\Windows\\System32\\setupapi.dll",
+        "C:\\Windows\\System32\\msvcrt.dll",
+        "C:\\Windows\\System32\\cfgmgr32.dll",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation438-build-02\\runtime\\glog.dll",
+        "C:\\Windows\\System32\\bcrypt.dll",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation438-build-02\\runtime\\boost_filesystem-vc143-mt-x64-1_92.dll",
+        "C:\\Windows\\System32\\advapi32.dll",
+        "C:\\Windows\\System32\\sechost.dll",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation438-build-02\\runtime\\Qt5Core.dll",
+        "C:\\Windows\\System32\\msvcp140.dll",
+        "C:\\Windows\\System32\\vcruntime140.dll",
+        "C:\\Windows\\System32\\vcruntime140_1.dll",
+        "C:\\Windows\\System32\\ole32.dll",
+        "C:\\Windows\\System32\\combase.dll",
+        "C:\\Windows\\System32\\dbghelp.dll"
+      ],
+      "returned_characters": 0
+    },
+    "reason": "[Errno 299] windows_module_inventory_failed:GetModuleFileNameExW",
+    "exception": "ModuleInventoryError"
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "artifact_proof": {
+    "bytes": 11321,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation439-artifacts-01\\verification.json",
+    "sha256": "7342873e4120c2fcb2196d7cf26fc2e5a8ce5d492bd1fa02551b23a4d1f5b8dd"
+  },
+  "attempt_id": "independent-eval27-dbb6-c63c-n15-01",
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21598310869,
+      "reserved_bytes": 6442450944
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "independent-eval27-dbb6-c63c-n15-01",
+      "case_id": "independent_evaluation27_first_actual",
+      "created_utc_unix": 1796824088.1706197,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "88579ba61421486983e7a62cab8249ba",
+      "owner_pid_at_reservation": 16640,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 6442450944,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "688f65b2-2588-43a0-8186-2de11de8c77d",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 769,
+      "sha256": "1e5e90694eb74b8e832a0d86a781ceb4078c5fed2085a54317c998257b796721"
+    }
+  },
+  "case_id": "independent_evaluation27_first_actual",
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "compiled_test_bin": "ca5314879c492aca898ea0d74e6220643551a110",
+  "compiled_test_pulse": "c63c0a4d1104674a78f19bf0dc260ccfbc816935",
+  "compiled_test_root": "dbb6bace4c1e43d26c0a31f6c748827b2ad4600d",
+  "expected_test_ids": [
+    "AxoneArborEvaluationDesign.KeepsOwnTargetAndCommonFoilsForEveryRoster",
+    "AxoneArborEvaluationDesign.ExcludesAnotherRecipientsPositiveFromPrimaryTest",
+    "AxoneArborEvaluationDesign.HistoricalReadoutKeepsGlobalOrderAndItsSeparateRole",
+    "AxoneArborEvaluationDesign.ColdReplayProjectsOnlyTheReplayedTarget",
+    "AxoneArborEvaluationDesign.RejectsMissingExternalExportFingerprint",
+    "AxoneArborEvaluationDesign.RejectsUnknownPhase",
+    "AxoneArborEvaluationDesign.RejectsRenamedCalibrationFoilByItsActualPacket",
+    "AxoneArborEvaluationDesign.RejectsDuplicatePhysicalTicks",
+    "AxoneArborEvaluationDesign.RejectsIncompletePacket",
+    "AxoneArborEvaluationDesign.RejectsAnUnusedAssignedTarget",
+    "AxoneArborEvaluationDesign.RejectsChangedGlobalTestOrder",
+    "AxoneArborEvaluationDesign.RejectsMissingDurableStore",
+    "AxoneArborEvaluationDesign.RejectsMissingIndependentRequestDeclaration",
+    "AxoneArborEvaluationDesign.RejectsMissingDenseTerminalSink",
+    "AxoneArborEvaluationDesign.RejectsSeveralColdWindowsUnderOneImport",
+    "AxoneArborEvaluationDesign.RejectsPresentationNotFromTheIndependentDesign",
+    "AxoneArborEvaluationDesign.RejectsNonfiniteFrozenThreshold",
+    "AxoneArborEvaluationDesign.RejectsAnUnfinishedCalibrationAsTerminalEvidence",
+    "AxoneArborIndependentEvaluationCheck.TwoRecipientsCaptureFullPacketsWithoutThresholdEdits",
+    "AxoneArborIndependentEvaluationCheck.SixteenRecipientsShareOneCalculationPerTick",
+    "AxoneArborIndependentEvaluationCheck.RejectsForeignFrozenReceiverBeforeCalculation",
+    "AxoneArborIndependentEvaluationCheck.RejectsThresholdMutationBetweenWindows",
+    "AxoneArborIndependentEvaluationCheck.RequiresWholeRootResetAfterQueue",
+    "AxoneArborIndependentEvaluationCheck.PersistsPartialWindowWithoutAdvancingThePhase",
+    "AxoneArborIndependentEvaluationCheck.RejectsSwappedSourcePacketBeforeCapture",
+    "AxoneArborIndependentEvaluationCheck.RejectsChangedGeneratorAmplitude",
+    "AxoneArborIndependentEvaluationCheck.ColdImportUsesNewBindingsAndTheSameFrozenImages"
+  ],
+  "kind": "axone_independent_evaluation_first_actual_native_claim",
+  "native_limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 3600,
+    "memory_bytes": 6442450944
+  },
+  "policy_record": {
+    "bytes": 6935,
+    "sha256": "68a526827682e85d9b03d612f63c2b859c28b2c7f40e2b90c7eb5cb8b84fd6e5"
+  },
+  "potential_units": "arbitrary_model_units",
+  "producer_root": "9c0606211a05c1c4899074348b0d6f1c66686a7d",
+  "runtime_fingerprint": "5bbac87777f410915a5cd71c52813694524810d43fc5464444ef78e260154b7d",
+  "runtime_manifest": {
+    "bytes": 14892,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation439-artifacts-01\\runtime.json",
+    "sha256": "be06cb1df357927d52e60a055486ae3f46cf2f198db5e62683e778ce05bc67a1"
+  },
+  "schema_version": 1,
+  "test_groups": {
+    "design": [
+      "AxoneArborEvaluationDesign.KeepsOwnTargetAndCommonFoilsForEveryRoster",
+      "AxoneArborEvaluationDesign.ExcludesAnotherRecipientsPositiveFromPrimaryTest",
+      "AxoneArborEvaluationDesign.HistoricalReadoutKeepsGlobalOrderAndItsSeparateRole",
+      "AxoneArborEvaluationDesign.ColdReplayProjectsOnlyTheReplayedTarget",
+      "AxoneArborEvaluationDesign.RejectsMissingExternalExportFingerprint",
+      "AxoneArborEvaluationDesign.RejectsUnknownPhase",
+      "AxoneArborEvaluationDesign.RejectsRenamedCalibrationFoilByItsActualPacket",
+      "AxoneArborEvaluationDesign.RejectsDuplicatePhysicalTicks",
+      "AxoneArborEvaluationDesign.RejectsIncompletePacket",
+      "AxoneArborEvaluationDesign.RejectsAnUnusedAssignedTarget",
+      "AxoneArborEvaluationDesign.RejectsChangedGlobalTestOrder",
+      "AxoneArborEvaluationDesign.RejectsMissingDurableStore",
+      "AxoneArborEvaluationDesign.RejectsMissingIndependentRequestDeclaration",
+      "AxoneArborEvaluationDesign.RejectsMissingDenseTerminalSink",
+      "AxoneArborEvaluationDesign.RejectsSeveralColdWindowsUnderOneImport",
+      "AxoneArborEvaluationDesign.RejectsPresentationNotFromTheIndependentDesign",
+      "AxoneArborEvaluationDesign.RejectsNonfiniteFrozenThreshold",
+      "AxoneArborEvaluationDesign.RejectsAnUnfinishedCalibrationAsTerminalEvidence"
+    ],
+    "physical_independent_evaluation": [
+      "AxoneArborIndependentEvaluationCheck.TwoRecipientsCaptureFullPacketsWithoutThresholdEdits",
+      "AxoneArborIndependentEvaluationCheck.SixteenRecipientsShareOneCalculationPerTick",
+      "AxoneArborIndependentEvaluationCheck.RejectsForeignFrozenReceiverBeforeCalculation",
+      "AxoneArborIndependentEvaluationCheck.RejectsThresholdMutationBetweenWindows",
+      "AxoneArborIndependentEvaluationCheck.RequiresWholeRootResetAfterQueue",
+      "AxoneArborIndependentEvaluationCheck.PersistsPartialWindowWithoutAdvancingThePhase",
+      "AxoneArborIndependentEvaluationCheck.RejectsSwappedSourcePacketBeforeCapture",
+      "AxoneArborIndependentEvaluationCheck.RejectsChangedGeneratorAmplitude",
+      "AxoneArborIndependentEvaluationCheck.ColdImportUsesNewBindingsAndTheSameFrozenImages"
+    ]
+  }
+}
