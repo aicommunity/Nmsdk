@@ -1,3 +1,11 @@
+9.12.2026UTC: в дочерней428 подготовлен отдельный source-контракт P8
+IndependentTest/HistoricalReadout/ColdTargetReplay для всех400 общих панелей.
+Сохраняются точные M4/20кГц/пять длительностей,257 первичных Test-окон
+на получателя, Cal/Test separation, freeze/export и полная совместная запись.
+Runtime не разрешён; модели/compiler/старые suites не запускаются.
+Серверная source qualification14 tests/двойная генерация ещё не принята.
+См. P8IndependentEvaluation428-20261209.ru.md. P6/P7 и original jobs продолжаются.
+
 9.12.2026UTC: закрытая g23 восстановлена только передачей .8→.15.
 9760файлов/2134244135B проверены; все1804 ранее скопированных совпали,
 повреждённых копий0. Source/target/publisher OwnedJobs natural0/allclosed/
