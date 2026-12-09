@@ -1,0 +1,103 @@
+{
+  "kind": "axone_P7_host_operational_source",
+  "schema_version": 1,
+  "phase": "common",
+  "root_commit": "9592ce35201e9320c84c27c6003f51e22c6709dc",
+  "bin_commit": "17c9147494a405c3441d524ee46f1fb58659d76f",
+  "files": [
+    {
+      "name": "p7_host_control_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_host_control_operations.py",
+      "bytes": 32505,
+      "sha256": "650f97cc0e80474ebfd9f04b0e429a2f9cf6d7ac5ae2e4218a5c4c10a628b5b6"
+    },
+    {
+      "name": "test_p7_host_control_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_host_control_operations.py",
+      "bytes": 4509,
+      "sha256": "f709c66bc0b08cd64d0999d5a7c37717c0fa4470464a00b5c1188e7f134eec96"
+    },
+    {
+      "name": "controller-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/controller-p7-host456.py",
+      "bytes": 249,
+      "sha256": "c7a4214efeb8dca470d06480bda612d7467a8211dcd5aed15141e664d84811e8"
+    },
+    {
+      "name": "aggregate-owner-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-owner-p7-host456.py",
+      "bytes": 248,
+      "sha256": "08ac3eea0d3ad8397cfd330e78c4db30592f312399cd7c91869b870ffc35a841"
+    },
+    {
+      "name": "aggregate-reader-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-reader-p7-host456.py",
+      "bytes": 245,
+      "sha256": "0b7b5671fd7059394d482c0497ffc1832d4b4ce57cf772ad3ea75f5c32057e57"
+    },
+    {
+      "name": "prepare-p7-host456-02.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/prepare-p7-host456-02.py",
+      "bytes": 248,
+      "sha256": "e500aa6495a954944166bf42b24a72165103d4cce4d662e85a9b397cfb686944"
+    },
+    {
+      "name": "run-p7-host456-02.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/run-p7-host456-02.py",
+      "bytes": 246,
+      "sha256": "0fa04568a5a89cd19d342acdd7b4042016d15444bf05e84952ecc260b7df09da"
+    },
+    {
+      "name": "read-p7-host456-02.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/read-p7-host456-02.py",
+      "bytes": 249,
+      "sha256": "a8bbc366805450b720d7bb6765ca68879b2c9083a518941dc4d7df62717390ca"
+    },
+    {
+      "name": "aggregate-p7-host456-02.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-p7-host456-02.py",
+      "bytes": 248,
+      "sha256": "be9ad7db89a397900c63a20e08f6ab3871f3d2aed3e9889d81a2aac063d44c9f"
+    }
+  ],
+  "registration_tool": {
+    "name": "Register-AxoneOwnedPipeline.ps1",
+    "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+    "bytes": 3388,
+    "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+  },
+  "packs": [
+    {
+      "name": "host-root.pack",
+      "repository_path": "",
+      "bytes": 48711,
+      "sha256": "dc3798e7499db96eaaf3317f2b9b3a1731f569532da81d24ef6a1baec21a7077",
+      "finite_named_files": 10,
+      "descendant_trees": 5,
+      "objects": 17,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "host-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20368,
+      "sha256": "c1285556933079bca7e885147106ffa30a72d8be0f30890ad75b1574e0d538e7",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-host-operational-admission-v2.json",
+  "policy_record": {
+    "bytes": 2477,
+    "sha256": "82c9621d2cb21f69ad792ddbb9af1cec292779b550a4ee7449caa160929e70b3"
+  },
+  "packet_verification": {
+    "sha256": "fcd6d9f2a9b4a00d7f85310dbae4b73d4646bb3d72b6311b591429ccfb697584",
+    "name": "isolated-packet-verification.json",
+    "bytes": 1907
+  }
+}

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\inspect-waiting-p7-host456.py", line 74, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "C:\Projects\nmsdk-axone-control\inspect-waiting-p7-host456.py", line 61, in main
+    if sys.argv[1:]==['--worker']:return worker()
+                                         ~~~~~~^^
+  File "C:\Projects\nmsdk-axone-control\inspect-waiting-p7-host456.py", line 40, in worker
+    evidence=o.inspect_waiting(p,proof['plan'],callback=None)
+  File "C:\Projects\nmsdk-axone-control\p7-host-control456-source-02\p7_host_control_operations.py", line 240, in inspect_waiting
+    job=open_job(0x0004|0x0008,False,OLD_JOB);api.check(job)
+                                              ~~~~~~~~~^^^^^
+  File "C:\Projects\nmsdk-axone-sdks\4683d09e\Scripts\StructTrain\TimeLearner\windows_process.py", line 181, in check
+    if not value:raise C.WinError(C.get_last_error())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] Не удается найти указанный файл.

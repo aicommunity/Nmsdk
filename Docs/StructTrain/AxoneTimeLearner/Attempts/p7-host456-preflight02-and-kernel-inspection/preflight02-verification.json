@@ -1,0 +1,1004 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\p7_host_control_operations.py\", line 455, in phase_worker\n    state['waiting453_observed']=inspect_waiting(p,plan)\n                                 ~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\p7_host_control_operations.py\", line 245, in inspect_waiting\n    waiting_identity_valid(identity,current,OLD_JOB,members,progress,limits)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\p7_host_control_operations.py\", line 221, in waiting_identity_valid\n    need(identity['pid']==OLD_PID and identity['creation_filetime']==OLD_FT and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         identity['job_name']==job_name==OLD_JOB and current=={k:identity[k] for k in ('executable','creation_filetime')} and\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         members==[OLD_PID] and progress['phase']=='waiting_for_observed_host_use' and\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         progress['native_started'] is False and progress['active_processes']==[] and\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         limits['memory_bytes']==26*GIB and limits['maximum_processes']==64, 'exact_waiting453_kernel_scope')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\p7_host_control_operations.py\", line 48, in need\n    if not condition:raise ValueError('P7_host_operations_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P7_host_operations_exact_waiting453_kernel_scope\n",
+  "finished": true,
+  "models_executed": false,
+  "old_suites_repeated": false,
+  "phase": "preflight",
+  "plan": {
+    "automatic_native_retry_allowed": false,
+    "base_command_entries": {
+      "aggregate": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\run_robustness_control_aggregate.py",
+      "control": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\run_robustness_control_controller.py"
+    },
+    "commands": {
+      "aggregate": {
+        "arguments": [
+          "--source-root",
+          "C:\\Projects\\nmsdk-axone-sdks\\4683d09e",
+          "--data-root",
+          "E:\\Nmsdk-AxoneTimeLearner-Data",
+          "--execution-pointer",
+          "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-execution-01\\pointer.archive.json",
+          "--analysis-number",
+          "1"
+        ],
+        "entry": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\aggregate-owner-p7-host456.py",
+        "entry_reference": {
+          "bytes": 248,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\aggregate-owner-p7-host456.py",
+          "sha256": "08ac3eea0d3ad8397cfd330e78c4db30592f312399cd7c91869b870ffc35a841"
+        },
+        "maximum_processes": 16,
+        "maximum_wall_seconds": 3900,
+        "memory_bytes": 3221225472,
+        "python": {
+          "bytes": 105696,
+          "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+        }
+      },
+      "control": {
+        "arguments": [
+          "--source-root",
+          "C:\\Projects\\nmsdk-axone-sdks\\4683d09e",
+          "--data-root",
+          "E:\\Nmsdk-AxoneTimeLearner-Data",
+          "--runtime",
+          "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\runtime",
+          "--cache",
+          "C:\\Projects\\nmsdk-axone-builds\\686dbaf1-axone-packet-ready-release-01\\CMakeCache.txt",
+          "--root-commit",
+          "4683d09e347a2fcbfe3e8cdf60458204e24365ba"
+        ],
+        "entry": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\controller-p7-host456.py",
+        "entry_reference": {
+          "bytes": 249,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\controller-p7-host456.py",
+          "sha256": "c7a4214efeb8dca470d06480bda612d7467a8211dcd5aed15141e664d84811e8"
+        },
+        "maximum_processes": 64,
+        "maximum_wall_seconds": 216600,
+        "memory_bytes": 25769803776,
+        "python": {
+          "bytes": 105696,
+          "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+        }
+      }
+    },
+    "control_counts": {
+      "parallel": 10,
+      "scientific_primary_replicates": 0,
+      "serial": 1
+    },
+    "control_family": "p7wc-4683d09e-a12404e3f9ce",
+    "controlled_condition_id": "span50_uniform_teacher_plastic__batch021",
+    "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+    "host_operational_binding": {
+      "actual_phase_entry_records": {
+        "aggregate-p7-host456-02.py": {
+          "bytes": 248,
+          "path": "C:\\Projects\\nmsdk-axone-control\\aggregate-p7-host456-02.py",
+          "sha256": "be9ad7db89a397900c63a20e08f6ab3871f3d2aed3e9889d81a2aac063d44c9f"
+        },
+        "prepare-p7-host456-02.py": {
+          "bytes": 248,
+          "path": "C:\\Projects\\nmsdk-axone-control\\prepare-p7-host456-02.py",
+          "sha256": "e500aa6495a954944166bf42b24a72165103d4cce4d662e85a9b397cfb686944"
+        },
+        "read-p7-host456-02.py": {
+          "bytes": 249,
+          "path": "C:\\Projects\\nmsdk-axone-control\\read-p7-host456-02.py",
+          "sha256": "a8bbc366805450b720d7bb6765ca68879b2c9083a518941dc4d7df62717390ca"
+        },
+        "run-p7-host456-02.py": {
+          "bytes": 246,
+          "path": "C:\\Projects\\nmsdk-axone-control\\run-p7-host456-02.py",
+          "sha256": "0fa04568a5a89cd19d342acdd7b4042016d15444bf05e84952ecc260b7df09da"
+        }
+      },
+      "actual_source_records": {
+        "aggregate-owner-p7-host456.py": {
+          "bytes": 248,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\aggregate-owner-p7-host456.py",
+          "sha256": "08ac3eea0d3ad8397cfd330e78c4db30592f312399cd7c91869b870ffc35a841"
+        },
+        "aggregate-p7-host456-02.py": {
+          "bytes": 248,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\aggregate-p7-host456-02.py",
+          "sha256": "be9ad7db89a397900c63a20e08f6ab3871f3d2aed3e9889d81a2aac063d44c9f"
+        },
+        "aggregate-reader-p7-host456.py": {
+          "bytes": 245,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\aggregate-reader-p7-host456.py",
+          "sha256": "0b7b5671fd7059394d482c0497ffc1832d4b4ce57cf772ad3ea75f5c32057e57"
+        },
+        "controller-p7-host456.py": {
+          "bytes": 249,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\controller-p7-host456.py",
+          "sha256": "c7a4214efeb8dca470d06480bda612d7467a8211dcd5aed15141e664d84811e8"
+        },
+        "p7_host_control_operations.py": {
+          "bytes": 32505,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\p7_host_control_operations.py",
+          "sha256": "650f97cc0e80474ebfd9f04b0e429a2f9cf6d7ac5ae2e4218a5c4c10a628b5b6"
+        },
+        "prepare-p7-host456-02.py": {
+          "bytes": 248,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\prepare-p7-host456-02.py",
+          "sha256": "e500aa6495a954944166bf42b24a72165103d4cce4d662e85a9b397cfb686944"
+        },
+        "read-p7-host456-02.py": {
+          "bytes": 249,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\read-p7-host456-02.py",
+          "sha256": "a8bbc366805450b720d7bb6765ca68879b2c9083a518941dc4d7df62717390ca"
+        },
+        "run-p7-host456-02.py": {
+          "bytes": 246,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\run-p7-host456-02.py",
+          "sha256": "0fa04568a5a89cd19d342acdd7b4042016d15444bf05e84952ecc260b7df09da"
+        },
+        "test_p7_host_control_operations.py": {
+          "bytes": 4509,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\test_p7_host_control_operations.py",
+          "sha256": "f709c66bc0b08cd64d0999d5a7c37717c0fa4470464a00b5c1188e7f134eec96"
+        }
+      },
+      "automatic_native_retry_allowed": false,
+      "bin_commit": "17c9147494a405c3441d524ee46f1fb58659d76f",
+      "compiled_execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+      "kind": "axone_P7_host_operational_binding",
+      "original_sdk_files_modified": false,
+      "policy_record": {
+        "bytes": 2477,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\protocol.json",
+        "sha256": "82c9621d2cb21f69ad792ddbb9af1cec292779b550a4ee7449caa160929e70b3"
+      },
+      "qualified_library": {
+        "actual_source_records": {
+          "aggregate-p7-host-control455.py": {
+            "bytes": 248,
+            "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\aggregate-p7-host-control455.py",
+            "sha256": "4d0f4f1d7c03512f00a37c7ebf567f46d03630dd79a0c189701aa0cff6d2bdf9"
+          },
+          "p7_control_host_profile.py": {
+            "bytes": 14324,
+            "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\p7_control_host_profile.py",
+            "sha256": "5e15bbf17fde502bcc83e537d2c95c1f98b3c52c66d07a0ae25a0377cb8f4253"
+          },
+          "read-p7-host-control455.py": {
+            "bytes": 245,
+            "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\read-p7-host-control455.py",
+            "sha256": "ec01cf1d4dec8f54bde21ac578a1dd042af2bd26948b8b42c12175131916f292"
+          },
+          "run-p7-host-control455.py": {
+            "bytes": 249,
+            "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\run-p7-host-control455.py",
+            "sha256": "c801a05cc17114ba2d52b1522017b1aca8466909b2b04fd9d9dbff7406ad0efc"
+          },
+          "test_p7_control_host_profile.py": {
+            "bytes": 5971,
+            "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\test_p7_control_host_profile.py",
+            "sha256": "1165ffe9ecab3a580d666eefc1a106a9a4fabeeed41acfccf7ac8ab1bff0c402"
+          }
+        },
+        "automatic_native_retry_allowed": false,
+        "base_algorithm_blobs": {
+          "admission": [
+            "robustness_group_admission.py",
+            "cae54c83813aaa8eebce0cb4a372fc5d3c2d9994"
+          ],
+          "aggregate": [
+            "run_robustness_control_aggregate.py",
+            "402ad60fbd946eea1c7bb8536fa46bb80908c001"
+          ],
+          "controller": [
+            "run_robustness_control_controller.py",
+            "e8301f898ed6eb6c5bcf19e1638f887051e32d92"
+          ],
+          "reader": [
+            "robustness_control_aggregate.py",
+            "63486180c37d24279e555d1929263551d44c6a06"
+          ]
+        },
+        "bin_commit": "6ee4e7d557599cfa7c3c7313e7064c52419ff581",
+        "frozen_sdk_unchanged": true,
+        "kind": "axone_P7_actual_host_profile_binding",
+        "policy_record": {
+          "bytes": 1833,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\protocol.json",
+          "sha256": "1a52d6a79fddb97a19d04c1b187ddb98aa25951e526082d3d77903f7041696dd"
+        },
+        "resource_profile": {
+          "automatic_native_retry_allowed": false,
+          "child_memory_bytes": 25769803776,
+          "controller_memory_bytes": 23622320128,
+          "coordinator_memory_bytes": 536870912,
+          "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+          "group_memory_capacity_bytes": 22548578304,
+          "group_reserved_memory_bytes": 22011707392,
+          "host_memory_monitor_semantics": "polled_available_physical_not_atomic",
+          "kind": "axone_P7_explicit_host_resource_profile",
+          "maximum_processes": 64,
+          "minimum_free_disk_bytes": 68719476736,
+          "minimum_free_memory_bytes": 2147483648,
+          "minimum_host_available_bytes": 24696061952,
+          "native_memory_bytes": 1073741824,
+          "outer_allowance_bytes": 536870912,
+          "outer_memory_bytes": 27917287424,
+          "parallel_native_cases": 10,
+          "profile_id": "P7-host23-group22p5-free2-v1",
+          "schema_version": 1,
+          "scientific_P7_admitted": false,
+          "serial_native_cases": 1,
+          "slot_memory_bytes": 2147483648
+        },
+        "root_commit": "76e602cba0729d297b1933c8eb20250585015cba",
+        "schema_version": 1,
+        "scientific_P7_admitted": false,
+        "source_descriptor": {
+          "bytes": 3526,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\source.json",
+          "sha256": "d732b28a1c7913d1657bfeb34d25bda0c499069b83e9ff8f1d745523355b14fa"
+        },
+        "standalone_runtime_authorization": false
+      },
+      "resource_profile": {
+        "automatic_native_retry_allowed": false,
+        "child_memory_bytes": 25769803776,
+        "controller_memory_bytes": 23622320128,
+        "coordinator_memory_bytes": 536870912,
+        "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+        "group_memory_capacity_bytes": 22548578304,
+        "group_reserved_memory_bytes": 22011707392,
+        "host_memory_monitor_semantics": "polled_available_physical_not_atomic",
+        "kind": "axone_P7_explicit_host_resource_profile",
+        "maximum_processes": 64,
+        "minimum_free_disk_bytes": 68719476736,
+        "minimum_free_memory_bytes": 2147483648,
+        "minimum_host_available_bytes": 24696061952,
+        "native_memory_bytes": 1073741824,
+        "outer_allowance_bytes": 536870912,
+        "outer_memory_bytes": 27917287424,
+        "parallel_native_cases": 10,
+        "profile_id": "P7-host23-group22p5-free2-v1",
+        "schema_version": 1,
+        "scientific_P7_admitted": false,
+        "serial_native_cases": 1,
+        "slot_memory_bytes": 2147483648
+      },
+      "root_commit": "9592ce35201e9320c84c27c6003f51e22c6709dc",
+      "schema_version": 1,
+      "scientific_P7_admitted": false,
+      "source_descriptor": {
+        "bytes": 4138,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\source.json",
+        "sha256": "63d810bba346460805d4212f4bdc0e199bc669a1e19ce74d22da0374ceaf5f1b"
+      }
+    },
+    "kind": "axone_P7_host_profile_operational_plan",
+    "original_analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-aggregate-01\\pointer.archive.json",
+    "original_execution_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-execution-01\\pointer.archive.json",
+    "permanent_claim_directory": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-claims-v1\\p7wc-4683d09e-a12404e3f9ce",
+    "phases": [
+      "preflight",
+      "control",
+      "aggregate",
+      "postflight"
+    ],
+    "schema_version": 1,
+    "scientific_P7_admitted": false,
+    "source_binding": {
+      "complete": true,
+      "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+      "frozen_root": "3ea7f8fafdb6d8eaf4475211ccc97831e380fd02",
+      "native_execution_authorized": false,
+      "original_physical_bytes_preserved": true,
+      "producers": {
+        "Analyze-Server15RobustnessControlAggregate.py": {
+          "canonical_lf_sha256": "324925db756af26fb96491967e1ddadf1ed0e46922ad1090cdf961b4aa482879",
+          "physical_reference": {
+            "bytes": 271,
+            "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15RobustnessControlAggregate.py",
+            "sha256": "324925db756af26fb96491967e1ddadf1ed0e46922ad1090cdf961b4aa482879"
+          }
+        },
+        "Run-Server15NativeGate.py": {
+          "canonical_lf_sha256": "01e4053a32ef9db21f42dc3fa8693423a9b9805040412f11ba9ff069c6348878",
+          "physical_reference": {
+            "bytes": 49039,
+            "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGate.py",
+            "sha256": "01e4053a32ef9db21f42dc3fa8693423a9b9805040412f11ba9ff069c6348878"
+          }
+        },
+        "Seal-Server15Attempt.py": {
+          "canonical_lf_sha256": "dad9a57dfb53b38cbbefb67d94a7af565398c9bfcff7161cc1f340648eb5e0db",
+          "physical_reference": {
+            "bytes": 28828,
+            "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\Seal-Server15Attempt.py",
+            "sha256": "dad9a57dfb53b38cbbefb67d94a7af565398c9bfcff7161cc1f340648eb5e0db"
+          }
+        },
+        "robustness_control_aggregate.py": {
+          "canonical_lf_sha256": "9b08192cec6f456e45766b2d2b8f63b1a0dbdd1c01e04714cc014668e5006676",
+          "physical_reference": {
+            "bytes": 21023,
+            "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\robustness_control_aggregate.py",
+            "sha256": "9b08192cec6f456e45766b2d2b8f63b1a0dbdd1c01e04714cc014668e5006676"
+          }
+        },
+        "robustness_group_admission.py": {
+          "canonical_lf_sha256": "08773320ed258bd0be600395c740ed15d87284fe3717c66536726a448d0fdb21",
+          "physical_reference": {
+            "bytes": 14234,
+            "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\robustness_group_admission.py",
+            "sha256": "08773320ed258bd0be600395c740ed15d87284fe3717c66536726a448d0fdb21"
+          }
+        },
+        "run_robustness_control_aggregate.py": {
+          "canonical_lf_sha256": "3f0b0c37a3948ce2ee891c11f04b0fca6e955ea65b52cdc44002469dc2c3edcf",
+          "physical_reference": {
+            "bytes": 5834,
+            "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\run_robustness_control_aggregate.py",
+            "sha256": "3f0b0c37a3948ce2ee891c11f04b0fca6e955ea65b52cdc44002469dc2c3edcf"
+          }
+        },
+        "run_robustness_control_controller.py": {
+          "canonical_lf_sha256": "74975e8bd948763c2a2ff3ac98fe27a504eedf1ff942cb9f51782625c698098c",
+          "physical_reference": {
+            "bytes": 18983,
+            "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\run_robustness_control_controller.py",
+            "sha256": "74975e8bd948763c2a2ff3ac98fe27a504eedf1ff942cb9f51782625c698098c"
+          }
+        },
+        "run_robustness_control_slot.py": {
+          "canonical_lf_sha256": "82d454d2fe1d95780e2ad0e56729e6a73028297d33fe5b9db421ac58eb943050",
+          "physical_reference": {
+            "bytes": 4957,
+            "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\run_robustness_control_slot.py",
+            "sha256": "82d454d2fe1d95780e2ad0e56729e6a73028297d33fe5b9db421ac58eb943050"
+          }
+        }
+      },
+      "scientific_P7_admitted": false,
+      "script_trees": {
+        "Scripts/StructTrain/AxoneTimeLearner": "56eabfdfa6e783e172d514bd23e579268942c138",
+        "Scripts/StructTrain/TimeLearner": "157a8b40b502ad46a979c2006601d86af0692eaf"
+      }
+    }
+  },
+  "preflight": {
+    "closed_artifact451_and_negative449_bound": true,
+    "closed_build_records": {
+      "base-source-before.json": {
+        "bytes": 1304,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\base-source-before.json",
+        "sha256": "8fb61849ba99f0ea63de0d8c9fec95595a944d55e7721db61113e4d805f00221"
+      },
+      "build-inputs.json": {
+        "bytes": 41452,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\build-inputs.json",
+        "sha256": "c4394caeb82fcb129db328954b395133788a53921534078063090baeb2cc9bb1"
+      },
+      "build-plan.json": {
+        "bytes": 25830,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\build-plan.json",
+        "sha256": "80918f9443565b9684542cab9acbb3d24e6c343bb02154d8fb4427098c4095f4"
+      },
+      "canonical-extension.obj": {
+        "bytes": 19594988,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\canonical-extension.obj",
+        "sha256": "089aa3739ad982fafa2eb5b1188b3ffe4ec8dca0fe14b1bef99fdbc412efb9d2"
+      },
+      "common-corpus-binding.json": {
+        "bytes": 1028,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\common-corpus-binding.json",
+        "sha256": "03fd38129fcc8e5e9d4e643b9dee4a996bfc33426031bd25dd08b84ed1b30a32"
+      },
+      "compile-result.json": {
+        "bytes": 143,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\compile-result.json",
+        "sha256": "eeec1844b14d61c65dee2f23fc85c156e91f9d3b7131572d84549cb5dc84c827"
+      },
+      "compile.rsp": {
+        "bytes": 3156,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\compile.rsp",
+        "sha256": "2f1c6cfa1fd5bca3ec6b3a873d05930df7f6b029a40d8c2e2632287760315f9a"
+      },
+      "compiler-environment.json": {
+        "bytes": 5546,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\compiler-environment.json",
+        "sha256": "63cfad41828724561459e10469538849d07f132d2822b0847917c546071a7450"
+      },
+      "extension-source-files.json": {
+        "bytes": 9420598,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\extension-source-files.json",
+        "sha256": "db209a94d0de3858b37a50429d66cea2ed2e0276654b83f21d2a14d65944fa1d"
+      },
+      "extension-source-origin.json": {
+        "bytes": 1156,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\extension-source-origin.json",
+        "sha256": "2e88d2ae07aa06c6bd0ed99e13eb392cc5e41c4a80357bfb9687a7dc5e7ee4e9"
+      },
+      "link-inputs.rsp": {
+        "bytes": 19711,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\link-inputs.rsp",
+        "sha256": "66577935ff4a584450cdc701bbeafc624bc18cea70c3e630940ca6d80a3282d4"
+      },
+      "link-result.json": {
+        "bytes": 42,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\link-result.json",
+        "sha256": "4e46ea9c16d93edbb50986cce71ca5c84028deb75d058089981dcc2af2258bd7"
+      },
+      "linked-inventory.json": {
+        "bytes": 472,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\linked-inventory.json",
+        "sha256": "0ec1004b53e6a656426d6263e1d17626390ff85872a90a60c5c44f39cca2eb45"
+      },
+      "linked-tests.stderr.log": {
+        "bytes": 0,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\linked-tests.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "linked-tests.stdout.log": {
+        "bytes": 2863020,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\linked-tests.stdout.log",
+        "sha256": "809462f9e527fe8e7ce28fd30ea82f581d8f9b270c633870be37a3d6279b1e60"
+      },
+      "listing-source-plan.json": {
+        "bytes": 695,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\listing-source-plan.json",
+        "sha256": "2200dc42348fe1c896ad05a228f78ae86af325d3c299a9cc49f7979d9194bf70"
+      },
+      "source-bridge.json": {
+        "bytes": 218220,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\source-bridge.json",
+        "sha256": "bb117faf8f2186b06fb4892651cb75122042f6d820d5ca7189a540ebf282c2f4"
+      }
+    },
+    "compiler_executed": false,
+    "complete": true,
+    "context": {
+      "artifact451_natural_owner_required": true,
+      "artifact_fingerprint": "732fa52fe713e301b642212b7f41535504356bf4e63b4ee238d7a2b89b344294",
+      "artifact_loader_environment": {
+        "PATH": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\runtime;C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\cmd;C:\\Windows\\System32",
+        "QT_PLUGIN_PATH": null,
+        "QT_QPA_PLATFORM": "offscreen"
+      },
+      "base_flags": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.40.33807/bin/Hostx64/x64/cl.exe",
+        "CMAKE_CXX_FLAGS": "/DWIN32 /D_WINDOWS /GR /EHsc",
+        "CMAKE_CXX_FLAGS_DEBUG": "/Zi /Ob0 /Od /RTC1",
+        "CMAKE_CXX_FLAGS_MINSIZEREL": "/O1 /Ob1 /DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "/Zi /O2 /Ob1 /DNDEBUG",
+        "CMAKE_CXX_STANDARD": "20",
+        "CMAKE_C_COMPILER": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.40.33807/bin/Hostx64/x64/cl.exe",
+        "CMAKE_EXE_LINKER_FLAGS": "/machine:x64",
+        "CMAKE_EXE_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+        "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+        "CMAKE_EXE_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+        "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+        "CMAKE_MODULE_LINKER_FLAGS": "/machine:x64",
+        "CMAKE_MODULE_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+        "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+        "CMAKE_MODULE_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+        "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+        "CMAKE_SHARED_LINKER_FLAGS": "/machine:x64",
+        "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+        "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+        "CMAKE_SHARED_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+        "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+        "CMAKE_STATIC_LINKER_FLAGS": "/machine:x64",
+        "CMAKE_STATIC_LINKER_FLAGS_DEBUG": "",
+        "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL": "",
+        "CMAKE_STATIC_LINKER_FLAGS_RELEASE": "",
+        "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO": "",
+        "NMSDK_DEPLOY_ROOT": "E:/Nmsdk-AxoneTimeLearner-Data/Runtime/686dbaf1-axone-packet-ready-release-01",
+        "NMSDK_RESOURCE_ROOT": "C:/Projects/nmsdk-axone-sdks/686dbaf1/Bin",
+        "NO_MOTION_CONTROL": "ON",
+        "QT_VERSION_MAJOR": "5",
+        "RDK_LLM_BUILD_EMBEDDED": "OFF"
+      },
+      "bin_commit": "fade7f5a20c4a4639faeb7018530a42a3926343a",
+      "closed_owner_binding_required": true,
+      "common_corpus_directory": "C:\\Projects\\axp7-fade7f5a20c4-01",
+      "compiler": {
+        "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+        "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad",
+        "size": 851936
+      },
+      "compiler_info": {
+        "path": "C:\\Projects\\nmsdk-axone-builds\\686dbaf1-axone-packet-ready-release-01\\CMakeFiles\\3.29.3\\CMakeCXXCompiler.cmake",
+        "sha256": "c7d27cb883e98354410cbbc2fdb14d33af46e9e58ded136da3511416b78da615",
+        "size": 6148
+      },
+      "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+      "kind": "axone_full_P7_artifact_control_runtime_bridge",
+      "native_execution_authorized": false,
+      "original_build_owner_promoted": false,
+      "physical_file_rehash_required": true,
+      "runtime_inventory": {
+        "NeuroModelerConsole.ini": {
+          "bytes": 434,
+          "sha256": "8f3a4bd6c3c1bb8ad2d60146b68ba9c8c174f861d83e42f90a6969983fed5ae2"
+        },
+        "Qt5Core.dll": {
+          "bytes": 6023664,
+          "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+        },
+        "Qt5SerialPort.dll": {
+          "bytes": 75760,
+          "sha256": "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d"
+        },
+        "Test_PulseLib_StorageComponents.exe": {
+          "bytes": 34078720,
+          "sha256": "00cbbb4ec13a98be70f205a0ff1bcc8973187782b6b32ddff82bc58944939e1a"
+        },
+        "boost_atomic-vc143-mt-x64-1_92.dll": {
+          "bytes": 15872,
+          "sha256": "4c99052994f6eab7960be68fbb9edcbd31a811e316864b86e694120025c46349"
+        },
+        "boost_chrono-vc143-mt-x64-1_92.dll": {
+          "bytes": 35840,
+          "sha256": "03cdfe1d3356131375e2ea3c5f48029d6e5d6321a8bfe6b78ca75e2906e113d8"
+        },
+        "boost_container-vc143-mt-x64-1_92.dll": {
+          "bytes": 54784,
+          "sha256": "fe6ad69b6e6f755382dcec8a7a7126b4e27ad29d891c879c84b121a3a5cef8d1"
+        },
+        "boost_date_time-vc143-mt-x64-1_92.dll": {
+          "bytes": 10240,
+          "sha256": "41c5fe9569b24fa6962d53f537cb95e94cea681cfcf2db8c1fb2ef4709a0ce7e"
+        },
+        "boost_filesystem-vc143-mt-x64-1_92.dll": {
+          "bytes": 144896,
+          "sha256": "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325"
+        },
+        "boost_program_options-vc143-mt-x64-1_92.dll": {
+          "bytes": 344576,
+          "sha256": "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528"
+        },
+        "boost_thread-vc143-mt-x64-1_92.dll": {
+          "bytes": 75776,
+          "sha256": "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801"
+        },
+        "gflags.dll": {
+          "bytes": 121344,
+          "sha256": "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792"
+        },
+        "glog.dll": {
+          "bytes": 211456,
+          "sha256": "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac"
+        },
+        "gmock.dll": {
+          "bytes": 515072,
+          "sha256": "e18e5e6c9d330886fd73577dd57c16b0bfeb1ab5f2ec78cb4a6aea5f50f35269"
+        },
+        "gmock_main.dll": {
+          "bytes": 515072,
+          "sha256": "f9a8f6ca3aa69feee8ed39e692756cf116f4f49bc3f0420adc52eaa0c9d9809f"
+        },
+        "gtest.dll": {
+          "bytes": 446976,
+          "sha256": "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394"
+        },
+        "gtest_main.dll": {
+          "bytes": 75776,
+          "sha256": "895ef6578c6af96cc633507342d1f6b2f4bc7054eac3f9ddb39ff6da193a9ad2"
+        },
+        "libcurl.dll": {
+          "bytes": 741888,
+          "sha256": "225f985766e34bf9c7672798678de0f80cddb2291124b185830fafc620a718db"
+        },
+        "qt.conf": {
+          "bytes": 33,
+          "sha256": "52ed9add5c4def7a30c99bc18714f9f9c560acd10801f495a59cd60b51cdce3b"
+        },
+        "z.dll": {
+          "bytes": 91136,
+          "sha256": "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb"
+        }
+      },
+      "schema_version": 1,
+      "scientific_P7_admitted": false,
+      "source_closure": {
+        "Bin": {
+          "head": "fade7f5a20c4a4639faeb7018530a42a3926343a",
+          "recorded_gitlink": "fade7f5a20c4a4639faeb7018530a42a3926343a",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "head": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+          "recorded_gitlink": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        },
+        "root": {
+          "head": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+          "status": ""
+        }
+      },
+      "source_root": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e",
+      "supervisor": {
+        "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGate.py",
+        "sha256": "01e4053a32ef9db21f42dc3fa8693423a9b9805040412f11ba9ff069c6348878",
+        "size": 49039
+      },
+      "windows_backend": {
+        "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\TimeLearner\\windows_process.py",
+        "sha256": "27bc6dfa1772a1b5fc9a162b873719d687644f183e258ce6b6c3f0fabecc3137",
+        "size": 26001
+      }
+    },
+    "control_family": "p7wc-4683d09e-a12404e3f9ce",
+    "controlled_condition_id": "span50_uniform_teacher_plastic__batch021",
+    "input_references": {
+      "artifact_controller": {
+        "bytes": 21441,
+        "path": "C:\\Projects\\nmsdk-axone-control\\admit-retained-codegen451.py",
+        "sha256": "d70b72a5b290713afe56c352ce267db69557c8992da34b2956256beb4157a0e9"
+      },
+      "artifact_owner": {
+        "bytes": 1213,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-codegen451-completion-owner-02\\result.json",
+        "sha256": "b89de23b179967a8a3c1ab480799e5d25e4822917edad5616d2e5c2196dc1d28"
+      },
+      "artifact_proof": {
+        "bytes": 13546,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-codegen451-completion-02\\verification.json",
+        "sha256": "9af862f87e567bce71122608b770e1eec30c4dc29482b3b44563d67d61b7a3d3"
+      },
+      "artifact_source": {
+        "bytes": 3548,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-codegen451-source-01\\source.json",
+        "sha256": "17d12b77ca26f1dda5e9a3753b762ca691ac6ad1447965d7e46e16310f5f311e"
+      },
+      "artifact_worker_identity": {
+        "bytes": 271,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-codegen451-completion-job-02\\owned-process.json",
+        "sha256": "37162fc5b7fac5bb26f61699cf92f8da82e8b35fa540f0a40d733fab40938389"
+      },
+      "build_owner": {
+        "bytes": 1264,
+        "path": "C:\\Projects\\nmsdk-axone-control\\full-bound-p7411-owner-02\\result.json",
+        "sha256": "8a7e05f971ab3ed4e28e8db809adf8e37bb7f5855c0bfc50fd60ebbcaba16a86"
+      },
+      "build_proof": {
+        "bytes": 2004,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\verification.json",
+        "sha256": "aa0852b8b0cc4b4791c153bc01cacc2af19633644d8f1f236c404cf116452ae8"
+      },
+      "build_worker_identity": {
+        "bytes": 271,
+        "path": "C:\\Projects\\nmsdk-axone-control\\full-bound-p7411-job-02\\owned-process.json",
+        "sha256": "609160d59805cde8c4de16d4cfb9217bea732a5baa281059b2dff3a29171deab"
+      },
+      "cache": {
+        "bytes": 43816,
+        "path": "C:\\Projects\\nmsdk-axone-builds\\686dbaf1-axone-packet-ready-release-01\\CMakeCache.txt",
+        "sha256": "754f2aca1deabb2a907a84a7da9ff155c83268f5a82e0c39f6d489da3a0e0ec9"
+      },
+      "compiler_info": {
+        "bytes": 6148,
+        "path": "C:\\Projects\\nmsdk-axone-builds\\686dbaf1-axone-packet-ready-release-01\\CMakeFiles\\3.29.3\\CMakeCXXCompiler.cmake",
+        "sha256": "c7d27cb883e98354410cbbc2fdb14d33af46e9e58ded136da3511416b78da615"
+      },
+      "completion_controller": {
+        "bytes": 9167,
+        "path": "C:\\Projects\\nmsdk-axone-control\\finish-retained-codegen451.py",
+        "sha256": "9872ddb8773d321f7b47635a94dde5e65d7c828f6a0f8c97891904399f7478aa"
+      },
+      "completion_source": {
+        "bytes": 2465,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-codegen451-completion-source-02\\source.json",
+        "sha256": "ed6afc122e8505c28ced6f92f39b2b89c4db39a3dc0ac370153a7ee1127c9c60"
+      },
+      "control_plan": {
+        "bytes": 1403,
+        "path": "C:\\Projects\\axp7-fade7f5a20c4-01\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P7\\window-control-v1\\plan.json",
+        "sha256": "a3ab1a755ec8fedd16e4775d72e02d1e27b5cb099c57e88115399ada297cede7"
+      },
+      "lifecycle": {
+        "bytes": 305,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\compiler-auxiliary-lifecycle.json",
+        "sha256": "67ac056137e991ce92698e4819bc06d2c081a70cf77e1cc69308af2c7d721004"
+      },
+      "original_artifact_failure": {
+        "bytes": 886,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-codegen451-01\\verification.json",
+        "sha256": "d68eb4c83c28878149cf3098e1f03db502775bf95fbf68c9376d52552005818f"
+      },
+      "original_artifact_owner": {
+        "bytes": 1204,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-codegen451-owner-01\\result.json",
+        "sha256": "ce2bbf71ff86e5b5d0b43cbac76251a271692c4740a6d15c74343e2f3426b540"
+      },
+      "recovered_context": {
+        "bytes": 9212,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-codegen451-01\\recovered-codegen-context.json",
+        "sha256": "2ef739841e88ad75ca033009a5d3cb5d98f627a66287b5ee9767e113d50ec9b0"
+      },
+      "resolved_build_policy": {
+        "bytes": 6276,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-admission-02\\resolved-build-policy.json",
+        "sha256": "cabc07fff79081fe32921b1326ed565bbb687c75646ec87697147ae0724d0238"
+      },
+      "runtime_manifest": {
+        "bytes": 15752,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-codegen451-01\\runtime.json",
+        "sha256": "95b5314ed7c7acd4ee449f81d3ca1365dfe87862ef9df556833f43288b3d2e2b"
+      },
+      "supervisor": {
+        "bytes": 49039,
+        "path": "C:\\Projects\\nmsdk-axone-sdks\\4683d09e\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGate.py",
+        "sha256": "01e4053a32ef9db21f42dc3fa8693423a9b9805040412f11ba9ff069c6348878"
+      },
+      "timeout": {
+        "bytes": 953,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\full-bound-p7411-build-02\\compiler-auxiliary-timeout.json",
+        "sha256": "8e45916bdcfc8ef0aac06d8ad20fb91086578a743149c090df9ad36cddd2dc8e"
+      }
+    },
+    "kind": "axone_P7_control_runtime_preflight",
+    "models_executed": false,
+    "native_execution_authorized": false,
+    "physical_inputs_rehashed": true,
+    "prospective_control_fingerprint": "c10ab80d95e6be3fa17b63cf229a6cf2dce09a69d7366718a27d04d1235e9e91",
+    "schema_version": 1,
+    "scientific_P7_admitted": false
+  },
+  "retained453_source_qualification": {
+    "old_source_suites_repeated": false,
+    "retained_source_tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests_run": 10
+    },
+    "source_tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests_run": 2
+    }
+  },
+  "scientific_P7_admitted": false,
+  "source_binding": {
+    "actual_phase_entry_records": {
+      "aggregate-p7-host456-02.py": {
+        "bytes": 248,
+        "path": "C:\\Projects\\nmsdk-axone-control\\aggregate-p7-host456-02.py",
+        "sha256": "be9ad7db89a397900c63a20e08f6ab3871f3d2aed3e9889d81a2aac063d44c9f"
+      },
+      "prepare-p7-host456-02.py": {
+        "bytes": 248,
+        "path": "C:\\Projects\\nmsdk-axone-control\\prepare-p7-host456-02.py",
+        "sha256": "e500aa6495a954944166bf42b24a72165103d4cce4d662e85a9b397cfb686944"
+      },
+      "read-p7-host456-02.py": {
+        "bytes": 249,
+        "path": "C:\\Projects\\nmsdk-axone-control\\read-p7-host456-02.py",
+        "sha256": "a8bbc366805450b720d7bb6765ca68879b2c9083a518941dc4d7df62717390ca"
+      },
+      "run-p7-host456-02.py": {
+        "bytes": 246,
+        "path": "C:\\Projects\\nmsdk-axone-control\\run-p7-host456-02.py",
+        "sha256": "0fa04568a5a89cd19d342acdd7b4042016d15444bf05e84952ecc260b7df09da"
+      }
+    },
+    "actual_source_records": {
+      "aggregate-owner-p7-host456.py": {
+        "bytes": 248,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\aggregate-owner-p7-host456.py",
+        "sha256": "08ac3eea0d3ad8397cfd330e78c4db30592f312399cd7c91869b870ffc35a841"
+      },
+      "aggregate-p7-host456-02.py": {
+        "bytes": 248,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\aggregate-p7-host456-02.py",
+        "sha256": "be9ad7db89a397900c63a20e08f6ab3871f3d2aed3e9889d81a2aac063d44c9f"
+      },
+      "aggregate-reader-p7-host456.py": {
+        "bytes": 245,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\aggregate-reader-p7-host456.py",
+        "sha256": "0b7b5671fd7059394d482c0497ffc1832d4b4ce57cf772ad3ea75f5c32057e57"
+      },
+      "controller-p7-host456.py": {
+        "bytes": 249,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\controller-p7-host456.py",
+        "sha256": "c7a4214efeb8dca470d06480bda612d7467a8211dcd5aed15141e664d84811e8"
+      },
+      "p7_host_control_operations.py": {
+        "bytes": 32505,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\p7_host_control_operations.py",
+        "sha256": "650f97cc0e80474ebfd9f04b0e429a2f9cf6d7ac5ae2e4218a5c4c10a628b5b6"
+      },
+      "prepare-p7-host456-02.py": {
+        "bytes": 248,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\prepare-p7-host456-02.py",
+        "sha256": "e500aa6495a954944166bf42b24a72165103d4cce4d662e85a9b397cfb686944"
+      },
+      "read-p7-host456-02.py": {
+        "bytes": 249,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\read-p7-host456-02.py",
+        "sha256": "a8bbc366805450b720d7bb6765ca68879b2c9083a518941dc4d7df62717390ca"
+      },
+      "run-p7-host456-02.py": {
+        "bytes": 246,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\run-p7-host456-02.py",
+        "sha256": "0fa04568a5a89cd19d342acdd7b4042016d15444bf05e84952ecc260b7df09da"
+      },
+      "test_p7_host_control_operations.py": {
+        "bytes": 4509,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\test_p7_host_control_operations.py",
+        "sha256": "f709c66bc0b08cd64d0999d5a7c37717c0fa4470464a00b5c1188e7f134eec96"
+      }
+    },
+    "automatic_native_retry_allowed": false,
+    "bin_commit": "17c9147494a405c3441d524ee46f1fb58659d76f",
+    "compiled_execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+    "kind": "axone_P7_host_operational_binding",
+    "original_sdk_files_modified": false,
+    "policy_record": {
+      "bytes": 2477,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\protocol.json",
+      "sha256": "82c9621d2cb21f69ad792ddbb9af1cec292779b550a4ee7449caa160929e70b3"
+    },
+    "qualified_library": {
+      "actual_source_records": {
+        "aggregate-p7-host-control455.py": {
+          "bytes": 248,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\aggregate-p7-host-control455.py",
+          "sha256": "4d0f4f1d7c03512f00a37c7ebf567f46d03630dd79a0c189701aa0cff6d2bdf9"
+        },
+        "p7_control_host_profile.py": {
+          "bytes": 14324,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\p7_control_host_profile.py",
+          "sha256": "5e15bbf17fde502bcc83e537d2c95c1f98b3c52c66d07a0ae25a0377cb8f4253"
+        },
+        "read-p7-host-control455.py": {
+          "bytes": 245,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\read-p7-host-control455.py",
+          "sha256": "ec01cf1d4dec8f54bde21ac578a1dd042af2bd26948b8b42c12175131916f292"
+        },
+        "run-p7-host-control455.py": {
+          "bytes": 249,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\run-p7-host-control455.py",
+          "sha256": "c801a05cc17114ba2d52b1522017b1aca8466909b2b04fd9d9dbff7406ad0efc"
+        },
+        "test_p7_control_host_profile.py": {
+          "bytes": 5971,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\test_p7_control_host_profile.py",
+          "sha256": "1165ffe9ecab3a580d666eefc1a106a9a4fabeeed41acfccf7ac8ab1bff0c402"
+        }
+      },
+      "automatic_native_retry_allowed": false,
+      "base_algorithm_blobs": {
+        "admission": [
+          "robustness_group_admission.py",
+          "cae54c83813aaa8eebce0cb4a372fc5d3c2d9994"
+        ],
+        "aggregate": [
+          "run_robustness_control_aggregate.py",
+          "402ad60fbd946eea1c7bb8536fa46bb80908c001"
+        ],
+        "controller": [
+          "run_robustness_control_controller.py",
+          "e8301f898ed6eb6c5bcf19e1638f887051e32d92"
+        ],
+        "reader": [
+          "robustness_control_aggregate.py",
+          "63486180c37d24279e555d1929263551d44c6a06"
+        ]
+      },
+      "bin_commit": "6ee4e7d557599cfa7c3c7313e7064c52419ff581",
+      "frozen_sdk_unchanged": true,
+      "kind": "axone_P7_actual_host_profile_binding",
+      "policy_record": {
+        "bytes": 1833,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\protocol.json",
+        "sha256": "1a52d6a79fddb97a19d04c1b187ddb98aa25951e526082d3d77903f7041696dd"
+      },
+      "resource_profile": {
+        "automatic_native_retry_allowed": false,
+        "child_memory_bytes": 25769803776,
+        "controller_memory_bytes": 23622320128,
+        "coordinator_memory_bytes": 536870912,
+        "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+        "group_memory_capacity_bytes": 22548578304,
+        "group_reserved_memory_bytes": 22011707392,
+        "host_memory_monitor_semantics": "polled_available_physical_not_atomic",
+        "kind": "axone_P7_explicit_host_resource_profile",
+        "maximum_processes": 64,
+        "minimum_free_disk_bytes": 68719476736,
+        "minimum_free_memory_bytes": 2147483648,
+        "minimum_host_available_bytes": 24696061952,
+        "native_memory_bytes": 1073741824,
+        "outer_allowance_bytes": 536870912,
+        "outer_memory_bytes": 27917287424,
+        "parallel_native_cases": 10,
+        "profile_id": "P7-host23-group22p5-free2-v1",
+        "schema_version": 1,
+        "scientific_P7_admitted": false,
+        "serial_native_cases": 1,
+        "slot_memory_bytes": 2147483648
+      },
+      "root_commit": "76e602cba0729d297b1933c8eb20250585015cba",
+      "schema_version": 1,
+      "scientific_P7_admitted": false,
+      "source_descriptor": {
+        "bytes": 3526,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\source.json",
+        "sha256": "d732b28a1c7913d1657bfeb34d25bda0c499069b83e9ff8f1d745523355b14fa"
+      },
+      "standalone_runtime_authorization": false
+    },
+    "resource_profile": {
+      "automatic_native_retry_allowed": false,
+      "child_memory_bytes": 25769803776,
+      "controller_memory_bytes": 23622320128,
+      "coordinator_memory_bytes": 536870912,
+      "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+      "group_memory_capacity_bytes": 22548578304,
+      "group_reserved_memory_bytes": 22011707392,
+      "host_memory_monitor_semantics": "polled_available_physical_not_atomic",
+      "kind": "axone_P7_explicit_host_resource_profile",
+      "maximum_processes": 64,
+      "minimum_free_disk_bytes": 68719476736,
+      "minimum_free_memory_bytes": 2147483648,
+      "minimum_host_available_bytes": 24696061952,
+      "native_memory_bytes": 1073741824,
+      "outer_allowance_bytes": 536870912,
+      "outer_memory_bytes": 27917287424,
+      "parallel_native_cases": 10,
+      "profile_id": "P7-host23-group22p5-free2-v1",
+      "schema_version": 1,
+      "scientific_P7_admitted": false,
+      "serial_native_cases": 1,
+      "slot_memory_bytes": 2147483648
+    },
+    "root_commit": "9592ce35201e9320c84c27c6003f51e22c6709dc",
+    "schema_version": 1,
+    "scientific_P7_admitted": false,
+    "source_descriptor": {
+      "bytes": 4138,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control456-source-02\\source.json",
+      "sha256": "63d810bba346460805d4212f4bdc0e199bc669a1e19ce74d22da0374ceaf5f1b"
+    }
+  },
+  "source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 4
+  }
+}

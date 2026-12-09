@@ -20,7 +20,7 @@ from types import SimpleNamespace
 
 CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
 DATA = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-OWN = CONTROL/'p7-host-control456-source-02'
+OWN = CONTROL/'p7-host-control456-source-03'
 LIBRARY = CONTROL/'p7-host-control455-source-01'
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\4683d09e')
 BASESDK = SDK.parent/'686dbaf1'
@@ -29,8 +29,8 @@ GIB = 1024**3
 PHASES = ('preflight', 'control', 'aggregate', 'postflight')
 LIMITS = {'preflight': (GIB,16,3600), 'control': (26*GIB,64,391000),
           'aggregate': (4*GIB,32,5400), 'postflight': (3*GIB,16,7200)}
-TASK_ENTRIES = {'preflight':'prepare-p7-host456-02.py', 'control':'run-p7-host456-02.py',
-                'aggregate':'aggregate-p7-host456-02.py', 'postflight':'read-p7-host456-02.py'}
+TASK_ENTRIES = {'preflight':'prepare-p7-host456-03.py', 'control':'run-p7-host456-03.py',
+                'aggregate':'aggregate-p7-host456-03.py', 'postflight':'read-p7-host456-03.py'}
 ACTORS = {'controller':'controller-p7-host456.py', 'aggregate':'aggregate-owner-p7-host456.py',
           'reader':'aggregate-reader-p7-host456.py'}
 OLD_SOURCE = CONTROL/'p7-recovered-control453-preflight-source-01'
@@ -39,6 +39,9 @@ OLD_BIN = '36fce2aa55e5de5447086feee221c21abab0b82c'
 OLD_PID = 6028
 OLD_FT = '134413177637655970'
 OLD_JOB = r'Local\AxoneWorker-5605309a-2eed-48e5-9f1e-7d86ec19c978'
+OLD_CONSOLE = dict(pid=13620,creation_filetime='134413177637726568',
+                   executable=r'C:\Windows\System32\conhost.exe',bytes=867840,
+                   sha256='b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963')
 LIBRARY_PROOF = DATA/'Reviews/p7-host-profile455-01/verification.json'
 LIBRARY_PROOF_SHA = 'c16858bd18f41c903d09d9ca4593a780682862218094ba31d1a0f3901b2929c1'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
@@ -94,7 +97,7 @@ def source_binding():
     need(Path(__file__).resolve(strict=True)==OWN/'p7_host_control_operations.py', 'actual_operations_location')
     p, qualified = library();own = p.small_json(OWN/'source.json')
     need(own['kind']=='axone_P7_host_operational_source' and own['schema_version']==1, 'source_descriptor')
-    expected = {'p7_host_control_operations.py','test_p7_host_control_operations.py',
+    expected = {'p7_host_control_operations.py','test_p7_host_control_operations.py','test_p7_host_waiting_console.py',
                 *ACTORS.values(), *TASK_ENTRIES.values()}
     need(len(own['files'])==len(expected) and {r['name'] for r in own['files']}==expected, 'source_roster')
     records = {}
@@ -111,6 +114,7 @@ def source_binding():
     policy_path=OWN/'protocol.json';policy=p.small_json(policy_path)
     need(policy_path.read_bytes()==p.git_blob(p.CACHE/'Bin',own['bin_commit'],own['policy_workspace_path']) and
          policy['resource_profile']==p.PROFILE and policy['runtime_execution_allowed'] is True and
+         policy['waiting_console']==OLD_CONSOLE and
          policy['automatic_native_retry_allowed'] is False and policy['scientific_P7_admitted'] is False and
          policy['phase_limits']=={name:list(values) for name,values in LIMITS.items()}, 'published_operational_policy')
     return p, dict(kind='axone_P7_host_operational_binding',schema_version=1,
@@ -144,7 +148,7 @@ def import_packets():
 
 def locations(phase):
     need(phase in PHASES,'known_phase');stem='p7-host-control456-'+phase
-    return CONTROL/(stem+'-owner-02'),CONTROL/(stem+'-job-02'),DATA/'Reviews'/(stem+'-02')
+    return CONTROL/(stem+'-owner-03'),CONTROL/(stem+'-job-03'),DATA/'Reviews'/(stem+'-03')
 
 
 def base_preflight(p):
@@ -217,10 +221,14 @@ def prospective_capacity(p,base,plan):
                 minimum_free_disk_bytes=64*GIB,allocations=len(rows),reserved_by_this_check=False)
 
 
-def waiting_identity_valid(identity, current, job_name, members, progress, limits):
+def waiting_identity_valid(identity, current, job_name, members, progress, limits, console):
     need(identity['pid']==OLD_PID and identity['creation_filetime']==OLD_FT and
          identity['job_name']==job_name==OLD_JOB and current=={k:identity[k] for k in ('executable','creation_filetime')} and
-         members==[OLD_PID] and progress['phase']=='waiting_for_observed_host_use' and
+         len(members)==2 and set(members)=={OLD_PID,OLD_CONSOLE['pid']} and
+         console['pid']==OLD_CONSOLE['pid'] and console['running'] is True and
+         console['identity']=={k:OLD_CONSOLE[k] for k in ('executable','creation_filetime')} and
+         console['executable_record']==dict(path=OLD_CONSOLE['executable'],bytes=OLD_CONSOLE['bytes'],sha256=OLD_CONSOLE['sha256']) and
+         progress['phase']=='waiting_for_observed_host_use' and
          progress['native_started'] is False and progress['active_processes']==[] and
          limits['memory_bytes']==26*GIB and limits['maximum_processes']==64, 'exact_waiting453_kernel_scope')
 
@@ -235,25 +243,40 @@ def inspect_waiting(p, plan, callback=None):
     open_job.argtypes=[api.W.DWORD,api.W.BOOL,api.W.LPCWSTR]
     identity=p.small_json(CONTROL/'p7-recovered-control453-control-job-01/owned-process.json')
     process=open_process(0x1000|0x100000,False,OLD_PID);api.check(process)
-    job=None
+    job=None;console_handle=None
     try:
         job=open_job(0x0004|0x0008,False,OLD_JOB);api.check(job)
         need(api.running(process), 'waiting453_handle_already_signaled')
         no_native_started(plan)
         progress=p.small_json(DATA/'Reviews/p7-recovered-control453-control-01/progress.json')
-        current=api.identity(process);members=api.pids(job);limits=api.limits(job)
-        waiting_identity_valid(identity,current,OLD_JOB,members,progress,limits)
+        # A short CIM inventory child may be present between two wait polls.
+        # Do not terminate it or accept it as an attested console helper.
+        deadline=time.monotonic()+15
+        while True:
+            members=api.pids(job)
+            if len(members)==2 and set(members)=={OLD_PID,OLD_CONSOLE['pid']}:break
+            no_native_started(plan)
+            need(time.monotonic()<deadline,'waiting453_extra_processes_not_closed')
+            time.sleep(.05)
+        console_handle=open_process(0x1000|0x100000,False,OLD_CONSOLE['pid']);api.check(console_handle)
+        console=dict(pid=OLD_CONSOLE['pid'],running=api.running(console_handle),identity=api.identity(console_handle),
+                     executable_record=p.record(Path(OLD_CONSOLE['executable'])))
+        current=api.identity(process);limits=api.limits(job)
+        waiting_identity_valid(identity,current,OLD_JOB,members,progress,limits,console)
         evidence=dict(identity=identity,current_kernel_identity=current,job_name=OLD_JOB,
             kernel_members=members,limits=limits,progress=progress,unstarted_paths=[str(x) for x in unstarted_paths(plan)],
             original_request=p.record(CONTROL/'p7-recovered-control453-control-job-01/request.json'),
-            actual_retained_process_and_job_handles=True)
+            actual_retained_process_and_job_handles=True,attested_private_console=console)
         if callback is not None:
             no_native_started(plan)
             waiting_identity_valid(identity,api.identity(process),OLD_JOB,api.pids(job),
-                p.small_json(DATA/'Reviews/p7-recovered-control453-control-01/progress.json'),api.limits(job))
+                p.small_json(DATA/'Reviews/p7-recovered-control453-control-01/progress.json'),api.limits(job),
+                dict(pid=OLD_CONSOLE['pid'],running=api.running(console_handle),identity=api.identity(console_handle),
+                     executable_record=p.record(Path(OLD_CONSOLE['executable']))))
             callback(api,job,process,evidence)
         return evidence
     finally:
+        if console_handle:api.close(console_handle)
         if job:api.close(job)
         api.close(process)
 
@@ -446,12 +469,20 @@ def phase_worker(phase):
         if phase=='preflight':
             import ast
             for name in binding['actual_source_records']:ast.parse((OWN/name).read_bytes())
-            sys.path.insert(0,str(OWN));tests=load('P7_host456_new_operational_tests',OWN/'test_p7_host_control_operations.py')
+            previous=p.small_json(DATA/'Reviews/p7-host-control456-preflight-02/verification.json')
+            previous_owner=p.small_json(CONTROL/'p7-host-control456-preflight-owner-02/result.json')
+            need(p.record(DATA/'Reviews/p7-host-control456-preflight-02/verification.json')['sha256']==
+                 '6c911e4fd4b8fd244864c842d45ddacc03aac81c66a229bf9982f5791805c16a' and
+                 previous['complete'] is False and previous['source_tests']==dict(tests_run=4,failures=0,errors=0,skipped=0) and
+                 previous_owner['complete'] is False and previous_owner['owned_job']['all_processes_closed'] is True and
+                 previous_owner['owned_job']['descendants_terminated'] is False,'retained_four_tests_original_failure')
+            state['retained_operational_source_tests']=previous['source_tests']
+            sys.path.insert(0,str(OWN));tests=load('P7_host456_console_source_tests',OWN/'test_p7_host_waiting_console.py')
             suite=unittest.defaultTestLoader.loadTestsFromModule(tests)
             with (out/'new-source-tests.log').open('x',encoding='utf-8') as stream:
                 result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
             counts=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped))
-            state['source_tests']=counts;need(counts==dict(tests_run=4,failures=0,errors=0,skipped=0),'new_source_tests')
+            state['source_tests']=counts;need(counts==dict(tests_run=3,failures=0,errors=0,skipped=0),'new_source_tests')
             state['waiting453_observed']=inspect_waiting(p,plan)
             state['prospective_capacity']=prospective_capacity(p,base,plan)
         else:

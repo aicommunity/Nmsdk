@@ -1,0 +1,138 @@
+{
+  "actual_kernel_processes": [
+    {
+      "executable_bytes": 105696,
+      "executable_sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+      "identity": {
+        "creation_filetime": "134413177637655970",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+      },
+      "pid": 6028,
+      "running": true
+    },
+    {
+      "executable_bytes": 867840,
+      "executable_sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963",
+      "identity": {
+        "creation_filetime": "134413177637726568",
+        "executable": "C:\\Windows\\System32\\conhost.exe"
+      },
+      "pid": 13620,
+      "running": true
+    }
+  ],
+  "admission_granted": false,
+  "evidence": {
+    "actual_retained_process_and_job_handles": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134413177637655970",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134413177637655970",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "job_name": "Local\\AxoneWorker-5605309a-2eed-48e5-9f1e-7d86ec19c978",
+      "pid": 6028,
+      "suspended_until_limits_applied": true
+    },
+    "job_name": "Local\\AxoneWorker-5605309a-2eed-48e5-9f1e-7d86ec19c978",
+    "kernel_members": [
+      6028,
+      13620
+    ],
+    "limits": {
+      "flags": 8712,
+      "maximum_processes": 64,
+      "memory_bytes": 27917287424,
+      "peak_job_memory_bytes": 169127936
+    },
+    "original_request": {
+      "bytes": 733,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-recovered-control453-control-job-01\\request.json",
+      "sha256": "a253b99978ce15ffc397f0f94561da96bd26d5bcd1e72fe2e165fcfa9edeca8f"
+    },
+    "progress": {
+      "active_processes": [],
+      "available_physical_bytes": 25625010176,
+      "native_started": false,
+      "phase": "waiting_for_observed_host_use"
+    },
+    "unstarted_paths": [
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-s0-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-s0-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-s0-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p0-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p0-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p0-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p1-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p1-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p1-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p2-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p2-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p2-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p3-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p3-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p3-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p4-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p4-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p4-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p5-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p5-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p5-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p6-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p6-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p6-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p7-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p7-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p7-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p8-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p8-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p8-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p7wc-4683d09e-a12404e3f9ce-p9-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-a12404e3f9ce-p9-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-p9-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\p7wc-4683d09e-a12404e3f9ce-execution-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-execution-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\p7wc-4683d09e-a12404e3f9ce-aggregate-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7wc-4683d09e-a12404e3f9ce-aggregate-01",
+      "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-recovered-control453-control-01\\frozen-child",
+      "C:\\Projects\\nmsdk-axone-control\\p7-recovered-control453-claims-v1\\p7wc-4683d09e-a12404e3f9ce\\control.json"
+    ]
+  },
+  "failed_predicate_inputs": [
+    {
+      "current": {
+        "creation_filetime": "134413177637655970",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+      },
+      "identity": {
+        "creation_filetime": "134413177637655970",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "job_name": "Local\\AxoneWorker-5605309a-2eed-48e5-9f1e-7d86ec19c978",
+        "pid": 6028,
+        "suspended_until_limits_applied": true
+      },
+      "job_name": "Local\\AxoneWorker-5605309a-2eed-48e5-9f1e-7d86ec19c978",
+      "limits": {
+        "flags": 8712,
+        "maximum_processes": 64,
+        "memory_bytes": 27917287424,
+        "peak_job_memory_bytes": 169127936
+      },
+      "members": [
+        6028,
+        13620
+      ],
+      "progress": {
+        "active_processes": [],
+        "available_physical_bytes": 25625010176,
+        "native_started": false,
+        "phase": "waiting_for_observed_host_use"
+      }
+    }
+  ],
+  "kind": "axone_waiting_Job_readonly_observation",
+  "models_executed": false,
+  "observation_complete": true,
+  "processes_terminated": false
+}
