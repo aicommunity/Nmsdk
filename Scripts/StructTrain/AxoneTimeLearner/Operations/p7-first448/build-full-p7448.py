@@ -20,10 +20,10 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = C.parent/'nmsdk-axone-sdks/686dbaf1'
 CACHE = C.parent/'nmsdk-axone-timelearner'
-OWN = C/'full-bound-p7411-source-03'
-OWNER = C/'full-bound-p7411-owner-01'
-OUT = D/'Reviews/full-bound-p7411-build-01'
-ADMISSION = D/'Reviews/full-bound-p7411-admission-01'
+OWN = C/'full-bound-p7411-source-04'
+OWNER = C/'full-bound-p7411-owner-02'
+OUT = D/'Reviews/full-bound-p7411-build-02'
+ADMISSION = D/'Reviews/full-bound-p7411-admission-02'
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0', PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
 sys.path[:0] = [str(OWN), str(SDK)]
@@ -83,7 +83,9 @@ def declaration():
     assert (OWN/'protocol.json').read_bytes()==git(GIT,CACHE/'Bin','show',own['bin_commit']+':'+own['policy_workspace_path'])
     p=read(OWN/'protocol.json')
     assert p['kind']=='axone_actual_full_bound_P7_build_controller' and p['schema_version']==2
-    assert p['source_epoch']==3
+    assert p['source_epoch']==4
+    assert p['execution_source']==dict(root_commit='4683d09e347a2fcbfe3e8cdf60458204e24365ba',
+                                      bin_commit='fade7f5a20c4a4639faeb7018530a42a3926343a')
     assert p['actual_build_allowed'] is p['compiler_allowed'] is True
     assert p['models_allowed'] is p['scientific_P7_admitted'] is False
     assert p['limits']==dict(memory_bytes=6*1024**3,maximum_processes=16,maximum_wall_seconds=7200)
@@ -114,13 +116,15 @@ def declaration():
     return own,p
 
 
-def installed_sdk(own,p,execution):
+def installed_sdk(execution_own,p,execution):
     owner_path=Path(p['execution_sdk_owner_path']);assert owner_path==C/'p7-sdk448-owner-03/result.json'
-    owner=read(owner_path);assert owner['finished'] and owner['complete'] and natural(owner['owned_job'])
+    assert p['execution_sdk_closed_owner']['path']==str(owner_path)
+    owner=bound(p['execution_sdk_closed_owner']);assert owner['finished'] and owner['complete'] and natural(owner['owned_job'])
+    assert owner['verification']==p['execution_sdk_closed_proof']
     proof=bound(owner['verification']);identity=read(C/'p7-sdk448-job-03/owned-process.json')
     assert owner['owned_job']['process_times']['creation_filetime']==identity['creation_filetime']
     assert owner['owned_job']['job_name']==identity['job_name']
-    assert proof['finished'] and proof['complete'] and proof['producer_root']==own['root_commit'] and proof['bin_commit']==own['bin_commit']
+    assert proof['finished'] and proof['complete'] and proof['producer_root']==execution_own['root_commit'] and proof['bin_commit']==execution_own['bin_commit']
     assert proof['execution_sdk']==str(execution) and proof['all_eight_repositories_independent'] and proof['source_closure_verified']
     assert not proof['models_executed'] and not proof['compiler_executed'] and not proof['old_SDKs_changed']
     inventory=bound(proof['working_inventory'],32*1024**2)
@@ -161,7 +165,8 @@ def worker():
         own, policy = declaration(); ADMISSION.mkdir(exist_ok=False)
         import full_bound_p7_build as full
         import closed_p7_projection as original
-        execution = C.parent/'nmsdk-axone-sdks'/own['root_commit'][:8]
+        execution_own=dict(policy['execution_source'])
+        execution = C.parent/'nmsdk-axone-sdks'/execution_own['root_commit'][:8]
         assert policy['execution_sdk_rule'] == 'C:/Projects/nmsdk-axone-sdks/<root8>'
         assert policy['build_policy_mode'] == 'qualified_full_bound_P7_from_closed436'
         # All runtime-controller modules come from one published execution SDK.
@@ -175,9 +180,9 @@ def worker():
         compute = load('accounted_compute_handoff', execution/'Scripts/StructTrain/AxoneTimeLearner/accounted_compute_handoff.py')
         import bound_p7_authoring as authoring
         initial = source_closure(execution); compiled = source_closure(SDK)
-        identity = full.execution_identity(own, initial, compiled)
+        identity = full.execution_identity(execution_own, initial, compiled)
         save(ADMISSION/'execution-source-identity.json', identity)
-        sdk_refs,sdk_inventory=installed_sdk(own,policy,execution)
+        sdk_refs,sdk_inventory=installed_sdk(execution_own,policy,execution)
         save(ADMISSION/'execution-sdk-records.json',sdk_refs)
         seal = load('full411_actual_seal', execution/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
         data, marker, unused = seal.root_identity(D, '7d37d9df-beda-4bdd-9cc2-7068e364f154'); assert data == D
@@ -194,19 +199,19 @@ def worker():
                     if part == scope: break
                 assert path.is_file() and 0 < path.stat().st_size <= 1024**2
                 return path.read_bytes()
-            entries = files(GIT, CACHE/'Bin', own['bin_commit'], full.P7.removeprefix('Bin/').rstrip('/'))
+            entries = files(GIT, CACHE/'Bin', execution_own['bin_commit'], full.P7.removeprefix('Bin/').rstrip('/'))
             admitted = full.admitted_data(gate, inventory, physical,
                 lambda name: entries.get(name.removeprefix('Bin/'), {}).get('oid'))
             pred = json.loads(physical(full.PRED))
             handoff = compute.readback(data, pred, seal)
-            base_raw = git(GIT, CACHE/'Bin', 'show', own['bin_commit']+':'+policy['base_build_template_workspace_path'])
+            base_raw = git(GIT, CACHE/'Bin', 'show', execution_own['bin_commit']+':'+policy['base_build_template_workspace_path'])
             assert 0 < len(base_raw) <= 1024**2
             import hashlib
             assert dict(bytes=len(base_raw), sha256=hashlib.sha256(base_raw).hexdigest()) == policy['base_build_template_record']
-            selected = full.build_policy(json.loads(base_raw), own, policy['frozen_test_source'], identity, admitted)
+            selected = full.build_policy(json.loads(base_raw), execution_own, policy['frozen_test_source'], identity, admitted)
             assert selected['limits'] == policy['limits']
             assert selected['compiler_lifecycle_qualification'] == policy['compiler_lifecycle_qualification']
-            bind_materializer(own,policy,selected)
+            bind_materializer(execution_own,policy,selected)
             context.update(gate=gate, inventory=inventory, physical=physical, handoff=handoff, build_policy=selected)
             save(ADMISSION/'resolved-build-policy.json', selected)
             save(ADMISSION/'published-data-admission.json', admitted)
@@ -228,7 +233,7 @@ def worker():
 
         def compile_once(unused):
             context['build_entered'] = True
-            result = build(own, context['build_policy'], OUT, GIT, CACHE, source_closure)
+            result = build(execution_own, context['build_policy'], OUT, GIT, CACHE, source_closure)
             context['completed_build_result'] = result
             return result
 
@@ -242,6 +247,8 @@ def worker():
             actual_execution_sdk_records=sdk_refs,models_executed=False,compiler_executed=True,
             actual_full_bound_compile_completed=True, scientific_P7_admitted=False,
             wrapper_producer_root=own['root_commit'], wrapper_record=record(__file__),
+            wrapper_producer_bin=own['bin_commit'],execution_source=execution_own,
+            wrapper_source_descriptor=dict(path=str(OWN/'source.json'),**record(OWN/'source.json')),
             runtime_artifact_and_actual1plus10_still_required=True)
     except Exception:
         state['complete'] = False; state['error'] = traceback.format_exc()
@@ -261,7 +268,7 @@ def main():
     OWNER.mkdir(exist_ok=False); state = dict(complete=False, models_executed=False, scientific_P7_admitted=False)
     try:
         with OwnedWorker(python=sys.executable, entry=Path(__file__), arguments=['--worker'],
-                         output=C/'full-bound-p7411-job-01', memory_bytes=6*1024**3,
+                         output=C/'full-bound-p7411-job-02', memory_bytes=6*1024**3,
                          maximum_processes=16, maximum_wall_seconds=7200) as owned:
             job = owned.wait()
         state['owned_job'] = job

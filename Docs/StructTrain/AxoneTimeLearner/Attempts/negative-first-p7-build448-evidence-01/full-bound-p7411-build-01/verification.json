@@ -1,0 +1,8 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\build-full-p7448-03.py\", line 235, in worker\n    state = full.execute(prepare=prepare, recheck=recheck, compile_and_list=compile_once)\n  File \"C:\\Projects\\nmsdk-axone-control\\full-bound-p7411-source-03\\full_bound_p7_build.py\", line 269, in execute\n    admitted = prepare()\n  File \"C:\\Projects\\nmsdk-axone-control\\build-full-p7448-03.py\", line 205, in prepare\n    assert dict(bytes=len(base_raw), sha256=hashlib.sha256(base_raw).hexdigest()) == policy['base_build_template_record']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "models_executed": false,
+  "scientific_P7_admitted": false
+}
