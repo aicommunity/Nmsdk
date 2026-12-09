@@ -1,3 +1,12 @@
+03 выполнила оба настоящих MSVC /Zs с0: core18654B SHA2374778eec2ad42d5285020ef17cc3acef8f3a6e5d36dec495c4fed63c0ea283
+и native unit116313B SHAb813a3dfee2404ea0cc44c975f3c9ae5c100cc9d2facc5c623f6fed42f40cf73.
+Whole Job03 отрицателен: VCTIP5156/FT134412792562640858 не закрылся за900с,
+отдельно зафиксирован и закрыт только своим Job; descendants_remaining/
+return1/valid/allclosed/forced5156,1066.849с. Не объявлять весь03 natural0.
+04 независимо читает закрытые артефакты и636 исходников, сверяет flags/inputs/
+compiler и известный auxiliary scope. Он может подтвердить только syntax scope,
+сохраняя original_whole_job_accepted=false. Compiler,27 bodies и модели не повторять.
+
 02 также завершилась до compiler: git archive вернул пустой поток,
 отдельная single-file диагностика подтвердила fatal unable to read tree
 f2e21d3604e65112ccd1dfb932250c1077c07516 при наличии нужных scoped blobs.
