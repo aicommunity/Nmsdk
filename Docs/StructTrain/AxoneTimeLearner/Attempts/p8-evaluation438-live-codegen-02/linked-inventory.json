@@ -1,0 +1,33 @@
+{
+  "scientific_P8_accepted": false,
+  "test_bodies_executed": false,
+  "test_ids": [
+    "AxoneArborEvaluationDesign.KeepsOwnTargetAndCommonFoilsForEveryRoster",
+    "AxoneArborEvaluationDesign.ExcludesAnotherRecipientsPositiveFromPrimaryTest",
+    "AxoneArborEvaluationDesign.HistoricalReadoutKeepsGlobalOrderAndItsSeparateRole",
+    "AxoneArborEvaluationDesign.ColdReplayProjectsOnlyTheReplayedTarget",
+    "AxoneArborEvaluationDesign.RejectsMissingExternalExportFingerprint",
+    "AxoneArborEvaluationDesign.RejectsUnknownPhase",
+    "AxoneArborEvaluationDesign.RejectsRenamedCalibrationFoilByItsActualPacket",
+    "AxoneArborEvaluationDesign.RejectsDuplicatePhysicalTicks",
+    "AxoneArborEvaluationDesign.RejectsIncompletePacket",
+    "AxoneArborEvaluationDesign.RejectsAnUnusedAssignedTarget",
+    "AxoneArborEvaluationDesign.RejectsChangedGlobalTestOrder",
+    "AxoneArborEvaluationDesign.RejectsMissingDurableStore",
+    "AxoneArborEvaluationDesign.RejectsMissingIndependentRequestDeclaration",
+    "AxoneArborEvaluationDesign.RejectsMissingDenseTerminalSink",
+    "AxoneArborEvaluationDesign.RejectsSeveralColdWindowsUnderOneImport",
+    "AxoneArborEvaluationDesign.RejectsPresentationNotFromTheIndependentDesign",
+    "AxoneArborEvaluationDesign.RejectsNonfiniteFrozenThreshold",
+    "AxoneArborEvaluationDesign.RejectsAnUnfinishedCalibrationAsTerminalEvidence",
+    "AxoneArborIndependentEvaluationCheck.TwoRecipientsCaptureFullPacketsWithoutThresholdEdits",
+    "AxoneArborIndependentEvaluationCheck.SixteenRecipientsShareOneCalculationPerTick",
+    "AxoneArborIndependentEvaluationCheck.RejectsForeignFrozenReceiverBeforeCalculation",
+    "AxoneArborIndependentEvaluationCheck.RejectsThresholdMutationBetweenWindows",
+    "AxoneArborIndependentEvaluationCheck.RequiresWholeRootResetAfterQueue",
+    "AxoneArborIndependentEvaluationCheck.PersistsPartialWindowWithoutAdvancingThePhase",
+    "AxoneArborIndependentEvaluationCheck.RejectsSwappedSourcePacketBeforeCapture",
+    "AxoneArborIndependentEvaluationCheck.RejectsChangedGeneratorAmplitude",
+    "AxoneArborIndependentEvaluationCheck.ColdImportUsesNewBindingsAndTheSameFrozenImages"
+  ]
+}
