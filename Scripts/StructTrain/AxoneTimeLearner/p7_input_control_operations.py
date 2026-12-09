@@ -16,7 +16,7 @@ import unittest
 
 C=Path(r'C:\Projects\nmsdk-axone-control')
 D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-OWN=C/'p7-input-control460-source-01'
+OWN=C/'p7-input-control460-source-02'
 BASE=C/'p7-host-control456-source-05'
 CAP=C/'p7-input459-source-01'
 VIEW=Path(r'C:\Projects\nmsdk-axone-sdks\4683d09e-p7read-01')
@@ -25,7 +25,7 @@ CACHE=C.parent/'nmsdk-axone-timelearner'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 GIB=1024**3
 PHASES=('preflight','control','aggregate','postflight')
-ENTRIES={phase:name+'-p7-input460.py' for phase,name in
+ENTRIES={phase:name+'-p7-input460-02.py' for phase,name in
          (('preflight','prepare'),('control','run'),('aggregate','aggregate'),('postflight','read'))}
 ACTORS={role:role.replace('_','-')+'-p7-input460.py' for role in
         ('controller','aggregate','reader','slot','gate','case_reader')}
@@ -79,7 +79,7 @@ def operations():
 
 def locations(phase):
     need(phase in PHASES,'known_phase');stem='p7-input-control460-'+phase
-    return C/(stem+'-owner-01'),C/(stem+'-job-01'),D/'Reviews'/(stem+'-01')
+    return C/(stem+'-owner-02'),C/(stem+'-job-02'),D/'Reviews'/(stem+'-02')
 
 
 def capacity_binding(p):
@@ -130,7 +130,7 @@ def source_binding():
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_only')
     need(Path(__file__).resolve(strict=True)==OWN/'p7_input_control_operations.py','actual_operations_path')
     op=operations();p,qualified=op.library();source=read(OWN/'source.json')
-    expected={'p7_input_control_operations.py','p7_input_execution_adapter.py','test_p7_input_execution_adapter.py',
+    expected={'p7_input_control_operations.py','p7_input_execution_adapter.py','test_p7_input_execution_scope.py',
               'p7_execution_read_view.py',*ENTRIES.values(),*ACTORS.values()}
     need(source['kind']=='axone_P7_host_operational_source' and source['schema_version']==1 and
          len(source['files'])==len(expected) and {r['name'] for r in source['files']}==expected,'source_roster')
@@ -146,7 +146,8 @@ def source_binding():
     capacity,cap=capacity_binding(p);policy=read(OWN/'protocol.json')
     need((OWN/'protocol.json').read_bytes()==p.git_blob(CACHE/'Bin',source['bin_commit'],source['policy_workspace_path']) and
          policy['resource_profile']==p.PROFILE and policy['capacity_profile']==capacity.PROFILE and
-         policy['runtime_execution_allowed'] is True and policy['new_source_tests']==8 and
+         policy['runtime_execution_allowed'] is True and policy['new_source_tests']==3 and
+         policy['retained460_source_tests']==8 and
          policy['automatic_native_retry_allowed'] is False and policy['scientific_P7_admitted'] is False,
          'published_operational_policy')
     binding=dict(kind='axone_P7_input64_operational_binding',schema_version=1,
@@ -174,7 +175,7 @@ def plan_for(binding,base):
         spec['arguments'][i]=str(VIEW)
         if phase=='aggregate':
             i=spec['arguments'].index('--execution-pointer')+1;spec['arguments'][i]=plan['original_execution_pointer']
-    plan['permanent_claim_directory']=str(C/'p7-input-control460-claims-v1'/new)
+    plan['permanent_claim_directory']=str(C/'p7-input-control461-claims-v1'/new)
     return plan
 
 
@@ -195,7 +196,20 @@ def retained_negative(p):
     for row in proof['retained_control05'].values():need(record(row['path'])==row,'retained_negative_changed')
     need(proof['original_control05_natural_error_preserved'] is True and proof['old453_external_stop_preserved'] is True,
          'separate_original_negative_outcomes')
-    return copy.deepcopy(proof['retained_control05'])
+    result=copy.deepcopy(proof['retained_control05'])
+    previous=D/'Reviews/p7-input-control460-preflight-01/verification.json'
+    need(record(previous)['sha256']=='7f5a5385ba0870b35662a90678653c945603f4defcf9688de9af3a79e9ab3eb7' and
+         read(previous)['source_tests']==dict(tests_run=8,failures=0,errors=0,skipped=0),
+         'retained_eight_source_cases')
+    old_owner=read(C/'p7-input-control460-control-owner-01/result.json')
+    old_proof=D/'Reviews/p7-input-control460-control-01/verification.json'
+    need(record(old_proof)['sha256']=='035b350474799fda5f2eabff0ed87165b545ee7310f0c6b011cf5c3b95e179b6' and
+         old_owner['complete'] is False and old_owner['finished'] is True and
+         old_owner['owned_job']['all_processes_closed'] is True and old_owner['owned_job']['descendants_terminated'] is False and
+         old_owner['owned_job']['returncode']==1,'retained_control460_original_negative')
+    result['input460_original_negative_owner']=record(C/'p7-input-control460-control-owner-01/result.json')
+    result['input460_original_negative_proof']=record(old_proof)
+    return result
 
 
 def current_plan(p,binding):
@@ -262,6 +276,15 @@ def input_receipts(binding,capacity,parent=None):
     return create_receipt,verify_receipt
 
 
+def exact_gate_scope(plan):
+    import p7_input_execution_adapter as adapter
+    need(plan['control_family']==adapter.family(plan['execution_root'],plan['controlled_condition_id']),
+         'exact_profile_family')
+    targets={D/'NativeChecks'/(plan['control_family']+'-'+suffix+'-01')
+             for suffix in ('s0',*('p'+str(i) for i in range(10)))}
+    return lambda gate:Path(gate).resolve()==gate and gate in targets
+
+
 def actor_main(role):
     op=operations();op.configure_environment();p,binding=source_binding()
     need(role in ACTORS and Path(sys.argv[0]).resolve(strict=True)==OWN/ACTORS[role],'actual_actor_path')
@@ -287,7 +310,7 @@ def actor_main(role):
         op.require_self(p,folder,OWN/ACTORS[role],budget)
     create_receipt,verify_receipt=input_receipts(binding,capacity,parent)
     with adapter.installed_bundle(capacity,raw,create_receipt=create_receipt if role=='gate' else None,
-                                  verify_receipt=verify_receipt):
+                                  verify_receipt=verify_receipt,profile_scope=exact_gate_scope(plan)):
         controller=p.load_base('controller','run_robustness_control_controller')
         if role=='controller':
             module=controller;old_stop,old_seal=module.stop_reason,module.seal_attempt
@@ -317,13 +340,14 @@ def phase_worker(phase):
                      original_artifact_preflight=base['before'],retained_negative_outcomes=retained_negative(p))
         if phase=='preflight':
             for name in binding['actual_source_records']:ast.parse((OWN/name).read_bytes())
-            tests=load('P7_input460_actual_tests',OWN/'test_p7_input_execution_adapter.py')
+            tests=load('P7_input461_actual_tests',OWN/'test_p7_input_execution_scope.py')
             tests.ACTUAL_LIBRARY=p;tests.ACTUAL_BINDING=binding;tests.ACTUAL_ARTIFACT_BEFORE=base['before'];tests.OUTPUT_ROOT=out
             suite=unittest.defaultTestLoader.loadTestsFromModule(tests)
             with (out/'source-tests.log').open('x',encoding='utf-8') as stream:
                 result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
             counts=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped))
-            state['source_tests']=counts;need(counts==dict(tests_run=8,failures=0,errors=0,skipped=0),'new_source_cases')
+            state['source_tests']=counts;need(counts==dict(tests_run=3,failures=0,errors=0,skipped=0),'new_source_cases')
+            state['retained460_source_tests']=dict(tests_run=8,failures=0,errors=0,skipped=0)
             op.no_native_started(plan);state['prospective_capacity']=op.prospective_capacity(p,base,plan)
         else:
             op.closed_phase(p,PHASES[PHASES.index(phase)-1],binding,plan)
@@ -359,7 +383,7 @@ def postflight(p,binding,base,plan,out):
     op=operations();capacity,_=capacity_binding(p)
     raw=(VIEW/'Scripts/StructTrain/AxoneTimeLearner/native_input_bundle.py').read_bytes()
     _,verify_receipt=input_receipts(binding,capacity)
-    with adapter.installed_bundle(capacity,raw,verify_receipt=verify_receipt):
+    with adapter.installed_bundle(capacity,raw,verify_receipt=verify_receipt,profile_scope=exact_gate_scope(plan)):
         p.load_base('controller','run_robustness_control_controller')
         admission=op.resource_admission(p,binding)
         sealer=load('P7_input460_postflight_sealer',op.SCRIPTS/'Seal-Server15Attempt.py')

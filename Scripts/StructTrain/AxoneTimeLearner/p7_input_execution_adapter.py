@@ -13,7 +13,7 @@ BASE = {
     'gate': ('Run-Server15NativeGate.py','cc13973db7a0054960a4dfb01be083a8ec58581d'),
     'case_reader': ('Analyze-Server15RobustnessWindowControl.py','6de04d3a0b3e8d4c0b066fdf663f9a46df81f8a7'),
 }
-DOMAIN='P7-exact-inputs64-bytes32MiB-v1'
+DOMAIN='P7-exact-inputs64-bytes32MiB-v1-scoped-v2'
 
 
 def need(condition,reason):
@@ -83,12 +83,13 @@ def project_preflight(value):
 
 
 @contextmanager
-def installed_bundle(capacity,raw,*,create_receipt=None,verify_receipt=None):
+def installed_bundle(capacity,raw,*,create_receipt=None,verify_receipt=None,profile_scope=None):
     """Use the same qualified module in gate/readers; restore imports on exit."""
     original=importlib.import_module(capacity.BASE_MODULE)
     package=importlib.import_module(capacity.BASE_MODULE.rsplit('.',1)[0])
     need(getattr(package,'native_input_bundle') is original,'original_package_alias')
     adapted=capacity.module(raw)
+    need(verify_receipt is None or callable(profile_scope),'explicit_profile_scope_required')
     if create_receipt is not None:
         original_create=adapted.create
         def create(rows,destination):
@@ -99,6 +100,12 @@ def installed_bundle(capacity,raw,*,create_receipt=None,verify_receipt=None):
     if verify_receipt is not None:
         original_verify=adapted.verify_gate
         def verify(gate):
+            selected=profile_scope(Path(gate))
+            need(type(selected) is bool,'explicit_profile_scope_boolean')
+            if not selected:
+                # Historical P6/P4 archives keep their original32-member
+                # validator and have no retrospective new-profile requirement.
+                return original.verify_gate(gate)
             result=original_verify(gate);verify_receipt(Path(gate));return result
         adapted.verify_gate=verify
     sys.modules[capacity.BASE_MODULE]=adapted;package.native_input_bundle=adapted
