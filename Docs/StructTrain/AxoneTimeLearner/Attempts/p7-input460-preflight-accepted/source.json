@@ -1,0 +1,117 @@
+{
+  "kind": "axone_P7_host_operational_source",
+  "schema_version": 1,
+  "root_commit": "ccfa21c158bb6b1214bc105ad23a3d960473f5ff",
+  "bin_commit": "165c8ad07d81aca81fcb51f9106cebba72014509",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-input-runtime-admission-v1.json",
+  "files": [
+    {
+      "sha256": "f60e6bb2bff1c35f0014a4cd56688cc45901044ec82844dec7100b3d253e08a3",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/aggregate-p7-input460-actor.py",
+      "bytes": 250,
+      "name": "aggregate-p7-input460-actor.py"
+    },
+    {
+      "sha256": "37a676affc2f5e1a1d2a1eaa1d7109ab2b9363f7e792ebf095202616458ba849",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/aggregate-p7-input460.py",
+      "bytes": 250,
+      "name": "aggregate-p7-input460.py"
+    },
+    {
+      "sha256": "116f4c89d2cbe6056120804d06f6d85cbba52633905759fb48ce3e26349afc26",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/case-reader-p7-input460.py",
+      "bytes": 252,
+      "name": "case-reader-p7-input460.py"
+    },
+    {
+      "sha256": "20a6f2b466f996d2e437e45f184b5a13881ce898ff31846b20f0b50f70fc7157",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/controller-p7-input460.py",
+      "bytes": 251,
+      "name": "controller-p7-input460.py"
+    },
+    {
+      "sha256": "cb2d653c0d1bce58ffa6f4cde6a23703d45e8f55a2791c353f9e7cd858b62840",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/gate-p7-input460.py",
+      "bytes": 245,
+      "name": "gate-p7-input460.py"
+    },
+    {
+      "sha256": "db15a03a58022c7e82bec75408692e59a8272eac0f402e1227e86841c5ae02c6",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/prepare-p7-input460.py",
+      "bytes": 250,
+      "name": "prepare-p7-input460.py"
+    },
+    {
+      "sha256": "1f3f136ab20b44a53bddc5ad9eefff15058f80eb7b361afb1d9b17347bdc7779",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/read-p7-input460.py",
+      "bytes": 251,
+      "name": "read-p7-input460.py"
+    },
+    {
+      "sha256": "e5458bcd5189c84fd6139bb0900cbe070591a2822016f88e6754c8d23009871b",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/reader-p7-input460.py",
+      "bytes": 247,
+      "name": "reader-p7-input460.py"
+    },
+    {
+      "sha256": "c7411726e63aa07cd9f4b8fc562e3bcaac1178efc76f6082c8bd46a8dbe3fad4",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/run-p7-input460.py",
+      "bytes": 248,
+      "name": "run-p7-input460.py"
+    },
+    {
+      "sha256": "db51deecec2c7d011efe8dfc25ff5b6b67dd9cfadbaac0f33cf7734cb0a1d6a8",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/slot-p7-input460.py",
+      "bytes": 245,
+      "name": "slot-p7-input460.py"
+    },
+    {
+      "sha256": "b2c167eb6ce480c873341f62f2a99413713120a5a4edb5c470681fc676f23a29",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_execution_read_view.py",
+      "bytes": 3933,
+      "name": "p7_execution_read_view.py"
+    },
+    {
+      "sha256": "c2d4140657eac52b72a0b7485a872d246738e888a0f55def9baeffe9d99c97ef",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_input_control_operations.py",
+      "bytes": 24399,
+      "name": "p7_input_control_operations.py"
+    },
+    {
+      "sha256": "f29c73c273ede0dc3ff8d3b45e04d3b25165fa7f4917df18df67279060bb4c96",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_input_execution_adapter.py",
+      "bytes": 5161,
+      "name": "p7_input_execution_adapter.py"
+    },
+    {
+      "sha256": "b15cdb12ef0c3b8139401fa8bdb39b7f7405b235d863cfad240d27b106e0143c",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_input_execution_adapter.py",
+      "bytes": 7916,
+      "name": "test_p7_input_execution_adapter.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 50392,
+      "sha256": "bda3d64a04de139f8ba35dd10be16063eaf397c20c91e919cbd1935fd08200d9",
+      "finite_named_files": 14,
+      "descendant_trees": 5,
+      "objects": 21,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20435,
+      "sha256": "54e5742ec5318cfd725de447510b55d0c5c1e6ad7d23aeb25d1248bee2594d87",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ]
+}
