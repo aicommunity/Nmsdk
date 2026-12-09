@@ -1,3 +1,34 @@
+Квалификация425-03 принята9.12.2026UTC:13/13 затронутых test methods,
+0failures/errors/skipped;9 незатронутых результатов02 сохранены по полному
+первичному log, всего22. Целый22 suite не повторялся. Natural0/valid/
+allclosed/noforce46.4937548999442с, worker16540,
+FT134412661340897925→134412661805055644.
+Producercaa051d956d802d4df36cf993405ca0b8279a7b6,Bind6ee220f9e2f118635f8b0f84f0d87a5366067ae.
+Owner1244B SHAbe4b000776a0eaf2f0ee531bb0dfd96969d7b797a8a4f0d5bb23c49021f68b7a.
+Proof863B SHAaa07f7cb804131a2884de241959eb785aabb7f879bc2b51bdd705695d066c556.
+10raw receipts11557B; все01/02 отрицательные сохранены.
+
+Это source qualification pre/post runtime guard: реальные временные файлы
+PhysicalEvidence проверены в original02; metadata существующего compiler/
+CMake info тогда же прочитаны без запуска compiler. Original source/test
+bytes02 связаны по Git; production03 отличается одной нормализацией пути.
+SDK686 unchanged; Native/модели/Train/Cal/старые suites не повторялись.
+
+Guard связывает original closed411/412, rehash artifact/cache/compiler/
+backend/Qt/corpus/source и33 capture/manifest документа всех11 private
+runtime. После extra checks обязателен прежний полный independent aggregate
+с live quantity; в конце повторяются metadata/input bindings.
+Это НЕ actual411/412 и НЕ выполненный1+10: реальные closed references и
+проверенный operational caller ещё нужны; затем scientific16740/1674.
+Никакой допуск по synthetic fixture не выдаётся.
+
+На05:02UTC original319/375/407/410 и423 подтверждены живыми по kernel FT.
+P6 остаётся270full/310+10partial+30pending. На.8 первые4 Native230–233
+закрыты, ещё6 считают; полная группа пока не консолидирована/прочитана.
+Actual423 ждёт original417/418, не перезапускался. FullP7/scientificP8/
+интеграция/финальный отчёт остаются.
+
+
 Попытка425-02 закрылась отрицательно:22tests/6failure/8error,
 natural process_error1/valid/allclosed/noforce31.526729с,
 worker17800 FT134412658727183556→134412659041963233.
