@@ -1,3 +1,47 @@
+Actual414 завершён9.12.2026UTC natural0/valid/allclosed/noforce108.2383128с,
+FT134412560215195837→134412561296562653. Producerce2c0a87e57b757a6039340d86deaf2eacc8b909,
+Bin31711ce76348eed821715c910e448af2902115e6.
+Все7 новых targeted source tests прошли, старые suites не повторялись.
+Proof852B SHAca53ef558f7ba4b7e6a582f0eeb1a9c398483da1bba802e0487381d59a684f21;
+reading55370B SHAeaca451a36bfe2c7f4a8604d31a30b68bb0970bd257976ccfd94914f10720f65.
+Owner1225B SHA8814b572de1a341fa49ac548370e79802fcb886d3ae41ec2cd5b42b630c45b01.
+
+122 исходных artifact members сопоставлены без изменения имён; unassigned0.
+Lifecycle/capture/Job/JUnit binding теперь complete; исходный process_error1
+согласован с одним failed case. Архив154файла/103014695B прочитан дважды,
+SDK686/allocations неизменны. Engineering_gate_accepted=false и models=null
+сохранены. Это завершённое чтение с отрицательными/неполными outcomes,
+а не принятая научнаяP8.
+
+Физическое чтение complete у15/23 cases;8 остаются неподтверждёнными:
+6Cal случаев отклонены по full_soma_roster,2 active-feedback по
+physical_edit_resulting_revision. Silent receiver control физически прочитан:
+оба receiver имеют6 valid windows,0origin/feedback/изменений, controls=true.
+Восемь ошибок reader не выдаются за научные отрицательные результаты.
+
+Исходный двухполучательный active case имеет6 invalid windows только уr2:
+r1 completed_observations6/6,r2 0/6 при полных сырых записях. В первом r2
+окне записаны burst_ambiguous:0 и peak_ambiguous:axon_Train2_first;
+четыре волновых максимума канала0 при двух событиях источника.
+Это записанная штатная оценка, независимый somatic assignment здесь ещё
+не пересчитывался. Критерий целой пачки не ослабляется.
+
+Static source review объясняет следующие адресные задачи:
+native_design ошибочно задаёт4 soma_channels для физического receiver;
+нужно связать число с настоящим NumSomaMembraneParts/compiled fixture.
+CommitProposedDelays использует std::nextafter(tick/frequency,+infinity)
+только при изменении floor(current*frequency), а reader строил tick/frequency.
+Нужно точно воспроизвести binary64 историю всех edits, включая возврат
+к начальному tick; приближённое принятие hash/одного ULP запрещено.
+До адресной серверной проверки это гипотезы исправления reader, не приёмка.
+
+Сохранены11 raw receipts69415B;manifest4494B
+SHA13c7ec23992239a78b298abe0ab1bf68a7bd8852cd2ce93998a45c1bc1114ac8.
+Original396/413/414 не меняются и не повторяются; следующий415 должен
+проверять только новые source cases и новые reads того же физического архива.
+Native/Train/compiler не требуются. Полные P7/P8/Store5/интеграция остаются.
+
+
 # Адресное чтение настоящей раскладки Native23
 
 Следующий после закрытого413 этап414 исправляет только два выявленных
