@@ -1,0 +1,67 @@
+{
+  "kind": "axone_closed_decoder442_first_pure6_native",
+  "schema_version": 1,
+  "compiler_allowed": false,
+  "models_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "pure_cpp_tests_allowed": true,
+  "full_P8_accepted": false,
+  "attempt_id": "decoder-pure6-297733-e9d93b-n15-01",
+  "case_id": "first_evaluation_decoder6",
+  "expected_test_ids": [
+    "AxoneArborEvaluationDecoder.PreservesM4BitsAndPrimaryProjection",
+    "AxoneArborEvaluationDecoder.RejectsUnknownAndMissingFields",
+    "AxoneArborEvaluationDecoder.RejectsUnfinishedCalAndWrongThresholdType",
+    "AxoneArborEvaluationDecoder.RejectsUnknownPhaseAndSeveralColdWindows",
+    "AxoneArborEvaluationDecoder.RejectsRenamedCalibrationPacket",
+    "AxoneArborEvaluationDecoder.RejectsMissingSinkAndFractionalLimits"
+  ],
+  "compiled_root_commit": "297733cd6c6096d13de587126f00c08f66d99398",
+  "compiled_pulse_commit": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+  "compiled_bin_commit": "ca7760f01e8b71975e89c7cfc5a6f8edfe826ca2",
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "build_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\evaluation-decoder442-owner-01\\result.json",
+    "sha256": "e5273b52b484d9a728a211dec0b84b960398a70f950d83905f8eac3067776c90",
+    "bytes": 1212
+  },
+  "build_proof": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\verification.json",
+    "sha256": "23a0a76894615f1f460e09b340e3030e68efaa85cb5f173bb845eac352679ea5",
+    "bytes": 4064
+  },
+  "build_descriptor": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\evaluation-decoder442-source-01\\source.json",
+    "sha256": "8a97f3e565b18df30996ad81aa4acf4e640f8e06fb89b36267e402fd5a7973b5",
+    "bytes": 5366
+  },
+  "runtime_manifest": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\decoder-pure6-297733-e9d93b-n15-01\\runtime.json"
+  },
+  "runtime_manifest_is_created_by_complete_artifact_checks_before_claim": true,
+  "reused_native_lifecycle_root": "3c054b1aa13182a8afb0d99f3c4603c349a8d5a6",
+  "reused_artifact_guard_root": "ddb2a3aaf401ff401cfe2b9457ad48e3897c3639",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "volume_serial": "CC129017",
+  "capacity_registry": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+  "native_limits": {
+    "maximum_wall_seconds": 300,
+    "maximum_processes": 16,
+    "memory_bytes": 2147483648
+  },
+  "primary_limits": {
+    "maximum_log_bytes": 16777216,
+    "guard_poll_seconds": 1.0,
+    "minimum_free_bytes": 68719476736,
+    "maximum_primary_bytes": 67108864
+  },
+  "reserved_bytes": 134217728,
+  "maximum_archive_bytes": 134217728,
+  "maximum_archive_files": 50000,
+  "maximum_host_wait_seconds": 7200,
+  "minimum_available_memory_bytes": 12884901888,
+  "models_executed_by_tests": false,
+  "synthetic_metadata_fixture_only": true,
+  "real_scientific400_executed": false,
+  "potential_units": "arbitrary_model_units"
+}
