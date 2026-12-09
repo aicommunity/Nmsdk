@@ -116,8 +116,11 @@ def identity(value, channels=None):
          len({n['path'] for n in nodes}) == len(nodes), 'physical_nodes')
     if channels is not None:
         root, = [n for n in nodes if n['path'] == '$']
-        need(root['parameters']['NumSomaMembraneParts'] == dict(binding=False,
-             data=dict(type='signed_integer', value=str(channels))), 'typed_soma_count')
+        # ModelIdentity also persists property metadata such as its mask. Compare
+        # the binding and typed scalar; retain all metadata in the image digest.
+        parameter = root['parameters']['NumSomaMembraneParts']
+        need(parameter['binding'] is False and parameter['data'] ==
+             dict(type='signed_integer', value=str(channels)), 'typed_soma_count')
         need({n['path'] for n in nodes if re.fullmatch(r'\$\.Soma[1-9][0-9]*', n['path'])} ==
              {'$.Soma'+str(i+1) for i in range(channels)}, 'physical_soma_roster')
     return value['sha256']

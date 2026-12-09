@@ -1,3 +1,5 @@
+9.12.2026UTC: original Store417/418/423 естественно закрыты; Native5/5 passed, но independent gate423=false из-за typed_soma_count. [430](Store5TypedPropertyReading430-20261209.ru.md) сохраняет все исходные receipts и actual recipe в Bin, исправляет только property-envelope comparison и готовит6 новых адресных tests + read-only разбор прежнего архива на .15. Проверки430 ещё не выполнены. P6 g24 полностью прочитан:290/310 full+10partial+10pending; g25 reading. P7/16740, scientificP8 и интеграция остаются.
+
 9.12.2026UTC: новый AxoneArborIndependentEvaluation и27 fixtures объявлены;
 два MSVC /Zs получили0, отдельный readback04 принят natural0/allclosed/noforce
 11.700с и проверил636 source-файлов8588738B. Весь original03 НЕ принят:

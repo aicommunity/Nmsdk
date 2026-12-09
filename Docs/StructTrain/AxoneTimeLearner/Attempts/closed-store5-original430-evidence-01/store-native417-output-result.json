@@ -1,0 +1,197 @@
+{
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "artifact_proof": {
+    "bytes": 11797,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\store-artifacts397-01\\verification.json",
+    "sha256": "e419fbb24d01aa39b2ee6dd2f2e3ce5319fd86cd981c91073d37b64b8d3ac4e4"
+  },
+  "base_sdk_unchanged": true,
+  "calibration_requested": true,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21596999823,
+      "reserved_bytes": 10737418240
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "durable-store5-d497-112ae76f-n15-01",
+      "case_id": "durable_store5_first_actual",
+      "created_utc_unix": 1796807666.0082235,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "bdd536132fac47c9996b9e9d922ffdd9",
+      "owner_pid_at_reservation": 17884,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 10737418240,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "30fc050e-dd4e-4d02-adbe-279d7ce39261",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 760,
+      "sha256": "bbf050bc2b0e3f654fc544c32bba2d396688464b83d71001d743db82f53d4bb2"
+    }
+  },
+  "capacity_ticket": {
+    "bytes": 760,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\durable-store5-d497-112ae76f-n15-01.json",
+    "sha256": "bbf050bc2b0e3f654fc544c32bba2d396688464b83d71001d743db82f53d4bb2"
+  },
+  "classification_requested": false,
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "compiled_test_bin": "d7d12a1a74c652fad040ebfeba642381ce338b38",
+  "compiled_test_pulse": "d49712ed16573205f2a53e7b7af88312f5d8dd46",
+  "compiled_test_root": "112ae76f7060d37495817857adb3788f85b68e6f",
+  "complete": true,
+  "controller_record": {
+    "bytes": 26556,
+    "sha256": "9edd344e29e5ab715363617f1bae38132cc4aa6b150dc8bcfe4ed26707a3a962"
+  },
+  "corpus_unchanged": true,
+  "execution_accounting_complete": true,
+  "execution_node": "AQUA3060",
+  "expected_cases": 5,
+  "finished": true,
+  "first_actual_store5": true,
+  "first_native_claim_record": {
+    "bytes": 3659,
+    "sha256": "d62d1605039b62cd01ac683b9da30fe55e47c2039cc4ad86b5777ca7752e4c34"
+  },
+  "full_P8_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 5,
+      "failed_test_ids": [],
+      "observed": 5,
+      "sha256": "21a9cb70b6d550efb598816df70eba4bd560eb3d6d5eb15d58961fcda669f15a"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "independent_physical_reading_complete": false,
+  "kind": "axone_server15_native_gate",
+  "models_executed": true,
+  "native_checks_passed": true,
+  "native_child_resumed": true,
+  "native_launch_consumed": true,
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-31095d23-68a6-4097-b51c-ef1a49155a00",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 47,
+    "process_times": {
+      "creation_filetime": "134412812715589811",
+      "exit_filetime": "134412813151480852",
+      "kernel_time_100ns": "1406250",
+      "user_time_100ns": "375781250"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 49.21987660008017
+  },
+  "original_attempt_repeated": false,
+  "partition": "all",
+  "policy_record": {
+    "bytes": 4250,
+    "sha256": "d635d12d781b42b2f0c4dd096635fd922429475d101c8cf561c31012e52de5fe"
+  },
+  "prior23_accounting": {
+    "available_cases": 23,
+    "complete": true,
+    "full_P8_accepted": false,
+    "full_physical_binding": false,
+    "missing_tree_binding_cases": [
+      "AxoneArborThresholdCalibrationCheck.OneRecipientUsesTheSamePrimaryCalProjection",
+      "AxoneArborThresholdCalibrationCheck.TwoRecipientsShareOneActualWindow",
+      "AxoneArborThresholdCalibrationCheck.FourRecipientsPreserveEveryPrimaryProjection",
+      "AxoneArborThresholdCalibrationCheck.EightRecipientsKeepSeparateThresholdDecisions",
+      "AxoneArborThresholdCalibrationCheck.SixteenRecipientsRetainOnePrimaryMatrixAtATime"
+    ],
+    "original23_negative_preserved": true,
+    "original_models_executed": null,
+    "owner": {
+      "bytes": 1230,
+      "path": "C:\\Projects\\nmsdk-axone-control\\native23-composite416-owner-01\\result.json",
+      "sha256": "c7fe8a938e2fca00a10df7fb8c2f647964109011adbc653465e523e1590a9277"
+    },
+    "proof": {
+      "bytes": 1084,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native23-composite416-01\\verification.json",
+      "sha256": "0aa12c07e105a0db26b1883b945bb1a295951fa2a4ba6a93fb8c274d545cfaf0"
+    },
+    "reading": {
+      "bytes": 131483,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native23-composite416-01\\independent-reading.json",
+      "sha256": "5f52493031b8c8a545f3c01c5d70b4718131abf6cc2cfbc3fa577a4f07ad834a"
+    }
+  },
+  "producer_root": "3c054b1aa13182a8afb0d99f3c4603c349a8d5a6",
+  "quantity_settled": false,
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 769,
+    "filesystem_samples": 44,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 51,
+      "free_bytes": 1675123453952,
+      "log_bytes": 1926,
+      "total_bytes": 749559
+    },
+    "limits": {
+      "guard_poll_seconds": 1,
+      "maximum_log_bytes": 67108864,
+      "maximum_memory_bytes": 6442450944,
+      "maximum_primary_bytes": 8589934592,
+      "maximum_wall_seconds": 28800,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 749559,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 18228,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "reused_native_lifecycle_functions": 8,
+  "runtime_fingerprint": "79626e44a67a8dab2e4512175bdfd6a34d80d37f96845914d5106fedd1e7d6d7",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "selected_test_id": null,
+  "source_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "training_requested": false
+}
