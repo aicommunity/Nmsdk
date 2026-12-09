@@ -1,3 +1,5 @@
+Срез454:подготовлен независимый read-only reader исходного Native444 pure6:архив36 файлов,process/capture/JUnit/quantity и исходный artifact prefix. Старые6 Native/компиляция/модели не повторяются; полный P8 остаётся. Control4536028 продолжает ресурсный wait. См. P8DecoderIndependentReading454-20261209.ru.md.
+
 Срез453:2/2 новых budget checks приняты,10 прежних source cases сохранены; preflight natural0/55.68с. Первый control4536028/FT134413177637655970 жив и ожидает26ГиБ свободной памяти (наблюдалось23.9ГиБ), Native ещё не стартовал. Artifact completion принят без compiler replay; цель/P7/P8 не завершены. См. P7SupportedControlBudget453-20261209.ru.md.
 
 Срез453:preflight452 принят10/10 natural0/56.13с; control452 отказал до создания worker из-за cap128>64, Native не стартовал. Новый профиль453 использует64 outer/child, сохраняет10 параллельных Native и прежние10 source cases; нужны2 новых budget checks с настоящим inert Job и полный control. См. P7SupportedControlBudget453-20261209.ru.md.
