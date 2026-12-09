@@ -1,0 +1,100 @@
+{
+  "kind": "axone_store_native417_source",
+  "root_commit": "3c054b1aa13182a8afb0d99f3c4603c349a8d5a6",
+  "bin_commit": "257904947421d89ebac1c98b03de223c5885d1f6",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/store-native-417/run-store-native417.py",
+  "entry_record": {
+    "sha256": "9edd344e29e5ab715363617f1bae38132cc4aa6b150dc8bcfe4ed26707a3a962",
+    "bytes": 26556
+  },
+  "files": [
+    {
+      "name": "run-store-native417.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/store-native-417/run-store-native417.py",
+      "bytes": 26556,
+      "sha256": "9edd344e29e5ab715363617f1bae38132cc4aa6b150dc8bcfe4ed26707a3a962"
+    },
+    {
+      "name": "launch-store417-preflight.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/store-native-417/launch-store417-preflight.py",
+      "bytes": 306,
+      "sha256": "6cfcb447dd6cdc8b4abeea9bc0400cd6f0ca3e85ce12cb91ba91e3035241e3c4"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 31933,
+      "sha256": "fe8268c65c2ce384242331bc546881b3d6b078c86b9664809f091cdda71f4efc"
+    },
+    {
+      "name": "runtime_backend_binding.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/runtime_backend_binding.py",
+      "bytes": 502,
+      "sha256": "23a463a407858a0bff6a99ae4c685d7f6d55e7e406b196deb4e6e780aacbb2a4"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "archive_sealer.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 28828,
+      "sha256": "dad9a57dfb53b38cbbefb67d94a7af565398c9bfcff7161cc1f340648eb5e0db"
+    }
+  ],
+  "packs": [
+    {
+      "name": "store417-control-root.pack",
+      "repository_path": "",
+      "bytes": 276574,
+      "sha256": "6d75df19475cc475e5fa2c0396c5c53c24b3fe9a457ce7d58ca96246e84b7dc3"
+    },
+    {
+      "name": "store417-control-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 19179,
+      "sha256": "3501293a14dab70c57d76da729072f5bb2188e19ff14a8312ef3c7879d9799cd"
+    },
+    {
+      "name": "store417-current-files.pack",
+      "repository_path": "",
+      "bytes": 57948,
+      "sha256": "3c095ae614f490517ecc8f6ccd5607dc964d22c0d7b15e751c9b93126dde2ea9",
+      "finite_named_files": 6,
+      "objects": 13
+    },
+    {
+      "name": "store417-bin-policy.pack",
+      "repository_path": "Bin",
+      "bytes": 19179,
+      "sha256": "4582d8fc41bd0e0cd747396f40238940ee85ff16dbcf93a031a80bb480c9c302",
+      "finite_named_files": 1,
+      "objects": 8
+    },
+    {
+      "name": "store417-qualified-lifecycle.pack",
+      "repository_path": "",
+      "bytes": 38357,
+      "sha256": "427ec2ec75b9cf1d46d132a24531e3846b9c78708429f11ea4808fbfc5555a32",
+      "finite_named_files": 1,
+      "objects": 8
+    },
+    {
+      "name": "store417-compiled-bin-files.pack",
+      "repository_path": "Bin",
+      "bytes": 21275,
+      "sha256": "760174b6a386f5e8770d7f0b7f80bc1d88630e2da7b4332ba85fa014f16a5490",
+      "finite_named_files": 5,
+      "objects": 14
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-first-durable-store5-native-v1.json",
+  "policy_record": {
+    "sha256": "d635d12d781b42b2f0c4dd096635fd922429475d101c8cf561c31012e52de5fe",
+    "bytes": 4250
+  },
+  "models_executed": false
+}

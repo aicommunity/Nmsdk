@@ -1,3 +1,17 @@
+Срез9.12.2026UTC: preflight417 принят natural0/allclosed/noforce21.74с,
+runtime397/compiled394/closed416/5IDs/4Bin fixtures и8 lifecycle AST проверены.
+Модели/Native/compiler/старые suites не запускались, claims/резерва не было.
+Actual Store5 task зарегистрирован ровно один раз; parent5688/
+FT134412587094814782,worker17884/FT134412587114541147 живы. На02:59
+ждёт существующий host/P6 slot, claim/native EXE identity ещё отсутствуют.
+Не повторять регистрацию по отсутствию owner/result при живом worker.
+Closed preflight и отдельные live launch receipts сохранены в Git;
+launch snapshot не объявляется closedJob. Далее query-only witness
+и независимое чтение durable joint/native windows. Native23 negative22/23
+и missingtree5Cal сохранены; полнаяP8/P7/интеграция не завершены.
+См. FirstDurableStoreNative417-20261209.ru.md.
+
+
 Срез9.12.2026UTC: actual416 закрыт natural0/allclosed/noforce108.76с,
 4/4 новых targeted tests. Все доступные23 case scopes прочитаны без reader
 exceptions; два inventories154файла/103014695B равны,SDK686/quantity неизменны.
