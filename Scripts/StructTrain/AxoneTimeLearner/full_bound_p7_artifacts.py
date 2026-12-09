@@ -6,6 +6,7 @@ not replace actual1+10, peer numerical admission or scientific batch reading.
 import copy
 from pathlib import PurePosixPath, PureWindowsPath
 import re
+import subprocess
 
 import full_bound_p7_build as full
 
@@ -16,6 +17,21 @@ OWNER = C/'full-bound-p7411-owner-01/result.json'
 PROOF = BUILD/'verification.json'
 JOB_IDENTITY = C/'full-bound-p7411-job-01/owned-process.json'
 EXE = 'Test_PulseLib_StorageComponents.exe'
+
+
+def check_compiler_response(arguments, text):
+    """The accepted producer writes one list2cmdline line plus a final newline.
+
+    A response file is not a process command line: CommandLineToArgvW retains
+    the final newline as part of the last argument. Compare the producer's
+    complete declared representation instead of reinterpreting that newline.
+    """
+    need(type(arguments) is list and len(arguments) > 1 and
+         all(type(value) is str and '\n' not in value and '\r' not in value for value in arguments) and
+         type(text) is str and text.replace('\r\n', '\n') == subprocess.list2cmdline(arguments[1:])+'\n',
+         'compiler_response_representation_changed')
+    return dict(complete=True, argument_count=len(arguments)-1, final_newline_checked=True,
+                compiler_executed=False)
 
 
 def need(value, reason):

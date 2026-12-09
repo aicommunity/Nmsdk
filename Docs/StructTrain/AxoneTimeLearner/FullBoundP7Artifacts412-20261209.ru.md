@@ -1,5 +1,25 @@
 # Чтение первой полной сборки P7 без повторной компиляции
 
+Исходная квалификация412-01 закрылась отрицательно после16/16 успешных
+source tests: CommandLineToArgvW сохранил конечный LF response-файла
+в последнем /I аргументе. Реально83 аргумента, единственное отличие —
+финальный newline. Ошибка нового reader не относится к C++ или моделям.
+Whole Job process_error1/valid/allclosed/noforce16.3094512с,
+FT134412537530265547→134412537692905265.
+Proof713B SHA90098e3f3ed3f7fa15e1d7b68b6c0c16c138660d9c11c3f603490cbda00e16aa;
+owner1255B SHA83a1cbf6176a5b3af3ffc4c711a83192634e68362d29d0612cccfb0f8efb7db8.
+10raw receipts8985B/manifest4271B
+SHAe033bbdedec979d7da8bf0c938ab02f0f7469fbfc2ca0193e55116bbf1251bf2.
+Original373 compiler/EXE не повторялись; scientific execution отсутствует.
+
+Для02 добавлен отдельный response validator, сравнивающий полный текст
+с объявленным форматом producer list2cmdline плюс LF/CRLF. Все прежние
+artifact functions остаются AST-identical;16 успешных tests не повторяются.
+Новая qualification-v2 проверяет4 адресных counterexamples, исходный
+отрицательный owner/proof, AST прежних функций, реальный83-argument response
+и первый import actual entry. Квалификация02 пока не принята; source/output/
+owner/Job namespaces новые,01 сохранён без изменения.
+
 Подготовка9.12.2026UTC. Код ещё не проверен на .15. Действующие очереди,
 original407/410 и принятые373/388/394 не меняются. Actual411 ещё не запускался.
 

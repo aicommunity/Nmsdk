@@ -74,7 +74,8 @@ def declaration():
     qualified = policy['qualification']; owner, proof = bound(qualified['owner']), bound(qualified['proof'])
     assert owner['complete'] and owner['finished'] and natural(owner['owned_job']) and proof['complete']
     assert owner['verification'] == qualified['proof']
-    assert proof['source_tests'] == dict(tests_run=16, failures=0, errors=0, skipped=0)
+    assert proof['source_tests'] == dict(tests_run=4, failures=0, errors=0, skipped=0)
+    assert proof['retained_source_tests'] == 16 and proof['retained_artifact_functions_ast_identical']
     assert proof['real373_response_parser_probe'] and proof['actual_artifact_namespaces_untouched']
     for name, ref in qualified['source_records'].items(): assert record(OWN/name) == ref
     return own, policy
@@ -142,7 +143,7 @@ def audit(own, policy):
     assert compile_result['returncode'] == link_result['returncode'] == 0
     assert record(build/'compile.rsp') == compile_result['response']
     plan = read(build/'build-plan.json')
-    assert argv('cl.exe '+(build/'compile.rsp').read_text(encoding='utf-8'))[1:] == plan['compile_arguments'][1:]
+    artifacts.check_compiler_response(plan['compile_arguments'], (build/'compile.rsp').read_text(encoding='utf-8'))
     assert plan['compile_arguments'] == inputs['compile_arguments'] and plan['link_arguments'] == inputs['link_arguments']
     macros = [value for value in plan['compile_arguments'] if value.startswith('-DNMSDK_AXONE_CORPUS_ROOT=')]
     assert macros == ['-DNMSDK_AXONE_CORPUS_ROOT="'+scope.as_posix()+'"']
