@@ -38,3 +38,19 @@ bridge для реальных400 деклараций, полные scientific 
 сохраняются. Допустимые safe-step границы текущего interleaved координатора
 явно описаны в ArborInterleavingAdmissionDesign-20261205.ru.md (уточнение6.12);
 историческая фраза Plan о single-window не означает приёмки другого scheduler.
+
+## Первое получение машинного кода
+
+Подготовлен отдельный controller compile-evaluation-decoder442.py:
+два новыхTU,все92 настоящих объектов438 переносятся без компиляции,
+добавляются decoder.obj и decoder-tests.obj;линкуются94 объекта.
+Все640 прежних source records438 обязаны совпасть,новых ровно3.
+Материализуются все исходники/заголовки полного declared scope,а фактические
+MSVC header dependencies сверяются с Git и замороженнымSDK/внешними roots.
+Прежние394 helpers и11-test compiler lifecycle qualification неизменны.
+
+Толькоcompiler/link/list6,без test bodies/моделей,в новом OwnJob
+6ГиБ/16proc/7200с;собственныеcompiler auxiliaries ждут естественного
+закрытия≤1800с. Каждый успешно созданныйobj иEXE сохраняется немедленно;
+ошибка последующего оформления не разрешает его пересборку.
+Источник/конфиг уже вGit;AST/upload/actual запуск ещё требуются.
