@@ -25,3 +25,24 @@ member при уменьшенном лимите. Metadata fixture не явл�
 реального полного corpus запрещены. Source447 ещё не принят до actual чтения
 результата. Далее необходимы отдельный execution SDK,явное подключение
 материализатора,первый full build/list16751,artifact/runtime/control1+10/16740.
+
+## Исходный447 отрицателен; исправление двух fault fixtures
+
+Actual01:worker17188/creation134413088867308290/exit134413088954369473,
+closed process_error1/valid/allclosed/noforce8.7194194с.
+Из9 tests семьpassed,дваerrors0failures/0skipped: Windows read-only атрибут
+вновь созданных временных Git objects не позволил собственным fault fixtures
+сделать unlink/write. Материализатор прошёл roundtrip,квоты,roster,xb,
+parser и35642metadata boundary. Это не положительная приёмка всего447.
+Все отрицательные raw/source receipts сохранены в
+Attempts/negative-p7-materializer447-evidence-01; старый output не изменяется.
+
+В исходнике фикстур own_blob теперь проверяет resolved принадлежность
+временному repo/.git/objects и снимает read-only только с этого собственного
+файла. Production module p7_bounded_materialization побайтно не изменён.
+Новый02 запускает только две отказавшие проверки. По сохранённому логу
+01 и AST подтверждаются семь прежнихpassed методов и неизменные общие
+setUp/run_git/materialize; они не вызывают изменённый own_blob.
+Успех02 должен сообщать actual2 и retained7 отдельно,не testsRun9.
+Новаяnamespace/source/protocolv2; compiler/модели/SDK creation по-прежнему
+запрещены. Actual02 ещё не выполнен.

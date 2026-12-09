@@ -3,6 +3,7 @@ import hashlib
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -46,6 +47,8 @@ class BoundedP7MaterializationTests(unittest.TestCase):
         oid=self.run_git('rev-parse',self.commit+':'+path).decode().strip()
         target=self.repo/'.git/objects'/oid[:2]/oid[2:]
         self.assertTrue(target.is_relative_to(self.repo/'.git/objects'));self.assertTrue(target.is_file())
+        self.assertTrue(target.resolve().is_relative_to((self.repo/'.git/objects').resolve()))
+        target.chmod(stat.S_IREAD|stat.S_IWRITE)
         return target
 
     def test_real_git_round_trip_preserves_every_byte(self):
