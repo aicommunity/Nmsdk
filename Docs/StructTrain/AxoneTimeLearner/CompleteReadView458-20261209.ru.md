@@ -36,3 +36,5 @@ fingerprint, отказ подмены HEAD/code bytes/compile claim и actual05
 с настоящим reader. Прежние4+3+1 и7 не повторяются. До natural closed05
 новый operative допуск не принят. Настоящие1+10 и16740/1674 ещё обязательны;
 полная научная P8, интеграция, чистая воспроизводимость и отчёт сохраняются.
+
+Whole preflight05 принят: Worker2352/FT134413272736610489→134413274373401784, natural0/valid/allclosed/noforce163.6928841с; все3 новых source cases пройдены, прежние4+3+1+7 не повторялись. Proof67537B SHAc147c2c1d8b465fc6c28958add3d747fbe34607f398188fb2c4c6c08a22d3f1e. Prospective25 allocations108658861233B проверены без резерва при available quantity1099511627776B и disk1673604812800B; minimum free disk64ГиБ. Actual Task AX456-P7-Host-Operational-control-n15-05 зарегистрирован один раз: Worker14676/FT134413275123077364, JobLocal\AxoneWorker-c83728a5-baed-4de2-abf2-0446caf151b8. Он выполняет свежий physical preflight; до отдельного kernel observation исходного453 не считать завершённым, а Native не считать начатым. Aggregate/postflight05 ещё не зарегистрированы.
