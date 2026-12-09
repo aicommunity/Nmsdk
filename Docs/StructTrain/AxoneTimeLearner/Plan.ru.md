@@ -1,3 +1,16 @@
+9.12.2026UTC: P8 independent evaluation428 source принят14/14 новых checks,
+natural0/allclosed/noforce437.694с. Все400 деклараций70410576B воспроизведены
+дважды и опубликованы в Bin161c4c52. Отдельный publication reader проверил
+все401 Git-файл и неизменность406 исходных panel/corpus/index файлов;
+Train/Cal/Test/compiler/Native/старые suites и генерация не повторялись.
+Сохраняются все400 общих панелей/M4/20кГц/пять длительностей,257 первичных
+Test-окон на получателя, отдельные historical/cold роли, freeze/export и
+полная общая запись. SDK686 неизменен; это не научное исполнение P8.
+Следующий шаг: native Test-executor/reader и полный scientific case manifest;
+отдельно продолжаются P6→375→407→410→411/412→1+10/16740 и исходные417/418/423.
+См. P8IndependentEvaluation428-20261209.ru.md.
+
+
 9.12.2026UTC: закрытая g23 восстановлена только передачей .8→.15.
 9760файлов/2134244135B проверены; все1804 ранее скопированных совпали,
 повреждённых копий0. Source/target/publisher OwnedJobs natural0/allclosed/
