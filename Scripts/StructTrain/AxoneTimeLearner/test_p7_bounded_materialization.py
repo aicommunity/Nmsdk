@@ -89,7 +89,8 @@ class BoundedP7MaterializationTests(unittest.TestCase):
         oid='a'*40
         def line(name,mode='100644',size=1):return (mode+' blob '+oid+' '+str(size)+'\t'+name+'\0').encode()
         good=line(SCOPE+'/ok.json')
-        cases=[line(SCOPE+'/../escape'),good+good,line(SCOPE+'/link','120000'),
+        cases=[line(SCOPE+'/../escape'),line(SCOPE+'/.. /escape'),line(SCOPE+'/NUL.json'),
+               good+good,line(SCOPE+'/link','120000'),
                line(SCOPE+'/oversized',size=subject.MIB+1)]
         for raw in cases:
             with self.subTest(raw=raw):

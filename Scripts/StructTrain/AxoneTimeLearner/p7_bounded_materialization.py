@@ -31,6 +31,10 @@ def declared(raw, scope, *, maximum_files, maximum_source_bytes):
         need(name.startswith(scope+'/') and path.as_posix() == name and not path.is_absolute() and
              '..' not in path.parts and not any(c in name for c in ('\\',':','\n','\r','\0')) and
              name not in rows, 'relative_unique_source_name')
+        need(all(not part.endswith((' ','.')) and
+                 not any(ord(c) < 32 or c in '<>"|?*' for c in part) and
+                 re.fullmatch(r'(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])',part.split('.')[0],re.IGNORECASE) is None
+                 for part in path.parts), 'windows_source_name_alias')
         need(mode in ('100644','100755') and kind == 'blob' and re.fullmatch('[0-9a-f]{40}',oid), 'regular_blob')
         need(re.fullmatch('[0-9]+',size) is not None, 'integer_blob_size')
         length=int(size);need(0 <= length <= MIB, 'per_file_limit')
