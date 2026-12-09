@@ -1,0 +1,130 @@
+{
+  "actual_serial_plus_ten_not_yet_executed": true,
+  "base_algorithm_adaptations": {
+    "admission": {
+      "base_blob": "cae54c83813aaa8eebce0cb4a372fc5d3c2d9994",
+      "declared_ast_changes": []
+    },
+    "aggregate": {
+      "base_blob": "402ad60fbd946eea1c7bb8536fa46bb80908c001",
+      "declared_ast_changes": [
+        "owned_reader_entry_is_actual_adapter"
+      ]
+    },
+    "controller": {
+      "base_blob": "e8301f898ed6eb6c5bcf19e1638f887051e32d92",
+      "declared_ast_changes": [
+        "group_free_floor_4_to_2_GiB",
+        "owned_controller_entry_is_actual_adapter"
+      ]
+    },
+    "reader": {
+      "base_blob": "63486180c37d24279e555d1929263551d44c6a06",
+      "declared_ast_changes": []
+    }
+  },
+  "compiler_executed": false,
+  "complete": true,
+  "finished": true,
+  "frozen_sdk_unchanged": true,
+  "models_executed": false,
+  "old_source_suites_repeated": false,
+  "own_sources_parsed": 6,
+  "runtime_execution_allowed": false,
+  "scientific_P7_admitted": false,
+  "source_binding": {
+    "actual_source_records": {
+      "aggregate-p7-host-control455.py": {
+        "bytes": 248,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\aggregate-p7-host-control455.py",
+        "sha256": "4d0f4f1d7c03512f00a37c7ebf567f46d03630dd79a0c189701aa0cff6d2bdf9"
+      },
+      "p7_control_host_profile.py": {
+        "bytes": 14324,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\p7_control_host_profile.py",
+        "sha256": "5e15bbf17fde502bcc83e537d2c95c1f98b3c52c66d07a0ae25a0377cb8f4253"
+      },
+      "read-p7-host-control455.py": {
+        "bytes": 245,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\read-p7-host-control455.py",
+        "sha256": "ec01cf1d4dec8f54bde21ac578a1dd042af2bd26948b8b42c12175131916f292"
+      },
+      "run-p7-host-control455.py": {
+        "bytes": 249,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\run-p7-host-control455.py",
+        "sha256": "c801a05cc17114ba2d52b1522017b1aca8466909b2b04fd9d9dbff7406ad0efc"
+      },
+      "test_p7_control_host_profile.py": {
+        "bytes": 5971,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\test_p7_control_host_profile.py",
+        "sha256": "1165ffe9ecab3a580d666eefc1a106a9a4fabeeed41acfccf7ac8ab1bff0c402"
+      }
+    },
+    "automatic_native_retry_allowed": false,
+    "base_algorithm_blobs": {
+      "admission": [
+        "robustness_group_admission.py",
+        "cae54c83813aaa8eebce0cb4a372fc5d3c2d9994"
+      ],
+      "aggregate": [
+        "run_robustness_control_aggregate.py",
+        "402ad60fbd946eea1c7bb8536fa46bb80908c001"
+      ],
+      "controller": [
+        "run_robustness_control_controller.py",
+        "e8301f898ed6eb6c5bcf19e1638f887051e32d92"
+      ],
+      "reader": [
+        "robustness_control_aggregate.py",
+        "63486180c37d24279e555d1929263551d44c6a06"
+      ]
+    },
+    "bin_commit": "6ee4e7d557599cfa7c3c7313e7064c52419ff581",
+    "frozen_sdk_unchanged": true,
+    "kind": "axone_P7_actual_host_profile_binding",
+    "policy_record": {
+      "bytes": 1833,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\protocol.json",
+      "sha256": "1a52d6a79fddb97a19d04c1b187ddb98aa25951e526082d3d77903f7041696dd"
+    },
+    "resource_profile": {
+      "automatic_native_retry_allowed": false,
+      "child_memory_bytes": 25769803776,
+      "controller_memory_bytes": 23622320128,
+      "coordinator_memory_bytes": 536870912,
+      "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+      "group_memory_capacity_bytes": 22548578304,
+      "group_reserved_memory_bytes": 22011707392,
+      "host_memory_monitor_semantics": "polled_available_physical_not_atomic",
+      "kind": "axone_P7_explicit_host_resource_profile",
+      "maximum_processes": 64,
+      "minimum_free_disk_bytes": 68719476736,
+      "minimum_free_memory_bytes": 2147483648,
+      "minimum_host_available_bytes": 24696061952,
+      "native_memory_bytes": 1073741824,
+      "outer_allowance_bytes": 536870912,
+      "outer_memory_bytes": 27917287424,
+      "parallel_native_cases": 10,
+      "profile_id": "P7-host23-group22p5-free2-v1",
+      "schema_version": 1,
+      "scientific_P7_admitted": false,
+      "serial_native_cases": 1,
+      "slot_memory_bytes": 2147483648
+    },
+    "root_commit": "76e602cba0729d297b1933c8eb20250585015cba",
+    "schema_version": 1,
+    "scientific_P7_admitted": false,
+    "source_descriptor": {
+      "bytes": 3526,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-host-control455-source-01\\source.json",
+      "sha256": "d732b28a1c7913d1657bfeb34d25bda0c499069b83e9ff8f1d745523355b14fa"
+    },
+    "standalone_runtime_authorization": false
+  },
+  "source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 7
+  }
+}

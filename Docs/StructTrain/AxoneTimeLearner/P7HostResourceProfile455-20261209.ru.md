@@ -35,3 +35,5 @@ source-only протокол с runtime_execution_allowed=false. Прямые en
 матрица ещё нужны. Отдельная серверная квалификация проверяет7 новых случаев,
 без повторов старых suites, моделей и компиляции. После неё этот документ
 должен быть дополнен фактическим результатом, не обещанием приёмки.
+
+Серверная source-квалификация принята9.12.2026UTC: Worker8056, FT134413219115086250→134413219141550536; natural0/valid/allclosed/noforce2.6776402с. Все7 tests пройдены, errors/failures/skipped0;6 собственных AST и4 frozen base blobs проверены. Source Root76e602cba0729d297b1933c8eb20250585015cba, Bin6ee4e7d557599cfa7c3c7313e7064c52419ff581. Proof4907B SHA c16858bd18f41c903d09d9ca4593a780682862218094ba31d1a0f3901b2929c1. Source binding выдерживает JSON round-trip. Compiler/Native/models/старые suites не выполнялись; direct runtime остаётся запрещённым. Это приёмка подготовленного ресурсного кода, не actual1+10 и не научный P7. В Attempts сохранены13 исходных технических файлов с manifest, без raw scientific data.
