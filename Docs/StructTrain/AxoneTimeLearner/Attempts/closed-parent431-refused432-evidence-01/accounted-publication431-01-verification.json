@@ -1,0 +1,24 @@
+{
+  "capacity_ticket": {
+    "bytes": 742,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\accounted-parents310-431-01.json",
+    "sha256": "28faf438bde00fdc355a002abe8a087c8c88e94c7ea64f9d68a94b251770c4a8"
+  },
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\publish-accounted-parents431.py\", line 181, in worker\n    handed=catalogue.handoff(D,reference,adapter,retained.input_adapter())\n  File \"C:\\Projects\\nmsdk-axone-control\\accounted-publication431-source-01\\accounted_parent_catalog.py\", line 325, in handoff\n    codec = lineage.load('accounted_catalogue_metadata_codec',Path(__file__).with_name('Analyze-Server15CanonicalStudy.py'))\n  File \"C:\\Projects\\nmsdk-axone-control\\postcal-binding367-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_lineage.py\", line 30, in load\n    spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value\n                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1160, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1218, in get_data\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Projects\\\\nmsdk-axone-control\\\\accounted-publication431-source-01\\\\Analyze-Server15CanonicalStudy.py'\n",
+  "finished": true,
+  "kind": "axone_accounted_parent_catalog_publication_worker",
+  "models_executed": false,
+  "original375_negative_preserved": true,
+  "original_wait": {
+    "already_terminal_before_wait": true,
+    "original_process_not_adopted": true
+  },
+  "p6_full_numeric_completion": false,
+  "p7_computations_executed": false,
+  "previously_missing_import_verified_before_collection": true,
+  "scientific_matrix_complete": false,
+  "selected_parent_still_requires_full_archive_verification": true,
+  "training_repeated": false
+}
