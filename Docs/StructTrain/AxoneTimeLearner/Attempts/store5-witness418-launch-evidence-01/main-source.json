@@ -1,0 +1,80 @@
+{
+  "kind": "axone_store5_witness418_source",
+  "root_commit": "52de853740bbcaf5f6f4e26cce387bd780db9851",
+  "bin_commit": "b4781c7f67055a141154decb269f8b2d63e3f26f",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/store5-witness-418/observe-store5-418.py",
+  "entry_record": {
+    "bytes": 10916,
+    "sha256": "68beae676d6345d9e89c575b49e64df373c403d9c89e25d5470c206dced46a77"
+  },
+  "files": [
+    {
+      "name": "observe-store5-418.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/store5-witness-418/observe-store5-418.py",
+      "bytes": 10916,
+      "sha256": "68beae676d6345d9e89c575b49e64df373c403d9c89e25d5470c206dced46a77"
+    },
+    {
+      "name": "native_kernel_witness.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_kernel_witness.py",
+      "bytes": 4297,
+      "sha256": "ec2d58af003012ee6e8c149223bb6ee79d9321cdd12eb486e1cd34a51341adac"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 31933,
+      "sha256": "fe8268c65c2ce384242331bc546881b3d6b078c86b9664809f091cdda71f4efc"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "witness418-control-root.pack",
+      "repository_path": "",
+      "bytes": 268213,
+      "sha256": "cb89e11b7d4c51adf368092dc6da372a1eb45894e92340e344589864174dad12"
+    },
+    {
+      "name": "witness418-control-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 18483,
+      "sha256": "903a38e34f5c20aca57ef3f76927e370e0196425f5c5021f842a29740f5d2a22"
+    },
+    {
+      "name": "witness418-current-files.pack",
+      "repository_path": "",
+      "bytes": 49199,
+      "sha256": "0220c0d3503a6b7851884d837a128398b4c956797fc094d57860b308a6d1f6d8",
+      "finite_named_files": 4,
+      "objects": 11
+    },
+    {
+      "name": "witness418-bin-policy.pack",
+      "repository_path": "Bin",
+      "bytes": 18483,
+      "sha256": "34a7d1e1ca3efe443846dbb51fc24d8d3bc5a2a2a745d1c03a4157f24c7c6a25",
+      "finite_named_files": 1,
+      "objects": 8
+    },
+    {
+      "name": "witness418-qualified-source.pack",
+      "repository_path": "",
+      "bytes": 37334,
+      "sha256": "78635da13a96aae666112a58280b22cfd85182f59b6a937d62aa829456e111cf",
+      "finite_named_files": 2,
+      "objects": 9
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-store5-live-kernel-witness-v1.json",
+  "policy_record": {
+    "bytes": 1976,
+    "sha256": "81c041490f09676c8873b4a9570f9c15d0e137a2c12f130b233a01f52065daa3"
+  },
+  "models_executed": false
+}
