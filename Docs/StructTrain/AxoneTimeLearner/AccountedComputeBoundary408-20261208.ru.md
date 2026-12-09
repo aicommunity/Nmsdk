@@ -1,7 +1,7 @@
 Принято8.12.2026UTC:16/16 новых checks,0failures/errors/skipped,
 natural0/valid/allclosed/noforce157.5745326с,
 FT134412475416351240→134412476991786963.
-Rootе296e13ce5870207b97ebee7cfe43519cea2538e,
+Roote296e13ce5870207b97ebee7cfe43519cea2538e,
 Binba792f2f39d71a1b43858ccd990b6ce37c399cd7.
 Proof666B SHA8edf047b4824be392f7e89ac063425601ae1dcccd3d1af1e1c301bdde122e92e.
 10raw receipts11220B, manifest4131B
