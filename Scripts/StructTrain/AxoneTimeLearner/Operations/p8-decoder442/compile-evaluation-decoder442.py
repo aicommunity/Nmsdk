@@ -120,7 +120,9 @@ def build(own,p,state):
     compiler = Path(p['compiler']);assert record(compiler) == p['compiler_record']
     selected,wanted = helper.templates(build_dir,compiler);templates = bound(p['carried394_templates'])
     assert selected == templates['commands'] and record(build_dir/'CMakeCache.txt') == templates['cache_record']
-    units = [('decoder',scope/'Libraries/Nmsdk-PulseLib'/CORE,OUT/'decoder.obj','core'),('decoder-tests',scope/TEST,OUT/'decoder-tests.obj','native')]
+    # The qualified helper's 'native' role binds its corpus macro accounting.
+    # Its source here is ONLY the new decoder test TU, never old NativeProbe.
+    units = [('decoder',scope/'Libraries/Nmsdk-PulseLib'/CORE,OUT/'decoder.obj','core'),('native',scope/TEST,OUT/'decoder-tests.obj','native')]
     commands = {stem:helper.compile_arguments(selected[role],wanted[role],source,scope,obj,stem,p) for stem,source,obj,role in units}
     objects += [str(row[2]) for row in units];assert len(objects) == len(set(objects)) == 94
     runtime = OUT/'runtime';runtime.mkdir();(OUT/'link').mkdir()
@@ -182,7 +184,7 @@ def worker():
         own,p = declaration();state.update(build(own,p,state))
     except Exception:
         state['error'] = traceback.format_exc()
-        state['successful_new_codegen_must_not_be_repeated_for_metadata'] = any((OUT/(stem+'-object.json')).is_file() for stem in ('decoder','decoder-tests'))
+        state['successful_new_codegen_must_not_be_repeated_for_metadata'] = any((OUT/(stem+'-object.json')).is_file() for stem in ('decoder','native'))
     state['finished'] = True;save(OUT/'verification.json',state)
     return 0 if state['complete'] else 1
 
