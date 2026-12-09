@@ -1,3 +1,16 @@
+На00:51:37UTC source preparation actual410 завершена:2251root+1067Bin =
+3318файлов/33031432B. Inventory702340B
+SHA2e828abe76f11e871db10d1c4835d03516b84f1c0e9e33251a86b37a4a9cf234,
+CPPbridge9файлов1907B
+SHAfda5f5b31acb4592947a80b25cede0c60c57c3cb87fbe49cf0e5c4995650efcc.
+Исходные14896/5392 и original407 parent12176 подтверждены живыми по
+kernel creation times. Actual410 ожидает original407; его финального marker,
+нового derivative и научного P7 нет. Наблюдение1780B
+SHA88d38fb3e20528b90720b1111390f61be15fac868da1e47c21c70bac315ad548
+сохранено отдельно в Attempts/derivative410-source-ready-01; первоначальный
+launch manifest не изменялся. Ни compiler, ни модели не запускались.
+
+
 Actual410 зарегистрирован ровно один раз9.12.2026UTC:
 AX410-Derive-Full-P7-After-Closed407-n15-01.
 ProducerRoot2a4bc136b59f5071e715b5843b2f2c1f7d0fd221,
