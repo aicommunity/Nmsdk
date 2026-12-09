@@ -1,3 +1,14 @@
+9.12.2026UTC: Store5 case-reader420 принят12/12 новых теста,
+natural0/valid/allclosed/noforce56.681с,producer6a9c3a1c0/Bin1ea7c2c6.
+Проверены full Cal/proposal/threshold image binding, точные six cold-copy
+outcomes, partial6 и сохранение отрицательных JUnit. Fixtures M2/2000Гц
+не являются actual Store5; старые suites/compiler/модели не повторялись.
+Далее нужен whole closed417/418 reader с runtime/backend/capture/Job/JUnit5,
+capacity и двумя inventories; отдельно усилить source pulse-duration
+reconstruction по native frames. ПолнаяP7/P8/интеграция остаются.
+См. DurableStoreCaseReader420-20261209.ru.md.
+
+
 9.12.2026UTC: независимый reader durable-store419 принят22/22 новых теста,
 natural0/valid/allclosed/noforce35.349с. Producer080ec1c46/Binc60074a6.
 Проверены bounded Qt-zlib/strict JSON, все file digests, независимые requests,
