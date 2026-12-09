@@ -1,3 +1,42 @@
+Actual413 завершён9.12.2026UTC natural0/valid/allclosed/noforce90.1016132с,
+FT134412554267409912→134412555167497585. SourceRoot9804648a57340359c177ca77fc30a46e1f2fbc80,
+Bina77bc7ec43030104a3f5d0b2f6d9311d655a21a5.
+TaskAX413-Read-Closed-Native23-n15-01 зарегистрирован один раз; оба процесса
+9076/9404 уже закрыты. Proof631B
+SHA5628c20f216f55c44d9d2a18c0a23e9ddfcaa7f17fb0f1d6364173ad92d2a7ac;
+полное независимое чтение36401B
+SHA81eebc15438abab3f1917783d66872cff3b17dbb34ecd23910ddc88cd5728cb2.
+
+Два полных inventories154файла/103014695B равны; volume/source/runtime binding,
+45 текущих loaded-module files и неизменность SDK686 подтверждены.
+Committed allocation данного архива103014695B, общий pool21596999823B,
+reserved0; reader не менял БД. Исходные models=null/native_checks=false сохранены.
+22 JUnit assertions прошли, один case имеет6 failed EXPECT_TRUE observation_valid;
+это не было ошибкой запуска модели. FullP8 остаётся false.
+
+Чтение завершено как учёт отрицательных/неполных результатов, но физическая
+приёмка и lifecycle не подтверждены из-за двух выявленных ошибок reader:
+1) compiled Save пишет AxoneNativeProbe/<test_name>/, а compositor ожидал
+JUnit suite/<test_name>/. Поэтому настоящие файлы попали в unassigned.
+2) backend сохраняет request maximum_wall_seconds=28800.0, policy/specification
+28800; scoped reader ошибочно требовал идентичность Python int/float.
+Численные memory6442450944/processes16 и wall28800 совпадают; менять лимиты
+или старые документы нельзя. Требуется адресное строгое чтение recorded-layout
+и конечного численного wall при сохранении запрета bool/nonfinite/иной величины.
+
+Original413 receipt/reading сохраняются без изменения; старые suites403/402/399,
+Native23, Train и компиляции не повторяются. Следующая414 должна отдельно
+проверить новые случаи reader и прочитать тот же архив. После исправления
+нужно исследовать исходные шесть observation_valid=false в двухполучательном
+активном контроле. НаучнаяP7/P8, Store5 и полная интеграция остаются открытыми.
+
+Сохранены raw Native396/observer404:31файл65041B,
+manifest12178B SHA6a598aae5db7e0bd181cfa065b0d5aa8ee952114cac74c887eba02bf4c192036;
+raw reading413:10файлов48870B,
+manifest4067B SHAa603bcea012349cc3b814b2f5311347c190a7603d9d2134dee8f74e34dc5986a.
+Это компактные технические документы. Тяжёлые физические данные остаются .15E.
+
+
 # Независимое чтение первого фактического Native23
 
 9 декабря 2026, около02:00UTC независимо подтверждено закрытие original396:
