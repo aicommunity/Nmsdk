@@ -1,3 +1,5 @@
+9.12.2026UTC: Подготовленfirst actual IndependentEvaluation27 controller440 наaccepted438/439;18design+9physical,новыйFP5bbac877,8 lifecycle functions417 сохраняютсяAST. Сначалатотжеnonmodel preflight,затемодинclaim/schema7Native/seal/capacity;old23/Store5неповторяются. Actual440 ещёне зарегистрирован. Полное independent reading/scientific400/P7/интеграцияостаются. См. P8FirstIndependentEvaluation27Native440-20261209.ru.md.
+
 9.12.2026UTC: WholeP8 codegen43802 принятnatural0/1057.326с;artifact439 принятnatural0/48.704с,все640 source Git blobs/2objects/90carried/headers/assets/backend. Новый runtimeFP5bbac877...,27 linked IDs,телtests ещё нет. 21terminal raw receiptsвGit. Следом Native27 protocol/preflight/actual/readback;P7/434/436 продолжаются,scientific400/интеграция остаются.
 
 9.12.2026UTC: Подготовленartifact admission439 дляnew43802:query-only ожиданиеpublisher17016,затемnatural wholeJob,2objects/90carried,полныеGit/header bytes,backend/assets/qt.conf/newfingerprint. Actual439 ещё не зарегистрирован;27 bodies/scientific400/P7 ещё не исполняются. См. P8IndependentEvaluationArtifacts439-20261209.ru.md.
