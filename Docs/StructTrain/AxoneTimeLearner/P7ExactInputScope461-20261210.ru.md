@@ -1,5 +1,26 @@
 # Граница нового input-профиля и исторических архивов
 
+Фактический preflight02 принят9.12.2026UTC:3/3 новых cases, без ошибок,
+падений и пропусков. Whole Job natural0/allclosed/noforce156.7015654с.
+Worker17592, FT134413310635417140→134413312202151339, Job
+Local\AxoneWorker-7d346b67-9082-42dc-9ee3-c0e604fdbfa5.
+Proof78585B SHA256
+0753ad4dc9bc6a1f1d1415586ad1d637325d616be175272577366d6b839eed1d.
+Старый реальный P6 пакет проверен original32; выбранный профиль без
+receipt отвергнут, все6 свежих ролей новой namespace прошли проверку.
+8 прежних cases460 и11 случаев459 не повторялись.
+Source producer e0ae2e41ca1e459cae1af3a48c240c14a3125381,
+Bin e566988171b71041d2d8577f98dd854536e84611; опубликованы в origin.
+16 первичных technical receipts93314B и manifest сохранены отдельно.
+
+Control02 зарегистрирован один раз:AX461-P7-Input64-control-n15-02.
+Root worker11544 FT134413312750951496, Job
+Local\AxoneWorker-7d20b916-b50a-4684-88a0-76d32863f12c.
+Новая family p7wc-4683d09e-5983598977eb. Kernel identity подтверждена
+живой23:09:29UTC; тогда дочерний Native ещё не наблюдался.
+Aggregate/postflight02 ещё не зарегистрированы. Модельный результат
+этими исходными проверками не заявляется.
+
 Исходный preflight460 прошёл8 новых source cases, но control460
 отрицателен до модели: новый verify_receipt требовал
 input-capacity-profile.json у прежнего P6 архива alme-41f4f1c4-049-01.
