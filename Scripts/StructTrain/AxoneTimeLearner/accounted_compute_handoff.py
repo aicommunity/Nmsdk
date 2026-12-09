@@ -26,8 +26,10 @@ def contract(value):
     physical = previous.pop('accounted_publication_record')
     compute.contract(previous)
     catalogue.reference_contract(reference)
-    need(type(physical) is dict and set(physical) == {'path', 'bytes', 'sha256'} and
-         Path(physical['path']) == authoring.PUBLICATION, 'original375_publication')
+    paths = authoring.publication_paths(physical)
+    if paths['successor']:
+        need(reference['reader_producer_root'] == authoring.CLOSED432_PRODUCER,
+             'closed432_catalogue_producer')
     file_record({key: physical[key] for key in ('bytes', 'sha256')})
 
 
@@ -44,7 +46,7 @@ def declaration(previous, reference, publication_record):
 
 
 def readback(data, specification, seal):
-    """Real final375 documents + existing full catalogue/closed-control handoff."""
+    """Admitted final publication + full catalogue/closed-control handoff."""
     contract(specification)
     reference = specification['accounted_parent_catalog']
     documents = authoring.publication_documents(specification['accounted_publication_record'])
@@ -88,8 +90,8 @@ def changed(observation):
 def rebind_metadata(original, scientific_load, specification):
     """Update technical recipes/groups only; every scientific config stays exact.
 
-    Pure source construction. A caller must first admit real closed375 and
-    closed407 evidence, then publish the derivative with the changed code.
+    Pure source construction. A caller must first admit the real closed
+    catalogue and authoring publications, then publish the changed code.
     """
     contract(specification)
     import bind_robustness_batches as bindings
