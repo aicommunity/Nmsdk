@@ -1,3 +1,5 @@
+9.12.2026UTC: Actual P8 codegen438-02 выполнил2 новыхTU0/link0/list27 безтелtests,старые90objects394 переиспользованы. Worker8608 жив иожидаетсвоихcompiler auxiliaries;whole acceptance/runtime admission/actual27 ещё нет. 17raw metadata497502B сохранены отдельно. P7/434/436 live,полнаяscience/интеграция остаются. См. P8IndependentEvaluationCodegen438-20261209.ru.md.
+
 9.12.2026UTC: First P8 codegen438-01 отказал доcompiler за1.744с:нехваталоLibraries ancestor tree дляPulse gitlink. Negative9raw сохранены;C++/link/models не запускались. Добавлена явная упаковка/isolated проверкаgitlink metadata;02 готовится вотдельнойnamespace сv2. P7/434/436 продолжаются;actual27/scientific400/полнаяP7/интеграция остаются. См. P8IndependentEvaluationCodegen438-20261209.ru.md.
 
 9.12.2026UTC: Подготовлен genuine first P8 codegen438:тольконовые IndependentEvaluation/NativeProbe2TU,90 объектов394 переиспользуются,listing27/no bodies. Syntax429-04 scope иoriginal03 negative сохраняются. Actual438 ещё не зарегистрирован;P7/434/436 продолжаются. Далее runtime admission/actual27/scientific400 иполнаяP7/интеграция. См. P8IndependentEvaluationCodegen438-20261209.ru.md.

@@ -68,3 +68,36 @@ scope-only вызовы сохраняются. ДополнительнаяRoot
 реальный negative01. C++ source,compiler profile,27 IDs и90 carried objects
 не меняются. Точныеtemplates/cache394 иretained lifecycle qualification
 проверяются до compiler. Actual02 ещё не зарегистрирована.
+
+## Actual02: новые2TU/link/list27 выполнены,whole Job ещё жив
+
+AX438-First-P8-Evaluation-Codegen-n15-02 зарегистрирован один раз.
+Producerdbb6bace4c1e43d26c0a31f6c748827b2ad4600d,
+Binca5314879c492aca898ea0d74e6220643551a110,
+Pulse c63c0a4d/Core неизменен с09bbaa9f.
+Parent17016/FT134412950275518374,worker8608/FT134412950277752537,
+Job Local/AxoneWorker-4f97b0d5-7fc1-41ce-9860-84d222763597.
+Descriptor4548B SHA3d657987946d8821def52b27b9fec8bc6bdebc55535d934108bde52bba4fa626.
+Пять source scopes иPulse gitlink/ancestor проверены визолированных Git
+receivers до передачи. AST4 Python иwrapper/source bytes проверены на.15.
+
+На13:06UTC обе новые компиляции вернули0;длякаждого.obj сразу сохранены
+source/compiler/result/hash records. Link вернул0,новыйEXE записан,
+--gtest_list_tests вернул0 исписок точно27 новых IDs. Ни одно test body,
+NModel,Train/Cal/Test не исполнялось. 90 прежних.obj,включаяCal/Store394,
+переиспользованы;они не компилировались. Corpus и636 code files совпали
+сранее принятыми source records.
+
+Worker подтверждён живым поGetProcess FILETIME;phase
+waiting_for_owned_compiler_auxiliaries. Финальных owner/proof ещё нет.
+Эта запись подтверждает codegen/link/list scope,но неnatural whole-Job
+acceptance,неruntime admission инеactual27. При последующем metadata/
+auxiliary отказе новые успешные.obj иEXE сохранять,не компилировать заново.
+
+17raw metadata files497502B,manifest7298B
+SHA019ccb7d540898dd16900c42b52971bd142d1133599d4278e42ebdf3d666c1ba
+в Attempts/p8-evaluation438-live-codegen-02. ВGit толькоcode/headers hashes,
+планы икомпактные receipts;объектныефайлы,EXE/DLL/PDB остаются на.15E.
+Старые438-01/429-03 отрицательны. Последующие terminal receipts сохраняются
+отдельно. Source434/9052 иderivative436/6740 подтверждены живыми13:05UTC.
+P7/16740,actual27/scientificP8/интеграция/научный отчёт ещё обязательны.
