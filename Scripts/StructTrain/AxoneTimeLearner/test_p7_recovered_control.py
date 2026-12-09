@@ -56,6 +56,9 @@ def functions(module):
 
 
 class Normalize(ast.NodeTransformer):
+    def visit_alias(self,node):
+        node.name=node.name.replace('p7_recovered_control_','p7_control_')
+        return node
     def visit_Constant(self,node):
         if type(node.value) is str:
             node.value=node.value.replace('p7_recovered_control_','p7_control_').replace('p7-recovered-control452','p7-bound-control426')
