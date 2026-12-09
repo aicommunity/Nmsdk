@@ -1,0 +1,24 @@
+{
+  "kind": "axone_repaired_full_P7_artifact_qualification",
+  "schema_version": 1,
+  "expected_tests": 9,
+  "compiler_allowed": false,
+  "models_allowed": false,
+  "executable_invocation_allowed": false,
+  "sdk_creation_allowed": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "execution_source": {
+    "bin_commit": "fade7f5a20c4a4639faeb7018530a42a3926343a",
+    "root_commit": "4683d09e347a2fcbfe3e8cdf60458204e24365ba"
+  },
+  "wrapper_source": {
+    "bin_commit": "ebb02fdbd814760a3fa1f0bd7e7a9f22d91e2584",
+    "root_commit": "456b72ac5483b8de6fdb611e1ca1f7e5ffcc5628"
+  },
+  "scope": "New provenance/path counterexamples; original physical closed-build guard retained by AST; no compiler, models, old suite, SDK construction or actual runtime admission",
+  "full_P7_accepted": false
+}

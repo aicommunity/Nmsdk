@@ -1,0 +1,41 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "22d5e84b748209d90b0d2f613b70584966b7f2bb",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-artifacts450/qualify-repaired-artifacts450.py",
+        "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+        "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_artifacts.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_full_bound_p7_artifacts.py",
+        "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_repaired_artifacts.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_full_bound_p7_repaired_artifacts.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+      ],
+      "verified_selected_objects": 14,
+      "blobs": 7,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "95882df02a6bde91f89385bed5773acc7e9747d5",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-repaired-full-build-artifact-qualification-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

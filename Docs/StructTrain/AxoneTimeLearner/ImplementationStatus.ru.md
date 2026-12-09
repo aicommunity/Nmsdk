@@ -1,3 +1,5 @@
+Срез450: новые9/9 provenance/path tests приняты на .15, natural0/allclosed/noforce18.45с; физический closed-build guard сохранён по AST. Подготовлен read-only artifact controller build02; реальное чтение, контроль1+10 и16740 научных условий ещё нужны. См. P7RepairedBuildArtifactAdmission450-20261209.ru.md.
+
 Срез450: подготовлена проверка исправленной полной сборки P7 с раздельными ролями wrapper449 и executionSDK448-03. Девять новых source tests и реальный artifact admission ещё нужны; прежние compiler/EXE не повторяются. См. P7RepairedBuildArtifactAdmission450-20261209.ru.md.
 
 9.12.2026UTC: SDK44803 принятnatural0/allclosed/noforce261.893с:8 independent repos/48397files/349095923B,SDK4683/fade сsixheads686. Первыйbuild01 отрицателен доcompiler из-заCRLF-working-copy template SHA;raw сохранён.449 используетправильныйGitblob4423B ипринятыйSDKбезповторногосоздания;wrapperRoot456b72ac/Binebb02fdb,executionRoot4683/Binfade заданыраздельно. Task44902/worker10864/FT134413132858674893 подтверждёнживым18:08UTC;actualcodegen/runtime ещёнет. Следомartifact successor02/control1+10/16740,independent444/scientificP8/интеграция. См. P7ClosedSdkBuildRepair449-20261209.ru.md.

@@ -33,3 +33,23 @@ INI, qt.conf и EXE должны быть исходными файлами ис
 сопоставимость .8/.14 и независимые читатели остаются обязательными.
 Положительная проверка исходников не является приёмкой реального runtime.
 Успешные compile/link/listing не повторяются из-за оформления метаданных.
+
+Квалификация450 принята9.12.2026UTC:9/9 tests,0 failures/errors/skipped.
+Worker5344, FT134413144781297534→134413144965658316, natural0/valid/
+allclosed/noforce18.4477893с. Producer22d5e84b748209d90b0d2f613b70584966b7f2bb,
+Bin95882df02a6bde91f89385bed5773acc7e9747d5. Proof1074B
+SHA395939039018781f6af0a8fbcc9bd96bd50764a336847e0e50f1a75bf2674700.
+Девять проверок относятся к новым provenance/path counterexamples;
+прежняя suite не повторялась. Compiler/EXE/models/SDK creation=false.
+13 исходных технических файлов и manifest сохранены побайтово в Attempts.
+Первый staging остановился на ExecutionPolicy до регистрации задачи;
+после явного Bypass тот же неизменный пакет прошёл ValidateOnly и был
+зарегистрирован один раз. Отдельная попытка модели этим не создавалась.
+
+Подготовлен admit-repaired-p7-runtime450.py: чтение реального build02,
+его закрытого владельца,17 build records, всех materialized Git blobs,
+полного linked inventory и runtime DLL/INI/qt.conf/EXE. Сохраняются
+исходные проверки compiler response, dependencies, source closure,
+backend до fingerprint. Привязка wrapper449 отделена от executionSDK4683.
+Фактический запуск требует отдельного опубликованного конфига с hashes
+закрытых артефактов. Квалификация9/9 сама его не выполняет и не принимает.
