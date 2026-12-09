@@ -1,3 +1,12 @@
+02 также завершилась до compiler: git archive вернул пустой поток,
+отдельная single-file диагностика подтвердила fatal unable to read tree
+f2e21d3604e65112ccd1dfb932250c1077c07516 при наличии нужных scoped blobs.
+Job process_error1/valid/allclosed/noforce59.408с; /Zs и модели не запускались.
+03 использует принятый Blobs reader394 вместо git archive: полный ls-tree
+заданной области, каждый Git blob OID, raw SHA256 и проверка неизменности.
+Посторонние деревья/Reports не копируются; frozen Git cache не исправляется.
+Оба исходных отказа сохраняются. C++ source и27 fixture bodies неизменны.
+
 Первая429-01 остановилась до compiler: git diff не получил требуемый
 previous_root9fbb в конечном пакете объектов. Native/Train/Cal/Test и /Zs
 не выполнялись. Job natural process_error1/valid/allclosed/noforce51.976с;
