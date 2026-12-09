@@ -1,0 +1,296 @@
+{
+  "kind": "axone_robustness_native_parent_admission",
+  "schema_version": 1,
+  "model_id": "span50_uniform_teacher_plastic",
+  "batch_id": "batch021",
+  "groups": 19,
+  "windows": 19,
+  "samples": 570019,
+  "P6_native_manifest_sha256": "8b1bc460d3659bcfd5ef45519f0693c6c1a22659c3bdf934ced0ed73e56d6b4a",
+  "P6_analysis_manifest_sha256": "615b94968528528935482a7b726cb0c03501477957bc568d0dc2dc3b5c0c1e56",
+  "classifier_accepted_before_test": false,
+  "diagnostic_evaluation": true,
+  "external_data_inputs": [
+    {
+      "name": "P7_accounted_catalogue_manifest",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\accounted-parents310-432-01\\manifest.json",
+      "bytes": 1109,
+      "sha256": "9519b19c0de3a51567a264bb7e9ac043e1e474e10373b32e09c39bee590e3125"
+    },
+    {
+      "name": "P7_accounted_catalogue_pointer",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\accounted-parents310-432-01\\pointer.archive.json",
+      "bytes": 912,
+      "sha256": "1616145be639752abbe34336f22abf571d4a4b881659797d0a142f9640a18e63"
+    },
+    {
+      "name": "P7_accounted_catalogue_result",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\accounted-parents310-432-01\\result.json",
+      "bytes": 1536422,
+      "sha256": "a148b539476804016f54e42936ef0a15e2af4c374bbf93824bb6bf5b1f3b9fac"
+    },
+    {
+      "name": "P7_accounted_control_authority_qualification",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\closed-reader319-source-01\\verification.json",
+      "bytes": 1313,
+      "sha256": "95ff20711cfafa9aaf8edfbf10f091cf5ad948ca7afa41d601767baa9eed6efc"
+    },
+    {
+      "name": "P7_accounted_control_authority_qualification_owner",
+      "path": "C:\\Projects\\nmsdk-axone-control\\closed-reader319-source-owner-01\\result.json",
+      "bytes": 1221,
+      "sha256": "de0a7ec819f43bf20b149d275dc88805d7e556529d8ee1babe3ef65573c3971f"
+    },
+    {
+      "name": "P7_accounted_control_authority_source",
+      "path": "C:\\Projects\\nmsdk-axone-control\\closed-reader319-source-01\\source.json",
+      "bytes": 2573,
+      "sha256": "cce3b0169a471e4849493a6b7df924afcc612b0ca32afa8701f24ceb209777aa"
+    },
+    {
+      "name": "P7_accounted_control_owner",
+      "path": "C:\\Projects\\nmsdk-axone-control\\closed-reader319-runtime-owner-01\\result.json",
+      "bytes": 1379,
+      "sha256": "84af042e9f3d881fc5d84a73f332fa8e0f8e36c0d175c0a9cd94c1626a5b9e23"
+    },
+    {
+      "name": "P7_accounted_control_plan",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\plan.json",
+      "bytes": 16266,
+      "sha256": "7b838bf2b36559636210e347bf5137970916358b18992e138b4e96fc3b60c289"
+    },
+    {
+      "name": "P7_accounted_control_queue",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue319-authority-n15-01\\result.json",
+      "bytes": 427167,
+      "sha256": "18ec46ad25e4a782036dca3f60ccf5cfca689c6abc8e254ea579428554573fb7"
+    },
+    {
+      "name": "P7_accounted_finalizer_0",
+      "path": "C:\\Projects\\nmsdk-axone-control\\reader-cli249-g01-finalizer-02\\result.json",
+      "bytes": 30125,
+      "sha256": "4d0add29d2ad6f663a409e8f87cad864ea73fcf03cb2a8d36d295437898a3669"
+    },
+    {
+      "name": "P7_accounted_finalizer_1",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-g02-finalizer-01\\result.json",
+      "bytes": 31370,
+      "sha256": "6513c2f945ed75efa5e8163ab5c202d2017dd05e357c35c6918d176d86872322"
+    },
+    {
+      "name": "P7_accounted_finalizer_10",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\result.json",
+      "bytes": 31514,
+      "sha256": "bfb9e412b0cba4c80d33d357974d8133b01bdf6b7ddce41d133ba4c098845c13"
+    },
+    {
+      "name": "P7_accounted_finalizer_11",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g13-finalizer-01\\result.json",
+      "bytes": 31394,
+      "sha256": "7da8bcba746add94207613dc4d02ca7a0031262651255b5fb5f9e3fe63c65f40"
+    },
+    {
+      "name": "P7_accounted_finalizer_12",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g14-finalizer-01\\result.json",
+      "bytes": 31400,
+      "sha256": "349ee5877fa533d6601ed86dfcf4dde6e8fc0302b178c7c754fbf654e9b27fc9"
+    },
+    {
+      "name": "P7_accounted_finalizer_13",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g15-finalizer-01\\result.json",
+      "bytes": 31307,
+      "sha256": "07c82d0e1a41664226351522b37303ede28556f6fbd41dfa0f4e08db2e546bc9"
+    },
+    {
+      "name": "P7_accounted_finalizer_14",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g16-finalizer-01\\result.json",
+      "bytes": 31352,
+      "sha256": "b9eaeb176397f5c943adf7b25ee497f8e617153981afe6d1fbcfd5aef1c75749"
+    },
+    {
+      "name": "P7_accounted_finalizer_15",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g17-finalizer-01\\result.json",
+      "bytes": 31409,
+      "sha256": "946faf505fcfe64883f626254c604a10b6e0db1e990ae7e6a7f02a963bfa12e0"
+    },
+    {
+      "name": "P7_accounted_finalizer_16",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g18-finalizer-01\\result.json",
+      "bytes": 31391,
+      "sha256": "0d10102d5ea711f4d3eca10fa7e8376ccb268c681a89b7028496491baf9b3929"
+    },
+    {
+      "name": "P7_accounted_finalizer_17",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g19-finalizer-01\\result.json",
+      "bytes": 31318,
+      "sha256": "02ed4fe2c8c62b36f12b638ec9e641f4f67625e225a8b6531ea40b30614da658"
+    },
+    {
+      "name": "P7_accounted_finalizer_18",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g20-finalizer-01\\result.json",
+      "bytes": 31331,
+      "sha256": "80f15259350ad1aa8fb34e53feb2c1402dd55e1bd6521cf16355b4d907302f3d"
+    },
+    {
+      "name": "P7_accounted_finalizer_19",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g21-finalizer-01\\result.json",
+      "bytes": 31298,
+      "sha256": "f39ccbd36932f683ccfa76cdd6321fd429dae3f6d9a1b1ae7db5e1aef94548a8"
+    },
+    {
+      "name": "P7_accounted_finalizer_2",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-g03-finalizer-01\\result.json",
+      "bytes": 31408,
+      "sha256": "df0c49c3b5401c5cb3c074d0cd96e479d533681e8bb8d090a570c4abaeae8223"
+    },
+    {
+      "name": "P7_accounted_finalizer_20",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g22-finalizer-01\\result.json",
+      "bytes": 31452,
+      "sha256": "df25d06e1f7c8222f1c074b4d3649ae45fa165a4f2b93a9e1454c5d4caa1a2ea"
+    },
+    {
+      "name": "P7_accounted_finalizer_21",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g23-finalizer-01\\result.json",
+      "bytes": 31408,
+      "sha256": "d5a60d8b353f310261fd7c5194945f30155abfb122e420c613728f5686029a5c"
+    },
+    {
+      "name": "P7_accounted_finalizer_22",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g24-finalizer-01\\result.json",
+      "bytes": 31307,
+      "sha256": "8bcfe811c04c86c2dd8c1a22d6e1a580f4c1d7bccb1cc771919bb4aa8542282d"
+    },
+    {
+      "name": "P7_accounted_finalizer_23",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g25-finalizer-01\\result.json",
+      "bytes": 31215,
+      "sha256": "5c020f21295eeed28b442ed427322d0ad74d8de96b643c6040983b5493c760df"
+    },
+    {
+      "name": "P7_accounted_finalizer_3",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-g04-finalizer-01\\result.json",
+      "bytes": 31255,
+      "sha256": "e6b7cc26b5a2971a79cce69fee16dd5b47b5a19892257846e596fa441ba5a250"
+    },
+    {
+      "name": "P7_accounted_finalizer_4",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-g05-finalizer-01\\result.json",
+      "bytes": 31281,
+      "sha256": "5d88be90c181315e3f9a5d96b43d183e3c80f882c715619faf115ffc27c18819"
+    },
+    {
+      "name": "P7_accounted_finalizer_5",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue272-g07-finalizer-01\\result.json",
+      "bytes": 31341,
+      "sha256": "450ada185a7867f894b20f48a8b463deeb613c32eed4abff78be5e9c1ebf68fe"
+    },
+    {
+      "name": "P7_accounted_finalizer_6",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue272-g08-finalizer-01\\result.json",
+      "bytes": 31259,
+      "sha256": "2de1c900c769de4c86630d78599d70939b503926396a28c23a1999352ca064e5"
+    },
+    {
+      "name": "P7_accounted_finalizer_7",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g09-finalizer-01\\result.json",
+      "bytes": 31421,
+      "sha256": "da761555310b6caefa5045e713aea78613f631f8a0e0ee331bb6bc76a18561dd"
+    },
+    {
+      "name": "P7_accounted_finalizer_8",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-reader312-reanalysis-01\\derived-group-result.json",
+      "bytes": 33360,
+      "sha256": "b40c875d3ac1fc2eff97d58718fc3ba283c1fd5781e3f686f3bd9b24573ce470"
+    },
+    {
+      "name": "P7_accounted_finalizer_9",
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g11-finalizer-01\\result.json",
+      "bytes": 31443,
+      "sha256": "2bf79ef3f8d6ca4922c87352c80f4e335563e406c49aad434599aafced49f826"
+    },
+    {
+      "name": "P7_parent_analysis_manifest",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-049-01-analysis-01\\manifest.json",
+      "bytes": 1008,
+      "sha256": "615b94968528528935482a7b726cb0c03501477957bc568d0dc2dc3b5c0c1e56"
+    },
+    {
+      "name": "P7_parent_analysis_pointer",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-049-01-analysis-01\\pointer.archive.json",
+      "bytes": 804,
+      "sha256": "626517f0a9c21a73cf1e033f8343ffa72418a9a69b135e195a0595eed9422c60"
+    },
+    {
+      "name": "P7_parent_evaluation_analysis_result",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\alme-41f4f1c4-049-01-analysis-01\\result.json",
+      "bytes": 7662,
+      "sha256": "5c70038593f5af12031a9c89357bbaca21d4c1d963abfd17fd37f25cb02b5159"
+    },
+    {
+      "name": "P7_parent_evaluation_archive",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-41f4f1c4-049-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span50_uniform_teacher_plastic\\evaluation-archive.json.zlib",
+      "bytes": 85786,
+      "sha256": "16140199696415aaef1507774a980613acf9b85decf621b935d68ba2d881eaf3"
+    },
+    {
+      "name": "P7_parent_evaluation_corpus",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-41f4f1c4-049-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span50_uniform_teacher_plastic\\corpus.json.zlib",
+      "bytes": 31490,
+      "sha256": "77f378a3511061c47c8c81f4108d0bb335040d1d1e2ea6e4114a9e07f9ab7ee8"
+    },
+    {
+      "name": "P7_parent_evaluation_native_study",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-41f4f1c4-049-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span50_uniform_teacher_plastic\\study.json",
+      "bytes": 739195,
+      "sha256": "1f69fc0c984243b74d6ef7642ce22c3af75cd1e23f2e2c43ff654325dc48f4ba"
+    },
+    {
+      "name": "P7_parent_native_manifest",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-049-01\\manifest.json",
+      "bytes": 202256,
+      "sha256": "8b1bc460d3659bcfd5ef45519f0693c6c1a22659c3bdf934ced0ed73e56d6b4a"
+    },
+    {
+      "name": "P7_parent_native_pointer",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-049-01\\pointer.archive.json",
+      "bytes": 1039,
+      "sha256": "17ca06b09908ede9b8b1f0858ea64903a452dc9a5ee2f803aca07321b8bc9553"
+    },
+    {
+      "name": "P7_parent_pre_test_lock",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-41f4f1c4-049-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span50_uniform_teacher_plastic\\pre-test-lock.json.zlib",
+      "bytes": 1012,
+      "sha256": "f5f4e1db957347da83fec163e82e19da2dfe9783f79ace17d55280b7e227a308"
+    },
+    {
+      "name": "P7_parent_published_source_corpus",
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\41f4f1c4\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P6\\main-inputs-v1\\span50_f20000.json",
+      "bytes": 157442,
+      "sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6"
+    },
+    {
+      "name": "archive_marker",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\archive.root.json",
+      "bytes": 417,
+      "sha256": "0a116b89ea17f8a716f306960a3f6eb8f2945cb3a4a5281dca43c5caa731f7b4"
+    }
+  ],
+  "binding_source_git_provenance": {
+    "binding_source_root_commit": "746171d0de46eba27c8c367fe99273c4753fc139",
+    "binding_source_bin_commit": "0132b37421544ea1f650c7c05c2cb4e25d73e745",
+    "execution_root_commit": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+    "execution_bin_commit": "fade7f5a20c4a4639faeb7018530a42a3926343a",
+    "original_gitlink_and_ancestry_verified": true
+  },
+  "models_executed": false,
+  "parallel_group_admitted": false,
+  "engineering_control_only": true,
+  "primary_scientific_replicates": 0,
+  "control_case_id": "serial_0",
+  "control_plan_record": {
+    "bytes": 1403,
+    "sha256": "a3ab1a755ec8fedd16e4775d72e02d1e27b5cb099c57e88115399ada297cede7",
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-control-v1/plan.json"
+  }
+}

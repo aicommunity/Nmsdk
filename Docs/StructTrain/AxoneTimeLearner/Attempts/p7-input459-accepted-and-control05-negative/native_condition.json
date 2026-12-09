@@ -1,0 +1,109 @@
+{
+  "accounted_parent_catalog": {
+    "complete_numeric_parent_count": 300,
+    "kind": "axone_accounted_frozen_parent_catalog_reference",
+    "original_runtime_uncertainty_preserved": true,
+    "p6_full_numeric_completion": false,
+    "parent_count": 310,
+    "partial_numeric_parent_count": 10,
+    "pointer": {
+      "archive_relative": "Seals/accounted-parents310-432-01/pointer.archive.json",
+      "bytes": 912,
+      "manifest_sha256": "9519b19c0de3a51567a264bb7e9ac043e1e474e10373b32e09c39bee590e3125",
+      "sha256": "1616145be639752abbe34336f22abf571d4a4b881659797d0a142f9640a18e63"
+    },
+    "reader_producer_root": "d6983d890ad3ef8be496b3398fdc515706b6cb5d",
+    "schema_version": 1
+  },
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "batch_id": "batch021",
+  "batch_source_record": {
+    "bytes": 14547,
+    "sha256": "9fc8990ba3b41753cda8275c84ecc75ae940fb13be1c7afd3849c1b593bc7ef4",
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span50_f20000.json"
+  },
+  "binding_source_bin_commit": "0132b37421544ea1f650c7c05c2cb4e25d73e745",
+  "binding_source_root_commit": "746171d0de46eba27c8c367fe99273c4753fc139",
+  "capacity_policy": {
+    "capability_record": {
+      "bytes": 444,
+      "sha256": "661fb5a1eb72b4d1ae464410503e3c8376414bb58e88eed233a3185379dbbc14"
+    },
+    "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-p7-capacity434-02"
+  },
+  "corpus_record": {
+    "bytes": 779336,
+    "sha256": "641d5f442b86ecd75794e9a60229ac15284e6988c251e10f9fee6466913d96b0",
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-source-v1/span50_f20000.json"
+  },
+  "data_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+  "execution_limits": {
+    "forecast_is_measurement_of_current_condition": false,
+    "guard_poll_seconds": 1.0,
+    "maximum_log_bytes": 67108864,
+    "maximum_memory_bytes": 1073741824,
+    "maximum_primary_bytes": 8589934592,
+    "maximum_wall_seconds": 86400,
+    "minimum_free_bytes": 68719476736,
+    "primary_limit_semantics": "sampled_stop_threshold_not_atomic_byte_ceiling",
+    "resource_rule": "P7-serial-engineering-upper-budgets-v1"
+  },
+  "external_data_inputs": [
+    {
+      "bytes": 417,
+      "name": "archive_marker",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\archive.root.json",
+      "sha256": "0a116b89ea17f8a716f306960a3f6eb8f2945cb3a4a5281dca43c5caa731f7b4"
+    },
+    {
+      "bytes": 444,
+      "name": "P7_capacity_policy",
+      "path": "C:\\Projects\\nmsdk-axone-control\\bound-p7-capacity434-02\\capability.json",
+      "sha256": "661fb5a1eb72b4d1ae464410503e3c8376414bb58e88eed233a3185379dbbc14"
+    }
+  ],
+  "group_indices": [
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417
+  ],
+  "id": "span50_uniform_teacher_plastic__batch021",
+  "kind": "axone_robustness_window_batch_configuration",
+  "model_id": "span50_uniform_teacher_plastic",
+  "parent_binding_record": {
+    "bytes": 2738,
+    "sha256": "74cf2f0f4b32368e1c79ea81f2c3ce04aa936fa2a794579fa367d0f722fac498",
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/parents/span50_uniform_teacher_plastic.json"
+  },
+  "plan_record": {
+    "bytes": 556782,
+    "sha256": "c151999835295e4a1ecfc977bd4371366633cecb1019a4890fd7f11f2b1c88ab",
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-execution-source-v1/span50_f20000.json"
+  },
+  "resource_profile": "P7-serial-engineering-upper-budgets-v1",
+  "root_windows": 19,
+  "runtime_execution_allowed": true,
+  "samples": 570019,
+  "schema_version": 1,
+  "source_condition_record": {
+    "bytes": 1961,
+    "sha256": "6a3c7b659286a4d486145daf9939d202d0927f99469e243ecd9056ac9c519c43",
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch021.json"
+  }
+}
