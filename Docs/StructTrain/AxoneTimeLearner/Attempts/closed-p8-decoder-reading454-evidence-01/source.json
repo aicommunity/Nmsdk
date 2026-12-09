@@ -1,0 +1,95 @@
+{
+  "kind": "axone_closed_decoder6_independent_reader_source",
+  "schema_version": 1,
+  "root_commit": "7faca44cba6da7b08e2449e0c807a67c589e787c",
+  "bin_commit": "bb8ee3983c1981fa14f0b43f9900a62ed792def6",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading454/read-decoder-native454.py",
+  "entry_record": {
+    "bytes": 14993,
+    "sha256": "40ae320f3c91e847daae134ccfcc2dba355bd309152f3601813291b939a6291f"
+  },
+  "files": [
+    {
+      "name": "read-decoder-native454.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading454/read-decoder-native454.py",
+      "bytes": 14993,
+      "sha256": "40ae320f3c91e847daae134ccfcc2dba355bd309152f3601813291b939a6291f"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 31933,
+      "sha256": "fe8268c65c2ce384242331bc546881b3d6b078c86b9664809f091cdda71f4efc"
+    },
+    {
+      "name": "readiness21_closed_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/readiness21_closed_reading.py",
+      "bytes": 11270,
+      "sha256": "7e683766457f7c00e14e141e67e07154240416b310a249a61e204f056a8e234d"
+    },
+    {
+      "name": "scoped_native_process_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/scoped_native_process_reading.py",
+      "bytes": 6460,
+      "sha256": "422084cf248139373d685809e2f68a4e03bc5572a2987e1776625a972cc83016"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "qualified_archive_primitives.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/store5_archive_reading.py",
+      "bytes": 31723,
+      "sha256": "fabb5f1cc29edb4a5d2ee151f56f3a47a35dbcb55470e843cf5bfefb78e4a5d0",
+      "source_commit": "3ac76dc98329add901a867baf29ae702ead54c88"
+    }
+  ],
+  "packs": [
+    {
+      "name": "reader-root.pack",
+      "repository_path": "",
+      "bytes": 56294,
+      "sha256": "902b63a2f76194f113c035c92696c67032ec41901328ce31a330f048c33e2b31",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "reader-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20504,
+      "sha256": "f8073f3baff53a5a2dc5b7e711dfae0fe231c8a28dee0d10e729663ff3175d4f",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualified-archive-root.pack",
+      "repository_path": "",
+      "bytes": 37111,
+      "sha256": "fdfb394a495b34f07bcf13bed83cf89f5c5897751d0151a4ea0f5f4ae391937e",
+      "finite_named_files": 1,
+      "descendant_trees": 3,
+      "objects": 6,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-closed-decoder6-independent-reading-v1.json",
+  "policy_record": {
+    "bytes": 2989,
+    "sha256": "aaf0f8e1a137544e7cc1c8a513fe76cdd7a2e5b6abd3517dbba201f0d5d14397"
+  },
+  "packet_verification": {
+    "name": "isolated-packet-verification.json",
+    "sha256": "40173ff1497208cbf0790525564c7287477d94ffd67083952e447cdfe8c7f109",
+    "bytes": 1813
+  }
+}

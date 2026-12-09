@@ -40,3 +40,16 @@ Owner/proof441 проверяются до использования. Преж�
 публикуется в Bin/Configs; выход — отдельный Reviews/decoder-reading454-01.
 На момент объявления новый reader ещё не выполнялся. Процесс control453
 продолжает ждать освобождения26ГиБ без принудительного закрытия чужих задач.
+
+Reader454 принят9.12.2026UTC: Worker18144,
+FT134413196798507659→134413197090618997,
+natural0/valid/allclosed/noforce29.245427с. Producer7faca44cba6da7b08e2449e0c807a67c589e787c,
+Bin bb8ee3983c1981fa14f0b43f9900a62ed792def6. Proof5589B
+SHA9db4df6fa0ad7d5eed661c3f2030ba17c3791828a0b72f8002e8a4d34ee7600c.
+Все36 файлов257090B совпали в двух inventory; process/capture44/JUnit6,
+current loaded bytes44 и committed allocation согласованы. Engineering gate
+accepted=true. Fingerprint98fee166ef388b70a4cfe25e0b3bbced2eae09e8f0820df2c343e517592d99dc
+сохранён. Original artifact prefix проверен дважды без save. Physical windows0
+и scientific/full P8=false сохранены. Повтора compiler/Native/models/старых
+suites, seal и изменения quantity registry не было.13 исходных технических
+файлов и manifest сохранены побайтово в Attempts.
