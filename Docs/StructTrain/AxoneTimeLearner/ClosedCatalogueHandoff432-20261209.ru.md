@@ -33,3 +33,16 @@ selected parent всё ещё требует своего полного scienti
 жёстких375 paths иадресная квалификация этого перехода. Далее corpus byte
 audit, first411/412, actual1+10/16740, scientificP8 иинтеграция. Ни полной
 численной P6/310, ни scientific P7 эта metadata publication не объявляет.
+
+## Actual432 зарегистрирован
+
+AX432-Read-Closed-Catalogue-Full-Handoff-n15-01 запущен один раз.
+Producer d6983d890ad3ef8be496b3398fdc515706b6cb5d,
+Bin8154737e958b7b7c4045dd9449edcb97d991bb35.
+Пакет512 flat source files;descriptor176263B
+SHAb11dee433f10684f1d54342212e3626fb848cfb01fda9f7610d7a7563a7a178e.
+В10:18:29UTC подтверждены kernel parent13748/FT134412850775486637
+иworker8920/FT134412850777817203,Job
+Local/AxoneWorker-4370d73b-3a24-44d2-b882-03dcc6d26d0b.
+На этот момент owner/proof ещё нет. Это подтверждённое исполнение
+metadata reader, не принятый catalogue/publication и не scientificP7.
