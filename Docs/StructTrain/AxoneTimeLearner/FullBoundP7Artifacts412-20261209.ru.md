@@ -1,3 +1,33 @@
+Квалификация412-02 принята9.12.2026UTC:4/4 новых response checks,
+0failures/errors/skipped, retained16/16 из отрицательной whole412-01
+без повторного исполнения. AST всех прежних artifact functions и старые
+tests bytes идентичны; добавлен только response validator/import subprocess.
+Whole02 natural0/valid/allclosed/noforce8.7153064с,
+FT134412541888134136→134412541974971300.
+Rooteb7afe94204d941bbe2ff844750e3011ac0bd0e6,
+Bina75cbdb265392f58a566811dbadd838a6bd672ca.
+Proof1596B SHAe3e78144986ed0362cc949560cf1b1f333221e60f585157995554e76d529ba27;
+owner1217B SHA172aba9dcec01148c9cdaafa94e853f57f1c64a21b820046f0a47773275428c4.
+10raw receipts9982B/manifest4272B
+SHA18a2a7bc5d22eb04cd0f862ce915e7bb85c316d39b00a7135bcbbcdabea8ceb4.
+Original01 отрицателен и сохранён. SDK686 неизменен; compiler/EXE/model
+и прежние suites не запускались. Actual artifact outputs не создавались.
+
+На настоящем сохранённом373 response подтверждён единственный прежний
+дефект: CommandLineToArgvW приписывает LF83-му аргументу. Полный текст
+точно совпадает с producer list2cmdline плюс завершающий LF; SHA3246B
+a90add10396a32441e66aad8af6f3ac6d0e35ec522bdc67e4fbbb1f80e7cece3
+совпадает с compile-result исходной закрытой373 сборки. Новый actual entry
+первый раз импортирован без вызова main/worker. Whole20-run не заявляется:
+доказательства состоят из16 прежних source checks и4 адресных новых.
+
+Actual runtime всё ещё отсутствует. До первого411 codegen нужно измерить
+настоящий corpus по inventory407/410 и сопоставить с пока512MiB source/
+1GiB build output budgets; объём матрицы при этом не сокращается. Затем
+нужны закрытая411 сборка, actual412 policy с её реальными17 build records
+и runtime roster, чтение artifact и собственная actual1+10/peer приёмка.
+
+
 # Чтение первой полной сборки P7 без повторной компиляции
 
 Исходная квалификация412-01 закрылась отрицательно после16/16 успешных

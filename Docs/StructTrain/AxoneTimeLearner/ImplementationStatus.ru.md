@@ -1,3 +1,20 @@
+Срез9.12.2026UTC:412 artifact source принят по retained16/16 и новым4/4,
+без повторения прежних tests. Whole01 честно process_error из-за ошибочного
+разбора конечного LF response-файла; архив сохранён. Whole02 natural0/
+allclosed/noforce8.715с, AST старых функций идентичен. Настоящий83-argument
+response373 прочитан, compiler/EXE/model не запускались, SDK686 неизменен.
+Новый artifact reader принимает closed411 owner/worker/proof, весь linked
+inventory16740+11, frozenCPP373/currentdata/6links686 origins, source/Git
+bytes и17 build records, exact runtime roster; backend flag ставится до
+fingerprint. Actual artifact controller/runtime не зарегистрированы/не созданы.
+Существующий NativeGate строит собственный manifest с другой semantic role:
+artifact fingerprint автоматически не приравнивать Native fingerprint;
+нужна явная связь фактических exe/DLL/source/backend/inventory в actual1+10.
+Прежде нужны closed407/410,BinA/B, проверка corpus budgets, отдельный execution
+SDK/code trees411 и первая411сборка. Полная P7/P8/интеграция/воспроизводимость/
+научный отчёт сохраняются. См. FullBoundP7Artifacts412-20261209.ru.md.
+
+
 Срез9.12.2026UTC:411 full bound build source controller принят18/18,
 natural0/allclosed/noforce83.587с. Проверяются real closed410/original407,
 все35602 config bytes и точные Git blobs выбранного Bin, closed375 handoff,
