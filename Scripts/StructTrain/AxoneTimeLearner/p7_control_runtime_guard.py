@@ -104,7 +104,7 @@ def preflight(spec, io):
         'Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py')
     io.hash_bound(supervisor)
     compiler,compiler_info = io.compiler(cache['path'],supervisor['path'])
-    info_ref = artifacts.ref(spec['compiler_info'],compiler_info['path'])
+    info_ref = artifacts.ref(spec['compiler_info'],bridge.win(compiler_info['path']))
     need(bridge.content(compiler_info) == {'bytes':info_ref['bytes'],'sha256':info_ref['sha256']} and
         compiler == manifest['compiler'], 'physical_resolved_compiler')
     io.hash_bound(info_ref)

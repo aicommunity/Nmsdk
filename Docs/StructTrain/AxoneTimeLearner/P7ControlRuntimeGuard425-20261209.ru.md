@@ -1,3 +1,17 @@
+Попытка425-02 закрылась отрицательно:22tests/6failure/8error,
+natural process_error1/valid/allclosed/noforce31.526729с,
+worker17800 FT134412658727183556→134412659041963233.
+Metadata чтение настоящего compiler/CMake info успешно прошло ДО tests;
+сам compiler не исполнялся. Девять test methods прошли;13 затронуты
+общей ошибкой compiler_info path string против PureWindowsPath.
+Production исправляет одну строку нормализации, test bytes неизменны.
+Все9 незатронутых результатов сохраняются по первичному log, новые03
+выполняют только13 затронутых методов. Весь22 suite не повторяется.
+Original02 whole остаётся отрицательным. Proof684B
+SHAdc51783fb42c99fb1d2711eaf3e87e9d52174cc474da39087955c5bf5121d7d4.
+10raw receipts38366B;manifest4153B
+SHAfd3860def27d3a92c4e819c1a774b914a109b44f31c27b39e0986539eb0a3b82.
+
 Попытка425-01 отрицательна ДО всех tests: process_error1/valid/allclosed/
 noforce29.370624с,worker14520 FT134412656477620501→134412656770254154.
 Ошибочно объявлен путь cache ...ready-release01; реальная существующая
