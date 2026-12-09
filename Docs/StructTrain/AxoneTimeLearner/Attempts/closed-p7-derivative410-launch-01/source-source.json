@@ -1,0 +1,106 @@
+{
+  "kind": "axone_actual_closed_P7_derivative410_source",
+  "root_commit": "2a4bc136b59f5071e715b5843b2f2c1f7d0fd221",
+  "bin_commit": "8efb74582329abeb3e773bd6ef662f976a732aab",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/closed-p7-derivative410/derive-closed-p7410.py",
+  "entry_record": {
+    "sha256": "40a567814b18296443e2d5b1fb914b4674b74ea728c138aabb679a6f6069ec47",
+    "bytes": 12918
+  },
+  "files": [
+    {
+      "name": "derive-closed-p7410.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/closed-p7-derivative410/derive-closed-p7410.py",
+      "bytes": 12918,
+      "sha256": "40a567814b18296443e2d5b1fb914b4674b74ea728c138aabb679a6f6069ec47"
+    },
+    {
+      "name": "closed_p7_projection.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/closed_p7_projection.py",
+      "bytes": 8245,
+      "sha256": "fd4c49077549c3b2f722af016ff9a06a052bb159b4c108b897b7c0529fe41079"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 31933,
+      "sha256": "fe8268c65c2ce384242331bc546881b3d6b078c86b9664809f091cdda71f4efc"
+    },
+    {
+      "name": "accounted_compute_handoff.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/accounted_compute_handoff.py",
+      "bytes": 6976,
+      "sha256": "7ce765a75e45d39b558e4596bee60e72b80e46c5863b33db6298dc8e0a28f725"
+    },
+    {
+      "name": "native_extension_sources.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_extension_sources.py",
+      "bytes": 3728,
+      "sha256": "cf32c50975384a9b03056a27bea2dac0e02635dbdb536b7cb0d969d96c33847d"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "author-bound-p7407.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/bound-p7-author407/author-bound-p7407.py",
+      "bytes": 13849,
+      "sha256": "55ea30ef5d63830bc530a79c9a199461b576073c6aeb8feacf489fdb84fd30a5"
+    }
+  ],
+  "packs": [
+    {
+      "name": "derivative410-control-root.pack",
+      "repository_path": "",
+      "bytes": 221696,
+      "sha256": "2cfca97327003eeb621076c12501a994da157aa4abd7b4d17cf659a3513eabe2"
+    },
+    {
+      "name": "derivative410-control-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 18790,
+      "sha256": "a41797e41ba6a05720735c9d506df4727dda380044b596ce288f3e51067878ce"
+    },
+    {
+      "name": "derivative410-full-source-scopes.pack",
+      "repository_path": "",
+      "bytes": 5633441,
+      "sha256": "41e9b2a30fe62e7ae121d49d54324a3f42488460c6868b14d7bcded235ca5eb2",
+      "objects": 2429,
+      "finite_source_scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner",
+        "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+        "Tests/Integration/Support/AxoneRobustnessWindow.inc",
+        "Tests/Integration/Support/AxoneRobustnessWindowPlan.h",
+        "Tests/Integration/Support/AxoneRetainedP7ParentPlan.h",
+        "Tests/Integration/Support/AxoneAccountedParentReference.h",
+        "Tests/Integration/Support/AxoneAccountedParentCatalogPlan.h",
+        "Tests/Integration/Support/AxoneRetainedPostCalImportPlan.h",
+        "Tests/Integration/Support/AxoneRetainedPostCalP7ParentPlan.h",
+        "Tests/Integration/Support/AxoneStudyArtifacts.h"
+      ]
+    },
+    {
+      "name": "derivative410-full-bin-scopes.pack",
+      "repository_path": "Bin",
+      "bytes": 1256059,
+      "sha256": "6b7bf2e3991edeb7e024429fbe34279db9b4beef0170f359a79f11caf3be7a9a",
+      "objects": 1092,
+      "finite_source_scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-closed-derivative-controller-v1.json"
+      ]
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-closed-derivative-controller-v1.json",
+  "policy_record": {
+    "sha256": "579ad095b000948f4812c269f6535f4de69f9007613b9980908c89ca7bb88ff0",
+    "bytes": 3796
+  },
+  "models_executed": false
+}
