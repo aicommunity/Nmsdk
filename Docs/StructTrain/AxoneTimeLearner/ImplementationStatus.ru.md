@@ -1,3 +1,16 @@
+Срез9.12.2026,04:35UTC: на.8 уg23 осталось6 живых AX Native.
+Оригинальные local sidecars попыток peer-main-b80d969b-230-01..233-01
+проверены по C:\Projects\nmsdk-axone-staging\peer-main-b80d969b-g23-n08-01\
+NativeChecks\<attempt>\result.json иnative-gate\process\result.json.
+Все4 complete/native_checks_passed/models_executed=true,process
+completed/valid/returncode0/all_processes_closed=true/descendants_terminated=false.
+Это terminal Native evidence; independent P6 reader/transport/archive ещё
+не заявляются завершёнными, full P6 остаётся270+10partial+30pending.
+На.14/.15 подтверждены по10 живых AX Native, на.8 шесть.
+Reader423 parent11672/worker8812 остаётся live в ожидании original417/418;
+его owner/proof ещё нет. Новых моделей/повторов/остановок не было.
+
+
 9.12.2026UTC: P7 artifact→control runtime bridge424 принят17/17 новых tests,
 natural0/valid/allclosed/noforce40.285с,producer9ed2d9145/Bin1f471204.
 Проверены обе role identities, relative EXE/INI/DLL иqt.conf, compiled source/
