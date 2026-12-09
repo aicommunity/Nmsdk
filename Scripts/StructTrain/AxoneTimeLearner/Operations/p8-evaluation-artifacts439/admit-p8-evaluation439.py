@@ -163,6 +163,10 @@ def audit(own, policy):
                                  ('pulse_commit', 'compiled_test_pulse', 'pulse_commit'),
                                  ('bin_commit', 'compiled_test_bin', 'bin_commit')):
         assert source[key] == proof[proof_key] == policy[field]
+    for row in source['files']:
+        path = BUILD_SOURCE/row['name']
+        assert record(path) == {key: row[key] for key in ('bytes', 'sha256')}
+        assert path.read_bytes() == git(GIT, CACHE, 'show', row.get('source_commit', source['root_commit'])+':'+row['workspace_path'])
     original_policy = read(BUILD_SOURCE/'protocol.json')
     assert record(BUILD_SOURCE/'protocol.json') == source['policy_record']
     assert (BUILD_SOURCE/'protocol.json').read_bytes() == git(GIT, CACHE/'Bin', 'show', source['bin_commit']+':'+source['policy_workspace_path'])
@@ -181,6 +185,7 @@ def audit(own, policy):
         assert record(item['object']['path']) == {k: item['object'][k] for k in ('bytes', 'sha256')}
         assert item['object']['path'] in plan['object_inputs']
         result = read(BUILD/('compile-'+stem+'-result.json')); assert result == item['compile_result']
+        assert item['compiler'] == original_policy['compiler_record']
         assert record(BUILD/('compile-'+stem+'.rsp')) == result['response']
         assert (BUILD/('compile-'+stem+'.rsp')).read_text(encoding='utf-8').replace('\r\n', '\n') == subprocess.list2cmdline(plan['compile_arguments'][stem][1:])+'\n'
     before = source_closure(SDK); assert before['root']['head'] == proof['compiled_base_root'] == policy['compiled_base_root']
@@ -198,6 +203,9 @@ def audit(own, policy):
     assert {p.relative_to(runtime).as_posix() for p in runtime.rglob('*') if p.is_file()} == set(assets)|{exe.name}
     backend = file_record(SDK/'Scripts/StructTrain/TimeLearner/windows_process.py')
     compiler = Path(original_policy['compiler']); assert record(compiler) == original_policy['compiler_record']
+    templates = read(BUILD/'compiler-templates.json')
+    assert templates['commands'] == bound(original_policy['carried394_templates'])['commands']
+    assert record(Path(original_policy['build'])/'CMakeCache.txt') == templates['cache_record']
     flags = build_flags(Path(original_policy['build'])/'CMakeCache.txt')
     flags.update(role='axon_independent_evaluation_scoped_extension', compiled_test_root=source['root_commit'],
         compiled_test_pulse=source['pulse_commit'], compiled_test_bin=source['bin_commit'], full_current_sdk_rebuilt='false',
