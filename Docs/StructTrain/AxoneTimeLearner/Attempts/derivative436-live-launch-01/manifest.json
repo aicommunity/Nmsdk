@@ -1,0 +1,67 @@
+{
+    "kind":  "axone_live_full_P7_derivative_launch_observation",
+    "schema_version":  1,
+    "utc":  "2026-12-09T12:27:13.6002818Z",
+    "actual_task":  "AX436-Derive-Full-P7-After-Closed434-n15-01",
+    "registered_once":  true,
+    "worker":  {
+                   "pid":  6740,
+                   "creation_filetime":  "134412926792698956",
+                   "live":  true
+               },
+    "parent":  {
+                   "pid":  9256,
+                   "creation_filetime":  "134412926790542214",
+                   "live":  true
+               },
+    "original_source_publisher":  {
+                                      "pid":  10552,
+                                      "creation_filetime":  "134412908099472341",
+                                      "live":  true
+                                  },
+    "source_preparation_reached_query_only_wait":  true,
+    "owner_terminal_result_observed":  false,
+    "launch_observation_is_not_closed_acceptance":  true,
+    "scientific_P7_admitted":  false,
+    "files":  [
+                  {
+                      "name":  "source-declaration.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\closed-p7-derivative436-source-01\\source.json",
+                      "bytes":  5016,
+                      "sha256":  "079fddde723d6d13796a7bc5746b252471cb5f7e97b85b0b87e99026a1481701"
+                  },
+                  {
+                      "name":  "isolated-packet-verification.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\closed-p7-derivative436-source-01\\pack-import-verification.json",
+                      "bytes":  2632,
+                      "sha256":  "385ead8fb9ac3f8f5d58d50c93fedc374e1a4cd12b60d838618d9b732fe0e315"
+                  },
+                  {
+                      "name":  "job-owned-process.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\closed-p7-derivative436-job-01\\owned-process.json",
+                      "bytes":  270,
+                      "sha256":  "abfa9788ea577eac4f2c6c79dda808a63d69103544771eddd87415bf78781a9c"
+                  },
+                  {
+                      "name":  "job-request.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\closed-p7-derivative436-job-01\\request.json",
+                      "bytes":  717,
+                      "sha256":  "b09113165b7322f2383f4037779bb63ee391da8638225f84d5fce1aae8240d39"
+                  },
+                  {
+                      "name":  "job-limits-before-exec.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\closed-p7-derivative436-job-01\\limits-before-exec.json",
+                      "bytes":  107,
+                      "sha256":  "d1d37f638a1dfcfb5e84e449e43dab54632158a28434420cf261dbff5f8b515e"
+                  },
+                  {
+                      "name":  "waiting-source-authority.json",
+                      "source":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\closed-p7-derivative436-01\\waiting-source-authority.json",
+                      "bytes":  441,
+                      "sha256":  "e6ac86b978db884b2c8dab8ce81850cb1043341a701884f633bdb8fcedd73105"
+                  }
+              ],
+    "raw_bytes":  9183,
+    "collector_models_executed":  false,
+    "collector_compiler_executed":  false
+}
