@@ -1,3 +1,23 @@
+Actual410 зарегистрирован ровно один раз9.12.2026UTC:
+AX410-Derive-Full-P7-After-Closed407-n15-01.
+ProducerRoot2a4bc136b59f5071e715b5843b2f2c1f7d0fd221,
+Bin8efb74582329abeb3e773bd6ef662f976a732aab.
+Parent14896/FT134412506495015504,worker5392/FT134412506521946539.
+На00:47:27UTC оба исходных процесса живы, original407 parent12176/
+FT134412462280178717 также жив. Source snapshot410 ещё формируется;
+финального owner/result/derivative нет. Это подтверждённое исполнение
+metadata controller, не законченный derivative и не научный P7.
+
+Сохранены6raw launch receipts10641B;manifest2252B
+SHA22febecca5c3a642a818165febae510d27738a2e21913500fe6ad68a3b831099.
+Пакет исходников содержит оба Scripts scopes и9CPP, Bin/P6/P7 и точный policy.
+Qualified Scripts trees идентичны; неизменённый408 constructor дополнительно
+связан со своей natural closed квалификацией16/16. Пакеты переданы до
+регистрации; registrar проверил точные source/entry bytes и собственный
+PowerShell wrapper. Compiler/Native/model/Train/Cal/Test не запускались.
+Отсутствие результата пока worker жив не разрешает повторную регистрацию.
+
+
 Квалификация410 принята9.12.2026UTC:15/15,0failures/errors/skipped,
 natural0/valid/allclosed/noforce50.1743897с,
 FT134412503600157049→134412504101111775.

@@ -1,3 +1,17 @@
+Срез9.12.2026UTC:после15/15 source квалификации actual metadata controller410
+зарегистрирован один раз, parent14896/FT134412506495015504,worker5392/
+FT134412506521946539. Источник2a4bc136b/Bin8efb7458, код идентичен квалификации,
+full source scopes переданы. На00:47UTC snapshot ещё формируется; original407
+жив, finished/result/derivative отсутствуют. Исходные319/375/407/396/404
+не менялись, compiler/model не запускались. Не перерегистрировать410 из-за
+отсутствия owner/result пока его исходные процессы живы. После закрытия407
+должны быть прочитаны все35601 конфигов и закрытый375, затем отдельно
+записаны35602 производных config files с неизменностью33858scientific members.
+BinA/B публикация, execution root/runtime/actual1+10/полная P7 и весь остаток
+P8/интеграции/воспроизводимости/отчёта ещё нужны.
+См. ClosedP7Projection410-20261209.ru.md.
+
+
 Срез9.12.2026UTC:410 closed-source orchestration принята15/15,natural0/
 allclosed/noforce50.174с. До первого write проверяются оригинальные closed407
 publication/owner/workerFT/proof, все35601 конфигов и настоящий closed375
