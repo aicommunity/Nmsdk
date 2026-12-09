@@ -84,9 +84,10 @@ def worker():
         own,policy = declaration()
         prefix = 'Scripts.StructTrain.AxoneTimeLearner.'
         # Pin production modules before importing old fixture functions.
-        for name in ('p7_common_corpus','full_bound_p7_build','full_bound_p7_artifacts','p7_control_runtime_bridge','p7_control_runtime_guard'):
+        for name in ('closed_p7_projection','p7_common_corpus','full_bound_p7_build','full_bound_p7_artifacts','p7_control_runtime_bridge','p7_control_runtime_guard'):
             load(name,OWN/(name+'.py'))
         load(prefix+'test_full_bound_p7_artifacts',OWN/'test_full_bound_p7_artifacts.py')
+        load(prefix+'p7_control_runtime_bridge',OWN/'p7_control_runtime_bridge.py')
         load(prefix+'test_p7_control_runtime_bridge',OWN/'test_p7_control_runtime_bridge.py')
         tests=load(prefix+'test_p7_control_runtime_guard',OWN/'test_p7_control_runtime_guard.py')
         suite=unittest.defaultTestLoader.loadTestsFromTestCase(tests.P7ControlRuntimeGuardTests)
@@ -97,6 +98,12 @@ def worker():
         assert b'NeuroModelerConsole.exe' not in legacy
         assert b'shutil.copytree(args.runtime, directory)' in controller and b'runtime_execution_capsule' not in controller
         assert b'Run-Server15NativeGate.py' in slot
+        import p7_control_runtime_guard as guard
+        cache=C.parent/'nmsdk-axone-builds/686dbaf1-axone-packet-ready-release01/CMakeCache.txt'
+        from Scripts.StructTrain.TimeLearner.runtime import file_record,build_flags
+        compiler,info=guard.PhysicalEvidence.compiler(cache,OWN/'frozen-Run-Server15NativeGate.py')
+        assert file_record(Path(compiler['path']))==compiler and file_record(Path(info['path']))==info
+        assert Path(build_flags(cache)['CMAKE_CXX_COMPILER']).resolve(strict=True)==Path(compiler['path'])
         with (OUT/'source-tests.log').open('x',encoding='utf-8') as stream:
             result = unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
         state['source_tests'] = dict(tests_run=result.testsRun,failures=len(result.failures),
@@ -106,6 +113,7 @@ def worker():
         state.update(complete=True,producer_root=own['root_commit'],frozen_execution_sources_bound=True,
                      base_sdk_unchanged=True,old_source_suites_repeated=False,
                      existing_SDKs_and_jobs_not_modified=True,physical_file_adapter_cases_executed=True,
+                     real_frozen_compiler_metadata_read=True,
                      fixture_results_are_not_model_observations=True,
                      actual_runtime412_artifact_admitted=False,
                      actual1plus10_performed=False)
