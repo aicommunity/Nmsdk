@@ -1,3 +1,5 @@
+Срез10.12.2026/460 terminal: control460 завершился process_error1/allclosed/noforce160.91109с, до controller-owned worker, reservations и Native;37 целевых runtime/execution/archive путей отсутствуют. Причина — новая проверка input-capacity-profile ошибочно применялась к старому P6 архиву.8/8 source checks и natural0 preflight сохраняются, но runtime460 отрицателен.16 первичных raw receipts88026B сохранены отдельно. Следующая scoped-попытка должна использовать прежний32-member verifier для исторических архивов и новый профиль только для точных11 объявленных P7 путей. Actual1+10/независимое чтение, полные16740/1674 P7, scientific P8, интеграция, чистая воспроизводимость и отчёт остаются.
+
 # Явные Python-исполнители контроля P7 с полным набором входов
 
 Фактический preflight460 принят9.12.2026UTC:8/8 новых проверок,
