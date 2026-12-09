@@ -39,3 +39,22 @@ records остаются прежними; новый control code не выда
 Actual repaired build ещё не зарегистрирован. Не повторять принятыйSDK03,
 старые compiler/native/Train/Cal. После сборки остаются runtime/control1+10,
 peer admission,16740 scientificP7,scientificP8/независимое444/интеграция/отчёт.
+
+## Исправленный first codegen449 зарегистрирован
+
+9.12.2026 UTC:SDK4683/fade сохранён неизменным. Шаблон имеет правильные
+raw Git bytes4423/SHAabfbdcc550e7b52fe2fc6c30f70432769d5d6ab7c6191f6c48682a33861bfdf8;
+ошибочная рабочая копия имела4527B/SHA91881e774dd7cc65c019581d6fdc32c8a685100b3c16eda3118ce4ba3c2d226b.
+WrapperRoot456b72ac5483b8de6fdb611e1ca1f7e5ffcc5628,
+wrapperBinebb02fdbd814760a3fa1f0bd7e7a9f22d91e2584.
+Descriptor6208B/SHAc6051ac9c17d71b0219558a396ca0cd01e100b70950d1b3506d7fa75ca5c24f7.
+6 selected source sets прошли isolated import;10Python AST на.15.
+Принятые SDK03 packets повторно используются как Git transport;
+рабочая SDK копия и её48тыс.файлов повторно не создавались.
+
+TaskAX449-First-Full-Bound-P7-Build-n15-02 зарегистрирован один раз.
+Worker10864/creation134413132858674893/job
+Local\AxoneWorker-d77fbb6e-a394-479a-83e2-1aa5f9febb1a подтверждён живым
+18:08:34UTC. Это состояние выполнения,не завершённый codegen или приёмка.
+Все codegen/results02 должны проверяться до объявления успеха; повтор
+компиляции после готового результата для исправления метаданных запрещён.
