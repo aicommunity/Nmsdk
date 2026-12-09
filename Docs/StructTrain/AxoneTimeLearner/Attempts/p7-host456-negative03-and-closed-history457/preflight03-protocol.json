@@ -1,0 +1,94 @@
+{
+  "kind": "axone_P7_host_operational_protocol",
+  "schema_version": 1,
+  "runtime_execution_allowed": true,
+  "automatic_native_retry_allowed": false,
+  "scientific_P7_admitted": false,
+  "resource_profile": {
+    "kind": "axone_P7_explicit_host_resource_profile",
+    "schema_version": 1,
+    "profile_id": "P7-host23-group22p5-free2-v1",
+    "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+    "serial_native_cases": 1,
+    "parallel_native_cases": 10,
+    "native_memory_bytes": 1073741824,
+    "slot_memory_bytes": 2147483648,
+    "coordinator_memory_bytes": 536870912,
+    "group_memory_capacity_bytes": 22548578304,
+    "group_reserved_memory_bytes": 22011707392,
+    "minimum_free_memory_bytes": 2147483648,
+    "outer_allowance_bytes": 536870912,
+    "minimum_host_available_bytes": 24696061952,
+    "controller_memory_bytes": 23622320128,
+    "child_memory_bytes": 25769803776,
+    "outer_memory_bytes": 27917287424,
+    "maximum_processes": 64,
+    "minimum_free_disk_bytes": 68719476736,
+    "host_memory_monitor_semantics": "polled_available_physical_not_atomic",
+    "automatic_native_retry_allowed": false,
+    "scientific_P7_admitted": false
+  },
+  "phase_limits": {
+    "control": [
+      27917287424,
+      64,
+      391000
+    ],
+    "postflight": [
+      3221225472,
+      16,
+      7200
+    ],
+    "aggregate": [
+      4294967296,
+      32,
+      5400
+    ],
+    "preflight": [
+      1073741824,
+      16,
+      3600
+    ]
+  },
+  "new_source_tests": 3,
+  "retained_455_tests": 7,
+  "retained_453_budget_tests": 2,
+  "retained_452_role_tests": 10,
+  "old_source_suites_repeated": false,
+  "waiting453": {
+    "terminate_only_after_closed_preflight_and_fresh_host_handoff_capacity": true,
+    "creation_filetime": "134413177637655970",
+    "job_name": "Local\\AxoneWorker-5605309a-2eed-48e5-9f1e-7d86ec19c978",
+    "pid": 6028,
+    "native_started": false,
+    "permitted_kernel_members": [
+      6028,
+      13620
+    ]
+  },
+  "scientific_scope": {
+    "groups": 1674,
+    "main_P6_partial": 10,
+    "conditions": 16740,
+    "main_P6_numeric": 300,
+    "parents": 310
+  },
+  "actual_control": {
+    "serial": 1,
+    "windows_per_case": 19,
+    "parallel": 10,
+    "samples_per_case": 570019
+  },
+  "compiler_execution_allowed": false,
+  "frozen_sdk_rebuild_allowed": false,
+  "attempt": 3,
+  "explicit_git_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\cmd\\git.exe",
+  "retained_operational_source_tests": 4,
+  "waiting_console": {
+    "bytes": 867840,
+    "executable": "C:\\Windows\\System32\\conhost.exe",
+    "pid": 13620,
+    "creation_filetime": "134413177637726568",
+    "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+  }
+}
