@@ -1,3 +1,29 @@
+Квалификация411 принята9.12.2026UTC:18/18,0failures/errors/skipped,
+natural0/valid/allclosed/noforce83.5870152с,
+FT134412521575039856→134412522409557484.
+Root3ea7f8fafdb6d8eaf4475211ccc97831e380fd02,
+Bin754f2e1c719cab5166c159d86b371d2c378fc77a.
+Proof1025B SHAcae43570041b0f062c56e88ba0689dc382eb530e0f161505636519b302c6b873;
+owner1214B SHAab0d326fa86390b4717c7e5eacada64e0cf436e0f638ae5faa7b724b727c796c.
+10raw receipts11660B;manifest4181B
+SHAcae072b9e0e5f122b73e1c549fbeb39b360eee651b700c32f3dd39af401f573b.
+SDK686 неизменен; старые suites/compiler/Native/model не повторялись.
+
+На .15 физически подтверждены шесть library links SDK686 и отказ
+для Git-tree проекции текущего control root с Pulse d497. Такая проекция
+не объявлена установленным SDK. Tiny fixture35602 проверяет все source
+bytes/Git blobs и последний member, не является научным корпусом.
+Actual entry импортирован без вызова main/worker; все реальные build
+namespaces остались отсутствующими. Actual policy/SDK/сборка ещё не созданы.
+
+Будущий execution root нужно создать из квалифицированного code tree411
+с новым опубликованным Bin и шестью module links SDK686. Два Scripts trees
+фиксируются proof411; поздние artifact controllers могут иметь отдельный
+producer root и не должны менять этот frozen execution SDK. Полученный
+runtime всё ещё требует backend manifest, actual1+10 и peer admission;
+наличие нового исходного controller не является завершением P7.
+
+
 # Первая сборка полного P7 по опубликованной производной410
 
 Подготовка9.12.2026UTC. Исходники ещё не проверены на .15. Действующие

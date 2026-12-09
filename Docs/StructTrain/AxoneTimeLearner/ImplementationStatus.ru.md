@@ -1,3 +1,17 @@
+Срез9.12.2026UTC:411 full bound build source controller принят18/18,
+natural0/allclosed/noforce83.587с. Проверяются real closed410/original407,
+все35602 config bytes и точные Git blobs выбранного Bin, closed375 handoff,
+чистый отдельный execution SDK и все6library links SDK686. Текущий Pulse d497
+не выдаётся за compiled a4ea. Сохранены403/405/408/409/410 механизмы без
+повтора старых suites/компиляций/моделей; квалификация использует tiny fixtures,
+не научные данные. После codegen отказ readback сохраняет готовый build result,
+без автоматического повторного compiler. Будущий execution root должен иметь
+code trees квалифицированного411 +новыйBin+6links686; actual policy/SDK/build
+ещё не созданы. Сначала нужны closed410 и BinA/B; затем первая full bound
+сборка, runtime/backend/1+10/peers, все16740 партий и оставшиеся P8/интеграция/
+чистая воспроизводимость/научный отчёт. См. FullBoundP7Build411-20261209.ru.md.
+
+
 Срез9.12.2026UTC00:51:source preparation actual410 завершена,
 3318файлов/33031432B, CPP9 bridge принят. Те же14896/5392 живы;
 original407 marker отсутствует, derivative ещё не создавался.
