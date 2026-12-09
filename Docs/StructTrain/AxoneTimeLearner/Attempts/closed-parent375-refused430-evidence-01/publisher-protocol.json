@@ -1,0 +1,80 @@
+{
+  "kind": "axone_accounted_parent_catalog_publication_protocol",
+  "schema_version": 1,
+  "model_execution_allowed": false,
+  "compiler_execution_allowed": false,
+  "original_pid": 10720,
+  "original_creation_filetime": "134411169634910052",
+  "original_process_access": "query_limited_information_and_synchronize_only",
+  "limits": {
+    "memory_bytes": 3221225472,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 259200
+  },
+  "maximum_archive_bytes": 33554432,
+  "maximum_archive_files": 100,
+  "maximum_review_output_bytes": 8388608,
+  "analysis_pool_bytes": 134217728,
+  "data_attempt": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\accounted-parents310-375-01",
+  "closed_projection_review": {
+    "bytes": 2317,
+    "sha256": "9e0fe73e73c3967b7582e9899a594855e72d19e388f8dd0abb38aee091348ea6"
+  },
+  "local_fifty_closeout": {
+    "bytes": 286083,
+    "sha256": "c0adaf217fd624ac0c7b74a6cf51b80b646e9783f4d03a454b75ff42e1d74c96"
+  },
+  "qualification": {
+    "proof": {
+      "bytes": 821,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\accounted-publication375-qualification-01\\verification.json",
+      "sha256": "6cbe95503d7f01b3ec2db720e67cce7e9dc0eec68d2d3ad9c1bbbc006718dcc6"
+    },
+    "source_records": {
+      "accounted_parent_publication.py": {
+        "bytes": 4724,
+        "sha256": "88adaaf785bbb0559e3d0ac9ecfb054dd00e377757d14b0363cb9386bd3557a0"
+      },
+      "accounted_parent_catalog.py": {
+        "bytes": 26032,
+        "sha256": "b078486e8b83383bcc24900aa85e25cdb9a0756393b3ca77d27d1740f04584ed"
+      }
+    },
+    "owner": {
+      "bytes": 1253,
+      "path": "C:\\Projects\\nmsdk-axone-control\\accounted-publication375-qualification-owner-01\\result.json",
+      "sha256": "db59363996700442dd8b30e524fe8784939bdba83a257d7a23b469c8dd6c0f1a"
+    }
+  },
+  "finalization_qualification": {
+    "proof": {
+      "bytes": 656,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\accounted-finalization374-01\\verification.json",
+      "sha256": "61b6d1a0e00d97710760c664e5b30e18551cccbebc5e9ae35be63720b5c53d22"
+    },
+    "source_records": {
+      "accounted_parent_catalog.py": {
+        "bytes": 26032,
+        "sha256": "b078486e8b83383bcc24900aa85e25cdb9a0756393b3ca77d27d1740f04584ed"
+      },
+      "accounted_parent_finalization.py": {
+        "bytes": 2630,
+        "sha256": "b84e35220ead57c92abe848f9409febb03a0b44785b6d73f6462bf97c83e5fe8"
+      },
+      "accounted_parent_collection.py": {
+        "bytes": 14293,
+        "sha256": "da954693f27f4204223b700b2003dbe8a54ee70a13fb6f240856098bc47a3792"
+      }
+    },
+    "owner": {
+      "bytes": 1274,
+      "path": "C:\\Projects\\nmsdk-axone-control\\accounted-finalization374-owner-01\\result.json",
+      "sha256": "82835211371d2320e3bb01dec2e9067b58d37e29e68accbacfd22906993f6eb8"
+    }
+  },
+  "publication_after_natural_worker_closure_and_capacity_settlement": true,
+  "p6_full_numeric_completion": false,
+  "p7_computations_executed": false,
+  "scientific_matrix_complete": false,
+  "selected_parent_full_archive_verification_still_required": true
+}

@@ -1,0 +1,1532 @@
+{
+  "actual_volume_checked": true,
+  "artifact_binding": {
+    "accepted_build394_and_runtime397_reused": true,
+    "complete": true,
+    "old_compiler_and_header_audits_repeated": false,
+    "runtime_fingerprint": "79626e44a67a8dab2e4512175bdfd6a34d80d37f96845914d5106fedd1e7d6d7"
+  },
+  "bytes_read": 1311046,
+  "cases": {
+    "accounting_complete": true,
+    "all_case_expectations_met": true,
+    "available_evidence_reading_complete": true,
+    "cases": [
+      {
+        "artifacts": 0,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "complete": true,
+          "evidence_scope": "compiled_source_and_cpp_junit_only",
+          "physical_observation_available": false
+        },
+        "test_id": "AxoneArborCalibrationDeclaration.ExposesIndependentWholePacketsBeforeCapture"
+      },
+      {
+        "artifacts": 0,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "complete": true,
+          "evidence_scope": "compiled_source_and_cpp_junit_only",
+          "physical_observation_available": false
+        },
+        "test_id": "AxoneArborCalibrationDeclaration.RejectsForeignPacketAndWrongPhaseBeforeAnyObservation"
+      },
+      {
+        "artifacts": 0,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "complete": true,
+          "evidence_scope": "compiled_source_and_cpp_junit_only",
+          "physical_observation_available": false
+        },
+        "test_id": "AxoneArborCalibrationDeclaration.UsesDeclaredDurationAtEveryCompletePass"
+      },
+      {
+        "artifacts": 73,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "calibration": {
+            "all_journal_digests_checked": true,
+            "characterization_proposals_recomputed": true,
+            "classification_evaluated": false,
+            "complete": true,
+            "full_P8_accepted": false,
+            "full_frames_read": 7212,
+            "models_executed": false,
+            "observations": [
+              {
+                "all_frames_read": true,
+                "complete": true,
+                "full_P8_accepted": false,
+                "models_executed": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a082ab5b24bc6853efde0a3ea415bb09f637b338320b768802c0dd4963d62008",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "615870699f51d0fb5694a25018fd7bd81e31f38467a51f256c5663331f55b1a2",
+                    "output_onset_ticks": [],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a082ab5b24bc6853efde0a3ea415bb09f637b338320b768802c0dd4963d62008",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "d51a0b75ed319dea75629febf2f6c36ef2a2eb7423d7c10e2d8e83e597d3cf05",
+                    "output_onset_ticks": [],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601
+              },
+              {
+                "all_frames_read": true,
+                "complete": true,
+                "full_P8_accepted": false,
+                "models_executed": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a082ab5b24bc6853efde0a3ea415bb09f637b338320b768802c0dd4963d62008",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4105
+                    ],
+                    "observation_sha256": "e6613bd45e503875006187bc1357c207b122b6d025973a7ba4b2760f1093a160",
+                    "output_onset_ticks": [],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a082ab5b24bc6853efde0a3ea415bb09f637b338320b768802c0dd4963d62008",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4105
+                    ],
+                    "observation_sha256": "fd082d976e8d3b9d2f56faafc75b78ec0be1f4af3f9548bd9eb54d4b13bf4246",
+                    "output_onset_ticks": [],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601
+              },
+              {
+                "all_frames_read": true,
+                "complete": true,
+                "full_P8_accepted": false,
+                "models_executed": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [
+                      0.707
+                    ],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.691
+                    ],
+                    "observation_sha256": "80e1008c984541f100715f0f3a63a9d4dc53b8d3453ec3d637f3b533d44fa02e",
+                    "output_onset_ticks": [
+                      212
+                    ],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": -0.38544610536084006,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [
+                      0.707
+                    ],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.691
+                    ],
+                    "observation_sha256": "380fd5572513b0d81afdea259ea4fc3e7a3c0a6151944603b2bf0e71f62a0b53",
+                    "output_onset_ticks": [
+                      212
+                    ],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": -0.38544610536084006,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601
+              },
+              {
+                "all_frames_read": true,
+                "complete": true,
+                "full_P8_accepted": false,
+                "models_executed": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.9015,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 1.2015,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.9115,
+                      1.0115
+                    ],
+                    "observation_sha256": "675b6068cc9d0255ed702e1da1a79b5bd0eade1cef4f7c821df75551a9597ba1",
+                    "output_onset_ticks": [],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.9015,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 1.2015,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.9115,
+                      1.0115
+                    ],
+                    "observation_sha256": "9d05e4ce681bd12b8537528e68186d380587d4bb6590cd8579c3a81ab3b29c69",
+                    "output_onset_ticks": [],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601
+              },
+              {
+                "all_frames_read": true,
+                "complete": true,
+                "full_P8_accepted": false,
+                "models_executed": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 1.202,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 1.502,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [
+                      1.308
+                    ],
+                    "native_stimulus_times": [
+                      1.212,
+                      1.292
+                    ],
+                    "observation_sha256": "3f02cd053efba6e1a8c2eca349e2072350fc60767febee74f1ad14ea83c67fc5",
+                    "output_onset_ticks": [
+                      212
+                    ],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": -0.38544610536084006,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 1.202,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 1.502,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [
+                      1.308
+                    ],
+                    "native_stimulus_times": [
+                      1.212,
+                      1.292
+                    ],
+                    "observation_sha256": "adc39373fe34720df1af32ae686e6060da509168aecf09bd34150c759fb66ff0",
+                    "output_onset_ticks": [
+                      212
+                    ],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": -0.38544610536084006,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601
+              },
+              {
+                "all_frames_read": true,
+                "complete": true,
+                "full_P8_accepted": false,
+                "models_executed": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 1.5025,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 1.8025,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      1.5125,
+                      1.6125
+                    ],
+                    "observation_sha256": "97c6f0aadd3adacd7b9c458c911ac15fb00d80848883be32e47c65feb61ca726",
+                    "output_onset_ticks": [],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 1.5025,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "end": 1.8025,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      1.5125,
+                      1.6125
+                    ],
+                    "observation_sha256": "8ccd5087f66d01252422f558ff544f911af4c1419d3f7504b27bcdc7ac9f89d8",
+                    "output_onset_ticks": [],
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601
+              }
+            ],
+            "physical_ownership_attested": false,
+            "receivers": 2,
+            "recipient_decisions": {
+              "r1": {
+                "characterization_proposal_independently_recomputed": true,
+                "phases": {
+                  "Candidate": {
+                    "criterion_met": true,
+                    "observations": [
+                      {
+                        "criterion_met": true,
+                        "early": 0,
+                        "inside": 1,
+                        "late": 0,
+                        "target": true
+                      },
+                      {
+                        "criterion_met": true,
+                        "early": 0,
+                        "inside": 0,
+                        "late": 0,
+                        "target": false
+                      }
+                    ]
+                  },
+                  "Confirmation": {
+                    "criterion_met": true,
+                    "observations": [
+                      {
+                        "criterion_met": true,
+                        "early": 0,
+                        "inside": 1,
+                        "late": 0,
+                        "target": true
+                      },
+                      {
+                        "criterion_met": true,
+                        "early": 0,
+                        "inside": 0,
+                        "late": 0,
+                        "target": false
+                      }
+                    ]
+                  }
+                },
+                "proposal": {
+                  "calibrated": false,
+                  "complete": true,
+                  "foil_maximum_full": 0.004592295168356908,
+                  "models_executed": false,
+                  "potential_units": "arbitrary_model_units",
+                  "proposal_sha256": "06689232feb49dd2586ae17f7293de37e896127003334766f6e1f1355e1f11d6",
+                  "status": "proposed",
+                  "target_maximum_outside": 0.004590480933837182,
+                  "target_minimum_inside": 0.004602018844406253,
+                  "threshold": 0.00459715700638158
+                },
+                "reported_state": "Confirmed",
+                "response_checked": true
+              },
+              "r2": {
+                "characterization_proposal_independently_recomputed": true,
+                "phases": {
+                  "Candidate": {
+                    "criterion_met": true,
+                    "observations": [
+                      {
+                        "criterion_met": true,
+                        "early": 0,
+                        "inside": 1,
+                        "late": 0,
+                        "target": true
+                      },
+                      {
+                        "criterion_met": true,
+                        "early": 0,
+                        "inside": 0,
+                        "late": 0,
+                        "target": false
+                      }
+                    ]
+                  },
+                  "Confirmation": {
+                    "criterion_met": true,
+                    "observations": [
+                      {
+                        "criterion_met": true,
+                        "early": 0,
+                        "inside": 1,
+                        "late": 0,
+                        "target": true
+                      },
+                      {
+                        "criterion_met": true,
+                        "early": 0,
+                        "inside": 0,
+                        "late": 0,
+                        "target": false
+                      }
+                    ]
+                  }
+                },
+                "proposal": {
+                  "calibrated": false,
+                  "complete": true,
+                  "foil_maximum_full": 0.004592295168356908,
+                  "models_executed": false,
+                  "potential_units": "arbitrary_model_units",
+                  "proposal_sha256": "7c55eaf5018345cf4a2e158af15d778b7597b52bb787ae12730b9ca9ad8613c2",
+                  "status": "proposed",
+                  "target_maximum_outside": 0.004590480933837182,
+                  "target_minimum_inside": 0.004602018844406253,
+                  "threshold": 0.00459715700638158
+                },
+                "reported_state": "Confirmed",
+                "response_checked": true
+              }
+            },
+            "windows": 6
+          },
+          "cold_copies": {
+            "corrupt": {
+              "complete": true,
+              "exact_delta_verified": true,
+              "expected_refusal": true,
+              "reason": "durable_arbor_store_file_record"
+            },
+            "extra": {
+              "complete": true,
+              "exact_delta_verified": true,
+              "expected_refusal": true,
+              "reason": "durable_arbor_store_window_namespace"
+            },
+            "header": {
+              "complete": true,
+              "exact_delta_verified": true,
+              "expected_refusal": true,
+              "reason": "durable_arbor_store_file_record"
+            },
+            "manifest": {
+              "complete": true,
+              "exact_delta_verified": true,
+              "expected_refusal": true,
+              "reason": "durable_arbor_store_manifest_reference"
+            },
+            "missing": {
+              "complete": true,
+              "exact_delta_verified": true,
+              "expected_refusal": true,
+              "reason": "durable_arbor_store_window_namespace"
+            },
+            "relocated": {
+              "complete": true,
+              "exact_relocated_bytes_verified": true,
+              "expected_refusal": false,
+              "full_native_frames_read": 1202
+            }
+          },
+          "complete": true,
+          "declaration_call_order_requires_compiled_source_and_junit": true,
+          "engineering_fixture_only": true,
+          "first_reference": "19303d4b892214bce6906461d8c89df7968f2d0f961dd702b427347b6e0aa0d7",
+          "full_P8_accepted": false,
+          "full_native_frames_read": 7212,
+          "physical_binding_complete": true,
+          "store_accounting": {
+            "bytes": 246175,
+            "complete": true,
+            "files": 31
+          },
+          "threshold_edits": {
+            "actual_threshold_edits": 2,
+            "all_window_composite_revisions_bound_to_persisted_images": true,
+            "complete": true,
+            "only_declared_threshold_parameter_changed": true
+          },
+          "window_audits": [
+            {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38428,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 0,
+              "phase": "Characterization",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a082ab5b24bc6853efde0a3ea415bb09f637b338320b768802c0dd4963d62008",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "615870699f51d0fb5694a25018fd7bd81e31f38467a51f256c5663331f55b1a2",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "9f297cc9fcb6321f124c9dd6565e6026331efcf455acaa9a68b9fc7d43f19f48",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.0,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.3,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a082ab5b24bc6853efde0a3ea415bb09f637b338320b768802c0dd4963d62008",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.01,
+                      0.09
+                    ],
+                    "observation_sha256": "d51a0b75ed319dea75629febf2f6c36ef2a2eb7423d7c10e2d8e83e597d3cf05",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "9f297cc9fcb6321f124c9dd6565e6026331efcf455acaa9a68b9fc7d43f19f48",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "9ffbc65e8e8adf528a0708f4c42a7ef558e0d8b0d970632b93243a5920f09539"
+              },
+              "reference": "19303d4b892214bce6906461d8c89df7968f2d0f961dd702b427347b6e0aa0d7",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 552821
+            },
+            {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38755,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 1,
+              "phase": "Characterization",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a082ab5b24bc6853efde0a3ea415bb09f637b338320b768802c0dd4963d62008",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4105
+                    ],
+                    "observation_sha256": "e6613bd45e503875006187bc1357c207b122b6d025973a7ba4b2760f1093a160",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "9f297cc9fcb6321f124c9dd6565e6026331efcf455acaa9a68b9fc7d43f19f48",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.3005,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.6005,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "a082ab5b24bc6853efde0a3ea415bb09f637b338320b768802c0dd4963d62008",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.3105,
+                      0.4105
+                    ],
+                    "observation_sha256": "fd082d976e8d3b9d2f56faafc75b78ec0be1f4af3f9548bd9eb54d4b13bf4246",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "9f297cc9fcb6321f124c9dd6565e6026331efcf455acaa9a68b9fc7d43f19f48",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "9ffbc65e8e8adf528a0708f4c42a7ef558e0d8b0d970632b93243a5920f09539"
+              },
+              "reference": "e0ad949ce08b70e314a4c2761d305eeeca4d2c4fe11266cc989c7276cb1121ed",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 552986
+            },
+            {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 39002,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 2,
+              "phase": "Candidate",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [
+                      0.707
+                    ],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.691
+                    ],
+                    "observation_sha256": "80e1008c984541f100715f0f3a63a9d4dc53b8d3453ec3d637f3b533d44fa02e",
+                    "output_onset_ticks": [
+                      212
+                    ],
+                    "physical_neuron_events": 1,
+                    "physical_receiver_sha256": "63251c3d3a4d531af8c73f2cb7c957ae5c84c9f27f98fca126fc451373d97db7",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": -0.38544610536084006,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.601,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 0.901,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [
+                      0.707
+                    ],
+                    "native_stimulus_times": [
+                      0.611,
+                      0.691
+                    ],
+                    "observation_sha256": "380fd5572513b0d81afdea259ea4fc3e7a3c0a6151944603b2bf0e71f62a0b53",
+                    "output_onset_ticks": [
+                      212
+                    ],
+                    "physical_neuron_events": 1,
+                    "physical_receiver_sha256": "63251c3d3a4d531af8c73f2cb7c957ae5c84c9f27f98fca126fc451373d97db7",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": -0.38544610536084006,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "9ffbc65e8e8adf528a0708f4c42a7ef558e0d8b0d970632b93243a5920f09539"
+              },
+              "reference": "ffa76fa81b94fefd138510eae9a9cc5985d9601fb4896b43db10696b97bac613",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 553942
+            },
+            {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38782,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 3,
+              "phase": "Candidate",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 0.9015,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 1.2015,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.9115,
+                      1.0115
+                    ],
+                    "observation_sha256": "675b6068cc9d0255ed702e1da1a79b5bd0eade1cef4f7c821df75551a9597ba1",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "63251c3d3a4d531af8c73f2cb7c957ae5c84c9f27f98fca126fc451373d97db7",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 0.9015,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 1.2015,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      0.9115,
+                      1.0115
+                    ],
+                    "observation_sha256": "9d05e4ce681bd12b8537528e68186d380587d4bb6590cd8579c3a81ab3b29c69",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "63251c3d3a4d531af8c73f2cb7c957ae5c84c9f27f98fca126fc451373d97db7",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "9ffbc65e8e8adf528a0708f4c42a7ef558e0d8b0d970632b93243a5920f09539"
+              },
+              "reference": "52c9a1b8d9508bf02064065a94dabd01058a04343ee345f1ebf5eeb72dee88b4",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 552961
+            },
+            {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 39010,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 4,
+              "phase": "Confirmation",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 1.202,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 1.502,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [
+                      1.308
+                    ],
+                    "native_stimulus_times": [
+                      1.212,
+                      1.292
+                    ],
+                    "observation_sha256": "3f02cd053efba6e1a8c2eca349e2072350fc60767febee74f1ad14ea83c67fc5",
+                    "output_onset_ticks": [
+                      212
+                    ],
+                    "physical_neuron_events": 1,
+                    "physical_receiver_sha256": "63251c3d3a4d531af8c73f2cb7c957ae5c84c9f27f98fca126fc451373d97db7",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": -0.38544610536084006,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 1.202,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 1.502,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [
+                      1.308
+                    ],
+                    "native_stimulus_times": [
+                      1.212,
+                      1.292
+                    ],
+                    "observation_sha256": "adc39373fe34720df1af32ae686e6060da509168aecf09bd34150c759fb66ff0",
+                    "output_onset_ticks": [
+                      212
+                    ],
+                    "physical_neuron_events": 1,
+                    "physical_receiver_sha256": "63251c3d3a4d531af8c73f2cb7c957ae5c84c9f27f98fca126fc451373d97db7",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      180
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004602018844406253,
+                    "threshold_potential_min": -0.38544610536084006,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "9ffbc65e8e8adf528a0708f4c42a7ef558e0d8b0d970632b93243a5920f09539"
+              },
+              "reference": "8a9894297a98714a9e2cd0c9997085168ca68bfc7405b0f8cb0ba8462e316538",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 553951
+            },
+            {
+              "calibration_loadable": true,
+              "classification_evaluated": false,
+              "complete": true,
+              "compressed_member_bytes": 38792,
+              "full_P8_accepted": false,
+              "members_read": 3,
+              "models_executed": false,
+              "ordinal": 5,
+              "phase": "Confirmation",
+              "physical": {
+                "complete": true,
+                "declaration_capture_order_attested": false,
+                "full_native_frames_read": 1202,
+                "physical_binding_complete": true,
+                "physical_neuron_events_reconstructed_from_samples": false,
+                "physical_ownership_attested": false,
+                "receivers": {
+                  "r1": {
+                    "begin": 1.5025,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 1.8025,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      1.5125,
+                      1.6125
+                    ],
+                    "observation_sha256": "97c6f0aadd3adacd7b9c458c911ac15fb00d80848883be32e47c65feb61ca726",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "63251c3d3a4d531af8c73f2cb7c957ae5c84c9f27f98fca126fc451373d97db7",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  },
+                  "r2": {
+                    "begin": 1.5025,
+                    "classification_evaluated": false,
+                    "complete": true,
+                    "composite_revision_bound_to_persisted_images": true,
+                    "end": 1.8025,
+                    "frequency_hz": 2000.0,
+                    "model_executed_by_reader": false,
+                    "model_sha256": "5b2add8e965e7b94c72fddbd668390d55b09b67317cb042cddd18af024536659",
+                    "native_spike_times": [],
+                    "native_stimulus_times": [
+                      1.5125,
+                      1.6125
+                    ],
+                    "observation_sha256": "8ccd5087f66d01252422f558ff544f911af4c1419d3f7504b27bcdc7ac9f89d8",
+                    "output_onset_ticks": [],
+                    "physical_neuron_events": 0,
+                    "physical_receiver_sha256": "63251c3d3a4d531af8c73f2cb7c957ae5c84c9f27f98fca126fc451373d97db7",
+                    "potential_units": "arbitrary_model_units",
+                    "samples": 601,
+                    "soma_channels": 2,
+                    "source_ticks": [
+                      20,
+                      220
+                    ],
+                    "terminal_events": 4,
+                    "threshold_potential_max": 0.004592295168356908,
+                    "threshold_potential_min": 0.0,
+                    "threshold_selected": false
+                  }
+                },
+                "shared_samples": 601,
+                "terminal_events_reconstructed_from_samples": false,
+                "tree_sha256": "9ffbc65e8e8adf528a0708f4c42a7ef558e0d8b0d970632b93243a5920f09539"
+              },
+              "reference": "bf044ae0feed1b89c20591ac26ec66942145e6e2d55dc9d4d20273b9d8b223e5",
+              "storage_file_audit_complete": true,
+              "threshold_selected": false,
+              "uncompressed_member_bytes": 552974
+            }
+          ]
+        },
+        "source_waveform_reading": {
+          "complete": true,
+          "windows": [
+            {
+              "all_source_frames_read": true,
+              "complete": true,
+              "models_executed": false,
+              "pulse_extents_and_censoring_reconstructed": true,
+              "receivers": 2,
+              "samples_per_receiver": 601,
+              "source_events": 2
+            },
+            {
+              "all_source_frames_read": true,
+              "complete": true,
+              "models_executed": false,
+              "pulse_extents_and_censoring_reconstructed": true,
+              "receivers": 2,
+              "samples_per_receiver": 601,
+              "source_events": 2
+            },
+            {
+              "all_source_frames_read": true,
+              "complete": true,
+              "models_executed": false,
+              "pulse_extents_and_censoring_reconstructed": true,
+              "receivers": 2,
+              "samples_per_receiver": 601,
+              "source_events": 2
+            },
+            {
+              "all_source_frames_read": true,
+              "complete": true,
+              "models_executed": false,
+              "pulse_extents_and_censoring_reconstructed": true,
+              "receivers": 2,
+              "samples_per_receiver": 601,
+              "source_events": 2
+            },
+            {
+              "all_source_frames_read": true,
+              "complete": true,
+              "models_executed": false,
+              "pulse_extents_and_censoring_reconstructed": true,
+              "receivers": 2,
+              "samples_per_receiver": 601,
+              "source_events": 2
+            },
+            {
+              "all_source_frames_read": true,
+              "complete": true,
+              "models_executed": false,
+              "pulse_extents_and_censoring_reconstructed": true,
+              "receivers": 2,
+              "samples_per_receiver": 601,
+              "source_events": 2
+            }
+          ]
+        },
+        "test_id": "AxoneArborObservationStoreCheck.ReopensRealJointCalDataAndRejectsCorruptColdCopies"
+      },
+      {
+        "artifacts": 7,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "calibration_loadable": false,
+          "complete": true,
+          "full_P8_accepted": false,
+          "partial_samples_retained": 6,
+          "physical_binding_complete": false,
+          "store_accounting": {
+            "bytes": 12282,
+            "complete": true,
+            "files": 5
+          },
+          "window": {
+            "calibration_loadable": false,
+            "classification_evaluated": false,
+            "complete": true,
+            "compressed_member_bytes": 10461,
+            "full_P8_accepted": false,
+            "members_read": 2,
+            "models_executed": false,
+            "ordinal": 0,
+            "phase": "Characterization",
+            "physical": {
+              "complete": false,
+              "full_native_frames_read": 0,
+              "incomplete_capture_retained": true,
+              "physical_binding_complete": false
+            },
+            "reference": "e2d2d8790a2b85f7450ceadbf40e96c5073a3b212d28a99a9f4ea73213a48823",
+            "storage_file_audit_complete": true,
+            "threshold_selected": false,
+            "uncompressed_member_bytes": 266041
+          }
+        },
+        "source_waveform_reading": {
+          "complete": true,
+          "windows": [
+            {
+              "all_source_frames_read": true,
+              "complete": true,
+              "models_executed": false,
+              "pulse_extents_and_censoring_reconstructed": true,
+              "receivers": 1,
+              "samples_per_receiver": 6,
+              "source_events": 0
+            }
+          ]
+        },
+        "test_id": "AxoneArborObservationStoreCheck.RetainsPartialCaptureWithoutAdmittingItAsCalibration"
+      }
+    ],
+    "classification_evaluated": false,
+    "complete": true,
+    "declared_cases": 5,
+    "full_P8_accepted": false,
+    "models_executed_by_reader": false,
+    "original_cpp_assertions_all_passed": true,
+    "physical_ownership_attested": false,
+    "terminal_waveforms_reconstructed": false,
+    "unassigned_artifacts": []
+  },
+  "classification_evaluated": false,
+  "complete": true,
+  "current_loaded_module_reading": {
+    "complete": true,
+    "current_files_rehashed": 47,
+    "lifetime_loader_closure_attested": false
+  },
+  "engineering_gate_accepted": true,
+  "files_read": 112,
+  "full_P8_accepted": false,
+  "independent_reading_complete": true,
+  "lifecycle": {
+    "capture": {
+      "boundary_files": 47,
+      "complete": true,
+      "cooperative_handshake_bound": true,
+      "declared_runtime_files_not_observed": [
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\boost_atomic-vc143-mt-x64-1_92.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\boost_chrono-vc143-mt-x64-1_92.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\boost_container-vc143-mt-x64-1_92.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\boost_date_time-vc143-mt-x64-1_92.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\gmock.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\gmock_main.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\gtest_main.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\libcurl.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\z.dll"
+      ],
+      "declared_runtime_files_observed": 9,
+      "lifetime_loader_closure_attested": false,
+      "node_file_existence_checked_on_server15": false,
+      "observed_files": 47
+    },
+    "complete": true,
+    "engineering_process_accepted": true,
+    "execution_junit_consistent": true,
+    "full_P8_accepted": false,
+    "junit": {
+      "all_tests_passed": true,
+      "complete": true,
+      "inventory": {
+        "assertion_status": "passed",
+        "expected": 5,
+        "failed_test_ids": [],
+        "observed": 5,
+        "sha256": "21a9cb70b6d550efb598816df70eba4bd560eb3d6d5eb15d58961fcda669f15a"
+      },
+      "status": "complete"
+    },
+    "original_models_executed": true,
+    "original_native_checks_passed": true,
+    "process_binding": {
+      "actual_pid": 18228,
+      "all_processes_closed": true,
+      "complete": true,
+      "creation_filetime": "134412812715589811",
+      "exact_runtime_and_process_records_bound": true,
+      "execution": "completed",
+      "full_P8_accepted": false,
+      "junit_and_scientific_windows_verified_by_this_component": false,
+      "loaded_module_capture_verified_by_this_component": false,
+      "native_executed_by_reader": false,
+      "native_limits": {
+        "maximum_processes": 16,
+        "maximum_wall_seconds": 28800,
+        "memory_bytes": 6442450944
+      },
+      "physical_runtime_bytes_verified_by_this_component": false,
+      "returncode": 0,
+      "unforced": true
+    }
+  },
+  "models_executed_by_reader": false,
+  "original_models_executed": true,
+  "original_native_checks_passed": true,
+  "original_negative_and_partial_outcomes_preserved": true,
+  "original_source_binding": {
+    "archived_source_files_checked": 4,
+    "bin": "257904947421d89ebac1c98b03de223c5885d1f6",
+    "complete": true,
+    "metadata_only_files_claimed_as_archived": false,
+    "original_source_blobs_checked": 7,
+    "root": "3c054b1aa13182a8afb0d99f3c4603c349a8d5a6"
+  },
+  "quantity_after": {
+    "actual_bytes": 1311046,
+    "capacity_registry_changed_by_reader": false,
+    "complete": true,
+    "current_quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21598310869,
+      "reserved_bytes": 0
+    },
+    "pointer": {
+      "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "attempt_relative": "NativeChecks/durable-store5-d497-112ae76f-n15-01",
+      "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "computer": "AQUA3060",
+      "file_count": 112,
+      "integrity": "two_equal_full_inventories",
+      "kind": "axone_server15_archive_pointer",
+      "manifest": {
+        "bytes": 29425,
+        "sha256": "d693623246fd45097d0e254b2ef2832c55a9422d522e1eba66afebd7fdec8907"
+      },
+      "manifest_relative": "Seals/durable-store5-d497-112ae76f-n15-01/manifest.json",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": {
+        "assertion_status": "passed",
+        "complete": true,
+        "native_checks_passed": true,
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "cooperative_capture": "completed",
+          "execution": "completed",
+          "runtime_provenance": "loaded_files_captured",
+          "validity": "valid"
+        },
+        "role": "native",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "total_bytes": 1311046,
+      "volume_serial": "CC129017"
+    },
+    "registry_read_only": true,
+    "requested_bytes": 10737418240,
+    "state": "committed",
+    "ticket_record": {
+      "bytes": 760,
+      "sha256": "bbf050bc2b0e3f654fc544c32bba2d396688464b83d71001d743db82f53d4bb2"
+    },
+    "token": "30fc050e-dd4e-4d02-adbe-279d7ce39261"
+  },
+  "quantity_before": {
+    "actual_bytes": 1311046,
+    "capacity_registry_changed_by_reader": false,
+    "complete": true,
+    "current_quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21598310869,
+      "reserved_bytes": 0
+    },
+    "pointer": {
+      "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "attempt_relative": "NativeChecks/durable-store5-d497-112ae76f-n15-01",
+      "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "computer": "AQUA3060",
+      "file_count": 112,
+      "integrity": "two_equal_full_inventories",
+      "kind": "axone_server15_archive_pointer",
+      "manifest": {
+        "bytes": 29425,
+        "sha256": "d693623246fd45097d0e254b2ef2832c55a9422d522e1eba66afebd7fdec8907"
+      },
+      "manifest_relative": "Seals/durable-store5-d497-112ae76f-n15-01/manifest.json",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": {
+        "assertion_status": "passed",
+        "complete": true,
+        "native_checks_passed": true,
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "cooperative_capture": "completed",
+          "execution": "completed",
+          "runtime_provenance": "loaded_files_captured",
+          "validity": "valid"
+        },
+        "role": "native",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "total_bytes": 1311046,
+      "volume_serial": "CC129017"
+    },
+    "registry_read_only": true,
+    "requested_bytes": 10737418240,
+    "state": "committed",
+    "ticket_record": {
+      "bytes": 760,
+      "sha256": "bbf050bc2b0e3f654fc544c32bba2d396688464b83d71001d743db82f53d4bb2"
+    },
+    "token": "30fc050e-dd4e-4d02-adbe-279d7ce39261"
+  },
+  "runtime_physical_bytes_verified": true,
+  "terminal_waveforms_reconstructed": false,
+  "two_full_inventories_equal": true
+}

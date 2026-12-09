@@ -1,3 +1,5 @@
+9.12.2026UTC: [Store5 reader430 принят](Store5TypedPropertyReading430-20261209.ru.md):6/6,addressed immutable readback,natural0/18.4057365с; mask257 сохранён в digest,engineering gate=true,original423 gate=false неизменён. P6 завершила очередь:300 full+10partial,original319 terminal/return1 по контракту. Publisher375 закрыт отрицательно из-за отсутствующего Analyze-Server15RobustnessBatch.py; catalogue/publication ещё нет. Нужен отдельный полный successor, без повторов модели и изменения original375/407/410. P7/16740, scientificP8 и интеграция остаются.
+
 9.12.2026UTC: новый AxoneArborIndependentEvaluation и27 fixtures объявлены;
 два MSVC /Zs получили0, отдельный readback04 принят natural0/allclosed/noforce
 11.700с и проверил636 source-файлов8588738B. Весь original03 НЕ принят:

@@ -1,0 +1,352 @@
+{
+  "actual_volume_checked": true,
+  "artifact_binding": {
+    "accepted_build394_and_runtime397_reused": true,
+    "complete": true,
+    "old_compiler_and_header_audits_repeated": false,
+    "runtime_fingerprint": "79626e44a67a8dab2e4512175bdfd6a34d80d37f96845914d5106fedd1e7d6d7"
+  },
+  "bytes_read": 1311046,
+  "cases": {
+    "accounting_complete": true,
+    "all_case_expectations_met": false,
+    "available_evidence_reading_complete": false,
+    "cases": [
+      {
+        "artifacts": 0,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "complete": true,
+          "evidence_scope": "compiled_source_and_cpp_junit_only",
+          "physical_observation_available": false
+        },
+        "test_id": "AxoneArborCalibrationDeclaration.ExposesIndependentWholePacketsBeforeCapture"
+      },
+      {
+        "artifacts": 0,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "complete": true,
+          "evidence_scope": "compiled_source_and_cpp_junit_only",
+          "physical_observation_available": false
+        },
+        "test_id": "AxoneArborCalibrationDeclaration.RejectsForeignPacketAndWrongPhaseBeforeAnyObservation"
+      },
+      {
+        "artifacts": 0,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "complete": true,
+          "evidence_scope": "compiled_source_and_cpp_junit_only",
+          "physical_observation_available": false
+        },
+        "test_id": "AxoneArborCalibrationDeclaration.UsesDeclaredDurationAtEveryCompletePass"
+      },
+      {
+        "artifacts": 73,
+        "available_evidence_reading_complete": false,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading_error": "ValueError: durable_arbor_store_typed_soma_count",
+        "test_id": "AxoneArborObservationStoreCheck.ReopensRealJointCalDataAndRejectsCorruptColdCopies"
+      },
+      {
+        "artifacts": 7,
+        "available_evidence_reading_complete": true,
+        "native_assertion_passed": true,
+        "original_junit": {
+          "errors": [],
+          "failures": [],
+          "finished": true,
+          "passed": true,
+          "result": "completed",
+          "skipped": false,
+          "status": "run"
+        },
+        "reading": {
+          "calibration_loadable": false,
+          "complete": true,
+          "full_P8_accepted": false,
+          "partial_samples_retained": 6,
+          "physical_binding_complete": false,
+          "store_accounting": {
+            "bytes": 12282,
+            "complete": true,
+            "files": 5
+          },
+          "window": {
+            "calibration_loadable": false,
+            "classification_evaluated": false,
+            "complete": true,
+            "compressed_member_bytes": 10461,
+            "full_P8_accepted": false,
+            "members_read": 2,
+            "models_executed": false,
+            "ordinal": 0,
+            "phase": "Characterization",
+            "physical": {
+              "complete": false,
+              "full_native_frames_read": 0,
+              "incomplete_capture_retained": true,
+              "physical_binding_complete": false
+            },
+            "reference": "e2d2d8790a2b85f7450ceadbf40e96c5073a3b212d28a99a9f4ea73213a48823",
+            "storage_file_audit_complete": true,
+            "threshold_selected": false,
+            "uncompressed_member_bytes": 266041
+          }
+        },
+        "source_waveform_reading": {
+          "complete": true,
+          "windows": [
+            {
+              "all_source_frames_read": true,
+              "complete": true,
+              "models_executed": false,
+              "pulse_extents_and_censoring_reconstructed": true,
+              "receivers": 1,
+              "samples_per_receiver": 6,
+              "source_events": 0
+            }
+          ]
+        },
+        "test_id": "AxoneArborObservationStoreCheck.RetainsPartialCaptureWithoutAdmittingItAsCalibration"
+      }
+    ],
+    "classification_evaluated": false,
+    "complete": true,
+    "declared_cases": 5,
+    "full_P8_accepted": false,
+    "models_executed_by_reader": false,
+    "original_cpp_assertions_all_passed": true,
+    "physical_ownership_attested": false,
+    "terminal_waveforms_reconstructed": false,
+    "unassigned_artifacts": []
+  },
+  "classification_evaluated": false,
+  "complete": true,
+  "current_loaded_module_reading": {
+    "complete": true,
+    "current_files_rehashed": 47,
+    "lifetime_loader_closure_attested": false
+  },
+  "engineering_gate_accepted": false,
+  "files_read": 112,
+  "full_P8_accepted": false,
+  "independent_reading_complete": true,
+  "lifecycle": {
+    "capture": {
+      "boundary_files": 47,
+      "complete": true,
+      "cooperative_handshake_bound": true,
+      "declared_runtime_files_not_observed": [
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\boost_atomic-vc143-mt-x64-1_92.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\boost_chrono-vc143-mt-x64-1_92.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\boost_container-vc143-mt-x64-1_92.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\boost_date_time-vc143-mt-x64-1_92.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\gmock.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\gmock_main.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\gtest_main.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\libcurl.dll",
+        "e:\\nmsdk-axonetimelearner-data\\reviews\\arbor-store394-build-01\\runtime\\z.dll"
+      ],
+      "declared_runtime_files_observed": 9,
+      "lifetime_loader_closure_attested": false,
+      "node_file_existence_checked_on_server15": false,
+      "observed_files": 47
+    },
+    "complete": true,
+    "engineering_process_accepted": true,
+    "execution_junit_consistent": true,
+    "full_P8_accepted": false,
+    "junit": {
+      "all_tests_passed": true,
+      "complete": true,
+      "inventory": {
+        "assertion_status": "passed",
+        "expected": 5,
+        "failed_test_ids": [],
+        "observed": 5,
+        "sha256": "21a9cb70b6d550efb598816df70eba4bd560eb3d6d5eb15d58961fcda669f15a"
+      },
+      "status": "complete"
+    },
+    "original_models_executed": true,
+    "original_native_checks_passed": true,
+    "process_binding": {
+      "actual_pid": 18228,
+      "all_processes_closed": true,
+      "complete": true,
+      "creation_filetime": "134412812715589811",
+      "exact_runtime_and_process_records_bound": true,
+      "execution": "completed",
+      "full_P8_accepted": false,
+      "junit_and_scientific_windows_verified_by_this_component": false,
+      "loaded_module_capture_verified_by_this_component": false,
+      "native_executed_by_reader": false,
+      "native_limits": {
+        "maximum_processes": 16,
+        "maximum_wall_seconds": 28800,
+        "memory_bytes": 6442450944
+      },
+      "physical_runtime_bytes_verified_by_this_component": false,
+      "returncode": 0,
+      "unforced": true
+    }
+  },
+  "models_executed_by_reader": false,
+  "original_models_executed": true,
+  "original_native_checks_passed": true,
+  "original_negative_and_partial_outcomes_preserved": true,
+  "original_source_binding": {
+    "archived_source_files_checked": 4,
+    "bin": "257904947421d89ebac1c98b03de223c5885d1f6",
+    "complete": true,
+    "metadata_only_files_claimed_as_archived": false,
+    "original_source_blobs_checked": 7,
+    "root": "3c054b1aa13182a8afb0d99f3c4603c349a8d5a6"
+  },
+  "quantity_after": {
+    "actual_bytes": 1311046,
+    "capacity_registry_changed_by_reader": false,
+    "complete": true,
+    "current_quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21598310869,
+      "reserved_bytes": 0
+    },
+    "pointer": {
+      "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "attempt_relative": "NativeChecks/durable-store5-d497-112ae76f-n15-01",
+      "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "computer": "AQUA3060",
+      "file_count": 112,
+      "integrity": "two_equal_full_inventories",
+      "kind": "axone_server15_archive_pointer",
+      "manifest": {
+        "bytes": 29425,
+        "sha256": "d693623246fd45097d0e254b2ef2832c55a9422d522e1eba66afebd7fdec8907"
+      },
+      "manifest_relative": "Seals/durable-store5-d497-112ae76f-n15-01/manifest.json",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": {
+        "assertion_status": "passed",
+        "complete": true,
+        "native_checks_passed": true,
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "cooperative_capture": "completed",
+          "execution": "completed",
+          "runtime_provenance": "loaded_files_captured",
+          "validity": "valid"
+        },
+        "role": "native",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "total_bytes": 1311046,
+      "volume_serial": "CC129017"
+    },
+    "registry_read_only": true,
+    "requested_bytes": 10737418240,
+    "state": "committed",
+    "ticket_record": {
+      "bytes": 760,
+      "sha256": "bbf050bc2b0e3f654fc544c32bba2d396688464b83d71001d743db82f53d4bb2"
+    },
+    "token": "30fc050e-dd4e-4d02-adbe-279d7ce39261"
+  },
+  "quantity_before": {
+    "actual_bytes": 1311046,
+    "capacity_registry_changed_by_reader": false,
+    "complete": true,
+    "current_quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21598310869,
+      "reserved_bytes": 0
+    },
+    "pointer": {
+      "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "attempt_relative": "NativeChecks/durable-store5-d497-112ae76f-n15-01",
+      "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "computer": "AQUA3060",
+      "file_count": 112,
+      "integrity": "two_equal_full_inventories",
+      "kind": "axone_server15_archive_pointer",
+      "manifest": {
+        "bytes": 29425,
+        "sha256": "d693623246fd45097d0e254b2ef2832c55a9422d522e1eba66afebd7fdec8907"
+      },
+      "manifest_relative": "Seals/durable-store5-d497-112ae76f-n15-01/manifest.json",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": {
+        "assertion_status": "passed",
+        "complete": true,
+        "native_checks_passed": true,
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "cooperative_capture": "completed",
+          "execution": "completed",
+          "runtime_provenance": "loaded_files_captured",
+          "validity": "valid"
+        },
+        "role": "native",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "total_bytes": 1311046,
+      "volume_serial": "CC129017"
+    },
+    "registry_read_only": true,
+    "requested_bytes": 10737418240,
+    "state": "committed",
+    "ticket_record": {
+      "bytes": 760,
+      "sha256": "bbf050bc2b0e3f654fc544c32bba2d396688464b83d71001d743db82f53d4bb2"
+    },
+    "token": "30fc050e-dd4e-4d02-adbe-279d7ce39261"
+  },
+  "runtime_physical_bytes_verified": true,
+  "terminal_waveforms_reconstructed": false,
+  "two_full_inventories_equal": true
+}

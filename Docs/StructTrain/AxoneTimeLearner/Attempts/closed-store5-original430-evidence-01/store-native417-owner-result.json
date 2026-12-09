@@ -1,0 +1,78 @@
+{
+  "capacity_settlement": {
+    "capacity_bytes": 103079215104,
+    "committed_bytes": 21598310869,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "reserved_bytes": 0
+  },
+  "complete": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "independent_physical_reading_complete": false,
+  "kind": "axone_store_native417_owner",
+  "models_executed": true,
+  "native_checks_passed": true,
+  "owned_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-9a346bf9-33fa-41b9-b94d-e55570ed8bb8",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134412587114541147",
+      "exit_filetime": "134412813247489572",
+      "kernel_time_100ns": "161718750",
+      "user_time_100ns": "200156250"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 22612.941275899997
+  },
+  "preflight_only": false,
+  "quantity_settled": true,
+  "seal_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-5e3b2be9-620f-439f-95d3-3a94251eb8b5",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134412813248095655",
+      "exit_filetime": "134412813271009014",
+      "kernel_time_100ns": "2656250",
+      "user_time_100ns": "2187500"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 2.3114232999505475
+  },
+  "seal_verification": {
+    "bytes": 472,
+    "path": "C:\\Projects\\nmsdk-axone-control\\store-native417-seal-job-01\\verification.json",
+    "sha256": "b91052475ded30b422557f43a726db7065944162afe1aaa9b187aed8cbc3ed60"
+  },
+  "verification": {
+    "bytes": 7375,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\durable-store5-d497-112ae76f-n15-01\\result.json",
+    "sha256": "2df4c13e6a14c185d6992fa95172997dc219744790e4cbbac6dbe56a5e8cbbeb"
+  }
+}
