@@ -1,0 +1,37 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "de2951205ff4ed67d60c9d478dcf94abb7a89cd4",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/p7_input_bundle_capacity.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p7_input_bundle_capacity.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input459/prepare-p7-input459.py"
+      ],
+      "verified_selected_objects": 10,
+      "blobs": 3,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "0731e04e3d285087aa4b31526693a1425ac51638",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-exact-input-bundle-capacity-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P7_input_capacity_source",
+  "schema_version": 1,
+  "root_commit": "de2951205ff4ed67d60c9d478dcf94abb7a89cd4",
+  "bin_commit": "0731e04e3d285087aa4b31526693a1425ac51638",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-exact-input-bundle-capacity-v1.json",
+  "files": [
+    {
+      "name": "p7_input_bundle_capacity.py",
+      "bytes": 3098,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_input_bundle_capacity.py",
+      "sha256": "f7ccd24f297e8598d69f5a8edf0c99d7decb8c6eb26e226532f0ce32ec395247"
+    },
+    {
+      "name": "test_p7_input_bundle_capacity.py",
+      "bytes": 6207,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_input_bundle_capacity.py",
+      "sha256": "3a3a37a22aeb7582c7f9a5522e478bec559cc201cb54ad30a8e72c1e4561c4bf"
+    },
+    {
+      "name": "prepare-p7-input459.py",
+      "bytes": 11817,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input459/prepare-p7-input459.py",
+      "sha256": "02bb9cfc76a0de0559cb6a8ecc372a095d22dff13e5eccde949d3ff90ce005f6"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 43072,
+      "sha256": "dd50dd6c46c5ebe5829cf84c7632ff412a2df44b9a76e9ae7a31b7a2e67882a2",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 19939,
+      "sha256": "7e93f2b4e802678fdaba0aa7e5eb460e95ff10d81fa105e1ecc26c7ac83287ed",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-p7-input459.py",
+    "sha256": "02bb9cfc76a0de0559cb6a8ecc372a095d22dff13e5eccde949d3ff90ce005f6",
+    "bytes": 11817
+  }
+}
