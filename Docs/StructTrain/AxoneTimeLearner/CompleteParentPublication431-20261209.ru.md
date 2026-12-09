@@ -39,3 +39,35 @@ Scientific16740 conditions/310parents/54batches, M4/20кГц и пять дли�
 неизменность принятого CPP373,6 compiled SDK links и полный новый source
 binding. Старый full260 guard остаётся строгим; P7/16740 и scientificP8
 этой публикацией не считаются выполненными.
+
+## Actual431: каталог собран, финальная передача отрицательна
+
+Зарегистрирован один AX431-Publish-Complete-Parent-Catalogue-n15-01:
+producer b111ea9a3c32a1c1f29e544442569f35228e09ec,
+Bin f57e26f84780021ad7387c21df6c8231e56120e0.
+Parent11188/FT134412842892692982,worker16572/FT134412842895287641.
+Worker завершён process_error1/valid/allclosed/noforce161.7436394с,
+exitFT134412844512607276. Сбор всех310 metadata иseal уже выполнены:
+result1536422B SHA7266793661068fb5201a0428f7bd45dee8342025c86ce59b0586b38e51a314b7
+на .15E в Experiments/accounted-parents310-431-01. Этот тяжёлый JSON
+не включён в Git; pointer и компактные receipts сохранены.
+
+Отказ произошёл в следующем lazy import внутри catalogue.handoff:
+Analyze-Server15CanonicalStudy.py отсутствовал рядом с плоским catalogue
+module. Положительная publication не создавалась. Предварительный probe
+проверял только первый отсутствовавший Analyze-RobustnessBatch reader;
+он не покрывал этот второй codec. Original431 complete=false сохраняется.
+Следующий432 включает весь direct production package source367 с точными
+qualified375 overrides, оба lazy codec probe до обхода и независимые
+handoffs уже сохранённого каталога. Collector310 имодели не повторяются.
+
+12 raw receipts20826B,manifest5237B
+SHA5bf8ceaf303374a7218a5af127405f91950ff5418251ad4fd7f125bc687b7f61
+в Attempts/closed-parent431-refused432-evidence-01.
+Original407 и410 также естественно закрыты отрицательно вследствие
+отсутствующей upstream publication: worker407FT134412462303764100→
+134412838006827888,37569.6053807с;worker410FT134412506521946539→
+134412841010970658,33448.2541198с. Оба valid/process_error1/allclosed/noforce.
+18 raw receipts12013B,manifest7432B
+SHAca3203dc09330926e840103cb0f48014e82f81ba767f765e2b5622f3f631771a
+в Attempts/closed-p7-dependents431-evidence-01. Старые Jobs не перезапускались.
