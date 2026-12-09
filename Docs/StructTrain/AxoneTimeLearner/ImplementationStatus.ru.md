@@ -1,3 +1,5 @@
+9.12.2026UTC: Подготовленartifact admission439 дляnew43802:query-only ожиданиеpublisher17016,затемnatural wholeJob,2objects/90carried,полныеGit/header bytes,backend/assets/qt.conf/newfingerprint. Actual439 ещё не зарегистрирован;27 bodies/scientific400/P7 ещё не исполняются. См. P8IndependentEvaluationArtifacts439-20261209.ru.md.
+
 9.12.2026UTC: Actual P8 codegen438-02 выполнил2 новыхTU0/link0/list27 безтелtests,старые90objects394 переиспользованы. Worker8608 жив иожидаетсвоихcompiler auxiliaries;whole acceptance/runtime admission/actual27 ещё нет. 17raw metadata497502B сохранены отдельно. P7/434/436 live,полнаяscience/интеграция остаются. См. P8IndependentEvaluationCodegen438-20261209.ru.md.
 
 9.12.2026UTC: First P8 codegen438-01 отказал доcompiler за1.744с:нехваталоLibraries ancestor tree дляPulse gitlink. Negative9raw сохранены;C++/link/models не запускались. Добавлена явная упаковка/isolated проверкаgitlink metadata;02 готовится вотдельнойnamespace сv2. P7/434/436 продолжаются;actual27/scientific400/полнаяP7/интеграция остаются. См. P8IndependentEvaluationCodegen438-20261209.ru.md.
