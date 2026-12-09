@@ -1,3 +1,17 @@
+9.12.2026UTC: P7 bound control caller426 принят21/21 новых tests,
+natural0/valid/allclosed/noforce54.396с; SDK686 unchanged, старые suites/
+compiler/EXE/Native/models не выполнялись. Source/Git-bound четыре фазы
+preflight/control/standard aggregate/postflight сохраняют frozen scripts,
+однократный claim и полное independent verify_control. Все входы до1+10
+и11 copies/captures после связываются с artifact412 через guard425.
+Actual phases ещё не зарегистрированы: нужны closed411/412, настоящие
+policy/configs в Bin и исходная publication375→407→410. Затем1+10 и16740.
+В06:34UTC все10 .8/g23 Native закрыты0/allclosed/noforce; группа ещё
+не консолидирована и не прочитана, P6=270full+10partial+30pending.
+DirectSSH к.8 работает. Исходные задания/данные не перезапускались.
+См. P7BoundControlCaller426-20261209.ru.md.
+
+
 9.12.2026UTC: P7 physical runtime guard425 source qualification принята:
 13 затронутых methods03+9 retained02=22; целый suite не повторялся.
 Original01 pre-test cache path refusal и02 6failure/8error сохранены.
