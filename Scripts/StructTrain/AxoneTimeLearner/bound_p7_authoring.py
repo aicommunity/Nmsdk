@@ -1,4 +1,4 @@
-"""Join the genuinely closed375 catalogue to complete P7 resource authoring.
+"""Join an explicitly admitted closed catalogue to complete P7 authoring.
 
 This never starts models, selects a threshold or grants Native admission.
 Catalogue metadata cannot replace resolve_parent's full archive readback.
@@ -18,6 +18,10 @@ PUBLICATION = D/'Reviews/accounted-publication375-01/publication.json'
 OWNER = C/'accounted-publication375-owner-01/result.json'
 PROOF = PUBLICATION.parent/'verification.json'
 REFERENCE = PUBLICATION.parent/'reference.json'
+CLOSED432 = D/'Reviews/catalogue-handoff432-01/publication.json'
+CLOSED432_RECORD = dict(path=str(CLOSED432), bytes=2227,
+    sha256='ef7d49591c2bac86dfe91c5fa792483e1f1948fd6606d2a694805f9ffa680f78')
+CLOSED432_PRODUCER = 'd6983d890ad3ef8be496b3398fdc515706b6cb5d'
 REQUEST_KIND = 'axone_robustness_parent_binding_request'
 
 
@@ -49,13 +53,41 @@ def read_reference(ref, maximum=1024**2):
     return json.loads(raw)
 
 
+def publication_paths(ref):
+    """Finite research routes, preserving the original375 path and checks."""
+    need(type(ref) is dict and set(ref) == {'path', 'bytes', 'sha256'} and
+         type(ref['path']) is str, 'original375_publication_path')
+    path = Path(ref['path'])
+    if path == PUBLICATION:
+        return dict(owner=OWNER, proof=PROOF, reference=REFERENCE, successor=False)
+    need(path == CLOSED432, 'original375_publication_path')
+    need(ref == CLOSED432_RECORD, 'exact_closed432_publication_record')
+    return dict(owner=C/'catalogue-handoff432-owner-01/result.json',
+        proof=CLOSED432.parent/'verification.json', reference=CLOSED432.parent/'reference.json', successor=True)
+
+
+def successor_scope(owner, proof, reference):
+    """432 is a new closed reader; it never promotes375/431 or full numeric P6."""
+    need(owner.get('producer_root') == proof.get('producer_root') ==
+         reference['reader_producer_root'] == CLOSED432_PRODUCER, 'closed432_producer')
+    need(owner['owned_job']['process_times']['creation_filetime'] == '134412850777817203' and
+         owner['owned_job']['job_name'] == 'Local\\AxoneWorker-4370d73b-3a24-44d2-b882-03dcc6d26d0b',
+         'closed432_owned_worker_identity')
+    need(all(proof.get(key) is True for key in ('original375_negative_preserved',
+         'original431_negative_preserved', 'all310_scientific_parent_rows_unchanged',
+         'original_and_derived_full_handoffs_complete', 'all_lazy_codec_imports_verified_before_handoff',
+         'compiled_sdk_unchanged')) and proof.get('collector_repeated') is False,
+         'closed432_independent_handoff_scope')
+
+
 def request_from_catalogue(value, reference, publication_record):
     """Pure construction; supplied rows are still untrusted without open_catalogue."""
     catalogue.inventory(value)
     catalogue.reference_contract(reference)
     need(value['reader_producer_root'] == reference['reader_producer_root'], 'catalogue_producer')
-    need(type(publication_record) is dict and set(publication_record) == {'path', 'bytes', 'sha256'} and
-         Path(publication_record['path']) == PUBLICATION, 'original375_publication_path')
+    paths = publication_paths(publication_record)
+    if paths['successor']:
+        need(reference['reader_producer_root'] == CLOSED432_PRODUCER, 'closed432_producer')
     publication.file_record({key: publication_record[key] for key in ('bytes', 'sha256')})
     parents = []
     for row in value['parents']:
@@ -78,20 +110,23 @@ def request_from_catalogue(value, reference, publication_record):
 
 def publication_documents(ref):
     """Authenticate the final marker, its closed owner and exact constituent files."""
-    need(type(ref) is dict and Path(ref.get('path', '')) == PUBLICATION, 'original375_publication_path')
+    paths = publication_paths(ref)
+    owner_path, proof_path, reference_path = (paths[key] for key in ('owner', 'proof', 'reference'))
     marker = read_reference(ref)
-    need(marker.get('owner_path') == str(OWNER) and marker.get('worker_verification_path') == str(PROOF) and
-         marker.get('reference_path') == str(REFERENCE), 'original375_document_paths')
+    need(marker.get('owner_path') == str(owner_path) and marker.get('worker_verification_path') == str(proof_path) and
+         marker.get('reference_path') == str(reference_path), 'original375_document_paths')
     refs = [dict(path=str(path), **marker[key]) for path, key in
-            ((OWNER, 'owner_record'), (PROOF, 'worker_verification'), (REFERENCE, 'reference_record'))]
+            ((owner_path, 'owner_record'), (proof_path, 'worker_verification'), (reference_path, 'reference_record'))]
     owner, proof, reference = [read_reference(row) for row in refs]
     need(owner.get('capacity_settlement') == marker.get('capacity_settlement'), 'owner_settlement')
     expected = publication.publication(reference, {key: refs[2][key] for key in ('bytes', 'sha256')}, owner,
         {key: refs[0][key] for key in ('bytes', 'sha256')}, proof,
         {key: refs[1][key] for key in ('bytes', 'sha256')}, owner['capacity_settlement'])
-    expected.update(owner_path=str(OWNER), worker_verification_path=str(PROOF), reference_path=str(REFERENCE),
+    expected.update(owner_path=str(owner_path), worker_verification_path=str(proof_path), reference_path=str(reference_path),
                     archive_pointer_path=proof['archive_pointer']['path'])
     need(marker == expected, 'exact_closed_publication')
+    if paths['successor']:
+        successor_scope(owner, proof, reference)
     need(Path(marker['archive_pointer_path']) == D/reference['pointer']['archive_relative'], 'same_catalogue_pointer')
     pointer_ref = dict(path=marker['archive_pointer_path'],
                        **{key: reference['pointer'][key] for key in ('bytes', 'sha256')})
