@@ -1,4 +1,4 @@
-"""Admit closed410 config bytes and the explicit686 library execution closure.
+"""Admit explicitly closed config bytes and the686 library execution closure.
 
 No compiler or model. The first actual build still needs a published Bin,
 immutable execution SDK and its separate qualified operational controller.
@@ -30,6 +30,8 @@ PROJECTION = PureWindowsPath('C:/Projects/axp7-compute410-01')
 PRODUCER_ROOT = '2a4bc136b59f5071e715b5843b2f2c1f7d0fd221'
 PRODUCER_BIN = '8efb74582329abeb3e773bd6ef662f976a732aab'
 WORKER_FT = '134412506521946539'
+CLOSED436 = D/'Reviews/closed-p7-derivative436-01/publication.json'
+CLOSED436_ROUTE = 'closed436-source01'
 P7 = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/'
 INDEX = P7+'window-batches-v1/index.json'
 CONTROL = P7+'window-control-v1/plan.json'
@@ -73,7 +75,7 @@ def reference(value, path, maximum=MIB):
     return fixed_reference(value, path, maximum)
 
 
-def closed_derivative(publication_record, bound, admit_original):
+def _legacy_closed_derivative(publication_record, bound, admit_original):
     """Fixed naturally closed410 plus its genuinely closed original407."""
     from closed_p7_projection import natural, PUBLICATION as ORIGINAL
     marker_ref = reference(publication_record, PUBLICATION)
@@ -113,15 +115,96 @@ def closed_derivative(publication_record, bound, admit_original):
         records=[marker_ref, owner_ref, proof_ref, inventory, *original['records']], scientific_P7_admitted=False)
 
 
+def closed_derivative(publication_record, bound, admit_original):
+    """The successor uses its actual436 worker; original410 remains separate."""
+    need(type(publication_record) is dict and type(publication_record.get('path')) is str,
+         'source_derivative_record')
+    if PureWindowsPath(publication_record['path']) != CLOSED436:
+        return _legacy_closed_derivative(publication_record, bound, admit_original)
+    import closed_p7_projection as source
+    import bound_p7_authoring as authoring
+    marker_ref = reference(publication_record, CLOSED436)
+    marker = bound(marker_ref)
+    need(set(marker) == {'kind', 'complete', 'owner', 'verification', 'models_executed',
+         'compiler_executed', 'scientific_P7_admitted'} and
+         marker['kind'] == 'axone_closed_full_P7_compute_derivative_publication' and marker['complete'] is True and
+         all(marker[key] is False for key in ('models_executed', 'compiler_executed', 'scientific_P7_admitted')),
+         'closed436_non_model_marker')
+    owner_ref = reference(marker['owner'], C/'closed-p7-derivative436-owner-01/result.json')
+    proof_ref = reference(marker['verification'], CLOSED436.parent/'verification.json')
+    owner = bound(owner_ref)
+    need(owner.get('complete') is True and owner.get('finished') is True and
+         owner.get('models_executed') is False and owner.get('scientific_P7_admitted') is False and
+         owner.get('verification') == proof_ref and source.natural(owner['owned_job']) and
+         owner['owned_job']['process_times']['creation_filetime'] == '134412926792698956' and
+         owner['owned_job'].get('job_name') == 'Local\\AxoneWorker-c66d90bd-1d75-46ee-9adf-a80182314630',
+         'actual436_naturally_closed_worker')
+    proof = bound(proof_ref)
+    need(proof.get('complete') is True and proof.get('finished') is True and
+         all(proof.get(key) is True for key in ('source_authoring_projection_unchanged',
+         'full35601_source_files_read_back', 'compiled_sdk_unchanged', 'source_only_derivative',
+         'publication_to_Git_still_required')) and
+         all(proof.get(key) is False for key in ('compiler_executed', 'models_executed', 'training_performed',
+         'scientific_P7_admitted', 'original407_repeated', 'original410_repeated', 'source_author434_repeated',
+         'old_source_suites_repeated', 'p6_full_numeric_completion', 'actual_full_bound_build_executed')),
+         'actual436_metadata_only_scope')
+    need(proof['producer_root'] == '9cb0fc315649d295749527b02a0fea37eae947c7' and
+         proof['bin_commit'] == '76e97be1107299cfbdca18c110b51635c4066bb1' and
+         proof.get('source_authoring_route') == source.CLOSED434_ROUTE and
+         proof.get('catalogue_publication') == authoring.CLOSED432_RECORD and
+         all(type(proof.get(key)) is int and proof[key] == expected for key, expected in
+         dict(scientific_files_unchanged=33858, scientific_conditions_unchanged=16740,
+              parent_bindings_unchanged=310, partial_numeric_parents=10, control_aliases=11).items()),
+         'same_full436_scope_and_producer')
+    output = proof['output']
+    directory = PureWindowsPath('C:/Projects/axp7-compute436-01')
+    need(PureWindowsPath(output['projection_directory']) == directory and
+         type(output['configuration_files']) is int and output['configuration_files'] == 35602,
+         'actual436_projection_directory')
+    inventory = reference(output['inventory'], CLOSED436.parent/'derivative-files.json', 32*MIB)
+    original_ref = reference(proof['source_authoring_publication'], source.CLOSED434)
+    original = admit_original(original_ref)
+    need(original.get('publication') == original_ref and
+         original.get('source_authoring_route') == source.CLOSED434_ROUTE and
+         source.catalogue_publication(original) == authoring.CLOSED432_RECORD,
+         'actual434_and432_not_historical_positive_aliases')
+    return dict(publication=marker_ref, owner=owner_ref, proof=proof_ref, inventory=inventory,
+        derivative_route=CLOSED436_ROUTE, source_authoring_publication=original_ref,
+        source_authoring_route=source.CLOSED434_ROUTE, catalogue_publication=copy.deepcopy(authoring.CLOSED432_RECORD),
+        predecessor_record=copy.deepcopy(output['predecessor_record']), projection_directory=str(directory),
+        records=[marker_ref, owner_ref, proof_ref, inventory, *original['records']], scientific_P7_admitted=False)
+
+
+def data_origin(gate, inventory):
+    """Match schema2 canonical roles without granting old failed producers success."""
+    if 'derivative_route' in gate:
+        import closed_p7_projection as source
+        import bound_p7_authoring as authoring
+        need(gate['derivative_route'] == CLOSED436_ROUTE and
+             type(inventory.get('schema_version')) is int and inventory['schema_version'] == 2 and
+             all(key not in gate and key not in inventory for key in
+                 ('original407_publication', 'original375_publication')) and
+             reference(gate['publication'], CLOSED436) == gate['publication'] and
+             inventory.get('source_authoring_publication') == gate['source_authoring_publication'] and
+             inventory.get('source_authoring_route') == gate['source_authoring_route'] == source.CLOSED434_ROUTE and
+             inventory.get('catalogue_publication') == gate['catalogue_publication'] == authoring.CLOSED432_RECORD,
+             'explicit_schema2_successor_origin')
+        reference(gate['source_authoring_publication'], source.CLOSED434)
+        return gate['catalogue_publication']
+    need(type(inventory.get('schema_version')) is int and inventory['schema_version'] == 1 and
+         'source_authoring_publication' not in inventory and 'catalogue_publication' not in inventory and
+         inventory['original407_publication'] == gate['original407_publication'], 'legacy_schema1_origin')
+    return gate['original375_publication']
+
+
 def admitted_data(gate, inventory, load, git_oid):
     """All35602 real source bytes must already be published in the selected Bin."""
     from closed_p7_projection import member
     need(inventory.get('kind') == 'axone_full_P7_compute_derivative_projection' and
-         type(inventory.get('schema_version')) is int and inventory['schema_version'] == 1 and
          type(inventory.get('configuration_files')) is int and inventory['configuration_files'] == 35602 and
-         inventory['original407_publication'] == gate['original407_publication'] and
          all(inventory.get(key) is False for key in ('scientific_P7_admitted', 'models_executed', 'compiler_executed')),
          'full_source_derivative_inventory')
+    publication = data_origin(gate, inventory)
     refs = inventory['files']; need(type(refs) is dict and len(refs) == 35602, 'all35602_published_members')
     expected_bytes = 0
     for name, ref in refs.items():
@@ -149,7 +232,7 @@ def admitted_data(gate, inventory, load, git_oid):
          type(index['task_count']) is int and index['task_count'] == 16740 and
          type(pred['schema_version']) is int and pred['schema_version'] == 5 and
          pred['accounted_parent_catalog'] == index['accounted_parent_catalog'] and
-         pred['accounted_publication_record'] == gate['original375_publication'] and
+         pred['accounted_publication_record'] == publication and
          pred['accounted_parent_catalog']['p6_full_numeric_completion'] is False, 'same_full_accounted310_boundary')
     summary = inventory['derivative_summary']
     need(summary['unchanged_scientific_files'] == 33858 and summary['scientific_conditions_unchanged'] == 16740 and

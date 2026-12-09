@@ -43,6 +43,25 @@ def ref(value, path, maximum=1024**2):
     return full.reference(value, path, maximum)
 
 
+def source_readback_roles(proof):
+    """New source436/432 evidence must be named and bound as its actual roles."""
+    if 'derivative_route' not in proof:
+        need(proof.get('actual_closed410_source_readback') is True and
+             proof.get('actual_closed375_handoff_readback') is True, 'legacy_source_readback_roles')
+        return
+    import closed_p7_projection as source
+    import bound_p7_authoring as authoring
+    need(proof['derivative_route'] == full.CLOSED436_ROUTE and
+         proof.get('source_authoring_route') == source.CLOSED434_ROUTE and
+         proof.get('actual_closed_derivative_source_readback') is True and
+         proof.get('actual_closed_catalogue_handoff_readback') is True and
+         'actual_closed410_source_readback' not in proof and 'actual_closed375_handoff_readback' not in proof and
+         proof.get('catalogue_publication') == authoring.CLOSED432_RECORD,
+         'canonical_closed_source_readback_roles')
+    ref(proof['source_derivative_publication'], full.CLOSED436)
+    ref(proof['source_authoring_publication'], source.CLOSED434)
+
+
 def closed_build(owner_record, identity_record, bound):
     """The real owner, exact proof and original worker identity must agree."""
     from closed_p7_projection import natural
@@ -53,6 +72,7 @@ def closed_build(owner_record, identity_record, bound):
          natural(owner['owned_job']), 'naturally_closed_build_owner')
     proof_ref = ref(owner['verification'], PROOF)
     proof = bound(proof_ref)
+    source_readback_roles(proof)
     identity_ref = ref(identity_record, JOB_IDENTITY)
     identity = bound(identity_ref)
     need(type(identity.get('creation_filetime')) is str and identity['creation_filetime'].isdigit() and
@@ -63,7 +83,6 @@ def closed_build(owner_record, identity_record, bound):
     need(proof.get('kind') == 'axone_composite_native_test_extension_build' and
          all(proof.get(key) is True for key in ('complete', 'finished', 'base_sdk_unchanged',
          'base_build_inputs_unchanged', 'new_native_TU_compiled', 'new_executable_linked',
-         'actual_closed410_source_readback', 'actual_closed375_handoff_readback',
          'actual_full_bound_compile_completed', 'runtime_artifact_and_actual1plus10_still_required')) and
          all(proof.get(key) is False for key in ('models_executed', 'test_bodies_executed',
          'training_performed', 'calibration_performed', 'full_P7_accepted', 'scientific_P7_admitted')) and
