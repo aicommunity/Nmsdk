@@ -1,3 +1,5 @@
+9.12.2026UTC: [Store5 reader430 принят](Store5TypedPropertyReading430-20261209.ru.md):6/6,addressed immutable readback,natural0/18.4057365с; mask257 сохранён в digest,engineering gate=true,original423 gate=false неизменён. P6 завершила очередь:300 full+10partial,original319 terminal/return1 по контракту. Publisher375 закрыт отрицательно из-за отсутствующего Analyze-Server15RobustnessBatch.py; catalogue/publication ещё нет. Нужен отдельный полный successor, без повторов модели и изменения original375/407/410. P7/16740, scientificP8 и интеграция остаются.
+
 9.12.2026UTC: original Store417/418/423 естественно закрыты; Native5/5 passed, но independent gate423=false из-за typed_soma_count. [430](Store5TypedPropertyReading430-20261209.ru.md) сохраняет все исходные receipts и actual recipe в Bin, исправляет только property-envelope comparison и готовит6 новых адресных tests + read-only разбор прежнего архива на .15. Проверки430 ещё не выполнены. P6 g24 полностью прочитан:290/310 full+10partial+10pending; g25 reading. P7/16740, scientificP8 и интеграция остаются.
 
 9.12.2026UTC: новый AxoneArborIndependentEvaluation и27 fixtures объявлены;

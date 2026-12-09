@@ -68,3 +68,65 @@ Authority319 в09:43UTC сохраняет240main+50local=290 полных/310,
 319/375/407/410 подтверждены живыми по PID+FILETIME. Ничего не перезапускалось.
 Полный terminal каталог310→375→407→410, real corpus quota, actual411/412,
 P7 control1+10/16740, scientificP8 и интеграция остаются обязательными.
+
+## Фактическое чтение430 и закрытие последней группы P6
+
+430 зарегистрирован один раз: AX430-Read-Store5-Property-n15-01.
+Producer a19dc16c083d69adb5d39677d64333c32ef476a3,
+Bin d09346d3593671067a6583c5bbc43cf0a4c72285.
+Worker11168/FT134412835104652095→134412835288487981 завершён
+natural0/valid/allclosed/noforce18.4057365с. Все6 новых tests прошли.
+В настоящем immutable archive у r1/r2 по2 native soma channels,
+NumSomaMembraneParts имеет signed_integer/value2,binding=false,mask257.
+Ошибка действительно касалась property envelope, а не потери каналов.
+
+Новый independent reader engineering_gate_accepted=true: все5 исходных
+случаев прочитаны,6 joint Cal windows/7212 native frames,2 настоящие
+threshold edits и6 вариантов cold copy проверены. Оба получателя имеют
+состояние Confirmed только в этой M2/2кГц инженерной Cal. Частичный случай
+по-прежнему nonloadable. Полная scientificP8, Test и terminal waveforms
+этими данными не доказаны. Original423 gate=false сохранён неизменным.
+Не повторялись Native/модель/компиляция/старые suites.
+
+Proof1097B SHAee499300d7d37c7ceee8151a39a930777c2b517a061fa5c28ba342f570a46192.
+Новый полный readback63089B
+SHAffdd612538a40ed9ee5a600b3022fd6c4ae323adfcdfaae884d0c0003bdff912.
+12 raw receipts80535B,manifest4897B
+SHAd001139f91d38f37c6722b7c3acebcc0578577ca840ed21eb38c47a7ed9d5161
+в Attempts/closed-store5-property430-evidence-01.
+Первый staging прошёл AST, но registrar был отклонён ExecutionPolicy
+до регистрации Job. После проверки тех же staged bytes регистрация
+выполнена один раз в process-scoped Bypass; worker/test не повторялись.
+
+Original g25 finalizer/FT134412814239189558→134412834951610942 завершён
+natural0/valid/allclosed/noforce2071.3174376с. Все10 Native/transport/readers
+полны. Span50/25пФ rs_hetero_s00..s09:classifier_accepted_before_test=true,
+diagnostic_evaluation=false,по317 окон/9510317 отсчётов. Test FP/FN этим
+статусом не предсказываются. Finalizer31215B
+SHA5c020f21295eeed28b442ed427322d0ad74d8de96b643c6040983b5493c760df.
+8 raw receipts33592B,manifest3461B
+SHAf6126d1f4edddf6ae95b9e0c993645e4c1129d6ab9a150f7c62b34db75c35670
+в Attempts/closed-p6-g25-finalizer429-evidence-01.
+
+Authority319 теперь terminal/execution_complete=true, но complete=false
+и scientific_matrix_complete=false сохраняются:300 полных численных
+родителей и10 partial g06. Original319 returns1 по объявленному контракту
+неполной численной матрицы; это не новый отказ модели.
+
+## Отказ original375 после закрытия319
+
+Original375 естественно завершён process_error1/valid/allclosed/noforce
+84804.4224902с,workerFT134411986942315849→134412835002344172.
+Сбор310 остановился при импорте отсутствующего плоского файла
+accounted-publication375-source-01/Analyze-Server15RobustnessBatch.py.
+Запись complete catalogue/publication не создавалась. Это неполный пакет
+метаданных сборщика; P6/Native/Train не повторяются. Ожидающие407/410
+сохраняют свои original kernel handles и сами закроются по прежним guards.
+
+14 raw receipts445837B,manifest5365B
+SHA84cd0d4fee6f4c6708b45c9a01e948f861b97ae7de8fa2f67ed6e119afc3e4a2
+в Attempts/closed-parent375-refused430-evidence-01, включая terminal319
+queue/owner иточные descriptor/policy375. Следующее действие — отдельная
+successor publication с полным импортным пакетом и неизменными проверками
+реальных310 родителей. Original375 и его пути не ремонтируются на месте;
+последующий handoff должен явно учитывать нового publisher.
