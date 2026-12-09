@@ -1,0 +1,115 @@
+{
+  "kind": "axone_P7_host_operational_source",
+  "schema_version": 1,
+  "phase": "common",
+  "root_commit": "e68163f7539016e2f25ba951833b9150b86b996f",
+  "bin_commit": "e50937f47115c93f33b42467507a0c8f917d328a",
+  "files": [
+    {
+      "name": "p7_host_control_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_host_control_operations.py",
+      "bytes": 39333,
+      "sha256": "26061272730d92207d2013b81764392079a6312662b278364c60dbd412b574a5"
+    },
+    {
+      "name": "test_p7_host_control_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_host_control_operations.py",
+      "bytes": 4509,
+      "sha256": "f709c66bc0b08cd64d0999d5a7c37717c0fa4470464a00b5c1188e7f134eec96"
+    },
+    {
+      "name": "test_p7_host_waiting_console.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_host_waiting_console.py",
+      "bytes": 3390,
+      "sha256": "13b2087c1c14a49a22ed29b43f4cd287207f0499695dec39c4bb1bcfdfe2b240"
+    },
+    {
+      "name": "test_p7_host_history_entry.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_host_history_entry.py",
+      "bytes": 1642,
+      "sha256": "b21bb9a81c0764faab7faf26efc387333a31dd17ee5ebef7477e1a50335c8bb4"
+    },
+    {
+      "name": "controller-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/controller-p7-host456.py",
+      "bytes": 249,
+      "sha256": "7d9f37e02ad524b2fb0a47bdfafd875115e82fccb17baec94092e1d8a0f41014"
+    },
+    {
+      "name": "aggregate-owner-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-owner-p7-host456.py",
+      "bytes": 248,
+      "sha256": "3bf9f1a9357f201fd86dda9ffbece4e636cfe6f1aba3c85a93e5a6e3fab2720a"
+    },
+    {
+      "name": "aggregate-reader-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-reader-p7-host456.py",
+      "bytes": 245,
+      "sha256": "b875380aa5d45b2c1076f61629d87b8c9c8a8664b6b56ec2acf096e19fdaacf8"
+    },
+    {
+      "name": "aggregate-p7-host456-04.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-p7-host456-04.py",
+      "bytes": 248,
+      "sha256": "ac600bffcb74b413006f716d3873ced35e396e0fa4ff33e45a3c4c9593f7233a"
+    },
+    {
+      "name": "prepare-p7-host456-04.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/prepare-p7-host456-04.py",
+      "bytes": 248,
+      "sha256": "c900d74822634763a7b3812ec3a2e7031bb87734f1bd26aa1c6948f98b189b41"
+    },
+    {
+      "name": "run-p7-host456-04.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/run-p7-host456-04.py",
+      "bytes": 246,
+      "sha256": "a3371b2705cd7ccfbdd8c16d3122b14085a6f05ad13a07b2945658f004dec29a"
+    },
+    {
+      "name": "read-p7-host456-04.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/read-p7-host456-04.py",
+      "bytes": 249,
+      "sha256": "2011e2bdc51126576d0a65b10830d2ea8988d04e51a150d39629dee24d7be1ba"
+    }
+  ],
+  "registration_tool": {
+    "name": "Register-AxoneOwnedPipeline.ps1",
+    "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+    "bytes": 3388,
+    "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+  },
+  "packs": [
+    {
+      "name": "host-root.pack",
+      "repository_path": "",
+      "bytes": 52329,
+      "sha256": "d9aa194363332b854ee032b8ef2673811626f6e218b8519ca47b3954db87b6de",
+      "finite_named_files": 12,
+      "descendant_trees": 5,
+      "objects": 19,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "host-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21449,
+      "sha256": "e83067ef49d98f4e1c5fe2b3189d21ddd99b0119194f7eb530188f4e0e6ca165",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-host-operational-admission-v4.json",
+  "policy_record": {
+    "bytes": 5743,
+    "sha256": "a8d8d75f1e0ee14610062be092dd6f975dbd12127180006566a8d57e07be045a"
+  },
+  "packet_verification": {
+    "bytes": 2067,
+    "sha256": "4bb86c011c785bdb99df253b578264979f16add29a43d88a3ad42f9d5cbacb37",
+    "name": "isolated-packet-verification.json"
+  }
+}
