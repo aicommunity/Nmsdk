@@ -1,3 +1,18 @@
+9.12.2026UTC: whole Store5 reader421/422 source-приёмка завершена
+как11 retained tests421+1 targeted422,без повторного full12-run.
+Initial421 negative: FileNotFoundError при263character fixture path и
+LongPathsEnabled0; source/model не выполнялись. Original owner/proof/log
+сохранены. На.15 DWORD0→1, без reboot/остановки/рестартов задач.
+Новый Python1564/FT134412622245044548 выполнил исходный target:
+natural0/valid/allclosed/noforce66.599с, production/test bytes неизменны.
+Generic10 primitives AST-identical; actual runtime397/artifacts read-only bound,
+SDK686 unchanged; Native/compiler/header audits не повторялись.
+Далее operational reader исходной closed417/418: external kernel witness,
+source/claim/runtime/capture/Job/JUnit5/capacity/twoinventories и все cases.
+Actual Store5/P7full/P8science/интеграция ещё не завершены.
+См. LongPathStoreReader422-20261209.ru.md.
+
+
 9.12.2026UTC: Store5 case-reader420 принят12/12 новых теста,
 natural0/valid/allclosed/noforce56.681с,producer6a9c3a1c0/Bin1ea7c2c6.
 Проверены full Cal/proposal/threshold image binding, точные six cold-copy
