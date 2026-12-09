@@ -5,6 +5,7 @@ frozen SDK, existing claim or original process is modified by this program.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -107,11 +108,20 @@ def source_inventory(policy,out):
 
 def source_manifest(policy):
     owner=bounded(policy['source_audit_owner']);proof=bounded(policy['source_audit_proof'])
+    descriptor=bounded(policy['source_audit_descriptor'])
+    identity=bounded(policy['source_audit_identity']);request=bounded(policy['source_audit_request'])
     job=owner['owned_job']
     assert owner['complete'] is True and owner['finished'] is True and proof['complete'] is True and proof['finished'] is True
     assert job['execution']=='completed' and job['validity']=='valid' and job['returncode']==0
     assert job['all_processes_closed'] is True and job['descendants_terminated'] is False
     assert owner['models_executed'] is False and proof['models_executed'] is False
+    assert job['job_name']==identity['job_name']==request['job_name']
+    assert job['process_times']['creation_filetime']==identity['creation_filetime']
+    assert int(job['process_times']['exit_filetime'])>int(identity['creation_filetime'])
+    assert request['entry']==dict(path=str(C/'transfer-closed-g23-427.py'),size=descriptor['entry_record']['bytes'],sha256=descriptor['entry_record']['sha256'])
+    assert request['arguments']==['--mode','source','--source-directory',str(C/'g23-transfer427-source-source-01'),'--worker']
+    assert request['memory_bytes']==512*MIB and request['maximum_processes']==16 and request['maximum_wall_seconds']==14400
+    assert request['python']['path']==identity['executable']==r'C:\Projects\nmsdk-axone-tools\python313-3.13.17\python.exe'
     assert {key:owner['verification'][key] for key in ('bytes','sha256')}=={key:policy['source_audit_proof'][key] for key in ('bytes','sha256')}
     assert {key:proof['inventory'][key] for key in ('bytes','sha256')}=={key:policy['source_inventory'][key] for key in ('bytes','sha256')}
     manifest=bounded(policy['source_inventory'],32*MIB)
@@ -122,8 +132,17 @@ def source_manifest(policy):
     return manifest
 
 
+def target_volume():
+    sdk=C.parent/'nmsdk-axone-sdks/686dbaf1';sys.path.insert(0,str(sdk))
+    path=sdk/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py'
+    spec=importlib.util.spec_from_file_location('closed_g23_original_volume_guard',path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    module.root_identity(D,'7d37d9df-beda-4bdd-9cc2-7068e364f154')
+
+
 def target_audit(policy,out):
     assert socket.gethostname().upper()=='AQUA3060'
+    target_volume()
     manifest=source_manifest(policy);assert not (D/'Experiments'/NAME/'result.json').exists()
     retained=D/'Reviews/closed-g23-transfer427-retained-01';assert not retained.exists()
     differences=[];matched=0
@@ -150,6 +169,7 @@ def target_audit(policy,out):
 
 def publish(policy,out):
     assert socket.gethostname().upper()=='AQUA3060'
+    target_volume()
     manifest=source_manifest(policy);incoming=D/'Reviews/closed-g23-transfer427-incoming-01'
     for name in ATTEMPTS:
         assert not (D/'Seals'/name/'pointer.archive.json').exists(),'already_finalized_no_publish_retry'
