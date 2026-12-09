@@ -50,3 +50,22 @@ origin. Его положительный результат не принима
 побайтово. Тяжёлые OBJ/EXE/source inventory/listing остаются на .15E;
 в Git только их точные ссылки, размеры и hashes. SDK448-03 не пересоздаётся.
 На момент объявления451 новый read-only audit ещё не исполнялся.
+
+Первый read-only451 зарегистрирован один раз: задача
+AX451-Read-Retained-Full-P7-Codegen-n15-01. Producer4273b65783ef26ee1ac1de65ea83e5d20747597c,
+Bin89a4dcb449a13dca602695937aaec5b0673e06ba. Source descriptor3548B
+SHA17d12b77ca26f1dda5e9a3753b762ca691ac6ad1447965d7e46e16310f5f311e;
+7 файлов/2 изолированно проверенных packs/6 Python AST на .15.
+Worker1948, FT134413153126008032,
+Job Local\AxoneWorker-78e4f033-bf0a-4fd3-9509-d8a2130fc0f0.
+На18:43:08UTC настоящий процесс с этой creation time подтверждён живым.
+Его8 новых mutation tests прошли, без пропусков; полный физический audit
+продолжается. Live snapshot не является положительным closed owner.
+Старые9/9 и compiler/Native не повторялись. Полная scientific P7 не начата.
+
+После реального закрытого audit требуется отдельный control successor:
+прежние p7_control_runtime_bridge/guard424–426 строго привязаны к build01,
+artifact412 и положительному composite-build proof. Их нельзя обходить
+вымышленным положительным proof исходного449. Новый route обязан принять
+именно naturally-closed artifact451 с явным отрицательным build origin,
+сохранить все проверки source/manifest/DLL/capture и настоящие1+10/aggregate.
