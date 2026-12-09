@@ -72,7 +72,11 @@ def audit_process_binding(process, identity, request, specification, runtime, *,
          'exact_native_gate')
     need(specification['process_limits'] == {key: native_limits[key] for key in ('memory_bytes', 'maximum_processes')} and
          specification['maximum_wall_seconds'] == native_limits['maximum_wall_seconds'] and
-         all(type(request[key]) is type(native_limits[key]) and request[key] == native_limits[key] for key in native_limits),
+         all(type(request[key]) is int and request[key] == native_limits[key]
+             for key in ('memory_bytes', 'maximum_processes')) and
+         type(request['maximum_wall_seconds']) in (int, float) and
+         math.isfinite(request['maximum_wall_seconds']) and
+         request['maximum_wall_seconds'] == native_limits['maximum_wall_seconds'],
          'declared_native_limits_preserved')
     need(windows(specification['source_root']) == windows(source_root) and
          windows(specification['runtime_manifest']) == windows(runtime_manifest_path) and
