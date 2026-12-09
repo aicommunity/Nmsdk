@@ -1,7 +1,7 @@
 # Git transport only. Full tree metadata permits a real sparse checkout without
 # reading excluded historical Docs blobs. Root files are part of cone checkout.
 function Export-P7ExecutionMetadata {
- param([string]$Repository,[string]$Commit,[string]$OutputPack,[string]$RepositoryPath='')
+ param([string]$Repository,[string]$Commit,[string]$OutputPack,[string]$RepositoryPath='',[string[]]$SparseScopes=@())
  $ErrorActionPreference='Stop'
  if($Commit -notmatch '^[0-9a-f]{40}$' -or (Test-Path -LiteralPath $OutputPack)){throw 'fresh SDK metadata packet'}
  $objects=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
@@ -16,12 +16,22 @@ function Export-P7ExecutionMetadata {
   if($line -notmatch '^\d+ (tree|blob|commit) ([0-9a-f]{40})\t'){throw 'SDK metadata record'}
   if($Matches[1] -eq 'tree'){if($objects.Add($Matches[2])){$treeCount++}}
  }
- $top=@(& git -C $Repository --work-tree=$Repository ls-tree $Commit)
- if($LASTEXITCODE){throw 'SDK root files'}
+ $parents=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+ $null=$parents.Add('')
+ foreach($scope in $SparseScopes){
+  if(!$scope -or $scope.Contains('\') -or $scope.StartsWith('/') -or ($scope.Split('/') -contains '..')){throw 'SDK sparse scope'}
+  $parts=$scope.TrimEnd('/').Split('/')
+  for($i=1;$i -lt $parts.Length;$i++){$null=$parents.Add(($parts[0..($i-1)] -join '/'))}
+ }
  $rootFiles=0
- foreach($line in $top){
-  if($line -notmatch '^\d+ (tree|blob|commit) ([0-9a-f]{40})\t'){throw 'SDK root record'}
-  if($Matches[1] -eq 'blob'){$null=$objects.Add($Matches[2]);$rootFiles++}
+ foreach($parent in $parents){
+  $selector=if($parent){$Commit+':'+$parent}else{$Commit}
+  $top=@(& git -C $Repository --work-tree=$Repository ls-tree $selector)
+  if($LASTEXITCODE){throw 'SDK cone ancestor files'}
+  foreach($line in $top){
+   if($line -notmatch '^\d+ (tree|blob|commit) ([0-9a-f]{40})\t'){throw 'SDK ancestor record'}
+   if($Matches[1] -eq 'blob'){$null=$objects.Add($Matches[2]);$rootFiles++}
+  }
  }
  $ids=@($objects|Sort-Object)
  if($ids.Count -gt 500000){throw 'bounded SDK metadata'}
@@ -39,7 +49,8 @@ function Export-P7ExecutionMetadata {
  return [ordered]@{name=[IO.Path]::GetFileName($OutputPack);repository_path=$RepositoryPath;
   bytes=(Get-Item -LiteralPath $OutputPack).Length;sha256=(Get-FileHash -LiteralPath $OutputPack).Hash.ToLowerInvariant();
   objects=$ids.Count;all_tree_objects_included=$true;tree_objects=$treeCount;root_files=$rootFiles;
-  metadata_object_ids_sha256=$digest;execution_snapshot_role=$(if($RepositoryPath){$RepositoryPath}else{'root'})}
+  metadata_object_ids_sha256=$digest;sparse_scopes=@($SparseScopes);cone_ancestor_blob_directories=@($parents|Sort-Object);
+  execution_snapshot_role=$(if($RepositoryPath){$RepositoryPath}else{'root'})}
 }
 
 function Confirm-P7ExecutionMetadata {
@@ -55,11 +66,14 @@ function Confirm-P7ExecutionMetadata {
   if($line -notmatch '^\d+ (tree|blob|commit) ([0-9a-f]{40})\t'){throw 'received SDK metadata record'}
   if($Matches[1] -eq 'tree'){$null=$objects.Add($Matches[2]);$types[$Matches[2]]='tree'}
  }
- $top=Invoke-SourcePacketGit $Receiver @('ls-tree',$Commit)
- foreach($line in $top.Split([char]10)){
-  if(!$line){continue}
-  if($line -notmatch '^\d+ (tree|blob|commit) ([0-9a-f]{40})\t'){throw 'received SDK root record'}
-  if($Matches[1] -eq 'blob'){$null=$objects.Add($Matches[2]);$types[$Matches[2]]='blob'}
+ foreach($parent in @($Expected.cone_ancestor_blob_directories)){
+  $selector=if($parent){$Commit+':'+$parent}else{$Commit}
+  $top=Invoke-SourcePacketGit $Receiver @('ls-tree',$selector)
+  foreach($line in $top.Split([char]10)){
+   if(!$line){continue}
+   if($line -notmatch '^\d+ (tree|blob|commit) ([0-9a-f]{40})\t'){throw 'received SDK ancestor record'}
+   if($Matches[1] -eq 'blob'){$null=$objects.Add($Matches[2]);$types[$Matches[2]]='blob'}
+  }
  }
  $ids=@($objects|Sort-Object)
  $digest=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::ASCII.GetBytes(($ids -join [char]10)+[char]10))).ToLowerInvariant()

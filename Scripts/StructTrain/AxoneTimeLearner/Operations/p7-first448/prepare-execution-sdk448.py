@@ -21,9 +21,9 @@ C=Path(r'C:\Projects\nmsdk-axone-control')
 D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 BASE=C.parent/'nmsdk-axone-sdks/686dbaf1'
 CACHE=C.parent/'nmsdk-axone-timelearner'
-OWN=C/'p7-sdk448-source-02'
-OWNER=C/'p7-sdk448-owner-02'
-OUT=D/'Reviews/p7-sdk448-02'
+OWN=C/'p7-sdk448-source-03'
+OWNER=C/'p7-sdk448-owner-03'
+OUT=D/'Reviews/p7-sdk448-03'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0',PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
 sys.path[:0]=[str(OWN),str(BASE)]
@@ -66,6 +66,7 @@ def declaration():
     assert (OWN/'sdk-protocol.json').read_bytes()==git(GIT,CACHE/'Bin','show',own['bin_commit']+':'+own['sdk_policy_workspace_path'])
     p=read(OWN/'sdk-protocol.json')
     assert p['kind']=='axone_independent_P7_execution_sdk' and p['schema_version']==1
+    assert p['source_epoch']==3
     assert p['compiler_allowed'] is p['models_allowed'] is p['old_SDK_mutation_allowed'] is False
     assert p['limits']==dict(memory_bytes=2*GIB,maximum_processes=16,maximum_wall_seconds=7200)
     return own,p
@@ -136,14 +137,20 @@ def measured_git_scope(repository,head,scopes=None):
         length=int(size);assert 0<=length<=64*MIB
         total+=length;count+=1
     if scopes is not None:
-        # Cone checkout includes ordinary root files in addition to directories.
-        top=git(GIT,repository,'ls-tree','-l','-z',head)
-        for item in top.split(b'\0'):
-            if not item:continue
-            header,name=item.split(b'\t',1);mode,kind,oid,size=header.decode().split()
-            if kind=='blob':
-                length=int(size);assert 0<=length<=64*MIB
-                total+=length;count+=1
+        # Cone checkout includes files in every parent, not only the root.
+        parents={''}
+        for scope in scopes:
+            parts=PurePosixPath(scope).parts
+            parents.update('/'.join(parts[:i]) for i in range(1,len(parts)))
+        for parent in sorted(parents):
+            selector=head+':'+parent if parent else head
+            top=git(GIT,repository,'ls-tree','-l','-z',selector)
+            for item in top.split(b'\0'):
+                if not item:continue
+                header,name=item.split(b'\t',1);mode,kind,oid,size=header.decode().split()
+                if kind=='blob':
+                    length=int(size);assert 0<=length<=64*MIB
+                    total+=length;count+=1
     return dict(commit=head,files=count,Git_blob_bytes=total,scopes=scopes)
 
 
@@ -223,7 +230,7 @@ def main():
     own=read(OWN/'source.json');assert record(__file__)==own['sdk_entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(complete=False,finished=False,models_executed=False,scientific_P7_admitted=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'p7-sdk448-job-02',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'p7-sdk448-job-03',
                          **read(OWN/'sdk-protocol.json')['limits']) as owned:
             job=owned.wait()
         state['owned_job']=job

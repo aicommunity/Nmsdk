@@ -83,3 +83,21 @@ Bin не начат, библиотеки/compiler/models не запускал�
 и подготовленный first411-source-02. First411-owner/job/build/admission
 по-прежнему ещё не исполнялись. Протоколыv2 не присваивают01 успеха и
 не повторяют compiler или модель. Actual02 ещё не зарегистрирован.
+## SDK448-02 отрицателен; полный cone ancestor set для03
+
+Task02 завершён до compiler:worker2836/creation134413113402068945/
+exit134413113624902603,process_error1/valid/allclosed/noforce22.304661с.
+Root и выбранныйBin scope извлечены,но строгийstatus показал34 удалённых
+файла в родительском Configs/SpikeSamples/StructTrain. Cone checkout требует
+эти обычные parent files наряду с root files. Исходный пакет содержал все
+6773+3211 tree/root objects,но не ancestor blobs,поэтому прежняя изолированная
+проверка этого дополнительного набора была недостаточна. УспехSDK02 не заявлен.
+Четырнадцать compact receipts в Attempts/negative-p7-sdk448-evidence-02.
+ИсходныеRoot320446d6/owner/proof остаются неизменными.
+
+03 включает обычные blob-файлы каждого родителя sparse scope в transport,
+полностью проверяет их тип/наличие/digest в isolated receiver до передачи
+и учитывает размеры в source plan. Новые SDK/source/owner/job/output03;
+first411-source03 подготовлен отдельно,first owner/job/build ещё не запускались.
+Рабочая чистота не ослабляется;посторонние каталоги,параметры,модели и
+compiler принятых сборок не меняются. Actual03 пока не зарегистрирован.

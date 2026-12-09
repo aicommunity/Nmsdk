@@ -20,7 +20,7 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 SDK = C.parent/'nmsdk-axone-sdks/686dbaf1'
 CACHE = C.parent/'nmsdk-axone-timelearner'
-OWN = C/'full-bound-p7411-source-02'
+OWN = C/'full-bound-p7411-source-03'
 OWNER = C/'full-bound-p7411-owner-01'
 OUT = D/'Reviews/full-bound-p7411-build-01'
 ADMISSION = D/'Reviews/full-bound-p7411-admission-01'
@@ -83,6 +83,7 @@ def declaration():
     assert (OWN/'protocol.json').read_bytes()==git(GIT,CACHE/'Bin','show',own['bin_commit']+':'+own['policy_workspace_path'])
     p=read(OWN/'protocol.json')
     assert p['kind']=='axone_actual_full_bound_P7_build_controller' and p['schema_version']==2
+    assert p['source_epoch']==3
     assert p['actual_build_allowed'] is p['compiler_allowed'] is True
     assert p['models_allowed'] is p['scientific_P7_admitted'] is False
     assert p['limits']==dict(memory_bytes=6*1024**3,maximum_processes=16,maximum_wall_seconds=7200)
@@ -114,9 +115,9 @@ def declaration():
 
 
 def installed_sdk(own,p,execution):
-    owner_path=Path(p['execution_sdk_owner_path']);assert owner_path==C/'p7-sdk448-owner-02/result.json'
+    owner_path=Path(p['execution_sdk_owner_path']);assert owner_path==C/'p7-sdk448-owner-03/result.json'
     owner=read(owner_path);assert owner['finished'] and owner['complete'] and natural(owner['owned_job'])
-    proof=bound(owner['verification']);identity=read(C/'p7-sdk448-job-02/owned-process.json')
+    proof=bound(owner['verification']);identity=read(C/'p7-sdk448-job-03/owned-process.json')
     assert owner['owned_job']['process_times']['creation_filetime']==identity['creation_filetime']
     assert owner['owned_job']['job_name']==identity['job_name']
     assert proof['finished'] and proof['complete'] and proof['producer_root']==own['root_commit'] and proof['bin_commit']==own['bin_commit']
@@ -126,7 +127,7 @@ def installed_sdk(own,p,execution):
     selected_functions(OWN/'prepare-execution-sdk448.py',('physical_inventory',))
     assert physical_inventory(execution,2*1024**3)==inventory
     refs=[dict(path=str(owner_path),**record(owner_path)),owner['verification'],proof['working_inventory'],
-          dict(path=str(C/'p7-sdk448-job-02/owned-process.json'),**record(C/'p7-sdk448-job-02/owned-process.json'))]
+          dict(path=str(C/'p7-sdk448-job-03/owned-process.json'),**record(C/'p7-sdk448-job-03/owned-process.json'))]
     return refs,inventory
 
 
