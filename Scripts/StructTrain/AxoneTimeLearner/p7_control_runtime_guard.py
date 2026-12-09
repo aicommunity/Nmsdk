@@ -148,7 +148,30 @@ def postflight(spec, before, execution_reference, io, *, aggregate_readback):
     execution_ref = artifacts.ref(execution_reference,D/'Seals'/(family+'-execution-01')/'pointer.archive.json')
     pointer = io.bound(execution_ref)
     need(pointer['attempt_relative'] == 'Experiments/'+family+'-execution-01', 'execution_pointer_scope')
+    execution = D/pointer['attempt_relative']
+    report = io.json(str(execution/'result.json'))
+    need(set(report['cases']) == set(bridge.CASES), 'execution_all_cases')
+    controls = {};pointers = [];documents = [(str(execution/'result.json'),report)]
+    for case in bridge.CASES:
+        suffix = 's0' if case == 'serial_0' else 'p'+case.split('_')[1]
+        attempt = family+'-'+suffix+'-01'
+        ref = artifacts.ref(report['cases'][case]['native_pointer'],D/'Seals'/attempt/'pointer.archive.json')
+        native = io.bound(ref)
+        pointers.append((ref,native))
+        need(native['attempt_relative'] == 'NativeChecks/'+attempt, 'native_pointer_scope')
+        gate = D/native['attempt_relative']
+        manifest = io.json(str(gate/'runtime.json'))
+        boundary = io.json(str(gate/'native-gate/process/boundary-loaded-files.json'))
+        loaded = io.json(str(gate/'native-gate/process/loaded-files.json'))
+        documents += [(str(gate/'runtime.json'),manifest),
+            (str(gate/'native-gate/process/boundary-loaded-files.json'),boundary),
+            (str(gate/'native-gate/process/loaded-files.json'),loaded)]
+        bridge.captured_files(ctx,manifest,ctx['runtime_inventory'],boundary,loaded)
+        for row in [*boundary,*loaded]:io.hash_bound(dict(path=row['path'],bytes=row['size'],sha256=row['sha256']))
+        controls[case] = dict(manifest=manifest,inventory=io.runtime(str(D/'Runtime'/attempt)),boundary=boundary,loaded=loaded)
+    binding = bridge.all_controls(ctx,controls)
     # This callback must be the frozen full aggregate readback, not a summary loader.
+    # It seals the same actual observations after the extra role/content checks.
     aggregate = aggregate_readback(Path(str(D)),Path(execution_ref['path']))
     need(aggregate['kind'] == 'axone_robustness_window_control_analysis' and all(aggregate[key] is True for key in (
         'analysis_complete','group_execution_accepted_for_P7_control','independent_group_audit_complete',
@@ -162,24 +185,8 @@ def postflight(spec, before, execution_reference, io, *, aggregate_readback):
         all(aggregate[key] is False for key in ('models_executed','training_performed','calibration_performed',
                                               'scientific_group_execution_accepted','runtime_execution_authorized')),
         'real_complete_independent_aggregate')
-    execution = D/pointer['attempt_relative']
-    report = io.json(str(execution/'result.json'))
-    need(set(report['cases']) == set(bridge.CASES), 'execution_all_cases')
-    controls = {}
-    for case in bridge.CASES:
-        suffix = 's0' if case == 'serial_0' else 'p'+case.split('_')[1]
-        attempt = family+'-'+suffix+'-01'
-        ref = artifacts.ref(report['cases'][case]['native_pointer'],D/'Seals'/attempt/'pointer.archive.json')
-        native = io.bound(ref)
-        need(native['attempt_relative'] == 'NativeChecks/'+attempt, 'native_pointer_scope')
-        gate = D/native['attempt_relative']
-        manifest = io.json(str(gate/'runtime.json'))
-        boundary = io.json(str(gate/'native-gate/process/boundary-loaded-files.json'))
-        loaded = io.json(str(gate/'native-gate/process/loaded-files.json'))
-        bridge.captured_files(ctx,manifest,ctx['runtime_inventory'],boundary,loaded)
-        for row in [*boundary,*loaded]:io.hash_bound(dict(path=row['path'],bytes=row['size'],sha256=row['sha256']))
-        controls[case] = dict(manifest=manifest,inventory=io.runtime(str(D/'Runtime'/attempt)),boundary=boundary,loaded=loaded)
-    binding = bridge.all_controls(ctx,controls)
+    need(all(io.bound(ref) == value for ref,value in pointers) and
+         all(io.json(path) == value for path,value in documents), 'control_metadata_changed_during_aggregate')
     need(preflight(spec,io) == before and io.bound(execution_ref) == pointer, 'inputs_changed_during_postflight')
     return dict(kind='axone_P7_artifact_bound_control_readback',schema_version=1,complete=True,
         artifact_bound_control_accepted=True,execution_reference=copy.deepcopy(execution_ref),runtime_bridge=binding,

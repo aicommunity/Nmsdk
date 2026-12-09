@@ -1,3 +1,22 @@
+Попытка425-01 отрицательна ДО всех tests: process_error1/valid/allclosed/
+noforce29.370624с,worker14520 FT134412656477620501→134412656770254154.
+Ошибочно объявлен путь cache ...ready-release01; реальная существующая
+папка ...ready-release-01 подтверждена metadata чтением. Compiler_record
+не нашёл CMakeCache.txt; compiler/EXE/Native/model не запускались.
+Полный отказ/source/owner/proof сохранены, ни один из21 tests не исполнился.
+Proof2002B SHA792c061740463861cceb279f43c4698cd5aeb3318048babb2504c4709360a46c.
+9raw receipts7483B;manifest3756B
+SHA6ec370c28f53ba08a99d5ffb0fbeebbe855e8836f18afc92ea8e4ed67138d3a4.
+
+Source02 исправляет только квалификационный путь и усиливает postflight:
+extra runtime bridge/captures читаются перед единственным полным independent
+aggregate; после него снова связываются все11 pointer и33 capture/manifest
+документа плюс execution result. Изменение metadata во время aggregate
+отклоняется отдельным новым test. Поэтому source02 объявляет22 ранее
+не выполненных теста и реальное metadata чтение существующего compiler/
+CMake info, без запуска compiler. Original01 не редактируется.
+Настоящие411/412/1+10 этим не выполнены, caller ещё нужен.
+
 # Физическая проверка runtime до и после первого P7 1+10
 
 Разработка425,9.12.2026UTC. Ни actual411/412, ни контроль1+10 этим

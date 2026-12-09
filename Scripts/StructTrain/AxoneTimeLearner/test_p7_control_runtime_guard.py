@@ -221,6 +221,15 @@ class P7ControlRuntimeGuardTests(unittest.TestCase):
         def changed(*unused):io.corpus_inventory=dict(io.corpus_inventory,source_bytes=999);return aggregate
         with self.assertRaises(ValueError):guard.postflight(spec,before,ref,io,aggregate_readback=changed)
 
+    def test_control_capture_cannot_change_while_independent_aggregate_runs(self):
+        spec,io,before,ref,aggregate=closed_controls()
+        def changed(*unused):
+            path=next(p for p in io.docs if p.endswith('-p9-01\\native-gate\\process\\loaded-files.json'))
+            io.docs[path][-1]['sha256']='0'*64
+            return aggregate
+        with self.assertRaisesRegex(ValueError,'metadata_changed_during_aggregate'):
+            guard.postflight(spec,before,ref,io,aggregate_readback=changed)
+
     def test_physical_adapter_hashes_real_file_and_rejects_changed_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'input.json';raw=b'{"value":1}';path.write_bytes(raw)
