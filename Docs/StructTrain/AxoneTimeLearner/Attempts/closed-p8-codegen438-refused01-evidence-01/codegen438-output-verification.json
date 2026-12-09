@@ -1,0 +1,13 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\compile-p8-evaluation438.py\", line 245, in worker\n    own, policy = declaration(); result = build(own, policy, state); state.update(result)\n                  ~~~~~~~~~~~^^\n  File \"C:\\Projects\\nmsdk-axone-control\\compile-p8-evaluation438.py\", line 86, in declaration\n    assert git(GIT, CACHE, 'rev-parse', own['root_commit']+':'+module).decode().strip() == commit\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-evaluation438-source-01\\native_test_extension.py\", line 58, in git\n    return subprocess.check_output(\n           ~~~~~~~~~~~~~~~~~~~~~~~^\n        [str(executable), '--no-optional-locks', '-c', 'gc.auto=0',\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         '-c', 'maintenance.auto=false', '-C', str(repository),\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         '--work-tree='+str(repository), *arguments], creationflags=0x08000000)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 473, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\Common7\\\\IDE\\\\CommonExtensions\\\\Microsoft\\\\TeamFoundation\\\\Team Explorer\\\\Git\\\\cmd\\\\git.exe', '--no-optional-locks', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-C', 'C:\\\\Projects\\\\nmsdk-axone-timelearner', '--work-tree=C:\\\\Projects\\\\nmsdk-axone-timelearner', 'rev-parse', '3e5b21c419feec00f8b8aaea1c1f2296ad95c112:Libraries/Nmsdk-PulseLib']' returned non-zero exit status 128.\n",
+  "finished": true,
+  "models_executed": false,
+  "new_executable_linked": false,
+  "old_builds_repeated": false,
+  "scientific_P8_accepted": false,
+  "source_syntax_repeated": false,
+  "successful_new_codegen_must_not_be_repeated_for_metadata": false,
+  "test_bodies_executed": false
+}
