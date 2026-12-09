@@ -1,3 +1,5 @@
+Срез453:preflight452 принят10/10 natural0/56.13с; control452 отказал до создания worker из-за cap128>64, Native не стартовал. Новый профиль453 использует64 outer/child, сохраняет10 параллельных Native и прежние10 source cases; нужны2 новых budget checks с настоящим inert Job и полный control. См. P7SupportedControlBudget453-20261209.ru.md.
+
 Срез452:completion-02 принят natural0/allclosed/noforce104.05с, прежний runtime fingerprint сохранён, отказы449/451 остаются отрицательными. Подготовлен реальный recovered control1+10 с10 новыми source-role checks и отдельными4 фазами; новый preflight/Native ещё не выполнены. См. P7RecoveredControl452-20261209.ru.md.
 
 Срез452:451 reader закрыт отрицательно417.86с после сохранения runtime: ошибочный ключ в итоговом return. Подготовлен отдельный completion-02, сохраняющий оба отказа449/451, повторяющий физический audit без compiler/Native/старых8 tests и без записи старых документов. См. P7ArtifactReceiptCompletion452-20261209.ru.md.
