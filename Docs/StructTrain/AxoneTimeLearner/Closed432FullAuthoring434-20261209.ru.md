@@ -1,7 +1,7 @@
 # Полное source authoring P7 после принятого каталога432
 
 Actual434-01 закрыт отрицательно до чтения родителей; исправленная02
-подготовлена с полной проверкой Git transport. Модельных повторов нет.
+зарегистрирована после полной проверки Git transport. Модельных повторов нет.
 
 434 формирует все35601 конфигов исходной проекции:310 родителей,
 16740 партий/1674 группы и11 control aliases. Используется настоящий432,
@@ -68,3 +68,23 @@ descendant tree/blob объекты через ls-tree -r -t. Confirm-GitSourceP
 Это проверка Git-транспорта,не исполнение проекта/тестов/экспериментов.
 Она выполняется до передачи ивключается в source descriptor02. Старые
 frozen SDK/cache/alternates не исправляются. Исходный metadata отказ сохранён.
+
+## Проверенный transport и регистрация02
+
+Пять scope sets проверены в изолированных bare receivers:
+2741 объектов актуального ROOT scope,11 qualified407,9 materializer394,
+236 accepted373 и1096 Bin. Все selected tree/blob/commit доступны без
+remotes/alternates/lazy fetch. Transport proof2631B
+SHAd0012bd6f03e87f015623d8da8a96d461143a93f2ce8d14098d4137247dba358
+сохраняется в Attempts/author434-isolated-transport-02. Project code/tests,
+сборки иэксперименты при этой Git-проверке не выполнялись.
+
+AX434-Author-Full-P7-From-Closed432-n15-02 зарегистрирован один раз,
+producer746171d0de46eba27c8c367fe99273c4753fc139,
+Bin0132b37421544ea1f650c7c05c2cb4e25d73e745.
+Descriptor4997B SHAc6cc75320093248a36b88253496004b30273f32ea4cca8e35495a8ce11b363be.
+Parent10552/FT134412908099472341,worker9052/FT134412908101491643,
+Job Local/AxoneWorker-103b89a4-d6ee-4f10-a6e5-98f65fa92902.
+В11:54:36UTC worker подтверждён живым по kernel PID+FILETIME.
+Финальных owner/proof/publication ещё нет;35601 configs иscientificP7
+завершёнными не объявляются. Исходный434-01 не перезапускался/не менялся.
