@@ -120,6 +120,21 @@ def save(path, value):
     with Path(path).open('xb') as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())
 
 
+def import_packets():
+    import hashlib
+    path=OWN/'source.json';need(0<path.stat().st_size<=1024**2,'packet_descriptor_bound')
+    own=json.loads(path.read_bytes());need(own['kind']=='axone_P7_host_operational_source','packet_kind')
+    git=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
+    for row in own['packs']:
+        need(row['repository_path'] in ('','Bin') and Path(row['name']).name==row['name'],'packet_scope')
+        packet=OWN/row['name'];need(0<packet.stat().st_size<=1024**2,'packet_bound')
+        need(packet.stat().st_size==row['bytes'] and hashlib.sha256(packet.read_bytes()).hexdigest()==row['sha256'],'packet_bytes')
+        with packet.open('rb') as stream:
+            value=subprocess.run([str(git),'-C',str(CONTROL.parent/'nmsdk-axone-timelearner'/row['repository_path']),
+                'index-pack','--stdin'],stdin=stream,capture_output=True,timeout=120,creationflags=0x08000000)
+        need(value.returncode==0,'packet_import')
+
+
 def locations(phase):
     need(phase in PHASES,'known_phase');stem='p7-host-control456-'+phase
     return CONTROL/(stem+'-owner-01'),CONTROL/(stem+'-job-01'),DATA/'Reviews'/(stem+'-01')
@@ -416,6 +431,7 @@ def phase_worker(phase):
     state=dict(phase=phase,complete=False,finished=False,compiler_executed=False,
                models_executed=False if phase!='control' else None,scientific_P7_admitted=False)
     try:
+        import_packets()
         p,binding=source_binding();base=base_preflight(p);plan=plan_for(binding,base)
         state.update(source_binding=binding,preflight=base['before'],plan=plan,
                      retained453_source_qualification=base['retained_source_tests'],old_suites_repeated=False)
