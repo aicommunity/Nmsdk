@@ -150,7 +150,7 @@ def packet_binding():
     return dict(kind='axone_P7_actual_host_profile_binding', schema_version=1,
                 resource_profile=copy.deepcopy(PROFILE), root_commit=own['root_commit'], bin_commit=own['bin_commit'],
                 policy_record=record(policy_path), source_descriptor=record(OWN/'source.json'),
-                actual_source_records=records, base_algorithm_blobs=copy.deepcopy(BASE),
+                actual_source_records=records, base_algorithm_blobs={k:list(v) for k,v in BASE.items()},
                 frozen_sdk_unchanged=True, automatic_native_retry_allowed=False,
                 standalone_runtime_authorization=False, scientific_P7_admitted=False)
 
