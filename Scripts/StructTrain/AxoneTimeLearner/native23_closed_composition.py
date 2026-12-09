@@ -89,10 +89,13 @@ def safe_member(value):
     return path
 
 
-def audit_cases(policy, file_names, load_json, load_csv, junit, *, native_runtime_profile=False):
+def audit_cases(policy, file_names, load_json, load_csv, junit, *, native_runtime_profile=False,
+                unbound_cal_tree=False):
     """Names are relative to native-gate/native, from the verified full inventory."""
     declaration(policy)
     need(type(native_runtime_profile) is bool, 'native_runtime_profile')
+    need(type(unbound_cal_tree) is bool and (not unbound_cal_tree or native_runtime_profile),
+         'unbound_cal_tree_scope')
     need(type(file_names) is list and len(set(file_names))==len(file_names) and
          callable(load_json) and callable(load_csv), 'artifact_roster')
     by_case = {name:[] for name in EXPECTED}
@@ -113,6 +116,7 @@ def audit_cases(policy, file_names, load_json, load_csv, junit, *, native_runtim
         original = rows[0] if len(rows)==1 else None
         row = dict(test_id=full_name, original_junit=original,
                    actual_file_count=len(files), physical_reading_complete=False,
+                   available_evidence_reading_complete=False,
                    native_assertion_passed=original['passed'] if original else None)
         prefix = suite+'/'+name+'/'
         try:
@@ -122,11 +126,13 @@ def audit_cases(policy, file_names, load_json, load_csv, junit, *, native_runtim
                                physical_model_observations_available=False)
             elif suite==SUITES[1]:
                 options = dict(soma_channels=2,bind_soma_images=True) if native_runtime_profile else {}
+                if unbound_cal_tree:options['composite_revision'] = True
                 reading = audit_native_cal_case(name,files,lambda f:load_json(prefix+f),**options)
             else:
                 options = dict(native_delay_rounding=True) if native_runtime_profile else {}
                 reading = audit_case(name,files,lambda f:load_json(prefix+f),lambda f:load_csv(prefix+f),**options)
-            row.update(reading=reading,physical_reading_complete=reading['complete'])
+            row.update(reading=reading,available_evidence_reading_complete=reading['complete'],
+                       physical_reading_complete=reading['complete'] and reading.get('physical_binding_complete',True))
         except (ValueError, KeyError, TypeError, IndexError, OSError, ArithmeticError) as error:
             row['physical_reading_error'] = type(error).__name__+': '+str(error)
         # A missing JUnit case is not "not executed" merely because it has no files.
@@ -140,6 +146,7 @@ def audit_cases(policy, file_names, load_json, load_csv, junit, *, native_runtim
     physical = not unassigned and all(row['physical_reading_complete'] for row in results)
     controls = all(row['own_control_expectations_met'] is True for row in results if row['test_id'].split('.')[0]==SUITES[2])
     return dict(complete=True, accounting_complete=True, cases=results, declared_cases=23,
+                available_evidence_reading_complete=all(row['available_evidence_reading_complete'] for row in results),
                 original_cpp_assertions_all_passed=all_cpp, physical_reading_complete=physical,
                 own_feedback_controls_all_met=controls, unassigned_artifacts=sorted(unassigned),
                 all_case_expectations_met=all_cpp and physical and controls,

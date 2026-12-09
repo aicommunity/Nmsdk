@@ -66,8 +66,9 @@ def audit_soma_count(snapshot, channels):
     need(somas == {'$.Soma'+str(i+1) for i in range(channels)}, 'native_cal_physical_soma_nodes')
 
 
-def audit_threshold_edits(summary, observations, *, soma_channels=None):
+def audit_threshold_edits(summary, observations, *, soma_channels=None, composite_revision=False):
     """Verify actual physical before/after model images, including NoGap peers."""
+    need(type(composite_revision) is bool, 'native_cal_revision_scope')
     edits = summary['threshold_edits']
     recipients = summary['recipients']
     need(type(edits) is list and type(observations) is list and observations, 'native_cal_edit_roster')
@@ -102,12 +103,26 @@ def audit_threshold_edits(summary, observations, *, soma_channels=None):
         node['parameters']['Threshold'] = copy.deepcopy(before_parameter)
         need(restored == before['model'], 'native_cal_changed_more_than_threshold')
         # Frozen Native23 has two Characterization inputs, then whole passes.
-        need(models[:2] == [before['sha256']]*2 and
-             all(v == after['sha256'] for v in models[2:]), 'native_cal_edit_observation_binding')
+        if composite_revision:
+            # Native observations hash {tree, receiver, frequency_hz}, not the
+            # receiver alone. This archive did not persist the tree fingerprint.
+            # Check only the available temporal invariants; do not claim that
+            # they independently bind either image to the composite digest.
+            need(len(models) >= 4 and models[:2] == [models[0]]*2 and
+                 all(value == models[2] for value in models[2:]) and
+                 ((models[0] == models[2]) == (before['sha256'] == after['sha256'])),
+                 'native_cal_composite_revision_sequence')
+        else:
+            need(models[:2] == [before['sha256']]*2 and
+                 all(v == after['sha256'] for v in models[2:]), 'native_cal_edit_observation_binding')
     return dict(complete=True, actual_threshold_edits=len(edits),
                 physical_receiver_images_checked=len(edits)*2,
                 only_declared_threshold_parameter_changed=True,
                 unchanged_inactive_recipient_hashes_checked=True,
+                independent_image_to_observation_revision_binding=not composite_revision,
+                physical_binding_complete=not composite_revision,
+                observation_revision_scope='tree_receiver_frequency' if composite_revision else 'receiver',
+                missing_binding_inputs=['persisted_tree_fingerprint'] if composite_revision else [],
                 whole_tree_physical_images_available_in_this_fixture=False)
 
 
@@ -121,7 +136,8 @@ def mutation_requests(ordinal, *, soma_channels=4):
             for r in declaration['recipients']]
 
 
-def audit_native_cal_case(case_name, file_names, load_json, *, soma_channels=4, bind_soma_images=False):
+def audit_native_cal_case(case_name, file_names, load_json, *, soma_channels=4, bind_soma_images=False,
+                         composite_revision=False):
     """Read exactly one frozen case; load_json receives a safe relative filename."""
     need(type(case_name) is str and callable(load_json), 'native_cal_case')
     names = set(file_names)
@@ -156,9 +172,11 @@ def audit_native_cal_case(case_name, file_names, load_json, *, soma_channels=4, 
         windows[match.group(1)] = load_json(name)
     result = audit_series_characterization(summary, windows, declaration)
     edits = audit_threshold_edits(summary, result['observations'],
-                                  soma_channels=soma_channels if bind_soma_images else None)
+                                  soma_channels=soma_channels if bind_soma_images else None,
+                                  composite_revision=composite_revision)
     # Keep compact scientific outcomes without returning the full frame matrices.
     return dict(complete=True, case=case_name, evidence_scope='complete_cal_series',
+                available_evidence_reading_complete=True, physical_binding_complete=not composite_revision,
                 saved_joint_windows=result['windows'], full_frames_read=result['full_frames_read'],
                 receivers=result['receivers'], recipient_decisions=result['recipient_decisions'],
                 all_journal_digests_checked=result['all_journal_digests_checked'],
