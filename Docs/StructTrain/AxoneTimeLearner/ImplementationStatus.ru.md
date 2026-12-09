@@ -1,3 +1,10 @@
+Срез9.12.2026UTC00:51:source preparation actual410 завершена,
+3318файлов/33031432B, CPP9 bridge принят. Те же14896/5392 живы;
+original407 marker отсутствует, derivative ещё не создавался.
+Actual410 ожидает original407; повторная регистрация запрещена.
+См. ClosedP7Projection410-20261209.ru.md.
+
+
 Срез9.12.2026UTC:после15/15 source квалификации actual metadata controller410
 зарегистрирован один раз, parent14896/FT134412506495015504,worker5392/
 FT134412506521946539. Источник2a4bc136b/Bin8efb7458, код идентичен квалификации,
