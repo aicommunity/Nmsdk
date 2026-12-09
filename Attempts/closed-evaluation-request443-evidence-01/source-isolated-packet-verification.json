@@ -1,0 +1,66 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "c8666a01d60e6d53c113dbbb5bc85903589edf62",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner"
+      ],
+      "verified_selected_objects": 2528,
+      "blobs": 2323,
+      "trees": 204,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "297733cd6c6096d13de587126f00c08f66d99398",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/p8_common_input_panels.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_independent_evaluation.py"
+      ],
+      "verified_selected_objects": 7,
+      "blobs": 2,
+      "trees": 3,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "112ae76f7060d37495817857adb3788f85b68e6f",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py"
+      ],
+      "verified_selected_objects": 6,
+      "blobs": 1,
+      "trees": 3,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "63628554db5936b347259e32b4814b0465d102c8",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-native-evaluation-request-bridge-source-v1.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/common-input-panels-v1",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/independent-evaluation-source-v1"
+      ],
+      "verified_selected_objects": 820,
+      "blobs": 808,
+      "trees": 10,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

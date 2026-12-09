@@ -1,0 +1,106 @@
+{
+  "auxiliary": {
+    "entire_job_closure_still_required": true,
+    "kind": "axone_compiler_auxiliary_lifecycle",
+    "observation": {
+      "all_nonconsole_auxiliaries_closed_naturally": true,
+      "console_hosts_deferred_to_enclosing_owned_worker": [
+        {
+          "creation_filetime": "134412998566954436",
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "pid": 16828
+        }
+      ],
+      "entire_job_closure_still_required": true,
+      "identity_query_errors": [],
+      "observed_nonconsole_auxiliary_identities": [
+        {
+          "creation_filetime": "134412998929168010",
+          "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "pid": 2168
+        }
+      ],
+      "processes_terminated_by_this_helper": false
+    },
+    "operation_completed": true,
+    "processes_terminated_by_this_scope": false
+  },
+  "base_sdk_unchanged": true,
+  "bin_commit": "ca7760f01e8b71975e89c7cfc5a6f8edfe826ca2",
+  "carried438_objects": 92,
+  "carried_inputs_unchanged": true,
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "compiled_objects": {
+    "decoder": {
+      "compile_result": {
+        "response": {
+          "bytes": 2272,
+          "sha256": "2b8103be6e9e03ffc4630defe6f3a194c95eaf0f5b3290b053f7203948b1b409"
+        },
+        "returncode": 0
+      },
+      "compiler": {
+        "bytes": 851936,
+        "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+      },
+      "object": {
+        "bytes": 4626853,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\decoder.obj",
+        "sha256": "79734322f97344d70c66e54c61a538f7b9724272f2b5da301e8a1d991467a8f8"
+      },
+      "source": {
+        "bytes": 4763,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\source\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneArborEvaluationDecoder.cpp",
+        "sha256": "79abad32086f3f204fb2ef01bf7c6f6f62748c37cb08462965949cafc0a6e5b6"
+      }
+    },
+    "native": {
+      "compile_result": {
+        "response": {
+          "bytes": 3426,
+          "sha256": "4a1785fba0a78b997b746bbb523024dddf96f980b082496319d3c2f2a64450b7"
+        },
+        "returncode": 0
+      },
+      "compiler": {
+        "bytes": 851936,
+        "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+      },
+      "object": {
+        "bytes": 4952240,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\decoder-tests.obj",
+        "sha256": "42743a800280b1df712a5e68ae0f179f82b02b4439eb426e47f359291ae19574"
+      },
+      "source": {
+        "bytes": 4138,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneArborEvaluationDecoder.cpp",
+        "sha256": "3ebb8997b33eb398912fc6c0d08d9a4aedb7f6206e819e49e29037570f1339e6"
+      }
+    }
+  },
+  "compiled_units": 2,
+  "compiler_executed": true,
+  "complete": true,
+  "consumed_headers_rechecked": true,
+  "executable": {
+    "bytes": 34379264,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+    "sha256": "69a3c72fca70a7ad2560b213d187b1104fb07a2e6ba8f96f812339ff1e462440"
+  },
+  "finished": true,
+  "initial_resource_admission": {
+    "available_physical_bytes": 25873989632,
+    "disk_free_bytes": 1673963663360,
+    "required_disk_with_reserve_bytes": 35433480192,
+    "required_memory_with_reserve_bytes": 8589934592
+  },
+  "kind": "axone_P8_evaluation_decoder_first_codegen_result",
+  "linked_required_tests": 6,
+  "models_executed": false,
+  "new_executable_linked": true,
+  "old438_or394_objects_recompiled": false,
+  "producer_root": "297733cd6c6096d13de587126f00c08f66d99398",
+  "pulse_commit": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+  "scientific_P8_accepted": false,
+  "test_bodies_executed": false
+}
