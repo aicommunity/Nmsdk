@@ -1,3 +1,5 @@
+9.12.2026UTC: WholeP8 codegen43802 принятnatural0/1057.326с;artifact439 принятnatural0/48.704с,все640 source Git blobs/2objects/90carried/headers/assets/backend. Новый runtimeFP5bbac877...,27 linked IDs,телtests ещё нет. 21terminal raw receiptsвGit. Следом Native27 protocol/preflight/actual/readback;P7/434/436 продолжаются,scientific400/интеграция остаются.
+
 9.12.2026UTC: Подготовленartifact admission439 дляnew43802:query-only ожиданиеpublisher17016,затемnatural wholeJob,2objects/90carried,полныеGit/header bytes,backend/assets/qt.conf/newfingerprint. Actual439 ещё не зарегистрирован;27 bodies/scientific400/P7 ещё не исполняются. См. P8IndependentEvaluationArtifacts439-20261209.ru.md.
 
 9.12.2026UTC: Actual P8 codegen438-02 выполнил2 новыхTU0/link0/list27 безтелtests,старые90objects394 переиспользованы. Worker8608 жив иожидаетсвоихcompiler auxiliaries;whole acceptance/runtime admission/actual27 ещё нет. 17raw metadata497502B сохранены отдельно. P7/434/436 live,полнаяscience/интеграция остаются. См. P8IndependentEvaluationCodegen438-20261209.ru.md.

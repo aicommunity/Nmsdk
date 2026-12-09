@@ -101,3 +101,19 @@ SHA019ccb7d540898dd16900c42b52971bd142d1133599d4278e42ebdf3d666c1ba
 Старые438-01/429-03 отрицательны. Последующие terminal receipts сохраняются
 отдельно. Source434/9052 иderivative436/6740 подтверждены живыми13:05UTC.
 P7/16740,actual27/scientificP8/интеграция/научный отчёт ещё обязательны.
+
+## Whole43802 принят после естественного закрытия
+
+Worker8608/FT134412950277752537→134412960851168323,
+natural0/valid/allclosed/noforce1057.326493700035с.
+Оба новыхcompile0/link0/list27 приняты вwholeJob;старые90objects394
+переиспользованы. Compiler auxiliaries закрылись естественно,без остановки
+чужих илисобственныхпроцессов. Ни27 bodies,ниNModel/Train/Cal/Test не было.
+11 новыхterminal receipts43824B,manifest4305B
+SHA4bbc55d7f120f41e9468a1626d490b483a4371fde8d4fcfc626017895c91b98e
+в Attempts/closed-p8-codegen438-evidence-02. Предыдущийlive snapshot
+не переписан;438-01 precompiler negative также сохранён.
+
+Следующее439 artifact admission отдельно принято;новыйruntime fingerprint
+5bbac87777f410915a5cd71c52813694524810d43fc5464444ef78e260154b7d.
+Тела27 тестов иscientificP8 остаются следующимотдельнымисполнением.
