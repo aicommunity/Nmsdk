@@ -1,3 +1,18 @@
+9.12.2026UTC: закрытая g23 восстановлена только передачей .8→.15.
+9760файлов/2134244135B проверены; все1804 ранее скопированных совпали,
+повреждённых копий0. Source/target/publisher OwnedJobs natural0/allclosed/
+noforce. scp -3 не сохранял научные данные на локальный диск. Полные
+inventories совпали; original result.json опубликован последним атомарно.
+Изначальный319 без restart запустил штатный finalizer17992/
+FT134412740314296584. Все10 native_accounted/transport_audit_complete=true,
+native seals10, independent reading ещё идёт. P6 full пока270+10partial+
+30pending; Native/Train/Cal/Test не повторялись. Credentials/Y/SDK не меняли.
+Код/protocols v1/v2 и28 technical receipts сохранены, heavy inventory/
+observations только на серверах. См. ClosedG23Transfer427-20261209.ru.md.
+Далее original g23 reading, g24/g25, publication375→407→410, actual411/412/
+426 1+10/16740, scientificP8 и интеграция.
+
+
 9.12.2026UTC: P7 bound control caller426 принят21/21 новых tests,
 natural0/valid/allclosed/noforce54.396с; SDK686 unchanged, старые suites/
 compiler/EXE/Native/models не выполнялись. Source/Git-bound четыре фазы
