@@ -1,3 +1,5 @@
+Срез451: build449-02 отрицателен после compiler0/link0 и полного listing16751: timeout ожидания единственного vctip1432, затем forced descendant closure. Исходный false сохранён. Подготовлен отдельный read-only recovery физической генерации без повторной компиляции; его8 новых проверок/полный audit ещё нужны. См. P7RetainedCodegenRecovery451-20261209.ru.md.
+
 Срез450: новые9/9 provenance/path tests приняты на .15, natural0/allclosed/noforce18.45с; физический closed-build guard сохранён по AST. Подготовлен read-only artifact controller build02; реальное чтение, контроль1+10 и16740 научных условий ещё нужны. См. P7RepairedBuildArtifactAdmission450-20261209.ru.md.
 
 Срез450: подготовлена проверка исправленной полной сборки P7 с раздельными ролями wrapper449 и executionSDK448-03. Девять новых source tests и реальный artifact admission ещё нужны; прежние compiler/EXE не повторяются. См. P7RepairedBuildArtifactAdmission450-20261209.ru.md.
