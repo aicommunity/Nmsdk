@@ -20,7 +20,7 @@ from types import SimpleNamespace
 
 CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
 DATA = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-OWN = CONTROL/'p7-host-control456-source-01'
+OWN = CONTROL/'p7-host-control456-source-02'
 LIBRARY = CONTROL/'p7-host-control455-source-01'
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\4683d09e')
 BASESDK = SDK.parent/'686dbaf1'
@@ -29,8 +29,8 @@ GIB = 1024**3
 PHASES = ('preflight', 'control', 'aggregate', 'postflight')
 LIMITS = {'preflight': (GIB,16,3600), 'control': (26*GIB,64,391000),
           'aggregate': (4*GIB,32,5400), 'postflight': (3*GIB,16,7200)}
-TASK_ENTRIES = {'preflight':'prepare-p7-host456.py', 'control':'run-p7-host456.py',
-                'aggregate':'aggregate-p7-host456.py', 'postflight':'read-p7-host456.py'}
+TASK_ENTRIES = {'preflight':'prepare-p7-host456-02.py', 'control':'run-p7-host456-02.py',
+                'aggregate':'aggregate-p7-host456-02.py', 'postflight':'read-p7-host456-02.py'}
 ACTORS = {'controller':'controller-p7-host456.py', 'aggregate':'aggregate-owner-p7-host456.py',
           'reader':'aggregate-reader-p7-host456.py'}
 OLD_SOURCE = CONTROL/'p7-recovered-control453-preflight-source-01'
@@ -41,6 +41,7 @@ OLD_FT = '134413177637655970'
 OLD_JOB = r'Local\AxoneWorker-5605309a-2eed-48e5-9f1e-7d86ec19c978'
 LIBRARY_PROOF = DATA/'Reviews/p7-host-profile455-01/verification.json'
 LIBRARY_PROOF_SHA = 'c16858bd18f41c903d09d9ca4593a780682862218094ba31d1a0f3901b2929c1'
+GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 
 
 def need(condition, reason):
@@ -143,7 +144,7 @@ def import_packets():
 
 def locations(phase):
     need(phase in PHASES,'known_phase');stem='p7-host-control456-'+phase
-    return CONTROL/(stem+'-owner-01'),CONTROL/(stem+'-job-01'),DATA/'Reviews'/(stem+'-01')
+    return CONTROL/(stem+'-owner-02'),CONTROL/(stem+'-job-02'),DATA/'Reviews'/(stem+'-02')
 
 
 def base_preflight(p):
@@ -375,6 +376,7 @@ def require_self(p,folder,entry,budget):
 
 
 def actor_main(role):
+    configure_environment()
     p,binding=source_binding()
     need(role in ACTORS and Path(sys.argv[0]).resolve(strict=True)==OWN/ACTORS[role],'actual_actor_path')
     sys.path[:0]=[str(OWN),str(SDK),str(SCRIPTS)]
@@ -506,7 +508,7 @@ def phase_worker(phase):
 
 def phase_main(phase):
     sys.dont_write_bytecode=True
-    os.environ.update(GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0')
+    configure_environment()
     need(phase in PHASES and Path(sys.argv[0]).resolve(strict=True)==CONTROL/TASK_ENTRIES[phase],'actual_phase_entry')
     if sys.argv[1:]==['--worker']:return phase_worker(phase)
     need(not sys.argv[1:],'phase_arguments')
@@ -527,3 +529,8 @@ def phase_main(phase):
     except Exception:state['error']=traceback.format_exc()
     state['finished']=True;save(owner_dir/'result.json',state)
     return 0 if state['complete'] else 1
+
+
+def configure_environment():
+    os.environ.update(GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0',
+                      PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
