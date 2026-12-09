@@ -5,6 +5,7 @@ resource overrides and their source are explicit parts of every new proof.
 """
 import copy
 import ctypes as C
+import hashlib
 import importlib.util
 import json
 import os
@@ -20,7 +21,7 @@ from types import SimpleNamespace
 
 CONTROL = Path(r'C:\Projects\nmsdk-axone-control')
 DATA = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-OWN = CONTROL/'p7-host-control456-source-03'
+OWN = CONTROL/'p7-host-control456-source-04'
 LIBRARY = CONTROL/'p7-host-control455-source-01'
 SDK = Path(r'C:\Projects\nmsdk-axone-sdks\4683d09e')
 BASESDK = SDK.parent/'686dbaf1'
@@ -29,8 +30,8 @@ GIB = 1024**3
 PHASES = ('preflight', 'control', 'aggregate', 'postflight')
 LIMITS = {'preflight': (GIB,16,3600), 'control': (26*GIB,64,391000),
           'aggregate': (4*GIB,32,5400), 'postflight': (3*GIB,16,7200)}
-TASK_ENTRIES = {'preflight':'prepare-p7-host456-03.py', 'control':'run-p7-host456-03.py',
-                'aggregate':'aggregate-p7-host456-03.py', 'postflight':'read-p7-host456-03.py'}
+TASK_ENTRIES = {'preflight':'prepare-p7-host456-04.py', 'control':'run-p7-host456-04.py',
+                'aggregate':'aggregate-p7-host456-04.py', 'postflight':'read-p7-host456-04.py'}
 ACTORS = {'controller':'controller-p7-host456.py', 'aggregate':'aggregate-owner-p7-host456.py',
           'reader':'aggregate-reader-p7-host456.py'}
 OLD_SOURCE = CONTROL/'p7-recovered-control453-preflight-source-01'
@@ -92,12 +93,55 @@ def natural(job):
             0<int(job['process_times']['creation_filetime'])<int(job['process_times']['exit_filetime']))
 
 
+def history_binding():
+    store=CONTROL/'p7-history457-objects-01'
+    def file_record(path,bound=8*1024**2):
+        path=Path(path);need(path.is_file() and not path.is_symlink() and not path.is_junction() and
+                             path.stat().st_size<=bound,'history_file_bound')
+        with path.open('rb') as stream:sha=hashlib.file_digest(stream,'sha256').hexdigest()
+        return dict(path=str(path),bytes=path.stat().st_size,sha256=sha)
+    def small(path):
+        file_record(path,1024**2);return json.loads(Path(path).read_bytes())
+    proof_path=DATA/'Reviews/p7-history457-01/verification.json'
+    admission_path=store/'history-overlay-admission.json';owner_path=DATA/'Reviews/p7-history457-01/owner.json'
+    need(file_record(proof_path)['sha256']=='23b4e33f74cafda041c7fb55471ed3839d5cbb40b2b105e3554932b4cb024466' and
+         file_record(admission_path)['sha256']=='9cae5b41822819f9f1bd8a9c914750a26d7bb0d35ec787643ba61070e68ab5d6',
+         'accepted_history_proof_bytes')
+    proof=small(proof_path);admission=small(admission_path);owner=small(owner_path)
+    need(natural(owner) and proof['complete'] is True and proof['finished'] is True and
+         proof['all_condition_files']==16740 and proof['models_executed'] is False and
+         proof['sdk_files_or_refs_modified'] is False and proof['admission']==file_record(admission_path) and
+         admission['original_without_overlay_still_rejected'] is True and
+         admission['original_sdk_metadata_before']==admission['original_sdk_metadata_after'], 'closed_history_overlay')
+    environment={'GIT_ALTERNATE_OBJECT_DIRECTORIES':os.pathsep.join(str(store/(name+'.git')/'objects') for name in ('root','Bin')),
+                 'GIT_SHALLOW_FILE':str(store/'empty-shallow'),'GIT_NO_REPLACE_OBJECTS':'1','GIT_NO_LAZY_FETCH':'1'}
+    need(admission['environment']==environment and file_record(store/'empty-shallow')==admission['empty_shallow'] and
+         admission['empty_shallow']['bytes']==0,'exact_readonly_history_environment')
+    packages=[]
+    for row in admission['repositories']:
+        bare=Path(row['directory']);need(bare==store/(row['scope']+'.git') and
+              not (bare/'objects/info/alternates').exists(),'private_history_object_scope')
+        original=file_record(row['pack']['path']);need(original==row['pack'],'original_history_packet_changed')
+        files=list((bare/'objects/pack').glob('*'))
+        need(len(files)==3 and {path.suffix for path in files}=={'.pack','.idx','.rev'},'exact_private_pack_roster')
+        for path in files:
+            actual=file_record(path)
+            if path.suffix=='.pack':need(all(actual[k]==original[k] for k in ('bytes','sha256')),'imported_history_pack_changed')
+            packages.append(actual)
+    for value in admission['original_sdk_metadata_after'].values():
+        need(file_record(value['shallow']['path'])==value['shallow'],'sdk_shallow_marker_changed')
+    return dict(admission=file_record(admission_path),proof=file_record(proof_path),owner=file_record(owner_path),
+                environment=environment,private_object_store_files=sorted(packages,key=lambda row:row['path']),
+                all_condition_files=16740,sdk_files_or_refs_modified=False)
+
+
 def source_binding():
     need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060', 'server15_only')
     need(Path(__file__).resolve(strict=True)==OWN/'p7_host_control_operations.py', 'actual_operations_location')
     p, qualified = library();own = p.small_json(OWN/'source.json')
     need(own['kind']=='axone_P7_host_operational_source' and own['schema_version']==1, 'source_descriptor')
     expected = {'p7_host_control_operations.py','test_p7_host_control_operations.py','test_p7_host_waiting_console.py',
+                'test_p7_host_history_entry.py',
                 *ACTORS.values(), *TASK_ENTRIES.values()}
     need(len(own['files'])==len(expected) and {r['name'] for r in own['files']}==expected, 'source_roster')
     records = {}
@@ -115,12 +159,13 @@ def source_binding():
     need(policy_path.read_bytes()==p.git_blob(p.CACHE/'Bin',own['bin_commit'],own['policy_workspace_path']) and
          policy['resource_profile']==p.PROFILE and policy['runtime_execution_allowed'] is True and
          policy['waiting_console']==OLD_CONSOLE and
+         policy['history_overlay']==history_binding() and
          policy['automatic_native_retry_allowed'] is False and policy['scientific_P7_admitted'] is False and
          policy['phase_limits']=={name:list(values) for name,values in LIMITS.items()}, 'published_operational_policy')
     return p, dict(kind='axone_P7_host_operational_binding',schema_version=1,
         root_commit=own['root_commit'],bin_commit=own['bin_commit'],source_descriptor=p.record(OWN/'source.json'),
         policy_record=p.record(policy_path),actual_source_records=records,actual_phase_entry_records=outer_records,
-        qualified_library=qualified,
+        qualified_library=qualified,git_history_overlay=history_binding(),
         resource_profile=copy.deepcopy(p.PROFILE),compiled_execution_root=p.ROOT,
         original_sdk_files_modified=False,automatic_native_retry_allowed=False,scientific_P7_admitted=False)
 
@@ -148,7 +193,7 @@ def import_packets():
 
 def locations(phase):
     need(phase in PHASES,'known_phase');stem='p7-host-control456-'+phase
-    return CONTROL/(stem+'-owner-03'),CONTROL/(stem+'-job-03'),DATA/'Reviews'/(stem+'-03')
+    return CONTROL/(stem+'-owner-04'),CONTROL/(stem+'-job-04'),DATA/'Reviews'/(stem+'-04')
 
 
 def base_preflight(p):
@@ -477,12 +522,21 @@ def phase_worker(phase):
                  previous_owner['complete'] is False and previous_owner['owned_job']['all_processes_closed'] is True and
                  previous_owner['owned_job']['descendants_terminated'] is False,'retained_four_tests_original_failure')
             state['retained_operational_source_tests']=previous['source_tests']
-            sys.path.insert(0,str(OWN));tests=load('P7_host456_console_source_tests',OWN/'test_p7_host_waiting_console.py')
+            console_proof=DATA/'Reviews/p7-host-control456-preflight-03/verification.json'
+            need(p.record(console_proof)['sha256']=='c58dbf6e82f7345e45f14047927e58876bf36322075373c7b94c5cea1ad8920d',
+                 'retained_console_tests_proof_bytes')
+            prior=p.small_json(console_proof)
+            need(prior['complete'] is False and prior['source_tests']==dict(tests_run=3,failures=0,errors=0,skipped=0) and
+                 prior['models_executed'] is False and prior['waiting453_observed']['identity']['creation_filetime']==OLD_FT,
+                 'retained_three_console_tests_before_metadata_failure')
+            state['retained_console_source_tests']=prior['source_tests']
+            state['read_only_history_overlay']=history_binding()
+            sys.path.insert(0,str(OWN));tests=load('P7_host456_history_entry_tests',OWN/'test_p7_host_history_entry.py')
             suite=unittest.defaultTestLoader.loadTestsFromModule(tests)
             with (out/'new-source-tests.log').open('x',encoding='utf-8') as stream:
                 result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
             counts=dict(tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped))
-            state['source_tests']=counts;need(counts==dict(tests_run=3,failures=0,errors=0,skipped=0),'new_source_tests')
+            state['source_tests']=counts;need(counts==dict(tests_run=1,failures=0,errors=0,skipped=0),'new_source_tests')
             state['waiting453_observed']=inspect_waiting(p,plan)
             state['prospective_capacity']=prospective_capacity(p,base,plan)
         else:
@@ -565,3 +619,4 @@ def phase_main(phase):
 def configure_environment():
     os.environ.update(GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0',
                       PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
+    os.environ.update(history_binding()['environment'])
