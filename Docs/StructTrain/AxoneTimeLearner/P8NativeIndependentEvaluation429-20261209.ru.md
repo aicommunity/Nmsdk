@@ -1,3 +1,14 @@
+Отдельное чтение04 принято9.12.2026UTC: natural0/valid/allclosed/noforce
+11.700354с,worker12144 FT134412817167677261→134412817284511205.
+Проверены все636 source-файлов8588738B по scoped Git OID/raw SHA256,
+оба реальных /Zs0 результата, flags/responses/actual compiler и единственный
+известный auxiliary5156. Original03 whole Job остаётся отрицательным;
+original03_whole_job_accepted=false,cpp_syntax_scope_verified=true.
+Новых compiler/model/test-body вызовов не было. Core09bbaa9fe неизменен.
+27 fixture IDs только объявлены:18 design+9 M2/2кГц physical; это ещё не
+actual27 и не M4/20кГц scientificP8. Следом отдельный новый codegen/runtime,
+реальные27 и независимое чтение, затем полный scientific case decoder/manifest.
+
 03 выполнила оба настоящих MSVC /Zs с0: core18654B SHA2374778eec2ad42d5285020ef17cc3acef8f3a6e5d36dec495c4fed63c0ea283
 и native unit116313B SHAb813a3dfee2404ea0cc44c975f3c9ae5c100cc9d2facc5c623f6fed42f40cf73.
 Whole Job03 отрицателен: VCTIP5156/FT134412792562640858 не закрылся за900с,

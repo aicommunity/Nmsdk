@@ -1,3 +1,18 @@
+9.12.2026UTC: новый AxoneArborIndependentEvaluation и27 fixtures объявлены;
+два MSVC /Zs получили0, отдельный readback04 принят natural0/allclosed/noforce
+11.700с и проверил636 source-файлов8588738B. Весь original03 НЕ принят:
+VCTIP5156 не завершился за900с и был закрыт своим Job; negative01/02/03
+и все роли/flags/receipts сохранены. Повторных компиляций/старых suites/
+моделей в04 не было. Далее новая runtime-сборка/actual27 и scientificP8.
+См. P8NativeIndependentEvaluation429-20261209.ru.md.
+
+Группа23 P6 полностью независимо прочитана исходным finalizer17992:
+10/10 readers natural0/allclosed/noforce,6 accepted_before_Test+4diagnostic.
+Итого280/310 полных(230main+50local), отдельно10partial+20pending.
+Исторические отрицательные исходы и partialg06 не повышены до full.
+См. P6Group23IndependentReading429-20261209.ru.md. P7 требует прежнюю
+publication375→407→410, real corpus quota, actual411/412/1+10 и16740 партий.
+
 9.12.2026UTC: в дочерней429 реализован AxoneArborIndependentEvaluation,
 пассивный исполнитель замороженных Test/historical/cold фаз с общим источником,
 внешним durable store, проверкой fingerprints и27 новыми C++ fixtures.
