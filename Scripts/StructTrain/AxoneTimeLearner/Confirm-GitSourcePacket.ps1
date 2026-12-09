@@ -41,7 +41,7 @@ function Confirm-GitSourcePacket {
   $directory=$repositories[$set.repository_path]
   if(!$directory -or $set.commit -notmatch '^[0-9a-f]{40}$'){throw 'declared packet receiver'}
   if(Test-Path -LiteralPath (Join-Path $directory 'objects/info/alternates')){throw 'receiver alternates forbidden'}
-  $remotes=Invoke-SourcePacketGit $directory @('remote');if($remotes.Trim()){throw 'receiver remotes forbidden'}
+  [string]$remotes=Invoke-SourcePacketGit $directory @('remote');if($remotes.Trim()){throw 'receiver remotes forbidden'}
   $rootTree=(Invoke-SourcePacketGit $directory @('rev-parse',($set.commit+'^{tree}'))).Trim()
   $listing=Invoke-SourcePacketGit $directory (@('ls-tree','-r','-t','--full-tree',$set.commit,'--')+@($set.scopes))
   $ids=@($set.commit,$rootTree);$objects=@{};$objects[$set.commit]='commit';$objects[$rootTree]='tree';$blobs=0;$trees=0
