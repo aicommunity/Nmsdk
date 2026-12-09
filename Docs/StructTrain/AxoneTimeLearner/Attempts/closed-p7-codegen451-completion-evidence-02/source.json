@@ -1,0 +1,65 @@
+{
+  "kind": "axone_retained_P7_codegen_receipt_completion_source",
+  "schema_version": 1,
+  "root_commit": "43c26f26b1a0c09560a9b285a27f10c5b23a3ec3",
+  "bin_commit": "c61a1b52c5f1b068fbd70092c8570b937b81ee0f",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-codegen451/finish-retained-codegen451.py",
+  "entry_record": {
+    "bytes": 9167,
+    "sha256": "9872ddb8773d321f7b47635a94dde5e65d7c828f6a0f8c97891904399f7478aa"
+  },
+  "files": [
+    {
+      "name": "finish-retained-codegen451.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-codegen451/finish-retained-codegen451.py",
+      "bytes": 9167,
+      "sha256": "9872ddb8773d321f7b47635a94dde5e65d7c828f6a0f8c97891904399f7478aa"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 31933,
+      "sha256": "fe8268c65c2ce384242331bc546881b3d6b078c86b9664809f091cdda71f4efc"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "qualification-root.pack",
+      "repository_path": "",
+      "bytes": 49235,
+      "sha256": "4309b0acbe51cebdc3a2c56a01abe90e769f5e277a20107759caa568d0223c96",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualification-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20046,
+      "sha256": "0c81ef5e528ec613a09d6110eecf7bfccd18f21d5b446195544fa5fddf7d3473",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-retained-codegen-receipt-completion-v1.json",
+  "policy_record": {
+    "bytes": 2209,
+    "sha256": "f17c9090071fd65ed37db2a1cf96c1d80aa3a0276bcf2c67e01f5e643d9280a8"
+  },
+  "packet_verification": {
+    "sha256": "f729d55c7efdecdbc5c8c78aee714cd44506a3a7965e11247aefc4ae2eda0d57",
+    "name": "isolated-packet-verification.json",
+    "bytes": 1252
+  }
+}

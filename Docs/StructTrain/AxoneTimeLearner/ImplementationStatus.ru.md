@@ -1,3 +1,5 @@
+Срез452:completion-02 принят natural0/allclosed/noforce104.05с, прежний runtime fingerprint сохранён, отказы449/451 остаются отрицательными. Подготовлен реальный recovered control1+10 с10 новыми source-role checks и отдельными4 фазами; новый preflight/Native ещё не выполнены. См. P7RecoveredControl452-20261209.ru.md.
+
 Срез452:451 reader закрыт отрицательно417.86с после сохранения runtime: ошибочный ключ в итоговом return. Подготовлен отдельный completion-02, сохраняющий оба отказа449/451, повторяющий физический audit без compiler/Native/старых8 tests и без записи старых документов. См. P7ArtifactReceiptCompletion452-20261209.ru.md.
 
 Срез451:8/8 новых mutation tests прошли; первый read-only artifact audit1948/FT134413153126008032 подтверждён живым. Исходный449 остаётся отрицательным (vctip wait), compiler/Native не повторяются. Полный audit, новый control route с честным negative origin,1+10 и16740 научных условий ещё нужны. См. P7RetainedCodegenRecovery451-20261209.ru.md.
