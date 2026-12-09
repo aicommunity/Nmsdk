@@ -1,3 +1,42 @@
+Квалификация426 принята9.12.2026UTC:21/21 новых tests,
+0failures/errors/skipped,natural0/valid/allclosed/noforce54.396450с.
+Worker17876 FT134412674804060138→134412675347022130.
+Producer0fbb12e70cd6e5bfe2c8685b32eb4d2187f4fc14,
+Bin5d10b36ab5af7367162e913d6843d30eac895c99.
+Owner1281B SHA06ebb07f6ecca782eeb33406e6c31bfa773ca4f7837cd1b45f81e61b136dea73.
+Proof2941B SHA964e77defe4449ac62cb7ebf23e7b867f4f11a359e0a8c70e49086f2fbf4f647.
+10raw receipts15558B;manifest4174B
+SHA5e6153150077fe8b584b8671f88d68f1f7dea1f3772bb3e3fb843b8fae8a7735.
+SDK686 unchanged; old suites/compiler/EXE/Native/models не выполнялись.
+
+Проверены четыре фазовых интерфейса и точные limits/entry/arguments/
+kernel identities, frozen scripts/два script trees с raw и canonical-LF
+привязкой, неизменённые controller/standard owned aggregate, callback
+полного frozen verify_control до чтения исходного component, отказ
+архивного/неполного допуска, однократный physical claim и strict bounded
+JSON. Source-only template отклонён. Preflight worker проверен с запрещёнными
+mock claim/Native child; synthetic phase records не являются наблюдениями.
+Source proof сохраняет15 production file records для будущего actual policy.
+
+Это готовый квалифицированный caller, но actual phase регистрации ещё
+не выполнялись: нет closed411/412. Требуются publication375→407→410,
+проверка настоящих corpus/build quotas до первого codegen411, actual411/412,
+публикация реального policy в Bin с frozen/qualified file records, затем
+четыре отдельные actual фазы. Нельзя превратить template в допуск без этих
+ссылок. Результат1+10/полнаяscientificP7 пока не получены.
+Существующие scripts/runtime не переключались, accepted builds не повторялись.
+
+В06:34UTC directSSH к.8 подтвердил закрытие всех10 Native230–239 g23:
+все completed/valid/returncode0/allclosed/noforce, native_checks_passed=true;
+оригинальные kernel identities больше не живы. Root group result
+axone_peer_main_group_execution complete/finished=true. Это ещё не полный
+archive/transport/independent reader, authoritative319 всё ещё published.
+P6 full остаётся270/310+10partial+30pending. На.14/.15 по10 Native живы.
+ProxyJump к.8 однажды timeout/reset; directSSH работает. Ничего не
+перезапускалось из-за наблюдения. Original417/418/423 живы;423 ждёт их
+terminal records. FullP7/scientificP8/интеграция/финальный отчёт остаются.
+
+
 # Операционное соединение guard425 с первым full-P7 1+10
 
 Разработка426,9.12.2026UTC; до серверной квалификации исходник не принят.
