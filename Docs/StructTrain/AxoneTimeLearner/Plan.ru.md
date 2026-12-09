@@ -1,3 +1,16 @@
+9.12.2026UTC: независимый reader durable-store419 принят22/22 новых теста,
+natural0/valid/allclosed/noforce35.349с. Producer080ec1c46/Binc60074a6.
+Проверены bounded Qt-zlib/strict JSON, все file digests, независимые requests,
+полные native frames и revision={tree,receiver,frequency_hz} по сохранённым
+typed images. Partial не допускается как Cal; LT/physical neuron раздельны.
+Старые suites/Native/compiler/модели не повторялись; SDK686 неизменен.
+Actual Store5 reading ещё нужен после единственной closed417 попытки,
+с lifecycle/runtime/JUnit и418 live kernel witness. Терминальные waveforms
+и declaration call order одним storage-reader не аттестованы.
+ПолнаяP7/P8, интеграция и финальный научный отчёт остаются.
+См. DurableObservationReader419-20261209.ru.md.
+
+
 Срез9.12.2026,03:09UTC: P6group22 закрыта и независимо прочитана.
 Все10 readers natural0/valid/allclosed/noforce,283окна/8490283отсчёта
 по каждому. Все10 diagnostic50мс/1000пФ,accepted_before_test=false;
