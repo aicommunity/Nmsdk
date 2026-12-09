@@ -1,3 +1,18 @@
+Срез9.12.2026UTC:409 common corpus принят12/12,natural0/allclosed/noforce
+43.129с. Для первого full bound P7 подготовлен единый immutable C:\Projects
+путь .15/.14/.8 по Bin/attempt, проверяются полные bytes/inventory и внешний
+source budget. Legacy location сохраняется; занятый/алиасный namespace,
+подмена Bin/scopes/peer состава отклоняются до resource/output/codegen.
+На .15 физический принятый helper373 подтверждён: AST9 compiler/link функций
+и compile/link prefix прежние. SDK686 неизменен, compiler/Native/model
+не запускались, старые suites не повторялись, реальный общий каталог
+не создавался. Closed375/closed407/metadata derivative408, execution root,
+новый full bound runtime, actual1+10/peer admission и полная P7 ещё нужны.
+Действующие319/375/407/396/404 и принятые373/388/394 не менялись.
+См. CommonP7Corpus409-20261209.ru.md; P6/P7/P8/интеграция/чистая
+воспроизводимость/научный отчёт сохраняются.
+
+
 Срез8.12.2026UTC:408 compute boundary принят16/16,natural0/allclosed/noforce
 157.575с. Schema5 явно связывает local50 закрытие и accounted310(300numeric/
 10partial), сохраняет strict legacy2–4 и monitoring всех закрытых документов/
