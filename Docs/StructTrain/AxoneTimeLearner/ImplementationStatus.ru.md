@@ -1,3 +1,17 @@
+Срез9.12.2026UTC: actual415 закрыт natural0/allclosed/noforce101.96с,
+10/10 новых targeted tests. Exact nextafter history/model hashes/peer edits
+подтверждены. Теперь18/23 cases физически прочитаны, включая3 own-feedback
+иmutation Cal. R2active имеет12origin/12+12delivered/8feedback edges/1изменение,
+но0valid whole-burst windows; истинный отрицательный Native22/23 сохранён.
+Остались5Cal: observation revision хеширует tree+receiver+frequency,
+а прежний reader сравнивал с одним receiver hash. В старом Cal archive tree
+fingerprint/image отсутствует; эту независимую привязку нельзя объявить
+доказанной или восстановить вымышленным значением. Следующий416 прочитает
+все доступные frames/threshold edits и явно сохранит пробел physical binding.
+Original415/414/413/396 и allocations неизменны. Store5/новые durable Cal,
+полнаяP7/P8/интеграция обязательны. См. Native23PhysicalContracts415-20261209.ru.md.
+
+
 Срез9.12.2026,02:22UTC: P6group21 закрыта и независимо прочитана.
 Все10 readers natural0/valid/allclosed/noforce;283окна/8490283отсчёта
 по каждому. Все10 — diagnostic50мс/1000пФ/ns, accepted_before_test=false;
