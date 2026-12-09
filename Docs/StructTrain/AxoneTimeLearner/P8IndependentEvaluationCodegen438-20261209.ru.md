@@ -43,3 +43,28 @@ Actual438 ещё не зарегистрирован. Конфиг иисход�
 публикуются вGit,синтаксисPython проверяется только на.15. После actual
 codegen нужна реальная приёмкаruntime;P7/16740,полнаяscientificP8,интеграция,
 чистое воспроизведение инаучный отчёт остаются вцели.
+
+## Отказ01 до compiler и отдельная02
+
+AX438-First-P8-Evaluation-Codegen-n15-01 был зарегистрирован один раз.
+Root3e5b21c419feec00f8b8aaea1c1f2296ad95c112/Binee36809d.
+Worker4416/FT134412945943138025→134412945960379284,
+process_error1/valid/allclosed/noforce1.7439079с. Compiler/models=false.
+Source declaration остановилась наgit rev-parse ROOT:Libraries/Nmsdk-PulseLib:
+root pack содержал Scripts/Tests trees,ноне ancestor Libraries дляgitlink.
+Ни одинC++ TU,link илиfixture не выполнялся. 9raw receipts5903B,
+manifest3639B SHA7f2fea1ef315cb41e044bc323b6c759f960404219f4b83bc9eafaca9160faddb
+в Attempts/closed-p8-codegen438-refused01-evidence-01. Namespace01 неизменна.
+
+Export-GitSourceScope теперь отдельно принимает GitlinkPaths: сохраняет
+ancestor trees иmetadata160000 commit без попытки pack foreign submodule
+commit какroot object. Confirm-GitSourcePacket проверяет gitlink path/SHA,
+rev-parse иancestor tree вisolated receiver. Сами foreign commits/блобы
+по-прежнему проверяются впакетах соответствующихрепозиториев. Старые
+scope-only вызовы сохраняются. ДополнительнаяRoot metadata включается
+до передачи,проверяется worker и не исправляет старый438-01 статус.
+
+02 имеет отдельные entry/source/owner/Job/output,конфигv2 иобязательный
+реальный negative01. C++ source,compiler profile,27 IDs и90 carried objects
+не меняются. Точныеtemplates/cache394 иretained lifecycle qualification
+проверяются до compiler. Actual02 ещё не зарегистрирована.

@@ -52,6 +52,22 @@ function Confirm-GitSourcePacket {
    if($type -eq 'blob'){$blobs++}else{$trees++}
   }
   if(!$blobs){throw 'nonempty received scope'}
+  $gitlinks=@()
+  foreach($linkPath in @($set.gitlink_paths)){
+   if(!$linkPath){continue}
+   if($linkPath.Contains('\') -or $linkPath.StartsWith('/') -or ($linkPath.Split('/') -contains '..')){throw 'receiver gitlink metadata path'}
+   $row=(Invoke-SourcePacketGit $directory @('ls-tree','--full-tree',$set.commit,'--',$linkPath)).TrimEnd([char]10,[char]13)
+   if($row -notmatch '^160000 commit ([0-9a-f]{40})\t(.+)$' -or $matches[2] -ne $linkPath -or $matches[1] -ne $set.expected_gitlinks[$linkPath]){throw 'received gitlink identity'}
+   $gitlinks+=@{path=$linkPath;commit=$matches[1]}
+   $resolved=(Invoke-SourcePacketGit $directory @('rev-parse',($set.commit+':'+$linkPath))).Trim()
+   if($resolved -ne $set.expected_gitlinks[$linkPath]){throw 'receiver gitlink ancestor missing'}
+   $parts=$linkPath.Split('/')
+   for($i=1;$i -lt $parts.Length;$i++){
+    $lead=$parts[0..($i-1)] -join '/'
+    $id=(Invoke-SourcePacketGit $directory @('rev-parse',($set.commit+':'+$lead))).Trim()
+    $ids+=$id;$objects[$id]='tree'
+   }
+  }
   $ids=@($ids|Sort-Object -Unique)
   $checked=Invoke-SourcePacketGit $directory @('cat-file','--batch-check=%(objectname) %(objecttype)') '' (($ids -join [char]10)+[char]10)
   $seen=0
@@ -61,7 +77,7 @@ function Confirm-GitSourcePacket {
    $seen++
   }
   if($seen -ne $ids.Count){throw 'received object count'}
-  $rows+=[ordered]@{repository_path=$set.repository_path;commit=$set.commit;scopes=@($set.scopes);verified_selected_objects=$seen;blobs=$blobs;trees=$trees;all_selected_objects_present=$true;alternates_or_remotes_used=$false}
+  $rows+=[ordered]@{repository_path=$set.repository_path;commit=$set.commit;scopes=@($set.scopes);verified_selected_objects=$seen;blobs=$blobs;trees=$trees;gitlink_records=$gitlinks;all_selected_objects_present=$true;alternates_or_remotes_used=$false}
  }
  return [ordered]@{kind='axone_isolated_git_source_packet_verification';schema_version=1;complete=$true;checks=$rows;project_code_or_tests_executed=$false;builds_or_models_executed=$false}
 }
