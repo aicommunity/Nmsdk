@@ -71,6 +71,7 @@ def relative(root,name):
 
 def source_inventory(policy,out):
     assert socket.gethostname().upper()=='MINIPC'
+    assert record(policy['original_science234_entry']['path'])=={key:policy['original_science234_entry'][key] for key in ('bytes','sha256')}
     group=bounded(policy['original_group_result'])
     assert group['kind']=='axone_peer_main_group_execution' and group['group_ordinal']==23 and group['execution_node']=='MINIPC'
     assert group['complete'] is True and group['finished'] is True and group['all_owned_worker_jobs_closed'] is True
@@ -105,6 +106,14 @@ def source_inventory(policy,out):
 
 
 def source_manifest(policy):
+    owner=bounded(policy['source_audit_owner']);proof=bounded(policy['source_audit_proof'])
+    job=owner['owned_job']
+    assert owner['complete'] is True and owner['finished'] is True and proof['complete'] is True and proof['finished'] is True
+    assert job['execution']=='completed' and job['validity']=='valid' and job['returncode']==0
+    assert job['all_processes_closed'] is True and job['descendants_terminated'] is False
+    assert owner['models_executed'] is False and proof['models_executed'] is False
+    assert {key:owner['verification'][key] for key in ('bytes','sha256')}=={key:policy['source_audit_proof'][key] for key in ('bytes','sha256')}
+    assert {key:proof['inventory'][key] for key in ('bytes','sha256')}=={key:policy['source_inventory'][key] for key in ('bytes','sha256')}
     manifest=bounded(policy['source_inventory'],32*MIB)
     assert manifest['kind']=='axone_original_closed_g23_transfer_inventory' and manifest['schema_version']==1
     assert manifest['group_name']==NAME and manifest['condition_ids']==policy['condition_ids']
