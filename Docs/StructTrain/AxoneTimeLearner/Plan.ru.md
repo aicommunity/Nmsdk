@@ -1,3 +1,5 @@
+9.12.2026UTC: Independent441 принятnatural0/19.127с:все153 files5904083B,9physical scopes/8full+1partial окна,4814 shared ticks/34858full+12partial frames/223662CSV scalars,6corruptions rejected. Source/runtime/quantity/capture/JUnit/архив проверены;12raw вGit. Engineering27 принят,scientific400/P7/интеграция остаются. См. P8IndependentEvaluationNativeReading441-20261209.ru.md.
+
 9.12.2026UTC: Подготовлен441 independent reader дляclosed440/27:full sealed bytes/quantity/source/process/capture/9physical store+dense и6 actual-data corruption controls;partial6 не становится Test. Native/compiler/старые suites не повторяются. AST/actual reading ещё нужны;scientific400/P7/интеграция остаются. См. P8IndependentEvaluationNativeReading441-20261209.ru.md.
 
 9.12.2026UTC: First Native440 выполнен27/27 (18design+9physical M2/2кГц),natural0/capture46/allclosed/noforce119.621с;wholeworker136.563с,sealer2.182с,quantity settled. Same-controller preflight natural0/5.709с. 59raw receipts вGit. Independent dense/store reading,scientific400/P7/интеграция остаются. См. P8FirstIndependentEvaluation27Native440-20261209.ru.md.
