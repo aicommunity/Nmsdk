@@ -102,6 +102,11 @@ def source_binding():
         need(all(actual[k]==row[k] for k in ('bytes','sha256')) and
              path.read_bytes()==p.git_blob(p.CACHE,own['root_commit'],row['workspace_path']), 'actual_source_bytes')
         records[row['name']]=actual
+    outer_records={}
+    for name in TASK_ENTRIES.values():
+        path=CONTROL/name
+        need(path.read_bytes()==(OWN/name).read_bytes(),'actual_outer_entry_bytes')
+        outer_records[name]=p.record(path)
     policy_path=OWN/'protocol.json';policy=p.small_json(policy_path)
     need(policy_path.read_bytes()==p.git_blob(p.CACHE/'Bin',own['bin_commit'],own['policy_workspace_path']) and
          policy['resource_profile']==p.PROFILE and policy['runtime_execution_allowed'] is True and
@@ -109,7 +114,8 @@ def source_binding():
          policy['phase_limits']=={name:list(values) for name,values in LIMITS.items()}, 'published_operational_policy')
     return p, dict(kind='axone_P7_host_operational_binding',schema_version=1,
         root_commit=own['root_commit'],bin_commit=own['bin_commit'],source_descriptor=p.record(OWN/'source.json'),
-        policy_record=p.record(policy_path),actual_source_records=records,qualified_library=qualified,
+        policy_record=p.record(policy_path),actual_source_records=records,actual_phase_entry_records=outer_records,
+        qualified_library=qualified,
         resource_profile=copy.deepcopy(p.PROFILE),compiled_execution_root=p.ROOT,
         original_sdk_files_modified=False,automatic_native_retry_allowed=False,scientific_P7_admitted=False)
 
