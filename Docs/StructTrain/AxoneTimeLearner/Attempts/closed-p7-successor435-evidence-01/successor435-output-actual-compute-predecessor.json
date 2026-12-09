@@ -1,0 +1,65 @@
+{
+  "P4": {
+    "control_name": "main-group-matrix-control-08",
+    "launch_producer_sha256": "8e4ddb58082a528bf21cb8c8daaba00af6963c5f6a78a20e24f00d0d5d8debc4",
+    "launch_sha256": "7d5195cfd0ef9910c9116f277846555caecf9b4021333ca3c3846bf2d41f2481",
+    "root_commit": "5c1638dd29560b806a1d551e2d5d38e741169d99"
+  },
+  "P4_publication_while_engineering_is_active_allowed": false,
+  "P6": {
+    "control_name": "lineage-evaluation-v5-matrix-control-02",
+    "launch_sha256": "338c65695d323422b2f6b7c5febcc5715e46002c99e39d7d6a1cc8e724e0614e",
+    "matrix_pointer_relative": "Seals/local-p6-group-matrix-41f4f1c4-execution-02/pointer.archive.json",
+    "owner_directory_relative": "Reviews/p6-frozen-matrix-recovery-owner-01",
+    "recovery_producer_commit": "510ccec28cb7fbec7bc2ae39b91b5077d85a4923",
+    "recovery_source_records": [
+      {
+        "bytes": 6114,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p6-frozen-matrix-recovery-producers-03\\p6_frozen_reader_bootstrap.py",
+        "sha256": "afc1c845d7564f5112ebd5018580b207b811a8d652318a81bc3396e18fd72f49"
+      },
+      {
+        "bytes": 9044,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p6-frozen-matrix-recovery-producers-03\\Resume-Server15P6FrozenMatrix.py",
+        "sha256": "ba1601d1c2c03980a2db778495d50c0a8ddeb6cdcf98f7e5e94b8155f8564f09"
+      },
+      {
+        "bytes": 3125,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p6-frozen-matrix-recovery-producers-03\\Own-Server15P6FrozenMatrix.py",
+        "sha256": "73ba200b193c90a2682e1968acea4bb8f88faf828a8940aa1e3f6257a4c825a1"
+      },
+      {
+        "bytes": 2491,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p6-frozen-matrix-recovery-producers-03\\Launch-Server15P6FrozenMatrix.ps1",
+        "sha256": "d36907b4c73dcf013cf915be57f9853f563272787c915164799ef11e8074776a"
+      }
+    ],
+    "root_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879"
+  },
+  "absence_of_model_processes_alone_is_sufficient": false,
+  "accounted_parent_catalog": {
+    "complete_numeric_parent_count": 300,
+    "kind": "axone_accounted_frozen_parent_catalog_reference",
+    "original_runtime_uncertainty_preserved": true,
+    "p6_full_numeric_completion": false,
+    "parent_count": 310,
+    "partial_numeric_parent_count": 10,
+    "pointer": {
+      "archive_relative": "Seals/accounted-parents310-432-01/pointer.archive.json",
+      "bytes": 912,
+      "manifest_sha256": "9519b19c0de3a51567a264bb7e9ac043e1e474e10373b32e09c39bee590e3125",
+      "sha256": "1616145be639752abbe34336f22abf571d4a4b881659797d0a142f9640a18e63"
+    },
+    "reader_producer_root": "d6983d890ad3ef8be496b3398fdc515706b6cb5d",
+    "schema_version": 1
+  },
+  "accounted_publication_record": {
+    "bytes": 2227,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\catalogue-handoff432-01\\publication.json",
+    "sha256": "ef7d49591c2bac86dfe91c5fa792483e1f1948fd6606d2a694805f9ffa680f78"
+  },
+  "kind": "axone_robustness_engineering_handoff_contract",
+  "runtime_execution_allowed": false,
+  "schema_version": 5,
+  "shared_preparation_lock_required": true
+}

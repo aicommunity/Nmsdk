@@ -44,3 +44,30 @@ Actual435 ещё не зарегистрирован. Actual434-02 продол�
 full_bound_p7_build и artifacts потребуют своего явного successor с actual
 identity нового derivative. Это ещё не first411/412, control1+10, scientific
 P7/16740, scientificP8, интеграция или итоговый отчёт.
+
+## Серверная квалификация435 принята
+
+AX435-Qualify-Closed-P7-Successor-n15-01 зарегистрирован один раз.
+Producer2508534c9efa49de8613514c2805a4b6a034f800,
+Bin5d35eaa1568e47876f628495982f633769991217.
+Worker16508/FT134412920949926189→134412921979466412,
+natural0/valid/allclosed/noforce102.97955830011051с.
+20/20 новых tests,0failures/errors/skipped. Реальный compute handoff всех310
+успешен; все boundary records заново проверены, partial10 иfalse полногоP6
+сохранены. SDK686/шесть library heads неизменны. Старые suites/compiler/
+Native/model/Train/Cal/Test не запускались.
+
+13raw receipts60148B,manifest5285B
+SHA45b5c14e88cb21b5830083264effcc04c4b44e819b7576de5fc4e3359b3080ab
+в Attempts/closed-p7-successor435-evidence-01. Exact source declaration21222B
+SHA290b62a24369672d0fb69f328c6f7becb9ffbf4aafe07ff73e49bbb02949bcf5
+и4 isolated Git checks сохранены в Attempts/successor435-isolated-source-01.
+Серверный AST parse70 Python выполнен до регистрации. Pack import не
+использовал lazy fetch. Actual schema5 predecessor3075B опубликован отдельно
+в Bin/P7/catalogue-handoff432-closed-v1/actual-compute-predecessor435.json;
+это не подмена legacy predecessor в ещё не выпущенной derivative projection.
+
+Приёмка435 не утверждает закрытие434 или наличие его полного35601-file
+readback. Они нужны настоящему successor derivative, затем publication/Git
+readback35602,явные build/artifact successors,first411/412,control1+10/16740,
+scientificP8 иконечная интеграция.
