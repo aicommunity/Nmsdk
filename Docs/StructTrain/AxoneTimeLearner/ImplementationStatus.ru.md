@@ -1,3 +1,18 @@
+Срез9.12.2026,03:09UTC: P6group22 закрыта и независимо прочитана.
+Все10 readers natural0/valid/allclosed/noforce,283окна/8490283отсчёта
+по каждому. Все10 diagnostic50мс/1000пФ,accepted_before_test=false;
+raw31452B SHAdf25d06e1f7c8222f1c074b4d3649ae45fa165a4f2b93a9e1454c5d4caa1a2ea.
+Итого270full/310(220main+50local), отдельно10partial+30pending.
+G23/.8,g24/.14,g25/.15 реально рассчитываются; readerJobs0 ждёт их закрытия.
+Observer418 зарегистрирован однократно, parent9984/FT134412592516278467,
+worker17196/FT134412592534797738 живы, phasewaiting_for_store5_native_identity.
+Reused4297B module/5AST-flowfunctions и self/original kernel samples проверены;
+старые8 tests не повторялись. Native417parent5688/worker17884 ждут P6 slot,
+claim/Native identity ещё не созданы. Подтверждённое ожидание не перезапускать.
+Далее reader durable physical windows; Store5/fullP8/P7/интеграция не завершены.
+См. Store5KernelWitness418-20261209.ru.md.
+
+
 Срез9.12.2026UTC: preflight417 принят natural0/allclosed/noforce21.74с,
 runtime397/compiled394/closed416/5IDs/4Bin fixtures и8 lifecycle AST проверены.
 Модели/Native/compiler/старые suites не запускались, claims/резерва не было.
