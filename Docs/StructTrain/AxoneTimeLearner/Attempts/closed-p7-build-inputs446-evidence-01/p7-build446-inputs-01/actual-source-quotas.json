@@ -1,0 +1,37 @@
+{
+  "combined_build_and_source_budget_bytes": 1073741824,
+  "complete": true,
+  "conditions_removed_to_fit": false,
+  "existing_10000_member_materializer_inadequate": true,
+  "future_compiler_output_size_known": false,
+  "measured_common_source_bytes": 147811791,
+  "remaining_build_budget_bytes": 925930033,
+  "required_materialization": "bounded declared OID reads for all members; no Git archive traversal",
+  "source_budget_bytes": 536870912,
+  "source_scopes": [
+    {
+      "bytes": 8098442,
+      "commit": "e0d4450ca23fe83d4d96d1e37055c7bdebfdf571",
+      "files": 1031,
+      "maximum_file_bytes": 210341,
+      "measured_from_actual_Git_object_sizes": true,
+      "scope": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6"
+    },
+    {
+      "bytes": 135796070,
+      "commit": "e0d4450ca23fe83d4d96d1e37055c7bdebfdf571",
+      "files": 35642,
+      "maximum_file_bytes": 780606,
+      "measured_from_actual_Git_object_sizes": true,
+      "scope": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7"
+    },
+    {
+      "bytes": 3917279,
+      "commit": "4bd84ca765e4967d3cc3cab9c016a2702af1ff8e",
+      "files": 218,
+      "maximum_file_bytes": 572073,
+      "measured_from_actual_Git_object_sizes": true,
+      "scope": "Tests/Integration"
+    }
+  ]
+}
