@@ -1,3 +1,5 @@
+9.12.2026UTC: 434/436 закрытыnatural0;готовы35602 configs128878126B/16740 условий. Подготовлен445 source-only ZIP transport/readback дляGit безповторагенерации/моделей. 444 actualNative6 пройден6/6,capture44,quantitysettled. Actual445/Git fullreadback→canonical437/first411/412/1+10/16740 иscientificP8/интеграция остаются. См. ClosedP7ConfigurationDelivery445-20261209.ru.md.
+
 9.12.2026UTC: Подготовлен444 combined artifact442→first pureNative6 сполными643 source/header/2+92object/runtime проверками иоднимclaim. Qualified439 guard2/417 lifecycle8 ASTбезизменений;старыеcompiler/models/suites не повторяются. AST/actual444 ещёнет;scientific400/P7/интеграция остаются. См. P8DecoderNative6Combined444-20261209.ru.md.
 
 9.12.2026UTC: Whole442 codegen принятnatural0/998.914с,2TU0/link0/list6,92старыхobjs сохранены;443 source принят10/10 natural0/93.694с,400panels/1920requests/807inputs74049309B. 57raw receiptsвGit. ТелаNative6/real freeze/scientific cases400/P7/интеграция остаются. См. P8ScientificEvaluationDecoder442-20261209.ru.md иP8NativeEvaluationRequestBridge443-20261209.ru.md.
