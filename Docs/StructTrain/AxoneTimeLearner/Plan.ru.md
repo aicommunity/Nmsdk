@@ -1,3 +1,17 @@
+9.12.2026UTC: operational Store5 reader423 preflight принят
+natural0/valid/allclosed/noforce20.916с. Exact9 qualified modules/runtime397/
+original observer418 source и live parent5688/9984 checked; SDK686 unchanged.
+Модели/compiler/Native/старые suites не запускались.
+Actual AX423-Read-Original-Closed-Store5-n15-01 зарегистрирован однократно:
+parent11672/FT134412629808887998,worker8812/FT134412629830216230 живы04:11,
+phasewaiting_for_original417_and418_terminal_records.
+Это read-only ожидание, не завершённое independent Store5 reading;
+будущий exact input-recipe сохраняется только после terminal417/418.
+Native/claims/capacity/численный slot не создаются. Старые задания не тронуты.
+Далее P7 full bound runtime→actual1+10/16740, scientificP8 и интеграция.
+См. OperationalStore5Reader423-20261209.ru.md.
+
+
 9.12.2026UTC: whole Store5 reader421/422 source-приёмка завершена
 как11 retained tests421+1 targeted422,без повторного full12-run.
 Initial421 negative: FileNotFoundError при263character fixture path и

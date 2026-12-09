@@ -1,3 +1,40 @@
+Preflight423 принят9.12.2026UTC,natural0/valid/allclosed/noforce20.9157065с.
+Worker15764/FT134412628810961648→134412629019815509.
+Producer740201e49a6641773daee07e03de0b5d3743f920,
+Binee0ee49b8408c5cd63b908c5cc1b63643fa6fa79.
+Owner1259B SHA7b3969449218e922577291e2ca6a40f443e99545d6d432c60b0779c25483ae08,
+proof1159B SHA f61b6e772f1608fc89d3405ba8d5e1a4391b577a7cb001c1bbf59908479032d1.
+Проверены14 current source files, exact9 qualified reader modules,
+native417 policy/qualified422, runtime397 и original observer418 source52de.
+Real query-only kernel samples parent5688/FT134412587094814782 иparent9984/
+FT134412592516278467 получены; до/после SDK686 unchanged.
+Модели/compiler/Native/старые suites не запускались.
+9raw receipts10913B,manifest3876B
+SHAd7622253eb0e07291283da770946546f1a2a09f3c8681ccb0741429d44f4f76a.
+
+Actual AX423-Read-Original-Closed-Store5-n15-01 зарегистрирован ровно один раз.
+Новые parent11672/FT134412629808887998 иworker8812/FT134412629830216230
+подтверждены живыми04:11UTC; phase
+waiting_for_original417_and418_terminal_records, pending original_native417/
+original_observer418. Query/synchronize handles не имеют terminate rights.
+Actual owner/proof ещё отсутствуют; это не завершённый архивный reader.
+Численный slot, claims и capacity registry этим заданием не занимаются.
+
+Live launch5raw8204B,manifest3083B
+SHA5c2aeddb70c746b440865004d18cc1bc7df2ed29a6ed4f560b6d1e7d041b8ece.
+Snapshot live Job не выдаётся за closed seal или scientific result.
+После настоящих closed417/418 reader сохранит exact input-recipe.json,
+прочитает один исходный sealed архив и сохранит independent-reading.
+Recipe после actual результата требуется включить в Bin; будущие
+owner/pointer/witness hashes пока не выдуманы.
+
+Native417/observer418/319/375/407/410 не перезапускались. P7 runtime411/412,
+actual1+10/полная16740, scientificP8/400Cal/transfer/growth, интеграция и
+финальный отчёт остаются. Для P7 ещё проверить связь accepted412 manifest
+с frozen control-slot/Run-Server15NativeGate: роль manifest и его fingerprint
+не должны подменить физическую EXE/DLL/source/backend/corpus идентичность.
+
+
 # Operational reader исходной Store5 и независимого observer418
 
 Контроллер423 использует принятый sealed reader421/422(11retained+1targeted).
