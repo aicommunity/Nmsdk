@@ -1,3 +1,11 @@
+Первая429-01 остановилась до compiler: git diff не получил требуемый
+previous_root9fbb в конечном пакете объектов. Native/Train/Cal/Test и /Zs
+не выполнялись. Job natural process_error1/valid/allclosed/noforce51.976с;
+первичный отказ сохраняется, unknown descendant11604 не получает имени.
+02 передаёт явные finite packs previous Tests/Integration и previous PulseCore,
+проверяет закрытые owner/proof01 и впервые выполняет /Zs той же C++ версии.
+CPP/fixture bytes не изменены; старые suites и модели не повторяются.
+
 # Native-исполнитель независимой оценки P8
 
 Разработка429,9.12.2026UTC. Новый AxoneArborIndependentEvaluation использует
