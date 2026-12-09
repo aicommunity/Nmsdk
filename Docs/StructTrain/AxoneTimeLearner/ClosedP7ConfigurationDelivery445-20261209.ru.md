@@ -73,3 +73,21 @@ creation134413054904206489/exit134413054929772200,6/6passed,44captured modules.
 owner после seal имеет quantity_settled=true. Эти разные фазы не переписаны.
 Отдельного внешнего kernel witness не было; независимое чтение ещё нужно.
 Ни чистые6 tests,ни готовые400 input panels не закрывают научнуюP8.
+## Полный Git readback принят
+
+AX445-Read-All-Closed-P7-Git-Blobs-n15-01 зарегистрирован один раз.
+SourceRootd5d07675dbfc2a627bc7f390c574e652dad2cca9,
+Bin0be62d89885d81d43fc742d0761e8d3823e3f4c8 опубликованы черезorigin.
+Descriptor2870B/SHA64725de9192d6116f6d79c21abf9750dd39679fc3c2273de8427c41a7172ec9f;
+3 source scopes проверены isolated Git receivers;2Python AST на.15.
+Worker16288/creation134413076338773983/exit134413076628546033,
+natural0/valid/allclosed/noforce28.9927792с. Все35602 настоящихGit blobs/
+128878126B прочитаны, rawSHA256 иGitOID совпадают сисходными physical
+bytes436. Roster digest8880eb8c7046cc1553e8c6ae20627bd70dc2ab36c434fe8e123b4ba2c789e302.
+Proof1433B/SHA75bda75da3685a1ed1c2c9533a7c0489cf973a779930d54aabfab3d18843747e.
+SDK686/исходнаяпроекция неизменны;модели/compiler/authoring не повторялись.
+
+12компактных raw/source receipts в Attempts/closed-p7-Git-readback445-evidence-01.
+Предыдущие119raw/manifest/attribute файлов434/436/444/445 побайтно равны
+GitHEAD вкорне иBin. Полные16740 scientificP7,первыйbuild/runtime/control1+10,
+полнаяP8,финальнаяинтеграция иотчёт ещё не завершены.
