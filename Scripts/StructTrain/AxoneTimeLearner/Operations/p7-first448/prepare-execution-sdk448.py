@@ -21,9 +21,9 @@ C=Path(r'C:\Projects\nmsdk-axone-control')
 D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 BASE=C.parent/'nmsdk-axone-sdks/686dbaf1'
 CACHE=C.parent/'nmsdk-axone-timelearner'
-OWN=C/'p7-sdk448-source-01'
-OWNER=C/'p7-sdk448-owner-01'
-OUT=D/'Reviews/p7-sdk448-01'
+OWN=C/'p7-sdk448-source-02'
+OWNER=C/'p7-sdk448-owner-02'
+OUT=D/'Reviews/p7-sdk448-02'
 GIT=Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
 os.environ.update(GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0',PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
 sys.path[:0]=[str(OWN),str(BASE)]
@@ -84,8 +84,11 @@ def run(repo,*arguments,input_file=None):
 
 
 def independent_repo(target,commit,packages,scopes=None):
-    assert not target.exists() and not target.is_symlink() and not target.is_junction()
-    target.mkdir(parents=True)
+    assert not target.is_symlink() and not target.is_junction()
+    # Checkout creates empty root-level gitlink directories even when a cone
+    # excludes them. The enclosing SDK was absent at this worker's preflight.
+    if target.exists():assert target.is_dir() and not any(target.iterdir())
+    target.mkdir(parents=True,exist_ok=True)
     run(target,'init','--quiet','--template=','--initial-branch=axone_execution')
     for key,value in (('core.autocrlf','false'),('core.eol','lf'),('core.filemode','false'),
                       ('core.longpaths','true'),('gc.auto','0'),('maintenance.auto','false')):
@@ -220,7 +223,7 @@ def main():
     own=read(OWN/'source.json');assert record(__file__)==own['sdk_entry_record']
     OWNER.mkdir(exist_ok=False);state=dict(complete=False,finished=False,models_executed=False,scientific_P7_admitted=False)
     try:
-        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'p7-sdk448-job-01',
+        with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--worker'],output=C/'p7-sdk448-job-02',
                          **read(OWN/'sdk-protocol.json')['limits']) as owned:
             job=owned.wait()
         state['owned_job']=job

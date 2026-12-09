@@ -59,3 +59,27 @@ Actual448 ещё не зарегистрирован. После SDK и перв
 artifact/runtime admission,control1+10,peer admission ивсе16740 scientificP7
 с независимым чтением. P8 scientific matrix,independent444,интеграция,
 чистая воспроизводимость и научный отчёт остаются в полном плане.
+
+## SDK448-01 сохранён отрицательным до compiler
+
+SourceRoot5a90c103/Bin06cd6518; все4 selected source scopes и9984 SDK tree/
+root-file metadata objects приняты isolated receivers. DescriptorSDK6690B/
+SHAe98bd95b6695a4c35a0f80ab23758ff68b7b0ea60b3044ee9357cc8042a1b675;
+передача23файлов31056167B завершилась0;10 Python AST на.15.
+TaskAX448-Prepare-P7-Execution-SDK-n15-01 зарегистрирован один раз,
+worker13936/creation134413107712035350/exit134413107803324124,
+process_error1/valid/allclosed/noforce9.1431607с. Полный source plan измерен
+до записи: восемь snapshot scopes укладываются в2GiB. Root checkout создан,
+Bin не начат, библиотеки/compiler/models не запускались и не менялись.
+
+Причина: стандартный Git checkout создаёт пустой каталог root-level
+сабмодуля Bin, тогда как independent_repo требовал полного отсутствия.
+В02 разрешена только пустая настоящая директория внутри нового SDK,
+который в начале worker обязан отсутствовать. Непустые и alias-каталоги
+по-прежнему отвергаются. Original target5a90c103,owners/proofs остаются
+неизменными;14compact receipts в Attempts/negative-p7-sdk448-evidence-01.
+
+Новая source epoch02 использует отдельные SDK source/owner/job/output
+и подготовленный first411-source-02. First411-owner/job/build/admission
+по-прежнему ещё не исполнялись. Протоколыv2 не присваивают01 успеха и
+не повторяют compiler или модель. Actual02 ещё не зарегистрирован.
