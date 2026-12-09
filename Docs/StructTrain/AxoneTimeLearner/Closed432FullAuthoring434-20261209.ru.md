@@ -1,5 +1,8 @@
 # Полное source authoring P7 после принятого каталога432
 
+Actual434-01 закрыт отрицательно до чтения родителей; исправленная02
+подготовлена с полной проверкой Git transport. Модельных повторов нет.
+
 434 формирует все35601 конфигов исходной проекции:310 родителей,
 16740 партий/1674 группы и11 control aliases. Используется настоящий432,
 actual request433 иего принятая production dependency delta. Original407/410
@@ -39,3 +42,29 @@ accounted_compute_handoff,closed_p7_projection,full_bound_p7_build сейчас
 автоматически. Эти пути будут обновлены с сохранением прежних проверок,
 исторических отрицательных исходов ивсех scientific rows до новой сборки.
 P7 control1+10/16740,scientificP8/runt429,интеграция иотчёт остаются.
+
+## Отказ источников01 и исправленная упаковка02
+
+AX434-Author-Full-P7-From-Closed432-n15-01 запущен один раз из
+a65282ebf7d272d5160556680e3659888dec0736/Bin83bf033e.
+Worker508/FT134412899828942571→134412899839266469 завершён
+process_error1/valid/allclosed/noforce1.0454905с до source snapshot,
+чтения родителей,проекции илиregistry. Git show своего entry вернул128:
+path .../Operations/closed432-authoring-434/author-bound-p7434.py does not exist.
+Исходный packet включал blobs выбранных scopes иих ancestors,но пропускал
+descendant trees. Новый Operations tree отсутствовал в thin cache.
+
+9 raw receipts6018B,manifest3712B
+SHAc79c609e2617adf4bf4aa7f8a8097ae3d167154a971b8658bff18759d627b191
+в Attempts/closed-author434-source-refused-evidence-01. Source01 не меняется.
+Версия02 имеет отдельные source/entry/owner/Job/output/projection/registry,
+проверяет actual negative01 и не допускает повтор модели/compiler.
+
+Export-GitSourceScope.ps1 явно включаетcommit,root tree,ancestors ивсе
+descendant tree/blob объекты через ls-tree -r -t. Confirm-GitSourcePacket.ps1
+импортирует точные packs в новые bare receivers без remotes/alternates,
+без global/system Git config иlazy fetch. Проверяются root tree,полное
+рекурсивное перечисление scopes итип/наличие каждого selected object.
+Это проверка Git-транспорта,не исполнение проекта/тестов/экспериментов.
+Она выполняется до передачи ивключается в source descriptor02. Старые
+frozen SDK/cache/alternates не исправляются. Исходный metadata отказ сохранён.
