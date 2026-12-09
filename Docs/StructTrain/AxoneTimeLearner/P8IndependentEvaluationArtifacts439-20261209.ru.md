@@ -37,3 +37,27 @@ OwnedWorker2ГиБ/16proc/7200с включаетожиданиеещёживо�
 Actual439 ещё не зарегистрирован. Конфиг,код иэтотпротокол публикуются
 до регистрации;Python syntax проверяется на.15. P7/16740,scientificP8,
 финальнаяинтеграция,чистый повтор иотчёт остаютсявполной цели.
+
+## Artifact439 принят на.15
+
+AX439-Admit-P8-Evaluation-Runtime-n15-01 зарегистрирован один раз.
+Producerddb2a3aaf401ff401cfe2b9457ad48e3897c3639,
+Binccc7da267415150715bdc56ef4c44f91efccadc0.
+Worker17720/FT134412962389422415→134412962876342477,
+natural0/valid/allclosed/noforce48.70390599989332с.
+Проверены все640 materialized Git blobs,оба compile/object/response records,
+90carried objects,все consumed headers,новыйEXE/DLL/startup/qt.conf/backend.
+Compiler,EXE илиmodels приэтомне вызывались;новыхclaims нет.
+
+ManifestE:/Nmsdk-AxoneTimeLearner-Data/Reviews/p8-evaluation439-artifacts-01/runtime.json
+имеетновый fingerprint
+5bbac87777f410915a5cd71c52813694524810d43fc5464444ef78e260154b7d.
+Это scoped2TU+carried394,непересборкаполногоcurrentSDK иневыполненныйactual27.
+Loaded-process map остаётсяNone допервогокооперативногоNative capture.
+
+10raw receipts33745B,manifest3972B
+SHA04573645edecd7fe8a4c01ac5133e4f906ab5261c646dcc49734df6b8c478794
+в Attempts/closed-p8-artifacts439-evidence-01. Далее публикуетсяотдельный
+Native27 protocol,nonmodel preflight,однократныйactual27 сsealed первичными
+данными иполное независимое чтение. Store5/Native23 не повторяются.
+ПараллельнаяP7/434/436,scientific400/интеграция/отчёт ещё обязательны.
