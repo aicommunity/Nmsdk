@@ -1,0 +1,60 @@
+{
+  "descriptor": {
+    "kind": "timelearner_collector_required_files",
+    "schema_version": 1,
+    "roles": {
+      "input0": {
+        "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs",
+        "relative_path": "export-manifest.json",
+        "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs\\export-manifest.json",
+        "staged_name": "P8_export_manifest",
+        "bytes": 1706,
+        "sha256": "b009f0639a04008e070f2d9bb9278226d39bbeb7492b09c53548412f3e5d7076",
+        "maximum_bytes": 67108864
+      },
+      "input1": {
+        "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs",
+        "relative_path": "evaluation-freeze.json",
+        "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs\\evaluation-freeze.json",
+        "staged_name": "P8_external_freeze",
+        "bytes": 1075,
+        "sha256": "81eb08b435a83c56c14896535ebf476296932f1300880704c3e50681d9b13d58",
+        "maximum_bytes": 67108864
+      },
+      "input2": {
+        "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs",
+        "relative_path": "frozen-archive.json.zlib",
+        "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs\\frozen-archive.json.zlib",
+        "staged_name": "P8_frozen_archive",
+        "bytes": 85307,
+        "sha256": "8df2204ccf417d667f5b66dee83b38274ebdb0a2a12b8eb5459cde608c1e4ea7",
+        "maximum_bytes": 67108864
+      },
+      "input3": {
+        "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs",
+        "relative_path": "frozen-calibration-report.json.zlib",
+        "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs\\frozen-calibration-report.json.zlib",
+        "staged_name": "P8_calibration_report",
+        "bytes": 23089,
+        "sha256": "14e7f207a34374e47afd08328899bb9d6ad8e26b6dfd06a54ad7bd6014b6a0e9",
+        "maximum_bytes": 67108864
+      },
+      "input4": {
+        "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs",
+        "relative_path": "evaluation-phase-packet.jsonl",
+        "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\inputs\\evaluation-phase-packet.jsonl",
+        "staged_name": "P8_evaluation_phase_packet",
+        "bytes": 54667,
+        "sha256": "ed112da427236903e8f41687198d956dcc1114c31e8c12ff72bb4233f8ae3a56",
+        "maximum_bytes": 67108864
+      }
+    },
+    "kernel_closure_attested": false,
+    "test_success_attested": false,
+    "scientific_verdict": null
+  },
+  "source_bytes_unchanged": true,
+  "staged_bytes_unchanged": true,
+  "native_execution_attested": false,
+  "scientific_verdict": null
+}

@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_reading539_source",
+  "schema_version": 1,
+  "root_commit": "bf9a1ce77a9e3cd7ce1efb17d71417d1d3967df0",
+  "bin_commit": "c0bcdd27c384a08ab5a87fd72d2886e7838c0a28",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-numerical-reading539-v1.json",
+  "files": [
+    {
+      "bytes": 20497,
+      "name": "read-peer-numerical-control539.py",
+      "sha256": "f28c5186caf493f9c41721bacd03308bf79d6e6314f424f67ea99fbff42d3275",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading539/read-peer-numerical-control539.py"
+    },
+    {
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "bytes": 29284,
+      "name": "Seal-Server15Attempt.py",
+      "sha256": "fad5cd8f033147f41700f0c9a240cb6e18a488e15a6f4b0c4cac08730789eeee",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py"
+    },
+    {
+      "bytes": 10982,
+      "name": "p8_peer_numerical_archive.py",
+      "sha256": "72528143294b1409e2b31da0eb97d82d803d8087576bd7e98106fbebc0c13126",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_numerical_archive.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 56486,
+      "sha256": "846799cbbffc1834f8d7028b4ff6f85ff27985283300d02a9db447f86f058181",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22453,
+      "sha256": "62b0cc6b702efcad2e02ce2db03ade111fd5c7b7e52699b294a42d0cf97fe2ff",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-peer-numerical-control539.py",
+    "bytes": 20497,
+    "sha256": "f28c5186caf493f9c41721bacd03308bf79d6e6314f424f67ea99fbff42d3275"
+  }
+}
