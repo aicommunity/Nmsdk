@@ -72,8 +72,13 @@ def declaration():
         policy['kind']=='axone_P7_all_parent_capacity_audit_protocol' and policy['schema_version']==1 and
         policy['parents']==310 and policy['conditions']==16740 and policy['batches_per_parent']==54 and
         policy['scientific_dynamic_roles']==list(DYNAMIC) and policy['maximum_members']==64 and
+        policy['maximum_source_bytes']==32*MIB and policy['maximum_bundle_bytes']==64*MIB and
+        policy['limits']==dict(memory_bytes=2*1024**3,maximum_processes=4,maximum_wall_seconds=14400) and
         all(policy[k] is False for k in ('models_allowed','native_execution_allowed','compiler_allowed','scientific_P7_admitted')),
         'published_policy')
+    pair=subprocess.run([str(GIT),'-C',str(CACHE),'rev-parse',own['root_commit']+':Bin'],
+        capture_output=True,timeout=60,creationflags=0x08000000)
+    need(pair.returncode==0 and pair.stdout.decode().strip()==own['bin_commit'],'source_gitlink')
     return own,policy
 
 
@@ -179,15 +184,19 @@ def worker():
         need(len(rows)==310 and not errors,'all310_actual_inputs_resolved')
         control_plan=read(VIEW/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-control-v1/plan.json')
         selected_model=control_plan['controlled_condition_id'].rsplit('__',1)[0]
+        capacity,unused=operations.legacy().capacity_binding(library)
+        package=capacity.module((VIEW/'Scripts/StructTrain/AxoneTimeLearner/native_input_bundle.py').read_bytes())
         baseline=[]
         for suffix,roles in (('s0',('main_capacity_ticket',)),('p0',CONTROL_DYNAMIC)):
             gate=D/'NativeChecks'/(FAMILY+'-'+suffix+'-01')
             bundle=read(gate/'external-inputs.bundle.json',64*MIB)
             actual=[m['declaration'] for m in bundle['members']]
+            verified=package.verify(gate/'external-inputs.bundle.json',expected_rows=actual,verify_originals=False)
             need([r for r in actual if r['name'] not in roles]==static_sets[selected_model],
                 'actual_closed_control_static_set')
             need(len(actual)==len(static_sets[selected_model])+len(roles),'actual_dynamic_count')
             baseline.append(dict(case=suffix,members=len(actual),actual_static_members=len(static_sets[selected_model]),
+                retained_member_bytes_verified=verified['packed_member_bytes_verified'],
                 dynamic_roles=list(roles),bundle_record=dict(path=str(gate/'external-inputs.bundle.json'),
                 **record(gate/'external-inputs.bundle.json',64*MIB))))
         for (scope,key),(reference,paths) in common_cache.items():
