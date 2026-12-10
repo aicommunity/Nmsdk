@@ -54,3 +54,22 @@ read-only capacity/claim snapshots и повторная проверка immuta
 Новых моделей, Native, reservations, compiler или Test здесь нет. FullP8,
 шесть новых TrainCal, Test/сценарии/transfer/growth и полный отложенныйP7,
 интеграция/чистая воспроизводимость/научный отчёт ещё открыты.
+
+## Фактическая приёмка514
+
+После .15 AST4/packet2/registrar0 задание зарегистрировано один раз.
+Worker1948,FT134413878997854163–134413879924830478,
+Local\AxoneWorker-58c78a07-3573-4c51-9c21-bc97a5f6e278 завершился natural0/
+valid/allclosed/noforce за92.72289079998154с. Verification1217байт/
+b36b4f26c81821e3979e60081e997d900ed14b6a1f6dada8f818a0fa6b86d5ae.
+Все17 новых tests прошли, пропусков нет.10 конфигов274905байт сгенерированы
+дважды с точными одинаковыми байтами и опубликованы в Bin/Configs/P8/
+repaired-runtime-candidates-v1. Index3021байт/
+c81a51fbe657fb2c550262359d5dac556cab92914129ef3ec1b3d396a69366e1.
+
+Сохранены17raw29933байт технических receipts, точный config transport ledger,
+manifest и attrs в Root/Bin. Все source inputs и семь physical keys неизменны,
+firstclaim495 одна, новых claims/reservations нет. Runtime508/constructor493
+evidence проверены до и после. Scientific models/Native/Train/Cal/Test/compiler
+и старые successful suites не исполнялись. Это приёмка source binding/configs;
+existing_backend_admitted_conditions=0, новая long-wall приёмка ещё требуется.
