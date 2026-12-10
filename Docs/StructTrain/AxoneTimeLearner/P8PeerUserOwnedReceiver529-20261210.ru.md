@@ -27,3 +27,33 @@ stdout/stderr и аргументы в ограниченном файле со�
 
 529 source-only до AST и реального фонового исполнения. P8 остаётся
 приоритетом перед P7; актуальный Test525/reader527 не изменяются.
+
+## Фактический результат529
+
+.14 AST2/packet2/ValidateOnly0, Task529 зарегистрирован один раз.
+Worker23996,FT134414075369983149–134414075441906817,
+Local\AxoneWorker-a77f61de-724e-4f3a-aa23-aae354f51bb3 завершился
+natural0/valid/allclosed/noforce за7.2219339003786445с. Kernel limits
+2GiB/16 и request900с подтверждены; helper XML/native mapping не заявляется.
+Verification836B/40c58c482e97333273f529e367af27fae32a14931ab7e8cba83f6ed225254d87.
+
+Реальный User создал собственный Git receiver, два конечных пакета
+импортированы, исходники/протокол/gitlink проверены. Все8 repositories
+старого SDK имеют точные состояния runtime508, alias/dirty исключений нет.
+8 физических ядер/16 логических потоков; available16783437824B,
+total32107872256B в момент наблюдения. Это ресурсный снимок, не резерв.
+
+Y: доступен в этом Scheduler-сеансе, UNC тоже подтверждает тот же marker.
+Write/readback374B/7f6d4c4104850114cda4e3de562b6f33fbf56634f5e616b3a8d09fce4ca7c72f
+проверен независимо по локальному .15E пути. Чужие credentials/mounts/SDK
+не менялись. .8 повторно дал SSH timeout; его существующие задания не трогались.
+
+На .15 консолидированы24raw19243B, затем независимо проверены closed actor,
+реальные ограничения, source declaration, точные8repo и .15E witness.
+Consolidationproof794B/921ee5454f536325be66e18b937ed201bc03daab1828b23fb5375cf3b7ba237a.
+Финальная Git-публикация содержит27raw25028B: исходный negative528,
+accepted529, отдельные .15 proof/verifier/witness; тяжёлых данных нет.
+Git HEAD bytes проверяются в обоих репозиториях. Readiness529 принят,
+runtime/numerical/scientific dispatch остаются false. Следующий шаг —
+новая отдельная копия clean SDKfd6950fa и runtime519 на .14, их приёмка
+и содержательный численный контроль до уникальных TrainCal условий.

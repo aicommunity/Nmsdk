@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_peer528_source",
+  "schema_version": 1,
+  "root_commit": "85d1c7785e838384164fdc593e972f03446e7b90",
+  "bin_commit": "7bb3ba7e30bce16ffe430d62c03d1a93e1c15d8a",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-session-readiness528-v1.json",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "probe-peer-session528.py",
+      "bytes": 10168,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer528/probe-peer-session528.py",
+      "sha256": "1268eb713834d3a25ab32d7b22aa2bff6a39a077b1827b480632d8337ea3e329"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 44864,
+      "sha256": "1658ac01f06fbeb7ba939c3def767b6abd1ca44d9a54b37d784137a11fe881e3",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22152,
+      "sha256": "661dd518b6b687aa3cac65d85dd8052ebe4674c529bc4e1591858f2d45944a20",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\probe-peer-session528.py",
+    "bytes": 10168,
+    "sha256": "1268eb713834d3a25ab32d7b22aa2bff6a39a077b1827b480632d8337ea3e329"
+  }
+}
