@@ -1,0 +1,49 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "fdb47a02526909f762c4a86fcbc6b5cda14856cb",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/p7_complete_control_operations.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p7_complete_control_runtime.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p7_input_execution_adapter.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p7_execution_read_view.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p7_complete_runtime_control.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/aggregate-owner-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/aggregate-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/case-reader-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/controller-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/gate-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/prepare-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/read-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/reader-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/run-p7-complete466.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/slot-p7-complete466.py"
+      ],
+      "verified_selected_objects": 22,
+      "blobs": 15,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "75516c83b27e5a7375096152a1901d78f1d4a270",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-complete-cpp-runtime-control-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
