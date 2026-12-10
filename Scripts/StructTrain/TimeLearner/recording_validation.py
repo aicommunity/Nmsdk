@@ -57,12 +57,14 @@ def main(argv=None):
     cpp_sources+=list((root/'Rdk/Tests/Recording').glob('*.cpp'))
     cpp_sources+=list((root/'App/NeuroModelerConsole').glob('TimeLearner*.h'))
     cpp_sources+=list((root/'App/NeuroModelerConsole').glob('TimeLearner*.cpp'))
+    cpp_sources += [root/'App/NeuroModelerConsole'/name for name in (
+        'RecordingEventHistories.h','RecordingRawContextStorage.h','SessionRecognitionProofs.h','RecordedRecognitionProofInput.h')]
     cpp_sources += [root/name for name in (
         'Libraries/Rdk-BasicLib/Core/UStatistic.cpp','Libraries/Rdk-BasicLib/Core/UStatistic.h',
         'Libraries/Nmsdk-PulseLib/Core/TimeLearner/CanonicalModelData.cpp',
         'Libraries/Nmsdk-PulseLib/Core/TimeLearner/StrictNativeJson.cpp')]
     cpp_sources += [root/'Libraries/Nmsdk-PulseLib/Core/TimeLearner'/name for name in (
-        'ModelIdentity.h','ModelIdentity.cpp','NativeRecognitionTrial.h','NativeRecognitionTrial.cpp',
+        'ModelIdentity.h','ModelIdentity.cpp','NativeRecognitionTrial.h','NativeRecognitionTrial.cpp','NativeRecognitionTrialCodec.cpp',
         'NativeRecognitionObservationValidation.cpp','NativeCalibrationAssessment.cpp',
         'NativeCalibrationProposal.cpp','NativeCalibratedState.cpp')]
     if args.cpp_profile=='portable13':
