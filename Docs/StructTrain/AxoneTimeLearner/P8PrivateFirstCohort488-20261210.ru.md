@@ -103,3 +103,6 @@ Compiler/Native/модели в488 не выполнялись;14 прежних
 привязок не повторялись. Полная scientific scenario matrix, native runtime,
 настоящие TrainCal→export→Test/reader и все остальные требования P8 остаются
 открытыми. Эта квалификация не принимает незавершённую C++ сборку487.
+
+
+Публикация9 source configs завершена: Rootb8794d9c67504c03343ebdf03ba9fdd06398c3a5 / Bin0e1e6a700ec7088427101063e55c757a59687312 отправлены в origin. Raw HEAD совпал с транспортом; source packet прошёл isolated verification и Git-readback на .15 подтвердил9 blob files,15 receipt blobs обоих репозиториев и точный gitlink. Proof1211B SHAa7a86955ea69c3f01466d94d7dd903afa5a8902fc31ce5bafb1b04360f59634d сохранён в Attempts/p8-private488-git-publication. Это проверка транспорта, без новых tests или моделей; source всё ещё требует настоящего runtime/resource/first-claim admission.
