@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 #include "TimeLearner/ModelArchive.h"
 #include "TimeLearner/NativeRecognitionTrial.h"
+#include "TimeLearner/NativeCalibrationAssessment.h"
+#include "TimeLearner/NativeCalibrationProposal.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseMembrane.h"
@@ -29,6 +31,64 @@ namespace {
 using namespace RDK;
 using namespace NMSDK;
 using namespace NMSDK::TimeLearner;
+
+TEST(NativeRecordingCalibration, VectorAndBoundReaderHaveSameAssessments)
+{
+    // Technical representation parity; this fixture does not simulate physics.
+    struct Reader:NativeRecognitionSampleReader {
+        std::shared_ptr<const std::vector<NativeRecognitionTrialSample>> rows;std::size_t next=0;
+        explicit Reader(std::shared_ptr<const std::vector<NativeRecognitionTrialSample>> rows):rows(std::move(rows)){}
+        bool Next(NativeRecognitionTrialSample& value) override {
+            if(next==rows->size())return false;value=rows->at(next++);return true;
+        }
+    };
+    for(int phase=0;phase<3;++phase) {
+        std::vector<NativeRecognitionTrialRequest> requests;
+        std::vector<NativeRecognitionTrialObservation> legacy,streamed;
+        const auto targetHash=NmsdkTools::CanonicalModelDataSha256(QJsonArray{0.}).toStdString();
+        for(int ordinal=0;ordinal<4;++ordinal) {
+            const bool target=ordinal%2==0;
+            NativeRecognitionTrialRequest q;q.runId="representation-parity";q.trialId=std::to_string(ordinal);
+            q.sampleId=target?"target":"foil";q.label=q.sampleId;q.duration=.001;q.maximumSamples=3;
+            q.resetPolicy=ordinal<2?RecognitionResetPolicy::PerTrial:RecognitionResetPolicy::PreserveNeuronDynamics;
+            q.recordThresholdPotential=true;q.pattern.Resize(1,1);q.pattern(0,0)=target?0.:.0005;
+            q.patternHash=NmsdkTools::CanonicalModelDataSha256(QJsonArray{q.pattern(0,0)}).toStdString();
+            requests.push_back(q);NativeRecognitionTrialObservation o;o.request=q;
+            o.begin=ordinal*.01;o.end=o.closedAt=o.begin+q.duration;o.frequencyHz=2000;
+            o.armed=o.complete=o.valid=true;o.reason="window_closed";o.modelBefore=o.modelAfter="fixed-model";
+            o.thresholdPotentialPath="$.LTZone.Potential";o.thresholdPotentialClass="fixture";
+            o.stimulusTimes={o.begin+q.pattern(0,0)};
+            if(phase==2 || (phase==1 && target))o.spikeTimes={o.begin+.0005};
+            for(int i=0;i<3;++i) {
+                NativeRecognitionTrialSample s;s.time=o.begin+i/2000.;s.somaPotentials={double(i),-0.};
+                s.thresholdPotential=target?2.:.5;
+                if(s.time>=o.stimulusTimes.front())s.stimulusHistory=o.stimulusTimes;
+                if(!o.spikeTimes.empty() && s.time>=o.spikeTimes.front())s.spikeHistory=o.spikeTimes;
+                o.samples.push_back(std::move(s));
+            }
+            legacy.push_back(o);auto rows=std::make_shared<const std::vector<NativeRecognitionTrialSample>>(o.samples);
+            o.samples.clear();o.recordedSampleCount=rows->size();o.request.recording=std::make_shared<NativeRecognitionRecording>();
+            o.request.recording->openSamples=[rows]()->std::unique_ptr<NativeRecognitionSampleReader>{return std::make_unique<Reader>(rows);};
+            streamed.push_back(std::move(o));
+        }
+        CalibrationResponseWindow window;
+        const auto a=AssessNativeThresholdResponses(requests,legacy,targetHash,window);
+        const auto b=AssessNativeThresholdResponses(requests,streamed,targetHash,window);
+        EXPECT_EQ(a.evidence,b.evidence);EXPECT_EQ(a.criterionMet,b.criterionMet);
+        const auto counts=b.evidence["pooled_counts"].toObject();
+        EXPECT_EQ(counts["TP"],QJsonValue(phase?2:0));EXPECT_EQ(counts["FN"],QJsonValue(phase?0:2));
+        EXPECT_EQ(counts["FP"],QJsonValue(phase==2?2:0));EXPECT_EQ(counts["TN"],QJsonValue(phase==2?0:2));
+        if(phase==0) {
+            const auto x=ProposeNativeThreshold(requests,legacy,targetHash,window,.1,3.);
+            const auto y=ProposeNativeThreshold(requests,streamed,targetHash,window,.1,3.);
+            EXPECT_EQ(x.evidence,y.evidence);EXPECT_EQ(x.threshold,y.threshold);ASSERT_TRUE(y.threshold);
+        }
+        streamed.front().recordedSampleCount=0;
+        EXPECT_THROW(AssessNativeThresholdResponses(requests,streamed,targetHash,window),std::invalid_argument);
+        streamed.front().recordedSampleCount=2;
+        EXPECT_THROW(AssessNativeThresholdResponses(requests,streamed,targetHash,window),std::invalid_argument);
+    }
+}
 
 TEST(NativeRecordingLifecycle, DeferredRevisionReferenceCanQueueAndCancelBeforePrepare)
 {

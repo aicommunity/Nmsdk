@@ -49,3 +49,38 @@ floor16GiB и существующая Main lease. Старые a7/a8 не из�
 SaveProject dedup, IO faults/RSS, пять local/SMB пар, большие закреплённые corpora,
 Data4 publication/restore/scorer/plots и финальное согласованное no-ff closure.
 Default остаётся legacy. Полная приёмка и target integration ещё не объявлены.
+
+## Проверки и следующий блок, 10.12
+
+Предыдущая пометка ожидания SDK-a2 снята: полная сборка завершена, исходники,
+namespace и framework guards прошли. [Native21](RecordingNative21Validation-20261210-v1.json):
+18 recording regressions, deferred-reference cancellation и два schema1 native
+roundtrip — 21/21, skipped/errors/failures=0. Main leases SDK-a2 и Native21
+released; оба kernel groups закрыты. Это root86fca1b3, до model packing schema2.
+Следующая SDK-a3 строится отдельно на roota3f38462/Rdk56a3f751, с двумя новыми
+PackedTransportPreservesNativeGraphAndWaveform IDs. Старые SDK не меняются.
+
+[Linux125](RecordingLinuxValidation-20261210-v1.json): sourcea3f38462,
+81 recording + 13 composite + 12 statistic + 19 owned Python, без пропусков,
+ошибок и failures. Worker .4 closed/released. Отрицательный collision CLI
+диагностирован отдельно от результата тестов.
+
+[Data4 restore](RecordingData4Restore-20261210-v1.json): опубликованы точные
+R0 objects, восстановлены 529/529 файлов, 88 trials/29646 samples прочитаны
+и дали прежние score. В .4 runtime отсутствует Matplotlib: исходный отказ
+отрисовки сохранён; native/restore не повторялись. В проверенной локальной
+среде отдельно построены 12 Classic и 6 Branch PNG без автоматического CSV.
+Оба overview просмотрены: видны фактические input и Soma, заголовки/оси читаемы.
+В этих старых данных нет LT/threshold/spike readout: их приёмкой эти графики
+не являются. Большой исторический корпус этой квитанцией не закрывается.
+
+Найден и исправляется consumer defect streaming recognition: calibration
+assessment/proposal/confirmation использовали пустой samples vector.
+Общий cursor читает vector либо bound reader, проверяет truncation/extra rows.
+Observation SHA сохраняет прежнюю canonical identity, вычисляя samples array
+потоково. Новая native technical parity fixture объявлена до запуска; она
+пока только скомпилирована. Ошибка mandatory reader open/Next отравляет recording
+session, блокирует completed Close и пишет отдельный marker с null scientific/
+physical verdict. [Technical v2](RecordingTechnicalValidation-20261210-v2.json):
+81 Python +11 C++ checks пройдены, без ошибок и пропусков. Windows compile
+прошёл для calibration consumers и нового native test; это не native execution.

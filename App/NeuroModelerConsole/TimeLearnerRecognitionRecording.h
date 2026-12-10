@@ -94,6 +94,33 @@ public:
     }
 };
 
+// Readback is part of mandatory recording. A corrupt/missing trace must poison
+// its session before a scientific validator can interpret an incomplete trial.
+class CheckedRecognitionReader final: public NMSDK::TimeLearner::NativeRecognitionSampleReader {
+    std::shared_ptr<NativeJobRecording> owner;
+    std::unique_ptr<NMSDK::TimeLearner::NativeRecognitionSampleReader> source;
+public:
+    CheckedRecognitionReader(std::shared_ptr<NativeJobRecording> owner,
+        std::unique_ptr<NMSDK::TimeLearner::NativeRecognitionSampleReader> source)
+        :owner(std::move(owner)),source(std::move(source)) {}
+    bool Next(NMSDK::TimeLearner::NativeRecognitionTrialSample& sample) override {
+        owner->Check();bool result=false;
+        owner->Boundary([&]{Require(bool(source),"missing_recorded_recognition_sample_reader");result=source->Next(sample);});
+        owner->Check();return result;
+    }
+};
+
+inline std::unique_ptr<NMSDK::TimeLearner::NativeRecognitionSampleReader> OpenRecordedRecognition(
+    const std::shared_ptr<NativeJobRecording>& owner,RDK::Recording::TracePosition position,
+    std::uint64_t stream,std::uint64_t trial,std::size_t channels,bool threshold,const QJsonObject& packet) {
+    owner->Check();std::unique_ptr<NMSDK::TimeLearner::NativeRecognitionSampleReader> reader;
+    owner->Boundary([&] {
+        Require(!packet.isEmpty(),"recorded_recognition_observation_not_closed");
+        reader=std::make_unique<RecordedRecognitionReader>(owner->Path(),position,stream,trial,channels,threshold,packet);
+    });owner->Check();
+    return std::make_unique<CheckedRecognitionReader>(owner,std::move(reader));
+}
+
 inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRecognitionTrial(
     const NMSDK::TimeLearner::NativeRecognitionTrialRequest& request,std::size_t channels,
     const std::shared_ptr<NativeJobRecording>& recording,LTRecordingSource source={})
@@ -176,9 +203,7 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
         });
     };
     hooks->openSamples=[state,channels,threshold]() -> std::unique_ptr<NativeRecognitionSampleReader> {
-        Require(!state->packet.isEmpty(),"recorded_recognition_observation_not_closed");
-        return std::make_unique<RecordedRecognitionReader>(state->recording->Path(),state->position,state->stream,state->trial,
-                                                          channels,threshold,state->packet);
+        return OpenRecordedRecognition(state->recording,state->position,state->stream,state->trial,channels,threshold,state->packet);
     };
     return hooks;
 }
