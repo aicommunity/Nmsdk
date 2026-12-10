@@ -1,0 +1,115 @@
+Test_PulseLib_AxoneP8ScientificTrainCal.cpp
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(65): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(65): error C2143: syntax error: missing ',' before '&'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C2530: 'r': references must be initialized
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C3531: 'r': a symbol whose type contains 'auto' must have an initializer
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C2143: syntax error: missing ';' before ':'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C2143: syntax error: missing ';' before ')'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C2530: 'events': references must be initialized
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C3531: 'events': a symbol whose type contains 'auto' must have an initializer
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C2143: syntax error: missing ';' before ':'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C2143: syntax error: missing ';' before ')'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): error C2664: 'QJsonArray NmsdkTests::P8Scientific::Events(const std::vector<NMSDK::TimeLearner::AxonePulseEvent,std::allocator<NMSDK::TimeLearner::AxonePulseEvent>> &)': cannot convert argument 1 from 'int' to 'const std::vector<NMSDK::TimeLearner::AxonePulseEvent,std::allocator<NMSDK::TimeLearner::AxonePulseEvent>> &'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): note: Reason: cannot convert from 'int' to 'const std::vector<NMSDK::TimeLearner::AxonePulseEvent,std::allocator<NMSDK::TimeLearner::AxonePulseEvent>>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): note: Constructor for class 'std::vector<NMSDK::TimeLearner::AxonePulseEvent,std::allocator<NMSDK::TimeLearner::AxonePulseEvent>>' is declared 'explicit'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(22): note: see declaration of 'NmsdkTests::P8Scientific::Events'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(66): note: while trying to match the argument list '(int)'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(67): error C2440: '<function-style-cast>': cannot convert from 'initializer list' to 'QJsonObject'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(67): note: 'QJsonObject::QJsonObject(std::initializer_list<QPair<QString,QJsonValue>>)': cannot convert argument 1 from 'initializer list' to 'std::initializer_list<QPair<QString,QJsonValue>>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(67): note: Element '1': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(67): note: Element '2': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(67): note: Element '3': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(67): note: Element '5': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(67): note: while trying to match the argument list '(initializer list)'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): error C2530: 'reason': references must be initialized
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): error C3531: 'reason': a symbol whose type contains 'auto' must have an initializer
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): error C2143: syntax error: missing ';' before ':'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): error C2143: syntax error: missing ';' before ')'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): error C2664: 'QString QString::fromStdString(const std::string &)': cannot convert argument 1 from 'int' to 'const std::string &'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): note: Reason: cannot convert from 'int' to 'const std::string'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): note: 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string': no overloaded function could convert all the argument types
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\include\xstring(2559): note: could be 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(const _Elem *const )'
+        with
+        [
+            _Elem=char
+        ]
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): note: 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(const _Elem *const )': cannot convert argument 1 from 'int' to 'const _Elem *const '
+        with
+        [
+            _Elem=char
+        ]
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): note: Conversion from integral type to pointer type requires reinterpret_cast, C-style cast or parenthesized function-style cast
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\include\xstring(3137): note: or       'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(std::initializer_list<_Elem>,const _Alloc &)'
+        with
+        [
+            _Elem=char,
+            _Alloc=std::allocator<char>
+        ]
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): note: 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(std::initializer_list<_Elem>,const _Alloc &)': cannot convert argument 1 from 'int' to 'std::initializer_list<_Elem>'
+        with
+        [
+            _Elem=char,
+            _Alloc=std::allocator<char>
+        ]
+        and
+        [
+            _Elem=char
+        ]
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): note: Conversion requires a second user-defined-conversion operator or constructor
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\include\xstring(2948): note: or       'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(const _Ty &,const unsigned __int64,const unsigned __int64,const _Alloc &)'
+        with
+        [
+            _Alloc=std::allocator<char>
+        ]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\include\xstring(2589): note: or       'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(_Iter,_Iter,const _Alloc &)'
+        with
+        [
+            _Alloc=std::allocator<char>
+        ]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\include\xstring(2583): note: or       'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(const unsigned __int64,const _Elem,const _Alloc &)'
+        with
+        [
+            _Elem=char,
+            _Alloc=std::allocator<char>
+        ]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\include\xstring(2566): note: or       'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(const _Elem *const ,const _Alloc &)'
+        with
+        [
+            _Elem=char,
+            _Alloc=std::allocator<char>
+        ]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.40.33807\include\xstring(2553): note: or       'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string(const _Elem *const ,const unsigned __int64,const _Alloc &)'
+        with
+        [
+            _Elem=char,
+            _Alloc=std::allocator<char>
+        ]
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): note: while trying to match the argument list '(int)'
+C:\Qt\5.15.2\msvc2019_64\include\QtCore/qstring.h(1551): note: see declaration of 'QString::fromStdString'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(69): note: while trying to match the argument list '(int)'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(71): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(71): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(71): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(72): error C2065: 'result': undeclared identifier
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): error C2440: 'return': cannot convert from 'initializer list' to 'QJsonObject'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): note: 'QJsonObject::QJsonObject(std::initializer_list<QPair<QString,QJsonValue>>)': cannot convert argument 1 from 'initializer list' to 'std::initializer_list<QPair<QString,QJsonValue>>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): note: Element '1': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): note: Element '3': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): note: Element '4': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): note: Element '5': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): note: Element '6': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): note: Element '7': no conversion from 'initializer list' to 'QPair<QString,QJsonValue>'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(70): note: while trying to match the argument list '(initializer list)'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp(83): error C2664: 'QJsonObject NmsdkTests::P8Scientific::JointJson(const int)': cannot convert argument 1 from 'const NMSDK::TimeLearner::AxoneArborReadoutResult' to 'const int'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp(83): note: No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(65): note: see declaration of 'NmsdkTests::P8Scientific::JointJson'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp(83): note: while trying to match the argument list '(const NMSDK::TimeLearner::AxoneArborReadoutResult)'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp(120): error C2664: 'QJsonObject NmsdkTests::P8Scientific::JointJson(const int)': cannot convert argument 1 from 'const NMSDK::TimeLearner::AxoneArborReadoutResult' to 'const int'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp(120): note: No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\../Support/AxoneP8ScientificFiles.h(65): note: see declaration of 'NmsdkTests::P8Scientific::JointJson'
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-scientific487-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp(120): note: while trying to match the argument list '(const NMSDK::TimeLearner::AxoneArborReadoutResult)'

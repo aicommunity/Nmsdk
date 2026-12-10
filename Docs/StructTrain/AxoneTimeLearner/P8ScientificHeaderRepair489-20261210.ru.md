@@ -38,3 +38,33 @@ scientific admission/claim/resources, исполнение и независим
 её16/16 tests, девять source configs и server Git transport proof. Она не
 объявляет новый C++ проверенным. До самостоятельной приёмки исправления
 этот код не объединяется с принятой рабочей базой484.
+
+## Закрытие487 и фактическое начало489
+
+Оригинальный487 завершился process_error/return1 при validity=valid,
+all_processes_closed=true, descendants_terminated=false; wall926.058438с.
+Его worker17376 имеет creation FILETIME134413679027799105 и exit
+FILETIME134413688288293007. Отрицательный proof1291B/SHA256
+32adb4ee08262a29b7518bed85d4f4ef1b59ec5724e51a686019564d796280c8
+сохраняет compile2, без новой OBJ/EXE. Это ошибка исходника, не научный
+отрицательный исход обучения. Старые источники и результат не менялись.
+
+Source182ed352f7e3bf4a6764ad2e2c42d67e11a8364e /
+Bin29ca9beb27b641f6f082021fe075a08cf4035f94 опубликованы, source packet
+прошёл isolated verification, server AST2 и registrar ValidateOnly.
+AX489-P8-Scientific-Header-Repair-n15-01 зарегистрирован один раз.
+489 проверил точный closed negative487 и сохранил1038-байтовый
+previous487-closed-negative.json до compiler.
+
+На9:53:08.1233540UTC worker4832/FT134413696924842209 подтверждён живым
+через настоящий .NET process handle. Оба новых compile вернули0; сохранены
+две OBJ records:808B/SHAa16e97869b1ee875e800f9e365370347dd53cfbd0f68acc46fa6fe0504720ae3
+и811B/SHA415ed49e06beff85d79eec3ed50b96f14f55cb29c7532667162e510872ee19c3.
+Линковка и целый build Job на этом срезе ещё не приняты. Успешные объекты
+не перекомпилировать ради исправления последующих метаданных.
+
+28 компактных первичных файлов456233B (исходный отказ487 и текущий срез489)
+с manifest сохранены в
+[пакете свидетельств](Attempts/p8-negative487-and489-activation/manifest.json).
+SCP SHA/размеры проверены; бинарные OBJ/EXE и исходный compiler environment
+в Git не включены. Это не фактическое Train/Cal/Test и не приёмка runtime.
