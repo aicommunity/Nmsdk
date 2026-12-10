@@ -24,3 +24,25 @@ backend и создаётся one-file projection commit. Требуются т�
 отказы516/517; новые модели, Native, compiler и reservations запрещены.
 518 source-only до серверной приёмки. Raw516/517/518 публикуются вместе;
 runtime/Native gate и scientificP8 всё ещё открыты, P7 отложен.
+
+## Фактический результат518
+
+Worker6164,FT134413978176516824–134413978356342199,
+Local\AxoneWorker-ce59bb5c-5ff8-4c07-83f5-13c20f8c918d завершился
+natural0/valid/allclosed/noforce за18.012409399962053с.
+Verification714байт/a594e820d12faf4ea95fff334c6e15fc2ee6a2ad589528968d0a5cc7dd0e3ff8.
+Все восемь repositories чистые, initial closure точно равен исходному;
+после one-file backend commit остальные семь states и старый SDK неизменны.
+Projection rootfd6950fad4623217ed9661ad6aca8c5d676f0c8e опубликован в
+work/axone_timelearner/516-frozen-longwall-sdk. Parent686, единственный
+changed file windows_process.py, blob1415e2d051c2064bccef0bdbb2e0076fbf56ad6f
+совпадает с qualified515. Git transport6objects/20237байт/
+0fc65e5ab7cba6e494be6a0961a67f9bc0e2e09926e100c902b21245a81e2745
+проверен локально только как Git integrity; локальных tests/builds нет.
+
+Прямые alternates обеспечили доступ ко всем нужным объектам, но Git ещё
+выводит предупреждения при обходе вложенных старых alternates. Их исходные
+файлы не менялись; команды завершились0. Эти предупреждения сохраняются
+в логах и не объявляются отсутствующими. Raw516/517/518 остаются на .15E
+до следующей совместной Git-публикации. Новые runtime assets/manifest и
+actual Native gate admission пока не выполнены, scientific_runtime_admitted=false.
