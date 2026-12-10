@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_historical_single_TU480_source",
+  "schema_version": 1,
+  "root_commit": "24c7f021e857ad9e2a9d8241ceedd717ee75f301",
+  "bin_commit": "25ae4cf084c37b7c4389c2f68ffebba3a342808f",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-historical-single-TU-codegen480-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-codegen480/compile-historical-requests480.py",
+      "bytes": 16376,
+      "sha256": "589a87eccc81b9bc8ae54dd39e4a06e03e9e494c86492c92122aeb796e975ad5",
+      "name": "compile-historical-requests480.py"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneArborHistoricalRequestMatrix.cpp",
+      "bytes": 6921,
+      "sha256": "f55b717c9b2f4321c6a4f944ba0deec3079af2683c7fd7bb96e79bea9498533a",
+      "name": "Test_PulseLib_AxoneArborHistoricalRequestMatrix.cpp"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 48623,
+      "sha256": "336b5c851947fa7f38821e2143fc27f3344babe8f7842acab4cdb5557b78729f",
+      "finite_named_files": 2,
+      "descendant_trees": 8,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22197,
+      "sha256": "d2a52392bb7376374a1a6be6ab9b3d4237660a491df19ccd9c07ec9818a2a68c",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 16376,
+    "sha256": "589a87eccc81b9bc8ae54dd39e4a06e03e9e494c86492c92122aeb796e975ad5",
+    "path": "C:\\Projects\\nmsdk-axone-control\\compile-historical-requests480.py"
+  }
+}
