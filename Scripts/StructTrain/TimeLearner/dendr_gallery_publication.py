@@ -12,9 +12,9 @@ def publish(source_job,job,worker_host="Elder"):
     assert sys.platform=='linux'
     for value in (source_job,job):
         assert 0<len(value)<=180 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in value)
-    assert worker_host in ('Elder','M40');m40=worker_host=='M40'
+    assert worker_host in ('Elder','M40','Worker4');m40=worker_host=='M40';worker4=worker_host=='Worker4'
     sys.dont_write_bytecode=True;base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if m40 else Path('/home/user/dendr-timelearner2')
-    sdk=base/'sdk'/('historical-python-support-20261207-a1' if m40 else 'elder-console-20261207-a1');sys.path.insert(0,str(sdk))
+    sdk=base/'sdk'/('historical-python-support-20261207-a1' if worker_host!='Elder' else 'elder-console-20261207-a1');sys.path.insert(0,str(sdk))
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
     from Scripts.StructTrain.TimeLearner.external_archive import store
@@ -34,9 +34,10 @@ def publish(source_job,job,worker_host="Elder"):
         full='Scripts.StructTrain.TimeLearner.dendr_gallery_phases'
         spec=importlib.util.spec_from_file_location(full,controls/'dendr_gallery_phases.py')
         module=importlib.util.module_from_spec(spec);sys.modules[full]=module;spec.loader.exec_module(module)
-        resources=module.profile(q['source_phase'])
+        resources=module.profile(q['source_phase'],worker_host)
         require(q['kind']=='dendr_timelearner2_retained_phase_figure_request' and q['execution_profile']==resources,
             'gallery_publication_profile_changed')
+    require(extended or not worker4,'gallery_Worker4_requires_bounded_phase_profile')
     count=resources['observations'] if extended else 17
     ttl=resources['maximum_wall_seconds'] if extended else 1800
     local_reserve=resources['publisher_disk_bytes'] if extended else 2*1024**3
@@ -48,7 +49,7 @@ def publish(source_job,job,worker_host="Elder"):
     ctx=ArchiveContext(Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',
         q['archive_id'],q['storage_id'],'primary');root=ctx.checked()
     output=base/'readbacks'/job;require(not output.exists(),'gallery_publication_new_attempt_required');output.mkdir()
-    host=Path('/media/user/Data/TimeLearnerRefactor') if m40 else Path('/home/user/timelearner-refactor')
+    host=Path('/media/user/Data/TimeLearnerRefactor') if m40 else Path('/home/user/Nmsdk-experiments' if worker4 else '/home/user/timelearner-refactor')
     main=Reservations.open_existing(host/'resource-reservations.sqlite3')
     volume=Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3');m=d=None
     try:
