@@ -1,16 +1,17 @@
-"""Publish an already closed Elder gallery; never start models or renderers."""
+"""Publish an already closed Elder or M40 gallery; never start models or renderers."""
 import json
 from pathlib import Path
 import subprocess
 import sys
 
 
-def publish(source_job,job):
+def publish(source_job,job,worker_host="Elder"):
     assert sys.platform=='linux'
     for value in (source_job,job):
         assert 0<len(value)<=180 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in value)
-    sys.dont_write_bytecode=True;base=Path('/home/user/dendr-timelearner2')
-    sys.path.insert(0,str(base/'sdk/elder-console-20261207-a1'))
+    assert worker_host in ('Elder','M40');m40=worker_host=='M40'
+    sys.dont_write_bytecode=True;base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if m40 else Path('/home/user/dendr-timelearner2')
+    sdk=base/'sdk'/('historical-python-support-20261207-a1' if m40 else 'elder-console-20261207-a1');sys.path.insert(0,str(sdk))
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
     from Scripts.StructTrain.TimeLearner.external_archive import store
@@ -19,6 +20,7 @@ def publish(source_job,job):
     from Scripts.StructTrain.TimeLearner.runtime import file_record
     from Scripts.StructTrain.TimeLearner.native_evidence import load,require
     controls=base/'controls'/source_job;source=base/'readbacks'/source_job;q=load(controls/'request.json')
+    require(q.get('worker_host','Elder')==worker_host,'gallery_publication_wrong_executor')
     unit=q['unit'] if q['unit'].endswith('.service') else q['unit']+'.service'
     p=subprocess.run(['systemctl','--user','show',unit,'-p','MainPID','-p','ActiveState'],capture_output=True,text=True)
     state=dict(line.split('=',1) for line in p.stdout.splitlines() if '=' in line)
@@ -29,7 +31,7 @@ def publish(source_job,job):
     ctx=ArchiveContext(Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',
         q['archive_id'],q['storage_id'],'primary');root=ctx.checked()
     output=base/'readbacks'/job;require(not output.exists(),'gallery_publication_new_attempt_required');output.mkdir()
-    host=Path('/home/user/timelearner-refactor')
+    host=Path('/media/user/Data/TimeLearnerRefactor') if m40 else Path('/home/user/timelearner-refactor')
     main=Reservations.open_existing(host/'resource-reservations.sqlite3')
     volume=Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3');m=d=None
     try:
@@ -64,7 +66,9 @@ def publish(source_job,job):
             observations=17,renderer_invocations=34,packing=packed,restoration=restored,references=refs,
             manifest_files_and_batch_sources_verified=True,visually_reviewed=False,native_model_calls=0)
         write_json_record(output/'result.json',result,output_root=output);ref=store(output/'result.json',ctx)
-        write_json_record(published/'publication.json.archive.json',ref,output_root=published);return ref
+        write_json_record(published/'publication.json.archive.json',ref,output_root=published)
+        write_json_record(published/'producer-terminal.json.archive.json',store(source/'terminal.json',ctx),output_root=published)
+        return ref
     finally:
         if d:volume.release(d['token'],note='Closed gallery retained and restored with byte verification')
         if m:main.release(m['token'],note='Gallery readers and publication closed; no model calls')
