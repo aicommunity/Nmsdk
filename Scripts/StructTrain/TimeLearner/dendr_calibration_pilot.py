@@ -1,0 +1,190 @@
+"""Cal phase of the first declared F condition, with no Test or new Train.
+
+This is the actual condition's finite calibration, not an additional scientific
+model. It qualifies the new general readers before scheduling the full matrix.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import sys
+import time
+import traceback
+
+BASE=Path('/home/user/dendr-timelearner2')
+HOST=Path('/home/user/timelearner-refactor')
+PRIMARY=Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data')
+GIB=1024**3
+
+
+def write(path,value):
+    with path.open('x',encoding='utf8',newline='\n') as stream:
+        json.dump(value,stream,ensure_ascii=False,indent=2,allow_nan=False);stream.write('\n')
+
+
+def run(controls):
+    controls=controls.resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
+    assert q['kind']=='dendr_timelearner2_first_condition_Cal' and q['schema_version']==1
+    assert controls.parent==BASE/'controls' and controls.name==q['job_id']
+    assert q['unit']=='dendr-timelearner2-'+q['job_id']
+    assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+q['unit']+'.service')
+    assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256']
+    sdk=BASE/'sdk/historical-python-support-20261207-a1';sys.dont_write_bytecode=True;sys.path.insert(0,str(sdk))
+    from Scripts.StructTrain.TimeLearner.native_evidence import load,require
+    from Scripts.StructTrain.TimeLearner.runtime import source_closure,file_record,applied_loader_environment
+    from Scripts.StructTrain.TimeLearner.process_runner import verify_runtime
+    from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
+    from Scripts.StructTrain.TimeLearner.external_archive import resolve
+    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+    from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
+    from Scripts.StructTrain.TimeLearner.contained_runner import execute
+    from Scripts.StructTrain.TimeLearner.contained_process import inspect
+    from Scripts.StructTrain.TimeLearner.operational_diagnostics import permits_positive_audit
+    from Scripts.StructTrain.TimeLearner.native_pipeline_worker import _artifact_records
+    from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
+    for name in ('dendr_evaluation','dendr_closed_publication'):
+        path=controls/(name+'.py');assert hashlib.sha256(path.read_bytes()).hexdigest()==q['files'][path.name]
+        spec=importlib.util.spec_from_file_location('Scripts.StructTrain.TimeLearner.'+name,path)
+        module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)
+    evaluation=sys.modules['Scripts.StructTrain.TimeLearner.dendr_evaluation']
+    publication=sys.modules['Scripts.StructTrain.TimeLearner.dendr_closed_publication']
+    context=ArchiveContext(PRIMARY,'dendr-timelearner2',q['archive_id'],q['storage_id'],'primary');context.checked()
+    for filename,sha in q['files'].items():require(file_record(controls/filename)['sha256']==sha,'Cal_input_changed:'+filename)
+    runtime_path=BASE/'readbacks/jump12-console-reuse-20261207-a1/NeuroModelerConsole-runtime.json'
+    runtime=load(runtime_path);before=source_closure(sdk)
+    require(before==runtime['source_closure'],'Cal_source_runtime_mismatch');verify_runtime(runtime)
+    admission=load(resolve(q['runtime_admission'],context));tests=load(resolve(q['contract_admission'],context))
+    require(admission['validity']=='valid' and admission['runtime_fingerprint']==runtime['runtime_fingerprint'] and
+        admission['actual_loaded_files_and_whole_group_checked'] and tests['validity']=='valid' and
+        tests['tests']==7 and tests['failures']==tests['errors']==tests['skipped']==0,'Cal_prerequisites_not_admitted')
+    closed=load(resolve(q['primary_terminal'],context));previous=load(resolve(q['primary_result'],context))
+    require(closed['execution']=='completed' and closed['validity']=='valid' and previous['full_source_join_verified'] and
+        previous['calibration_or_test_executed'] is False and previous['frequency_decision_before_cal_or_test'] and
+        previous['condition_id']=='dtl2_classic_span480_c1000pf_ns_canonical_b2048_f' and
+        previous['frequency_hz']==2000 and previous['scientific_trains']==1,'Cal_wrong_actual_training_condition')
+    index=load(resolve(closed['publication']['references']['bundle/bundle.json'],context))
+    require(index['members']['controller/result.json']==dict(bytes=q['primary_result']['bytes'],sha256=q['primary_result']['sha256']) and
+        index['members'][q['source_member']]==dict(bytes=q['physical_model']['bytes'],sha256=q['physical_model']['sha256']),
+        'Cal_training_source_index_join')
+    source=load(resolve(q['physical_model'],context));audit_physical_model_data(source)
+    require(source['model_revision']==previous['actual_model_revision'] and source['schema_version']==4 and
+        source['configuration']['model']['frequency_hz']==2000,'Cal_wrong_actual_terminal_graph')
+    decision=load(resolve(q['frequency_decision'],context))
+    require(decision['primary_result']==q['primary_result'] and decision['schema_version']==2 and
+        decision['kind']=='dendr_timelearner2_frequency_control' and decision['resource_pilot'] is False,
+        'Cal_frequency_decision_not_locked_before_measurement')
+    corpus=load(controls/'corpus.json');evaluation.phase_patterns(corpus,'characterisation')
+    require(corpus['frequency_hz']==2000 and corpus['nominal_span_ms']==480,'Cal_corpus_not_first_condition')
+    output=BASE/'readbacks'/q['job_id'];require(not output.exists(),'Cal_new_attempt_required')
+    require(shutil.disk_usage(BASE).free>=36*GIB and shutil.disk_usage(PRIMARY).free>=68*GIB,'Cal_disk_admission')
+    output.mkdir();work=output/'source';work.mkdir();cases=work/'cases';cases.mkdir()
+    main=Reservations.open_existing(HOST/'resource-reservations.sqlite3')
+    volume=Reservations.open_existing(HOST/'resource-reservations-disk2tb.sqlite3')
+    lease=disk=None;directories=[];begun=time.monotonic();last=[0.];windows=[0];native_seconds=[0.]
+    def monitor(state=None):
+        if time.monotonic()-last[0]<10:return
+        require(shutil.disk_usage(BASE).free>=32*GIB and shutil.disk_usage(PRIMARY).free>=64*GIB,'Cal_disk_floor')
+        require(sum(p.stat().st_size for p in work.rglob('*') if p.is_file() and not p.is_symlink())<=GIB,'Cal_declared_primary_ceiling')
+        if lease:main.heartbeat(lease['token'],ttl_seconds=25200)
+        if disk:volume.heartbeat(disk['token'],ttl_seconds=25200)
+        last[0]=time.monotonic()
+    def native(name,job,operation):
+        remaining=21600-(time.monotonic()-begun);require(remaining>=1,'Cal_evaluation_wall_budget_exhausted')
+        case=cases/name;case.mkdir();job_path=case/'job.json';write(job_path,job);directories.append(case)
+        with applied_loader_environment(runtime):
+            process=execute(runtime,['--app-ini',runtime['app_ini']['path'],'--timelearner-'+operation,
+                str(job_path),'--timelearner-output',str(case/'native')],Path(runtime['executable']['path']).parent,
+                case/'process',maximum_wall_seconds=min(remaining,900 if operation=='physical-model-export' else remaining),
+                memory_bytes=8*GIB,tasks=128,cooperative_capture=True,monitor=monitor)
+        require(process['execution']=='completed' and process['all_processes_closed'] and
+            process['ownership_scope']=='bound_cgroup' and process['runtime_provenance']=='loaded_files_captured' and
+            permits_positive_audit(case/'process',process.get('operational_diagnostics')),'Cal_native_process_not_verified')
+        native_seconds[0]+=process['wall_seconds'];return case
+    def edit(name,model,threshold=None):
+        job=dict(kind='timelearner_native_physical_model_conversion_job' if threshold is None else
+            'timelearner_native_physical_threshold_candidate_job',schema_version=1,
+            implementation_id=model['implementation_id'],source_model_data=model)
+        if threshold is None:job.update(conversion_spec=dict(schema_version=1,mode='identity',resistance_bounds=[]),reference_amplitudes=[])
+        else:job['threshold']=threshold
+        job['sha256']=digest(job);case=native(name,job,'physical-model-export')
+        execution=load(case/'native/execution.json');result=load(case/'native/model.json')
+        require(execution['sha256']==digest({k:v for k,v in execution.items() if k!='sha256'}) and
+            execution['kind']==('timelearner_native_physical_model_conversion_execution' if threshold is None else
+                'timelearner_native_physical_threshold_candidate_execution') and execution['execution']=='completed' and
+            execution['job_sha256']==job['sha256'] and execution['physical_roundtrip_verified'] and
+            execution['model_sha256']==result['sha256'] and execution['source_model_data_sha256']==model['sha256'] and
+            not execution['source_evidence_included'] and not execution['training_certificate_transferred'] and
+            not execution['controller_checkpoint_created'] and not execution['calibration_confirmed'] and
+            _artifact_records(case/'native',execution)=={'model.json','input-projection.json'},'Cal_physical_edit_not_verified')
+        projection=load(case/'native/input-projection.json')
+        require(projection['sha256']==digest({k:v for k,v in projection.items() if k!='sha256'}) and
+            projection['job_sha256']==job['sha256'] and result['source_boundary']==source['source_boundary'] and
+            result['source_solo_revision']==source['model_revision'],'Cal_edit_source_join')
+        audit_physical_model_data(result,frozen=True);return result,case/'native/model.json'
+    def measure(phase,model):
+        job=evaluation.make_job(model,corpus,phase,q['job_id']+'/'+phase)
+        require(windows[0]+len(job['trials'])<=51,'Cal_physical_budget_exceeded')
+        # Reserve the declared windows before launching, preserving partial attempts.
+        windows[0]+=len(job['trials']);case=native(phase,job,'physical-model-evaluate')
+        result=evaluation.audit_batch(case/'native',job,corpus,phase)
+        write(case/'independent-evaluation.json',result);return result,case,job
+    try:
+        lease=main.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access=a) for p,a in
+            ((controls,'read'),(sdk,'read'),(runtime_path.parent,'read'),(output,'write'))],ttl_seconds=25200,
+            demands=dict(slots=1,memory_bytes=12*GIB,disk_bytes=4*GIB))
+        published=PRIMARY/'runs'/q['job_id'];materialized=PRIMARY/'historical-input-cache'/q['job_id']
+        disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in
+            (PRIMARY/'objects',published,materialized,materialized.with_name(materialized.name+'-package'))],ttl_seconds=25200,
+            demands=dict(disk_bytes=4*GIB))
+        write(work/'reservations.json',dict(worker=lease,primary=disk));write(work/'declaration.json',q)
+        intents=PRIMARY/'runs/study-control/evaluation-intents';intents.mkdir(exist_ok=True)
+        write(intents/(previous['condition_id']+'-f2000-Cal.json'),dict(job_id=q['job_id'],phase='Cal',
+            maximum_physical_windows=51,maximum_total_evaluation_windows=317,source_model=q['physical_model'],
+            frequency_decision=q['frequency_decision'],Test_launched=False,technical_repeat=False))
+        base,base_path=edit('conversion',source);high,_=edit('characterisation-threshold',base,100.)
+        characterised,case,job=measure('characterisation',high)
+        proposal=evaluation.propose_threshold(case/'native',job,corpus);write(work/'threshold-proposal.json',proposal)
+        calibrated=False;selected,selected_path=base,base_path;candidate_result=confirmation_result=None
+        if proposal['status']=='candidate':
+            selected,selected_path=edit('candidate-threshold',base,proposal['threshold'])
+            candidate_result,_,_=measure('candidate',selected)
+            confirmation_result,_,_=measure('confirmation',selected)
+            calibrated=evaluation.Cal_passed(candidate_result) and evaluation.Cal_passed(confirmation_result)
+        require(source_closure(sdk)==before,'Cal_SDK_changed');verify_runtime(runtime)
+        write(work/'native-closures.json',dict(all_processes_closed=True,cases=[dict(output=str(p),state=inspect(p/'process/contained')) for p in directories]))
+        require(all(inspect(p/'process/contained')['all_processes_closed'] for p in directories),'Cal_child_still_live')
+        write(work/'result.json',dict(kind='dendr_timelearner2_Cal_result',schema_version=1,
+            condition_id=previous['condition_id'],frequency_hz=2000,physical_windows=windows[0],
+            calibration_success=calibrated,threshold_proposal_status=proposal['status'],
+            selected_frozen_model=file_record(selected_path),selected_model_revision=selected['model_revision'],
+            selected_threshold=selected['neuron']['metadata']['calibration']['threshold'],
+            primary_training_result=q['primary_result'],original_source_model=q['physical_model'],
+            source_training_converged=previous['study_converged'],diagnostic_training=not previous['study_converged'],
+            evaluation_wall_seconds_used=time.monotonic()-begun,native_wall_seconds=native_seconds[0],
+            evaluation_wall_seconds_remaining=max(0,21600-(time.monotonic()-begun)),
+            Test_launched=False,global_preTest_variant_selection_pending=True,
+            original_Train_changed=False,scientific_trains=0,scientific_verdict=None))
+        monitor();packed=publication.publish_closed_tree({'controller':work},output/'package',published,materialized,
+            context,maximum_files=3000,maximum_bytes=GIB)
+        write(output/'terminal.json',dict(kind='dendr_timelearner2_Cal_phase_terminal',schema_version=1,
+            execution='completed',validity='valid',condition_id=previous['condition_id'],physical_windows=windows[0],
+            calibration_success=calibrated,Test_launched=False,scientific_trains=0,publication=packed,
+            replica_publication='pending',scientific_verdict=None))
+    except BaseException as error:
+        write(output/'failure.json',dict(error=str(error),traceback=traceback.format_exc(),
+            scientific_trains=0,automatic_retry=False,scientific_verdict=None));raise
+    finally:
+        states=[dict(output=str(p),state=inspect(p/'process/contained')) for p in directories
+            if (p/'process/contained/request.json').exists()]
+        closed=all(row['state']['all_processes_closed'] for row in states)
+        write(output/'native-closures.json',dict(all_processes_closed=closed,cases=states))
+        if closed:
+            if disk:volume.release(disk['token'],note='Cal source and physical windows preserved; Test not launched')
+            if lease:main.release(lease['token'],note='Finite Cal phase, native groups and independent readers closed')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('controls',type=Path)
+    run(parser.parse_args().controls)

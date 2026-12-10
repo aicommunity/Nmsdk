@@ -1,0 +1,104 @@
+{
+  "kind": "dendr_timelearner2_case_replication",
+  "schema_version": 1,
+  "job_id": "resource-pilot-classic-rs-c25pf-f20000-20261210-a1",
+  "unique_objects": 7,
+  "bytes": 19858059,
+  "objects": [
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 79748,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/52/52b7fe3c94cbfcdebeec1092b805f60ffea06055f3055211308e54abce824c37",
+      "schema_version": 3,
+      "sha256": "52b7fe3c94cbfcdebeec1092b805f60ffea06055f3055211308e54abce824c37",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 17369404,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/6f/6f1472403c0eb5728b00fa77355374795bfcd2a42aab76c702ed59be2a430c02",
+      "schema_version": 3,
+      "sha256": "6f1472403c0eb5728b00fa77355374795bfcd2a42aab76c702ed59be2a430c02",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1191690,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/4a/4ae984c554c38f2b6d6bb127a06093eb1e30254184c39ba483f4dfed6de09eb6",
+      "schema_version": 3,
+      "sha256": "4ae984c554c38f2b6d6bb127a06093eb1e30254184c39ba483f4dfed6de09eb6",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1532,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/f8/f89f2f3f535595c75462b91225c1e684230cbfacd0b1cb58c759e269381ffc15",
+      "schema_version": 3,
+      "sha256": "f89f2f3f535595c75462b91225c1e684230cbfacd0b1cb58c759e269381ffc15",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 3798,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/d4/d4fdb06e5d16bcc2d0432bd577e3460183ee8a9243f0d81e234dddb99345427a",
+      "schema_version": 3,
+      "sha256": "d4fdb06e5d16bcc2d0432bd577e3460183ee8a9243f0d81e234dddb99345427a",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 7337,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/af/af406dcb4bc4057d704df9883cdbdbfec282387b25e6316b90174ca95bb1ffb4",
+      "schema_version": 3,
+      "sha256": "af406dcb4bc4057d704df9883cdbdbfec282387b25e6316b90174ca95bb1ffb4",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1204550,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/07/07791a3ac8d61aeb7f9e0f68c7d4355fc5541db21390f36a6176fa785d6ceb62",
+      "schema_version": 3,
+      "sha256": "07791a3ac8d61aeb7f9e0f68c7d4355fc5541db21390f36a6176fa785d6ceb62",
+      "study_id": "dendr-timelearner2"
+    }
+  ],
+  "source_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+  "all_sources_preserved": true,
+  "source_files_deleted": 0,
+  "transfer_host": "10.245.1.14",
+  "scientific_DATA_readers_executed": 0,
+  "native_calls": 0,
+  "status": "verified",
+  "target_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+  "all_destinations_verified": true,
+  "sidecars": [
+    "runs/resource-pilot-classic-rs-c25pf-f20000-20261210-a1/bundle/bundle.json.archive.json",
+    "runs/resource-pilot-classic-rs-c25pf-f20000-20261210-a1/bundle/primary.tar.xz.archive.json",
+    "runs/resource-pilot-classic-rs-c25pf-f20000-20261210-a1/physical-model.json.archive.json",
+    "runs/resource-pilot-classic-rs-c25pf-f20000-20261210-a1/result.json.archive.json",
+    "runs/resource-pilot-classic-rs-c25pf-f20000-20261210-a1/scientific-result.json.archive.json",
+    "runs/resource-pilot-classic-rs-c25pf-f20000-20261210-a1/terminal.json.archive.json",
+    "runs/resource-pilot-classic-rs-c25pf-f20000-20261210-a1/training-job.json.archive.json"
+  ],
+  "exact_control_files": [
+    "condition.json",
+    "contained_process.py",
+    "contained_runner.py",
+    "corpus.json",
+    "dendr_closed_publication.py",
+    "dendr_postrestore.py",
+    "dendr_resource_pilot.py",
+    "job.json",
+    "kernel.json",
+    "receiver-archive.json",
+    "request.json"
+  ],
+  "replica_reserve_bytes_accounted": 103079215104
+}

@@ -38,9 +38,10 @@ def inspect_attempt(output):
 
 def execute(manifest, arguments, working_directory, output, maximum_wall_seconds,
             cancel_file=None, *, memory_bytes, tasks, cooperative_capture=False, managed_reservation=None,
-            on_started=None, monitor=None):
+            on_started=None, monitor=None, resource_usage=False):
     require(type(arguments) is list and all(type(a) is str and '\0' not in a for a in arguments),
             'invalid_process_arguments')
+    require(type(resource_usage) is bool, 'contained_resource_usage_flag')
     require(type(cooperative_capture) is bool and all(a.split('=', 1)[0] != '--timelearner-capture-directory'
             for a in arguments), 'capture_directory_is_supervisor_owned')
     validate_limits(memory_bytes, tasks, maximum_wall_seconds, wall_reason='invalid_contained_wall_budget')
@@ -73,7 +74,7 @@ def execute(manifest, arguments, working_directory, output, maximum_wall_seconds
     try:
         binding = contained_process.start(manifest, args, cwd, output/'contained', memory_bytes=memory_bytes,
                   tasks=tasks, maximum_wall_seconds=maximum_wall_seconds, environment=environment,
-                  managed_reservation=managed_reservation)
+                  managed_reservation=managed_reservation, **({'resource_usage': True} if resource_usage else {}))
         _write(output/'owned-process.json', {'pid': binding['initial_main_pid'],
                'start_ticks': binding['initial_start_ticks'],
                'boot_id': Path('/proc/sys/kernel/random/boot_id').read_text().strip(),

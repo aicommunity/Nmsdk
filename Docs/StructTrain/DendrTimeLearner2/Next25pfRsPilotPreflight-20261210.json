@@ -1,0 +1,55 @@
+{
+  "kind": "dendr_timelearner2_resource_pilot_preflight",
+  "schema_version": 1,
+  "execution": "completed",
+  "validity": "valid",
+  "condition_id": "dtl2_classic_span480_c25pf_rs_canonical_b2048_f",
+  "native_calls": 0,
+  "scientific_trains": 0,
+  "job_sha256": "883c0cb946a2c8bec9504db98ea45328c119f451c81bdb1e6e30881127a96f59",
+  "initial_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+  "runtime_fingerprint": "7b50b328971ee690ad6f32037578093331296e5ab70cfe652216ffae29746b5c",
+  "source_closure": {
+    "root": {
+      "head": "a71000211008276f358a3bc8c828976d164205f1",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "9a6846ac386bfec0aaeee9f5d83fac3859d51683",
+      "head": "9a6846ac386bfec0aaeee9f5d83fac3859d51683",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "02973addb9007a92d94be57eac77e81a47db8e84",
+      "head": "02973addb9007a92d94be57eac77e81a47db8e84",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "status": ""
+    }
+  },
+  "native_training_admitted": false,
+  "reason": "operational input preflight only; pilot still required"
+}

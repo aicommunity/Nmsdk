@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Existing Train intent preserved without a second launch",
+    "Bridge rejects changed nominal_span_ms",
+    "Bridge rejects changed variant",
+    "Observed actual predecessor handle and unstarted successor",
+    "Queue rejects changed request bytes before any submission"
+  ],
+  "checks_passed": 5,
+  "scientific_models_executed_by_checks": 0,
+  "predecessor": "live",
+  "successor": "not_started",
+  "mass_series_admitted": false
+}

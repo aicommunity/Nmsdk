@@ -1,0 +1,35 @@
+{
+  "kind": "dendr_timelearner2_metadata_ledger_negative_qualification",
+  "checks": [
+    {
+      "check": "result_reference",
+      "rejected": true,
+      "error": "condition_ledger_queue_reference_mismatch"
+    },
+    {
+      "check": "window_count",
+      "rejected": true,
+      "error": "condition_ledger_queue_windows_mismatch"
+    },
+    {
+      "check": "frequency_role",
+      "rejected": true,
+      "error": "condition_ledger_frequency_role_mismatch"
+    },
+    {
+      "check": "duplicate",
+      "rejected": true,
+      "error": "condition_ledger_duplicate_frequency_phase"
+    },
+    {
+      "check": "changed_package_index",
+      "rejected": true,
+      "error": "condition_ledger_result_index_mismatch"
+    }
+  ],
+  "checks_passed": 5,
+  "positive_scope": "All 640 declarations and all 52 closed Train/Cal artifacts in AllConditionMetadataLedger-20261210-a1.json",
+  "original_archives_modified": false,
+  "scientific_DATA_readers": 0,
+  "Native_calls": 0
+}
