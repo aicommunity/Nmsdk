@@ -12,9 +12,7 @@
       "volume_evidence": {
         "provider": "\\\\10.245.1.15\\E",
         "volume_serial": "CC129017"
-      },
-      "original_windows_alias": "E:\\Nmsdk-DendrTimeLearner-2-Data",
-      "access_note": "The E: drive mapping is absent in this Windows session; use its same verified UNC provider. No physical data move or identity change."
+      }
     },
     "replica": {
       "root": "X:\\Nmsdk-DendrTimeLearner-2-Data",
@@ -28,5 +26,11 @@
   "native_execution_allowed": false,
   "replica_canonical_posix_root": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Data",
   "schema_version": 1,
-  "study_id": "dendr-timelearner2"
+  "study_id": "dendr-timelearner2",
+  "access_provenance": {
+    "primary": {
+      "original_windows_alias": "E:\\Nmsdk-DendrTimeLearner-2-Data",
+      "access_note": "The E: drive mapping is absent in this Windows session; use its same verified UNC provider. No physical data move or identity change."
+    }
+  }
 }

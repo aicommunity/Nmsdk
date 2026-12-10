@@ -15,9 +15,11 @@ def write(path, value):
 def run(controls):
     controls = controls.resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     retain = q['schema_version'] == 1
+    jump12 = q['schema_version'] == 3
     base = Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if retain else Path('/home/user/dendr-timelearner2')
-    host = Path('/media/user/Data/TimeLearnerRefactor') if retain else Path('/home/user/Nmsdk-experiments')
-    assert q['kind'] == 'dendr_timelearner2_console_runtime_reuse' and q['schema_version'] in (1, 2)
+    host = Path('/home/user/timelearner-refactor') if jump12 else (Path('/media/user/Data/TimeLearnerRefactor') if retain else Path('/home/user/Nmsdk-experiments'))
+    assert q['kind'] == 'dendr_timelearner2_console_runtime_reuse' and q['schema_version'] in (1, 2, 3)
+    if jump12:assert q['worker_host'] == 'Jump12'
     assert controls.parent == base/'controls' and controls.name == q['job_id']
     assert q['unit'] == 'dendr-timelearner2-'+q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+q['unit']+'.service')

@@ -1,4 +1,4 @@
-"""Zero-tick actual-model admission of the relocated Console on Worker4."""
+"""Zero-tick actual-model admission of the relocated Console on Worker4/.12."""
 import argparse
 import hashlib
 import json
@@ -12,8 +12,12 @@ def write(path, value):
 
 def run(controls):
     controls = controls.resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
-    base = Path('/home/user/dendr-timelearner2'); host = Path('/home/user/Nmsdk-experiments')
-    assert q['kind'] == 'dendr_timelearner2_worker4_runtime_gate' and q['schema_version'] == 1
+    jump12 = q['schema_version'] == 2
+    base = Path('/home/user/dendr-timelearner2')
+    host = Path('/home/user/timelearner-refactor') if jump12 else Path('/home/user/Nmsdk-experiments')
+    assert q['schema_version'] in (1, 2) and q['kind'] == ('dendr_timelearner2_relocated_runtime_gate' if jump12 else
+        'dendr_timelearner2_worker4_runtime_gate')
+    if jump12:assert q['worker_host'] == 'Jump12'
     assert controls.parent == base/'controls' and controls.name == q['job_id']
     assert q['unit'] == 'dendr-timelearner2-'+q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+q['unit']+'.service')
@@ -29,7 +33,8 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
     primary = Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data')
     context = ArchiveContext(primary, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary'); context.checked()
-    runtime_path = base/'readbacks/worker4-console-reuse-20261207-a1/NeuroModelerConsole-runtime.json'
+    runtime_path = base/'readbacks'/('jump12-console-reuse-20261207-a1' if jump12 else
+        'worker4-console-reuse-20261207-a1')/'NeuroModelerConsole-runtime.json'
     runtime = load(runtime_path); before = source_closure(sdk); assert before == runtime['source_closure']
     output = base/'readbacks'/q['job_id']; assert not output.exists(); output.mkdir()
     registry = Reservations.open_existing(host/'resource-reservations.sqlite3')
@@ -52,7 +57,9 @@ def run(controls):
         assert execution['model_ticks'] == 0 and execution['training_started'] is False
         assert execution['model_revision'] == q['expected_initial_model_revision']
         assert source_closure(sdk) == before
-        record = dict(kind='dendr_timelearner2_worker4_runtime_admission', schema_version=1,
+        record = dict(kind=('dendr_timelearner2_relocated_runtime_admission' if jump12 else
+            'dendr_timelearner2_worker4_runtime_admission'), schema_version=1,
+            worker_host='Jump12' if jump12 else 'Worker4',
             execution='completed', validity='valid', runtime_fingerprint=runtime['runtime_fingerprint'],
             actual_initial_model_revision=execution['model_revision'], expected_initial_model_revision=q['expected_initial_model_revision'],
             actual_native_model_ticks=0, physical_windows=0, scientific_trains=0, source_unchanged=True,
@@ -65,8 +72,8 @@ def run(controls):
         from Scripts.StructTrain.TimeLearner.contained_process import inspect
         closed = not (case/'process/contained/request.json').exists() or inspect(case/'process/contained')['all_processes_closed']
         if closed:
-            if disk:volume.release(disk['token'], note='Worker4 zero-tick native admission archived')
-            if lease:registry.release(lease['token'], note='Worker4 zero-tick native preflight closed')
+            if disk:volume.release(disk['token'], note='Relocated runtime zero-tick native admission archived')
+            if lease:registry.release(lease['token'], note='Relocated runtime zero-tick native preflight closed')
 
 
 if __name__ == '__main__':
