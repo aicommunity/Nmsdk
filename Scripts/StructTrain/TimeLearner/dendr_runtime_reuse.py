@@ -16,10 +16,12 @@ def run(controls):
     controls = controls.resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     retain = q['schema_version'] == 1
     jump12 = q['schema_version'] == 3
-    base = Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if retain else Path('/home/user/dendr-timelearner2')
-    host = Path('/home/user/timelearner-refactor') if jump12 else (Path('/media/user/Data/TimeLearnerRefactor') if retain else Path('/home/user/Nmsdk-experiments'))
-    assert q['kind'] == 'dendr_timelearner2_console_runtime_reuse' and q['schema_version'] in (1, 2, 3)
+    m40 = retain or q['schema_version'] == 4
+    base = Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if m40 else Path('/home/user/dendr-timelearner2')
+    host = Path('/home/user/timelearner-refactor') if jump12 else (Path('/media/user/Data/TimeLearnerRefactor') if m40 else Path('/home/user/Nmsdk-experiments'))
+    assert q['kind'] == 'dendr_timelearner2_console_runtime_reuse' and q['schema_version'] in (1, 2, 3, 4)
     if jump12:assert q['worker_host'] == 'Jump12'
+    if q['schema_version']==4:assert q['worker_host']=='M40'
     assert controls.parent == base/'controls' and controls.name == q['job_id']
     assert q['unit'] == 'dendr-timelearner2-'+q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+q['unit']+'.service')
@@ -44,7 +46,7 @@ def run(controls):
     runtime = base/'runtime'/q['job_id']
     registry = Reservations.open_existing(host/'resource-reservations.sqlite3')
     volume = Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3') if retain else None
-    assert shutil.disk_usage(base).free >= (68 if retain else 20)*1024**3
+    assert shutil.disk_usage(base).free >= (68 if m40 else 20)*1024**3
     lease = disk = None
     try:
         resources = [dict(path=str(p), access=a) for p,a in ((controls, 'read'), (sdk, 'read'), (output, 'write'))]
