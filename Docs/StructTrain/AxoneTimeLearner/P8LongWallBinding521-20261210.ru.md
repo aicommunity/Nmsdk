@@ -37,6 +37,12 @@ Proof1211байт/a6510cc31525483133196123c4c2b32773fee00ec45f6d5a504c4890134bf0
 Git; конфиги — в Bin. Ни моделей, Native, компиляции, reservation, ни
 новых physical claims эта подготовка не выполняла.
 
+Публикация Root3c81e316/Bin968fc15d независимо прочитана Git на .15:
+10catalog blobs (9configs + gitattributes),18receipt blobs в каждом Git.
+Readback1217байт/092b8803c882fd3c244f19d7805617e83d793988c3938b73e66891aa4eca25ed.
+Сверены transport pack SHA, все объекты и точные ls-tree строки; модели,
+тесты и генерация не повторялись. Научный case admission этим не выдаётся.
+
 Storage ticket сохраняет установленный идентификатор storage realm686dbaf1;
 это отдельная роль от execution SDK projectionfd6950fa. Перед каждым новым
 научным запуском нужны node-specific resource admission, actual runtime
