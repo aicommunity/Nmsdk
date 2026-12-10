@@ -1,0 +1,109 @@
+{
+  "auxiliary": {
+    "entire_job_closure_still_required": true,
+    "kind": "axone_compiler_auxiliary_lifecycle",
+    "observation": {
+      "all_nonconsole_auxiliaries_closed_naturally": true,
+      "console_hosts_deferred_to_enclosing_owned_worker": [
+        {
+          "creation_filetime": "134413712377659852",
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "pid": 16892
+        }
+      ],
+      "entire_job_closure_still_required": true,
+      "identity_query_errors": [],
+      "observed_nonconsole_auxiliary_identities": [
+        {
+          "creation_filetime": "134413712753150684",
+          "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "pid": 11780
+        }
+      ],
+      "processes_terminated_by_this_helper": false
+    },
+    "operation_completed": true,
+    "processes_terminated_by_this_scope": false
+  },
+  "base_sdk_unchanged": true,
+  "carried442_objects": 94,
+  "carried_inputs_unchanged": true,
+  "compiled_basis_pulse": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+  "compiled_basis_root": "297733cd6c6096d13de587126f00c08f66d99398",
+  "compiled_objects": {
+    "evaluation": {
+      "compile_result": {
+        "response": {
+          "bytes": 3401,
+          "sha256": "cd7218dff0eb6dcd2d751b2a312b15f4bd0f6f15c3c71a58e258c64bf8fc79a9"
+        },
+        "returncode": 0
+      },
+      "compiler": {
+        "bytes": 851936,
+        "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+      },
+      "object": {
+        "bytes": 6658607,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-scientific489-build-01\\evaluation.obj",
+        "sha256": "6b152d87df11a546cf462c465a23daa973ba86da5730cfd2d14cf1d588248132"
+      },
+      "source": {
+        "bytes": 9953,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-scientific489-build-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneP8ScientificEvaluation.cpp",
+        "sha256": "9917c0e2d482cf2dc330a55b11160fc8db92e51380b3fc7699f523e7c3ccfbb4"
+      }
+    },
+    "traincal": {
+      "compile_result": {
+        "response": {
+          "bytes": 3393,
+          "sha256": "69e859a6a8174c4b03d7df369f177a66e142fd756bab53ee488749f0ac668e71"
+        },
+        "returncode": 0
+      },
+      "compiler": {
+        "bytes": 851936,
+        "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+      },
+      "object": {
+        "bytes": 8563783,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-scientific489-build-01\\traincal.obj",
+        "sha256": "07200df5e0ab5ecb610ceda542926adfde9ae9744a37ae606e3b435bc6e11816"
+      },
+      "source": {
+        "bytes": 21185,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-scientific489-build-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+        "sha256": "c2367080346f2e2e6564e0a2682b9b3b12c09fb2ce594ea2b10212dcdd5d0f66"
+      }
+    }
+  },
+  "compiled_source_root": "182ed352f7e3bf4a6764ad2e2c42d67e11a8364e",
+  "compiled_source_scope": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-scientific489-build-01\\source",
+  "compiled_units": 0,
+  "compiler_executed": false,
+  "complete": true,
+  "consumed_headers_rechecked": true,
+  "executable": {
+    "bytes": 34546176,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-retained490-link-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+    "sha256": "f91d6495d697ed669ab2c9ebb9d634cc2cb0ced9b1a3dbf8e97cce8f6cd88307"
+  },
+  "finished": true,
+  "full_P8_accepted": false,
+  "initial_resource_admission": {
+    "available_physical_bytes": 25387053056,
+    "disk_free_bytes": 1670751240192,
+    "required_disk_with_reserve_bytes": 35433480192,
+    "required_memory_with_reserve_bytes": 8589934592
+  },
+  "linked_required_tests": 3,
+  "models_executed": false,
+  "new_executable_linked": true,
+  "old_objects_recompiled": false,
+  "producer_bin": "86cd40d145e8f9e3aac652f6745e0617db4af572",
+  "producer_root": "9e1e5627cbd0c53385ea46dc16df4eef9dcb9a3a",
+  "reused489_objects": 2,
+  "source_files": 647,
+  "test_bodies_executed": false
+}

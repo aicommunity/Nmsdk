@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_symmetric492_source",
+  "schema_version": 1,
+  "root_commit": "8905370f37739b346bcf6af60c4979a8125ae4e1",
+  "bin_commit": "431af3b59a65e52ca28720b553992e5b4dc4f29f",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-symmetric492-native-v1.json",
+  "files": [
+    {
+      "name": "run-symmetric-native492.py",
+      "bytes": 18010,
+      "sha256": "f8be5dde76a023e559032d746306e7b19a77808870dd765a345d7e17d6354f77",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-symmetric492/run-symmetric-native492.py"
+    },
+    {
+      "name": "p8_symmetric_construction_reading.py",
+      "bytes": 4421,
+      "sha256": "7750d6e990becf748166a320c1cd3bfca5e5e1804bfa3e5c161933cb438ce6de",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_symmetric_construction_reading.py"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 45789,
+      "sha256": "1d6d017deaf04f0f542800dc9a7325280ec679988b38c51c59c5d90d4f174d93",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21051,
+      "sha256": "15fd583d61491c0e30edf94729167b6305a550554b4d183b101c5d37509e785d",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 18010,
+    "sha256": "f8be5dde76a023e559032d746306e7b19a77808870dd765a345d7e17d6354f77",
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-symmetric-native492.py"
+  }
+}

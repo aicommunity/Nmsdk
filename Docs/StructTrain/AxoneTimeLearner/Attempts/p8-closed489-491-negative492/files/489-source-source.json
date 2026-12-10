@@ -1,0 +1,80 @@
+{
+  "kind": "axone_P8_scientific489_codegen_source",
+  "schema_version": 1,
+  "root_commit": "182ed352f7e3bf4a6764ad2e2c42d67e11a8364e",
+  "bin_commit": "29ca9beb27b641f6f082021fe075a08cf4035f94",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-scientific-executor489-codegen-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-scientific489/compile-p8-science489.py",
+      "bytes": 18954,
+      "sha256": "67482b85fb8e11c979488aa33ca0b776f863658268d1cb7e3dd4f945392dd109",
+      "name": "compile-p8-science489.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+      "bytes": 21185,
+      "sha256": "c2367080346f2e2e6564e0a2682b9b3b12c09fb2ce594ea2b10212dcdd5d0f66",
+      "name": "Test_PulseLib_AxoneP8ScientificTrainCal.cpp"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificEvaluation.cpp",
+      "bytes": 9953,
+      "sha256": "9917c0e2d482cf2dc330a55b11160fc8db92e51380b3fc7699f523e7c3ccfbb4",
+      "name": "Test_PulseLib_AxoneP8ScientificEvaluation.cpp"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneP8ScientificModel.h",
+      "bytes": 12768,
+      "sha256": "0d5baf03fbc1533a383f80cc358ba1c4e8223072f2a3ec17efc88047ff422a66",
+      "name": "AxoneP8ScientificModel.h"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneP8ScientificFiles.h",
+      "bytes": 6670,
+      "sha256": "40861bf6f45135dc92d2cc944433612797242beb512f0feda1e96df4231947a9",
+      "name": "AxoneP8ScientificFiles.h"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt",
+      "bytes": 18017,
+      "sha256": "689ac511f25bbb564f6ad2c1084138c22489fa1602f956557064394559b22d5e",
+      "name": "CMakeLists.txt"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 68829,
+      "sha256": "ce825b5356571ac488ed691c2041ebbb563c0b9f2a3d131cc76ea0c8b3a975d9",
+      "finite_named_files": 7,
+      "descendant_trees": 9,
+      "objects": 18,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20908,
+      "sha256": "f5f04e1e1bf5cfa50714ed420a4695e3376f5a9a0d8d938dc4e66dba683932a9",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 18954,
+    "path": "C:\\Projects\\nmsdk-axone-control\\compile-p8-science489.py",
+    "sha256": "67482b85fb8e11c979488aa33ca0b776f863658268d1cb7e3dd4f945392dd109"
+  }
+}

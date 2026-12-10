@@ -1,0 +1,13 @@
+{
+  "compiler_executed": true,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\compile-p8-science489.py\", line 231, in worker\n    own,policy,prior,original,base=initialize();state.update(build(own,policy,prior,original,base,state))\n                                                             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\compile-p8-science489.py\", line 203, in build\n    with ExitStack() as stack:helper.actual_headers(stem,scope/name,scope,materialized,before,external,stack,{},consumed)\n                              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\evaluation-decoder442-source-01\\qualified_compile394.py\", line 235, in actual_headers\n    readers[key] = stack.enter_context(Blobs(repository, key.replace('/', '-')))\n                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py\", line 530, in enter_context\n    result = _enter(cm)\n  File \"C:\\Projects\\nmsdk-axone-control\\evaluation-decoder442-source-01\\qualified_compile394.py\", line 102, in __enter__\n    self.errors = (OUT/('git-headers-'+self.name+'.stderr.log')).open('xb')\n                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\p8-scientific489-build-01\\\\git-headers-Rdk.stderr.log'\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "new_executable_linked": false,
+  "successful_codegen_must_not_be_repeated_for_metadata": {
+    "evaluation": true,
+    "traincal": true
+  }
+}
