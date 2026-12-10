@@ -1,0 +1,86 @@
+{
+  "kind": "axone_P8_private488_source",
+  "schema_version": 1,
+  "root_commit": "68564c267232a960242b648373b28dd6c85eca47",
+  "bin_commit": "7b60015c9f27f8db58ff5684e52af52368d9ec27",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-private-cases488-source-v1.json",
+  "files": [
+    {
+      "bytes": 10324,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-private488/prepare-private-cases488.py",
+      "name": "prepare-private-cases488.py",
+      "sha256": "15a1cc9517e8bac2310a37c403a4e3d11eb70b7ec67546e89daedcfb13f9333c"
+    },
+    {
+      "bytes": 8197,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_private_scientific_case.py",
+      "name": "p8_private_scientific_case.py",
+      "sha256": "58d8b101822caf63e542c1a3cc29234e7c3f802cc6c91e67f0d2050539dbb446"
+    },
+    {
+      "bytes": 8872,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_private_scientific_case.py",
+      "name": "test_p8_private_scientific_case.py",
+      "sha256": "fa400a8f97e935b8941b5aeb95b731ff36b509b754cb8378602929422e7eb496"
+    },
+    {
+      "bytes": 9396,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_common_input_panels.py",
+      "name": "p8_common_input_panels.py",
+      "sha256": "2c6a2bb5a0025a5590f92c1cf866a4781f94da7f70e1991a1b2cd742b5ae8fa9"
+    },
+    {
+      "bytes": 9088,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_training_input_bindings.py",
+      "name": "p8_training_input_bindings.py",
+      "sha256": "5c16c5084288e1231fec429cdd0f766f93938f027e28456f8bdf5575d47e95b5"
+    },
+    {
+      "bytes": 4565,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_joint_calibration.py",
+      "name": "p8_joint_calibration.py",
+      "sha256": "f4bf651db681f7c95e8d9028a237d3fd29ec4f8a5692cf908dbfe1fc5fa251ba"
+    },
+    {
+      "bytes": 6931,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_independent_evaluation.py",
+      "name": "p8_independent_evaluation.py",
+      "sha256": "129bd4ce884bcb33a2e883c72921f05514cebb5805df52e8d039e849be274621"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 57895,
+      "sha256": "d77bd06b525ce7caa0efa3df33d07acf96bce06eb05c48610c52c395804e5880",
+      "finite_named_files": 8,
+      "descendant_trees": 5,
+      "objects": 15,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 532890,
+      "sha256": "eb29a573473e69e148e426efbdbb81fe4ea29eb8355b65f00ef682a891298e78",
+      "finite_named_files": 63,
+      "descendant_trees": 14,
+      "objects": 79,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-private-cases488.py",
+    "bytes": 10324,
+    "sha256": "15a1cc9517e8bac2310a37c403a4e3d11eb70b7ec67546e89daedcfb13f9333c"
+  }
+}
