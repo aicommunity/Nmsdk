@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_artifact508_source",
+  "schema_version": 1,
+  "root_commit": "2fe3ec73260418c213e7d806078882b7d5c9e7b6",
+  "bin_commit": "51287375def9821bae7bcce12de49c85416bef18",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-Cal-runtime508-artifact-admission-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-artifact508/admit-cal-runtime508.py",
+      "bytes": 19550,
+      "name": "admit-cal-runtime508.py",
+      "sha256": "41c5c39c9abc039963194798d02a9162acbad17643664a11c02b6aea16810a30"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 45366,
+      "sha256": "78b58616ff3c2bd3c38d7d692b8e0bb294183da8b560b6fc7f86e818959f2fa7",
+      "finite_named_files": 2,
+      "descendant_trees": 5,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21430,
+      "sha256": "aee546c3780c6cf2d019aab7f268d74499a77d3211ed8ed1c1386a3378fb0b28",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 19550,
+    "path": "C:\\Projects\\nmsdk-axone-control\\admit-cal-runtime508.py",
+    "sha256": "41c5c39c9abc039963194798d02a9162acbad17643664a11c02b6aea16810a30"
+  }
+}

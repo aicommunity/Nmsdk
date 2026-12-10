@@ -1,0 +1,74 @@
+{
+  "kind": "axone_P8_codegen507_source",
+  "schema_version": 1,
+  "root_commit": "7b1fb7cf99e6b243780e16aa1d9d0dc284d788f3",
+  "bin_commit": "0b0a82fcc375bde1193fdb320cc750276c19ee25",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-Cal-continuation507-codegen-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-codegen507/compile-cal-continuation507.py",
+      "sha256": "3dcb3e2ff6023e767ec7ebefffe9ef010c45279c0f00de677c83c3118526006c",
+      "name": "compile-cal-continuation507.py",
+      "bytes": 15166
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+      "sha256": "7b09f57d40b85be2fea77fc8aa2f0ffc033f350ad17d7a41988e00f4047b3af1",
+      "name": "Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+      "bytes": 29547
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneP8ScientificModel.h",
+      "sha256": "0d5baf03fbc1533a383f80cc358ba1c4e8223072f2a3ec17efc88047ff422a66",
+      "name": "AxoneP8ScientificModel.h",
+      "bytes": 12768
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneP8ScientificFiles.h",
+      "sha256": "40861bf6f45135dc92d2cc944433612797242beb512f0feda1e96df4231947a9",
+      "name": "AxoneP8ScientificFiles.h",
+      "bytes": 6670
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt",
+      "sha256": "689ac511f25bbb564f6ad2c1084138c22489fa1602f956557064394559b22d5e",
+      "name": "CMakeLists.txt",
+      "bytes": 18017
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 66910,
+      "sha256": "189b70c166a554ef486c810a62bc9325ebf51b0cd869719aba5b132dd3c13b93",
+      "finite_named_files": 6,
+      "descendant_trees": 9,
+      "objects": 17,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21427,
+      "sha256": "2ad8f9133ab3f9d2e4a573b41e5dd4df5623f05490521eeb5c1572fcf3038ff0",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 15166,
+    "path": "C:\\Projects\\nmsdk-axone-control\\compile-cal-continuation507.py",
+    "sha256": "3dcb3e2ff6023e767ec7ebefffe9ef010c45279c0f00de677c83c3118526006c"
+  }
+}
