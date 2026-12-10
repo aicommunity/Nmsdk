@@ -1,4 +1,4 @@
-"""Exact input64 routing for the complete declared P7 scientific matrix.
+"""Exact input128 routing for the complete declared P7 scientific matrix.
 
 This module selects a bundle validator. It neither admits Native execution
 nor replaces the parent, group, resource, source or kernel-Job checks.
@@ -8,11 +8,14 @@ from collections import Counter
 from contextlib import contextmanager
 from copy import deepcopy
 import hashlib
+import importlib
 import json
-from pathlib import PurePosixPath, PureWindowsPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
+import sys
 
 MIB = 1024**2
+MAXIMUM_MEMBERS = 128
 BASE = 'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/'
 DYNAMIC = ('main_capacity_ticket', 'P7_primary_claim', 'group_ticket',
            'group_manifest', 'group_slot_registration', 'group_capability',
@@ -107,6 +110,7 @@ class ScientificScope:
                     root_commit=self.root_commit, data_root=str(self.data_root),
                     groups=1674, cases=16740, parents=310, batches_per_parent=54,
                     ordered_scope_sha256=digest, dynamic_roles=list(DYNAMIC),
+                    scientific_maximum_members=128, control_maximum_members=64, historical_maximum_members=32,
                     runtime_execution_authorized=False, resources_reserved=False)
 
     def case(self, case_id):
@@ -135,7 +139,10 @@ class ScientificScope:
              _integer(proof.get('conditions_checked'), 16740) and
              _integer(proof.get('parents_resolved'), 310) and
              _integer(proof.get('parent_error_count'), 0) and
-             proof.get('maximum_members64_sufficient_for_all310') is True and
+             type(proof.get('maximum_projected_scientific_members')) is int and
+             1 <= proof['maximum_projected_scientific_members'] <= MAXIMUM_MEMBERS and
+             type(proof.get('maximum_members64_sufficient_for_all310')) is bool and
+             proof['maximum_members64_sufficient_for_all310'] == (proof['maximum_projected_scientific_members'] <= 64) and
              proof.get('dynamic_roles') == list(DYNAMIC) and
              proof.get('dynamic_bytes_not_yet_measured') is True and
              proof.get('dynamic_source_byte_budget_checked_only_by_future_actual_gate') is True and
@@ -150,10 +157,11 @@ class ScientificScope:
             need(model in self._models and model not in rows and _integer(row['batches'], 54) and
                  row['representative'] in self._case_rows and
                  self._case_rows[row['representative']]['model_id'] == model and
-                 type(row['static_members']) is int and 1 <= row['static_members'] <= 56 and
+                 type(row['static_members']) is int and 1 <= row['static_members'] <= MAXIMUM_MEMBERS-len(DYNAMIC) and
                  type(row['static_bytes']) is int and 0 < row['static_bytes'] <= 32*MIB and
                  _integer(row['projected_scientific_members'], row['static_members']+len(DYNAMIC)) and
-                 row['maximum_members64_fits'] is True, 'actual_parent_capacity_row')
+                 type(row['maximum_members64_fits']) is bool and
+                 row['maximum_members64_fits'] == (row['projected_scientific_members'] <= 64), 'actual_parent_capacity_row')
             rows[model] = deepcopy(row)
         need(set(rows) == self._models and
              proof['maximum_projected_scientific_members'] == max(r['projected_scientific_members'] for r in rows.values()) and
@@ -177,7 +185,7 @@ def validate_created_rows(capacity, bundler, rows, static_rows, expected_count):
 
 
 @contextmanager
-def installed_bundle(scope, adapter, capacity, raw, *, control_scope,
+def installed_bundle(scope, adapter, capacity, raw, *, control_capacity, control_scope,
                      verify_scientific, verify_control, create_scientific=None):
     """Compose exact science/control routes; retain original historical32.
 
@@ -185,33 +193,43 @@ def installed_bundle(scope, adapter, capacity, raw, *, control_scope,
     Creating a bundle is forbidden in reader-only use. No error falls back.
     """
     need(all(callable(f) for f in (control_scope, verify_scientific, verify_control)), 'explicit_route_callbacks')
-
-    def selected(gate):
-        row = scope.lookup(gate)
-        control = control_scope(gate)
-        need(type(control) is bool and not (row is not None and control), 'disjoint_exact_scopes')
-        return row is not None or control
+    need(capacity.BASE_MODULE == control_capacity.BASE_MODULE and capacity.BASE_BLOB == control_capacity.BASE_BLOB,
+         'same_original_package_format')
+    original = importlib.import_module(capacity.BASE_MODULE)
+    package = importlib.import_module(capacity.BASE_MODULE.rsplit('.', 1)[0])
+    need(package.native_input_bundle is original and original.MAXIMUM_MEMBERS == 32, 'original_historical_package')
+    science = capacity.module(raw);control = control_capacity.module(raw)
+    need(science.MAXIMUM_MEMBERS == 128 and control.MAXIMUM_MEMBERS == 64 and
+         science.MAXIMUM_SOURCE_BYTES == control.MAXIMUM_SOURCE_BYTES == 32*MIB and
+         science.MAXIMUM_BUNDLE_BYTES == control.MAXIMUM_BUNDLE_BYTES == 64*MIB, 'three_explicit_capacity_profiles')
+    original_science_verify, original_science_create = science.verify_gate, science.create
 
     def verify(gate):
-        row = scope.lookup(gate)
+        gate = Path(gate);row = scope.lookup(gate);is_control = control_scope(gate)
+        need(type(is_control) is bool and not (row is not None and is_control), 'disjoint_exact_scopes')
         if row is not None:
+            result = original_science_verify(gate)
             verify_scientific(gate, row)
-        else:
-            need(control_scope(gate) is True, 'declared_control_receipt_required')
+        elif is_control:
+            result = control.verify_gate(gate)
             verify_control(gate)
+        else:
+            result = original.verify_gate(gate)
+        return result
 
-    def create(rows, destination, declaration):
+    def create(rows, destination):
+        destination = Path(destination)
         row = scope.lookup(destination.parent)
         need(row is not None and callable(create_scientific) and
              destination.name == 'external-inputs.bundle.json', 'explicit_scientific_creation_only')
+        declaration = original_science_create(rows, destination)
         create_scientific(rows, destination, declaration, row)
+        return declaration
 
-    with adapter.installed_bundle(capacity, raw, create_receipt=create,
-                                  verify_receipt=verify, profile_scope=selected) as current:
-        original_create = current.create
-        def guarded_create(rows, destination):
-            need(callable(create_scientific) and scope.lookup(destination.parent) is not None and
-                 destination.name == 'external-inputs.bundle.json', 'explicit_scientific_creation_only')
-            return original_create(rows, destination)
-        current.create = guarded_create
-        yield current
+    science.create, science.verify_gate = create, verify
+    sys.modules[capacity.BASE_MODULE] = science;package.native_input_bundle = science
+    try:yield science
+    finally:
+        need(sys.modules[capacity.BASE_MODULE] is science and package.native_input_bundle is science,
+             'adapted_alias_changed')
+        sys.modules[capacity.BASE_MODULE] = original;package.native_input_bundle = original

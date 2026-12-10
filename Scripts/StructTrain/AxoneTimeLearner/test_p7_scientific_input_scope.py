@@ -1,9 +1,10 @@
-"""New full-matrix routing checks against actual immutable published sources.
+"""Full-matrix input128 routing against actual immutable published sources.
 
 Run only in the bounded server15 qualifier. No compiler, Native or model.
 Capacity-audit binding is deliberately tested only after its real closure.
 """
 from copy import deepcopy
+import base64
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -29,6 +30,10 @@ class ScientificRouting(unittest.TestCase):
         self.assertEqual((summary['cases'], summary['groups'], summary['parents']), (16740, 1674, 310))
         self.assertFalse(summary['runtime_execution_authorized'])
         self.assertFalse(summary['resources_reserved'])
+        self.assertEqual(summary['scientific_maximum_members'], 128)
+        self.assertFalse(self.x['proof']['maximum_members64_sufficient_for_all310'])
+        self.assertEqual(sum(not row['maximum_members64_fits'] for row in rows.values()), 20)
+        self.assertEqual(max(row['projected_scientific_members'] for row in rows.values()), 70)
         for parent, row in rows.items():
             for batch in range(54):
                 case = self.scope.case(parent+f'__batch{batch:03d}')
@@ -67,7 +72,7 @@ class ScientificRouting(unittest.TestCase):
     def test_partial_or_promoted_audit_is_rejected(self):
         for changes in (dict(parents_resolved=309), dict(parent_error_count=1),
                         dict(scientific_P7_admitted=True), dict(dynamic_bytes_not_yet_measured=False),
-                        dict(maximum_members64_sufficient_for_all310=False)):
+                        dict(maximum_members64_sufficient_for_all310=True)):
             with self.subTest(changes=changes):
                 proof = deepcopy(self.x['proof']);proof.update(changes)
                 with self.assertRaisesRegex(ValueError, 'complete_actual_capacity_audit_required'):
@@ -98,6 +103,7 @@ class ScientificRouting(unittest.TestCase):
 
     def test_three_routes_are_disjoint_and_restore_imports_after_missing_scientific_receipt(self):
         capacity, adapter = self.x['capacity'], self.x['adapter']
+        control_capacity = self.x['control_capacity']
         original = self.x['original_bundle']
         case = self.scope.case(self.x['counts']['rows'][0]['representative'])
         science, control, legacy = map(Path, (case['gate'], self.x['control_gate'], self.x['legacy_gate']))
@@ -107,23 +113,27 @@ class ScientificRouting(unittest.TestCase):
             raise ValueError('missing_actual_scientific_receipt')
         def verify_control(gate):events.append(('control', str(gate)))
         adapted = capacity.module(self.x['raw_bundle'])
+        control_package = control_capacity.module(self.x['raw_bundle'])
         # Stub the physical package reader, retaining the actual installed
         # dispatch and receipt callbacks. No future science files are invented.
         with patch.object(original, 'verify_gate', side_effect=lambda gate:events.append(('legacy', str(gate)))), \
-             patch.object(adapted, 'verify_gate', side_effect=lambda gate:events.append(('physical64', str(gate)))), \
-             patch.object(capacity, 'module', return_value=adapted):
+             patch.object(adapted, 'verify_gate', side_effect=lambda gate:events.append(('physical128', str(gate)))), \
+             patch.object(control_package, 'verify_gate', side_effect=lambda gate:events.append(('physical64', str(gate)))), \
+             patch.object(capacity, 'module', return_value=adapted), \
+             patch.object(control_capacity, 'module', return_value=control_package):
             with routing.installed_bundle(self.scope, adapter, capacity, self.x['raw_bundle'],
+                    control_capacity=control_capacity,
                     control_scope=lambda gate:gate == control, verify_scientific=verify_scientific,
                     verify_control=verify_control) as current:
                 self.assertIsNot(current, original)
-                self.assertEqual((current.MAXIMUM_MEMBERS, original.MAXIMUM_MEMBERS), (64, 32))
+                self.assertEqual((current.MAXIMUM_MEMBERS, control_package.MAXIMUM_MEMBERS, original.MAXIMUM_MEMBERS), (128, 64, 32))
                 current.verify_gate(legacy)
                 with self.assertRaisesRegex(ValueError, 'unknown_scientific_gate'):
                     current.verify_gate(science.with_name('p7g-unknown'))
                 with self.assertRaisesRegex(ValueError, 'missing_actual_scientific_receipt'):
                     current.verify_gate(science)
                 current.verify_gate(control)
-        self.assertEqual([row[0] for row in events], ['legacy', 'physical64', 'science', 'physical64', 'control'])
+        self.assertEqual([row[0] for row in events], ['legacy', 'physical128', 'science', 'physical64', 'control'])
         import importlib
         self.assertIs(importlib.import_module(capacity.BASE_MODULE), original)
 
@@ -134,11 +144,54 @@ class ScientificRouting(unittest.TestCase):
         with patch.object(adapted, 'create', side_effect=AssertionError('unexpected_bundle_io')) as io, \
              patch.object(capacity, 'module', return_value=adapted):
             with routing.installed_bundle(self.scope, adapter, capacity, self.x['raw_bundle'],
+                    control_capacity=self.x['control_capacity'],
                     control_scope=lambda gate:False, verify_scientific=lambda *args:None,
                     verify_control=lambda *args:None) as current:
                 with self.assertRaisesRegex(ValueError, 'explicit_scientific_creation_only'):
                     current.create([], Path(case['gate'])/'external-inputs.bundle.json')
             io.assert_not_called()
+
+    def test_science_packages_seventy_and128_members_while_control64_refuses_seventy(self):
+        directory = Path(self.x['package_fixture']);directory.mkdir()
+        rows = []
+        # Use the exact captured control payloads in isolated fixture copies.
+        # The old live ticket paths need not remain immutable after closure.
+        # These copies are explicitly fixtures, never newly issued tickets.
+        for i, member in enumerate(self.x['control_members']):
+            path = directory/f'closed-control-fixture-{i:03d}.json'
+            path.write_bytes(base64.b64decode(member['base64'], validate=True))
+            rows.append(dict(name=f'closed_control_fixture_{i:03d}', **self.x['record'](path, 32*1024**2)))
+        # Additional documents explicitly identify a source-only fixture.
+        # They are not claims, tickets, Native captures or scientific data.
+        for i in range(128-len(rows)):
+            path = directory/f'fixture-{i:03d}.json'
+            path.write_text('{"source_fixture_only":true,"models_allowed":false}\n', encoding='utf-8')
+            rows.append(dict(name=f'source_fixture_{i:03d}', **self.x['record'](path)))
+        package = self.x['capacity'].module(self.x['raw_bundle'])
+        control = self.x['control_capacity'].module(self.x['raw_bundle'])
+        seventy = rows[:70]
+        with self.assertRaisesRegex(RuntimeError, 'input_bundle_declarations'):
+            control.create(seventy, directory/'control64-must-not-be-created.json')
+        self.assertFalse((directory/'control64-must-not-be-created.json').exists())
+        for count in (70, 128):
+            target = directory/f'source-package-{count}.json'
+            package.create(rows[:count], target)
+            proof = package.verify(target, expected_rows=rows[:count])
+            self.assertEqual(proof['members'], count)
+            self.assertTrue(proof['packed_member_bytes_verified'])
+            self.assertTrue(proof['original_sources_rechecked'])
+            self.assertFalse(proof['native_execution_attested'])
+
+    def test_science129_or_byte_budget_overflow_still_refuse_before_io(self):
+        package = self.x['capacity'].module(self.x['raw_bundle'])
+        template = self.x['control_rows'][0]
+        rows = [dict(template, name=f'fixture_{i}', path=str(Path(self.x['package_fixture'])/f'not-created-{i}.json'), bytes=1)
+                for i in range(129)]
+        with self.assertRaisesRegex(RuntimeError, 'input_bundle_declarations'):package.validate_rows(rows)
+        large = [dict(template, bytes=32*1024**2), dict(template, name='different_role',
+                 path=str(Path(self.x['package_fixture'])/'not-created-other.json'), bytes=1)]
+        with self.assertRaises(RuntimeError):package.validate_rows(large)
+        self.assertEqual((package.MAXIMUM_SOURCE_BYTES, package.MAXIMUM_BUNDLE_BYTES), (32*1024**2, 64*1024**2))
 
 
 if __name__ == '__main__':
