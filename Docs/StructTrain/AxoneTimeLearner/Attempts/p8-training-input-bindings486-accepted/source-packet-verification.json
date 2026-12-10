@@ -1,0 +1,40 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "808f7851f2224dd2d48f864d4adef367656f6806",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-training486/qualify-training-inputs486.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_training_input_bindings.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p8_training_input_bindings.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_common_input_panels.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+      ],
+      "verified_selected_objects": 12,
+      "blobs": 5,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "55ada6d040d15ed03995f5afce3a686735069d7f",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-training-input-bindings486-v1.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1"
+      ],
+      "verified_selected_objects": 61,
+      "blobs": 52,
+      "trees": 7,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
