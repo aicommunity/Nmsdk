@@ -7,6 +7,7 @@ runtime, permanent primary claim and sealed inventory. A valid negative Train
 or Cal is an outcome, not a reason to require Exact or Confirmed.
 """
 import copy
+import math
 from pathlib import Path
 import re
 import struct
@@ -117,12 +118,18 @@ def journal_reading(report,captures,paths,target):
         need(e['raw_potential']==measured[0] and e['target_raw_potential']==reference[0] and e['amplitude_residual']==amplitude and
             close(e['timing_residual_low'],low) and close(e['timing_residual_high'],high) and
             e['within_timing'] is timing and e['within_amplitude'] is within_amplitude,'independent_candidate_residuals')
-        changed=e['parameter_changed'];need(type(changed) is bool,'typed_edit_decision');expected=list(a['delays'])
+        changed=e['parameter_changed'];need(type(changed) is bool,'typed_edit_decision')
         if changed:
             need(not timing and 'delay_ticks' in e and type(e['delay_ticks']) is int and 1<=e['delay_ticks']<=12000 and
                 'synapses' not in e and 'resistance' not in e,'only_delay_training_edit')
-            expected[i]=e['delay_ticks']/20000;edits+=1
-        need(b['delays']==expected and b['epoch']==a['epoch']+int(changed) and b['revision']==e['resulting_revision'] and
+            # Native delay storage may use nextafter so floor(seconds*Hz)
+            # equals the proposed integer. Preserve the observed binary64;
+            # do not demand a second representation produced by division.
+            need(math.floor(b['delays'][i]*20000)==e['delay_ticks'] and
+                all(b['delays'][k]==a['delays'][k] for k in range(4) if k!=i),'actual_integer_delay_transaction')
+            edits+=1
+        else:need(b['delays']==a['delays'],'no_edit_preserves_exact_delay_bits')
+        need(b['epoch']==a['epoch']+int(changed) and b['revision']==e['resulting_revision'] and
             (b['revision']!=a['revision']) is changed,'actual_transaction_matches_journal')
     for k,(a,b) in enumerate(zip(captures,captures[1:])):
         if k not in transitions:need(a['delays']==b['delays'] and a['revision']==b['revision'] and a['epoch']==b['epoch'],'no_unjournalled_change')
