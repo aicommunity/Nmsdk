@@ -5,7 +5,7 @@ from .native_evidence import load, require
 from .recording_policy import wrap_job, unwrap_job
 from .model_identity import canonical_model_sha256
 
-CAPABILITIES = ('recording-envelope-v1', 'nmrec-v1', 'legacy-recording-v1')
+CAPABILITIES = ('recording-envelope-v1', 'nmrec-v1', 'legacy-recording-v1','addressed-component-numeric-v1')
 OPERATIONS = frozenset(('train', 'probe', 'evaluate', 'diagnostic-evaluate', 'physical-model-evaluate','calibrate','posttune'))
 
 
@@ -23,10 +23,9 @@ def prepare(job, policy, mode, cli, *, contained, file_source):
     require(not file_source, 'recording_file_source_composition_not_supported')
     envelope = wrap_job(job, policy)
     required=('recording-envelope-v1','legacy-recording-v1' if envelope['recording']['format']=='legacy' else 'nmrec-v1')
+    if envelope['recording']['diagnostics']['components']:required+=('addressed-component-numeric-v1',)
     require(all(re.search(r'(?<![A-Za-z0-9_-])'+re.escape(c)+r'(?![A-Za-z0-9_-])',cli['help_text'])
                 for c in required), 'runtime_recording_capability_missing')
-    require(not envelope['recording']['diagnostics']['components'],
-            'addressed_component_recording_not_yet_supported')
     return envelope
 
 

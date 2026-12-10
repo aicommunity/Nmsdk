@@ -59,9 +59,11 @@ class RecordingRunTest(unittest.TestCase):
             with self.subTest(mode=mode, flags=flags, help=help_text), self.assertRaises(ValueError):
                 prepare(job, default_policy(), mode, dict(help_text=help_text), **flags)
         policy=default_policy()
-        policy['diagnostics']=dict(components=['model/component'], maximum_bytes=4096, maximum_model_seconds=1.)
-        with self.assertRaisesRegex(ValueError, 'addressed_component'):
+        policy['diagnostics']=dict(components=['$.Owner.Neuron.Soma1'], maximum_bytes=4096, maximum_model_seconds=1.)
+        with self.assertRaisesRegex(ValueError, 'capability_missing'):
             prepare(job, policy, 'probe', cli, **options)
+        accepted=prepare(job,policy,'probe',dict(help_text=cli['help_text']+' addressed-component-numeric-v1'),**options)
+        self.assertEqual(accepted['recording']['diagnostics'],policy['diagnostics'])
 
     def test_verified_summary_binds_policy_container_and_counters(self):
         with tempfile.TemporaryDirectory() as name:

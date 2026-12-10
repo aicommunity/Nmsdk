@@ -69,6 +69,20 @@ class NativePerformanceCapture:
                     'performance_process_epoch')
             metrics=_parse_linux_metrics(_bounded(proc/'stat'),_bounded(proc/'status'),_bounded(proc/'io'),
                 pid=pid,start_ticks=start,ticks_per_second=os.sysconf('SC_CLK_TCK'))
+            scheduling=None
+            if request.get('schema_version')==2:
+                from .contained_scheduling import validate
+                from .contained_process import _group_path
+                expected=validate(request['scheduling']);threads=[]
+                for path in sorted((proc/'task').iterdir()):
+                    tid=int(path.name);stat=_bounded(path/'stat').rsplit(') ',1)[1].split()
+                    affinity=sorted(os.sched_getaffinity(tid));nice=os.getpriority(os.PRIO_PROCESS,tid)
+                    require(affinity==expected['cpu_affinity'] and nice==expected['nice'],'performance_native_scheduling_changed')
+                    threads.append(dict(tid=tid,start_ticks=stat[19],cpu_affinity=affinity,nice=nice))
+                quota=(_group_path(binding['control_group'])/'cpu.max').read_text().strip();limit,period=quota.split()
+                require(threads and limit!='max' and int(limit)==len(expected['cpu_affinity'])*int(period),
+                        'performance_native_cpu_quota_changed')
+                scheduling=dict(requested=expected,cpu_max=quota,threads=threads)
             after=_bounded(proc/'stat').rsplit(') ',1)[1].split()
             require(after[19]==start and (proc/'exe').resolve(strict=True)==self.executable and
                     not (self.directory/'capture-ack.json').exists(),'performance_process_identity_changed')
@@ -76,6 +90,7 @@ class NativePerformanceCapture:
                 phase='native_work_closed_before_runtime_capture_ack',binding=binding,boot_id=epoch,
                 executable=str(self.executable),runtime_fingerprint=request['runtime_fingerprint'],
                 metrics=metrics,includes_native_import_export=True,late_process_teardown_not_measured=True,
+                scheduling_at_capture=scheduling,
                 scope='native main process and its threads; excludes Python controller',
                 kernel_io_is_network_traffic_measurement=False,scientific_verdict=None)
             write_json_record(self.directory/'native-performance.json',self.result,output_root=self.directory)

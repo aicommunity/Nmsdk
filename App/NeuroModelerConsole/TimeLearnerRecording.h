@@ -1,5 +1,6 @@
 #pragma once
 #include "TimeLearnerJobSupport.h"
+#include "TimeLearnerComponentDiagnostics.h"
 #include "../../Rdk/Core/Utilities/Recording/FileRecording.h"
 #include <algorithm>
 #include <set>
@@ -14,7 +15,9 @@ public:
 };
 class NativeJobRecording {
     QString directory;
+    RDK::Recording::RecordingPolicy effectivePolicy;
     RDK::Recording::FileRecording file;
+    std::unique_ptr<RDK::Recording::AddressedDiagnostics> diagnostics;
     bool closed=false;
     bool failureReported=false;
     QJsonValue jobSha,envelopeSha;
@@ -55,9 +58,9 @@ class NativeJobRecording {
 public:
     NativeJobRecording(const QString& directory,const QJsonObject& envelope,
                        RDK::Recording::RecordingPolicy policy)
-        :directory(directory),file(QDir(directory).filePath("recording.nmrec"),
+        :directory(directory),effectivePolicy(std::move(policy)),file(QDir(directory).filePath("recording.nmrec"),
                                    QJsonObject{{"job_sha256",envelope["job"].toObject()["sha256"]},
-                                               {"envelope_sha256",envelope["sha256"]}},std::move(policy)),
+                                               {"envelope_sha256",envelope["sha256"]}},effectivePolicy),
          jobSha(envelope["job"].toObject()["sha256"]),envelopeSha(envelope["sha256"]) {}
     // Called only at recording/native-service boundaries. IO failure is held
     // separately until the outer job checks it after its current native tick.
@@ -68,6 +71,17 @@ public:
         catch(...){Session().Invalidate("recording_unknown_exception");}
     }
     RDK::Recording::RecordingSession& Session(){return file.Session();}
+    void AttachDiagnosticGraph(const RDK::UEPtr<RDK::UContainer>& root) {
+        if(effectivePolicy.diagnosticComponents.empty())return;
+        Require(!diagnostics,"diagnostic_graph_already_attached");
+        diagnostics=std::make_unique<RDK::Recording::AddressedDiagnostics>(Session(),effectivePolicy,
+            [root,paths=effectivePolicy.diagnosticComponents,budget=std::min<std::size_t>(128*1024,effectivePolicy.bufferBytes/8)]{
+                return ResolveDiagnosticSources(root,paths,budget);});
+    }
+    void DetachDiagnosticGraph() noexcept {if(diagnostics)Boundary([&]{diagnostics->Finish();});diagnostics.reset();}
+    void DiagnosticBegin(const QJsonObject& identity,const QString& revision) {if(diagnostics)diagnostics->Begin(identity,revision);}
+    void DiagnosticSample(double timestamp) {if(diagnostics)diagnostics->Sample(timestamp);}
+    void DiagnosticEnd(bool complete,bool valid,const QString& reason) {if(diagnostics)diagnostics->End(complete,valid,reason);}
     void AttachClient(RDK::Recording::IRecordingSessionClient& client,const std::shared_ptr<NativeJobRecording>& owner) {
         Require(owner.get()==this,"recording_client_owner_mismatch");
         Boundary([&] {
@@ -127,6 +141,7 @@ public:
     }
     QJsonArray Close(const QString& execution) {
         Require(!closed,"recording_already_closed");Check();
+        if(diagnostics)diagnostics->Finish();Check();
         for(auto* client:clients)Boundary([&]{client->FinishRecording();});Check();
         Boundary([&]{file.Close({{"execution",execution}});closed=true;});Check();
         QJsonArray records;
@@ -155,6 +170,7 @@ public:
             records.append(QJsonObject{{"path",name},{"bytes",double(bytes)},{"sha256",QString::fromLatin1(hash.result().toHex())}});
         }
         const auto& s=Session().Status();
+        if(diagnostics)records.append(Write(directory,"recording-diagnostics.json",diagnostics->Status()));
         QJsonObject status{{"kind","nmsdk_recording_status"},{"schema_version",1},
             {"closed",s.closed},{"invalid",s.invalid},{"samples",double(s.samples)},{"observations",double(s.observations)},
             {"scientific_verdict",QJsonValue(QJsonValue::Null)}};
@@ -196,9 +212,10 @@ public:
                 auto* client=dynamic_cast<RDK::Recording::IRecordingSessionClient*>(node.Get());
                 attached.push_back(client);owner->AttachClient(*client,owner);
             }
-        }catch(...) {for(auto* client:attached)owner->DetachClient(*client);throw;}
+            owner->AttachDiagnosticGraph(root);
+        }catch(...) {for(auto* client:attached)owner->DetachClient(*client);owner->DetachDiagnosticGraph();throw;}
     }
-    ~RecordingGraphBinding(){if(owner)for(auto* client:attached)owner->DetachClient(*client);}
+    ~RecordingGraphBinding(){if(owner){owner->DetachDiagnosticGraph();for(auto* client:attached)owner->DetachClient(*client);}}
     RecordingGraphBinding(const RecordingGraphBinding&)=delete;
     RecordingGraphBinding& operator=(const RecordingGraphBinding&)=delete;
 };

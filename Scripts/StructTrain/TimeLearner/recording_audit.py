@@ -11,7 +11,7 @@ from .trace_io import iter_trace_records
 def audit_recording_artifacts(directory, execution):
     directory = Path(directory).resolve(strict=True)
     envelope = load(directory/'recording-envelope.json')
-    job, policy = unwrap_job(envelope,['recording-envelope-v1','nmrec-v1','legacy-recording-v1'])
+    job, policy = unwrap_job(envelope,['recording-envelope-v1','nmrec-v1','legacy-recording-v1','addressed-component-numeric-v1'])
     require(load(directory/'job.json') == job and execution['job_sha256'] == job['sha256'],
             'recording_execution_job_changed')
     legacy=policy['format']=='legacy'
@@ -60,9 +60,14 @@ def audit_recording_artifacts(directory, execution):
             status['closed'] is True and status['invalid'] is False and status['scientific_verdict'] is None,
             'recording_invalid')
     count(status['samples']);count(status['observations']);count(status.get('artifacts',0))
+    from .recording_diagnostics import DiagnosticAudit
+    diagnostics=DiagnosticAudit(policy)
+    enabled=bool(policy['diagnostics']['components'])
+    require(('recording-diagnostics.json' in names)==enabled,'diagnostic_status_missing_or_unexpected')
     begin=end=summary=None;members=set()
     with (directory/'recording.nmrec').open('rb') as data:
         for record in iter_trace_records(data):
+            if enabled or (record['kind']=='record' and record['type']==2):diagnostics.consume(record)
             if record['kind']=='record' and record['type']==1:
                 if begin is None:
                     begin=record['value']
@@ -88,6 +93,8 @@ def audit_recording_artifacts(directory, execution):
             summary.get('artifacts',0)==status.get('artifacts',0),
             'recording_counters_or_execution_changed')
     extras=required|{n for n in names if n.startswith('model-objects/')}
+    if enabled:
+        diagnostics.finish(load(directory/'recording-diagnostics.json'));extras.add('recording-diagnostics.json')
     return dict(policy=policy,status=status,auxiliary_paths=sorted(extras),
                 logical_observations=summary['observations'],scientific_verdict=None)
 

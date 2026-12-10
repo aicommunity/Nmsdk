@@ -80,6 +80,7 @@ def unwrap_job(document, capabilities):
     _require(_signed(document) == document, 'recording_envelope_digest_mismatch')
     policy=validate_policy(document['recording'])
     required={'recording-envelope-v1','legacy-recording-v1' if policy['format']=='legacy' else 'nmrec-v1'}
+    if policy['diagnostics']['components']:required.add('addressed-component-numeric-v1')
     _require(required <= set(capabilities),
              'runtime_recording_capability_missing')
     expected = wrap_job(document['job'], document['recording'])

@@ -96,6 +96,7 @@ public:
                 {"spec",NMSDK::TimeLearner::EncodeNativeProbeSpecification(spec)},
                 {"preparation",NMSDK::TimeLearner::EncodeNativeProbePreparation(prepared)}},QString::fromStdString(spec.modelRevision));
             recording->Check();
+            recording->DiagnosticBegin({{"physical_trial_id",QString::fromStdString(spec.trialId)}},QString::fromStdString(spec.modelRevision));
         }
     }
     void Sample(const NMSDK::TimeLearner::NativeProbeSample& sample)
@@ -106,6 +107,7 @@ public:
             recording->Session().AppendDoubleSource(stream,sample.time,channels+1,
                 [&](std::size_t i){return i?sample.potentials[i-1]:sample.stimulus;});
             ltReadout.Sample(sample.time);
+            recording->DiagnosticSample(sample.time);
             for(const auto& event:sample.newStimuli)recording->Session().AppendEventAt(stream,event.time,
                 {{"kind","input"},{"id",QString::fromStdString(event.id)},{"time",event.time}});
             recording->Check();++sampledFrames;return;
@@ -122,6 +124,7 @@ public:
         if(recording) {
             const auto packet=NMSDK::TimeLearner::EncodeNativeProbeEvidence(result);
             const auto observation=packet["observation"].toObject();
+            recording->DiagnosticEnd(observation["complete"].toBool(),observation["valid"].toBool(),packet["native_status"].toString());
             ltReadout.End(observation["complete"].toBool(),observation["valid"].toBool(),packet["native_status"].toString());
             if(!pending){Open();recording->Session().BeginTrial(stream,{{"unarmed",true},
                 {"trial_id",packet["requested_specification"].toObject()["trial_id"]}});}

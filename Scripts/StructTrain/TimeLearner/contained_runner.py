@@ -38,12 +38,15 @@ def inspect_attempt(output):
 
 def execute(manifest, arguments, working_directory, output, maximum_wall_seconds,
             cancel_file=None, *, memory_bytes, tasks, cooperative_capture=False, managed_reservation=None,
-            on_started=None, monitor=None):
+            on_started=None, monitor=None,scheduling=None):
     require(type(arguments) is list and all(type(a) is str and '\0' not in a for a in arguments),
             'invalid_process_arguments')
     require(type(cooperative_capture) is bool and all(a.split('=', 1)[0] != '--timelearner-capture-directory'
             for a in arguments), 'capture_directory_is_supervisor_owned')
     validate_limits(memory_bytes, tasks, maximum_wall_seconds, wall_reason='invalid_contained_wall_budget')
+    if scheduling is not None:
+        from .contained_scheduling import validate
+        scheduling=validate(scheduling)
     require((on_started is None or callable(on_started)) and (monitor is None or callable(monitor)),
             'contained_callback_not_callable')
     executable = verify_runtime(manifest)
@@ -59,7 +62,8 @@ def execute(manifest, arguments, working_directory, output, maximum_wall_seconds
     _write(output/'runtime.json', manifest)
     _write(output/'request.json', {'arguments': arguments, 'working_directory': str(cwd),
            'maximum_wall_seconds': maximum_wall_seconds, 'cancel_file': str(cancel),
-           'memory_bytes': memory_bytes, 'tasks': tasks, 'cooperative_capture': cooperative_capture})
+           'memory_bytes': memory_bytes, 'tasks': tasks, 'cooperative_capture': cooperative_capture,
+           **({} if scheduling is None else {'scheduling':scheduling})})
     args = list(arguments)
     if cooperative_capture:
         args.extend(['--timelearner-capture-directory', str(output)])
@@ -73,7 +77,7 @@ def execute(manifest, arguments, working_directory, output, maximum_wall_seconds
     try:
         binding = contained_process.start(manifest, args, cwd, output/'contained', memory_bytes=memory_bytes,
                   tasks=tasks, maximum_wall_seconds=maximum_wall_seconds, environment=environment,
-                  managed_reservation=managed_reservation)
+                  managed_reservation=managed_reservation,**({} if scheduling is None else {'scheduling':scheduling}))
         _write(output/'owned-process.json', {'pid': binding['initial_main_pid'],
                'start_ticks': binding['initial_start_ticks'],
                'boot_id': Path('/proc/sys/kernel/random/boot_id').read_text().strip(),

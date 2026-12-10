@@ -155,6 +155,7 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
             readoutIdentity["model_revision_sha256"]=QString::fromStdString(revision);
         }
         state->recording->Check();state->readout.Begin(readoutIdentity);
+        state->recording->DiagnosticBegin(readoutIdentity,QString::fromStdString(revision));
         state->trial=session.TrialId(state->stream);state->position=session.TrialPosition(state->stream);
         const auto target=weak.lock();Require(bool(target),"recorded_recognition_adapter_expired");
         target->reference={{"kind","nmsdk_recorded_recognition_samples"},{"schema_version",1},{"container","recording.nmrec"},
@@ -170,7 +171,7 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
         state->recording->Session().AppendDoubleSource(state->stream,sample.time,channels+2+(threshold?1:0),[&](std::size_t i) {
             if(i==0)return sample.stimulus;if(i<=channels)return sample.somaPotentials[i-1];
             return i==channels+1?sample.ltOutput:sample.thresholdPotential;
-        });state->readout.Sample(sample.time);state->recording->Check();
+        });state->readout.Sample(sample.time);state->recording->DiagnosticSample(sample.time);state->recording->Check();
     };
     hooks->onSample=[state,channels,sampleValues](const NativeRecognitionTrialSample& sample) {
         state->recording->Boundary([&] {
@@ -196,6 +197,7 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
         state->recording->Boundary([&] {
         begin(observation.modelBefore);
         state->packet=NativeRecognitionTrialJson(observation);
+        state->recording->DiagnosticEnd(observation.complete,observation.valid,QString::fromStdString(observation.reason));
         state->readout.End(observation.complete,observation.valid,QString::fromStdString(observation.reason));
         state->recording->Session().EndObservation(state->stream,{{"complete",observation.complete},{"valid",observation.valid},
             {"reason",QString::fromStdString(observation.reason)},{"packet",state->packet}});

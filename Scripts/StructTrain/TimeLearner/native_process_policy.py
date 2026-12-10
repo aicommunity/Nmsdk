@@ -20,14 +20,18 @@ POLICY_FIELDS = {"kind", "schema_version", "backend", "memory_bytes", "tasks", "
 def validate_policy(value, maximum_wall_seconds=None):
     if value is None:
         return None
-    require(type(value) is dict and set(value) == POLICY_FIELDS | ({"reservation"} if value.get("schema_version") == 2 else set()) and
+    require(type(value) is dict and set(value) == POLICY_FIELDS | ({"reservation"} if value.get("schema_version") == 2 else
+            {"scheduling"} if value.get("schema_version")==3 else set()) and
             value["kind"] == "timelearner_native_process_policy" and
-            type(value["schema_version"]) is int and value["schema_version"] in (1, 2) and
+            type(value["schema_version"]) is int and value["schema_version"] in (1, 2, 3) and
             value["backend"] == "bound_cgroup", "unknown_native_process_policy")
     require(type(value["memory_bytes"]) is int and 0 < value["memory_bytes"] <= 2**63-1 and
             type(value["tasks"]) is int and 0 < value["tasks"] <= 2**31-1,
             "native_process_policy_limits_invalid")
     require(value["cooperative_capture"] is True, "native_containment_requires_cooperative_capture")
+    if value['schema_version']==3:
+        from .contained_scheduling import validate
+        validate(value['scheduling'])
     if value["schema_version"] == 2:
         context = value["reservation"]
         require(type(context) is dict and set(context) == {"database", "capacity", "token"} and
@@ -59,6 +63,7 @@ def execute_native(manifest, arguments, cwd, output, maximum_wall_seconds, polic
     if policy["schema_version"] == 2:
         managed, lease = _open_reservation(policy)
     options = {} if monitor is None else {'monitor': monitor}
+    if policy['schema_version']==3:options['scheduling']=policy['scheduling']
     result = execute(manifest, arguments, cwd, output, maximum_wall_seconds,
                      memory_bytes=policy["memory_bytes"], tasks=policy["tasks"], cooperative_capture=True,
                      managed_reservation=managed, **options)
@@ -178,7 +183,10 @@ def audit_contained_attempt(directory, runtime, policy, *, auditable):
     if policy["schema_version"] == 2:
         _audit_resource_context(directory, runtime, policy, auditable=auditable)
     require(set(request) == {"arguments", "working_directory", "maximum_wall_seconds", "cancel_file",
-                            "memory_bytes", "tasks", "cooperative_capture"}, "native_contained_request_schema_changed")
+                            "memory_bytes", "tasks", "cooperative_capture"} |
+            ({'scheduling'} if policy['schema_version']==3 else set()), "native_contained_request_schema_changed")
+    if policy['schema_version']==3:
+        require(request['scheduling']==policy['scheduling'],'native_contained_scheduling_request_changed')
     validate_policy(policy, request["maximum_wall_seconds"])
     require(type(request["arguments"]) is list and all(type(a) is str for a in request["arguments"]) and
             request["cooperative_capture"] is True and
@@ -193,7 +201,7 @@ def audit_contained_attempt(directory, runtime, policy, *, auditable):
             process["model_time"] is None, "native_contained_result_scope_changed")
     require(process["execution"] in ("completed", "timeout", "interrupted", "process_error") and
             (auditable or process["execution"] != "completed"), "native_contained_result_status_changed")
-    normalized = {**request, "model_time": None}
+    normalized = {**{k:v for k,v in request.items() if k!='scheduling'}, "model_time": None}
     normalized["arguments"] = request["arguments"] + ["--timelearner-capture-directory", str(PurePosixPath(request["cancel_file"]).parent)]
     if not auditable and not (directory/"whole-group-closure.json").exists():
         require(process["execution"] == "process_error" and not process["all_processes_closed"] and
@@ -204,7 +212,7 @@ def audit_contained_attempt(directory, runtime, policy, *, auditable):
     launch = _signed(inner/"request.json")
     binding = _signed(inner/"owned-unit.json")
     require(launch["kind"] == "timelearner_contained_request" and type(launch["schema_version"]) is int and
-            launch["schema_version"] == 1 and binding["kind"] == "timelearner_contained_binding" and
+            launch["schema_version"] == (2 if policy['schema_version']==3 else 1) and binding["kind"] == "timelearner_contained_binding" and
             type(binding["schema_version"]) is int and binding["schema_version"] == 1 and
             re.fullmatch(r"timelearner-[0-9a-f-]{36}\.service", launch["unit"]) is not None and
             binding["unit"] == launch["unit"] and binding["request_sha256"] == launch["sha256"] and
@@ -219,6 +227,10 @@ def audit_contained_attempt(directory, runtime, policy, *, auditable):
             launch["memory_bytes"] == policy["memory_bytes"] and launch["tasks"] == policy["tasks"] and
             all(launch["environment"].get(k) == v for k, v in runtime["loader_environment"].items()),
             "native_contained_launch_request_changed")
+    if policy['schema_version']==3:
+        require(launch.get('scheduling')==policy['scheduling'],'native_contained_scheduling_launch_changed')
+        from .contained_scheduling import audit
+        audit(load(inner/'scheduling-readback.json'),policy['scheduling'],binding)
     closed = load(directory/"whole-group-closure.json")
     require(closed["binding"] == binding and closed["all_processes_closed"] is True and
             process["all_processes_closed"] is True, "native_contained_whole_group_closure_missing")

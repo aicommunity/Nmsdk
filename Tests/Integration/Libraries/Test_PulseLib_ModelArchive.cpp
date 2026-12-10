@@ -177,6 +177,51 @@ TEST(NativeRecordingStatistic, StandaloneSessionsCloseAfterReset)
     core.environment->DestroyModel();
 }
 
+TEST(NativeRecordingDiagnostics, QuotasPreserveRequiredGraphRecordingAndRejectMissingAddress)
+{
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();core.environment->DestroyModel();
+    ASSERT_TRUE(core.environment->CreateModel("NModel"));auto model=core.environment->GetModel();model->SetGlobalTimeStep(2000);
+    auto real=dynamic_pointer_cast<UStatisticMatrix<double>>(core.storage->TakeObject("UStatisticDoubleMatrix"));
+    ASSERT_TRUE(real);real->Name="Real";real->Activity=true;real->RecordingFormat=1;
+    UEPtr<UContainer> component=real;ASSERT_NE(model->AddComponent(component),ForbiddenId);
+    StatisticInput(real,1,17);model->Init();ASSERT_TRUE(model->Reset());
+    for(bool timeBudget:{false,true}) {
+        QTemporaryDir directory;ASSERT_TRUE(directory.isValid());Recording::RecordingPolicy policy;
+        policy.diagnosticComponents={"$.Real"};policy.diagnosticBytes=timeBudget?1048576:64;
+        policy.diagnosticModelSeconds=timeBudget?.0001:100.;
+        auto owner=std::make_shared<NmsdkWorker::NativeJobRecording>(directory.path(),QJsonObject{},policy);
+        {
+            NmsdkWorker::RecordingGraphBinding binding(model,owner);owner->DiagnosticBegin({{"role","native_graph_fixture"}},{});
+            const auto time=core.environment->GetTime().GetDoubleTime();
+            ASSERT_TRUE(model->Calculate());owner->DiagnosticSample(time);owner->Check();core.environment->IncreaseModelTimeByStep();
+            ASSERT_TRUE(model->Calculate());owner->DiagnosticSample(core.environment->GetTime().GetDoubleTime());owner->Check();core.environment->IncreaseModelTimeByStep();
+            owner->DiagnosticEnd(true,true,"physical_window_closed");owner->Close("completed");
+            EXPECT_EQ(real->RecordingFormat.GetData(),1);EXPECT_FALSE(owner->Session().Status().invalid);
+        }
+        EXPECT_FALSE(real->HasRecordingSession());
+        QFile status(QDir(directory.path()).filePath("recording-diagnostics.json"));ASSERT_TRUE(status.open(QIODevice::ReadOnly));
+        const auto value=QJsonDocument::fromJson(status.readAll()).object();
+        EXPECT_EQ(value["stopped"],QJsonValue(true));
+        EXPECT_EQ(value["reason"],QJsonValue(timeBudget?"diagnostic_model_time_budget_exhausted":"diagnostic_byte_budget_exhausted"));
+        EXPECT_LE(value["value_and_timestamp_bytes"].toDouble(),double(policy.diagnosticBytes));
+        std::ifstream input(std::filesystem::u8path(owner->Path().toUtf8().constData()),std::ios::binary);
+        Recording::ValidatedTraceReader reader(input);Recording::Frame frame;std::set<std::uint64_t> diagnostic;
+        std::uint64_t requiredSamples=0;
+        while(reader.Next(frame)) {
+            if(frame.type==Recording::RecordType::Schema && Recording::RecordingJson::Decode(frame.payload)["rest_convention"]==QJsonValue("diagnostic_raw_native"))diagnostic.insert(frame.stream);
+            if(frame.type==Recording::RecordType::Observation && !diagnostic.count(frame.stream)) {
+                const auto observation=Recording::RecordingJson::Decode(frame.payload);requiredSamples+=std::uint64_t(observation["sample_count"].toDouble());
+            }
+        }
+        EXPECT_TRUE(reader.Complete());EXPECT_EQ(requiredSamples,2u);EXPECT_FALSE(diagnostic.empty());
+    }
+    QTemporaryDir invalidDirectory;ASSERT_TRUE(invalidDirectory.isValid());Recording::RecordingPolicy invalid;
+    invalid.diagnosticComponents={"$.Missing"};invalid.diagnosticBytes=1024;invalid.diagnosticModelSeconds=1.;
+    auto invalidOwner=std::make_shared<NmsdkWorker::NativeJobRecording>(invalidDirectory.path(),QJsonObject{},invalid);
+    EXPECT_THROW((NmsdkWorker::RecordingGraphBinding(model,invalidOwner)),std::invalid_argument);
+    EXPECT_FALSE(real->HasRecordingSession());core.environment->DestroyModel();
+}
+
 TEST(NativeRecordingCalibration, VectorAndBoundReaderHaveSameAssessments)
 {
     // Technical representation parity; this fixture does not simulate physics.

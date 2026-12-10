@@ -66,7 +66,6 @@ inline QJsonObject ReadRecordingDocument(const QString& path,
     const auto job=Object(document["job"]);
     Require(Signed(job)==job && job["kind"].toString().startsWith("timelearner_native_"),"invalid_recording_inner_job");
     policy=RDK::Recording::RecordingPolicy::Decode(Object(document["recording"]));
-    Require(policy->diagnosticComponents.empty(),"addressed_component_recording_not_yet_supported");
     envelope=document;return job;
 }
 struct ModelScope {
