@@ -10,14 +10,17 @@ import sys
 def run(controls):
     controls=controls.resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
     assert sys.platform=='linux' and q['kind']=='dendr_timelearner2_global_lock_worker' and q['schema_version']==1
-    assert q['mode'] in ('inspect','publish') and q['worker_host']=='Elder'
-    base=Path('/home/user/dendr-timelearner2');host=Path('/home/user/timelearner-refactor')
+    assert q['mode'] in ('inspect','publish')
+    layouts={'Elder':('/home/user/dendr-timelearner2','/home/user/timelearner-refactor','elder-console-20261207-a1',16),
+        'M40':('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work','/media/user/Data/TimeLearnerRefactor','historical-python-support-20261207-a1',64)}
+    assert q['worker_host'] in layouts
+    base_text,host_text,sdk_id,floor=layouts[q['worker_host']];base=Path(base_text);host=Path(host_text)
     assert controls.parent==base/'controls' and controls.name==q['job_id']
     assert q['unit']=='dendr-timelearner2-'+q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+q['unit']+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256']
     for name,sha in q['files'].items():assert hashlib.sha256((controls/name).read_bytes()).hexdigest()==sha
-    sys.dont_write_bytecode=True;sdk=base/'sdk/elder-console-20261207-a1';sys.path.insert(0,str(sdk))
+    sys.dont_write_bytecode=True;sdk=base/'sdk'/sdk_id;sys.path.insert(0,str(sdk))
     import Scripts.StructTrain.TimeLearner as namespace
     for name in ('dendr_variant_selection','dendr_evaluation_lock','dendr_global_lock_readiness'):
         full='Scripts.StructTrain.TimeLearner.'+name
@@ -32,6 +35,9 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.runtime import source_closure
     context=ArchiveContext(Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',
         q['archive_id'],q['storage_id'],'primary');primary=context.checked()
+    import shutil
+    require(shutil.disk_usage(base).free>=floor*1024**3+128*1024**2,'global_lock_local_disk_floor')
+    require(shutil.disk_usage(primary).free>=64*1024**3+128*1024**2,'global_lock_primary_disk_floor')
     output=base/'readbacks'/q['job_id'];require(not output.exists(),'global_lock_worker_new_attempt_required');output.mkdir()
     main=Reservations.open_existing(host/'resource-reservations.sqlite3')
     volume=Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3');lease=disk=None
@@ -63,6 +69,9 @@ def run(controls):
         write_json_record(published/'readiness.json.archive.json',ref,output_root=published)
         (output/'terminal.json').write_text(json.dumps(dict(execution='completed',validity='valid',reference=ref,
             native_model_calls=0,mode=q['mode'],global_lock_published=publication is not None))+'\n')
+    except BaseException as error:
+        (output/'failure.json').write_text(json.dumps(dict(error=repr(error),native_model_calls=0,automatic_retry=False))+'\n')
+        raise
     finally:
         if disk:volume.release(disk['token'],note='Readiness or immutable global lock retained; no model calls')
         if lease:main.release(lease['token'],note='Pre-Test readers closed; SDK unchanged')
