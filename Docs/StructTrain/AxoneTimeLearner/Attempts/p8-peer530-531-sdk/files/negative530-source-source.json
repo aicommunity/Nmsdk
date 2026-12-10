@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_peer530_source",
+  "schema_version": 1,
+  "root_commit": "4e46e7ffd01bf604890a77466bbe51d2dd93486a",
+  "bin_commit": "c92c240f6011cf93b56a130e16537d25e629ad11",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-clean-sdk530-v1.json",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "name": "prepare-peer-clean-sdk530.py",
+      "bytes": 14471,
+      "sha256": "ee9279b119a51b5672e8dcad6e35bda062c031973e9eda7b80d4f8f00c6a7977",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer530/prepare-peer-clean-sdk530.py"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 46317,
+      "sha256": "49a6ce76017162b139fc0ec277bdae6421cde4102e1b6414b58c909b71ee6cd8",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22544,
+      "sha256": "41056621f80c97f68182fbcdfeb7055f65dd98738bdc3943ce5b40b1eb93a024",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 14471,
+    "sha256": "ee9279b119a51b5672e8dcad6e35bda062c031973e9eda7b80d4f8f00c6a7977",
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-peer-clean-sdk530.py"
+  }
+}

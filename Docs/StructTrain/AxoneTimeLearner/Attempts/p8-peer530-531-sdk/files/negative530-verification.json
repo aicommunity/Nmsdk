@@ -1,0 +1,13 @@
+{
+  "Native_executed": false,
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-peer-clean-sdk530.py\", line 171, in worker\n    flatten(target,label)\n    ~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-peer-clean-sdk530.py\", line 135, in flatten\n    path=metadata/'objects/info/alternates';need(path.is_file() and path.stat().st_size<=65536,'bounded_new_alternates')\n                                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-peer-clean-sdk530.py\", line 44, in need\n    if not condition:raise ValueError('P8_peer530_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer530_bounded_new_alternates\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "numerical_equivalence_attested": false,
+  "original_SDK_modified": false,
+  "runtime_admitted": false,
+  "scientific_dispatch_admitted": false
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_peer531_source",
+  "schema_version": 1,
+  "root_commit": "d482fd75245b190f4d1c4cac3b6e171e07ea3e24",
+  "bin_commit": "1d1fb13f1ec6b5046825982127116d8cba53a4dd",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-clean-sdk531-v1.json",
+  "files": [
+    {
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 16834,
+      "sha256": "2647e80e3ffb211ff676f0163480a2edfa51f39365327543c37ff2e6e99c9e2b",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer531/prepare-peer-retained-sdk531.py",
+      "name": "prepare-peer-retained-sdk531.py"
+    },
+    {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 46931,
+      "sha256": "f021d0f5c9c6113160f3552f9a22e9d3da5ddee41a7801baeabb6a5aace3c232",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22604,
+      "sha256": "f6f3d7311cc7fbf765ea4ee21fa5b5a2bb93763e862d794a0d6d16e53228c4f5",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-peer-retained-sdk531.py",
+    "bytes": 16834,
+    "sha256": "2647e80e3ffb211ff676f0163480a2edfa51f39365327543c37ff2e6e99c9e2b"
+  }
+}
