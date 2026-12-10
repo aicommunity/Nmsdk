@@ -11,6 +11,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import uuid
 
 GIB=1024**3
 LAYOUTS={
@@ -90,9 +91,19 @@ def execute(payload):
             p=end['publication'];v=p['packing']['verification']
             require(v['all_original_bytes_verified'] and p['restoration']['source_archive_modified'] is False and
                 p['restoration']['archive_members_verified']==v['files'],'campaign_incomplete_publication')
+        if payload['action']=='retire':
+            return retire_closed(payload,q,output,end,ctx,host_root,sdk)
         if payload['action']!='publish_lookups':
             return dict(state='completed',unit=unit,handle=state,terminal_base64=base64.b64encode(terminal.read_bytes()).decode())
     elif output.exists():
+        native=[]
+        for case in sorted((output/'source/cases').glob('*')):
+            contained=case/'process/contained'
+            if (contained/'request.json').exists():
+                observed=inspect(contained)
+                if not observed['all_processes_closed']:
+                    native.append(dict(output=str(case),observation=observed))
+        if native:return dict(state='native_live_without_controller',unit=unit,handle=state,native_groups=native)
         return dict(state='stopped_without_valid_terminal',unit=unit,handle=state,
             failure=load(output/'failure.json') if (output/'failure.json').exists() else None)
     elif payload['action']=='observe':return dict(state='not_started',unit=unit,handle=state)
@@ -111,12 +122,17 @@ def execute(payload):
             for label in paths if (published/(label+'.archive.json')).exists()}
         if len(existing)==len(paths):return dict(state='lookups_retained',references=existing)
         require(sum(p.stat().st_size for p in paths.values())<=63*1024**2,'campaign_lookup_byte_limit')
+        available=snapshot()
+        if (available['main_available']['slots']<1 or available['main_available']['memory_bytes']<GIB or
+            available['main_available']['disk_bytes']<64*1024**2 or available['primary_available']['disk_bytes']<64*1024**2):
+            return dict(state='deferred_resources',operation='retain_closed_source_lookups')
         main=Reservations.open_existing(host_root/'resource-reservations.sqlite3')
         volume=Reservations.open_existing(host_root/'resource-reservations-disk2tb.sqlite3');lease=disk=None
         try:
-            lease=main.reserve('dtl2-lookup-'+job,[dict(path=str(output),access='read'),dict(path=str(sdk),access='read')],
+            attempt='dtl2-lookup-'+job+'-'+uuid.uuid4().hex[:12]
+            lease=main.reserve(attempt,[dict(path=str(output),access='read'),dict(path=str(sdk),access='read')],
                 ttl_seconds=600,demands=dict(slots=1,memory_bytes=GIB,disk_bytes=64*1024**2))
-            disk=volume.reserve('dtl2-lookup-'+job,[dict(path=str(p),access='write') for p in (primary/'objects',published)],
+            disk=volume.reserve(attempt,[dict(path=str(p),access='write') for p in (primary/'objects',published)],
                 ttl_seconds=600,demands=dict(disk_bytes=64*1024**2))
             index=load(resolve(end['publication']['references']['bundle/bundle.json'],ctx));refs={}
             for label,path in paths.items():

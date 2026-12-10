@@ -55,7 +55,8 @@ else:result=dict(state='not_started',unit=unit,handle=state)
 if payload['action']=='start':
  assert result['state']=='not_started',result
  r=Reservations.read_snapshot(Path('/home/user/timelearner-refactor/resource-reservations.sqlite3'))
- assert not [v for v in r['leases'] if v['state']=='held'],'Main is still reserved'
+ if [v for v in r['leases'] if v['state']=='held']:
+  print(json.dumps(dict(state='deferred_resources',unit=unit,reason='Main remains reserved')));sys.exit(0)
  primary=Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data')
  is_finalizer=q['kind']=='dendr_timelearner2_Jump12_closed_pilot_finalizer'
  if is_finalizer:
@@ -96,7 +97,8 @@ def call(job, requests, action='observe', preflight=False):
     code='import json\npayload=json.loads('+repr(json.dumps(payload))+')\n'+REMOTE
     compile(code,'finite-queue-remote','exec')
     r=subprocess.run(['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=8',
-        'user@10.245.1.12','python3','-B','-'],input=code.encode(),capture_output=True,timeout=60)
+        'user@10.245.1.12','python3','-B','-'],input=code.encode(),capture_output=True,timeout=60,
+        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     if r.returncode==255:raise ConnectionError(r.stderr.decode(errors='replace'))
     if r.returncode:raise RuntimeError(r.stderr.decode(errors='replace'))
     return json.loads(r.stdout)
