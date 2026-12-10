@@ -95,6 +95,8 @@ def declaration():
         kind='axone_P8_retained503_Cal_only',schema_version=1,cases=[CASE],expected_test_ids=[ID],original_attempt='p8-scientific495-span25-r01-seq-01',
         original_training_physical_sha256='aa91496520451ad8e3741c35955429b1f7967cd5b33d8b8e3037608be5c4a20d',
         rest_physics_source=dict(bytes=537247,sha256='0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69'),
+        runtime_fingerprint='5636c1f48ad1c0bb33c1a1ce96107134cdba570a7cbe6c3cc8e53e83920d69f5',
+        artifact_proof=dict(bytes=1989,sha256='133f5c1e3ecf2fae7f8acd7b809afeff6a49373ce3b627b8e875b04fe1921f9c'),
         compiler_allowed=False,Train_reexecution_allowed=False,Cal_execution_allowed=True,independent_Test_allowed=False,
         original_negative_preserved=True,full_P8_accepted=False,P7_results_required=False,automatic_native_retry_allowed=False,
         maximum_artifact_wait_seconds=3600,maximum_Cal_windows=51,maximum_Cal_root_samples=1530051,
@@ -114,9 +116,12 @@ def declaration():
 
 def artifact_ready(lifecycle):
     owner,result,identity,request=[read(path) for path in (ARTIFACT/'owner.json',ARTIFACT_JOB/'result.json',ARTIFACT_JOB/'owned-process.json',ARTIFACT_JOB/'request.json')]
-    need(natural(owner) and owner==result and identity['creation_filetime']==result['process_times']['creation_filetime'] and
-        int(result['process_times']['exit_filetime'])>int(identity['creation_filetime']) and
-        identity['job_name']==request['job_name']==result['job_name'],'closed502_runtime_admission')
+    need(natural(owner) and owner==result and identity['pid']==2592 and
+        identity['creation_filetime']==result['process_times']['creation_filetime']=='134413809161057322' and
+        result['process_times']['exit_filetime']=='134413814943698177' and
+        identity['job_name']==request['job_name']==result['job_name']=='Local\\AxoneWorker-0fa5b7f8-b5f7-4049-97df-e942dc8cb206',
+        'closed502_runtime_admission')
+    policy=read(OWN/'protocol.json');need(record(ARTIFACT/'verification.json')==policy['artifact_proof'],'exact_accepted502_proof')
     source=read(C/'p8-artifact502-source-01/source.json');proof=read(ARTIFACT/'verification.json')
     need(source['root_commit']=='7556e9dfd0cfe7402d214f5a2fa748e6ca64767c' and proof['producer_root']==source['root_commit'] and
         proof['producer_bin']==source['bin_commit'] and proof['complete'] is proof['finished'] is True and
@@ -125,7 +130,7 @@ def artifact_ready(lifecycle):
         proof['compiler_executed'] is proof['executable_invoked'] is proof['models_executed'] is proof['native_execution_allowed'] is False,
         'actual502_artifact_proof')
     manifest=lifecycle.bound(proof['runtime_manifest']);lifecycle.verify_runtime(manifest)
-    need(manifest['runtime_fingerprint']==proof['runtime_fingerprint'] and manifest['build_flags']['compiled_test_root']==
+    need(manifest['runtime_fingerprint']==proof['runtime_fingerprint']==policy['runtime_fingerprint'] and manifest['build_flags']['compiled_test_root']==
         '1ebf5cdfd92a62201c40d556b34b4064e543078a' and manifest['build_flags']['Cal_continuation_without_Train']=='true','new501_runtime')
     for path,row in lifecycle.bound(proof['protected_inputs']).items():need(record(path)==row,'immutable502_artifact_input')
     return manifest
