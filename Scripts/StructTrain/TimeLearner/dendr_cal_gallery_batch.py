@@ -26,16 +26,36 @@ def atomic(path,value):
     temporary=path.with_name(path.name+'.next');temporary.write_bytes(encoded(value));os.replace(temporary,path)
 
 
+def retained_gallery_key(publication_job,result,root,primary):
+    # Two explicitly named early publications predate the typed gallery schema.
+    # Reuse their exact terminal binding only after checking the archived packet
+    # index; do not infer identity from a similar condition or model name.
+    legacy={'first-cal-gallery-publication-20261210-a1':'first-cal-gallery-20261210-a1',
+        'cal-gallery-classic-rs1nf-publication-20261210-a1':'cal-gallery-classic-rs1nf-20261210-a1'}
+    if result.get('kind')!='dendr_timelearner2_closed_gallery_publication' and publication_job not in legacy:return None
+    require(result['execution']=='completed' and result['validity']=='valid' and result['native_model_calls']==0 and
+        result['packing']['verification']['all_original_bytes_verified'] is True and
+        result['restoration']['archive_members_verified']==result['packing']['verification']['files'],
+        'gallery_batch_invalid_existing_publication')
+    source=result.get('source_job',legacy.get(publication_job))
+    require(source and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in source),'gallery_batch_existing_source_identity')
+    raw=(root/'incoming'/source/'request.json').read_bytes();q=json.loads(raw)
+    index=load(resolve(result['references']['bundle/bundle.json'],primary))
+    require(index['members']['controls/request.json']==dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()),
+        'gallery_batch_existing_controls_not_archived')
+    terminal=q.get('source_terminal',q.get('Cal_terminal'))
+    require(terminal is not None,'gallery_batch_existing_terminal_not_bound')
+    return terminal['sha256'],q.get('source_phase','characterisation')
+
+
 def prepare(configuration,matrix_state,campaign):
     require(0<len(campaign)<=20 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in campaign),'gallery_batch_campaign_identity')
     c=contexts(configuration);root=c['primary'].checked();done=set()
     for path in (root/'runs').glob('*/publication.json.archive.json'):
         ref=load(path);require(ref['bytes']<=65536,'gallery_batch_compact_publication_required')
         result=load(resolve(ref,c['primary']))
-        if result.get('kind')!='dendr_timelearner2_closed_gallery_publication':continue
-        require(result['execution']=='completed' and result['validity']=='valid' and result['native_model_calls']==0,'gallery_batch_invalid_existing_publication')
-        q=load(root/'incoming'/result['source_job']/'request.json')
-        done.add((q.get('source_job_id',q.get('Cal_job_id')),q.get('source_phase','characterisation')))
+        key=retained_gallery_key(path.parent.name,result,root,c['primary'])
+        if key is not None:done.add(key)
     selected=[]
     for job in matrix_state['jobs'].values():
         if job['phase']!='Cal' or job['state']!='complete':continue
@@ -43,7 +63,8 @@ def prepare(configuration,matrix_state,campaign):
         require(r['kind']=='dendr_timelearner2_Cal_result' and r['physical_windows'] in (17,51) and
             r['scientific_trains']==0 and r['Test_launched'] is False,'gallery_batch_source_not_closed_Cal')
         phases=('characterisation',) if r['physical_windows']==17 else ('characterisation','candidate','confirmation')
-        selected.extend((job['job_id'],phase) for phase in phases if (job['job_id'],phase) not in done)
+        terminal=load(root/'runs'/job['job_id']/'terminal.json.archive.json')
+        selected.extend((job['job_id'],phase) for phase in phases if (terminal['sha256'],phase) not in done)
     require(0<len(selected)<=80 and len(set(selected))==len(selected),'gallery_batch_finite_nonduplicate_snapshot')
     source=Path(__file__).parent;entries=[]
     for i,(cal,phase) in enumerate(selected,1):
