@@ -11,7 +11,9 @@ import importlib.util
 
 def run(controls):
     sys.dont_write_bytecode=True;controls=Path(controls);q=json.loads((controls/'request.json').read_bytes())
-    base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work');host=Path('/media/user/Data/TimeLearnerRefactor')
+    executor=q.get('worker_host','M40');assert executor in ('M40','Worker4')
+    base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work' if executor=='M40' else '/home/user/dendr-timelearner2')
+    host=Path('/media/user/Data/TimeLearnerRefactor' if executor=='M40' else '/home/user/Nmsdk-experiments')
     assert sys.platform=='linux' and controls.parent==base/'controls' and controls.name==q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/dendr-timelearner2-'+q['job_id']+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256']
