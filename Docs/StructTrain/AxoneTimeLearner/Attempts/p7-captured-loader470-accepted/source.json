@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P7_captured_loader_reader_source",
+  "schema_version": 1,
+  "root_commit": "b582333fa26340e7c8874bab09219ab16247b122",
+  "bin_commit": "04f263172cbb8650cee0071d6b6593c41b04bf57",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-captured-loader-reader-v1.json",
+  "files": [
+    {
+      "sha256": "f4bdddbf7774f2777691b03803a8439954deffa5eac861d60eb9982c0f3aa807",
+      "bytes": 5310,
+      "name": "p7_captured_loader_scope.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_captured_loader_scope.py"
+    },
+    {
+      "sha256": "6bc510ff3258160252cead163e59d39fd40914bc3dec8f4e8e1d86839b739280",
+      "bytes": 5337,
+      "name": "test_p7_captured_loader_scope.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_captured_loader_scope.py"
+    },
+    {
+      "sha256": "fd05472e6f1ee70deb8fdb48ea7a278add0012e3b11cb11fede418e87f9cf181",
+      "bytes": 11349,
+      "name": "read-captured-loader470.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-loader470/read-captured-loader470.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 44130,
+      "sha256": "f0162189bbd41a49fb8385ac048c2bb853119c77538f51703deefed32cbe7929",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20163,
+      "sha256": "de116797375641b93e49b770c516d0701eaf5e75099732d9c14353607002b3e0",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "fd05472e6f1ee70deb8fdb48ea7a278add0012e3b11cb11fede418e87f9cf181",
+    "bytes": 11349,
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-captured-loader470.py"
+  }
+}
