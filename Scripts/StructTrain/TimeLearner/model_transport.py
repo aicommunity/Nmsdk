@@ -10,6 +10,7 @@ import json
 import re
 import struct
 import zlib
+import io
 from pathlib import Path
 
 from .native_evidence import require, parse_json_bytes
@@ -41,14 +42,15 @@ def _safe_object(root, relative):
     return result
 
 
-def write_model_transport(value, directory, *, minimum_bytes=4096):
+def write_model_transport(value, directory, *, minimum_bytes=4096, object_sink=None):
     """Return a transport envelope; reuse exact existing objects in this job only."""
     require(type(value) is dict, 'model_transport_object_required')
     root = Path(directory)
     require(not root.is_symlink(), 'model_transport_symlink')
     objects = root / 'model-objects'
     require(not objects.is_symlink(), 'model_transport_symlink')
-    objects.mkdir(exist_ok=True)
+    if object_sink is None:objects.mkdir(exist_ok=True)
+    else:require(callable(object_sink),'model_transport_sink')
     refs = []
 
     def store(item):
@@ -57,6 +59,10 @@ def write_model_transport(value, directory, *, minimum_bytes=4096):
         digest = _sha(raw)
         compressed = struct.pack('>I', len(raw)) + zlib.compress(raw, 1)
         name = f'model-objects/{digest}.qz'
+        if object_sink is not None:
+            artifact=object_sink(name,compressed)
+            return dict(path=name,bytes=len(raw),sha256=digest,stored_bytes=len(compressed),
+                        stored_sha256=_sha(compressed),artifact=artifact)
         path = _safe_object(root, name)
         if path.exists():
             length=path.stat().st_size
@@ -95,14 +101,52 @@ def write_model_transport(value, directory, *, minimum_bytes=4096):
 
     skeleton = visit(value)
     payload = _json(dict(root=store(skeleton), references=refs, source_sha256=value.get('sha256')))
-    return dict(kind='nmsdk_model_transport', schema_version=1,
+    return dict(kind='nmsdk_model_transport', schema_version=2 if object_sink is not None else 1,
                 payload_base64=base64.b64encode(payload).decode('ascii'), payload_sha256=_sha(payload))
 
 
+class ModelObjectEmitter:
+    """One job-scoped, disk-backed dictionary; stores exact objects once."""
+    def __init__(self,session):
+        from .recording_members import MemberPaths
+        self.session=session;self.paths=MemberPaths()
+        self.paths.database.execute('CREATE TABLE objects(name TEXT PRIMARY KEY,reference TEXT)')
+
+    def __enter__(self):return self
+    def __exit__(self,*args):self.paths.close()
+
+    def __call__(self,name,raw):
+        sha=_sha(raw);found=self.paths.database.execute('SELECT reference FROM objects WHERE name=?',(name,)).fetchone()
+        if found is not None:
+            ref=json.loads(found[0]);require(ref['bytes']==len(raw) and ref['sha256']==sha,
+                                          'model_object_stored_representation_changed');return ref
+        member=self.session.append_member(name,io.BytesIO(raw),len(raw),sha,'model_object')
+        ref=dict(kind='nmsdk_artifact_ref',schema_version=1,storage='nmrec-member',container='recording.nmrec',**member)
+        self.paths.database.execute('INSERT INTO objects VALUES(?,?)',(name,json.dumps(ref)))
+        return ref
+
+
 def resolve_model_transport(envelope, directory):
+    if envelope.get('schema_version') != 2:
+        return _resolve_model_transport(envelope,directory,None)
+    from .artifact_context import artifact_scope
+    from .artifact_ref import ArtifactResolver
+    from .runtime import file_record
+    with artifact_scope(directory) as scope:
+        owned=scope is None
+        if owned:
+            path=Path(directory)/'recording.nmrec';record=file_record(path)
+            resolver=ArtifactResolver(directory,[dict(path=path.name,bytes=record['size'],sha256=record['sha256'])])
+        else:resolver=scope.resolver
+        try:return _resolve_model_transport(envelope,directory,resolver)
+        finally:
+            if owned:resolver.close()
+
+
+def _resolve_model_transport(envelope, directory, resolver):
     require(set(envelope) == {'kind','schema_version','payload_base64','payload_sha256'} and
             envelope['kind'] == 'nmsdk_model_transport' and type(envelope['schema_version']) is int and
-            envelope['schema_version'] == 1, 'model_transport_schema')
+            envelope['schema_version'] in (1,2), 'model_transport_schema')
     require(type(envelope['payload_base64']) is str and len(envelope['payload_base64']) <= 16*1024*1024,
             'model_transport_metadata_budget')
     try:
@@ -119,8 +163,9 @@ def resolve_model_transport(envelope, directory):
 
     def restore(reference):
         nonlocal total
+        packed=envelope['schema_version']==2
         require(type(reference) is dict and set(reference) ==
-                {'path','bytes','sha256','stored_bytes','stored_sha256'}, 'model_transport_reference')
+                {'path','bytes','sha256','stored_bytes','stored_sha256'}|({'artifact'} if packed else set()), 'model_transport_reference')
         for key in ('sha256','stored_sha256'):
             require(type(reference[key]) is str and re.fullmatch('[0-9a-f]{64}', reference[key]),
                     'model_transport_digest')
@@ -136,9 +181,17 @@ def resolve_model_transport(envelope, directory):
             require(cache[name][0] == reference, 'model_transport_reference_changed')
             return copy.deepcopy(cache[name][1])
         path = _safe_object(root, name)
-        with path.open('rb') as stream:
-            require(path.stat().st_size == reference['stored_bytes'], 'model_transport_stored_size')
-            compressed = stream.read(reference['stored_bytes']+1)
+        if packed:
+            artifact=reference['artifact']
+            require(type(artifact) is dict and artifact.get('container')=='recording.nmrec' and
+                    artifact.get('path')==name and artifact.get('bytes')==reference['stored_bytes'] and
+                    artifact.get('sha256')==reference['stored_sha256'] and artifact.get('source_status')=='model_object',
+                    'model_transport_artifact')
+            compressed=resolver.read_bytes(artifact,maximum_bytes=reference['stored_bytes'])
+        else:
+            with path.open('rb') as stream:
+                require(path.stat().st_size == reference['stored_bytes'], 'model_transport_stored_size')
+                compressed = stream.read(reference['stored_bytes']+1)
         require(len(compressed) == reference['stored_bytes'] and _sha(compressed) == reference['stored_sha256'],
                 'model_transport_stored_digest')
         require(len(compressed) >= 4 and struct.unpack('>I', compressed[:4])[0] == reference['bytes'],

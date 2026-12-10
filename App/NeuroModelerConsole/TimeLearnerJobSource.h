@@ -33,7 +33,7 @@ inline QJsonObject ReadNativeJobDocument(const QString& path)
         if(value["kind"]!=QJsonValue("nmsdk_model_transport"))return value;
         return RDK::Recording::ModelObjectStore(QFileInfo(sourcePath).absolutePath()).Decode(value,[](const QByteArray& bytes) {
             return NMSDK::TimeLearner::ParseStrictNativeJsonBytes(bytes,NativeJobMaximumBytes);
-        });
+        },QFileInfo(path).absolutePath());
     };
     document=expand(document,path);
     if(document["kind"]!=QJsonValue("timelearner_checked_file_source_job"))return document;

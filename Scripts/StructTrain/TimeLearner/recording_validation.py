@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 MODULES = ('test_recording_foundation','test_recording_session','test_recording_conversion',
            'test_recorded_observations','test_model_transport','test_recording_recognition_conversion',
-           'test_recording_export','test_recording_audit','test_recording_index','test_streaming_probe','test_recording_run','test_recording_histories','test_recording_members','test_artifact_ref','test_artifact_context','test_recording_materialize','test_recording_probe_index','test_recording_readouts','test_recording_probe_primary')
+           'test_recording_export','test_recording_audit','test_recording_index','test_streaming_probe','test_recording_run','test_recording_histories','test_recording_members','test_artifact_ref','test_artifact_context','test_recording_materialize','test_recording_probe_index','test_recording_readouts','test_recording_probe_primary','test_packed_model_transport')
 CPP_TESTS = frozenset(('recording_model_store','recording_contract','recording_file_exclusivity',
     'recording_faults','recording_semantic_session','recording_tiled_matrix','recording_recognition_reader','recording_artifacts','recording_semantic_reader','recording_interleaved_streams','recording_model_revisions'))
 

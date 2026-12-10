@@ -172,3 +172,34 @@ sample phase и external potential source сохраняются в metadata. П
 счётчики/SHA и bounded parts. Vector callback и schema1/2 остаются совместимыми.
 Queued reference может быть пустой до onPrepared; unarmed cancellation получает
 собственную явную неполную observation, без фиктивных samples или model revision.
+
+
+## Model transport schema2: объекты в общем контейнере
+
+При новой RecordingSession Console WriteModel сохраняет точные qCompress bytes
+как logical members `model-objects/<raw-sha256>.qz` общего recording.nmrec.
+Физические .qz files не создаются. Дисковая dictionary хранит только позиции,
+размер и stored SHA; повтор объекта повторно использует тот же ArtifactRef.
+При другой сжатой representation того же raw SHA следует явный отказ, а не
+молчаливое изменение уже выданной ссылки. Dictionary/spool удаляются при
+успешном Close; execution перечисляет model objects как logical members.
+
+Envelope nmsdk_model_transport/schema2 сохраняет schema1 payload root/references/
+source_sha256. Каждый object reference дополнительно содержит полный
+nmsdk_artifact_ref/schema1 (nmrec-member), source_status=model_object. Raw object
+SHA и stored object SHA проверяются независимо. Обычная schema1 с физическими
+qz files по-прежнему читается; native model identity не меняется.
+
+C++ ArtifactContainer полностью проверяет wire и semantic lifecycle перед
+доступом к members. Имена, позиции и SHA frames индексируются на диске в явно
+переданном scratch directory. Повторный доступ проверяет закреплённые frame SHA,
+точные name/ordinal/position/length/member SHA. Размер проверяется до allocation.
+ModelObjectStore.Decode(schema2) требует scratch; Console передаёт каталог
+верхнего job-файла, принадлежащий запуску, отдельно от каталога source model.
+Временные файлы закрываются и удаляются после import, исходные bytes не меняются.
+Дополнительная память native import/export остаётся отдельным job reserve.
+
+Python ModelObjectEmitter использует дисковый SQLite dictionary и append_member;
+resolve_model_transport использует общий ArtifactResolver и scoped index.
+Двунаправленный codec cross-read и негативные position/hash проверки находятся
+в RecordingPackedModelCrossLanguage-20261210.json. Это не native physics PASS.

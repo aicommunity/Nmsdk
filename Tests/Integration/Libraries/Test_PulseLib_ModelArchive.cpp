@@ -10,6 +10,7 @@
 #include "../Support/ConsoleLikeInit.h"
 #include "../../../Rdk/Core/Utilities/Recording/ModelObjectStore.h"
 #include "../../../Rdk/Core/Utilities/Recording/TraceSemanticReader.h"
+#include "../../../App/NeuroModelerConsole/TimeLearnerRecording.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QCryptographicHash>
@@ -403,6 +404,31 @@ TEST_P(NativeArchive, FactoredTransportPreservesNativeGraphAndRejectsBadObjects)
     EXPECT_THROW(decode(envelope),RDK::Recording::TraceError);
     ASSERT_TRUE(object.open(QIODevice::WriteOnly|QIODevice::Truncate));ASSERT_EQ(object.write(exact),exact.size());object.close();
     EXPECT_EQ(decode(envelope),archive);
+    core.storage->ReturnObject(restored);core.storage->ReturnObject(model);
+}
+TEST_P(NativeArchive, PackedTransportPreservesNativeGraphAndWaveform) {
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();const auto frequency=GetParam();
+    auto model=Prepared(frequency,true,true);const auto archive=NmsdkTools::ExportModelArchive(model,Metadata());
+    QTemporaryDir directory;ASSERT_TRUE(directory.isValid());
+    auto recording=std::make_shared<NmsdkWorker::NativeJobRecording>(directory.path(),QJsonObject{},RDK::Recording::RecordingPolicy{});
+    recording->WriteModel("before.json",archive);recording->WriteModel("after.json",archive);
+    recording->Close("completed");
+    EXPECT_FALSE(QFileInfo(directory.filePath("model-objects")).exists());
+    EXPECT_EQ(QDir(directory.path()).entryList(QDir::Files|QDir::Dirs|QDir::NoDotAndDotDot).size(),5);
+    QFile input(directory.filePath("after.json"));ASSERT_TRUE(input.open(QIODevice::ReadOnly));
+    const auto envelope=RDK::Recording::RecordingJson::Decode(input.readAll());input.close();
+    ASSERT_EQ(envelope["schema_version"],QJsonValue(2));
+    const auto decoded=RDK::Recording::ModelObjectStore(directory.path()).Decode(envelope,
+        [](const QByteArray& raw){return RDK::Recording::RecordingJson::Decode(raw);},directory.path());
+    ASSERT_EQ(decoded,archive);
+    auto restored=NmsdkTools::ImportModelArchive(decoded,core.storage,core.environment,"native-archive-fixture-v1");
+    const auto identity=archive["graph"].toObject()["identity"].toObject();
+    EXPECT_TRUE(NmsdkTools::VerifyModelIdentity(identity,restored)["match"].toBool());
+    QJsonArray inputs,soma,clock,replayInputs,replaySoma,replayClock;
+    EXPECT_EQ(Waveform(model,frequency,nullptr,&inputs,&soma,&clock),
+              Waveform(restored,frequency,nullptr,&replayInputs,&replaySoma,&replayClock));
+    EXPECT_EQ(inputs,replayInputs);EXPECT_EQ(soma,replaySoma);EXPECT_EQ(clock,replayClock);
+    EXPECT_TRUE(NmsdkTools::VerifyModelIdentity(identity,restored)["match"].toBool());
     core.storage->ReturnObject(restored);core.storage->ReturnObject(model);
 }
 INSTANTIATE_TEST_SUITE_P(SingleRate,NativeArchive,::testing::Values(2000u,20000u));

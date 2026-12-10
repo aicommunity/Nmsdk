@@ -3,6 +3,7 @@
 #include "../../Rdk/Core/Utilities/Recording/FileRecording.h"
 #include <algorithm>
 #include <set>
+#include <QTemporaryFile>
 
 namespace NmsdkWorker {
 class RecordingArrayInput: public std::streambuf {
@@ -19,6 +20,38 @@ class NativeJobRecording {
     QJsonValue jobSha,envelopeSha;
     std::map<QByteArray,std::pair<QByteArray,std::uint64_t>> schemas;
     std::vector<RDK::Recording::IRecordingSessionClient*> clients;
+    std::unique_ptr<RDK::Recording::DiskPathSet> objectNames;
+    std::unique_ptr<QTemporaryFile> objectPositions,objectRecords;
+    std::uint64_t objectCount=0;
+    QJsonObject WriteModelObject(const QString& name,const QByteArray& bytes) {
+        if(!objectNames) {
+            objectNames=std::make_unique<RDK::Recording::DiskPathSet>(directory);
+            objectPositions=std::make_unique<QTemporaryFile>(QDir(directory).filePath(".nmrec-model-positions-XXXXXX"));
+            objectRecords=std::make_unique<QTemporaryFile>(QDir(directory).filePath(".nmrec-model-records-XXXXXX"));
+            Require(objectPositions->open() && objectRecords->open(),"model_object_index_open");
+        }
+        const auto sha=QCryptographicHash::hash(bytes,QCryptographicHash::Sha256);
+        const auto ordinal=objectNames->Intern(name);QByteArray entry;
+        const auto put=[&](std::uint64_t n){for(int i=0;i<8;++i)entry.append(char((n>>(8*i))&255));};
+        if(ordinal>objectCount) {
+            Require(ordinal==objectCount+1,"model_object_index_order");
+            RecordingArrayInput buffer(bytes);std::istream input(&buffer);
+            const auto position=Session().AppendArtifact(name,input,std::uint64_t(bytes.size()),QString::fromLatin1(sha.toHex()),"model_object");Check();
+            put(position.offset);put(position.sequence);put(position.rawBytes);put(Session().Status().artifacts);put(std::uint64_t(bytes.size()));entry+=sha;
+            Require(objectPositions->write(entry)==72,"model_object_index_write");
+            const auto record=QJsonDocument(QJsonObject{{"path",name},{"bytes",double(bytes.size())},{"sha256",QString::fromLatin1(sha.toHex())}}).toJson(QJsonDocument::Compact)+'\n';
+            Require(objectRecords->write(record)==record.size(),"model_object_index_write");++objectCount;
+        } else {
+            Require(objectPositions->seek(qint64(ordinal-1)*72),"model_object_index_seek");entry=objectPositions->read(72);
+            Require(entry.size()==72 && entry.mid(40)==sha,"model_object_stored_representation_changed");
+            Require(objectPositions->seek(qint64(objectCount)*72),"model_object_index_seek");
+        }
+        const auto get=[&](int at){std::uint64_t n=0;for(int i=0;i<8;++i)n|=std::uint64_t(static_cast<unsigned char>(entry[at+i]))<<(i*8);return n;};
+        Require(get(32)==std::uint64_t(bytes.size()),"model_object_stored_representation_changed");
+        return {{"kind","nmsdk_artifact_ref"},{"schema_version",1},{"storage","nmrec-member"},{"container","recording.nmrec"},
+            {"path",name},{"bytes",double(bytes.size())},{"sha256",QString::fromLatin1(sha.toHex())},{"source_status","model_object"},
+            {"offset",double(get(0))},{"sequence",double(get(8))},{"preceding_raw_bytes",double(get(16))},{"member",double(get(24))}};
+    }
 public:
     NativeJobRecording(const QString& directory,const QJsonObject& envelope,
                        RDK::Recording::RecordingPolicy policy)
@@ -64,7 +97,9 @@ public:
         QJsonObject record;
         Boundary([&] {
             Require(!closed,"recording_already_closed");
-            const auto transport=RDK::Recording::ModelObjectStore(directory).Encode(model);
+            const auto transport=RDK::Recording::ModelObjectStore(directory,[&](const QString& name,const QByteArray& bytes){
+                return WriteModelObject(name,bytes);
+            }).Encode(model);
             record=staged?WriteStaged(directory,name,transport):Write(directory,name,transport);
         });Check();return record;
     }
@@ -96,6 +131,16 @@ public:
         Boundary([&]{file.Close({{"execution",execution}});closed=true;});Check();
         QJsonArray records;
         Boundary([&] {
+        if(objectRecords) {
+            Require(objectRecords->flush() && objectRecords->seek(0),"model_object_index_flush");
+            for(std::uint64_t i=0;i<objectCount;++i) {
+                const auto row=objectRecords->readLine(4096);
+                Require(row.endsWith('\n'),"model_object_index_read");
+                const auto value=QJsonDocument::fromJson(row);Require(value.isObject(),"model_object_index_read");records.append(value.object());
+            }
+            Require(objectRecords->atEnd(),"model_object_index_extra");
+            objectRecords.reset();objectPositions.reset();objectNames.reset();
+        }
         for(const auto& name:QDir(QDir(directory).filePath("model-objects")).entryList(QDir::Files,QDir::Name)) {
             QFile object(QDir(directory).filePath("model-objects/"+name));
             Require(object.open(QIODevice::ReadOnly),"model_object_readback_failed");QCryptographicHash hash(QCryptographicHash::Sha256);
