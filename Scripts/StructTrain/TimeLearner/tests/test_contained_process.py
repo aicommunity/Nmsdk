@@ -89,7 +89,8 @@ class ContainedProcessTest(unittest.TestCase):
             else:changed['initial_threads'][0]['start_ticks']='0'
             changed.pop('sha256');changed=_signed(changed)
             with self.subTest(mutation=mutation),self.assertRaises(EvidenceError):audit(changed,value,binding)
-        self.assertTrue(stop(output)['all_processes_closed'])
+        closure=stop(output);self.assertTrue(closure['all_processes_closed'])
+        print('contained_scheduling_actual_kernel '+json.dumps(dict(proof=proof,binding=binding,request=request,closure=closure),sort_keys=True))
 
     def test_nonzero_exit_and_actual_stdout_stderr_are_preserved(self):
         output = self.launch(['-c', 'printf actual_stdout; printf actual_stderr >&2; exit 7'],
