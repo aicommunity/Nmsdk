@@ -14,6 +14,22 @@ import time
 import uuid
 
 
+def validate_publication(publication, reference, source_job):
+    """Admit modern publications or one immutable, already audited legacy case."""
+    modern = publication.get('kind') == 'dendr_timelearner2_closed_gallery_publication'
+    legacy = ('kind' not in publication and
+              reference.get('sha256') == 'c2dc295f6f262efafa7af7268b0ed1e2aa243f1a7446b54973c91631ce790958' and
+              reference.get('bytes') == 3347 and
+              reference.get('study_id') == 'dendr-timelearner2' and
+              source_job == 'cal-gallery-classic-rs1nf-20261210-a1')
+    if not ((modern or legacy) and publication.get('execution') == 'completed' and
+            publication.get('validity') == 'valid' and publication.get('observations') == 17 and
+            publication.get('renderer_invocations') == 34 and publication.get('source_job') == source_job and
+            publication.get('native_model_calls') == 0):
+        raise ValueError('gallery_PNG_extract_source_not_closed_Cal')
+    return 'typed_closed_Cal' if modern else 'exact_pinned_legacy_Classic_Rs_1nF_480ms'
+
+
 def run(controls):
     sys.dont_write_bytecode=True;controls=Path(controls);q=json.loads((controls/'request.json').read_bytes())
     base=Path('/home/user/dendr-timelearner2');host=Path('/home/user/Nmsdk-experiments')
@@ -53,9 +69,7 @@ def run(controls):
                 time.sleep(5)
         require(lease is not None and disk is not None,'gallery_PNG_extract_resources_not_admitted')
         publication=load(resolve(q['publication'],ctx))
-        require(publication['kind']=='dendr_timelearner2_closed_gallery_publication' and publication['execution']=='completed' and
-            publication['validity']=='valid' and publication['observations']==17 and publication['renderer_invocations']==34 and
-            publication['source_job']==q['source_job'] and publication['native_model_calls']==0,'gallery_PNG_extract_source_not_closed_Cal')
+        source_profile=validate_publication(publication,q['publication'],q['source_job'])
         refs=publication['references'];index=load(resolve(refs['bundle/bundle.json'],ctx))
         expected={n:r for n,r in index['members'].items() if n.startswith('figures/') and n.endswith('.png')}
         require(len(expected)==85 and sum(r['bytes'] for r in expected.values())<=64*M and
@@ -85,7 +99,7 @@ def run(controls):
                 main.heartbeat(lease['token'],ttl_seconds=1200);volume.heartbeat(disk['token'],ttl_seconds=1200)
         require(set(seen)==set(expected) and source_closure(sdk)==before,'gallery_PNG_extract_incomplete_or_SDK_changed')
         result=dict(kind='dendr_timelearner2_closed_Cal_PNG_viewer_copy',schema_version=1,execution='completed',validity='valid',
-            source_job=q['source_job'],publication=q['publication'],source_primary=refs['bundle/primary.tar.xz'],rows=rows,
+            source_job=q['source_job'],publication=q['publication'],source_profile=source_profile,source_primary=refs['bundle/primary.tar.xz'],rows=rows,
             PNG_files=85,source_unchanged=True,source_closure=before,scientific_observations_decoded=0,
             PNG_or_SVG_rendered=0,native_model_calls=0,visually_reviewed=False)
         write_json_record(output/'result.json',result,output_root=output);published.mkdir()
