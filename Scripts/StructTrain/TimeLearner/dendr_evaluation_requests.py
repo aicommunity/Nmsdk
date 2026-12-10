@@ -50,6 +50,12 @@ def _stage(sdk, context, root, training_job_id, worker_host, campaign):
     index = load(resolve(terminal['publication']['references']['bundle/bundle.json'], context))
     require(index['members']['controller/result.json'] == dict(bytes=result_ref['bytes'], sha256=result_ref['sha256']),
         'Cal_request_training_result_index_join')
+    initial_revision=result.get('initial_model_revision')
+    if initial_revision is None:
+        original=load(root/'incoming'/training_job_id/'request.json');raw=encoded(original)
+        require(index['members']['controller/declaration.json']==dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()),
+            'Cal_request_original_declaration_index_join')
+        initial_revision=original.get('initial_model_revision')
     matches = sorted(name for name, record in index['members'].items()
         if record == dict(bytes=physical_ref['bytes'], sha256=physical_ref['sha256']))
     require(matches, 'Cal_request_physical_model_not_in_training_source')
@@ -85,6 +91,7 @@ def _stage(sdk, context, root, training_job_id, worker_host, campaign):
         files={name:hashlib.sha256(raw).hexdigest() for name,raw in files.items()},
         primary_terminal=terminal_ref, primary_result=result_ref, physical_model=physical_ref,
         source_member=matches[0], frequency_decision=decision_ref, runtime_admission=runtime_admission,
+        initial_declared_training_model_revision=initial_revision,
         contract_admission=load(root/'runs/evaluation-contract-gate-20261210-a1/admission.json.archive.json'),
         maximum_physical_windows=51, maximum_evaluation_windows=317, Test_launched=False,
         scientific_trains=0, technical_repeat=False)
