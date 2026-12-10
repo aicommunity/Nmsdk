@@ -62,7 +62,7 @@ def _load_source_case(mode, path):
     return load_case(path)
 
 
-def _audit_source(job, source_case, mode):
+def _audit_source(job, source_case, mode, *, proof_source=None):
     if mode == "physical-model-evaluate":
         from .physical_model_data_evidence import audit_physical_model_data
         require(job["source_model_data"] == source_case[0], "pipeline_physical_data_source_changed")
@@ -78,13 +78,13 @@ def _audit_source(job, source_case, mode):
         package = job["source_recognition"]
         if package.get("kind") == "timelearner_calibrated_recognition_state":
             from .calibrated_evidence import audit_calibrated_state
-            audit_calibrated_state(package, source_case)
+            audit_calibrated_state(package, source_case, proof_source=proof_source)
         else:
             audit_recognition_source(package, source_case)
 
 
 @_evidence_boundary
-def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=False):
+def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=False, proof_source=None):
     require(type(historical_evaluation_reset) is bool and
             (not historical_evaluation_reset or mode in ('evaluate','diagnostic-evaluate','physical-model-evaluate')),
             'unsupported_pipeline_historical_reset_scope')
@@ -135,7 +135,7 @@ def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=Fa
                 "invalid_training_control_mode")
     else:
         require(source_case is not None, "pipeline_original_primary_source_required")
-        _audit_source(job, source_case, mode)
+        _audit_source(job, source_case, mode, proof_source=proof_source)
         config = source_case[0]["configuration"]
         source = job["source_model_data"] if mode == "physical-model-evaluate" else job["source_solo"] if mode == "export" else job["source_stopped"] if mode == "diagnostic-evaluate" else job["source_recognition"]
         require(job["implementation_id"] == source["implementation_id"], "pipeline_implementation_changed")
@@ -203,9 +203,9 @@ def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=Fa
     return result
 
 
-def validate_job(mode, job, source_case=None):
+def validate_job(mode, job, source_case=None, *, proof_source=None):
     """Admission of a new operation always uses the verified reset scope."""
-    return _validate_job(mode,job,source_case)
+    return _validate_job(mode,job,source_case,proof_source=proof_source)
 
 
 def _artifact_records(directory, execution):
@@ -243,14 +243,14 @@ def _artifact_records(directory, execution):
 
 
 @_evidence_boundary
-def _audit_execution(mode, directory, job, source_case=None, *, historical_evaluation_reset=False):
-    from .artifact_context import artifact_scope
-    with artifact_scope(directory):
-        return _audit_execution_in_scope(mode,directory,job,source_case,historical_evaluation_reset=historical_evaluation_reset)
+def _audit_execution(mode, directory, job, source_case=None, *, historical_evaluation_reset=False, proof_source=None):
+    from .recording_proofs import job_proof_source
+    with job_proof_source(directory,input_source=proof_source) as source:
+        return _audit_execution_in_scope(mode,directory,job,source_case,historical_evaluation_reset=historical_evaluation_reset,proof_source=source)
 
 
-def _audit_execution_in_scope(mode,directory,job,source_case=None,*,historical_evaluation_reset=False):
-    _validate_job(mode,job,source_case,historical_evaluation_reset=historical_evaluation_reset)
+def _audit_execution_in_scope(mode,directory,job,source_case=None,*,historical_evaluation_reset=False,proof_source=None):
+    _validate_job(mode,job,source_case,historical_evaluation_reset=historical_evaluation_reset,proof_source=proof_source)
     if mode == "probe":
         from .native_characterization import audit_execution as audit_probe_execution
         require(load(Path(directory)/"job.json") == job, "pipeline_probe_job_changed")
@@ -463,15 +463,15 @@ def _audit_execution_in_scope(mode,directory,job,source_case=None,*,historical_e
             from .recognition_metrics import load_diagnostic_evaluation, score_diagnostic_recognition_evaluation
             metrics = score_diagnostic_recognition_evaluation(*load_diagnostic_evaluation(directory/"evaluation.json"), model, source_case)
         else:
-            metrics = score_recognition_evaluation(*load_evaluation(directory/"evaluation.json"), model)
+            metrics = score_recognition_evaluation(*load_evaluation(directory/"evaluation.json"), model, proof_source=proof_source)
         require(metrics["validity"] == "valid", "pipeline_evaluation_invalid")
     return {"frozen_model_verified": True, **({"diagnostic_only": True, "source_diagnostic_audit": diagnostic_audit} if diagnostic else {}),
             **({"data_only": True, "source_training_evidence_checked": False} if physical_data else {}),
             "metrics": metrics, "native_execution_verified": False, "evaluation_verdict": None}
 
 
-def audit_execution(mode, directory, job, source_case=None):
-    return _audit_execution(mode,directory,job,source_case)
+def audit_execution(mode, directory, job, source_case=None, *, proof_source=None):
+    return _audit_execution(mode,directory,job,source_case,proof_source=proof_source)
 
 
 def _structured_live_exit(mode, job, process, directory):

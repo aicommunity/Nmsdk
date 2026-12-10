@@ -45,3 +45,42 @@ class RecordingSourceJobsTest(unittest.TestCase):
         with self.assertRaises(ValueError):validate_sources(sources)
         sources=self.sources();sources[0]['content_ids']*=2
         with self.assertRaises(ValueError):validate_sources(sources)
+
+    def test_portable_snapshot_preserves_checked_bytes_and_lazy_observations(self):
+        import tempfile
+        from pathlib import Path
+        from .test_recording_proofs import RecordingProofSourceTest
+        from ..recording_proofs import ProofContext
+        from ..recording_source_jobs import snapshot_sources
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name);root=base/'source';root.mkdir()
+            legacy,packet,record,index,duration=RecordingProofSourceTest().fixture(root)
+            sources=[dict(container=record,index=index,maximum_index_bytes=1048576,
+                          content_ids=[packet['samples_ref']['content_id']])]
+            original=copy.deepcopy(sources)
+            copied=snapshot_sources(root,base/'portable',sources,maximum_bytes=record['bytes'])
+            self.assertEqual(sources,original)
+            self.assertEqual((base/'portable'/copied[0]['container']['path']).read_bytes(),
+                             (root/record['path']).read_bytes())
+            with ProofContext(base/'portable',copied) as context:
+                self.assertEqual(context.resolve(packet,duration),legacy)
+            with self.assertRaisesRegex(ValueError,'destination_exists'):
+                snapshot_sources(root,base/'portable',sources,maximum_bytes=record['bytes'])
+
+    def test_snapshot_budget_and_damaged_carrier_refuse_before_a_job_is_published(self):
+        import tempfile
+        from pathlib import Path
+        from .test_recording_proofs import RecordingProofSourceTest
+        from ..recording_source_jobs import snapshot_sources
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name);root=base/'source';root.mkdir()
+            _,packet,record,index,_=RecordingProofSourceTest().fixture(root)
+            sources=[dict(container=record,index=index,maximum_index_bytes=1048576,
+                          content_ids=[packet['samples_ref']['content_id']])]
+            with self.assertRaisesRegex(ValueError,'copy_budget'):
+                snapshot_sources(root,base/'budget',sources,maximum_bytes=record['bytes']-1)
+            self.assertFalse((base/'budget').exists())
+            carrier=root/record['path'];raw=carrier.read_bytes();carrier.write_bytes(raw[:-1]+bytes([raw[-1]^1]))
+            with self.assertRaisesRegex(ValueError,'bytes_changed'):
+                snapshot_sources(root,base/'damaged',sources,maximum_bytes=record['bytes'])
+            self.assertFalse((base/'damaged'/'job.json').exists())

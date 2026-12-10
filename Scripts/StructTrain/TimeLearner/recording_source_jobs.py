@@ -76,3 +76,72 @@ def unwrap_source_job(document, capabilities):
     _require(_signed(document) == document, 'recording_source_job_digest')
     _inner(document['job'])
     return copy.deepcopy(document['job']), validate_sources(document['recording_sources'])
+
+
+def snapshot_sources(root, destination, sources, *, maximum_bytes):
+    """Copy explicit proof carriers to a fresh portable namespace, checking bytes.
+
+    The caller reserves disk and owns the process. A failure leaves its fresh
+    directory for diagnosis; no signed job or successful receipt is published.
+    Index paths identify logical members and remain relative to each carrier.
+    """
+    import hashlib
+    import os
+    from pathlib import Path
+    from .recording_proofs import ProofContext
+    sources = validate_sources(sources)
+    _require(type(maximum_bytes) is int and maximum_bytes > 0, 'recording_source_copy_budget')
+    root = Path(root).resolve(strict=True)
+    destination = Path(destination)
+    _require(not destination.exists() and not destination.is_symlink(), 'recording_source_destination_exists')
+    carriers = {}
+    for source in sources:
+        record = source['container']
+        previous = carriers.setdefault(record['sha256'], record['bytes'])
+        _require(previous == record['bytes'], 'recording_source_size_conflict')
+    _require(sum(carriers.values()) <= maximum_bytes, 'recording_source_copy_budget')
+    destination.mkdir()
+    copied = set()
+    for source in sources:
+        record = source['container']
+        path = root
+        for part in record['path'].split('/'):
+            path = path/part
+            _require(not path.is_symlink(), 'recording_source_symlink')
+        _require(path.is_file() and path.resolve(strict=True).is_relative_to(root), 'recording_source_missing')
+        target = destination/(record['sha256']+'.nmrec')
+        digest, size = hashlib.sha256(), 0
+        path_before = path.stat()
+        # Check every declared path, including aliases of an already copied
+        # carrier; a matching digest elsewhere never excuses a damaged source.
+        with path.open('rb') as data:
+            before = os.fstat(data.fileno())
+            _require(before.st_size == record['bytes'], 'recording_source_bytes_changed')
+            output = target.open('xb') if record['sha256'] not in copied else None
+            try:
+                for block in iter(lambda: data.read(1048576), b''):
+                    size += len(block)
+                    _require(size <= record['bytes'], 'recording_source_bytes_changed')
+                    digest.update(block)
+                    if output is not None:
+                        _require(output.write(block) == len(block), 'recording_source_short_write')
+                after = os.fstat(data.fileno())
+                _require(size == record['bytes'] and digest.hexdigest() == record['sha256'] and
+                         all(getattr(before, k) == getattr(after, k) for k in
+                             ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')),
+                         'recording_source_bytes_changed')
+                _require(not path.is_symlink() and path.is_file(), 'recording_source_bytes_changed')
+                path_after = path.stat()
+                _require(all(getattr(path_before, k) == getattr(path_after, k) for k in
+                             ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')),
+                         'recording_source_bytes_changed')
+            finally:
+                if output is not None:
+                    output.close()
+        copied.add(record['sha256'])
+        record['path'] = target.name
+    # Validate the copied container, member index and every declared content ID.
+    # No observation, scientific verdict or physical result is inferred here.
+    with ProofContext(destination, sources):
+        pass
+    return sources

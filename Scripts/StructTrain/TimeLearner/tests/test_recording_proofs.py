@@ -165,3 +165,24 @@ class RecordingProofSourceTest(unittest.TestCase):
                     self.assertIs(source.resolver, artifacts.resolver)
                     self.assertEqual(source.resolve(packet, duration), legacy)
                 self.assertEqual(artifacts.resolver.reference_for(index['path'], record['path'])['sha256'], index['sha256'])
+
+    def test_explicit_input_output_routing_refuses_ambiguous_and_unknown_ids(self):
+        from contextlib import ExitStack
+        from ..recording_proofs import _CombinedProofSource, job_proof_source
+        with tempfile.TemporaryDirectory() as name, ExitStack() as stack:
+            root=Path(name);first=root/'first';second=root/'second';empty=root/'empty'
+            first.mkdir();second.mkdir();empty.mkdir()
+            a,pa,ra,ia,duration=self.fixture(first,trial_id='first')
+            b,pb,rb,ib,_=self.fixture(second,trial_id='second')
+            own=stack.enter_context(ProofSource(first,ra,ia,maximum_index_bytes=1048576))
+            foreign=stack.enter_context(ProofSource(second,rb,ib,maximum_index_bytes=1048576))
+            source=_CombinedProofSource(own,foreign)
+            self.assertEqual(source.resolve(pa,duration),a)
+            self.assertEqual(source.resolve(pb,duration),b)
+            changed=copy.deepcopy(pa);changed['samples_ref']['content_id']='b'*64
+            with self.assertRaisesRegex(ValueError,'source_missing'):source.resolve(changed,duration)
+            with self.assertRaisesRegex(ValueError,'source_ambiguous'):
+                _CombinedProofSource(own,own).resolve(pa,duration)
+            with job_proof_source(empty,input_source=foreign) as context:
+                self.assertIs(context,foreign)
+            self.assertEqual(foreign.resolve(pb,duration),b)

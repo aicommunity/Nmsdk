@@ -265,6 +265,11 @@ class ProofSource:
             _require(data.read(1) == b'', 'recorded_proof_raw_context_trailing_bytes')
         return result
 
+    def contains(self, content):
+        _require(self.index is not None, 'recorded_proof_source_closed')
+        _digest(content)
+        return self.index.database.execute('SELECT 1 FROM proofs WHERE id=?', (content,)).fetchone() is not None
+
     def resolve(self, packet, duration):
         """Return the ordinary observation view, with a checked lazy row source."""
         _require(type(packet) is dict and packet.get('kind') == 'native_recognition_trial' and
@@ -350,9 +355,33 @@ class ProofContext:
         _require(row is not None, 'recorded_proof_source_missing')
         return self.sources[row[0]].resolve(packet, duration)
 
+    def contains(self, content):
+        _require(self.routes is not None, 'recorded_proof_context_closed')
+        _digest(content)
+        return self.routes.database.execute('SELECT 1 FROM routes WHERE id=?', (content,)).fetchone() is not None
+
+
+class _CombinedProofSource:
+    """Explicit input/output routing, with the same ambiguity refusal as C++."""
+    def __init__(self, output, input_source):
+        self.output, self.input_source = output, input_source
+
+    def resolve(self, packet, duration):
+        reference = packet.get('samples_ref') if type(packet) is dict else None
+        _keys(reference, 'kind schema_version content_id')
+        _require(reference['kind'] == 'nmsdk_recorded_recognition_samples' and
+                 type(reference['schema_version']) is int and reference['schema_version'] == 2,
+                 'recorded_proof_reference_schema')
+        content = _digest(reference['content_id'])
+        own = self.output.contains(content)
+        foreign = self.input_source.contains(content)
+        _require(not (own and foreign), 'recorded_proof_source_ambiguous')
+        _require(own or foreign, 'recorded_proof_source_missing')
+        return (self.output if own else self.input_source).resolve(packet, duration)
+
 
 @contextmanager
-def job_proof_source(directory):
+def job_proof_source(directory, *, input_source=None):
     """Use only the index declared by an already signed job artifact inventory.
 
     This binds storage bytes; it does not attest execution or replace policy and
@@ -362,8 +391,8 @@ def job_proof_source(directory):
     with artifact_scope(directory) as scope:
         name = 'recording-objects/index.jsonl'
         if scope is None or name not in scope.records:
-            yield None
+            yield input_source
             return
         with ProofSource(scope.root, scope.records['recording.nmrec'], scope.records[name],
                          maximum_index_bytes=1024**3, artifact_resolver=scope.resolver) as source:
-            yield source
+            yield source if input_source is None else _CombinedProofSource(source, input_source)
