@@ -1,0 +1,211 @@
+{
+  "kind": "dendr_timelearner2_finite_Cal_gallery_batch",
+  "schema_version": 1,
+  "campaign": "q20261210-a1",
+  "configuration": {
+    "aliases_not_independent": [
+      "Original E: and Y: mappings refer to one volume; current access uses the same UNC provider."
+    ],
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "configuration_host": "10.245.1.14",
+    "kind": "dendr_timelearner2_storage_configuration",
+    "locations": {
+      "primary": {
+        "root": "\\\\10.245.1.15\\E\\Nmsdk-DendrTimeLearner-2-Data",
+        "storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+        "volume_evidence": {
+          "provider": "\\\\10.245.1.15\\E",
+          "volume_serial": "CC129017"
+        }
+      },
+      "replica": {
+        "root": "X:\\Nmsdk-DendrTimeLearner-2-Data",
+        "storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+        "volume_evidence": {
+          "provider": "\\\\10.245.1.17\\disk4tb",
+          "volume_serial": "70C38DE5"
+        }
+      }
+    },
+    "native_execution_allowed": false,
+    "replica_canonical_posix_root": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Data",
+    "schema_version": 1,
+    "study_id": "dendr-timelearner2",
+    "access_provenance": {
+      "primary": {
+        "original_windows_alias": "E:\\Nmsdk-DendrTimeLearner-2-Data",
+        "access_note": "The E: drive mapping is absent in this Windows session; use its same verified UNC provider. No physical data move or identity change."
+      }
+    }
+  },
+  "entries": [
+    {
+      "source_Cal": "cal-dtl2_branch_span480_c25pf_rs_canonical_b2048_f-f20000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-001-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-001-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-001-worker4",
+      "producer_request_sha256": "ca5104c047c4c36c1a331cd5babedeea4e5d3369ede1ca9e9d1a4bc54bb40c3e",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "f957574fc47bb754569a07f8ee58cc52803754be7b67782e8b48c2b99b106d0a"
+    },
+    {
+      "source_Cal": "cal-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-002-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-002-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-002-worker4",
+      "producer_request_sha256": "f9f2d34c4eab2eec6b41b62c796a11d4937ceb3a69e372e5afa53e765a300a16",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "46f8a2d54eb559abef3d764427410e391697bd178b6da4bfa583f93c8dd9cdd3"
+    },
+    {
+      "source_Cal": "cal-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-elder",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-003-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-003-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-003-worker4",
+      "producer_request_sha256": "68959a16f816ca6486e5740197ef9210087d3d5f6089a0063b9a42226cabad0e",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "9e005c69dbd0b77e2ad3abf9e3c61f5ad6bb26e65e44b844d21d6e24f33e85dc"
+    },
+    {
+      "source_Cal": "cal-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-004-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-004-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-004-worker4",
+      "producer_request_sha256": "c204226cab3009dddce0d600ecf71ab9115a2d5558a2be1baf4cee16ccda0a96",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "34d21c06bed53ae378228327ce8a12e692a4039b32a04740e3090e79e438b92b"
+    },
+    {
+      "source_Cal": "cal-dtl2_branch_span25_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-005-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-005-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-005-worker4",
+      "producer_request_sha256": "cc32bcbea1b53838af710d7dfc4421d8a2845da10bc75aeffb285d15f75f7f73",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "facd2f1e261c64753662cacf77b17f13a5f6b211a71b7ef4b3fd697793d9a390"
+    },
+    {
+      "source_Cal": "cal-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-jump12",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-006-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-006-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-006-worker4",
+      "producer_request_sha256": "c27487e41eee9190d93d0dfc9d62bdd89cd2d2155b88166479e340c651ee2570",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "c5c9f6f2499ca460fa6374a8a65a438b8568e763f78928cb79818a86141e6885"
+    },
+    {
+      "source_Cal": "cal-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-elder",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-007-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-007-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-007-worker4",
+      "producer_request_sha256": "f8e3b09490d9a54d26d1ce3a02561a3ffbe60b70ab39feb5f1199bb0efe148ea",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "84bef8790cda939184e82f5bb7b736e31984657a49e03b42d753b1b63388dc6d"
+    },
+    {
+      "source_Cal": "cal-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-008-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-008-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-008-worker4",
+      "producer_request_sha256": "0b2c2de2514e5c0f27b200b58e74a746b74458ae632d7adc07cf9ebc184b4c40",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "d9e8209f35c3ef0a1928756de2447141be654cc423aacb7671d77f4607cff9f3"
+    },
+    {
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-009-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-009-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-009-worker4",
+      "producer_request_sha256": "0c94707251e2ba2d431021c89263ea19c7f0c04c399f2b1615e06bb5c22a586d",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "4642ce51342411b1302f4666c76f900a5c833ae7efee30652c31de95b59b5a59"
+    },
+    {
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-010-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-010-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-010-worker4",
+      "producer_request_sha256": "e3fc8f0fd67e620c13c955293755989e800af28d2c4a2d7a65dc439f364603f2",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "12cca0acece0f99d8b1dcddb5cc83bff13d7b457b3b1a911d941eb50a76e3c45"
+    },
+    {
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-011-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-011-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-011-worker4",
+      "producer_request_sha256": "89791d0e330625e653d79a426d9ea4ab513b09c9d73d5ec76ee7434c5c98ce2b",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "8f10d6baaecd87aad92e02598017a20d4ad365c3a10b749f5c9b9b4400e787a6"
+    },
+    {
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-012-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-012-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-012-worker4",
+      "producer_request_sha256": "070836edcd43fbbd297b692c728ae8233b9e9e281b57ff6f9013732e005fe58c",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "44f18dfb22e94866e0fb8dc49301e2f0032a0c7ba0074a2a7ec8ca2154c49b52"
+    },
+    {
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-013-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-013-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-013-worker4",
+      "producer_request_sha256": "c8a88779d1c569a3c8add69c2efad56a4f5741ad281f74c2a7ca75e16c5cb02e",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "1601d0cfe0fd1e0c72a70eeada25ded64da5588d56a70872e07f98193e59f861"
+    },
+    {
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-014-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-014-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-014-worker4",
+      "producer_request_sha256": "0f41732c3faad9725f1ec84e9f3139a010298c2765b18a0f9efb97fa54a13491",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "955675566b967b89e1dab81dcbf85a2950eb3465b4a6af43297137a5de5d0888"
+    },
+    {
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-015-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-015-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-015-worker4",
+      "producer_request_sha256": "856598a676ade053220818645ef6aec186e063f5d762433982ab08e8577ea31c",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "12df1c4c1bfa55e99e2ee5d4d338cc595cb5f567ca0d3ef9f7109094f09dc711"
+    },
+    {
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-worker4",
+      "source_phase": "characterisation",
+      "producer_job": "cal-gallery-q20261210-a1-016-worker4",
+      "publisher_job": "cal-gallery-publication-q20261210-a1-016-worker4",
+      "retirement_job": "cal-gallery-retirement-q20261210-a1-016-worker4",
+      "producer_request_sha256": "6c391d6f015dc3e0dbec5742ee1327c42aec503335bbd45f8f216b4fd0a24b3d",
+      "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95",
+      "retirement_request_sha256": "13e6781fcb03a23ee1478dc06b620543a2d0dcd174260b68e0e3196b4d52bf3b"
+    }
+  ],
+  "maximum_wall_seconds": 86400,
+  "native_model_calls": 0,
+  "Test_launched": false,
+  "scientific_training_retry_consumed": false,
+  "visual_review_automatic": false,
+  "source_commit": "4a57a36f9c24f625fdfb7d674ca1731dedb77c50",
+  "source_bundle_sha256": "8460fd0e1f6a375e7c4285c3bcc9bbfd4490673e1f1d9b51768c7b19241f952b",
+  "matrix_state": "C:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-DendrTimeLearner-2\\2026-12-10-resumed\\MatrixTrainCalCampaign-20261210-a1\\state.json"
+}
