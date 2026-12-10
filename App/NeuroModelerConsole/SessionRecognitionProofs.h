@@ -46,6 +46,7 @@ class SessionRecognitionProofs final:
             {"lt_segments",double(segments)}}).toJson(QJsonDocument::Compact));
     }
 public:
+    bool Contains(const QString& id) {owner->Check();return objects.Contains(id);}
     explicit SessionRecognitionProofs(std::shared_ptr<NativeJobRecording> owner)
         :owner(std::move(owner)),objects(Scratch(this->owner)),readouts(Scratch(this->owner)) {}
 

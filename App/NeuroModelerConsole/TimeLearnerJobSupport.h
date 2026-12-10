@@ -57,9 +57,9 @@ inline QJsonObject ReadDocument(const QString& path)
 inline void Keys(const QJsonObject& object,const std::set<QString>& keys)
 {Require(object.size()==int(keys.size()),"job_field_set_mismatch");for(const auto& key:keys)Require(object.contains(key),"job_missing_field");}
 inline QJsonObject ReadRecordingDocument(const QString& path,
-    std::optional<RDK::Recording::RecordingPolicy>& policy,QJsonObject& envelope)
+    std::optional<RDK::Recording::RecordingPolicy>& policy,QJsonObject& envelope,NativeRecordingInputSpec* inputContext=nullptr)
 {
-    const auto document=ReadDocument(path);
+    const auto document=ReadNativeJobDocument(path,inputContext);
     if(document["kind"]!=QJsonValue("timelearner_recorded_job"))return document;
     Keys(document,{"kind","schema_version","job","recording","sha256"});
     Require(document["schema_version"]==QJsonValue(1) && Signed(document)==document,"invalid_recording_envelope");

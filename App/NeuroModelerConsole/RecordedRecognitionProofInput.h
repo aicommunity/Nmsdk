@@ -75,6 +75,7 @@ class RecordedRecognitionProofInput final:public NMSDK::TimeLearner::NativeRecog
         }
     }
 public:
+    bool Contains(const QString& id) {return objects.Contains(id);}
     RecordedRecognitionProofInput(const QString& container,std::uint64_t bytes,const QString& sha,
         const QJsonObject& index,const QString& scratch,std::uint64_t maximumIndexBytes)
         :path(container),objects(scratch),readouts(scratch) {
