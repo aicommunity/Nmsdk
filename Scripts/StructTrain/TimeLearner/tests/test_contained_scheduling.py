@@ -1,7 +1,7 @@
 import copy
 import unittest
 from unittest.mock import patch
-from ..contained_scheduling import validate,properties
+from ..contained_scheduling import validate,properties,check_quota
 from ..native_process_policy import validate_policy,execute_native
 
 
@@ -33,6 +33,16 @@ class ContainedSchedulingTest(unittest.TestCase):
                 self.assertEqual(result,{'sentinel':True})
                 self.assertEqual('scheduling' in execute.call_args.kwargs,policy['schema_version']==3)
                 if policy['schema_version']==3:self.assertEqual(execute.call_args.kwargs['scheduling'],policy['scheduling'])
+
+    def test_affinity_only_is_explicit_and_never_accepts_a_missing_required_quota(self):
+        value=dict(cpu_affinity=[2],nice=10,require_cpu_quota=False)
+        self.assertEqual(properties(value),['--property=CPUAffinity=2','--property=Nice=10'])
+        for quota in (None,'max 100000','100000 100000'):check_quota(value,quota,'fixture')
+        for quota in (None,'max 100000','200000 100000'):
+            with self.subTest(quota=quota),self.assertRaises(ValueError):
+                check_quota(dict(cpu_affinity=[2],nice=10),quota,'fixture')
+        for value in (dict(value,require_cpu_quota=0),dict(value,require_cpu_quota=None)):
+            with self.assertRaises(ValueError):validate(value)
 
     def test_unit_properties_bound_aggregate_CPU_and_do_not_use_a_shell(self):
         self.assertEqual(properties(dict(cpu_affinity=[10],nice=10)),

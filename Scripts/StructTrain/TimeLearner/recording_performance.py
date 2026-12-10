@@ -71,7 +71,7 @@ class NativePerformanceCapture:
                 pid=pid,start_ticks=start,ticks_per_second=os.sysconf('SC_CLK_TCK'))
             scheduling=None
             if request.get('schema_version')==2:
-                from .contained_scheduling import validate
+                from .contained_scheduling import validate,check_quota
                 from .contained_process import _group_path
                 expected=validate(request['scheduling']);threads=[]
                 for path in sorted((proc/'task').iterdir()):
@@ -79,9 +79,10 @@ class NativePerformanceCapture:
                     affinity=sorted(os.sched_getaffinity(tid));nice=os.getpriority(os.PRIO_PROCESS,tid)
                     require(affinity==expected['cpu_affinity'] and nice==expected['nice'],'performance_native_scheduling_changed')
                     threads.append(dict(tid=tid,start_ticks=stat[19],cpu_affinity=affinity,nice=nice))
-                quota=(_group_path(binding['control_group'])/'cpu.max').read_text().strip();limit,period=quota.split()
-                require(threads and limit!='max' and int(limit)==len(expected['cpu_affinity'])*int(period),
-                        'performance_native_cpu_quota_changed')
+                quota_path=_group_path(binding['control_group'])/'cpu.max'
+                quota=quota_path.read_text().strip() if quota_path.exists() else None
+                require(bool(threads),'performance_native_threads_missing')
+                check_quota(expected,quota,'performance_native_cpu_quota_changed')
                 scheduling=dict(requested=expected,cpu_max=quota,threads=threads)
             after=_bounded(proc/'stat').rsplit(') ',1)[1].split()
             require(after[19]==start and (proc/'exe').resolve(strict=True)==self.executable and

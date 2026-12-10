@@ -7,7 +7,8 @@ from .runtime import digest_json
 
 
 def validate(value):
-    require(type(value) is dict and set(value)=={'cpu_affinity','nice'},'contained_scheduling_schema')
+    require(type(value) is dict and set(value) in ({'cpu_affinity','nice'},{'cpu_affinity','nice','require_cpu_quota'}),'contained_scheduling_schema')
+    if 'require_cpu_quota' in value:require(type(value['require_cpu_quota']) is bool,'contained_scheduling_quota_policy')
     cpus=value['cpu_affinity']
     require(type(cpus) is list and 1<=len(cpus)<=256 and all(type(v) is int and 0<=v<=65535 for v in cpus)
             and cpus==sorted(set(cpus)),'contained_scheduling_cpus')
@@ -17,8 +18,24 @@ def validate(value):
 
 def properties(value):
     value=validate(value)
-    return ['--property=CPUAffinity='+' '.join(map(str,value['cpu_affinity'])),
-            '--property=Nice='+str(value['nice']),'--property=CPUQuota='+str(100*len(value['cpu_affinity']))+'%']
+    result=['--property=CPUAffinity='+' '.join(map(str,value['cpu_affinity'])),
+            '--property=Nice='+str(value['nice'])]
+    if value.get('require_cpu_quota',True):result.append('--property=CPUQuota='+str(100*len(value['cpu_affinity']))+'%')
+    return result
+
+
+def check_quota(value,quota,reason):
+    """A missing controller is permitted only by an explicit affinity-only policy."""
+    value=validate(value)
+    if quota is None:
+        require(value.get('require_cpu_quota') is False,reason)
+        return
+    require(type(quota) is str,reason)
+    parts=quota.split()
+    require(len(parts)==2 and parts[1].isdigit() and int(parts[1])>0 and
+            (parts[0]=='max' or (parts[0].isdigit() and int(parts[0])>0)),reason)
+    if value.get('require_cpu_quota',True):
+        require(parts[0]!='max' and int(parts[0])==len(value['cpu_affinity'])*int(parts[1]),reason)
 
 
 def capture(value,binding,group):
@@ -26,9 +43,9 @@ def capture(value,binding,group):
     value=validate(value);pid=binding['initial_main_pid'];start=binding['initial_start_ticks']
     require((Path('/proc')/str(pid)/'stat').read_text().rsplit(') ',1)[1].split()[19]==start,
             'contained_scheduling_process_changed')
-    quota=(group/'cpu.max').read_text().strip();limit,period=quota.split()
-    require(limit!='max' and int(period)>0 and int(limit)==len(value['cpu_affinity'])*int(period),
-            'contained_scheduling_cpu_quota_not_applied')
+    quota_path=group/'cpu.max'
+    quota=quota_path.read_text().strip() if quota_path.exists() else None
+    check_quota(value,quota,'contained_scheduling_cpu_quota_not_applied')
     members=sorted(map(int,(group/'cgroup.procs').read_text().split()));require(members==[pid],'contained_scheduling_pre_exec_members')
     threads=[]
     for path in sorted((Path('/proc')/str(pid)/'task').iterdir()):
@@ -52,10 +69,7 @@ def audit(proof,value,binding):
         proof['schema_version']==1 and proof['binding_sha256']==binding['sha256'] and proof['scheduling']==value and
         proof['before_native_exec'] is True and proof['scientific_verdict'] is None,'contained_scheduling_readback_changed')
     validate(proof['scheduling'])
-    require(type(proof['cpu_max']) is str,'contained_scheduling_quota_changed')
-    parts=proof['cpu_max'].split()
-    require(len(parts)==2 and all(v.isdigit() for v in parts) and int(parts[1])>0 and
-            int(parts[0])==len(value['cpu_affinity'])*int(parts[1]),'contained_scheduling_quota_changed')
+    check_quota(value,proof['cpu_max'],'contained_scheduling_quota_changed')
     pid=binding['initial_main_pid']
     require(proof['initial_members']==[pid] and type(proof['initial_threads']) is list and proof['initial_threads'],
             'contained_scheduling_members_changed')

@@ -74,6 +74,16 @@ class ContainedProcessTest(unittest.TestCase):
         from ..contained_scheduling import audit
         import copy
         value=dict(cpu_affinity=[max(os.sched_getaffinity(0))],nice=10)
+        own_group=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].lstrip('/')
+        quota_available=(own_group/'cpu.max').exists()
+        if not quota_available:
+            refused=self.root/'quota-required';self.outputs.append(refused)
+            with self.assertRaisesRegex(EvidenceError,'cpu_quota_not_applied'):
+                start(self.manifest(),['20'],self.root,refused,memory_bytes=128*1024**2,tasks=32,
+                      maximum_wall_seconds=30,scheduling=value)
+            self.assertFalse((refused/'start.ack').exists())
+            self.assertTrue(stop(refused)['all_processes_closed'])
+            value['require_cpu_quota']=False
         output=self.root/'scheduled';self.outputs.append(output)
         binding=start(self.manifest(),['20'],self.root,output,memory_bytes=128*1024**2,tasks=32,
             maximum_wall_seconds=30,scheduling=value)
@@ -84,13 +94,13 @@ class ContainedProcessTest(unittest.TestCase):
         self.assertEqual(os.getpriority(os.PRIO_PROCESS,binding['initial_main_pid']),10)
         for mutation in ('quota','priority','identity'):
             changed=copy.deepcopy(proof)
-            if mutation=='quota':changed['cpu_max']='max 100000'
+            if mutation=='quota':changed['cpu_max']='invalid quota' if not quota_available else 'max 100000'
             elif mutation=='priority':changed['initial_threads'][0]['nice']=0
             else:changed['initial_threads'][0]['start_ticks']='0'
             changed.pop('sha256');changed=_signed(changed)
             with self.subTest(mutation=mutation),self.assertRaises(EvidenceError):audit(changed,value,binding)
         closure=stop(output);self.assertTrue(closure['all_processes_closed'])
-        print('contained_scheduling_actual_kernel '+json.dumps(dict(proof=proof,binding=binding,request=request,closure=closure),sort_keys=True))
+        print('contained_scheduling_actual_kernel '+json.dumps(dict(proof=proof,binding=binding,request=request,closure=closure,cpu_quota_available=quota_available),sort_keys=True))
 
     def test_nonzero_exit_and_actual_stdout_stderr_are_preserved(self):
         output = self.launch(['-c', 'printf actual_stdout; printf actual_stderr >&2; exit 7'],

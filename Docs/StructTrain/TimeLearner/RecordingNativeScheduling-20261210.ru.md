@@ -1,30 +1,46 @@
-# Ограничения native unit перед измерением скорости
+# РћРіСЂР°РЅРёС‡РµРЅРёСЏ native unit РїРµСЂРµРґ РёР·РјРµСЂРµРЅРёРµРј СЃРєРѕСЂРѕСЃС‚Рё
 
-systemd-run создаёт отдельную native unit; affinity и nice Python-контроллера
-ей автоматически не наследуются. Поэтому прежнее указание CPU10/nice10
-в декларации RecognitionAB-a1 относится только к Python driver. У native
-процессов этой завершённой проверки были реальные memory/task cgroups,
-но CPU affinity/priority не фиксировались. Это не меняет сравнение записанных
-значений и отрицательных scientific outcomes; CPU-профиль по нему не принимается.
+systemd-run СЃРѕР·РґР°С‘С‚ РѕС‚РґРµР»СЊРЅСѓСЋ native unit; affinity Рё nice Python-РєРѕРЅС‚СЂРѕР»Р»РµСЂР°
+РµР№ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РЅРµ РЅР°СЃР»РµРґСѓСЋС‚СЃСЏ. РџРѕСЌС‚РѕРјСѓ РїСЂРµР¶РЅРµРµ СѓРєР°Р·Р°РЅРёРµ CPU10/nice10
+РІ РґРµРєР»Р°СЂР°С†РёРё RecognitionAB-a1 РѕС‚РЅРѕСЃРёС‚СЃСЏ С‚РѕР»СЊРєРѕ Рє Python driver. РЈ native
+РїСЂРѕС†РµСЃСЃРѕРІ СЌС‚РѕР№ Р·Р°РІРµСЂС€С‘РЅРЅРѕР№ РїСЂРѕРІРµСЂРєРё Р±С‹Р»Рё СЂРµР°Р»СЊРЅС‹Рµ memory/task cgroups,
+РЅРѕ CPU affinity/priority РЅРµ С„РёРєСЃРёСЂРѕРІР°Р»РёСЃСЊ. Р­С‚Рѕ РЅРµ РјРµРЅСЏРµС‚ СЃСЂР°РІРЅРµРЅРёРµ Р·Р°РїРёСЃР°РЅРЅС‹С…
+Р·РЅР°С‡РµРЅРёР№ Рё РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹С… scientific outcomes; CPU-РїСЂРѕС„РёР»СЊ РїРѕ РЅРµРјСѓ РЅРµ РїСЂРёРЅРёРјР°РµС‚СЃСЏ.
 
-Для предстоящих performance profiles добавлена явная operational process
-policy schema3 с scheduling={cpu_affinity:[10],nice:10}. Старые policies1/2
-сохраняют прежние поля и поведение. Policy3 использует существующий внешний
-Main lease владельца; managed schema2 reservation не подменяется.
+Р”Р»СЏ РїСЂРµРґСЃС‚РѕСЏС‰РёС… performance profiles РґРѕР±Р°РІР»РµРЅР° СЏРІРЅР°СЏ operational process
+policy schema3 СЃ scheduling={cpu_affinity:[10],nice:10}. РЎС‚Р°СЂС‹Рµ policies1/2
+СЃРѕС…СЂР°РЅСЏСЋС‚ РїСЂРµР¶РЅРёРµ РїРѕР»СЏ Рё РїРѕРІРµРґРµРЅРёРµ. Policy3 РёСЃРїРѕР»СЊР·СѓРµС‚ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ РІРЅРµС€РЅРёР№
+Main lease РІР»Р°РґРµР»СЊС†Р°; managed schema2 reservation РЅРµ РїРѕРґРјРµРЅСЏРµС‚СЃСЏ.
 
-До start.ack применяются свойства только новой собственной unit:
-CPUAffinity, Nice и CPUQuota=100% на один выбранный CPU. Пока Python launcher
-ждёт ack, читаются kernel cpu.max, все его threads, affinity и nice, PID/start.
-Несовпадение блокирует native exec. Signed scheduling-readback связывается
-с contained binding. При post-work capture дополнительно проверяются реальные
-threads и cpu.max native-процесса. Portable audit проверяет эти связи;
-он не превращает произвольный сохранённый kernel record в execution attestation.
+Р”Рѕ start.ack РїСЂРёРјРµРЅСЏСЋС‚СЃСЏ СЃРІРѕР№СЃС‚РІР° С‚РѕР»СЊРєРѕ РЅРѕРІРѕР№ СЃРѕР±СЃС‚РІРµРЅРЅРѕР№ unit:
+CPUAffinity, Nice Рё CPUQuota=100% РЅР° РѕРґРёРЅ РІС‹Р±СЂР°РЅРЅС‹Р№ CPU. РџРѕРєР° Python launcher
+Р¶РґС‘С‚ ack, С‡РёС‚Р°СЋС‚СЃСЏ kernel cpu.max, РІСЃРµ РµРіРѕ threads, affinity Рё nice, PID/start.
+РќРµСЃРѕРІРїР°РґРµРЅРёРµ Р±Р»РѕРєРёСЂСѓРµС‚ native exec. Signed scheduling-readback СЃРІСЏР·С‹РІР°РµС‚СЃСЏ
+СЃ contained binding. РџСЂРё post-work capture РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ РїСЂРѕРІРµСЂСЏСЋС‚СЃСЏ СЂРµР°Р»СЊРЅС‹Рµ
+threads Рё cpu.max native-РїСЂРѕС†РµСЃСЃР°. Portable audit РїСЂРѕРІРµСЂСЏРµС‚ СЌС‚Рё СЃРІСЏР·Рё;
+РѕРЅ РЅРµ РїСЂРµРІСЂР°С‰Р°РµС‚ РїСЂРѕРёР·РІРѕР»СЊРЅС‹Р№ СЃРѕС…СЂР°РЅС‘РЅРЅС‹Р№ kernel record РІ execution attestation.
 
-Request этой unit получает отдельную schema2; старые contained requests1
-не меняются. Локальные unit properties не изменяют manager defaults, другие
-jobs, mounts или общие реестры. Перед серией нужны actual Linux kernel test
-и адресный native pilot; unit-тесты сериализации этот допуск не заменяют.
+Request СЌС‚РѕР№ unit РїРѕР»СѓС‡Р°РµС‚ РѕС‚РґРµР»СЊРЅСѓСЋ schema2; СЃС‚Р°СЂС‹Рµ contained requests1
+РЅРµ РјРµРЅСЏСЋС‚СЃСЏ. Р›РѕРєР°Р»СЊРЅС‹Рµ unit properties РЅРµ РёР·РјРµРЅСЏСЋС‚ manager defaults, РґСЂСѓРіРёРµ
+jobs, mounts РёР»Рё РѕР±С‰РёРµ СЂРµРµСЃС‚СЂС‹. РџРµСЂРµРґ СЃРµСЂРёРµР№ РЅСѓР¶РЅС‹ actual Linux kernel test
+Рё Р°РґСЂРµСЃРЅС‹Р№ native pilot; unit-С‚РµСЃС‚С‹ СЃРµСЂРёР°Р»РёР·Р°С†РёРё СЌС‚РѕС‚ РґРѕРїСѓСЃРє РЅРµ Р·Р°РјРµРЅСЏСЋС‚.
 
-Ранее объявленные16 performance profiles ещё не запускались. Перед запуском
-их driver и request fingerprints обновляются для policy3 и нового frozen
-Python actor. SDK-a6 и внутренние физические jobs остаются прежними.
+Р Р°РЅРµРµ РѕР±СЉСЏРІР»РµРЅРЅС‹Рµ16 performance profiles РµС‰С‘ РЅРµ Р·Р°РїСѓСЃРєР°Р»РёСЃСЊ. РџРµСЂРµРґ Р·Р°РїСѓСЃРєРѕРј
+РёС… driver Рё request fingerprints РѕР±РЅРѕРІР»СЏСЋС‚СЃСЏ РґР»СЏ policy3 Рё РЅРѕРІРѕРіРѕ frozen
+Python actor. SDK-a6 Рё РІРЅСѓС‚СЂРµРЅРЅРёРµ С„РёР·РёС‡РµСЃРєРёРµ jobs РѕСЃС‚Р°СЋС‚СЃСЏ РїСЂРµР¶РЅРёРјРё.
+
+## Исполнители без CPU cgroup controller
+
+Worker4 при фактической проверке a3 не предоставляет cpu.max в user cgroup.
+Строгая прежняя scheduling-политика продолжает отказывать до start.ack.
+Новая явно выбранная опция require_cpu_quota=false применяет CPUAffinity и Nice,
+не запрашивает CPUQuota и сохраняет фактический cpu.max либо null при его
+отсутствии. Это ограничивает допустимые CPU каждого потока, но не заявляет
+применение квоты времени CPU. Параметр принимает только bool; отсутствие поля
+сохраняет строгое требование квоты. Operational identity включает поле.
+
+Actual-kernel тест на такой машине проверяет отказ строгой политики, отсутствие
+start.ack и закрытие её группы, затем положительный запуск явного режима без
+квоты с проверкой реальных affinity/nice. На машине с CPU controller проверяется
+прежний положительный строгий режим. В доказательстве явно сохраняется
+cpu_quota_available. Новое исполнение после изменения ещё требуется.
