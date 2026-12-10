@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_sdk518_source",
+  "schema_version": 1,
+  "root_commit": "191ce0c03083a07ef762b6638bc34ad367ee72db",
+  "bin_commit": "80239beb478239af3155dcbba62a7b65daa6c0c4",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-clean-sdk518-projection-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-sdk518/prepare-clean-sdk518.py",
+      "bytes": 14811,
+      "name": "prepare-clean-sdk518.py",
+      "sha256": "b1c32f9f2c464fc33a550e1cbc696f04d18b7ab7b356d7c51adfec85954d0359"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 44056,
+      "sha256": "abe29957a738893f2c79613706f29d20fd90ff7056cfb841ccbffe27870ce832",
+      "finite_named_files": 2,
+      "descendant_trees": 5,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21947,
+      "sha256": "92201332cf2c14286fda433e91374b5ff89551617a03fa7644fe05c6f72346f1",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 14811,
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-clean-sdk518.py",
+    "sha256": "b1c32f9f2c464fc33a550e1cbc696f04d18b7ab7b356d7c51adfec85954d0359"
+  }
+}
