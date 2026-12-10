@@ -1,5 +1,27 @@
 # Первый настоящий TrainCal P8
 
+Фактический запуск: Source5a0cccbb5efd6127980d46fd1c8251dd3cc16331 /
+Bin71552f5a8b3208633f0a55bb743f0ce401e792d2 прошли finite packet/AST2/
+registrar0 и зарегистрированы один раз. Own actor17904/FT134413740624010379,
+Job6cf81661-1c72-4504-8912-7f4568e75989; Native4892/FT134413740863653511,
+JobTimeLearner-032222ab-043a-44f9-97fa-0cc4be785c55 подтверждён живым
+11:17:12.5424437UTC (CPU945.921875с, RSS34193408байт). Whole TrainCal,
+экспорт, научные выводы и отдельный Test ещё не приняты. Повторять495
+из-за состояния наблюдения, reader или оформления запрещено.
+
+19 raw68597байт исходных technical records/source publications/claim/
+ресурсов/фактического входного конфига/live handle snapshot сохранены в
+Attempts/p8-scientific495-activation. Точная копия runtime-case опубликована
+в Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/
+p8s_span25_r01_same_o7_uniform_managed_seq-495.json. Это запись реально
+переданных параметров и потреблённого resource admission; она не выдаёт
+разрешение на новый запуск с прежним ticket. Для воспроизведения нужны
+согласованные source-параметры, новый resource admission и объявленная
+lineage роль, а не переименование физического первого опыта.
+
+Ниже сохранён исторический source-статус495. Dense reader496 подготовлен
+для независимого чтения всех scalar полей, но пока не квалифицирован.
+
 Источник495 допускает ровно один ранее объявленный prospective случай:
 25мс, M4, один получатель, matrix_7, uniform initial delays, managed,
 complete_sessions. Он начинает первую научную группу семи условий;

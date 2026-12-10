@@ -1,0 +1,40 @@
+{
+  "P7_results_required": false,
+  "aggregate_first_seven_TrainCal_bytes": 60129542144,
+  "automatic_native_retry_allowed": false,
+  "calibration_allowed": true,
+  "candidate_publication_bin": "58c0638f3e2a025b826a6248a0f519985db19c8f",
+  "candidate_publication_root": "d8b18549b85d29e0c9f2857d27f9019f42f4e1b7",
+  "cases": [
+    "p8s_span25_r01_same_o7_uniform_managed_seq"
+  ],
+  "compiler_allowed": false,
+  "expected_test_ids": [
+    "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration"
+  ],
+  "fresh_joint_windows": 1,
+  "full_P8_accepted": false,
+  "independent_Test_allowed": false,
+  "kind": "axone_P8_first_scientific495_TrainCal",
+  "maximum_Cal_windows": 51,
+  "maximum_archive_bytes": 8589934592,
+  "maximum_archive_files": 50000,
+  "maximum_total_root_samples": 5400180,
+  "maximum_train_windows": 128,
+  "native_limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 7200,
+    "memory_bytes": 6442450944
+  },
+  "physical_execution_sha256": "aa91496520451ad8e3741c35955429b1f7967cd5b33d8b8e3037608be5c4a20d",
+  "primary_limits": {
+    "guard_poll_seconds": 1.0,
+    "maximum_log_bytes": 67108864,
+    "maximum_primary_bytes": 6442450944,
+    "minimum_free_bytes": 68719476736
+  },
+  "reserved_bytes": 8589934592,
+  "schema_version": 1,
+  "scientific_reading_complete": false,
+  "training_allowed": true
+}
