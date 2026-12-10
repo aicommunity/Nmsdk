@@ -13,6 +13,7 @@
 #include "../../../Rdk/Core/Utilities/Recording/ModelObjectStore.h"
 #include "../../../Rdk/Core/Utilities/Recording/TraceSemanticReader.h"
 #include "../../../App/NeuroModelerConsole/TimeLearnerRecording.h"
+#include "../../../Libraries/Rdk-BasicLib/Core/UStatistic.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QCryptographicHash>
@@ -31,6 +32,85 @@ namespace {
 using namespace RDK;
 using namespace NMSDK;
 using namespace NMSDK::TimeLearner;
+
+template<class T> void StatisticInput(const UEPtr<UStatisticMatrix<T>>& node,int rows,int columns) {
+    MDMatrix<T> matrix;matrix.Assign(rows,columns,T{});
+    for(int r=0;r<rows;++r)for(int c=0;c<columns;++c) {
+        const auto i=std::size_t(r)*columns+c;
+        if constexpr(std::is_same_v<T,double>)matrix(r,c)=i?double(i)/20000.:-0.;
+        else matrix(r,c)=i%2?std::numeric_limits<int>::max():std::numeric_limits<int>::min();
+    }
+    auto* input=dynamic_cast<UVBaseDataProperty<std::vector<MDMatrix<T>>>*>(node->GetPropertiesList().at("InputMatrixData").Property.Get());
+    if(!input)throw std::runtime_error("statistic_fixture_input_type");
+    input->SetData(std::vector<MDMatrix<T>>{matrix});
+}
+
+TEST(NativeRecordingStatistic, SharedDoubleIntShapeResetAndFailureBoundary)
+{
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();core.environment->DestroyModel();
+    ASSERT_TRUE(core.environment->CreateModel("NModel"));auto model=core.environment->GetModel();model->SetGlobalTimeStep(2000);
+    auto real=dynamic_pointer_cast<UStatisticMatrix<double>>(core.storage->TakeObject("UStatisticDoubleMatrix"));
+    auto integer=dynamic_pointer_cast<UStatisticMatrix<int>>(core.storage->TakeObject("UStatisticIntMatrix"));
+    ASSERT_TRUE(real);ASSERT_TRUE(integer);real->Name="Real";integer->Name="Integer";
+    for(UEPtr<UStatistic> node:{UEPtr<UStatistic>(real.Get()),UEPtr<UStatistic>(integer.Get())}) {
+        node->Activity=true;node->RecordingFormat=1;UEPtr<UContainer> component=node;
+        ASSERT_NE(model->AddComponent(component),ForbiddenId);
+    }
+    StatisticInput(real,1,17);StatisticInput(integer,1,17);model->Init();ASSERT_TRUE(model->Reset());
+    QTemporaryDir directory;ASSERT_TRUE(directory.isValid());
+    auto owner=std::make_shared<NmsdkWorker::NativeJobRecording>(directory.path(),QJsonObject{},Recording::RecordingPolicy{});
+    {
+        NmsdkWorker::RecordingGraphBinding binding(model,owner);
+        ASSERT_TRUE(model->Calculate());core.environment->IncreaseModelTimeByStep();owner->Check();
+        StatisticInput(real,1025,257);StatisticInput(integer,1025,257);
+        ASSERT_TRUE(model->Calculate());core.environment->IncreaseModelTimeByStep();owner->Check();
+        ASSERT_TRUE(real->Reset());ASSERT_TRUE(integer->Reset());
+        ASSERT_TRUE(model->Calculate());core.environment->IncreaseModelTimeByStep();owner->Check();
+        owner->Close("completed");
+        EXPECT_EQ(owner->Session().Status().samples,6u);EXPECT_EQ(owner->Session().Status().observations,6u);
+    }
+    EXPECT_FALSE(real->HasRecordingSession());EXPECT_FALSE(integer->HasRecordingSession());
+    std::ifstream input(std::filesystem::u8path(owner->Path().toUtf8().constData()),std::ios::binary);
+    Recording::ValidatedTraceReader reader(input);Recording::Frame frame;
+    std::map<std::uint64_t,bool> integers;std::size_t parts=0,samples=0,resets=0,shapes=0;std::set<std::uint64_t> wide;
+    const auto get=[](const QByteArray& b,int at,int n) {std::uint64_t value=0;for(int i=0;i<n;++i)value|=std::uint64_t(static_cast<unsigned char>(b[at+i]))<<(i*8);return value;};
+    while(reader.Next(frame)) {
+        if(frame.type==Recording::RecordType::Schema) {
+            const auto schema=Recording::RecordingJson::Decode(frame.payload);integers[frame.stream]=schema["value_type"]==QJsonValue("int32");
+            if(schema["dimensions"]==QJsonValue(QJsonArray{1025,257}))wide.insert(frame.stream);
+        }
+        if(frame.type==Recording::RecordType::Observation) {
+            const auto reason=Recording::RecordingJson::Decode(frame.payload)["reason"];
+            if(reason==QJsonValue("reset"))++resets;if(reason==QJsonValue("shape_changed"))++shapes;
+        }
+        if(frame.type!=Recording::RecordType::Sample)continue;
+        for(int at=0;at<frame.payload.size();) {
+            const auto length=int(get(frame.payload,at,4));at+=4;
+            const auto offset=get(frame.payload,at+16,8),total=get(frame.payload,at+24,8),count=get(frame.payload,at+32,4);
+            const bool integral=integers.at(frame.stream);const int stride=integral?4:8;
+            EXPECT_EQ(total,wide.count(frame.stream)?1025u*257u:17u);
+            for(std::uint64_t i=0;i<count;++i) {
+                const auto bits=get(frame.payload,at+36+int(i)*stride,stride),index=offset+i;
+                if(integral)EXPECT_EQ(bits,index%2?0x7fffffffULL:0x80000000ULL);
+                else {double expected=index?double(index)/20000.:-0.;std::uint64_t exact;std::memcpy(&exact,&expected,8);EXPECT_EQ(bits,exact);}
+            }
+            if(offset+count==total)++samples;++parts;at+=length;
+        }
+    }
+    EXPECT_TRUE(reader.Complete());EXPECT_EQ(samples,6u);EXPECT_GT(parts,samples);
+    EXPECT_EQ(resets,2u);EXPECT_EQ(shapes,2u);EXPECT_EQ(wide.size(),2u);
+    // A changed incompatible raw setting poisons the job, while the actual
+    // component lifecycle still succeeds and the outer job performs the stop.
+    QTemporaryDir failedDirectory;ASSERT_TRUE(failedDirectory.isValid());
+    auto failed=std::make_shared<NmsdkWorker::NativeJobRecording>(failedDirectory.path(),QJsonObject{},Recording::RecordingPolicy{});
+    {
+        NmsdkWorker::RecordingGraphBinding binding(model,failed);real->AverageMode=1;
+        EXPECT_TRUE(model->Calculate());EXPECT_TRUE(failed->Session().Status().invalid);
+        EXPECT_THROW(failed->Check(),std::runtime_error);
+        EXPECT_THROW(failed->Close("completed"),std::runtime_error);
+    }
+    EXPECT_FALSE(real->HasRecordingSession());EXPECT_FALSE(integer->HasRecordingSession());core.environment->DestroyModel();
+}
 
 TEST(NativeRecordingCalibration, VectorAndBoundReaderHaveSameAssessments)
 {

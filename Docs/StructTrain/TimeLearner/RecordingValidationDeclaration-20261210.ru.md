@@ -58,3 +58,18 @@ NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments:
 запрет completed Close и отдельный failure marker с null scientific/physical
 verdict; streaming canonical array hash равен materialized hash, включая
 пустой массив, Unicode и signed zero. Некорректный placeholder/value отвергается.
+
+## Следующая нативная проверка UStatistic
+
+ID NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary.
+Фактические UStatisticDoubleMatrix и UStatisticIntMatrix из Storage подключаются
+к одному NModel и общей job RecordingSession через RecordingGraphBinding.
+Штатный model Calculate сохраняет 1×17, затем 1025×257 элементы обоих типов;
+после реального Reset компонентов последовательность продолжается в том же run.
+Reader обязан сравнить каждый int32 и binary64 bit, shape revisions, части
+широкой матрицы, шесть samples/observations и две причины reset/shape_changed.
+Изменение AverageMode в уже подключённом компоненте должно отравить запись,
+не вернуть false из Calculate; внешний owner блокирует completed Close.
+После выхода обе session aliases отсоединены. До фактического native запуска
+compile-only не засчитывать. Standalone и остальные IO fault scenarios остаются
+отдельными незакрытыми требованиями.
