@@ -1,0 +1,50 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "data_inputs": [
+    {
+      "bytes": 1706,
+      "name": "P8_export_manifest",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalContinuation\\export-manifest.json",
+      "sha256": "b009f0639a04008e070f2d9bb9278226d39bbeb7492b09c53548412f3e5d7076"
+    },
+    {
+      "bytes": 1075,
+      "name": "P8_external_freeze",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalContinuation\\evaluation-freeze.json",
+      "sha256": "81eb08b435a83c56c14896535ebf476296932f1300880704c3e50681d9b13d58"
+    },
+    {
+      "bytes": 85307,
+      "name": "P8_frozen_archive",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalContinuation\\frozen-archive.json.zlib",
+      "sha256": "8df2204ccf417d667f5b66dee83b38274ebdb0a2a12b8eb5459cde608c1e4ea7"
+    },
+    {
+      "bytes": 23089,
+      "name": "P8_calibration_report",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalContinuation\\frozen-calibration-report.json.zlib",
+      "sha256": "14e7f207a34374e47afd08328899bb9d6ad8e26b6dfd06a54ad7bd6014b6a0e9"
+    },
+    {
+      "bytes": 54667,
+      "name": "P8_evaluation_phase_packet",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-frozen-evaluation522-preparation-retained-01\\evaluation-phase-packet.jsonl",
+      "sha256": "ed112da427236903e8f41687198d956dcc1114c31e8c12ff72bb4233f8ae3a56"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneP8ScientificEvaluation.ImportsFrozenModelAndCapturesDeclaredPhases"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 159600,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 6442450944
+  },
+  "runtime_manifest": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-runtime519-01\\runtime.json",
+  "schema_version": 8,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+  "worker_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\native-worker.lock"
+}
