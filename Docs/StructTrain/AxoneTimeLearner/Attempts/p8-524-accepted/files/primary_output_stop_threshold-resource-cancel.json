@@ -1,0 +1,22 @@
+{
+  "kind": "axone_main_resource_stop",
+  "schema_version": 1,
+  "reason": "primary_output_stop_threshold",
+  "pid": 5892,
+  "wall_seconds": 1.0,
+  "observed": {
+    "total_bytes": 132096,
+    "log_bytes": 0,
+    "files": 1,
+    "free_bytes": 1671524470784
+  },
+  "limits": {
+    "maximum_wall_seconds": 159600,
+    "maximum_memory_bytes": 2147483648,
+    "maximum_primary_bytes": 131072,
+    "maximum_log_bytes": 32768,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 0.05
+  },
+  "termination_owner": "existing_windows_job_backend"
+}
