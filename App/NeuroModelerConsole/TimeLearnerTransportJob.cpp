@@ -192,9 +192,11 @@ int RunTimeLearnerPhysicalModelExportJob(const QString& input,const QString& out
 {
     try
     {
-        const auto document=ReadDocument(input);
+        NativeRecordingInputSpec recordingInput;
+        const auto document=ReadNativeJobDocument(input,&recordingInput);
         if(document["kind"]==QJsonValue("timelearner_native_physical_threshold_candidate_job"))
         {
+            Require(!recordingInput.present,"unused_recording_proof_context");
             Keys(document,{"kind","schema_version","implementation_id","source_model_data","threshold","sha256"});
             Header(document,"timelearner_native_physical_threshold_candidate_job");
             const auto source=Object(document["source_model_data"]);
@@ -223,6 +225,7 @@ int RunTimeLearnerPhysicalModelExportJob(const QString& input,const QString& out
         }
         if(document["kind"]==QJsonValue("timelearner_native_physical_model_conversion_job"))
         {
+            Require(!recordingInput.present,"unused_recording_proof_context");
             Keys(document,{"kind","schema_version","implementation_id","source_model_data","conversion_spec","reference_amplitudes","sha256"});
             Header(document,"timelearner_native_physical_model_conversion_job");
             const auto source=Object(document["source_model_data"]);
@@ -257,12 +260,15 @@ int RunTimeLearnerPhysicalModelExportJob(const QString& input,const QString& out
         Header(document,"timelearner_native_physical_model_export_job");
         const auto source=Object(document["source_state"]);const auto implementation=Text(document["implementation_id"]);
         const auto frequency=NativePhysicalModelSourceFrequency(source);
+        std::shared_ptr<RecordingProofContext> proofContext;
+        if(recordingInput.present)proofContext=std::make_shared<RecordingProofContext>(recordingInput);
         return WithFreshModel(frequency,[&](auto storage,auto environment,auto) {
-            const auto model=ExportNativePhysicalModelData(source,storage,environment,implementation);
+            const auto model=ExportNativePhysicalModelData(source,storage,environment,implementation,proofContext.get());
             const auto imported=PrepareNativePhysicalModelData(model,storage,environment,implementation);
             Require(imported->modelRevision==Text(source["model_revision"]),"physical_model_export_roundtrip_changed_model");
             Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
             artifacts.append(Write(output,"model.json",model));
+            WriteRecordingInputProvenance(output,recordingInput,artifacts);
             // The owned runner retains the input/envelope and source file.
             // Do not duplicate their entire training history inside job.json.
             const QJsonObject projection{{"kind","timelearner_physical_model_export_input_projection"},{"schema_version",1},
