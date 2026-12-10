@@ -16,6 +16,7 @@ class RecordedRecognitionReader: public NMSDK::TimeLearner::NativeRecognitionSam
     std::size_t channels;
     bool threshold,closed=false;
     QJsonObject expected;
+    std::function<void(const RDK::Recording::Frame&)> verifyFrame;
     QByteArray batch,values;
     int cursor=0;
     EventHistoryDecoder histories;
@@ -44,11 +45,13 @@ class RecordedRecognitionReader: public NMSDK::TimeLearner::NativeRecognitionSam
     }
 public:
     RecordedRecognitionReader(const QString& path,RDK::Recording::TracePosition position,std::uint64_t stream,
-        std::uint64_t trial,std::size_t channels,bool threshold,QJsonObject expected)
+        std::uint64_t trial,std::size_t channels,bool threshold,QJsonObject expected,
+        std::function<void(const RDK::Recording::Frame&)> verifyFrame={})
         :input(std::filesystem::u8path(path.toUtf8().constData()),std::ios::binary),reader(input,position),
-         stream(stream),trial(trial),channels(channels),threshold(threshold),expected(std::move(expected)) {
+         stream(stream),trial(trial),channels(channels),threshold(threshold),expected(std::move(expected)),verifyFrame(std::move(verifyFrame)) {
         RDK::Recording::Frame first;
-        Require(reader.Next(first) && first.type==RDK::Recording::RecordType::Trial &&
+        Require(reader.Next(first),"recorded_recognition_trial_missing");if(this->verifyFrame)this->verifyFrame(first);
+        Require(first.type==RDK::Recording::RecordType::Trial &&
                 first.stream==stream && first.schema==stream && first.trial==trial &&
                 Json(first.payload)["trial_id"]==this->expected["trial_id"],"recorded_recognition_trial_identity");
         revision=first.revision;const auto identity=Json(first.payload);
@@ -76,6 +79,7 @@ public:
                 continue;
             }
             RDK::Recording::Frame frame;Require(reader.Next(frame),"recorded_recognition_observation_not_closed");
+            if(verifyFrame)verifyFrame(frame);
             if(frame.stream!=stream || frame.trial!=trial)continue;
             Require(frame.schema==stream && frame.revision==revision,"recorded_recognition_schema_or_revision_changed");
             if(frame.type==RDK::Recording::RecordType::Sample){batch=std::move(frame.payload);cursor=0;Require(!batch.isEmpty(),"empty_recorded_recognition_batch");}

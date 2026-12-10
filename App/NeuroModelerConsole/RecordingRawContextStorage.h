@@ -81,7 +81,8 @@ inline QJsonObject WriteRecognitionRawContextSnapshot(const std::shared_ptr<Nati
 // An owned live prefix must instead be guarded by that session's error boundary.
 // Caller subsequently checks unchanged semantic metadata and raw content ID.
 inline void RestoreRecognitionRawContextSnapshot(const QString& path,const QJsonObject& reference,
-    const QString& contentId,NMSDK::TimeLearner::NativeRecognitionTrialObservation& o) {
+    const QString& contentId,NMSDK::TimeLearner::NativeRecognitionTrialObservation& o,
+    std::function<void(const RDK::Recording::Frame&)> verifyFrame={}) {
     const auto names=reference.keys();
     Require(std::set<QString>(names.begin(),names.end())==std::set<QString>{"kind","schema_version","stream","trial",
         "offset","sequence","preceding_raw_bytes","bytes","identity"} &&
@@ -95,7 +96,7 @@ inline void RestoreRecognitionRawContextSnapshot(const QString& path,const QJson
     RDK::Recording::TracePosition position{detail::ContextCount(reference["offset"]),detail::ContextCount(reference["sequence"]),
         detail::ContextCount(reference["preceding_raw_bytes"])};
     RDK::Recording::SnapshotObjectInput buffer(source,position,detail::ContextCount(reference["stream"]),
-        detail::ContextCount(reference["trial"]),reference["identity"].toObject(),bytes);
+        detail::ContextCount(reference["trial"]),reference["identity"].toObject(),bytes,std::move(verifyFrame));
     std::istream raw(&buffer);raw.exceptions(std::ios::badbit);
     NMSDK::TimeLearner::RestoreNativeRecognitionRawContext(o,raw);buffer.CheckComplete();
 }
