@@ -1,0 +1,804 @@
+{
+    "native_spans":  [
+                         25,
+                         50,
+                         100,
+                         200,
+                         480
+                     ],
+    "heavy_decoded_data_retained_external":  true,
+    "models_executed":  false,
+    "actual_model_freeze_attested":  false,
+    "schema_version":  1,
+    "files":  [
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-owner-01\\result.json",
+                      "sha256":  "a595e059cd6b2a605dfe79f48da5e8f987d242a895ec4e80dad3eed29aee55f7",
+                      "name":  "matrix-result.json",
+                      "bytes":  13180
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-source-01\\source.json",
+                      "sha256":  "2fc7013ccfd6a28367a5f2568f86162e8c1647c5f22444979329be8d96114f29",
+                      "name":  "source.json",
+                      "bytes":  1824
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-source-01\\protocol.json",
+                      "sha256":  "3582e3b8309b5cafb98283f3ed158e66e5e79c52300b47d9cc29b930c4f1a1d3",
+                      "name":  "protocol.json",
+                      "bytes":  1093
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-source-01\\source-packet-verification.json",
+                      "sha256":  "75093b705e371bb4712e5ecc608da5ac2c5abe87b84c5bc28592dcb7b12aebf5",
+                      "name":  "source-packet-verification.json",
+                      "bytes":  1171
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-owner-01\\span25-case.json",
+                      "sha256":  "7c04af5c12f1d6b0aca1d2d3a0d9632b2e98a893d07c2043eb277c5059770d57",
+                      "name":  "span25-case.json",
+                      "bytes":  2253
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span25-native-01\\result.json",
+                      "sha256":  "74955408f36216e6ce9781f6ac808a80d981f7fbfb344930918b34591b356c04",
+                      "name":  "span25-result.json",
+                      "bytes":  4945
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span25-native-01\\whole-worker-job.json",
+                      "sha256":  "8ae845d9227344b8209db5feb6f3e94321486b50e59eac522620aac4788fe4be",
+                      "name":  "span25-whole-worker-job.json",
+                      "bytes":  811
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span25-native-01\\first-native-claim.json",
+                      "sha256":  "f04040b76c5c9cca363fa1bcea620e5bc4ee35b8cbcc91cdbcce7ec0311dd189",
+                      "name":  "span25-first-native-claim.json",
+                      "bytes":  2145
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span25-native-01\\native-gate\\process\\result.json",
+                      "sha256":  "e0e9f0c2869b2cb2fb54b5a563ccbe58d8733aeaa3e74c72fba0f47c5372524d",
+                      "name":  "span25-native-gate-process-result.json",
+                      "bytes":  1135
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span25-native-01\\native-gate\\native.xml",
+                      "sha256":  "181eb5d160d98918a50e46bd72753829b615d1b67f7605c2abbc26bec3f9403d",
+                      "name":  "span25-native-gate-native.xml",
+                      "bytes":  732
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span25-native-01\\native-gate\\data-inputs-after.json",
+                      "sha256":  "1de8eccc30be2ae47fe0791decdb7e407d55585871803e79d6cd3b2e5a804330",
+                      "name":  "span25-native-gate-data-inputs-after.json",
+                      "bytes":  848
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-historical-input-span25-native-01\\pointer.archive.json",
+                      "sha256":  "de9f240c87f49dc13859934fc1ace630ad105ae3ae4ac65ef44fb88c506a58e8",
+                      "name":  "span25-pointer.json",
+                      "bytes":  1067
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-owner-01\\span50-case.json",
+                      "sha256":  "0f6bb01b44caa17d62985f3753dc8393617160089939096eb3b03608d5103847",
+                      "name":  "span50-case.json",
+                      "bytes":  2253
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span50-native-01\\result.json",
+                      "sha256":  "a0ea347616f7f80b2422afd9b4992b82fa46eb37cdb5ebcf620495091d6f4b41",
+                      "name":  "span50-result.json",
+                      "bytes":  4944
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span50-native-01\\whole-worker-job.json",
+                      "sha256":  "a94d2e72059bbbf210f800493682ccfcdd6b0805348426ce8e11b72f6915f61f",
+                      "name":  "span50-whole-worker-job.json",
+                      "bytes":  810
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span50-native-01\\first-native-claim.json",
+                      "sha256":  "ac93a9174d010cc34eca9ae588dafb3be5e63fc3dbac5d859f6b423f5d673ee0",
+                      "name":  "span50-first-native-claim.json",
+                      "bytes":  2145
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span50-native-01\\native-gate\\process\\result.json",
+                      "sha256":  "b80ca220eaf30c4bc81bdc7059e952bd5cc9465354835b9df90cfc6358b388a6",
+                      "name":  "span50-native-gate-process-result.json",
+                      "bytes":  1134
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span50-native-01\\native-gate\\native.xml",
+                      "sha256":  "8cad738188fdf98a44a1ea46a90374842e00002773144e3a8f217e1cb02b8066",
+                      "name":  "span50-native-gate-native.xml",
+                      "bytes":  732
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span50-native-01\\native-gate\\data-inputs-after.json",
+                      "sha256":  "e61c106788a489d647bc1ce38fd5bd6138a3e93f4be66a22344e5b199b74bacb",
+                      "name":  "span50-native-gate-data-inputs-after.json",
+                      "bytes":  848
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-historical-input-span50-native-01\\pointer.archive.json",
+                      "sha256":  "fa6923a9f25b3160b338e2828f88b7df5a3cac90916b1b16fa1d2ee5fc469b1e",
+                      "name":  "span50-pointer.json",
+                      "bytes":  1067
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-owner-01\\span100-case.json",
+                      "sha256":  "1b88e44772d5cb24db2043f4d54ce54d85723746c8909c7e6e3e610d76d645dc",
+                      "name":  "span100-case.json",
+                      "bytes":  2255
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span100-native-01\\result.json",
+                      "sha256":  "15a825e0de4daab579c32d5be6ea5d6fa01d0fe0eaa2628fa1212be740f6237d",
+                      "name":  "span100-result.json",
+                      "bytes":  4948
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span100-native-01\\whole-worker-job.json",
+                      "sha256":  "763b573add281a4d6813a35923b912235757f38ab4a7b8bfd222d04fc38791c5",
+                      "name":  "span100-whole-worker-job.json",
+                      "bytes":  810
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span100-native-01\\first-native-claim.json",
+                      "sha256":  "ecea5a24f2cfa3d5c5a8dbc610f3c33c7b56ee323496f8e8b8c397e6352da0bb",
+                      "name":  "span100-first-native-claim.json",
+                      "bytes":  2149
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span100-native-01\\native-gate\\process\\result.json",
+                      "sha256":  "4640cc9be5e1d5cde3a1cf296646d39a8fdfb6a991208912b64f330828907e09",
+                      "name":  "span100-native-gate-process-result.json",
+                      "bytes":  1134
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span100-native-01\\native-gate\\native.xml",
+                      "sha256":  "a70205b2fb2a5a86085fecc493885174c86422a808d51f17a2bac39fd8e50996",
+                      "name":  "span100-native-gate-native.xml",
+                      "bytes":  732
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span100-native-01\\native-gate\\data-inputs-after.json",
+                      "sha256":  "8746d04ea5b81f7e6fe6cc12b8a7a3f60f64f99841e97c3031ff60f6e8950c68",
+                      "name":  "span100-native-gate-data-inputs-after.json",
+                      "bytes":  850
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-historical-input-span100-native-01\\pointer.archive.json",
+                      "sha256":  "cd8f9e943b7d1e1e7804910c4382ff5d02ca751a6a4aa29a239adc2296b06594",
+                      "name":  "span100-pointer.json",
+                      "bytes":  1069
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-owner-01\\span200-case.json",
+                      "sha256":  "cee4bfd2123f6af5d2866227f66e541e2f5d1afa4e3627c4feaeb43599319d45",
+                      "name":  "span200-case.json",
+                      "bytes":  2256
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span200-native-01\\result.json",
+                      "sha256":  "c7bcc164ef53ddb7e2ab8834be8ca3c1afa4524b1d961854207552fff98c25e5",
+                      "name":  "span200-result.json",
+                      "bytes":  4948
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span200-native-01\\whole-worker-job.json",
+                      "sha256":  "b6624689b3000689c9746155637a23024aa737d857d36dd3ee4f26445d1f925d",
+                      "name":  "span200-whole-worker-job.json",
+                      "bytes":  811
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span200-native-01\\first-native-claim.json",
+                      "sha256":  "5884fcb09969af38dacd1f3c3c569a81740efb867a9cba8f244e598fa325fd96",
+                      "name":  "span200-first-native-claim.json",
+                      "bytes":  2151
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span200-native-01\\native-gate\\process\\result.json",
+                      "sha256":  "a555b225801b6b328d400072cecbd79330701cc2f0c71c6c980d8252cc1f2721",
+                      "name":  "span200-native-gate-process-result.json",
+                      "bytes":  1132
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span200-native-01\\native-gate\\native.xml",
+                      "sha256":  "1a0cc3ff184a68dfca215933dae02bb95660a1f3655b673b3d668bfe92033ce3",
+                      "name":  "span200-native-gate-native.xml",
+                      "bytes":  732
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span200-native-01\\native-gate\\data-inputs-after.json",
+                      "sha256":  "38dd1777596cf9975d2bfb0c6e77f6c252a552c3c42034c6b782117f6be7d221",
+                      "name":  "span200-native-gate-data-inputs-after.json",
+                      "bytes":  850
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-historical-input-span200-native-01\\pointer.archive.json",
+                      "sha256":  "f82fc9432b6ccaacf537f26979a81fd6996468abe2b5356c98887ea6743c45a7",
+                      "name":  "span200-pointer.json",
+                      "bytes":  1069
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-owner-01\\span480-case.json",
+                      "sha256":  "49ee937ea8252f535b3b184dfe22d66c48981cd1be6d617675e920e57f16c9cd",
+                      "name":  "span480-case.json",
+                      "bytes":  2290
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span480-native-01\\result.json",
+                      "sha256":  "81ff8fb368170cd61a41ef02e11b3423f34b71791ea2dcc56d252f056af62c7b",
+                      "name":  "span480-result.json",
+                      "bytes":  4951
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span480-native-01\\whole-worker-job.json",
+                      "sha256":  "de738426b0604fd76253ae874988f4b56b292dc57edfab5ce76e8cf324cd5c9a",
+                      "name":  "span480-whole-worker-job.json",
+                      "bytes":  811
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span480-native-01\\first-native-claim.json",
+                      "sha256":  "83d8cee6ee7f6fc7b11922c615aa623d9c6598cbade18f742fb261f877bb0fe8",
+                      "name":  "span480-first-native-claim.json",
+                      "bytes":  2150
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span480-native-01\\native-gate\\process\\result.json",
+                      "sha256":  "36077837521fe350da4d58b5a8a613c6aa54e7f14a02e6cb5c76c99e46747c8b",
+                      "name":  "span480-native-gate-process-result.json",
+                      "bytes":  1135
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span480-native-01\\native-gate\\native.xml",
+                      "sha256":  "67cb01dbe3da9b7b0c941d8ee802196b23b00518f881083f0620e62d3191e206",
+                      "name":  "span480-native-gate-native.xml",
+                      "bytes":  729
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-historical-input-span480-native-01\\native-gate\\data-inputs-after.json",
+                      "sha256":  "d8b14a11c706fe56f60b2ba53ca962d616a8b8ca5a4e5e7afac511d0779dc3f1",
+                      "name":  "span480-native-gate-data-inputs-after.json",
+                      "bytes":  850
+                  },
+                  {
+                      "source_path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-historical-input-span480-native-01\\pointer.archive.json",
+                      "sha256":  "41b53766496c027e6e3eb9a7fdd4d44255085d4a672d4bb7c2fb94c4378764b0",
+                      "name":  "span480-pointer.json",
+                      "bytes":  1069
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\request.json",
+                      "sha256":  "347ab6a49e46cbb651fb27bd0c0380af6035980161b00163b712ed6d28faccee",
+                      "name":  "p8-resume485-inspection-01-request.json",
+                      "bytes":  721
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\owned-process.json",
+                      "sha256":  "ab1f67938c7101a441bf01144db938e088976f75cf59bae02e4356b897957b82",
+                      "name":  "p8-resume485-inspection-01-owned-process.json",
+                      "bytes":  270
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\limits-before-exec.json",
+                      "sha256":  "ad71ea4fecb945f4f33e3cfb83891f7a77c906f99a62eca09a11898e68582393",
+                      "name":  "p8-resume485-inspection-01-limits-before-exec.json",
+                      "bytes":  106
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\limits-after.json",
+                      "sha256":  "46b2cf9a4e8ac18286beba4705e040bd83ee8a6a5fc68193d257969ac2ef08c3",
+                      "name":  "p8-resume485-inspection-01-limits-after.json",
+                      "bytes":  114
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\result.json",
+                      "sha256":  "7b23e85696108cf26173a509f652b6b51cb2249cc990cfbb96c49aa7bf3af503",
+                      "name":  "p8-resume485-inspection-01-result.json",
+                      "bytes":  810
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\verification.json",
+                      "sha256":  "f697c1063a365cf704cd4cd42b5e18271b0553724dc6985eb85d58e9d8668406",
+                      "name":  "p8-resume485-inspection-01-verification.json",
+                      "bytes":  1590
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\outer-membership-query.json",
+                      "sha256":  "8276b7bea60e91ea26827ea3eb4c0bb973701e7fcd0dd5a59d789034532292a9",
+                      "name":  "p8-resume485-inspection-01-outer-membership-query.json",
+                      "bytes":  484
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-resume485-inspection-01-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inspection-01\\stderr.log",
+                      "sha256":  "346dbe4797eee147a61dbe134fe489ba3022f709da0e0090364cb6dff27cc02a",
+                      "name":  "p8-resume485-inspection-01-stderr.log",
+                      "bytes":  2152
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inert-job-01\\request.json",
+                      "sha256":  "557e4e097b80179463e3e7585942487f4f7917e76353973713fda6c28d16192f",
+                      "name":  "p8-resume485-inert-job-01-request.json",
+                      "bytes":  715
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inert-job-01\\owned-process.json",
+                      "sha256":  "390d70d7d13086e8c8c0d2a1e44e021c1a04b031643f04a37f9d04f906c1925a",
+                      "name":  "p8-resume485-inert-job-01-owned-process.json",
+                      "bytes":  271
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inert-job-01\\limits-before-exec.json",
+                      "sha256":  "a55ccd4aa3f48f826ae7269a159d07ad0444d0ba3f0903d1372f9c17bc372b67",
+                      "name":  "p8-resume485-inert-job-01-limits-before-exec.json",
+                      "bytes":  105
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inert-job-01\\limits-after.json",
+                      "sha256":  "647e1645d7fab3534b7831a9d5f4f3eac76dfad050685c75fcae65ca1f9c3054",
+                      "name":  "p8-resume485-inert-job-01-limits-after.json",
+                      "bytes":  112
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inert-job-01\\result.json",
+                      "sha256":  "e1f5851f817262d3fc9eb43d8b2c9791586847ad2de28ca27cd9e0aff591ce02",
+                      "name":  "p8-resume485-inert-job-01-result.json",
+                      "bytes":  808
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inert-job-01\\outer-membership-query.json",
+                      "sha256":  "8276b7bea60e91ea26827ea3eb4c0bb973701e7fcd0dd5a59d789034532292a9",
+                      "name":  "p8-resume485-inert-job-01-outer-membership-query.json",
+                      "bytes":  484
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inert-job-01\\stdout.log",
+                      "sha256":  "dec308ec8d46a80bd74bf130d84e77da56a378ac00964c3d89ca9dc7eb6d82d5",
+                      "name":  "p8-resume485-inert-job-01-stdout.log",
+                      "bytes":  31
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-resume485-inert-job-01\\stderr.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-resume485-inert-job-01-stderr.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\request.json",
+                      "sha256":  "261d9421422e685a5be20e47f76088324f4e684ca4f57e07bc85422a544c92f4",
+                      "name":  "p8-native485-span200-reading-02-request.json",
+                      "bytes":  730
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\owned-process.json",
+                      "sha256":  "f301bc172e03ae73ff22780adcfa136c6e00737eb1441e000caf8e4632d17889",
+                      "name":  "p8-native485-span200-reading-02-owned-process.json",
+                      "bytes":  271
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\limits-before-exec.json",
+                      "sha256":  "d1d37f638a1dfcfb5e84e449e43dab54632158a28434420cf261dbff5f8b515e",
+                      "name":  "p8-native485-span200-reading-02-limits-before-exec.json",
+                      "bytes":  107
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\limits-after.json",
+                      "sha256":  "a54373a0a22390020b5b746ec0d35573d8fa9c731b863408f8fc81323718ad3c",
+                      "name":  "p8-native485-span200-reading-02-limits-after.json",
+                      "bytes":  114
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\result.json",
+                      "sha256":  "bd9e44819b749f4899b5f116db579db1d17b3e1386a0132f91c1d334b16847e1",
+                      "name":  "p8-native485-span200-reading-02-result.json",
+                      "bytes":  809
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\verification.json",
+                      "sha256":  "092760c3291392dd80f010b127e43089fa1a82d359f442308e0144bcce5728fa",
+                      "name":  "p8-native485-span200-reading-02-verification.json",
+                      "bytes":  1250
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\outer-membership-query.json",
+                      "sha256":  "8276b7bea60e91ea26827ea3eb4c0bb973701e7fcd0dd5a59d789034532292a9",
+                      "name":  "p8-native485-span200-reading-02-outer-membership-query.json",
+                      "bytes":  484
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-span200-reading-02-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span200-reading-02\\stderr.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-span200-reading-02-stderr.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-job-01\\request.json",
+                      "sha256":  "de9fe49555f522cdade6e88a2583fff457c93a2dfb95af13d41050a7bcc08112",
+                      "name":  "p8-native485-span480-job-01-request.json",
+                      "bytes":  726
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-job-01\\owned-process.json",
+                      "sha256":  "c1db19808f097b897bae7a9915602d2674fce94752536e5bb57cbac5b53565e6",
+                      "name":  "p8-native485-span480-job-01-owned-process.json",
+                      "bytes":  270
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-job-01\\limits-before-exec.json",
+                      "sha256":  "4d41e14c4f2417c26311224342aaefe822265d7203145150f0cf07194b05eb56",
+                      "name":  "p8-native485-span480-job-01-limits-before-exec.json",
+                      "bytes":  107
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-job-01\\limits-after.json",
+                      "sha256":  "864379c0a8f02779a9aafa006d44b4812d7a7730ed1dcf094c1473f0e548a882",
+                      "name":  "p8-native485-span480-job-01-limits-after.json",
+                      "bytes":  115
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-job-01\\result.json",
+                      "sha256":  "b466f3804a5c6fa2ed1629ca88c451932b3879991edc77424b2bc15897be8d50",
+                      "name":  "p8-native485-span480-job-01-result.json",
+                      "bytes":  811
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-job-01\\outer-membership-query.json",
+                      "sha256":  "8276b7bea60e91ea26827ea3eb4c0bb973701e7fcd0dd5a59d789034532292a9",
+                      "name":  "p8-native485-span480-job-01-outer-membership-query.json",
+                      "bytes":  484
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-job-01\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-span480-job-01-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-job-01\\stderr.log",
+                      "sha256":  "2ed05fecbfbd71b6e8b9e07b4fd2a0a06443660434fdd57678720e79fe2725da",
+                      "name":  "p8-native485-span480-job-01-stderr.log",
+                      "bytes":  15064
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\request.json",
+                      "sha256":  "749bdf7dc21c6e2b8d986cf62127874a30a32468f1f0a80f8da821983d7e6fba",
+                      "name":  "p8-native485-span480-seal-01-request.json",
+                      "bytes":  725
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\owned-process.json",
+                      "sha256":  "baae2cef0c9fed500678eb652737231ae64cef8b3940029d3dbdd3ff2a16ab5d",
+                      "name":  "p8-native485-span480-seal-01-owned-process.json",
+                      "bytes":  270
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\limits-before-exec.json",
+                      "sha256":  "d1d37f638a1dfcfb5e84e449e43dab54632158a28434420cf261dbff5f8b515e",
+                      "name":  "p8-native485-span480-seal-01-limits-before-exec.json",
+                      "bytes":  107
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\limits-after.json",
+                      "sha256":  "1bd7f1d0e2ff5c9385e047b3b0e64d91478e56cfcd5fbbc2aaf69b0ca10861b0",
+                      "name":  "p8-native485-span480-seal-01-limits-after.json",
+                      "bytes":  114
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\result.json",
+                      "sha256":  "25ac4c3bf05827eaa46d03ba6466d2db63072f3ec37cb604af44ec4ef9ff0670",
+                      "name":  "p8-native485-span480-seal-01-result.json",
+                      "bytes":  835
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\verification.json",
+                      "sha256":  "6657d6bf1a0a5321c7e6720bbb896ab10b8ea6dbb37be529c1c45e34f704167e",
+                      "name":  "p8-native485-span480-seal-01-verification.json",
+                      "bytes":  286
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\outer-membership-query.json",
+                      "sha256":  "3773bf01e924c0bda634092b03b17c9d645d7599dcd6e890c93f666754f5a2da",
+                      "name":  "p8-native485-span480-seal-01-outer-membership-query.json",
+                      "bytes":  621
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-span480-seal-01-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-seal-01\\stderr.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-span480-seal-01-stderr.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\request.json",
+                      "sha256":  "9c5cecc6831bb3cfef43fd115f456dda22b4a932fe9746df421b280f9aa14e2d",
+                      "name":  "p8-native485-span480-reading-01-request.json",
+                      "bytes":  730
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\owned-process.json",
+                      "sha256":  "16d27c30da68f61660c2c145421df41e423e24cdf972fefc7f4314693f15b917",
+                      "name":  "p8-native485-span480-reading-01-owned-process.json",
+                      "bytes":  271
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\limits-before-exec.json",
+                      "sha256":  "d1d37f638a1dfcfb5e84e449e43dab54632158a28434420cf261dbff5f8b515e",
+                      "name":  "p8-native485-span480-reading-01-limits-before-exec.json",
+                      "bytes":  107
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\limits-after.json",
+                      "sha256":  "20042b83759fc13ef8eac6ecd43f5606d2a7a3053ec6cf4056f3917666895a4f",
+                      "name":  "p8-native485-span480-reading-01-limits-after.json",
+                      "bytes":  114
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\result.json",
+                      "sha256":  "f9dd5aea45f2f90e03c057c540d74fc5be197f1ec833756770016450657c43da",
+                      "name":  "p8-native485-span480-reading-01-result.json",
+                      "bytes":  809
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\verification.json",
+                      "sha256":  "30b41f8fba01a27952115a682a559d7b8559c995c9ddc25ac50bd4865e06d6f6",
+                      "name":  "p8-native485-span480-reading-01-verification.json",
+                      "bytes":  1250
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\outer-membership-query.json",
+                      "sha256":  "8276b7bea60e91ea26827ea3eb4c0bb973701e7fcd0dd5a59d789034532292a9",
+                      "name":  "p8-native485-span480-reading-01-outer-membership-query.json",
+                      "bytes":  484
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-span480-reading-01-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-span480-reading-01\\stderr.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-span480-reading-01-stderr.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\request.json",
+                      "sha256":  "1f6c659a79d63c696460a76e7d8812e1323a3612a4f8829e1fa7c47e4ef63693",
+                      "name":  "p8-native485-fault-controls-01-request.json",
+                      "bytes":  726
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\owned-process.json",
+                      "sha256":  "a8fcea3f0e9b13a93d3c86d473c2749211fc6b4e51a1760c90fd0ded2b525345",
+                      "name":  "p8-native485-fault-controls-01-owned-process.json",
+                      "bytes":  270
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\limits-before-exec.json",
+                      "sha256":  "d1d37f638a1dfcfb5e84e449e43dab54632158a28434420cf261dbff5f8b515e",
+                      "name":  "p8-native485-fault-controls-01-limits-before-exec.json",
+                      "bytes":  107
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\limits-after.json",
+                      "sha256":  "3bb053138d92ccebf7d312a5d2338d232254a0179fdb0007a4349cea738a852a",
+                      "name":  "p8-native485-fault-controls-01-limits-after.json",
+                      "bytes":  114
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\result.json",
+                      "sha256":  "80e22c1bbf04c7b7af1820cbc27ca38cbf95f779d3d9daf0eb75be2c7e7bcad3",
+                      "name":  "p8-native485-fault-controls-01-result.json",
+                      "bytes":  809
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\verification.json",
+                      "sha256":  "d6c2d1ab1d57008b5dc34a40da701480c35127d1904dcf693a98777a2bfdc511",
+                      "name":  "p8-native485-fault-controls-01-verification.json",
+                      "bytes":  2708
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\outer-membership-query.json",
+                      "sha256":  "8276b7bea60e91ea26827ea3eb4c0bb973701e7fcd0dd5a59d789034532292a9",
+                      "name":  "p8-native485-fault-controls-01-outer-membership-query.json",
+                      "bytes":  484
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-fault-controls-01-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\stderr.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native485-fault-controls-01-stderr.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span25-reading-01\\request.json",
+                      "sha256":  "622a1b3b43ea5b01701ebb5b9697a6d6c8f35a53bf273e45393bb998966aac1b",
+                      "name":  "p8-native484-span25-reading-01-request.json",
+                      "bytes":  730
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span25-reading-01\\owned-process.json",
+                      "sha256":  "e7711f7a87ae40a7a4643e89d22366a3dddc26ca20a9d5770c13337b91da3259",
+                      "name":  "p8-native484-span25-reading-01-owned-process.json",
+                      "bytes":  271
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span25-reading-01\\limits-before-exec.json",
+                      "sha256":  "d1d37f638a1dfcfb5e84e449e43dab54632158a28434420cf261dbff5f8b515e",
+                      "name":  "p8-native484-span25-reading-01-limits-before-exec.json",
+                      "bytes":  107
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span25-reading-01\\limits-after.json",
+                      "sha256":  "3defae9ca7ce803dd48994f5807712d850c95005f9d59af68b5f249065a9d976",
+                      "name":  "p8-native484-span25-reading-01-limits-after.json",
+                      "bytes":  114
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span25-reading-01\\result.json",
+                      "sha256":  "0fd9bd8bc96752f2fe9b3c13d4f13e665d7d3d71a61e89c76a83e49f2ee8e111",
+                      "name":  "p8-native484-span25-reading-01-result.json",
+                      "bytes":  809
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span25-reading-01\\verification.json",
+                      "sha256":  "a81fac2146c6255a4a3d954240cecb8b43cc5fa83662be72fc6a6a1dc9879559",
+                      "name":  "p8-native484-span25-reading-01-verification.json",
+                      "bytes":  1247
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span25-reading-01\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native484-span25-reading-01-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span25-reading-01\\stderr.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native484-span25-reading-01-stderr.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span50-reading-01\\request.json",
+                      "sha256":  "b06a08977d07ae81147cb2864727f20f87e11b691ac4bde52975c6af04568633",
+                      "name":  "p8-native484-span50-reading-01-request.json",
+                      "bytes":  730
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span50-reading-01\\owned-process.json",
+                      "sha256":  "2df79c33caf5e93bb95aaa81b4d138c2909023e307f422e73ec82cd4bc4c1e25",
+                      "name":  "p8-native484-span50-reading-01-owned-process.json",
+                      "bytes":  270
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span50-reading-01\\limits-before-exec.json",
+                      "sha256":  "d1d37f638a1dfcfb5e84e449e43dab54632158a28434420cf261dbff5f8b515e",
+                      "name":  "p8-native484-span50-reading-01-limits-before-exec.json",
+                      "bytes":  107
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span50-reading-01\\limits-after.json",
+                      "sha256":  "95ced14d78185b2663f872dc977c94c3614e89d0f2b481ceed0154055fccc69a",
+                      "name":  "p8-native484-span50-reading-01-limits-after.json",
+                      "bytes":  114
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span50-reading-01\\result.json",
+                      "sha256":  "7d358c14729b836948774e9bfab8c561f940ef9fc07dafb55bf76fdff7540c86",
+                      "name":  "p8-native484-span50-reading-01-result.json",
+                      "bytes":  810
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span50-reading-01\\verification.json",
+                      "sha256":  "646beb4c0d8cba33f3b24b6617d87bd3fb5dc13f6fcc69a76c86bca2164bd2ce",
+                      "name":  "p8-native484-span50-reading-01-verification.json",
+                      "bytes":  1247
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span50-reading-01\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native484-span50-reading-01-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span50-reading-01\\stderr.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native484-span50-reading-01-stderr.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span100-reading-01\\request.json",
+                      "sha256":  "f83a29a3eb7150a6338011905e2ff519f3529082fa0c1fce783ef53cb8ce42d4",
+                      "name":  "p8-native484-span100-reading-01-request.json",
+                      "bytes":  732
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span100-reading-01\\owned-process.json",
+                      "sha256":  "156cc6ac82b1c5d57c6a020020536247365ded07b883f843f39f0441ce556a51",
+                      "name":  "p8-native484-span100-reading-01-owned-process.json",
+                      "bytes":  270
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span100-reading-01\\limits-before-exec.json",
+                      "sha256":  "d1d37f638a1dfcfb5e84e449e43dab54632158a28434420cf261dbff5f8b515e",
+                      "name":  "p8-native484-span100-reading-01-limits-before-exec.json",
+                      "bytes":  107
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span100-reading-01\\limits-after.json",
+                      "sha256":  "d175940e5c27197943b940774e8357c0d446e731ee1a1821b4fe327a2b0bec2d",
+                      "name":  "p8-native484-span100-reading-01-limits-after.json",
+                      "bytes":  114
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span100-reading-01\\result.json",
+                      "sha256":  "7f294ae9d01cc556f1586d0e52908a01af1c6972a1b6f914824ed3541ead20f8",
+                      "name":  "p8-native484-span100-reading-01-result.json",
+                      "bytes":  809
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span100-reading-01\\verification.json",
+                      "sha256":  "4316fe64dfb36a66026be4073edd4346cc165f1b84081d57e0b3d998a68e1635",
+                      "name":  "p8-native484-span100-reading-01-verification.json",
+                      "bytes":  1250
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span100-reading-01\\stdout.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native484-span100-reading-01-stdout.log",
+                      "bytes":  0
+                  },
+                  {
+                      "source_path":  "C:\\Projects\\nmsdk-axone-control\\p8-native484-span100-reading-01\\stderr.log",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "name":  "p8-native484-span100-reading-01-stderr.log",
+                      "bytes":  0
+                  }
+              ],
+    "scientific_P8_admitted":  false,
+    "kind":  "axone_P8_full_historical_native_mapping485_accepted",
+    "old484_negative_preserved":  true,
+    "phase_requests":  1920,
+    "reader_fault_controls":  6,
+    "new_native_spans":  [
+                             480
+                         ],
+    "retained_native_spans":  [
+                                  25,
+                                  50,
+                                  100,
+                                  200
+                              ],
+    "panels":  400
+}

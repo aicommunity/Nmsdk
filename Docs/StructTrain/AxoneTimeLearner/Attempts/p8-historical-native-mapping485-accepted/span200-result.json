@@ -1,0 +1,144 @@
+{
+  "actual_model_freeze_attested": false,
+  "calibration_requested": false,
+  "capacity_ticket": {
+    "bytes": 759,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\p8-historical-input-span200-native-01.json",
+    "sha256": "1e402af45b621476c8b9da7664c66cf9fa51420eb2abaafc18afdf8e48d416bb"
+  },
+  "classification_requested": false,
+  "compiler_executed": false,
+  "complete": true,
+  "decoded_output_exists": true,
+  "execution_node": "AQUA3060",
+  "execution_scope": "historical_request_mapping",
+  "expected_cases": 1,
+  "finished": true,
+  "first_claim_record": {
+    "bytes": 2151,
+    "sha256": "5884fcb09969af38dacd1f3c3c569a81740efb867a9cba8f244e598fa325fd96"
+  },
+  "full_P8_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "data_inputs": {
+      "descriptor": {
+        "kernel_closure_attested": false,
+        "kind": "timelearner_collector_required_files",
+        "roles": {
+          "input0": {
+            "bytes": 5713749,
+            "maximum_bytes": 67108864,
+            "relative_path": "span200-native-requests.jsonl",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-native-requests479-01",
+            "sha256": "56624412d7e3a992abbef60ff9c00e548cf08775a4e213b206582197053d0f4c",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-native-requests479-01\\span200-native-requests.jsonl",
+            "staged_name": "P8_request_matrix"
+          }
+        },
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "test_success_attested": false
+      },
+      "native_execution_attested": false,
+      "scientific_verdict": null,
+      "source_bytes_unchanged": true,
+      "staged_bytes_unchanged": true
+    },
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 1,
+      "failed_test_ids": [],
+      "observed": 1,
+      "sha256": "1a0cc3ff184a68dfca215933dae02bb95660a1f3655b673b3d668bfe92033ce3"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "input_packet": {
+    "bytes": 5713749,
+    "panels": 80,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-native-requests479-01\\span200-native-requests.jsonl",
+    "requests": 384,
+    "sha256": "56624412d7e3a992abbef60ff9c00e548cf08775a4e213b206582197053d0f4c",
+    "span_ms": 200
+  },
+  "kind": "axone_server15_native_gate",
+  "models_executed": false,
+  "native_checks_passed": true,
+  "native_launch_consumed": true,
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-0aa6c060-d7f0-41b2-bd1b-afed8f2ea177",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 44,
+    "process_times": {
+      "creation_filetime": "134413625713016430",
+      "exit_filetime": "134413625726399735",
+      "kernel_time_100ns": "781250",
+      "user_time_100ns": "10468750"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 6.3451025999384
+  },
+  "physical_model_windows": 0,
+  "quantity_settled": false,
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 21,
+    "filesystem_samples": 2,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 28,
+      "free_bytes": 1671418949632,
+      "log_bytes": 677,
+      "total_bytes": 13334861
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 16777216,
+      "maximum_memory_bytes": 2147483648,
+      "maximum_primary_bytes": 134217728,
+      "maximum_wall_seconds": 300,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 13334861,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 12140,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "selected_test_id": "AxoneArborHistoricalRequestMatrix.DecodesEveryPublishedRequestWithoutCreatingModels",
+  "source_runtime_unchanged": true,
+  "span_ms": 200,
+  "training_requested": false
+}

@@ -63,3 +63,52 @@ claim и job. Используются неизменённые функции48
 На момент объявления485 ещё не квалифицирован и не запущен. После него
 остаются весь scientific case manifest/реальные Train/Cal/Test/сценарии P8,
 интеграция, чистое воспроизведение и научный отчёт. P7 остаётся отложенным.
+
+## Фактическая приёмка продолжения485
+
+Source440ca6077010bbbe1132982754bc41671a0eb37c /
+Bin7936d2b1aaa4bcdfa9d8c894f131b3ce6b618a4c опубликованы и доставлены
+конечными Git packs; isolated verification, server AST2 и registrar
+ValidateOnly приняты. AX485-P8-Retained-Native-Continuation-n15-01
+зарегистрирован один раз.
+
+Инспекция1292/FT134413638614881469 прошла natural0/allclosed. В единственном
+User Interactive сеансе1 старый Job37570f60 уже отсутствовал: Kernel closure
+named_job_destroyed_in_interactive_task_session. Ни один процесс не завершался.
+Все четыре Native архива повторно проверены. Proof1590 байт / SHA256
+f697c1063a365cf704cd4cd42b5e18271b0553724dc6985eb85d58e9d8668406.
+Два query contract controls и настоящий inert Job13556 прошли; новая
+instance-only логика не меняла native backend или замороженные SDK.
+
+Отдельный reader200-02 worker11548/FT134413638704679657 закрылся
+natural0/valid/allclosed; его80/384 результат1250 байт имеет тот же SHA256
+092760c3291392dd80f010b127e43089fa1a82d359f442308e0144bcce5728fa,
+что и содержательная часть прежнего reader. Прежний invalid owner остаётся
+неизменным; закрытие после terminal и новый natural owner записаны отдельно.
+
+Единственный новый Native480 worker6884/FT134413638774828826,
+Job Local\AxoneWorker-56755a4e-10a0-476c-a2ff-618c335f34cf завершился0/valid/
+allclosed. Его данные запечатаны и quantity settled. Отдельный reader17144/
+FT134413639094102680 прошёл80/384. Native25/50/100/200 и три принятых
+reader25/50/100 не исполнялись повторно.
+
+Шесть отрицательных контролей по копиям actual Native25 пройдены: ISI bit,
+tick, receiver target, primary projection, cold ordinal, missing completion.
+Каждый отклонён соответствующей проверкой reader. Original decoded bytes
+не изменились; Model/Native не повторялись. Worker2980/
+FT134413639168289382 закрылся0/valid/allclosed, proof2708 байт / SHA256
+d6c2d1ab1d57008b5dc34a40da701480c35127d1904dcf693a98777a2bfdc511.
+
+Итоговый owner complete=true/finished=true/reader_qualification_complete=true:
+все400 панелей/1920 запросов приняты;13180 байт / SHA256
+a595e059cd6b2a605dfe79f48da5e8f987d242a895ec4e80dad3eed29aee55f7.
+129 компактных первичных файлов138912 байт и manifest переданы с .15,
+SHA/размеры проверены, сохранены в
+[пакете приёмки](Attempts/p8-historical-native-mapping485-accepted/manifest.json).
+Тяжёлые decoded JSONL/изменённые отрицательные копии остаются .15E вне Git.
+
+Это завершает инженерную стыковку всех исторических входов с decoder и
+независимым reader, включая пять длительностей и1/2/4/8/16 получателей.
+Научная нейронная модель не создавалась, реальный Cal/freeze не заявлен.
+Все научные сценарии P8, scientific case manifest/исполнитель Train/Cal/Test,
+интеграция, чистое воспроизведение и отчёт остаются открытыми.
