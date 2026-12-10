@@ -1,7 +1,7 @@
 {
   "kind": "dendr_timelearner2_execution_checkpoint",
   "schema_version": 1,
-  "recorded_unix": 1796904258.0933714,
+  "recorded_unix": 1796904612.9512885,
   "method_conditions": 640,
   "primary_Trains_started": 9,
   "primary_conditions_completed": 7,
@@ -10,17 +10,16 @@
   "conditional_frequency_Trains_started": 1,
   "conditional_frequency_Trains_completed": 0,
   "actual_unique_scientific_intents": 10,
-  "completed_Cal_models": 6,
-  "completed_Cal_windows": 102,
-  "completed_Cal_nonseparable": 6,
+  "completed_Cal_models": 7,
+  "completed_Cal_windows": 119,
+  "completed_Cal_nonseparable": 7,
   "mass_resource_admission": false,
   "full_matrix_dispatcher_running": false,
   "Test_launched": false,
   "running": {
     "Elder": "resource-pilot-branch-ns-c25pf-f20000-20261207-a1",
     "Jump12": "resource-pilot-branch-rs-c25pf-f20000-20261210-a1",
-    "M40": "frequency-control-classic-ns-c1000pf-f20000-m40-20261210-a1",
-    "Worker4": "cal-dtl2_classic_span480_c25pf_rs_canonical_b2048_f-f20000-20261210-a1"
+    "M40": "frequency-control-classic-ns-c1000pf-f20000-m40-20261210-a1"
   },
   "finite_pilot_queue_pid": 27992,
   "portable_declaration_tests": 10,
@@ -43,5 +42,6 @@
   "technical_repeat_slots_remaining": 3,
   "native_builds_on_14": 0,
   "scientific_calculations_on_14": 0,
-  "goal_complete": false
+  "goal_complete": false,
+  "actual_remote_source_lookup_retention_verified": true
 }
