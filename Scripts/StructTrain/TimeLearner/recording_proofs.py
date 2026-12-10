@@ -285,3 +285,56 @@ class ProofSource:
         _require(recognition_content_id(result, duration) == reference['content_id'], 'recorded_proof_content_identity_changed')
         frames.proof_source = self
         return result
+
+
+class ProofContext:
+    """Explicit declared-source routing on disk; never discover or choose aliases.
+
+    Keep the context open while consuming its lazy observations. The signed job
+    envelope is verified separately by unwrap_source_job before construction.
+    """
+    def __init__(self, root, declarations):
+        self.routes = None
+        self.sources = []
+        try:
+            from .recording_source_jobs import validate_sources
+            declarations = validate_sources(declarations)
+            self.routes = MemberPaths()
+            self.routes.database.execute('CREATE TABLE routes(id TEXT PRIMARY KEY,source INTEGER) WITHOUT ROWID')
+            for ordinal, declaration in enumerate(declarations):
+                source = ProofSource(root, declaration['container'], declaration['index'],
+                                     maximum_index_bytes=declaration['maximum_index_bytes'])
+                self.sources.append(source)
+                for content in declaration['content_ids']:
+                    source._row('proofs', content)
+                    self.routes.database.execute('INSERT INTO routes VALUES(?,?)', (content, ordinal))
+            self.routes.database.commit()
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self):
+        for source in self.sources:
+            source.close()
+        self.sources.clear()
+        if self.routes is not None:
+            self.routes.close()
+            self.routes = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+    def resolve(self, packet, duration):
+        _require(self.routes is not None, 'recorded_proof_context_closed')
+        reference = packet.get('samples_ref') if type(packet) is dict else None
+        _keys(reference, 'kind schema_version content_id')
+        _require(reference['kind'] == 'nmsdk_recorded_recognition_samples' and
+                 type(reference['schema_version']) is int and reference['schema_version'] == 2,
+                 'recorded_proof_reference_schema')
+        content = _digest(reference['content_id'])
+        row = self.routes.database.execute('SELECT source FROM routes WHERE id=?', (content,)).fetchone()
+        _require(row is not None, 'recorded_proof_source_missing')
+        return self.sources[row[0]].resolve(packet, duration)

@@ -5,34 +5,28 @@ from pathlib import Path
 import tempfile
 import unittest
 from . import test_recording_proofs as proof_fixtures
-from ..recording_proofs import ProofSource
+from ..recording_proofs import ProofContext
 from ..recording_calibration import decode_calibration_matrix
 from ..model_identity import canonical_model_sha256 as sha
 from ..recognition_trial_evidence import _TrialModel, _audit_recognition_observation
 
 
-class MatrixProofSource:
-    def __init__(self, sources):
-        self.sources = sources
-
-    def resolve(self, packet, duration):
-        return self.sources[packet['trial_id']].resolve(packet, duration)
-
-
 class RecordingCalibrationTest(unittest.TestCase):
     def fixture(self, root, stack):
-        legacy, packets, requests, sources = [], [], [], {}
+        legacy, packets, requests, declarations = [], [], [], []
         for trial in ('first', 'second'):
             directory = root/trial
             directory.mkdir()
             row, packet, record, index, duration = proof_fixtures.RecordingProofSourceTest().fixture(directory, trial_id=trial)
-            sources[trial] = stack.enter_context(ProofSource(directory, record, index, maximum_index_bytes=1048576))
+            record = {**record, 'path': trial+'/'+record['path']}
+            declarations.append(dict(container=record, index=index, maximum_index_bytes=1048576,
+                                     content_ids=[packet['samples_ref']['content_id']]))
             legacy.append(row)
             packets.append(packet)
             requests.append({**{k: row[k] for k in ('run_id', 'trial_id', 'sample_id', 'label', 'pattern_hash',
                 'pattern_isi', 'maximum_samples', 'reset_policy')}, 'duration': duration, 'record_threshold_potential': False})
         matrix = dict(kind='native_calibration_matrix', schema_version=2, requests=requests, observations=packets)
-        return legacy, matrix, MatrixProofSource(sources)
+        return legacy, matrix, stack.enter_context(ProofContext(root, declarations))
 
     def test_compact_rows_retain_legacy_semantic_hash_and_waveform_audit(self):
         with tempfile.TemporaryDirectory() as name, ExitStack() as stack:
@@ -67,3 +61,26 @@ class RecordingCalibrationTest(unittest.TestCase):
             changed['requests'][0]['duration'] *= 2
             with self.assertRaisesRegex(ValueError, 'semantics_changed'):
                 decode_calibration_matrix(changed, proof_source=source)
+
+    def test_source_routes_require_declared_existing_content(self):
+        with tempfile.TemporaryDirectory() as name, ExitStack() as stack:
+            _, matrix, context = self.fixture(Path(name), stack)
+            changed = copy.deepcopy(matrix['observations'][0])
+            changed['samples_ref']['content_id'] = 'b'*64
+            with self.assertRaisesRegex(ValueError, 'source_missing'):
+                context.resolve(changed, .001)
+            context.close()
+            with self.assertRaisesRegex(ValueError, 'context_closed'):
+                context.resolve(matrix['observations'][0], .001)
+
+    def test_missing_and_duplicate_source_declarations_refuse(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            _, packet, record, index, _ = proof_fixtures.RecordingProofSourceTest().fixture(root)
+            declaration = dict(container=record, index=index, maximum_index_bytes=1048576,
+                               content_ids=[packet['samples_ref']['content_id']])
+            with self.assertRaises(ValueError):
+                ProofContext(root, [declaration, declaration])
+            declaration['content_ids'] = ['b'*64]
+            with self.assertRaisesRegex(ValueError, 'object_missing'):
+                ProofContext(root, [declaration])
