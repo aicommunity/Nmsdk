@@ -122,3 +122,7 @@ collector/publisher. Native acceptance этого среза ещё не вып�
 ## Встроенный PostTune обучения
 
 Train с явной двоичной политикой передаёт собственный proof store и resolver во встроенную finalization, сохраняет индекс перед закрытием контейнера. Output capability привязывается после проверки исходного графа и до первого расчёта. Legacy и preflight сохраняют прежний путь. Компиляция и физическая приёмка этого подключения ещё требуются. Python-прогон p4: 120/120 без пропусков; см. RecordingPythonProofValidation-20261210-v3.json.
+
+## Чтение calibration matrices
+
+Добавлен явный Python-декодер native_calibration_matrix/schema2 с проверенным proof_source и независимыми duration из requests. Он возвращает ленивые строки общего observation API; существующие научные проверки и semantic SHA работают по восстановленным данным. audit_calibrated_state принимает schema2 при совпадении схем proof и matrices. Проверки новых изменений ещё предстоят; полноценная приёмка native calibrated package/schema2 остаётся обязательной. MSVC s1: 14/14 compile-only единиц исходной версии 14af35b9, не физический прогон и не проверка последующего Train подключения.

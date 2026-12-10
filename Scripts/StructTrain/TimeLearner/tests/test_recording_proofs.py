@@ -15,8 +15,9 @@ from ..trace_io import MAX_CHUNK, TraceError, TraceSessionWriter
 
 
 class RecordingProofSourceTest(unittest.TestCase):
-    def fixture(self, root, *, wide=False, bad_context=False, duplicate=False):
+    def fixture(self, root, *, wide=False, bad_context=False, duplicate=False, trial_id="trial"):
         legacy, _ = _fixtures.RecordedObservationTest().fixture(root)
+        legacy['trial_id'] = trial_id
         legacy['begin'] = -0.
         legacy['pattern_isi'][0] = -0.
         legacy['stimulus_times'][0] = -0.
