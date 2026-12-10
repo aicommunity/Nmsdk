@@ -1,0 +1,1822 @@
+{
+  "cases": [
+    {
+      "actual_parameters": [
+        {
+          "length": 199,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 199,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 27,
+          "resistance": 86000000,
+          "synapses": 2
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "bound_comparisons": [
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 199,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 0,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 199,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 1,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 27,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 2,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 2,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        }
+      ],
+      "model_epoch": 11,
+      "model_revision": "a75b16a7fefb102505457b1d1ef6e8c50baea9a7cf2b4af939d77c1bd3f93d04",
+      "normalization": "Ns",
+      "original_certificate_present": false,
+      "reason": "composite_train_assignment_clipped;omission_group_closed",
+      "receiver_capacity_pf": 1000,
+      "search": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "n0_candidate_repeats": 2,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "source": {
+        "path": "/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Work/historical-input-cache/historical-branch-ns-original-pair-20261207-a2/source/source-cold-pair/asymrm_c1nf/train/native/train_stopped_state.json",
+        "sha256": "e23ce591bae7f9f804a1d65c38bea8a392835aad35af0ad58d844d4604b390da",
+        "size": 163495410
+      },
+      "terminal": {},
+      "topology": "Branch",
+      "training_outcome": "invalid_observation"
+    },
+    {
+      "actual_parameters": [
+        {
+          "length": 241,
+          "resistance": 86000000,
+          "synapses": 12
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "bound_comparisons": [
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 241,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 0,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 12,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 1,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 2,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        }
+      ],
+      "model_epoch": 24,
+      "model_revision": "d8f99bc81cfc58a0e0ed2e5bbb6bdf321d0216f534e59b5eb154a794b1be5d98",
+      "normalization": "Ns",
+      "original_certificate_present": false,
+      "reason": "maximum_sweeps_exhausted",
+      "receiver_capacity_pf": 250,
+      "search": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "n0_candidate_repeats": 2,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "source": {
+        "path": "/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Work/historical-input-cache/historical-branch-ns-original-pair-20261207-a2/source/source-cold-pair/tau_h0_cquarter/train/native/train_stopped_state.json",
+        "sha256": "510ea33ee3c2467c28285459d2fcadc325c66934d22a279d2701b94922817aab",
+        "size": 530437832
+      },
+      "terminal": {
+        "actual_model_epoch": 24,
+        "fresh_all_input_verification": false,
+        "reason": "",
+        "search_terminal_epoch": 24,
+        "status": "already_current",
+        "stopped_outcome": "budget_exhausted",
+        "stopped_reason": "maximum_sweeps_exhausted",
+        "wall_seconds": 3.013287399895489
+      },
+      "topology": "Branch",
+      "training_outcome": "budget_exhausted"
+    },
+    {
+      "actual_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "bound_comparisons": [
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 0,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 1,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 2,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        }
+      ],
+      "model_epoch": 24,
+      "model_revision": "f9efc2e139d651bb3980bca432fa901ee4bfb91fdf7deb385d7d255fd54f3b1c",
+      "normalization": "Rs",
+      "original_certificate_present": false,
+      "reason": "maximum_sweeps_exhausted",
+      "receiver_capacity_pf": 1000,
+      "search": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "source": {
+        "path": "/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data/historical-input-cache/historical-branch-rs-base-pair-20261207-a1/source/source-0/asymrm_c1nf/train/native/train_stopped_state.json",
+        "sha256": "aa3586d5d9e74426f2dc8eeb37c7aae16f1a66e9c06fc91955cd6e71e8e7fcd2",
+        "size": 107773992
+      },
+      "terminal": {
+        "actual_model_epoch": 24,
+        "fresh_all_input_verification": false,
+        "reason": "",
+        "search_terminal_epoch": 24,
+        "status": "already_current",
+        "stopped_outcome": "budget_exhausted",
+        "stopped_reason": "maximum_sweeps_exhausted",
+        "wall_seconds": 0.3348996667191386
+      },
+      "topology": "Branch",
+      "training_outcome": "budget_exhausted"
+    },
+    {
+      "actual_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "bound_comparisons": [
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 0,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 1,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 2,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        }
+      ],
+      "model_epoch": 24,
+      "model_revision": "46d65cf4e06a4202c6a0a47663fbf5cd8959fa0e01cfe18f407142eb4e850adc",
+      "normalization": "Rs",
+      "original_certificate_present": false,
+      "reason": "maximum_sweeps_exhausted",
+      "receiver_capacity_pf": 250,
+      "search": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "source": {
+        "path": "/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data/historical-input-cache/historical-branch-rs-base-pair-20261207-a1/source/source-0/tau_h0_cquarter/train/native/train_stopped_state.json",
+        "sha256": "8d856c30610164289e66ad70091096d2d301b384fba4f177c763347488603df6",
+        "size": 113171270
+      },
+      "terminal": {
+        "actual_model_epoch": 24,
+        "fresh_all_input_verification": false,
+        "reason": "",
+        "search_terminal_epoch": 24,
+        "status": "already_current",
+        "stopped_outcome": "budget_exhausted",
+        "stopped_reason": "maximum_sweeps_exhausted",
+        "wall_seconds": 0.34659164771437645
+      },
+      "topology": "Branch",
+      "training_outcome": "budget_exhausted"
+    },
+    {
+      "actual_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 26,
+          "resistance": 86000000,
+          "synapses": 4
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "bound_comparisons": [
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 0,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 1,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 26,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 2,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 4,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        }
+      ],
+      "model_epoch": 24,
+      "model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+      "normalization": "Ns",
+      "original_certificate_present": false,
+      "reason": "maximum_sweeps_exhausted",
+      "receiver_capacity_pf": 1000,
+      "search": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "n0_candidate_repeats": 2,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "source": {
+        "path": "/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data/historical-input-cache/historical-classic-ns-20261207-a1/source/source-0/asymrm_c1nf/train/native/train_stopped_state.json",
+        "sha256": "056007ea0b18d975760e2b2b27257557f40b77636fdee524589c9d51e4974be5",
+        "size": 454258706
+      },
+      "terminal": {
+        "actual_model_epoch": 24,
+        "fresh_all_input_verification": false,
+        "reason": "",
+        "search_terminal_epoch": 24,
+        "status": "already_current",
+        "stopped_outcome": "budget_exhausted",
+        "stopped_reason": "maximum_sweeps_exhausted",
+        "wall_seconds": 0.6846453319303691
+      },
+      "topology": "Classic",
+      "training_outcome": "budget_exhausted"
+    },
+    {
+      "actual_parameters": [
+        {
+          "length": 241,
+          "resistance": 86000000,
+          "synapses": 12
+        },
+        {
+          "length": 201,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "bound_comparisons": [
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 241,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 0,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 12,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 201,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 1,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 2,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 128,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        }
+      ],
+      "model_epoch": 13,
+      "model_revision": "dcaae72e34416846ffe52164a47c6e440737da7ab9c6f2abef988a5c4b937eb3",
+      "normalization": "Ns",
+      "original_certificate_present": false,
+      "reason": "native_training_time_budget_exhausted",
+      "receiver_capacity_pf": 250,
+      "search": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 128,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "n0_candidate_repeats": 2,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "source": {
+        "path": "/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data/historical-input-cache/historical-classic-ns-20261207-a1/source/source-0/tau_h0_cquarter/train/native/train_stopped_state.json",
+        "sha256": "f37a3e05e3d80da6ec51354f6fe9574a41a7e0a9e51bd6c4a3df0b66f372d66d",
+        "size": 747746706
+      },
+      "terminal": {
+        "actual_model_epoch": 13,
+        "fresh_all_input_verification": false,
+        "reason": "",
+        "search_terminal_epoch": 12,
+        "status": "restored",
+        "stopped_outcome": "budget_exhausted",
+        "stopped_reason": "native_training_time_budget_exhausted",
+        "wall_seconds": 12.298571205232292
+      },
+      "topology": "Classic",
+      "training_outcome": "budget_exhausted"
+    },
+    {
+      "actual_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 45,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "bound_comparisons": [
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 0,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 45,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 1,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": true,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 2,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        }
+      ],
+      "model_epoch": 12,
+      "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+      "normalization": "Rs",
+      "original_certificate_present": false,
+      "reason": "rejected_candidate_window:ambiguous",
+      "receiver_capacity_pf": 1000,
+      "search": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "source": {
+        "path": "/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data/historical-input-cache/historical-classic-rs-20261207-a1/source/source-0/asymrm_c1nf/train/native/train_stopped_state.json",
+        "sha256": "0fdd4df503b99de003beab28e70503570f0162089b652cfa2a403e3c50a1bb22",
+        "size": 144643601
+      },
+      "terminal": {},
+      "topology": "Classic",
+      "training_outcome": "invalid_observation"
+    },
+    {
+      "actual_parameters": [
+        {
+          "length": 241,
+          "resistance": 8090169.943749473,
+          "synapses": 1
+        },
+        {
+          "length": 201,
+          "resistance": 8090169.943749473,
+          "synapses": 1
+        },
+        {
+          "length": 121,
+          "resistance": 8090169.943749473,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "bound_comparisons": [
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 241,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 0,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 8090169.943749473,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 0,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 201,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 1,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 8090169.943749473,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 1,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 256,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 121,
+          "within_bounds": true
+        },
+        {
+          "at_lower": false,
+          "at_upper": false,
+          "fixed": false,
+          "input_index": 2,
+          "maximum": 86000000,
+          "minimum": 1000000,
+          "parameter": "resistance",
+          "value": 8090169.943749473,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 2,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "length",
+          "value": 1,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 86000000,
+          "minimum": 86000000,
+          "parameter": "resistance",
+          "value": 86000000,
+          "within_bounds": true
+        },
+        {
+          "at_lower": true,
+          "at_upper": true,
+          "fixed": true,
+          "input_index": 3,
+          "maximum": 1,
+          "minimum": 1,
+          "parameter": "synapses",
+          "value": 1,
+          "within_bounds": true
+        }
+      ],
+      "model_epoch": 25,
+      "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+      "normalization": "Rs",
+      "original_certificate_present": false,
+      "reason": "maximum_sweeps_exhausted",
+      "receiver_capacity_pf": 250,
+      "search": {
+        "bounds": [
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 256,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 1000000,
+            "minimum_synapses": 1
+          },
+          {
+            "maximum_length": 1,
+            "maximum_resistance": 86000000,
+            "maximum_synapses": 1,
+            "minimum_length": 1,
+            "minimum_resistance": 86000000,
+            "minimum_synapses": 1
+          }
+        ],
+        "maximum_candidates_per_input": 8,
+        "maximum_edits": 1280,
+        "maximum_invalid_observations": 4,
+        "maximum_probes": 160,
+        "maximum_sweeps": 1,
+        "resistance_subdivision_depth": 8,
+        "tolerances": {
+          "amplitude_absolute": 1e-05,
+          "amplitude_relative": 0,
+          "sync": 0.02
+        }
+      },
+      "source": {
+        "path": "/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data/historical-input-cache/historical-classic-rs-20261207-a1/source/source-0/tau_h0_cquarter/train/native/train_stopped_state.json",
+        "sha256": "3a93c05a5bf146eed8b28913cdd2ce1d7dffec955c5b3a0792f5b8fe27c7551b",
+        "size": 1085853098
+      },
+      "terminal": {
+        "actual_model_epoch": 25,
+        "fresh_all_input_verification": false,
+        "reason": "",
+        "search_terminal_epoch": 24,
+        "status": "restored",
+        "stopped_outcome": "budget_exhausted",
+        "stopped_reason": "maximum_sweeps_exhausted",
+        "wall_seconds": 10.675252017565072
+      },
+      "topology": "Classic",
+      "training_outcome": "budget_exhausted"
+    }
+  ],
+  "execution": "completed",
+  "kind": "dendr_timelearner2_historical_stop_bounds",
+  "native_model_calls": 0,
+  "original_Train_kernel_freshly_reattested": false,
+  "recognition_models_changed": false,
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "validity": "valid"
+}
