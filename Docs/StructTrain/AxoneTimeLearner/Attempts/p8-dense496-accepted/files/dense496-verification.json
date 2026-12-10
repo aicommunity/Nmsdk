@@ -1,0 +1,37 @@
+{
+  "Cal_or_export_read": false,
+  "actual_output_fault_controls": [
+    "wrong_receiver_header",
+    "wrong_actual_source_ticks",
+    "wrong_stored_sha256",
+    "wrong_raw_sha256",
+    "truncated_primary_frame",
+    "changed_stored_source_event_peak"
+  ],
+  "actual_window": "train0",
+  "compiler_executed": false,
+  "complete": true,
+  "controls_run": 6,
+  "dense_scalars": 450015,
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "native_frame_comparison_qualified": false,
+  "native_replayed": false,
+  "physical_images_read": true,
+  "probe_valid": true,
+  "producer_bin": "f45c5f60d6f3e7258a7cd0ae114c528994ac173b",
+  "producer_root": "4976423141b08a741d6a1e03dfe5e01c2d7a365a",
+  "reading": {
+    "bytes": 4442,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dense496-window0-01\\actual-window-reading.json",
+    "sha256": "1b1241ac6bb1a85ab64e47be52ae99cb3473cbbcc40a89f93c3b67d1388ef072"
+  },
+  "receiver_ids": [
+    "R01"
+  ],
+  "samples": 30001,
+  "source_and_terminal_events_reconstructed": true,
+  "whole_parent_accepted": false,
+  "whole_training_protocol_read": false
+}

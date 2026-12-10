@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_scientific495_source",
+  "schema_version": 1,
+  "root_commit": "5a0cccbb5efd6127980d46fd1c8251dd3cc16331",
+  "bin_commit": "71552f5a8b3208633f0a55bb743f0ce401e792d2",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-first-scientific495-TrainCal-v1.json",
+  "files": [
+    {
+      "sha256": "b9d42fd9ee07e1da81c175c98cddcd81b680eb67d67bfc313a5a2d356a3e2529",
+      "name": "run-first-traincal495.py",
+      "bytes": 18302,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-scientific495/run-first-traincal495.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 44578,
+      "sha256": "bf26407229815cd080add70afb7b9d05a325ecab494d2897167d7edbe897bb51",
+      "finite_named_files": 2,
+      "descendant_trees": 5,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21239,
+      "sha256": "4ac868d633c8f2fd34643ef38609f814108823e265013b078c771208432aa703",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-first-traincal495.py",
+    "bytes": 18302,
+    "sha256": "b9d42fd9ee07e1da81c175c98cddcd81b680eb67d67bfc313a5a2d356a3e2529"
+  }
+}
