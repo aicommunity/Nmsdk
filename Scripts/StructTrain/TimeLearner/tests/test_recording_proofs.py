@@ -186,3 +186,24 @@ class RecordingProofSourceTest(unittest.TestCase):
             with job_proof_source(empty,input_source=foreign) as context:
                 self.assertIs(context,foreign)
             self.assertEqual(foreign.resolve(pb,duration),b)
+
+    def test_evaluation_loader_binds_content_rows_to_declared_trial_duration(self):
+        from ..recognition_metrics import load_evaluation
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);legacy,packet,record,index,duration=self.fixture(root)
+            (root/'trial.json').write_text(json.dumps(packet),encoding='utf-8')
+            trial={**{k:legacy[k] for k in ('trial_id','sample_id','label','pattern_hash','reset_policy')},
+                   'presentation_index':0,'duration':duration,'observation':'trial.json'}
+            design=dict(kind='timelearner_recognition_evaluation_spec',schema_version=1,
+                        run_id=legacy['run_id'],model_revision=legacy['model_before'],
+                        coverage_policy='per_trial_windows',criterion={},trials=[trial])
+            path=root/'evaluation.json';path.write_text(json.dumps(design),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'proof_source_required'):load_evaluation(path)
+            with ProofSource(root,record,index,maximum_index_bytes=1048576) as source:
+                spec,observations=load_evaluation(path,proof_source=source)
+                self.assertEqual(spec,design)
+                self.assertEqual(observations,[legacy])
+                trial['duration']*=2
+                path.write_text(json.dumps(design),encoding='utf-8')
+                with self.assertRaisesRegex(ValueError,'semantics_changed'):
+                    load_evaluation(path,proof_source=source)

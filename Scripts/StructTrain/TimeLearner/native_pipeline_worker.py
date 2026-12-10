@@ -463,7 +463,7 @@ def _audit_execution_in_scope(mode,directory,job,source_case=None,*,historical_e
             from .recognition_metrics import load_diagnostic_evaluation, score_diagnostic_recognition_evaluation
             metrics = score_diagnostic_recognition_evaluation(*load_diagnostic_evaluation(directory/"evaluation.json"), model, source_case)
         else:
-            metrics = score_recognition_evaluation(*load_evaluation(directory/"evaluation.json"), model, proof_source=proof_source)
+            metrics = score_recognition_evaluation(*load_evaluation(directory/"evaluation.json", proof_source=proof_source), model, proof_source=proof_source)
         require(metrics["validity"] == "valid", "pipeline_evaluation_invalid")
     return {"frozen_model_verified": True, **({"diagnostic_only": True, "source_diagnostic_audit": diagnostic_audit} if diagnostic else {}),
             **({"data_only": True, "source_training_evidence_checked": False} if physical_data else {}),

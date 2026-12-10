@@ -245,13 +245,13 @@ def score_threshold_candidate(spec, observations, package):
     return _score_recognition(spec, observations, package, calibration_probe=True)
 
 
-def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_data=False):
+def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_data=False, proof_source=None):
     from .artifact_context import artifact_scope
     with artifact_scope(path):
-        return _load_evaluation_in_scope(path,diagnostic=diagnostic,missing=missing,physical_data=physical_data)
+        return _load_evaluation_in_scope(path,diagnostic=diagnostic,missing=missing,physical_data=physical_data,proof_source=proof_source)
 
 
-def _load_evaluation_in_scope(path,*,diagnostic=False,missing=None,physical_data=False):
+def _load_evaluation_in_scope(path,*,diagnostic=False,missing=None,physical_data=False,proof_source=None):
     spec = load(path)
     extra = {"data_only", "source_boundary"} if physical_data else {"diagnostic_only", "source_stopped_sha256", "training_outcome"} if diagnostic else set()
     kind = "timelearner_physical_model_data_evaluation_spec" if physical_data else "timelearner_diagnostic_recognition_evaluation_spec" if diagnostic else "timelearner_recognition_evaluation_spec"
@@ -273,12 +273,13 @@ def _load_evaluation_in_scope(path,*,diagnostic=False,missing=None,physical_data
             missing.append(trial["trial_id"])
             continue
         from .recording_observations import load_recorded_observation
-        observations.append(load_recorded_observation(actual, verified=verified_recordings))
+        observations.append(load_recorded_observation(actual, verified=verified_recordings,
+                            proof_source=proof_source, request_duration=trial.get('duration')))
     return spec, observations
 
 
-def load_evaluation(path: Path):
-    return _load_evaluation(path)
+def load_evaluation(path: Path, *, proof_source=None):
+    return _load_evaluation(path, proof_source=proof_source)
 
 
 def load_physical_model_data_evaluation(path: Path):
