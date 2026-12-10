@@ -6,6 +6,7 @@
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QCryptographicHash>
 #include <cmath>
 #include <cstdlib>
@@ -56,8 +57,10 @@ QJsonObject PlaySource(const QJsonObject& pattern,unsigned frequency,bool contin
     generator->Amplitude=1.;generator->PulseLength=.001;generator->FrequencyDeviation=0.;
     const auto origin=core.environment->GetTime().GetTime();
     CheckSource(origin==expectedOrigin,"source_reset_changed_global_clock");
-    bool wasHigh=false;QJsonArray edges,pulses;int highSamples=0;
-    std::ostringstream csv;csv.imbue(std::locale::classic());csv<<std::setprecision(17)<<"tick,relative_time_s,stimulus\n";
+    bool wasHigh=false;QJsonArray edges,pulses,firings;int highSamples=0,totalHigh=0;
+    double previousEnd=0.;
+    std::ostringstream csv;csv.imbue(std::locale::classic());
+    csv<<std::setprecision(17)<<"tick,relative_time_s,stimulus,one_shot_end_time_s,next_spike_index\n";
     const unsigned endTick=frequency*3/2;
     for(unsigned tick=0;tick<=endTick;++tick)
     {
@@ -69,23 +72,37 @@ QJsonObject PlaySource(const QJsonObject& pattern,unsigned frequency,bool contin
         const double value=generator->Output(0,0);
         CheckSource(std::isfinite(value) && (value==0. || value==1.),"source_output_not_unit_rectangular_pulse");
         const bool high=value>0.;
+        const double end=dataset->GetOneShotEndTime(0);
+        const int next=dataset->GetNextSpikeIndex(0);
+        CheckSource(std::isfinite(end) && end>=0. && next>=0 && next<=4,"source_invalid_playback_readback");
+        if(end>0. && end!=previousEnd){
+            CheckSource(next==firings.size() && high,"source_firing_index_or_output_disagrees");
+            firings.append(int(tick));
+        }
         if(high && !wasHigh){edges.append(int(tick));highSamples=0;}
-        if(high)++highSamples;
+        if(high){++highSamples;++totalHigh;}
         if(!high && wasHigh)pulses.append(highSamples);
-        csv<<tick<<','<<double(elapsed)/1e6<<','<<value<<'\n';wasHigh=high;
+        csv<<tick<<','<<double(elapsed)/1e6<<','<<value<<','<<end<<','<<next<<'\n';
+        wasHigh=high;previousEnd=end;
         core.environment->IncreaseModelTimeByStep();
     }
-    CheckSource(!wasHigh && edges.size()==4 && pulses.size()==4,"source_incomplete_or_repeated_packet");
-    for(const auto& width:pulses)CheckSource(width.toInt()==int(frequency/1000),"source_pulse_width_changed");
-    CheckSource(dataset->WasPlaybackHandledBeforeChildren(),"source_unaccepted_playback_order");
-    CheckSource(model->GetNumComponents()==1,"source_only_graph_contains_extra_component");
     const auto stem=QString("source-%1").arg(index,3,10,QChar('0'));
     const auto trace=QByteArray::fromStdString(csv.str());WriteSource(directory+"/"+stem+".csv",trace);
     QJsonObject result{{"id",pattern["id"]},{"isi_s",isi},{"actual_onset_ticks",edges},
+        {"actual_pulse_start_ticks",firings},{"total_high_sample_count",totalHigh},
+        {"adjacent_pulses_form_continuous_high_segment",edges.size()<firings.size()},
         {"pulse_high_sample_counts",pulses},{"sample_count",int(endTick+1)},
         {"origin_microseconds",QString::number(qulonglong(origin))},{"trace",stem+".csv"},
         {"trace_bytes",trace.size()},{"trace_sha256",QString::fromLatin1(QCryptographicHash::hash(trace,QCryptographicHash::Sha256).toHex())},
         {"playback_phase","before_children"},{"source_graph_components",1},{"neuron_instantiated",false}};
+    // Preserve the actual window even if an assertion fails. Four scheduled
+    // one-shots may form fewer rising edges when adjacent on the coarse grid.
+    WriteSource(directory+"/"+stem+".json",QJsonDocument(result).toJson());
+    CheckSource(!wasHigh && firings.size()==4 && dataset->GetNextSpikeIndex(0)==4 &&
+        totalHigh==4*int(frequency/1000) && edges.size()==pulses.size(),"source_incomplete_or_repeated_packet");
+    for(const auto& width:pulses)CheckSource(width.toInt()>0 && width.toInt()%int(frequency/1000)==0,"source_pulse_width_changed");
+    CheckSource(dataset->WasPlaybackHandledBeforeChildren(),"source_unaccepted_playback_order");
+    CheckSource(model->GetNumComponents()==1,"source_only_graph_contains_extra_component");
     model->DelComponent("Dataset",false);dataset->Free();core.environment->DestroyModel();
     return result;
 }
@@ -125,7 +142,7 @@ TEST(DendrSourceOnly,DeclaredFiniteWindows)
             observations.append(PlaySource(pattern,unsigned(frequency),continuous,root,unsigned(i)));
         }
         WriteSource(root+"/source-observations.json",QJsonDocument(QJsonObject{
-            {"kind","dendr_timelearner2_source_observations"},{"schema_version",1},
+            {"kind","dendr_timelearner2_source_observations"},{"schema_version",2},
             {"request_sha256",QString::fromLatin1(QCryptographicHash::hash(raw,QCryptographicHash::Sha256).toHex())},
             {"frequency_hz",frequency},{"clock_policy",policy},{"stage",stage},
             {"nominal_span_ms",request["nominal_span_ms"]},{"complete",true},

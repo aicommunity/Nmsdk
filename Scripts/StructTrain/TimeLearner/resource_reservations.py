@@ -231,7 +231,7 @@ class Reservations:
         return dict(self._capacity) if self._capacity is not None else None
 
     def resize_idle_capacity(self, expected_capacity, capacity, *, reason):
-        """Change an idle schema2 ledger atomically, retaining its identity.
+        """Change an idle schema2/4 ledger atomically, retaining its identity.
 
         Every held lease blocks the change, including expired/dead owners.
         Callers must also verify closure of their recorded process groups.
@@ -239,9 +239,9 @@ class Reservations:
         transaction; open_existing clients read the new policy unchanged.
         No lease, deadline, resource path or recovery rule is modified.
         """
-        _require(self.schema == '2', 'reservation_capacity_resize_requires_schema2')
-        expected = _quantities(expected_capacity, capacity=True)
-        updated = _quantities(capacity, capacity=True)
+        _require(self.schema in ('2', '4'), 'reservation_capacity_resize_requires_schema2_or4')
+        expected = _quantities(expected_capacity, capacity=True, disk_only=self.disk_only)
+        updated = _quantities(capacity, capacity=True, disk_only=self.disk_only)
         _require(expected == self.capacity, 'reservation_capacity_resize_expected_mismatch')
         _require(updated != expected, 'reservation_capacity_resize_no_change')
         _require(type(reason) is str and 1 <= len(reason) <= 4096 and
