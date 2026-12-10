@@ -1,0 +1,73 @@
+"""Publish an already closed Elder gallery; never start models or renderers."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+
+def publish(source_job,job):
+    assert sys.platform=='linux'
+    for value in (source_job,job):
+        assert 0<len(value)<=180 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in value)
+    sys.dont_write_bytecode=True;base=Path('/home/user/dendr-timelearner2')
+    sys.path.insert(0,str(base/'sdk/elder-console-20261207-a1'))
+    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+    from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
+    from Scripts.StructTrain.TimeLearner.external_archive import store
+    from Scripts.StructTrain.TimeLearner.tree_primary_bundle import create,restore
+    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
+    from Scripts.StructTrain.TimeLearner.runtime import file_record
+    from Scripts.StructTrain.TimeLearner.native_evidence import load,require
+    controls=base/'controls'/source_job;source=base/'readbacks'/source_job;q=load(controls/'request.json')
+    unit=q['unit'] if q['unit'].endswith('.service') else q['unit']+'.service'
+    p=subprocess.run(['systemctl','--user','show',unit,'-p','MainPID','-p','ActiveState'],capture_output=True,text=True)
+    state=dict(line.split('=',1) for line in p.stdout.splitlines() if '=' in line)
+    require(state.get('MainPID','0')=='0' and state.get('ActiveState')=='inactive','gallery_producer_not_closed')
+    end=load(source/'terminal.json')
+    require(end['execution']=='completed' and end['validity']=='valid' and end['native_model_calls']==0 and
+        end['observations']==17 and end['renderer_invocations']==34,'gallery_not_complete')
+    ctx=ArchiveContext(Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',
+        q['archive_id'],q['storage_id'],'primary');root=ctx.checked()
+    output=base/'readbacks'/job;require(not output.exists(),'gallery_publication_new_attempt_required');output.mkdir()
+    host=Path('/home/user/timelearner-refactor')
+    main=Reservations.open_existing(host/'resource-reservations.sqlite3')
+    volume=Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3');m=d=None
+    try:
+        m=main.reserve('dtl2-'+job,[dict(path=str(source),access='read'),dict(path=str(output),access='write')],
+            ttl_seconds=1800,demands=dict(slots=1,memory_bytes=4*1024**3,disk_bytes=2*1024**3))
+        published=root/'runs'/job
+        d=volume.reserve('dtl2-'+job,[dict(path=str(p),access='write') for p in (root/'objects',published)],
+            ttl_seconds=1800,demands=dict(disk_bytes=1024**3))
+        expected={str(i)+'-'+kind for i in range(17) for kind in ('soma','lt_potential')}
+        require({p.name for p in (source/'figures').iterdir()}==expected,'gallery_extra_or_missing_batch')
+        for i in range(17):
+            digest=file_record(source/'prepared'/('sources-'+str(i)+'.json'))['sha256']
+            for kind in ('soma','lt_potential'):
+                path=source/'figures'/(str(i)+'-'+kind);manifest=load(path/'manifest.json')
+                require(manifest['sources_sha256']==digest and len(manifest['figures'])==1,'gallery_batch_source_mismatch')
+                def check(value):
+                    if isinstance(value,dict):
+                        if set(value)>={'name','bytes','sha256'}:
+                            relative=Path(value['name']);require(not relative.is_absolute() and '..' not in relative.parts,'gallery_manifest_path_scope')
+                            r=file_record(path/relative);require(r['size']==value['bytes'] and r['sha256']==value['sha256'],'gallery_manifest_file_changed')
+                        for item in value.values():check(item)
+                    elif isinstance(value,list):
+                        for item in value:check(item)
+                check(manifest)
+        packed=create({'figures':source/'figures','preparation':source/'prepared','controls':controls},output/'package',
+            maximum_files=4000,maximum_bytes=1024**3,allow_internal_file_aliases=True)
+        restored=restore(output/'package/result.json',output/'verified-restoration',restore_links=False);published.mkdir();refs={}
+        for logical in ['result.json','bundle/bundle.json','bundle/primary.tar.xz']:
+            ref=store(output/'package'/logical,ctx);refs[logical]=ref;p=published/(logical+'.archive.json');p.parent.mkdir(parents=True,exist_ok=True)
+            write_json_record(p,ref,output_root=published)
+        result=dict(kind='dendr_timelearner2_closed_gallery_publication',execution='completed',validity='valid',source_job=source_job,
+            observations=17,renderer_invocations=34,packing=packed,restoration=restored,references=refs,
+            manifest_files_and_batch_sources_verified=True,visually_reviewed=False,native_model_calls=0)
+        write_json_record(output/'result.json',result,output_root=output);ref=store(output/'result.json',ctx)
+        write_json_record(published/'publication.json.archive.json',ref,output_root=published);return ref
+    finally:
+        if d:volume.release(d['token'],note='Closed gallery retained and restored with byte verification')
+        if m:main.release(m['token'],note='Gallery readers and publication closed; no model calls')
+
+
+if __name__=='__main__':print(json.dumps(publish(*sys.argv[1:])))
