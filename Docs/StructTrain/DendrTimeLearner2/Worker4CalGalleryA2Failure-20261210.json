@@ -1,0 +1,20 @@
+{
+  "job_id": "cal-gallery-branch-ns25ms-b-worker4-20261210-a2",
+  "handle": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStatus": "1",
+    "ActiveState": "failed"
+  },
+  "failure": {
+    "automatic_retry": false,
+    "error": "UnboundLocalError(\"local variable 'explanation' referenced before assignment\")",
+    "native_model_calls": 0
+  },
+  "journal": "\u0434\u0435\u043a 10 20:24:09 GTX1660-Poly systemd[4344]: Started /home/user/dendr-timelearner2/python-environments/gallery-20261210-a1/bin/python -B /home/user/dendr-timelearner2/controls/cal-gallery-branch-ns25ms-b-worker4-20261210-a2/worker.py /home/user/dendr-timelearner2/controls/cal-gallery-branch-ns25ms-b-worker4-20261210-a2.\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]: Traceback (most recent call last):\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]:   File \"/home/user/dendr-timelearner2/controls/cal-gallery-branch-ns25ms-b-worker4-20261210-a2/worker.py\", line 103, in <module>\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]:     if __name__=='__main__':run(sys.argv[1])\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]:   File \"/home/user/dendr-timelearner2/controls/cal-gallery-branch-ns25ms-b-worker4-20261210-a2/worker.py\", line 88, in run\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]:     renderer.render(prepared/('sources-'+str(i)+'.json'),rendered/(str(i)+'-'+kind),channel_source=kind,\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]:   File \"/home/user/dendr-timelearner2/controls/cal-gallery-branch-ns25ms-b-worker4-20261210-a2/renderer.py\", line 465, in render\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]:     result['html_viewer']=_index(output,records,observation_root=root)\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]:   File \"/home/user/dendr-timelearner2/controls/cal-gallery-branch-ns25ms-b-worker4-20261210-a2/renderer.py\", line 98, in _index\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]:     explanation+=' \u0417\u0430\u0434\u0430\u043d\u043d\u044b\u0435 \u0438\u043d\u0442\u0435\u0440\u0432\u0430\u043b\u044b: '+declared+' \u043c\u0441; \u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u0438\u043d\u0442\u0435\u0440\u0432\u0430\u043b\u044b: '+measured+' \u043c\u0441.'\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly python[3847982]: UnboundLocalError: local variable 'explanation' referenced before assignment\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly systemd[4344]: dendr-timelearner2-cal-gallery-branch-ns25ms-b-worker4-20261210-a2.service: Main process exited, code=exited, status=1/FAILURE\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly systemd[4344]: dendr-timelearner2-cal-gallery-branch-ns25ms-b-worker4-20261210-a2.service: Failed with result 'exit-code'.\n\u0434\u0435\u043a 10 20:24:14 GTX1660-Poly systemd[4344]: dendr-timelearner2-cal-gallery-branch-ns25ms-b-worker4-20261210-a2.service: Consumed 5.286s CPU time.\n",
+  "kind": "dendr_timelearner2_failed_gallery_derivative",
+  "scientific_training_retry_consumed": false,
+  "source_Cal_recomputed": false,
+  "corrected_attempt": "cal-gallery-branch-ns25ms-b-worker4-20261210-a3",
+  "code_fix_commit": "7be64f0a36"
+}

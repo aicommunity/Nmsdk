@@ -1,0 +1,46 @@
+{
+  "job_id": "cal-gallery-branch-ns25ms-b-worker4-20261210-a1",
+  "request_sha256": "6252cc520c9a9e3f332b559e7410feac9625c0b55bba5deef3133d090fcfc2dc",
+  "source_phase": "characterisation",
+  "observations": 17,
+  "status": "prepared_not_launched",
+  "native_model_calls": 0,
+  "kind": "dendr_timelearner2_Worker4_Cal_gallery_packet_qualification",
+  "recorded_unix": 1796922482.724142,
+  "developer_checks": 10,
+  "actual_environment_qualified": true,
+  "actual_gallery_qualified": false,
+  "rejected_missing_or_forbidden_phases": [
+    {
+      "phase": "Test",
+      "rejected": true,
+      "error": "gallery_Worker4_only_Cal_phases",
+      "packet_created": false
+    },
+    {
+      "phase": "Historical",
+      "rejected": true,
+      "error": "gallery_Worker4_only_Cal_phases",
+      "packet_created": false
+    },
+    {
+      "phase": "ColdTarget",
+      "rejected": true,
+      "error": "gallery_Worker4_only_Cal_phases",
+      "packet_created": false
+    },
+    {
+      "phase": "candidate",
+      "rejected": true,
+      "error": "gallery_phase_requires_closed_Cal",
+      "packet_created": false
+    },
+    {
+      "phase": "confirmation",
+      "rejected": true,
+      "error": "gallery_phase_requires_closed_Cal",
+      "packet_created": false
+    }
+  ],
+  "publisher_sha256": "4d87a0f352fbac17de97bc0c1ee2857bfd1051154ae5c095f083d65bf0aa0c95"
+}
