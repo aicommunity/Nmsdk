@@ -10,6 +10,16 @@ import shutil
 import uuid
 
 
+def replica_root_for_host(host_root):
+    """Use each admitted executor's own Data4 mount; never invent an alias."""
+    roots={
+        Path('/home/user/timelearner-refactor'):Path('/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Data'),
+        Path('/media/user/Data/TimeLearnerRefactor'):Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Data'),
+        Path('/home/user/Nmsdk-experiments'):Path('/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Data')}
+    try:return roots[Path(host_root)]
+    except KeyError:raise ValueError('retire_unknown_executor_layout') from None
+
+
 def retire_closed(payload,q,output,end,primary_context,host_root,sdk):
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
@@ -20,7 +30,7 @@ def retire_closed(payload,q,output,end,primary_context,host_root,sdk):
     gib=1024**3;primary=primary_context.checked();job=q['job_id'];proof=output/'retirement.json'
     if proof.exists():return dict(state='derivatives_retired',proof=load(proof))
     require(output.resolve(strict=True)==output and output.name==job,'retire_output_alias_or_identity')
-    replica=ArchiveContext(Path('/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',
+    replica=ArchiveContext(replica_root_for_host(host_root),'dendr-timelearner2',
         primary_context.archive_id,payload['replica_storage_id'],'replica');replica.checked()
     require(replica.storage_id!=primary_context.storage_id,'retire_requires_distinct_replica')
     published=primary/'runs'/job

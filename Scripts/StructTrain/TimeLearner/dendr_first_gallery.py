@@ -14,6 +14,7 @@ def run(controls):
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+q['unit']+'.service')
     for name,sha in q['files'].items():assert hashlib.sha256((controls/name).read_bytes()).hexdigest()==sha
     sdk=base/'sdk/elder-console-20261207-a1';sys.path.insert(0,str(sdk))
+    from Scripts.StructTrain.TimeLearner.runtime import source_closure
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
     from Scripts.StructTrain.TimeLearner.external_archive import resolve,materialize,store
@@ -21,6 +22,7 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.native_evidence import load,require
     from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
     ctx=ArchiveContext(Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',q['archive_id'],q['storage_id'],'primary')
+    before=source_closure(sdk)
     root=ctx.checked();output=base/'readbacks'/q['job_id'];output.mkdir()
     main=Reservations.open_existing(host/'resource-reservations.sqlite3');volume=Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3')
     lease=disk=None
@@ -43,6 +45,7 @@ def run(controls):
         result=sys.modules['Scripts.StructTrain.TimeLearner.dendr_figure_sources'].prepare_phase(case,index,
             end['publication']['references']['bundle/primary.tar.xz'],'controller/cases/characterisation',prepared,group,main,lease)
         require(result['observations']==17,'first_gallery_requires_exact_seventeen')
+        write_json_record(prepared/'source-closure.json',before,output_root=prepared)
         rendered=output/'figures';rendered.mkdir();renderer=sys.modules['Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials']
         for i in range(17):
             for kind in ('soma','lt_potential'):
@@ -50,7 +53,8 @@ def run(controls):
                     decision_thresholds=load(prepared/'decision-thresholds.json') if kind=='lt_potential' else None,
                     shared_scales=load(prepared/(kind+'-scales.json')))
                 gc.collect();main.heartbeat(lease['token'],ttl_seconds=3600);volume.heartbeat(disk['token'],ttl_seconds=3600)
-        write_json_record(output/'terminal.json',dict(execution='completed',validity='valid',observations=17,
+        require(source_closure(sdk)==before,'gallery_SDK_changed')
+        write_json_record(output/'terminal.json',dict(source_closure=before,source_unchanged=True,execution='completed',validity='valid',observations=17,
             renderer_invocations=34,native_model_calls=0,visually_reviewed=False,archive_publication_pending=True),output_root=output)
     finally:
         if disk:volume.release(disk['token'],note='First-Cal figure generation closed; source archive unchanged')
