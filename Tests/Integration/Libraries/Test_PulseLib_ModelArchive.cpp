@@ -4,6 +4,7 @@
 #include "TimeLearner/NativeCalibrationAssessment.h"
 #include "TimeLearner/NativeCalibrationProposal.h"
 #include "TimeLearner/NativeCalibratedState.h"
+#include "TimeLearner/NativeRecognitionRawContext.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseMembrane.h"
@@ -25,6 +26,7 @@
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
+#include <sstream>
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -285,11 +287,12 @@ TEST(NativeRecordingProofs, CompactMatrixRejectsMissingChangedAndWritableSources
     // Representation/import test only; no model calculation or fake certificate.
     struct Objects:NativeRecognitionProofStore,NativeRecognitionProofResolver {
         std::map<QString,std::vector<NativeRecognitionTrialSample>> rows;
-        std::map<QString,NativeRecognitionTrialObservation> contexts;
+        std::map<QString,std::string> contexts;
         bool writable=false;
         bool corruptContext=false;
         QJsonObject Store(const NativeRecognitionTrialObservation& o) override {
-            const auto id=NativeRecognitionContentId(o);contexts[id]=o;NativeRecognitionSampleCursor cursor(o);
+            const auto id=NativeRecognitionContentId(o);std::ostringstream context;
+            WriteNativeRecognitionRawContext(o,context);contexts[id]=context.str();NativeRecognitionSampleCursor cursor(o);
             auto& target=rows[id];target.clear();while(const auto* s=cursor.Next())target.push_back(*s);
             return {{"kind","nmsdk_recorded_recognition_samples"},{"schema_version",2},{"content_id",id}};
         }
@@ -310,10 +313,8 @@ TEST(NativeRecordingProofs, CompactMatrixRejectsMissingChangedAndWritableSources
             return binding;
         }
         void RestoreRawContext(NativeRecognitionTrialObservation& o) override {
-            const auto& source=contexts.at(NativeRecognitionReferenceContentId(o.request.recording->reference));
-            o.request.pattern=source.request.pattern;o.request.duration=source.request.duration;
-            o.begin=source.begin;o.end=source.end;o.closedAt=source.closedAt;o.frequencyHz=source.frequencyHz;
-            o.stimulusTimes=source.stimulusTimes;o.spikeTimes=source.spikeTimes;
+            std::istringstream source(contexts.at(NativeRecognitionReferenceContentId(o.request.recording->reference)));
+            RestoreNativeRecognitionRawContext(o,source);
             if(corruptContext)o.end+=.1;
         }
     } objects;

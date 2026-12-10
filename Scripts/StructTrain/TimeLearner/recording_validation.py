@@ -19,6 +19,11 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--ctest-junit',type=Path,required=True)
+    parser.add_argument('--cpp-profile',choices=('legacy12','portable13'),default='legacy12')
+    parser.add_argument('--contract-build',type=Path,
+                        help='Explicit read-only binary directory; defaults to the JUnit parent')
+    parser.add_argument('--cpp-source-root',type=Path,
+                        help='Frozen C++ source tree when the Python controller is a separate projection')
     args=parser.parse_args(argv)
     suite=unittest.defaultTestLoader.loadTestsFromNames([
         'Scripts.StructTrain.TimeLearner.tests.'+name for name in MODULES])
@@ -34,17 +39,20 @@ def main(argv=None):
     cpp=[dict(id=t.attrib['name'],status=t.attrib.get('status'),
               failures=[x.text for x in t.findall('failure')],errors=[x.text for x in t.findall('error')],
               skipped=[x.text for x in t.findall('skipped')]) for t in xml.iter('testcase')]
-    cpp_ok=len(cpp)==len(CPP_TESTS) and {r['id'] for r in cpp}==CPP_TESTS and all(
+    expected_cpp=CPP_TESTS | ({'recording_compact_matrix'} if args.cpp_profile=='portable13' else set())
+    cpp_ok=len(cpp)==len(expected_cpp) and {r['id'] for r in cpp}==expected_cpp and all(
         r['status']=='run' and not r['failures'] and not r['errors'] and not r['skipped'] for r in cpp)
-    build=args.ctest_junit.resolve(strict=True).parent
+    build=args.contract_build.resolve(strict=True) if args.contract_build else args.ctest_junit.resolve(strict=True).parent
     binaries=[]
-    for name in ('recording_contract','recording_model_store','recording_recognition_reader'):
+    binary_names=('recording_contract','recording_model_store','recording_recognition_reader')
+    if args.cpp_profile=='portable13':binary_names+=('recording_compact_matrix',)
+    for name in binary_names:
         candidates=[p for p in (build/name,build/(name+'.exe'),build/'Release'/(name+'.exe')) if p.is_file()]
         if len(candidates)!=1:
             raise RuntimeError('recording_validation_binary_missing_or_ambiguous:'+name)
         binary=candidates[0]
         binaries.append(dict(name=name,bytes=binary.stat().st_size,sha256=hashlib.sha256(binary.read_bytes()).hexdigest()))
-    root=Path(__file__).resolve().parents[3]
+    root=args.cpp_source_root.resolve(strict=True) if args.cpp_source_root else Path(__file__).resolve().parents[3]
     cpp_sources=list((root/'Rdk/Core/Utilities/Recording').glob('*'))
     cpp_sources+=list((root/'Rdk/Tests/Recording').glob('*.cpp'))
     cpp_sources+=list((root/'App/NeuroModelerConsole').glob('TimeLearner*.h'))
@@ -57,15 +65,28 @@ def main(argv=None):
         'ModelIdentity.h','ModelIdentity.cpp','NativeRecognitionTrial.h','NativeRecognitionTrial.cpp',
         'NativeRecognitionObservationValidation.cpp','NativeCalibrationAssessment.cpp',
         'NativeCalibrationProposal.cpp','NativeCalibratedState.cpp')]
+    if args.cpp_profile=='portable13':
+        required=[root/'Rdk/Core/Utilities/Recording/DiskRecordMap.h',
+                  root/'Rdk/Tests/Recording/CMakeLists.txt',
+                  root/'Rdk/Tests/Recording/compact_matrix_contract.cpp']
+        required += [root/'Libraries/Nmsdk-PulseLib/Core/TimeLearner'/name for name in (
+            'NativeRecognitionContentIdentity.h','NativeRecognitionRawContext.h','NativeRecognitionProofResolver.h',
+            'NativeCalibratedState.h','NativeRecognitionState.h','NativeRecognitionState.cpp',
+            'NativeRecognitionOwner.h','NativeRecognitionTransactionScope.h',
+            'NativeThresholdCalibrationTransaction.h','NativePostTuneTransaction.h')]
+        missing=[str(p) for p in required if not p.is_file()]
+        if missing:raise RuntimeError('recording_validation_source_incomplete:'+','.join(missing))
+        cpp_sources+=required
     from .validation import package_fingerprint
     report=dict(kind='nmsdk_recording_technical_validation',schema_version=1,
         platform=platform.platform(),python_version=platform.python_version(),contract_binaries=binaries,
         python_package_fingerprint=package_fingerprint(),
+        cpp_source_root=str(root),
         cpp_sources=[dict(path=p.relative_to(root).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
-                     for p in sorted(cpp_sources) if p.is_file()],
+                     for p in sorted(set(cpp_sources)) if p.is_file()],
         python=dict(test_ids=names,testsRun=result.testsRun,skipped=[(t.id(),reason) for t,reason in result.skipped],
                     failures=[(t.id(),reason) for t,reason in result.failures],errors=[(t.id(),reason) for t,reason in result.errors]),
-        cpp=dict(test_ids=cpp,testsRun=len(cpp),junit_sha256=hashlib.sha256(raw).hexdigest()),
+        cpp=dict(profile=args.cpp_profile,test_ids=cpp,testsRun=len(cpp),junit_sha256=hashlib.sha256(raw).hexdigest()),
         passed=result.wasSuccessful() and not result.skipped and cpp_ok,
         native_regression_acceptance=False,scientific_verdict=None,
         code=[dict(path=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest())

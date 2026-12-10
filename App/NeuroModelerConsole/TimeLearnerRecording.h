@@ -96,13 +96,17 @@ public:
         if(found!=clients.end())clients.erase(found);
         client.DetachRecordingSession();
     }
+    QJsonObject WriteMemberStream(const QString& name,std::istream& source,std::uint64_t bytes,
+        const QString& sha,const QString& sourceStatus="stored") {
+        Boundary([&] {
+            Require(!closed,"recording_already_closed");Session().AppendArtifact(name,source,bytes,sha,sourceStatus);
+        });Check();
+        return {{"path",name},{"bytes",double(bytes)},{"sha256",sha}};
+    }
     QJsonObject WriteMember(const QString& name,const QByteArray& bytes,const QString& sourceStatus="stored") {
         const auto sha=QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());
-        Boundary([&] {
-            Require(!closed,"recording_already_closed");RecordingArrayInput buffer(bytes);std::istream source(&buffer);
-            Session().AppendArtifact(name,source,std::uint64_t(bytes.size()),sha,sourceStatus);
-        });Check();
-        return {{"path",name},{"bytes",double(bytes.size())},{"sha256",sha}};
+        RecordingArrayInput buffer(bytes);std::istream source(&buffer);
+        return WriteMemberStream(name,source,std::uint64_t(bytes.size()),sha,sourceStatus);
     }
     QJsonObject WriteMember(const QString& name,const QJsonObject& value,const QString& sourceStatus="stored") {
         return WriteMember(name,QJsonDocument(value).toJson(),sourceStatus);

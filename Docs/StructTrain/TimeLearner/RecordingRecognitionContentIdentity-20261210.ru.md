@@ -40,3 +40,20 @@ container/stream reference, signed zero, closure tamper, truncated stream.
 Golden payload 341 bytes, SHA-256
 `42330fc92a19c9f159b9bbcdbedf6965d75c84aae4ce576ed7e200abd8b29b60`.
 Запуск fixture на изменённых исходниках остаётся обязательным.
+
+## Raw context capsule payload
+
+`NativeRecognitionRawContext.h` содержит потоковый codec числовых metadata,
+которые JSON может нормализовать. Wire: 8 ASCII bytes `NMRCTX01`; uint64 LE
+pattern rows, cols, stimulusTimes count, spikeTimes count; затем binary64 LE
+duration, begin, end, closedAt, frequencyHz; row-major pattern и оба массива
+event times. Lengths проверяются против уже декодированных request/observation;
+reader ничего не выделяет и не меняет размеры по входным counts. Лишние bytes,
+неверный magic и обрезание отвергаются. Это payload для tiled Snapshot/capsule,
+а не дополнительный самостоятельный формат job.
+
+Reader восстанавливает только исходные bits. Его применение в resolver требует
+проверок semantic equality, binding, scientific validation и content ID.
+Fixture raw identity дополнен roundtrip контекста и отказами при обрезании,
+лишнем byte и неверной форме. Эти новые subcases ещё требуют исполнения;
+результат предыдущего frozen contract не распространяется на новые исходники.
