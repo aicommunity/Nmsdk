@@ -215,9 +215,14 @@ def run(controls, *, preflight=False):
             original_Train_changed=False,scientific_trains=0,scientific_verdict=None))
         monitor();packed=publication.publish_closed_tree({'controller':work},output/'package',published,materialized,
             context,maximum_files=3000,maximum_bytes=source_limit,maximum_archive_bytes=source_limit+16*1024**2)
+        group=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].lstrip('/')
+        parent_resources={name:(group/name).read_text() if (group/name).exists() else None
+            for name in ('memory.peak','cpu.stat','io.stat')}
+        require(parent_resources['memory.peak'] is not None,'Cal_controller_peak_missing')
         write(output/'terminal.json',dict(kind='dendr_timelearner2_Cal_phase_terminal',schema_version=1,
             execution='completed',validity='valid',condition_id=previous['condition_id'],frequency_hz=frequency,physical_windows=windows[0],
             calibration_success=calibrated,Test_launched=False,scientific_trains=0,publication=packed,
+            controller_resources=parent_resources,
             replica_publication='pending',scientific_verdict=None))
         retained={'terminal.json':output/'terminal.json','scientific-result.json':work/'result.json',
             'physical-model.json':selected_path}

@@ -18,7 +18,7 @@ def _member(index, name, reference):
 
 
 def comparison_row(context, *, training_terminal, training_result, Cal_terminal,
-                   Cal_result, frozen_model, phase_results):
+                   Cal_result, frozen_model, phase_results, allow_frequency_control=False):
     """Join retained, fully published Train and Cal results, never a Test file.
 
     phase_results maps each actually executed Cal phase to its independently
@@ -44,9 +44,13 @@ def comparison_row(context, *, training_terminal, training_result, Cal_terminal,
     cal_index = read(cal_end['publication']['references']['bundle/bundle.json'])
     _member(train_index, 'controller/result.json', training_result)
     _member(cal_index, 'controller/result.json', Cal_result)
+    primary_kinds = ('dendr_timelearner2_resource_pilot_result','dendr_timelearner2_condition_Train_result')
+    control_kinds = ('dendr_timelearner2_frequency_control_result','dendr_timelearner2_condition_frequency_control_result')
+    require(type(allow_frequency_control) is bool and train_end['kind'] in
+        primary_kinds + (control_kinds if allow_frequency_control else ()),
+        'variant_selection_Train_frequency_role')
     require(train['full_source_join_verified'] and train['scientific_trains'] == 1 and
         train['frequency_decision_before_cal_or_test'] and not train['calibration_or_test_executed'] and
-        train_end['kind'] in ('dendr_timelearner2_resource_pilot_result','dendr_timelearner2_condition_Train_result') and
         cal['primary_training_result'] == training_result and
         cal['condition_id'] == train['condition_id'] and cal['frequency_hz'] == train['frequency_hz'] and
         cal['source_training_converged'] == train['study_converged'] and not cal['Test_launched'],
@@ -54,12 +58,13 @@ def comparison_row(context, *, training_terminal, training_result, Cal_terminal,
     original = cal['original_source_model']
     require(any(record == dict(bytes=original['bytes'], sha256=original['sha256'])
         for record in train_index['members'].values()), 'variant_selection_original_graph_not_in_Train')
-    source = read(original); model = read(frozen_model); audit_physical_model_data(model, frozen=True)
+    source = read(original); model = read(frozen_model); audited = audit_physical_model_data(model, frozen=True)
     require(source['model_revision'] == train['actual_model_revision'] and
         model['model_revision'] == cal['selected_model_revision'] and
         model['source_solo_revision'] == train['actual_model_revision'] and
         cal['selected_frozen_model']['sha256'] == frozen_model['sha256'] and
-        cal['selected_frozen_model']['size'] == frozen_model['bytes'],
+        cal['selected_frozen_model']['size'] == frozen_model['bytes'] and
+        audited['effective_threshold'] == cal['selected_threshold'],
         'variant_selection_selected_graph_join')
     candidate = cal['threshold_proposal_status'] == 'candidate'
     selected_member = 'controller/cases/' + ('candidate-threshold' if candidate else 'conversion') + '/native/model.json'

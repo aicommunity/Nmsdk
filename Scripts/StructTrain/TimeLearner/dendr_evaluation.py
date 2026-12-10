@@ -177,3 +177,29 @@ def audit_cold_target(directory,job,corpus):
         model_revision=model['model_revision'],classification='TP' if hits else 'FN',early_spikes=early,
         window_spikes=hits,full_primary_checked=True,multilabel_criterion_assessed=False,
         native_process_attested=False,scientific_verdict=None)
+
+
+def replay_fingerprint(observation):
+    """Time-origin-independent full target trace, after its strict raw audit."""
+    o=observation;f=o['frequency_hz'];origin=number(o['begin'])
+    require(o['complete'] and o['valid'] and not o['censored'] and o['sample_id']=='matrix_0' and
+        o['label']=='target' and o['reset_policy']=='reset_per_trial' and f in (2000,20000),
+        'dendr_cold_replay_requires_complete_target')
+    def tick(value):
+        offset=number(value)-origin;n=round(offset*f)
+        require(equal(offset,n/f),'dendr_cold_replay_off_grid');return n
+    samples=[]
+    for sample in o['samples']:
+        row=dict(sample);row['time']=tick(row['time'])
+        for field in ('stimulus_history','spike_history'):row[field]=[tick(t) for t in row[field]]
+        samples.append(row)
+    return digest(dict(frequency_hz=f,samples=samples,duration_ticks=tick(o['end']),
+        stimulus_times=[tick(t) for t in o['stimulus_times']],spike_times=[tick(t) for t in o['spike_times']]))
+
+
+def compare_cold_replay(Test_directory,cold_directory):
+    first=replay_fingerprint(load(Path(Test_directory)/'trial-0.json'))
+    cold=replay_fingerprint(load(Path(cold_directory)/'trial-0.json'))
+    return dict(kind='dendr_timelearner2_cold_target_trace_comparison',schema_version=1,
+        Test_target_trace_fingerprint=first,cold_target_trace_fingerprint=cold,
+        identical_complete_target_trace=first==cold,extra_model_windows=0,scientific_verdict=None)
