@@ -63,6 +63,14 @@ def response_label(response, stimulus_times, spike_times):
     return labels[response]
 
 
+def _detail_heading(heading, threshold_note):
+    # A wrapped physical title can occupy more than one line. Keep its full
+    # interval inventory and the response label instead of slicing two lines.
+    return ([line for line in heading if line != threshold_note] +
+            ['Увеличение по зарегистрированным отсчётам'] +
+            ([threshold_note] if threshold_note else []))
+
+
 def _index(output, records, *, observation_root=None):
     from ..native_evidence import require
     output = Path(output).resolve(strict=True)
@@ -396,8 +404,12 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                 require(len(indices)>=2,'scientific_figure_native_detail_requires_samples')
                 local_rows=[[times[i],potentials[0][i],number(observation['samples'][i]['stimulus'])]
                             for i in indices]
-                detail,detail_axes=plt.subplots(1,2,figsize=(6.35,3.8),squeeze=False)
-                detail.subplots_adjust(left=.13,right=.94,bottom=.22,top=.66,wspace=.42)
+                detail_heading=_detail_heading(heading,threshold_note)
+                detail_extra=.22*max(0,len(detail_heading)-4)
+                detail_height=3.8+detail_extra
+                detail,detail_axes=plt.subplots(1,2,figsize=(6.35,detail_height),squeeze=False)
+                detail.subplots_adjust(left=.13,right=.94,bottom=.836/detail_height,
+                    top=1-(1.292+detail_extra)/detail_height,wspace=.42)
                 for column,axis in enumerate(detail_axes[0]):
                     axis.plot([r[0] for r in local_rows],[r[1] for r in local_rows],
                         color='#1756a9',linewidth=1.1,marker='o',markersize=3)
@@ -415,8 +427,7 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                         color='#df7b20',alpha=.65,linewidth=1)
                     stimulus_axis.set_ylim(0,1.25);stimulus_axis.set_yticks([0,1])
                     if column==1:stimulus_axis.set_ylabel('Входной импульс')
-                _checked_heading(detail,heading[:2]+['Увеличение по зарегистрированным отсчётам']+
-                                 ([threshold_note] if threshold_note else []),3.8)
+                _checked_heading(detail,detail_heading,detail_height)
                 detail_paths=[]
                 for suffix in ('png','svg'):
                     path=output/(row['id']+'-native-detail.'+suffix)

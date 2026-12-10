@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
-from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import physical_trial_title, _index
+from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import physical_trial_title, _index, _detail_heading
 from Scripts.StructTrain.TimeLearner.native_evidence import EvidenceError
 
 
@@ -66,3 +66,10 @@ class RecordedFigureIntervals(unittest.TestCase):
                     self.assertIn('Заданные интервалы: 4.16667; 8.33333; 12.5 мс',text)
                     self.assertIn('зарегистрированные интервалы: 4; 8.5; 12.5 мс',text)
                     self.assertEqual(record['sha256'],hashlib.sha256((output/'index.html').read_bytes()).hexdigest())
+
+    def test_native_detail_keeps_wrapped_title_response_and_single_threshold(self):
+        heading=['physical title line one','actual intervals line two','FN','threshold note']
+        self.assertEqual(_detail_heading(heading,'threshold note'),[
+            *heading[:3],'Увеличение по зарегистрированным отсчётам','threshold note'])
+        self.assertEqual(_detail_heading(heading[:3],None),[
+            *heading[:3],'Увеличение по зарегистрированным отсчётам'])
