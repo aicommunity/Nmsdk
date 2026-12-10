@@ -69,7 +69,7 @@ class RecordedFrames(list):
                     self.schemas[self.reference['stream']], self.packet, self.checksums)):
                 self.cache[index] = copy.deepcopy(sample)
                 for old in list(self.cache):
-                    if old < index-1:
+                    if old not in (index-1,index):
                         del self.cache[old]
                 yield sample
         require(_identity(self.path) == self.identity, 'recorded_container_changed')

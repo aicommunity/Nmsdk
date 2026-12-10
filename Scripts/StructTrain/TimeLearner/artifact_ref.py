@@ -101,11 +101,15 @@ class ArtifactResolver:
                     table.paths.database.execute('INSERT INTO schemas VALUES(?,?)',
                         (record['stream'],json.dumps(record['value'])))
                 elif record['kind']=='record' and record['type']==3:
+                    table.frames.begin_trial(record['trial'])
                     external=record['value'].get('trial_id')
                     metadata=record['value'];role=metadata.get('role');physical=metadata.get('physical_trial_id')
                     table.paths.database.execute('INSERT INTO trials VALUES(?,?,?,?,?,?,?)',
                         (record['trial'],record['stream'],external if type(external) is str else None,json.dumps(position),
                          role if type(role) is str else None,physical if type(physical) is str else None,json.dumps(metadata)))
+                elif record['kind']=='record' and record['type']==7 and isinstance(record['value'].get('packet'),dict):
+                    from .model_identity import canonical_model_sha256
+                    table.frames.packet(record['stream'],record['trial'],canonical_model_sha256(record['value']['packet']))
         _require(_identity(path)==identity,'artifact_container_changed_during_verification')
         table.frames.seal();table.paths.database.commit();self.containers[name]=table
         return path,table
@@ -140,6 +144,23 @@ class ArtifactResolver:
         meta=json.loads(row[2])
         return dict(kind='nmsdk_artifact_ref',schema_version=1,storage='nmrec-member',container=container,
                     member=row[0],bytes=row[3],**meta,**json.loads(row[1]))
+
+    def trace_source_at(self,container,reference):
+        """Bind numeric session identities; human trial labels may repeat."""
+        record=self.records.get(check_path(container))
+        _require(record is not None,'artifact_container_binding_missing')
+        for key in ('stream','trial','offset','sequence','preceding_raw_bytes'):
+            _require(type(reference.get(key)) is int and 0<=reference[key]<=2**53-1,'artifact_trace_position')
+        path,table=self._container(container,record['sha256'])
+        _require(record['bytes']==table.identity[2],'artifact_container_size')
+        row=table.paths.database.execute('SELECT position FROM trials WHERE stream=? AND trial=?',
+                                        (reference['stream'],reference['trial'])).fetchone()
+        _require(row is not None and json.loads(row[0])=={k:reference[k] for k in ('offset','sequence','preceding_raw_bytes')},
+                 'artifact_trace_numeric_binding_changed')
+        schema=table.paths.database.execute('SELECT definition FROM schemas WHERE stream=?',
+                                           (reference['stream'],)).fetchone()
+        _require(schema is not None,'artifact_trace_schema_missing')
+        return path,table,json.loads(schema[0])
 
     def paths(self,container):
         record=self.records.get(check_path(container))

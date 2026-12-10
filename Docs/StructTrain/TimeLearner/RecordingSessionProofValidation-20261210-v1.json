@@ -1,0 +1,160 @@
+{
+  "kind": "recording_session_proof_contract_validation",
+  "schema_version": 1,
+  "job_id": "Recording-SessionContract-20261210-w6",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "50bed8060e68e8df45c949ff28419fd3c0a4a600"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "3b5c60737e8d4c8e62f90ef2c154298884e06503"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "adb701f33e332f76b9061e24c7d51fc5d2c46033"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    }
+  ],
+  "source_scope": "selected source projections, full namespace/bytes verified by driver; not a full SDK",
+  "testsRun": 12,
+  "failures": 0,
+  "skipped": [],
+  "test_ids": [
+    "recording_model_store",
+    "recording_contract",
+    "recording_file_exclusivity",
+    "recording_faults",
+    "recording_addressed_diagnostics",
+    "recording_artifacts",
+    "recording_semantic_reader",
+    "recording_interleaved_streams",
+    "recording_model_revisions",
+    "recording_semantic_session",
+    "recording_tiled_matrix",
+    "recording_recognition_reader"
+  ],
+  "passed": true,
+  "all_processes_closed": true,
+  "stages": {
+    "configure": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 13.554030800005421,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-a835710b-e5f4-4dc7-b268-a634792a4bae"
+    },
+    "build": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 132.97388100001263,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-6c0c2a75-191c-4450-8369-c33c255ecbe7"
+    },
+    "test": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 19.024457999970764,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-79930853-ef4e-4d93-ace0-05a94a25b091"
+    }
+  },
+  "scope": "production recognition JSON codec; own and verified external proof contexts; tiled raw metadata; LT segment binding; pinned frame rejection; not neural physics or job integration",
+  "tool_child_cleanup": "Only owned identity/SHA-pinned VCTIP is closed after command; wrapper detaches its console and waits for remaining children; strict backend gate unchanged",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w6\\readback\\ctest.xml",
+      "bytes": 2494,
+      "sha256": "ab7c83140b54495cc46bae9d51b002e9f5b2b1f2195609ead168e559cc4d248d"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w6\\readback\\binary.json",
+      "bytes": 722,
+      "sha256": "d908d6c30ac64ec82e3059bbf2d915802051a610e9d8124731cdc72f5ee07735"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w6\\readback\\compiler-profile.json",
+      "bytes": 82,
+      "sha256": "92bd6c91922a1d6b74cff4bf0fc40a7f81d6c2f38d21c60d04ed5ca47dca5209"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w6\\readback\\terminal.json",
+      "bytes": 201,
+      "sha256": "2c453cb964f51ef00b10c677b65e549facd82b89e85f62fce0dc33e4f691ec7a"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w6\\readback\\configure-result.json",
+      "bytes": 697,
+      "sha256": "60254d8d100f54ded06bbcc560a409f755d60de0b52a3d96ce37210c5a8c7f87"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w6\\readback\\build-result.json",
+      "bytes": 697,
+      "sha256": "df5f220878639602509959855b495f42a9aface6f81396e3273077c25dbd286b"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w6\\readback\\test-result.json",
+      "bytes": 697,
+      "sha256": "37f93e0bb1a31cfdf94bc77fd353909abe04095893da550882728552c9eee617"
+    }
+  ],
+  "controls": {
+    "Basic.pack": "cb73826762f1ce0fc1a41251a6983be8a712926a2881e37127b8c0756b06b28d",
+    "driver.py": "e3f30b413f0c8ef0677499a143c35414be4ae5eb332367b6d6ef737f49357ab3",
+    "Libraries-Nmsdk-PulseLib.pack": "7dec2e91acedb835f0de47212928ce806db0d6d6b6d021fc7f03f1b42b946781",
+    "Rdk.pack": "ca48957ecd1230a4603a2010d2b88dd8b2438e3cd2d8f2a3f09e16362fdf7d4e",
+    "root.pack": "a4c3f1f13262352c9ee5c5f88ecd9f61629095a9a984d155d76189d45512471a",
+    "sdk-Rdk-CvBasicLib-deploy.pack": "103b2e81e812ba3e08cbd3982291c732743c18b62ce8eeecf9ce4c2ee74d6ac0",
+    "sources.json": "5e19b0da1a30d640ed226ceb3f1cb4bed3339dc6281acdaa0213710c701003b0",
+    "stage.py": "d153cc4730b28d06360320c22132ad6df9cfd165e3c914b6be23679af3aa923e"
+  }
+}

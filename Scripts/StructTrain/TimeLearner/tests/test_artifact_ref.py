@@ -8,6 +8,36 @@ from ..trace_io import TraceSessionWriter,TraceError
 
 
 class ArtifactRefTest(unittest.TestCase):
+    def test_numeric_trial_binding_disambiguates_repeated_labels_and_pins_packet(self):
+        from ..model_identity import canonical_model_sha256
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);path=root/'recording.nmrec';references=[]
+            with path.open('xb') as data:
+                session=TraceSessionWriter(data,dict(codec_fixture=True))
+                stream=session.register_stream([dict(name='signal',units='raw',source='fixture')])
+                for ordinal in range(2):
+                    reference=dict(stream=stream,trial=ordinal+1,offset=session.writer.offset,
+                                   sequence=session.writer.sequence,preceding_raw_bytes=session.writer.raw_bytes)
+                    packet=dict(trial_id='same-human-label',ordinal=ordinal)
+                    session.begin_trial(stream,dict(trial_id='same-human-label'))
+                    session.append_sample(stream,0.,[float(ordinal)])
+                    session.end_observation(stream,complete=True,valid=True,reason='fixture',packet=packet)
+                    references.append((reference,packet))
+                session.end_run(dict(execution='completed'))
+            record=dict(path=path.name,bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            resolver=ArtifactResolver(root,[record])
+            try:
+                with self.assertRaisesRegex(TraceError,'ambiguous'):
+                    resolver.trace_source(path.name,stream,'same-human-label')
+                for reference,packet in references:
+                    admitted,table,schema=resolver.trace_source_at(path.name,reference)
+                    self.assertEqual(admitted,path)
+                    self.assertEqual(schema['channels'][0]['name'],'signal')
+                    self.assertEqual(table.frames.get_packet((stream,reference['trial'])),canonical_model_sha256(packet))
+                    with self.assertRaisesRegex(TraceError,'numeric_binding_changed'):
+                        resolver.trace_source_at(path.name,{**reference,'offset':reference['offset']+1})
+            finally:resolver.close()
+
     def fixture(self,root):
         path=root/'recording.nmrec';expected=b'{"precise":1.000}\r\n'+bytes(range(256))*6000
         with path.open('xb') as data:

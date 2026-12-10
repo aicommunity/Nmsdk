@@ -14,6 +14,15 @@ from ..trace_io import TraceSessionWriter
 
 
 class RecordedObservationTest(unittest.TestCase):
+    def test_reverse_access_keeps_two_rows_without_changing_values(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);legacy,_=self.fixture(root)
+            view=load_recorded_observation(root/'trial.json')['samples']
+            self.assertEqual(list(view),legacy['samples'])
+            for index in (0,2,1,0):
+                self.assertEqual(view[index],legacy['samples'][index])
+                self.assertLessEqual(len(view.cache),2)
+
     def fixture(self, root):
         frames=[dict(time=i/2000, stimulus=1. if i<2 else 0., soma=[i*.1,i*.2],
                      lt_output=1. if i==1 else 0., stimulus_history=[0.] if i==0 else [0.,.0005],
