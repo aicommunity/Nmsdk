@@ -1,0 +1,46 @@
+{
+  "job_id": "phase-gallery-control-characterisation-m40-20261210-a1",
+  "request_sha256": "b5e451831cd054736e89923da44c5383c260aa9374c2930b388e8111bfa2e0dd",
+  "source_phase": "characterisation",
+  "observations": 17,
+  "status": "prepared_not_launched",
+  "native_model_calls": 0,
+  "kind": "dendr_timelearner2_phase_gallery_packet_qualification",
+  "recorded_unix": 1796916776.553175,
+  "rejected_missing_or_foreign_phases": [
+    {
+      "phase": "Test",
+      "rejected": true,
+      "error": "gallery_phase_requires_closed_locked_Test",
+      "packet_created": false
+    },
+    {
+      "phase": "Historical",
+      "rejected": true,
+      "error": "gallery_phase_requires_closed_locked_Test",
+      "packet_created": false
+    },
+    {
+      "phase": "ColdTarget",
+      "rejected": true,
+      "error": "gallery_phase_requires_closed_locked_Test",
+      "packet_created": false
+    },
+    {
+      "phase": "candidate",
+      "rejected": true,
+      "error": "gallery_phase_requires_closed_Cal",
+      "packet_created": false
+    },
+    {
+      "phase": "confirmation",
+      "rejected": true,
+      "error": "gallery_phase_requires_closed_Cal",
+      "packet_created": false
+    }
+  ],
+  "actual_Test_available": false,
+  "actual_Test_render_qualified": false,
+  "developer_checks": 7,
+  "publisher_sha256": "11bfb6945616e836e5d1ab5827f0f1dd1bd8590494b895c8a55ab6a9e3a59804"
+}

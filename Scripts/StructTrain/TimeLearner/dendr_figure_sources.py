@@ -10,7 +10,7 @@ from .runtime import file_record
 from .external_archive import validate_reference
 
 
-def prepare_phase(case,index,primary,member_prefix,output,group,main,lease):
+def prepare_phase(case,index,primary,member_prefix,output,group,main,lease,*,expected_phase=None):
     require(sys.platform=='linux','dendr_figure_sources_require_compute_server')
     owned=main.owned_lease(lease['token'])
     require(owned['state']=='held' and owned['demands']['slots']>=1 and
@@ -24,10 +24,24 @@ def prepare_phase(case,index,primary,member_prefix,output,group,main,lease):
             'dendr_figure_archived_member_changed')
         return path,r
     scored,_=bound('independent-evaluation.json');score=load(scored)
-    require(score['full_primary_checked'] and score['metrics']['validity']=='valid','dendr_figure_requires_complete_scored_source')
     job_path,_=bound('job.json');job=load(job_path);revision=job['source_model_data']['model_revision']
-    threshold=number(score['metrics']['effective_threshold'])
-    rows=score['metrics']['trials'];require(0<len(rows)<=257,'dendr_figure_phase_count')
+    if expected_phase is not None:
+        from .dendr_gallery_phases import check_phase
+        check_phase(score,expected_phase)
+    if expected_phase=='ColdTarget':
+        model=job['source_model_data'];calibration=model['neuron']['metadata']['calibration']
+        from .recognition_evidence import _physical
+        zones=[n for n in model['neuron']['graph']['identity']['model']['nodes'] if n['path']==calibration['ltzone_path']]
+        threshold=number(calibration['threshold'])
+        require(len(job['trials'])==1 and score['model_revision']==revision and len(zones)==1 and
+            _physical(zones[0],'Threshold')==threshold,'dendr_figure_cold_model_or_threshold_changed')
+        rows=[dict(presentation_index=0,trial_id=job['trials'][0]['trial_id'],sample_id=job['trials'][0]['sample_id'],
+            classification=score['classification'])]
+    else:
+        require(score['full_primary_checked'] and score['metrics']['validity']=='valid','dendr_figure_requires_complete_scored_source')
+        threshold=number(score['metrics']['effective_threshold']);rows=score['metrics']['trials']
+    require(0<len(rows)<=257 and {r['presentation_index'] for r in rows}==set(range(len(rows))),
+        'dendr_figure_phase_count')
     output.mkdir();(output/'primary').mkdir();records=[];ranges={'soma':{},'lt_potential':{}}
     def write(path,value):path.write_bytes((json.dumps(value,indent=2,allow_nan=False)+'\n').encode())
     from .publications.plot_algorithm_trials import physical_trial_title
