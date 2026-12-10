@@ -9,6 +9,7 @@ import gc
 import hashlib
 import importlib.util
 import json
+import math
 import re
 from pathlib import Path
 import shutil
@@ -30,6 +31,21 @@ def write(path, value):
 
 def tree_bytes(root):
     return sum(p.stat().st_size for p in root.rglob('*') if p.is_file() and not p.is_symlink())
+
+
+def postrestore_before_deadline(deadline, invoke, *, clock=None):
+    """Admit fresh final measurements only within the original Train wall limit.
+
+    Call after preparing the job. A closed Train remains auditable when there
+    is no time for this phase; errors from an admitted phase still propagate.
+    """
+    now = (time.monotonic if clock is None else clock)()
+    if not math.isfinite(deadline) or not math.isfinite(now):
+        raise ValueError('condition_nonfinite_training_wall_clock')
+    remaining = deadline-now
+    if remaining < 1:
+        return 'not_run_training_wall_budget_exhausted', None
+    return 'completed', invoke(min(21600, remaining))
 
 
 def run(controls, *, preflight=False):
@@ -329,10 +345,13 @@ def run(controls, *, preflight=False):
         if reserve and physical['capture_record']['reference_complete']:
             post = reader.make_job(physical, q['job_id']+'/postrestore', passes=2)
             post_path = verification/'job.json'; write(post_path, post)
-            native(['--timelearner-probe', str(post_path)], verification, min(21600, deadline-time.monotonic()))
-            final = reader.audit(verification/'native', post)
-            require(final['physical_windows'] == 60 and count+60 <= limit, 'condition_physical_total_exceeded')
-            write(verification/'independent-postrestore.json', final); post_status = 'completed'
+            def measure_postrestore(seconds):
+                native(['--timelearner-probe', str(post_path)], verification, seconds)
+                measured = reader.audit(verification/'native', post)
+                require(measured['physical_windows'] == 60 and count+60 <= limit, 'condition_physical_total_exceeded')
+                write(verification/'independent-postrestore.json', measured)
+                return measured
+            post_status, final = postrestore_before_deadline(deadline, measure_postrestore)
         # All Native cgroups are closed before allowing the Python DATA reader
         # to use the whole existing lease. It never overlaps a Native group.
         require(all(inspect(p/'process/contained')['all_processes_closed'] for p in native_directories), 'pilot_native_still_live_before_audit')
