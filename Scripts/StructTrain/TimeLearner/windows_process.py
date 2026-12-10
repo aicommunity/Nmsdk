@@ -230,6 +230,20 @@ class _Windows:
         return result
 
 
+# BEGIN explicit_bounded_long_wall_v1
+def wall_budget_limit(manifest):
+    """Keep the original day limit unless the hashed runtime explicitly opts in."""
+    flags = manifest.get('build_flags', {})
+    policy = flags.get('windows_wall_budget_policy')
+    if policy is None:
+        require('windows_maximum_wall_seconds' not in flags, 'invalid_windows_wall_budget_policy')
+        return 86400
+    require(policy == 'bounded_7day_v1' and flags.get('windows_maximum_wall_seconds') == '604800',
+            'invalid_windows_wall_budget_policy')
+    return 604800
+# END explicit_bounded_long_wall_v1
+
+
 def execute(manifest, arguments, working_directory, output, *, memory_bytes, maximum_processes,
             maximum_wall_seconds, lock_file, cancel_file=None, cooperative_capture=False, monitor=None):
     """Run one immutable native runtime in an owned, memory-limited Windows job.
@@ -240,7 +254,7 @@ def execute(manifest, arguments, working_directory, output, *, memory_bytes, max
     require(type(memory_bytes) is int and 32*1024**2 <= memory_bytes <= 64*1024**3, 'invalid_windows_memory_budget')
     require(type(maximum_processes) is int and 1 <= maximum_processes <= 64, 'invalid_windows_process_budget')
     require(type(maximum_wall_seconds) in (int, float) and math.isfinite(maximum_wall_seconds) and
-            .1 <= maximum_wall_seconds <= 86400, 'invalid_windows_wall_budget')
+            .1 <= maximum_wall_seconds <= wall_budget_limit(manifest), 'invalid_windows_wall_budget')
     require(type(arguments) is list and all(type(s) is str and '\x00' not in s for s in arguments), 'invalid_windows_arguments')
     require(type(cooperative_capture) is bool and all(a.split('=', 1)[0] != '--timelearner-capture-directory'
             for a in arguments), 'capture_directory_is_supervisor_owned')

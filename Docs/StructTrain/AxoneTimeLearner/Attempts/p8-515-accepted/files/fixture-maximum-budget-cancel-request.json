@@ -1,0 +1,135 @@
+{
+  "runtime": {
+    "schema_version": 2,
+    "windows_source_root": "C:\\Projects\\nmsdk-axone-sdks\\686dbaf1",
+    "source_closure": {
+      "root": {
+        "head": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+        "head": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+        "head": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    },
+    "executable": {
+      "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+      "size": 105696
+    },
+    "app_ini": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-longwall515-source-01\\test_windows_long_wall_backend.py",
+      "sha256": "df608fb7a22a8f9d3f811cb1e97018f97d35906ac11ce12a7d2ec83ac3c13c3b",
+      "size": 6905
+    },
+    "compiler": {
+      "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+      "size": 105696
+    },
+    "resolved_libraries": [
+      {
+        "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python3.dll",
+        "sha256": "a45d898ba8b796f1883fc2fcd55e4736163dfb7cea825d52e3477f1957dfb45a",
+        "size": 72416
+      },
+      {
+        "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python313.dll",
+        "sha256": "26026530507a7389e7892ce130e7c1753b32a2df03ec3721d45ad8c1705d40eb",
+        "size": 6142688
+      },
+      {
+        "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\vcruntime140.dll",
+        "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+        "size": 178616
+      },
+      {
+        "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\vcruntime140_1.dll",
+        "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+        "size": 50112
+      }
+    ],
+    "loaded_process_files": null,
+    "windows_backend": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-longwall515-source-01\\windows_process.py",
+      "sha256": "b526c4ee7fccc3271752bcb7f120a6a78a9a74f4124b09e93992eb4808f9de58",
+      "size": 26623
+    },
+    "build_flags": {
+      "role": "owned_windows_long_wall_fixture",
+      "windows_backend_sha256": "b526c4ee7fccc3271752bcb7f120a6a78a9a74f4124b09e93992eb4808f9de58",
+      "windows_wall_budget_policy": "bounded_7day_v1",
+      "windows_maximum_wall_seconds": "604800"
+    },
+    "loader_environment": {
+      "PATH": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\cmd;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.1\\;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Users\\User\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Program Files\\JetBrains\\PyCharm Community Edition 2024.1.1\\bin;C:\\Users\\User\\.dotnet\\tools",
+      "QT_PLUGIN_PATH": null,
+      "QT_QPA_PLATFORM": null
+    },
+    "runtime_identity": {
+      "kind": "timelearner_runtime_content",
+      "schema_version": 2,
+      "executable": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+      "app_ini": "df608fb7a22a8f9d3f811cb1e97018f97d35906ac11ce12a7d2ec83ac3c13c3b",
+      "resolved_libraries": [
+        "26026530507a7389e7892ce130e7c1753b32a2df03ec3721d45ad8c1705d40eb",
+        "a45d898ba8b796f1883fc2fcd55e4736163dfb7cea825d52e3477f1957dfb45a",
+        "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+        "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+      ],
+      "build_flags": {
+        "role": "owned_windows_long_wall_fixture",
+        "windows_backend_sha256": "b526c4ee7fccc3271752bcb7f120a6a78a9a74f4124b09e93992eb4808f9de58",
+        "windows_wall_budget_policy": "bounded_7day_v1",
+        "windows_maximum_wall_seconds": "604800"
+      },
+      "compiler": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+      "loaded_process_files": null
+    },
+    "runtime_fingerprint": "29f9b71e369b5b4567611b985cdd28f32d9152e2dde5bf2ba8243b0711537c8f"
+  },
+  "arguments": [
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "from pathlib import Path;import time;Path('E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\p8-long-wall515-backend-01\\\\fixtures\\\\actual-child-started.txt').write_text(\"started\");time.sleep(30)"
+  ],
+  "working_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-long-wall515-backend-01\\fixtures",
+  "memory_bytes": 134217728,
+  "maximum_processes": 2,
+  "maximum_wall_seconds": 604800,
+  "job_name": "Local\\TimeLearner-c3bc27b8-9989-46b1-b588-b1ba7c7fcff5",
+  "cancel_file": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-long-wall515-backend-01\\fixtures\\cancel.request"
+}
