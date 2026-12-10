@@ -154,8 +154,12 @@ def retained_training(lifecycle,p):
     artifact=load('P8_Cal503_actual_artifacts',base/'p8_scientific_artifact_reading.py')
     study=artifact.Study(ORIGINAL/'native-gate/native/P8ScientificTrainCal');report=study.json('training-report.json')
     need(report==study.summary['training_report'],'original_training_report')
+    cal=condition['calibration_declaration']
+    physical_cal={k:cal[k] for k in ('M','frequency_hz','end_tick','maximum_global_presentations','proposal_algorithm','response_algorithm','foil_sample_ids')}
+    physical_cal['trials']=[{k:t[k] for k in ('sample_id','isi_s','source_ticks')} for t in cal['trials']]
+    physical_cal['recipients']=[{k:r[k] for k in ('receiver_id','target_sample_id','minimum_threshold','maximum_threshold','response')} for r in cal['recipients']]
     physical=dict(kind='axone_p8_Cal_continuation_physical_case',schema_version=1,
-        original_Train_physical_sha256=p['original_training_physical_sha256'],fingerprints=saved['fingerprints'],calibration=condition['calibration_declaration'])
+        original_Train_physical_sha256=p['original_training_physical_sha256'],fingerprints=saved['fingerprints'],calibration=physical_cal)
     return condition,saved,report,identity.canonical_model_sha256(report),identity.canonical_model_sha256(physical),ref(source)
 
 
