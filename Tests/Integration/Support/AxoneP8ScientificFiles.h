@@ -2,6 +2,7 @@
 #include "AxoneP8ScientificModel.h"
 #include "AxoneStudyArtifacts.h"
 #include "TimeLearner/AxoneLocalTraining.h"
+#include "TimeLearner/AxoneArborReadout.h"
 #include "TimeLearner/ProbeEvidenceJson.h"
 #include <QFile>
 #include <iomanip>
