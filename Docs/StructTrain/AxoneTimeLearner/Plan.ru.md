@@ -1,3 +1,5 @@
+Срез10.12.2026/518 source:517 прошёл4checkout/flatten, но aliasguard нашёл дополнительные gitlinks.518 перечисляет все7gitlinks из actual old source_closure (8repos total), сохраняет4готовых и клонируеттолько4missing; никакогоослабленияalias/clean. Exactclosed516/517 обязательны;source518непроверен. См. P8CompleteSDKLinks518-20261210.ru.md.
+
 Срез10.12.2026/517 source: closed516 checkout отказал на long paths/alternate depth; новая версия продолжает только собственный partial clone с local longpaths и прямыми alternates, затем прежняя clean one-file SDK projection. Старый SDK/Cal не меняются; source517 ещё не проверен. См. P8SDKCheckoutResume517-20261210.ru.md.
 
 Срез10.12.2026/516 source: отдельные независимые clean SDK clones686/e079/a4/d592 подCProjects; onlyqualified515backend26623Bb526… иone-filecommit, безdirtyoverlay/измененияliveSDK. Source516ещёнепроверен; затемGitpublication/runtime/Nativegateadmission. Cal510продолжается,511ждёт;P8открыт,P7отложен. См. P8CleanLongWallSDK516-20261210.ru.md.
