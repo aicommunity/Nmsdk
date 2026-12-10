@@ -140,3 +140,28 @@ class RecordingProofSourceTest(unittest.TestCase):
                 self.assertEqual(resolver.reference_for(index['path'], record['path']), reference)
             finally:
                 resolver.close()
+
+    def test_job_scope_uses_only_declared_index_and_reuses_container_verification(self):
+        import shutil
+        from ..artifact_context import artifact_scope
+        from ..model_identity import canonical_model_sha256
+        from ..recording_proofs import job_proof_source
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            with job_proof_source(root) as source:
+                self.assertIsNone(source)
+            legacy, packet, record, index, duration = self.fixture(root)
+            shutil.copyfile(root/record['path'], root/'recording.nmrec')
+            record = {**record, 'path': 'recording.nmrec'}
+            # Storage-only fixture: this intentionally does not attest a native
+            # execution, policy audit or scientific outcome.
+            (root/'recording-envelope.json').write_text('{}', encoding='utf-8')
+            execution = dict(kind='synthetic_codec_fixture', native_execution=False,
+                             scientific_verdict=None, artifacts=[record, index])
+            execution['sha256'] = canonical_model_sha256(execution)
+            (root/'execution.json').write_text(json.dumps(execution), encoding='utf-8')
+            with artifact_scope(root) as artifacts:
+                with job_proof_source(root) as source:
+                    self.assertIs(source.resolver, artifacts.resolver)
+                    self.assertEqual(source.resolve(packet, duration), legacy)
+                self.assertEqual(artifacts.resolver.reference_for(index['path'], record['path'])['sha256'], index['sha256'])

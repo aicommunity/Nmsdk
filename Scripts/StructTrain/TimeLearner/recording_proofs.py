@@ -6,6 +6,7 @@ the tiled raw context, then the native-compatible content ID is checked. These
 checks do not replace the ordinary scientific validators.
 """
 import copy
+from contextlib import contextmanager
 import io
 import json
 import re
@@ -348,3 +349,21 @@ class ProofContext:
         row = self.routes.database.execute('SELECT source FROM routes WHERE id=?', (content,)).fetchone()
         _require(row is not None, 'recorded_proof_source_missing')
         return self.sources[row[0]].resolve(packet, duration)
+
+
+@contextmanager
+def job_proof_source(directory):
+    """Use only the index declared by an already signed job artifact inventory.
+
+    This binds storage bytes; it does not attest execution or replace policy and
+    scientific auditing. The returned source is valid within this scope only.
+    """
+    from .artifact_context import artifact_scope
+    with artifact_scope(directory) as scope:
+        name = 'recording-objects/index.jsonl'
+        if scope is None or name not in scope.records:
+            yield None
+            return
+        with ProofSource(scope.root, scope.records['recording.nmrec'], scope.records[name],
+                         maximum_index_bytes=1024**3, artifact_resolver=scope.resolver) as source:
+            yield source

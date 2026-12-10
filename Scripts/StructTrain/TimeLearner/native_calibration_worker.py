@@ -215,18 +215,8 @@ def validate_job(job, source_case, *, post_tune=False):
 
 @_evidence_boundary
 def audit_execution(directory, job, source_case, *, post_tune=False):
-    from .artifact_context import artifact_scope
-    from contextlib import ExitStack
-    with artifact_scope(directory) as artifacts, ExitStack() as stack:
-        execution = load(Path(directory)/"execution.json")
-        records = {record['path']: record for record in execution['artifacts']}
-        proof_source = None
-        if 'recording-objects/index.jsonl' in records:
-            from .recording_proofs import ProofSource
-            require('recording.nmrec' in records, 'worker_recording_container_missing')
-            proof_source = stack.enter_context(ProofSource(directory, records['recording.nmrec'],
-                records['recording-objects/index.jsonl'], maximum_index_bytes=1024**3,
-                artifact_resolver=artifacts.resolver if artifacts is not None else None))
+    from .recording_proofs import job_proof_source
+    with job_proof_source(directory) as proof_source:
         return _audit_execution_in_scope(directory,job,source_case,post_tune=post_tune,proof_source=proof_source)
 
 

@@ -40,7 +40,7 @@ def _counts(rows):
 
 
 def _score_recognition(spec, observations, package, *, calibration_probe, diagnostic=False, partial_diagnostic=False,
-                       physical_data=False, physical_archive=False):
+                       physical_data=False, physical_archive=False, proof_source=None):
     try:
         require(type(package) is dict, "unsupported_evaluation_model_package")
         physical_only = physical_data or physical_archive
@@ -54,7 +54,7 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
         calibrated_audit = None
         if calibrated:
             from .calibrated_evidence import audit_calibrated_state
-            calibrated_audit = audit_calibrated_state(package)
+            calibrated_audit = audit_calibrated_state(package, proof_source=proof_source)
         physical_package = package["source_candidate"] if calibrated else package
         context = physical_package["source_recognition"] if candidate or calibrated or diagnostic_candidate else package
         extra = {"data_only", "source_boundary"} if physical_only else {"diagnostic_only", "source_stopped_sha256", "training_outcome"} if diagnostic else set()
@@ -198,9 +198,9 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
         raise EvidenceError("malformed_recognition_evaluation:" + str(error)) from error
 
 
-def score_recognition_evaluation(spec, observations, package):
+def score_recognition_evaluation(spec, observations, package, *, proof_source=None):
     """Frozen evaluation; unconfirmed threshold candidates are rejected."""
-    return _score_recognition(spec, observations, package, calibration_probe=False)
+    return _score_recognition(spec, observations, package, calibration_probe=False, proof_source=proof_source)
 
 
 def score_physical_model_data_evaluation(spec, observations, package):
