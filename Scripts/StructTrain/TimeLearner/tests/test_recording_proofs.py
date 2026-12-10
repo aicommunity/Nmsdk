@@ -10,6 +10,7 @@ import unittest
 from . import test_recorded_observations as _fixtures
 from ..recognition_content_identity import recognition_content_id
 from ..recording_proofs import ProofSource
+from ..recording_observations import load_recorded_observation, decode_recorded_observation
 from ..trace_io import MAX_CHUNK, TraceError, TraceSessionWriter
 
 
@@ -73,9 +74,13 @@ class RecordingProofSourceTest(unittest.TestCase):
     def test_explicit_source_restores_bits_and_streams_without_default_filename_guess(self):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name);legacy,packet,record,index,duration=self.fixture(root)
+            path=root/'portable.json';path.write_text(json.dumps(packet),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'proof_source_required'):
+                load_recorded_observation(path)
             with ProofSource(root,record,index,maximum_index_bytes=1048576) as source:
-                restored=source.resolve(packet,duration)
+                restored=load_recorded_observation(path,proof_source=source,request_duration=duration)
                 self.assertEqual(restored,legacy)
+                self.assertEqual(decode_recorded_observation(packet,proof_source=source,request_duration=duration),legacy)
                 for value in (restored['begin'],restored['pattern_isi'][0],restored['stimulus_times'][0],restored['samples'][0]['time']):
                     self.assertEqual(struct.pack('<d',value),struct.pack('<d',-0.))
                 self.assertLessEqual(len(restored['samples'].cache),2)
@@ -98,6 +103,9 @@ class RecordingProofSourceTest(unittest.TestCase):
                 with self.assertRaises(TraceError):source.resolve(changed,duration)
                 changed=copy.deepcopy(packet);changed['reason']='changed'
                 with self.assertRaises(TraceError):source.resolve(changed,duration)
+                for count in (True,packet['maximum_samples']+1):
+                    changed=copy.deepcopy(packet);changed['sample_count']=count
+                    with self.assertRaises(TraceError):source.resolve(changed,duration)
 
     def test_signed_context_cannot_change_independently_declared_duration(self):
         with tempfile.TemporaryDirectory() as name:

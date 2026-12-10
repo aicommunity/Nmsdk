@@ -260,6 +260,7 @@ class ProofSource:
                  type(packet.get('schema_version')) is int and packet['schema_version'] == 3 and
                  type(packet.get('source_observation_schema')) is int and packet['source_observation_schema'] in (1, 2),
                  'recorded_proof_observation_schema')
+        _require(_count(packet['sample_count']) <= _count(packet['maximum_samples']), 'recorded_proof_sample_budget')
         reference = packet['samples_ref']
         _keys(reference, 'kind schema_version content_id')
         _require(reference['kind'] == 'nmsdk_recorded_recognition_samples' and type(reference['schema_version']) is int and

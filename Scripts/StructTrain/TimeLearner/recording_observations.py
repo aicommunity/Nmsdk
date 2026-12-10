@@ -107,19 +107,26 @@ class RecordedFrames(list):
     __setitem__ = __delitem__ = __iadd__ = __imul__ = _readonly
 
 
-def load_recorded_observation(path, *, verified=None):
+def load_recorded_observation(path, *, verified=None, proof_source=None, request_duration=None):
     path=Path(path)
     if path.is_file():
         path=path.resolve(strict=True)
-        return _load_recorded_observation(path,verified=verified,container_root=path.parent)
+        return _load_recorded_observation(path,verified=verified,container_root=path.parent,
+                                          proof_source=proof_source,request_duration=request_duration)
     from .artifact_context import artifact_scope,_logical_path
     with artifact_scope(path) as scope:
         require(scope is not None,'recorded_observation_missing')
-        return _load_recorded_observation(_logical_path(path),verified=verified,container_root=scope.root)
+        return _load_recorded_observation(_logical_path(path),verified=verified,container_root=scope.root,
+                                          proof_source=proof_source,request_duration=request_duration)
 
 
-def _load_recorded_observation(path,*,verified,container_root):
-    packet = load(path)
+def _load_recorded_observation(path,*,verified,container_root,proof_source=None,request_duration=None):
+    return decode_recorded_observation(load(path),verified=verified,container_root=container_root,
+                                       proof_source=proof_source,request_duration=request_duration)
+
+
+def decode_recorded_observation(packet,*,verified=None,container_root=None,proof_source=None,request_duration=None):
+    """One observation interface for inline, local and content-addressed rows."""
     if packet.get('schema_version') != 3 or packet.get('kind') != 'native_recognition_trial':
         return packet
     from .recognition_trial_evidence import FIELDS
@@ -130,6 +137,10 @@ def _load_recorded_observation(path,*,verified,container_root):
         expected |= {'threshold_potential_source'}
     require(set(packet) == expected, 'recorded_recognition_fields')
     reference = packet['samples_ref']
+    if type(reference) is dict and reference.get('schema_version') == 2:
+        require(proof_source is not None and callable(getattr(proof_source,'resolve',None)) and request_duration is not None,
+                'recorded_recognition_proof_source_required')
+        return proof_source.resolve(packet,request_duration)
     require(type(reference) is dict and set(reference) == {'kind','schema_version','container','stream','trial',
             'channels','offset','sequence','preceding_raw_bytes'} and
             reference['kind'] == 'nmsdk_recorded_recognition_samples' and
@@ -141,6 +152,8 @@ def _load_recorded_observation(path,*,verified,container_root):
             reference['offset'] >= 8 and type(packet['sample_count']) is int and
             0 <= packet['sample_count'] <= packet['maximum_samples'], 'recorded_recognition_count')
     name = reference['container']
+    require(container_root is not None,'recorded_container_root_required')
+    container_root=Path(container_root).resolve(strict=True)
     require(type(name) is str and name and '\\' not in name and ':' not in name and
             not PurePosixPath(name).is_absolute() and all(p not in ('', '.', '..') for p in name.split('/')),
             'recorded_container_path')
