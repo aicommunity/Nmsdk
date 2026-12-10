@@ -45,8 +45,8 @@ def case_key(identity,frequency):return identity+'-f'+str(frequency)
 
 def priority(condition):
     comparison=condition['initial_state']['kind']=='canonical' and condition['training']['physical_packet_limit']==2048
-    return (0 if comparison else 1,condition['nominal_span_ms'],
-        0 if condition['receiver_capacity_f']==1e-9 else 1,condition['method'],condition['normalization'],
+    return (0 if comparison else 1,0 if primary_frequency(condition)==2000 else 1,
+        condition['nominal_span_ms'],condition['method'],condition['normalization'],
         {'B':0,'F':1,'F1':2,'F5':3}[condition['variant']],condition['id'])
 
 

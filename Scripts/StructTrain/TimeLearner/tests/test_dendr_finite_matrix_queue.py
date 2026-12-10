@@ -3,10 +3,29 @@ from copy import deepcopy
 from unittest.mock import Mock
 import unittest
 
-from Scripts.StructTrain.TimeLearner.dendr_finite_matrix_queue import Manager,fits,GIB
+from Scripts.StructTrain.TimeLearner.dendr_finite_matrix_queue import Manager,fits,GIB,priority,primary_frequency
 
 
 class MatrixQueueSafety(unittest.TestCase):
+    def test_comparison_inventory_stays_complete_before_other_baselines(self):
+        import os
+        from pathlib import Path
+        from Scripts.StructTrain.TimeLearner.dendr_condition_requests import load_matrix
+        from Scripts.StructTrain.TimeLearner.dendr_evaluation_lock import required_primary_conditions
+        matrix=load_matrix(Path(os.environ['TIMELEARNER_DENDR2_SDK']));ordered=sorted(matrix,key=priority)
+        self.assertEqual(len(ordered),640)
+        self.assertEqual({c['id'] for c in ordered[:160]},set(required_primary_conditions(matrix)))
+        first=[c for c in ordered[:160] if primary_frequency(c)==2000]
+        self.assertEqual(len(first),80)
+        self.assertEqual(ordered[:80],first)
+        self.assertEqual({c['nominal_span_ms'] for c in first},{25,50,100,200,480})
+
+    def test_variants_keep_declared_order_within_the_same_cell(self):
+        base=dict(id='cell',receiver_capacity_f=1e-9,nominal_span_ms=50,method='branch',normalization='ns',
+            initial_state=dict(kind='canonical'),training=dict(physical_packet_limit=2048))
+        conditions=[dict(base,id='cell_'+v,variant=v) for v in ('F5','F1','F','B')]
+        self.assertEqual([c['variant'] for c in sorted(conditions,key=priority)],['B','F','F1','F5'])
+
     def manager(self,answers):
         m=object.__new__(Manager);m.remote=Mock(side_effect=answers);m.event=Mock();m.submit=Mock();m.finish_source=Mock()
         return m
