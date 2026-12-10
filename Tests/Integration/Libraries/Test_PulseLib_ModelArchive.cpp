@@ -3,6 +3,7 @@
 #include "TimeLearner/NativeRecognitionTrial.h"
 #include "TimeLearner/NativeCalibrationAssessment.h"
 #include "TimeLearner/NativeCalibrationProposal.h"
+#include "TimeLearner/NativeCalibratedState.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseMembrane.h"
@@ -277,6 +278,80 @@ TEST(NativeRecordingDiagnostics, QuotasPreserveRequiredGraphRecordingAndRejectMi
     auto invalidOwner=std::make_shared<NmsdkWorker::NativeJobRecording>(invalidDirectory.path(),QJsonObject{},invalid);
     EXPECT_THROW((NmsdkWorker::RecordingGraphBinding(model,invalidOwner)),std::invalid_argument);
     EXPECT_FALSE(real->HasRecordingSession());core.environment->DestroyModel();
+}
+
+TEST(NativeRecordingProofs, CompactMatrixRejectsMissingChangedAndWritableSources)
+{
+    // Representation/import test only; no model calculation or fake certificate.
+    struct Objects:NativeRecognitionProofStore,NativeRecognitionProofResolver {
+        std::map<QString,std::vector<NativeRecognitionTrialSample>> rows;
+        std::map<QString,NativeRecognitionTrialObservation> contexts;
+        bool writable=false;
+        bool corruptContext=false;
+        QJsonObject Store(const NativeRecognitionTrialObservation& o) override {
+            const auto id=NativeRecognitionContentId(o);contexts[id]=o;NativeRecognitionSampleCursor cursor(o);
+            auto& target=rows[id];target.clear();while(const auto* s=cursor.Next())target.push_back(*s);
+            return {{"kind","nmsdk_recorded_recognition_samples"},{"schema_version",2},{"content_id",id}};
+        }
+        std::shared_ptr<NativeRecognitionRecording> Bind(const QJsonObject& reference,
+            const NativeRecognitionTrialRequest&,const QJsonObject&) override {
+            const auto found=rows.find(NativeRecognitionReferenceContentId(reference));
+            if(found==rows.end())return {};
+            struct Reader:NativeRecognitionSampleReader {
+                std::vector<NativeRecognitionTrialSample> rows;std::size_t next=0;
+                explicit Reader(std::vector<NativeRecognitionTrialSample> rows):rows(std::move(rows)){}
+                bool Next(NativeRecognitionTrialSample& value) override {
+                    if(next==rows.size())return false;value=rows[next++];return true;
+                }
+            };
+            auto binding=std::make_shared<NativeRecognitionRecording>();binding->reference=reference;
+            binding->openSamples=[values=found->second]{return std::make_unique<Reader>(values);};
+            if(writable)binding->onObservation=[](const NativeRecognitionTrialObservation&){};
+            return binding;
+        }
+        void RestoreRawContext(NativeRecognitionTrialObservation& o) override {
+            const auto& source=contexts.at(NativeRecognitionReferenceContentId(o.request.recording->reference));
+            o.request.pattern=source.request.pattern;o.request.duration=source.request.duration;
+            o.begin=source.begin;o.end=source.end;o.closedAt=source.closedAt;o.frequencyHz=source.frequencyHz;
+            o.stimulusTimes=source.stimulusTimes;o.spikeTimes=source.spikeTimes;
+            if(corruptContext)o.end+=.1;
+        }
+    } objects;
+    NativeCalibrationMatrix matrix;
+    for(int trial=0;trial<2;++trial) {
+        NativeRecognitionTrialRequest q;q.runId="compact-matrix";q.trialId=std::to_string(trial);
+        q.sampleId=q.label=trial?"foil":"target";q.duration=.001;q.maximumSamples=3;
+        q.pattern.Resize(1,1);q.pattern(0,0)=-0.;
+        q.patternHash=NmsdkTools::CanonicalModelDataSha256(QJsonArray{0.}).toStdString();matrix.requests.push_back(q);
+        NativeRecognitionTrialObservation o;o.request=q;o.begin=-0.;o.end=o.closedAt=.001;o.frequencyHz=2000;
+        o.armed=o.complete=o.valid=true;o.reason="window_closed";o.modelBefore=o.modelAfter="fixed-model";o.stimulusTimes={-0.};
+        for(int i=0;i<3;++i) {
+            NativeRecognitionTrialSample s;s.time=i/2000.;s.somaPotentials={-0.,double(i)};s.stimulusHistory={0.};o.samples.push_back(s);
+        }
+        matrix.observations.push_back(std::move(o));
+    }
+    const auto legacy=EncodeNativeCalibrationMatrix(matrix);
+    const auto compact=QJsonDocument::fromJson(QJsonDocument(EncodeNativeCalibrationMatrix(matrix,&objects)).toJson()).object();
+    EXPECT_EQ(compact["schema_version"],QJsonValue(2));
+    for(const auto& value:compact["observations"].toArray()) {
+        EXPECT_FALSE(value.toObject().contains("samples"));EXPECT_EQ(value.toObject()["sample_count"],QJsonValue(3));
+    }
+    EXPECT_THROW(DecodeNativeCalibrationMatrix(compact),std::invalid_argument);
+    auto restored=DecodeNativeCalibrationMatrix(compact,&objects);
+    ASSERT_EQ(restored.observations.size(),2u);
+    for(std::size_t i=0;i<2;++i) {
+        EXPECT_TRUE(restored.observations[i].samples.empty());
+        EXPECT_EQ(NativeRecognitionContentId(restored.observations[i]),NativeRecognitionContentId(matrix.observations[i]));
+    }
+    EXPECT_EQ(EncodeNativeCalibrationMatrix(restored),legacy);
+    objects.writable=true;EXPECT_THROW(DecodeNativeCalibrationMatrix(compact,&objects),std::invalid_argument);objects.writable=false;
+    auto missing=objects;missing.rows.clear();EXPECT_THROW(DecodeNativeCalibrationMatrix(compact,&missing),std::invalid_argument);
+    auto changed=objects;changed.rows.begin()->second.front().somaPotentials[0]=0.;
+    EXPECT_THROW(DecodeNativeCalibrationMatrix(compact,&changed),std::invalid_argument);
+    auto changedContext=objects;changedContext.corruptContext=true;
+    EXPECT_THROW(DecodeNativeCalibrationMatrix(compact,&changedContext),std::invalid_argument);
+    const auto old=DecodeNativeCalibrationMatrix(legacy);
+    EXPECT_EQ(EncodeNativeCalibrationMatrix(old),legacy);
 }
 
 TEST(NativeRecordingCalibration, VectorAndBoundReaderHaveSameAssessments)

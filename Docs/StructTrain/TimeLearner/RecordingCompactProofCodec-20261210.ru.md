@@ -21,8 +21,7 @@ schema1 выводится прежним путём без store. Compact obser
 потребителям матриц. Отсутствие resolver у compact package даёт явный отказ.
 
 Для полной реализации ещё требуются disk object index, перенос foreign capsule,
-протяжка input context через owner import и transaction scope, подключение store
-к calibration/PostTune reports, Python consumers и фактические roundtrip tests.
+подключение input context к jobs, Python consumers и фактические roundtrip tests.
 Настоящая запись не закрывает эти требования и не объявляет новую capability.
 
 Попутно исправлены два места бюджета в NativePostTuneTransaction: поиск и
@@ -35,3 +34,31 @@ raw identity, vector/stream, signed zero, file-position rejection, truncation)
 и syntax build recording_console_syntax на точных исходниках. Затем обязательны
 native compact matrix/package import roundtrip, missing/corrupt content и
 PostTune budget legacy/stream parity; отсутствие исполнения не считается pass.
+
+## Продолжение реализации
+
+Read-only resolver передаётся явно через PrepareNativeRecognitionState,
+Classic/Branch ImportNativeRecognitionState и ReplaceNativeRecognitionState,
+InstallNativeRecognitionState и transaction scope. Scope удерживает shared
+context; старые вызовы без resolver сохраняют прежний путь. Finalization-entry
+и source-file job context ещё требуют отдельного подключения.
+
+NativeThresholdGridSpec получил отдельные proofStore/proofResolver. Их включение
+требует recordingFactory и resolver до расчёта. Threshold report получает schema2,
+PostTune report — schema4 с source_report_schema и recording_representation.
+Матрицы и calibrated package тогда идут через compact codec. Без store прежние
+схемы и inline output сохраняются. Рабочие jobs store пока не передают.
+
+RestoreRawContext — read-only операция resolver для исходных binary64 clocks,
+pattern и event metadata, которые JSON может нормализовать (например -0).
+После неё проверяются неизменность semantic metadata, reader binding и counts,
+повторная scientific validation и raw content ID. Это не разрешает менять
+план опыта или его результаты. Реальный capsule adapter ещё не реализован.
+
+Объявлен новый native ID:
+`NativeRecordingProofs.CompactMatrixRejectsMissingChangedAndWritableSources`.
+Fixture проверяет JSON serialization, два trials, compact/legacy parity,
+восстановление raw контекста, signed-zero tamper, missing content, write callbacks
+и изменение semantic context. Он не рассчитывает нейрон и не выдаёт certificate.
+На момент этой записи ID ещё не исполнялся; одной syntax build для его приёмки
+недостаточно. Бюджет PostTune также требует проверки на реальном controller.
