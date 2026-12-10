@@ -9,13 +9,13 @@ import sys
 
 def run(controls):
     sys.dont_write_bytecode=True;controls=Path(controls);q=json.loads((controls/'request.json').read_bytes())
-    m40=q.get('worker_host','Elder')=='M40';assert q.get('worker_host','Elder') in ('Elder','M40')
+    worker=q.get('worker_host','Elder');assert worker in ('Elder','M40','Worker4');m40=worker=='M40';worker4=worker=='Worker4'
     base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if m40 else Path('/home/user/dendr-timelearner2')
-    host=Path('/media/user/Data/TimeLearnerRefactor') if m40 else Path('/home/user/timelearner-refactor')
+    host=Path('/media/user/Data/TimeLearnerRefactor') if m40 else Path('/home/user/Nmsdk-experiments' if worker4 else '/home/user/timelearner-refactor')
     assert sys.platform=='linux' and controls.parent==base/'controls'
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+q['unit']+'.service')
     for name,sha in q['files'].items():assert hashlib.sha256((controls/name).read_bytes()).hexdigest()==sha
-    sdk=base/'sdk'/('historical-python-support-20261207-a1' if m40 else 'elder-console-20261207-a1');sys.path.insert(0,str(sdk))
+    sdk=base/'sdk'/('historical-python-support-20261207-a1' if worker!='Elder' else 'elder-console-20261207-a1');sys.path.insert(0,str(sdk))
     from Scripts.StructTrain.TimeLearner.runtime import source_closure
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
@@ -25,10 +25,10 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
     ctx=ArchiveContext(Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',q['archive_id'],q['storage_id'],'primary')
     before=source_closure(sdk)
-    if m40:
+    if worker!='Elder':
         environment=load(resolve(q['plot_environment'],ctx))
         require(environment['validity']=='valid' and environment['versions']['matplotlib']=='3.10.9' and
-            environment['source_unchanged'] and environment['source_closure']==before and
+            environment['source_unchanged'] and environment.get('worker_host','M40')==worker and environment['source_closure']==before and
             Path(sys.executable)==Path(environment['python']),'gallery_private_plot_environment_not_qualified')
     import shutil
     require(shutil.disk_usage(base).free>=(68 if m40 else 20)*1024**3,'gallery_local_disk_floor')
@@ -39,10 +39,10 @@ def run(controls):
         full='Scripts.StructTrain.TimeLearner.dendr_gallery_phases'
         spec=importlib.util.spec_from_file_location(full,controls/'dendr_gallery_phases.py')
         module=importlib.util.module_from_spec(spec);sys.modules[full]=module;spec.loader.exec_module(module)
-        resources=module.profile(phase)
+        resources=module.profile(phase,worker)
         require(q['kind']=='dendr_timelearner2_retained_phase_figure_request' and q['execution_profile']==resources,
             'gallery_execution_profile_changed')
-    else:require(q['schema_version']==1 and q['kind']=='dendr_timelearner2_Cal_figure_request','gallery_request_version')
+    else:require(not worker4 and q['schema_version']==1 and q['kind']=='dendr_timelearner2_Cal_figure_request','gallery_request_version')
     ttl=resources['maximum_wall_seconds'] if extended else 3600
     local_reserve=resources['worker_disk_bytes'] if extended else 4*1024**3
     require(shutil.disk_usage(base).free>=(64 if m40 else 16)*1024**3+local_reserve,'gallery_reserved_disk_floor')
@@ -51,7 +51,7 @@ def run(controls):
     lease=disk=None
     try:
         access_paths=[dict(path=str(output),access='write'),dict(path=str(sdk),access='read')]
-        if m40:access_paths.append(dict(path=environment['environment'],access='read'))
+        if worker!='Elder':access_paths.append(dict(path=environment['environment'],access='read'))
         lease=main.reserve('dtl2-'+q['job_id'],access_paths,
             ttl_seconds=ttl,demands=dict(slots=1,memory_bytes=8*1024**3,disk_bytes=local_reserve))
         published=root/'runs'/q['job_id']

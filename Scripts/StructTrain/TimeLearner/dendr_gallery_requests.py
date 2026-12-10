@@ -59,8 +59,8 @@ def stage_Cal_figures(context,Cal_job_id,job_id,*,worker_host="Elder"):
 def stage_phase_figures(context,source_job_id,phase,job_id,*,worker_host='M40'):
     """Bind one real closed phase; never invent missing Test or Cal windows."""
     from .dendr_gallery_phases import profile,check_phase,source_is_compatible
-    resources=profile(phase)
-    require(worker_host in ('Elder','M40'),'phase_figure_worker_host_not_admitted')
+    resources=profile(phase,worker_host)
+    require(worker_host in ('Elder','M40','Worker4'),'phase_figure_worker_host_not_admitted')
     for value in (source_job_id,job_id):
         require(type(value) is str and 0<len(value)<=180 and
             all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in value),'phase_figure_request_identity')
@@ -86,11 +86,13 @@ def stage_phase_figures(context,source_job_id,phase,job_id,*,worker_host='M40'):
         require(index['members'][member]==dict(bytes=ref['bytes'],sha256=ref['sha256']),
             'phase_gallery_retained_source_index_join')
     environment_ref=None
-    if worker_host=='M40':
-        environment_ref=load(root/'runs/m40-gallery-environment-setup-20261210-a1/environment.json.archive.json')
+    if worker_host in ('M40','Worker4'):
+        environment_job=('worker4' if worker_host=='Worker4' else 'm40')+'-gallery-environment-setup-20261210-a1'
+        environment_ref=load(root/'runs'/environment_job/'environment.json.archive.json')
         environment=load(resolve(environment_ref,context))
         require(environment['validity']=='valid' and environment['versions']['matplotlib']=='3.10.9' and
             environment['source_unchanged'] and environment['native_model_calls']==0,'phase_gallery_plot_environment_not_admitted')
+        require(environment.get('worker_host','M40')==worker_host,'phase_gallery_environment_wrong_executor')
     source=Path(__file__).parent
     files={name:(source/relative).read_bytes() for name,relative in [
         ('worker.py','dendr_first_gallery.py'),('dendr_figure_sources.py','dendr_figure_sources.py'),

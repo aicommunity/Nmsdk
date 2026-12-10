@@ -36,17 +36,20 @@ def _checked_heading(figure, lines, height):
 
 
 def physical_trial_title(observation):
-    """Name the actual trial boundary, including the first reset of a stream."""
+    """Name the reset and measured intervals, preserving clock quantization."""
     from ..native_evidence import number, require
     labels={'target':'Целевой паттерн','foil':'Отвлекающий паттерн'}
     policies={'reset_per_trial':'сброс динамики',
               'preserve_neuron_dynamics':'сохранение динамики'}
     label=observation['label'];policy=observation['reset_policy']
     require(label in labels and policy in policies,'known_measured_figure_condition_required')
-    intervals=observation['pattern_isi']
-    require(type(intervals) is list and bool(intervals),'measured_figure_pattern_required')
-    values='; '.join(format(number(v)*1000,'.8g') for v in intervals[1:])
-    return labels[label]+' · '+policies[policy]+' · '+(values+' мс' if values else 'один импульс')
+    declared=observation['pattern_isi'];events=observation.get('stimulus_times')
+    require(type(declared) is list and bool(declared) and type(events) is list and
+        len(events)==len(declared),'measured_figure_actual_stimulus_inventory_required')
+    times=[number(t) for t in events]
+    require(all(b>=a for a,b in zip(times,times[1:])),'measured_figure_stimulus_order_required')
+    values='; '.join(format((b-a)*1000,'.8g') for a,b in zip(times,times[1:]))
+    return labels[label]+' · '+policies[policy]+' · '+('фактические интервалы '+values+' мс' if values else 'один импульс')
 
 
 def response_label(response, stimulus_times, spike_times):
@@ -58,6 +61,14 @@ def response_label(response, stimulus_times, spike_times):
     if response == 'TP' and any(after(stimulus_times[-1],t) for t in spike_times):
         return 'Целевой ответ; есть преждевременный выход'
     return labels[response]
+
+
+def _detail_heading(heading, threshold_note):
+    # A wrapped physical title can occupy more than one line. Keep its full
+    # interval inventory and the response label instead of slicing two lines.
+    return ([line for line in heading if line != threshold_note] +
+            ['Увеличение по зарегистрированным отсчётам'] +
+            ([threshold_note] if threshold_note else []))
 
 
 def _index(output, records, *, observation_root=None):
@@ -89,6 +100,10 @@ def _index(output, records, *, observation_root=None):
             'Полное окно сохраняет поздние отклики; шкала положительного потенциала одинакова '+
             ('для сигнала решения' if decision else 'для одного участка')+
             ' во всех показанных паттернах этого примера.')
+        declared='; '.join(format(v*1000,'.8g') for v in row['declared_pattern_isi_s'][1:])
+        measured='; '.join(format(v*1000,'.8g') for v in row['recorded_interstimulus_intervals_s'])
+        if measured:
+            description+=' Заданные интервалы: '+declared+' мс; зарегистрированные интервалы: '+measured+' мс.'
         label=response_label(row['response'],row['relative_stimulus_times'],spikes)
         caption='Рисунок '+str(i)+' — '+label+' · '+row['sample_id']
         if spikes:
@@ -389,8 +404,12 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                 require(len(indices)>=2,'scientific_figure_native_detail_requires_samples')
                 local_rows=[[times[i],potentials[0][i],number(observation['samples'][i]['stimulus'])]
                             for i in indices]
-                detail,detail_axes=plt.subplots(1,2,figsize=(6.35,3.8),squeeze=False)
-                detail.subplots_adjust(left=.13,right=.94,bottom=.22,top=.66,wspace=.42)
+                detail_heading=_detail_heading(heading,threshold_note)
+                detail_extra=.22*max(0,len(detail_heading)-4)
+                detail_height=3.8+detail_extra
+                detail,detail_axes=plt.subplots(1,2,figsize=(6.35,detail_height),squeeze=False)
+                detail.subplots_adjust(left=.13,right=.94,bottom=.836/detail_height,
+                    top=1-(1.292+detail_extra)/detail_height,wspace=.42)
                 for column,axis in enumerate(detail_axes[0]):
                     axis.plot([r[0] for r in local_rows],[r[1] for r in local_rows],
                         color='#1756a9',linewidth=1.1,marker='o',markersize=3)
@@ -408,8 +427,7 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                         color='#df7b20',alpha=.65,linewidth=1)
                     stimulus_axis.set_ylim(0,1.25);stimulus_axis.set_yticks([0,1])
                     if column==1:stimulus_axis.set_ylabel('Входной импульс')
-                _checked_heading(detail,heading[:2]+['Увеличение по зарегистрированным отсчётам']+
-                                 ([threshold_note] if threshold_note else []),3.8)
+                _checked_heading(detail,detail_heading,detail_height)
                 detail_paths=[]
                 for suffix in ('png','svg'):
                     path=output/(row['id']+'-native-detail.'+suffix)
@@ -427,6 +445,8 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                 source_primary=row['primary'],source_observation=row['observation'],
                 model_revision=row['model_revision'],onset=observation['stimulus_onset'],
                 relative_stimulus_times=stimuli,relative_spike_times=spikes,
+                declared_pattern_isi_s=list(observation['pattern_isi']),
+                recorded_interstimulus_intervals_s=[b-a for a,b in zip(observation['stimulus_times'],observation['stimulus_times'][1:])],
                 relative_begin=left,relative_end=right,frequency_hz=frequency,
                 channel_source=channel_source,recorded_channel_maximum_times=peak_times,
                 export_bbox='tight',export_padding_inches=.06,

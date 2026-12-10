@@ -6,6 +6,25 @@ from Scripts.StructTrain.TimeLearner.native_evidence import EvidenceError
 
 
 class RetainedPhaseContracts(unittest.TestCase):
+    def test_Worker4_Cal_fits_existing_disk_capacity_without_expansion(self):
+        for phase in ('characterisation','candidate','confirmation'):
+            p=profile(phase,'Worker4')
+            self.assertEqual(p['observations'],17)
+            self.assertLessEqual(p['worker_disk_bytes'],24*1024**3)
+            self.assertLessEqual(p['publisher_disk_bytes'],24*1024**3)
+            self.assertGreaterEqual(p['worker_disk_bytes'],3*p['source_expanded_ceiling_bytes']+4*1024**3)
+            self.assertGreaterEqual(p['publisher_disk_bytes'],2*p['gallery_expanded_ceiling_bytes'])
+
+    def test_Worker4_does_not_inherit_Test_or_control_admission(self):
+        for phase in ('Test','Historical','ColdTarget'):
+            with self.subTest(phase=phase),self.assertRaisesRegex(EvidenceError,'Worker4_only_Cal'):
+                profile(phase,'Worker4')
+        with self.assertRaisesRegex(EvidenceError,'unknown_executor'):profile('characterisation','unknown')
+
+    def test_Elder_M40_profiles_remain_identical_for_all_retained_phases(self):
+        for phase in ('characterisation','candidate','confirmation','Test','Historical','ColdTarget'):
+            self.assertEqual(profile(phase,'Elder'),profile(phase,'M40'))
+
     def test_exact_finite_inventory_and_separate_plot_budget(self):
         expected={'characterisation':17,'candidate':17,'confirmation':17,'Test':257,'Historical':8,'ColdTarget':1}
         for phase,n in expected.items():
