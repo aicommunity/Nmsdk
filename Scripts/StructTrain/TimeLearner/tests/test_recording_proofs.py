@@ -207,3 +207,24 @@ class RecordingProofSourceTest(unittest.TestCase):
                 path.write_text(json.dumps(design),encoding='utf-8')
                 with self.assertRaisesRegex(ValueError,'semantics_changed'):
                     load_evaluation(path,proof_source=source)
+
+    def test_explicit_readers_share_one_carrier_without_hiding_foreign_aliases(self):
+        from contextlib import ExitStack
+        import shutil
+        from ..recording_proofs import combine_sources
+        with tempfile.TemporaryDirectory() as name, ExitStack() as stack:
+            root=Path(name);sources=[];rows=[];descriptors=[]
+            for trial in ('first','second','third'):
+                directory=root/trial;directory.mkdir()
+                legacy,packet,record,index,duration=self.fixture(directory,trial_id=trial)
+                source=stack.enter_context(ProofSource(directory,record,index,maximum_index_bytes=1048576))
+                sources.append(source);rows.append((legacy,packet,duration));descriptors.append((record,index))
+            repeated=stack.enter_context(ProofSource(root/'first',*descriptors[0],maximum_index_bytes=1048576))
+            combined=combine_sources(None,sources[0],repeated,*sources[1:])
+            for legacy,packet,duration in rows:self.assertEqual(combined.resolve(packet,duration),legacy)
+            alias=root/'alias';alias.mkdir();record=sources[0].resolver.records[sources[0].container]
+            shutil.copyfile(root/'first'/record['path'],alias/record['path'])
+            index=descriptors[0][1]
+            other=stack.enter_context(ProofSource(alias,record,index,maximum_index_bytes=1048576))
+            with self.assertRaisesRegex(ValueError,'source_ambiguous'):
+                combine_sources(combined,other).resolve(rows[0][1],rows[0][2])

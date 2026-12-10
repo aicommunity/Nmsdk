@@ -10,7 +10,22 @@ from pathlib import Path
 
 
 def analyze(args: argparse.Namespace) -> dict:
+    from contextlib import ExitStack
+    from .artifact_context import _logical_path
+    from .recording_proofs import job_proof_source, combine_sources
+    with ExitStack() as stack:
+        sources = [stack.enter_context(job_proof_source(_logical_path(path)))
+                   for path in (args.source, getattr(args, 'model', None), getattr(args, 'evaluation', None))
+                   if path is not None]
+        return _analyze(args, proof_source=combine_sources(*sources))
+
+
+def _analyze(args: argparse.Namespace, *, proof_source=None) -> dict:
     from .native_evidence import EvidenceError, audit_probe, load, require
+    from .artifact_context import _logical_path
+    trial_duration = getattr(args, 'trial_duration', None)
+    require(args.format == 'recognition-trial' or trial_duration is None,
+            'trial_duration_is_only_for_recognition_trial')
     historical_analysis = getattr(args, 'historical_analysis', None)
     maximum_summary_bytes = getattr(args, 'maximum_summary_bytes', None)
     require(args.format == 'native-search-history' or maximum_summary_bytes is None,
@@ -29,7 +44,7 @@ def analyze(args: argparse.Namespace) -> dict:
     require(args.format in ("recognition-trial", "recognition-evaluation", "physical-model-evaluation", "native-calibration-assessment") or args.model is None, "model_option_is_only_for_recognition_trials")
     require(args.format in ("threshold-candidate", "native-calibration-assessment", "calibrated-state", "calibration-transaction", "posttune-transaction") or args.source_solo is None, "source_solo_option_is_only_for_threshold_candidates")
     require(args.format == "native-calibration-assessment" or args.evaluation is None, "evaluation_option_is_only_for_native_calibration")
-    source = args.source.resolve(strict=True)
+    source = _logical_path(args.source)
     if args.format == "native-continuity":
         from .native_continuity_reports import read_fixture
         _, result = read_fixture(source)
@@ -60,9 +75,9 @@ def analyze(args: argparse.Namespace) -> dict:
         from .learned_evidence import load_case
         require(args.model is not None and args.evaluation is not None and args.source_solo is not None,
                 "native_calibration_requires_model_evaluation_and_source_evidence")
-        spec, observations = load_evaluation(args.evaluation.resolve(strict=True))
+        spec, observations = load_evaluation(_logical_path(args.evaluation), proof_source=proof_source)
         result = audit_native_calibration_assessment(load(source), spec, observations,
-            load(args.model.resolve(strict=True)), load_case(args.source_solo.resolve(strict=True)))
+            load(_logical_path(args.model)), load_case(_logical_path(args.source_solo)))
     elif args.format == "capacitance-history":
         from .training_capacitance_history import audit_training_capacitance_case
         result = audit_training_capacitance_case(source)
@@ -96,11 +111,11 @@ def analyze(args: argparse.Namespace) -> dict:
     elif args.format == "physical-model-evaluation":
         from .recognition_metrics import load_physical_model_data_evaluation, score_physical_model_data_evaluation
         require(args.model is not None, "physical_model_data_required")
-        result = score_physical_model_data_evaluation(*load_physical_model_data_evaluation(source), load(args.model.resolve(strict=True)))
+        result = score_physical_model_data_evaluation(*load_physical_model_data_evaluation(source), load(_logical_path(args.model)))
     elif args.format == "recognition-evaluation":
         from .recognition_metrics import load_evaluation, score_recognition_evaluation
         require(args.model is not None, "recognition_model_package_required")
-        result = score_recognition_evaluation(*load_evaluation(source), load(args.model.resolve(strict=True)))
+        result = score_recognition_evaluation(*load_evaluation(source, proof_source=proof_source), load(_logical_path(args.model)), proof_source=proof_source)
     elif args.format in ("calibration-run", "posttune-run"):
         from .native_calibration_worker import audit_run_manifest
         result = audit_run_manifest(source, post_tune=args.format == "posttune-run")
@@ -117,26 +132,30 @@ def analyze(args: argparse.Namespace) -> dict:
         from .posttune_transaction_evidence import audit_posttune_transaction
         from .learned_evidence import load_case
         require(args.source_solo is not None, "posttune_transaction_source_evidence_required")
-        result = audit_posttune_transaction(load(source), load_case(args.source_solo.resolve(strict=True)))
+        result = audit_posttune_transaction(load(source), load_case(_logical_path(args.source_solo)), proof_source=proof_source)
     elif args.format == "calibration-transaction":
         from .calibration_transaction_evidence import audit_native_calibration_transaction
         from .learned_evidence import load_case
         require(args.source_solo is not None, "calibration_transaction_source_evidence_required")
-        result = audit_native_calibration_transaction(load(source), load_case(args.source_solo.resolve(strict=True)))
+        result = audit_native_calibration_transaction(load(source), load_case(_logical_path(args.source_solo)), proof_source=proof_source)
     elif args.format == "calibrated-state":
         from .calibrated_evidence import audit_calibrated_state
         from .learned_evidence import load_case
         require(args.source_solo is not None, "calibrated_state_source_evidence_required")
-        result = audit_calibrated_state(load(source), load_case(args.source_solo.resolve(strict=True)))
+        result = audit_calibrated_state(load(source), load_case(_logical_path(args.source_solo)), proof_source=proof_source)
     elif args.format == "threshold-candidate":
         from .threshold_candidate_evidence import audit_threshold_candidate
         from .learned_evidence import load_case
         require(args.source_solo is not None, "threshold_candidate_source_evidence_required")
-        result = audit_threshold_candidate(load(source), load_case(args.source_solo.resolve(strict=True)))
+        result = audit_threshold_candidate(load(source), load_case(_logical_path(args.source_solo)))
     elif args.format == "recognition-trial":
         from .recognition_trial_evidence import audit_recognition_trial
         require(args.model is not None, "recognition_model_package_required")
-        result = audit_recognition_trial(load(source), load(args.model.resolve(strict=True)))
+        from .recording_observations import load_recorded_observation
+        from .native_evidence import number
+        require(trial_duration is None or number(trial_duration) > 0, 'invalid_recognition_trial_duration')
+        observation = load_recorded_observation(source, proof_source=proof_source, request_duration=trial_duration)
+        result = audit_recognition_trial(observation, load(_logical_path(args.model)), proof_source=proof_source)
     elif args.format == "recognition-owner":
         from .recognition_owner_evidence import audit_owner_recognition, load_case
         result = audit_owner_recognition(*load_case(source))
@@ -311,6 +330,7 @@ def main(argv: list[str] | None = None) -> int:
     analysis.add_argument("--primary-inventory", type=Path, help="declared native live primary inventory/composition")
     analysis.add_argument("--model", type=Path, help="recognition package required for recognition trial/evaluation")
     analysis.add_argument("--source-solo", type=Path, help="original learned-state package with primary trial siblings, required for threshold candidate")
+    analysis.add_argument("--trial-duration", type=float, help="independently declared recognition-trial duration; required for a portable content reference")
     analysis.add_argument("--evaluation", type=Path, help="independently declared evaluation spec required for native calibration assessment")
     analysis.add_argument("--trace", type=Path, help="original primary CSV, required for probe")
     analysis.add_argument("--allow-legacy", action="store_true", help="descriptive domain schema-1 adapter only")

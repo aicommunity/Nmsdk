@@ -258,7 +258,8 @@ def _load_evaluation_in_scope(path,*,diagnostic=False,missing=None,physical_data
     require(not (diagnostic and physical_data) and set(spec) == SPEC_FIELDS | extra and spec.get("kind") == kind
             and type(spec.get("schema_version")) is int and spec["schema_version"] == 1
             and type(spec.get("trials")) is list, "unknown_evaluation_spec")
-    root = path.resolve(strict=True).parent
+    from .artifact_context import _logical_path
+    root = _logical_path(path).parent
     observations = []
     verified_recordings = {}
     for trial in spec.get("trials", []):

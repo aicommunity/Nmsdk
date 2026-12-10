@@ -366,6 +366,9 @@ class _CombinedProofSource:
     def __init__(self, output, input_source):
         self.output, self.input_source = output, input_source
 
+    def contains(self, content):
+        return self.output.contains(content) or self.input_source.contains(content)
+
     def resolve(self, packet, duration):
         reference = packet.get('samples_ref') if type(packet) is dict else None
         _keys(reference, 'kind schema_version content_id')
@@ -378,6 +381,29 @@ class _CombinedProofSource:
         _require(not (own and foreign), 'recorded_proof_source_ambiguous')
         _require(own or foreign, 'recorded_proof_source_missing')
         return (self.output if own else self.input_source).resolve(packet, duration)
+
+
+def combine_sources(*sources):
+    """Borrow explicit sources for one operation; their owners keep them open.
+
+    Repeated references to the same checked physical carrier share its reader.
+    Distinct carriers never acquire an implicit preference for overlapping IDs.
+    """
+    result, carriers = None, set()
+    for source in sources:
+        if source is None:
+            continue
+        if isinstance(source, ProofSource):
+            _require(source.resolver is not None, 'recorded_proof_source_closed')
+            key = (source.resolver.root, source.container,
+                   source.resolver.records[source.container]['sha256'])
+            if key in carriers:
+                continue
+            carriers.add(key)
+        _require(callable(getattr(source, 'contains', None)) and callable(getattr(source, 'resolve', None)),
+                 'recorded_proof_source_interface')
+        result = source if result is None else _CombinedProofSource(result, source)
+    return result
 
 
 @contextmanager
