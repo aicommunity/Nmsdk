@@ -38,3 +38,5 @@ manifest, exe/DLL/ini, границ и загруженных файлов со�
 результат будет самостоятельной квитанцией470. Для научной матрицы далее
 нужны закрытый audit467, квалификация468 и actual scientific actor integration,
 с сохранением всего16740/1674 P7 и полного scientificP8.
+
+Срез10.12.2026/470 live: sourceb582333fa26340e7c8874bab09219ab16247b122/Bin04f263172cbb8650cee0071d6b6593c41b04bf57 прошёл изолированную Git packet verification, server AST3 и registrar ValidateOnly. Reader зарегистрирован один раз:AX470-P7-Captured-Loader-Readback-n15-01, PID14516/FT134413449394201713, JobLocal\AxoneWorker-e170c3a3-78e1-437f-b174-0f0354b1998c подтверждён живым02:56:24UTC.6 новых checks/полное чтение ещё не приняты. Audit46716400 жив170/310 resolved/0 errors на02:56:26UTC. Original466 postflight остаётся отрицательным; его14 raw и13 raw accepted469 совпадают с HEAD Root/Bin после --no-ff интеграции. Scientific16740/P8, actual actor integration, чистая воспроизводимость и отчёт остаются.
