@@ -215,16 +215,24 @@ protected:
         Require(actualTree==image&&NmsdkTools::CanonicalModelDataSha256(saved["source_profile"])==actual["source_model_sha256"].toString(),
             "p8_science_retained_full_tree_and_source_image");
         const auto receivers=saved["receivers"].toArray();Require(receivers.size()==int(arbor.receivers.size()),"p8_science_retained_complete_roster");
+        QJsonArray actualReceivers;
         for(unsigned i=0;i<arbor.receivers.size();++i){const auto& own=arbor.receivers[i];const auto row=receivers[int(i)].toObject();NmsdkTools::ModelBoundarySources ports;
             for(const auto& path:own.paths)ports[&arbor.tree->GetPortComponent(path.port)->Output]=QString::fromStdString(path.id);
+            const auto actualReceiver=NmsdkTools::IdentifyModel(own.receiver.Get(),ports);
             Require(row["receiver_id"]==QJsonValue(QString::fromStdString(own.id))&&
-                NmsdkTools::IdentifyModel(own.receiver.Get(),ports)==row["model"].toObject(),"p8_science_retained_each_full_receiver_image");}
-        const auto archive=NmsdkTools::ExportAxoneArborArchive(arbor,QJsonObject{{"run_id",condition["id"]},{"role","retained_Train_rest_reconstruction"}});
+                actualReceiver==row["model"].toObject(),"p8_science_retained_each_full_receiver_image");
+            actualReceivers.append(QJsonObject{{"receiver_id",QString::fromStdString(own.id)},{"model",actualReceiver}});}
+        const auto witness=files->Json("restored-physics.json",QJsonObject{{"kind","axone_p8_actual_retained_Train_physics"},{"schema_version",1},
+            {"tree",actualTree},{"source",NmsdkTools::IdentifyModel(generator.Get())},{"receivers",actualReceivers},
+            {"bindings",NmsdkTools::InspectAxoneArborBindings(arbor)},{"fingerprints",actual},{"physical_calculations",0},{"Train_reexecuted",false}});
+        // ModelArchive permits run_id lineage. The reconstruction role belongs
+        // to our report, rather than an unsupported archive lineage field.
+        const auto archive=NmsdkTools::ExportAxoneArborArchive(arbor,QJsonObject{{"run_id",condition["id"]}});
         const auto archiveRecord=files->Json("pre-Cal-archive.json",archive);
         QJsonObject report{{"kind","axone_p8_actual_retained_Train_reconstruction"},{"schema_version",1},{"case_id",condition["id"]},
             {"source",sourceRecord},{"fingerprints",actual},{"full_tree_image_matches",true},{"all_full_receiver_images_match",true},
             {"bindings_match",true},{"physical_calculations_before_Cal",0},{"Train_reexecuted",false},{"dynamic_checkpoint",false},
-            {"pre_Cal_archive",archiveRecord},{"pre_Cal_archive_sha256",archive["sha256"]},{"admission",admission},{"full_P8_accepted",false}};
+            {"restored_physics",witness},{"pre_Cal_archive",archiveRecord},{"pre_Cal_archive_sha256",archive["sha256"]},{"admission",admission},{"full_P8_accepted",false}};
         files->Json("reconstruction.json",report);return report;
     }
 };
