@@ -50,3 +50,5 @@ closure/limits/capture и первичка. Latecapture ожидается по�
 после peer AST/проверки source packets; source541 пока не принят до фактического
 исполнения. FullP8/R1..16/все методы и длительности остаются открытыми.
 P7 отложен; ongoing525/527 сохраняют свои actor/inputs/physical identities.
+
+Actual541: peer AST4/оба finite Git packets/ValidateOnly прошли, scheduler task зарегистрирован один раз. ProducerRootb0a66e59…/Binbb4ca727…. Owner19784/creation134414188900277007/Jobf34baf29… и Native23484/creation134414189054514337/Job40efce3f… подтверждены живыми с теми же creation times. Actualpreflight870B/18dc2a55…:availableRAM14728355840B/freeC950755090432B,обаownhostslots удержаны, .15Native lock не захватывался. Исходный TrainCalclaim88446329… впервые потреблён:2922B/bc0c6f8c…. Gate specification1207B/d489ec30… содержит ровно два inputs (actualcase39809B и receiver1074213B), scientificFPc1a0ad77… и реальный Nativewall108000с с adapter524. Начат новый50мсTrainCal; Cal/экспорт/научное чтение/отдельныйTest ещё не завершены и не приняты. Повторять Native при таймауте наблюдения или ради metadata нельзя.
