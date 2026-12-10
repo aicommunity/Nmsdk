@@ -73,3 +73,33 @@ AxoneArborReadout.h. Это ошибка нового исходника; исп
 поэтому новое компилирование не начинается до его настоящего полного
 закрытия. Исходная попытка и её журналы сохраняются как отрицательные.
 Модели и тела тестов487 не запускались, новой успешной OBJ ещё нет.
+
+## Фактическая квалификация488
+
+Source68564c267232a960242b648373b28dd6c85eca47 /
+Bin7b60015c9f27f8db58ff5684e52af52368d9ec27 опубликованы до запуска.
+Серверные AST8 и registrar ValidateOnly прошли; AX488-P8-Private-Case-Source-n15-01
+зарегистрирован один раз. В первом локальном transport packet не хватало
+scope нового protocol; это обнаружено до передачи. Исправленный packet02
+проверен в isolated receiver и доставил все63 Bin-файла (protocol+62 inputs).
+
+Worker4104/FT134413687695738268→134413687770966036,
+Job Local\AxoneWorker-2042c51d-49eb-410b-bae7-c591aaa60e8b завершился
+natural0/valid/allclosed/noforce за7.5434808999998495с. Все16 новых tests
+прошли без errors/failures/skips. Семь source cases повторно воспроизведены
+побайтно;62 исходных файла неизменны. Сохранены9 конфигов309826 байт.
+
+Proof918 байт/SHA256
+6b747a290040e38d332a0d0a72fdea4e0527c08455a971d10d6ddf683a59a395.
+Index2613 байт/SHA256
+073bde059894b97afc239114170bd7dde7d028e60ae2202751974cceab2e994b.
+13 компактных первичных файлов35933 байта с manifest включены в
+[пакет квалификации](Attempts/p8-private-cases488-source-accepted/manifest.json).
+Девять source configs включены в Bin/Configs/SpikeSamples/StructTrain/
+AxoneTimeLearner/P8/private-scientific-source-v1 после raw transport проверки.
+Локально проверялась только целостность байтов, без Python/тестов/расчётов.
+
+Compiler/Native/модели в488 не выполнялись;14 прежних tests и генерация4000
+привязок не повторялись. Полная scientific scenario matrix, native runtime,
+настоящие TrainCal→export→Test/reader и все остальные требования P8 остаются
+открытыми. Эта квалификация не принимает незавершённую C++ сборку487.
