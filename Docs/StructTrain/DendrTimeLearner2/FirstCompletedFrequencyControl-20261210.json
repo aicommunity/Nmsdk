@@ -1,0 +1,141 @@
+{
+  "kind": "dendr_timelearner2_first_completed_frequency_control",
+  "recorded_unix": 1796912647.5330572,
+  "job_id": "frequency-control-classic-ns-c1000pf-f20000-m40-20261210-a1",
+  "condition_id": "dtl2_classic_span480_c1000pf_ns_canonical_b2048_f",
+  "primary_frequency_hz": 2000,
+  "control_frequency_hz": 20000,
+  "primary_result": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 3,
+    "study_id": "dendr-timelearner2",
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "object": "objects/sha256/4b/4bdcbcfdcc305745b65aa35fbcabd827d617ee9e9b118b08c9a365f327cf6f21",
+    "sha256": "4bdcbcfdcc305745b65aa35fbcabd827d617ee9e9b118b08c9a365f327cf6f21",
+    "bytes": 3726
+  },
+  "control_references": {
+    "scientific-result.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 4620,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/60/60a601d62689f392aefdf518981ba8a88dc56148b051647cec9b925f91c5278f",
+      "schema_version": 3,
+      "sha256": "60a601d62689f392aefdf518981ba8a88dc56148b051647cec9b925f91c5278f",
+      "study_id": "dendr-timelearner2"
+    },
+    "terminal.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 7673,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/c4/c4a0a27cd58b1ef75a79d3784ccc2dc0ceaf3761962bea5107f6a65d5ff715f7",
+      "schema_version": 3,
+      "sha256": "c4a0a27cd58b1ef75a79d3784ccc2dc0ceaf3761962bea5107f6a65d5ff715f7",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "control_result": {
+    "kind": "dendr_timelearner2_resource_pilot_measurements",
+    "schema_version": 1,
+    "condition_id": "dtl2_classic_span480_c1000pf_ns_canonical_b2048_f",
+    "frequency_hz": 20000,
+    "native_training_outcome": "invalid_observation",
+    "actual_model_revision": "6946ac9e93fa6fdf0c1d7b1ec28520ca63939996bee622fc990e479dee909834",
+    "native_training_windows": 240,
+    "initial_model_revision": "64063c050bf9b864144fbe48cbed11e92eb6cc6dc04fd777c0376a7d137e3ddd",
+    "native_stop_reason": "rejected_candidate_window:ambiguous",
+    "actual_graph_equals_declared_initial": false,
+    "final_windows": 60,
+    "physical_windows": 300,
+    "postrestore_status": "completed",
+    "study_converged": false,
+    "original_criterion_satisfied_after_restoration": false,
+    "conditional_frequency_control": true,
+    "primary_result": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/4b/4bdcbcfdcc305745b65aa35fbcabd827d617ee9e9b118b08c9a365f327cf6f21",
+      "sha256": "4bdcbcfdcc305745b65aa35fbcabd827d617ee9e9b118b08c9a365f327cf6f21",
+      "bytes": 3726
+    },
+    "baseline_native_certificate_present": false,
+    "frequency_control_20000_eligible": false,
+    "frequency_decision_before_cal_or_test": true,
+    "calibration_or_test_executed": false,
+    "source_snapshot": {
+      "path": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/readbacks/frequency-control-classic-ns-c1000pf-f20000-m40-20261210-a1/source/cases/train/native/train_physical_model_data.json",
+      "sha256": "458530e03865af75d4bd19e9dcb733d1b9522997a8afe7cdbb0e61c66494d90f",
+      "size": 1644086
+    },
+    "full_source_join_verified": true,
+    "native_execution_attested_separately": true,
+    "technical_retry": false,
+    "scientific_trains": 1,
+    "native_resources": [
+      {
+        "phase": "train",
+        "wall_seconds": 8089.302680557594,
+        "usage": {
+          "kind": "timelearner_closed_cgroup_resource_usage",
+          "schema_version": 2,
+          "unit": "timelearner-9b1073c7-05ce-441e-83e2-6bb908a5c066.service",
+          "invocation_id": "bb9c1077a8f54b33aaf55edea23d0337",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-9b1073c7-05ce-441e-83e2-6bb908a5c066.service",
+          "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-9b1073c7-05ce-441e-83e2-6bb908a5c066.service",
+          "recorded_unix": 1796909547.3567188,
+          "kernel_values": {
+            "memory.current": "11340476416\n",
+            "memory.peak": "13032251392\n",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "cpu.stat": "usage_usec 8419527392\nuser_usec 8263901010\nsystem_usec 155626382\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+            "io.stat": null,
+            "pids.peak": "8\n"
+          },
+          "collector_pid": 400484,
+          "main_pid": 400480,
+          "main_start_ticks": "597665666",
+          "includes_observer": true,
+          "observer_kept_cgroup_alive": true,
+          "scientific_verdict": null
+        }
+      },
+      {
+        "phase": "postrestore",
+        "wall_seconds": 1257.3806694597006,
+        "usage": {
+          "kind": "timelearner_closed_cgroup_resource_usage",
+          "schema_version": 2,
+          "unit": "timelearner-7d8a881b-86f2-401a-8eb8-080a80d5ea68.service",
+          "invocation_id": "96d42d42956242d1aba1d7780dddd0c3",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7d8a881b-86f2-401a-8eb8-080a80d5ea68.service",
+          "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7d8a881b-86f2-401a-8eb8-080a80d5ea68.service",
+          "recorded_unix": 1796910835.1956425,
+          "kernel_values": {
+            "memory.current": "216457216\n",
+            "memory.peak": "306003968\n",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+            "cpu.stat": "usage_usec 1308888895\nuser_usec 1286001759\nsystem_usec 22887135\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+            "io.stat": null,
+            "pids.peak": "8\n"
+          },
+          "collector_pid": 819895,
+          "main_pid": 819891,
+          "main_start_ticks": "598477586",
+          "includes_observer": true,
+          "observer_kept_cgroup_alive": true,
+          "scientific_verdict": null
+        }
+      }
+    ]
+  },
+  "both_storages_verified": true,
+  "frequency_decision": "Valid algorithm stop without fresh two-pass convergence; conditional cold 20000 Hz control before any Cal/Test.",
+  "primary_training_windows": 252,
+  "primary_total_windows": 312,
+  "primary_converged": false,
+  "scientific_Trains_repeated_for_archive_or_management": 0,
+  "recognition_Test_not_executed": true,
+  "Cal_pending": true
+}
