@@ -15,7 +15,7 @@ def run(controls):
     jump12 = q['schema_version'] == 2
     base = Path('/home/user/dendr-timelearner2')
     host = Path('/home/user/timelearner-refactor') if jump12 else Path('/home/user/Nmsdk-experiments')
-    assert q['schema_version'] in (1, 2) and q['kind'] == ('dendr_timelearner2_relocated_runtime_gate' if jump12 else
+    assert q['schema_version'] in (1, 2, 3) and q['kind'] == ('dendr_timelearner2_relocated_runtime_gate' if jump12 else
         'dendr_timelearner2_worker4_runtime_gate')
     if jump12:assert q['worker_host'] == 'Jump12'
     assert controls.parent == base/'controls' and controls.name == q['job_id']
@@ -33,8 +33,11 @@ def run(controls):
     from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
     primary = Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data')
     context = ArchiveContext(primary, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary'); context.checked()
-    runtime_path = base/'readbacks'/('jump12-console-reuse-20261207-a1' if jump12 else
-        'worker4-console-reuse-20261207-a1')/'NeuroModelerConsole-runtime.json'
+    runtime_id = ('jump12-console-reuse-20261207-a1' if jump12 else 'worker4-console-reuse-20261207-a1')
+    if q['schema_version'] == 3:
+        assert q['worker_host'] == 'Worker4' and q['runtime_job_id'] == 'worker4-console-reuse-20261210-a1'
+        runtime_id = q['runtime_job_id']
+    runtime_path = base/'readbacks'/runtime_id/'NeuroModelerConsole-runtime.json'
     runtime = load(runtime_path); before = source_closure(sdk); assert before == runtime['source_closure']
     output = base/'readbacks'/q['job_id']; assert not output.exists(); output.mkdir()
     registry = Reservations.open_existing(host/'resource-reservations.sqlite3')

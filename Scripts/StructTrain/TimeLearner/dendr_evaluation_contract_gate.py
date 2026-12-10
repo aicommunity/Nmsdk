@@ -16,10 +16,13 @@ def write(path,value):
 
 def run(controls):
     controls=controls.resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
-    base=Path('/home/user/dendr-timelearner2');host=Path('/home/user/timelearner-refactor')
+    selection=q['schema_version']==3
+    base=Path('/home/user/dendr-timelearner2')
+    host=Path('/home/user/Nmsdk-experiments') if selection else Path('/home/user/timelearner-refactor')
     matrix=q['schema_version']==2
-    assert q['schema_version'] in (1,2) and q['kind']==('dendr_timelearner2_matrix_contract_gate' if matrix else
-        'dendr_timelearner2_evaluation_contract_gate')
+    assert q['schema_version'] in (1,2,3) and q['kind']==('dendr_timelearner2_variant_selection_contract_gate' if selection else
+        'dendr_timelearner2_matrix_contract_gate' if matrix else 'dendr_timelearner2_evaluation_contract_gate')
+    if selection:assert q['worker_host']=='Worker4'
     assert controls.parent==base/'controls' and controls.name==q['job_id']
     assert q['unit']=='dendr-timelearner2-'+q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+q['unit']+'.service')
@@ -47,10 +50,14 @@ def run(controls):
         def module(filename,name):
             spec=importlib.util.spec_from_file_location(name,controls/filename);m=importlib.util.module_from_spec(spec)
             sys.modules[name]=m;spec.loader.exec_module(m);return m
-        name='dendr_condition_requests' if matrix else 'dendr_evaluation'
-        if matrix:module('dendr_frequency.py','Scripts.StructTrain.TimeLearner.dendr_frequency')
+        name='dendr_variant_selection' if selection else 'dendr_condition_requests' if matrix else 'dendr_evaluation'
+        if matrix or selection:
+            module('dendr_frequency.py','Scripts.StructTrain.TimeLearner.dendr_frequency')
+        if selection:
+            module('dendr_condition_requests.py','Scripts.StructTrain.TimeLearner.dendr_condition_requests')
         module(name+'.py','Scripts.StructTrain.TimeLearner.'+name)
-        tests=module('test_dendr_condition_requests.py' if matrix else 'test_dendr_evaluation.py','dendr_actual_contract_tests')
+        tests=module('test_dendr_variant_selection.py' if selection else
+            'test_dendr_condition_requests.py' if matrix else 'test_dendr_evaluation.py','dendr_actual_contract_tests')
         corpus=sdk/'Bin/Configs/SpikeSamples/StructTrain/DendrTimeLearner2/measured-corpus-v1'
         for name,sha in q['corpus_files'].items():assert hashlib.sha256((corpus/name).read_bytes()).hexdigest()==sha
         os.environ['TIMELEARNER_DENDR2_CORPUS_ROOT']=str(corpus)
@@ -58,14 +65,17 @@ def run(controls):
         os.environ['TIMELEARNER_DENDR2_PROFILE_ROOT']=str(controls/'profiles')
         with (output/'tests.txt').open('x') as stream:
             tested=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(tests))
-        expected_tests=5 if matrix else 7
+        expected_tests=10 if selection else 5 if matrix else 7
         assert tested.testsRun==expected_tests and tested.wasSuccessful() and not tested.skipped
         assert source_closure(sdk)==before
-        result=dict(kind='dendr_timelearner2_matrix_contract_admission' if matrix else
+        result=dict(kind='dendr_timelearner2_variant_selection_contract_admission' if selection else
+            'dendr_timelearner2_matrix_contract_admission' if matrix else
             'dendr_timelearner2_evaluation_contract_admission',schema_version=1,
             execution='completed',validity='valid',tests=expected_tests,failures=0,errors=0,skipped=0,
             actual_pinned_corpora=10,maximum_physical_windows_per_frequency_instance=317,
-            synthetic_threshold_fault_cases=not matrix,real_native_evaluation_admitted=False,
+            synthetic_threshold_fault_cases=not matrix and not selection,
+            synthetic_variant_decision_fault_cases=selection,real_native_evaluation_admitted=False,
+            complete_variant_comparison_conditions=120 if selection else None,
             full_matrix_declared_conditions=640 if matrix else None,real_mass_training_admitted=False,
             native_model_calls=0,scientific_trains=0,source_unchanged=True,scientific_verdict=None)
         write(output/'result.json',result);reference=store(output/'result.json',context)
