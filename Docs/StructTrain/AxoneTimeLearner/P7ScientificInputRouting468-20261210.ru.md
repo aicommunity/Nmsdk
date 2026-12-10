@@ -38,3 +38,5 @@ dispatch физический reader подменяется явным sentinel:
 шаг — подключить его к полному исполнителю, сохранив source/capture/claims,
 реальное kernel membership и уже проверенный профиль host23/free2/10workers.
 Старые11 Native466 и другие завершённые модели повторно не запускаются.
+
+Пакет producerRoot8d71a9ca5c88e6b9058091d47cc4644fcafd3c45/Bina27db4ab1c64c3c48d2328e3c038b0294677df54 доставлен в собственный C:\Projects\nmsdk-axone-control\p7-scientific468-source-01. Изолированная Git packet verification положительна,2 scope packets импортированы. Server AST всех3 файлов прошёл, registrar ValidateOnly complete=true/parser0/task_registered=false. Квалификация8 тестов не запускалась: исходный audit467 ещё жив. Это не runtime/scientific приёмка.
