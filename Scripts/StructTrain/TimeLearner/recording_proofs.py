@@ -11,6 +11,7 @@ import json
 import re
 import sqlite3
 import struct
+from pathlib import Path
 from .artifact_ref import ArtifactResolver, _ArtifactStream, _identity
 from .model_identity import canonical_model_sha256
 from .recognition_content_identity import recognition_content_id
@@ -70,9 +71,10 @@ class _Schemas:
 
 
 class ProofSource:
-    def __init__(self, root, container_record, index_reference, *, maximum_index_bytes):
+    def __init__(self, root, container_record, index_reference, *, maximum_index_bytes, artifact_resolver=None):
         self.resolver = None
         self.index = None
+        self._owns_resolver = artifact_resolver is None
         try:
             _keys(container_record, 'path bytes sha256')
             _count(container_record['bytes'])
@@ -83,7 +85,14 @@ class ProofSource:
             _require(type(maximum_index_bytes) is int and 0 < size <= maximum_index_bytes, 'recorded_proof_index_budget')
             _digest(index_reference['sha256'])
             self.container = container_record['path']
-            self.resolver = ArtifactResolver(root, [container_record])
+            if artifact_resolver is None:
+                self.resolver = ArtifactResolver(root, [container_record])
+            else:
+                _require(isinstance(artifact_resolver, ArtifactResolver) and
+                         artifact_resolver.root == Path(root).resolve(strict=True) and
+                         artifact_resolver.records.get(self.container) == container_record,
+                         'recorded_proof_shared_resolver_binding_changed')
+                self.resolver = artifact_resolver
             reference = self.resolver.reference_for(index_reference['path'], self.container)
             _require(reference['bytes'] == size and reference['sha256'] == index_reference['sha256'],
                      'recorded_proof_index_binding_changed')
@@ -127,7 +136,8 @@ class ProofSource:
 
     def close(self):
         if self.resolver is not None:
-            self.resolver.close()
+            if self._owns_resolver:
+                self.resolver.close()
             self.resolver = None
         if self.index is not None:
             self.index.close()

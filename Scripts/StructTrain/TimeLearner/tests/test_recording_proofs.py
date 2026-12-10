@@ -121,3 +121,22 @@ class RecordingProofSourceTest(unittest.TestCase):
                 if mode=='sha':record['sha256']='b'*64
                 with self.assertRaises(TraceError):
                     ProofSource(root,record,index,maximum_index_bytes=1 if mode=='budget' else 1048576)
+
+    def test_explicit_shared_artifact_resolver_keeps_its_owner_and_exact_source_binding(self):
+        from ..artifact_ref import ArtifactResolver
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            legacy, packet, record, index, duration = self.fixture(root)
+            resolver = ArtifactResolver(root, [record])
+            try:
+                with ProofSource(root, record, index, maximum_index_bytes=1048576, artifact_resolver=resolver) as source:
+                    self.assertIs(source.resolver, resolver)
+                    self.assertEqual(source.resolve(packet, duration), legacy)
+                reference = resolver.reference_for(index['path'], record['path'])
+                self.assertEqual(reference['sha256'], index['sha256'])
+                changed = {**record, 'sha256': 'b'*64}
+                with self.assertRaisesRegex(ValueError, 'shared_resolver_binding_changed'):
+                    ProofSource(root, changed, index, maximum_index_bytes=1048576, artifact_resolver=resolver)
+                self.assertEqual(resolver.reference_for(index['path'], record['path']), reference)
+            finally:
+                resolver.close()

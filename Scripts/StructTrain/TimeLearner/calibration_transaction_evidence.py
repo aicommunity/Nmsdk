@@ -22,14 +22,20 @@ def _semantic(requests):
     return [{k: v for k, v in q.items() if k != "run_id"} for q in requests]
 
 
-def audit_native_calibration_transaction(report, source_case=None):
+def audit_native_calibration_transaction(report, source_case=None, *, proof_source=None):
     try:
         r = report
         require(type(r) is dict and set(r) == FIELDS and
                 r["kind"] == "native_threshold_calibration_transaction" and
-                type(r["schema_version"]) is int and r["schema_version"] == 1 and
+                type(r["schema_version"]) is int and r["schema_version"] in (1, 2) and
                 r["algorithm"] == "declared-grid-fresh-confirmation-native-driver-v1", "unknown_calibration_transaction")
         require(r["sha256"] == sha({k: v for k, v in r.items() if k != "sha256"}), "calibration_transaction_digest_mismatch")
+        from .recording_calibration import check_matrix_representation
+        compact = r["schema_version"] == 2
+        require(not compact or proof_source is not None, "recorded_recognition_proof_source_required")
+        empty = {"requests": [], "observations": [], **({"kind": "native_calibration_matrix", "schema_version": 2} if compact else {})}
+        check_matrix_representation(r["confirmation"], compact=compact)
+        check_matrix_representation(r["active_matrix"], compact=compact)
         status = r["status"]
         require(status in {"calibrated", "nonseparable", "budget_exhausted", "confirmation_failed", "cancelled", "failed", "recovery_required"},
                 "calibration_transaction_not_terminal")
@@ -74,10 +80,10 @@ def audit_native_calibration_transaction(report, source_case=None):
                     count(row["candidate_index"]) == index and
                     number(row["candidate"]["threshold"]) == number(thresholds[index]) and
                     row["candidate"]["source_recognition"] == source, "calibration_transaction_grid_changed")
-            matrix = row["matrix"]
+            matrix = check_matrix_representation(row["matrix"], compact=compact)
             require(_semantic(matrix["requests"]) == _semantic(design), "calibration_transaction_measurement_design_changed")
             run_id = audit_native_calibration_matrix(matrix, row["assessment"], criterion,
-                row["candidate"], source_case, require_success=False)
+                row["candidate"], source_case, require_success=False, proof_source=proof_source)
             require(run_id == r["attempt_id"]+"/search/"+str(index), "calibration_transaction_run_scope_changed")
             begin = min(number(o["begin"]) for o in matrix["observations"])
             end = max(number(o["end"]) for o in matrix["observations"])
@@ -98,7 +104,7 @@ def audit_native_calibration_transaction(report, source_case=None):
         package_audit = None
         if status == "calibrated":
             package = r["calibrated_package"]
-            package_audit = audit_calibrated_state(package, source_case)
+            package_audit = audit_calibrated_state(package, source_case, proof_source=proof_source)
             proof = package["calibration_proof"]
             require(package["source_candidate"] == rows[selected]["candidate"] and
                     proof["search"] == rows[selected]["matrix"] and proof["confirmation"] == r["confirmation"] and
@@ -111,15 +117,15 @@ def audit_native_calibration_transaction(report, source_case=None):
         else:
             require(r["calibrated_package"] is None, "calibration_transaction_uncommitted_package_claim")
         if status in {"nonseparable", "budget_exhausted"}:
-            require(r["confirmation"] == {"requests": [], "observations": []}, "calibration_transaction_unexpected_confirmation")
-        require(type(r["active_matrix"]) is dict and set(r["active_matrix"]) == {"requests", "observations"} and
+            require(r["confirmation"] == empty, "calibration_transaction_unexpected_confirmation")
+        require(type(r["active_matrix"]) is dict and set(r["active_matrix"]) == set(empty) and
                 all(type(r["active_matrix"][key]) is list for key in ("requests", "observations")),
                 "unknown_calibration_transaction_active_matrix")
         if status == "calibrated":
             require(r["active_matrix"] == r["confirmation"], "calibration_transaction_active_confirmation_changed")
         elif status in {"nonseparable", "budget_exhausted"}:
-            require(r["active_matrix"] == {"requests": [], "observations": []}, "calibration_transaction_unexpected_active_matrix")
-        return {"schema_version": 1, "transaction_evidence_consistent": True, "status": status,
+            require(r["active_matrix"] == empty, "calibration_transaction_unexpected_active_matrix")
+        return {"schema_version": r["schema_version"], "transaction_evidence_consistent": True, "status": status,
                 "diagnostic_only": status in {"confirmation_failed", "cancelled", "failed", "recovery_required"},
                 "negative_status_verified": status in {"nonseparable", "budget_exhausted"},
                 "calibrated": status == "calibrated", "measured_candidates": len(rows), "selected_index": selected,

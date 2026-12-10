@@ -93,6 +93,7 @@ def audit_recording_artifacts(directory, execution):
             summary.get('artifacts',0)==status.get('artifacts',0),
             'recording_counters_or_execution_changed')
     extras=required|{n for n in names if n.startswith('model-objects/')}
+    if 'recording-objects/index.jsonl' in names:extras.add('recording-objects/index.jsonl')
     if enabled:
         diagnostics.finish(load(directory/'recording-diagnostics.json'));extras.add('recording-diagnostics.json')
     return dict(policy=policy,status=status,auxiliary_paths=sorted(extras),

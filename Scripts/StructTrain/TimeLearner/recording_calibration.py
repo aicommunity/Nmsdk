@@ -7,6 +7,17 @@ from .native_evidence import require
 from .recording_observations import decode_recorded_observation
 
 
+def check_matrix_representation(matrix, *, compact):
+    fields = {'requests', 'observations'} | ({'kind', 'schema_version'} if compact else set())
+    require(type(matrix) is dict and set(matrix) == fields and (not compact or
+            matrix['kind'] == 'native_calibration_matrix' and type(matrix['schema_version']) is int and
+            matrix['schema_version'] == 2), 'unknown_calibration_proof_matrix')
+    require(type(matrix['requests']) is list and type(matrix['observations']) is list and
+            len(matrix['observations']) <= len(matrix['requests']) <= 10000,
+            'incomplete_calibration_proof_matrix')
+    return matrix
+
+
 def decode_calibration_matrix(matrix, *, proof_source=None):
     require(type(matrix) is dict, 'unknown_calibration_proof_matrix')
     compact = matrix.get('kind') == 'native_calibration_matrix'

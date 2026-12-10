@@ -87,3 +87,13 @@ class RecordingAuditTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name);execution=self.fixture(root,'job.json')
             with self.assertRaisesRegex(ValueError,'member_file_collision'):audit_recording_artifacts(root,execution)
+
+    def test_declared_proof_index_is_auxiliary_without_becoming_scientific_evidence(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            execution = self.fixture(root, 'recording-objects/index.jsonl')
+            result = audit_recording_artifacts(root, execution)
+            self.assertIn('recording-objects/index.jsonl', result['auxiliary_paths'])
+            self.assertIsNone(result['scientific_verdict'])
+            # This layer binds bytes only. ProofSource must separately parse and
+            # validate the index before a scientific consumer can use it.

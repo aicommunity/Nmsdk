@@ -84,3 +84,17 @@ class RecordingCalibrationTest(unittest.TestCase):
             declaration['content_ids'] = ['b'*64]
             with self.assertRaisesRegex(ValueError, 'object_missing'):
                 ProofContext(root, [declaration])
+
+    def test_empty_and_partial_matrices_keep_explicit_representation(self):
+        from ..recording_calibration import check_matrix_representation
+        legacy = dict(requests=[], observations=[])
+        compact = dict(kind='native_calibration_matrix', schema_version=2, **legacy)
+        self.assertIs(check_matrix_representation(legacy, compact=False), legacy)
+        self.assertIs(check_matrix_representation(compact, compact=True), compact)
+        partial = {**compact, 'requests': [{}]}
+        self.assertIs(check_matrix_representation(partial, compact=True), partial)
+        for value, binary in ((legacy, True), (compact, False),
+                              ({**compact, 'schema_version': True}, True),
+                              ({**compact, 'observations': [{}]}, True)):
+            with self.assertRaises(ValueError):
+                check_matrix_representation(value, compact=binary)

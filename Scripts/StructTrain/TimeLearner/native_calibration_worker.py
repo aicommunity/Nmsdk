@@ -216,11 +216,21 @@ def validate_job(job, source_case, *, post_tune=False):
 @_evidence_boundary
 def audit_execution(directory, job, source_case, *, post_tune=False):
     from .artifact_context import artifact_scope
-    with artifact_scope(directory):
-        return _audit_execution_in_scope(directory,job,source_case,post_tune=post_tune)
+    from contextlib import ExitStack
+    with artifact_scope(directory) as artifacts, ExitStack() as stack:
+        execution = load(Path(directory)/"execution.json")
+        records = {record['path']: record for record in execution['artifacts']}
+        proof_source = None
+        if 'recording-objects/index.jsonl' in records:
+            from .recording_proofs import ProofSource
+            require('recording.nmrec' in records, 'worker_recording_container_missing')
+            proof_source = stack.enter_context(ProofSource(directory, records['recording.nmrec'],
+                records['recording-objects/index.jsonl'], maximum_index_bytes=1024**3,
+                artifact_resolver=artifacts.resolver if artifacts is not None else None))
+        return _audit_execution_in_scope(directory,job,source_case,post_tune=post_tune,proof_source=proof_source)
 
 
-def _audit_execution_in_scope(directory,job,source_case,*,post_tune=False):
+def _audit_execution_in_scope(directory,job,source_case,*,post_tune=False,proof_source=None):
     directory = Path(directory)
     execution = load(directory/"execution.json")
     fields = (EXECUTION_FIELDS-{"calibration_status"})|{"post_tune_status"} if post_tune else EXECUTION_FIELDS
@@ -255,9 +265,9 @@ def _audit_execution_in_scope(directory,job,source_case,*,post_tune=False):
     report, model = load(directory/"transaction.json"), load(directory/"model.json")
     if post_tune:
         from .posttune_transaction_evidence import audit_posttune_transaction
-        audit = audit_posttune_transaction(report, source_case)
+        audit = audit_posttune_transaction(report, source_case, proof_source=proof_source)
     else:
-        audit = audit_native_calibration_transaction(report, source_case)
+        audit = audit_native_calibration_transaction(report, source_case, proof_source=proof_source)
     maximum_field = "maximum_calibration_candidates" if post_tune else "maximum_candidates"
     declaration = report["confirmation_specification"] if post_tune else {key: report[key] for key in SPEC_FIELDS}
     require(report["source_recognition"] == job["source_recognition"] and report["thresholds"] == job["thresholds"] and
@@ -268,7 +278,8 @@ def _audit_execution_in_scope(directory,job,source_case,*,post_tune=False):
                 {key: job["post_tune"][key] for key in POST_TUNE_FIELDS}, "worker_post_tune_conditions_changed")
         fixed = job["schema_version"] >= 2 and job["post_tune"]["finalization"] == "keep_fixed_threshold"
         explicit_probe = job["schema_version"] == 3 and job["post_tune"]["weight_probe_threshold"] is not None
-        require(report["schema_version"] == (3 if explicit_probe else 2 if fixed else 1) and
+        source_schema = report.get("source_report_schema") if report["schema_version"] == 4 else report["schema_version"]
+        require(source_schema == (3 if explicit_probe else 2 if fixed else 1) and
                 (not fixed or report["finalization"] == job["post_tune"]["finalization"]),
                 "worker_post_tune_finalization_changed")
         if explicit_probe:
