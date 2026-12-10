@@ -6,11 +6,14 @@ import sys
 import time
 import uuid
 import shutil
+import importlib.util
 
 
 def run(controls):
     sys.dont_write_bytecode=True;controls=Path(controls);q=json.loads((controls/'request.json').read_bytes())
-    base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work');host=Path('/media/user/Data/TimeLearnerRefactor')
+    executor=q.get('worker_host','M40');assert executor in ('M40','Worker4')
+    base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work' if executor=='M40' else '/home/user/dendr-timelearner2')
+    host=Path('/media/user/Data/TimeLearnerRefactor' if executor=='M40' else '/home/user/Nmsdk-experiments')
     assert sys.platform=='linux' and controls.parent==base/'controls' and controls.name==q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/dendr-timelearner2-'+q['job_id']+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256']
@@ -80,6 +83,15 @@ def run(controls):
             measurement_present=group['measurement'] is not None,
             prior_full_source_independent_replay_reused=True,new_raw_signal_replay_performed=False,
             native_model_calls=0,source_unchanged=source_closure(sdk)==before,scientific_generalization=None)
+        if q.get('control_analysis_sha256'):
+            helper=controls/'control_analysis.py'
+            require(hashlib.sha256(helper.read_bytes()).hexdigest()==q['control_analysis_sha256'],
+                'assignment_control_analysis_changed')
+            full='Scripts.StructTrain.TimeLearner.dendr_control_geometry'
+            spec=importlib.util.spec_from_file_location(full,helper);module=importlib.util.module_from_spec(spec)
+            sys.modules[full]=module;spec.loader.exec_module(module)
+            result.update(schema_version=2,control_analysis=module.analyze(group,restored/'controller/cases/train/native'),
+                new_raw_signal_replay_performed=True,source_unchanged=source_closure(sdk)==before)
         require(result['source_unchanged'],'assignment_diagnostic_SDK_changed')
         write_json_record(output/'result.json',result,output_root=output);published.mkdir()
         ref=store(output/'result.json',ctx);write_json_record(published/'diagnostic.json.archive.json',ref,output_root=published)
