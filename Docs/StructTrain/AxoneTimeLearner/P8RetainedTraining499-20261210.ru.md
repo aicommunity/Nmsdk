@@ -35,6 +35,22 @@ reader; complete=false не заменяется успешным complete вс�
 и сохранением original lineage. Новый Train не входит в восстановление.
 
 Реальный префикс498/12окон уже проверен; прежние source tests и симулятор
-не повторяются. Source499 ещё не проверен серверной AST и не исполнялся.
-Даже его успешное чтение не завершает Cal, export, Test или полную P8 matrix.
+не повторялись. Source499 проверен AST17 и успешно прочитал все14 окон
+(6 300 210 Train scalar values), joint0, полный журнал и сертификат.
+Независимо подтверждены Exact,14 valid observations и три delay edits.
+Producer Rootdf6f62d12387a08d412be85bdd1d75556ce70b5b,
+Bine610554b145bf8b0453f2ede44ce1fef179f7f54. Worker8132,
+FT134413794592100992–134413794689019480,
+JobLocal\\AxoneWorker-eb527752-1f82-4031-b1c3-b1b2de1492b2:
+natural0/valid/allclosed/noforce9.724709900096059с. Proof1216байт,
+SHA2f83b3cc0da0260748eaa58cc009a1f528cdf2b7b8bb411193c7bda53fc51a8a.
+
+Сохранён rest-physics source537247байт,
+SHA0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69,
+на .15E в Reviews/p8-retained499-training-01. Полный модельный источник,
+исходные трассы и проекции в Git не добавляются. Технические receipts
+сохраняются в Attempts/p8-retained499-accepted;22raw54899байт закрытого
+negative495 — в Attempts/p8-scientific495-closed-negative.
+Принят именно полный сохранённый Train, не весь original TrainCal.
+Чтение не завершает Cal, export, Test или полную P8 matrix.
 P7 остаётся отложенным, исходный scientific runtime495 не перезапускается.

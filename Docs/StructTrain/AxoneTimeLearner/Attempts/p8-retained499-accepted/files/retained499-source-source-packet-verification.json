@@ -1,0 +1,51 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "df6f62d12387a08d412be85bdd1d75556ce70b5b",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-retained499/read-retained-training499.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_parent_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_artifact_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_streaming_calibration_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_dense_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/framed_artifacts.py",
+        "Scripts/StructTrain/AxoneTimeLearner/joint_calibration_observation.py",
+        "Scripts/StructTrain/AxoneTimeLearner/joint_calibration_series.py",
+        "Scripts/StructTrain/AxoneTimeLearner/durable_arbor_store_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/native_threshold_proposal_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/native23_calibration_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/durable_store_case_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+        "Scripts/StructTrain/TimeLearner/model_identity.py",
+        "Scripts/StructTrain/TimeLearner/native_evidence.py",
+        "Scripts/StructTrain/TimeLearner/probe_diagnostics.py"
+      ],
+      "verified_selected_objects": 25,
+      "blobs": 17,
+      "trees": 6,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "e610554b145bf8b0453f2ede44ce1fef179f7f54",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-retained499-training-reading-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
