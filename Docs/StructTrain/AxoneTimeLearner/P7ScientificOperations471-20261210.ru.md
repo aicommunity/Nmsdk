@@ -51,3 +51,5 @@ Git commit публикации передаётся отдельной тран
 требуются эта actual integration, опубликованный runtime authority и все
 16740 научных партий с независимым чтением. Полные P8, межузловая приёмка,
 итоговая интеграция, чистая воспроизводимость и отчёт остаются в плане.
+
+Срез10.12.2026/471 staged: producerRoot597b06ff8c64426fddeeb3610c28c6b2bca4ed53/Bine2d755f7497c55086637c5683f2d7bac7225d506 опубликован и доставлен в собственный C:\Projects\nmsdk-axone-control\p7-scientific-operations471-source-01. Изолированная Git packet verification положительна,2 пакета импортированы, server AST7/registrar ValidateOnly parser0 прошли; task471 не зарегистрирован. Нужны closed468/470, runtime authority не создан. Reader47014516 жив03:31:26UTC,6/6 checks ранее прошли; audit46716400 жив285/310 resolved/0 errors на03:31:25UTC. Projection20 runtime files43579315B/copy даёт729517733100B на16740 private copies, это только прогноз хранения, не quantity admission. Полные scientific16740/P8, actual integration/межузловая приёмка/чистая воспроизводимость/отчёт остаются.
