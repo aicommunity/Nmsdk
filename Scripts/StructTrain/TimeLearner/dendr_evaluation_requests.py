@@ -110,8 +110,9 @@ def _stage(sdk, context, root, training_job_id, worker_host, campaign):
 def stage_Test(sdk,context,lock_reference,proposal_reference,identity,frequency,worker_host,campaign,contract_admission):
     """Prepare only a model already in the complete immutable global lock."""
     from .dendr_evaluation_lock import check,key
+    from .dendr_execution_profiles import test_profile
     sdk=Path(sdk).resolve(strict=True);root=context.checked()
-    require(worker_host in ('Elder','Jump12','Worker4') and
+    require(worker_host in ('Elder','Jump12','Worker4','M40') and
         all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in campaign) and 0<len(campaign)<=32,
         'Test_request_host_or_campaign')
     lock=load(resolve(lock_reference,context));proposal=load(resolve(proposal_reference,context))
@@ -120,6 +121,7 @@ def stage_Test(sdk,context,lock_reference,proposal_reference,identity,frequency,
     require(len(matches)==1,'Test_request_model_not_in_global_lock');entry=matches[0];sources=entry['sources']
     check(lock,proposal,identity=identity,frequency=frequency,Cal_result=sources['Cal_result'],frozen_model=sources['frozen_model'])
     require(worker_host!='Worker4' or frequency==2000,'Test_request_Worker4_20000_profile_not_admitted')
+    profile=test_profile(worker_host,frequency)
     intent=root/'runs/study-control/evaluation-intents'/(key(identity,frequency)+'-Test.json')
     if intent.exists():
         previous=load(intent)
@@ -130,23 +132,33 @@ def stage_Test(sdk,context,lock_reference,proposal_reference,identity,frequency,
     require(admission['kind']=='dendr_timelearner2_Test_lock_contract_admission' and admission['validity']=='valid' and
         admission['tests']>=10 and admission['failures']==admission['errors']==admission['skipped']==0,
         'Test_request_lock_contract_not_admitted')
+    execution_ref=load(root/'runs/test-execution-contract-gate-20261210-a1/admission.json.archive.json')
+    execution=load(resolve(execution_ref,context))
+    require(execution['kind']=='dendr_timelearner2_Test_execution_contract_admission' and
+        execution['validity']=='valid' and execution['tests']==6 and
+        execution['failures']==execution['errors']==execution['skipped']==0 and
+        execution['real_source_readers_inside_positive_owned_Main'] is True and
+        len(execution['actual_retained_Cal_sources'])==8 and execution['native_model_calls']==0,
+        'Test_request_execution_contract_not_admitted')
     condition=load(sdk/PREFIX/'method-matrix-source-v1'/(identity+'.json'))
     corpus=load(sdk/PREFIX/'measured-corpus-v1'/('span'+str(condition['nominal_span_ms'])+'-f'+str(frequency)+'.json'))
     names=('dendr_test_condition.py','dendr_evaluation.py','dendr_variant_selection.py','dendr_evaluation_lock.py',
-        'dendr_closed_publication.py','contained_process.py','contained_runner.py')
+        'dendr_closed_publication.py','contained_process.py','contained_runner.py','dendr_execution_profiles.py')
     source=Path(__file__).parent;files={n:(source/n).read_bytes() for n in names};files['corpus.json']=encoded(corpus)
     job='test-'+identity+'-f'+str(frequency)+'-'+campaign
     runtime_admission=None
     if worker_host!='Elder':
-        gate='jump12-relocated-runtime-gate-20261207-a1' if worker_host=='Jump12' else 'worker4-relocated-runtime-gate-20261210-a1'
+        gate=profile['runtime_gate']
         runtime_admission=load(root/'runs'/gate/'admission.json.archive.json')
-    q=dict(kind='dendr_timelearner2_locked_condition_Test',schema_version=1,job_id=job,unit='dendr-timelearner2-'+job,
+    q=dict(kind='dendr_timelearner2_locked_condition_Test',schema_version=2,job_id=job,unit='dendr-timelearner2-'+job,
         worker_host=worker_host,condition_id=identity,frequency_hz=frequency,archive_id=context.archive_id,storage_id=context.storage_id,
         preTest_lock=lock_reference,variant_proposal=proposal_reference,Cal_result=sources['Cal_result'],
         physical_model=sources['frozen_model'],runtime_admission=runtime_admission,lock_contract_admission=contract_admission,
+        execution_contract_admission=execution_ref,
         worker_sha256=hashlib.sha256(files['dendr_test_condition.py']).hexdigest(),
         files={n:hashlib.sha256(raw).hexdigest() for n,raw in files.items()},
-        maximum_new_physical_windows=266,maximum_total_evaluation_windows=317,scientific_trains=0,automatic_retry=False)
+        maximum_new_physical_windows=266,maximum_total_evaluation_windows=317,scientific_trains=0,automatic_retry=False,
+        execution_profile=profile)
     files['request.json']=encoded(q);output=root/'incoming'/job;output.mkdir(exist_ok=True)
     for name,raw in files.items():
         target=output/name
@@ -162,7 +174,7 @@ if __name__ == '__main__':
     from .dendr_study import contexts
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sdk', type=Path); parser.add_argument('storage_configuration', type=Path)
-    parser.add_argument('training_job_id'); parser.add_argument('worker_host', choices=('Elder','Jump12','Worker4'))
+    parser.add_argument('training_job_id'); parser.add_argument('worker_host', choices=('Elder','Jump12','Worker4','M40'))
     parser.add_argument('campaign'); args = parser.parse_args()
     print(json.dumps(stage_Cal(args.sdk, contexts(load(args.storage_configuration))['primary'],
         args.training_job_id, args.worker_host, args.campaign)))
