@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_guard524_source",
+  "schema_version": 1,
+  "root_commit": "f0d5838d3bc70746a3d7033a9c3aa6bff9c84953",
+  "bin_commit": "6bd759fc0e2b9addb6e77498466a0abc3e2514c8",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-longwall-output-guard524-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py",
+      "name": "p8_longwall_output_guard.py",
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406",
+      "bytes": 2607
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_longwall_output_guard.py",
+      "name": "test_p8_longwall_output_guard.py",
+      "sha256": "8b9284040200b17d166d7708f44a89c1dee642dec61de4ac09eedcce3e510de2",
+      "bytes": 4281
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-guard524/qualify-longwall-output-guard524.py",
+      "name": "qualify-longwall-output-guard524.py",
+      "sha256": "b497b66cf2a1b9ff346f433d4767a0805aaac3d011958de6f0a7e7ec489a21e3",
+      "bytes": 7462
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 44983,
+      "sha256": "f2fc80dfdc1152e26cb0f14bb420270653d0cd75759f73381fd6e449584d0c2f",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21816,
+      "sha256": "40e984b829c0246bc057d17ba0ec6d7596f90d98435f2e5be5740bfb19790d82",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-longwall-output-guard524.py",
+    "sha256": "b497b66cf2a1b9ff346f433d4767a0805aaac3d011958de6f0a7e7ec489a21e3",
+    "bytes": 7462
+  }
+}
