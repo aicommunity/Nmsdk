@@ -129,7 +129,15 @@ def build(own,policy,prior,p,base,state):
     need(selected==templates['commands'] and record(build_dir/'CMakeCache.txt')==templates['cache_record'],'same_compiler_templates')
     commands={};new_objects={}
     for stem,name in TUS.items():
-        obj=OUT/(stem+'.obj');commands[stem]=helper.compile_arguments(selected['native'],wanted['native'],scope/name,scope,obj,stem,p)
+        obj=OUT/(stem+'.obj')
+        # The qualified native template checks its corpus macro under the
+        # literal native role. Relocate ONLY its two owned diagnostic outputs
+        # so the second TU cannot overwrite the first dependency/PDB record.
+        command=helper.compile_arguments(selected['native'],wanted['native'],scope/name,scope,obj,'native',p)
+        replacements={'/Fd'+str(OUT/'native.pdb'):'/Fd'+str(OUT/(stem+'.pdb')),
+                      str(OUT/'native-dependencies.json'):str(OUT/(stem+'-dependencies.json'))}
+        need(all(command.count(value)==1 for value in replacements),'exact_owned_diagnostic_outputs')
+        commands[stem]=[replacements.get(value,value) for value in command]
         objects.append(str(obj));new_objects[stem]=obj
     need(len(objects)==len(set(objects))==96,'complete96_link_inputs')
     runtime=OUT/'runtime';runtime.mkdir();(OUT/'link').mkdir();link=list(plan['link_arguments']);changes=set()
