@@ -13,6 +13,7 @@
 #include "../../../Rdk/Core/Utilities/Recording/ModelObjectStore.h"
 #include "../../../Rdk/Core/Utilities/Recording/TraceSemanticReader.h"
 #include "../../../App/NeuroModelerConsole/TimeLearnerRecording.h"
+#include "../../../App/NeuroModelerConsole/TimeLearnerProbeEvidenceWriter.h"
 #include "../../../Libraries/Rdk-BasicLib/Core/UStatistic.h"
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -43,6 +44,25 @@ template<class T> void StatisticInput(const UEPtr<UStatisticMatrix<T>>& node,int
     auto* input=dynamic_cast<UVBaseDataProperty<std::vector<MDMatrix<T>>>*>(node->GetPropertiesList().at("InputMatrixData").Property.Get());
     if(!input)throw std::runtime_error("statistic_fixture_input_type");
     input->SetData(std::vector<MDMatrix<T>>{matrix});
+}
+
+TEST(NativeRecordingCapture, PreTextDigestPreservesAllBinary64BitsAndTrialOrder)
+{
+    const std::uint64_t bits[]{0x8000000000000000ULL,0ULL,0x7ff0000000000000ULL,
+        0xfff0000000000000ULL,0x7ff8000000000001ULL,0x7ff8000000000002ULL,1ULL};
+    NativeProbeSample sample;sample.time=-0.;sample.stimulus=0.;sample.potentials.resize(17);
+    for(std::size_t i=0;i<sample.potentials.size();++i)std::memcpy(&sample.potentials[i],&bits[i%7],8);
+    NmsdkWorker::ProbeSampleDigest digest(17);QByteArray expected;
+    const auto put=[&](std::uint64_t value){for(int i=0;i<8;++i)expected.append(char((value>>(8*i))&255));};
+    for(const auto trial:{1ULL,257ULL}) {
+        digest.Add(trial,sample);put(trial);put(bits[0]);put(bits[1]);
+        for(std::size_t i=0;i<sample.potentials.size();++i)put(bits[i%7]);
+    }
+    EXPECT_EQ(digest.Result(),QCryptographicHash::hash(expected,QCryptographicHash::Sha256));
+    NmsdkWorker::ProbeSampleDigest reordered(17);reordered.Add(257,sample);reordered.Add(1,sample);
+    EXPECT_NE(digest.Result(),reordered.Result());
+    sample.potentials.pop_back();EXPECT_THROW(digest.Add(1,sample),std::invalid_argument);
+    EXPECT_THROW(NmsdkWorker::ProbeSampleDigest(10001),std::invalid_argument);
 }
 
 TEST(NativeRecordingStatistic, SharedDoubleIntShapeResetAndFailureBoundary)
@@ -80,7 +100,8 @@ TEST(NativeRecordingStatistic, SharedDoubleIntShapeResetAndFailureBoundary)
             if(schema["dimensions"]==QJsonValue(QJsonArray{1025,257}))wide.insert(frame.stream);
         }
         if(frame.type==Recording::RecordType::Observation) {
-            const auto reason=Recording::RecordingJson::Decode(frame.payload)["reason"];
+            const auto observation=Recording::RecordingJson::Decode(frame.payload);
+            const QJsonValue reason=observation["reason"];
             if(reason==QJsonValue("reset"))++resets;if(reason==QJsonValue("shape_changed"))++shapes;
         }
         if(frame.type!=Recording::RecordType::Sample)continue;
@@ -110,6 +131,50 @@ TEST(NativeRecordingStatistic, SharedDoubleIntShapeResetAndFailureBoundary)
         EXPECT_THROW(failed->Close("completed"),std::runtime_error);
     }
     EXPECT_FALSE(real->HasRecordingSession());EXPECT_FALSE(integer->HasRecordingSession());core.environment->DestroyModel();
+}
+
+TEST(NativeRecordingStatistic, StandaloneSessionsCloseAfterReset)
+{
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();core.environment->DestroyModel();
+    QTemporaryDir directory;ASSERT_TRUE(directory.isValid());
+    struct DataDirectory {
+        UEPtr<UEnvironment> environment;std::string original;
+        ~DataDirectory(){environment->SetCurrentDataDir(original);}
+    } restore{core.environment,core.environment->GetCurrentDataDir()};
+    core.environment->SetCurrentDataDir(directory.path().toStdString()+"/");
+    ASSERT_TRUE(core.environment->CreateModel("NModel"));auto model=core.environment->GetModel();model->SetGlobalTimeStep(2000);
+    auto real=dynamic_pointer_cast<UStatisticMatrix<double>>(core.storage->TakeObject("UStatisticDoubleMatrix"));
+    auto integer=dynamic_pointer_cast<UStatisticMatrix<int>>(core.storage->TakeObject("UStatisticIntMatrix"));
+    ASSERT_TRUE(real);ASSERT_TRUE(integer);real->Name="Real";integer->Name="Integer";
+    for(UEPtr<UStatistic> node:{UEPtr<UStatistic>(real.Get()),UEPtr<UStatistic>(integer.Get())}) {
+        node->Activity=true;node->RecordingFormat=1;ASSERT_TRUE(node->SetSavePath("standalone"));UEPtr<UContainer> component=node;
+        ASSERT_NE(model->AddComponent(component),ForbiddenId);
+    }
+    StatisticInput(real,1,17);StatisticInput(integer,1,17);model->Init();ASSERT_TRUE(model->Reset());
+    ASSERT_TRUE(model->Calculate());core.environment->IncreaseModelTimeByStep();
+    EXPECT_TRUE(real->HasRecordingSession());EXPECT_TRUE(integer->HasRecordingSession());
+    ASSERT_TRUE(real->Reset());ASSERT_TRUE(integer->Reset());
+    ASSERT_TRUE(model->Calculate());core.environment->IncreaseModelTimeByStep();
+    real->FinishRecording();integer->FinishRecording();
+    EXPECT_FALSE(real->HasRecordingSession());EXPECT_FALSE(integer->HasRecordingSession());
+    const auto paths=QDir(directory.path()+"/standalone").entryList({"*.nmrec"},QDir::Files);
+    ASSERT_EQ(paths.size(),2);
+    for(const auto& path:paths) {
+        std::ifstream input(std::filesystem::u8path((directory.path()+"/standalone/"+path).toUtf8().constData()),std::ios::binary);
+        Recording::ValidatedTraceReader reader(input);Recording::Frame frame;
+        std::size_t samples=0,observations=0,resets=0;
+        while(reader.Next(frame)) {
+            if(frame.type==Recording::RecordType::Sample)++samples;
+            if(frame.type==Recording::RecordType::Observation) {
+                const auto observation=Recording::RecordingJson::Decode(frame.payload);++observations;
+                EXPECT_FALSE(observation["complete"].toBool());EXPECT_FALSE(observation["valid"].toBool());
+                if(observation["reason"]==QJsonValue("reset"))++resets;
+            }
+        }
+        EXPECT_TRUE(reader.Complete());EXPECT_EQ(samples,2u);EXPECT_EQ(observations,2u);EXPECT_EQ(resets,1u);
+        EXPECT_TRUE(QFileInfo::exists(directory.path()+"/standalone/"+path+".index"));
+    }
+    core.environment->DestroyModel();
 }
 
 TEST(NativeRecordingCalibration, VectorAndBoundReaderHaveSameAssessments)

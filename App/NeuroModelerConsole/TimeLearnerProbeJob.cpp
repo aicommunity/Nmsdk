@@ -323,7 +323,7 @@ template<class Owner> int Execute(const Job& j,const QString& output)
             // a real source-state probe, even if its measured peak is invalid.
             // Do not invent a completed observation or modify executor state.
             EvidenceWriter baseline(output,j.model.branch?1:built.effective.size(),recording,
-                [source=owner.Get()]{return ReadLTRecordingSource(source);});
+                [source=owner.Get()]{return ReadLTRecordingSource(source);},j.recording.has_value());
             auto measured=runProbe(configurationFor(built.effective),j.trialId+"/source-baseline",restoredIdentity,baseline);
             for(const auto& record:baseline.FinalizeWithPrefix("baseline_trial_"))artifacts.append(record);
             Require(idle(),"probe_intervention_baseline_started_training");
@@ -378,7 +378,7 @@ template<class Owner> int Execute(const Job& j,const QString& output)
             {"identity",initial},{"parameters",Parameters(parameters)},{"training_started",false},{"search_executed",false},{"dynamics_checkpoint",false}})));
         if(!terminalResult) {
             EvidenceWriter evidence(output,j.model.branch?1:parameters.size(),recording,
-                [source=owner.Get()]{return ReadLTRecordingSource(source);});
+                [source=owner.Get()]{return ReadLTRecordingSource(source);},j.recording.has_value());
             terminalResult=runProbe(configuration,j.trialId,initial,evidence);
             for(const auto& record:evidence.FinalizeWithPrefix("probe_trial_"))artifacts.append(record);
         }

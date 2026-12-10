@@ -1,0 +1,1671 @@
+{
+  "kind": "nmsdk_recording_writer_memory_validation",
+  "schema_version": 1,
+  "worker": "10.245.1.17",
+  "accepted_attempt": "Recording-WriterMemory-20261210-a4",
+  "rdk_commit": "f21e78de84156aa2def00f79aefa77b2431391f7",
+  "terminal": {
+    "kind": "nmrec_writer_memory_and_io_measurement",
+    "schema_version": 1,
+    "execution": "completed",
+    "profiles": [
+      {
+        "baseline_rss_bytes": 8904704,
+        "final_exec_rusage_peak_bytes": 33624064,
+        "includes_codec_allocator_and_readback": true,
+        "inherited_exec_rusage_peak_bytes": 33624064,
+        "kind": "nmrec_writer_memory_measurement",
+        "peak_rss_bytes": 13119488,
+        "peak_rss_delta_bytes": 4214784,
+        "peak_source": "proc_self_status_VmHWM_current_exec_image",
+        "preexisting_peak_rss_bytes": 9191424,
+        "samples": 1,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "streams": 1,
+        "synthetic_fixture": true,
+        "wide_matrix": true,
+        "container": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-1.nmrec",
+          "sha256": "42e70a2dd111b79fd8b85ec94c242e1f28c1993579049a3e5a3d964628b8c13f",
+          "size": 1990919
+        }
+      },
+      {
+        "baseline_rss_bytes": 8908800,
+        "final_exec_rusage_peak_bytes": 37163008,
+        "includes_codec_allocator_and_readback": true,
+        "inherited_exec_rusage_peak_bytes": 37163008,
+        "kind": "nmrec_writer_memory_measurement",
+        "peak_rss_bytes": 16330752,
+        "peak_rss_delta_bytes": 7421952,
+        "peak_source": "proc_self_status_VmHWM_current_exec_image",
+        "preexisting_peak_rss_bytes": 9195520,
+        "samples": 4,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "streams": 4,
+        "synthetic_fixture": true,
+        "wide_matrix": true,
+        "container": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-4.nmrec",
+          "sha256": "555dd011a02d03e775efaec69b6e02fec7517812ca08d44630cb6d2d9b9d7818",
+          "size": 7962311
+        }
+      },
+      {
+        "baseline_rss_bytes": 8843264,
+        "final_exec_rusage_peak_bytes": 37298176,
+        "includes_codec_allocator_and_readback": true,
+        "inherited_exec_rusage_peak_bytes": 37298176,
+        "kind": "nmrec_writer_memory_measurement",
+        "peak_rss_bytes": 15294464,
+        "peak_rss_delta_bytes": 6451200,
+        "peak_source": "proc_self_status_VmHWM_current_exec_image",
+        "preexisting_peak_rss_bytes": 9199616,
+        "samples": 32768,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "streams": 256,
+        "synthetic_fixture": true,
+        "wide_matrix": false,
+        "container": {
+          "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-256.nmrec",
+          "sha256": "1eeae105f8dc137c1ff31587a31189bd595bdbc838cadc273f52e8bc8841923c",
+          "size": 1081116
+        }
+      }
+    ],
+    "profile_count": 3,
+    "unprivileged_permission_denied_rejected": true,
+    "file_size_exhaustion_rejected": true,
+    "actual_ENOSPC_tested": false,
+    "SMB_disconnect_tested": false,
+    "all_RSS_deltas_within_8MiB_including_codec": true,
+    "codec_and_allocator_in_RSS": true,
+    "native_model_import_export_measured": false,
+    "monitor_errors": [],
+    "scientific_verdict": null
+  },
+  "source_guard_passed": true,
+  "binary_and_actor_guard_passed": true,
+  "worker_closed": true,
+  "lease_released": true,
+  "previous_attempts": {
+    "a2": "Real four-stream RSS delta 9469952 bytes; not accepted as <=8MiB.",
+    "a3": "All three memory profiles <=8MiB; IO helper retained a2 path and refused before execution. Attempt failed and preserved."
+  },
+  "evidence": {
+    "a2": {
+      "binary.json": {
+        "bytes": 3447,
+        "sha256": "ca93c390067f20e06b1513ab976e0c8be4f9e932f2fea8920d34f1d118961f94",
+        "document": {
+          "executable": {
+            "path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2/recording_contract",
+            "sha256": "7bf78f9f01c9024335dba1533adb58391ee0a7343c29e809800859a9c1519477",
+            "size": 270552
+          },
+          "resolved_libraries": [
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2",
+              "sha256": "9b34e2442ccf558196946a5e944c4e73e6fb5a6cd035c9845b778bbac9f1e390",
+              "size": 5275592
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libb2.so.1.0.4",
+              "sha256": "a7f147d23fbbf713bff170b906a0488e62e62bd6e92cdf50ad086e2d5bd09093",
+              "size": 121128
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "sha256": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "size": 2125328
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+              "sha256": "d1c9583dc7c1fce6f0a0701dd4356448425e45afe15c0946c23edeaf93d9397c",
+              "size": 79952
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+              "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+              "size": 183024
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0",
+              "sha256": "96ef9163aee942bdc09e6f4a1acd2fd6b178c03af824c569741440d63ac9f4f4",
+              "size": 1343056
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+              "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+              "size": 352304
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+              "sha256": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "size": 30795392
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+              "sha256": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "size": 3455304
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+              "sha256": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "size": 2140336
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+              "sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "size": 952616
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.11.2",
+              "sha256": "526bbf0d9467d22451d04bfdb585cd7b84a22c9978dace5501704125ec2972f9",
+              "size": 572064
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2",
+              "sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "size": 625344
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+              "size": 2592224
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3",
+              "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "size": 113000
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+              "sha256": "05321a36c964ac042689b635bb13a90d4cc550c4d4cef8d099f8f3a413333114",
+              "size": 755864
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "sha256": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "size": 236616
+            }
+          ],
+          "loaded_process_files": null,
+          "loaded_process_provenance": "not captured for auxiliary codec fixture",
+          "full_SDK": false
+        }
+      },
+      "build-result.json": {
+        "bytes": 234,
+        "sha256": "0a90e26eca13f4e306700b9f885d57dc863db87281ff9d4640954c5e41405ba5",
+        "document": {
+          "arguments": [
+            "/usr/bin/cmake",
+            "--build",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2",
+            "--target",
+            "recording_contract",
+            "--parallel",
+            "1"
+          ],
+          "returncode": 0
+        }
+      },
+      "build.stderr": {
+        "bytes": 5480,
+        "sha256": "65a43dc4e6b98ec3a383aa920745dd2dfe3e6ac55510167b2510d659ed11cd2b",
+        "text": "In file included from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/recording_contract.cpp:3:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h: In member function \u2018void RDK::Recording::FileRecording::Close(const QJsonObject&)\u2019:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h:55:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   55 |         std::ifstream input(std::filesystem::u8path(data.fileName().toUtf8().constData()),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/13/filesystem:49,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qfile.h:13,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qdir.h:8,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/QDir:1,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/../../Core/Utilities/Recording/DiskPathSet.h:4,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/../../Core/Utilities/Recording/RecordingSession.h:3,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/recording_contract.cpp:2:\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h:56:53: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   56 |         std::ifstream lookup(std::filesystem::u8path(index.fileName().toUtf8().constData()),std::ios::binary);\n      |                              ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/recording_contract.cpp: In function \u2018int main(int, char**)\u2019:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/recording_contract.cpp:86:63: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   86 |         if(argc==3){std::ofstream file(std::filesystem::u8path(argv[2]),std::ios::binary);file<<bytes.str();Check(bool(file));}\n      |                                        ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/recording_contract.cpp:116:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  116 |         std::ifstream input(std::filesystem::u8path(argv[2]),std::ios::binary);ReadSemantics(input,directory.path());\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/recording_contract.cpp:196:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  196 |         std::ifstream input(std::filesystem::u8path(path.toUtf8().constData()),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording/recording_contract.cpp:211:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  211 |         std::ifstream input(std::filesystem::u8path(argv[2]),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n"
+      },
+      "build.stdout": {
+        "bytes": 542,
+        "sha256": "20562d88cb10361c32bcd72d9d96572715f6378875fa98d7b40bac416e43dd90",
+        "text": "[ 25%] Building CXX object CMakeFiles/recording_contract.dir/recording_contract.cpp.o\n[ 50%] Building CXX object CMakeFiles/recording_contract.dir/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Core/Utilities/Recording/ChunkTrace.cpp.o\n[ 75%] Building CXX object CMakeFiles/recording_contract.dir/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Core/Utilities/Recording/RecordingSession.cpp.o\n[100%] Linking CXX executable recording_contract\n[100%] Built target recording_contract\n"
+      },
+      "closure-and-reservation.json": {
+        "bytes": 3606,
+        "sha256": "59034b094be8ff12aeb1d4fed95cafcc4afefc9788289f80fe080a2500af17b7",
+        "document": {
+          "closure": {
+            "execution": "unknown",
+            "all_processes_closed": true,
+            "reason": "kernel_cgroup_observed",
+            "binding": {
+              "kind": "timelearner_contained_binding",
+              "schema_version": 1,
+              "request_sha256": "a2641c9dd0b7c03791bcba6d788fc07f068dff4c7294fc7d8a805954a592c176",
+              "unit": "timelearner-5115ba50-545b-454f-b4a1-a18404217b0f.service",
+              "invocation_id": "29fb713f262d4e019efcddc4c8a7646f",
+              "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-5115ba50-545b-454f-b4a1-a18404217b0f.service",
+              "initial_main_pid": 305631,
+              "initial_start_ticks": "597059262",
+              "sha256": "5c2b5a5eb4b7258a4cb284c35768e131729432eae7bca60e2983ff70e74ac9c3"
+            },
+            "state": {
+              "Type": "exec",
+              "Restart": "no",
+              "RemainAfterExit": "yes",
+              "MainPID": "0",
+              "Result": "success",
+              "ExecMainCode": "1",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryMax": "1073741824",
+              "TasksMax": "64",
+              "KillMode": "control-group",
+              "Description": "TimeLearner contained attempt 5115ba50-545b-454f-b4a1-a18404217b0f",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited",
+              "InvocationID": "29fb713f262d4e019efcddc4c8a7646f"
+            },
+            "memory_max": 1073741824,
+            "tasks_max": 64,
+            "scientific_verdict": null
+          },
+          "leases": [
+            {
+              "token": "d3e7f070-ea8c-4d71-901f-f3537d96478c",
+              "job_id": "Recording-WriterMemory-20261210-a2",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 305631,
+                "start_ticks": "597059262",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a2"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2"
+                }
+              ],
+              "state": "released",
+              "created": 1796895395.1480613,
+              "deadline": 1796897206.5721714,
+              "updated": 1796895407.274383,
+              "release_note": "Owned writer measurement and all synchronous compiler/fixture children closed",
+              "demands": {
+                "disk_bytes": 268435456,
+                "memory_bytes": 1073741824,
+                "slots": 1
+              },
+              "heartbeat_expired": false,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            }
+          ]
+        }
+      },
+      "configure-result.json": {
+        "bytes": 513,
+        "sha256": "50f55513bd19c7146d0e816b506d7e4fa061db2ad271ff878310247b2be6427b",
+        "document": {
+          "arguments": [
+            "/usr/bin/cmake",
+            "-S",
+            "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2/Tests/Recording",
+            "-B",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2",
+            "-G",
+            "Unix Makefiles",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DRECORDING_QT_MAJOR=6",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DCMAKE_MAKE_PROGRAM=/usr/bin/make",
+            "-DCMAKE_CXX_COMPILER=/usr/bin/x86_64-linux-gnu-g++-13"
+          ],
+          "returncode": 0
+        }
+      },
+      "configure.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "configure.stdout": {
+        "bytes": 747,
+        "sha256": "ff032df83bb3e7d3e0c566510221aaaac921a96adc7d7697571a67eed1308714",
+        "text": "-- The CXX compiler identification is GNU 13.3.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/x86_64-linux-gnu-g++-13 - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Performing Test HAVE_STDATOMIC\n-- Performing Test HAVE_STDATOMIC - Success\n-- Found WrapAtomic: TRUE  \n-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version \"1.3\")  \n-- Configuring done (0.4s)\n-- Generating done (0.0s)\n-- Build files have been written to: /media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2\n"
+      },
+      "file-limit-result.json": {
+        "bytes": 398,
+        "sha256": "f2a934a59c378f2ba0a097d236a76a7ed581ccad9d8804b1c1eb14dded29a269",
+        "document": {
+          "arguments": [
+            "/usr/bin/python3.12",
+            "-B",
+            "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a2/file-limit.py",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2/recording_contract",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2/cases/file-limit.nmrec"
+          ],
+          "returncode": 1
+        }
+      },
+      "file-limit.stderr": {
+        "bytes": 16,
+        "sha256": "02976fa9ecde029ccc3754fcf3994ea4b698d53a317cc0d5ae55ac5f23681781",
+        "text": "contract_failed\n"
+      },
+      "file-limit.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-1-result.json": {
+        "bytes": 280,
+        "sha256": "703f214b35f715afea7c804d9a08ec72a943d14c278af00bb543b10c735d2a36",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2/recording_contract",
+            "memory",
+            "1",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2/cases/memory-1.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-1.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-1.stdout": {
+        "bytes": 466,
+        "sha256": "96da13e910e78671a5c76727610a7dd5b7a92860a35a83c8bc073ce68b823901",
+        "text": "{\"baseline_rss_bytes\":9019392,\"final_exec_rusage_peak_bytes\":33820672,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":33820672,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":13352960,\"peak_rss_delta_bytes\":4333568,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9306112,\"samples\":1,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":1,\"synthetic_fixture\":true,\"wide_matrix\":true}\n"
+      },
+      "memory-256-result.json": {
+        "bytes": 284,
+        "sha256": "d1643df9e2ec10431e4c0e5615fad15b80ed8d25030bc1ebde552d15c09bc1af",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2/recording_contract",
+            "memory",
+            "256",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2/cases/memory-256.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-256.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-256.stdout": {
+        "bytes": 473,
+        "sha256": "230016293b5bc8135bee12811ca570892e929177b73f63def264f93a0ee4fd05",
+        "text": "{\"baseline_rss_bytes\":8888320,\"final_exec_rusage_peak_bytes\":37494784,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":37494784,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":15360000,\"peak_rss_delta_bytes\":6471680,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9240576,\"samples\":32768,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":256,\"synthetic_fixture\":true,\"wide_matrix\":false}\n"
+      },
+      "memory-4-result.json": {
+        "bytes": 280,
+        "sha256": "6bdaf155d96dee5440e111e4dfc3f4cf9284d5fd6e45efdc629d9159e891a928",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2/recording_contract",
+            "memory",
+            "4",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2/cases/memory-4.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-4.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-4.stdout": {
+        "bytes": 466,
+        "sha256": "df346068550b7834fd8d9b84e2584f4f13ed94881e8fdc6569a2797d5902f568",
+        "text": "{\"baseline_rss_bytes\":8949760,\"final_exec_rusage_peak_bytes\":37359616,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":37359616,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":18419712,\"peak_rss_delta_bytes\":9469952,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9236480,\"samples\":4,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":4,\"synthetic_fixture\":true,\"wide_matrix\":true}\n"
+      },
+      "permission-denied-result.json": {
+        "bytes": 276,
+        "sha256": "2ad199e40f44a5b430e744878a573fa09ac3697e8ae8db1e91f20c26c15bd44f",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2/recording_contract",
+            "session",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2/cases/denied/trace.nmrec"
+          ],
+          "returncode": 1
+        }
+      },
+      "permission-denied.stderr": {
+        "bytes": 23,
+        "sha256": "9885e3169cf7202bcaae7065db9953ead7ff0ba16639aa6d2482fcf53c2b6861",
+        "text": "recording_write_failed\n"
+      },
+      "permission-denied.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "reservation.json": {
+        "bytes": 1700,
+        "sha256": "5c1a8cc8060e3450fa34b0182d93c00060d05b63f2ade2e4cf397dae163a3f86",
+        "document": {
+          "token": "d3e7f070-ea8c-4d71-901f-f3537d96478c",
+          "job_id": "Recording-WriterMemory-20261210-a2",
+          "owner": {
+            "pid": 305631,
+            "start_ticks": "597059262",
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "uid": 1000,
+            "executable": "/usr/bin/python3.12"
+          },
+          "resources": [
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a2",
+              "access": "write"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a2",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a2",
+              "access": "read"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+              "access": "read"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2",
+              "access": "write"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a2",
+              "access": "write"
+            }
+          ],
+          "state": "held",
+          "demands": {
+            "slots": 1,
+            "memory_bytes": 1073741824,
+            "disk_bytes": 268435456
+          },
+          "scientific_verdict": null
+        }
+      },
+      "restore.json": {
+        "bytes": 226,
+        "sha256": "4f7c24b6420694553b95cbca3a338297e2c6397c0b1c679a48966afbcbf3c1ba",
+        "document": {
+          "commit": "474d6607b30dd996f919300a1aa65176ada7c667",
+          "selected_files": 15,
+          "selected_bytes": 133389,
+          "pack_sha256": "9264d83a06a3ee3b72589f610cec5fad6b4cce773f9fac1c3ad2231a4f1b6733",
+          "full_SDK_verified": false
+        }
+      },
+      "terminal.json": {
+        "bytes": 3085,
+        "sha256": "2afc1229b1998d0405ee4bf6546d7f14b7f4541e2cbbdbd32b2bea5809db698a",
+        "document": {
+          "kind": "nmrec_writer_memory_and_io_measurement",
+          "schema_version": 1,
+          "execution": "completed",
+          "profiles": [
+            {
+              "baseline_rss_bytes": 9019392,
+              "final_exec_rusage_peak_bytes": 33820672,
+              "includes_codec_allocator_and_readback": true,
+              "inherited_exec_rusage_peak_bytes": 33820672,
+              "kind": "nmrec_writer_memory_measurement",
+              "peak_rss_bytes": 13352960,
+              "peak_rss_delta_bytes": 4333568,
+              "peak_source": "proc_self_status_VmHWM_current_exec_image",
+              "preexisting_peak_rss_bytes": 9306112,
+              "samples": 1,
+              "schema_version": 1,
+              "scientific_verdict": null,
+              "streams": 1,
+              "synthetic_fixture": true,
+              "wide_matrix": true,
+              "container": {
+                "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2/cases/memory-1.nmrec",
+                "sha256": "42e70a2dd111b79fd8b85ec94c242e1f28c1993579049a3e5a3d964628b8c13f",
+                "size": 1990919
+              }
+            },
+            {
+              "baseline_rss_bytes": 8949760,
+              "final_exec_rusage_peak_bytes": 37359616,
+              "includes_codec_allocator_and_readback": true,
+              "inherited_exec_rusage_peak_bytes": 37359616,
+              "kind": "nmrec_writer_memory_measurement",
+              "peak_rss_bytes": 18419712,
+              "peak_rss_delta_bytes": 9469952,
+              "peak_source": "proc_self_status_VmHWM_current_exec_image",
+              "preexisting_peak_rss_bytes": 9236480,
+              "samples": 4,
+              "schema_version": 1,
+              "scientific_verdict": null,
+              "streams": 4,
+              "synthetic_fixture": true,
+              "wide_matrix": true,
+              "container": {
+                "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2/cases/memory-4.nmrec",
+                "sha256": "555dd011a02d03e775efaec69b6e02fec7517812ca08d44630cb6d2d9b9d7818",
+                "size": 7962311
+              }
+            },
+            {
+              "baseline_rss_bytes": 8888320,
+              "final_exec_rusage_peak_bytes": 37494784,
+              "includes_codec_allocator_and_readback": true,
+              "inherited_exec_rusage_peak_bytes": 37494784,
+              "kind": "nmrec_writer_memory_measurement",
+              "peak_rss_bytes": 15360000,
+              "peak_rss_delta_bytes": 6471680,
+              "peak_source": "proc_self_status_VmHWM_current_exec_image",
+              "preexisting_peak_rss_bytes": 9240576,
+              "samples": 32768,
+              "schema_version": 1,
+              "scientific_verdict": null,
+              "streams": 256,
+              "synthetic_fixture": true,
+              "wide_matrix": false,
+              "container": {
+                "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a2/cases/memory-256.nmrec",
+                "sha256": "1eeae105f8dc137c1ff31587a31189bd595bdbc838cadc273f52e8bc8841923c",
+                "size": 1081116
+              }
+            }
+          ],
+          "profile_count": 3,
+          "unprivileged_permission_denied_rejected": true,
+          "file_size_exhaustion_rejected": true,
+          "actual_ENOSPC_tested": false,
+          "SMB_disconnect_tested": false,
+          "all_RSS_deltas_within_8MiB_including_codec": false,
+          "codec_and_allocator_in_RSS": true,
+          "native_model_import_export_measured": false,
+          "monitor_errors": [],
+          "scientific_verdict": null
+        }
+      },
+      "request.json": {
+        "document": {
+          "kind": "nmrec_writer_memory_check",
+          "schema_version": 1,
+          "job_id": "Recording-WriterMemory-20261210-a2",
+          "base": "/media/user/Data/TimeLearnerRefactor",
+          "actor_commit": "a350824eaccd0bf387dad5c5fafea85cb48bb913",
+          "driver_sha256": "085fe972e7f153c052344163a477eb85ea8c1aefd9b5ea609af846bf2dcd5c15",
+          "file_limit_sha256": "15d18f4c953ea43ec9913167bc321c99eb7d3b7e9d2b3a458b9cb03ae664ba4a",
+          "source_sha256": "03351ce238cf127a776891c35621580dd609419da86ad96972c3b7d387b29bc5",
+          "tools": {
+            "cmake": {
+              "path": "/usr/bin/cmake",
+              "sha256": "1c5227af4edd22d8d689def545e18ee458260c0fd579eba2187967f38817e638",
+              "size": 11796472
+            },
+            "compiler": {
+              "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+              "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "size": 1027128
+            },
+            "build_tool": {
+              "path": "/usr/bin/make",
+              "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+              "size": 259808
+            }
+          }
+        },
+        "sha256": "552ffc3eaf4f78d2f39b258b5997fb550f3886f5265e65300ef1fb422d3880f3"
+      }
+    },
+    "a3": {
+      "binary.json": {
+        "bytes": 3447,
+        "sha256": "ac7f9641e5b03533e679a1f9eaaf5d7409b06a5bc0398197eae00a905d1dbf61",
+        "document": {
+          "executable": {
+            "path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3/recording_contract",
+            "sha256": "90eeaca8fbdbf8d867ca4f0f58204781512e9b5800c78275a9afdbd50da276f3",
+            "size": 270552
+          },
+          "resolved_libraries": [
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2",
+              "sha256": "9b34e2442ccf558196946a5e944c4e73e6fb5a6cd035c9845b778bbac9f1e390",
+              "size": 5275592
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libb2.so.1.0.4",
+              "sha256": "a7f147d23fbbf713bff170b906a0488e62e62bd6e92cdf50ad086e2d5bd09093",
+              "size": 121128
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "sha256": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "size": 2125328
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+              "sha256": "d1c9583dc7c1fce6f0a0701dd4356448425e45afe15c0946c23edeaf93d9397c",
+              "size": 79952
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+              "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+              "size": 183024
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0",
+              "sha256": "96ef9163aee942bdc09e6f4a1acd2fd6b178c03af824c569741440d63ac9f4f4",
+              "size": 1343056
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+              "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+              "size": 352304
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+              "sha256": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "size": 30795392
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+              "sha256": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "size": 3455304
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+              "sha256": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "size": 2140336
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+              "sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "size": 952616
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.11.2",
+              "sha256": "526bbf0d9467d22451d04bfdb585cd7b84a22c9978dace5501704125ec2972f9",
+              "size": 572064
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2",
+              "sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "size": 625344
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+              "size": 2592224
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3",
+              "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "size": 113000
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+              "sha256": "05321a36c964ac042689b635bb13a90d4cc550c4d4cef8d099f8f3a413333114",
+              "size": 755864
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "sha256": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "size": 236616
+            }
+          ],
+          "loaded_process_files": null,
+          "loaded_process_provenance": "not captured for auxiliary codec fixture",
+          "full_SDK": false
+        }
+      },
+      "build-result.json": {
+        "bytes": 234,
+        "sha256": "774a7ace00a0b15a6b319160ac72bbfdb539a45c9cae761b6d3962424fbea02a",
+        "document": {
+          "arguments": [
+            "/usr/bin/cmake",
+            "--build",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3",
+            "--target",
+            "recording_contract",
+            "--parallel",
+            "1"
+          ],
+          "returncode": 0
+        }
+      },
+      "build.stderr": {
+        "bytes": 5480,
+        "sha256": "84969a28b108c67d7d2d8f116f6e7fabc5f3a3edcc5bb0c5dd24ec84d47f9a0a",
+        "text": "In file included from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/recording_contract.cpp:3:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h: In member function \u2018void RDK::Recording::FileRecording::Close(const QJsonObject&)\u2019:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h:55:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   55 |         std::ifstream input(std::filesystem::u8path(data.fileName().toUtf8().constData()),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/13/filesystem:49,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qfile.h:13,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qdir.h:8,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/QDir:1,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/../../Core/Utilities/Recording/DiskPathSet.h:4,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/../../Core/Utilities/Recording/RecordingSession.h:3,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/recording_contract.cpp:2:\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h:56:53: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   56 |         std::ifstream lookup(std::filesystem::u8path(index.fileName().toUtf8().constData()),std::ios::binary);\n      |                              ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/recording_contract.cpp: In function \u2018int main(int, char**)\u2019:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/recording_contract.cpp:86:63: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   86 |         if(argc==3){std::ofstream file(std::filesystem::u8path(argv[2]),std::ios::binary);file<<bytes.str();Check(bool(file));}\n      |                                        ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/recording_contract.cpp:116:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  116 |         std::ifstream input(std::filesystem::u8path(argv[2]),std::ios::binary);ReadSemantics(input,directory.path());\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/recording_contract.cpp:196:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  196 |         std::ifstream input(std::filesystem::u8path(path.toUtf8().constData()),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording/recording_contract.cpp:211:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  211 |         std::ifstream input(std::filesystem::u8path(argv[2]),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n"
+      },
+      "build.stdout": {
+        "bytes": 542,
+        "sha256": "7abf9b3a138d8891a3461f4437fa991001f2dac6fc6434826227ad549bdb148c",
+        "text": "[ 25%] Building CXX object CMakeFiles/recording_contract.dir/recording_contract.cpp.o\n[ 50%] Building CXX object CMakeFiles/recording_contract.dir/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Core/Utilities/Recording/ChunkTrace.cpp.o\n[ 75%] Building CXX object CMakeFiles/recording_contract.dir/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Core/Utilities/Recording/RecordingSession.cpp.o\n[100%] Linking CXX executable recording_contract\n[100%] Built target recording_contract\n"
+      },
+      "closure-and-reservation.json": {
+        "bytes": 3608,
+        "sha256": "13e2a00359b2ae8f6cbbdf696554e6bec5ff609ac88444613623568f907ecc36",
+        "document": {
+          "closure": {
+            "execution": "unknown",
+            "all_processes_closed": true,
+            "reason": "kernel_cgroup_observed",
+            "binding": {
+              "kind": "timelearner_contained_binding",
+              "schema_version": 1,
+              "request_sha256": "b77875b01c55caaea540305472431045ac3bc5655cb59c0ca88cbbd1d5d4c633",
+              "unit": "timelearner-908e37d2-2894-4b33-bd75-5a3bdae39718.service",
+              "invocation_id": "b9c7d5a440554c61b2d8f881e74c8896",
+              "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-908e37d2-2894-4b33-bd75-5a3bdae39718.service",
+              "initial_main_pid": 313145,
+              "initial_start_ticks": "597108828",
+              "sha256": "2d94033fdb528468dcf728b67d483b4f2fb1aedcd617cb508cab83a3c0728893"
+            },
+            "state": {
+              "Type": "exec",
+              "Restart": "no",
+              "RemainAfterExit": "yes",
+              "MainPID": "0",
+              "Result": "exit-code",
+              "ExecMainCode": "1",
+              "ExecMainStatus": "1",
+              "ControlGroup": "",
+              "MemoryMax": "1073741824",
+              "TasksMax": "64",
+              "KillMode": "control-group",
+              "Description": "TimeLearner contained attempt 908e37d2-2894-4b33-bd75-5a3bdae39718",
+              "LoadState": "loaded",
+              "ActiveState": "failed",
+              "SubState": "failed",
+              "InvocationID": "b9c7d5a440554c61b2d8f881e74c8896"
+            },
+            "memory_max": 1073741824,
+            "tasks_max": 64,
+            "scientific_verdict": null
+          },
+          "leases": [
+            {
+              "token": "e333c8c7-e9ca-410d-a81b-e9e6b8b3eee1",
+              "job_id": "Recording-WriterMemory-20261210-a3",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 313145,
+                "start_ticks": "597108828",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a3",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a3"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3"
+                }
+              ],
+              "state": "released",
+              "created": 1796895890.8092647,
+              "deadline": 1796897701.7431808,
+              "updated": 1796895901.750135,
+              "release_note": "Owned writer measurement and all synchronous compiler/fixture children closed",
+              "demands": {
+                "disk_bytes": 268435456,
+                "memory_bytes": 1073741824,
+                "slots": 1
+              },
+              "heartbeat_expired": false,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            }
+          ]
+        }
+      },
+      "configure-result.json": {
+        "bytes": 513,
+        "sha256": "50ef590f29c844bb0c942555f75700a7532980761573f1ebd99ce86e4c9f4591",
+        "document": {
+          "arguments": [
+            "/usr/bin/cmake",
+            "-S",
+            "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3/Tests/Recording",
+            "-B",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3",
+            "-G",
+            "Unix Makefiles",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DRECORDING_QT_MAJOR=6",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DCMAKE_MAKE_PROGRAM=/usr/bin/make",
+            "-DCMAKE_CXX_COMPILER=/usr/bin/x86_64-linux-gnu-g++-13"
+          ],
+          "returncode": 0
+        }
+      },
+      "configure.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "configure.stdout": {
+        "bytes": 747,
+        "sha256": "fb3d0bf1d940a51e60155916243691238f16c0e04d72dccef3044313c462ca6e",
+        "text": "-- The CXX compiler identification is GNU 13.3.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/x86_64-linux-gnu-g++-13 - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Performing Test HAVE_STDATOMIC\n-- Performing Test HAVE_STDATOMIC - Success\n-- Found WrapAtomic: TRUE  \n-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version \"1.3\")  \n-- Configuring done (0.4s)\n-- Generating done (0.0s)\n-- Build files have been written to: /media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3\n"
+      },
+      "failure.json": {
+        "bytes": 631,
+        "sha256": "f56fe2552f0743d98452f89078b66d91873b2b19caae01ad857e3136c2b28e21",
+        "document": {
+          "reason": "file_limit_fixture_bytes",
+          "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a3/driver.py\", line 87, in <module>\n    require(partial.is_file() and 0<partial.stat().st_size<=4096,'file_limit_fixture_bytes')\n  File \"/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n    raise EvidenceError(reason)\nScripts.StructTrain.TimeLearner.native_evidence.EvidenceError: file_limit_fixture_bytes\n",
+          "scientific_verdict": null
+        }
+      },
+      "file-limit-result.json": {
+        "bytes": 398,
+        "sha256": "38a384d5eedc4562c03e50e8f2655e410af202188154730e4cfd725bf946e3c4",
+        "document": {
+          "arguments": [
+            "/usr/bin/python3.12",
+            "-B",
+            "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a3/file-limit.py",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3/recording_contract",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3/cases/file-limit.nmrec"
+          ],
+          "returncode": 1
+        }
+      },
+      "file-limit.stderr": {
+        "bytes": 347,
+        "sha256": "05a0d42953c511e0c9097d71843f8a31bdf28a77650a926ee7d174fe79309689",
+        "text": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a3/file-limit.py\", line 5, in <module>\n    assert binary==base/'build-Recording-WriterMemory-20261210-a2/recording_contract'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      "file-limit.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-1-result.json": {
+        "bytes": 280,
+        "sha256": "dc509b0cb5ddbce118bd15d5d6a4966c9e4fe57d1a14fb4c7d43aa9385cb439f",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3/recording_contract",
+            "memory",
+            "1",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3/cases/memory-1.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-1.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-1.stdout": {
+        "bytes": 466,
+        "sha256": "724b5dce1a7023b29350c8bda2e9b68b30717aff33e469cfc4d0183af37ce6b0",
+        "text": "{\"baseline_rss_bytes\":8904704,\"final_exec_rusage_peak_bytes\":33656832,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":33656832,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":13115392,\"peak_rss_delta_bytes\":4210688,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9191424,\"samples\":1,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":1,\"synthetic_fixture\":true,\"wide_matrix\":true}\n"
+      },
+      "memory-256-result.json": {
+        "bytes": 284,
+        "sha256": "dc231eed2cfc7829423df5ab8429373ea24d45e3efeda2e95b4be63f04964e06",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3/recording_contract",
+            "memory",
+            "256",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3/cases/memory-256.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-256.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-256.stdout": {
+        "bytes": 473,
+        "sha256": "26f8749b29aa47f00ed9c1d5923b4488cb606d93faa7e8bbd638ee12379b3d9f",
+        "text": "{\"baseline_rss_bytes\":8916992,\"final_exec_rusage_peak_bytes\":37335040,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":37335040,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":15331328,\"peak_rss_delta_bytes\":6414336,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9203712,\"samples\":32768,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":256,\"synthetic_fixture\":true,\"wide_matrix\":false}\n"
+      },
+      "memory-4-result.json": {
+        "bytes": 280,
+        "sha256": "e92b3ffa40478311f7169551e09f5bb4aecc67aa398f875f007b80ea49d139ad",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3/recording_contract",
+            "memory",
+            "4",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3/cases/memory-4.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-4.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-4.stdout": {
+        "bytes": 466,
+        "sha256": "c892e43f01ba9bdbb95aa32ec6426b73e39ff70ca1f9aa96975313eb300a8287",
+        "text": "{\"baseline_rss_bytes\":8884224,\"final_exec_rusage_peak_bytes\":37269504,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":37269504,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":16375808,\"peak_rss_delta_bytes\":7491584,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9236480,\"samples\":4,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":4,\"synthetic_fixture\":true,\"wide_matrix\":true}\n"
+      },
+      "permission-denied-result.json": {
+        "bytes": 276,
+        "sha256": "7786be919743281b5fc4f8d69c5815eb82896dee86bfa49e5b362013756e6034",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3/recording_contract",
+            "session",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3/cases/denied/trace.nmrec"
+          ],
+          "returncode": 1
+        }
+      },
+      "permission-denied.stderr": {
+        "bytes": 23,
+        "sha256": "9885e3169cf7202bcaae7065db9953ead7ff0ba16639aa6d2482fcf53c2b6861",
+        "text": "recording_write_failed\n"
+      },
+      "permission-denied.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "reservation.json": {
+        "bytes": 1700,
+        "sha256": "0c34847145d92f89987b8665fd62bdea8f43b77daeff9ca834017b37c6debb1d",
+        "document": {
+          "token": "e333c8c7-e9ca-410d-a81b-e9e6b8b3eee1",
+          "job_id": "Recording-WriterMemory-20261210-a3",
+          "owner": {
+            "pid": 313145,
+            "start_ticks": "597108828",
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "uid": 1000,
+            "executable": "/usr/bin/python3.12"
+          },
+          "resources": [
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a3",
+              "access": "write"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a3",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a3",
+              "access": "read"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+              "access": "read"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a3",
+              "access": "write"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a3",
+              "access": "write"
+            }
+          ],
+          "state": "held",
+          "demands": {
+            "slots": 1,
+            "memory_bytes": 1073741824,
+            "disk_bytes": 268435456
+          },
+          "scientific_verdict": null
+        }
+      },
+      "restore.json": {
+        "bytes": 226,
+        "sha256": "e38d9783820816fd26fb30683e254aff3f37f960fff005082369d49f2e6d0aad",
+        "document": {
+          "commit": "f21e78de84156aa2def00f79aefa77b2431391f7",
+          "selected_files": 15,
+          "selected_bytes": 133587,
+          "pack_sha256": "fb882cc4faef41a9bbd33fe74ec34bd73f4e780b749dfd2d726ec4edf782e0c7",
+          "full_SDK_verified": false
+        }
+      },
+      "request.json": {
+        "document": {
+          "kind": "nmrec_writer_memory_check",
+          "schema_version": 1,
+          "job_id": "Recording-WriterMemory-20261210-a3",
+          "base": "/media/user/Data/TimeLearnerRefactor",
+          "actor_commit": "a350824eaccd0bf387dad5c5fafea85cb48bb913",
+          "driver_sha256": "085fe972e7f153c052344163a477eb85ea8c1aefd9b5ea609af846bf2dcd5c15",
+          "file_limit_sha256": "15d18f4c953ea43ec9913167bc321c99eb7d3b7e9d2b3a458b9cb03ae664ba4a",
+          "source_sha256": "a5ff7a07a7064973c1d67c978b2e0c101704d222d2610f9bdb21c6e5623aa3c3",
+          "tools": {
+            "cmake": {
+              "path": "/usr/bin/cmake",
+              "sha256": "1c5227af4edd22d8d689def545e18ee458260c0fd579eba2187967f38817e638",
+              "size": 11796472
+            },
+            "compiler": {
+              "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+              "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "size": 1027128
+            },
+            "build_tool": {
+              "path": "/usr/bin/make",
+              "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+              "size": 259808
+            }
+          }
+        },
+        "sha256": "77428736b22376c95cb17bf5a9292be5f00ada43097aac198034838194124d72"
+      }
+    },
+    "a4": {
+      "binary.json": {
+        "bytes": 3447,
+        "sha256": "74735674850674e6f56e2c30e9b5fe850857449284d728236c3982cbc1c3e89c",
+        "document": {
+          "executable": {
+            "path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4/recording_contract",
+            "sha256": "90eeaca8fbdbf8d867ca4f0f58204781512e9b5800c78275a9afdbd50da276f3",
+            "size": 270552
+          },
+          "resolved_libraries": [
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2",
+              "sha256": "9b34e2442ccf558196946a5e944c4e73e6fb5a6cd035c9845b778bbac9f1e390",
+              "size": 5275592
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libb2.so.1.0.4",
+              "sha256": "a7f147d23fbbf713bff170b906a0488e62e62bd6e92cdf50ad086e2d5bd09093",
+              "size": 121128
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "sha256": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "size": 2125328
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+              "sha256": "d1c9583dc7c1fce6f0a0701dd4356448425e45afe15c0946c23edeaf93d9397c",
+              "size": 79952
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+              "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+              "size": 183024
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0",
+              "sha256": "96ef9163aee942bdc09e6f4a1acd2fd6b178c03af824c569741440d63ac9f4f4",
+              "size": 1343056
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+              "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+              "size": 352304
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+              "sha256": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "size": 30795392
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+              "sha256": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "size": 3455304
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+              "sha256": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "size": 2140336
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+              "sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "size": 952616
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.11.2",
+              "sha256": "526bbf0d9467d22451d04bfdb585cd7b84a22c9978dace5501704125ec2972f9",
+              "size": 572064
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2",
+              "sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "size": 625344
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+              "size": 2592224
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3",
+              "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "size": 113000
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+              "sha256": "05321a36c964ac042689b635bb13a90d4cc550c4d4cef8d099f8f3a413333114",
+              "size": 755864
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "sha256": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "size": 236616
+            }
+          ],
+          "loaded_process_files": null,
+          "loaded_process_provenance": "not captured for auxiliary codec fixture",
+          "full_SDK": false
+        }
+      },
+      "build-result.json": {
+        "bytes": 234,
+        "sha256": "9ac06c6a5e76b798a7c8bf1c7bf628abca260bbcf90c37c9f158d326b6028292",
+        "document": {
+          "arguments": [
+            "/usr/bin/cmake",
+            "--build",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4",
+            "--target",
+            "recording_contract",
+            "--parallel",
+            "1"
+          ],
+          "returncode": 0
+        }
+      },
+      "build.stderr": {
+        "bytes": 5480,
+        "sha256": "6d480c34d74212a081fbd4d669e7d7869907ff47a30b7d0f2b40aa285995232b",
+        "text": "In file included from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/recording_contract.cpp:3:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h: In member function \u2018void RDK::Recording::FileRecording::Close(const QJsonObject&)\u2019:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h:55:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   55 |         std::ifstream input(std::filesystem::u8path(data.fileName().toUtf8().constData()),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from /usr/include/c++/13/filesystem:49,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qfile.h:13,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/qdir.h:8,\n                 from /usr/include/x86_64-linux-gnu/qt6/QtCore/QDir:1,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/../../Core/Utilities/Recording/DiskPathSet.h:4,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/../../Core/Utilities/Recording/RecordingSession.h:3,\n                 from /media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/recording_contract.cpp:2:\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/../../Core/Utilities/Recording/FileRecording.h:56:53: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   56 |         std::ifstream lookup(std::filesystem::u8path(index.fileName().toUtf8().constData()),std::ios::binary);\n      |                              ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/recording_contract.cpp: In function \u2018int main(int, char**)\u2019:\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/recording_contract.cpp:86:63: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n   86 |         if(argc==3){std::ofstream file(std::filesystem::u8path(argv[2]),std::ios::binary);file<<bytes.str();Check(bool(file));}\n      |                                        ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/recording_contract.cpp:116:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  116 |         std::ifstream input(std::filesystem::u8path(argv[2]),std::ios::binary);ReadSemantics(input,directory.path());\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/recording_contract.cpp:196:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = const char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  196 |         std::ifstream input(std::filesystem::u8path(path.toUtf8().constData()),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording/recording_contract.cpp:211:52: warning: \u2018std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = char*; _Require = path; _CharT = char]\u2019 is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]\n  211 |         std::ifstream input(std::filesystem::u8path(argv[2]),std::ios::binary);\n      |                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n/usr/include/c++/13/bits/fs_path.h:843:5: note: declared here\n  843 |     u8path(const _Source& __source)\n      |     ^~~~~~\n"
+      },
+      "build.stdout": {
+        "bytes": 542,
+        "sha256": "079a500836793e5bfc06bfd3137f619fcb66abe4c1a7e3cb35f447d25ed3895a",
+        "text": "[ 25%] Building CXX object CMakeFiles/recording_contract.dir/recording_contract.cpp.o\n[ 50%] Building CXX object CMakeFiles/recording_contract.dir/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Core/Utilities/Recording/ChunkTrace.cpp.o\n[ 75%] Building CXX object CMakeFiles/recording_contract.dir/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Core/Utilities/Recording/RecordingSession.cpp.o\n[100%] Linking CXX executable recording_contract\n[100%] Built target recording_contract\n"
+      },
+      "closure-and-reservation.json": {
+        "bytes": 3604,
+        "sha256": "86ef8ba0f31ff5e2e8f92b2932739d9c74bfa35cd15bbc2789ce0a420a936e76",
+        "document": {
+          "closure": {
+            "execution": "unknown",
+            "all_processes_closed": true,
+            "reason": "kernel_cgroup_observed",
+            "binding": {
+              "kind": "timelearner_contained_binding",
+              "schema_version": 1,
+              "request_sha256": "b163a7dece615d8ecce3acbabf48c8ff3a3abd41a762d7aa5075983255ff2ab7",
+              "unit": "timelearner-7dc55480-bbf5-4c25-a8c9-a5b315584132.service",
+              "invocation_id": "366ed5447a494e26b424c37c44a275f8",
+              "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7dc55480-bbf5-4c25-a8c9-a5b315584132.service",
+              "initial_main_pid": 318851,
+              "initial_start_ticks": "597122289",
+              "sha256": "71b19abc449cc7a72eb6c30097ebd3fa48c50682583f44f271dea9915a319503"
+            },
+            "state": {
+              "Type": "exec",
+              "Restart": "no",
+              "RemainAfterExit": "yes",
+              "MainPID": "0",
+              "Result": "success",
+              "ExecMainCode": "1",
+              "ExecMainStatus": "0",
+              "ControlGroup": "",
+              "MemoryMax": "1073741824",
+              "TasksMax": "64",
+              "KillMode": "control-group",
+              "Description": "TimeLearner contained attempt 7dc55480-bbf5-4c25-a8c9-a5b315584132",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited",
+              "InvocationID": "366ed5447a494e26b424c37c44a275f8"
+            },
+            "memory_max": 1073741824,
+            "tasks_max": 64,
+            "scientific_verdict": null
+          },
+          "leases": [
+            {
+              "token": "f710d507-c80c-4b3a-9a5b-c5513ac2c656",
+              "job_id": "Recording-WriterMemory-20261210-a4",
+              "owner": {
+                "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+                "executable": "/usr/bin/python3.12",
+                "pid": 318851,
+                "start_ticks": "597122289",
+                "uid": 1000
+              },
+              "resources": [
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a4",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a4"
+                },
+                {
+                  "access": "read",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4"
+                },
+                {
+                  "access": "write",
+                  "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4",
+                  "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4"
+                }
+              ],
+              "state": "released",
+              "created": 1796896025.4177024,
+              "deadline": 1796897838.8035173,
+              "updated": 1796896039.4773,
+              "release_note": "Owned writer measurement and all synchronous compiler/fixture children closed",
+              "demands": {
+                "disk_bytes": 268435456,
+                "memory_bytes": 1073741824,
+                "slots": 1
+              },
+              "heartbeat_expired": false,
+              "owner_status": "missing",
+              "inspection_required": false,
+              "scientific_verdict": null
+            }
+          ]
+        }
+      },
+      "configure-result.json": {
+        "bytes": 513,
+        "sha256": "dcedb08b49a555ad287780e5cc5c3d6ee547664b793bb2df19f7483bfc57714a",
+        "document": {
+          "arguments": [
+            "/usr/bin/cmake",
+            "-S",
+            "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4/Tests/Recording",
+            "-B",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4",
+            "-G",
+            "Unix Makefiles",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DRECORDING_QT_MAJOR=6",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DCMAKE_MAKE_PROGRAM=/usr/bin/make",
+            "-DCMAKE_CXX_COMPILER=/usr/bin/x86_64-linux-gnu-g++-13"
+          ],
+          "returncode": 0
+        }
+      },
+      "configure.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "configure.stdout": {
+        "bytes": 747,
+        "sha256": "eb233fd4b14e3c36aeb56e035698b3113e8b200311a0759dddfcb2352ed66e09",
+        "text": "-- The CXX compiler identification is GNU 13.3.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/x86_64-linux-gnu-g++-13 - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE  \n-- Performing Test HAVE_STDATOMIC\n-- Performing Test HAVE_STDATOMIC - Success\n-- Found WrapAtomic: TRUE  \n-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version \"1.3\")  \n-- Configuring done (0.5s)\n-- Generating done (0.0s)\n-- Build files have been written to: /media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4\n"
+      },
+      "file-limit-result.json": {
+        "bytes": 398,
+        "sha256": "78c14214a6b639707c0c8f19a6e7e4ed70f8d053e4f957827487701bd2bfac2e",
+        "document": {
+          "arguments": [
+            "/usr/bin/python3.12",
+            "-B",
+            "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a4/file-limit.py",
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4/recording_contract",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/file-limit.nmrec"
+          ],
+          "returncode": 1
+        }
+      },
+      "file-limit.stderr": {
+        "bytes": 16,
+        "sha256": "02976fa9ecde029ccc3754fcf3994ea4b698d53a317cc0d5ae55ac5f23681781",
+        "text": "contract_failed\n"
+      },
+      "file-limit.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-1-result.json": {
+        "bytes": 280,
+        "sha256": "459e0c30ef84859c960c0020c4f53d2af945d34d78dc04477b3ff38c86891eaf",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4/recording_contract",
+            "memory",
+            "1",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-1.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-1.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-1.stdout": {
+        "bytes": 466,
+        "sha256": "24d601b0285b2d67dafbe18ed1a48ba6adcb5f95447ed270baae02fdc79e1e3f",
+        "text": "{\"baseline_rss_bytes\":8904704,\"final_exec_rusage_peak_bytes\":33624064,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":33624064,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":13119488,\"peak_rss_delta_bytes\":4214784,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9191424,\"samples\":1,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":1,\"synthetic_fixture\":true,\"wide_matrix\":true}\n"
+      },
+      "memory-256-result.json": {
+        "bytes": 284,
+        "sha256": "06d4072d3dfcbfeb3a838a1a22e51d7ca8b258bc37c4fe6a842cb9c54c6aa8d7",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4/recording_contract",
+            "memory",
+            "256",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-256.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-256.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-256.stdout": {
+        "bytes": 473,
+        "sha256": "436ac35b1a165946f31451dbb205373dd0e6c9e97d2dbe9432b19a3cd6c066b1",
+        "text": "{\"baseline_rss_bytes\":8843264,\"final_exec_rusage_peak_bytes\":37298176,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":37298176,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":15294464,\"peak_rss_delta_bytes\":6451200,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9199616,\"samples\":32768,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":256,\"synthetic_fixture\":true,\"wide_matrix\":false}\n"
+      },
+      "memory-4-result.json": {
+        "bytes": 280,
+        "sha256": "4179a1f3978d2f175f401a250481bc022c7ad68e3dbd04d4d72b8c0adb91b041",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4/recording_contract",
+            "memory",
+            "4",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-4.nmrec"
+          ],
+          "returncode": 0
+        }
+      },
+      "memory-4.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "memory-4.stdout": {
+        "bytes": 466,
+        "sha256": "da398ff4ae5c32553faa625a147e3fec5c710d442746a5492471321097b907eb",
+        "text": "{\"baseline_rss_bytes\":8908800,\"final_exec_rusage_peak_bytes\":37163008,\"includes_codec_allocator_and_readback\":true,\"inherited_exec_rusage_peak_bytes\":37163008,\"kind\":\"nmrec_writer_memory_measurement\",\"peak_rss_bytes\":16330752,\"peak_rss_delta_bytes\":7421952,\"peak_source\":\"proc_self_status_VmHWM_current_exec_image\",\"preexisting_peak_rss_bytes\":9195520,\"samples\":4,\"schema_version\":1,\"scientific_verdict\":null,\"streams\":4,\"synthetic_fixture\":true,\"wide_matrix\":true}\n"
+      },
+      "permission-denied-result.json": {
+        "bytes": 276,
+        "sha256": "c917b717e7bf063edfad15566814f0321fb400628afb91d8e0c8c991c6dfb27b",
+        "document": {
+          "arguments": [
+            "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4/recording_contract",
+            "session",
+            "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/denied/trace.nmrec"
+          ],
+          "returncode": 1
+        }
+      },
+      "permission-denied.stderr": {
+        "bytes": 23,
+        "sha256": "9885e3169cf7202bcaae7065db9953ead7ff0ba16639aa6d2482fcf53c2b6861",
+        "text": "recording_write_failed\n"
+      },
+      "permission-denied.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "reservation.json": {
+        "bytes": 1700,
+        "sha256": "bd88e221c178584c598d52a7a3687b36feffccfd050a89708225da9f7073e378",
+        "document": {
+          "token": "f710d507-c80c-4b3a-9a5b-c5513ac2c656",
+          "job_id": "Recording-WriterMemory-20261210-a4",
+          "owner": {
+            "pid": 318851,
+            "start_ticks": "597122289",
+            "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+            "uid": 1000,
+            "executable": "/usr/bin/python3.12"
+          },
+          "resources": [
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/build-Recording-WriterMemory-20261210-a4",
+              "access": "write"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a4",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/controls/Recording-WriterMemory-20261210-a4",
+              "access": "read"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2",
+              "access": "read"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4",
+              "access": "write"
+            },
+            {
+              "requested_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4",
+              "canonical_path": "/media/user/Data/TimeLearnerRefactor/source-Recording-WriterMemory-20261210-a4",
+              "access": "write"
+            }
+          ],
+          "state": "held",
+          "demands": {
+            "slots": 1,
+            "memory_bytes": 1073741824,
+            "disk_bytes": 268435456
+          },
+          "scientific_verdict": null
+        }
+      },
+      "restore.json": {
+        "bytes": 226,
+        "sha256": "e38d9783820816fd26fb30683e254aff3f37f960fff005082369d49f2e6d0aad",
+        "document": {
+          "commit": "f21e78de84156aa2def00f79aefa77b2431391f7",
+          "selected_files": 15,
+          "selected_bytes": 133587,
+          "pack_sha256": "fb882cc4faef41a9bbd33fe74ec34bd73f4e780b749dfd2d726ec4edf782e0c7",
+          "full_SDK_verified": false
+        }
+      },
+      "terminal.json": {
+        "bytes": 3084,
+        "sha256": "3fcc7ca72533702fb33f06ee57b3a20591870639a0178738a8e7cde8cab29e89",
+        "document": {
+          "kind": "nmrec_writer_memory_and_io_measurement",
+          "schema_version": 1,
+          "execution": "completed",
+          "profiles": [
+            {
+              "baseline_rss_bytes": 8904704,
+              "final_exec_rusage_peak_bytes": 33624064,
+              "includes_codec_allocator_and_readback": true,
+              "inherited_exec_rusage_peak_bytes": 33624064,
+              "kind": "nmrec_writer_memory_measurement",
+              "peak_rss_bytes": 13119488,
+              "peak_rss_delta_bytes": 4214784,
+              "peak_source": "proc_self_status_VmHWM_current_exec_image",
+              "preexisting_peak_rss_bytes": 9191424,
+              "samples": 1,
+              "schema_version": 1,
+              "scientific_verdict": null,
+              "streams": 1,
+              "synthetic_fixture": true,
+              "wide_matrix": true,
+              "container": {
+                "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-1.nmrec",
+                "sha256": "42e70a2dd111b79fd8b85ec94c242e1f28c1993579049a3e5a3d964628b8c13f",
+                "size": 1990919
+              }
+            },
+            {
+              "baseline_rss_bytes": 8908800,
+              "final_exec_rusage_peak_bytes": 37163008,
+              "includes_codec_allocator_and_readback": true,
+              "inherited_exec_rusage_peak_bytes": 37163008,
+              "kind": "nmrec_writer_memory_measurement",
+              "peak_rss_bytes": 16330752,
+              "peak_rss_delta_bytes": 7421952,
+              "peak_source": "proc_self_status_VmHWM_current_exec_image",
+              "preexisting_peak_rss_bytes": 9195520,
+              "samples": 4,
+              "schema_version": 1,
+              "scientific_verdict": null,
+              "streams": 4,
+              "synthetic_fixture": true,
+              "wide_matrix": true,
+              "container": {
+                "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-4.nmrec",
+                "sha256": "555dd011a02d03e775efaec69b6e02fec7517812ca08d44630cb6d2d9b9d7818",
+                "size": 7962311
+              }
+            },
+            {
+              "baseline_rss_bytes": 8843264,
+              "final_exec_rusage_peak_bytes": 37298176,
+              "includes_codec_allocator_and_readback": true,
+              "inherited_exec_rusage_peak_bytes": 37298176,
+              "kind": "nmrec_writer_memory_measurement",
+              "peak_rss_bytes": 15294464,
+              "peak_rss_delta_bytes": 6451200,
+              "peak_source": "proc_self_status_VmHWM_current_exec_image",
+              "preexisting_peak_rss_bytes": 9199616,
+              "samples": 32768,
+              "schema_version": 1,
+              "scientific_verdict": null,
+              "streams": 256,
+              "synthetic_fixture": true,
+              "wide_matrix": false,
+              "container": {
+                "path": "/media/user/Data/TimeLearnerRefactor/readbacks/Recording-WriterMemory-20261210-a4/cases/memory-256.nmrec",
+                "sha256": "1eeae105f8dc137c1ff31587a31189bd595bdbc838cadc273f52e8bc8841923c",
+                "size": 1081116
+              }
+            }
+          ],
+          "profile_count": 3,
+          "unprivileged_permission_denied_rejected": true,
+          "file_size_exhaustion_rejected": true,
+          "actual_ENOSPC_tested": false,
+          "SMB_disconnect_tested": false,
+          "all_RSS_deltas_within_8MiB_including_codec": true,
+          "codec_and_allocator_in_RSS": true,
+          "native_model_import_export_measured": false,
+          "monitor_errors": [],
+          "scientific_verdict": null
+        }
+      },
+      "request.json": {
+        "document": {
+          "kind": "nmrec_writer_memory_check",
+          "schema_version": 1,
+          "job_id": "Recording-WriterMemory-20261210-a4",
+          "base": "/media/user/Data/TimeLearnerRefactor",
+          "actor_commit": "a350824eaccd0bf387dad5c5fafea85cb48bb913",
+          "driver_sha256": "085fe972e7f153c052344163a477eb85ea8c1aefd9b5ea609af846bf2dcd5c15",
+          "file_limit_sha256": "46e0676879e6a2871eb6de80d76cd0dc7cd391654522ca826443cbb8985d1dbb",
+          "source_sha256": "a5ff7a07a7064973c1d67c978b2e0c101704d222d2610f9bdb21c6e5623aa3c3",
+          "tools": {
+            "cmake": {
+              "path": "/usr/bin/cmake",
+              "sha256": "1c5227af4edd22d8d689def545e18ee458260c0fd579eba2187967f38817e638",
+              "size": 11796472
+            },
+            "compiler": {
+              "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+              "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+              "size": 1027128
+            },
+            "build_tool": {
+              "path": "/usr/bin/make",
+              "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+              "size": 259808
+            }
+          }
+        },
+        "sha256": "34d956240bc22485e3259ba898ed4ba6e6cfa8bc072302a7b982cbbc61522877"
+      }
+    }
+  },
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

@@ -6,9 +6,29 @@
 #include <iomanip>
 #include <locale>
 #include <sstream>
+#include <cstring>
 #include <QTemporaryFile>
 
 namespace NmsdkWorker {
+// Side-channel validation for explicitly recorded attempts, before either
+// numeric writer. Bounded by the declared physical channel count, no file IO.
+class ProbeSampleDigest {
+    std::size_t channels;
+    QCryptographicHash digest{QCryptographicHash::Sha256};
+    QByteArray row;
+public:
+    explicit ProbeSampleDigest(std::size_t channels):channels(channels) {
+        Require(channels<=10000,"probe_capture_channel_budget");row.reserve(int(8*(channels+3)));
+    }
+    void Add(std::uint64_t trial,const NMSDK::TimeLearner::NativeProbeSample& sample) {
+        Require(sample.potentials.size()==channels,"probe_capture_channel_shape");row.resize(0);
+        const auto put=[&](std::uint64_t value){for(int i=0;i<8;++i)row.append(char((value>>(8*i))&255));};
+        const auto number=[&](double value){std::uint64_t bits;std::memcpy(&bits,&value,8);put(bits);};
+        put(trial);number(sample.time);number(sample.stimulus);
+        for(double value:sample.potentials)number(value);digest.addData(row);
+    }
+    QByteArray Result() const {return digest.result();}
+};
 // Streams every native sample; only one row is formatted in memory at a time.
 // No trace is treated as complete merely because its file was closed.
 class EvidenceWriter {
@@ -21,6 +41,17 @@ class EvidenceWriter {
     std::uint64_t stream=0;
     std::vector<std::pair<QString,QString>> files;
     std::unique_ptr<QTemporaryFile> observations;
+    std::unique_ptr<ProbeSampleDigest> rawDigest;
+    void RawSample(const NMSDK::TimeLearner::NativeProbeSample& sample) {
+        if(rawDigest)rawDigest->Add(count,sample);
+    }
+    void CaptureRecord(const QString& prefix,QJsonArray& records) {
+        if(rawDigest)records.append(Write(directory,prefix+"capture.json",Signed({
+            {"kind","nmsdk_probe_capture_digest"},{"schema_version",1},
+            {"encoding","trial-u64-time-stimulus-soma-binary64-le-v1"},
+            {"soma_channels",double(channels)},{"samples",double(sampledFrames)},{"trials",double(count)},
+            {"captured_before_text_export",true},{"sha256_samples",QString::fromLatin1(rawDigest->Result().toHex())}})));
+    }
     void Spool(const QByteArray& bytes) {
         QByteArray size;for(int i=0;i<8;++i)size.append(char((std::uint64_t(bytes.size())>>(i*8))&255));
         Require(observations->write(size)==8 && observations->write(bytes)==bytes.size(),"recording_observation_spool_write");
@@ -42,8 +73,11 @@ class EvidenceWriter {
         Require(csv.write(header)==header.size(),"training_trace_write_failed");
     }
 public:
-    EvidenceWriter(QString directory,std::size_t channels,std::shared_ptr<NativeJobRecording> recording={},LTRecordingSource readout={})
+    EvidenceWriter(QString directory,std::size_t channels,std::shared_ptr<NativeJobRecording> recording={},LTRecordingSource readout={},bool captureRawDigest=false)
         :directory(std::move(directory)),channels(channels),recording(std::move(recording)),ltReadout(this->recording,std::move(readout)) {
+        if(captureRawDigest) {
+            rawDigest=std::make_unique<ProbeSampleDigest>(channels);
+        }
         if(this->recording) {
             observations=std::make_unique<QTemporaryFile>(QDir(this->directory).filePath(".nmrec-observations-XXXXXX"));
             observations->setAutoRemove(false);Require(observations->open(),"recording_observation_spool_open");
@@ -67,6 +101,7 @@ public:
     void Sample(const NMSDK::TimeLearner::NativeProbeSample& sample)
     {
         Require(pending && sample.potentials.size()==channels,"training_trace_shape_or_order_changed");
+        RawSample(sample);
         if(recording) {
             recording->Session().AppendDoubleSource(stream,sample.time,channels+1,
                 [&](std::size_t i){return i?sample.potentials[i-1]:sample.stimulus;});
@@ -121,7 +156,7 @@ public:
                 const auto reference=Unspool();records.append(recording->WriteMember(stem+".nmtrace",reference,sourceStatus));
             }
             Require(observations->atEnd(),"recording_observation_spool_trailing_bytes");observations->close();
-            Require(observations->remove(),"recording_observation_spool_remove");observations.reset();return records;
+            Require(observations->remove(),"recording_observation_spool_remove");observations.reset();CaptureRecord(prefix,records);return records;
         }
         for(const auto& pair:files)
         {
@@ -135,7 +170,7 @@ public:
                     {"sha256",QString::fromLatin1(hash.result().toHex())}});
             }
         }
-        return records;
+        CaptureRecord(prefix,records);return records;
     }
 };
 }

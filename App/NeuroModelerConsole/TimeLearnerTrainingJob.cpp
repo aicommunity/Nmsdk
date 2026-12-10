@@ -237,7 +237,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         RecordingGraphBinding recordingComponents(model,recording);
         *recordingHolder=recording;
         auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size(),recording,
-            [source=owner.Get()]{return ReadLTRecordingSource(source);});
+            [source=owner.Get()]{return ReadLTRecordingSource(source);},job.recording.has_value());
         auto physicalArtifacts=std::make_shared<QJsonArray>();
         auto physicalHashes=std::make_shared<std::set<QString>>();
         ConfiguredNativeEvidenceSinks sinks;
