@@ -176,7 +176,7 @@ summary{cursor:pointer;padding:8px 0}a{color:#1558a2}@media print{details{displa
 
 
 def render(specification, output, *, matplotlib_libs=None, channel_source='soma',
-           decision_thresholds=None):
+           decision_thresholds=None, shared_scales=None):
     from ..external_archive import validate_reference
     from ..native_evidence import load, number, require
     if matplotlib_libs is not None:
@@ -274,6 +274,9 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
         prepared.append((row,observation,times,potentials,stimuli,spikes,begin-onset,end-onset))
     require(decision_thresholds is None or set(decision_thresholds)=={r[0]['case_id'] for r in prepared},
             'scientific_figure_foreign_threshold_case')
+    if shared_scales is not None:
+        from ..dendr_figure_scales import checked_scales
+        limits,response_limits=checked_scales(shared_scales,limits,response_limits)
     output.mkdir(parents=True)
     records=[]
     style={'font.family':'DejaVu Sans','font.size':10.5,'axes.titlesize':10.5,
@@ -449,6 +452,7 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
         matplotlib_version=matplotlib.__version__,scientific_verdict=None,
         classification_recomputed=False,archive_provenance_reaudited_by_renderer=False,
         visually_reviewed=False)
+    if shared_scales is not None:result['common_scales']=shared_scales
     result['html_viewer']=_index(output,records,observation_root=root)
     # This file is newly created by the renderer. Settle its own CIFS attributes
     # before a strict cache collector reads it; immutable sources stay strict.

@@ -1,0 +1,60 @@
+"""Render all 17 first-Cal observations from retained bytes on Elder."""
+import gc
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+
+
+def run(controls):
+    sys.dont_write_bytecode=True;controls=Path(controls);q=json.loads((controls/'request.json').read_bytes())
+    base=Path('/home/user/dendr-timelearner2');host=Path('/home/user/timelearner-refactor')
+    assert sys.platform=='linux' and controls.parent==base/'controls'
+    assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+q['unit']+'.service')
+    for name,sha in q['files'].items():assert hashlib.sha256((controls/name).read_bytes()).hexdigest()==sha
+    sdk=base/'sdk/elder-console-20261207-a1';sys.path.insert(0,str(sdk))
+    from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+    from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
+    from Scripts.StructTrain.TimeLearner.external_archive import resolve,materialize,store
+    from Scripts.StructTrain.TimeLearner.tree_primary_bundle import restore
+    from Scripts.StructTrain.TimeLearner.native_evidence import load,require
+    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
+    ctx=ArchiveContext(Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',q['archive_id'],q['storage_id'],'primary')
+    root=ctx.checked();output=base/'readbacks'/q['job_id'];output.mkdir()
+    main=Reservations.open_existing(host/'resource-reservations.sqlite3');volume=Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3')
+    lease=disk=None
+    try:
+        lease=main.reserve('dtl2-'+q['job_id'],[dict(path=str(output),access='write'),dict(path=str(sdk),access='read')],
+            ttl_seconds=3600,demands=dict(slots=1,memory_bytes=8*1024**3,disk_bytes=4*1024**3))
+        published=root/'runs'/q['job_id']
+        disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in (root/'objects',published)],
+            ttl_seconds=3600,demands=dict(disk_bytes=1024**3))
+        for name,full in [('dendr_figure_scales','Scripts.StructTrain.TimeLearner.dendr_figure_scales'),
+            ('dendr_figure_sources','Scripts.StructTrain.TimeLearner.dendr_figure_sources'),
+            ('renderer','Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials')]:
+            spec=importlib.util.spec_from_file_location(full,controls/(name+'.py'));m=importlib.util.module_from_spec(spec);sys.modules[full]=m;spec.loader.exec_module(m)
+        end=load(resolve(q['Cal_terminal'],ctx));package=output/'package';package.mkdir()
+        for logical,ref in end['publication']['references'].items():
+            target=package/logical;target.parent.mkdir(parents=True,exist_ok=True);materialize(ref,target,ctx)
+        restore(package/'result.json',output/'restored',restore_links=False)
+        index=load(package/'bundle/bundle.json');case=output/'restored/controller/cases/characterisation'
+        prepared=output/'prepared';group='first-cal-characterisation'
+        result=sys.modules['Scripts.StructTrain.TimeLearner.dendr_figure_sources'].prepare_phase(case,index,
+            end['publication']['references']['bundle/primary.tar.xz'],'controller/cases/characterisation',prepared,group,main,lease)
+        require(result['observations']==17,'first_gallery_requires_exact_seventeen')
+        rendered=output/'figures';rendered.mkdir();renderer=sys.modules['Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials']
+        for i in range(17):
+            for kind in ('soma','lt_potential'):
+                renderer.render(prepared/('sources-'+str(i)+'.json'),rendered/(str(i)+'-'+kind),channel_source=kind,
+                    decision_thresholds=load(prepared/'decision-thresholds.json') if kind=='lt_potential' else None,
+                    shared_scales=load(prepared/(kind+'-scales.json')))
+                gc.collect();main.heartbeat(lease['token'],ttl_seconds=3600);volume.heartbeat(disk['token'],ttl_seconds=3600)
+        write_json_record(output/'terminal.json',dict(execution='completed',validity='valid',observations=17,
+            renderer_invocations=34,native_model_calls=0,visually_reviewed=False,archive_publication_pending=True),output_root=output)
+    finally:
+        if disk:volume.release(disk['token'],note='First-Cal figure generation closed; source archive unchanged')
+        if lease:main.release(lease['token'],note='First-Cal archived observation readers and figures closed')
+
+
+if __name__=='__main__':run(sys.argv[1])
