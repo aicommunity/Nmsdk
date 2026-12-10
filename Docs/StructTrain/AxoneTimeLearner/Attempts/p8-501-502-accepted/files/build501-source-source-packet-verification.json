@@ -1,0 +1,40 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "1ebf5cdfd92a62201c40d556b34b4064e543078a",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-codegen501/compile-cal-continuation501.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+        "Tests/Integration/Support/AxoneP8ScientificModel.h",
+        "Tests/Integration/Support/AxoneP8ScientificFiles.h",
+        "Tests/Integration/Libraries/CMakeLists.txt"
+      ],
+      "verified_selected_objects": 17,
+      "blobs": 6,
+      "trees": 9,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "5b3ccbb7d0b719b0018859864be8ae89ceeda525",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-Cal-continuation501-codegen-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
