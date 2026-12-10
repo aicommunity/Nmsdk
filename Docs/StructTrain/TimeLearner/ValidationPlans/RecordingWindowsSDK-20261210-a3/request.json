@@ -1,0 +1,43 @@
+{
+  "kind": "nmsdk_recording_windows_sdk_build",
+  "schema_version": 1,
+  "job_id": "Recording-WindowsSDK-20261210-a3",
+  "source_commit": "9e45c0b63897157f17d9b2f81f5acc958e2c5bd4",
+  "root": "C:/nmrec-windows/sdk-a3",
+  "packets": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\windows-sdk-a3",
+  "sources_sha256": "037d4ec351f40d0c6aba56bbda5849aa36d729530fecc2c77df031235ceb22a9",
+  "memory_bytes": 4294967296,
+  "maximum_new_bytes": 8589934592,
+  "minimum_free_bytes": 68719476736,
+  "parallel_jobs": 1,
+  "tools": {
+    "cmake": {
+      "path": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "sha256": "83e75e09bdb0cdfeb29a13b29efeabcdb25cff7f71fc92306f8c0e717f73ad54",
+      "size": 10187040
+    },
+    "compiler": {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+      "size": 677736
+    }
+  },
+  "prefixes": [
+    "C:/Qt/5.15.2/msvc2019_64",
+    "E:/vcpkg/installed/x64-windows",
+    "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install"
+  ],
+  "qt_major": 5,
+  "features_off": [
+    "CUDA",
+    "DARKNET",
+    "LLM",
+    "MATLAB",
+    "ODESOLVER",
+    "OPENCV",
+    "PYTHON",
+    "SQL",
+    "TENSORFLOW"
+  ],
+  "driver_sha256": "2d1a00d6bce78336f66b0b0a5c62aff7f69c90b5dabbd7de3388b28d67542663"
+}
