@@ -1,0 +1,47 @@
+import copy
+import unittest
+from ..model_identity import canonical_model_sha256
+from ..recording_policy import wrap_job
+from ..recording_source_jobs import CAPABILITY, wrap_source_job, unwrap_source_job, validate_sources
+
+
+class RecordingSourceJobsTest(unittest.TestCase):
+    def job(self):
+        value=dict(kind='timelearner_native_evaluation_job',schema_version=1)
+        return {**value,'sha256':canonical_model_sha256(value)}
+
+    def sources(self):
+        return [dict(container=dict(path='sources/fixture.nmrec',bytes=1,sha256='a'*64),
+                     index=dict(path='recording-objects/index.jsonl',bytes=1,sha256='b'*64),
+                     maximum_index_bytes=1048576,content_ids=['c'*64])]
+
+    def test_signed_native_and_recorded_jobs_remain_unchanged(self):
+        for job in (self.job(),wrap_job(self.job())):
+            envelope=wrap_source_job(job,self.sources())
+            restored,sources=unwrap_source_job(envelope,[CAPABILITY])
+            self.assertEqual(restored,job)
+            self.assertEqual(sources,self.sources())
+            restored['schema_version']=99
+            self.assertNotEqual(restored,envelope['job'])
+
+    def test_missing_capability_changed_signature_and_nested_wrapper_are_rejected(self):
+        envelope=wrap_source_job(self.job(),self.sources())
+        with self.assertRaisesRegex(ValueError,'capability_required'):unwrap_source_job(envelope,[])
+        changed=copy.deepcopy(envelope);changed['recording_sources'][0]['container']['bytes']+=1
+        with self.assertRaisesRegex(ValueError,'digest'):unwrap_source_job(changed,[CAPABILITY])
+        with self.assertRaisesRegex(ValueError,'inner_kind'):wrap_source_job(envelope,self.sources())
+
+    def test_source_paths_integer_types_and_index_budget_are_checked(self):
+        for field,value in (('path','../escape.nmrec'),('path','C:/escape.nmrec'),('bytes',True),('sha256','unknown')):
+            sources=self.sources();sources[0]['container'][field]=value
+            with self.assertRaises(ValueError):validate_sources(sources)
+        sources=self.sources();sources[0]['maximum_index_bytes']=True
+        with self.assertRaises(ValueError):validate_sources(sources)
+        sources=self.sources();sources[0]['index']['bytes']=2*1048576
+        with self.assertRaises(ValueError):validate_sources(sources)
+
+    def test_duplicate_routes_are_rejected_across_and_within_sources(self):
+        sources=self.sources();sources.append(copy.deepcopy(sources[0]))
+        with self.assertRaises(ValueError):validate_sources(sources)
+        sources=self.sources();sources[0]['content_ids']*=2
+        with self.assertRaises(ValueError):validate_sources(sources)
