@@ -77,3 +77,45 @@ fixtures, диагностическому prefix read или прежнему r
 
 Root CMake теперь нормализует gflags/gflags::gflags в общем scope для glog
 и sibling apps/tests. Эта build-правка ещё требует новой изолированной проверки.
+
+
+## Продолжение 11 декабря: экспорт и перенос proof-зависимостей
+
+Экспорт физической модели принимает явный resolver для компактных calibration
+proofs. Console разбирает подписанную внешнюю оболочку до создания физического
+графа, передаёт resolver обычному native importer и сохраняет provenance входа.
+Для DATA conversion/threshold операций неиспользуемый контекст отвергается.
+Обычные вызовы API сохраняют прежний default `nullptr`.
+
+Python `snapshot_sources` переносит только явно объявленные контейнеры в новое
+пространство имён, проверяя бюджет копирования, точный размер/SHA, неизменность
+источника, индекс members и все объявленные content IDs. Входные декларации
+не изменяются. Подписанное задание функция не публикует; при отказе новая
+диагностическая директория остаётся. Интеграция этой функции в runner и
+архивную цепочку ещё не завершена.
+
+Аудит pipeline принимает явный proof source. Общий job scope объединяет
+объявленный вход и собственный output store без угадывания файлов; совпадение
+content ID в обоих источниках даёт отказ, как в C++ resolver. Загрузчик frozen
+evaluation передаёт независимо объявленную duration в decoder schema3/ref2.
+Положительная физическая интерпретация по-прежнему требует прежних validators.
+
+Worker4 f9: **13/13 C++ contracts, 132/132 Python tests, 14 compile-only units**.
+Cgroup закрыт, Main reservation освобождён. Использован отдельный SDK с
+проверенными пакетами Qt/GCC11 и прежними системными runtime libraries;
+глобальная среда сервера не изменялась. См.
+[квитанцию](RecordingPortableContractValidation-20261211-v1.json).
+
+Windows p9: **135/135 Python tests**, без failures/errors/skipped, owned process
+закрыт. См. [квитанцию](RecordingPythonProofValidation-20261211-v1.json).
+Следующий тест привязки evaluation duration прошёл отдельно; общий frozen
+прогон следующего замыкания подготовляется отдельно от p9.
+
+Полная Windows SDK-a8 использует Root `7f272b26b615ae391653c87846c33936103379a9`,
+Rdk `82e296a345fe856b3cdbacbd697512762d4df0e8`, PulseLib
+`8362d6b8197bb8d28c619c2248dc3da40e765efd`. Configure завершён; отдельно проверено,
+что Console получает абсолютный путь к приватной gflags library. Полная сборка
+ещё идёт. Предыдущий отказ SDK-a7 сохранён как отказ; его результат не заменён.
+
+Это продолжение технической проверки, **не полная приёмка R1–R4**.
+Default не изменён; integration merge в `dendr_timelearner` не выполнен.
