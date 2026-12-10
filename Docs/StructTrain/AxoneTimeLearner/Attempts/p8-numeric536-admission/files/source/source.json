@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_numeric536_source",
+  "schema_version": 1,
+  "root_commit": "4a9a1aef6b9e7f1959c30a883cac556021e7abea",
+  "bin_commit": "1d34379d22aa48a1df8713caa0c6f9bdef88fae6",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-numerical-admission536-v1.json",
+  "files": [
+    {
+      "bytes": 13473,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-numeric536/prepare-peer-control536.py",
+      "name": "prepare-peer-control536.py",
+      "sha256": "f60adcb7e99e7c45eb311a1cd4e41e886378bc387ec1550250934828e870c022"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 44690,
+      "sha256": "c15089a6501c66f58b5f2dc3cdda041cc4283427f9d324285ed6c87bbce409e7",
+      "finite_named_files": 2,
+      "descendant_trees": 5,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22680,
+      "sha256": "026302159758d02d1445bfa8179dfd3ce210d3bbcb9ea49673f1788566fa6cae",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-peer-control536.py",
+    "sha256": "f60adcb7e99e7c45eb311a1cd4e41e886378bc387ec1550250934828e870c022",
+    "bytes": 13473
+  }
+}
