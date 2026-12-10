@@ -177,7 +177,7 @@ class ManagedTrainStream:
         combined=value['identity'];need(combined['tree_sha256']==self.tree.sha and combined['receiver_sha256']==rs and
             combined['frequency_hz']==20000 and combined['paths']==paths,'actual_model_revision_components')
         if self.source is None:self.source=combined['source']
-        need(combined['source']==self.source,'ordinary_source_profile_unchanged')
+        need(combined['source']==self.source and digest(self.source)==self.initial['source_model_sha256'],'ordinary_source_profile_unchanged')
         reference=value['traces'];projection=self.output/('train'+str(ordinal)+'-actor.csv')
         checked=read_window(root,reference,self.ids,target['original_row']['expected_source_ticks'],projection=projection,actor_id=rid)
         same_events(checked['source_events'],value['source_events']);actor=checked['receivers'][self.ids.index(rid)]
@@ -316,3 +316,45 @@ def read_parent(root,condition,output):
         Cal_dense_scalars=dense_scalars,store=store_result,artifact_bytes=byte_result,export=export,archive_graph=graph_result,
         whole_TrainCal_data_semantics_read=True,closed_native_provenance_attested_by_reader=False,
         native_cold_import_performed=False,independent_Test_performed=False,full_P8_accepted=False,models_executed=False)
+
+
+def read_retained_training(root,condition,output):
+    """Explicitly read495's closed negative transition, never promote whole Cal.
+
+    Validated typed final rest physics can be reconstructed in a fresh owner.
+    This is no dynamic checkpoint, no native XML archive and no authority to
+    train again. Native must compare every reconstructed image before any Cal.
+    """
+    study=Study(root);need(study.summary['kind']=='axone_p8_private_training_calibration_run' and
+        study.summary['schema_version']==1 and study.summary['complete'] is False and
+        study.summary['error']=='invalid_axone_arbor_source: explicit quiescent Reset required' and
+        study.summary['scientific_P8_complete'] is study.summary['independent_Test_executed'] is False,
+        'specific_closed_Train_to_Cal_transition_negative')
+    need(study.json('case.json')==condition,'exact_original_case')
+    report=study.json('training-report.json');need(study.summary['training_report']==report,'original_closed_training_report')
+    initial=study.json('initial-fingerprints.json');train=ManagedTrainStream(condition,initial,output)
+    references=study.json('training-windows.json')['windows'];need(type(references) is list and
+        1<=len(references)<=128*len(train.ids),'bounded_retained_training_inventory')
+    expected={'case.json','initial-fingerprints.json.zlib','training-report.json.zlib','training-windows.json.zlib'}
+    for ordinal,reference in enumerate(references):
+        name='train'+str(ordinal)+'.json';need(reference==study.named(name),'ordered_retained_window')
+        value=study.json(name);train.consume(study.root,value);study.accept_frame(value['traces']['dense'])
+        need(set(value['traces'])=={'samples','dense'},'managed_has_no_feedback_stream')
+        expected.update((reference['path'],value['traces']['dense']['path']))
+    trained=train.finish(report);joint,bindings=fresh_joint(study,train)
+    for ordinal in range(len(train.ids)):
+        row=study.json('joint'+str(ordinal)+'.json');expected.update((study.named('joint'+str(ordinal)+'.json')['path'],row['traces']['dense']['path']))
+    need(set(study.records)==expected,'only_complete_Train_and_fresh_joint_artifacts')
+    byte_result=study.remaining_bytes();fingerprints=dict(initial);fingerprints['tree_sha256']=train.tree.sha
+    reconstruction=dict(kind='axone_p8_retained_training_rest_physics_source',schema_version=1,
+        original_case_id=condition['id'],bindings=bindings,fingerprints=fingerprints,final_tree_identity=train.tree.latest,
+        receivers=[dict(receiver_id=rid,model=train.first_receiver[rid]) for rid in train.ids],
+        source_profile=train.source,training_outcomes=trained['receiver_outcomes'],
+        dynamic_checkpoint=False,portable_training_certificate=False,actual_native_archive=False,
+        Train_reexecution_allowed=False,independent_Test_available=False,
+        requires_fresh_empty_owner=True,requires_exact_all_physical_images_before_Cal=True,
+        Cal_continuation_execution_admitted=False,full_P8_accepted=False)
+    return dict(complete=True,case_id=condition['id'],training=trained,fresh_joint=joint,artifact_bytes=byte_result,
+        original_TrainCal_attempt_complete=False,original_failure_preserved=study.summary['error'],
+        Cal_performed=False,export_performed=False,independent_Test_performed=False,
+        closed_native_provenance_attested_by_reader=False,full_P8_accepted=False,models_executed=False),reconstruction
