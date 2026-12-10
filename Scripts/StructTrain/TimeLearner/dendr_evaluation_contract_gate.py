@@ -17,12 +17,14 @@ def write(path,value):
 def run(controls):
     controls=controls.resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
     selection=q['schema_version']==3
+    locking=q['schema_version']==4
     base=Path('/home/user/dendr-timelearner2')
-    host=Path('/home/user/Nmsdk-experiments') if selection else Path('/home/user/timelearner-refactor')
+    host=Path('/home/user/Nmsdk-experiments') if selection or locking else Path('/home/user/timelearner-refactor')
     matrix=q['schema_version']==2
-    assert q['schema_version'] in (1,2,3) and q['kind']==('dendr_timelearner2_variant_selection_contract_gate' if selection else
+    assert q['schema_version'] in (1,2,3,4) and q['kind']==('dendr_timelearner2_Test_lock_contract_gate' if locking else
+        'dendr_timelearner2_variant_selection_contract_gate' if selection else
         'dendr_timelearner2_matrix_contract_gate' if matrix else 'dendr_timelearner2_evaluation_contract_gate')
-    if selection:assert q['worker_host']=='Worker4'
+    if selection or locking:assert q['worker_host']=='Worker4'
     assert controls.parent==base/'controls' and controls.name==q['job_id']
     assert q['unit']=='dendr-timelearner2-'+q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+q['unit']+'.service')
@@ -50,31 +52,39 @@ def run(controls):
         def module(filename,name):
             spec=importlib.util.spec_from_file_location(name,controls/filename);m=importlib.util.module_from_spec(spec)
             sys.modules[name]=m;spec.loader.exec_module(m);return m
-        name='dendr_variant_selection' if selection else 'dendr_condition_requests' if matrix else 'dendr_evaluation'
-        if matrix or selection:
+        name='dendr_evaluation_lock' if locking else 'dendr_variant_selection' if selection else 'dendr_condition_requests' if matrix else 'dendr_evaluation'
+        if matrix or selection or locking:
             module('dendr_frequency.py','Scripts.StructTrain.TimeLearner.dendr_frequency')
-        if selection:
+        if selection or locking:
             module('dendr_condition_requests.py','Scripts.StructTrain.TimeLearner.dendr_condition_requests')
+        if locking:
+            module('dendr_evaluation.py','Scripts.StructTrain.TimeLearner.dendr_evaluation')
+            module('dendr_variant_selection.py','Scripts.StructTrain.TimeLearner.dendr_variant_selection')
         module(name+'.py','Scripts.StructTrain.TimeLearner.'+name)
-        tests=module('test_dendr_variant_selection.py' if selection else
+        tests=module('test_dendr_evaluation_lock.py' if locking else 'test_dendr_variant_selection.py' if selection else
             'test_dendr_condition_requests.py' if matrix else 'test_dendr_evaluation.py','dendr_actual_contract_tests')
         corpus=sdk/'Bin/Configs/SpikeSamples/StructTrain/DendrTimeLearner2/measured-corpus-v1'
         for name,sha in q['corpus_files'].items():assert hashlib.sha256((corpus/name).read_bytes()).hexdigest()==sha
         os.environ['TIMELEARNER_DENDR2_CORPUS_ROOT']=str(corpus)
         os.environ['TIMELEARNER_DENDR2_SDK']=str(sdk)
+        os.environ['TIMELEARNER_DENDR2_PRIMARY_ROOT']=str(primary)
         os.environ['TIMELEARNER_DENDR2_PROFILE_ROOT']=str(controls/'profiles')
         with (output/'tests.txt').open('x') as stream:
             tested=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(tests))
-        expected_tests=10 if selection else 5 if matrix else 7
+        expected_tests=10 if selection or locking else 5 if matrix else 7
         assert tested.testsRun==expected_tests and tested.wasSuccessful() and not tested.skipped
         assert source_closure(sdk)==before
-        result=dict(kind='dendr_timelearner2_variant_selection_contract_admission' if selection else
+        result=dict(kind='dendr_timelearner2_Test_lock_contract_admission' if locking else
+            'dendr_timelearner2_variant_selection_contract_admission' if selection else
             'dendr_timelearner2_matrix_contract_admission' if matrix else
             'dendr_timelearner2_evaluation_contract_admission',schema_version=1,
             execution='completed',validity='valid',tests=expected_tests,failures=0,errors=0,skipped=0,
             actual_pinned_corpora=10,maximum_physical_windows_per_frequency_instance=317,
-            synthetic_threshold_fault_cases=not matrix and not selection,
+            synthetic_threshold_fault_cases=not matrix and not selection and not locking,
             synthetic_variant_decision_fault_cases=selection,real_native_evaluation_admitted=False,
+            actual_retained_Cal_source_joins=2 if locking else 0,
+            comparison_models_required_before_Test=160 if locking else None,
+            single_cold_native_reader_admitted=False,
             complete_variant_comparison_conditions=120 if selection else None,
             full_matrix_declared_conditions=640 if matrix else None,real_mass_training_admitted=False,
             native_model_calls=0,scientific_trains=0,source_unchanged=True,scientific_verdict=None)
