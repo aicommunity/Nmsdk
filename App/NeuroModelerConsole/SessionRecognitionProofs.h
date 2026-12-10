@@ -63,8 +63,10 @@ public:
         });
         const auto close=hooks->onObservation;
         hooks->onObservation=[self,count,close](const NMSDK::TimeLearner::NativeRecognitionTrialObservation& observation) {
-            close(observation);self->owner->Check();
-            self->owner->Boundary([&]{self->Register(observation,*count);});self->owner->Check();
+            // Latch IO failures here; only the outer job may throw Check().
+            // A recording failure must not rewrite the physical observation.
+            self->owner->Boundary([&]{close(observation);});
+            self->owner->Boundary([&]{self->Register(observation,*count);});
         };
         return hooks;
     }
