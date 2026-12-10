@@ -1,0 +1,128 @@
+{
+  "kind": "axone_P7_host_operational_source",
+  "schema_version": 1,
+  "root_commit": "fdb47a02526909f762c4a86fcbc6b5cda14856cb",
+  "bin_commit": "75516c83b27e5a7375096152a1901d78f1d4a270",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-complete-cpp-runtime-control-v1.json",
+  "files": [
+    {
+      "sha256": "f686a366e4d339a4ee44badfff08d8bf5c0d8f11cdefb972629899c01438f14c",
+      "bytes": 12425,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_complete_control_operations.py",
+      "name": "p7_complete_control_operations.py"
+    },
+    {
+      "sha256": "d8b1d375782afc30ea4e96d9f96c69135b6c13bc71f0ff6d56327672ce984f44",
+      "bytes": 9361,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_complete_control_runtime.py",
+      "name": "p7_complete_control_runtime.py"
+    },
+    {
+      "sha256": "34cf564ba53f8602ed388c491d8ba330b10d8413a7738228f5d15975b46b02e3",
+      "bytes": 5630,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_input_execution_adapter.py",
+      "name": "p7_input_execution_adapter.py"
+    },
+    {
+      "sha256": "b2c167eb6ce480c873341f62f2a99413713120a5a4edb5c470681fc676f23a29",
+      "bytes": 3933,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_execution_read_view.py",
+      "name": "p7_execution_read_view.py"
+    },
+    {
+      "sha256": "f35da06bfc0f0d87c4a8cd2522bc9d9f924f91a0c03aedb2ca10281709cb7642",
+      "bytes": 4108,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_complete_runtime_control.py",
+      "name": "test_p7_complete_runtime_control.py"
+    },
+    {
+      "sha256": "039b90c85bcee57d48f5f6f10bc79c34a18139cbbcd342a1f442f6ff206b95bd",
+      "bytes": 256,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/aggregate-owner-p7-complete466.py",
+      "name": "aggregate-owner-p7-complete466.py"
+    },
+    {
+      "sha256": "454b8b71a1c104770a754761592d0fe4b01cb7681f7191f6e14db1f9b9a96085",
+      "bytes": 256,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/aggregate-p7-complete466.py",
+      "name": "aggregate-p7-complete466.py"
+    },
+    {
+      "sha256": "9f76c0c82a15d33422be33e93c4fafa4e6f786a1a7dfccd3b493e1699c32fc93",
+      "bytes": 258,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/case-reader-p7-complete466.py",
+      "name": "case-reader-p7-complete466.py"
+    },
+    {
+      "sha256": "6af16fe41e7dd4ecffa6181245091901d783f120c271b094ec617ed0f5dcfa40",
+      "bytes": 257,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/controller-p7-complete466.py",
+      "name": "controller-p7-complete466.py"
+    },
+    {
+      "sha256": "4b769dd851d0dd02b69515e33d7441d6df68e1f10c32232ffc249041366bee4a",
+      "bytes": 251,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/gate-p7-complete466.py",
+      "name": "gate-p7-complete466.py"
+    },
+    {
+      "sha256": "1a5c4aeb88637991414a5607eb17a9f6ed1264d5a09447cefedd9cf1e8fa2caa",
+      "bytes": 256,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/prepare-p7-complete466.py",
+      "name": "prepare-p7-complete466.py"
+    },
+    {
+      "sha256": "881721bf000acaea56ea17e58ffc42381ac76821c86c093195fb543a7350366c",
+      "bytes": 257,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/read-p7-complete466.py",
+      "name": "read-p7-complete466.py"
+    },
+    {
+      "sha256": "ddd1e9806562649ec94b28063f983107481afe82ac2d783dc55d8cfdb13c407d",
+      "bytes": 253,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/reader-p7-complete466.py",
+      "name": "reader-p7-complete466.py"
+    },
+    {
+      "sha256": "fd78f4b156f4ccd61ab969f7e5c99b3839c3cb2efba9fc66efcbe46be1c0aa7a",
+      "bytes": 254,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/run-p7-complete466.py",
+      "name": "run-p7-complete466.py"
+    },
+    {
+      "sha256": "5f53c529fdb029dfc23e49af33d0723df5c25251d114a93f442e721856d917bb",
+      "bytes": 251,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-complete466/slot-p7-complete466.py",
+      "name": "slot-p7-complete466.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 49937,
+      "sha256": "c6f262be37ff7e7ebb930dd18090bce55e8e63a56dfe6f6ac77391da848be489",
+      "finite_named_files": 15,
+      "descendant_trees": 5,
+      "objects": 22,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21263,
+      "sha256": "dcaff324230531457d72ad134dee4062d55c0004d5513420e84ee95dc499b20a",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "1a5c4aeb88637991414a5607eb17a9f6ed1264d5a09447cefedd9cf1e8fa2caa",
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-p7-complete466.py",
+    "bytes": 256
+  }
+}

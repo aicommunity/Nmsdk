@@ -39,3 +39,5 @@ aggregate/postflight, затем численная приёмка других 
 16740 условий/1674 группы. Научные P7/P8, интеграция, чистая воспроизводимость
 и отчёт остаются открытыми. Тяжёлые данные только.15E, научные материалы —
 в согласованном Doktorat-AxoneTimeLearner; технические документы в Git.
+
+Срез10.12.2026/466 preflight accepted: whole natural0/allclosed/noforce301.9339909с;8/8 новых source checks,6 fresh roles, newEXE/corpus02 и physical guard до/после подтверждены.13 raw receipts114637B сохранены. Family p7wc-4683d09e-42780600b185,25 prospective allocations108658861233B допущены без резервирования. Control зарегистрирован один раз:AX466-P7-Complete-Corpus-control-n15-01, PID12192/FT134413368565394420, JobLocal\AxoneWorker-73677ca6-ef16-4f0b-a16b-5b9e78ed9669 подтверждён живым00:41:22UTC. ActualNative ещё не наблюдался; после1+10 нужны aggregate/postflight/независимое чтение/16740/1674 P7, scientificP8, интеграция, чистая воспроизводимость и отчёт.
