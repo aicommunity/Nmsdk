@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_peer538_source",
+  "schema_version": 1,
+  "root_commit": "9e4f616b82a401b4fef1cffcc29f82805213bdd6",
+  "bin_commit": "13a213e7eb0c74c08ffd91835ad30672cda3dcf7",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-control-publication538-v1.json",
+  "files": [
+    {
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 16062,
+      "sha256": "8ce69508d45e697032dbf91fc06754ec24cf617632bb12edbed8189715b254d7",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer538/publish-closed-peer-control538.py",
+      "name": "publish-closed-peer-control538.py"
+    },
+    {
+      "bytes": 6624,
+      "sha256": "f8a4d905984599bc4133614a7ca067e82af67104546dd5ec7a47c962630b9060",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "name": "p8_peer_control_support.py"
+    },
+    {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 49333,
+      "sha256": "07cb6df27ad1b93fecbf94cc575ad87bdc8de77396b24b9963828cbe558cb029",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22621,
+      "sha256": "28b780bf88c2ea9392784a2ef6ebf1893274ffa8874c5cd53ea9ab606f60d116",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 16062,
+    "sha256": "8ce69508d45e697032dbf91fc06754ec24cf617632bb12edbed8189715b254d7",
+    "path": "C:\\Projects\\nmsdk-axone-control\\publish-closed-peer-control538.py"
+  }
+}
