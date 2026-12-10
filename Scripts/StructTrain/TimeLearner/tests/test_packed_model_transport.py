@@ -35,6 +35,32 @@ class PackedModelTransportTest(unittest.TestCase):
             self.assertEqual(resolve_model_transport(b,root),dict(value,revision=2))
             self.assertEqual({p.name for p in root.iterdir()},{'recording.nmrec','recording.nmrec.index'})
 
+    def test_job_envelope_and_model_restore_through_common_loader(self):
+        from ..native_evidence import load
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            model=dict(kind='fixture-model',sha256='model-fixture',native_xml='x'*8192,
+                       identity=dict(data='y'*8192))
+            job=dict(kind='fixture-job',sha256='job-fixture',source=model)
+            envelope=dict(kind='timelearner_recorded_job',schema_version=1,job=job,sha256='envelope-fixture')
+            with (root/'recording.nmrec').open('xb') as data,(root/'recording.nmrec.index').open('xb') as index:
+                session=TraceSessionWriter(data,dict(synthetic_codec_fixture=True),index=index)
+                with ModelObjectEmitter(session) as emitter:
+                    for filename,value in [('job.json',job),('recording-envelope.json',envelope),('model.json',model)]:
+                        transport=write_model_transport(value,root,object_sink=emitter)
+                        (root/filename).write_text(json.dumps(transport),encoding='utf-8')
+                    # Two common boundaries plus three distinct document skeletons.
+                    self.assertEqual(session.members,5)
+                session.end_run(dict(execution='converted'))
+            from ..recording_policy import _signed
+            records=[dict(path=p.name,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+                     for p in root.iterdir() if p.is_file()]
+            (root/'execution.json').write_text(json.dumps(_signed(dict(artifacts=records))),encoding='utf-8')
+            for filename,value in [('job.json',job),('recording-envelope.json',envelope),('model.json',model)]:
+                self.assertEqual(load(root/filename),value)
+                self.assertLess((root/filename).stat().st_size,4096)
+            self.assertFalse((root/'model-objects').exists())
+
     def test_missing_and_changed_positions_or_raw_object_hash_refuse(self):
         changes=[lambda x:x['root']['artifact'].__setitem__('offset',0),
                  lambda x:x['root']['artifact'].__setitem__('member',999),

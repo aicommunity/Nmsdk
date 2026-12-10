@@ -237,8 +237,7 @@ template<class Owner> int Execute(const Job& j,const QString& output)
         };
         Require(idle() && environment->GetTime().GetDoubleTime()==0. && owner->NativeProbeState()==NativeProbeStatus::Idle,"probe_preparation_started_training");
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
-        artifacts.append(Write(output,"job.json",j.document));
-        auto recording=BeginJobRecording(output,j.recording,j.recordingEnvelope,artifacts);
+        auto recording=BeginJobRecording(output,j.recording,j.recordingEnvelope,artifacts,j.document);
         RecordingGraphBinding recordingComponents(model,recording);
         artifacts.append(Write(output,"owner-configuration.json",EncodeConfiguredNativeTraining(ParseConfiguredNativeTraining(owner->ControllerConfiguration.GetData()))));
         if(imported) {

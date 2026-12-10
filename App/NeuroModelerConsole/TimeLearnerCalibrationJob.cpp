@@ -80,8 +80,7 @@ template<class Owner> int Execute(const Job& declaration,const QString& output)
     std::unique_ptr<RecordingGraphBinding> recordingComponents;
     if(job.recording) {
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");
-        artifacts.append(Write(output,"job.json",job.document));
-        recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts,job.document);
         recordingComponents=std::make_unique<RecordingGraphBinding>(model,recording);
         const auto factory=[recording,branch=job.ownerClass=="NNeuronTimeLearnerBranch",source=owner.Get()](const NativeRecognitionTrialRequest& request) {
             return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),recording,

@@ -213,7 +213,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             "training_preparation_started_calculation");
         Require(NmsdkTools::IdentifyModel(neuron,ports)==initial,"training_preparation_model_changed");
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
-        artifacts.append(Write(output,"job.json",job.document));
+        if(preflight)artifacts.append(Write(output,"job.json",job.document));
         artifacts.append(Write(output,"initial-state.json",Signed({{"kind","native_training_initial_state"},{"schema_version",1},
             {"identity",initial},{"parameters",Parameters(parameters)},{"configuration_sha256",NmsdkTools::CanonicalModelDataSha256(job.document["configuration"])},
             {"training_started",false},{"dynamics_checkpoint",false}})));
@@ -233,7 +233,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
                 {},QJsonValue(QJsonValue::Null),initial["sha256"],0,0,true));
             return 0;
         }
-        auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts,job.document);
         RecordingGraphBinding recordingComponents(model,recording);
         *recordingHolder=recording;
         auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size(),recording,

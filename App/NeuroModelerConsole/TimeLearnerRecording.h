@@ -220,11 +220,19 @@ public:
     RecordingGraphBinding& operator=(const RecordingGraphBinding&)=delete;
 };
 inline std::shared_ptr<NativeJobRecording> BeginJobRecording(const QString& directory,
-    const std::optional<RDK::Recording::RecordingPolicy>& policy,const QJsonObject& envelope,QJsonArray& artifacts)
+    const std::optional<RDK::Recording::RecordingPolicy>& policy,const QJsonObject& envelope,QJsonArray& artifacts,
+    const QJsonObject& job)
 {
-    if(!policy)return {};
-    artifacts.append(Write(directory,"recording-envelope.json",envelope));
-    if(policy->legacy)return {};
-    return std::make_shared<NativeJobRecording>(directory,envelope,*policy);
+    if(!policy || policy->legacy) {
+        artifacts.append(Write(directory,"job.json",job));
+        if(policy)artifacts.append(Write(directory,"recording-envelope.json",envelope));
+        return {};
+    }
+    auto recording=std::make_shared<NativeJobRecording>(directory,envelope,*policy);
+    // These documents retain their complete signed semantic content. Their model
+    // fields use the same exact-byte object store as the physical snapshots.
+    artifacts.append(recording->WriteModel("job.json",job));
+    artifacts.append(recording->WriteModel("recording-envelope.json",envelope));
+    return recording;
 }
 }

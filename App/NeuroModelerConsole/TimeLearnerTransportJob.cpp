@@ -100,8 +100,7 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
             owner->ExportNativeRecognitionState(job.implementation);};
         Require(currentModel()==frozen,"evaluation_initial_model_changed");
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts,design;
-        artifacts.append(Write(output,"job.json",job.document));
-        auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts);
+        auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts,job.document);
         RecordingGraphBinding recordingComponents(model,recording);
         artifacts.append(recording?recording->WriteModel("model.json",frozen):Write(output,"model.json",frozen));
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0,index=0;std::string execution="completed";

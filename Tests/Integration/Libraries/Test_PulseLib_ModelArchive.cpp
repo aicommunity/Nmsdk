@@ -46,6 +46,33 @@ template<class T> void StatisticInput(const UEPtr<UStatisticMatrix<T>>& node,int
     input->SetData(std::vector<MDMatrix<T>>{matrix});
 }
 
+TEST(NativeRecordingDocuments, JobEnvelopeAndSnapshotsShareExactModelObjects)
+{
+    QTemporaryDir directory;ASSERT_TRUE(directory.isValid());
+    const auto model=NmsdkWorker::Signed({{"kind","fixture-model"},{"native_xml",QString(8192,'x')},
+        {"identity",QJsonObject{{"name","identity"},{"data",QString(8192,'y')}}}});
+    const auto job=NmsdkWorker::Signed({{"kind","fixture-job"},{"source",model}});
+    const auto envelope=NmsdkWorker::Signed({{"kind","timelearner_recorded_job"},{"schema_version",1},{"job",job}});
+    QJsonArray artifacts;
+    auto recording=NmsdkWorker::BeginJobRecording(directory.path(),RDK::Recording::RecordingPolicy{},envelope,artifacts,job);
+    ASSERT_TRUE(recording);ASSERT_EQ(artifacts.size(),2);
+    const auto before=recording->Session().Status().artifacts;
+    recording->WriteModel("model.json",model);
+    // native_xml and identity are already stored; only the distinct model root is new.
+    EXPECT_EQ(recording->Session().Status().artifacts,before+1);
+    recording->Close("completed");
+    for(const auto& item:std::vector<std::pair<QString,QJsonObject>>{{"job.json",job},{"recording-envelope.json",envelope},{"model.json",model}}) {
+        EXPECT_EQ(NmsdkWorker::ReadNativeJobDocument(directory.filePath(item.first)),item.second);
+        QFile file(directory.filePath(item.first));ASSERT_TRUE(file.open(QIODevice::ReadOnly));
+        EXPECT_LT(file.size(),4096);
+    }
+    QTemporaryDir legacy;ASSERT_TRUE(legacy.isValid());QJsonArray oldArtifacts;
+    EXPECT_FALSE(NmsdkWorker::BeginJobRecording(legacy.path(),std::nullopt,{},oldArtifacts,job));
+    QFile raw(legacy.filePath("job.json"));ASSERT_TRUE(raw.open(QIODevice::ReadOnly));
+    EXPECT_EQ(RDK::Recording::RecordingJson::Decode(raw.readAll()),job);
+    EXPECT_FALSE(QFileInfo(legacy.filePath("recording.nmrec")).exists());
+}
+
 TEST(NativeRecordingCapture, PreTextDigestPreservesAllBinary64BitsAndTrialOrder)
 {
     const std::uint64_t bits[]{0x8000000000000000ULL,0ULL,0x7ff0000000000000ULL,
