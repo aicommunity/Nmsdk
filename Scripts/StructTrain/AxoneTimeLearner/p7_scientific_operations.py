@@ -22,7 +22,7 @@ C = Path(r'C:\Projects\nmsdk-axone-control')
 D = Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
 VIEW = C.parent/'nmsdk-axone-sdks/4683d09e-p7read-01'
 CACHE = C.parent/'nmsdk-axone-timelearner'
-OWN = C/'p7-scientific-operations471-source-01'
+OWN = C/'p7-scientific-operations473-source-01'
 CONTROL = C/'p7-complete-control466-source-01'
 AUTHORITY = C/'p7-scientific-runtime-authority-v1.json'
 AUTHORITY_REFERENCE = C/'p7-scientific-runtime-authority-v1.publication.json'
@@ -30,10 +30,10 @@ ROOT = '4683d09e347a2fcbfe3e8cdf60458204e24365ba'
 GIB = 1024**3
 MIB = 1024**2
 GIT = Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
-ACTORS = {role:role.replace('_', '-')+'-p7-scientific471.py' for role in ('group', 'matrix', 'gate', 'case_reader')}
+ACTORS = {role:role.replace('_', '-')+'-p7-scientific473.py' for role in ('group', 'matrix', 'gate', 'case_reader')}
 DEPENDENCIES = {
-    'scope': ('p7-scientific468-source-01', 'p7-scientific468-source-01', 'p7-scientific468-job-01',
-              '8d71a9ca5c88e6b9058091d47cc4644fcafd3c45', 'a27db4ab1c64c3c48d2328e3c038b0294677df54', 8, (3*GIB, 4, 1800)),
+    'scope': ('p7-scientific472-source-01', 'p7-scientific472-source-01', 'p7-scientific472-job-01',
+              '3d3dffa2bdca8a67c067006ae9157b6684185054', '196a4242e530e4786acf8b878d86c01430bad0f3', 10, (3*GIB, 4, 1800)),
     'entries': ('p7-scientific-entries469-source-01', 'p7-scientific-entries469-01', 'p7-scientific-entries469-job-01',
                 '3dc45af4c84fa9fcad934cfc5d8a7a3efb4857be', '563429483c52e5bb57e3b75f1b0c0d63b6d8f53e', 10, (2*GIB, 4, 1800)),
     'loader': ('p7-captured-loader470-source-01', 'p7-captured-loader470-01', 'p7-captured-loader470-job-01',
@@ -90,7 +90,7 @@ def control():
         need(path.read_bytes() == blob(CACHE, 'fdb47a02526909f762c4a86fcbc6b5cda14856cb',
              'Scripts/StructTrain/AxoneTimeLearner/'+path.name), 'qualified_control_operations')
         sys.path[:0] = [str(CONTROL), str(VIEW), str(VIEW/'Scripts/StructTrain/AxoneTimeLearner')]
-        _CONTROL = load('P7_scientific471_control_operations', path)
+        _CONTROL = load('P7_scientific473_control_operations', path)
         _CONTROL.legacy().operations().configure_environment()
     return _CONTROL
 
@@ -141,7 +141,7 @@ def accepted(role):
 def declaration():
     source = read(OWN/'source.json')
     expected = {'p7_scientific_operations.py', 'test_p7_scientific_operations.py',
-                'qualify-scientific-operations471.py', *ACTORS.values()}
+                'qualify-scientific-operations473.py', *ACTORS.values()}
     need(source['kind'] == 'axone_P7_scientific_operations_source' and
          len(source['files']) == len(expected) and {r['name'] for r in source['files']} == expected,
          'exact_operational_source_roster')
@@ -153,7 +153,7 @@ def declaration():
          policy['runtime_execution_allowed'] is False and policy['models_allowed'] is False and
          policy['compiler_allowed'] is False and policy['scientific_P7_admitted'] is False and
          policy['automatic_native_retry_allowed'] is False and
-         all(policy[k] is True for k in ('closed_scope468_required', 'closed_entries469_required',
+         all(policy[k] is True for k in ('closed_scope472_required', 'closed_entries469_required',
              'closed_loader470_required', 'exact_static_inputs_and_all_eight_dynamic_roles_required',
              'actual_parent_job_membership_required', 'separate_published_runtime_authority_required')) and
          policy['limits'] == dict(memory_bytes=3*GIB, maximum_processes=16, maximum_wall_seconds=3600) and
@@ -177,19 +177,20 @@ def source_binding():
     need(loader_proof['full_original_postflight_statements_executed'] is True and
          loader_proof['original_negative_promoted'] is False and
          loader_proof['actual_control_models_replayed'] is False, 'closed_captured_loader_readback')
-    loader_helper = load('P7_scientific471_loader_evidence', loader_dir/'read-captured-loader470.py')
+    loader_helper = load('P7_scientific473_loader_evidence', loader_dir/'read-captured-loader470.py')
     loader_helper.closed_evidence()
-    audit_helper = load('P7_scientific471_audit_evidence', scope_dir/'qualify-scientific-inputs468.py')
+    audit_helper = load('P7_scientific473_audit_evidence', scope_dir/'qualify-scientific-inputs472.py')
     audit, counts, more = audit_helper.actual_audit();refs.update(more)
-    routing = load('P7_scientific471_exact_scope', scope_dir/'p7_scientific_input_scope.py')
-    entries = load('P7_scientific471_exact_entries', entry_dir/'p7_scientific_actor_entries.py')
+    routing = load('P7_scientific473_exact_scope', scope_dir/'p7_scientific_input_scope.py')
+    entries = load('P7_scientific473_exact_entries', entry_dir/'p7_scientific_actor_entries.py')
     import robustness_group_plan as group_plan
     index_path = VIEW/'Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-group-plan-v1/index.json'
     def source_bytes(name):return (VIEW/name).read_bytes()
     scope = routing.ScientificScope(read(index_path), source_bytes, ROOT, str(D), group_plan.pending)
     parent_counts = scope.validate_counts(audit, counts)
     need(scope.summary() == scope_proof['scope'], 'same_qualified_all16740_scope')
-    capacity, unused = ctrl.legacy().capacity_binding(p)
+    control_capacity, unused = ctrl.legacy().capacity_binding(p)
+    capacity = load('P7_scientific473_capacity128', scope_dir/'p7_scientific_input_capacity.py')
     import p7_input_execution_adapter as adapter
     plan = read(D/'Reviews/p7-complete-control466-control-01/verification.json')['plan']
     actual_loader = None
@@ -207,10 +208,11 @@ def source_binding():
         exact_scientific_scope=scope.summary(), actual_entries={k:record(v) for k,v in entry_paths.items()},
         control_source_binding=control_binding, qualified_evidence=deepcopy(refs),
         resource_profile=deepcopy(p.PROFILE), loader_environment=actual_loader,
+        scientific_input_capacity=deepcopy(capacity.PROFILE), control_input_capacity=deepcopy(control_capacity.PROFILE),
         runtime_execution_authorized=False, separate_runtime_authority_required=True,
         scientific_matrix_complete=False, automatic_native_retry_allowed=False)
     _CTX = SimpleNamespace(ctrl=ctrl, p=p, source=source, policy=policy, binding=binding, refs=refs,
-        routing=routing, entries=entries, scope=scope, counts=parent_counts, capacity=capacity, adapter=adapter,
+        routing=routing, entries=entries, scope=scope, counts=parent_counts, capacity=capacity, control_capacity=control_capacity, adapter=adapter,
         plan=plan, control_binding=control_binding, entry_paths=entry_paths,
         runtime_authorization=None,
         raw_bundle=(VIEW/'Scripts/StructTrain/AxoneTimeLearner/native_input_bundle.py').read_bytes())
@@ -284,7 +286,7 @@ def receipt_fields_valid(x, value, case, declaration_scope, bundle):
 
 @contextmanager
 def installed(x, *, parent=None):
-    _, verify_control = x.ctrl.legacy().input_receipts(x.control_binding, x.capacity)
+    _, verify_control = x.ctrl.legacy().input_receipts(x.control_binding, x.control_capacity)
     def create(rows, destination, declaration, case):
         need(parent is not None and x.runtime_authorization is not None, 'actual_authorized_gate_parent_required')
         static = expected_inputs(x, destination.parent, case, after=False)
@@ -307,7 +309,7 @@ def installed(x, *, parent=None):
         receipt_fields_valid(x, read(gate/'input-capacity-profile.json'), case, scoped,
                              dict(name='exact_input_bundle', **record(bundle_path, 64*MIB)))
     with x.routing.installed_bundle(x.scope, x.adapter, x.capacity, x.raw_bundle,
-            control_scope=x.ctrl.legacy().exact_gate_scope(x.plan), verify_scientific=verify,
+            control_capacity=x.control_capacity, control_scope=x.ctrl.legacy().exact_gate_scope(x.plan), verify_scientific=verify,
             verify_control=verify_control, create_scientific=create if parent is not None else None) as bundle:
         yield bundle
 
@@ -376,11 +378,11 @@ def modules(x):
     readers = []
     def reader(source):
         need(Path(source) == VIEW, 'fresh_reader_source')
-        result = base('case_reader', 'P7_scientific471_reader_'+str(len(readers)))
+        result = base('case_reader', 'P7_scientific473_reader_'+str(len(readers)))
         readers.append(result);return result
     resume = base('resume', 'robustness_group_resume', reader);alias('robustness_group_resume', resume)
     matrix = base('matrix', 'run_robustness_group_matrix');alias('run_robustness_group_matrix', matrix)
-    gate = base('gate', 'P7_scientific471_native_gate')
+    gate = base('gate', 'P7_scientific473_native_gate')
     need(group.admission is admission and group.archived is archived and resume.group is group and matrix.g is group,
          'actual_scientific_import_graph')
     return dict(group=group, matrix=matrix, gate=gate, case_reader=reader(VIEW))
@@ -405,11 +407,11 @@ def runtime_authority(x):
          published['workspace_path'] == 'Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/runtime-authority-v1.json' and
          AUTHORITY.read_bytes() == blob(CACHE/'Bin', published['bin_commit'], published['workspace_path']),
          'runtime_authority_git_bytes')
-    proof_path = D/'Reviews/p7-scientific-operations471-01/verification.json'
+    proof_path = D/'Reviews/p7-scientific-operations473-01/verification.json'
     proof, owner = read(proof_path), read(proof_path.with_name('owner.json'))
-    job = C/'p7-scientific-operations471-job-01'
+    job = C/'p7-scientific-operations473-job-01'
     identity, request, closed = [read(job/name) for name in ('owned-process.json', 'request.json', 'result.json')]
-    entry = record(C/'qualify-scientific-operations471.py')
+    entry = record(C/'qualify-scientific-operations473.py')
     need(value['closed_operational_qualification'] == record(proof_path) and natural(owner) and
          owner == closed and identity['job_name'] == request['job_name'] == owner['job_name'] and
          identity['creation_filetime'] == owner['process_times']['creation_filetime'] and
@@ -417,7 +419,7 @@ def runtime_authority(x):
          request['entry'] == dict(path=entry['path'], size=entry['bytes'], sha256=entry['sha256']) and
          request['working_directory'] == str(job) and request['arguments'] == ['--worker'] and
          (request['memory_bytes'], request['maximum_processes'], request['maximum_wall_seconds']) == (3*GIB, 16, 3600) and
-         Path(entry['path']).read_bytes() == (OWN/'qualify-scientific-operations471.py').read_bytes() and
+         Path(entry['path']).read_bytes() == (OWN/'qualify-scientific-operations473.py').read_bytes() and
          proof['complete'] is True and proof['finished'] is True and
          proof['producer_root'] == x.source['root_commit'] and proof['producer_bin'] == x.source['bin_commit'] and
          proof['source_tests'] == dict(tests_run=10, failures=0, errors=0, skipped=0) and
@@ -440,9 +442,9 @@ def actor_main(role):
         op.require_self(x.p, folder, x.entry_paths[role], (GIB, 8, 300))
         with installed(x) as bundle:
             loaded = modules(x);apply_loader(x)
-            need(bundle.MAXIMUM_MEMBERS == 64, 'actual_bundle64')
+            need(bundle.MAXIMUM_MEMBERS == 128 and x.control_capacity.PROFILE['maximum_members'] == 64, 'actual_science128_control64')
             result = dict(role=role, entry=record(x.entry_paths[role]), kernel_job_verified=True,
-                          scope=x.scope.summary(), maximum_members=64, models_executed=False,
+                          scope=x.scope.summary(), maximum_members=128, control_maximum_members=64, models_executed=False,
                           runtime_execution_authorized=False, base_file=loaded[role].__file__)
         unchanged(x);print(json.dumps(result));return 0
     if role == 'group' and sys.argv[1:] == ['--slot-kernel-probe']:

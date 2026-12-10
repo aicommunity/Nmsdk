@@ -1,0 +1,38 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "3d3dffa2bdca8a67c067006ae9157b6684185054",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/p7_scientific_input_capacity.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p7_scientific_input_scope.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p7_scientific_input_scope.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific472/qualify-scientific-inputs472.py"
+      ],
+      "verified_selected_objects": 11,
+      "blobs": 4,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "196a4242e530e4786acf8b878d86c01430bad0f3",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-scientific-inputs128-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

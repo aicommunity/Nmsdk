@@ -53,7 +53,7 @@ class ScientificOperations(unittest.TestCase):
             self.assertEqual(modules['gate'].__axone_scientific_entries__['ast_changes'], ())
             self.assertEqual(group.__axone_scientific_entries__['base_blob'], self.x.entries.BASE['group'][1])
 
-    def test_fresh_all_four_actual_entries_load_input64_in_owned_jobs(self):
+    def test_fresh_all_four_actual_entries_load_input128_in_owned_jobs(self):
         for role in operations.ACTORS:
             with self.subTest(role=role):
                 folder, closed, raw = self.owned('actual-role-'+role, role, ['--source-role-probe'])
@@ -62,7 +62,8 @@ class ScientificOperations(unittest.TestCase):
                 self.assertEqual(value['role'], role)
                 self.assertEqual(value['entry'], operations.record(self.x.entry_paths[role]))
                 self.assertEqual(value['scope'], self.x.scope.summary())
-                self.assertEqual(value['maximum_members'], 64)
+                self.assertEqual(value['maximum_members'], 128)
+                self.assertEqual(value['control_maximum_members'], 64)
                 self.assertTrue(value['kernel_job_verified'])
                 self.assertFalse(value['models_executed'])
                 self.assertFalse(value['runtime_execution_authorized'])
