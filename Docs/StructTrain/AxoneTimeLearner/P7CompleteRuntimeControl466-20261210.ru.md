@@ -67,3 +67,7 @@ parent inputs для54 batches каждой модели и реальные add
 всех310 родителей, сохраняя10 partial. Не удалять input ради лимита. Будущие
 байты динамических документов проверяются фактическим bundler до Native;
 результат анализа количества не подменяет эту проверку и не разрешает матрицу.
+
+Срез10.12.2026/466 Native11 closed: все11 Native завершились completed0/allclosed/noforce.10 parallel wall1556.3313165–1595.9997832с, serial264.7428313с. На01:33:41UTC все parallel worker Jobs закрыты, stop_reason=null; первые2/11 case-readers запечатаны, controller5752 и actor12468 ещё живы. Whole control/aggregate/postflight ещё не приняты. Новый phase registrar39ced4b25 доставлен и проверен серверным PS parser:0 errors,7182B SHA28dbdd88589f0aa595738535edd52e708b209ee9a4c22f1136d1f8d3a6b3a663; задач ещё не регистрировал. После закрытогоcontrol — aggregate,postflight; затем audit всех310 input scopes/16740 условий, scientificP8, интеграция, чистая воспроизводимость и отчёт.
+
+Read-only resource observation01:15:46UTC: i5-11500,6 cores/12 logical,32GiB RAM; свободно23561832KiB,CPU97%,PercentProcessorPerformance143%. p0 working_set34140160B/private93233152B. Serial user245.734375с/kernel0.1875с; p0 user1460.890625с/kernel2.171875с. Замедление фактически наблюдалось преимущественно в user-space; причина этими наблюдениями не установлена. Профиль во время опыта не менялся. Реальное ускорение группы необходимо считать по закрытым измерениям, а не по числу процессов.
