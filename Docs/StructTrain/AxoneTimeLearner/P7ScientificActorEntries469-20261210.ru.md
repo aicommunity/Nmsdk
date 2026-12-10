@@ -35,3 +35,5 @@ source result не закрывает probes фактических actors ил�
 закрытый postflight466, operational source binding, реальные Job/slot
 проверки новых entries, полные input receipts и независимые readers.
 Вся матрица16740/1674 и весь scientificP8 остаются в плане.
+
+Срез10.12.2026/469 accepted:10/10 новых source controls прошли,0 failures/errors/skipped. Worker18348 FT134413439210567556→134413439465363501 закрылся natural0/allclosed/noforce25.5127202с. Proof2256B SHA8d85d35d183bc3960787a3d57c8bbbe430d9fdf04e9a20d704c2e68e5474af2a,13 raw files11342B сохранены. Сверены6 реальных frozen sources, численные аргументы, all16740/no-replay и отдельные producers; actual actors/probes/runtime не приняты. Postflight46617872 и audit46716400 живы02:39:27UTC, последний114/310 resolved/0 errors. Source4688 tests ждут полного closed467; operational integration/scientific16740/P8, чистая воспроизводимость и отчёт остаются.
