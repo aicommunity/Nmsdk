@@ -1,10 +1,12 @@
 #include <gtest/gtest.h>
+#include <QDir>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonParseError>
 #include <cstring>
 #include <cstdint>
+#include <cstdlib>
 #include <set>
 #include <stdexcept>
 #include <tuple>
@@ -55,7 +57,12 @@ QJsonObject Decoded(const AxoneArborEvaluationConfig& c){
 //384 phase requests; the five packets cover all400 panels/1920 requests.
 // Expectations for freeze/Cal are explicitly metadata-only, never real models.
 TEST(AxoneArborHistoricalRequestMatrix, DecodesEveryPublishedRequestWithoutCreatingModels){
-    QFile input("native-inputs/P8_request_matrix");ASSERT_TRUE(input.open(QIODevice::ReadOnly));
+    const char* ownedOutput=std::getenv("TIMELEARNER_EXECUTION_OUTPUT");
+    ASSERT_TRUE(ownedOutput && *ownedOutput);
+    const QDir outputDirectory(QString::fromLocal8Bit(ownedOutput));
+    ASSERT_TRUE(outputDirectory.isAbsolute());ASSERT_TRUE(outputDirectory.exists());
+    QFile input(outputDirectory.filePath("../native-inputs/P8_request_matrix"));
+    ASSERT_TRUE(input.open(QIODevice::ReadOnly));
     ASSERT_LE(input.size(),32*1024*1024);
     auto readObject=[&input](){
         const auto raw=input.readLine(1024*1024+1);QJsonParseError error;
@@ -72,7 +79,8 @@ TEST(AxoneArborHistoricalRequestMatrix, DecodesEveryPublishedRequestWithoutCreat
     ASSERT_EQ(header["actual_model_freeze_attested"],QJsonValue(false));
     ASSERT_EQ(header["scientific_P8_admitted"],QJsonValue(false));ASSERT_EQ(header["models_allowed"],QJsonValue(false));
     const int span=header["span_ms"].toInt();ASSERT_TRUE(span==25 || span==50 || span==100 || span==200 || span==480);
-    QFile output("p8-request-decoded.jsonl");ASSERT_TRUE(output.open(QIODevice::WriteOnly|QIODevice::NewOnly));
+    QFile output(outputDirectory.filePath("p8-request-decoded.jsonl"));
+    ASSERT_TRUE(output.open(QIODevice::WriteOnly|QIODevice::NewOnly));
     auto writeObject=[&output](const QJsonObject& object){
         const auto raw=QJsonDocument(object).toJson(QJsonDocument::Compact)+'\n';
         if(output.write(raw)!=raw.size() || output.size()>64*1024*1024)
