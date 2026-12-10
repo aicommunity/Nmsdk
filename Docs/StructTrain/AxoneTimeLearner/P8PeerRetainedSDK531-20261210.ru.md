@@ -30,3 +30,29 @@ read-only alternates. Итоговые checkout/strict source_closure, восе�
 claims запрещены; runtime/numerical/scientific admission false.
 Raw530 сохраняется вместе с результатом531.531 source-only до приёмки.
 Текущий .15 Test525/reader527 продолжаются, P8 остаётся до P7.
+
+## Фактический результат531
+
+.14 AST2/packet2/ValidateOnly0, Task531 зарегистрирован один раз.
+Worker9892,FT134414085422167396–134414086233997340,
+Local\AxoneWorker-1c959c57-30b1-4032-b28d-8834be85c8b2 завершился
+natural0/valid/allclosed/noforce за81.21196139976382с.
+Verification896B/38c8f3c2ee9b32280acd3105bc76bc8910c80e13076a1093fc331f47289094cb.
+Все8repo clean, imported rootfd6950fa, оригинальный686/7gitlinks
+неизменны; parent/root clone и сам projection commit не пересоздавались.
+
+На .15E консолидированы300raw314434B и независимо проверены полный
+перечень/hash, exact closed actor/request/kernel limits, new closure
+runtime519 и old closure runtime508, backendbytes и20 237B projection pack.
+Отказ530 сохранён. Independentproof862B/
+ac568b5df05c7c0e976ded606f738282e15df074cad60b1df7d281bc15082fcc.
+Финальные302raw320848B включают также .15 proof и его verifier; Git
+получает только компактные технические документы, без SDK/pack/бинарников.
+HEAD raw bytes проверяются пакетно в обоих repositories.
+
+Принят только clean SDK. Следующий шаг — собственный runtime с точными
+20assets runtime519, сохранением INI bytes и копией compiler provenance,
+pure Native decoder smoke/independent readback, затем отдельная численная
+сверка перед уникальными научными условиями. Настоящие модели не запускались,
+runtime/numerical/scientific admission по-прежнему false. Native525 на .15
+продолжает Test;527 ожидает весь результат, полнаяP8матрица ещё открыта.
