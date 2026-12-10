@@ -1,6 +1,7 @@
 #include "TimeLearnerTrainingJob.h"
 #include "TimeLearnerJobSupport.h"
 #include "TimeLearnerProbeEvidenceWriter.h"
+#include "TimeLearnerControllerRecording.h"
 #include "TimeLearnerRecognitionRecording.h"
 #include "TimeLearnerCompositeArtifacts.h"
 #include "NNeuronTimeLearner.h"
@@ -83,6 +84,8 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         Require(!summary.isEmpty() && summary["actual_model_revision"]==solo["model_revision"],
             "training_source_summary_boundary_mismatch");
     };
+    TrainingControllerCapture controller(evidence->Recording());
+    controller.Observe(owner->NativeTrainingController(),environment->GetTime().GetDoubleTime());
     owner->IsNeedToTrain=true;
     while(!owner->NativeLiveFinalizationDone()) {
         if(evidence->Recording())evidence->Recording()->Check();
@@ -92,10 +95,12 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         if(ticks==job.maximumTicks) {
             execution="model_tick_budget_exhausted";owner->CancelNativeLiveFinalization("job_model_tick_budget");capture();break;
         }
-        model->Calculate();environment->IncreaseModelTimeByStep();++ticks;
+        model->Calculate();controller.Observe(owner->NativeTrainingController(),environment->GetTime().GetDoubleTime());
+        environment->IncreaseModelTimeByStep();++ticks;
         if(evidence->Recording())evidence->Recording()->Check();
         capture();
     }
+    controller.Observe(owner->NativeTrainingController(),environment->GetTime().GetDoubleTime());
     const auto live=owner->NativeLiveFinalizationReport();
     Require(owner->NativeLiveFinalizationDone(),"training_live_execution_not_terminal");
     const bool started=!live["training_request"].toObject().isEmpty();
@@ -263,6 +268,8 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         owner->SetConfiguredNativeEvidenceSinks(sinks);
         if(job.finalization)return ExecuteLive(job,output,owner,model,environment,evidence,artifacts,physicalArtifacts);
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0;std::string execution="completed";
+        TrainingControllerCapture controller(recording);
+        controller.Observe(owner->NativeTrainingController(),environment->GetTime().GetDoubleTime());
         owner->IsNeedToTrain=true;
         while(owner->NativeTrainingController().State()!=NativeTrainingState::Finished)
         {
@@ -271,9 +278,11 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             {execution="cancelled";owner->IsNeedToTrain=false;break;}
             if(ticks==job.maximumTicks)
             {execution="model_tick_budget_exhausted";owner->IsNeedToTrain=false;break;}
-            model->Calculate();environment->IncreaseModelTimeByStep();++ticks;
+            model->Calculate();controller.Observe(owner->NativeTrainingController(),environment->GetTime().GetDoubleTime());
+        environment->IncreaseModelTimeByStep();++ticks;
             if(evidence->Recording())evidence->Recording()->Check();
         }
+        controller.Observe(owner->NativeTrainingController(),environment->GetTime().GetDoubleTime());
         const auto& service=owner->NativeTrainingController();const bool stopped=!service.Certificate();
         Require(service.State()==NativeTrainingState::Finished ||
             (job.configuration.composite && service.CompositeSourceBinding().isEmpty()),"training_job_not_at_export_boundary");

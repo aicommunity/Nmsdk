@@ -25,7 +25,7 @@ class NativeJobRecording {
     std::vector<RDK::Recording::IRecordingSessionClient*> clients;
     std::unique_ptr<RDK::Recording::DiskPathSet> objectNames;
     std::unique_ptr<QTemporaryFile> objectPositions,objectRecords;
-    std::uint64_t objectCount=0;
+    std::uint64_t objectCount=0,controllerStream=0;
     QJsonObject WriteModelObject(const QString& name,const QByteArray& bytes) {
         if(!objectNames) {
             objectNames=std::make_unique<RDK::Recording::DiskPathSet>(directory);
@@ -117,6 +117,18 @@ public:
             record=staged?WriteStaged(directory,name,transport):Write(directory,name,transport);
         });Check();return record;
     }
+    void ControllerEvent(double timestamp,const QJsonObject& state) {
+        Boundary([&] {
+            if(!controllerStream) {
+                RDK::Recording::TraceSchema schema;schema.type=RDK::Recording::ValueType::Int32;
+                schema.channels.append(QJsonObject{{"name","controller_state"},{"units","enum"},
+                    {"source","native_training_service.tick_boundary"}});
+                controllerStream=Session().RegisterStream(schema);
+                Session().BeginTrial(controllerStream,{{"kind","controller_run"},{"job_sha256",jobSha}});
+            }
+            Session().AppendEventAt(controllerStream,timestamp,state);
+        });Check();
+    }
     void Flush(){Check();Boundary([&]{file.Flush();});Check();}
     QString Path() const {return QDir(directory).filePath("recording.nmrec");}
     std::uint64_t RegisterSharedStream(const RDK::Recording::TraceSchema& schema) {
@@ -142,6 +154,8 @@ public:
     QJsonArray Close(const QString& execution) {
         Require(!closed,"recording_already_closed");Check();
         if(diagnostics)diagnostics->Finish();Check();
+        if(controllerStream)Boundary([&]{Session().EndObservation(controllerStream,{
+            {"complete",execution=="completed"},{"valid",true},{"reason",execution}});});Check();
         for(auto* client:clients)Boundary([&]{client->FinishRecording();});Check();
         Boundary([&]{file.Close({{"execution",execution}});closed=true;});Check();
         QJsonArray records;

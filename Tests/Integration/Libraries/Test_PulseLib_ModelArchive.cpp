@@ -13,6 +13,7 @@
 #include "../../../Rdk/Core/Utilities/Recording/ModelObjectStore.h"
 #include "../../../Rdk/Core/Utilities/Recording/TraceSemanticReader.h"
 #include "../../../App/NeuroModelerConsole/TimeLearnerRecording.h"
+#include "../../../App/NeuroModelerConsole/TimeLearnerControllerRecording.h"
 #include "../../../App/NeuroModelerConsole/TimeLearnerProbeEvidenceWriter.h"
 #include "../../../Libraries/Rdk-BasicLib/Core/UStatistic.h"
 #include <QJsonArray>
@@ -44,6 +45,35 @@ template<class T> void StatisticInput(const UEPtr<UStatisticMatrix<T>>& node,int
     auto* input=dynamic_cast<UVBaseDataProperty<std::vector<MDMatrix<T>>>*>(node->GetPropertiesList().at("InputMatrixData").Property.Get());
     if(!input)throw std::runtime_error("statistic_fixture_input_type");
     input->SetData(std::vector<MDMatrix<T>>{matrix});
+}
+
+TEST(NativeRecordingController, ChangesAndResetUseActualClockWithoutDuplicateTickEvents)
+{
+    QTemporaryDir directory;ASSERT_TRUE(directory.isValid());
+    auto recording=std::make_shared<NmsdkWorker::NativeJobRecording>(directory.path(),QJsonObject{},RDK::Recording::RecordingPolicy{});
+    NmsdkWorker::TrainingControllerCapture capture(recording);
+    NMSDK::TimeLearner::NativeTrainingService service;
+    capture.Observe(service,-0.);capture.Observe(service,.0005);
+    service.FailConfiguration("fixture_configuration_refused");capture.Observe(service,.001);
+    service.ResetControl();capture.Observe(service,.002);
+    recording->Close("cancelled");
+    QFile input(directory.filePath("recording.nmrec"));ASSERT_TRUE(input.open(QIODevice::ReadOnly));
+    const auto bytes=input.readAll();std::istringstream wire(std::string(bytes.constData(),std::size_t(bytes.size())),std::ios::binary);
+    RDK::Recording::ValidatedTraceReader reader(wire);RDK::Recording::Frame frame;
+    QJsonArray events;int observations=0;
+    while(reader.Next(frame)) {
+        if(frame.type==RDK::Recording::RecordType::Event)events.append(RDK::Recording::RecordingJson::Decode(frame.payload));
+        if(frame.type==RDK::Recording::RecordType::Observation) {
+            ++observations;const auto value=RDK::Recording::RecordingJson::Decode(frame.payload);
+            EXPECT_FALSE(value["complete"].toBool());EXPECT_TRUE(value["valid"].toBool());
+            EXPECT_EQ(value["reason"],QJsonValue("cancelled"));EXPECT_EQ(value["sample_count"],QJsonValue(0));
+        }
+    }
+    ASSERT_TRUE(reader.Complete());ASSERT_EQ(events.size(),3);EXPECT_EQ(observations,1);
+    EXPECT_EQ(events[0].toObject()["time_binary64_le"],QJsonValue("0000000000000080"));
+    EXPECT_EQ(events[1].toObject()["time"],QJsonValue(.001));EXPECT_EQ(events[2].toObject()["time"],QJsonValue(.002));
+    EXPECT_EQ(events[1].toObject()["reason"],QJsonValue("fixture_configuration_refused"));
+    EXPECT_EQ(events[0].toObject()["state"],events[2].toObject()["state"]);
 }
 
 TEST(NativeRecordingDocuments, JobEnvelopeAndSnapshotsShareExactModelObjects)
