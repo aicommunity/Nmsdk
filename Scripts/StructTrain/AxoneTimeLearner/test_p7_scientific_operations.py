@@ -1,10 +1,11 @@
-"""Ten actual integration controls; never reserve or execute scientific cases."""
-from copy import deepcopy
-import json
-import os
-from pathlib import Path
-import unittest
+"""Four affected controls after the original474 pre-model family refusal.
 
+The ten closed473 checks are retained as evidence, never replayed wholesale.
+"""
+import json
+from pathlib import Path
+import sys
+import unittest
 import p7_scientific_operations as operations
 
 ACTUAL = None
@@ -16,123 +17,81 @@ PARENT_PROBE_PASSED = False
 class ScientificOperations(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if ACTUAL is None or OUTPUT is None:raise RuntimeError('closed_real_server15_integration_context_required')
+        if ACTUAL is None or OUTPUT is None:raise RuntimeError('real_closed_prior473_context_required')
         cls.x = ACTUAL
 
     def owned(self, name, role, arguments, memory=operations.GIB, processes=8, wall=300):
         from Scripts.StructTrain.AxoneTimeLearner.windows_owned_worker import OwnedWorker
         folder = OUTPUT/name
-        with OwnedWorker(python=__import__('sys').executable, entry=self.x.entry_paths[role], arguments=arguments,
-                         output=folder, memory_bytes=memory, maximum_processes=processes,
-                         maximum_wall_seconds=wall) as worker:
+        with OwnedWorker(python=sys.executable, entry=self.x.entry_paths[role], arguments=arguments,
+                output=folder, memory_bytes=memory, maximum_processes=processes,
+                maximum_wall_seconds=wall) as worker:
             closed = worker.wait()
         raw = (folder/'stdout.log').read_bytes()
         self.assertLessEqual(len(raw), operations.MIB)
-        return folder, closed, raw
+        self.assertTrue(operations.natural(closed), (folder/'stderr.log').read_text(errors='replace'))
+        return folder, closed, json.loads(raw)
 
-    def test_all_closed_components_preserve_full_scope_and_partial_parent_outcomes(self):
+    def test_00_closed_prior_and_actual_complete_controller_family(self):
         self.assertEqual(len(self.x.counts), 310)
         self.assertEqual(self.x.scope.summary()['cases'], 16740)
         self.assertEqual(self.x.scope.summary()['groups'], 1674)
         self.assertFalse(self.x.binding['runtime_execution_authorized'])
-        self.assertTrue(self.x.binding['separate_runtime_authority_required'])
-        self.assertFalse(self.x.binding['automatic_native_retry_allowed'])
-
-    def test_real_import_aliases_share_the_same_scientific_components(self):
+        old = operations.read(operations.C/'p7-scientific-matrix474-job-01/result.json')
+        self.assertEqual(old['execution'], 'process_error')
+        self.assertEqual(old['returncode'], 1)
+        self.assertTrue(old['all_processes_closed'])
+        self.assertFalse(old['descendants_terminated'])
+        self.assertEqual(old['process_times']['creation_filetime'], '134413500424100248')
+        self.assertEqual(old['process_times']['exit_filetime'], '134413500667698048')
+        self.assertFalse((operations.D/'Experiments/p7m-4683d09e-slice-01').exists())
         with operations.installed(self.x):
             modules = operations.modules(self.x)
-            import robustness_group_admission as admission
-            import robustness_archived_group as archived
-            import robustness_group_resume as resume
-            import run_robustness_native_group as group
-            self.assertIs(modules['group'], group)
-            self.assertIs(group.admission, admission)
-            self.assertIs(group.archived, archived)
-            self.assertIs(resume.group, group)
-            self.assertIs(modules['matrix'].g, group)
+            import run_robustness_control_controller as controller
+            ids = controller.names(operations.ROOT, self.x.plan['controlled_condition_id'])
+            self.assertEqual(ids['execution'], self.x.plan['control_family']+'-execution-01')
+            self.assertEqual(str(operations.D/'Seals'/ids['execution']/'pointer.archive.json'),
+                             self.x.plan['original_execution_pointer'])
+            self.assertEqual(self.x.plan['control_family'], 'p7wc-4683d09e-42780600b185')
             self.assertEqual(modules['gate'].__axone_scientific_entries__['ast_changes'], ())
-            self.assertEqual(group.__axone_scientific_entries__['base_blob'], self.x.entries.BASE['group'][1])
 
-    def test_fresh_all_four_actual_entries_load_input128_in_owned_jobs(self):
+    def test_10_all_four_affected_actual_entries_load_qualified_projected_controller(self):
         for role in operations.ACTORS:
             with self.subTest(role=role):
-                folder, closed, raw = self.owned('actual-role-'+role, role, ['--source-role-probe'])
-                self.assertTrue(operations.natural(closed), (folder/'stderr.log').read_text(errors='replace'))
-                value = json.loads(raw)
+                folder, closed, value = self.owned('actual-role-'+role, role, ['--source-role-probe'])
                 self.assertEqual(value['role'], role)
                 self.assertEqual(value['entry'], operations.record(self.x.entry_paths[role]))
                 self.assertEqual(value['scope'], self.x.scope.summary())
-                self.assertEqual(value['maximum_members'], 128)
-                self.assertEqual(value['control_maximum_members'], 64)
+                self.assertEqual((value['maximum_members'], value['control_maximum_members']), (128, 64))
                 self.assertTrue(value['kernel_job_verified'])
                 self.assertFalse(value['models_executed'])
-                self.assertFalse(value['runtime_execution_authorized'])
                 PROBES[role] = dict(folder=str(folder), job=closed, entry=value['entry'])
 
-    def test_actual_gate_child_belongs_to_actual_scientific_slot_job(self):
+    def test_20_actual_new_gate_child_uses_actual_slot_job(self):
         global PARENT_PROBE_PASSED
-        folder, closed, raw = self.owned('real-parent-kernel', 'group', ['--slot-kernel-probe'],
+        folder, closed, value = self.owned('real-parent-kernel', 'group', ['--slot-kernel-probe'],
                                          memory=2*operations.GIB, processes=16, wall=86700)
-        self.assertTrue(operations.natural(closed), (folder/'stderr.log').read_text(errors='replace'))
-        value = json.loads(raw)
         self.assertTrue(value['slot_job_membership_observed'])
         self.assertEqual(value['slot_identity']['job_name'], closed['job_name'])
         self.assertFalse(value['models_executed'])
         PARENT_PROBE_PASSED = True
 
-    def test_wrong_actual_parent_budget_is_rejected_before_gate_or_model(self):
-        folder, closed, raw = self.owned('wrong-parent-budget', 'group', ['--slot-kernel-probe'])
-        self.assertEqual(closed['returncode'], 1)
-        self.assertTrue(closed['all_processes_closed'])
-        self.assertFalse(closed['descendants_terminated'])
-        self.assertIn('actual_actor_kernel_entry_and_budget', (folder/'stderr.log').read_text(errors='replace'))
-        self.assertEqual(raw, b'')
-
-    def test_reader_mode_rejects_bundle_creation_before_any_file_io(self):
-        first = next(iter(self.x.counts.values()))['representative']
-        case = self.x.scope.case(first)
-        with operations.installed(self.x) as bundle:
-            with self.assertRaisesRegex(ValueError, 'explicit_scientific_creation_only'):
-                bundle.create([], Path(case['gate'])/'external-inputs.bundle.json')
-        self.assertFalse(Path(case['gate']).exists())
-
-    def test_sealed_profile_must_be_present_and_exact(self):
-        folder = OUTPUT/'profile-source-fixture-only';folder.mkdir()
-        with self.assertRaises(FileNotFoundError):operations.require_profile(self.x, folder)
-        operations.save(folder/'scientific-operational-profile.json', dict(self.x.binding, runtime_execution_authorized=True))
-        with self.assertRaisesRegex(ValueError, 'sealed_actual_operational_profile'):
-            operations.require_profile(self.x, folder)
-
-    def test_changed_receipt_binding_cannot_borrow_a_kernel_flag(self):
-        case = self.x.scope.case(next(iter(self.x.counts.values()))['representative'])
-        value = dict(kind='axone_P7_scientific_actual_input_capacity', schema_version=1,
-                     operational_binding=dict(self.x.binding, root_commit='0'*40), scientific_case=case,
-                     actual_parent_slot=dict(slot_job_membership_observed=True))
-        with self.assertRaisesRegex(ValueError, 'exact_actual_scientific_input_receipt'):
-            operations.receipt_fields_valid(self.x, value, case, {}, {})
-
-    def test_source_stage_cannot_authorize_partial_or_retrying_runtime(self):
-        candidate = dict(kind='axone_P7_scientific_runtime_authority', schema_version=1,
-                         runtime_execution_allowed=True, automatic_native_retry_allowed=False,
-                         operational_root=self.x.source['root_commit'], operational_bin=self.x.source['bin_commit'],
-                         compiled_execution_root=operations.ROOT, cases=16740, groups=1674,
-                         scope=self.x.scope.summary())
-        for changes in (dict(runtime_execution_allowed=False), dict(automatic_native_retry_allowed=True),
-                        dict(cases=16739), dict(groups=1673), dict(operational_root='0'*40)):
-            with self.subTest(changes=changes):
-                wrong = deepcopy(candidate);wrong.update(changes)
-                with self.assertRaisesRegex(ValueError, 'full_published_runtime_authority'):
-                    operations.authority_value(self.x, wrong)
-
-    def test_process_local_loader_is_exact_closed_control_environment(self):
-        previous = {k:os.environ.get(k) for k in ('PATH', 'QT_PLUGIN_PATH', 'QT_QPA_PLATFORM')}
-        try:
-            operations.apply_loader(self.x)
-            self.assertEqual({k:os.environ.get(k) for k in previous}, self.x.binding['loader_environment'])
-        finally:
-            for key, value in previous.items():
-                if value is None:os.environ.pop(key, None)
-                else:os.environ[key] = value
+    def test_30_full_actual_control_admission_reads_retained_all11_without_model(self):
+        with operations.installed(self.x):
+            modules = operations.modules(self.x)
+            admission = modules['group'].admission
+            seal = operations.load('P7_control475_actual_sealer', operations.VIEW/'Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py')
+            value = admission.verify_control(operations.D, operations.VIEW, operations.ROOT, seal,
+                Path(self.x.plan['original_analysis_pointer']), Path(self.x.plan['original_execution_pointer']))
+        self.assertEqual(value['workers'], 10)
+        self.assertEqual(value['source_commit'], operations.ROOT)
+        self.assertTrue(value['runtime_execution_authorized'])
+        self.assertTrue(value['live_quantity_registry_rechecked'])
+        self.assertFalse(value['models_executed_by_verifier'])
+        self.assertEqual(value['host_resource_profile'], self.x.control_binding)
+        self.assertEqual(value['control_execution_pointer'], operations.record(self.x.plan['original_execution_pointer']))
+        self.assertEqual(value['control_analysis_pointer'], operations.record(self.x.plan['original_analysis_pointer']))
+        operations.save(OUTPUT/'actual-complete-control-admission.json', value)
 
 
-if __name__ == '__main__':raise SystemExit('Use the bounded server15 operational qualifier')
+if __name__ == '__main__':raise SystemExit('Use the bounded server15 affected-control qualifier')
