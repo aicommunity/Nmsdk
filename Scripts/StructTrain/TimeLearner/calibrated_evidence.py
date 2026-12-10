@@ -106,10 +106,12 @@ def audit_calibrated_state(package, source_case=None, *, proof_source=None):
         criterion = specification["criterion"]
         require(type(criterion) is dict and set(criterion) ==
                 {"anchor", "begin_offset", "end_offset", "reject_target_outside_window"}, "unknown_confirmation_criterion")
-        search_id = audit_native_calibration_matrix(proof["search"], proof["search_assessment"], criterion, candidate, source_case, proof_source=proof_source)
-        confirmation_id = audit_native_calibration_matrix(proof["confirmation"], proof["confirmation_assessment"], criterion, candidate, source_case, proof_source=proof_source)
+        from .recording_calibration import decode_calibration_matrix
+        search = decode_calibration_matrix(proof["search"], proof_source=proof_source)
+        confirmation = decode_calibration_matrix(proof["confirmation"], proof_source=proof_source)
+        search_id = audit_native_calibration_matrix(search, proof["search_assessment"], criterion, candidate, source_case)
+        confirmation_id = audit_native_calibration_matrix(confirmation, proof["confirmation_assessment"], criterion, candidate, source_case)
         require(search_id != confirmation_id, "native_confirmation_requires_fresh_run")
-        search, confirmation = proof["search"], proof["confirmation"]
         semantic = lambda rows: [{k: v for k, v in row.items() if k not in {"run_id", "trial_id"}} for row in rows]
         require(semantic(search["requests"]) == semantic(confirmation["requests"]), "native_confirmation_design_changed")
         require(after(min(number(o["begin"]) for o in confirmation["observations"]),
