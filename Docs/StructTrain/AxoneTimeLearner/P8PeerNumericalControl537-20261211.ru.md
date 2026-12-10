@@ -45,3 +45,5 @@ single-window control, не основание продолжать осталь
 Любое численное расхождение сохраняется как результат. Source537
 до peer AST/реального запуска не считается принятым. P8 остаётся
 приоритетом перед P7; ongoing525/527 не меняются.
+
+Actual537: на .14 прошли AST3, оба finite Git packets и registrar ValidateOnly; задание зарегистрировано один раз. ProducerRootbc94a739…/Bine3f48d51…. Owner1140/FT134414156533471474/Jobeddffd31…, Native7312/FT134414156670663827/Job70a3691c… подтверждены живыми с теми же creation times. Actualpreflight:16.46GB available RAM,950.85GB freeC,обаownAXhostslots удержаны, .15Native lock не захватывался. Permanentclaim54e78ef7… потреблён впервые:7914B/4fa212f8…. Native schema8 specification2040B/03527ba4… содержит пять точных inputs,ControlFPcb47f8bd… и единственный объявленный ID. Numericalequivalence и fullP8 ещё не приняты. После actualwholeclosure нужны перенос на .15E, явный архивный контракт нового nativekind, seal/quantity и независимое чтение450015значений относительно526. Повторять Native ради оформления не следует.
