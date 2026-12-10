@@ -1,6 +1,7 @@
 #include "TimeLearnerTransportJob.h"
 #include "TimeLearnerJobSupport.h"
 #include "TimeLearnerRecognitionRecording.h"
+#include "TimeLearnerRecordingProofContext.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
 #include "TimeLearner/NativeCalibratedState.h"
@@ -23,6 +24,7 @@ void Header(const QJsonObject& d,const char* kind,int version=1)
 struct EvaluationJob {
     std::optional<RDK::Recording::RecordingPolicy> recording;
     QJsonObject recordingEnvelope;
+    NativeRecordingInputSpec recordingInput;
     QJsonObject document,source,criterion;
     std::string implementation,ownerClass,runId,coverage;
     std::vector<NativeRecognitionTrialRequest> trials;
@@ -32,7 +34,8 @@ struct EvaluationJob {
 EvaluationJob ReadEvaluation(const QString& path,bool diagnostic=false,bool physicalData=false)
 {
     EvaluationJob j;j.diagnostic=diagnostic;j.physicalData=physicalData;
-    j.document=ReadRecordingDocument(path,j.recording,j.recordingEnvelope);const auto& d=j.document;
+    j.document=ReadRecordingDocument(path,j.recording,j.recordingEnvelope,&j.recordingInput);const auto& d=j.document;
+    Require(!j.recordingInput.present || (!diagnostic && !physicalData),"unused_recording_proof_context");
     const bool thresholdCandidate=diagnostic && d["schema_version"]==QJsonValue(2);
     if(physicalData)Keys(d,{"kind","schema_version","owner_class","implementation_id","source_model_data","maximum_model_ticks",
         "run_id","coverage_policy","criterion","trials","sha256"});
@@ -87,13 +90,15 @@ EvaluationJob ReadEvaluation(const QString& path,bool diagnostic=false,bool phys
 }
 template<class Owner> int Evaluate(const EvaluationJob& job,const QString& output)
 {
+    std::shared_ptr<RecordingProofContext> proofContext;
+    if(job.recordingInput.present)proofContext=std::make_shared<RecordingProofContext>(job.recordingInput);
     return WithFreshOwner<Owner>(job.ownerClass,job.frequency,"EvaluationOwner",[&](auto,auto environment,auto model,auto owner) {
         const auto base=job.diagnostic?ConvertNativeStoppedToDiagnosticRecognition(job.source,job.conversion,owner->GetStorage(),environment,job.implementation):job.source;
         const auto frozen=job.diagnosticThreshold?CreateNativeDiagnosticThresholdCandidate(base,*job.diagnosticThreshold,
             owner->GetStorage(),environment,job.implementation):base;
         const auto imported=job.physicalData?owner->ImportNativePhysicalModelData(frozen,job.implementation):
                             job.diagnostic?owner->ImportNativeDiagnosticRecognitionState(frozen,job.implementation):
-                                           owner->ImportNativeRecognitionState(frozen,job.implementation);
+                                           owner->ImportNativeRecognitionState(frozen,job.implementation,proofContext.get());
         if(imported.status!=NativeModelBuildStatus::Adopted)throw std::invalid_argument(imported.reason);
         owner->Build();owner->Init();model->Init();model->Reset();
         const auto currentModel=[&] {return job.physicalData?owner->ExportNativePhysicalModelData(job.implementation):
@@ -101,6 +106,7 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
         Require(currentModel()==frozen,"evaluation_initial_model_changed");
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts,design;
         auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts,job.document);
+        WriteRecordingInputProvenance(output,job.recordingInput,artifacts);
         RecordingGraphBinding recordingComponents(model,recording);
         artifacts.append(recording?recording->WriteModel("model.json",frozen):Write(output,"model.json",frozen));
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0,index=0;std::string execution="completed";

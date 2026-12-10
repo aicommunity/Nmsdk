@@ -5,6 +5,12 @@
 #include <QTemporaryDir>
 
 namespace NmsdkWorker {
+inline void WriteRecordingInputProvenance(const QString& directory,const NativeRecordingInputSpec& specification,QJsonArray& artifacts) {
+    if(!specification.present)return;
+    artifacts.append(Write(directory,"recording-input.json",Signed({{"kind","timelearner_recording_input_context"},{"schema_version",1},
+        {"source_job_sha256",specification.envelopeSha256},{"original_input_path",specification.inputPath},
+        {"recording_sources",specification.sources}})));
+}
 // One explicit resolver for a job's declared input sources and its optional
 // output store. Routing lives on disk, never in a growing in-memory ID map.
 // A binding keeps this context/scratch alive without acquiring output callbacks.

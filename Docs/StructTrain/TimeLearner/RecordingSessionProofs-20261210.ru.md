@@ -103,3 +103,18 @@ Raw context восстанавливает знаковый ноль; raw conten
 На срезах `78af524681…` и `bfb0df2f91…` прошли 116 Python-проверок без пропусков;
 C++ → Python проверка находится в [квитанции v2](RecordingSessionProofValidation-20261210-v2.json).
 Это проверки codec/resolver, не приёмка физического расчёта.
+
+## Подключение исполнителей
+
+На проверенном срезе `6abbaca0dd…` прошли 12 C++-контрактов и C++ → Python
+roundtrip: оболочка job, отказ без capability opt-in, маршрутизация, отказ при
+неоднозначности, reader со сроком жизни scratch и отсутствие цикла владения.
+См. [квитанцию v3](RecordingSessionProofValidation-20261210-v3.json).
+
+В следующем срезе Calibration/PostTune получают общий resolver и собственный
+output store только при явной binary recording policy. Матрицы используют
+проверяемые ссылки, index закрывается до контейнера. Evaluate передаёт read-only
+resolver при импорте frozen recognition state. Внутренние jobs и legacy default
+не изменены. `recording-input.json` сохраняет подпись входной оболочки и исходные
+пути как provenance; перенос зависимостей в архив ещё требует подключения
+collector/publisher. Native acceptance этого среза ещё не выполнена.
