@@ -53,6 +53,10 @@ def main(argv=None):
         'Libraries/Rdk-BasicLib/Core/UStatistic.cpp','Libraries/Rdk-BasicLib/Core/UStatistic.h',
         'Libraries/Nmsdk-PulseLib/Core/TimeLearner/CanonicalModelData.cpp',
         'Libraries/Nmsdk-PulseLib/Core/TimeLearner/StrictNativeJson.cpp')]
+    cpp_sources += [root/'Libraries/Nmsdk-PulseLib/Core/TimeLearner'/name for name in (
+        'ModelIdentity.h','ModelIdentity.cpp','NativeRecognitionTrial.h','NativeRecognitionTrial.cpp',
+        'NativeRecognitionObservationValidation.cpp','NativeCalibrationAssessment.cpp',
+        'NativeCalibrationProposal.cpp','NativeCalibratedState.cpp')]
     from .validation import package_fingerprint
     report=dict(kind='nmsdk_recording_technical_validation',schema_version=1,
         platform=platform.platform(),python_version=platform.python_version(),contract_binaries=binaries,

@@ -5,17 +5,26 @@ from .native_evidence import load, require
 from .recording_policy import wrap_job, unwrap_job
 from .model_identity import canonical_model_sha256
 
-CAPABILITIES = ('recording-envelope-v1', 'nmrec-v1')
+CAPABILITIES = ('recording-envelope-v1', 'nmrec-v1', 'legacy-recording-v1')
 OPERATIONS = frozenset(('train', 'probe', 'evaluate', 'diagnostic-evaluate', 'physical-model-evaluate','calibrate','posttune'))
+
+
+def binary_recording(directory):
+    """The signed policy selects the layout; an envelope alone does not."""
+    path=Path(directory)/'recording-envelope.json'
+    if not path.is_file():return False
+    _,policy=unwrap_job(load(path),CAPABILITIES)
+    return policy['format']=='nmrec-v1'
 
 
 def prepare(job, policy, mode, cli, *, contained, file_source):
     require(mode in OPERATIONS, 'recording_operation_not_supported')
     require(contained, 'recording_requires_contained_process')
     require(not file_source, 'recording_file_source_composition_not_supported')
-    require(all(re.search(r'(?<![A-Za-z0-9_-])'+re.escape(c)+r'(?![A-Za-z0-9_-])',cli['help_text'])
-                for c in CAPABILITIES), 'runtime_recording_capability_missing')
     envelope = wrap_job(job, policy)
+    required=('recording-envelope-v1','legacy-recording-v1' if envelope['recording']['format']=='legacy' else 'nmrec-v1')
+    require(all(re.search(r'(?<![A-Za-z0-9_-])'+re.escape(c)+r'(?![A-Za-z0-9_-])',cli['help_text'])
+                for c in required), 'runtime_recording_capability_missing')
     require(not envelope['recording']['diagnostics']['components'],
             'addressed_component_recording_not_yet_supported')
     return envelope
@@ -48,6 +57,9 @@ def summary(directory, job, envelope, *, auditable):
         require(load(directory/'recording-envelope.json') == envelope, 'recording_executed_envelope_changed')
         execution = load(directory/'execution.json')
         checked = audit_recording_artifacts(directory, execution)
+        if policy['format']=='legacy':
+            result['status']='legacy_validated'
+            return result
         records = {r['path']: r for r in execution['artifacts']}
         result.update(status='verified', containers=[records['recording.nmrec']],
             indexes=[records['recording.nmrec.index']], samples=checked['status']['samples'],

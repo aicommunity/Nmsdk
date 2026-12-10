@@ -84,3 +84,33 @@ session, блокирует completed Close и пишет отдельный mar
 physical verdict. [Technical v2](RecordingTechnicalValidation-20261210-v2.json):
 81 Python +11 C++ checks пройдены, без ошибок и пропусков. Windows compile
 прошёл для calibration consumers и нового native test; это не native execution.
+
+## Packed native и явный legacy rollback
+
+[Packed native v1](RecordingNativePackedValidation-20261210-v1.json): полная
+SDK-a3 на roota3f38462/Rdk56a3f751 завершена; два новых roundtrip на 2000/20000Hz
+прошли без skips/failures/errors. Сравнены actual Console packed schema2,
+strict native import, asymmetric/high-precision heterogeneous graph identity,
+inputs/Soma/clock/waveform. При Close пять физических файлов; общие before/after
+objects сохранены один раз. Native/SDK whole groups закрыты, Main leases released.
+Полную Classic/Branch job matrix или performance этим результатом не подменять.
+
+SDK-a4 отдельно строится на root88460b6181/Rdka1b4d85d/Pulse5931ab12,
+для нового shared cursor/calibration parity test. В её source ещё нет
+последующего UStatistic native fixture и explicit legacy policy.
+
+Добавлен [explicit legacy rollback](RecordingLegacyRollback-20261210.ru.md):
+подписанная новая оболочка с прежним inner job, отдельная capability и attempt
+identity. Console использует старые writers; envelope не означает наличие nmrec.
+Прежний CSV/JSON audit проверяет exact namespace/SHA; recording summary не
+выдумывает binary counters или scientific verdict. Препарер --legacy не
+перезаписывает источник/старое задание. [Technical v3](RecordingTechnicalValidation-20261210-v3.json):
+84 Python и 11 C++ tests прошли, без пропусков. Фактический C++ envelope decoder
+и отсутствие binary files проверены. Native сравнение трёх представлений
+(unwrapped legacy / explicit legacy / nmrec) ещё предстоит на следующей SDK.
+
+UStatistic actual graph fixture с Double/Int, 1×17→1025×257, Reset и mid-run
+AverageMode failure скомпилирована Windows. Исполнение ожидается на следующей
+source closure; standalone и полный IO matrix пока не закрыты. Аудит
+[History.xml](RecordingProjectHistoryAudit-20261210.ru.md) не обнаружил embedded
+model copies: каждая save point сохраняется как отдельная логическая запись.

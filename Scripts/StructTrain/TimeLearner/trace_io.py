@@ -195,6 +195,7 @@ class TraceSessionWriter:
     def __init__(self, stream, identity, *, policy=None, index=None):
         from .recording_policy import default_policy, validate_policy
         self.policy = validate_policy(default_policy() if policy is None else policy)
+        if self.policy['format']!='nmrec-v1':raise TraceError('binary_writer_requires_nmrec_policy')
         self.writer = FrameWriter(stream, chunk_bytes=self.policy['chunk_bytes'], index=index)
         self.streams, self.active = {}, {}
         self.trials = self.samples = self.observations = 0
@@ -391,6 +392,7 @@ def _iter_trace_records(stream, *, diagnostic=False):
                 require(set(value) == {'identity', 'recording'}, 'recording_run_header')
                 from .recording_policy import validate_policy
                 validate_policy(value['recording'])
+                require(value['recording']['format']=='nmrec-v1','binary_reader_requires_nmrec_policy')
                 schema_budget = min(128*1024,value['recording']['buffer_bytes']//8)
                 schema_bytes = 0
                 run = True

@@ -87,7 +87,7 @@ template<class Owner> int Execute(const Job& declaration,const QString& output)
             return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),recording,
                 [source]{return ReadLTRecordingSource(source);});
         };
-        job.grid.recordingFactory=factory;job.postTune.calibration.recordingFactory=factory;
+        if(recording){job.grid.recordingFactory=factory;job.postTune.calibration.recordingFactory=factory;}
     }
     std::unique_ptr<NativeThresholdCalibrationTransaction<Owner>> calibration;
     if(job.isPostTune)owner->BeginNativePostTunePhase(job.postTune,job.implementation);
@@ -97,7 +97,7 @@ template<class Owner> int Execute(const Job& declaration,const QString& output)
         if(job.isPostTune)owner->CancelNativePostTunePhase(reason);else calibration->Cancel(reason);
     };
     // Validate the effective model and entire declared design before reserving output.
-    if(!recording){Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");artifacts.append(Write(output,"job.json",job.document));}
+    if(!job.recording){Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");artifacts.append(Write(output,"job.json",job.document));}
     const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0;
     std::string execution="completed";
     if(calibration)calibration->Advance();

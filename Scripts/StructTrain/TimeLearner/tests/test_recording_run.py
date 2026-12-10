@@ -8,6 +8,29 @@ from . import test_recording_audit
 
 
 class RecordingRunTest(unittest.TestCase):
+    def test_explicit_legacy_preflight_and_summary_keep_legacy_validation(self):
+        from ..recording_policy import legacy_policy,_signed
+        import hashlib
+        job=_signed(dict(kind='timelearner_native_probe_job',schema_version=1))
+        policy=legacy_policy()
+        envelope=prepare(job,policy,'probe',dict(help_text='recording-envelope-v1 legacy-recording-v1'),contained=True,file_source=False)
+        with self.assertRaisesRegex(ValueError,'capability_missing'):
+            prepare(job,policy,'probe',dict(help_text='recording-envelope-v1 nmrec-v1'),contained=True,file_source=False)
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            for path,value in (('job.json',job),('recording-envelope.json',envelope)):
+                (root/path).write_text(json.dumps(value))
+            (root/'trial.csv').write_bytes(b'time,stimulus,soma0\r\n0,0,-0\r\n')
+            execution=_signed(dict(job_sha256=job['sha256'],artifacts=[dict(path=p.name,bytes=p.stat().st_size,
+                sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in root.iterdir()]))
+            (root/'execution.json').write_text(json.dumps(execution))
+            checked=summary(root,job,envelope,auditable=True)
+            self.assertEqual(checked['status'],'legacy_validated');self.assertEqual(checked['containers'],[])
+            self.assertIsNone(checked['samples']);self.assertIsNone(checked['scientific_verdict'])
+            self.assertNotEqual(checked['attempt_identity'],summary(root,job,wrap_job(job),auditable=False)['attempt_identity'])
+            (root/'trial.csv').write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'artifact_changed'):summary(root,job,envelope,auditable=True)
+
     def test_calibration_and_posttune_share_the_explicit_envelope_contract(self):
         from ..recording_policy import _signed
         for mode,kind in (('calibrate','timelearner_native_calibration_job'),('posttune','timelearner_native_post_tune_job')):

@@ -207,6 +207,7 @@ inline std::shared_ptr<NativeJobRecording> BeginJobRecording(const QString& dire
 {
     if(!policy)return {};
     artifacts.append(Write(directory,"recording-envelope.json",envelope));
+    if(policy->legacy)return {};
     return std::make_shared<NativeJobRecording>(directory,envelope,*policy);
 }
 }

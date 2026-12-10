@@ -16,18 +16,27 @@ def default_policy():
                 diagnostics=dict(components=[], maximum_bytes=0, maximum_model_seconds=0.))
 
 
+def legacy_policy():
+    """Explicit rollback for a fresh attempt, preserving the inner job bytes."""
+    policy=default_policy()
+    policy.update(format='legacy',codec='none',chunk_bytes=0,buffer_bytes=0)
+    return policy
+
+
 def validate_policy(policy):
     expected = default_policy()
     _require(type(policy) is dict and set(policy) == set(expected), 'recording_policy_fields')
+    legacy=policy['format']=='legacy'
+    if legacy:expected=legacy_policy()
     for key in ('kind', 'schema_version', 'format', 'codec'):
         _require(type(policy[key]) is type(expected[key]) and policy[key] == expected[key],
                  'unsupported_recording_' + key)
     for key in ('mandatory_trace', 'events', 'boundary_snapshots'):
         _require(policy[key] is True, 'required_recording_disabled:' + key)
-    _require(type(policy['chunk_bytes']) is int and 4096 <= policy['chunk_bytes'] <= 1048576,
+    _require(type(policy['chunk_bytes']) is int and (policy['chunk_bytes']==0 if legacy else 4096 <= policy['chunk_bytes'] <= 1048576),
              'recording_chunk_limit')
     _require(type(policy['buffer_bytes']) is int and
-             4 * policy['chunk_bytes'] <= policy['buffer_bytes'] <= 8388608,
+             (policy['buffer_bytes']==0 if legacy else 4 * policy['chunk_bytes'] <= policy['buffer_bytes'] <= 8388608),
              'recording_buffer_limit')
     diagnostic = policy['diagnostics']
     _require(type(diagnostic) is dict and set(diagnostic) == set(expected['diagnostics']),
@@ -44,6 +53,7 @@ def validate_policy(policy):
              'recording_diagnostic_budget')
     _require((bool(paths) and size > 0 and duration > 0) or
              (not paths and size == 0 and duration == 0), 'recording_diagnostic_budget_required')
+    _require(not legacy or not paths,'legacy_recording_diagnostics_not_supported')
     return copy.deepcopy(policy)
 
 
@@ -68,7 +78,9 @@ def unwrap_job(document, capabilities):
              type(document['schema_version']) is int and document['schema_version'] == 1,
              'unsupported_recording_envelope')
     _require(_signed(document) == document, 'recording_envelope_digest_mismatch')
-    _require({'recording-envelope-v1', 'nmrec-v1'} <= set(capabilities),
+    policy=validate_policy(document['recording'])
+    required={'recording-envelope-v1','legacy-recording-v1' if policy['format']=='legacy' else 'nmrec-v1'}
+    _require(required <= set(capabilities),
              'runtime_recording_capability_missing')
     expected = wrap_job(document['job'], document['recording'])
     _require(expected == document, 'invalid_recording_envelope')

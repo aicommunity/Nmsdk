@@ -11,10 +11,11 @@ from .trace_io import iter_trace_records
 def audit_recording_artifacts(directory, execution):
     directory = Path(directory).resolve(strict=True)
     envelope = load(directory/'recording-envelope.json')
-    job, policy = unwrap_job(envelope,['recording-envelope-v1','nmrec-v1'])
+    job, policy = unwrap_job(envelope,['recording-envelope-v1','nmrec-v1','legacy-recording-v1'])
     require(load(directory/'job.json') == job and execution['job_sha256'] == job['sha256'],
             'recording_execution_job_changed')
-    required = {'recording-envelope.json','recording-status.json','recording.nmrec','recording.nmrec.index'}
+    legacy=policy['format']=='legacy'
+    required = {'recording-envelope.json'} if legacy else {'recording-envelope.json','recording-status.json','recording.nmrec','recording.nmrec.index'}
     records = execution['artifacts']
     require(type(records) is list and all(type(r) is dict and set(r)=={'path','bytes','sha256'} and
             type(r['path']) is str for r in records), 'recording_artifact_schema')
@@ -31,7 +32,7 @@ def audit_recording_artifacts(directory, execution):
         for part in parts:
             path=path/part;require(not path.is_symlink(),'recording_artifact_symlink')
         if not path.is_file():
-            require(not path.exists() and r['path'] not in required,'recording_artifact_not_file')
+            require(not legacy and not path.exists() and r['path'] not in required,'recording_artifact_not_file')
             deferred.append(r);continue
         require(path.resolve(strict=True).is_relative_to(directory),'recording_artifact_escape')
         digest=hashlib.sha256()
@@ -46,6 +47,12 @@ def audit_recording_artifacts(directory, execution):
         if path.is_file() and path!=directory/'execution.json':
             actual.add(path.relative_to(directory).as_posix())
     require(required<=actual,'recording_artifact_closure')
+    if legacy:
+        require(actual==names,'recording_artifact_closure')
+        require(not names.intersection({'recording-status.json','recording.nmrec','recording.nmrec.index'}),
+                'legacy_recording_has_binary_artifacts')
+        return dict(policy=policy,status=None,auxiliary_paths=['recording-envelope.json'],
+                    logical_observations=None,scientific_verdict=None)
     status=load(directory/'recording-status.json')
     require(set(status)=={'kind','schema_version','closed','invalid','samples','observations','scientific_verdict'} |
             ({'artifacts'} if 'artifacts' in status else set()) and

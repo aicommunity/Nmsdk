@@ -9,6 +9,38 @@ from ..trace_io import FrameWriter, FrameReader, TraceError, HEADER, MAGIC, MAX_
 
 
 class RecordingPolicyTest(unittest.TestCase):
+    def test_preparer_can_create_explicit_legacy_without_overwriting_a_job(self):
+        import tempfile,json,contextlib
+        from pathlib import Path
+        from ..recording_prepare import main
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);source=root/'job.json';output=root/'recorded.json'
+            raw=json.dumps(_signed(dict(kind='timelearner_native_probe_job',schema_version=1))).encode()
+            source.write_bytes(raw)
+            with contextlib.redirect_stdout(io.StringIO()):self.assertEqual(main([str(source),str(output),'--legacy']),0)
+            envelope=json.loads(output.read_bytes());self.assertEqual(envelope['job'],json.loads(raw))
+            self.assertEqual(envelope['recording']['format'],'legacy');self.assertEqual(source.read_bytes(),raw)
+            previous=output.read_bytes()
+            with self.assertRaises(FileExistsError):main([str(source),str(output),'--legacy'])
+            self.assertEqual(output.read_bytes(),previous)
+
+    def test_explicit_legacy_rollback_has_distinct_attempt_and_capability(self):
+        from ..recording_policy import legacy_policy
+        job=_signed(dict(kind='timelearner_native_probe_job',schema_version=1))
+        policy=legacy_policy();envelope=wrap_job(job,policy)
+        self.assertEqual(unwrap_job(envelope,['recording-envelope-v1','legacy-recording-v1']),(job,policy))
+        self.assertNotEqual(envelope['sha256'],wrap_job(job)['sha256'])
+        with self.assertRaisesRegex(ValueError,'capability_missing'):
+            unwrap_job(envelope,['recording-envelope-v1','nmrec-v1'])
+        from ..trace_io import TraceSessionWriter
+        output=io.BytesIO()
+        with self.assertRaisesRegex(TraceError,'binary_writer_requires_nmrec_policy'):
+            TraceSessionWriter(output,{},policy=policy)
+        self.assertEqual(output.getvalue(),b'')
+        for key,value in (('codec','deflate-1'),('chunk_bytes',4096),('buffer_bytes',8388608)):
+            damaged=copy.deepcopy(policy);damaged[key]=value
+            with self.assertRaises(ValueError):validate_policy(damaged)
+
     def test_envelope_preserves_signed_job_and_is_independent(self):
         job = _signed(dict(kind='timelearner_native_training_job', schema_version=1))
         original = copy.deepcopy(job)

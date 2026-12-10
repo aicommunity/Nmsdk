@@ -172,7 +172,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             owner->PostTrainTipSearchIters=int(spec.searchPasses);
             if(spec.weightProbeThreshold)owner->PostTrainSilentThreshold=*spec.weightProbeThreshold;
             auto finalization=*job.finalization;
-            if(job.recording)finalization.postTune.calibration.recordingFactory=[recordingHolder,branch=job.configuration.model.branch,source=owner.Get()](const NativeRecognitionTrialRequest& request) {
+            if(job.recording && !job.recording->legacy)finalization.postTune.calibration.recordingFactory=[recordingHolder,branch=job.configuration.model.branch,source=owner.Get()](const NativeRecognitionTrialRequest& request) {
                 Require(bool(*recordingHolder),"live_finalization_recording_not_ready");
                 return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),*recordingHolder,
                     [source]{return ReadLTRecordingSource(source);});
