@@ -33,17 +33,24 @@ def tree_bytes(root):
 
 def run(controls, *, preflight=False):
     controls = controls.resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
-    assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['schema_version'] in (1, 2, 3)
-    cold_control = q['schema_version'] == 2
+    assert q['schema_version'] in (1, 2, 3, 4)
+    m40=q['schema_version']==4
+    cold_control = q['schema_version'] in (2,4)
     jump12=q['schema_version']==3
+    BASE=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if m40 else Path('/home/user/dendr-timelearner2')
+    HOST=Path('/media/user/Data/TimeLearnerRefactor') if m40 else Path('/home/user/timelearner-refactor')
+    local_restore=jump12 or m40
+    local_floor=64 if m40 else (32 if jump12 else 16)
+    primary_reserve=1 if m40 else (9 if jump12 else 112)
+    assert sys.platform == 'linux' and controls.parent == BASE/'controls'
+    if m40:assert q['worker_host']=='M40' and q['verified_restoration_location']=='executor_local'
     if jump12:assert q['worker_host']=='Jump12' and q['verified_restoration_location']=='executor_local'
     assert q['kind'] == ('dendr_timelearner2_frequency_control' if cold_control else 'dendr_timelearner2_resource_pilot')
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     unit = q['unit']+('-preflight' if preflight else '')
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+unit+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == q['worker_sha256']
-    sdk = BASE/'sdk'/('historical-python-support-20261207-a1' if jump12 else 'elder-console-20261207-a1')
+    sdk = BASE/'sdk'/('historical-python-support-20261207-a1' if local_restore else 'elder-console-20261207-a1')
     sys.dont_write_bytecode = True; sys.path.insert(0, str(sdk))
     import Scripts.StructTrain.TimeLearner as package_namespace
     for name in ('contained_process', 'contained_runner'):
@@ -57,7 +64,8 @@ def run(controls, *, preflight=False):
     from Scripts.StructTrain.TimeLearner.process_runner import verify_runtime
     from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
     from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext
-    from Scripts.StructTrain.TimeLearner.external_archive import resolve
+    from Scripts.StructTrain.TimeLearner.external_archive import resolve,store
+    from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
     from Scripts.StructTrain.TimeLearner.contained_runner import execute
     from Scripts.StructTrain.TimeLearner.contained_process import inspect, resource_usage
     from Scripts.StructTrain.TimeLearner.native_cli import inspect_native_cli
@@ -68,15 +76,15 @@ def run(controls, *, preflight=False):
     from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
     from Scripts.StructTrain.TimeLearner.composite_certificate_evidence import accepted_measurement_records
     context = ArchiveContext(PRIMARY, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary'); context.checked()
-    runtime_path = BASE/'readbacks'/('jump12-console-reuse-20261207-a1' if jump12 else
-        'elder-console-20261207-a1')/'NeuroModelerConsole-runtime.json'
+    runtime_path = BASE/'readbacks'/('m40-console-reuse-20261210-a1' if m40 else
+        ('jump12-console-reuse-20261207-a1' if jump12 else 'elder-console-20261207-a1'))/'NeuroModelerConsole-runtime.json'
     runtime = load(runtime_path); before = source_closure(sdk)
     require(before == runtime['source_closure'], 'pilot_sdk_runtime_mismatch'); verify_runtime(runtime)
-    if jump12:
+    if local_restore:
         admission=load(resolve(q['runtime_admission'],context))
         require(admission['kind']=='dendr_timelearner2_relocated_runtime_admission' and admission['validity']=='valid' and
             admission['runtime_fingerprint']==runtime['runtime_fingerprint'] and admission['actual_native_model_ticks']==0 and
-            admission['actual_loaded_files_and_whole_group_checked'],'pilot_Jump12_runtime_not_admitted')
+            admission['actual_loaded_files_and_whole_group_checked'],'pilot_relocated_runtime_not_admitted')
     for name, binding in q['files'].items():
         require('/' not in name and file_record(controls/name)['sha256'] == binding, 'pilot_input_changed:'+name)
     condition, corpus, kernel, archive, job = [load(controls/name) for name in
@@ -131,9 +139,13 @@ def run(controls, *, preflight=False):
     numerical = next(r for r in gates['numerics']['cases'] if r['id'] == prefix)
     require(numerical['numerical_status'] == 'admissible' and numerical['model_revision'] == q['initial_model_revision'],
         'pilot_initial_graph_not_numerically_admitted')
-    require(shutil.disk_usage(BASE).free >= (128 if jump12 else 96)*GIB and
-            shutil.disk_usage(PRIMARY).free >= (73 if jump12 else 176)*GIB,
+    require(shutil.disk_usage(BASE).free >= (96+local_floor if local_restore else 96)*GIB and
+            shutil.disk_usage(PRIMARY).free >= (64+primary_reserve)*GIB,
             'pilot_full_export_and_restore_reserve_unavailable')
+    if m40:
+        available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines()
+            if line.startswith('MemAvailable:')))*1024
+        require(available>=25*GIB,'pilot_M40_actual_memory_floor')
     modules = {}
     for name in ('dendr_postrestore', 'dendr_closed_publication'):
         full = 'Scripts.StructTrain.TimeLearner.'+name
@@ -167,7 +179,7 @@ def run(controls, *, preflight=False):
         if time.monotonic()-last[0] < 2:return
         working_peak[0] = max(working_peak[0], tree_bytes(output))
         require(tree_bytes(source_output) <= 32*GIB, 'pilot_primary_resource_ceiling')
-        require(shutil.disk_usage(BASE).free >= (32 if jump12 else 16)*GIB and shutil.disk_usage(PRIMARY).free >= 64*GIB,
+        require(shutil.disk_usage(BASE).free >= local_floor*GIB and shutil.disk_usage(PRIMARY).free >= 64*GIB,
                 'pilot_disk_floor')
         if lease:host.heartbeat(lease['token'], ttl_seconds=112000)
         if disk:volume.heartbeat(disk['token'], ttl_seconds=112000)
@@ -190,13 +202,13 @@ def run(controls, *, preflight=False):
     try:
         lease = host.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access=a) for p,a in
             ((controls, 'read'), (sdk, 'read'), (runtime_path.parent, 'read'), (output, 'write'))],
-            ttl_seconds=112000, demands=dict(slots=1, memory_bytes=24*GIB, disk_bytes=(96 if jump12 else 80)*GIB))
+            ttl_seconds=112000, demands=dict(slots=1, memory_bytes=24*GIB, disk_bytes=(96 if local_restore else 80)*GIB))
         published = PRIMARY/'runs'/q['job_id']
-        materialized = output/'primary-verified-cache' if jump12 else PRIMARY/'historical-input-cache'/q['job_id']
+        materialized = output/'primary-verified-cache' if local_restore else PRIMARY/'historical-input-cache'/q['job_id']
         package_copy = materialized.with_name(materialized.name+'-package')
-        volume_paths=(PRIMARY/'objects',published) if jump12 else (PRIMARY/'objects',published,materialized,package_copy)
+        volume_paths=(PRIMARY/'objects',published) if local_restore else (PRIMARY/'objects',published,materialized,package_copy)
         disk = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access='write') for p in volume_paths],
-            ttl_seconds=112000, demands=dict(disk_bytes=(9 if jump12 else 112)*GIB))
+            ttl_seconds=112000, demands=dict(disk_bytes=primary_reserve*GIB))
         write(source_output/'reservations.json', dict(worker=lease, primary=disk))
         write(source_output/'declaration.json', q)
         write(case/'cli.json', inspect_native_cli(runtime, ['train', 'probe']))
@@ -254,6 +266,8 @@ def run(controls, *, preflight=False):
         write(source_output/'result.json', dict(kind='dendr_timelearner2_resource_pilot_measurements', schema_version=1,
             condition_id=condition['id'], frequency_hz=corpus['frequency_hz'], native_training_outcome=execution['training_outcome'],
             actual_model_revision=execution['model_revision'], native_training_windows=count,
+            initial_model_revision=q['initial_model_revision'],native_stop_reason=package['reason'],
+            actual_graph_equals_declared_initial=execution['model_revision']==q['initial_model_revision'],
             final_windows=60 if final is not None else 0, physical_windows=count+(60 if final is not None else 0),
             postrestore_status=post_status, study_converged=converged,
             original_criterion_satisfied_after_restoration=converged,
@@ -271,7 +285,7 @@ def run(controls, *, preflight=False):
         primary_bytes = tree_bytes(source_output); require(primary_bytes <= 32*GIB, 'pilot_primary_resource_ceiling')
         publication = modules['dendr_closed_publication'].publish_closed_tree({'controller':source_output}, output/'package',
             published, materialized, context, maximum_files=30000, maximum_bytes=32*GIB,
-            **(dict(maximum_archive_bytes=9*GIB-16*1024**2) if jump12 else {}))
+            **(dict(maximum_archive_bytes=primary_reserve*GIB-16*1024**2) if local_restore else {}))
         group = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].lstrip('/')
         controller_resources = {name:(group/name).read_text() if (group/name).exists() else None
             for name in ('memory.peak', 'cpu.stat', 'io.stat')}
@@ -283,8 +297,11 @@ def run(controls, *, preflight=False):
             native_resources=resource_records, controller_resources=controller_resources,
             scientific_trains=1, study_converged=converged, publication=publication,
             replica_publication='pending', resource_admission_for_mass_series=False,
-            verified_restoration_location='executor_local' if jump12 else 'primary_cache',
+            verified_restoration_location='executor_local' if local_restore else 'primary_cache',
             scientific_verdict=None))
+        for logical,path in [('terminal.json',output/'terminal.json'),('scientific-result.json',source_output/'result.json'),
+            ('training-job.json',case/'native/job.json'),('physical-model.json',snapshot_path)]:
+            write_json_record(published/(logical+'.archive.json'),store(path,context),output_root=published)
     except BaseException as error:
         write(output/'failure.json', dict(error=str(error), traceback=traceback.format_exc(),
             automatic_retry=False, automatic_frequency_promotion=False, scientific_verdict=None)); raise

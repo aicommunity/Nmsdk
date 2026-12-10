@@ -13,10 +13,12 @@ def write(path,value):
 
 
 def run(controls):
-    base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
-    host=Path('/media/user/Data/TimeLearnerRefactor');gib=1024**3
     controls=controls.resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
-    assert q['kind']=='dendr_timelearner2_closed_group_clock_diagnostic' and q['schema_version']==1
+    worker4=q['schema_version']==2
+    assert q['kind']=='dendr_timelearner2_closed_group_clock_diagnostic' and q['schema_version'] in (1,2)
+    if worker4:assert q['worker_host']=='Worker4' and q['retain_candidate_metadata'] is True
+    base=Path('/home/user/dendr-timelearner2') if worker4 else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
+    host=Path('/home/user/Nmsdk-experiments') if worker4 else Path('/media/user/Data/TimeLearnerRefactor');gib=1024**3
     assert controls.parent==base/'controls' and controls.name==q['job_id']
     assert q['unit']=='dendr-timelearner2-'+q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+q['unit']+'.service')
@@ -36,7 +38,7 @@ def run(controls):
         end['condition_id']==science['condition_id']=='dtl2_classic_span480_c25pf_ns_canonical_b2048_f' and
         end['frequency_hz']==science['frequency_hz']==20000 and science['full_source_join_verified'] and
         end['publication']['packing']['verification']['all_original_bytes_verified'], 'clock_source_not_retained')
-    require(shutil.disk_usage(base).free>=72*gib and shutil.disk_usage(primary).free>=64*gib+64*1024**2,
+    require(shutil.disk_usage(base).free>=(24 if worker4 else 72)*gib and shutil.disk_usage(primary).free>=64*gib+64*1024**2,
         'clock_diagnostic_storage_floor')
     before=source_closure(sdk);output=base/'readbacks'/q['job_id'];require(not output.exists(),'clock_new_output_required');output.mkdir()
     ledger=Reservations.open_existing(host/'resource-reservations.sqlite3')
@@ -68,6 +70,14 @@ def run(controls):
                 if 'clock_observation' in value:
                     clock=value['clock_observation'];row=dict(path=path,clock=clock)
                     row.update({k:value[k] for k in ('group_id','purpose','group_state','reason','budgets') if k in value})
+                    if worker4:
+                        row.update({k:value[k] for k in ('logical_request','counters','rejection_reason') if k in value})
+                        candidate=value['candidate_binding'];identity=candidate['model_identity'];nodes=identity['model']['nodes']
+                        row['candidate_model_revision']=identity['sha256'];row['candidate_node_count']=len(nodes)
+                        row['candidate_synaptic_banks']=[dict(path=node['path'],parameters={k:v for k,v in node['parameters'].items()
+                            if k in ('NumExcitatorySynapses','NumInhibitorySynapses')}) for node in nodes
+                            if 'NumExcitatorySynapses' in node['parameters'] and
+                            node['parameters']['NumExcitatorySynapses']['data'].get('value') not in (0,'0')]
                     row['model_elapsed_seconds']=clock['end_model_time']-clock['start_model_time']
                     row['wall_elapsed_seconds']=clock['end_wall_time']-clock['start_wall_time']
                     require(min(row['model_elapsed_seconds'],row['wall_elapsed_seconds'])>=0,'clock_order_invalid');rows.append(row)

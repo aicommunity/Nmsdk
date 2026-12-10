@@ -34,18 +34,28 @@ def tree_bytes(root):
 
 def run(controls, *, preflight=False):
     controls = controls.resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
+    assert q['schema_version'] in (1, 2, 3, 4)
+    portable=q['schema_version']==4
+    profile=None
+    if portable:
+        profile_path=controls/'dendr_execution_profiles.py'
+        assert hashlib.sha256(profile_path.read_bytes()).hexdigest()==q['files'][profile_path.name]
+        spec=importlib.util.spec_from_file_location('dendr_actual_training_profile',profile_path)
+        profile_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile_module)
+        profile=profile_module.training_profile(q['worker_host'])
+        assert profile==q['execution_profile']
+    BASE=Path(profile['base']) if portable else Path('/home/user/dendr-timelearner2')
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['schema_version'] in (1, 2, 3)
-    cold_control = q['schema_version'] == 2
+    cold_control = q['schema_version'] == 2 or (portable and q['conditional_frequency_control'] is True)
     short_bridge = q['schema_version'] == 3
     if short_bridge: assert q['worker_host'] == 'Worker4' and q['verified_restoration_location'] == 'executor_local'
-    HOST = Path('/home/user/Nmsdk-experiments') if short_bridge else Path('/home/user/timelearner-refactor')
+    HOST = Path(profile['host_root']) if portable else (Path('/home/user/Nmsdk-experiments') if short_bridge else Path('/home/user/timelearner-refactor'))
     assert q['kind'] == ('dendr_timelearner2_condition_frequency_control' if cold_control else 'dendr_timelearner2_condition_Train')
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     unit = q['unit']+('-preflight' if preflight else '')
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+unit+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == q['worker_sha256']
-    sdk = BASE/'sdk'/('historical-python-support-20261207-a1' if short_bridge else 'elder-console-20261207-a1')
+    sdk = BASE/'sdk'/(profile['sdk_id'] if portable else ('historical-python-support-20261207-a1' if short_bridge else 'elder-console-20261207-a1'))
     sys.dont_write_bytecode = True; sys.path.insert(0, str(sdk))
     import Scripts.StructTrain.TimeLearner as package_namespace
     for name in ('contained_process', 'contained_runner'):
@@ -71,11 +81,11 @@ def run(controls, *, preflight=False):
     from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
     from Scripts.StructTrain.TimeLearner.composite_certificate_evidence import accepted_measurement_records
     context = ArchiveContext(PRIMARY, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary'); context.checked()
-    runtime_path = BASE/'readbacks'/('worker4-console-reuse-20261210-a1' if short_bridge else
-        'elder-console-20261207-a1')/'NeuroModelerConsole-runtime.json'
+    runtime_path = BASE/'readbacks'/(profile['runtime_id'] if portable else ('worker4-console-reuse-20261210-a1' if short_bridge else
+        'elder-console-20261207-a1'))/'NeuroModelerConsole-runtime.json'
     runtime = load(runtime_path); before = source_closure(sdk)
     require(before == runtime['source_closure'], 'pilot_sdk_runtime_mismatch'); verify_runtime(runtime)
-    if short_bridge:
+    if short_bridge or (portable and profile['runtime_gate'] is not None):
         admission=load(resolve(q['runtime_admission'],context))
         require(admission['validity']=='valid' and admission['runtime_fingerprint']==runtime['runtime_fingerprint'] and
             admission['actual_native_model_ticks']==0 and admission['actual_loaded_files_and_whole_group_checked'],
@@ -173,9 +183,15 @@ def run(controls, *, preflight=False):
                 'condition_resource_pilot_missing_or_not_verified')
             observed.add(pilot['condition_id'])
         require(observed==expected,'condition_resource_factor_coverage')
-        limits=dict(worker_memory_bytes=24*GIB,worker_disk_bytes=80*GIB,primary_disk_bytes=112*GIB,
+        limits=profile if portable else dict(worker_memory_bytes=24*GIB,worker_disk_bytes=80*GIB,primary_disk_bytes=112*GIB,
             native_memory_bytes=16*GIB,source_ceiling_bytes=32*GIB)
-    require(shutil.disk_usage(BASE).free >= limits['worker_disk_bytes']+16*GIB and
+    local_floor=profile['local_floor_bytes'] if portable else 16*GIB
+    local_restore=short_bridge or (portable and profile['executor_local_restoration'])
+    if portable:
+        available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines()
+            if line.startswith('MemAvailable:')))*1024
+        require(available>=limits['worker_memory_bytes']+GIB,'condition_actual_memory_floor')
+    require(shutil.disk_usage(BASE).free >= limits['worker_disk_bytes']+local_floor and
             shutil.disk_usage(PRIMARY).free >= limits['primary_disk_bytes']+64*GIB,
             'pilot_full_export_and_restore_reserve_unavailable')
     modules = {}
@@ -213,7 +229,7 @@ def run(controls, *, preflight=False):
         if time.monotonic()-last[0] < 2:return
         working_peak[0] = max(working_peak[0], tree_bytes(output))
         require(tree_bytes(source_output) <= limits['source_ceiling_bytes'], 'pilot_primary_resource_ceiling')
-        require(shutil.disk_usage(BASE).free >= 16*GIB and shutil.disk_usage(PRIMARY).free >= 64*GIB,
+        require(shutil.disk_usage(BASE).free >= local_floor and shutil.disk_usage(PRIMARY).free >= 64*GIB,
                 'pilot_disk_floor')
         if lease:host.heartbeat(lease['token'], ttl_seconds=112000)
         if disk:volume.heartbeat(disk['token'], ttl_seconds=112000)
@@ -249,13 +265,13 @@ def run(controls, *, preflight=False):
             ((controls, 'read'), (sdk, 'read'), (runtime_path.parent, 'read'), (output, 'write'))],
             ttl_seconds=112000, demands=dict(slots=1, memory_bytes=limits['worker_memory_bytes'], disk_bytes=limits['worker_disk_bytes']))
         published = PRIMARY/'runs'/q['job_id']
-        materialized = output/'verified-restoration' if short_bridge else PRIMARY/'historical-input-cache'/q['job_id']
+        materialized = output/'verified-restoration' if local_restore else PRIMARY/'historical-input-cache'/q['job_id']
         package_copy = materialized.with_name(materialized.name+'-package')
         disk = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access='write') for p in
-            ((PRIMARY/'objects',published) if short_bridge else (PRIMARY/'objects',published, materialized, package_copy))],
+            ((PRIMARY/'objects',published) if local_restore else (PRIMARY/'objects',published, materialized, package_copy))],
             ttl_seconds=112000, demands=dict(disk_bytes=limits['primary_disk_bytes']))
         publication_limits=dict(maximum_files=30000,maximum_bytes=limits['source_ceiling_bytes'])
-        if short_bridge:publication_limits['maximum_archive_bytes']=limits['primary_disk_bytes']-16*1024**2
+        if local_restore:publication_limits['maximum_archive_bytes']=limits['primary_disk_bytes']-16*1024**2
         write(source_output/'reservations.json', dict(worker=lease, primary=disk))
         write(source_output/'declaration.json', q)
         write(case/'cli.json', inspect_native_cli(runtime, ['train', 'probe','numerical-admission']))

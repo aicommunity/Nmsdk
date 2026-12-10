@@ -27,9 +27,13 @@ def write(path,value):
 def run(controls, *, preflight=False):
     controls=controls.resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
     assert q['kind']=='dendr_timelearner2_condition_Cal' and q['schema_version']==1
-    assert q['worker_host'] in ('Elder','Jump12','Worker4')
+    if q.get('preflight_only',False):assert preflight is True
+    assert q['worker_host'] in ('Elder','Jump12','Worker4','M40')
     worker4=q['worker_host']=='Worker4';elder=q['worker_host']=='Elder'
-    HOST=Path('/home/user/Nmsdk-experiments') if worker4 else Path('/home/user/timelearner-refactor')
+    m40=q['worker_host']=='M40';local_restore=q.get('executor_local_restoration',False)
+    if m40:assert local_restore is True
+    BASE=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if m40 else Path('/home/user/dendr-timelearner2')
+    HOST=Path('/media/user/Data/TimeLearnerRefactor') if m40 else (Path('/home/user/Nmsdk-experiments') if worker4 else Path('/home/user/timelearner-refactor'))
     assert controls.parent==BASE/'controls' and controls.name==q['job_id']
     assert q['unit']=='dendr-timelearner2-'+q['job_id']
     unit=q['unit']+('-preflight' if preflight else '')
@@ -65,7 +69,7 @@ def run(controls, *, preflight=False):
     context=ArchiveContext(PRIMARY,'dendr-timelearner2',q['archive_id'],q['storage_id'],'primary');context.checked()
     for filename,sha in q['files'].items():require(file_record(controls/filename)['sha256']==sha,'Cal_input_changed:'+filename)
     runtime_id={'Elder':'elder-console-20261207-a1','Jump12':'jump12-console-reuse-20261207-a1',
-        'Worker4':'worker4-console-reuse-20261210-a1'}[q['worker_host']]
+        'Worker4':'worker4-console-reuse-20261210-a1','M40':'m40-console-reuse-20261210-a1'}[q['worker_host']]
     runtime_path=BASE/'readbacks'/runtime_id/'NeuroModelerConsole-runtime.json'
     runtime=load(runtime_path);before=source_closure(sdk)
     require(before==runtime['source_closure'],'Cal_source_runtime_mismatch');verify_runtime(runtime)
@@ -91,10 +95,12 @@ def run(controls, *, preflight=False):
     require(index['members']['controller/result.json']==dict(bytes=q['primary_result']['bytes'],sha256=q['primary_result']['sha256']) and
         index['members'][q['source_member']]==dict(bytes=q['physical_model']['bytes'],sha256=q['physical_model']['sha256']),
         'Cal_training_source_index_join')
-    source=load(resolve(q['physical_model'],context));audit_physical_model_data(source)
-    require(source['model_revision']==previous['actual_model_revision'] and source['schema_version']==4 and
-        source['configuration']['model']['frequency_hz']==frequency and
-        source['configuration']['model']['initial_isi']==corpus['patterns'][0]['isi_s'],'Cal_wrong_actual_terminal_graph')
+    def read_source():
+        source=load(resolve(q['physical_model'],context));audit_physical_model_data(source)
+        require(source['model_revision']==previous['actual_model_revision'] and source['schema_version']==4 and
+            source['configuration']['model']['frequency_hz']==frequency and
+            source['configuration']['model']['initial_isi']==corpus['patterns'][0]['isi_s'],'Cal_wrong_actual_terminal_graph')
+        return source
     decision=load(resolve(q['frequency_decision'],context))
     require(decision['training_result']==q['primary_result'] and decision['training_terminal']==q['primary_terminal'] and
         decision['schema_version']==1 and decision['kind']=='dendr_timelearner2_frequency_decision_lock' and
@@ -110,6 +116,7 @@ def run(controls, *, preflight=False):
             [dict(path=str(p),access=a) for p,a in ((controls,'read'),(sdk,'read'),(output,'write'))],
             ttl_seconds=600,demands=dict(slots=1,memory_bytes=GIB,disk_bytes=64*1024**2))
         try:
+            read_source()
             write(output/'terminal.json',dict(kind='dendr_timelearner2_condition_Cal_preflight',schema_version=1,
                 execution='completed',validity='valid',condition_id=q['condition_id'],frequency_hz=frequency,
                 source_graph_index_join_verified=True,frequency_decision_locked=True,native_model_calls=0,
@@ -117,9 +124,10 @@ def run(controls, *, preflight=False):
         finally:registry.release(lease['token'],note='Cal input preflight completed; no model calls')
         return
     output=BASE/'readbacks'/q['job_id'];require(not output.exists(),'Cal_new_attempt_required')
-    local_floor=(32 if q['worker_host']=='Jump12' else 16)*GIB
+    local_floor=(64 if m40 else (32 if q['worker_host']=='Jump12' else 16))*GIB
     source_limit=(1 if frequency==2000 else 4)*GIB
-    local_reserve=source_limit*2+128*1024**2;primary_reserve=source_limit*3+128*1024**2
+    local_reserve=source_limit*(4 if local_restore else 2)+128*1024**2
+    primary_reserve=(GIB if m40 else source_limit+16*1024**2) if local_restore else source_limit*3+128*1024**2
     native_memory=(6 if worker4 else 8)*GIB;total_memory=native_memory+4*GIB
     available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
     require(available>=total_memory+GIB and shutil.disk_usage(BASE).free>=local_floor+local_reserve and
@@ -181,11 +189,13 @@ def run(controls, *, preflight=False):
         lease=main.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access=a) for p,a in
             ((controls,'read'),(sdk,'read'),(runtime_path.parent,'read'),(output,'write'))],ttl_seconds=25200,
             demands=dict(slots=1,memory_bytes=total_memory,disk_bytes=local_reserve))
-        published=PRIMARY/'runs'/q['job_id'];materialized=PRIMARY/'historical-input-cache'/q['job_id']
+        published=PRIMARY/'runs'/q['job_id'];materialized=output/'verified-restoration' if local_restore else PRIMARY/'historical-input-cache'/q['job_id']
         disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in
-            (PRIMARY/'objects',published,materialized,materialized.with_name(materialized.name+'-package'))],ttl_seconds=25200,
+            ((PRIMARY/'objects',published) if local_restore else
+             (PRIMARY/'objects',published,materialized,materialized.with_name(materialized.name+'-package')))],ttl_seconds=25200,
             demands=dict(disk_bytes=primary_reserve))
         write(work/'reservations.json',dict(worker=lease,primary=disk));write(work/'declaration.json',q)
+        source=read_source()
         intents=PRIMARY/'runs/study-control/evaluation-intents';intents.mkdir(parents=True,exist_ok=True)
         write(intents/(previous['condition_id']+'-f'+str(frequency)+'-Cal.json'),dict(job_id=q['job_id'],phase='Cal',
             maximum_physical_windows=51,maximum_total_evaluation_windows=317,source_model=q['physical_model'],
@@ -217,7 +227,8 @@ def run(controls, *, preflight=False):
             Test_launched=False,global_preTest_variant_selection_pending=True,native_resources=resources,
             original_Train_changed=False,scientific_trains=0,scientific_verdict=None))
         monitor();packed=publication.publish_closed_tree({'controller':work},output/'package',published,materialized,
-            context,maximum_files=3000,maximum_bytes=source_limit,maximum_archive_bytes=source_limit+16*1024**2)
+            context,maximum_files=3000,maximum_bytes=source_limit,
+            maximum_archive_bytes=primary_reserve-16*1024**2 if local_restore else source_limit+16*1024**2)
         group=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].lstrip('/')
         parent_resources={name:(group/name).read_text() if (group/name).exists() else None
             for name in ('memory.peak','cpu.stat','io.stat')}

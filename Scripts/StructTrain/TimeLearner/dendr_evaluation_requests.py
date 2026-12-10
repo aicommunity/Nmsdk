@@ -15,7 +15,7 @@ WORKERS = ('dendr_calibration_condition.py', 'dendr_evaluation.py',
 
 def stage_Cal(sdk, context, training_job_id, worker_host, campaign):
     sdk = Path(sdk).resolve(strict=True); root = context.checked()
-    require(worker_host in ('Elder', 'Jump12', 'Worker4') and
+    require(worker_host in ('Elder', 'Jump12', 'Worker4', 'M40') and
         all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in training_job_id) and training_job_id and
         all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in campaign) and 0 < len(campaign) <= 32,
         'Cal_request_host_or_identity')
@@ -81,8 +81,8 @@ def _stage(sdk, context, root, training_job_id, worker_host, campaign):
     job = 'cal-'+identity+'-f'+str(frequency)+'-'+campaign
     runtime_admission = None
     if worker_host != 'Elder':
-        gate = ('jump12-relocated-runtime-gate-20261207-a1' if worker_host == 'Jump12' else
-            'worker4-relocated-runtime-gate-20261210-a1')
+        gate = {'Jump12':'jump12-relocated-runtime-gate-20261207-a1',
+            'Worker4':'worker4-relocated-runtime-gate-20261210-a1','M40':'m40-relocated-runtime-gate-20261210-a1'}[worker_host]
         runtime_admission = load(root/'runs'/gate/'admission.json.archive.json')
     q = dict(kind='dendr_timelearner2_condition_Cal', schema_version=1, job_id=job,
         unit='dendr-timelearner2-'+job, worker_host=worker_host, condition_id=identity,
@@ -94,7 +94,7 @@ def _stage(sdk, context, root, training_job_id, worker_host, campaign):
         initial_declared_training_model_revision=initial_revision,
         contract_admission=load(root/'runs/evaluation-contract-gate-20261210-a1/admission.json.archive.json'),
         maximum_physical_windows=51, maximum_evaluation_windows=317, Test_launched=False,
-        scientific_trains=0, technical_repeat=False)
+        scientific_trains=0, technical_repeat=False,executor_local_restoration=worker_host in ('Jump12','M40'))
     files['request.json'] = encoded(q)
     output = root/'incoming'/job; output.mkdir(exist_ok=True)
     for name, raw in files.items():

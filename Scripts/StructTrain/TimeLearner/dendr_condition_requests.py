@@ -179,6 +179,79 @@ def stage_control(sdk,context,source_job_id,mass_admission,campaign):
         native_job_sha256=job['sha256'],scientific_trains_launched=0)
 
 
+def stage_for_host(sdk,context,identity,mass_admission,worker_host,campaign,*,source_job_id=None):
+    """One portable request, with exclusive binding including zero-Train stops.
+
+    Existing pilots, controls and dispatches are preserved. No model is started;
+    both this producer and the actual worker require all eight real profiles.
+    """
+    from .dendr_execution_profiles import training_profile
+    from .external_archive import resolve
+    from .generated_metadata import write_json_record
+    profile=training_profile(worker_host);sdk=Path(sdk).resolve(strict=True);root=context.checked()
+    require(campaign and len(campaign)<=24 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in campaign),
+        'portable_condition_campaign')
+    gate=load(resolve(mass_admission,context))
+    require(gate['kind']=='dendr_timelearner2_eight_profile_resource_admission' and gate['validity']=='valid' and
+        gate['mass_series_admitted'] is True and len(gate['pilot_terminals'])==8,'portable_condition_eight_profiles_required')
+    from .dendr_resource_admission import build_admission
+    require(build_admission(gate['pilot_terminals'],context)==gate,'portable_condition_actual_resource_admission_changed')
+    condition=next((r for r in load_matrix(sdk) if r['id']==identity),None)
+    require(condition is not None,'portable_condition_not_in_matrix')
+    control=source_job_id is not None;frequency=20000 if control or condition['receiver_capacity_f']!=1e-9 else 2000
+    key=identity+'-f'+str(frequency);intent=root/'runs/study-control/scientific-intents'/(key+'.json')
+    binding=root/'runs/study-control/dispatch-intents'/(key+'.json')
+    if intent.exists():return dict(status='existing_scientific_intent_preserved',intent=load(intent),scientific_trains_launched=0)
+    if binding.exists():return dict(status='existing_dispatch_preserved',binding=load(binding),scientific_trains_launched=0)
+    if control:
+        baseline=stage_control(sdk,context,source_job_id,mass_admission,campaign+'-base')
+        require(baseline['status']=='prepared_not_launched','portable_control_existing_scientific_intent')
+        source=root/'incoming'/baseline['job_id'];original=load(source/'request.json')
+        require(load(source/'condition.json')==condition,'portable_control_source_condition')
+    else:
+        cap='1000' if condition['receiver_capacity_f']==1e-9 else '25'
+        source=root/'incoming'/('resource-pilot-'+condition['method']+'-'+condition['normalization']+
+            '-c'+cap+'pf-f'+str(frequency)+'-20261207-a1')
+        original=load(source/'request.json')
+    kernel,archive=[load(source/n) for n in ('kernel.json','receiver-archive.json')]
+    for name in ('kernel.json','receiver-archive.json'):
+        require(hashlib.sha256((source/name).read_bytes()).hexdigest()==original['files'][name],
+            'portable_condition_original_profile_changed')
+    corpus=load(sdk/PREFIX/'measured-corpus-v1'/('span'+str(condition['nominal_span_ms'])+'-f'+str(frequency)+'.json'))
+    job_id=('control-' if control else 'train-')+identity+'-f'+str(frequency)+'-'+campaign+'-'+worker_host.lower()
+    job=native_job(condition,corpus,kernel,archive,job_id) if control else concrete_job(condition,corpus,kernel,archive,job_id)
+    values={'condition.json':condition,'corpus.json':corpus,'kernel.json':kernel,'receiver-archive.json':archive,'job.json':job}
+    if control:values['original-corpus.json']=load(source/'original-corpus.json')
+    files={name:encoded(value) for name,value in values.items()}
+    for name in (*WORKER_FILES,'dendr_execution_profiles.py'):files[name]=(Path(__file__).parent/name).read_bytes()
+    admissions=dict(original['admissions'],mass_resources=mass_admission)
+    q=dict(kind='dendr_timelearner2_condition_frequency_control' if control else 'dendr_timelearner2_condition_Train',
+        schema_version=4,worker_host=worker_host,execution_profile=profile,job_id=job_id,unit='dendr-timelearner2-'+job_id,
+        worker_sha256=hashlib.sha256(files['dendr_training_condition.py']).hexdigest(),
+        files={name:hashlib.sha256(raw).hexdigest() for name,raw in files.items() if name!='dendr_training_condition.py'},
+        archive_id=context.archive_id,storage_id=context.storage_id,condition_id=identity,admissions=admissions,
+        runtime_admission=None if profile['runtime_gate'] is None else
+            load(root/'runs'/profile['runtime_gate']/'admission.json.archive.json'),
+        resource_pilot=False,included_in_method_conditions_640=True,technical_repeat=False,technical_retry=False,
+        conditional_frequency_control=control,actual_initial_graph_requires_private_numerical_preview=True)
+    if control:
+        q.update({k:original[k] for k in ('primary_result','primary_terminal','primary_job')})
+    files['request.json']=encoded(q);destination=root/'incoming'/job_id;destination.mkdir(exist_ok=True)
+    for name,raw in files.items():
+        target=destination/name
+        if target.exists():require(target.read_bytes()==raw,'portable_condition_existing_packet_changed')
+        else:
+            with target.open('xb') as stream:stream.write(raw)
+    require({p.name for p in destination.iterdir()}==set(files),'portable_condition_extra_packet_file')
+    binding.parent.mkdir(parents=True,exist_ok=True)
+    declaration=dict(kind='dendr_timelearner2_exclusive_dispatch',schema_version=1,
+        condition_id=identity,frequency_hz=frequency,job_id=job_id,worker_host=worker_host,
+        request_sha256=hashlib.sha256(files['request.json']).hexdigest(),native_job_sha256=job['sha256'],
+        conditional_frequency_control=control,scientific_trains_launched=0,automatic_native_retry=False)
+    write_json_record(binding,declaration,output_root=binding.parent)
+    return dict(status='prepared_not_launched',**declaration)
+
+
 if __name__=='__main__':
     from .dendr_study import contexts
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('sdk',type=Path)
