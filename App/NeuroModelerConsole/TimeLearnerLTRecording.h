@@ -13,6 +13,7 @@ struct LTRecordingReadout {
     bool potentialExternal=false;
 };
 using LTRecordingSource=std::function<LTRecordingReadout()>;
+using LTRecordingSegmentObserver=std::function<void(const QJsonObject&)>;
 
 // Lookup only. No Build, Reset, Calculate, LTMembrane creation or replacement.
 inline LTRecordingReadout ReadLTRecordingSource(RDK::UContainer* owner) {
@@ -40,9 +41,12 @@ class LTRecordingSink {
     bool potentialExternal=false;
     QJsonObject identity;
     QString path,componentClass;
+    LTRecordingSegmentObserver observer;
+    QJsonObject segment;
+    std::uint64_t segmentSamples=0;
 public:
-    LTRecordingSink(std::shared_ptr<NativeJobRecording> recording={},LTRecordingSource source={})
-        :recording(std::move(recording)),source(std::move(source)){}
+    LTRecordingSink(std::shared_ptr<NativeJobRecording> recording={},LTRecordingSource source={},LTRecordingSegmentObserver observer={})
+        :recording(std::move(recording)),source(std::move(source)),observer(std::move(observer)){}
     void Begin(const QJsonObject& trial) {
         Require(!active,"lt_recording_previous_observation_open");identity=trial;
     }
@@ -74,8 +78,19 @@ public:
                 else session.BeginTrial(stream,metadata);
             };
             begin(values,description);
+            const auto valuesIdentity=description;
             description["role"]="lt_readout_availability";description["values_stream"]=double(values);
-            begin(availability,description);active=true;
+            begin(availability,description);active=true;segmentSamples=0;
+            if(observer) {
+                const auto reference=[&](std::uint64_t stream) {
+                    const auto position=session.TrialPosition(stream);
+                    return QJsonObject{{"stream",double(stream)},{"trial",double(session.TrialId(stream))},
+                        {"offset",double(position.offset)},{"sequence",double(position.sequence)},
+                        {"preceding_raw_bytes",double(position.rawBytes)}};
+                };
+                segment={{"kind","nmsdk_recorded_lt_readout_segment"},{"schema_version",1},{"identity",valuesIdentity},
+                    {"values",reference(values)},{"availability",reference(availability)}};
+            }
         }
         std::int32_t mask=0;std::array<double,3> raw;
         for(int i=0;i<3;++i) {
@@ -84,12 +99,17 @@ public:
         }
         session.AppendDoubleSource(values,time,3,[&](std::size_t i){return raw[i];});
         session.AppendIntSource(availability,time,1,[&](std::size_t){return mask;});recording->Check();
+        Require(segmentSamples<9007199254740991ULL,"lt_recording_sample_count");++segmentSamples;
     }
     void End(bool complete,bool valid,const QString& reason) {
         if(!active)return;
         const QJsonObject status{{"complete",complete},{"valid",valid},{"reason",reason}};
         recording->Session().EndObservation(values,status);recording->Session().EndObservation(availability,status);
         recording->Check();active=false;
+        if(observer) {
+            segment["sample_count"]=double(segmentSamples);segment["status"]=status;
+            observer(segment);segment={};
+        }
     }
 };
 }

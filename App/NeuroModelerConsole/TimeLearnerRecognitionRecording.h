@@ -123,7 +123,7 @@ inline std::unique_ptr<NMSDK::TimeLearner::NativeRecognitionSampleReader> OpenRe
 
 inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRecognitionTrial(
     const NMSDK::TimeLearner::NativeRecognitionTrialRequest& request,std::size_t channels,
-    const std::shared_ptr<NativeJobRecording>& recording,LTRecordingSource source={})
+    const std::shared_ptr<NativeJobRecording>& recording,LTRecordingSource source={},LTRecordingSegmentObserver readouts={})
 {
     using namespace NMSDK::TimeLearner;
     struct State {
@@ -135,7 +135,7 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
         LTRecordingSink readout;
     };
     auto state=std::make_shared<State>();state->recording=recording;
-    state->readout=LTRecordingSink(recording,std::move(source));
+    state->readout=LTRecordingSink(recording,std::move(source),std::move(readouts));
     RDK::Recording::TraceSchema schema;
     const auto channel=[&](const QString& name,const QString& source) {
         schema.channels.append(QJsonObject{{"name",name},{"units","model_units_SI_unverified"},{"source",source}});
@@ -145,7 +145,9 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
     channel("lt_output","LTZone.Output");if(request.recordThresholdPotential)channel("lt_potential","LTZone.Potential");
     auto& session=recording->Session();state->stream=recording->RegisterSharedStream(schema);recording->Check();
     auto hooks=std::make_shared<NativeRecognitionRecording>();
-    const auto begin=[state,weak=std::weak_ptr<NativeRecognitionRecording>(hooks),channels,trial=QString::fromStdString(request.trialId)](const std::string& revision) {
+    hooks->sinkIdentity=recording;
+    const auto begin=[state,weak=std::weak_ptr<NativeRecognitionRecording>(hooks),channels,trial=QString::fromStdString(request.trialId),
+        run=QString::fromStdString(request.runId)](const std::string& revision) {
         if(state->trial)return;
         auto& session=state->recording->Session();QJsonObject identity{{"trial_id",trial}};
         QJsonObject readoutIdentity{{"physical_trial_id",trial}};
@@ -154,6 +156,8 @@ inline std::shared_ptr<NMSDK::TimeLearner::NativeRecognitionRecording> RecordRec
             session.BeginTrialWithRevision(state->stream,identity,QString::fromStdString(revision));
             readoutIdentity["model_revision_sha256"]=QString::fromStdString(revision);
         }
+        readoutIdentity["physical_run_id"]=run;readoutIdentity["physical_stream"]=double(state->stream);
+        readoutIdentity["physical_trial"]=double(session.TrialId(state->stream));
         state->recording->Check();state->readout.Begin(readoutIdentity);
         state->recording->DiagnosticBegin(readoutIdentity,QString::fromStdString(revision));
         state->trial=session.TrialId(state->stream);state->position=session.TrialPosition(state->stream);
