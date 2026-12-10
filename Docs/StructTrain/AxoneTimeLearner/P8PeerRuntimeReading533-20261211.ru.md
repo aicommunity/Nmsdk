@@ -47,3 +47,23 @@ single-window control body и новая сборка только дополн�
 с сохранением96уже принятых объектов и всех original scientific binaries.
 Это содержательная cross-machine проверка, без нового Train/Cal на .15.
 Сам этот будущий control и numerical admission пока не реализованы/не приняты.
+
+## Фактический результат533
+
+.14 AST3/packet2/ValidateOnly0, Task533 зарегистрирован один раз.
+Worker1048,FT134414102670737633–134414102753245509,
+Local\AxoneWorker-52407c77-b795-4061-a77c-4c1dfe92fc72 завершился
+natural0/valid/allclosed/noforce за8.293296999763697с.
+Verification896B/e631e7cf18f6d1e56e9538187ef248082c9532c83471e0a389e39dab9e3beaf6.
+Все20assets/INI/compilerbytes/semanticflags, clean8repo, actual532
+owner/Native/request/kernel/capture/private45mappings проверены независимо.
+Runtime .14 квалифицирован, numerical/scientific admission остаются false.
+
+На .15E консолидированы166raw536896B без runtime binaries. Отдельно
+проверены все bytes, три exact peer closed actors (532owner/Native/533reader),
+ограничения/запросы, pure inventory1 и SDK context. Peer PID не запрашивался
+как локальный .15 процесс: origin RYZEN7-5825U сохранён явно.
+Independentconsolidation757B/d94964cebf38410ea404699841a6e89d89ae3efbe99925087ac8e4fff7f0993a.
+Финальные169raw544866B включают также .15 verifier/proof и compiler transport
+declaration, без самогоcl.exe. Git HEAD bytes проверяются в обоих repositories.
+Новых моделей, Native replay, Train/Cal/Test или compiler execution в533 нет.

@@ -1,0 +1,31 @@
+{
+  "kind": "axone_P8_peer533_runtime_reading",
+  "schema_version": 1,
+  "node": "RYZEN7-5825U",
+  "actual_parent_root": "11ec02a1aff6bb5f18417b12a0c6c0669d50093f",
+  "expected_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "expected_owner": {
+    "pid": 14420,
+    "creation_filetime": "134414097453075970",
+    "exit_filetime": "134414097704383675",
+    "job": "Local\\AxoneWorker-b24b5320-95ad-46cf-aa44-e8c3b64abb63"
+  },
+  "expected_Native": {
+    "pid": 28244,
+    "creation_filetime": "134414097578437582",
+    "exit_filetime": "134414097610114012",
+    "job": "Local\\TimeLearner-e5e4c889-9b89-43c1-8cbe-eca96650e42f"
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "numerical_equivalence_attested": false,
+  "scientific_dispatch_admitted": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}

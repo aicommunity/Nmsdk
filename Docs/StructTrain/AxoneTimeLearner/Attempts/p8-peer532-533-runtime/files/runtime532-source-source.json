@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_peer532_source",
+  "schema_version": 1,
+  "root_commit": "11ec02a1aff6bb5f18417b12a0c6c0669d50093f",
+  "bin_commit": "4abd031e0c95165c5362fbb2e52c4a7a027ac077",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-runtime532-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer532/prepare-peer-runtime532.py",
+      "sha256": "0c92a65fdd4e76afb27c19cfc0d7199df808b7f2f5620cdaef30e8745c868b8d",
+      "bytes": 16852,
+      "name": "prepare-peer-runtime532.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 46956,
+      "sha256": "005715df86c5f26f97fe2c49a699c29f1ef2a7da076180f5577d189c9b90506d",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22388,
+      "sha256": "3d6bf85a94ff74c6470aebc84fc96f671e529fdf99dbb90e2503499c173e3451",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-peer-runtime532.py",
+    "sha256": "0c92a65fdd4e76afb27c19cfc0d7199df808b7f2f5620cdaef30e8745c868b8d",
+    "bytes": 16852
+  }
+}
