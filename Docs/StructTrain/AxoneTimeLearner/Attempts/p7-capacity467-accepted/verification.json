@@ -1,0 +1,76 @@
+{
+  "all310_actual_static_inputs_checked": true,
+  "all54_same_parent_inputs": true,
+  "compiler_executed": false,
+  "complete": true,
+  "conditions_checked": 16740,
+  "consulted_source_bytes": 118680102,
+  "consulted_source_files": 33938,
+  "control_baseline": [
+    {
+      "actual_static_members": 45,
+      "bundle_record": {
+        "bytes": 5310147,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-42780600b185-s0-01\\external-inputs.bundle.json",
+        "sha256": "93f62675d465a5158b9d93c11644f5a1fe80dde907ba59e1240002972e21410d"
+      },
+      "case": "s0",
+      "dynamic_roles": [
+        "main_capacity_ticket"
+      ],
+      "members": 46,
+      "retained_member_bytes_verified": true
+    },
+    {
+      "actual_static_members": 45,
+      "bundle_record": {
+        "bytes": 5336844,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p7wc-4683d09e-42780600b185-p0-01\\external-inputs.bundle.json",
+        "sha256": "589deed1b9c0d729ef6b8c9fb39b5d27a6b2917baae12e19bf030107b16bb9be"
+      },
+      "case": "p0",
+      "dynamic_roles": [
+        "main_capacity_ticket",
+        "group_ticket",
+        "group_manifest",
+        "group_slot_registration",
+        "group_capability",
+        "group_runtime_inventory"
+      ],
+      "members": 51,
+      "retained_member_bytes_verified": true
+    }
+  ],
+  "detailed_counts": {
+    "bytes": 133967,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-capacity467-01\\parent-member-counts.json",
+    "sha256": "22627a8884d6d7520cb47a34216631862ebf96ad70bce963f6feaf30e02236e2"
+  },
+  "dynamic_bytes_not_yet_measured": true,
+  "dynamic_roles": [
+    "main_capacity_ticket",
+    "P7_primary_claim",
+    "group_ticket",
+    "group_manifest",
+    "group_slot_registration",
+    "group_capability",
+    "group_runtime_inventory",
+    "P7_group_scientific_binding"
+  ],
+  "dynamic_source_byte_budget_checked_only_by_future_actual_gate": true,
+  "finished": true,
+  "first_parent_errors": [],
+  "maximum_members64_sufficient_for_all310": false,
+  "maximum_projected_scientific_members": 70,
+  "maximum_static_bytes": 4400581,
+  "models_executed": false,
+  "native_execution_allowed": false,
+  "original_common_cache_entries": 1,
+  "original_common_rechecked_at_end": true,
+  "original_recipe_cache_entries": 66,
+  "parent_error_count": 0,
+  "parents_resolved": 310,
+  "producer_bin": "027f8520ab307182730beca314a8ddc461e2ac5a",
+  "producer_root": "d75af293b7ce61c71fd5d7600f2987bb1afa0622",
+  "scientific_P7_admitted": false
+}

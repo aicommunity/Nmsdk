@@ -1,0 +1,33 @@
+{
+  "kind": "axone_P7_all_parent_capacity_audit_protocol",
+  "schema_version": 1,
+  "parents": 310,
+  "conditions": 16740,
+  "batches_per_parent": 54,
+  "maximum_members": 64,
+  "maximum_source_bytes": 33554432,
+  "maximum_bundle_bytes": 67108864,
+  "scientific_dynamic_roles": [
+    "main_capacity_ticket",
+    "P7_primary_claim",
+    "group_ticket",
+    "group_manifest",
+    "group_slot_registration",
+    "group_capability",
+    "group_runtime_inventory",
+    "P7_group_scientific_binding"
+  ],
+  "all11_existing_natives_must_be_closed_and_passed": true,
+  "original_recheck_per_parent_required": true,
+  "unchanged_source_and_common_metadata_rechecked_at_end": true,
+  "dynamic_bytes_are_checked_by_future_actual_gate": true,
+  "models_allowed": false,
+  "native_execution_allowed": false,
+  "compiler_allowed": false,
+  "scientific_P7_admitted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 4,
+    "maximum_wall_seconds": 14400
+  }
+}
