@@ -6,7 +6,8 @@ from .external_archive import resolve
 from .native_evidence import load,require
 
 
-def stage_Cal_figures(context,Cal_job_id,job_id):
+def stage_Cal_figures(context,Cal_job_id,job_id,*,worker_host="Elder"):
+    require(worker_host in ("Elder","M40"),"Cal_figure_worker_host_not_admitted")
     for value in (Cal_job_id,job_id):
         require(type(value) is str and 0<len(value)<=180 and
             all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in value),'Cal_figure_request_identity')
@@ -27,12 +28,18 @@ def stage_Cal_figures(context,Cal_job_id,job_id):
         ('controller/cases/characterisation/independent-evaluation.json',phase_ref)]:
         require(index['members'][member]==dict(bytes=ref['bytes'],sha256=ref['sha256']),
             'Cal_figure_retained_source_index_join')
+    plot_environment=None
+    if worker_host=='M40':
+        plot_environment=load(root/'runs/m40-gallery-environment-setup-20261210-a1/environment.json.archive.json')
+        environment=load(resolve(plot_environment,context))
+        require(environment['validity']=='valid' and environment['versions']['matplotlib']=='3.10.9' and
+            environment['source_unchanged'] and environment['native_model_calls']==0,'Cal_figure_M40_environment_not_qualified')
     source=Path(__file__).parent
     files={name:(source/relative).read_bytes() for name,relative in [
         ('worker.py','dendr_first_gallery.py'),('dendr_figure_sources.py','dendr_figure_sources.py'),
         ('dendr_figure_scales.py','dendr_figure_scales.py'),('renderer.py','publications/plot_algorithm_trials.py')]}
     q=dict(kind='dendr_timelearner2_Cal_figure_request',schema_version=1,job_id=job_id,
-        unit='dendr-timelearner2-'+job_id,worker_host='Elder',archive_id=context.archive_id,storage_id=context.storage_id,
+        unit='dendr-timelearner2-'+job_id,worker_host=worker_host,plot_environment=plot_environment,archive_id=context.archive_id,storage_id=context.storage_id,
         Cal_job_id=Cal_job_id,Cal_terminal=terminal_ref,Cal_result=result_ref,characterisation_result=phase_ref,
         condition_id=result['condition_id'],frequency_hz=result['frequency_hz'],
         files={name:hashlib.sha256(raw).hexdigest() for name,raw in files.items()},
