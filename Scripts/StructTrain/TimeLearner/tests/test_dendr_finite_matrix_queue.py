@@ -14,6 +14,18 @@ class MatrixQueueSafety(unittest.TestCase):
     def descriptor(self):
         return dict(job_id='fixture',worker_host='Elder',phase='Train',state='known',submitted={})
 
+    def test_Test_intent_is_not_counted_as_another_Train(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as directory:
+            root=Path(directory);intents=root/'runs/study-control/evaluation-intents'
+            intents.mkdir(parents=True);incoming=root/'incoming/test-case';incoming.mkdir(parents=True)
+            (intents/'case-Test.json').write_text(json.dumps(dict(job_id='test-case')))
+            (incoming/'request.json').write_text(json.dumps(dict(kind='dendr_timelearner2_locked_condition_Test')))
+            m=object.__new__(Manager);m.root=root;m.jobs={};m.describe=Mock()
+            m.discover();m.describe.assert_not_called();self.assertEqual(m.jobs,{})
+
     def test_missing_submitted_handle_is_not_automatically_restarted(self):
         m=self.manager([dict(state='not_started')]);d=self.descriptor();d['submitted']['run']=True
         m.advance(d);self.assertEqual(d['state'],'failed');m.submit.assert_not_called()
