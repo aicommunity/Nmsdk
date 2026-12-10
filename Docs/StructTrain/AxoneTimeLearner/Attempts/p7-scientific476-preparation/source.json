@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P7_scientific_publication476_source",
+  "schema_version": 1,
+  "root_commit": "ade55a7d86b29b8c5578fa8ac313810d5fdc3d13",
+  "bin_commit": "71392d58f378596b56432fcc9639bcd0b2e7f828",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-scientific-publication476-v1.json",
+  "files": [
+    {
+      "sha256": "3ec3836ea2293ffae98fe0db55705dc8ec4c20cbb7cd28a66768852762377ef9",
+      "name": "p7_scientific_publication.py",
+      "bytes": 7841,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific476/p7_scientific_publication.py"
+    },
+    {
+      "sha256": "75e7a67209f1e987ca794f3fa51499edc2f78707572b77e2a04597cc7a77db08",
+      "name": "prepare-p7-scientific476.py",
+      "bytes": 256,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific476/prepare-p7-scientific476.py"
+    },
+    {
+      "sha256": "2943fb04ba87532472ed5c7889e0b42bbfcb6c8870e77049699a35ad747a9712",
+      "name": "run-p7-scientific476.py",
+      "bytes": 252,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific476/run-p7-scientific476.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 39541,
+      "sha256": "296d72ec214a6e48ea7be68cbf8a17654437913ab81832f81912f7a6b3936a62",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20267,
+      "sha256": "03ad3bf60bbb8f3c4c6f07a3795d1e1ea15f7c2fc2821a6c4c6c8d538408b6fc",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "75e7a67209f1e987ca794f3fa51499edc2f78707572b77e2a04597cc7a77db08",
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-p7-scientific476.py",
+    "bytes": 256
+  }
+}
