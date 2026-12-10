@@ -1,0 +1,29 @@
+{
+  "kind": "axone_P8_historical_native_requests479_protocol",
+  "schema_version": 1,
+  "input_panels": 400,
+  "phase_requests": 1920,
+  "input_files": 807,
+  "spans_ms": [
+    25,
+    50,
+    100,
+    200,
+    480
+  ],
+  "frequency_hz": 20000,
+  "M": 4,
+  "maximum_packet_bytes": 33554432,
+  "maximum_total_packet_bytes": 134217728,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "native_allowed": false,
+  "scientific_P8_admitted": false,
+  "actual_model_freeze_attested": false,
+  "P7_results_required": false,
+  "limits": {
+    "maximum_wall_seconds": 600,
+    "maximum_processes": 4,
+    "memory_bytes": 2147483648
+  }
+}
