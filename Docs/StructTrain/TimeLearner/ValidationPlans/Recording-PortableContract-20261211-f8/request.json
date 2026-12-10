@@ -1,0 +1,55 @@
+{
+  "job_id": "Recording-PortableContract-20261211-f8",
+  "actor": "/home/user/Nmsdk-experiments/operators/recording-c4cee333-20261210-a1",
+  "actor_commit": "c4cee3334d8b94584146fc65088562cbd56c371a",
+  "controls": {
+    "Basic.pack": "cb73826762f1ce0fc1a41251a6983be8a712926a2881e37127b8c0756b06b28d",
+    "driver.py": "608658037372415582625a4cd372b8b230e19f2a65409a7053705d614dfbece2",
+    "glog-unwind.cmake": "3c3e848913d0b0d0ea6111dea6838ee55a84a679f0324d4bb39e40e58e6cc322",
+    "Libraries-Nmsdk-PulseLib.pack": "a3dd88999a4b182f152ec5842dc2bbdd20abf056410685a6b4a8c66d5fcb7936",
+    "Rdk.pack": "c59928a42e67d8a0197c9d7610c33e352acff327096581b7ea53eb822ea222e0",
+    "root.pack": "7bf46256809480f39249634ff0f1028586bc3f5356d0134816c8d38348474ff7",
+    "sdk-files.json": "f9a91e9f82333ad205c2b15c2c332ced79cac0c7a9ad5fdaac4c99d9c1ad2295",
+    "sdk-Rdk-CvBasicLib-deploy.pack": "103b2e81e812ba3e08cbd3982291c732743c18b62ce8eeecf9ce4c2ee74d6ac0",
+    "sources.json": "b42b265c3b54c8a82c01d75536e9a6ccb3ded09da50b74ed5ea877a978d2939e"
+  },
+  "tools": {
+    "/usr/bin/cmake": "fd22547781b64bb2db04370970b93db1f3fada1e41e60873b015ee0747009fc0",
+    "/usr/bin/make": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db",
+    "/usr/bin/ctest": "5907669b8851c24b629db2cba4be3968285734c53bbeb204ad67d7cfaf14a901",
+    "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f4/sdk/usr/bin/x86_64-linux-gnu-g++-11": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0",
+    "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382"
+  },
+  "scope": "13 C++ contracts, 14 compile-only production units and 132 Python regressions; no full SDK or physics verdict",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "b4ea8eff80d5d41c38946fd531a8efcdb0c9c8e3"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "fa961a3fb05d807ba12598f14706f5502d5b7c89"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "d53f28eb7505a80dfb4b9060c8acd0d288966e10"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    }
+  ],
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "private_sdk": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f4/sdk",
+  "compiler_path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f4/sdk/usr/bin/x86_64-linux-gnu-g++-11"
+}
