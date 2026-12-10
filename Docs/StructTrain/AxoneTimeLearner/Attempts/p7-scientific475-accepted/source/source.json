@@ -1,0 +1,80 @@
+{
+  "kind": "axone_P7_scientific_operations_source",
+  "schema_version": 1,
+  "root_commit": "94d876f665bad811df4a6d3a7a16e0d5916098c1",
+  "bin_commit": "bf5ba669d79b74a7868baf832e93bf4bb496d319",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-scientific-control-family475-v1.json",
+  "files": [
+    {
+      "name": "p7_scientific_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_scientific_operations.py",
+      "bytes": 30236,
+      "sha256": "b9ec071869dfda40685e2c360f64a6244106d077be842a4fec8d445008e4bd8b"
+    },
+    {
+      "name": "test_p7_scientific_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_scientific_operations.py",
+      "bytes": 5619,
+      "sha256": "d8f7934c0a5d17364bc22f32c548c441d62dd98a7ce5e30eaa61ce94cecbe913"
+    },
+    {
+      "name": "qualify-scientific-operations475.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/qualify-scientific-operations475.py",
+      "bytes": 5373,
+      "sha256": "9158bd0ee117f0907a26b1192803ce8d84225052987800949c887ac589c85216"
+    },
+    {
+      "name": "group-p7-scientific475.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/group-p7-scientific475.py",
+      "bytes": 256,
+      "sha256": "920a58243ce82a49191dd57b3f7b42a0bc9c2c757bbecdbfea0d64766ac7c5d9"
+    },
+    {
+      "name": "matrix-p7-scientific475.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/matrix-p7-scientific475.py",
+      "bytes": 257,
+      "sha256": "43ec61d8dd298c7e098a4f13a95e42ff0f5d6e5ee0ff889ea7d0c872c9b0b323"
+    },
+    {
+      "name": "gate-p7-scientific475.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/gate-p7-scientific475.py",
+      "bytes": 255,
+      "sha256": "5adf2eeae7e9f800ba72f65b3394fe8324c60ee6adc972ee8d2ff6cddd04b0f0"
+    },
+    {
+      "name": "case-reader-p7-scientific475.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/case-reader-p7-scientific475.py",
+      "bytes": 262,
+      "sha256": "5a5810558689086fb0490afa9f785c73044e32a09e156dc87d8025f6ec8d7afa"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 49847,
+      "sha256": "55be11b397b89270603995a12c12dd0565960b40cd65b973f75f4fc3214648e4",
+      "finite_named_files": 7,
+      "descendant_trees": 5,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20468,
+      "sha256": "353cf454885802e21ae167072ae45f04d81c3ef716cd192a8c4e651057eb6a95",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 5373,
+    "sha256": "9158bd0ee117f0907a26b1192803ce8d84225052987800949c887ac589c85216",
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-scientific-operations475.py"
+  }
+}

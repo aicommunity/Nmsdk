@@ -1,0 +1,37 @@
+{
+  "kind": "axone_P7_scientific_operations_protocol",
+  "schema_version": 1,
+  "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+  "cases": 16740,
+  "groups": 1674,
+  "parents": 310,
+  "new_source_tests": 4,
+  "closed_scope472_required": true,
+  "closed_entries469_required": true,
+  "closed_loader470_required": true,
+  "exact_static_inputs_and_all_eight_dynamic_roles_required": true,
+  "actual_parent_job_membership_required": true,
+  "separate_published_runtime_authority_required": true,
+  "automatic_native_retry_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "runtime_execution_allowed": false,
+  "scientific_P7_admitted": false,
+  "limits": {
+    "memory_bytes": 3221225472,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 3600
+  },
+  "source_role_probe": {
+    "memory_bytes": 1073741824,
+    "maximum_processes": 8,
+    "maximum_wall_seconds": 300
+  },
+  "parent_kernel_probe": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 86700,
+    "short_source_probe_only": true
+  },
+  "retained473_source_tests": 10
+}
