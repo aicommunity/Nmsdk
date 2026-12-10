@@ -30,3 +30,25 @@ frozen SDK/runtime с точным backend binding и проверкой нас�
 gate; fixture success не разрешает научный запуск и не объявляет весь P8.
 Для .8/.14 дополнительно нужны runtime/profile/численная приёмка.
 Полный P7 остаётся отложенным до P8.
+
+## Фактическая приёмка515
+
+После .15 AST4/packet2/registrar0 задание зарегистрировано один раз.
+Worker2436,FT134413952774838687–134413953110068035,
+Local\AxoneWorker-4de8a9ea-09ad-4caf-920e-2dc36035cd48 завершился natural0/
+valid/allclosed/noforce за33.5414230999304с. Verification956байт/
+786ff60fbe26ad9a02363d58c1ebc03998cbc5a6ed44a6b6775a7a01ca6a43e8.
+Все9tests прошли без пропусков. Четыре действительных Python children
+закрылись: два completed, один cancelled после своего marker и один timeout.
+Kernel identity, runtime binding и limits/results сохранены. Это проверяет
+допуск больших declared budgets и сохранность управления процессом;
+не заявляется фактическое семисуточное исполнение.
+
+Новый backend26623байт/b526c4ee7fccc3271752bcb7f120a6a78a9a74f4124b09e93992eb4808f9de58.
+Source equivalence подтверждена: после обратного удаления policy helper и
+замены одного wall predicate получены ровно прежние26001байт/27bc6dfa…;
+остальной production backend неизменен. SDK686/его backend и original
+Cal510 не менялись.58raw95961байт compact qualification/fixture evidence
+с manifest/attrs сохраняются в обоихGit. Новых моделей/GTest/compiler/
+scientific claims не было. scientific_runtime_admitted=false: следующий
+шаг — отдельные frozen SDK/runtime и actual Native gate admission.
