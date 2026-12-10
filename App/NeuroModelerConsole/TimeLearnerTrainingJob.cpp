@@ -3,6 +3,7 @@
 #include "TimeLearnerProbeEvidenceWriter.h"
 #include "TimeLearnerControllerRecording.h"
 #include "TimeLearnerRecognitionRecording.h"
+#include "TimeLearnerRecordingProofContext.h"
 #include "TimeLearnerCompositeArtifacts.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
@@ -23,6 +24,16 @@ using namespace RDK;
 using namespace NMSDK;
 using namespace NMSDK::TimeLearner;
 using namespace NmsdkWorker;
+// Finalization is configured before the validated graph creates its output.
+// This output-only capability binds once; it never resolves input references.
+class TrainingProofStore final:public NativeRecognitionProofStore {
+    std::shared_ptr<std::shared_ptr<SessionRecognitionProofs>> holder;
+public:
+    explicit TrainingProofStore(std::shared_ptr<std::shared_ptr<SessionRecognitionProofs>> holder):holder(std::move(holder)){}
+    QJsonObject Store(const NativeRecognitionTrialObservation& observation) override {
+        Require(bool(*holder),"live_finalization_recording_not_ready");return (*holder)->Store(observation);
+    }
+};
 struct Job {
     std::optional<RDK::Recording::RecordingPolicy> recording;
     QJsonObject recordingEnvelope;
@@ -66,7 +77,7 @@ QJsonArray Parameters(const std::vector<InputParameters>& values)
 // the graph/controller; cached Train pointers are never used after conversion.
 template<class Owner,class Model,class Environment> int ExecuteLive(const Job& job,const QString& output,
     Owner owner,Model model,Environment environment,std::shared_ptr<EvidenceWriter> evidence,QJsonArray artifacts,
-    std::shared_ptr<QJsonArray> physicalArtifacts)
+    std::shared_ptr<QJsonArray> physicalArtifacts,std::shared_ptr<SessionRecognitionProofs> proofStore)
 {
     const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0;
     std::string execution="completed";QJsonObject solo,summary;
@@ -140,6 +151,7 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
         const auto bytes=file.readAll();artifacts.append(QJsonObject{{"path","cancel.request"},{"bytes",double(bytes.size())},
             {"sha256",QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex())}});
     }
+    if(proofStore)artifacts.append(proofStore->FinishIndex());
     if(evidence->Recording())for(const auto& record:evidence->Recording()->Close(QString::fromStdString(execution)))artifacts.append(record);
     Write(output,"execution.json",WrapConfiguredNativeExecution(job.configuration,{{"kind","timelearner_native_training_execution"},{"schema_version",2},
         {"execution",QString::fromStdString(execution)},{"job_sha256",job.document["sha256"]},{"attempt_id",QString::fromStdString(job.configuration.runId)},
@@ -154,7 +166,10 @@ template<class Owner,class Model,class Environment> int ExecuteLive(const Job& j
 }
 template<class Owner> int Execute(const Job& job,const QString& output,const bool preflight=false)
 {
-    auto recordingHolder=std::make_shared<std::shared_ptr<NativeJobRecording>>();
+    auto proofHolder=std::make_shared<std::shared_ptr<SessionRecognitionProofs>>();
+    std::shared_ptr<RecordingProofContext> proofContext;
+    if(job.recording && !job.recording->legacy && job.finalization)
+        proofContext=std::make_shared<RecordingProofContext>(NativeRecordingInputSpec{});
     const auto frequency=job.configuration.model.frequencyHz;
     return WithFreshOwner<Owner>(job.ownerClass,frequency,"TrainingOwner",[&](auto,auto environment,auto model,auto owner) {
         const double preparationBegin=environment->GetTime().GetDoubleTime();
@@ -177,11 +192,15 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             owner->PostTrainTipSearchIters=int(spec.searchPasses);
             if(spec.weightProbeThreshold)owner->PostTrainSilentThreshold=*spec.weightProbeThreshold;
             auto finalization=*job.finalization;
-            if(job.recording && !job.recording->legacy)finalization.postTune.calibration.recordingFactory=[recordingHolder,branch=job.configuration.model.branch,source=owner.Get()](const NativeRecognitionTrialRequest& request) {
-                Require(bool(*recordingHolder),"live_finalization_recording_not_ready");
-                return RecordRecognitionTrial(request,branch?1:std::size_t(request.pattern.GetRows()),*recordingHolder,
-                    [source]{return ReadLTRecordingSource(source);});
-            };
+            if(proofContext) {
+                finalization.postTune.calibration.proofResolver=proofContext;
+                finalization.postTune.calibration.proofStore=std::make_shared<TrainingProofStore>(proofHolder);
+                finalization.postTune.calibration.recordingFactory=[proofHolder,branch=job.configuration.model.branch,source=owner.Get()](const NativeRecognitionTrialRequest& request) {
+                    Require(bool(*proofHolder),"live_finalization_recording_not_ready");
+                    return (*proofHolder)->MakeRecording(request,branch?1:std::size_t(request.pattern.GetRows()),
+                        [source]{return ReadLTRecordingSource(source);});
+                };
+            }
             owner->ConfigureNativeFinalization(std::move(finalization));
         }
         const auto encoded=QJsonDocument(EncodeConfiguredNativeTraining(job.configuration)).toJson(QJsonDocument::Compact).toStdString();
@@ -240,7 +259,10 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
         }
         auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts,job.document);
         RecordingGraphBinding recordingComponents(model,recording);
-        *recordingHolder=recording;
+        if(proofContext) {
+            Require(bool(recording),"live_finalization_recording_missing");
+            *proofHolder=std::make_shared<SessionRecognitionProofs>(recording);proofContext->AttachOutput(*proofHolder);
+        }
         auto evidence=std::make_shared<EvidenceWriter>(output,job.configuration.model.branch?1:parameters.size(),recording,
             [source=owner.Get()]{return ReadLTRecordingSource(source);},job.recording.has_value());
         auto physicalArtifacts=std::make_shared<QJsonArray>();
@@ -266,7 +288,7 @@ template<class Owner> int Execute(const Job& job,const QString& output,const boo
             };if(recording)recording->Boundary(write);else write();
         };
         owner->SetConfiguredNativeEvidenceSinks(sinks);
-        if(job.finalization)return ExecuteLive(job,output,owner,model,environment,evidence,artifacts,physicalArtifacts);
+        if(job.finalization)return ExecuteLive(job,output,owner,model,environment,evidence,artifacts,physicalArtifacts,*proofHolder);
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0;std::string execution="completed";
         TrainingControllerCapture controller(recording);
         controller.Observe(owner->NativeTrainingController(),environment->GetTime().GetDoubleTime());

@@ -118,3 +118,7 @@ resolver при импорте frozen recognition state. Внутренние jo
 не изменены. `recording-input.json` сохраняет подпись входной оболочки и исходные
 пути как provenance; перенос зависимостей в архив ещё требует подключения
 collector/publisher. Native acceptance этого среза ещё не выполнена.
+
+## Встроенный PostTune обучения
+
+Train с явной двоичной политикой передаёт собственный proof store и resolver во встроенную finalization, сохраняет индекс перед закрытием контейнера. Output capability привязывается после проверки исходного графа и до первого расчёта. Legacy и preflight сохраняют прежний путь. Компиляция и физическая приёмка этого подключения ещё требуются. Python-прогон p4: 120/120 без пропусков; см. RecordingPythonProofValidation-20261210-v3.json.
