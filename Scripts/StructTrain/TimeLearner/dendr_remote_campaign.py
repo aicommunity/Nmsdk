@@ -37,6 +37,11 @@ def phase_resources(q,host):
         p=q['execution_profile']
         return dict(memory=p['worker_memory_bytes'],disk=p['worker_disk_bytes'],primary=p['primary_disk_bytes'],
             parent=8*GIB,seconds=112000,worker='dendr_training_condition.py')
+    if q['kind']=='dendr_timelearner2_locked_condition_Test':
+        assert q['schema_version']==2 and q['worker_host']==host
+        p=q['execution_profile']
+        return dict(memory=p['worker_memory_bytes'],disk=p['worker_disk_bytes'],primary=p['primary_disk_bytes'],
+            parent=p['worker_memory_bytes']-p['native_memory_bytes'],seconds=25200,worker='dendr_test_condition.py')
     assert q['kind']=='dendr_timelearner2_condition_Cal' and not q.get('preflight_only',False)
     frequency=q['source_frequency_hz'];assert frequency in (2000,20000)
     source=(1 if frequency==2000 else 4)*GIB;local=q.get('executor_local_restoration',False)
@@ -116,7 +121,9 @@ def execute(payload):
         for label,relative in [('training-job.json','cases/train/native/job.json'),('numerical-job.json','cases/numerical/native/job.json'),
             ('characterisation-result.json','cases/characterisation/independent-evaluation.json'),
             ('candidate-result.json','cases/candidate/independent-evaluation.json'),
-            ('confirmation-result.json','cases/confirmation/independent-evaluation.json'),('threshold-proposal.json','threshold-proposal.json')]:
+            ('confirmation-result.json','cases/confirmation/independent-evaluation.json'),('threshold-proposal.json','threshold-proposal.json'),
+            ('Test-result.json','cases/Test/independent-evaluation.json'),('Historical-result.json','cases/Historical/independent-evaluation.json'),
+            ('ColdTarget-result.json','cases/ColdTarget/independent-evaluation.json'),('cold-replay-comparison.json','cold-replay-comparison.json')]:
             if (work/relative).exists():paths[label]=work/relative
         published=primary/'runs'/job;existing={label:load(published/(label+'.archive.json'))
             for label in paths if (published/(label+'.archive.json')).exists()}

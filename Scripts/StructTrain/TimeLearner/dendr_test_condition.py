@@ -26,19 +26,39 @@ def write(path,value):
         json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n')
 
 
+def read_locked_model(context,item,q,main,lease):
+    """Full retained DATA readers require this process's positive Main lease."""
+    from Scripts.StructTrain.TimeLearner.native_evidence import load,require
+    from Scripts.StructTrain.TimeLearner.external_archive import resolve
+    from Scripts.StructTrain.TimeLearner import dendr_evaluation_lock as locking
+    owned=main.owned_lease(lease['token'])
+    require(owned['state']=='held' and owned['demands']['slots']>=1 and
+        owned['demands']['memory_bytes']>=GIB,'Test_source_requires_positive_owned_Main')
+    require(item['sources']['Cal_result']==q['Cal_result'] and item['sources']['frozen_model']==q['physical_model'],
+        'Test_source_reference_not_locked')
+    require(locking.frozen_entry(context,item['sources'])==item,'Test_actual_Train_Cal_source_changed_after_lock')
+    model=load(resolve(q['physical_model'],context))
+    require(model['model_revision']==item['selection_row']['frozen_revision'],'Test_frozen_revision_changed')
+    return model
+
+
 def run(controls,*,preflight=False):
     controls=controls.resolve(strict=True);q=json.loads((controls/'request.json').read_bytes())
-    assert q['kind']=='dendr_timelearner2_locked_condition_Test' and q['schema_version']==1
-    assert q['worker_host'] in ('Elder','Jump12','Worker4')
+    assert q['kind']=='dendr_timelearner2_locked_condition_Test' and q['schema_version']==2
+    assert q['worker_host'] in ('Elder','Jump12','Worker4','M40')
     elder=q['worker_host']=='Elder';worker4=q['worker_host']=='Worker4'
-    host=Path('/home/user/Nmsdk-experiments') if worker4 else Path('/home/user/timelearner-refactor')
+    assert hashlib.sha256((controls/'dendr_execution_profiles.py').read_bytes()).hexdigest()==q['files']['dendr_execution_profiles.py']
+    profile_spec=importlib.util.spec_from_file_location('dendr_pinned_Test_profiles',controls/'dendr_execution_profiles.py')
+    profiles=importlib.util.module_from_spec(profile_spec);profile_spec.loader.exec_module(profiles)
+    profile=profiles.test_profile(q['worker_host'],q['frequency_hz']);assert q['execution_profile']==profile
+    BASE=Path(profile['base']);host=Path(profile['host_root'])
     assert controls.parent==BASE/'controls' and controls.name==q['job_id']
     assert q['unit']=='dendr-timelearner2-'+q['job_id']
     unit=q['unit']+('-preflight' if preflight else '')
     assert Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith('/'+unit+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256']
     for name,sha in q['files'].items():assert hashlib.sha256((controls/name).read_bytes()).hexdigest()==sha
-    sdk=BASE/'sdk'/('elder-console-20261207-a1' if elder else 'historical-python-support-20261207-a1')
+    sdk=BASE/'sdk'/profile['sdk_id']
     sys.dont_write_bytecode=True;sys.path.insert(0,str(sdk))
     import Scripts.StructTrain.TimeLearner as package_namespace
     for name in ('contained_process','contained_runner','dendr_evaluation','dendr_variant_selection',
@@ -63,16 +83,13 @@ def run(controls,*,preflight=False):
     require(lock['proposal_reference']==q['variant_proposal'],'Test_proposal_reference_changed')
     item=locking.check(lock,proposal,identity=q['condition_id'],frequency=q['frequency_hz'],
         Cal_result=q['Cal_result'],frozen_model=q['physical_model'])
-    require(locking.frozen_entry(context,item['sources'])==item,'Test_actual_Train_Cal_source_changed_after_lock')
-    model=load(resolve(q['physical_model'],context));corpus=load(controls/'corpus.json');f=q['frequency_hz']
+    corpus=load(controls/'corpus.json');f=q['frequency_hz']
     require(f==corpus['frequency_hz'] and (not worker4 or f==2000),'Test_worker4_only_2000Hz_resource_profile')
     prefix=sdk/'Bin/Configs/SpikeSamples/StructTrain/DendrTimeLearner2'
     condition=load(prefix/'method-matrix-source-v1'/(q['condition_id']+'.json'))
     require(corpus==load(prefix/'measured-corpus-v1'/('span'+str(condition['nominal_span_ms'])+'-f'+str(f)+'.json')),
         'Test_pinned_corpus_changed')
-    require(model['model_revision']==item['selection_row']['frozen_revision'],'Test_frozen_revision_changed')
-    runtime_id={'Elder':'elder-console-20261207-a1','Jump12':'jump12-console-reuse-20261207-a1',
-        'Worker4':'worker4-console-reuse-20261210-a1'}[q['worker_host']]
+    runtime_id=profile['runtime_id']
     runtime_path=BASE/'readbacks'/runtime_id/'NeuroModelerConsole-runtime.json'
     runtime=load(runtime_path);before=source_closure(sdk)
     require(before==runtime['source_closure'],'Test_source_runtime_mismatch');verify_runtime(runtime)
@@ -83,6 +100,12 @@ def run(controls,*,preflight=False):
     gate=load(resolve(q['lock_contract_admission'],context))
     require(gate['kind']=='dendr_timelearner2_Test_lock_contract_admission' and gate['validity']=='valid' and
         gate['failures']==gate['errors']==gate['skipped']==0 and gate['tests']>=10,'Test_lock_contracts_not_admitted')
+    gate=load(resolve(q['execution_contract_admission'],context))
+    require(gate['kind']=='dendr_timelearner2_Test_execution_contract_admission' and gate['validity']=='valid' and
+        gate['tests']==6 and gate['failures']==gate['errors']==gate['skipped']==0 and
+        gate['real_source_readers_inside_positive_owned_Main'] is True and
+        len(gate['actual_retained_Cal_sources'])==8 and gate['native_model_calls']==0,
+        'Test_execution_contracts_not_admitted')
     main=Reservations.open_existing(host/'resource-reservations.sqlite3')
     volume=Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3')
     if preflight:
@@ -91,15 +114,16 @@ def run(controls,*,preflight=False):
             [dict(path=str(p),access=a) for p,a in ((controls,'read'),(sdk,'read'),(output,'write'))],
             ttl_seconds=600,demands=dict(slots=1,memory_bytes=GIB,disk_bytes=64*1024**2))
         try:
+            read_locked_model(context,item,q,main,lease)
             write(output/'terminal.json',dict(kind='dendr_timelearner2_locked_Test_preflight',schema_version=1,
                 execution='completed',validity='valid',condition_id=q['condition_id'],frequency_hz=f,
                 all_160_comparison_models_locked=True,own_actual_Train_Cal_join_checked=True,
                 native_model_calls=0,physical_windows=0,scientific_trains=0,scientific_verdict=None))
         finally:main.release(lease['token'],note='Test launch guard passed without Native model calls')
         return
-    local_floor=(32 if q['worker_host']=='Jump12' else 16)*GIB;source_limit=(2 if f==2000 else 8)*GIB
-    local_reserve=source_limit*4+128*1024**2;primary_reserve=source_limit+64*1024**2
-    total_memory=(16 if worker4 else 24)*GIB;native_memory=(6 if worker4 else 8)*GIB
+    local_floor=profile['local_floor_bytes'];source_limit=profile['source_ceiling_bytes']
+    local_reserve=profile['worker_disk_bytes'];primary_reserve=profile['primary_disk_bytes']
+    total_memory=profile['worker_memory_bytes'];native_memory=profile['native_memory_bytes']
     parent_memory=total_memory-native_memory
     available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
     require(available>=total_memory+GIB and shutil.disk_usage(BASE).free>=local_floor+local_reserve and
@@ -124,6 +148,7 @@ def run(controls,*,preflight=False):
         published=PRIMARY/'runs'/q['job_id'];materialized=output/'primary-verified-cache'
         disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in
             (PRIMARY/'objects',published)],ttl_seconds=25200,demands=dict(disk_bytes=primary_reserve))
+        model=read_locked_model(context,item,q,main,lease)
         write(work/'reservations.json',dict(worker=lease,primary=disk));write(work/'declaration.json',q)
         intents=PRIMARY/'runs/study-control/evaluation-intents';intents.mkdir(parents=True,exist_ok=True)
         write(intents/(q['condition_id']+'-f'+str(f)+'-Test.json'),dict(job_id=q['job_id'],phase='Test_Historical_Cold',
@@ -172,7 +197,7 @@ def run(controls,*,preflight=False):
             threshold_or_variant_changed=False,original_Train_or_Cal_changed=False,
             evaluation_wall_seconds_used=time.monotonic()-begun,native_resources=resources,scientific_verdict=None))
         packed=publish_closed_tree({'controller':work},output/'package',published,materialized,context,
-            maximum_files=3000,maximum_bytes=source_limit,maximum_archive_bytes=source_limit+16*1024**2)
+            maximum_files=3000,maximum_bytes=source_limit,maximum_archive_bytes=profile['maximum_archive_bytes'])
         group=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].lstrip('/')
         parent_resources={name:(group/name).read_text() if (group/name).exists() else None
             for name in ('memory.peak','cpu.stat','io.stat')}
