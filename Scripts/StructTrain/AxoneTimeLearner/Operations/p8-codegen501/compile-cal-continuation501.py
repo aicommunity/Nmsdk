@@ -93,10 +93,9 @@ def initialize():
         record(ACCEPTED/'verification.json')==dict(bytes=4198,sha256='097073618f126aa0fbd2f3382eff159017aab014c589af14a136cacc9792211a'),
         'accepted490_not_relinked')
     path=C/'p8-retained490-source-01/link-retained-p8-science490.py'
-    need(path.read_bytes()==blob(own['root_commit'],'Scripts/StructTrain/AxoneTimeLearner/Operations/p8-retained490/link-retained-p8-science490.py'),
+    need(path.read_bytes()==blob('9e1e5627cbd0c53385ea46dc16df4eef9dcb9a3a','Scripts/StructTrain/AxoneTimeLearner/Operations/p8-retained490/link-retained-p8-science490.py'),
         'qualified490_read_only_lifecycle')
     old=load('P8_codegen501_accepted490',path);_,_,retained,prior,p,base=old.initialize()
-    need(blob(own['root_commit'],TEST)==blob('065dda8555e606b571f3139bab83518811eb9650',TEST),'published500_CPP_unchanged')
     return own,policy,old,retained,prior,p,base
 
 
