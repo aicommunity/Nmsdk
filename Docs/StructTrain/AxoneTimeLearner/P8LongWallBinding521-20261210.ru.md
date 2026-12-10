@@ -23,8 +23,19 @@ Qualified backend допускает до604800с только с явными f
 неправильные runtime/лимиты/binary/proof/закрытие/physical key, сохраняют
 запрет повторного Train и требуют actual resource ticket. Прежние suites,
 конструктор, компиляция, Native и модели не повторяются. Генерируются
-9компактных файлов в Bin/Configs/.../P8/longwall-runtime-candidates-v1
-после выполнения на .15. Source521 до .15 AST/qualification не принят.
+9компактных файлов в Bin/Configs/.../P8/longwall-runtime-candidates-v1.
+
+521 принят на .15: AST4/два finite packets/registrar parser0,
+12/12 новых проверок без failures/errors/skips. Worker15856,
+FT134414002676517949–134414003373312990,
+Local\AxoneWorker-464fc061-fc00-4962-b725-580c6625aff2 завершился
+natural0/valid/allclosed/noforce69.69074629992247с.
+Proof1211байт/a6510cc31525483133196123c4c2b32773fee00ec45f6d5a504c4890134bf0de.
+Два поколения9configs/282239байт совпали побайтно. Индекс2796байт/
+584b938af97d53d8f53e3c6ea518b3d3b4bc3d4aa6cfbbd65883f93fcb14dae7.
+15rawreceipts/32869байт сохраняются вместе с транспортным ledger в обоих
+Git; конфиги — в Bin. Ни моделей, Native, компиляции, reservation, ни
+новых physical claims эта подготовка не выполняла.
 
 Storage ticket сохраняет установленный идентификатор storage realm686dbaf1;
 это отдельная роль от execution SDK projectionfd6950fa. Перед каждым новым
