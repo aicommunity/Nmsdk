@@ -1,4 +1,4 @@
-"""One fixed M40 gallery retirement qualification; no Native or DATA decoder."""
+"""One fixed gallery retirement qualification; no Native or DATA decoder."""
 import hashlib
 import importlib.util
 import json
@@ -10,7 +10,11 @@ import unittest
 
 def run(controls,mode):
     sys.dont_write_bytecode=True;controls=Path(controls);q=json.loads((controls/'request.json').read_bytes())
-    base=Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work');host=Path('/media/user/Data/TimeLearnerRefactor')
+    worker=q.get('worker_host','M40')
+    assert (q.get('schema_version',1)==1 and worker=='M40') or (
+        q['schema_version']==2 and worker=='Worker4' and q['kind']=='dendr_timelearner2_gallery_retirement_request')
+    base=Path('/home/user/dendr-timelearner2') if worker=='Worker4' else Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work')
+    host=Path('/home/user/Nmsdk-experiments') if worker=='Worker4' else Path('/media/user/Data/TimeLearnerRefactor')
     assert sys.platform=='linux' and controls.parent==base/'controls' and controls.name==q['job_id']
     assert mode in ('dry','execute') and Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].endswith(
         '/dendr-timelearner2-'+q['job_id']+'-'+mode+'.service')
@@ -25,11 +29,13 @@ def run(controls,mode):
     before=source_closure(sdk)
     primary=ArchiveContext(Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',
         q['archive_id'],q['primary_storage_id'],'primary')
-    replica=ArchiveContext(Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',
+    replica=ArchiveContext(Path('/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Data') if worker=='Worker4' else
+        Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Data'),'dendr-timelearner2',
         q['archive_id'],q['replica_storage_id'],'replica')
     full='Scripts.StructTrain.TimeLearner.dendr_gallery_retirement'
     spec=importlib.util.spec_from_file_location(full,controls/'retirement.py');module=importlib.util.module_from_spec(spec)
     sys.modules[full]=module;spec.loader.exec_module(module)
+    require(module.executor_layout(worker)==(base,host,replica.root),'gallery_retirement_bound_executor_layout')
     output=base/'readbacks'/(q['job_id']+'-'+mode);output.mkdir()
     published=primary.checked()/'runs'/q['job_id'];published.mkdir(exist_ok=True)
     try:

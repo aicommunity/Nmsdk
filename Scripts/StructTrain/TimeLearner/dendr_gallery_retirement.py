@@ -10,6 +10,18 @@ from .native_evidence import load,require
 from .runtime import file_record
 
 
+def executor_layout(worker):
+    layouts={
+        'M40':('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work','/media/user/Data/TimeLearnerRefactor',
+            '/media/user/Data/Nmsdk-DendrTimeLearner-2-Data'),
+        'Elder':('/home/user/dendr-timelearner2','/home/user/timelearner-refactor',
+            '/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Data'),
+        'Worker4':('/home/user/dendr-timelearner2','/home/user/Nmsdk-experiments',
+            '/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Data')}
+    require(worker in layouts,'gallery_retirement_unknown_executor')
+    return tuple(Path(p) for p in layouts[worker])
+
+
 def verify_tree(path,expected,heartbeat=lambda:None):
     path=Path(path)
     require(path.is_dir() and not path.is_symlink() and path.resolve(strict=True)==path,
@@ -48,10 +60,9 @@ def retire(context,replica,base,host,source_job,publication_job,*,dry_run=True,e
     for job in (source_job,publication_job):
         require(type(job) is str and 0<len(job)<=180 and
             all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in job),'gallery_retirement_job_identity')
-    layouts={Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work'):Path('/media/user/Data/TimeLearnerRefactor'),
-        Path('/home/user/dendr-timelearner2'):Path('/home/user/timelearner-refactor')}
     base=Path(base);host=Path(host)
-    require(base in layouts and layouts[base]==host and source_job!=publication_job,'gallery_retirement_executor_layout')
+    require((base,host) in {executor_layout(w)[:2] for w in ('M40','Elder','Worker4')} and
+        source_job!=publication_job,'gallery_retirement_executor_layout')
     root=context.checked();replica.checked()
     require(context.study_id==replica.study_id=='dendr-timelearner2' and
         context.archive_id==replica.archive_id and context.storage_id!=replica.storage_id and
@@ -60,6 +71,8 @@ def retire(context,replica,base,host,source_job,publication_job,*,dry_run=True,e
     for p in (source,publication):require(p.resolve(strict=True)==p and p.is_dir(),'gallery_retirement_readback_alias')
     q=load(base/'controls'/source_job/'request.json')
     require(q['job_id']==source_job and q['unit']=='dendr-timelearner2-'+source_job,'gallery_retirement_request_identity')
+    require(executor_layout(q.get('worker_host','Elder'))[:2]==(base,host),
+        'gallery_retirement_source_executor_mismatch')
     p=subprocess.run(['systemctl','--user','show',q['unit']+'.service','-p','MainPID','-p','ActiveState'],
         capture_output=True,text=True,check=True)
     state=dict(row.split('=',1) for row in p.stdout.splitlines() if '=' in row)
