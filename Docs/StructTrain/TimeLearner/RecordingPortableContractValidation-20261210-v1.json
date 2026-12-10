@@ -1,0 +1,71 @@
+{
+  "kind": "recording_portable_contract_validation",
+  "schema_version": 1,
+  "job_id": "Recording-PortableContract-20261210-e5",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "cdf58b09e0d8b752c5e0cfd70003ba703a000b52"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "586256dddc29d4bb026c3a3269a83bdddbee0693"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "eeac918d9c4cab6311fe48d69689b7e9fb7b6397"
+    }
+  ],
+  "testsRun": 12,
+  "failures": 0,
+  "skipped": 0,
+  "test_ids": [
+    "recording_model_store",
+    "recording_contract",
+    "recording_file_exclusivity",
+    "recording_faults",
+    "recording_addressed_diagnostics",
+    "recording_artifacts",
+    "recording_semantic_reader",
+    "recording_interleaved_streams",
+    "recording_model_revisions",
+    "recording_semantic_session",
+    "recording_tiled_matrix",
+    "recording_recognition_reader"
+  ],
+  "source_files_verified": 741,
+  "all_processes_closed": true,
+  "reservation": "released",
+  "scope": "raw recognition content ID and bounded member copy; twelve actual recording contracts",
+  "syntax_status": "failed: omitted Basic/Cv header inputs; no successful owner syntax claim",
+  "raw_context_codec_subcases_executed": false,
+  "native_compact_matrix_roundtrip_executed": false,
+  "full_R1_R4_acceptance": false,
+  "evidence": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e5-readback\\binary.json",
+      "bytes": 3454,
+      "sha256": "0770e60c24f9c7559be3ea0d21180d6405e785645c9914c821eea3b322744f8a"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e5-readback\\contract-checkpoint.json",
+      "bytes": 253,
+      "sha256": "ffa8df37da35bce37e9a9ef82564acf51df521e1ac0b21cc7d1b8fe943934445"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e5-readback\\contracts-final-check.json",
+      "bytes": 3217,
+      "sha256": "7d2c62e358d7b452fca7a56cbb993c7b13ef766a33247eb6e33c766260b92ae3"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e5-readback\\ctest.xml",
+      "bytes": 2445,
+      "sha256": "45ea0e14fec46d94afab1908a4d7244582e311cd2f51d0b098b346387354b33a"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e5-readback\\failure.json",
+      "bytes": 536,
+      "sha256": "af2f553b26c65a7c81cb6ade14b36c3b1df1fb08dbcadd2f8ffb5370c3535945"
+    }
+  ]
+}
