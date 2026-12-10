@@ -1,0 +1,578 @@
+{
+  "complete_group": true,
+  "condition_id": "dtl2_branch_span25_c1000pf_ns_canonical_b2048_f",
+  "consumed": false,
+  "control_analysis": {
+    "all_saved_control_decisions_reproduced": true,
+    "changed_declared_window": false,
+    "changed_rule": false,
+    "decisions": [
+      {
+        "candidate_index": 0,
+        "interior_maximum_count": 1,
+        "left_sample": 1,
+        "left_time": 1.5015,
+        "minimum_amplitude": 1e-06,
+        "omitted_input": 0,
+        "overlapping_maxima": [
+          {
+            "amplitude": 0.008372090866285875,
+            "first_sample": 42,
+            "last_sample": 42,
+            "plateau_end": 1.522,
+            "record_edge": false,
+            "role": "interior",
+            "time": 1.522
+          }
+        ],
+        "recomputed_presence": "preserved",
+        "right_sample": 52,
+        "right_time": 1.527,
+        "unknown_causes": []
+      },
+      {
+        "candidate_index": 0,
+        "interior_maximum_count": 2,
+        "left_sample": 1,
+        "left_time": 3.002,
+        "minimum_amplitude": 1e-06,
+        "omitted_input": 1,
+        "overlapping_maxima": [
+          {
+            "amplitude": 0.004590480933837182,
+            "first_sample": 22,
+            "last_sample": 22,
+            "plateau_end": 3.0125,
+            "record_edge": false,
+            "role": "interior",
+            "time": 3.0125
+          },
+          {
+            "amplitude": 0.00771481584928313,
+            "first_sample": 42,
+            "last_sample": 42,
+            "plateau_end": 3.0225,
+            "record_edge": false,
+            "role": "interior",
+            "time": 3.0225
+          }
+        ],
+        "recomputed_presence": "unknown",
+        "right_sample": 52,
+        "right_time": 3.0275,
+        "unknown_causes": [
+          "multiple_interior_maxima"
+        ]
+      },
+      {
+        "candidate_index": 0,
+        "interior_maximum_count": 1,
+        "left_sample": 1,
+        "left_time": 4.5025,
+        "minimum_amplitude": 1e-06,
+        "omitted_input": 2,
+        "overlapping_maxima": [
+          {
+            "amplitude": 0.008921226267756821,
+            "first_sample": 27,
+            "last_sample": 27,
+            "plateau_end": 4.5155,
+            "record_edge": false,
+            "role": "interior",
+            "time": 4.5155
+          }
+        ],
+        "recomputed_presence": "preserved",
+        "right_sample": 52,
+        "right_time": 4.528,
+        "unknown_causes": []
+      },
+      {
+        "candidate_index": 0,
+        "interior_maximum_count": 1,
+        "left_sample": 1,
+        "left_time": 6.003,
+        "minimum_amplitude": 1e-06,
+        "omitted_input": 3,
+        "overlapping_maxima": [
+          {
+            "amplitude": 0.01176450556074693,
+            "first_sample": 39,
+            "last_sample": 39,
+            "plateau_end": 6.022,
+            "record_edge": false,
+            "role": "interior",
+            "time": 6.022
+          }
+        ],
+        "recomputed_presence": "preserved",
+        "right_sample": 52,
+        "right_time": 6.0285,
+        "unknown_causes": []
+      },
+      {
+        "candidate_index": 1,
+        "interior_maximum_count": 1,
+        "left_sample": 52,
+        "left_time": 1.527,
+        "minimum_amplitude": 1e-06,
+        "omitted_input": 0,
+        "overlapping_maxima": [
+          {
+            "amplitude": 0.009798598424564653,
+            "first_sample": 64,
+            "last_sample": 64,
+            "plateau_end": 1.533,
+            "record_edge": false,
+            "role": "interior",
+            "time": 1.533
+          }
+        ],
+        "recomputed_presence": "preserved",
+        "right_sample": 709,
+        "right_time": 1.8555,
+        "unknown_causes": []
+      },
+      {
+        "candidate_index": 1,
+        "interior_maximum_count": 1,
+        "left_sample": 52,
+        "left_time": 3.0275,
+        "minimum_amplitude": 1e-06,
+        "omitted_input": 1,
+        "overlapping_maxima": [
+          {
+            "amplitude": 0.009291442670622874,
+            "first_sample": 64,
+            "last_sample": 64,
+            "plateau_end": 3.0335,
+            "record_edge": false,
+            "role": "interior",
+            "time": 3.0335
+          }
+        ],
+        "recomputed_presence": "preserved",
+        "right_sample": 709,
+        "right_time": 3.356,
+        "unknown_causes": []
+      },
+      {
+        "candidate_index": 1,
+        "interior_maximum_count": 1,
+        "left_sample": 52,
+        "left_time": 4.528,
+        "minimum_amplitude": 1e-06,
+        "omitted_input": 2,
+        "overlapping_maxima": [
+          {
+            "amplitude": 0.00791202273341407,
+            "first_sample": 65,
+            "last_sample": 65,
+            "plateau_end": 4.5345,
+            "record_edge": false,
+            "role": "interior",
+            "time": 4.5345
+          }
+        ],
+        "recomputed_presence": "preserved",
+        "right_sample": 709,
+        "right_time": 4.8565,
+        "unknown_causes": []
+      },
+      {
+        "candidate_index": 1,
+        "interior_maximum_count": 0,
+        "left_sample": 52,
+        "left_time": 6.0285,
+        "minimum_amplitude": 1e-06,
+        "omitted_input": 3,
+        "overlapping_maxima": [],
+        "recomputed_presence": "absent_within_fixed_basin",
+        "right_sample": 709,
+        "right_time": 6.357,
+        "unknown_causes": []
+      }
+    ],
+    "existing_portable_group_replay": {
+      "actual_event_schedule_derived_from_planned_isi": false,
+      "assignment_recomputed": true,
+      "assignment_validity": "ambiguous",
+      "causal_origin_verified": false,
+      "complete_group": true,
+      "evaluation_verdict": null,
+      "kind": "timelearner_matched_omission_evidence",
+      "maxima": [
+        {
+          "amplitude": 0.01176450556074693,
+          "clipped": false,
+          "first_sample": 39,
+          "influence_by_input": [
+            "supported",
+            "supported",
+            "supported",
+            "not_supported"
+          ],
+          "last_sample": 39,
+          "plateau_end": 0.02,
+          "precedes_assigned_stimulus": false,
+          "raw_potential": 0.01176450556074693,
+          "supported_inputs": [
+            0,
+            1,
+            2
+          ],
+          "time": 0.02,
+          "unknown": false
+        },
+        {
+          "amplitude": 0.011504765708013953,
+          "clipped": false,
+          "first_sample": 61,
+          "influence_by_input": [
+            "supported",
+            "supported",
+            "supported",
+            "supported"
+          ],
+          "last_sample": 61,
+          "plateau_end": 0.031,
+          "precedes_assigned_stimulus": false,
+          "raw_potential": 0.011504765708013953,
+          "supported_inputs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "time": 0.031,
+          "unknown": false
+        }
+      ],
+      "measured_maximum": null,
+      "method": "matched-omission-assigned-maximum-v1",
+      "native_execution_verified": false,
+      "observed_model_span": 9.0025,
+      "physical_paths_independently_verified": false,
+      "planned_applied_isi_hashes_recomputed": true,
+      "primary_traces_checked": 6,
+      "reader_version": 1,
+      "reset_instance_ownership_independently_verified": false,
+      "sample_probe_budgets_verified": true,
+      "selected_full_maximum": null,
+      "time_budget_enforcement_independently_verified": false,
+      "total_budget_declarations_available": true,
+      "total_samples_checked": 18006,
+      "training_certificate_eligible": false
+    },
+    "kind": "dendr_timelearner2_basin_control_geometry_replay",
+    "native_model_calls": 0,
+    "new_training_or_convergence_assessment": false,
+    "raw_CSV_files": 6,
+    "schema_version": 1
+  },
+  "counters": {
+    "native_probes": 6,
+    "primary_bytes": 751638,
+    "retained_frames": 18006,
+    "sampled_frames": 18006
+  },
+  "declared_window_geometry": {
+    "candidates": [
+      {
+        "controls": [
+          "preserved",
+          "unknown",
+          "preserved",
+          "preserved"
+        ],
+        "left": {
+          "first_sample": 0,
+          "last_sample": 1,
+          "record_edge": true
+        },
+        "maximum": {
+          "amplitude": 0.01176450556074693,
+          "first_sample": 39,
+          "last_sample": 39,
+          "plateau_end": 0.02,
+          "raw_potential": 0.01176450556074693,
+          "time": 0.02
+        },
+        "necessary_inputs": [],
+        "reasons": [
+          "basin_control_geometry_unknown"
+        ],
+        "right": {
+          "first_sample": 52,
+          "last_sample": 52,
+          "record_edge": false
+        },
+        "status": "unknown"
+      },
+      {
+        "controls": [
+          "preserved",
+          "preserved",
+          "preserved",
+          "absent_within_fixed_basin"
+        ],
+        "left": {
+          "first_sample": 52,
+          "last_sample": 52,
+          "record_edge": false
+        },
+        "maximum": {
+          "amplitude": 0.011504765708013953,
+          "first_sample": 61,
+          "last_sample": 61,
+          "plateau_end": 0.031,
+          "raw_potential": 0.011504765708013953,
+          "time": 0.031
+        },
+        "necessary_inputs": [
+          3
+        ],
+        "reasons": [],
+        "right": {
+          "first_sample": 709,
+          "last_sample": 3000,
+          "record_edge": true
+        },
+        "status": "unique_necessary"
+      }
+    ],
+    "measured_maximum": null,
+    "reasons": [
+      "highest_window_basin_peak_has_ambiguous_necessity"
+    ],
+    "selected_candidate": null,
+    "validity": "ambiguous"
+  },
+  "declared_window_selection": {
+    "actual_assigned_onset": 0.0015,
+    "geometry": {
+      "candidates": [
+        {
+          "controls": [
+            "preserved",
+            "unknown",
+            "preserved",
+            "preserved"
+          ],
+          "left": {
+            "first_sample": 0,
+            "last_sample": 1,
+            "record_edge": true
+          },
+          "maximum": {
+            "amplitude": 0.01176450556074693,
+            "first_sample": 39,
+            "last_sample": 39,
+            "plateau_end": 0.02,
+            "raw_potential": 0.01176450556074693,
+            "time": 0.02
+          },
+          "necessary_inputs": [],
+          "reasons": [
+            "basin_control_geometry_unknown"
+          ],
+          "right": {
+            "first_sample": 52,
+            "last_sample": 52,
+            "record_edge": false
+          },
+          "status": "unknown"
+        },
+        {
+          "controls": [
+            "preserved",
+            "preserved",
+            "preserved",
+            "absent_within_fixed_basin"
+          ],
+          "left": {
+            "first_sample": 52,
+            "last_sample": 52,
+            "record_edge": false
+          },
+          "maximum": {
+            "amplitude": 0.011504765708013953,
+            "first_sample": 61,
+            "last_sample": 61,
+            "plateau_end": 0.031,
+            "raw_potential": 0.011504765708013953,
+            "time": 0.031
+          },
+          "necessary_inputs": [
+            3
+          ],
+          "reasons": [],
+          "right": {
+            "first_sample": 709,
+            "last_sample": 3000,
+            "record_edge": true
+          },
+          "status": "unique_necessary"
+        }
+      ],
+      "measured_maximum": null,
+      "reasons": [
+        "highest_window_basin_peak_has_ambiguous_necessity"
+      ],
+      "selected_candidate": null,
+      "validity": "ambiguous"
+    },
+    "reasons": [],
+    "status": "completed",
+    "status_enum": 1
+  },
+  "group_member": "controller/cases/train/native/composite-measurements/group-000001.json",
+  "group_record": {
+    "bytes": 210065,
+    "sha256": "34ea35a09638bd07c7160992a661b0992e9c8afbf69e85e7cd513f4dfbe9e300"
+  },
+  "group_state": "completed",
+  "kind": "dendr_timelearner2_first_assignment_diagnostic",
+  "logical_request": {
+    "base_model_revision": "e96db3d815d004e6051723326c2024a3ab59391eed4156bca51ac3c632a0996d",
+    "input_id": "input0",
+    "input_index": 0,
+    "model_epoch": 0,
+    "pattern_hash": "aaa26140de1fc8fe50e14ec989e6ee37d567519a6708669f53522f88d769ee97",
+    "protocol_revision": "dendr-timelearner2-declared-window-v1",
+    "routing": "branch_solo_burst",
+    "run_id": "train-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-m40/session/1/capture/1",
+    "sample_id": "matrix_0",
+    "trial_id": "train-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-m40/session/1/capture/1/1"
+  },
+  "measurement_present": false,
+  "method_specification": {
+    "assigned_input": 0,
+    "candidate_frame": null,
+    "channel": 0,
+    "coordinate_mode": "reference_time",
+    "group_id": "train-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-m40/session/1/capture/1/1/composite/1",
+    "input_id": "input0",
+    "method_id": "declared-window-basin-necessity-v1",
+    "reference_time": {
+      "begin_offset": 0,
+      "end_offset": 0.061
+    },
+    "schema_version": 2
+  },
+  "native_group_assignment": {
+    "maxima": [
+      {
+        "amplitude": 0.01176450556074693,
+        "clipped": false,
+        "comparison_first_sample": 38,
+        "comparison_last_sample": 40,
+        "first_sample": 39,
+        "influence_by_input": [
+          "supported",
+          "supported",
+          "supported",
+          "not_supported"
+        ],
+        "last_sample": 39,
+        "plateau_end": 0.02,
+        "precedes_assigned_stimulus": false,
+        "raw_potential": 0.01176450556074693,
+        "supported_inputs": [
+          0,
+          1,
+          2
+        ],
+        "time": 0.02,
+        "unknown": false
+      },
+      {
+        "amplitude": 0.011504765708013953,
+        "clipped": false,
+        "comparison_first_sample": 60,
+        "comparison_last_sample": 62,
+        "first_sample": 61,
+        "influence_by_input": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "last_sample": 61,
+        "plateau_end": 0.031,
+        "precedes_assigned_stimulus": false,
+        "raw_potential": 0.011504765708013953,
+        "supported_inputs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "time": 0.031,
+        "unknown": false
+      }
+    ],
+    "measured_maximum": null,
+    "reasons": [
+      "highest_assigned_maximum_has_shared_or_unknown_support"
+    ],
+    "selected_full_maximum": null,
+    "validity": "ambiguous"
+  },
+  "native_model_calls": 0,
+  "new_raw_signal_replay_performed": true,
+  "prior_full_source_independent_replay_reused": true,
+  "purpose": "reference",
+  "rejection_reason": "composite_train_assignment_ambiguous;omission_group_closed",
+  "restoration": {
+    "archive_members_verified": 91,
+    "archive_sha256": "3b12259cabb8088999dcbd2494f0ec81355a0ca29bdb26e2a59266ec2d76c2a8",
+    "compatibility": "retain-regular-glog-aliases-v1",
+    "directory_links_not_restored": 0,
+    "directory_links_restored": 0,
+    "external_materialized_bytes": 0,
+    "external_objects_materialized": 0,
+    "filesystem_links_restored": 0,
+    "kind": "timelearner_native_bundle_restoration",
+    "native_execution_attested": false,
+    "omitted_redundant_aliases": [],
+    "original_absolute_link_targets_translated": 0,
+    "original_link_records_preserved": true,
+    "retained_regular_files": 91,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_archive_modified": false
+  },
+  "schema_version": 2,
+  "scientific_generalization": null,
+  "source_job": "train-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-m40",
+  "source_primary": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 336756,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/3b/3b12259cabb8088999dcbd2494f0ec81355a0ca29bdb26e2a59266ec2d76c2a8",
+    "schema_version": 3,
+    "sha256": "3b12259cabb8088999dcbd2494f0ec81355a0ca29bdb26e2a59266ec2d76c2a8",
+    "study_id": "dendr-timelearner2"
+  },
+  "source_scientific_result": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 4374,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/e3/e361d740beef9988d112ce28af434bbe0dc785bb5f58821e2fe5fefff930059b",
+    "schema_version": 3,
+    "sha256": "e361d740beef9988d112ce28af434bbe0dc785bb5f58821e2fe5fefff930059b",
+    "study_id": "dendr-timelearner2"
+  },
+  "source_terminal": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 7592,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/39/390f46d666016e24a1c2e8c4b88c3701fdfbd85af32b782150ef12642adac4f6",
+    "schema_version": 3,
+    "sha256": "390f46d666016e24a1c2e8c4b88c3701fdfbd85af32b782150ef12642adac4f6",
+    "study_id": "dendr-timelearner2"
+  },
+  "source_unchanged": true,
+  "training_requested_at_consume": null
+}
