@@ -209,6 +209,9 @@ def run(controls, *, preflight=False):
             selected_threshold=selected['neuron']['metadata']['calibration']['threshold'],
             primary_training_result=q['primary_result'],original_source_model=q['physical_model'],
             source_training_converged=previous['study_converged'],diagnostic_training=not previous['study_converged'],
+            initial_declared_training_model_revision=q['initial_declared_training_model_revision'],
+            training_final_graph_equals_declared_initial=(None if q['initial_declared_training_model_revision'] is None else
+                source['model_revision']==q['initial_declared_training_model_revision']),
             evaluation_wall_seconds_used=time.monotonic()-begun,native_wall_seconds=native_seconds[0],
             evaluation_wall_seconds_remaining=max(0,21600-(time.monotonic()-begun)),
             Test_launched=False,global_preTest_variant_selection_pending=True,native_resources=resources,

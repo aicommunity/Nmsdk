@@ -22,6 +22,7 @@ def stage_remaining_Jump12(context,profile):
     condition,corpus,kernel,archive=[load(source/n) for n in
         ('condition.json','corpus.json','kernel.json','receiver-archive.json')]
     require(condition['variant']=='F' and condition['nominal_span_ms']==480 and
+        condition['method']+'-'+condition['normalization']==profile and
         condition['receiver_capacity_f']==25e-12 and corpus['frequency_hz']==20000 and
         condition['training']['physical_packet_limit']==2048,'resource_pilot_wrong_existing_condition')
     intent=root/'runs/study-control/scientific-intents'/(condition['id']+'-f20000.json')
