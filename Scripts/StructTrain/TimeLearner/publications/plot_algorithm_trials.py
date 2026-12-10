@@ -95,7 +95,7 @@ def _index(output, records, *, observation_root=None):
         declared='; '.join(format(v*1000,'.8g') for v in row['declared_pattern_isi_s'][1:])
         measured='; '.join(format(v*1000,'.8g') for v in row['recorded_interstimulus_intervals_s'])
         if measured:
-            explanation+=' Заданные интервалы: '+declared+' мс; зарегистрированные интервалы: '+measured+' мс.'
+            description+=' Заданные интервалы: '+declared+' мс; зарегистрированные интервалы: '+measured+' мс.'
         label=response_label(row['response'],row['relative_stimulus_times'],spikes)
         caption='Рисунок '+str(i)+' — '+label+' · '+row['sample_id']
         if spikes:

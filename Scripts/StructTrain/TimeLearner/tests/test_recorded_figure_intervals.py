@@ -1,8 +1,10 @@
 """Figure titles must expose the actual measured corpus clock."""
 import json
+import hashlib
 from pathlib import Path
+import tempfile
 import unittest
-from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import physical_trial_title
+from Scripts.StructTrain.TimeLearner.publications.plot_algorithm_trials import physical_trial_title, _index
 from Scripts.StructTrain.TimeLearner.native_evidence import EvidenceError
 
 
@@ -36,3 +38,31 @@ class RecordedFigureIntervals(unittest.TestCase):
         for events in (None,[],[0.01],[0.04,0.03,0.02,0.01]):
             o=self.observation(2000);o['stimulus_times']=events
             with self.subTest(events=events),self.assertRaises(EvidenceError):physical_trial_title(o)
+
+    def test_html_explains_declared_and_recorded_intervals_for_both_channels(self):
+        # An opaque byte fixture tests HTML path/hash binding without reading
+        # scientific observations or importing the plotting backend.
+        with tempfile.TemporaryDirectory(prefix='dtl2-html-intervals-') as name:
+            root=Path(name);output=root/'html';output.mkdir()
+            raw=b'opaque HTML source fixture';(root/'source.bin').write_bytes(raw)
+            observation=self.observation(2000)
+            row=dict(id='fixture',title=physical_trial_title(observation),
+                positive_full_view=dict(files=[dict(name='positive.png'),dict(name='positive.svg')]),
+                files=[dict(name='complete.png')],relative_stimulus_times=[0,.004,.0125,.025],
+                relative_spike_times=[],response='FN',sample_id='fixture',soma_count=1,
+                declared_pattern_isi_s=observation['pattern_isi'],
+                recorded_interstimulus_intervals_s=[.004,.0085,.0125],
+                relative_begin=-.0005,relative_end=1.5,
+                recorded_channel_maximum_times=[.02],recorded_soma_maximum_times=[.02],
+                decision_threshold=100,source_observation=dict(path='source.bin',bytes=len(raw),
+                    sha256=hashlib.sha256(raw).hexdigest()),
+                case_id='fixture',trial_id='fixture',frequency_hz=2000,
+                source_primary=dict(object='fixture',sha256='0'*64))
+            for channel in ('soma','lt_potential'):
+                with self.subTest(channel=channel):
+                    row['channel_source']=channel
+                    record=_index(output,[row],observation_root=root)
+                    text=(output/'index.html').read_text(encoding='utf8')
+                    self.assertIn('Заданные интервалы: 4.16667; 8.33333; 12.5 мс',text)
+                    self.assertIn('зарегистрированные интервалы: 4; 8.5; 12.5 мс',text)
+                    self.assertEqual(record['sha256'],hashlib.sha256((output/'index.html').read_bytes()).hexdigest())
