@@ -1,0 +1,45 @@
+{
+  "kind": "axone_P8_peer_numerical536_admission",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "execution_node": "RYZEN7-5825U",
+  "case_id": "p8num_span25_r01_matrix7_n14",
+  "attempt_id": "p8-peer-numeric537-n14-span25-r01-01",
+  "expected_ID": "AxoneP8PeerNumericalControl.ImportsAcceptedFrozenModelAndCapturesFirstTargetWithoutTraining",
+  "control_runtime_fingerprint": "cb47f8bd8284d0caa4bdee910d8376e772e2faf8ed5ce9516aad489bd052c439",
+  "control_artifact_root": "b3459272dda9e8a84c5e2bd6d03b95413e4c5069",
+  "SDK_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+  "expected_windows": 1,
+  "expected_samples": 30001,
+  "expected_scalars": 450015,
+  "exact_original_inputs": 5,
+  "generated_config_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/platform-numerical-control-v1/n14-span25-r01-inputs.json",
+  "reserved_bytes": 1073741824,
+  "claim_namespace": "P8PeerNumericalControl",
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "first_native_claim_consumption_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "numerical_equivalence_attested": false,
+  "scientific_dispatch_admitted": false,
+  "full_P8_accepted": false,
+  "native_limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 8,
+    "maximum_wall_seconds": 3600
+  },
+  "outer_limits": {
+    "memory_bytes": 4294967296,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 5400
+  },
+  "maximum_peer_primary_bytes": 536870912,
+  "maximum_peer_log_bytes": 67108864,
+  "minimum_peer_free_bytes": 34359738368,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}
