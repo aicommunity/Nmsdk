@@ -142,7 +142,12 @@ class Manager:
             directory=self.root/'runs/study-control'/folder
             for path in directory.glob('*.json'):
                 value=load(path)
-                if 'job_id' in value:self.describe(value['job_id'])
+                if 'job_id' in value:
+                    job=value['job_id']
+                    if job in self.jobs:continue
+                    request=load(self.root/'incoming'/job/'request.json')
+                    if request['kind']=='dendr_timelearner2_locked_condition_Test':continue
+                    self.describe(job)
 
     def completed(self,phase):
         result={}
