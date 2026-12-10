@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_boundary506_source",
+  "schema_version": 1,
+  "root_commit": "2c2f4f3a682b6f13c2133d4e730302a18e95224f",
+  "bin_commit": "ffe027c49e85690449a1949883707cecae2a88fe",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-precal-refusal506-boundary-reading-v1.json",
+  "files": [
+    {
+      "sha256": "3885b9217ddd027f7e4cd513c5db3f0d2a504945f8c12bf5b3f6550016ae526d",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-boundary506/read-precal-refusal506.py",
+      "bytes": 11928,
+      "name": "read-precal-refusal506.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    },
+    {
+      "sha256": "7b09f57d40b85be2fea77fc8aa2f0ffc033f350ad17d7a41988e00f4047b3af1",
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+      "bytes": 29547,
+      "name": "Test_PulseLib_AxoneP8ScientificTrainCal.cpp"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 54618,
+      "sha256": "b3de0aea712135d36238efa90b311074e1202a08fc7addb4a1c3588c60e0ba34",
+      "finite_named_files": 3,
+      "descendant_trees": 8,
+      "objects": 13,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21256,
+      "sha256": "41a17a84c45df95459ebff07a814b411e116b1d8c5fcb84d635522f168c62287",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "3885b9217ddd027f7e4cd513c5db3f0d2a504945f8c12bf5b3f6550016ae526d",
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-precal-refusal506.py",
+    "bytes": 11928
+  }
+}

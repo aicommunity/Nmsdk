@@ -49,4 +49,10 @@ SHA384908b8bd8fa9b351eb9990b49852fb60974a377834640d67a13d565b2eaec9.
 SHA3a1afae927b3db0ee2a3b12fa8e4d7f6175e3c5fdb9095fc014578b9104bd735,
 подтверждает zeroCal по закрытому Native/whole seal и source barrier.
 Original first claim не менялся. C++ source repair ещё не компилирован.
+51raw88157байт обоих прежних loader refusals, подготовки/закрытого negative505
+и принятого boundary506 сохраняются в Attempts/p8-503-506-audit. Их manifest
+и attributes проверяются точными байтами в обоих Root/Bin. Сам actual admission505
+сохраняется также в Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/
+actual-Cal-only-inputs-v1/p8cal_span25_r01_same_o7_uniform_managed_seq-505.json.
+Это снимок уже потреблённой первой claim и ticket, не новое право запуска.
 P8 остаётся раньше P7. Full Cal/export/Test и общая цель ещё открыты.

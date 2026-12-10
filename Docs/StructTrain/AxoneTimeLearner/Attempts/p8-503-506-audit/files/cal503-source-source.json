@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_cal503_source",
+  "schema_version": 1,
+  "root_commit": "fb44d1b8c92d733aba3d4a1444c4bd7bf41e665f",
+  "bin_commit": "148b63b4479705dd7d14fe02db6ff21c134805d1",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-retained503-Cal-only-v1.json",
+  "files": [
+    {
+      "sha256": "8e645ac10dfa85060d94e86a7440a22bdb7a33238200a39d009cbd19af8f34e0",
+      "name": "run-retained-cal503.py",
+      "bytes": 20763,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-cal503/run-retained-cal503.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 45464,
+      "sha256": "4d8b096d0218f2da1848fec30fb912aa2832fff1e404a60394f48ac545a68f65",
+      "finite_named_files": 2,
+      "descendant_trees": 5,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21617,
+      "sha256": "b3571b0f5f6b3b0f402ed6481cadb91c3bef4aca0186e3e0b4a22ba08582d38b",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-retained-cal503.py",
+    "sha256": "8e645ac10dfa85060d94e86a7440a22bdb7a33238200a39d009cbd19af8f34e0",
+    "bytes": 20763
+  }
+}

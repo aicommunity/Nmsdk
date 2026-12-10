@@ -1,0 +1,9 @@
+{
+  "Train_reexecuted": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-retained-cal503.py\", line 248, in main\n    artifact_ready(lifecycle);retained_training(lifecycle,p)\n                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\run-retained-cal503.py\", line 158, in retained_training\n    identity=load('P8_Cal503_model_identity',base/'model_identity.py')\n  File \"C:\\Projects\\nmsdk-axone-control\\run-retained-cal503.py\", line 76, in load\n    sys.modules[name]=module;spec.loader.exec_module(module);return module\n                             ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-retained499-source-01\\model_identity.py\", line 13, in <module>\n    from .native_evidence import require\nImportError: attempted relative import with no known parent package\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "independent_Cal_reading_complete": false,
+  "independent_Test_executed": false
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "2c2f4f3a682b6f13c2133d4e730302a18e95224f",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-boundary506/read-precal-refusal506.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificTrainCal.cpp"
+      ],
+      "verified_selected_objects": 13,
+      "blobs": 3,
+      "trees": 8,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "ffe027c49e85690449a1949883707cecae2a88fe",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-precal-refusal506-boundary-reading-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
