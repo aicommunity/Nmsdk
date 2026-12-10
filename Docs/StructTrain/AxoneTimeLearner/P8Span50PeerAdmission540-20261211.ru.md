@@ -52,3 +52,5 @@ outer8GiB/32/118800с, primary<=6GiB/log<=64MiB/minfree64GiB.
 Отказ метаданных или публикации не разрешает повтор модели.
 Source540 до .15AST/фактической подготовки не принят. FullP8 остаётся
 открытым, P7 отложен; ongoing525/527 и чужие задачи не изменяются.
+
+Подготовка540 принята: AST2/два finite Git packets/ValidateOnly; worker6664,creation134414180395780928→exit134414180649060660, return0/valid/allclosed/noforce. Proof1503B/31d1548e…; actual config39809B/7304a3e3… и admission4456B/d9ed218d… сохранены. Один reserve8GiB для50мс/541; проверено наличие48GiB для шести оставшихся TrainCal. Все исходные биты и physicalkey88446329… неизменны, firstclaim не потреблён. 17raw receipts63509B и exactconfig сохраняются в обоихGit/Bin. Следующий шаг — первый Native541 на .14; CPPсборка/25мсретрейн/независимыйTest в540 не выполнялись. FullP8открыт,P7отложен.
