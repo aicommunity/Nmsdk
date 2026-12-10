@@ -1,0 +1,26 @@
+{
+  "actual_archive_backed_checks": [
+    {
+      "check": "duplicate_declared_job",
+      "rejected": true,
+      "reason": "gallery_batch_audit_unique_declared_entries"
+    },
+    {
+      "check": "foreign_queue_entry",
+      "rejected": true,
+      "reason": "gallery_batch_audit_foreign_queue_entry"
+    },
+    {
+      "check": "unfinished_batch",
+      "rejected": true,
+      "reason": "gallery_batch_audit_not_all_declared_galleries_closed"
+    },
+    {
+      "check": "changed_frozen_request",
+      "rejected": true,
+      "reason": "gallery_batch_audit_packet_changed"
+    }
+  ],
+  "tests_passed": 4,
+  "new_models": 0
+}
