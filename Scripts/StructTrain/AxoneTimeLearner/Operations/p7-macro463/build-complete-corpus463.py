@@ -17,9 +17,9 @@ import traceback
 sys.dont_write_bytecode=True
 C=Path(r'C:\Projects\nmsdk-axone-control')
 D=Path(r'E:\Nmsdk-AxoneTimeLearner-Data')
-OWN=C/'p7-complete-macro463-source-01'
-OUT=D/'Reviews/p7-complete-corpus-macro463-build-01'
-JOB=C/'p7-complete-macro463-job-01'
+OWN=C/'p7-complete-macro463-source-02'
+OUT=D/'Reviews/p7-complete-corpus-macro463-build-02'
+JOB=C/'p7-complete-macro463-job-02'
 ORIGINAL=D/'Reviews/full-bound-p7411-build-02'
 COMPLETE=D/'Reviews/p7-cpp-input-closure462-01'
 LEGACY=C/'full-bound-p7411-source-04'
@@ -79,7 +79,8 @@ def binding():
     need((OWN/'protocol.json').read_bytes()==git_blob(C.parent/'nmsdk-axone-timelearner/Bin',source['bin_commit'],source['policy_workspace_path']) and
          policy['new_corpus']==str(NEW_CORPUS) and policy['old_corpus']==str(OLD_CORPUS) and
          policy['compiler_execution_allowed'] is True and policy['native_test_execution_allowed'] is False and
-         policy['new_translation_units']==1 and policy['compiler_auxiliary_wait_seconds']==60,'published_policy')
+         policy['new_translation_units']==1 and policy['compiler_auxiliary_wait_seconds']==60 and
+         policy['explicit_worker_git_directory']==str(GIT.parent),'published_policy')
     return policy,dict(root_commit=source['root_commit'],bin_commit=source['bin_commit'],
         actual_entry=dict(path=str(Path(__file__).resolve()),**record(__file__)),
         source_descriptor=dict(path=str(OWN/'source.json'),**record(OWN/'source.json')),
@@ -172,7 +173,18 @@ def worker():
                compiler_executed=False,old_obj_or_exe_recompiled=False,scientific_P7_admitted=False)
     try:
         need(os.name=='nt' and socket.gethostname().upper()=='AQUA3060','server15_only')
+        os.environ.update(GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0',
+                          PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
         policy,source=binding();state['source_binding']=source
+        original_failure=D/'Reviews/p7-complete-corpus-macro463-build-01/verification.json'
+        original_owner=read(original_failure.with_name('owner.json'))
+        need(record(original_failure)['sha256']=='a59cdac828cf17570fff34392bd79d28fcb74e976e7f15537a1f442eaf4dcfa3' and
+             read(original_failure)['compiler_executed'] is False and original_owner['returncode']==1 and
+             original_owner['all_processes_closed'] is True and original_owner['descendants_terminated'] is False and
+             not original_failure.with_name('compile-result.json').exists(),'original_precompiler_failure_preserved')
+        state['original_negative463']=dict(proof=dict(path=str(original_failure),**record(original_failure)),
+            owner=dict(path=str(original_failure.with_name('owner.json')),**record(original_failure.with_name('owner.json'))),
+            compiler_was_started=False,original_negative_promoted=False)
         helper,auxiliary,helper_refs=qualified_helpers();state['qualified_helper_records']=helper_refs
         contract,rows=complete_inputs();check_namespace(rows)
         state['complete_cpp_input_contract']=dict(path=str(COMPLETE/'complete-cpp-corpus-v2.json'),**record(COMPLETE/'complete-cpp-corpus-v2.json'))
