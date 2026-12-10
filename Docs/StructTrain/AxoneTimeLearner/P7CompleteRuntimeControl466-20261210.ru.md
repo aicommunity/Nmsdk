@@ -45,3 +45,25 @@ aggregate/postflight, затем численная приёмка других 
 Срез10.12.2026/466 Native serial: реальный новый EXE14852/FT134413372720526673, JobLocal\TimeLearner-81985c9b-6e64-487f-a44c-3a1dc4223cc6 закрыт natural0/allclosed/noforce264.7428313с; JUnit1/1,failures0/errors0,time246.24с. Native gate=true, capture46/46, физический EXE SHA7224aa1bb83a6c00d440e3fdefd9c661476b6f39a9572abb0a860cae94b5acd1 подтверждён в частной копии. Slot17460 natural0/allclosed/noforce406.1599402с, complete/native_checks_passed=true.64-input profile содержит все46 входов3971030B; slot Job membership подтверждён. На00:58:04UTC controller5752 и его actual actor12468 живы,10 параллельных Python workers созданы; Native p0–p9 ещё не наблюдались. Ни этот Native, ни старые модели не повторять ради metadata. Нужны завершение10/полныйcontrol/aggregate/postflight/независимое чтение/16740/1674 scientificP7, scientificP8, интеграция, чистая воспроизводимость и отчёт.
 
 Срез10.12.2026/466 live10: на01:00:28UTC все10 Native p0–p9 реально подтверждены одновременно живыми поPID+FT;CPU135–138с каждый. Одиночный Native14852 и slot17460 закрыты natural0,JUnit1/1 без ошибок. Controller5752/FT134413371011359531 и actor12468/FT134413370157221439 остаются живы. Это реальная десятипроцессная группа, не одна лишь декларация. Её закрытие/все11 независимых case-readers/aggregate/postflight ещё ожидаются. Старые Train/Native не повторяются, scientific16740/1674 P7 пока не начат; полныйP8, интеграция, чистая воспроизводимость и отчёт остаются.
+
+Для следующих фаз добавлен Register-CompleteP7Phase466.ps1. Его собственный
+DriverCommit проверяется по Git bytes отдельно от неизменного Python
+producer fdb47a025/75516c83. До регистрации проверяются естественно закрытые
+owner/proof/identity/request предшествующей фазы, точный family, все15 исходников
+и фактический entry. Отдельный registration descriptor не меняет canonical
+source.json; повтор уже зарегистрированного задания запрещён. ValidateOnly
+не создаёт файлов. Новый driver ещё требует серверной проверки синтаксиса и
+фактической проверки закрытого control перед вызовом aggregate.
+
+Подготовка основного запуска требует отдельного аудита input capacity всех310
+родителей. Разбор настоящего Run-Server15NativeGate/native_group_admission
+показал: после merge двух базовых inputs с parent admission научная группа
+добавляет восемь ролей — main_capacity_ticket,P7_primary_claim,group_ticket,
+group_manifest,group_slot_registration,group_capability,group_runtime_inventory,
+P7_group_scientific_binding. У control serial добавляется одна роль, у control
+parallel — шесть. Поэтому членство46/51 у выбранного control ещё не доказывает
+достаточность64 для310 моделей. Следует проверить все16740 конфигов, равенство
+parent inputs для54 batches каждой модели и реальные additional_external_inputs
+всех310 родителей, сохраняя10 partial. Не удалять input ради лимита. Будущие
+байты динамических документов проверяются фактическим bundler до Native;
+результат анализа количества не подменяет эту проверку и не разрешает матрицу.
