@@ -8,6 +8,8 @@ remain negative outcomes, rather than reader errors or confirmed calibration.
 import copy
 from fractions import Fraction
 import math
+import re
+import struct
 
 from Scripts.StructTrain.AxoneTimeLearner.joint_calibration_observation import (
     audit_observation,audit_shared_window,close,number)
@@ -69,8 +71,11 @@ def proposal(features,target_hash,minimum,maximum):
 
 def threshold(image):
     identity(image,4);nodes=[n for n in image['model']['nodes'] if n['path']=='$.LTZone'];need(len(nodes)==1,'one_LT_zone')
-    parameter=nodes[0]['parameters']['Threshold'];value=float(parameter['data']['value'])
-    need(parameter['binding'] is False and math.isfinite(value) and value>0,'actual_threshold')
+    parameter=nodes[0]['parameters']['Threshold'];data=parameter['data']
+    need(parameter['binding'] is False and data['type']=='binary64' and type(data['value']) is str and
+        re.fullmatch('[0-9a-f]{16}',data['value']),'typed_threshold_binary64')
+    value=struct.unpack('>d',bytes.fromhex(data['value']))[0]
+    need(math.isfinite(value) and value>0,'actual_threshold')
     return value,parameter
 
 
@@ -79,7 +84,7 @@ class CalibrationStream:
         need(source['kind']=='axone_p8_joint_calibration_source' and source['schema_version']==1 and
             source['frequency_hz']==20000 and source['end_tick']==30000 and source['M']==4,'exact_source_design')
         self.source,self.summary=source,summary;self.ids=[r['receiver_id'] for r in source['recipients']]
-        self.trials=source['trials'];self.count=0;self.previous_end=None;self.tree_sha=None;self.initial={};self.latest={}
+        self.trials=source['trials'];self.count=0;self.previous_end=None;self.tree_sha=None;self.initial={};self.latest={};self.final_images={}
         need(len(self.ids)==source['receiver_count'] and len(set(self.ids))==len(self.ids) and
             1<=len(self.ids)<=16 and len(source['foil_sample_ids'])==16,'complete_receiver_and_foil_roster')
         targets={r['target_sample_id'] for r in source['recipients']};foils=source['foil_sample_ids'];samples=[t['sample_id'] for t in self.trials]
@@ -143,6 +148,7 @@ class CalibrationStream:
             wanted=self.initial[rid] if phase=='Characterization' or rid not in self.edits else self.edits[rid]['after']
             need(before==wanted and (rid not in self.edits or self.initial[rid]==self.edits[rid]['before']),'all_window_physical_images')
             self.latest[rid]=dict(model_sha256=before['sha256'],threshold=value)
+            self.final_images[rid]=before
             primary=q['label']=='target' or q['sample_id'] in self.source['foil_sample_ids']
             if not primary:continue
             if phase=='Characterization':self.features[rid].append(feature(observation,q))
