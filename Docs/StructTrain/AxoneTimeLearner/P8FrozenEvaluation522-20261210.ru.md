@@ -40,6 +40,15 @@ Native6GiB/16processes/159600с, outer8GiB/32processes/170400с.
 работать параллельно с незаконченным Cal510. Подготовка2GiB/16/36000с;
 входы и packet остаются на .15E, в Git — source/protocol и компактный audit.
 
-Source522 до .15 AST/подготовки/исполнения не принят. FullP8 включает ещё
+Source522 прошёл .15 AST3, два finite Git packets и registrar parser0.
+TaskAX522-P8-Frozen-Evaluation-n15-01 зарегистрирован один раз. На18:35:35UTC
+живой preparation worker9676/FT134414012037515749 подтверждён actual
+process; JobLocal\AxoneWorker-2243ede5-0632-4b22-b491-7dab55f418a1.
+Case worker и scientific attempt ещё отсутствовали, reader511 ещё не был
+закрыт. Это snapshot хода подготовки, а не научный допуск/closed proof.
+Actual Native522 и полное независимое чтение Evaluation ещё впереди.
+Полный протокол остаётся неизменным по sourceRoot3e94b4e6/Bin3838f3f9.
+
+FullP8 включает ещё
 остальные длительности, методы и многополучательные сценарии; этот один
 Test их не заменяет. P7 остаётся отложенным и не является зависимостью.
