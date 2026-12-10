@@ -1,0 +1,652 @@
+{
+  "Cal_dense_scalars": 22950765,
+  "Train_reexecuted": false,
+  "actual_restored_physics_independently_checked": true,
+  "artifact_bytes": {
+    "complete": true,
+    "files": 115,
+    "raw_bytes": 272642588,
+    "semantic_window_audits_not_attested": true,
+    "stored_bytes": 13131242
+  },
+  "calibration": {
+    "complete": true,
+    "final_receiver_fingerprints": {
+      "R01": {
+        "model_sha256": "3f8308a79fc14a48e0b1b8043144163f301a2c74516bc2546158026c2f4307a8",
+        "threshold": 0.054520671118012246
+      }
+    },
+    "full_P8_accepted": false,
+    "full_native_samples": 1530051,
+    "independent_Test_performed": false,
+    "models_executed": false,
+    "only_declared_threshold_parameter_changed": true,
+    "peak_features_retained_instead_of_full_window_history": true,
+    "receivers": 1,
+    "recipient_outcomes": [
+      {
+        "candidate_projection_read": true,
+        "characterization_proposal_independently_recomputed": true,
+        "confirmation_projection_read": true,
+        "proposal_sha256": "cf9df51b096c8184ea5aa32e7db5197061b2cf1f60a76201d123ecc24dae991a",
+        "receiver_id": "R01",
+        "state": "Confirmed",
+        "threshold": 0.054520671118012246
+      }
+    ],
+    "tree_sha256": "0f0abe9196778bb4f93fef2d35efcc51108afd881bface430c586c0e12b330fd",
+    "windows": 51
+  },
+  "case_id": "p8s_span25_r01_same_o7_uniform_managed_seq",
+  "closed_native_claim_and_resource_provenance_attested_by_reader": false,
+  "complete": true,
+  "export": {
+    "archive_sha256": "b72ba03de0c1f1190e9324b9cbf166b264ec17b01ff7c733b0f34162c0d08342",
+    "artifact_export_integrity_complete": true,
+    "calibration_report_sha256": "aa8786c6eaf5dac2a14f37392af68fc5b039b7285f7f4855490caef3d4d32132",
+    "case_id": "p8s_span25_r01_same_o7_uniform_managed_seq",
+    "complete": true,
+    "export_manifest_sha256": "3aacc0c70934f440cef7e9ce5d4e6b2b5a0fd24ec106424ca2226f453e431007",
+    "freeze_sha256": "f61e5d233a7468f2b443bb1ea826f3ff43c66ee2faf5e3c72f509d65487e9ede",
+    "full_P8_accepted": false,
+    "independent_Test_performed": false,
+    "native_XML_to_model_roundtrip_attested": false,
+    "native_cold_import_performed": false,
+    "recipient_states": [
+      "Confirmed"
+    ],
+    "whole_TrainCal_semantics_accepted": false
+  },
+  "final_archive_graph": {
+    "all_final_physical_nodes_match": true,
+    "class_images": 39,
+    "complete": true,
+    "full_typed_graph_nodes": 178,
+    "native_XML_roundtrip_attested": false,
+    "source_is_last_declared_Cal_packet": true,
+    "source_matches_declared_packet": true
+  },
+  "full_P8_accepted": false,
+  "independent_Test_performed": false,
+  "models_executed": false,
+  "native_XML_roundtrip_attested": false,
+  "original_Train_primary_reading_reused": true,
+  "pre_Cal_archive": {
+    "all_final_physical_nodes_match": true,
+    "class_images": 39,
+    "complete": true,
+    "full_typed_graph_nodes": 178,
+    "native_XML_roundtrip_attested": false,
+    "source_is_last_declared_Cal_packet": false,
+    "source_matches_declared_packet": true
+  },
+  "store": {
+    "bytes": 7989277,
+    "complete": true,
+    "files": 205
+  },
+  "terminal_packet_events": [
+    {
+      "ordinal": 0,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 1,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 2,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 3,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 4,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 5,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 6,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 7,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 8,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 9,
+      "terminal_packet_counts": [
+        [
+          6,
+          6,
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "ordinal": 10,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 11,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 12,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 13,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 14,
+      "terminal_packet_counts": [
+        [
+          6,
+          6,
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "ordinal": 15,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 16,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 17,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 18,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 19,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 20,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 21,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 22,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 23,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 24,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 25,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 26,
+      "terminal_packet_counts": [
+        [
+          6,
+          6,
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "ordinal": 27,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 28,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 29,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 30,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 31,
+      "terminal_packet_counts": [
+        [
+          6,
+          6,
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "ordinal": 32,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 33,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 34,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 35,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 36,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 37,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 38,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 39,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 40,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 41,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 42,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 43,
+      "terminal_packet_counts": [
+        [
+          6,
+          6,
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "ordinal": 44,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 45,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 46,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 47,
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "ordinal": 48,
+      "terminal_packet_counts": [
+        [
+          6,
+          6,
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "ordinal": 49,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "ordinal": 50,
+      "terminal_packet_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "axone_P8_retained510_Cal_only",
+  "schema_version": 1,
+  "cases": ["p8cal_span25_r01_same_o7_uniform_managed_seq"],
+  "expected_test_ids": ["AxoneP8ScientificTrainCal.ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain"],
+  "original_attempt": "p8-scientific495-span25-r01-seq-01",
+  "original_training_physical_sha256": "aa91496520451ad8e3741c35955429b1f7967cd5b33d8b8e3037608be5c4a20d",
+  "rest_physics_source": {
+    "bytes": 537247,
+    "sha256": "0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69"
+  },
+  "runtime_fingerprint": "8ac2cb1013b10420c77243cd03cf9a247dc2a78023e245abd6a21c7956ddb610",
+  "artifact_proof": {
+    "bytes": 1989,
+    "sha256": "83d0fe0e389576f1e8ff493a2cbfdd90bdada7ae2980dc845e1f819f48686017"
+  },
+  "compiler_allowed": false,
+  "Train_reexecution_allowed": false,
+  "Cal_execution_allowed": true,
+  "independent_Test_allowed": false,
+  "original_negative_preserved": true,
+  "full_P8_accepted": false,
+  "P7_results_required": false,
+  "automatic_native_retry_allowed": false,
+  "requires_previous503_504_nonexecution": true,
+  "explicit_unstarted_Cal_continuation": true,
+  "physical_Cal_sha256": "621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8",
+  "boundary506_proof": {
+    "bytes": 2517,
+    "sha256": "3a1afae927b3db0ee2a3b12fa8e4d7f6175e3c5fdb9095fc014578b9104bd735"
+  },
+  "maximum_artifact_wait_seconds": 3600,
+  "maximum_Cal_windows": 51,
+  "maximum_Cal_root_samples": 1530051,
+  "reserved_bytes": 8589934592,
+  "maximum_archive_bytes": 8589934592,
+  "maximum_archive_files": 50000,
+  "native_limits": {"memory_bytes": 6442450944, "maximum_processes": 16, "maximum_wall_seconds": 21600},
+  "primary_limits": {"maximum_primary_bytes": 6442450944, "maximum_log_bytes": 67108864, "minimum_free_bytes": 68719476736, "guard_poll_seconds": 1.0}
+}

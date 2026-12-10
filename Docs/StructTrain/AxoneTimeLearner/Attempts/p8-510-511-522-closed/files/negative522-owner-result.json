@@ -1,0 +1,90 @@
+{
+  "Cal_executed": false,
+  "Train_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-frozen-evaluation522.py\", line 294, in main\n    need(natural(closed) and result['complete'] and result.get('native_checks_passed',False),'Evaluation_failed_no_automatic_replay')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\run-frozen-evaluation522.py\", line 55, in need\n    if not condition:raise ValueError('P8_evaluation522_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_evaluation522_Evaluation_failed_no_automatic_replay\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "independent_Evaluation_reading_complete": false,
+  "native_checks_passed": false,
+  "native_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\AxoneWorker-f0b6e82a-58ca-4d5c-bed2-e9cf49012e8a",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134414025929660275",
+      "exit_filetime": "134414027244949993",
+      "kernel_time_100ns": "65000000",
+      "user_time_100ns": "71250000"
+    },
+    "reason": "main_exited",
+    "returncode": 1,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 131.54280199995264
+  },
+  "pointer": {
+    "bytes": 1043,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-evaluation522-span25-r01-seq-01\\pointer.archive.json",
+    "sha256": "8dccd698292fc2d69f336667fa877984c2149abfcccb5d8f1f687ff7e50dfd15"
+  },
+  "preparation_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-2243ede5-0632-4b22-b491-7dab55f418a1",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134414012037515749",
+      "exit_filetime": "134414025929328625",
+      "kernel_time_100ns": "80000000",
+      "user_time_100ns": "80937500"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 1389.1915484999772
+  },
+  "seal_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-1a6baf6f-6278-443a-bba1-0f79648895b4",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134414027245196230",
+      "exit_filetime": "134414027893130540",
+      "kernel_time_100ns": "33750000",
+      "user_time_100ns": "34375000"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 64.8227343999315
+  }
+}

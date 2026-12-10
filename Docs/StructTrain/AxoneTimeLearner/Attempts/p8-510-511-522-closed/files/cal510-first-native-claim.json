@@ -1,0 +1,84 @@
+{
+  "Train_reexecution_allowed": false,
+  "attempt_id": "p8-cal505-span25-r01-seq-01",
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21677356508,
+      "reserved_bytes": 8589934592
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-cal505-span25-r01-seq-01",
+      "case_id": "p8cal_span25_r01_same_o7_uniform_managed_seq",
+      "created_utc_unix": 1796909091.2539039,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "8aaabddde0f34e308aa9228247b568fa",
+      "owner_pid_at_reservation": 16772,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "ee8b875b-7e73-4ab5-996d-f3fcb1b5c56b",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 768,
+      "sha256": "cb2f145ffefb939baf31d0bd1a26dd5804c018ef2b0ec091a99e1aadc6c9be77"
+    }
+  },
+  "case_id": "p8cal_span25_r01_same_o7_uniform_managed_seq",
+  "data_inputs": [
+    {
+      "bytes": 36034,
+      "name": "P8_private_train_cal_case",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-scientific495-span25-r01-seq-01\\runtime-case.json",
+      "sha256": "7f59257d3c537c1b59ef84d9e7c46fb16e2421786fc020ddb8daf628078440a9"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    },
+    {
+      "bytes": 537247,
+      "name": "P8_retained_training_physics",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-retained499-training-01\\rest-physics-source.json",
+      "sha256": "0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69"
+    },
+    {
+      "bytes": 20600,
+      "name": "P8_retained_training_report",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal505-span25-r01-seq-01\\original-training-report.json",
+      "sha256": "5990482269179a86b570f3111cd5ab60171a9b2fc87db9980e463eb52ff8bf8a"
+    },
+    {
+      "bytes": 2896,
+      "name": "P8_Cal_continuation_admission",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal505-span25-r01-seq-01\\Cal-only-admission.json",
+      "sha256": "3c7ae9c0ba621db9cc18f2d0c4bb5601dd5f228fcf41cf516254d28d5bbbbea6"
+    }
+  ],
+  "full_P8_accepted": false,
+  "independent_Test_allowed": false,
+  "kind": "axone_P8_Cal_continuation_first_physical_claim",
+  "original_Train_attempt": "p8-scientific495-span25-r01-seq-01",
+  "original_Train_negative_preserved": true,
+  "physical_execution_sha256": "621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8",
+  "producer_root": "b287edfcf5121e741dee9eb99d5c5467e742f853",
+  "rest_physics_source": {
+    "bytes": 537247,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-retained499-training-01\\rest-physics-source.json",
+    "sha256": "0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69"
+  },
+  "runtime_fingerprint": "5636c1f48ad1c0bb33c1a1ce96107134cdba570a7cbe6c3cc8e53e83920d69f5",
+  "schema_version": 1
+}

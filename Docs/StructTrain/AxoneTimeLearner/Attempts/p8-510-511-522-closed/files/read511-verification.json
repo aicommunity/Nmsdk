@@ -1,0 +1,53 @@
+{
+  "Cal_dense_scalars": 22950765,
+  "Cal_reexecuted": false,
+  "Train_reexecuted": false,
+  "actual_export_and_freeze_checked": true,
+  "actual_reconstruction_independently_read": true,
+  "all_Cal_primary_independently_read": true,
+  "calibration": {
+    "complete": true,
+    "final_receiver_fingerprints": {
+      "R01": {
+        "model_sha256": "3f8308a79fc14a48e0b1b8043144163f301a2c74516bc2546158026c2f4307a8",
+        "threshold": 0.054520671118012246
+      }
+    },
+    "full_P8_accepted": false,
+    "full_native_samples": 1530051,
+    "independent_Test_performed": false,
+    "models_executed": false,
+    "only_declared_threshold_parameter_changed": true,
+    "peak_features_retained_instead_of_full_window_history": true,
+    "receivers": 1,
+    "recipient_outcomes": [
+      {
+        "candidate_projection_read": true,
+        "characterization_proposal_independently_recomputed": true,
+        "confirmation_projection_read": true,
+        "proposal_sha256": "cf9df51b096c8184ea5aa32e7db5197061b2cf1f60a76201d123ecc24dae991a",
+        "receiver_id": "R01",
+        "state": "Confirmed",
+        "threshold": 0.054520671118012246
+      }
+    ],
+    "tree_sha256": "0f0abe9196778bb4f93fef2d35efcc51108afd881bface430c586c0e12b330fd",
+    "windows": 51
+  },
+  "closed_provenance_checked": true,
+  "compiler_executed": false,
+  "complete": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "independent_Test_executed": false,
+  "models_executed": false,
+  "native_XML_roundtrip_attested": false,
+  "new_claim_created": false,
+  "producer_bin": "f5268b2a60f81017d350c4392012169e730f85a7",
+  "producer_root": "c40bc350c19ba28b208547184c21db12dce86cdb",
+  "reading": {
+    "bytes": 10648,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-continued-cal511-reading-01\\Cal-reading.json",
+    "sha256": "8c233013e89a4e2243b5c7e3ebca929b9adc460739a390753923c42975c12d97"
+  }
+}
