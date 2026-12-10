@@ -1,0 +1,203 @@
+{
+  "kind": "dendr_timelearner2_primary_frequency_priority_transition",
+  "schema_version": 1,
+  "recorded_at": "2026-12-10T21:34:44.597727+03:00",
+  "preparation": {
+    "kind": "dendr_timelearner2_primary_frequency_priority_preparation",
+    "base_snapshot": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\matrix-manager-20261210-a3",
+    "new_snapshot": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\matrix-manager-20261210-a4",
+    "changed_code_files": [
+      "Scripts/StructTrain/TimeLearner/dendr_finite_matrix_queue.py",
+      "Scripts/StructTrain/TimeLearner/tests/test_dendr_finite_matrix_queue.py"
+    ],
+    "all_other_code_files_byte_identical": true,
+    "code_manifest_sha256": "5633c8265a3dd533acbfe68fd6625b20dfe152bdbdfa895d42ebcdd2827b0cd0",
+    "matrix_conditions": 640,
+    "canonical_comparison_prefix": 160,
+    "next_unbound_conditions": [
+      {
+        "condition_id": "dtl2_branch_span50_c1000pf_ns_canonical_b2048_b",
+        "frequency_hz": 2000,
+        "nominal_span_ms": 50
+      },
+      {
+        "condition_id": "dtl2_branch_span50_c1000pf_ns_canonical_b2048_f",
+        "frequency_hz": 2000,
+        "nominal_span_ms": 50
+      },
+      {
+        "condition_id": "dtl2_branch_span50_c1000pf_ns_canonical_b2048_f1",
+        "frequency_hz": 2000,
+        "nominal_span_ms": 50
+      },
+      {
+        "condition_id": "dtl2_branch_span50_c1000pf_ns_canonical_b2048_f5",
+        "frequency_hz": 2000,
+        "nominal_span_ms": 50
+      },
+      {
+        "condition_id": "dtl2_branch_span50_c1000pf_rs_canonical_b2048_b",
+        "frequency_hz": 2000,
+        "nominal_span_ms": 50
+      },
+      {
+        "condition_id": "dtl2_branch_span50_c1000pf_rs_canonical_b2048_f",
+        "frequency_hz": 2000,
+        "nominal_span_ms": 50
+      },
+      {
+        "condition_id": "dtl2_branch_span50_c1000pf_rs_canonical_b2048_f1",
+        "frequency_hz": 2000,
+        "nominal_span_ms": 50
+      },
+      {
+        "condition_id": "dtl2_branch_span50_c1000pf_rs_canonical_b2048_f5",
+        "frequency_hz": 2000,
+        "nominal_span_ms": 50
+      }
+    ],
+    "existing_running_jobs_unchanged": true,
+    "Native_operations_submitted": 0,
+    "datasdk_files_byte_verified": 652,
+    "source_commit": "6ba8a8c578",
+    "private_snapshot_contracts_passed": 10
+  },
+  "Native_before": {
+    "recorded_at": "2026-12-10T21:30:54.301991+03:00",
+    "Native_handles": [
+      {
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+        "Native_unit": "timelearner-d6e33bdc-4ecd-47ed-9d97-58f42e63feda.service",
+        "Native": {
+          "MainPID": "1001855",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:38:53 MSK",
+          "CPUUsageNSec": "7447294460000",
+          "ActiveState": "active"
+        },
+        "parent": {
+          "MainPID": "1001319",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:38:48 MSK",
+          "CPUUsageNSec": "1666386615000",
+          "ActiveState": "active"
+        },
+        "Native_request_sha256": "a410b727e471a61e6a49f8755f04b21418f57277de8239acd810dd4070345fc6"
+      },
+      {
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f1-f20000-q20261210-a1-elder",
+        "Native_unit": "timelearner-1f058697-e5fb-4f3e-b2dc-c3fda5e66130.service",
+        "Native": {
+          "MainPID": "80219",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:41:23 MSK",
+          "CPUUsageNSec": "6936047508000",
+          "ActiveState": "active"
+        },
+        "parent": {
+          "MainPID": "79990",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:41:19 MSK",
+          "CPUUsageNSec": "1210632753000",
+          "ActiveState": "active"
+        },
+        "Native_request_sha256": "9e81bf88ede71c43595b9b790be5bc8fd7a8a7d2daa71cfd1628c5f2e6f7a76e"
+      },
+      {
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_b-f20000-q20261210-a1-m40",
+        "Native_unit": "timelearner-f5850011-134b-49a6-adfb-d5eaee2e12b7.service",
+        "Native": {
+          "MainPID": "1046168",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:38:50 MSK",
+          "CPUUsageNSec": "7057683193000",
+          "ActiveState": "active"
+        },
+        "parent": {
+          "MainPID": "1045909",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:38:46 MSK",
+          "CPUUsageNSec": "1109492443000",
+          "ActiveState": "active"
+        },
+        "Native_request_sha256": "be7c812277715f7dd6bb6616ab2f8706120550f5a14021b1346280c28968c921"
+      }
+    ]
+  },
+  "Native_after": {
+    "recorded_at": "2026-12-10T21:34:01.001173+03:00",
+    "Native_handles": [
+      {
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+        "Native_unit": "timelearner-d6e33bdc-4ecd-47ed-9d97-58f42e63feda.service",
+        "Native": {
+          "MainPID": "1001855",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:38:53 MSK",
+          "CPUUsageNSec": "7652778497000",
+          "ActiveState": "active"
+        },
+        "parent": {
+          "MainPID": "1001319",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:38:48 MSK",
+          "CPUUsageNSec": "1713035041000",
+          "ActiveState": "active"
+        },
+        "Native_request_sha256": "a410b727e471a61e6a49f8755f04b21418f57277de8239acd810dd4070345fc6"
+      },
+      {
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f1-f20000-q20261210-a1-elder",
+        "Native_unit": "timelearner-1f058697-e5fb-4f3e-b2dc-c3fda5e66130.service",
+        "Native": {
+          "MainPID": "80219",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:41:23 MSK",
+          "CPUUsageNSec": "7131831955000",
+          "ActiveState": "active"
+        },
+        "parent": {
+          "MainPID": "79990",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:41:19 MSK",
+          "CPUUsageNSec": "1246212969000",
+          "ActiveState": "active"
+        },
+        "Native_request_sha256": "9e81bf88ede71c43595b9b790be5bc8fd7a8a7d2daa71cfd1628c5f2e6f7a76e"
+      },
+      {
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_b-f20000-q20261210-a1-m40",
+        "Native_unit": "timelearner-f5850011-134b-49a6-adfb-d5eaee2e12b7.service",
+        "Native": {
+          "MainPID": "1046168",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:38:50 MSK",
+          "CPUUsageNSec": "7252269242000",
+          "ActiveState": "active"
+        },
+        "parent": {
+          "MainPID": "1045909",
+          "ExecMainStartTimestamp": "Thu 2026-12-10 19:38:46 MSK",
+          "CPUUsageNSec": "1139717464000",
+          "ActiveState": "active"
+        },
+        "Native_request_sha256": "be7c812277715f7dd6bb6616ab2f8706120550f5a14021b1346280c28968c921"
+      }
+    ],
+    "all_three_Native_and_parent_PIDs_and_requests_unchanged": true
+  },
+  "qualification": {
+    "kind": "dendr_timelearner2_matrix_manager_metadata_qualification",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "known_jobs": 55,
+    "completed_Trains": 26,
+    "completed_Cals": 26,
+    "live_jobs": [
+      "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_b-f20000-q20261210-a1-m40",
+      "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+      "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f1-f20000-q20261210-a1-elder"
+    ],
+    "scientific_operations_submitted": 0,
+    "all_640_declarations_checked": true,
+    "Test_launched": false
+  },
+  "previous_manager_pid": 24952,
+  "previous_manager_gracefully_exited": true,
+  "new_manager_pid": 572,
+  "new_manager_snapshot": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\matrix-manager-20261210-a4",
+  "scientific_requests_or_runtime_changed": false,
+  "scientific_technical_retry_consumed": false,
+  "Test_launched": false,
+  "goal_complete": false
+}

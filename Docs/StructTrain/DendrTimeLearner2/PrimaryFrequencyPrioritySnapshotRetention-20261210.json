@@ -1,0 +1,70 @@
+{
+  "kind": "dendr_timelearner2_frozen_management_snapshot_retention",
+  "snapshot": "matrix-manager-20261210-a4",
+  "reference": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 3,
+    "study_id": "dendr-timelearner2",
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "object": "objects/sha256/7c/7c7d15dce89a8c6d5d92bae100766dbca27a11781713663c8429394dde9e408b",
+    "sha256": "7c7d15dce89a8c6d5d92bae100766dbca27a11781713663c8429394dde9e408b",
+    "bytes": 4880625
+  },
+  "files": 1899,
+  "code_manifest_sha256": "5633c8265a3dd533acbfe68fd6625b20dfe152bdbdfa895d42ebcdd2827b0cd0",
+  "replication": {
+    "kind": "dendr_timelearner2_case_replication",
+    "schema_version": 1,
+    "job_id": "primary-frequency-priority-transition-20261210-a1",
+    "unique_objects": 3,
+    "bytes": 4892616,
+    "objects": [
+      {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/7c/7c7d15dce89a8c6d5d92bae100766dbca27a11781713663c8429394dde9e408b",
+        "sha256": "7c7d15dce89a8c6d5d92bae100766dbca27a11781713663c8429394dde9e408b",
+        "bytes": 4880625
+      },
+      {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/0d/0d7b18eb36dfab32eb3b667c4c8c115736bc9b4d2d0d3d5c79a379a571a815b5",
+        "sha256": "0d7b18eb36dfab32eb3b667c4c8c115736bc9b4d2d0d3d5c79a379a571a815b5",
+        "bytes": 4058
+      },
+      {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/f5/f5c0f4e5612bf5fddbf4cbb23bfcb87ea2b3aaefd02897419c1fcb2ea72d17ac",
+        "sha256": "f5c0f4e5612bf5fddbf4cbb23bfcb87ea2b3aaefd02897419c1fcb2ea72d17ac",
+        "bytes": 7933
+      }
+    ],
+    "source_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+    "all_sources_preserved": true,
+    "source_files_deleted": 0,
+    "transfer_host": "10.245.1.14",
+    "scientific_DATA_readers_executed": 0,
+    "native_calls": 0,
+    "status": "verified",
+    "target_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+    "all_destinations_verified": true,
+    "sidecars": [
+      "runs/primary-frequency-priority-transition-20261210-a1/management-snapshot.zip.archive.json",
+      "runs/primary-frequency-priority-transition-20261210-a1/protocol.archive.json",
+      "runs/primary-frequency-priority-transition-20261210-a1/transition.archive.json"
+    ],
+    "exact_control_files": [
+      "management-snapshot.zip"
+    ],
+    "replica_reserve_bytes_accounted": 103079215104
+  },
+  "native_calls": 0
+}
