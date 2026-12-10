@@ -1,0 +1,285 @@
+{
+  "actual_native_frame_controls_rejected": [
+    "time",
+    "soma",
+    "lt_potential"
+  ],
+  "actual_threshold": 1.0,
+  "characterization_feature": {
+    "path": "$.LTZone.Potential",
+    "revision": "a6689899384b47657de3ad067e4e115625cfc5772361836ca190997c6a667306",
+    "row": {
+      "begin": 0,
+      "end": 1.5,
+      "label": "target",
+      "maximum_full": 0.0588453046633281,
+      "maximum_inside": 0.0588453046633281,
+      "maximum_outside": 0.015143701801666631,
+      "observation_sha256": "c303b6895c4f2f8d8d5b9380899003219f0b40567f483e1b61fee3343e821254",
+      "pattern_hash": "04bf9db8ace96d59b5b5276ba4ba6e490360877c516c66bbedcdb6933ee88935",
+      "response_begin": 0.02555,
+      "response_end": 1.5,
+      "run_id": "P8_scientific_Cal/Characterization/R01",
+      "sample_id": "matrix_7",
+      "trial_id": "window0"
+    },
+    "zone_class": "AxoneReceiverKernel_independent_c25pf_LTZone"
+  },
+  "complete": true,
+  "dense": {
+    "begin": 0.0,
+    "classification_evaluated": false,
+    "complete": true,
+    "end": 1.5,
+    "every_dense_scalar_read": true,
+    "every_native_frame_compared": true,
+    "framed_verification": {
+      "frame_count": 80,
+      "raw_bytes": 5189643,
+      "stored_bytes": 237018,
+      "verified": true
+    },
+    "full_P8_accepted": false,
+    "model_executed_by_reader": false,
+    "potential_units": "arbitrary_model_units",
+    "receivers": [
+      {
+        "lt_input_max": 0.0588453046633281,
+        "lt_input_min": 0.0,
+        "lt_potential_max": 0.0588453046633281,
+        "lt_potential_min": 0.0,
+        "lt_zone_output_events": [],
+        "neuron_events": [],
+        "receiver_id": "R01",
+        "terminal_events": [
+          [
+            {
+              "end_tick": 697,
+              "onset_tick": 673,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1114,
+              "onset_tick": 1090,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1187,
+              "onset_tick": 1161,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1255,
+              "onset_tick": 1228,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          [
+            {
+              "end_tick": 280,
+              "onset_tick": 256,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 697,
+              "onset_tick": 673,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 770,
+              "onset_tick": 744,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 838,
+              "onset_tick": 811,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          [
+            {
+              "end_tick": 210,
+              "onset_tick": 186,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 627,
+              "onset_tick": 603,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 700,
+              "onset_tick": 674,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 768,
+              "onset_tick": 741,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          [
+            {
+              "end_tick": 143,
+              "onset_tick": 119,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 560,
+              "onset_tick": 536,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 633,
+              "onset_tick": 607,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 701,
+              "onset_tick": 674,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ]
+        ]
+      }
+    ],
+    "samples": 30001,
+    "scalars": 450015,
+    "source_events": [
+      {
+        "end_tick": 31,
+        "onset_tick": 11,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 448,
+        "onset_tick": 428,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 489,
+        "onset_tick": 469,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 531,
+        "onset_tick": 511,
+        "peak": 1.0,
+        "right_censored": false
+      }
+    ]
+  },
+  "immutable_inputs": {
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalContinuation\\cal-window0.json.zlib": {
+      "bytes": 369,
+      "sha256": "934496830d141d20505892ae4f4a423d16179ec2dbbdde6aaee921ce90b8143b"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalContinuation\\cal0.csv.qcf": {
+      "bytes": 237018,
+      "sha256": "8525c456de1fea5651e3b8536fd41992ddb98a0277a8c6e07df6c96bd77e27a9"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalStore\\3927815db23f8eaacadc72a829d1c17e80573d7b6a0571f6a6873c722b6809fb\\0.receiver.json.z": {
+      "bytes": 145087,
+      "sha256": "22a41c451743ce2ffa9cf15ebe41f99a76217844d074e1f139a16e2302406663"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalStore\\3927815db23f8eaacadc72a829d1c17e80573d7b6a0571f6a6873c722b6809fb\\joint.json.z": {
+      "bytes": 9615,
+      "sha256": "bc0569474e7f3904d29804c4a311b17b1bd2f04cc804b68ad1c3ff9925508ce0"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalStore\\3927815db23f8eaacadc72a829d1c17e80573d7b6a0571f6a6873c722b6809fb\\manifest.json": {
+      "bytes": 1025,
+      "sha256": "3927815db23f8eaacadc72a829d1c17e80573d7b6a0571f6a6873c722b6809fb"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalStore\\declaration-657ddcb8fed1dda8500d6e4a607cb10389bdc24da1bc1784c9c3ce5ce3707cc2.json": {
+      "bytes": 545,
+      "sha256": "657ddcb8fed1dda8500d6e4a607cb10389bdc24da1bc1784c9c3ce5ce3707cc2"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalStore\\store.json": {
+      "bytes": 282,
+      "sha256": "ee5a8c4b8da75d87af24c66e650b76540f4d084c7c0ecb1e299bf841e5cb4e4e"
+    }
+  },
+  "source_runtime_fingerprint": "8ac2cb1013b10420c77243cd03cf9a247dc2a78023e245abd6a21c7956ddb610",
+  "storage": {
+    "calibration_loadable": true,
+    "classification_evaluated": false,
+    "complete": true,
+    "compressed_member_bytes": 154702,
+    "full_P8_accepted": false,
+    "members_read": 2,
+    "models_executed": false,
+    "ordinal": 0,
+    "phase": "Characterization",
+    "physical": {
+      "complete": true,
+      "declaration_capture_order_attested": false,
+      "full_native_frames_read": 30001,
+      "physical_binding_complete": true,
+      "physical_neuron_events_reconstructed_from_samples": false,
+      "physical_ownership_attested": false,
+      "receivers": {
+        "R01": {
+          "begin": 0.0,
+          "classification_evaluated": false,
+          "complete": true,
+          "composite_revision_bound_to_persisted_images": true,
+          "end": 1.5,
+          "frequency_hz": 20000.0,
+          "model_executed_by_reader": false,
+          "model_sha256": "a6689899384b47657de3ad067e4e115625cfc5772361836ca190997c6a667306",
+          "native_spike_times": [],
+          "native_stimulus_times": [
+            0.00055,
+            0.0214,
+            0.02345,
+            0.02555
+          ],
+          "observation_sha256": "c303b6895c4f2f8d8d5b9380899003219f0b40567f483e1b61fee3343e821254",
+          "output_onset_ticks": [],
+          "physical_neuron_events": 0,
+          "physical_receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+          "potential_units": "arbitrary_model_units",
+          "samples": 30001,
+          "soma_channels": 4,
+          "source_ticks": [
+            11,
+            428,
+            469,
+            511
+          ],
+          "terminal_events": 16,
+          "threshold_potential_max": 0.0588453046633281,
+          "threshold_potential_min": 0.0,
+          "threshold_selected": false
+        }
+      },
+      "shared_samples": 30001,
+      "terminal_events_reconstructed_from_samples": false,
+      "tree_sha256": "0f0abe9196778bb4f93fef2d35efcc51108afd881bface430c586c0e12b330fd"
+    },
+    "reference": "3927815db23f8eaacadc72a829d1c17e80573d7b6a0571f6a6873c722b6809fb",
+    "storage_file_audit_complete": true,
+    "threshold_selected": false,
+    "uncompressed_member_bytes": 7006795
+  },
+  "whole_Cal_accepted": false
+}
