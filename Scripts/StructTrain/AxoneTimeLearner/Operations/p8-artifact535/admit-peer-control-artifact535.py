@@ -117,6 +117,13 @@ def audit(own,policy,context):
         proof['old_objects_recompiled'] is proof['models_executed'] is proof['test_bodies_executed'] is proof['numerical_equivalence_attested'] is False,
         'actual534_complete_compile_and_link_scope')
     protected={str(BUILD/'verification.json'):record(BUILD/'verification.json'),str(BUILD/'owner.json'):record(BUILD/'owner.json')}
+    for name in ('materialized-source.json','retained-source-inputs.json','protected-scientific-runtime.json','build-plan.json',
+        'peer-numerical-object.json','peer-numerical-compile-result.json','native-dependencies.json','consumed-header-inputs.json',
+        'native-consumed-headers.json','link-inputs.rsp','link-result.json','linked-executable.json','linked-inventory.json',
+        'linked-tests-result.json','linked-tests.stdout.log','compiler-auxiliary-lifecycle.json'):
+        protected[str(BUILD/name)]=record(BUILD/name)
+    for name in ('result.json','owned-process.json','request.json','limits-before-exec.json','limits-after.json'):
+        protected[str(BUILD_JOB/name)]=record(BUILD_JOB/name)
     original=read(BASE/'materialized-source.json',8*MIB);materialized=read(BUILD/'materialized-source.json',8*MIB)
     need(len(original)==647 and len(materialized)==648 and set(materialized)==set(original)|{TEST} and
         all(materialized[k]==v for k,v in original.items()),'exact647_retained_plus_one_added_source')
