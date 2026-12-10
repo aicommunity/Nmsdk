@@ -6,6 +6,8 @@
 #include "TimeLearner/AxoneArborInterleavedTraining.h"
 #include "TimeLearner/AxoneArborThresholdCalibration.h"
 #include "TimeLearner/AxoneArborObservationStore.h"
+#include <cstdint>
+#include <cstring>
 
 namespace {
 using namespace NmsdkTests::P8Scientific;
@@ -147,6 +149,84 @@ protected:
         const auto report=calibration.Report();files->Json("calibration-report.json",report);files->Json("calibration-store.json",store.Report());
         Require(calibration.Done()&&report["state"]==QJsonValue("Finished"),"p8_science_terminal_Cal_required");return report;
     }
+    void Export(const QJsonObject& report,QJsonObject summary){
+        Reset(arbor,false);const auto fingerprints=Fingerprints(arbor);
+        const auto archive=NmsdkTools::ExportAxoneArborArchive(arbor,QJsonObject{{"run_id",condition["id"]}});
+        const auto archiveRecord=files->Json("frozen-archive.json",archive);const auto calibrationRecord=files->Json("frozen-calibration-report.json",report);
+        const QJsonObject manifest{{"kind","axone_p8_actual_post_Cal_export"},{"schema_version",1},{"case_id",condition["id"]},
+            {"case_sha256",NmsdkTools::CanonicalModelDataSha256(condition)},
+            {"archive",archiveRecord},{"archive_sha256",archive["sha256"]},{"calibration_report",calibrationRecord},
+            {"fingerprints",fingerprints},{"training_report_sha256",NmsdkTools::CanonicalModelDataSha256(trainingReport)}};
+        files->Json("export-manifest.json",manifest,false);QJsonArray recipients;const auto expected=fingerprints["recipients"].toArray(),states=report["recipients"].toArray(),targets=binding["receiver_targets"].toArray();
+        Require(expected.size()==states.size()&&expected.size()==targets.size(),"p8_science_frozen_roster");
+        for(int i=0;i<expected.size();++i){auto row=expected[i].toObject();Require(states[i].toObject()["receiver_id"]==row["receiver_id"]&&targets[i].toObject()["receiver_id"]==row["receiver_id"],"p8_science_frozen_recipient_order");
+            row["target_sample_id"]=targets[i].toObject()["target_sample_id"];row["calibration_state"]=states[i].toObject()["state"];recipients.append(row);}
+        const QJsonObject freeze{{"kind","axone_p8_external_evaluation_freeze"},{"schema_version",1},{"run_id",condition["id"]},
+            {"source_evaluation_record",condition["source_evaluation_record"]},{"export_manifest_sha256",NmsdkTools::CanonicalModelDataSha256(manifest)},
+            {"calibration_report_sha256",NmsdkTools::CanonicalModelDataSha256(report)},{"tree_sha256",fingerprints["tree_sha256"]},
+            {"source_model_sha256",fingerprints["source_model_sha256"]},{"bindings_sha256",fingerprints["bindings_sha256"]},{"recipients",recipients}};
+        files->Json("evaluation-freeze.json",freeze,false);Require(Fingerprints(arbor)==fingerprints,"p8_science_export_changed_live_physics");
+        summary["complete"]=true;summary["case_id"]=condition["id"];summary["training_windows"]=int(windows);summary["calibration"]=report;
+        summary["export_manifest_sha256"]=NmsdkTools::CanonicalModelDataSha256(manifest);files->Finish(summary);
+    }
+    QJsonObject RestoreRetained(){
+        // Authority comes from a distinct Cal-only resource/primary admission.
+        // The original Train case is read verbatim, never executed again.
+        const auto admission=JsonInput("P8_Cal_continuation_admission");
+        Require(admission["kind"]==QJsonValue("axone_p8_Cal_continuation_runtime_admission")&&admission["schema_version"]==QJsonValue(1)&&
+            admission["Train_reexecution_allowed"]==QJsonValue(false)&&admission["Cal_execution_allowed"]==QJsonValue(true)&&
+            admission["independent_Test_allowed"]==QJsonValue(false),"p8_science_explicit_Cal_only_admission");
+        const auto raw=Read(Input("P8_retained_training_physics"),128*1024*1024);
+        const auto sourceRecord=admission["rest_physics_source"].toObject();
+        Require(sourceRecord["bytes"].toDouble()==double(raw.size())&&sourceRecord["sha256"]==QJsonValue(Sha(raw)),"p8_science_bound_retained_physics_bytes");
+        const auto saved=ParseStrictNativeJsonBytes(raw,128*1024*1024);
+        Require(saved["kind"]==QJsonValue("axone_p8_retained_training_rest_physics_source")&&saved["schema_version"]==QJsonValue(1)&&
+            saved["dynamic_checkpoint"]==QJsonValue(false)&&saved["actual_native_archive"]==QJsonValue(false)&&
+            saved["Train_reexecution_allowed"]==QJsonValue(false)&&saved["Cal_continuation_execution_admitted"]==QJsonValue(false)&&
+            saved["requires_fresh_empty_owner"]==QJsonValue(true)&&saved["requires_exact_all_physical_images_before_Cal"]==QJsonValue(true),
+            "p8_science_explicit_retained_rest_scope");
+        Load();Require(saved["original_case_id"]==condition["id"]&&admission["original_case_id"]==condition["id"]&&
+            saved["original_case_record"]==admission["original_case_record"]&&
+            saved["independent_training_reading"]==admission["independent_training_reading"]&&
+            saved["original_sealed_pointer"]==admission["original_sealed_pointer"],"p8_science_bound_original_training_lineage");
+        const auto originalCase=Read(Input("P8_private_train_cal_case"));const auto caseRecord=saved["original_case_record"].toObject();
+        Require(caseRecord["bytes"].toDouble()==double(originalCase.size())&&caseRecord["sha256"]==QJsonValue(Sha(originalCase)),"p8_science_exact_original_case_bytes");
+        trainingReport=JsonInput("P8_retained_training_report",128*1024*1024);
+        Require(trainingReport["kind"]==QJsonValue("axone_arbor_managed_sequential_training")&&trainingReport["sessions_complete"]==QJsonValue(true)&&
+            NmsdkTools::CanonicalModelDataSha256(trainingReport)==admission["training_report_sha256"].toString(),"p8_science_actual_original_training_report");
+        const auto image=saved["final_tree_identity"].toObject();const auto nodes=image["model"].toObject()["nodes"].toArray();
+        const auto marker=model->OperationFailureSequence();
+        for(const auto& receiver:arbor.receivers)for(const auto& path:receiver.paths){
+            auto leaf=dynamic_pointer_cast<NAxoneChainAndDelay>(arbor.tree->GetPortComponent(path.port));Require(bool(leaf),"p8_science_retained_private_leaf");
+            const auto wanted=QString::fromStdString("$."+leaf->GetName()+".Delay1");QJsonObject parameter;unsigned found=0;
+            for(const auto& row:nodes){const auto node=row.toObject();if(node["path"]==QJsonValue(wanted)){++found;parameter=node["parameters"].toObject()["DelayTime"].toObject();}}
+            const auto data=parameter["data"].toObject();const auto bits=data["value"].toString();bool ok=false;
+            const std::uint64_t encoded=bits.toULongLong(&ok,16);double seconds=0.;static_assert(sizeof(seconds)==sizeof(encoded));std::memcpy(&seconds,&encoded,sizeof(seconds));
+            Require(found==1&&parameter["binding"]==QJsonValue(false)&&data["type"]==QJsonValue("binary64")&&bits.size()==16&&ok&&
+                std::isfinite(seconds)&&std::floor(seconds*20000)>=1&&std::floor(seconds*20000)<=12000,"p8_science_retained_binary64_delay");
+            auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);Require(bool(delay),"p8_science_retained_delay_component");
+            delay->DelayTime=seconds;Require(delay->Build(),"p8_science_retained_delay_build");
+        }
+        model->Init();Reset(arbor,false);NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+        const auto actual=Fingerprints(arbor);Require(actual==saved["fingerprints"].toObject()&&
+            NmsdkTools::InspectAxoneArborBindings(arbor)==saved["bindings"].toObject(),"p8_science_retained_all_fingerprints_and_bindings");
+        const auto generator=arbor.dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
+        const auto actualTree=NmsdkTools::IdentifyModel(arbor.tree.Get(),{{&generator->Output,"source"}});
+        Require(actualTree==image&&NmsdkTools::CanonicalModelDataSha256(saved["source_profile"])==actual["source_model_sha256"].toString(),
+            "p8_science_retained_full_tree_and_source_image");
+        const auto receivers=saved["receivers"].toArray();Require(receivers.size()==int(arbor.receivers.size()),"p8_science_retained_complete_roster");
+        for(unsigned i=0;i<arbor.receivers.size();++i){const auto& own=arbor.receivers[i];const auto row=receivers[int(i)].toObject();NmsdkTools::ModelBoundarySources ports;
+            for(const auto& path:own.paths)ports[&arbor.tree->GetPortComponent(path.port)->Output]=QString::fromStdString(path.id);
+            Require(row["receiver_id"]==QJsonValue(QString::fromStdString(own.id))&&
+                NmsdkTools::IdentifyModel(own.receiver.Get(),ports)==row["model"].toObject(),"p8_science_retained_each_full_receiver_image");}
+        const auto archive=NmsdkTools::ExportAxoneArborArchive(arbor,QJsonObject{{"run_id",condition["id"]},{"role","retained_Train_rest_reconstruction"}});
+        const auto archiveRecord=files->Json("pre-Cal-archive.json",archive);
+        QJsonObject report{{"kind","axone_p8_actual_retained_Train_reconstruction"},{"schema_version",1},{"case_id",condition["id"]},
+            {"source",sourceRecord},{"fingerprints",actual},{"full_tree_image_matches",true},{"all_full_receiver_images_match",true},
+            {"bindings_match",true},{"physical_calculations_before_Cal",0},{"Train_reexecuted",false},{"dynamic_checkpoint",false},
+            {"pre_Cal_archive",archiveRecord},{"pre_Cal_archive_sha256",archive["sha256"]},{"admission",admission},{"full_P8_accepted",false}};
+        files->Json("reconstruction.json",report);return report;
+    }
 };
 TEST_F(AxoneP8ScientificTrainCal, BuildsSymmetricM4ArborWithoutCalculations){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificBuild");
@@ -165,24 +245,17 @@ TEST_F(AxoneP8ScientificTrainCal, ExecutesPublishedTrainingAndJointCalibration){
     QJsonObject summary{{"kind","axone_p8_private_training_calibration_run"},{"schema_version",1},{"complete",false},{"scientific_P8_complete",false},{"independent_Test_executed",false}};
     try{
         Load();files->Json("case.json",condition,false);files->Json("initial-fingerprints.json",Fingerprints(arbor));
-        Train();const auto report=Calibrate();Reset(arbor,false);
-        const auto fingerprints=Fingerprints(arbor);const auto archive=NmsdkTools::ExportAxoneArborArchive(arbor,QJsonObject{{"run_id",condition["id"]}});
-        const auto archiveRecord=files->Json("frozen-archive.json",archive);const auto calibrationRecord=files->Json("frozen-calibration-report.json",report);
-        const QJsonObject manifest{{"kind","axone_p8_actual_post_Cal_export"},{"schema_version",1},{"case_id",condition["id"]},
-            {"case_sha256",NmsdkTools::CanonicalModelDataSha256(condition)},
-            {"archive",archiveRecord},{"archive_sha256",archive["sha256"]},{"calibration_report",calibrationRecord},
-            {"fingerprints",fingerprints},{"training_report_sha256",NmsdkTools::CanonicalModelDataSha256(trainingReport)}};
-        files->Json("export-manifest.json",manifest,false);QJsonArray recipients;const auto expected=fingerprints["recipients"].toArray(),states=report["recipients"].toArray(),targets=binding["receiver_targets"].toArray();
-        Require(expected.size()==states.size()&&expected.size()==targets.size(),"p8_science_frozen_roster");
-        for(int i=0;i<expected.size();++i){auto row=expected[i].toObject();Require(states[i].toObject()["receiver_id"]==row["receiver_id"]&&targets[i].toObject()["receiver_id"]==row["receiver_id"],"p8_science_frozen_recipient_order");
-            row["target_sample_id"]=targets[i].toObject()["target_sample_id"];row["calibration_state"]=states[i].toObject()["state"];recipients.append(row);}
-        const QJsonObject freeze{{"kind","axone_p8_external_evaluation_freeze"},{"schema_version",1},{"run_id",condition["id"]},
-            {"source_evaluation_record",condition["source_evaluation_record"]},{"export_manifest_sha256",NmsdkTools::CanonicalModelDataSha256(manifest)},
-            {"calibration_report_sha256",NmsdkTools::CanonicalModelDataSha256(report)},{"tree_sha256",fingerprints["tree_sha256"]},
-            {"source_model_sha256",fingerprints["source_model_sha256"]},{"bindings_sha256",fingerprints["bindings_sha256"]},{"recipients",recipients}};
-        files->Json("evaluation-freeze.json",freeze,false);Require(Fingerprints(arbor)==fingerprints,"p8_science_export_changed_live_physics");
-        summary["complete"]=true;summary["case_id"]=condition["id"];summary["training_windows"]=int(windows);summary["calibration"]=report;
-        summary["export_manifest_sha256"]=NmsdkTools::CanonicalModelDataSha256(manifest);files->Finish(summary);
+        Train();Reset(arbor,false);const auto report=Calibrate();Export(report,summary);
     }catch(const std::exception& e){summary["error"]=QString::fromUtf8(e.what());summary["training_report"]=trainingReport;files->Finish(summary);throw;}
+}
+TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);
+    QJsonObject summary{{"kind","axone_p8_retained_training_Cal_continuation"},{"schema_version",1},{"complete",false},
+        {"scientific_P8_complete",false},{"independent_Test_executed",false},{"Train_reexecuted",false}};
+    try{
+        summary["reconstruction"]=RestoreRetained();files->Json("case.json",condition,false);
+        files->Json("initial-fingerprints.json",Fingerprints(arbor));files->Json("training-report.json",trainingReport);
+        Reset(arbor,false);const auto report=Calibrate();Export(report,summary);
+    }catch(const std::exception& e){summary["error"]=QString::fromUtf8(e.what());files->Finish(summary);throw;}
 }
 }
