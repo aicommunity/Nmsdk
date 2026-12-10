@@ -1,0 +1,92 @@
+{
+  "kind": "axone_P8_dense496_source",
+  "schema_version": 1,
+  "root_commit": "4976423141b08a741d6a1e03dfe5e01c2d7a365a",
+  "bin_commit": "f45c5f60d6f3e7258a7cd0ae114c528994ac173b",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-dense496-window-qualification-v1.json",
+  "files": [
+    {
+      "sha256": "092b33145d126d3a5d007acca0544ecb009aeeb638bcb60e1f3edde3b1f5459d",
+      "bytes": 13287,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-dense496/qualify-dense-window496.py",
+      "name": "qualify-dense-window496.py"
+    },
+    {
+      "sha256": "0ffaf12a7c73197d9bcec5efe054803641640fc0511f12809b78c54356b19f5f",
+      "bytes": 6915,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_dense_reading.py",
+      "name": "p8_scientific_dense_reading.py"
+    },
+    {
+      "sha256": "a96401bce0a68df011e39689ef3e9aa01cff4a84667cbbba986ae2686f26dca5",
+      "bytes": 5318,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/framed_artifacts.py",
+      "name": "framed_artifacts.py"
+    },
+    {
+      "sha256": "06d87d5507f83ed023244ab98e579a414fd1ab1e40ff3313fa8d22064de2c41c",
+      "bytes": 9133,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/joint_calibration_observation.py",
+      "name": "joint_calibration_observation.py"
+    },
+    {
+      "sha256": "a65149f564275ee50c00e4cb15d4ea07b3bb445c5be293ed9cfddf893b56ff67",
+      "bytes": 17566,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/durable_arbor_store_reading.py",
+      "name": "durable_arbor_store_reading.py"
+    },
+    {
+      "sha256": "47d62aed57c93f8bbb9976e968cb849021a142c7380bf6d5ed84ddb2bc210a9e",
+      "bytes": 46058,
+      "workspace_path": "Scripts/StructTrain/TimeLearner/native_evidence.py",
+      "name": "native_evidence.py"
+    },
+    {
+      "sha256": "890443bdcd8199c943a68aa5e1c49449410c6e2d7b273a8fa1c49837eb709259",
+      "bytes": 9738,
+      "workspace_path": "Scripts/StructTrain/TimeLearner/probe_diagnostics.py",
+      "name": "probe_diagnostics.py"
+    },
+    {
+      "sha256": "d09cee240b12c3b0989ffc33b5a4443f1dfcb4d081f668c1a52c251675f8714d",
+      "bytes": 1811,
+      "workspace_path": "Scripts/StructTrain/TimeLearner/model_identity.py",
+      "name": "model_identity.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 79889,
+      "sha256": "22ec44683028d96a912def60bc056deee7dd681dfb1001b8517ff9498bd068d8",
+      "finite_named_files": 9,
+      "descendant_trees": 6,
+      "objects": 17,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20971,
+      "sha256": "e041d80cc83aa1134c8953f0ea969a0e5e888eff56f049a250055dbe64b44bd5",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "092b33145d126d3a5d007acca0544ecb009aeeb638bcb60e1f3edde3b1f5459d",
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-dense-window496.py",
+    "bytes": 13287
+  }
+}
