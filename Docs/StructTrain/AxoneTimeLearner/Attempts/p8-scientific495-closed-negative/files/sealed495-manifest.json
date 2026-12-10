@@ -1,0 +1,332 @@
+{
+  "kind": "axone_server15_attempt_manifest",
+  "schema_version": 1,
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "volume_serial": "CC129017",
+  "attempt_relative": "NativeChecks/p8-scientific495-span25-r01-seq-01",
+  "status": {
+    "role": "native",
+    "process_closure": "bound_windows_job_closed",
+    "process_evidence": {
+      "execution": "process_error",
+      "validity": "valid",
+      "runtime_provenance": "loaded_files_captured",
+      "cooperative_capture": "completed"
+    },
+    "complete": true,
+    "validity": "valid",
+    "assertion_status": "failed",
+    "native_checks_passed": false,
+    "scientific_verdict": null
+  },
+  "files": {
+    "aggregate-resource-preflight.json": {
+      "bytes": 225,
+      "sha256": "c3995a7d0a13c772dc6c85ca05d0d0a16870e2600c1e6539283c64b5ecaab9ad"
+    },
+    "execution-bounded_windows_job_membership.py": {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    "execution-protocol.json": {
+      "bytes": 1300,
+      "sha256": "1e3f3c9c871d8e656dd3cea1e7d8dcec8ceffa90ca287c1e3b54222698f12d53"
+    },
+    "execution-run-first-traincal495.py": {
+      "bytes": 18302,
+      "sha256": "b9d42fd9ee07e1da81c175c98cddcd81b680eb67d67bfc313a5a2d356a3e2529"
+    },
+    "execution-source.json": {
+      "bytes": 1795,
+      "sha256": "31a9bcd071533a86c2ecb96b5acb2df446d4420b1b6cef934f0ee1742053596a"
+    },
+    "first-native-claim.json": {
+      "bytes": 2599,
+      "sha256": "0a61045c0e5e715ca75bfc897b398a2b472bc6779f60d8679a527ba43cc50231"
+    },
+    "gate-specification.json": {
+      "bytes": 1279,
+      "sha256": "a55560ae80c5cd690aee1563f66e9454c456deea01e0bcf5e3310ea6d8302757"
+    },
+    "native-gate/data-inputs-after.json": {
+      "bytes": 1487,
+      "sha256": "35b47fcb69b48f2a577a63624afd1b9b7feb6f9921c23b048af58bb3e5ae202b"
+    },
+    "native-gate/data-inputs-before.json": {
+      "bytes": 1487,
+      "sha256": "35b47fcb69b48f2a577a63624afd1b9b7feb6f9921c23b048af58bb3e5ae202b"
+    },
+    "native-gate/native/P8ScientificCalStore/store.json": {
+      "bytes": 282,
+      "sha256": "ee5a8c4b8da75d87af24c66e650b76540f4d084c7c0ecb1e299bf841e5cb4e4e"
+    },
+    "native-gate/native/P8ScientificTrainCal/case.json": {
+      "bytes": 46168,
+      "sha256": "f42073e43b65985e60852d7f9c16bda3554dfdcf0f5cd17a19179649f01981a4"
+    },
+    "native-gate/native/P8ScientificTrainCal/initial-fingerprints.json.zlib": {
+      "bytes": 296,
+      "sha256": "aa49338821af77f356dbab411d932bfab4c131be9bdf74b0dc6013c5b154adfb"
+    },
+    "native-gate/native/P8ScientificTrainCal/joint0.csv.qcf": {
+      "bytes": 237018,
+      "sha256": "8525c456de1fea5651e3b8536fd41992ddb98a0277a8c6e07df6c96bd77e27a9"
+    },
+    "native-gate/native/P8ScientificTrainCal/joint0.json.zlib": {
+      "bytes": 40626,
+      "sha256": "b8fb75f65a41647a59c4b103bbf93a7f2521ab7352bc8b82c57d7b732357de0a"
+    },
+    "native-gate/native/P8ScientificTrainCal/study.json": {
+      "bytes": 42412,
+      "sha256": "9fec413234be64f0dc5601fdfafdca189541cd410e2c634b3d7d41eb68b5d4e9"
+    },
+    "native-gate/native/P8ScientificTrainCal/train0.csv.qcf": {
+      "bytes": 194127,
+      "sha256": "54c80eb328f9ee5616640c4167f9b8ca55fc41687e5ceab228d79227f0f0506d"
+    },
+    "native-gate/native/P8ScientificTrainCal/train0.json.zlib": {
+      "bytes": 22392,
+      "sha256": "9d17fd34bb20214b937f7d4b250e5126fc28d7b0e10d24b7f9cd2b7c168cdf69"
+    },
+    "native-gate/native/P8ScientificTrainCal/train1.csv.qcf": {
+      "bytes": 194127,
+      "sha256": "54c80eb328f9ee5616640c4167f9b8ca55fc41687e5ceab228d79227f0f0506d"
+    },
+    "native-gate/native/P8ScientificTrainCal/train1.json.zlib": {
+      "bytes": 22394,
+      "sha256": "08ad313c735bf78cf8122929f7d6beead28dd7f5f38a2b85f31dcb4f38519559"
+    },
+    "native-gate/native/P8ScientificTrainCal/train10.csv.qcf": {
+      "bytes": 237018,
+      "sha256": "8525c456de1fea5651e3b8536fd41992ddb98a0277a8c6e07df6c96bd77e27a9"
+    },
+    "native-gate/native/P8ScientificTrainCal/train10.json.zlib": {
+      "bytes": 22687,
+      "sha256": "bb1a7cc81b9d3adfe4b9b0012e77c359eadb5fa1ce3a1653e8fb690ae4d1aba0"
+    },
+    "native-gate/native/P8ScientificTrainCal/train11.csv.qcf": {
+      "bytes": 237018,
+      "sha256": "8525c456de1fea5651e3b8536fd41992ddb98a0277a8c6e07df6c96bd77e27a9"
+    },
+    "native-gate/native/P8ScientificTrainCal/train11.json.zlib": {
+      "bytes": 22688,
+      "sha256": "ced7cb09ca8820a576a5ed812a0dd9480b42a1ab89fa5ebe532e313bc65526c3"
+    },
+    "native-gate/native/P8ScientificTrainCal/train12.csv.qcf": {
+      "bytes": 237018,
+      "sha256": "8525c456de1fea5651e3b8536fd41992ddb98a0277a8c6e07df6c96bd77e27a9"
+    },
+    "native-gate/native/P8ScientificTrainCal/train12.json.zlib": {
+      "bytes": 22688,
+      "sha256": "9758d1179b79e9340f1cd0c0385d9c23f54f29457ea3b58401ec0fafcd22d6e8"
+    },
+    "native-gate/native/P8ScientificTrainCal/train13.csv.qcf": {
+      "bytes": 237018,
+      "sha256": "8525c456de1fea5651e3b8536fd41992ddb98a0277a8c6e07df6c96bd77e27a9"
+    },
+    "native-gate/native/P8ScientificTrainCal/train13.json.zlib": {
+      "bytes": 22688,
+      "sha256": "9e31b97f9ce4ed0da8e955a9dac1357870296eadee30fc8039ddcc2a54eaa537"
+    },
+    "native-gate/native/P8ScientificTrainCal/train2.csv.qcf": {
+      "bytes": 194127,
+      "sha256": "54c80eb328f9ee5616640c4167f9b8ca55fc41687e5ceab228d79227f0f0506d"
+    },
+    "native-gate/native/P8ScientificTrainCal/train2.json.zlib": {
+      "bytes": 22394,
+      "sha256": "841a3dacbae358587358eedd058ec9ed91675e4488f6dae21d20a2eff4a8a5aa"
+    },
+    "native-gate/native/P8ScientificTrainCal/train3.csv.qcf": {
+      "bytes": 194127,
+      "sha256": "54c80eb328f9ee5616640c4167f9b8ca55fc41687e5ceab228d79227f0f0506d"
+    },
+    "native-gate/native/P8ScientificTrainCal/train3.json.zlib": {
+      "bytes": 22394,
+      "sha256": "3e7d7bb0498f475ddd72b6d8774b90bb68848a89a73c524c1c0ac98ec9896438"
+    },
+    "native-gate/native/P8ScientificTrainCal/train4.csv.qcf": {
+      "bytes": 194127,
+      "sha256": "54c80eb328f9ee5616640c4167f9b8ca55fc41687e5ceab228d79227f0f0506d"
+    },
+    "native-gate/native/P8ScientificTrainCal/train4.json.zlib": {
+      "bytes": 22391,
+      "sha256": "ae2ff46c4b8b8751f4aed309f3909d0cc45baf6f38a5afa82175114116e2d885"
+    },
+    "native-gate/native/P8ScientificTrainCal/train5.csv.qcf": {
+      "bytes": 194127,
+      "sha256": "54c80eb328f9ee5616640c4167f9b8ca55fc41687e5ceab228d79227f0f0506d"
+    },
+    "native-gate/native/P8ScientificTrainCal/train5.json.zlib": {
+      "bytes": 22389,
+      "sha256": "2654ba2a015e6907b77ae4bed681e2825cf2205b8667dfa899fbe582240b749d"
+    },
+    "native-gate/native/P8ScientificTrainCal/train6.csv.qcf": {
+      "bytes": 229534,
+      "sha256": "885afb4cbe5186f084e62f5a32e383e4498ad0892c197533afa19ef38e861a75"
+    },
+    "native-gate/native/P8ScientificTrainCal/train6.json.zlib": {
+      "bytes": 22491,
+      "sha256": "f5fa116404670fe7eae3b68cb23e71a83cd5ffb9298f12fe49146fc6f20df63c"
+    },
+    "native-gate/native/P8ScientificTrainCal/train7.csv.qcf": {
+      "bytes": 229534,
+      "sha256": "885afb4cbe5186f084e62f5a32e383e4498ad0892c197533afa19ef38e861a75"
+    },
+    "native-gate/native/P8ScientificTrainCal/train7.json.zlib": {
+      "bytes": 22486,
+      "sha256": "e55deefcc3ca34736966db3ecff4894e554d3d7122cf7e384c69029835a31484"
+    },
+    "native-gate/native/P8ScientificTrainCal/train8.csv.qcf": {
+      "bytes": 236774,
+      "sha256": "03ff13e3099a4d5fd42349af4d54ceeaff6dce3e1c35508ad4c343a9e4112467"
+    },
+    "native-gate/native/P8ScientificTrainCal/train8.json.zlib": {
+      "bytes": 22583,
+      "sha256": "858ef4603b6e54c75e7e7f8358748fb0dabdaa43cbc36a6f8ffbc91101658de6"
+    },
+    "native-gate/native/P8ScientificTrainCal/train9.csv.qcf": {
+      "bytes": 236774,
+      "sha256": "03ff13e3099a4d5fd42349af4d54ceeaff6dce3e1c35508ad4c343a9e4112467"
+    },
+    "native-gate/native/P8ScientificTrainCal/train9.json.zlib": {
+      "bytes": 22582,
+      "sha256": "8859bfcfe7f93eba59da5c2fbb6cdc1fd6494e3faf2c1c6d9dfb5d0a13ef7fec"
+    },
+    "native-gate/native/P8ScientificTrainCal/training-report.json.zlib": {
+      "bytes": 3001,
+      "sha256": "cad14ab1f73e48885102d3b0173abb1cb93e17c3d4e860d6f21e58a0d78e61b6"
+    },
+    "native-gate/native/P8ScientificTrainCal/training-windows.json.zlib": {
+      "bytes": 1409,
+      "sha256": "cf2c015f1d12d93c8651ffce63df1469b0e35991663995bfe724907d1aa83e60"
+    },
+    "native-gate/native-inputs/descriptor.json": {
+      "bytes": 1279,
+      "sha256": "45e20bcc13667df2d625e7c66fef9e591625a6d8840be9e01edea6b604502be8"
+    },
+    "native-gate/native-inputs/P8_private_train_cal_case": {
+      "bytes": 36034,
+      "sha256": "7f59257d3c537c1b59ef84d9e7c46fb16e2421786fc020ddb8daf628078440a9"
+    },
+    "native-gate/native-inputs/P8_receiver_reference": {
+      "bytes": 1074213,
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    },
+    "native-gate/native.test-events-log/EventsLog/NeuroModeler.AQUA3060.User.log.INFO.20261210-140126.4892": {
+      "bytes": 295,
+      "sha256": "f350e96e4a817ae5d776e287f0a2e886eebb174b3fbdc952eaaa3810d6c5af68"
+    },
+    "native-gate/native.xml": {
+      "bytes": 1074,
+      "sha256": "cd23f7c4058ec3ff224a0be39f534230c9fd49255cb7fdcab62e4cccc181900e"
+    },
+    "native-gate/process/boundary-loaded-files.json": {
+      "bytes": 7800,
+      "sha256": "5c2fb3ca2051692a763f54dc089f6359be51594cc1b5a5187dd5516044a3f2cf"
+    },
+    "native-gate/process/capture-ack.json": {
+      "bytes": 126,
+      "sha256": "c7c5b8a30d4750c37a54a495f977537e6f1097c28d03b6eb698d547dc76381a7"
+    },
+    "native-gate/process/capture-ready.json": {
+      "bytes": 110,
+      "sha256": "1c24a2d5822726a0058653ec01ce73ec63a0c00b73be7d728b375b4327b97b42"
+    },
+    "native-gate/process/limits-after.json": {
+      "bytes": 114,
+      "sha256": "834415ca62551c050f7c7a7d2c29a43f42ecfa21e68acc09a09f5f26e936fa0e"
+    },
+    "native-gate/process/limits-before-exec.json": {
+      "bytes": 107,
+      "sha256": "c196cb499e3eae117a300dd77d44c63edd03f6df3116326e94560d44187a51fc"
+    },
+    "native-gate/process/loaded-files.json": {
+      "bytes": 7800,
+      "sha256": "5c2fb3ca2051692a763f54dc089f6359be51594cc1b5a5187dd5516044a3f2cf"
+    },
+    "native-gate/process/module-observation-errors.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "native-gate/process/owned-process.json": {
+      "bytes": 401,
+      "sha256": "1b84af31050f480b4b98f118973e3c8ddc9d0aa6bdea7e4d809cb27c92d45c3f"
+    },
+    "native-gate/process/partial-loaded-files.json": {
+      "bytes": 7800,
+      "sha256": "5c2fb3ca2051692a763f54dc089f6359be51594cc1b5a5187dd5516044a3f2cf"
+    },
+    "native-gate/process/request.json": {
+      "bytes": 16649,
+      "sha256": "cb91fbffe3e27f2d170022f3d0168f661d6d95f573cea727245fb0f5b6b4e979"
+    },
+    "native-gate/process/resource-preflight.json": {
+      "bytes": 122,
+      "sha256": "ee8581e83c1f453eb3391f6089c2197bcd1dfdb4e8a98390826ec3c193d5a579"
+    },
+    "native-gate/process/result.json": {
+      "bytes": 1144,
+      "sha256": "dd0c332ee9952f8ad223ff5be392be027b4c23bb6d695f1b945d5b50c60541ba"
+    },
+    "native-gate/process/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-gate/process/stdout.log": {
+      "bytes": 918,
+      "sha256": "0cb3d59cfc723b31298e08f7850b9c9c8121f87e152be82e164a906bc71d3154"
+    },
+    "native-gate/result.json": {
+      "bytes": 2095,
+      "sha256": "0a4b4be656c2dcdf776522e2846f26eb81868406fa9079e7dddf95cba70fe1d2"
+    },
+    "native-gate/runtime.json": {
+      "bytes": 15255,
+      "sha256": "10511f7afaea73ffaec932ee1baace2eb41712989dc3e3d16d69a88d6c4f2dae"
+    },
+    "native-gate/specification.json": {
+      "bytes": 1279,
+      "sha256": "a55560ae80c5cd690aee1563f66e9454c456deea01e0bcf5e3310ea6d8302757"
+    },
+    "progress.json": {
+      "bytes": 127,
+      "sha256": "bb933d54ac48bcafc9119375074c1ea2245295da6cf4b8efbaa04c3b8f532b41"
+    },
+    "published-candidate.json": {
+      "bytes": 34681,
+      "sha256": "42ae87d1809008e1ed6743b3ed79026115300c42e46baeea1fa2727694b42154"
+    },
+    "resource-preflight.json": {
+      "bytes": 90,
+      "sha256": "cd4f6debb8067fc75bcdb0b733c9c64a05f28623e55ceab72b6b7231cc53c86e"
+    },
+    "result.json": {
+      "bytes": 5743,
+      "sha256": "25d4376bfb9090b8e892633b1daa8a0c22ba3115d597b9c8dab5bbd814760b2e"
+    },
+    "runtime-case.json": {
+      "bytes": 36034,
+      "sha256": "7f59257d3c537c1b59ef84d9e7c46fb16e2421786fc020ddb8daf628078440a9"
+    },
+    "source-protocol.json": {
+      "bytes": 1352,
+      "sha256": "9db938c63f22c2688555921e0d6946798bd01a110dfa12a8436bb201f85bf68d"
+    },
+    "whole-worker-job.json": {
+      "bytes": 814,
+      "sha256": "42cb74c864a8be4d806ac914e419dc885839a074ff977c6b9217393ce1a809f3"
+    }
+  },
+  "file_count": 74,
+  "total_bytes": 5015724,
+  "producer": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\decoder-native444-source-01\\archive_sealer.py",
+    "bytes": 28828,
+    "sha256": "dad9a57dfb53b38cbbefb67d94a7af565398c9bfcff7161cc1f340648eb5e0db"
+  },
+  "marker": {
+    "bytes": 417,
+    "sha256": "0a116b89ea17f8a716f306960a3f6eb8f2945cb3a4a5281dca43c5caa731f7b4"
+  },
+  "created_utc": "2026-12-10T12:22:06.760355+00:00"
+}

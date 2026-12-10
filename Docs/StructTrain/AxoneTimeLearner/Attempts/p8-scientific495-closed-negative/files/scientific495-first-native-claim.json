@@ -1,0 +1,60 @@
+{
+  "actual_parent_archive": null,
+  "attempt_id": "p8-scientific495-span25-r01-seq-01",
+  "automatic_native_retry_allowed": false,
+  "candidate_publication_bin": "58c0638f3e2a025b826a6248a0f519985db19c8f",
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21672340784,
+      "reserved_bytes": 8589934592
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-scientific495-span25-r01-seq-01",
+      "case_id": "p8s_span25_r01_same_o7_uniform_managed_seq",
+      "created_utc_unix": 1796900481.1861832,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "15c4bc46ca2548b3bb0c1c5b231600c5",
+      "owner_pid_at_reservation": 17904,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "6d20850d-9074-444d-a09f-6234ed9f7305",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 773,
+      "sha256": "24e35cb0a0ef24d4999b2887df22c1af0d3566ea37fa74bcee331121a170df86"
+    }
+  },
+  "case_id": "p8s_span25_r01_same_o7_uniform_managed_seq",
+  "data_inputs": [
+    {
+      "bytes": 36034,
+      "name": "P8_private_train_cal_case",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-scientific495-span25-r01-seq-01\\runtime-case.json",
+      "sha256": "7f59257d3c537c1b59ef84d9e7c46fb16e2421786fc020ddb8daf628078440a9"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    }
+  ],
+  "full_P8_accepted": false,
+  "independent_Test_available_to_training": false,
+  "kind": "axone_P8_private_TrainCal_first_physical_claim",
+  "physical_execution_sha256": "aa91496520451ad8e3741c35955429b1f7967cd5b33d8b8e3037608be5c4a20d",
+  "producer_root": "5a0cccbb5efd6127980d46fd1c8251dd3cc16331",
+  "runtime_fingerprint": "7378aa812719cf1d0f5346555c9ed8b24eb86dd5fa53d591e283b66aabd5c18c",
+  "schema_version": 1
+}
