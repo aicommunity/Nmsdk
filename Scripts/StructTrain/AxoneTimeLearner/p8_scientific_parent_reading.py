@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 import re
 import struct
+from types import SimpleNamespace
 
 from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
 from Scripts.StructTrain.TimeLearner.native_evidence import audit_axone_probe
@@ -242,10 +243,10 @@ def fresh_joint(study,training):
     return dict(complete=True,windows=len(outputs),readings=outputs),bindings
 
 
-def archive_graph(study,training,cal,bindings):
+def archive_graph(study,training,cal,bindings,*,archive_name='frozen-archive.json',source_trial=None):
     from Scripts.StructTrain.TimeLearner.composite_source_evidence import audit_snapshot,audit_identity,_classes,audit_dataset_source
     from Scripts.StructTrain.TimeLearner.capacitance_evidence import _images
-    archive=study.json('frozen-archive.json');nodes=audit_snapshot(archive['graph']);definitions=_images(archive['class_definitions'])
+    archive=study.json(archive_name);nodes=audit_snapshot(archive['graph']);definitions=_images(archive['class_definitions'])
     need(archive['bindings']==bindings and archive['image_definitions_sha256']==digest(definitions) and
         _classes(nodes)<=set(definitions),'archive_full_image_closure_and_bindings')
     declared=set()
@@ -267,11 +268,11 @@ def archive_graph(study,training,cal,bindings):
     for path,node in nodes.items():
         if path==prefix or path.startswith(prefix+'.'):
             local=copy.deepcopy(node);local['path']='$'+path[len(prefix):];dataset[local['path']]=local
-    last=cal.source['trials'][(cal.total-1)%cal.n]
+    last=cal.source['trials'][(cal.total-1)%cal.n] if source_trial is None else source_trial
     audit_dataset_source(dataset,dict(dataset_class='NDatasetMatrix'),dict(generator_class='NPulseGeneratorTransit',amplitude=1.,pulse_length=.001,
         frequency_hz=20000,frequency_deviation=0.,use_transit_signal=False,use_pattern_output=False),last['isi_s'])
     return dict(complete=True,full_typed_graph_nodes=len(nodes),class_images=len(definitions),all_final_physical_nodes_match=True,
-        source_is_last_declared_Cal_packet=True,native_XML_roundtrip_attested=False)
+        source_matches_declared_packet=True,source_is_last_declared_Cal_packet=source_trial is None,native_XML_roundtrip_attested=False)
 
 
 def read_parent(root,condition,output):
@@ -358,3 +359,91 @@ def read_retained_training(root,condition,output):
         original_TrainCal_attempt_complete=False,original_failure_preserved=study.summary['error'],
         Cal_performed=False,export_performed=False,independent_Test_performed=False,
         closed_native_provenance_attested_by_reader=False,full_P8_accepted=False,models_executed=False),reconstruction
+
+
+def read_continued_cal(root,condition,rest,original_report):
+    """Join actual continued Cal to already verified499 rest physics.
+
+    Caller must independently bind original495/499, current closed Native,
+    first claim and audited zeroCal continuation, resource grant and full seal.
+    This function reads every new physical image and scalar, without Train.
+    """
+    study=Study(root);export=postcal_export(study,condition,retained_Cal=True)
+    need(rest['kind']=='axone_p8_retained_training_rest_physics_source' and rest['schema_version']==1 and
+        rest['original_case_id']==condition['id'] and rest['dynamic_checkpoint'] is rest['actual_native_archive'] is
+        rest['Train_reexecution_allowed'] is rest['Cal_continuation_execution_admitted'] is False,'original_verified_rest_source')
+    ids=[r['receiver_id'] for r in condition['training_binding']['receiver_targets']];fp=rest['fingerprints'];bindings=rest['bindings']
+    need([r['receiver_id'] for r in rest['receivers']]==ids==[r['receiver_id'] for r in fp['recipients']] and
+        study.json('initial-fingerprints.json')==fp and study.json('training-report.json')==original_report,'exact_original_report_and_trained_roster')
+    recon=study.json('reconstruction.json');witness=study.json('restored-physics.json');grant=recon['admission']
+    need(recon==study.summary['reconstruction'] and recon['kind']=='axone_p8_actual_retained_Train_reconstruction' and
+        recon['schema_version']==1 and recon['case_id']==condition['id'] and recon['fingerprints']==fp and
+        recon['physical_calculations_before_Cal']==0 and recon['Train_reexecuted'] is recon['dynamic_checkpoint'] is False and
+        recon['full_tree_image_matches'] is recon['all_full_receiver_images_match'] is recon['bindings_match'] is True and
+        recon['restored_physics']==study.named('restored-physics.json'),'actual_reconstruction_report')
+    need(grant['kind']=='axone_p8_Cal_continuation_runtime_admission' and grant['schema_version']==1 and
+        grant['original_case_id']==condition['id'] and grant['original_case_record']==rest['original_case_record'] and
+        grant['independent_training_reading']==rest['independent_training_reading'] and grant['original_sealed_pointer']==rest['original_sealed_pointer'] and
+        grant['rest_physics_source']==recon['source'] and grant['training_report_sha256']==digest(original_report) and
+        grant['Train_reexecution_allowed'] is grant['independent_Test_allowed'] is False and grant['Cal_execution_allowed'] is True,
+        'actual_Cal_grant_binds_original_Train_without_reexecution')
+    need(witness['kind']=='axone_p8_actual_retained_Train_physics' and witness['schema_version']==1 and
+        witness['physical_calculations']==0 and witness['Train_reexecuted'] is False and witness['fingerprints']==fp and
+        witness['bindings']==bindings and witness['tree']==rest['final_tree_identity'] and witness['receivers']==rest['receivers'],
+        'all_actual_restored_physical_images_equal_verified_Train')
+    identity(witness['tree']);identity(witness['source']);source=copy.deepcopy(witness['source']['model'])
+    need(len(source['nodes'])==1,'one_actual_ordinary_generator');parameters=source['nodes'][0]['parameters']
+    need('Frequency' in parameters and 'Delay' in parameters,'native_one_shot_controls_present');parameters.pop('Frequency');parameters.pop('Delay')
+    need(source==rest['source_profile'] and digest(source)==fp['source_model_sha256'] and digest(bindings)==fp['bindings_sha256'],
+        'full_actual_source_guard_and_bindings')
+    models={r['receiver_id']:r['model'] for r in rest['receivers']}
+    for rid,row in zip(ids,fp['recipients']):
+        need(identity(models[rid],4)==row['model_sha256'] and threshold(models[rid])[0]==row['threshold'],'every_restored_receiver')
+    before=study.json('pre-Cal-archive.json');unsigned=dict(before);unsigned.pop('sha256')
+    need(before['kind']=='axone_arbor_network_archive' and before['schema_version']==1 and
+        before['dynamic_checkpoint'] is before['training_attested'] is before['classifier_attested'] is False and
+        before['lineage_role']=='external_reference_only' and before['lineage']==dict(run_id=condition['id']) and
+        before['sha256']==recon['pre_Cal_archive_sha256']==digest(unsigned) and recon['pre_Cal_archive']==study.named('pre-Cal-archive.json'),
+        'actual_pre_Cal_archive_and_only_allowed_lineage')
+    train=SimpleNamespace(tree=SimpleNamespace(latest=rest['final_tree_identity']))
+    initial_cal=SimpleNamespace(final_images=models)
+    pre_graph=archive_graph(study,train,initial_cal,bindings,archive_name='pre-Cal-archive.json',
+        source_trial=condition['training_binding']['receiver_targets'][0]['original_row'])
+    cal_source=condition['calibration_declaration'];cal=CalibrationStream(cal_source,study.json('calibration-report.json'))
+    need([r['receiver_id'] for r in cal_source['recipients']]==ids,'same_Cal_recipients')
+    store=Path(root).parent/'P8ScientificCalStore';expected={};scalars=0;events=[]
+    for ordinal in range(cal.total):
+        entry=study.json('cal-window'+str(ordinal)+'.json');phase=('Characterization','Candidate','Confirmation')[ordinal//cal.n]
+        reference=entry['window_reference'];need(entry['ordinal']==ordinal and entry['phase']==phase and
+            entry['capture_complete'] is True and reference not in expected and set(entry['traces'])=={'samples','dense'},'complete_continued_Cal_window')
+        expected[reference]=(phase,ordinal);q=requests(cal_source,phase,ordinal)
+        storage=audit_window(store,reference,requests=q,phase=phase,ordinal=ordinal)
+        need(storage['calibration_loadable'] is True,'all_native_frames_and_actual_physical_images')
+        packet=values(store,reference);need(packet[0]['tree_before']==rest['final_tree_identity'] and
+            packet[0]['bindings']==bindings,'Cal_uses_exact_restored_tree_and_all_bindings')
+        cal.consume(reference,packet)
+        checked=read_window(study.root,entry['traces'],ids,q[0]['source_ticks'],native_frames=[v['native']['samples'] for v in packet[1:]])
+        same_events(checked['source_events'],packet[0]['source_events']);counts=[]
+        for row,data in zip(packet[1:],checked['receivers']):
+            physical=row['physical'];need(len(physical['terminal_events'])==4,'all_actual_Cal_terminal_paths')
+            for own,saved in zip(data['terminal_events'],physical['terminal_events']):same_events(own,saved)
+            same_events(data['neuron_events'],physical['neuron_events']);counts.append([len(e) for e in data['terminal_events']])
+        events.append(dict(ordinal=ordinal,terminal_packet_counts=counts));scalars+=checked['scalars'];study.accept_frame(entry['traces']['dense'])
+        del packet,checked
+    result=cal.finish();store_result=store_report(store,study.json('calibration-store.json'),expected)
+    need(cal.initial==models and cal.tree_sha==fp['tree_sha256'],'Cal_starts_from_verified_Train_and_freezes_tree')
+    final=study.json('export-manifest.json')['fingerprints']
+    need(final['tree_sha256']==fp['tree_sha256'] and final['source_model_sha256']==fp['source_model_sha256'] and
+        final['bindings_sha256']==fp['bindings_sha256'] and final['recipients']==[dict(receiver_id=rid,**cal.latest[rid]) for rid in ids],
+        'actual_post_Cal_export_equals_last_measured_images')
+    final_graph=archive_graph(study,train,cal,bindings);bytes_result=study.remaining_bytes()
+    wanted={'case.json','initial-fingerprints.json.zlib','training-report.json.zlib','restored-physics.json.zlib',
+        'pre-Cal-archive.json.zlib','reconstruction.json.zlib','calibration-report.json.zlib','calibration-store.json.zlib',
+        'frozen-archive.json.zlib','frozen-calibration-report.json.zlib','export-manifest.json','evaluation-freeze.json'}
+    for ordinal in range(cal.total):wanted.update(('cal-window'+str(ordinal)+'.json.zlib','cal'+str(ordinal)+'.csv.qcf'))
+    need(set(study.records)==wanted,'exact_continuation_artifacts_no_new_Train_or_undeclared_windows')
+    return dict(complete=True,case_id=condition['id'],original_Train_primary_reading_reused=True,Train_reexecuted=False,
+        actual_restored_physics_independently_checked=True,pre_Cal_archive=pre_graph,calibration=result,Cal_dense_scalars=scalars,
+        terminal_packet_events=events,store=store_result,export=export,final_archive_graph=final_graph,artifact_bytes=bytes_result,
+        native_XML_roundtrip_attested=False,closed_native_claim_and_resource_provenance_attested_by_reader=False,
+        independent_Test_performed=False,models_executed=False,full_P8_accepted=False)

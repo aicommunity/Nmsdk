@@ -85,10 +85,13 @@ class Study:
             raw_bytes=sum(r['raw_bytes'] for r in self.records.values()),semantic_window_audits_not_attested=True)
 
 
-def postcal_export(study,condition):
-    need(study.summary['kind']=='axone_p8_private_training_calibration_run' and study.summary['schema_version']==1 and
+def postcal_export(study,condition,*,retained_Cal=False):
+    need(type(retained_Cal) is bool,'explicit_export_scope')
+    expected='axone_p8_retained_training_Cal_continuation' if retained_Cal else 'axone_p8_private_training_calibration_run'
+    need(study.summary['kind']==expected and study.summary['schema_version']==1 and
         study.summary['complete'] is True and study.summary['case_id']==condition['id'] and
         study.summary['scientific_P8_complete'] is study.summary['independent_Test_executed'] is False,'complete_TrainCal_capture_scope')
+    if retained_Cal:need(study.summary['Train_reexecuted'] is False and study.summary['training_windows']==0,'retained_Cal_has_no_new_Train')
     need(study.json('case.json')==condition,'exact_actual_execution_case')
     manifest=study.json('export-manifest.json');freeze=study.json('evaluation-freeze.json')
     archive_record=study.named('frozen-archive.json');cal_record=study.named('frozen-calibration-report.json')
