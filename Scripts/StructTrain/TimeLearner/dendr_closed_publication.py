@@ -19,7 +19,8 @@ def write(path,value):
         json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n')
 
 
-def publish_closed_tree(roots,package_output,published,materialized,context,*,maximum_files=20000,maximum_bytes=256*1024**2):
+def publish_closed_tree(roots,package_output,published,materialized,context,*,maximum_files=20000,maximum_bytes=256*1024**2,
+                        maximum_archive_bytes=None):
     """Caller owns reservations and has attested closure of every writer.
 
     Internal glog file aliases receive the production explicit-link mapping.
@@ -32,6 +33,9 @@ def publish_closed_tree(roots,package_output,published,materialized,context,*,ma
     context.checked()
     packed=create(roots,package_output,maximum_files=maximum_files,maximum_bytes=maximum_bytes,
                   allow_internal_file_aliases=True)
+    if maximum_archive_bytes is not None:
+        assert type(maximum_archive_bytes) is int and maximum_archive_bytes>0
+        assert packed['verification']['archive_bytes']<=maximum_archive_bytes,'study_publication_reserved_archive_budget'
     published.mkdir();references={}
     for logical in ['result.json','bundle/bundle.json','bundle/primary.tar.xz']:
         reference=store(Path(package_output)/logical,context);references[logical]=reference
@@ -98,7 +102,7 @@ def run(controls):
         lease=host.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access=a) for p,a in
             [(controls,'read'),(source,'read'),(sdk,'read'),(output,'write')]],ttl_seconds=1800,
             demands=dict(slots=1,memory_bytes=2*GIB,disk_bytes=2*GIB))
-        disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in (published,materialized,package_copy)],
+        disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in (PRIMARY/'objects',published,materialized,package_copy)],
             ttl_seconds=1800,demands=dict(disk_bytes=primary_reservation))
         write(output/'reservations.json',dict(worker=lease,primary=disk))
         write(output/'fresh-native-closures.json',dict(all_processes_closed=True,cases=observed))

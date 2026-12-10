@@ -136,7 +136,7 @@ def run(controls):
             demands=dict(slots=1,memory_bytes=12*GIB,disk_bytes=4*GIB))
         published=PRIMARY/'runs'/q['job_id'];materialized=PRIMARY/'historical-input-cache'/q['job_id']
         disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in
-            (published,materialized,materialized.with_name(materialized.name+'-package'))],ttl_seconds=25200,
+            (PRIMARY/'objects',published,materialized,materialized.with_name(materialized.name+'-package'))],ttl_seconds=25200,
             demands=dict(disk_bytes=4*GIB))
         write(work/'reservations.json',dict(worker=lease,primary=disk));write(work/'declaration.json',q)
         intents=PRIMARY/'runs/study-control/evaluation-intents';intents.mkdir(exist_ok=True)

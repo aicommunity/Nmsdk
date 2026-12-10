@@ -65,7 +65,9 @@ def _check_observation(observation, trial, pattern, frequency):
         len(observation['samples']) == frequency*3//2+1 and all(observation[k] == trial[k] for k in
         ('run_id','trial_id','sample_id','label','pattern_hash','pattern_isi')),
         'dendr_evaluation_incomplete_or_foreign_window')
-    events = observation['stimulus_times']; ticks = pattern['expected_rising_edge_ticks']
+    # Recognition records all four generator events. Adjacent historical
+    # pulses can share a continuous high interval with only three rising edges.
+    events = observation['stimulus_times']; ticks = pattern['expected_source_ticks']
     require(len(events) == len(ticks) == 4 and all(equal(events[i]-events[0],(ticks[i]-ticks[0])/frequency)
         for i in range(4)), 'dendr_evaluation_actual_source_intervals_changed')
 
