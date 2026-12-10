@@ -45,6 +45,51 @@ def verify_packaged_run_closure(files):
     return verify_packaged_run_inventory(records, manifests)
 
 
+def _recorded_run_inclusion(run, prefix, expected, records):
+    """Check declared recording byte bindings; never attest format or science."""
+    from .recording_policy import validate_policy
+    value=run.get('recording')
+    fields={'effective_policy','envelope_sha256','attempt_identity','status','containers','indexes',
+            'samples','logical_observations','scientific_verdict'}
+    invalid=type(value) is dict and value.get('status')=='recording_invalid'
+    require(type(value) is dict and set(value)==fields|({'diagnostic_reason'} if invalid else set()) and
+            'process_policy' in run and value['scientific_verdict'] is None,'packaged_recording_schema')
+    policy=validate_policy(value['effective_policy'])
+    require(type(run.get('job_sha256')) is str and re.fullmatch('[0-9a-f]{64}',run['job_sha256']) and
+            type(value['envelope_sha256']) is str and re.fullmatch('[0-9a-f]{64}',value['envelope_sha256']) and
+            value['attempt_identity']==canonical_model_sha256(dict(job_sha256=run['job_sha256'],recording=policy)),
+            'packaged_recording_identity')
+    require(prefix+'input/job.json' in expected and prefix+'input/recorded-job.json' in expected,
+            'packaged_recording_input_missing')
+    require(value['status'] in ('verified','legacy_validated','unverified','recording_invalid') and
+            type(value['containers']) is list and type(value['indexes']) is list,'packaged_recording_status')
+    if invalid:
+        require(type(value['diagnostic_reason']) is str and bool(value['diagnostic_reason'].strip()),
+                'packaged_recording_diagnostic_reason')
+    if value['status']=='verified':
+        require(policy['format']=='nmrec-v1' and len(value['containers'])==len(value['indexes'])==1 and
+                all(type(r) is dict for r in value['containers']+value['indexes']) and
+                value['containers'][0].get('path')=='recording.nmrec' and
+                value['indexes'][0].get('path')=='recording.nmrec.index','packaged_recording_container_set')
+        for field in ('samples','logical_observations'):
+            require(type(value[field]) is int and 0<=value[field]<=2**53-1,'packaged_recording_counter')
+        for ref in value['containers']+value['indexes']:
+            require(type(ref) is dict and set(ref)=={'path','bytes','sha256'} and type(ref['bytes']) is int and
+                    ref['bytes']>=0 and type(ref['sha256']) is str and re.fullmatch('[0-9a-f]{64}',ref['sha256']),
+                    'packaged_recording_reference')
+            path=prefix+'native/'+_name(ref['path'])
+            require(path in expected and records[path]=={k:ref[k] for k in ('bytes','sha256')},
+                    'packaged_recording_binding_changed')
+        require(all(prefix+'native/'+name in expected for name in ('recording-envelope.json','recording-status.json')),
+                'packaged_recording_terminal_missing')
+    else:
+        require(not value['containers'] and not value['indexes'] and value['samples'] is None and
+                value['logical_observations'] is None,'packaged_recording_unverified_counters')
+        if value['status']=='legacy_validated':
+            require(policy['format']=='legacy' and prefix+'native/recording-envelope.json' in expected,
+                    'packaged_recording_legacy_policy')
+
+
 def verify_packaged_run_inventory(records, manifests):
     """Inclusion gate over independently hashed bytes, suitable for streaming.
 
@@ -72,7 +117,7 @@ def verify_packaged_run_inventory(records, manifests):
         require(type(run) is dict and type(run.get("kind")) is str and run.get("kind") in {"timelearner_post_tune_run_manifest", "timelearner_calibration_run_manifest",
                 "timelearner_native_pipeline_run_manifest"}
                 and type(run.get("schema_version")) is int and
-                run["schema_version"] in ((1, 2, 3, 4, 5) if run["kind"] == "timelearner_native_pipeline_run_manifest" else (1,)),
+                run["schema_version"] in ((1, 2, 3, 4, 5, 6) if run["kind"] == "timelearner_native_pipeline_run_manifest" else (1, 2, 6)),
                 "unknown_packaged_run_manifest")
         require(run.get("sha256") == canonical_model_sha256({k: v for k, v in run.items() if k != "sha256"}),
                 "packaged_run_manifest_digest_changed")
@@ -96,7 +141,7 @@ def verify_packaged_run_inventory(records, manifests):
             from .native_pipeline_worker import FIELDS
             require(type(run.get("operation")) is str and run["operation"] in FIELDS,
                     "unknown_packaged_pipeline_operation")
-            require(run["schema_version"] in (4, 5) or
+            require(run["schema_version"] in (4, 5, 6) or
                     (run["schema_version"] == 3) == (run["operation"] == "diagnostic-evaluate"),
                     "packaged_pipeline_schema_operation_mismatch")
             if run['schema_version'] == 5:
@@ -109,6 +154,7 @@ def verify_packaged_run_inventory(records, manifests):
                 require(prefix+'input/native-job-source.json' in expected and
                         prefix+'input/job.json' in expected,
                         'packaged_pipeline_file_source_missing')
+        if run['schema_version']==6:_recorded_run_inclusion(run,prefix,expected,records)
         native_cold = (run["kind"] == "timelearner_native_pipeline_run_manifest" and
                        (run["operation"] in {"train", "preflight"} or
                         run["operation"] == "probe" and run.get("source_package_path") is None))
