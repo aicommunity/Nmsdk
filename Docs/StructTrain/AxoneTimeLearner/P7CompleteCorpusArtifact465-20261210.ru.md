@@ -54,3 +54,5 @@ host23/free2, десять workers,64 processes и выборочная ёмко
 original32 для старых P6/P4. Полную пригодность64 для310 типов родителей
 требуется отдельно проверить до основной16740 матрицы. Прежние source
 suites не повторять; новый route требует только своих новых адресных checks.
+
+Срез10.12.2026/465 accepted: полный физический reader закрыт natural0/allclosed/noforce610.6647055с; worker1724 FT134413352226490424→134413358332912825.8/8 новых origin checks, все36958 CPP input files, прежние35602 configs/310 parents/6 libraries и89 objects проверены. Новый runtime16901B SHA febca3edddec2698044ee875254f42e673b7d4ee0196d62bc233849a518df49f, fingerprint5eed0136ae0b2f571044fa78b5b668d21f9c1781821f822ea40bfb5a7bbcca82. Original negative464 сохранён, compiler/EXE/models не повторялись.16 raw receipts78930B вGit. Далее отдельный новый runtime route/actual1+10/независимое чтение/16740/1674 P7; scientificP8, интеграция, чистая воспроизводимость и отчёт остаются.
