@@ -1,0 +1,129 @@
+{
+  "kind": "dendr_timelearner2_Cal_result",
+  "schema_version": 1,
+  "condition_id": "dtl2_branch_span480_c1000pf_rs_canonical_b2048_f",
+  "frequency_hz": 2000,
+  "physical_windows": 17,
+  "calibration_success": false,
+  "threshold_proposal_status": "nonseparable",
+  "selected_frozen_model": {
+    "path": "/home/user/dendr-timelearner2/readbacks/cal-dtl2_branch_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1/source/cases/conversion/native/model.json",
+    "sha256": "2f0719d73e5b2e1f157c400970260627e644e34863169d1bfbb6c57057837ccd",
+    "size": 7293282
+  },
+  "selected_model_revision": "3cd4fa66ab709197c7fd82e1e4d19f10afdddd3f546e748a2872219158d8d7e6",
+  "selected_threshold": 1,
+  "primary_training_result": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 3733,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/87/87c76785694dcb38b6a242708516d1a944cb56e21677f941fe2f408e1c885ad4",
+    "schema_version": 3,
+    "sha256": "87c76785694dcb38b6a242708516d1a944cb56e21677f941fe2f408e1c885ad4",
+    "study_id": "dendr-timelearner2"
+  },
+  "original_source_model": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 3548934,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/b3/b3936b17d773fefeaff66fd7ddefdc1e0121f054190aa9d746ecb9d8ce6562b0",
+    "schema_version": 3,
+    "sha256": "b3936b17d773fefeaff66fd7ddefdc1e0121f054190aa9d746ecb9d8ce6562b0",
+    "study_id": "dendr-timelearner2"
+  },
+  "source_training_converged": false,
+  "diagnostic_training": true,
+  "initial_declared_training_model_revision": "e96db3d815d004e6051723326c2024a3ab59391eed4156bca51ac3c632a0996d",
+  "training_final_graph_equals_declared_initial": false,
+  "evaluation_wall_seconds_used": 565.6026419950649,
+  "native_wall_seconds": 538.8759562890045,
+  "evaluation_wall_seconds_remaining": 21034.397355793975,
+  "Test_launched": false,
+  "global_preTest_variant_selection_pending": true,
+  "native_resources": [
+    {
+      "phase": "conversion",
+      "wall_seconds": 9.503015539143234,
+      "usage": {
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "schema_version": 2,
+        "unit": "timelearner-348e1151-3d4f-424d-8e65-fa09c0db4a12.service",
+        "invocation_id": "2d4f149c46a4474b8786fd72699894f9",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-348e1151-3d4f-424d-8e65-fa09c0db4a12.service",
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-348e1151-3d4f-424d-8e65-fa09c0db4a12.service",
+        "recorded_unix": 1796900140.4646864,
+        "kernel_values": {
+          "memory.current": "12230656\n",
+          "memory.peak": "95186944\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "cpu.stat": "usage_usec 8638770\nuser_usec 8437502\nsystem_usec 201267\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "pids.peak": "8\n"
+        },
+        "collector_pid": 3510334,
+        "main_pid": 3510328,
+        "main_start_ticks": "389725480",
+        "includes_observer": true,
+        "observer_kept_cgroup_alive": true,
+        "scientific_verdict": null
+      }
+    },
+    {
+      "phase": "characterisation-threshold",
+      "wall_seconds": 14.32663913210854,
+      "usage": {
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "schema_version": 2,
+        "unit": "timelearner-44c6ea56-ed90-47e4-82bf-a0fff82cb496.service",
+        "invocation_id": "d640226d1314408d8c2f6c71bae0dacc",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-44c6ea56-ed90-47e4-82bf-a0fff82cb496.service",
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-44c6ea56-ed90-47e4-82bf-a0fff82cb496.service",
+        "recorded_unix": 1796900156.4086308,
+        "kernel_values": {
+          "memory.current": "16642048\n",
+          "memory.peak": "117854208\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "cpu.stat": "usage_usec 13604101\nuser_usec 13265553\nsystem_usec 338547\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "pids.peak": "8\n"
+        },
+        "collector_pid": 3510741,
+        "main_pid": 3510733,
+        "main_start_ticks": "389726593",
+        "includes_observer": true,
+        "observer_kept_cgroup_alive": true,
+        "scientific_verdict": null
+      }
+    },
+    {
+      "phase": "characterisation",
+      "wall_seconds": 515.0463016177528,
+      "usage": {
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "schema_version": 2,
+        "unit": "timelearner-289059e6-bd90-42d8-acb4-617347915ae9.service",
+        "invocation_id": "37acb4f410f04046b0957fc3fc59dc88",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-289059e6-bd90-42d8-acb4-617347915ae9.service",
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-289059e6-bd90-42d8-acb4-617347915ae9.service",
+        "recorded_unix": 1796900677.22709,
+        "kernel_values": {
+          "memory.current": "57577472\n",
+          "memory.peak": "150634496\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "cpu.stat": "usage_usec 536607913\nuser_usec 525639184\nsystem_usec 10968728\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "pids.peak": "8\n"
+        },
+        "collector_pid": 3511436,
+        "main_pid": 3511429,
+        "main_start_ticks": "389728603",
+        "includes_observer": true,
+        "observer_kept_cgroup_alive": true,
+        "scientific_verdict": null
+      }
+    }
+  ],
+  "original_Train_changed": false,
+  "scientific_trains": 0,
+  "scientific_verdict": null
+}

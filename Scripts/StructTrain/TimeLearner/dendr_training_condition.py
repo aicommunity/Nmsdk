@@ -35,14 +35,18 @@ def tree_bytes(root):
 def run(controls, *, preflight=False):
     controls = controls.resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     assert sys.platform == 'linux' and controls.parent == BASE/'controls'
-    assert q['schema_version'] in (1, 2)
+    assert q['schema_version'] in (1, 2, 3)
     cold_control = q['schema_version'] == 2
+    short_bridge = q['schema_version'] == 3
+    if short_bridge: assert q['worker_host'] == 'Worker4' and q['verified_restoration_location'] == 'executor_local'
+    HOST = Path('/home/user/Nmsdk-experiments') if short_bridge else Path('/home/user/timelearner-refactor')
     assert q['kind'] == ('dendr_timelearner2_condition_frequency_control' if cold_control else 'dendr_timelearner2_condition_Train')
     assert q['job_id'] == controls.name and q['unit'] == 'dendr-timelearner2-'+controls.name
     unit = q['unit']+('-preflight' if preflight else '')
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+unit+'.service')
     assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == q['worker_sha256']
-    sdk = BASE/'sdk/elder-console-20261207-a1'; sys.dont_write_bytecode = True; sys.path.insert(0, str(sdk))
+    sdk = BASE/'sdk'/('historical-python-support-20261207-a1' if short_bridge else 'elder-console-20261207-a1')
+    sys.dont_write_bytecode = True; sys.path.insert(0, str(sdk))
     import Scripts.StructTrain.TimeLearner as package_namespace
     for name in ('contained_process', 'contained_runner'):
         path = controls/(name+'.py')
@@ -67,9 +71,15 @@ def run(controls, *, preflight=False):
     from Scripts.StructTrain.TimeLearner.physical_model_data_evidence import audit_physical_model_data
     from Scripts.StructTrain.TimeLearner.composite_certificate_evidence import accepted_measurement_records
     context = ArchiveContext(PRIMARY, 'dendr-timelearner2', q['archive_id'], q['storage_id'], 'primary'); context.checked()
-    runtime_path = BASE/'readbacks/elder-console-20261207-a1/NeuroModelerConsole-runtime.json'
+    runtime_path = BASE/'readbacks'/('worker4-console-reuse-20261210-a1' if short_bridge else
+        'elder-console-20261207-a1')/'NeuroModelerConsole-runtime.json'
     runtime = load(runtime_path); before = source_closure(sdk)
     require(before == runtime['source_closure'], 'pilot_sdk_runtime_mismatch'); verify_runtime(runtime)
+    if short_bridge:
+        admission=load(resolve(q['runtime_admission'],context))
+        require(admission['validity']=='valid' and admission['runtime_fingerprint']==runtime['runtime_fingerprint'] and
+            admission['actual_native_model_ticks']==0 and admission['actual_loaded_files_and_whole_group_checked'],
+            'short_bridge_private_runtime_not_admitted')
     for name, binding in q['files'].items():
         require('/' not in name and file_record(controls/name)['sha256'] == binding, 'pilot_input_changed:'+name)
     condition, corpus, kernel, archive, job = [load(controls/name) for name in
@@ -134,24 +144,39 @@ def run(controls, *, preflight=False):
         gates['resources']['maximum_fixture_allocation_bytes'] and gates['reservations']['validity'] == 'valid' and
         gates['reservations']['tests'] == 7 and gates['reservations']['failures'] == gates['reservations']['errors'] ==
         gates['reservations']['skipped'] == 0, 'pilot_resource_protocol_gate_missing')
-    mass=gates['mass_resources']
-    require(mass['kind']=='dendr_timelearner2_eight_profile_resource_admission' and mass['schema_version']==1 and
-        mass['validity']=='valid' and mass['mass_series_admitted'] is True and
-        len(mass['pilot_terminals'])==8,'condition_requires_all_eight_resource_pilots')
-    expected={'dtl2_'+method+'_span480_c'+cap+'pf_'+norm+'_canonical_b2048_f'
-        for method in ('classic','branch') for cap in ('1000','25') for norm in ('ns','rs')}
-    observed=set()
-    for reference in mass['pilot_terminals']:
-        pilot=load(resolve(reference,context))
-        require(pilot['kind']=='dendr_timelearner2_resource_pilot_result' and pilot['execution']=='completed' and
-            pilot['validity']=='valid' and pilot['scientific_trains']==1 and pilot['condition_id'] in expected and
-            pilot['condition_id'] not in observed and
-            pilot['frequency_hz']==(20000 if '_c25pf_' in pilot['condition_id'] else 2000) and
-            pilot['publication']['packing']['verification']['all_original_bytes_verified'],
-            'condition_resource_pilot_missing_or_not_verified')
-        observed.add(pilot['condition_id'])
-    require(observed==expected,'condition_resource_factor_coverage')
-    require(shutil.disk_usage(BASE).free >= 96*GIB and shutil.disk_usage(PRIMARY).free >= 176*GIB,
+    if short_bridge:
+        full='Scripts.StructTrain.TimeLearner.dendr_short_condition_bridge'
+        spec=importlib.util.spec_from_file_location(full,controls/'dendr_short_condition_bridge.py')
+        bridge=importlib.util.module_from_spec(spec);sys.modules[full]=bridge;spec.loader.exec_module(bridge)
+        limits=bridge.admission(context,q['short_bridge_pilot'],condition)
+        require(limits==q['short_bridge_admission'] and corpus['frequency_hz']==2000 and
+            q['resource_pilot'] is q['technical_repeat'] is q['technical_retry'] is False,
+            'short_bridge_resource_proof_changed')
+        available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines()
+            if line.startswith('MemAvailable:')))*1024
+        require(available>=limits['worker_memory_bytes']+GIB,'short_bridge_actual_memory_floor')
+    else:
+        mass=gates['mass_resources']
+        require(mass['kind']=='dendr_timelearner2_eight_profile_resource_admission' and mass['schema_version']==1 and
+            mass['validity']=='valid' and mass['mass_series_admitted'] is True and
+            len(mass['pilot_terminals'])==8,'condition_requires_all_eight_resource_pilots')
+        expected={'dtl2_'+method+'_span480_c'+cap+'pf_'+norm+'_canonical_b2048_f'
+            for method in ('classic','branch') for cap in ('1000','25') for norm in ('ns','rs')}
+        observed=set()
+        for reference in mass['pilot_terminals']:
+            pilot=load(resolve(reference,context))
+            require(pilot['kind']=='dendr_timelearner2_resource_pilot_result' and pilot['execution']=='completed' and
+                pilot['validity']=='valid' and pilot['scientific_trains']==1 and pilot['condition_id'] in expected and
+                pilot['condition_id'] not in observed and
+                pilot['frequency_hz']==(20000 if '_c25pf_' in pilot['condition_id'] else 2000) and
+                pilot['publication']['packing']['verification']['all_original_bytes_verified'],
+                'condition_resource_pilot_missing_or_not_verified')
+            observed.add(pilot['condition_id'])
+        require(observed==expected,'condition_resource_factor_coverage')
+        limits=dict(worker_memory_bytes=24*GIB,worker_disk_bytes=80*GIB,primary_disk_bytes=112*GIB,
+            native_memory_bytes=16*GIB,source_ceiling_bytes=32*GIB)
+    require(shutil.disk_usage(BASE).free >= limits['worker_disk_bytes']+16*GIB and
+            shutil.disk_usage(PRIMARY).free >= limits['primary_disk_bytes']+64*GIB,
             'pilot_full_export_and_restore_reserve_unavailable')
     modules = {}
     for name in ('dendr_postrestore', 'dendr_closed_publication','dendr_numerics'):
@@ -187,7 +212,7 @@ def run(controls, *, preflight=False):
     def monitor(state=None):
         if time.monotonic()-last[0] < 2:return
         working_peak[0] = max(working_peak[0], tree_bytes(output))
-        require(tree_bytes(source_output) <= 32*GIB, 'pilot_primary_resource_ceiling')
+        require(tree_bytes(source_output) <= limits['source_ceiling_bytes'], 'pilot_primary_resource_ceiling')
         require(shutil.disk_usage(BASE).free >= 16*GIB and shutil.disk_usage(PRIMARY).free >= 64*GIB,
                 'pilot_disk_floor')
         if lease:host.heartbeat(lease['token'], ttl_seconds=112000)
@@ -199,7 +224,7 @@ def run(controls, *, preflight=False):
         with applied_loader_environment(runtime):
             result = execute(runtime, ['--app-ini', runtime['app_ini']['path'], *args,
                 '--timelearner-output', str(directory/'native')], Path(runtime['executable']['path']).parent,
-                directory/'process', maximum_wall_seconds=seconds, memory_bytes=16*GIB,
+                directory/'process', maximum_wall_seconds=seconds, memory_bytes=limits['native_memory_bytes'],
                 tasks=256, cooperative_capture=True, monitor=monitor, resource_usage=True)
         require(result['execution'] == 'completed' and result['runtime_provenance'] == 'loaded_files_captured' and
             result['ownership_scope'] == 'bound_cgroup' and result['all_processes_closed'] and
@@ -222,11 +247,15 @@ def run(controls, *, preflight=False):
     try:
         lease = host.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access=a) for p,a in
             ((controls, 'read'), (sdk, 'read'), (runtime_path.parent, 'read'), (output, 'write'))],
-            ttl_seconds=112000, demands=dict(slots=1, memory_bytes=24*GIB, disk_bytes=80*GIB))
-        published = PRIMARY/'runs'/q['job_id']; materialized = PRIMARY/'historical-input-cache'/q['job_id']
+            ttl_seconds=112000, demands=dict(slots=1, memory_bytes=limits['worker_memory_bytes'], disk_bytes=limits['worker_disk_bytes']))
+        published = PRIMARY/'runs'/q['job_id']
+        materialized = output/'verified-restoration' if short_bridge else PRIMARY/'historical-input-cache'/q['job_id']
         package_copy = materialized.with_name(materialized.name+'-package')
         disk = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access='write') for p in
-            (PRIMARY/'objects',published, materialized, package_copy)], ttl_seconds=112000, demands=dict(disk_bytes=112*GIB))
+            ((PRIMARY/'objects',published) if short_bridge else (PRIMARY/'objects',published, materialized, package_copy))],
+            ttl_seconds=112000, demands=dict(disk_bytes=limits['primary_disk_bytes']))
+        publication_limits=dict(maximum_files=30000,maximum_bytes=limits['source_ceiling_bytes'])
+        if short_bridge:publication_limits['maximum_archive_bytes']=limits['primary_disk_bytes']-16*1024**2
         write(source_output/'reservations.json', dict(worker=lease, primary=disk))
         write(source_output/'declaration.json', q)
         write(case/'cli.json', inspect_native_cli(runtime, ['train', 'probe','numerical-admission']))
@@ -248,7 +277,7 @@ def run(controls, *, preflight=False):
             write(source_output/'native-closures.json',dict(all_processes_closed=True,cases=[dict(output=str(numerical_case),
                 state=inspect(numerical_case/'process/contained'))]))
             publication=modules['dendr_closed_publication'].publish_closed_tree({'controller':source_output},output/'package',
-                published,materialized,context,maximum_files=30000,maximum_bytes=32*GIB)
+                published,materialized,context,**publication_limits)
             write(output/'terminal.json',dict(kind='dendr_timelearner2_condition_Train_result',schema_version=1,
                 execution='completed',validity='valid',condition_id=condition['id'],frequency_hz=corpus['frequency_hz'],
                 scientific_trains=0,study_converged=False,numerical_status=numerical['numerical_status'],
@@ -289,9 +318,10 @@ def run(controls, *, preflight=False):
             require(final['physical_windows'] == 60 and count+60 <= limit, 'condition_physical_total_exceeded')
             write(verification/'independent-postrestore.json', final); post_status = 'completed'
         # All Native cgroups are closed before allowing the Python DATA reader
-        # to use the whole existing 24GiB lease. It never overlaps a 16GiB Native.
+        # to use the whole existing lease. It never overlaps a Native group.
         require(all(inspect(p/'process/contained')['all_processes_closed'] for p in native_directories), 'pilot_native_still_live_before_audit')
-        subprocess.run(['systemctl', '--user', 'set-property', '--runtime', q['unit']+'.service', 'MemoryMax=24G'], check=True)
+        subprocess.run(['systemctl', '--user', 'set-property', '--runtime', q['unit']+'.service',
+            'MemoryMax='+str(limits['worker_memory_bytes'])], check=True)
         audit = audit_execution('train', case/'native', job); write(case/'independent-training.json', audit)
         package = load(case/'native'/execution['package_path']); history = package['historical_state']
         require(physical['neuron']['graph']['identity'] == package['neuron']['graph']['identity'] and
@@ -313,6 +343,7 @@ def run(controls, *, preflight=False):
         write(source_output/'result.json', dict(kind='dendr_timelearner2_condition_measurements', schema_version=1,
             condition_id=condition['id'], frequency_hz=corpus['frequency_hz'], native_training_outcome=execution['training_outcome'],
             actual_model_revision=execution['model_revision'], native_training_windows=count,
+            native_stop_reason=package['reason'], actual_graph_equals_declared_initial=execution['model_revision']==initial_revision,
             final_windows=60 if final is not None else 0, physical_windows=count+(60 if final is not None else 0),
             postrestore_status=post_status, study_converged=converged,
             variant=condition['variant'],initial_model_revision=initial_revision,
@@ -330,9 +361,9 @@ def run(controls, *, preflight=False):
         require(source_closure(sdk) == before, 'pilot_sdk_changed'); verify_runtime(runtime); monitor()
         write(source_output/'native-closures.json', dict(all_processes_closed=True, cases=[dict(output=str(p),
             state=inspect(p/'process/contained')) for p in native_directories]))
-        primary_bytes = tree_bytes(source_output); require(primary_bytes <= 32*GIB, 'pilot_primary_resource_ceiling')
+        primary_bytes = tree_bytes(source_output); require(primary_bytes <= limits['source_ceiling_bytes'], 'pilot_primary_resource_ceiling')
         publication = modules['dendr_closed_publication'].publish_closed_tree({'controller':source_output}, output/'package',
-            published, materialized, context, maximum_files=30000, maximum_bytes=32*GIB)
+            published, materialized, context, **publication_limits)
         group = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].lstrip('/')
         controller_resources = {name:(group/name).read_text() if (group/name).exists() else None
             for name in ('memory.peak', 'cpu.stat', 'io.stat')}

@@ -13,11 +13,13 @@ def write(path, value):
 def run(controls):
     controls = controls.resolve(strict=True); q = json.loads((controls/'request.json').read_bytes())
     jump12 = q['schema_version'] == 2
-    base = Path('/home/user/dendr-timelearner2')
-    host = Path('/home/user/timelearner-refactor') if jump12 else Path('/home/user/Nmsdk-experiments')
-    assert q['schema_version'] in (1, 2, 3) and q['kind'] == ('dendr_timelearner2_relocated_runtime_gate' if jump12 else
+    m40 = q['schema_version'] == 4
+    base = Path('/media/user/Data/Nmsdk-DendrTimeLearner-2-Work') if m40 else Path('/home/user/dendr-timelearner2')
+    host = Path('/media/user/Data/TimeLearnerRefactor') if m40 else (Path('/home/user/timelearner-refactor') if jump12 else Path('/home/user/Nmsdk-experiments'))
+    assert q['schema_version'] in (1, 2, 3, 4) and q['kind'] == ('dendr_timelearner2_relocated_runtime_gate' if jump12 or m40 else
         'dendr_timelearner2_worker4_runtime_gate')
     if jump12:assert q['worker_host'] == 'Jump12'
+    if m40:assert q['worker_host']=='M40' and q['runtime_job_id']=='m40-console-reuse-20261210-a1'
     assert controls.parent == base/'controls' and controls.name == q['job_id']
     assert q['unit'] == 'dendr-timelearner2-'+q['job_id']
     assert Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].endswith('/'+q['unit']+'.service')
@@ -37,6 +39,7 @@ def run(controls):
     if q['schema_version'] == 3:
         assert q['worker_host'] == 'Worker4' and q['runtime_job_id'] == 'worker4-console-reuse-20261210-a1'
         runtime_id = q['runtime_job_id']
+    if m40:runtime_id=q['runtime_job_id']
     runtime_path = base/'readbacks'/runtime_id/'NeuroModelerConsole-runtime.json'
     runtime = load(runtime_path); before = source_closure(sdk); assert before == runtime['source_closure']
     output = base/'readbacks'/q['job_id']; assert not output.exists(); output.mkdir()
@@ -60,9 +63,9 @@ def run(controls):
         assert execution['model_ticks'] == 0 and execution['training_started'] is False
         assert execution['model_revision'] == q['expected_initial_model_revision']
         assert source_closure(sdk) == before
-        record = dict(kind=('dendr_timelearner2_relocated_runtime_admission' if jump12 else
+        record = dict(kind=('dendr_timelearner2_relocated_runtime_admission' if jump12 or m40 else
             'dendr_timelearner2_worker4_runtime_admission'), schema_version=1,
-            worker_host='Jump12' if jump12 else 'Worker4',
+            worker_host='M40' if m40 else ('Jump12' if jump12 else 'Worker4'),
             execution='completed', validity='valid', runtime_fingerprint=runtime['runtime_fingerprint'],
             actual_initial_model_revision=execution['model_revision'], expected_initial_model_revision=q['expected_initial_model_revision'],
             actual_native_model_ticks=0, physical_windows=0, scientific_trains=0, source_unchanged=True,
