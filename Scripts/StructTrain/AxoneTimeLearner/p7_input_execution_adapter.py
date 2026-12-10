@@ -13,7 +13,7 @@ BASE = {
     'gate': ('Run-Server15NativeGate.py','cc13973db7a0054960a4dfb01be083a8ec58581d'),
     'case_reader': ('Analyze-Server15RobustnessWindowControl.py','6de04d3a0b3e8d4c0b066fdf663f9a46df81f8a7'),
 }
-DOMAIN='P7-exact-inputs64-bytes32MiB-v1-scoped-v2'
+DOMAIN='P7-complete-cpp-corpus02-input64-v1'
 
 
 def need(condition,reason):
