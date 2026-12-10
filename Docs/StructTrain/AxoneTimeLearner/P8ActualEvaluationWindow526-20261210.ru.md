@@ -28,7 +28,30 @@ physical images/threshold; три actual-frame искажения проверя
 Никакого Native/model replay и выбора порога, цель — qualification
 реального окна, а не принятие всего Test. Native525 продолжает свою работу.
 
-Source526 до .15AST/исполнения не принят. Полный read_case523 и внешний
+526 принят для первого окна: .15AST3/packet2/registrar parser0, task
+зарегистрирован один раз. Reader17852,
+FT134414042511444465–134414043726810861,
+Local\AxoneWorker-db7301ea-e382-4204-b8a8-21ab21de5cf2,
+natural0/valid/allclosed/noforce121.55792740010656с с подготовкой контекста.
+Прочитаны все30001кадр/450015скаляров, source/terminal/receiver события
+и frozen model/threshold. Все3actual-frame corruption controls отвергнуты.
+Для matrix_7/R01 полученTP при прежнем CalConfirmed и том же пороге.
+Один целевой ответ не даёт оценки256foils или принятия всей Evaluation.
+Proof735байт/2e79068f86c98c84aa4ec08ffc75ab06c8913ad2128f47e225acc5ac442cb8b1;
+actual-reading4256байт/aecb2c0138ad47057c48342be97eb21295e5eea748cd4340fc801cfe45a1ff24.
+
+Сохранены32compact raw audit files/83956байт: admission525, его успешный
+preflight, prefix526 и metadata первого claim. Native525 ещё работает.
+Первый служебный экспорт отказал до копирования, поскольку преждевременно
+запрашивал loaded-files/handshake files. Фактический Test_PulseLib_Main
+вызывает AwaitNativeRuntimeCapture после RUN_ALL_TESTS; backend публикует
+итоговую карту после закрытия. Refusal сохранён, повторного Native нет;
+исправленный экспорт включает только уже созданные admission/closed526
+records. Терминальные capture/mapping/limits-after/result ещё обязательны.
+У предыдущего Cal510 эти проверки закончились cooperative_capture=completed,
+runtime_provenance=loaded_files_captured,46observedmodules/valid.
+
+Полный read_case523 и внешний
 whole-Evaluation provenance wrapper остаются обязательными после
 завершения525; валидные FP/FN/cold differences сохраняются.
 P8 открыт, P7 отложен; остальные длительности/получатели/методы остаются
