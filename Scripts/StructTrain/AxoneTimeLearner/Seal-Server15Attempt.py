@@ -106,7 +106,10 @@ def terminal(attempt, role):
         document = read(attempt/"result.json")
         if document.get('kind') == 'axone_windows_peer_p8_traincal_native_gate':
             import importlib.util
-            spec=importlib.util.spec_from_file_location('peer_p8_traincal_archive_contract',Path(__file__).with_name('p8_peer_traincal_archive.py'))
+            contract_name = ('p8_peer_traincal100_archive.py'
+                if document.get('execution_scope') == 'P8_first_private_span100_TrainCal'
+                else 'p8_peer_traincal_archive.py')
+            spec=importlib.util.spec_from_file_location('peer_p8_traincal_archive_contract',Path(__file__).with_name(contract_name))
             contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
             return contract.terminal(attempt)
         peer_p8_control = document.get('kind') == 'axone_windows_peer_p8_numerical_control_native_gate'
