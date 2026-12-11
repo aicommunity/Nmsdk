@@ -1,0 +1,9 @@
+# Прямой native dependency audit: сборка658
+
+Текущий диагностический TU сохраняет DiscoverAxoneTreeDependencies.evidence для каждого набора private Delay1 до подключения. Это различает incomplete audit, feed-forward refusal и фактическую cardinality/identity affected receivers. Ни разрешение на mutation, ни ослабление проверки зависимостей не вводятся. Научные652 claims остаются употреблёнными и неизменными.
+
+658 — новая однократная компиляция изменённого TU с647материализованными исходниками/95прежними OBJ. Новый отдельный primary .15E Reviews/p8-attachment658-build-01. Прежние653source/OBJ/EXE/SDK/cache не меняются. Compiler6GiB/16/7200с, выход<=4GiB; test bodies не выполняются, только listing5IDs.
+
+В пакет включён owned_compiler_completion: после успешных compile/link/list проверяются готовыеOBJ/EXE, exact current worker PID/FILETIME/kernel6GiB16 и состав его named Job. Допускаются только собственные console hosts и максимум1vctip из каталога выбранного compiler, созданные после current worker. Любой иной процесс — отказ. Дляvctip дополнительно same-handle fence, отсутствие children и неизменность артефактов; завершение9002 записывается controlled. Worker/compiler/Native/foreign tasks не завершаются этим helper. Natural auxiliary flag при controlled exit явноfalse. На ошибке codegen остаётся прежний bounded drain, ошибка не превращается в успех. Frozen SDK и compiler environment не меняются.
+
+Это развитие проверенного exact655 retirement, применяемое в контексте собственного сборочного worker. Фактическое выполнение и natural/controlled ветвь ещё должны быть проверены по closed658. После него independent runtime admission и отдельный engineering-only запуск на исходных647inputs; никакого автоматического повтора науки652. ПолнаяP8/P7/цель остаются открытыми.
