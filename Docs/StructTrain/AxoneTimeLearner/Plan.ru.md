@@ -4199,3 +4199,4 @@ archive path и научные результаты ещё требуют фак
 См. P8ReaderRepairAndPublication629630-20261211.ru.md. .8 временно
 не наблюдается по SSH; отсутствие связи не означает завершения и не
 разрешает перезапуск. .15 продолжает расчёты; .14 новых задач не получает.
+Обновление11.12.2026 /632: добавлен явный MINIPC480 archive contract и отказ неизвестного peer scope. На .15 прошли11original-claim checks и4dispatch tests, natural0 bounded Job. Raw Attempts/p8-archive632 сохранены в Root/Bin и .15E. Это техническая квалификация, не приёмка480TrainCal; original589/590 продолжаются, whole480 reader/Test/cold остаются. См. P8Span480Archive632-20261211.ru.md. Работающие629/630 не изменены; fullP8/P7 открыты.
