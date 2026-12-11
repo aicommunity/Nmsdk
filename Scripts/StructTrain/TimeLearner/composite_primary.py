@@ -9,8 +9,53 @@ import hashlib
 from pathlib import Path, PurePosixPath
 import re
 import unicodedata
+import zlib
 
 from .native_evidence import EvidenceError, count, require
+
+PRIMARY_ZLIB_ENCODING = 'zlib-rfc1950-base64-v1'
+
+
+def _blob_header(value):
+    require(type(value) is dict, 'composite_primary_blob_fields')
+    compressed = 'encoding' in value
+    fields = {'bytes', 'base64', 'encoding', 'encoded_bytes'} if compressed else {'bytes', 'base64'}
+    require(set(value) == fields, 'composite_primary_blob_fields')
+    if compressed:
+        require(value['encoding'] == PRIMARY_ZLIB_ENCODING, 'composite_primary_blob_encoding')
+    size = count(value['bytes'])
+    stored = count(value['encoded_bytes']) if compressed else size
+    encoded = value['base64']
+    require(type(encoded) is str and len(encoded) == 4*((stored+2)//3),
+            'composite_primary_base64_size_mismatch')
+    require(not compressed or (size > 0 and stored > 0), 'composite_primary_empty_compressed_blob')
+    return size, stored, compressed
+
+
+def decode_primary_blob(value, maximum_bytes):
+    """Decode one explicitly versioned blob with a fixed decompression ceiling.
+
+    The caller must additionally check the plaintext SHA-256, inventory and
+    scientific records. No certificate or Native execution follows from this.
+    """
+    size, stored, compressed = _blob_header(value)
+    require(size <= count(maximum_bytes), 'composite_primary_blob_budget_exhausted')
+    try:
+        packed = base64.b64decode(value['base64'], validate=True)
+    except (binascii.Error, ValueError, UnicodeError) as error:
+        raise EvidenceError('composite_primary_base64_invalid') from error
+    require(len(packed) == stored and base64.b64encode(packed).decode('ascii') == value['base64'],
+            'composite_primary_blob_content_mismatch')
+    if not compressed:
+        return packed
+    try:
+        stream = zlib.decompressobj()
+        raw = stream.decompress(packed, size+1)
+    except zlib.error as error:
+        raise EvidenceError('composite_primary_compressed_content_mismatch') from error
+    require(len(raw) == size and stream.eof and not stream.unused_data and not stream.unconsumed_tail,
+            'composite_primary_compressed_content_mismatch')
+    return raw
 
 
 def primary_path(value):
@@ -72,18 +117,14 @@ def capture_primary_blobs(primary_blobs, references, maximum_total_primary_bytes
     declared = {}
     for digest, value in primary_blobs.items():
         _digest(digest)
-        require(type(value) is dict and set(value) == {'bytes', 'base64'}, 'composite_primary_blob_fields')
-        size = count(value['bytes']); encoded = value['base64']
-        require(type(encoded) is str and len(encoded) == 4*((size+2)//3), 'composite_primary_base64_size_mismatch')
+        size, _, _ = _blob_header(value)
         declared[digest] = size
     require(sum(declared.values()) <= limit, 'composite_primary_stored_budget_exhausted')
     blobs = {}
     for digest, value in primary_blobs.items():
-        try: raw = base64.b64decode(value['base64'], validate=True)
-        except (binascii.Error, ValueError, UnicodeError) as error:
-            raise EvidenceError('composite_primary_base64_invalid') from error
-        require(len(raw) == declared[digest] and base64.b64encode(raw).decode('ascii') == value['base64']
-                and hashlib.sha256(raw).hexdigest() == digest, 'composite_primary_blob_content_mismatch')
+        raw = decode_primary_blob(value, limit)
+        require(len(raw) == declared[digest] and hashlib.sha256(raw).hexdigest() == digest,
+                'composite_primary_blob_content_mismatch')
         blobs[digest] = raw
     result = {}
     for name, size, digest in requested:

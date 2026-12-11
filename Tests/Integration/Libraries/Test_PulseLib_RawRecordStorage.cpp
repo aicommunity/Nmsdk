@@ -1,5 +1,7 @@
 #include <gtest/gtest.h>
 #include "TimeLearner/NativeCompositeTrainingRecord.h"
+#include "TimeLearner/NativeCompositePrimaryBlob.h"
+#include "../Support/PhysicalArchiveComparison.h"
 #include <vector>
 
 namespace {
@@ -69,4 +71,70 @@ TEST(NativeRawRecordStorage,DiagnosticWidthRevisionAndEventChangesAreRetained)
     const auto before=samples;samples.AddStimulus(0,{"one",1.});
     EXPECT_TRUE(before.Value(0).newStimuli.empty());
     EXPECT_EQ(samples.Value(0).newStimuli.front().id,"one");
+}
+
+TEST(NativeCompositePrimaryBlob,LegacyAndCompressedPreserveExactPrimaryBytes)
+{
+    const auto raw=RawStorageFixture();const auto bytes=EncodeCompositeRawPrimary(raw);
+    for(bool compressed:{false,true}) {
+        const auto blob=EncodeNativeCompositePrimaryBlob(bytes,compressed);
+        EXPECT_EQ(NativeCompositePrimaryBlobBytes(blob),std::size_t(bytes.size()));
+        EXPECT_EQ(DecodeNativeCompositePrimaryBlob(blob,bytes.size()),bytes);
+        EXPECT_THROW(DecodeNativeCompositePrimaryBlob(blob,bytes.size()-1),std::invalid_argument);
+        EXPECT_EQ(blob.contains("encoding"),compressed);
+        if(compressed)EXPECT_LT(blob["encoded_bytes"].toDouble(),double(bytes.size()));
+    }
+}
+
+TEST(NativeCompositePrimaryBlob,IndependentPythonZlibVectorAndMalformedStreams)
+{
+    const QByteArray expected="time,stimulus,soma0\n0,1,0.25\n";
+    const QByteArray packed=QByteArray::fromBase64("eAErycxN1SkuycwtzSkt1inOz0004DLQMdQx0DMy5QIAnzMJAA==");
+    const QJsonObject original{{"bytes",double(expected.size())},{"encoding",CompositePrimaryZlibEncoding},
+        {"encoded_bytes",double(packed.size())},{"base64",QString::fromLatin1(packed.toBase64())}};
+    EXPECT_EQ(DecodeNativeCompositePrimaryBlob(original,expected.size()),expected);
+    for(int edit=0;edit<8;++edit) {
+        auto blob=original;
+        if(edit==0)blob["bytes"]=double(expected.size()-1);
+        if(edit==1)blob["bytes"]=double(expected.size()+1);
+        if(edit==2)blob["encoding"]="unknown-v9";
+        if(edit==3)blob["extra"]=1;
+        if(edit>=4 && edit<=6) {
+            auto changed=packed;
+            if(edit==4)changed.chop(1);
+            if(edit==5)changed+='x';
+            if(edit==6)changed+=packed;
+            blob["encoded_bytes"]=double(changed.size());blob["base64"]=QString::fromLatin1(changed.toBase64());
+        }
+        if(edit==7)blob["base64"]=blob["base64"].toString()+"\n";
+        EXPECT_THROW(DecodeNativeCompositePrimaryBlob(blob,1024),std::invalid_argument)<<edit;
+    }
+}
+
+TEST(NativeCompositePrimaryBlob,FalseTinyOutputLengthCannotExpandTheAllocation)
+{
+    const auto original=EncodeNativeCompositePrimaryBlob(QByteArray(1024*1024,'x'),true);
+    auto blob=original;blob["bytes"]=16;
+    EXPECT_THROW(DecodeNativeCompositePrimaryBlob(blob,16),std::invalid_argument);
+    EXPECT_THROW(DecodeNativeCompositePrimaryBlob(original,16),std::invalid_argument);
+}
+
+TEST(NativeCompositePrimaryBlob,TransportComparisonRequiresOriginalDigestAndPlaintextHash)
+{
+    const QByteArray raw="independent original CSV bytes\n";
+    const auto sha=QString::fromLatin1(QCryptographicHash::hash(raw,QCryptographicHash::Sha256).toHex());
+    const auto archive=[&](QJsonObject blob) {
+        QJsonObject value{{"kind","timelearner_composite_measurement_archive"},{"schema_version",2},
+            {"primary_blobs",QJsonObject{{sha,blob}}},{"retained_record_metadata","exact"}};
+        value["artifact_document_sha256"]=NmsdkTools::CanonicalModelDataSha256(value);return value;
+    };
+    const auto legacy=archive(EncodeNativeCompositePrimaryBlob(raw));
+    const auto compressed=archive(EncodeNativeCompositePrimaryBlob(raw,true));
+    EXPECT_EQ(NmsdkTests::CompositePrimaryComparisonView(legacy),NmsdkTests::CompositePrimaryComparisonView(compressed));
+    const auto rehashedWrong=archive(EncodeNativeCompositePrimaryBlob("different CSV bytes\n",true));
+    EXPECT_THROW(NmsdkTests::CompositePrimaryComparisonView(rehashedWrong),std::invalid_argument);
+    auto mutated=compressed;mutated["retained_record_metadata"]="changed";
+    EXPECT_THROW(NmsdkTests::CompositePrimaryComparisonView(mutated),std::invalid_argument);
+    mutated.remove("artifact_document_sha256");mutated["artifact_document_sha256"]=NmsdkTools::CanonicalModelDataSha256(mutated);
+    EXPECT_NE(NmsdkTests::CompositePrimaryComparisonView(compressed),NmsdkTests::CompositePrimaryComparisonView(mutated));
 }
