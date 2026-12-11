@@ -1,0 +1,82 @@
+{
+    "mutation_authority_granted": false,
+    "physical_calculations": 0,
+    "receivers": [
+        {
+            "affected_receiver_count": 1,
+            "complete": true,
+            "feed_forward_safe": true,
+            "native_evidence": {
+                "affected_receivers": [
+                    "Neuron"
+                ],
+                "affected_sections": [
+                    "Leaf1",
+                    "Leaf2",
+                    "Leaf3",
+                    "Leaf4"
+                ],
+                "changed_objects": [
+                    "Axon.Leaf1.Delay1",
+                    "Axon.Leaf2.Delay1",
+                    "Axon.Leaf3.Delay1",
+                    "Axon.Leaf4.Delay1"
+                ],
+                "complete": true,
+                "feed_forward_safe": true,
+                "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+                "has_cycle_between_conservative_groups": false,
+                "has_receiver_feedback_to_axon_or_source": false,
+                "kind": "axone_tree_dependency_audit",
+                "model_calculated": false,
+                "model_edited": false,
+                "model_reset": false,
+                "native_listeners_checked": 312,
+                "property_edges_read": 312,
+                "receivers_discovered": 2,
+                "schema_version": 1,
+                "scope": "conservative native section closure; no permission or training-certificate transfer",
+                "source_roots_discovered": 1
+            },
+            "receiver_id": "R01"
+        },
+        {
+            "affected_receiver_count": 1,
+            "complete": true,
+            "feed_forward_safe": true,
+            "native_evidence": {
+                "affected_receivers": [
+                    "Receiver_R02"
+                ],
+                "affected_sections": [
+                    "R02_Leaf1",
+                    "R02_Leaf2",
+                    "R02_Leaf3",
+                    "R02_Leaf4"
+                ],
+                "changed_objects": [
+                    "Axon.R02_Leaf1.Delay1",
+                    "Axon.R02_Leaf2.Delay1",
+                    "Axon.R02_Leaf3.Delay1",
+                    "Axon.R02_Leaf4.Delay1"
+                ],
+                "complete": true,
+                "feed_forward_safe": true,
+                "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+                "has_cycle_between_conservative_groups": false,
+                "has_receiver_feedback_to_axon_or_source": false,
+                "kind": "axone_tree_dependency_audit",
+                "model_calculated": false,
+                "model_edited": false,
+                "model_reset": false,
+                "native_listeners_checked": 312,
+                "property_edges_read": 312,
+                "receivers_discovered": 2,
+                "schema_version": 1,
+                "scope": "conservative native section closure; no permission or training-certificate transfer",
+                "source_roots_discovered": 1
+            },
+            "receiver_id": "R02"
+        }
+    ]
+}
