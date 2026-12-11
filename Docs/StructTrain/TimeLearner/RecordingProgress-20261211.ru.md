@@ -604,3 +604,9 @@ A8local BranchN0-2000:+3.126%,BranchN0-20000:+2.490%,BranchN1-2000:+2.280%.
 Каждый результат —5alternating pairs/10jobs, все capture/physics совпали;
 ещё13profiles иWindowsnative33 ожидаются. Ниmatrix,ниdefault,ниR1–R4целом
 пока не приняты. Final no-ff integration/develop sync ещё не выполнялись.
+
+HistoricalData4Plots-a2: fresh restore опубликованных Data4 objects завершён;
+1370 originals проверены, шесть контрольных графиков просмотрены. Все четыре
+выбранные пробы сохранили valid=false. A1 сохранён как superseded, его whole
+Windows Job проверенно закрыт. Квитанция RecordingHistoricalVisualValidation-v1.
+Полная приёмка R1–R4 и финальные merge пока не выполнены.
