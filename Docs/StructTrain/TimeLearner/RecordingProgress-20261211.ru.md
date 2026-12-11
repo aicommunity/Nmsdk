@@ -666,3 +666,13 @@ Actual80nativeclosures/Main releases проверены collector readback. На
 Target refs fetched: все origin/dendr_timelearner являются ancestors текущих
 feature heads. Root e51baba4, Rdk33e9b664, Pulse48bfa118, Basic2927cad5,
 Bin74d1ca74; перед final integration refs проверить снова. Merges не выполнены.
+
+SMB-a8 первый профиль отказал до Main/volume reservation идоnativejobs:
+/mnt/disk4tb представлен autofs+effective CIFS, guard ошибочно требовал1row.
+Wholegroupзакрыт, leases не создавались; SMBPreflightRefusal-v1. В новых a9
+SMB профилях выбирается mount с st_dev фактического archive directory; требуются
+cifs иточный //10.245.1.17/disk4tb. Provider0:92/mount581 записан в readback.
+Source calculation/writer/workloads не менялись;8local-a8 не перезапускаются.
+Первый SMB-a9 BranchN0-2000:5pairs/10jobs, actualpretext+physics равны,
+medianratio1.038535(+3.854%), within5. Все10nativegroups/outerclosed, Main и
+volumeleases released. Итого9/16profiles accepted;7SMBещёисполняются/ожидаются.

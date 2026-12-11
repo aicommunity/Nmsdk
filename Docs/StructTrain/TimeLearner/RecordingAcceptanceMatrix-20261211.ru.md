@@ -25,7 +25,7 @@
 | Миграция native probe CSV, recognition1/2, UStatistic | Converter dry-run/hash/roundtrip tests; RecordingLegacyMigrationValidation-v2: 14 actual conversions, published restore и plots | Перечислить UStatistic layouts и actual fixture IDs; неизвестные диалекты остаются R0 |
 | Закреплённый крупный supported corpus | RecordingHistoricalData4Validation-v1: 600 conversions / 2160600 samples; RecordingHistoricalVisualValidation-v1: 6 reviewed images | Сохранить 596 valid / 4 invalid; графики не дают новый scientific verdict |
 | Неподдержанный исторический BranchDynamics | W04 сохранён и восстановлен через R0, exact bytes; не объявлен поддержанным CSV dialect | Включить существующую квитанцию R0 в финальную сводку |
-| Пять alternating A/B pairs local и SMB | Performance-a8: все 8 local profiles из 16 прошли предел 5%; actual owned cgroup следующего профиля жив | Все 16 profiles / 160 native jobs, CPU/RSS/IO/bytes/files и раздельные коэффициенты; полный readback |
+| Пять alternating A/B pairs local и SMB | Performance-a8: 8local-a8 и первыйSMB-a9:9/16 прошли предел 5%; actual owned cgroup следующего профиля жив | Все 16 profiles / 160 native jobs, CPU/RSS/IO/bytes/files и раздельные коэффициенты; полный readback |
 | Default и rollback | Bare legacy jobs сохраняют прежний путь; recording_prepare --legacy создаёт новую явную попытку | Финальный default новых preparers разрешён только после всех correctness/performance/archive gates |
 | Публикация Git и окончательное замыкание | Feature branches опубликованы; крупные inputs заменены Data4 refs; hooks сохранены | No-ff merges сабмодулей и Root, push dendr_timelearner, согласованный develop sync, проверка доступности всех gitlinks |
 
