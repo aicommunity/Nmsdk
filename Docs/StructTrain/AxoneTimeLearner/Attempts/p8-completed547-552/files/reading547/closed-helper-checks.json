@@ -1,0 +1,35 @@
+{
+  "actual_checks": 5,
+  "complete": true,
+  "models_executed": false,
+  "negative_controls": [
+    {
+      "field": "pid",
+      "reason": "p8_peer_closed_transport_actual_closed_bound_actor",
+      "rejected": true
+    },
+    {
+      "field": "creation",
+      "reason": "p8_peer_closed_transport_actual_closed_bound_actor",
+      "rejected": true
+    },
+    {
+      "field": "wall",
+      "reason": "p8_peer_closed_transport_exact_request_budget",
+      "rejected": true
+    },
+    {
+      "field": "other_native_kind537",
+      "reason": "p8_peer_traincal_archive_exact_terminal_peer_scope",
+      "rejected": true
+    }
+  ],
+  "positive_actual544": {
+    "creation_filetime": "134414225250242388",
+    "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+    "job_name": "Local\\AxoneWorker-60f10690-35b8-47ba-a704-28f18a9ec73e",
+    "pid": 9056,
+    "suspended_until_limits_applied": true
+  },
+  "whole541_contract_attested": false
+}

@@ -3997,3 +3997,19 @@ actual100ms case39902Bd253cbce… и8GiBticket777B69d49754…/tokenf0c4c7b2…
 подготовлены. Физический key не потреблён; Native ещё нет. Публикация exact
 case bytes в Bin обязательна до551; separate552 ждёт closed541 до его старта.
 
+553/actual closure: whole547 принят на .15, весь541/542 archive342files/
+53767965B sealed/verified/quantity540settled. Train50 R01InvalidObservation
+после1presentation/0edits; CalNoMeasuredGap после17фактических окон,
+510017nativeframes/7650255scalars, threshold1у.е. сохранён, Candidate/
+Confirmation законно отсутствуют. Все Train/fresh joint/Cal/export/freeze
+независимо проверены; Test50 ещё не выполнен, не придумывать skip вместо
+исходной evaluation policy. P8 не завершён, P7 отложен.
+
+В separate552 branch actual dispatch controller закрылся natural0 после
+4current_owner checks и genuine closed541; единственный551 стартовал на .14:
+owner296/FT134414275279016222,Native14596/FT134414275486211376 live.
+Первый key100 потреблён, schema2 coordinator/kernel observation сохранена.
+Для100мс следующий шаг — full closed publication/reader с учётом schema2,
+без повторов Native. 225compact technical receipts/768542B в обоихGit,
+тяжёлые данные .15E. См. P8ClosedSpan50AndNextSpan100553-20261211.ru.md.
+
