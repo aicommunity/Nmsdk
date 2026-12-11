@@ -1,0 +1,104 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/read-full-rewired-R2-684.json",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 77043,
+      "sha256": "047b6def5493413ccd830feb73e212116ea840c0ae61741207db00242d8594c0",
+      "finite_named_files": 11,
+      "descendant_trees": 5,
+      "objects": 18,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 32098,
+      "sha256": "655c5962f7a61d9f2742423be1cfb8d8c3cf09377521803bbb20dcbd892ea89b",
+      "finite_named_files": 29,
+      "descendant_trees": 14,
+      "objects": 42,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "bin_commit": "de1e9c1d10cc03db7825bed6680158dd70585b4a",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer684/read-full-rewired-R2-684.py",
+      "name": "read-full-rewired-R2-684.py",
+      "sha256": "08a92dcc3e3a27a8a54ea63e6251163eb3e05c5bf5c26d125fffd12b296ea4e1",
+      "bytes": 10385
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "name": "p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_interleaved_reader_context.py",
+      "name": "p8_interleaved_reader_context.py",
+      "sha256": "451d3eb481fc0e32fa200ba7ed7b377ef9ec2da5f0b5d12cf4c53d0c173efd39",
+      "bytes": 2632
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_independent_reading.py",
+      "name": "p8_cohort_independent_reading.py",
+      "sha256": "0fb1dc3611d1734e95d48ca555d61ccf7fe91ba789fed4f96aa1908fce0912fb",
+      "bytes": 12124
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_case_archive.py",
+      "name": "p8_cohort_case_archive.py",
+      "sha256": "1487fab9a698eafe2cf9ef251d19c537393c237b51cf1c510ec990f73e9d28de",
+      "bytes": 18778
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "name": "p8_peer_closed_transport.py",
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "bytes": 6800
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_rewired_case_archive.py",
+      "name": "p8_rewired_case_archive.py",
+      "sha256": "a0af41aad2f47a2f5809532567c14fb3d7d46d5b493b4a97d231c61b28b73b1d",
+      "bytes": 8733
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "name": "Seal-Server15Attempt.py",
+      "sha256": "344fa6448d3a74e5ef91d7d1779774d406623bb0abad986b675ca610252bebee",
+      "bytes": 32750
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+      "name": "p8_server15_cohost_resources.py",
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a",
+      "bytes": 7485
+    }
+  ],
+  "kind": "axone_P8_peer684_source",
+  "schema_version": 1,
+  "root_commit": "45740c2d587584f46e323e6f2ec93f35707bba98",
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-full-rewired-R2-684.py",
+    "bytes": 10385,
+    "sha256": "08a92dcc3e3a27a8a54ea63e6251163eb3e05c5bf5c26d125fffd12b296ea4e1"
+  }
+}
