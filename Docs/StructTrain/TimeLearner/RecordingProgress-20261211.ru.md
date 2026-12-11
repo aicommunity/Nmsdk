@@ -618,3 +618,21 @@ Windows Job closed; RecordingProjectHistoryValidation-v1.
 Windows native-a7 queued behind actual a6 supervisor handle: 20 existing native
 tests for graph boundaries at 2000/20000, attach failure, inherited activity/local
 frequency and owner policy at 20000. Declaration is not execution evidence.
+
+Windows SDK-a12: full Release/O2 Console + StorageComponents завершены, whole
+build Job закрыт, последняя Root36d5ec/Pulse03a8821. SDKValidation-v3; native33
+запущен отдельно и пока исполняется.
+Performance-a8: actual readback первых7profiles + all10native closures/profile
+и released Main leases проверены. ClassicN0-20000: -1.959%; ClassicN1-2000:
++2.642%. Все7 укладываются в5%; 9profiles остаются.
+WireSourceQualification-v1: 63/67 recorded C++ source files unchanged, включая
+все20 Rdk wire/contract files из выполненного portable13. Это qualification
+по exact bytes, не новый test run. Четыре changed producer/transaction sources
+не объявлены покрытыми этим wire receipt.
+ModelAnatomy-a2: hashes четырёх actual Train/PostTune inputs проверены; отдельно
+посчитаны native_xml, identity, class definitions, 27 derived private classes,
+caches и вложенные source_solo/source_recognition. В PostTune два одинаковых
+набора private classes; категории canonical projection перекрываются и не
+складываются. Actual stored object savings остаются в ModelStorageAccounting.
+A1 сохранён: его список nested source keys был неполон; для этой категории
+используется только a2. Все собственные Windows Job processes закрыты.

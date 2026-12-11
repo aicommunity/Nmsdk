@@ -1,0 +1,707 @@
+{
+  "kind": "recording_partial_final_performance_readback",
+  "schema_version": 1,
+  "matrix": "performance-worker4-a8",
+  "completed_profiles": 7,
+  "required_profiles": 16,
+  "native_jobs": 70,
+  "rows": [
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f2000-20261211-a8",
+      "profile": "Branch-N0-f2000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "alternating_order": true,
+      "identical_pre_text_digests_and_physics": true,
+      "median_new_over_legacy": 1.0312552753397466,
+      "within_5_percent": true,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 11.023219618014991,
+          "samples_per_full_job_second": 1814.4426667607013,
+          "physical_job_files": 39,
+          "physical_job_bytes": 1126249,
+          "physical_native_files": 9,
+          "physical_native_bytes": 1002424,
+          "native_capture": {
+            "cpu_user_seconds": 6.45,
+            "cpu_system_seconds": 0.25,
+            "peak_rss_bytes": 63594496,
+            "kernel_io": {
+              "rchar": 5097853,
+              "wchar": 1002838,
+              "read_bytes": 0,
+              "write_bytes": 1032192
+            }
+          }
+        },
+        "nmrec": {
+          "job_wall_seconds": 11.367753382306546,
+          "samples_per_full_job_second": 1759.4505552109142,
+          "physical_job_files": 40,
+          "physical_job_bytes": 657491,
+          "physical_native_files": 10,
+          "physical_native_bytes": 533142,
+          "native_capture": {
+            "cpu_user_seconds": 6.64,
+            "cpu_system_seconds": 0.27,
+            "peak_rss_bytes": 67764224,
+            "kernel_io": {
+              "rchar": 5279073,
+              "wchar": 3163811,
+              "read_bytes": 0,
+              "write_bytes": 3252224
+            }
+          }
+        }
+      },
+      "whole_job_byte_reduction_percent": 41.62116903100469,
+      "new_wire_stored_bytes_by_category": {
+        "trace": {
+          "records": 18,
+          "raw_payload_bytes": 3280164,
+          "stored_bytes": 368164,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "events": {
+          "records": 4,
+          "raw_payload_bytes": 320,
+          "stored_bytes": 642,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "model_objects": {
+          "records": 2,
+          "raw_payload_bytes": 2211,
+          "stored_bytes": 2379,
+          "logical_members": 2,
+          "logical_member_bytes": 1773
+        },
+        "snapshots": {
+          "records": 0,
+          "raw_payload_bytes": 0,
+          "stored_bytes": 0,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "metadata": {
+          "records": 13,
+          "raw_payload_bytes": 14618,
+          "stored_bytes": 6309,
+          "logical_members": 2,
+          "logical_member_bytes": 6864
+        },
+        "container_framing": {
+          "records": 1,
+          "raw_payload_bytes": 16,
+          "stored_bytes": 108,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        }
+      },
+      "terminal_and_pair_evidence_digest": "a33a164e42728bb86b2e036b912eac08731163c519b98fd9a27f1c92723f0dc7",
+      "all_processes_closed": true,
+      "main_lease_released": true
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f20000-20261211-a8",
+      "profile": "Branch-N0-f20000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "alternating_order": true,
+      "identical_pre_text_digests_and_physics": true,
+      "median_new_over_legacy": 1.0249043974873386,
+      "within_5_percent": true,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 69.91208884306252,
+          "samples_per_full_job_second": 2860.7498833135837,
+          "physical_job_files": 39,
+          "physical_job_bytes": 8715741,
+          "physical_native_files": 9,
+          "physical_native_bytes": 8591897,
+          "native_capture": {
+            "cpu_user_seconds": 52.21,
+            "cpu_system_seconds": 2.03,
+            "peak_rss_bytes": 81788928,
+            "kernel_io": {
+              "rchar": 12687263,
+              "wchar": 8592311,
+              "read_bytes": 0,
+              "write_bytes": 8630272
+            }
+          }
+        },
+        "nmrec": {
+          "job_wall_seconds": 71.65320729278028,
+          "samples_per_full_job_second": 2791.235836559014,
+          "physical_job_files": 40,
+          "physical_job_bytes": 4702451,
+          "physical_native_files": 10,
+          "physical_native_bytes": 4578078,
+          "native_capture": {
+            "cpu_user_seconds": 52.98,
+            "cpu_system_seconds": 2.05,
+            "peak_rss_bytes": 84979712,
+            "kernel_io": {
+              "rchar": 13368848,
+              "wchar": 7208772,
+              "read_bytes": 0,
+              "write_bytes": 7299072
+            }
+          }
+        }
+      },
+      "whole_job_byte_reduction_percent": 46.04645778253392,
+      "new_wire_stored_bytes_by_category": {
+        "trace": {
+          "records": 44,
+          "raw_payload_bytes": 32800164,
+          "stored_bytes": 4412596,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "events": {
+          "records": 4,
+          "raw_payload_bytes": 320,
+          "stored_bytes": 642,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "model_objects": {
+          "records": 2,
+          "raw_payload_bytes": 2214,
+          "stored_bytes": 2382,
+          "logical_members": 2,
+          "logical_member_bytes": 1776
+        },
+        "snapshots": {
+          "records": 0,
+          "raw_payload_bytes": 0,
+          "stored_bytes": 0,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "metadata": {
+          "records": 13,
+          "raw_payload_bytes": 14676,
+          "stored_bytes": 6328,
+          "logical_members": 2,
+          "logical_member_bytes": 6889
+        },
+        "container_framing": {
+          "records": 1,
+          "raw_payload_bytes": 16,
+          "stored_bytes": 108,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        }
+      },
+      "terminal_and_pair_evidence_digest": "ac3f8b331a3f3f178b0b4100437691a1679f16d52b0eaf552e24d8fafc5d0da5",
+      "all_processes_closed": true,
+      "main_lease_released": true
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N1-f2000-20261211-a8",
+      "profile": "Branch-N1-f2000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "alternating_order": true,
+      "identical_pre_text_digests_and_physics": true,
+      "median_new_over_legacy": 1.0228021194871637,
+      "within_5_percent": true,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 11.04023937927559,
+          "samples_per_full_job_second": 1811.6455008706862,
+          "physical_job_files": 39,
+          "physical_job_bytes": 1126388,
+          "physical_native_files": 9,
+          "physical_native_bytes": 1002528,
+          "native_capture": {
+            "cpu_user_seconds": 6.43,
+            "cpu_system_seconds": 0.27,
+            "peak_rss_bytes": 63594496,
+            "kernel_io": {
+              "rchar": 5097919,
+              "wchar": 1002942,
+              "read_bytes": 0,
+              "write_bytes": 1032192
+            }
+          }
+        },
+        "nmrec": {
+          "job_wall_seconds": 11.291980236768723,
+          "samples_per_full_job_second": 1771.2570851721064,
+          "physical_job_files": 40,
+          "physical_job_bytes": 657620,
+          "physical_native_files": 10,
+          "physical_native_bytes": 533235,
+          "native_capture": {
+            "cpu_user_seconds": 6.59,
+            "cpu_system_seconds": 0.27,
+            "peak_rss_bytes": 67764224,
+            "kernel_io": {
+              "rchar": 5279286,
+              "wchar": 3163953,
+              "read_bytes": 0,
+              "write_bytes": 3252224
+            }
+          }
+        }
+      },
+      "whole_job_byte_reduction_percent": 41.6169206348079,
+      "new_wire_stored_bytes_by_category": {
+        "trace": {
+          "records": 18,
+          "raw_payload_bytes": 3280164,
+          "stored_bytes": 368164,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "events": {
+          "records": 4,
+          "raw_payload_bytes": 320,
+          "stored_bytes": 642,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "model_objects": {
+          "records": 2,
+          "raw_payload_bytes": 2244,
+          "stored_bytes": 2412,
+          "logical_members": 2,
+          "logical_member_bytes": 1806
+        },
+        "snapshots": {
+          "records": 0,
+          "raw_payload_bytes": 0,
+          "stored_bytes": 0,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "metadata": {
+          "records": 13,
+          "raw_payload_bytes": 14734,
+          "stored_bytes": 6349,
+          "logical_members": 2,
+          "logical_member_bytes": 6912
+        },
+        "container_framing": {
+          "records": 1,
+          "raw_payload_bytes": 16,
+          "stored_bytes": 108,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        }
+      },
+      "terminal_and_pair_evidence_digest": "f3729e4c27d5fc10b564f5c6cbec716b2317e674b5a7fb06cd19c261f8553b05",
+      "all_processes_closed": true,
+      "main_lease_released": true
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N1-f20000-20261211-a8",
+      "profile": "Branch-N1-f20000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "alternating_order": true,
+      "identical_pre_text_digests_and_physics": true,
+      "median_new_over_legacy": 1.0396960438850877,
+      "within_5_percent": true,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 69.9228508239612,
+          "samples_per_full_job_second": 2860.309578960467,
+          "physical_job_files": 39,
+          "physical_job_bytes": 8715881,
+          "physical_native_files": 9,
+          "physical_native_bytes": 8592001,
+          "native_capture": {
+            "cpu_user_seconds": 52.0,
+            "cpu_system_seconds": 2.08,
+            "peak_rss_bytes": 81793024,
+            "kernel_io": {
+              "rchar": 12687329,
+              "wchar": 8592415,
+              "read_bytes": 0,
+              "write_bytes": 8630272
+            }
+          }
+        },
+        "nmrec": {
+          "job_wall_seconds": 72.69851137883961,
+          "samples_per_full_job_second": 2751.101724184883,
+          "physical_job_files": 40,
+          "physical_job_bytes": 4702591,
+          "physical_native_files": 10,
+          "physical_native_bytes": 4578182,
+          "native_capture": {
+            "cpu_user_seconds": 53.68,
+            "cpu_system_seconds": 2.1,
+            "peak_rss_bytes": 85110784,
+            "kernel_io": {
+              "rchar": 13369080,
+              "wchar": 7208925,
+              "read_bytes": 0,
+              "write_bytes": 7303168
+            }
+          }
+        }
+      },
+      "whole_job_byte_reduction_percent": 46.04571815516986,
+      "new_wire_stored_bytes_by_category": {
+        "trace": {
+          "records": 44,
+          "raw_payload_bytes": 32800164,
+          "stored_bytes": 4412596,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "events": {
+          "records": 4,
+          "raw_payload_bytes": 320,
+          "stored_bytes": 642,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "model_objects": {
+          "records": 2,
+          "raw_payload_bytes": 2252,
+          "stored_bytes": 2420,
+          "logical_members": 2,
+          "logical_member_bytes": 1814
+        },
+        "snapshots": {
+          "records": 0,
+          "raw_payload_bytes": 0,
+          "stored_bytes": 0,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "metadata": {
+          "records": 13,
+          "raw_payload_bytes": 14792,
+          "stored_bytes": 6373,
+          "logical_members": 2,
+          "logical_member_bytes": 6937
+        },
+        "container_framing": {
+          "records": 1,
+          "raw_payload_bytes": 16,
+          "stored_bytes": 108,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        }
+      },
+      "terminal_and_pair_evidence_digest": "20c9df6b2a628c04a5a9ca442c95826b27353860e4c2e4fb4fc57a995d395ba4",
+      "all_processes_closed": true,
+      "main_lease_released": true
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N0-f2000-20261211-a8",
+      "profile": "Classic-N0-f2000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "alternating_order": true,
+      "identical_pre_text_digests_and_physics": true,
+      "median_new_over_legacy": 1.0428092962158793,
+      "within_5_percent": true,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 18.352291902992874,
+          "samples_per_full_job_second": 1089.8366321613628,
+          "physical_job_files": 39,
+          "physical_job_bytes": 2802279,
+          "physical_native_files": 9,
+          "physical_native_bytes": 2678389,
+          "native_capture": {
+            "cpu_user_seconds": 12.19,
+            "cpu_system_seconds": 0.44,
+            "peak_rss_bytes": 65671168,
+            "kernel_io": {
+              "rchar": 6474274,
+              "wchar": 2678803,
+              "read_bytes": 0,
+              "write_bytes": 2711552
+            }
+          }
+        },
+        "nmrec": {
+          "job_wall_seconds": 19.13794060330838,
+          "samples_per_full_job_second": 1045.0967747565494,
+          "physical_job_files": 40,
+          "physical_job_bytes": 976389,
+          "physical_native_files": 10,
+          "physical_native_bytes": 851975,
+          "native_capture": {
+            "cpu_user_seconds": 12.57,
+            "cpu_system_seconds": 0.49,
+            "peak_rss_bytes": 69693440,
+            "kernel_io": {
+              "rchar": 5317862,
+              "wchar": 3482705,
+              "read_bytes": 0,
+              "write_bytes": 3571712
+            }
+          }
+        }
+      },
+      "whole_job_byte_reduction_percent": 65.15732373543106,
+      "new_wire_stored_bytes_by_category": {
+        "trace": {
+          "records": 18,
+          "raw_payload_bytes": 3760188,
+          "stored_bytes": 387485,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "events": {
+          "records": 4,
+          "raw_payload_bytes": 320,
+          "stored_bytes": 642,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "model_objects": {
+          "records": 2,
+          "raw_payload_bytes": 2212,
+          "stored_bytes": 2380,
+          "logical_members": 2,
+          "logical_member_bytes": 1774
+        },
+        "snapshots": {
+          "records": 0,
+          "raw_payload_bytes": 0,
+          "stored_bytes": 0,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "metadata": {
+          "records": 13,
+          "raw_payload_bytes": 14965,
+          "stored_bytes": 6334,
+          "logical_members": 2,
+          "logical_member_bytes": 6925
+        },
+        "container_framing": {
+          "records": 1,
+          "raw_payload_bytes": 16,
+          "stored_bytes": 108,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        }
+      },
+      "terminal_and_pair_evidence_digest": "0108fe2fda9e1e7f428c9e957891d722a227e850bd43ee7c0704059a1aadb835",
+      "all_processes_closed": true,
+      "main_lease_released": true
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N0-f20000-20261211-a8",
+      "profile": "Classic-N0-f20000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "alternating_order": true,
+      "identical_pre_text_digests_and_physics": true,
+      "median_new_over_legacy": 0.9804140794982333,
+      "within_5_percent": true,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 146.533650114201,
+          "samples_per_full_job_second": 1364.8810347939138,
+          "physical_job_files": 39,
+          "physical_job_bytes": 22779345,
+          "physical_native_files": 9,
+          "physical_native_bytes": 22655432,
+          "native_capture": {
+            "cpu_user_seconds": 111.22,
+            "cpu_system_seconds": 3.98,
+            "peak_rss_bytes": 86413312,
+            "kernel_io": {
+              "rchar": 26451134,
+              "wchar": 22655846,
+              "read_bytes": 0,
+              "write_bytes": 22704128
+            }
+          }
+        },
+        "nmrec": {
+          "job_wall_seconds": 143.66365369223058,
+          "samples_per_full_job_second": 1392.1475255561886,
+          "physical_job_files": 40,
+          "physical_job_bytes": 5173394,
+          "physical_native_files": 10,
+          "physical_native_bytes": 5048956,
+          "native_capture": {
+            "cpu_user_seconds": 109.62,
+            "cpu_system_seconds": 3.63,
+            "peak_rss_bytes": 90222592,
+            "kernel_io": {
+              "rchar": 13711491,
+              "wchar": 7679711,
+              "read_bytes": 0,
+              "write_bytes": 7790592
+            }
+          }
+        }
+      },
+      "whole_job_byte_reduction_percent": 77.28910115721061,
+      "new_wire_stored_bytes_by_category": {
+        "trace": {
+          "records": 48,
+          "raw_payload_bytes": 37600188,
+          "stored_bytes": 4583803,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "events": {
+          "records": 4,
+          "raw_payload_bytes": 320,
+          "stored_bytes": 642,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "model_objects": {
+          "records": 2,
+          "raw_payload_bytes": 2209,
+          "stored_bytes": 2377,
+          "logical_members": 2,
+          "logical_member_bytes": 1771
+        },
+        "snapshots": {
+          "records": 0,
+          "raw_payload_bytes": 0,
+          "stored_bytes": 0,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "metadata": {
+          "records": 13,
+          "raw_payload_bytes": 15023,
+          "stored_bytes": 6334,
+          "logical_members": 2,
+          "logical_member_bytes": 6950
+        },
+        "container_framing": {
+          "records": 1,
+          "raw_payload_bytes": 16,
+          "stored_bytes": 108,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        }
+      },
+      "terminal_and_pair_evidence_digest": "02bed99e73d735bf3798e7059271cfde9ee03e9eaf90eccd4d84bf6fb649fd32",
+      "all_processes_closed": true,
+      "main_lease_released": true
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N1-f2000-20261211-a8",
+      "profile": "Classic-N1-f2000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "alternating_order": true,
+      "identical_pre_text_digests_and_physics": true,
+      "median_new_over_legacy": 1.0264201210667638,
+      "within_5_percent": true,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 17.85275201126933,
+          "samples_per_full_job_second": 1120.3314753587913,
+          "physical_job_files": 39,
+          "physical_job_bytes": 2802420,
+          "physical_native_files": 9,
+          "physical_native_bytes": 2678493,
+          "native_capture": {
+            "cpu_user_seconds": 11.87,
+            "cpu_system_seconds": 0.43,
+            "peak_rss_bytes": 65536000,
+            "kernel_io": {
+              "rchar": 6474336,
+              "wchar": 2678907,
+              "read_bytes": 0,
+              "write_bytes": 2711552
+            }
+          }
+        },
+        "nmrec": {
+          "job_wall_seconds": 18.32442388078198,
+          "samples_per_full_job_second": 1091.4940698886778,
+          "physical_job_files": 40,
+          "physical_job_bytes": 976514,
+          "physical_native_files": 10,
+          "physical_native_bytes": 852064,
+          "native_capture": {
+            "cpu_user_seconds": 12.19,
+            "cpu_system_seconds": 0.42,
+            "peak_rss_bytes": 69689344,
+            "kernel_io": {
+              "rchar": 5318065,
+              "wchar": 3482843,
+              "read_bytes": 0,
+              "write_bytes": 3571712
+            }
+          }
+        }
+      },
+      "whole_job_byte_reduction_percent": 65.15461636728257,
+      "new_wire_stored_bytes_by_category": {
+        "trace": {
+          "records": 18,
+          "raw_payload_bytes": 3760188,
+          "stored_bytes": 387485,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "events": {
+          "records": 4,
+          "raw_payload_bytes": 320,
+          "stored_bytes": 642,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "model_objects": {
+          "records": 2,
+          "raw_payload_bytes": 2242,
+          "stored_bytes": 2410,
+          "logical_members": 2,
+          "logical_member_bytes": 1804
+        },
+        "snapshots": {
+          "records": 0,
+          "raw_payload_bytes": 0,
+          "stored_bytes": 0,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        },
+        "metadata": {
+          "records": 13,
+          "raw_payload_bytes": 15081,
+          "stored_bytes": 6372,
+          "logical_members": 2,
+          "logical_member_bytes": 6973
+        },
+        "container_framing": {
+          "records": 1,
+          "raw_payload_bytes": 16,
+          "stored_bytes": 108,
+          "logical_members": 0,
+          "logical_member_bytes": 0
+        }
+      },
+      "terminal_and_pair_evidence_digest": "cce13327380edd8ffb0b8073ffa0d9c302bacd926f4eb73e9abdb8bf12144b77",
+      "all_processes_closed": true,
+      "main_lease_released": true
+    }
+  ],
+  "scope": "Partial final matrix, local profiles only. Full-job wall includes Python audit/manifest. Native CPU/RSS/io snapshot excludes Python controller and late process teardown; kernel IO is not SMB network traffic. New wire categories are not legacy category byte savings. No rollout verdict from partial profiles.",
+  "full_matrix_complete": false,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}
