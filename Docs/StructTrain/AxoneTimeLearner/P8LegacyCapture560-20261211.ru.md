@@ -50,3 +50,30 @@ Job `Local\AxoneWorker-a9a7bb0e-d5f5-43f3-81ae-54ad08130f09`
 На03:29UTC исходный100мс Native551 жив с тем же creation time:
 14закрытых Train-окон и1Cal. Первичная25мс Evaluation525 имеет92из266
 закрытых Test-окон. Ничего из этого не перезапускалось.
+
+## Закрытая приёмка560
+
+Worker13392 завершился естественно: exit134414336996521594,
+return0/valid/allclosed/noforce,914.857с. Все37checks пройдены.
+Proof848B/SHA3c7db5a5c19df9dc6ef3fdd14150b4fcd2c4da484bfaf280b64eb6f978c57e1d;
+checks27090B/SHA12e0489a35a49dfe4c6e406e25ffecdcce26e824ae3ffcf3da483662152b9bbb.
+
+Проверены все512 paired local окна,337931264 уникальных scalar values,
+480actual batches, phase/journal и16финальных residuals.
+По128полных окон/120batches на каждую историю, ни одного пропущенного
+native журнала. Во всех четырёх случаях сохранён OutsideTolerance;
+teacher/plastic29изменений, у остальных0. Дополнительные4withheld controls
+сохранили измеренные increments и явно не подтвердили скрытый journal.
+Все28faults, включая четыре current-native-table guards, обнаружены.
+
+Managed regression прочитал весь original541/50мс:1Train+1freshjoint+17Cal,
+8550285 dense scalars. Полный independent JSON точно совпал с accepted547,
+включая его отрицательные Train/Cal исходы, export/freeze и typed graph.
+Исходный P5 seal и все восемь SDK repositories до/после неизменны.
+
+40компактных технических receipts66844B, включая closednegative558/559,
+сохраняются exactbytes в Root/Bin под `Attempts/p8-local558-560`.
+CSV/qcf/бинарники/форматные fixtures и тяжёлая первичка не включены.
+Принимается общий и локальный reader на этой квалификации; новый P8 local
+Native и современный coordinator/cleanup фактически здесь не исполнялись,
+interleaved reader и полный P8 остаются открытыми.
