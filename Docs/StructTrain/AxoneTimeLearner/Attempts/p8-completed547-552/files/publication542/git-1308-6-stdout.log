@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_peer542_closed_span50_publication",
+  "schema_version": 1,
+  "node": "RYZEN7-5825U",
+  "actual_parent_root": "b0a66e59586232e873ff528879006a0fbfc07d26",
+  "actual_parent_bin": "bb4ca727284137eba8542b97131de988a144ca93",
+  "case_id": "p8s_span50_r01_same_o7_uniform_managed_seq",
+  "attempt_id": "p8-traincal541-n14-span50-r01-seq-01",
+  "physical_execution_sha256": "88446329c280f6cb0e7c41889cef9b824184d49ebcf36f1be1851d7a524b1591",
+  "expected_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "expected_owner": {
+    "pid": 19784,
+    "creation_filetime": "134414188900277007",
+    "job": "Local\\AxoneWorker-f34baf29-6b8e-46fb-813b-69572e2d2bc8"
+  },
+  "expected_Native": {
+    "pid": 23484,
+    "creation_filetime": "134414189054514337",
+    "job": "Local\\TimeLearner-40efce3f-7226-49dc-9be4-e2bdf0fc1b7d"
+  },
+  "owner_limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800
+  },
+  "native_limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000
+  },
+  "central_attempt_relative": "NativeChecks/p8-traincal541-n14-span50-r01-seq-01",
+  "maximum_primary_bytes": 8589934592,
+  "maximum_files": 50000,
+  "maximum_wait_seconds": 118800,
+  "closed_control_helper_checks": 5,
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "new_reservations_allowed": false,
+  "positive_and_closed_negative_outcomes_retained": true,
+  "scientific_reading_attested": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 122400
+  }
+}

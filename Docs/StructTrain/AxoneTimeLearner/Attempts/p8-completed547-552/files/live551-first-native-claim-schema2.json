@@ -1,0 +1,109 @@
+{
+  "actual_parent_archive": null,
+  "attempt_id": "p8-traincal551-n14-span100-r01-seq-01",
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21748417336,
+      "reserved_bytes": 25769803776
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-traincal551-n14-span100-r01-seq-01",
+      "case_id": "p8s_span100_r01_same_o7_uniform_managed_seq",
+      "created_utc_unix": 1796952388.9292567,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "cbc5d27e1bc94a80b6908681743fa4b3",
+      "owner_pid_at_reservation": 16932,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "f0c4c7b2-df5d-46af-b873-d1f1ba54c9ab",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 777,
+      "sha256": "69d49754c878688a95bd4fd03e19e8e2894143a7182ee83afd89625709277797"
+    }
+  },
+  "case_id": "p8s_span100_r01_same_o7_uniform_managed_seq",
+  "central550_admission": {
+    "bytes": 4465,
+    "path": "Y:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-span100-peer550-admission-01\\peer-admission.json",
+    "sha256": "2a1bcbaecf317ec6a94d7cca54bd790e8b5639f6378ce3c674e4238822ed0b54"
+  },
+  "data_inputs": [
+    {
+      "bytes": 39902,
+      "name": "P8_private_train_cal_case",
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer551-ryzen7-5825u-01\\inputs\\runtime-case.json",
+      "sha256": "d253cbcedc796750b388ea230c615110ed29791dad62c46b5936d1729f7ee19d"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer551-ryzen7-5825u-01\\inputs\\receiver-reference.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    }
+  ],
+  "exact_Git_configuration": {
+    "bytes": 39902,
+    "sha256": "d253cbcedc796750b388ea230c615110ed29791dad62c46b5936d1729f7ee19d"
+  },
+  "execution_node": "RYZEN7-5825U",
+  "full_P8_accepted": false,
+  "independent_Test_available_to_training": false,
+  "kind": "axone_P8_private_TrainCal_first_physical_claim",
+  "original_coordinator": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134414275279016222",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134414275279016222",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "job_name": "Local\\AxoneWorker-86f67250-a411-4f77-98a3-f4efcf851197",
+      "pid": 296,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 259,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer551-ryzen7-5825u-01\\owned-job\\owned-process.json",
+      "sha256": "b6bd93152eec9bacccf0a89334a87f3a487488769cd7116cbc72d7f7b927cc62"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 32,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 225624064
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 724,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer551-ryzen7-5825u-01\\owned-job\\request.json",
+      "sha256": "88f39cc631075d1a39551ecaf306cfc93acc25c292ce3d1c93d724c771f7df2f"
+    },
+    "schema_version": 1
+  },
+  "original_gate_specification": {
+    "bytes": 1207,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer551-ryzen7-5825u-01\\gate-specification.json",
+    "sha256": "a205d8fa36c83a3ee7fd52a6baa1f9fffe7974ad87f85aacb40f69808e16381a"
+  },
+  "physical_execution_sha256": "870f37cde1839b812905fd3590a657d36edccb53cdb5d8e6a2a1d3efecf6725c",
+  "producer_bin": "d6749de1bb6b0e727fcfde787be12c08eb402c2f",
+  "producer_root": "07086b5315c278d3fcee551fc2cccd35be76314d",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "schema_version": 2
+}
