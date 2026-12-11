@@ -1,0 +1,51 @@
+{
+  "kind": "timelearner_native_test_gate_result",
+  "schema_version": 2,
+  "execution": "process_error",
+  "validity": "valid",
+  "assertion_status": "failed",
+  "reason": "complete_declared_test_inventory",
+  "inventory": {
+    "expected": 1,
+    "observed": 1,
+    "failed_test_ids": [
+      "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration"
+    ],
+    "assertion_status": "failed",
+    "sha256": "b980ef4b653d536c28ab6bb8a8d9e14be73b4b91fa4404c6cafbf3bc8a6a56ac"
+  },
+  "scientific_verdict": null,
+  "data_inputs": {
+    "descriptor": {
+      "kind": "timelearner_collector_required_files",
+      "schema_version": 1,
+      "roles": {
+        "input0": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\inputs",
+          "relative_path": "runtime-case.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\inputs\\runtime-case.json",
+          "staged_name": "P8_private_train_cal_case",
+          "bytes": 43084,
+          "sha256": "1c9685c9fbc033df37b672496e69ccbdeea9080e7bbeef5c95ad32d71e3b9ade",
+          "maximum_bytes": 67108864
+        },
+        "input1": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\inputs",
+          "relative_path": "receiver-reference.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\inputs\\receiver-reference.json",
+          "staged_name": "P8_receiver_reference",
+          "bytes": 1074213,
+          "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+          "maximum_bytes": 67108864
+        }
+      },
+      "kernel_closure_attested": false,
+      "test_success_attested": false,
+      "scientific_verdict": null
+    },
+    "source_bytes_unchanged": true,
+    "staged_bytes_unchanged": true,
+    "native_execution_attested": false,
+    "scientific_verdict": null
+  }
+}

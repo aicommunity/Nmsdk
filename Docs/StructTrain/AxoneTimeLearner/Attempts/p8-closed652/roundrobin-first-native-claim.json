@@ -1,0 +1,115 @@
+{
+  "actual_parent_archive": null,
+  "aggregate_cohort_binding": {
+    "bytes": 2040,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer652-aqua3060-01\\aggregate-preflight.json",
+    "sha256": "509162197fad31b0c1056ace0a0c15a5525fd783f2a75c9cd1eed33edc9e7c12"
+  },
+  "attempt_id": "p8-traincal647-n15-span25-r02-managed-roundrobin-01",
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 22012800970,
+      "reserved_bytes": 42949672960
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-traincal647-n15-span25-r02-managed-roundrobin-01",
+      "case_id": "p8s_span25_r02_cyclic_o0_uniform_managed_roundrobin",
+      "created_utc_unix": 1797019765.114045,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "db4fbdd67e9b4597837f5ad356fa273d",
+      "owner_pid_at_reservation": 10720,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "e8ec1a06-d090-4404-9478-47cef3ed48d7",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 798,
+      "sha256": "50d947dba5562551e854366f2d9e8baa4c6a650195bee85012229d77e5fdb406"
+    }
+  },
+  "case_id": "p8s_span25_r02_cyclic_o0_uniform_managed_roundrobin",
+  "central647_admission": {
+    "bytes": 4552,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer647-aqua3060-01\\p8s_span25_r02_cyclic_o0_uniform_managed_roundrobin\\admission.json",
+    "sha256": "cd32a93c120a1f815343716d3bed9f4b2232aed6bf02cec7485eeae13b4e429a"
+  },
+  "data_inputs": [
+    {
+      "bytes": 43084,
+      "name": "P8_private_train_cal_case",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\inputs\\runtime-case.json",
+      "sha256": "1c9685c9fbc033df37b672496e69ccbdeea9080e7bbeef5c95ad32d71e3b9ade"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\inputs\\receiver-reference.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    }
+  ],
+  "exact_Git_configuration": {
+    "bytes": 43084,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer647-aqua3060-01\\p8s_span25_r02_cyclic_o0_uniform_managed_roundrobin\\runtime-case.json",
+    "sha256": "1c9685c9fbc033df37b672496e69ccbdeea9080e7bbeef5c95ad32d71e3b9ade"
+  },
+  "execution_node": "AQUA3060",
+  "full_P8_accepted": false,
+  "independent_Test_available_to_training": false,
+  "kind": "axone_P8_private_TrainCal_first_physical_claim",
+  "original_coordinator": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134414949551179550",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134414949551179550",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "job_name": "Local\\AxoneWorker-07ad4d27-fdf2-4528-a148-954b142a5c25",
+      "pid": 9368,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 270,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\owned-job\\owned-process.json",
+      "sha256": "98ef479b423bd96818dbb9a2a95ac8bc45503f1ca90e4473de5abfb54ffa3220"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 32,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 140988416
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 818,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\owned-job\\request.json",
+      "sha256": "3e0b5ee05106cf88c9b5b439c5e9a95785a8399204ffa36c3b27e7aff3e00676"
+    },
+    "schema_version": 1
+  },
+  "original_gate_specification": {
+    "bytes": 1493,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-original-R2-pair647-aqua3060-02\\p8-traincal647-n15-span25-r02-managed-roundrobin-01\\gate-specification.json",
+    "sha256": "f935fdcbc30050284abbe07d579f8abfc1f06861dd9e1c45a9a84b3823aefd5c"
+  },
+  "physical_execution_sha256": "e4056def5fda3c16ae5d9c293bb79bdf9dcef7f02ecdd5f49d53016804ec0307",
+  "producer_bin": "ffe3e4ddcf84ef0a034654f1735239b510695ee4",
+  "producer_root": "ba23d410646b9a23fe24ce67215b41b112db6881",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "schema_version": 2
+}
