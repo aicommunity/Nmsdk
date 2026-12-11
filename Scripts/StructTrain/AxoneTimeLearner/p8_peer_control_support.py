@@ -16,7 +16,8 @@ import sys
 MIB,GIB=1024**2,1024**3
 C=Path(r'C:\Projects\nmsdk-axone-control')
 SDK=C.parent/'nmsdk-axone-sdks/p8-longwall516-01'
-GIT=Path(r'C:\Program Files\Git\cmd\git.exe')
+GIT=(Path(r'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe')
+    if socket.gethostname().upper()=='AQUA3060' else Path(r'C:\Program Files\Git\cmd\git.exe'))
 SDK_ROOT='fd6950fad4623217ed9661ad6aca8c5d676f0c8e'
 
 
@@ -57,7 +58,8 @@ def natural(job):
 class PeerControl:
     def __init__(self,stage,entry,protocol,*,source_files):
         self.stage,self.entry,self.protocol,self.source_files=stage,Path(entry),protocol,source_files
-        self.node=socket.gethostname().upper();need(os.name=='nt' and self.node==protocol['node']=='RYZEN7-5825U','authorized_peer')
+        self.node=socket.gethostname().upper();need(os.name=='nt' and self.node==protocol['node'] and
+            self.node in ('RYZEN7-5825U','AQUA3060'),'authorized_declared_executor')
         self.own=C/('p8-peer'+str(stage)+'-source-01');self.receiver=self.own/'git-receiver'
         self.out=C/('p8-peer'+str(stage)+'-'+self.node.lower()+'-01');self.job=self.out/'owned-job';self.sequence=0
         os.environ.update(GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0',PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))
