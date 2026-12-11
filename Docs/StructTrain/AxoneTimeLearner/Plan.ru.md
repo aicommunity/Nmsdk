@@ -3927,3 +3927,9 @@ peer workers и независимый reader реализованы. Первы
 останавливать Cal; префикс не заменяет whole541/542 и независимый Test.
 См. P8Span50TrainingPrefix544-20261211.ru.md. P8 приоритетен, P7 отложен.
 
+545 выполняет независимое чтение префикса на .15:450015 dense scalars,
+четыре terminal packet, typed identity/probe/journal и3negative controls.
+Физическое чтение и семантическая приёмка журнала сохраняются раздельно;
+whole Train/Cal и Test не подменяются префиксом. См.
+P8Span50TrainingReading545-20261211.ru.md.
+
