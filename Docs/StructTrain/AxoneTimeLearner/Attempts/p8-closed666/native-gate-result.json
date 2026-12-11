@@ -1,0 +1,49 @@
+{
+  "kind": "timelearner_native_test_gate_result",
+  "schema_version": 2,
+  "execution": "completed",
+  "validity": "valid",
+  "assertion_status": "passed",
+  "reason": "complete_declared_test_inventory",
+  "inventory": {
+    "expected": 1,
+    "observed": 1,
+    "failed_test_ids": [],
+    "assertion_status": "passed",
+    "sha256": "d3a1e7d7fa3676f9e31f953aa4f76b5ea888b65c6650c5b7f3caafc59cb7ea4f"
+  },
+  "scientific_verdict": null,
+  "data_inputs": {
+    "descriptor": {
+      "kind": "timelearner_collector_required_files",
+      "schema_version": 1,
+      "roles": {
+        "input0": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-native-rewire666-construction-01",
+          "relative_path": "runtime-recipes.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-native-rewire666-construction-01\\runtime-recipes.json",
+          "staged_name": "P8_private_build_cases",
+          "bytes": 71645,
+          "sha256": "421131d4e89cf17ff11d5b4ea3ff537d44be5010d2df2aeef62e580f786e70a5",
+          "maximum_bytes": 67108864
+        },
+        "input1": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf",
+          "relative_path": "receiver-archive.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+          "staged_name": "P8_receiver_reference",
+          "bytes": 1074213,
+          "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+          "maximum_bytes": 67108864
+        }
+      },
+      "kernel_closure_attested": false,
+      "test_success_attested": false,
+      "scientific_verdict": null
+    },
+    "source_bytes_unchanged": true,
+    "staged_bytes_unchanged": true,
+    "native_execution_attested": false,
+    "scientific_verdict": null
+  }
+}
