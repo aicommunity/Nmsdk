@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_peer567_first_local25_cohost_TrainCal",
+  "schema_version": 1,
+  "node": "RYZEN7-5825U",
+  "case_id": "p8s_span25_r01_same_o7_uniform_teacher_plastic_seq",
+  "attempt_id": "p8-local567-n14-span25-r01-teacher-plastic-01",
+  "actual_configuration": {
+    "bytes": 39981,
+    "sha256": "0e7f1442e63948f369b73bfe2822faab591aa416f0f1c23524d64409af19b75c"
+  },
+  "configuration_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span25_r01_same_o7_uniform_teacher_plastic_seq-567-n14.json",
+  "physical_execution_sha256": "805326341f0c6ef0c94a86bfff36ca574b2ce33b49b076aa83c1d05e2debf0d9",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "first_claim_schema_version": 2,
+  "current_owner_kernel_binding_required": true,
+  "native_limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000
+  },
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0
+  },
+  "minimum_available_memory_bytes": 12884901888,
+  "maximum_host_wait_seconds": 7200,
+  "Native_allowed": true,
+  "only_declared_first_TrainCal_allowed": true,
+  "compiler_allowed": false,
+  "independent_Test_allowed": false,
+  "Train25_reexecution_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "P7_results_required": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800
+  },
+  "source566_root": "44d34a82cb165bd0e864d0d3826dc05924021581",
+  "actual_cohost_controls_before_claim": 7,
+  "cohost_lane": {
+    "owner_lock": "C:\\Projects\\nmsdk-axone-control\\p8-n14-cohost-owner.lock",
+    "original551_locks_or_limits_modified": false,
+    "maximum_new_scientific_owners": 1,
+    "existing_scientific_slot_budget_bytes": 8589934592,
+    "native_lock": "C:\\Projects\\nmsdk-axone-control\\p8-n14-cohost-native.lock",
+    "minimum_available_during_run_bytes": 2147483648,
+    "new_scientific_slot_budget_bytes": 8589934592,
+    "other_processes_terminated": false,
+    "minimum_available_before_start_bytes": 12884901888
+  }
+}
