@@ -45,3 +45,5 @@ reader560/all actual Train/feedback/batches/Cal/export/freeze с честным
 store relocation14C→15E. Test/cold imports, полный56local/interleaved/
 shared/growth/lifecycle и прочие требования P8 сохраняются. P7 отложен.
 Source569 до AST/actualrun не принят.
+
+Фактический569: sourcebb306354c5474b52e1cd381b0e26a4f9b9620956/Bin640f66d7f69d5173f3521a2e61a9359c9ca68677; AST5/2finitepacks/ValidateOnly; registrar AX569-P8-Closed-Local-Publication-n14-01 вызван единожды. Все15metadata controls приняты. Worker10616/FT134414443356152371/Joba3792415-4569-4191-99ff-bc62645e7067 жив на06:33:23UTC/CPU0.625с и ожидает specificowner568. Original568Native20560 sameFT/live,11Trainокон/0Cal; original100мс551=14Train/32Cal; original200мс562=14Train/7Cal;25Test124/266. Wholepublication/closedNativeprovenance/quantity/independentlocalreading ещё не приняты. Модели не повторяются.
