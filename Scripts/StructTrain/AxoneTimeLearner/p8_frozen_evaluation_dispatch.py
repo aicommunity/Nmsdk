@@ -54,6 +54,9 @@ def context(own,stage,node,mode):
     limits=(dict(memory_bytes=2*GIB,maximum_processes=16,maximum_wall_seconds=1800) if mode=='qualify' else
         dict(memory_bytes=8*GIB,maximum_processes=64,maximum_wall_seconds=len(spans)*170400+1800))
     need(p['limits']==limits,'exact_aggregate_limits')
+    expected_primary=(D/'Cohorts/p8-frozen-evaluation613-aqua3060-01' if node=='AQUA3060' else
+        Path(r'D:\Nmsdk-AxoneTimeLearner-FrozenEvaluation613'))
+    need(p['primary_root']==str(expected_primary),'explicit_primary_location')
     descriptor=support.read(own/'source.json')
     ctx=support.PeerControl(stage,Path(descriptor['entry_record']['path']),p,source_files=14)
     cohort=load('P8_frozen_qualified_cohort_helpers',own/'p8_local_cohort_dispatch.py')
@@ -148,6 +151,29 @@ def qualification(ctx,support,p,cohort,control):
     state=dict(complete=False,finished=False,Native_executed=False,new_tickets_created=False,first_claim_consumed=False)
     try:
         own,root,rows=admitted(ctx,support,p,cohort,control,unstarted=True)
+        previous=p['previous_zero_Native']
+        need(ctx.node=='MINIPC' and previous['directory']==str(C/'p8-peer617-minipc-01'),'explicit_pre_Native_successor')
+        old=Path(previous['directory'])
+        need(support.record(old/'result.json')==previous['result'] and support.record(old/'owner.json')==previous['owner'],
+            'exact_preserved617_refusal')
+        refused=support.read(old/'result.json');closed=support.read(old/'owner.json')
+        need(refused['complete'] is refused['Native_executed'] is False and 'actual_host_preflight' in refused['error'] and
+            closed['returncode']==1 and closed['validity']=='valid' and closed['all_processes_closed'] is True and
+            closed['descendants_terminated'] is False and not list((old/'cases').iterdir()),'617_closed_before_any_case_or_Native')
+        old_source=C/'p8-peer617-source-01';descriptor=support.read(old_source/'source.json')
+        need(descriptor['root_commit']==previous['producer_root']=='4bf44566c4493cc559008257509cf756b4bd5b0f' and
+            len(descriptor['files'])==14,'specific_original617_source')
+        for item in descriptor['files']:
+            need((old_source/item['name']).read_bytes()==ctx.blob(old_source/'git-receiver',
+                descriptor['root_commit'],item['workspace_path']),'original617_actual_Git_source_bytes')
+        need((old_source/'protocol.json').read_bytes()==ctx.blob(old_source/'git-receiver/Bin',
+            descriptor['bin_commit'],descriptor['policy_workspace_path']),'original617_actual_Git_policy')
+        probe=Path(r'D:\Nmsdk-AxoneTimeLearner-FrozenEvaluation618-Control.json')
+        support.save(probe,dict(kind='axone_worker_volume_write_probe',node=ctx.node,models_executed=False,
+            target_primary=p['primary_root'],final_authoritative_archive=str(D)))
+        location=dict(primary_root=p['primary_root'],write_probe=support.ref(probe),
+            local_free_bytes=shutil.disk_usage(Path(p['primary_root']).anchor).free,
+            source_C_free_bytes=shutil.disk_usage(C).free,old617_refusal=previous)
         contracts=parent_contracts(ctx,support,rows) if ctx.node=='AQUA3060' else []
         cohort.runtime(ctx,support,root);actors=old_actors(ctx,support,cohort)
         faults=control.qualify(rows);checks=[]
@@ -159,6 +185,7 @@ def qualification(ctx,support,p,cohort,control):
             need(actual==expected,'resource_boundary_'+label);checks.append(dict(label=label,reason=actual))
         state.update(complete=True,producer_root=own['root_commit'],producer_bin=own['bin_commit'],
             actual_admissions_read=3,original_contracts=contracts,semantic_faults_rejected=faults,resource_controls=checks,
+            explicit_local_storage=location,previous617_Native_started=False,original617_source_Git_verified=True,
             original_actors=actors,same_source_runtime_verified=True,
             critical_source_records={r['name']:support.record(ctx.own/r['name']) for r in own['files'] if r['name'] not in
                 (ctx.entry.name,'Register-AxoneOwnedPipeline.ps1')})
@@ -254,7 +281,7 @@ def dispatch(ctx,support,p,cohort,control):
         rows=[r for r in all_rows if r['execution_node']==ctx.node]
         need([r['span_ms'] for r in rows]==p['spans_ms'],'exact_host_queue')
         cohort.runtime(ctx,support,root);actors=old_actors(ctx,support,cohort)
-        primary=(D/'Cohorts/p8-frozen-evaluation613-aqua3060-01' if ctx.node=='AQUA3060' else ctx.out/'cases')
+        primary=Path(p['primary_root'])
         primary.mkdir(parents=True,exist_ok=False)
         need(reason(p,cohort.resources(),0,shutil.disk_usage(primary).free,starting=True) is None,'actual_host_preflight')
         ownership=load('P8_frozen_aggregate_owner',ctx.own/'p8_private_claim_ownership.py')
