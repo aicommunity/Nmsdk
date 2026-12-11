@@ -1,0 +1,79 @@
+{
+  "Native_executed": false,
+  "actual_checks": 29,
+  "actual_closed_Native": {
+    "bytes": 1139,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal562-n15-span200-r01-cohost-01\\native-gate\\process\\result.json",
+    "sha256": "ebd7b963e41c698f59539f86250a3510ccf5d40b9caefc84319db0ef54c213cb"
+  },
+  "binding": {
+    "bytes": 309602,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer602-source-01\\cohort600601-bindings.json",
+    "sha256": "94166561bc24cfe49f9bea41728b7fd4d7de5ce93526391dd7aac32e9c9d04cc"
+  },
+  "claim_mutations_rejected": [
+    "pid",
+    "creation",
+    "membership",
+    "gate",
+    "quantity",
+    "physical",
+    "aggregate",
+    "configuration",
+    "producer",
+    "node",
+    "Test",
+    "schema"
+  ],
+  "complete": true,
+  "complete_case_publication_attested": false,
+  "critical_source_records": {
+    "p8_cohort_case_archive.py": {
+      "bytes": 18778,
+      "sha256": "1487fab9a698eafe2cf9ef251d19c537393c237b51cf1c510ec990f73e9d28de"
+    },
+    "p8_cohort_case_publication.py": {
+      "bytes": 10434,
+      "sha256": "76d4febe2a2252d9281d86743badb3299fbe42468ef4c2bf46ec8da51673c2b6"
+    },
+    "p8_peer_closed_transport.py": {
+      "bytes": 6800,
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    "p8_private_claim_ownership.py": {
+      "bytes": 3675,
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be"
+    }
+  },
+  "finished": true,
+  "full_P8_accepted": false,
+  "full_positive_or_negative_new_case_archive_still_requires_actual_closed_cohort_case": true,
+  "models_executed": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "original_claims_checked": [
+    "p8s_span100_r01_same_o7_hetero_teacher_plastic_seq",
+    "p8s_span25_r01_same_o7_hetero_teacher_plastic_seq",
+    "p8s_span480_r01_same_o7_hetero_teacher_plastic_seq",
+    "p8s_span25_r01_same_o7_hetero_teacher_frozen_seq",
+    "p8s_span100_r01_same_o7_hetero_teacher_frozen_seq",
+    "p8s_span480_r01_same_o7_hetero_teacher_frozen_seq",
+    "p8s_span200_r01_same_o7_hetero_teacher_frozen_seq",
+    "p8s_span50_r01_same_o7_hetero_teacher_frozen_seq",
+    "p8s_span200_r01_same_o7_hetero_teacher_plastic_seq",
+    "p8s_span50_r01_same_o7_hetero_teacher_plastic_seq"
+  ],
+  "path_controls": [
+    "escape",
+    "absolute"
+  ],
+  "producer_bin": "664fafdd19ccde58f9399754f7178684aa1aef58",
+  "producer_root": "d51e4cd80ba1f30987392994286ec238176be2fe",
+  "unpublished_origins_rejected": [
+    "p8s_span25_r01_same_o7_hetero_teacher_plastic_seq",
+    "p8s_span25_r01_same_o7_hetero_teacher_frozen_seq",
+    "p8s_span200_r01_same_o7_hetero_teacher_frozen_seq",
+    "p8s_span200_r01_same_o7_hetero_teacher_plastic_seq"
+  ],
+  "whole_TrainCal_semantics_read": false
+}
