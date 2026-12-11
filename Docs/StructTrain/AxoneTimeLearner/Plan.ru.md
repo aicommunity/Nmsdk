@@ -3970,3 +3970,17 @@ batch edits, phase/journal/certificate/typed auxiliary и whole cases остаю
 numeric tokens/binary64/seal/SDK unchanged. Это только local feedback/event
 reader, не full local/interleaved Train. P8 открыт, P7 отложен.
 
+549: проверить два последовательных actual local delay batch в четырёх
+P5 teacher/activity×plastic/frozen случаях:8positive/24fault controls.
+Использовать accepted548 measured first increments и ещё4полных saved
+окон; сверять дробную память, integer edits, typed physics, epoch/revision
+и фиксированную опору. Без Native/replay. Whole LocalTrainStream ещё не
+принимается. См. P8LocalBatchReading549-20261211.ru.md.
+
+549 принят на .15:8actual consecutive batches/24fault controls=32checks,
+worker5216natural0/allclosed/noforce. Ещё4retained окна/2640088paired
+scalars прочитаны,548 first measurements reused; typed unownedphysics и
+SDK unchanged. Fractional state/fixed reference/frozen controls проверены.
+WholeLocalTrainStream/phase/certificate/auxiliary/cleanup/interleaved ещё
+не приняты. P8 открыт, P7 отложен.
+
