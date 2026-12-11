@@ -154,10 +154,13 @@ class StockFailureBoundaryTest(unittest.TestCase):
                 folder = self.subset(name)
                 before = select_failure_boundary(folder)
                 packed = folder/'packed';packed.mkdir()
+                # Runtime keeps the aggregate summary as a physical control
+                # artifact; the historical Branch summary is over64MiB.
+                shutil.copyfile(folder/'train_stopped_summary.json', packed/'train_stopped_summary.json')
                 members = []
                 with (packed/'recording.nmrec').open('xb') as data:
                     writer = TraceSessionWriter(data, dict(source='actual_stock_failure_test'))
-                    values = {'train_stopped_summary.json': load(folder/'train_stopped_summary.json')}
+                    values = {}
                     for row in before['probes']:
                         packet = load(folder/row['packet'])
                         samples = iter(probe_rows(folder/row['trace'], packet));columns = next(samples)
