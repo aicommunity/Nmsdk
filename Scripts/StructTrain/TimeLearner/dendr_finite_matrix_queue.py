@@ -65,6 +65,15 @@ def cal_need(host,frequency):
         executor_local_restoration=host in ('Jump12','M40')),host)
 
 
+def parallel_admission_ready(host,jobs,resources,cleanup):
+    """A second operation needs a live owned reservation, not just a live PID."""
+    if host in cleanup:return False
+    pending=[d for d in jobs.values() if d['worker_host']==host and d['state'] not in ('complete','failed')]
+    if len(pending)>=2 or any(d['state']!='live' for d in pending):return False
+    held={r['job_id']:r for r in resources.get('held',[])}
+    return all(held.get('dtl2-'+d['job_id'],{}).get('owner_status')=='identity_live' for d in pending)
+
+
 class Manager:
     def __init__(self,sdk,configuration,output,campaign,*,resume=False):
         require(os.name=='nt','finite_matrix_manager_requires_management_Windows_host')
@@ -78,7 +87,7 @@ class Manager:
         else:output.mkdir()
         self.jobs={};self.errors=[];self.mass=None;self.cleanup={};self.pool=ThreadPoolExecutor(max_workers=4)
         self.remote_source='\n'.join((Path(__file__).parent/n).read_text(encoding='utf8')
-            for n in ('dendr_retire_case.py','dendr_remote_campaign.py'))
+            for n in ('dendr_retire_case.py','dendr_parallel_capacity.py','dendr_remote_campaign.py'))
         compile(self.remote_source,'frozen-campaign-remote','exec')
         self.flags=getattr(subprocess,'CREATE_NO_WINDOW',0);self.last_fleet=0.;self.started=time.time()
         if resume:
@@ -256,10 +265,10 @@ class Manager:
         return primaries,controls,cals
 
     def schedule(self,resources):
-        primaries,controls,cals=self.pending();busy={d['worker_host'] for d in self.jobs.values() if d['state'] not in ('complete','failed')}
-        busy.update(self.cleanup)
+        primaries,controls,cals=self.pending()
         for host in ('Worker4','Elder','M40','Jump12'):
-            if host in busy or host not in resources or resources[host]['main_available']['slots']<1:continue
+            if host not in resources or resources[host]['main_available']['slots']<1:continue
+            if not parallel_admission_ready(host,self.jobs,resources[host],self.cleanup):continue
             ready_cal=next((d for d in cals if fits(resources[host],host,cal_need(host,d['frequency_hz']))),None)
             train_fits=False
             if host!='Worker4':
@@ -275,7 +284,7 @@ class Manager:
                 path=folder/(new['key']+'.json')
                 if path.exists():require(load(path)['job_id']==new['job_id'],'finite_matrix_Cal_dispatch_changed')
                 else:path.write_bytes(encoded(dict(job_id=new['job_id'],key=new['key'],worker_host=host)))
-                self.event(state='prepared_Cal',job_id=new['job_id'],worker_host=host);busy.add(host);continue
+                self.event(state='prepared_Cal',job_id=new['job_id'],worker_host=host);continue
             if host=='Worker4' or self.mass is None or not train_fits:continue
             comparison=[c for c in primaries if priority(c)[0]==0]
             if comparison:
@@ -289,7 +298,15 @@ class Manager:
             elif r['status']=='existing_dispatch_preserved':self.describe(r['binding']['job_id'])
             else:self.describe(r['job_id']);self.event(state='prepared_Train',job_id=r['job_id'],worker_host=host)
             require(len({d['key'] for d in self.jobs.values() if d['phase']=='Train'})<=1280,'finite_matrix_frequency_Train_ceiling')
-            busy.add(host)
+
+    def prepare_parallel_capacity(self):
+        for host in HOSTS:
+            try:
+                r=self.remote(host,'prepare_parallel_capacity')
+                if r['state']=='idle_capacity_changed':self.event(worker_host=host,**r)
+            except Exception as e:
+                self.event(worker_host=host,state='parallel_capacity_preparation_unavailable',
+                    error=repr(e),traceback=traceback.format_exc())
 
     def clean_derivatives(self,resources):
         for host,future in list(self.cleanup.items()):
@@ -353,6 +370,7 @@ class Manager:
                         d.update(state='failed',failure=dict(error=repr(e),traceback=traceback.format_exc(),automatic_retry=False))
                         self.event(job_id=d['job_id'],state='manager_operation_failed',**d['failure'])
                 self.admit_mass()
+                self.prepare_parallel_capacity()
                 resources={}
                 futures={self.pool.submit(self.remote,h,'resources'):h for h in HOSTS}
                 for f,h in futures.items():

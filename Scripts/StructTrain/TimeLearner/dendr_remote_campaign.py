@@ -73,7 +73,11 @@ def execute(payload):
             actual_primary_free=shutil.disk_usage(primary).free,
             held=[dict(job_id=r['job_id'],owner_status=r['owner_status'],demands=r['demands'])
                 for r in main['leases'] if r['state']=='held'])
-    if payload['action']=='resources':return snapshot()
+    if payload['action']=='resources':
+        result=snapshot()
+        return result
+    if payload['action']=='prepare_parallel_capacity':
+        return parallel_capacity_transition(host,base,host_root)
     job=payload['job_id'];assert 0<len(job)<=180 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in job)
     incoming=primary/'incoming'/job;raw=(incoming/'request.json').read_bytes()
     require(hashlib.sha256(raw).hexdigest()==payload['request_sha256'],'campaign_request_changed')
@@ -188,4 +192,5 @@ def execute(payload):
         '--property=KillMode=control-group','/usr/bin/python3','-B',str(control/need['worker']),str(control)]
     if preflight:args.append('--preflight')
     p=subprocess.run(args,capture_output=True,text=True);require(p.returncode==0,'campaign_systemd_submission_failed:'+p.stderr)
-    return dict(state='submitted',unit=unit,submission_stderr=p.stderr)
+    return dict(state='submitted',unit=unit,submission_stderr=p.stderr,
+        admission_snapshot=s,declared_phase_resources=need)
