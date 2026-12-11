@@ -256,6 +256,55 @@ TEST_F(AxoneP8ScientificTrainCal, ExecutesPublishedTrainingAndJointCalibration){
         Train();Reset(arbor,false);const auto report=Calibrate();Export(report,summary);
     }catch(const std::exception& e){summary["error"]=QString::fromUtf8(e.what());summary["training_report"]=trainingReport;files->Finish(summary);throw;}
 }
+TEST_F(AxoneP8ScientificTrainCal, DiagnosesManagedControllerAttachmentWithoutCalculations){
+    // Engineering diagnostic only: preserve the nested attachment reason
+    // that the scientific coordinator's outer exception cannot serialize.
+    // Do not call Next/Begin/Calculate or consume a scientific first claim.
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8AttachmentDiagnostic");
+    QJsonObject summary{{"kind","axone_p8_managed_attachment_diagnostic"},{"schema_version",1},
+        {"scientific_training_performed",false},{"physical_calculations",0},
+        {"Cal_executed",false},{"Test_executed",false},{"full_P8_accepted",false}};
+    try{
+        Load();Require(binding["method"]==QJsonValue("managed")&&arbor.receivers.size()==2,
+            "p8_attachment_diagnostic_original_managed_R2_only");
+        const auto schedule=condition["schedule"].toString();
+        Require(schedule=="complete_sessions"||schedule=="safe_step_round_robin",
+            "p8_attachment_diagnostic_known_schedule");
+        Packet(arbor,Managed(0).sourceIsi);Reset(arbor,true);
+        const auto before=NmsdkTools::IdentifyModel(model.Get());
+        const auto clock=environment->GetTime().GetTime();
+        files->Json("case.json",condition,false);files->Json("before-attachment.json",before);
+        bool attached=false,detached=false,recovery=false;QJsonObject report;
+        if(schedule=="complete_sessions"){
+            const auto result=AttachAxoneArborTrainingController(arbor,Controller(0,false));
+            report=result.report;attached=result.attached;recovery=result.recoveryRequired;
+            if(attached){const auto removed=DetachAxoneArborTrainingController(arbor,*result.controller);
+                files->Json("detachment.json",removed.report);
+                detached=removed.detached&&removed.retainedPhysicsVerified;recovery|=removed.recoveryRequired;}
+        }else{
+            std::vector<AxoneArborTrainingControllerSpec> specs;
+            for(unsigned i=0;i<arbor.receivers.size();++i)specs.push_back(Controller(i,false));
+            AxoneArborTrainingCohort cohort("P8_engineering_attachment_only",arbor,std::move(specs));
+            attached=cohort.Attach();report=cohort.Report();recovery=cohort.RecoveryRequired();
+            if(attached){detached=cohort.Detach();recovery|=cohort.RecoveryRequired();
+                files->Json("detachment.json",cohort.Report());}
+        }
+        files->Json("attachment-report.json",report,false);
+        const auto after=NmsdkTools::IdentifyModel(model.Get());files->Json("after-attachment.json",after);
+        const bool sameClock=environment->GetTime().GetTime()==clock;
+        summary["case_id"]=condition["id"];summary["schedule"]=schedule;
+        summary["attached"]=attached;summary["detached_after_success"]=detached;
+        summary["recovery_required"]=recovery;summary["clock_unchanged"]=sameClock;
+        summary["full_physical_identity_restored"]=after==before;
+        summary["diagnostic_collection_complete"]=true;files->Finish(summary);
+        EXPECT_TRUE(attached)<<QJsonDocument(report).toJson(QJsonDocument::Compact).toStdString();
+        EXPECT_FALSE(recovery);EXPECT_TRUE(sameClock);EXPECT_EQ(after,before);
+        if(attached)EXPECT_TRUE(detached);
+    }catch(const std::exception& error){
+        summary["diagnostic_collection_complete"]=false;summary["reason"]=error.what();
+        files->Finish(summary);throw;
+    }
+}
 TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);
     QJsonObject summary{{"kind","axone_p8_retained_training_Cal_continuation"},{"schema_version",1},{"complete",false},

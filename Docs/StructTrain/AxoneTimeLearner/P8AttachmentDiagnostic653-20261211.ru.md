@@ -1,0 +1,9 @@
+# Инженерная диагностика подключения R2:653
+
+В отдельной дочерней ветке work/axone_timelearner/653-r2-attachment-diagnostics добавлен DiagnosesManagedControllerAttachmentWithoutCalculations. Он использует исходный managed R2 input, строит схему, выбирает первый пакет и выполняет reset, затем только attachment (seq: первый controller, roundrobin: cohort). Next/Begin/Calculate/Train/Cal/Test не вызываются. Сохраняются полный attachment report с внутренним reason, before/after model identity, detachment и clock. Отказ подключения проваливает ASSERT/EXPECT, даже когда диагностический отчёт успешно собран.
+
+Существующий научный test body и алгоритмы не меняются. Тест использует уже доступный публичный Report/attachment API. Живые SDK/runtime и наследованные Pulse/Rdk aliases не редактируются.
+
+Сборка653 на .15: отдельный E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-attachment653-build-01. Повторяется проверенный507 подход: материализация647source files, только1изменённый TrainCal TU,95точно сохранённых object inputs, исходные compiler environment/headers/dependency hashes и linker template. Кэши, прежние OBJ/EXE/source scope не изменяются; новая link directory/runtime. 6GiB/16processes/7200с, whole output<=4GiB. Только compile/link/gtest_list_tests, ни одного test body. При удачном OBJ и последующем отказе сохранять OBJ и продолжать с него, не повторять codegen автоматически.
+
+После codegen нужны закрытый owner/proof и независимый runtime admission. Только затем отдельный инженерный запуск нового ID на двух original inputs, с отдельным ограниченным output и без scientific claims652. Данные не считать TrainCal результатом, claims652 не сбрасывать. После установления причины — исправление компонента с retained physics guards, затем новый явно оформленный технический повтор. P8/P7 и общая цель остаются открытыми.
