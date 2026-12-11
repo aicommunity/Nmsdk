@@ -554,3 +554,53 @@ d89541ee53d5 и28e15b43a8cb. Полный history guard от опубликов�
 прошёл; diff содержит только4raw files→4archive descriptors. Root push ждёт
 публикации этих4объектов и SHA readback; ValidationInputArchive-a1 выполняется
 между Producer-a4 и остальными gates. Hooks/опубликованная история не менялись.
+
+
+## Закрытые реальные producer, model и many-observation проверки
+
+Linux native33 прошёл33/33 без failure/error/skip; XML IDs сверены с объявленным
+набором, Main released, native/outer groups закрыты. Producer-a4 затем выполнил
+все8Train/PostTune jobs. Pre-text capture и физические XML/snapshots совпали
+в каждой паре;8portable audits и inventory inclusion прошли. Новая Pulse
+устранила actual missing_post_tune_peak. ProducersValidation-v1 и Native-v3.
+
+ManyObservations-a2:4реальных Evaluate jobs,100trials/35100samples каждый,
+400trials всего; policy A/B сохранила все данные/physics,4portable audits.
+В native subtree Classic:108files/35123736bytes→11/2679106;
+Branch:108/32317439→11/2467852. Это89.81%меньше файлов и92.37%/92.36%меньше
+native bytes; не whole-job или independent scientific Test claim. A1 не
+выполнил физику из-за неверных аргументов measurement controller; сохранёнfailed.
+
+ModelReferenceAccounting проверил persisted transport metadata и execution
+inventory всех4nmrec Train/PostTune jobs: каждый действительно хранит8unique
+model members, всеstored lengths/SHA совпали. Raw exact repetitions avoided:
+ClassicTrain66.05%,BranchTrain67.45%,ClassicPostTune92.22%,BranchPostTune92.23%.
+В PostTune основной повтор — class_definitions(25references); graph включает
+вложенные identity/storage/cache слои. Коэффициенты относятся к точным
+producer-serialized objects до compression; payload compression и trace
+учтены отдельно. Отдельный коэффициент private images/caches не выдумывается.
+
+HistoricalCorpus-a1 локально закрыл600/600конверсий и2160600samples,1370original
+members восстановлены побитово;596valid/4invalid observations сохранены.
+HistoricalData4-a1 опубликовал4objects, заново восстановил все originals и
+converted, повторил600scorers и decoded-bit SHA. Всё совпало, Main/volume
+leases released; HistoricalData4Validation-v1. Windows plotting-a1 читает
+только скачанные SHA-verified опубликованные objects, новый restore и
+converted nmrec; визуальная проверка ещё ожидается.
+
+ValidationInputArchive-a1 отказал на threaded git lstat приTasksMax16, до
+Data4 writes. A2 ограничил Git preload/index до1thread только внутри своего
+процесса и опубликовал4objects; a3 опубликовал и SHA-readback проверил все8input
+JSON(11478760bytes). По дополнительному разрешению пользователя пересозданы
+три документационных commits:5423ff456d0c,655a32019ab5,003bbf59a2dc. Rootfeature
+пushed безforce; code/runtime SHA и опубликованная история не менялись.
+Сырые model inputs отсутствуют в этихтрёхкоммитах; GitArtifactPolicy описывает
+дальнейшую публикацию только небольших деклараций/квитанций иarchive refs.
+
+Performance-a7 не запустил физику: actor и sdk указывали на один read-resource,
+ledger верно отверг duplicate declaration. В новой a8 декларации совпадающие
+read/read paths объединены; конфликтующие access modes не скрываются.
+A8local BranchN0-2000:+3.126%,BranchN0-20000:+2.490%,BranchN1-2000:+2.280%.
+Каждый результат —5alternating pairs/10jobs, все capture/physics совпали;
+ещё13profiles иWindowsnative33 ожидаются. Ниmatrix,ниdefault,ниR1–R4целом
+пока не приняты. Final no-ff integration/develop sync ещё не выполнялись.

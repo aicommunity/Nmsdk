@@ -1,0 +1,156 @@
+{
+  "kind": "recording_model_reference_accounting",
+  "schema_version": 1,
+  "source_job_id": "Recording-Producers-20261211-a4",
+  "scope": "Actual persisted model-transport envelopes; exact producer-serialized raw-object sizes and SHA identities. Per-job uniqueness only. Compressed payload excludes container framing and transport metadata. This is not a trace saving ratio or whole-job size ratio.",
+  "rows": [
+    {
+      "model": "Classic",
+      "mode": "Train",
+      "transport_documents": 4,
+      "references": 14,
+      "unique_objects": 8,
+      "referenced_raw_bytes": 2244430,
+      "unique_raw_bytes": 761953,
+      "unique_compressed_payload_bytes": 72313,
+      "exact_repetition_bytes_avoided": 1482477,
+      "exact_repetition_reduction_percent": 66.05138052868658,
+      "by_reference_role": {
+        "root_skeleton": {
+          "references": 4,
+          "referenced_raw_bytes": 68322
+        },
+        "class_definitions": {
+          "references": 4,
+          "referenced_raw_bytes": 1577692
+        },
+        "graph": {
+          "references": 4,
+          "referenced_raw_bytes": 587662
+        },
+        "native_xml": {
+          "references": 2,
+          "referenced_raw_bytes": 10754
+        }
+      },
+      "actual_stored_model_members": 8,
+      "actual_stored_model_payload_bytes": 72313,
+      "all_referenced_objects_stored_once": true
+    },
+    {
+      "model": "Classic",
+      "mode": "PostTune",
+      "transport_documents": 4,
+      "references": 79,
+      "unique_objects": 8,
+      "referenced_raw_bytes": 14299424,
+      "unique_raw_bytes": 1112194,
+      "unique_compressed_payload_bytes": 117445,
+      "exact_repetition_bytes_avoided": 13187230,
+      "exact_repetition_reduction_percent": 92.22210628903653,
+      "by_reference_role": {
+        "root_skeleton": {
+          "references": 4,
+          "referenced_raw_bytes": 400034
+        },
+        "native_xml": {
+          "references": 25,
+          "referenced_raw_bytes": 134425
+        },
+        "class_definitions": {
+          "references": 25,
+          "referenced_raw_bytes": 9860575
+        },
+        "graph": {
+          "references": 25,
+          "referenced_raw_bytes": 3904390
+        }
+      },
+      "actual_stored_model_members": 8,
+      "actual_stored_model_payload_bytes": 117445,
+      "all_referenced_objects_stored_once": true
+    },
+    {
+      "model": "Branch",
+      "mode": "Train",
+      "transport_documents": 4,
+      "references": 14,
+      "unique_objects": 8,
+      "referenced_raw_bytes": 2064081,
+      "unique_raw_bytes": 671864,
+      "unique_compressed_payload_bytes": 67965,
+      "exact_repetition_bytes_avoided": 1392217,
+      "exact_repetition_reduction_percent": 67.44972702137174,
+      "by_reference_role": {
+        "root_skeleton": {
+          "references": 4,
+          "referenced_raw_bytes": 68255
+        },
+        "class_definitions": {
+          "references": 4,
+          "referenced_raw_bytes": 1577216
+        },
+        "graph": {
+          "references": 4,
+          "referenced_raw_bytes": 407856
+        },
+        "native_xml": {
+          "references": 2,
+          "referenced_raw_bytes": 10754
+        }
+      },
+      "actual_stored_model_members": 8,
+      "actual_stored_model_payload_bytes": 67965,
+      "all_referenced_objects_stored_once": true
+    },
+    {
+      "model": "Branch",
+      "mode": "PostTune",
+      "transport_documents": 4,
+      "references": 79,
+      "unique_objects": 8,
+      "referenced_raw_bytes": 13236989,
+      "unique_raw_bytes": 1028137,
+      "unique_compressed_payload_bytes": 112981,
+      "exact_repetition_bytes_avoided": 12208852,
+      "exact_repetition_reduction_percent": 92.23284842194852,
+      "by_reference_role": {
+        "root_skeleton": {
+          "references": 4,
+          "referenced_raw_bytes": 400924
+        },
+        "native_xml": {
+          "references": 25,
+          "referenced_raw_bytes": 134425
+        },
+        "class_definitions": {
+          "references": 25,
+          "referenced_raw_bytes": 9857600
+        },
+        "graph": {
+          "references": 25,
+          "referenced_raw_bytes": 2844040
+        }
+      },
+      "actual_stored_model_members": 8,
+      "actual_stored_model_payload_bytes": 112981,
+      "all_referenced_objects_stored_once": true
+    }
+  ],
+  "metadata_sha256": "c125b69783c5ecdbc42f37a774bf2530606384b51a0b5014303a4a4490035c6d",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "actual_execution_inventory_bound": true,
+  "evidence_files": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\model-reference-accounting-a1\\reference-metadata.json",
+      "bytes": 151999,
+      "sha256": "c125b69783c5ecdbc42f37a774bf2530606384b51a0b5014303a4a4490035c6d"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\model-reference-accounting-a1\\stored-objects.json",
+      "bytes": 6238,
+      "sha256": "1ccd1a6c2617d91ae198b7275f624b2e33d99000415106d20a6ae6a891594907"
+    }
+  ]
+}
