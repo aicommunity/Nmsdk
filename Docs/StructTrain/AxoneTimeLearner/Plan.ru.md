@@ -4200,3 +4200,5 @@ archive path и научные результаты ещё требуют фак
 не наблюдается по SSH; отсутствие связи не означает завершения и не
 разрешает перезапуск. .15 продолжает расчёты; .14 новых задач не получает.
 Обновление11.12.2026 /632: добавлен явный MINIPC480 archive contract и отказ неизвестного peer scope. На .15 прошли11original-claim checks и4dispatch tests, natural0 bounded Job. Raw Attempts/p8-archive632 сохранены в Root/Bin и .15E. Это техническая квалификация, не приёмка480TrainCal; original589/590 продолжаются, whole480 reader/Test/cold остаются. См. P8Span480Archive632-20261211.ru.md. Работающие629/630 не изменены; fullP8/P7 открыты.
+
+Обновление11.12.2026 /633: whole480 TrainCal reader реально запущен на .15: PID13072/FT134414873871406129,4GiB/16/172800с, wait122400с. Источник1230ba81b,9server AST/ValidateOnly; actual632 и607 context приняты до ожидания. Ожидает original589/590 publication на .15E, не запускает Native и не выдаёт новые tickets. Startup raw Attempts/p8-reader633-startup. Полное480 scientific reading/Test/cold остаются; остальные P8/P7 открыты. См. P8WholeSpan480Reader633-20261211.ru.md.
