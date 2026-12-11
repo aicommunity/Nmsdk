@@ -444,29 +444,34 @@ def _iter_trace_records(stream, *, diagnostic=False, include_sample_tiles=True):
             if frame.kind == 4:
                 schema = schemas[frame.stream]
                 elements,width = geometry[frame.stream]
-                cursor = 0
-                require(bool(frame.payload), 'empty_sample_chunk')
-                while cursor < len(frame.payload):
-                    require(cursor + 4 <= len(frame.payload), 'truncated_sample_length')
-                    length, = struct.unpack_from('<I', frame.payload, cursor); cursor += 4
-                    require(length >= PART.size and cursor + length <= len(frame.payload), 'sample_tile_length')
-                    row, timestamp, offset, total, count = PART.unpack_from(frame.payload, cursor)
-                    require(length == PART.size + count * width and count > 0 and
-                            total == elements and row == state['rows'] and
-                            offset == state['offset'] and offset + count <= total, 'sample_tile_shape_or_order')
+                payload=frame.payload;limit=len(payload);part_size=PART.size;cursor=0
+                rows=state['rows'];tile_offset=state['offset'];tile_time=state['timestamp']
+                require(bool(payload), 'empty_sample_chunk')
+                # Keep the active cursor local while scanning one bounded frame.
+                # Commit it before the next event/observation or continuation frame.
+                while cursor < limit:
+                    if cursor+4>limit:raise TraceError('truncated_sample_length')
+                    length, = struct.unpack_from('<I', payload, cursor); cursor += 4
+                    if length<part_size or cursor+length>limit:raise TraceError('sample_tile_length')
+                    row, timestamp, offset, total, count = PART.unpack_from(payload, cursor)
+                    if not (length==part_size+count*width and count>0 and total==elements and
+                            row==rows and offset==tile_offset and offset+count<=total):
+                        raise TraceError('sample_tile_shape_or_order')
                     # Preserve timestamp bits, including signed zero and NaN payload.
-                    bits = frame.payload[cursor+8:cursor+16]
-                    require(offset == 0 or bits == state['timestamp'], 'sample_tile_timestamp')
-                    state['timestamp'] = bits
+                    # A complete one-tile sample has no continuation to compare.
+                    bits=payload[cursor+8:cursor+16] if offset or count<total else None
+                    if offset and bits!=tile_time:raise TraceError('sample_tile_timestamp')
+                    tile_time=bits
                     if include_sample_tiles:
                         yield dict(kind='sample_tile', stream=frame.stream, trial=frame.trial,
                                    revision=frame.revision, row=row, time=timestamp, offset=offset,
                                    total=total, value_type=schema['value_type'],
-                                   values=frame.payload[cursor+PART.size:cursor+length])
-                    state['offset'] += count
-                    if state['offset'] == total:
-                        state['offset'] = 0; state['rows'] += 1; samples += 1
+                                   values=payload[cursor+part_size:cursor+length])
+                    tile_offset+=count
+                    if tile_offset==total:
+                        tile_offset=0;rows+=1;samples+=1
                     cursor += length
+                state.update(rows=rows,offset=tile_offset,timestamp=tile_time)
             elif frame.kind == 6:
                 require(len(frame.payload) >= 16, 'truncated_snapshot_part')
                 offset, total = struct.unpack_from('<QQ', frame.payload)
@@ -575,6 +580,7 @@ def _probe_rows_at(data,reference,schema,packet,checksums):
     from .native_evidence import parse_json_bytes
     reader=FrameReader(data,position=tuple(reference[k] for k in ('offset','sequence','preceding_raw_bytes')))
     first=True;row=bytearray();rows=0;timestamp=None;channels=len(schema['channels'])
+    values_codec=struct.Struct('<'+'d'*channels)
     for frame in reader:
         if checksums.get(frame.sequence)!=frame.checksum:raise TraceError('probe_recording_source_changed')
         if first:
@@ -588,19 +594,26 @@ def _probe_rows_at(data,reference,schema,packet,checksums):
             first=False;continue
         if (frame.stream,frame.trial)!=(reference['stream'],reference['trial']):continue
         if frame.kind==4:
-            at=0
-            while at<len(frame.payload):
-                if at+4>len(frame.payload):raise TraceError('probe_sample_length')
-                size,=struct.unpack_from('<I',frame.payload,at);at+=4
-                if size<PART.size or at+size>len(frame.payload):raise TraceError('probe_sample_length')
-                ordinal,time,offset,total,count=PART.unpack_from(frame.payload,at)
-                bits=frame.payload[at+8:at+16]
-                if (size!=PART.size+count*8 or count==0 or ordinal!=rows or total!=channels or
+            at=0;payload=frame.payload;limit=len(payload);part_size=PART.size
+            while at<limit:
+                if at+4>limit:raise TraceError('probe_sample_length')
+                size,=struct.unpack_from('<I',payload,at);at+=4
+                if size<part_size or at+size>limit:raise TraceError('probe_sample_length')
+                ordinal,time,offset,total,count=PART.unpack_from(payload,at)
+                bits=payload[at+8:at+16] if offset or count<total else None
+                if (size!=part_size+count*8 or count==0 or ordinal!=rows or total!=channels or
                     offset*8!=len(row) or offset+count>total or offset and bits!=timestamp):
                     raise TraceError('probe_sample_order_or_shape')
-                timestamp=bits;row.extend(frame.payload[at+PART.size:at+size]);at+=size
-                if offset+count==total:
-                    yield [time,*struct.unpack('<'+'d'*total,row)];row.clear();rows+=1
+                timestamp=bits
+                if count==total:
+                    # The normal vector fits one tile: decode directly from the
+                    # pinned payload instead of copying it through a bytearray.
+                    yield [time,*values_codec.unpack_from(payload,at+part_size)];rows+=1
+                else:
+                    row.extend(payload[at+part_size:at+size])
+                    if offset+count==total:
+                        yield [time,*values_codec.unpack(row)];row.clear();rows+=1
+                at+=size
         elif frame.kind==7:
             value=parse_json_bytes(frame.payload)
             if row or value.get('packet')!=packet or value.get('sample_count')!=rows:

@@ -6,6 +6,26 @@ from ..trace_io import TraceSessionWriter, iter_trace_records, TraceError, Frame
 
 
 class RecordingSessionTest(unittest.TestCase):
+    def test_tiled_timestamp_bits_are_checked_across_frames_in_both_projections(self):
+        from ..trace_io import FrameReader
+        output=io.BytesIO();policy=default_policy();policy['chunk_bytes']=4096
+        writer=TraceSessionWriter(output,{'run_id':'timestamp-parts'},policy=policy)
+        stream=writer.register_stream([dict(name='matrix',source='fixture',units='raw')],dimensions=[2,1000])
+        writer.begin_trial(stream,{'trial_id':'wide'});writer.append_sample(stream,-0.,list(range(2000)))
+        writer.end_observation(stream,complete=True,valid=True,reason='closed');writer.end_run({'execution':'completed'})
+        broken=io.BytesIO();physical=FrameWriter(broken);tiles=0
+        for frame in FrameReader(io.BytesIO(output.getvalue())):
+            payload=frame.payload
+            if frame.kind==4:
+                tiles+=1
+                if tiles==2:payload=payload[:12]+struct.pack('<d',0.)+payload[20:]
+            physical.append(frame.kind,payload,stream=frame.stream,trial=frame.trial,
+                            schema=frame.schema,revision=frame.revision)
+        physical.finish();self.assertGreater(tiles,1)
+        for include in (True,False):
+            with self.subTest(include=include),self.assertRaisesRegex(TraceError,'sample_tile_timestamp'):
+                list(iter_trace_records(io.BytesIO(broken.getvalue()),include_sample_tiles=include))
+
     def test_metadata_projection_keeps_exact_validated_records_and_counts(self):
         for scalar in ('float64','int32'):
             with self.subTest(scalar=scalar):
