@@ -1,0 +1,62 @@
+{
+  "root_commit": "8a849f2bfde2c16a4aed7a1c31180692b11dccd5",
+  "kind": "axone_P8_peer667_source",
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-native-rewire667.py",
+    "bytes": 8139,
+    "sha256": "cec67d63313a1b9f79ad2a31dbaa6610cd4c5e87de9ef2fd8040e5f0459187dd"
+  },
+  "schema_version": 1,
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "sha256": "cec67d63313a1b9f79ad2a31dbaa6610cd4c5e87de9ef2fd8040e5f0459187dd",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer667/read-native-rewire667.py",
+      "bytes": 8139,
+      "name": "read-native-rewire667.py"
+    },
+    {
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 51325,
+      "sha256": "674a84459f586fd240f6f28b666904a08de3b82a1b4f063f11b82f96903787ab",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 35641,
+      "sha256": "31e180cce99ff48cf966ea58ea53b54e94035a1e9c09e553feb7e21b671a6981",
+      "finite_named_files": 17,
+      "descendant_trees": 13,
+      "objects": 31,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "bin_commit": "64cc61a6e3acca41349b8a5f7456db663317bc6e",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/read-native-rewire667.json"
+}
