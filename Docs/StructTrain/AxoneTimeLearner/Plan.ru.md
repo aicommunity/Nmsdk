@@ -3958,3 +3958,10 @@ AST7/finite packets/ValidateOnly/5closed helper checks пройдены, ожи�
 существующий publication542. Новых моделей/Train/Cal/Test не запускает.
 Whole547 остаётся pending, P8 открыт, P7 отложен.
 
+548: параллельно ожиданию текущих научных процессов подготовить и проверить
+независимое чтение measured local feedback и всех eligibility/event increments.
+Квалификация на4actual sealed P5windows с явными format fixtures/20checks,
+без Native/Train/Test. Не объявлять весь local/interleaved reader готовым:
+batch edits, phase/journal/certificate/typed auxiliary и whole cases остаются.
+См. P8LocalFeedbackReading548-20261211.ru.md.
+
