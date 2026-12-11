@@ -1,0 +1,34 @@
+{
+  "actual_free_bytes": 1670077288448,
+  "existing_grants": [
+    {
+      "capability": {
+        "bytes": 443,
+        "path": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1\\capability.json",
+        "sha256": "e52a2fe02135f4f3031b1f637fd44a7b413fce67bc02cb36a6aba4fd9fdd6ee6"
+      },
+      "directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "quantities": {
+        "capacity_bytes": 103079215104,
+        "committed_bytes": 22012800970,
+        "reserved_bytes": 25769803776
+      }
+    },
+    {
+      "capability": {
+        "bytes": 442,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-local-ten596-capacity-v1\\capability.json",
+        "sha256": "c1eb4818f0a33971a3bbccdb870df3f2a07fcee51c07a35d288b86c90af49a51"
+      },
+      "directory": "C:\\Projects\\nmsdk-axone-control\\p8-local-ten596-capacity-v1",
+      "quantities": {
+        "capacity_bytes": 85899345920,
+        "committed_bytes": 0,
+        "reserved_bytes": 85899345920
+      }
+    }
+  ],
+  "new_capacity_bytes": 25769803776,
+  "old_allocations_released": false,
+  "required_conservative_free_bytes": 283467841536
+}
