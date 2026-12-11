@@ -1,0 +1,46 @@
+{
+  "arguments": [
+    "C:\\Program Files (x86)\\Windows Kits\\10\\Debuggers\\x64\\cdb.exe",
+    "-G",
+    "-xe",
+    "0xc0000409",
+    "-y",
+    "C:\\Projects\\nmsdk-axone-control\\p8-peer576-minipc-01\\empty-symbols",
+    "-c",
+    ".echo AX576_INITIAL_STOP; .exr -1; kb; lm; sxe -c \".echo AX576_CAPTURED_FAST_FAIL; .exr -1; .ecxr; kb; lm; q\" 0xc0000409; g",
+    "C:\\Projects\\nmsdk-axone-control\\p8-peer574-minipc-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+    "--gtest_filter=AxoneArborEvaluationDecoder.PreservesM4BitsAndPrimaryProjection",
+    "--gtest_output=xml:C:\\Projects\\nmsdk-axone-control\\p8-peer576-minipc-01\\diagnostic-native.xml"
+  ],
+  "cooperative_capture": false,
+  "cwd": "C:\\Projects\\nmsdk-axone-control\\p8-peer576-minipc-01",
+  "debugger": {
+    "bytes": 177672,
+    "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Debuggers\\x64\\cdb.exe",
+    "sha256": "ca102877214d4fb6340758a10bb649a1cbdd3bb68689ee7c05302c7e39186a28"
+  },
+  "diagnostic_only": true,
+  "normal_Native_gate_admission": false,
+  "original_failure": {
+    "native": {
+      "bytes": 1142,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer574-minipc-01\\native-gate\\process\\result.json",
+      "sha256": "bb36692189db511fd238eb2f2bd4a4d3b6c24d392bc3a7070e190d31cdd3a8ed"
+    },
+    "owner": {
+      "bytes": 814,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer574-minipc-01\\owner.json",
+      "sha256": "2a10c558c2182fc4ce18ea10972c27f0281774c657a8cdeb64ee443a2ef7febd"
+    },
+    "verification": {
+      "bytes": 1224,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer574-minipc-01\\verification.json",
+      "sha256": "bdfe702fd230e4602b684796b96d8c0413b0e9401109a816dec7f31e1cbdc06e"
+    }
+  },
+  "runtime": {
+    "bytes": 15968,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer574-minipc-01\\runtime.json",
+    "sha256": "e2c007deae5f999ccb2291a8b9916498da784304d2917dc15ebdef1f3b9c5d7c"
+  }
+}
