@@ -3953,3 +3953,8 @@ negative control отсутствующей причины. Native и Train не
 Train50 сохраняется, Native/Train не повторяются, отдельный Test ещё нужен.
 До whole actual чтения547 pending. См. P8WholePeerTrainCal547-20261211.ru.md.
 
+547 фактически запущен на .15, worker18324/creation134414238408917358:
+AST7/finite packets/ValidateOnly/5closed helper checks пройдены, ожидает
+существующий publication542. Новых моделей/Train/Cal/Test не запускает.
+Whole547 остаётся pending, P8 открыт, P7 отложен.
+
