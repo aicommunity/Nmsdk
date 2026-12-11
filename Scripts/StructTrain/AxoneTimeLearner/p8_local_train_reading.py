@@ -38,7 +38,12 @@ def audit_auxiliary(report,declared,receiver_count,*,legacy=False):
         audit_dataset_source(nodes,dict(dataset_class='NDatasetMatrix'),dict(generator_class='NPulseGeneratorTransit',
             frequency_hz=20000,amplitude=1.,pulse_length=.001,frequency_deviation=0.,
             use_transit_signal=False,use_pattern_output=False),[declared['teacher_first_isi_s']])
-        for key,value in (('Iteration','0'),('StateGeneration','2')):
+        # ModelIdentity serializes ptParameter, not ptPubState. Runtime modes
+        # StateGeneration/ResetDelay are checked by Native TeacherControls;
+        # their actual delivered pulse is independently read from the trace.
+        need(all(key not in nodes['$']['parameters'] for key in ('StateGeneration','ResetDelay','TimeGeneration')),
+            'dynamic_teacher_state_not_fabricated_as_static_parameters')
+        for key,value in (('Iteration','0'),):
             parameter=nodes['$']['parameters'][key]
             need(parameter['binding'] is False and parameter['data']==dict(type='signed_integer',value=value),'teacher_single_packet_controls')
         for key in ('LoopSamples','AdvanceSampleAfterBurst'):
@@ -53,6 +58,7 @@ def audit_auxiliary(report,declared,receiver_count,*,legacy=False):
             type(report['physical_feedback_cohort_admission_used']) is bool,'current_retained_receiver_scope')
     return dict(complete=True,typed_routes=4,teacher_normalized_image_checked=teacher,
         every_tick_FIFO_and_origin_still_requires_paired_data=True,native_identity_checks_are_native_attestations=True,
+        teacher_runtime_state_independently_present_in_static_image=False,
         auxiliary_dynamic_lifetimes_independently_replayed=False)
 
 
