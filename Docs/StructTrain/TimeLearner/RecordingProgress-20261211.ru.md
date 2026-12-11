@@ -653,3 +653,16 @@ CPU quota не заявляется. Запуск выполнен в /home/user
 Jump12-a2: 158/158 actual Python tests на source7e6929, no failures/errors/skips;
 оба unit закрыты (MainPID0/empty cgroup), обе Main leases released.
 Квитанция RecordingPythonJumpValidation-v1. Нативная физика этим не проверялась.
+
+JumpCross-a1: actual C++ writer→Python reader и Python writer→C++ reader,
+по5samples, largest history140001, append/prefix replacement/empty reset и
+signedzero восстановлены побитово. C++ executable SHA921a7e91… из выполненного
+portable-f9 (Rdk82e296a), Python7e6929. System resolved libraries проверены
+до/после; loaded-process attestation и scientific/native verdict не заявляются.
+Whole unit закрыт, Main lease released. CrossLanguageJumpValidation-v1.
+Performance-a8: все8local profiles прошли5%; ClassicN1-20000 ratio0.998148.
+Actual80nativeclosures/Main releases проверены collector readback. Начаты
+8SMBprofiles, полнаяmatrix иrollout остаются незакрытыми.
+Target refs fetched: все origin/dendr_timelearner являются ancestors текущих
+feature heads. Root e51baba4, Rdk33e9b664, Pulse48bfa118, Basic2927cad5,
+Bin74d1ca74; перед final integration refs проверить снова. Merges не выполнены.
