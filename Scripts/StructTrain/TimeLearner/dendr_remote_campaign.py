@@ -45,6 +45,14 @@ def phase_resources(q,host):
     assert q['kind']=='dendr_timelearner2_condition_Cal' and not q.get('preflight_only',False)
     frequency=q['source_frequency_hz'];assert frequency in (2000,20000)
     source=(1 if frequency==2000 else 4)*GIB;local=q.get('executor_local_restoration',False)
+    if q.get('compact_calibration',False):
+        p=q['compact_calibration_admission']
+        assert host=='Worker4' and frequency==2000 and q['condition_id'] in (
+            'dtl2_classic_span25_c1000pf_ns_canonical_b512_b',
+            'dtl2_classic_span25_c1000pf_rs_canonical_b128_b','dtl2_classic_span25_c1000pf_rs_canonical_b512_b')
+        assert p['condition_id']==q['condition_id'] and p['native_memory_bytes']==p['controller_memory_bytes']==2*GIB and p['worker_memory_bytes']==4*GIB
+        return dict(memory=4*GIB,disk=source*(4 if local else 2)+128*1024**2,
+            primary=source*3+128*1024**2,parent=2*GIB,seconds=25200,worker='dendr_calibration_condition.py')
     return dict(memory=(10 if host=='Worker4' else 12)*GIB,
         disk=source*(4 if local else 2)+128*1024**2,
         primary=(GIB if host=='M40' else source+16*1024**2) if local else source*3+128*1024**2,

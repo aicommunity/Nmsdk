@@ -102,7 +102,7 @@ def stage(sdk, context, campaign, *, condition_id=CONDITION, compact=False):
         admissions=template['admissions'], short_bridge_pilot=reference, short_bridge_admission=proof,
         runtime_admission=runtime_gate, resource_pilot=False, technical_repeat=False, technical_retry=False,
         included_in_method_conditions_640=True, actual_initial_graph_requires_private_numerical_preview=True,
-        verified_restoration_location='executor_local', short_bridge_compact=compact)
+        verified_restoration_location='executor_local', short_bridge_compact=compact,phase_scoped_cas_reservation=True)
     files['request.json'] = encoded(q); destination = root/'incoming'/job_id; destination.mkdir(exist_ok=True)
     for name,raw in files.items():
         target=destination/name

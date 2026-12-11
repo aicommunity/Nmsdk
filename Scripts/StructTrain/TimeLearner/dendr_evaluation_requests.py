@@ -10,7 +10,7 @@ from .generated_metadata import write_json_record
 from .native_evidence import load, require
 
 WORKERS = ('dendr_calibration_condition.py', 'dendr_evaluation.py',
-    'dendr_closed_publication.py', 'contained_process.py', 'contained_runner.py')
+    'dendr_closed_publication.py', 'contained_process.py', 'contained_runner.py','dendr_cas_publication.py')
 
 
 def stage_Cal(sdk, context, training_job_id, worker_host, campaign, *, compact=False):
@@ -99,7 +99,7 @@ def _stage(sdk, context, root, training_job_id, worker_host, campaign, *, compac
         initial_declared_training_model_revision=initial_revision,
         contract_admission=load(root/'runs/evaluation-contract-gate-20261210-a1/admission.json.archive.json'),
         maximum_physical_windows=51, maximum_evaluation_windows=317, Test_launched=False,
-        scientific_trains=0, technical_repeat=False,executor_local_restoration=worker_host in ('Jump12','M40'))
+        scientific_trains=0, technical_repeat=False,executor_local_restoration=worker_host in ('Jump12','M40'),phase_scoped_cas_reservation=True)
     files['request.json'] = encoded(q)
     if compact:
         q.update(compact_calibration=True,compact_calibration_admission=compact_admission)
