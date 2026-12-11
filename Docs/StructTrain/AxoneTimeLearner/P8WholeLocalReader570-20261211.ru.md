@@ -53,3 +53,5 @@ Store report сохраняет origin14C; qualified543 relocation связыв�
 waitpublication≤118800с, archive≤8GiB/50000files. Independent Test,
 cold imports, полный56local/interleaved/shared/growth/lifecycle и прочие
 требования P8 остаются. P7 отложен; source570 до AST/actualrun не принят.
+
+Фактический570: sourcee1139517c642e372c59480d4349402ddd429174e/Binabba88e5fb077a00232130bbdf56d7bcd3e50836; AST11/2finitepacks/ValidateOnly; evidence568/569 imported отдельно (4finitepacks/14sourcefiles). Registrar AX570-P8-Whole-Local-TrainCal-n15-01 вызван единожды. Все11metadata controls приняты, exact560parent+4helpers проверены до ожидания. Worker11812/FT134414452700336838/Job05aa7830-7ccf-4f81-bd9e-590dc0ad32bd жив на06:49:35UTC/CPU0.21875с и ждёт closedpublication569. Whole568contract/seal/quantity/currentlocalreading ещё не приняты. На06:49UTC original568=13Train/0Cal,551=14Train/34Cal,562=14Train/10Cal,525Test127/266; все наблюдавшиеся original Native sameFT/live. Нетповторов Native/claims/reserve.
