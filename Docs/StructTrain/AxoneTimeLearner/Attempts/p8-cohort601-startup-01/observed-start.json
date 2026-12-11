@@ -1,0 +1,239 @@
+{
+    "stage":  601,
+    "schema_version":  1,
+    "observed_utc":  "2026-12-11T13:00:52.0320070Z",
+    "new_reservations_created":  false,
+    "actual_parent":  {
+                          "working_set_bytes":  32399360,
+                          "cpu_seconds":  21.171875,
+                          "pid":  9628,
+                          "creation_filetime":  "134414674029130719",
+                          "job_name":  "Local\\AxoneWorker-ee98d8e3-9672-4988-bffb-8ed68bd7baaf",
+                          "live":  true
+                      },
+    "actual_native_processes":  6,
+    "scientific_completion_attested":  false,
+    "kind":  "axone_P8_parallel_cohort_live_start_observation",
+    "cases":  [
+                  {
+                      "attempt_id":  "p8-local596-n8-span100-r01-hetero-teacher-frozen-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  33718272,
+                                     "cpu_seconds":  220.15625,
+                                     "pid":  14916,
+                                     "creation_filetime":  "134414674302405331",
+                                     "job_name":  "Local\\TimeLearner-8dfa9ea2-15d6-493d-81c4-ca9fa809b6b2",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  32378880,
+                                    "cpu_seconds":  66.484375,
+                                    "pid":  4008,
+                                    "creation_filetime":  "134414674088433900",
+                                    "job_name":  "Local\\AxoneWorker-0bc174e7-180a-47be-99a7-c75eef61c946",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  97357,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  22330,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span100_r01_same_o7_hetero_teacher_frozen_seq",
+                      "original_primary":  "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span100-r01-hetero-teacher-frozen-01",
+                      "case_metadata_exists":  true
+                  },
+                  {
+                      "attempt_id":  "p8-local596-n8-span100-r01-hetero-teacher-plastic-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  33701888,
+                                     "cpu_seconds":  220.03125,
+                                     "pid":  11372,
+                                     "creation_filetime":  "134414674303075853",
+                                     "job_name":  "Local\\TimeLearner-8fa85ba1-f95a-40cf-beea-610447736715",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  33685504,
+                                    "cpu_seconds":  66.140625,
+                                    "pid":  12560,
+                                    "creation_filetime":  "134414674088298445",
+                                    "job_name":  "Local\\AxoneWorker-d0eda917-a195-492d-97db-aaa1770ea40f",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  97357,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  22330,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span100_r01_same_o7_hetero_teacher_plastic_seq",
+                      "original_primary":  "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span100-r01-hetero-teacher-plastic-01",
+                      "case_metadata_exists":  true
+                  },
+                  {
+                      "attempt_id":  "p8-local596-n8-span480-r01-hetero-teacher-frozen-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  33701888,
+                                     "cpu_seconds":  221,
+                                     "pid":  7092,
+                                     "creation_filetime":  "134414674298646982",
+                                     "job_name":  "Local\\TimeLearner-1042272d-1c4f-452f-811b-cbafc022c0e0",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  33423360,
+                                    "cpu_seconds":  66.140625,
+                                    "pid":  2784,
+                                    "creation_filetime":  "134414674088726174",
+                                    "job_name":  "Local\\AxoneWorker-5f4e6cf1-4eaa-4a34-95de-96aa7be3e911",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  61281,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  22277,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span480_r01_same_o7_hetero_teacher_frozen_seq",
+                      "original_primary":  "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span480-r01-hetero-teacher-frozen-01",
+                      "case_metadata_exists":  true
+                  },
+                  {
+                      "attempt_id":  "p8-local596-n8-span480-r01-hetero-teacher-plastic-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  33677312,
+                                     "cpu_seconds":  220.4375,
+                                     "pid":  10164,
+                                     "creation_filetime":  "134414674303883220",
+                                     "job_name":  "Local\\TimeLearner-ab0fa9cf-28f0-48f0-a0c0-24a47b71e81c",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  33492992,
+                                    "cpu_seconds":  66.5625,
+                                    "pid":  7184,
+                                    "creation_filetime":  "134414674088572561",
+                                    "job_name":  "Local\\AxoneWorker-9246480a-6b5e-40c4-a386-fd213718f623",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  61281,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  22277,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span480_r01_same_o7_hetero_teacher_plastic_seq",
+                      "original_primary":  "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span480-r01-hetero-teacher-plastic-01",
+                      "case_metadata_exists":  true
+                  },
+                  {
+                      "attempt_id":  "p8-local596-n8-span50-r01-hetero-teacher-frozen-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  33587200,
+                                     "cpu_seconds":  220.734375,
+                                     "pid":  10912,
+                                     "creation_filetime":  "134414674302837258",
+                                     "job_name":  "Local\\TimeLearner-1609ff38-6040-4372-9e68-fe2654bf0787",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  33595392,
+                                    "cpu_seconds":  66.390625,
+                                    "pid":  15184,
+                                    "creation_filetime":  "134414674088168043",
+                                    "job_name":  "Local\\AxoneWorker-fe2cbf85-d015-47f5-96be-668e60d758d5",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  93067,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  22302,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span50_r01_same_o7_hetero_teacher_frozen_seq",
+                      "original_primary":  "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-frozen-01",
+                      "case_metadata_exists":  true
+                  },
+                  {
+                      "attempt_id":  "p8-local596-n8-span50-r01-hetero-teacher-plastic-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  33488896,
+                                     "cpu_seconds":  221.671875,
+                                     "pid":  8832,
+                                     "creation_filetime":  "134414674297873806",
+                                     "job_name":  "Local\\TimeLearner-5a7d40a2-75be-4e2a-9004-79b4037ae26c",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  33509376,
+                                    "cpu_seconds":  64.90625,
+                                    "pid":  8584,
+                                    "creation_filetime":  "134414674087976291",
+                                    "job_name":  "Local\\AxoneWorker-e5263257-8049-4227-9c1a-2455c5adbed3",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  93067,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  22302,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span50_r01_same_o7_hetero_teacher_plastic_seq",
+                      "original_primary":  "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01",
+                      "case_metadata_exists":  true
+                  }
+              ],
+    "node":  "MINIPC",
+    "free_physical_memory_bytes":  26833907712,
+    "source_or_live_job_modified":  false,
+    "total_physical_memory_bytes":  33718480896
+}

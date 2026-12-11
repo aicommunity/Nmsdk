@@ -1,0 +1,167 @@
+{
+    "stage":  600,
+    "schema_version":  1,
+    "observed_utc":  "2026-12-11T13:00:50.5084324Z",
+    "new_reservations_created":  false,
+    "actual_parent":  {
+                          "working_set_bytes":  31051776,
+                          "cpu_seconds":  5,
+                          "pid":  16448,
+                          "creation_filetime":  "134414674018694138",
+                          "job_name":  "Local\\AxoneWorker-8150eb87-774b-4d22-afe4-22964dfde3a2",
+                          "live":  true
+                      },
+    "actual_native_processes":  4,
+    "scientific_completion_attested":  false,
+    "kind":  "axone_P8_parallel_cohort_live_start_observation",
+    "cases":  [
+                  {
+                      "attempt_id":  "p8-local596-n15-span200-r01-hetero-teacher-frozen-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  34181120,
+                                     "cpu_seconds":  216.921875,
+                                     "pid":  18072,
+                                     "creation_filetime":  "134414674328262337",
+                                     "job_name":  "Local\\TimeLearner-64c03431-008a-4d9a-bca2-08969268d9c9",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  34332672,
+                                    "cpu_seconds":  25.03125,
+                                    "pid":  13392,
+                                    "creation_filetime":  "134414674072294178",
+                                    "job_name":  "Local\\AxoneWorker-91eb5227-eaef-43c4-a1e7-5419480d43ad",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  146410,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  51110,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span200_r01_same_o7_hetero_teacher_frozen_seq",
+                      "original_primary":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-local-ten597-aqua3060-01\\p8-local596-n15-span200-r01-hetero-teacher-frozen-01",
+                      "case_metadata_exists":  true
+                  },
+                  {
+                      "attempt_id":  "p8-local596-n15-span200-r01-hetero-teacher-plastic-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  34164736,
+                                     "cpu_seconds":  217,
+                                     "pid":  10064,
+                                     "creation_filetime":  "134414674328316154",
+                                     "job_name":  "Local\\TimeLearner-eea0fc63-49ed-4d3b-a3d7-b3ab4da62fb1",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  33058816,
+                                    "cpu_seconds":  24.734375,
+                                    "pid":  18124,
+                                    "creation_filetime":  "134414674071838525",
+                                    "job_name":  "Local\\AxoneWorker-de06e23a-9439-41c2-a81c-a28c1dc70238",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  146410,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  51110,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span200_r01_same_o7_hetero_teacher_plastic_seq",
+                      "original_primary":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-local-ten597-aqua3060-01\\p8-local596-n15-span200-r01-hetero-teacher-plastic-01",
+                      "case_metadata_exists":  true
+                  },
+                  {
+                      "attempt_id":  "p8-local596-n15-span25-r01-hetero-teacher-frozen-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  33976320,
+                                     "cpu_seconds":  217.09375,
+                                     "pid":  15648,
+                                     "creation_filetime":  "134414674328242032",
+                                     "job_name":  "Local\\TimeLearner-87295350-e81b-4d94-8800-4c081a1570d6",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  32927744,
+                                    "cpu_seconds":  24.953125,
+                                    "pid":  13236,
+                                    "creation_filetime":  "134414674071545804",
+                                    "job_name":  "Local\\AxoneWorker-5a7783cc-b7e9-4b26-909a-be728f8bc841",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  110109,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  51114,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span25_r01_same_o7_hetero_teacher_frozen_seq",
+                      "original_primary":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-local-ten597-aqua3060-01\\p8-local596-n15-span25-r01-hetero-teacher-frozen-01",
+                      "case_metadata_exists":  true
+                  },
+                  {
+                      "attempt_id":  "p8-local596-n15-span25-r01-hetero-teacher-plastic-01",
+                      "first_physical_claim_consumed":  true,
+                      "native":  {
+                                     "working_set_bytes":  34156544,
+                                     "cpu_seconds":  217.21875,
+                                     "pid":  13964,
+                                     "creation_filetime":  "134414674328243631",
+                                     "job_name":  "Local\\TimeLearner-7e4b300f-c016-46bc-8a97-74fb7453941e",
+                                     "live":  true
+                                 },
+                      "child":  {
+                                    "working_set_bytes":  34054144,
+                                    "cpu_seconds":  24.875,
+                                    "pid":  13424,
+                                    "creation_filetime":  "134414674070976675",
+                                    "job_name":  "Local\\AxoneWorker-f931c8d7-d48e-4f1f-90bc-b5d84f554e2d",
+                                    "live":  true
+                                },
+                      "scientific_completion_attested":  false,
+                      "first_dense_files":  [
+                                                {
+                                                    "name":  "train0.csv.qcf",
+                                                    "observed_bytes":  110109,
+                                                    "mutable_length_only":  true
+                                                },
+                                                {
+                                                    "name":  "train0-feedback.csv.qcf",
+                                                    "observed_bytes":  51114,
+                                                    "mutable_length_only":  true
+                                                }
+                                            ],
+                      "case_id":  "p8s_span25_r01_same_o7_hetero_teacher_plastic_seq",
+                      "original_primary":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-local-ten597-aqua3060-01\\p8-local596-n15-span25-r01-hetero-teacher-plastic-01",
+                      "case_metadata_exists":  true
+                  }
+              ],
+    "node":  "AQUA3060",
+    "free_physical_memory_bytes":  24585908224,
+    "source_or_live_job_modified":  false,
+    "total_physical_memory_bytes":  34207805440
+}

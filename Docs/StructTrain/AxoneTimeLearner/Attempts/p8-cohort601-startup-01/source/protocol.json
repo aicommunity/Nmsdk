@@ -1,0 +1,56 @@
+{
+  "minimum_disk_free_bytes": 68719476736,
+  "full_P8_accepted": false,
+  "independent_Test_allowed": false,
+  "spans_ms": [
+    50,
+    100,
+    480
+  ],
+  "native_limits": {
+    "maximum_wall_seconds": 108000,
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16
+  },
+  "minimum_run_available_bytes": 2147483648,
+  "minimum_start_available_bytes": 17179869184,
+  "stage": 601,
+  "new_tickets_allowed": false,
+  "automatic_retry_allowed": false,
+  "node": "MINIPC",
+  "aggregate_primary_bytes": 19327352832,
+  "maximum_parallel": 6,
+  "qualification": {
+    "producer_root": "ca62303e707c3d56aabe0391ca24b2a80a9e5fce",
+    "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-cohort599-dispatch-qualification-01",
+    "proof": {
+      "bytes": 2881,
+      "sha256": "f868d2178b8bb1b20d0797e78897de76a8ba77f50a66fea006657cb18d8b0266"
+    },
+    "owner": {
+      "bytes": 808,
+      "sha256": "be1caffc41c2863eeeb82121c580ba8b7ba9972b4f925bf1fb804ce1a5f7d339"
+    }
+  },
+  "Native_allowed": true,
+  "limits": {
+    "maximum_processes": 64,
+    "memory_bytes": 12884901888,
+    "maximum_wall_seconds": 120600
+  },
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "guard_poll_seconds": 1.0,
+    "minimum_free_bytes": 68719476736
+  },
+  "kind": "axone_P8_local_cohort_dispatch",
+  "schema_version": 1,
+  "case_owner_limits": {
+    "maximum_wall_seconds": 118800,
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32
+  },
+  "mode": "dispatch",
+  "old_scientific_output_headroom_bytes": 6442450944
+}

@@ -1,0 +1,32 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "data_inputs": [
+    {
+      "bytes": 39874,
+      "name": "P8_private_train_cal_case",
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span480-r01-hetero-teacher-frozen-01\\inputs\\runtime-case.json",
+      "sha256": "445bff0e4abcf300eaaa3ccfcf14d2a39160db7a54e6e92e286c00afda8b0da2"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span480-r01-hetero-teacher-frozen-01\\inputs\\receiver-reference.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 108000,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 6442450944
+  },
+  "runtime_manifest": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span480-r01-hetero-teacher-frozen-01\\runtime.json",
+  "schema_version": 8,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+  "worker_lock": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span480-r01-hetero-teacher-frozen-01\\native-worker.lock"
+}
