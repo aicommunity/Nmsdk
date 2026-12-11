@@ -40,4 +40,6 @@ Native6GiB/16/108000с, owner8GiB/32/118800с с ожиданием канала
 не передаётся старому541/551-specific archive contract.
 Отдельные новый archive contract/seal/quantity-settlement и полное
 независимое чтение ещё нужны; source562 до AST/actualrun не принят.
-Full P8 открыт, P7 отложен; first200 claim пока не потреблён.
+Full P8 открыт, P7 отложен.
+
+Фактический запуск 11 декабря: AST7/2finitepacks/ValidateOnly; source Root361ad6b607aafe1003e8c577906cba76a123615a, Bin8bdd688b8174276fd5fda29f52555faad6a19b2e. Registrar AX562-P8-First-Span200-Cohost-n15-01 вызван единожды. Owner14980/FT134414366793768688/Job9b3e51d0-97a9-4df6-b796-513db0dd9730; Native17156/FT134414366926078411/Job13f27d9f-ba9c-4f00-9318-18f50daef0f8. First schema2claim потреблён, два exactinput проверены. Перед запуском доступно25086205952B RAM; оба исходных525actor живы, kernel/Jobs/лимиты неизменны. Wholeclosure, seal, quantity и независимое чтение ещё ожидаются; повтор Native запрещён.
