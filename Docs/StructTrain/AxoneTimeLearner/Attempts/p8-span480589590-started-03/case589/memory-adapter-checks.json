@@ -1,0 +1,150 @@
+{
+  "Native_executed": false,
+  "actual_runtime_provider": "Win32_GlobalMemoryStatusEx_MINIPC_resources",
+  "checks": 3,
+  "complete": true,
+  "default_server15_provider_used": false,
+  "own_fixture_cancel_files_only": true,
+  "processes_terminated": false,
+  "results": [
+    "start_below12GiB_refused",
+    {
+      "available_physical_bytes": 2147483647,
+      "cancel_written": true,
+      "name": "drop-refusal",
+      "report": {
+        "atomic_byte_ceiling_enforced": false,
+        "calls": 1,
+        "cohost_memory_guard": {
+          "actual_OS_provider": false,
+          "lane": {
+            "minimum_available_before_start_bytes": 12884901888,
+            "minimum_available_during_run_bytes": 2147483648,
+            "name": "MINIPC_P8_primary_v1",
+            "only_own_cancel_file_written": true
+          },
+          "latest": {
+            "available_physical_bytes": 2147483647,
+            "total_physical_bytes": 34359738368
+          },
+          "minimum_observed_available_bytes": 2147483647,
+          "only_own_cancel_file_written": true,
+          "process_termination_performed_by_this_guard": false,
+          "samples": 1
+        },
+        "filesystem_samples": 1,
+        "first_stop": {
+          "kind": "axone_main_resource_stop",
+          "limits": {
+            "guard_poll_seconds": 1.0,
+            "maximum_log_bytes": 67108864,
+            "maximum_memory_bytes": 6442450944,
+            "maximum_primary_bytes": 6442450944,
+            "maximum_wall_seconds": 108000,
+            "minimum_free_bytes": 68719476736
+          },
+          "observed": {
+            "available_physical_bytes": 2147483647,
+            "minimum_available_physical_bytes": 2147483648,
+            "total_physical_bytes": 34359738368
+          },
+          "pid": 13396,
+          "reason": "minimum_available_physical_memory",
+          "schema_version": 1,
+          "termination_owner": "existing_windows_job_backend",
+          "wall_seconds": 1.0
+        },
+        "kind": "axone_main_output_guard_report",
+        "latest": {
+          "files": 1,
+          "free_bytes": 100514074624,
+          "log_bytes": 0,
+          "total_bytes": 604
+        },
+        "limits": {
+          "guard_poll_seconds": 1.0,
+          "maximum_log_bytes": 67108864,
+          "maximum_memory_bytes": 6442450944,
+          "maximum_primary_bytes": 6442450944,
+          "maximum_wall_seconds": 108000,
+          "minimum_free_bytes": 68719476736
+        },
+        "maximum_observed_bytes": 604,
+        "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+        "pid": 13396,
+        "process_termination_performed_by_this_guard": false,
+        "schema_version": 1,
+        "stop_requested": true,
+        "wall_ownership": {
+          "actual_Native_wall_seconds": 108000,
+          "elapsed_time_termination_owner": "qualified_windows_Native_Job_backend",
+          "kind": "axone_P8_explicit_longwall_file_guard_adapter",
+          "legacy_constructor_wall_projection": 86400,
+          "nonwall_validation_and_sampling_unchanged": true,
+          "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+          "schema_version": 1,
+          "this_guard_enforces_elapsed_time": false
+        }
+      }
+    },
+    {
+      "available_physical_bytes": 2147483648,
+      "cancel_written": false,
+      "name": "exact-floor",
+      "report": {
+        "atomic_byte_ceiling_enforced": false,
+        "calls": 1,
+        "cohost_memory_guard": {
+          "actual_OS_provider": false,
+          "lane": {
+            "minimum_available_before_start_bytes": 12884901888,
+            "minimum_available_during_run_bytes": 2147483648,
+            "name": "MINIPC_P8_primary_v1",
+            "only_own_cancel_file_written": true
+          },
+          "latest": {
+            "available_physical_bytes": 2147483648,
+            "total_physical_bytes": 34359738368
+          },
+          "minimum_observed_available_bytes": 2147483648,
+          "only_own_cancel_file_written": true,
+          "process_termination_performed_by_this_guard": false,
+          "samples": 1
+        },
+        "filesystem_samples": 1,
+        "first_stop": null,
+        "kind": "axone_main_output_guard_report",
+        "latest": {
+          "files": 0,
+          "free_bytes": 100514074624,
+          "log_bytes": 0,
+          "total_bytes": 0
+        },
+        "limits": {
+          "guard_poll_seconds": 1.0,
+          "maximum_log_bytes": 67108864,
+          "maximum_memory_bytes": 6442450944,
+          "maximum_primary_bytes": 6442450944,
+          "maximum_wall_seconds": 108000,
+          "minimum_free_bytes": 68719476736
+        },
+        "maximum_observed_bytes": 0,
+        "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+        "pid": 13396,
+        "process_termination_performed_by_this_guard": false,
+        "schema_version": 1,
+        "stop_requested": false,
+        "wall_ownership": {
+          "actual_Native_wall_seconds": 108000,
+          "elapsed_time_termination_owner": "qualified_windows_Native_Job_backend",
+          "kind": "axone_P8_explicit_longwall_file_guard_adapter",
+          "legacy_constructor_wall_projection": 86400,
+          "nonwall_validation_and_sampling_unchanged": true,
+          "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+          "schema_version": 1,
+          "this_guard_enforces_elapsed_time": false
+        }
+      }
+    }
+  ]
+}

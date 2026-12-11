@@ -1,0 +1,40 @@
+{
+  "central15_Native_lock_acquired": false,
+  "output": {
+    "lane": {
+      "minimum_available_before_start_bytes": 12884901888,
+      "minimum_available_during_run_bytes": 2147483648,
+      "name": "MINIPC_P8_primary_v1",
+      "only_own_cancel_file_written": true
+    },
+    "memory": {
+      "available_physical_bytes": 27475775488,
+      "logical_processors": 16,
+      "private_output_free_bytes": 100514066432,
+      "total_physical_bytes": 33718480896
+    },
+    "output": {
+      "files": 102,
+      "free_bytes": 100514066432,
+      "log_bytes": 0,
+      "total_bytes": 45507513
+    }
+  },
+  "own_peer_host_slots_held": true,
+  "qualified_longwall_guard": {
+    "actual_Native_wall_seconds": 108000,
+    "elapsed_time_termination_owner": "qualified_windows_Native_Job_backend",
+    "kind": "axone_P8_explicit_longwall_file_guard_adapter",
+    "legacy_constructor_wall_projection": 86400,
+    "nonwall_validation_and_sampling_unchanged": true,
+    "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+    "schema_version": 1,
+    "this_guard_enforces_elapsed_time": false
+  },
+  "resources": {
+    "available_physical_bytes": 27474153472,
+    "logical_processors": 16,
+    "private_output_free_bytes": 100514066432,
+    "total_physical_bytes": 33718480896
+  }
+}

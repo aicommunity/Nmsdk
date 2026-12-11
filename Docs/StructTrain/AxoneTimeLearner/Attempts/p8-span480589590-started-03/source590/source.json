@@ -1,0 +1,74 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-minipc-span480-publication590-v1.json",
+  "kind": "axone_P8_peer590_source",
+  "files": [
+    {
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "bytes": 3220,
+      "name": "publish-span480-minipc590.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer590/publish-span480-minipc590.py",
+      "sha256": "815d232fe1a4efe43669abc43320258463314f005704c98f864d87e77a3b8eba"
+    },
+    {
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "bytes": 6800,
+      "name": "p8_peer_closed_transport.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    {
+      "bytes": 25141,
+      "name": "p8_minipc_traincal_publication.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_minipc_traincal_publication.py",
+      "sha256": "d0dab7ce0e266831d5f7a0a514460e58c17f0d779f5051a088136923173dcb1b"
+    }
+  ],
+  "root_commit": "da3fea4c798b7a78476e7682597f830a1f102414",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 56821,
+      "sha256": "0676e3941ffa705e1a0a72d2eafdaa72dcc6f26afcba44a879deb51163a1d0a0",
+      "finite_named_files": 6,
+      "descendant_trees": 5,
+      "objects": 13,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 24576,
+      "sha256": "063f45aff0c83fe417292dcbbd868da8b3968f264707fcefb06f32e8b7fa25ab",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 3220,
+    "path": "C:\\Projects\\nmsdk-axone-control\\publish-span480-minipc590.py",
+    "sha256": "815d232fe1a4efe43669abc43320258463314f005704c98f864d87e77a3b8eba"
+  },
+  "schema_version": 1,
+  "bin_commit": "6e980c5f8ae7a5f7a40b6ec16bfa9acdb25b756f"
+}
