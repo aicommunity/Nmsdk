@@ -4187,3 +4187,15 @@ Startup PID/FT/Job/source receipts616/619 сохранены в Attempts и .15E
 См. FrozenEvaluation612618-20261211.ru.md и FrozenEvaluation616619Started-20261211.ru.md.
 10localTrainCal600/601, исходные525/589 и reader608 продолжаются;
 полнаяP8, recovery568, разбор570 и последующаяP7 остаются открытыми.
+Обновление11.12.2026: publishers624/625 для настоящих Evaluation50/100
+запущены после metadata qualification622/623. Перенос Store621 проверен
+на69реальных файлах без переписывания отчёта. Исправлен sealer dispatch
+(document-before-load),9 metadata controls628 прошли. Только точные idle
+readers608/627 адресно закрыты после проверки отсутствия workers/case reads;
+Native/claims/allocations не затрагивались. Исправленные629(PID17928,
+FT134414859124480643)/630(PID5496,FT134414859104468661) реально запущены
+и ожидают закрытых публикаций2Evaluation/10localTrainCal. Полный новый
+archive path и научные результаты ещё требуют фактической приёмки.
+См. P8ReaderRepairAndPublication629630-20261211.ru.md. .8 временно
+не наблюдается по SSH; отсутствие связи не означает завершения и не
+разрешает перезапуск. .15 продолжает расчёты; .14 новых задач не получает.
