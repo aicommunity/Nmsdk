@@ -65,11 +65,14 @@ def audit_auxiliary(report,declared,receiver_count,*,legacy=False):
 class LocalTrainStream(PhysicalTrainStream):
     method_names=frozenset({'teacher_plastic','teacher_frozen','activity_plastic','activity_frozen'})
 
-    def __init__(self,condition,initial,output,session_reports,*,report_schema_profile='current_sequential_v1'):
-        super().__init__(condition,initial,output)
+    def __init__(self,condition,initial,output,session_reports,*,report_schema_profile='current_sequential_v1',
+                 capture_metadata_profile='current_P8_full_native_events_v1'):
+        super().__init__(condition,initial,output,capture_metadata_profile=capture_metadata_profile)
         need(report_schema_profile in ('current_sequential_v1','legacy_P5_without_peer_transitions_v1') and
             set(session_reports)==set(self.ids),'explicit_local_reports_and_profile')
         self.reports=session_reports;self.profile=report_schema_profile;self.pending=None
+        need((capture_metadata_profile=='legacy_P5_dense_events_only_v1') is
+            (report_schema_profile=='legacy_P5_without_peer_transitions_v1'),'paired_explicit_legacy_report_and_capture_contracts')
         self.parameters={};self.local_captures={rid:[] for rid in self.ids};self.feedback={rid:[] for rid in self.ids}
         self.batches={rid:[] for rid in self.ids};self.auxiliary={};self.unrecorded=0
         parameters=condition['training_binding']['physical_and_algorithm_parameters']
