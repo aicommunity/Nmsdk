@@ -37,6 +37,22 @@ class NativeEvaluationRequestTests(unittest.TestCase):
         raw, panel, corpus, frozen = args
         return n.build(raw, panel, corpus, e.canonical(frozen), phase, **options)
 
+    def test_phase_suite_all_durations_preserves_negative_Cal_and_cold_imports(self):
+        for span in p.SPANS:
+            for count in (1,16):
+                with self.subTest(span=span,count=count):
+                    raw,panel,corpus,frozen=self.inputs(span,count)
+                    suite=n.build_phase_suite(raw,panel,corpus,e.canonical(frozen))
+                    source=json.loads(raw);requests=suite['requests']
+                    self.assertEqual([r['phase'] for r in requests[:2]],['IndependentTest','HistoricalReadout'])
+                    self.assertEqual(suite['cold_fresh_imports_required'],source['unique_target_classes'])
+                    cold=requests[2:]
+                    self.assertEqual([r['first_ordinal'] for r in cold],list(range(len(cold))))
+                    self.assertTrue(all(len(r['trials'])==1 for r in cold))
+                    self.assertTrue(all(row['calibration_state']=='NoMeasuredGap' for r in requests for row in r['recipients']))
+                    self.assertFalse(suite['runtime_admission_attested'])
+                    self.assertFalse(suite['Train_reexecuted'])
+
     def test_all400_whole_packets_exact_phases_and_cold_ordinals(self):
         seen = set(); requests = 0
         for span in p.SPANS:
