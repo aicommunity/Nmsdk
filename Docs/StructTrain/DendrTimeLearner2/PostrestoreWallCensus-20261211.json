@@ -1,0 +1,1260 @@
+{
+  "UTC": "2026-12-11T20:06:47.750741+00:00",
+  "cases": [
+    {
+      "actual_model_revision": "91a5989e019090f59540e970615c9b3dd94b4f6656c9f182859a7482135a0dcb",
+      "condition_id": "dtl2_branch_span480_c1000pf_ns_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "Elder",
+      "job_id": "resource-pilot-branch-ns-c1000pf-f2000-20261207-a1",
+      "peak_bytes": 79855616,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-13fdc667-eaa7-423d-92bc-571acc5d0ebe.service",
+        "collector_pid": 913433,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-13fdc667-eaa7-423d-92bc-571acc5d0ebe.service",
+        "includes_observer": true,
+        "invocation_id": "278c9d7f575f4d82a7405993d8e00639",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 765186315\nuser_usec 749539825\nsystem_usec 15646490\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "20373504\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "79855616\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 913408,
+        "main_start_ticks": "624373110",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796674697.1036994,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-13fdc667-eaa7-423d-92bc-571acc5d0ebe.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3724,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/76/7674ab20d9f8d6b4086d58419d02b19b971f87c9628e020d75732f5d1f061a7a",
+        "schema_version": 3,
+        "sha256": "7674ab20d9f8d6b4086d58419d02b19b971f87c9628e020d75732f5d1f061a7a",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7270,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/91/91b245fb32e044791a62b852b74c141c896135c32dd5cfcfab58673f7681be49",
+        "schema_version": 3,
+        "sha256": "91b245fb32e044791a62b852b74c141c896135c32dd5cfcfab58673f7681be49",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 740.526678708382
+    },
+    {
+      "actual_model_revision": "3cd4fa66ab709197c7fd82e1e4d19f10afdddd3f546e748a2872219158d8d7e6",
+      "condition_id": "dtl2_branch_span480_c1000pf_rs_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "Elder",
+      "job_id": "resource-pilot-branch-rs-c1000pf-f2000-20261207-a1",
+      "peak_bytes": 82399232,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b07d5238-d21c-42ad-8704-abdbfff87f3b.service",
+        "collector_pid": 3757136,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b07d5238-d21c-42ad-8704-abdbfff87f3b.service",
+        "includes_observer": true,
+        "invocation_id": "155bc5294f68466e82b4b9dc30ce5726",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 741192297\nuser_usec 726261770\nsystem_usec 14930527\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "23609344\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "82399232\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 3757132,
+        "main_start_ticks": "646754256",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796898478.454587,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-b07d5238-d21c-42ad-8704-abdbfff87f3b.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3733,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/87/87c76785694dcb38b6a242708516d1a944cb56e21677f941fe2f408e1c885ad4",
+        "schema_version": 3,
+        "sha256": "87c76785694dcb38b6a242708516d1a944cb56e21677f941fe2f408e1c885ad4",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7288,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/4e/4eaf2bdf00cff71f05c671c331c96ca223262dcfcec71b5f9cc1ec82e62acb93",
+        "schema_version": 3,
+        "sha256": "4eaf2bdf00cff71f05c671c331c96ca223262dcfcec71b5f9cc1ec82e62acb93",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 707.170438233763
+    },
+    {
+      "actual_model_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+      "condition_id": "dtl2_branch_span480_c25pf_ns_canonical_b2048_f",
+      "frequency_hz": 20000,
+      "host": "Elder",
+      "job_id": "resource-pilot-branch-ns-c25pf-f20000-20261207-a1",
+      "peak_bytes": 143892480,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-8fa39934-b475-4d52-85cc-886db2db76c5.service",
+        "collector_pid": 4035479,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-8fa39934-b475-4d52-85cc-886db2db76c5.service",
+        "includes_observer": true,
+        "invocation_id": "0342b448611845269204f2b73d86fae2",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 407743785\nuser_usec 395058513\nsystem_usec 12685272\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "89305088\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "143892480\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 4035475,
+        "main_start_ticks": "647429308",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796904913.3493443,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-8fa39934-b475-4d52-85cc-886db2db76c5.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3725,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/5b/5b97f36caab3bce54e0d9631d309f56a7c399b36a1269d76a17fb74891b51da8",
+        "schema_version": 3,
+        "sha256": "5b97f36caab3bce54e0d9631d309f56a7c399b36a1269d76a17fb74891b51da8",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7272,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/41/418b7c14d765a3e798ebd2f83793826fdefda7df325b0e5991f4b0ac39873a6c",
+        "schema_version": 3,
+        "sha256": "418b7c14d765a3e798ebd2f83793826fdefda7df325b0e5991f4b0ac39873a6c",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 391.52593311760575
+    },
+    {
+      "actual_model_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+      "condition_id": "dtl2_branch_span480_c25pf_rs_canonical_b2048_f",
+      "frequency_hz": 20000,
+      "host": "Jump12",
+      "job_id": "resource-pilot-branch-rs-c25pf-f20000-20261210-a1",
+      "peak_bytes": 140492800,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-dbefd423-9a83-47a9-9ba5-9f1aea7bf149.service",
+        "collector_pid": 857413,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-dbefd423-9a83-47a9-9ba5-9f1aea7bf149.service",
+        "includes_observer": true,
+        "invocation_id": "f4abac5206a04e299f3f222ee8476c54",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 653762119\nuser_usec 622359898\nsystem_usec 31402221\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "86056960\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "140492800\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 857400,
+        "main_start_ticks": "755370850",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796918695.7997959,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-dbefd423-9a83-47a9-9ba5-9f1aea7bf149.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3794,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/53/535ffd79855503eb73a4ea3fe31b6f5a1113d57f9b9f1ccbef1a79d3531d2a4f",
+        "schema_version": 3,
+        "sha256": "535ffd79855503eb73a4ea3fe31b6f5a1113d57f9b9f1ccbef1a79d3531d2a4f",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7332,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/0b/0b0cbd1eabb9dc3270d8b739fd67bd5ee1b2fc4ed81b89d4d187f26ca524fee2",
+        "schema_version": 3,
+        "sha256": "0b0cbd1eabb9dc3270d8b739fd67bd5ee1b2fc4ed81b89d4d187f26ca524fee2",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 595.2973638800904
+    },
+    {
+      "actual_model_revision": "0dd58ae7ebe1f4f71d09c113b92ed78560a72a8585876705c364a0149f068e0d",
+      "condition_id": "dtl2_classic_span480_c1000pf_ns_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "Elder",
+      "job_id": "resource-pilot-classic-ns-c1000pf-f2000-20261207-a1",
+      "peak_bytes": 76001280,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e0f6e41a-6003-40fc-b958-ced309c3ae61.service",
+        "collector_pid": 493219,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e0f6e41a-6003-40fc-b958-ced309c3ae61.service",
+        "includes_observer": true,
+        "invocation_id": "8792f8fdb0f44a7ead654ea9097aab62",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 177244320\nuser_usec 172131177\nsystem_usec 5113143\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "29356032\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "76001280\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 493215,
+        "main_start_ticks": "623397532",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796664395.2840545,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-e0f6e41a-6003-40fc-b958-ced309c3ae61.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3726,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/4b/4bdcbcfdcc305745b65aa35fbcabd827d617ee9e9b118b08c9a365f327cf6f21",
+        "schema_version": 3,
+        "sha256": "4bdcbcfdcc305745b65aa35fbcabd827d617ee9e9b118b08c9a365f327cf6f21",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7269,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/21/21b46641ddd4914d9db19b3df948fa660c026afd3b2753428efd311ecd536fe2",
+        "schema_version": 3,
+        "sha256": "21b46641ddd4914d9db19b3df948fa660c026afd3b2753428efd311ecd536fe2",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 191.2442787224427
+    },
+    {
+      "actual_model_revision": "6946ac9e93fa6fdf0c1d7b1ec28520ca63939996bee622fc990e479dee909834",
+      "condition_id": "dtl2_classic_span480_c1000pf_ns_canonical_b2048_f",
+      "frequency_hz": 20000,
+      "host": "M40",
+      "job_id": "frequency-control-classic-ns-c1000pf-f20000-m40-20261210-a1",
+      "peak_bytes": 306003968,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7d8a881b-86f2-401a-8eb8-080a80d5ea68.service",
+        "collector_pid": 819895,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-7d8a881b-86f2-401a-8eb8-080a80d5ea68.service",
+        "includes_observer": true,
+        "invocation_id": "96d42d42956242d1aba1d7780dddd0c3",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 1308888895\nuser_usec 1286001759\nsystem_usec 22887135\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+          "io.stat": null,
+          "memory.current": "216457216\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+          "memory.peak": "306003968\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 819891,
+        "main_start_ticks": "598477586",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796910835.1956425,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-7d8a881b-86f2-401a-8eb8-080a80d5ea68.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 4620,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/60/60a601d62689f392aefdf518981ba8a88dc56148b051647cec9b925f91c5278f",
+        "schema_version": 3,
+        "sha256": "60a601d62689f392aefdf518981ba8a88dc56148b051647cec9b925f91c5278f",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7673,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/c4/c4a0a27cd58b1ef75a79d3784ccc2dc0ceaf3761962bea5107f6a65d5ff715f7",
+        "schema_version": 3,
+        "sha256": "c4a0a27cd58b1ef75a79d3784ccc2dc0ceaf3761962bea5107f6a65d5ff715f7",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 1257.3806694597006
+    },
+    {
+      "actual_model_revision": "a4606f1c1513d623c94032907ff7dce88bbee409bb8f7cd0e7f17f54ece6f615",
+      "condition_id": "dtl2_classic_span480_c1000pf_rs_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "Elder",
+      "job_id": "resource-pilot-classic-rs-c1000pf-f2000-20261207-a1",
+      "peak_bytes": 102211584,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-8a93754b-75ea-4b97-8613-ffef0ab6aa3b.service",
+        "collector_pid": 573100,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-8a93754b-75ea-4b97-8613-ffef0ab6aa3b.service",
+        "includes_observer": true,
+        "invocation_id": "054e9aa9c75f49bc914c29c36e7c97ab",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 1262160597\nuser_usec 1238894735\nsystem_usec 23265861\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "33468416\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "102211584\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 573096,
+        "main_start_ticks": "623624772",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796667682.000418,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-8a93754b-75ea-4b97-8613-ffef0ab6aa3b.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3730,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/6c/6c6c11cbc48fdfcce8ecfac93a7a0c6b1577628cdb5461e641087224faf72d44",
+        "schema_version": 3,
+        "sha256": "6c6c11cbc48fdfcce8ecfac93a7a0c6b1577628cdb5461e641087224faf72d44",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7270,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/b7/b7b4ea119f9b5b023dd0377321faeae8379ff1fb88446299d3d830a2c37097c8",
+        "schema_version": 3,
+        "sha256": "b7b4ea119f9b5b023dd0377321faeae8379ff1fb88446299d3d830a2c37097c8",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 1205.5298953512684
+    },
+    {
+      "actual_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "condition_id": "dtl2_classic_span480_c25pf_ns_canonical_b2048_f",
+      "frequency_hz": 20000,
+      "host": "Jump12",
+      "job_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1",
+      "peak_bytes": 306229248,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-f03ccd96-8dca-4e41-946b-34a2af51964f.service",
+        "collector_pid": 3406675,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-f03ccd96-8dca-4e41-946b-34a2af51964f.service",
+        "includes_observer": true,
+        "invocation_id": "4c7b8756bd314e31be937477bdcafc83",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 1703023892\nuser_usec 1635565781\nsystem_usec 67458110\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "212377600\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "306229248\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 3406654,
+        "main_start_ticks": "752982245",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796895761.125945,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-f03ccd96-8dca-4e41-946b-34a2af51964f.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3798,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/ed/ed4bba2c31334104643c8e8404773ece78d934c2f6b250d3ace162ddcfe05986",
+        "schema_version": 3,
+        "sha256": "ed4bba2c31334104643c8e8404773ece78d934c2f6b250d3ace162ddcfe05986",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7337,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/47/4771d32a4915d0dc152c89bdcbde7c256132e1c6abe0fec17463c45a08dcb99c",
+        "schema_version": 3,
+        "sha256": "4771d32a4915d0dc152c89bdcbde7c256132e1c6abe0fec17463c45a08dcb99c",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 1546.590472641401
+    },
+    {
+      "actual_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "condition_id": "dtl2_classic_span480_c25pf_rs_canonical_b2048_f",
+      "frequency_hz": 20000,
+      "host": "Jump12",
+      "job_id": "resource-pilot-classic-rs-c25pf-f20000-20261210-a1",
+      "peak_bytes": 305967104,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-f87c5464-1d25-4662-aedf-89cecbd6d808.service",
+        "collector_pid": 3840273,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-f87c5464-1d25-4662-aedf-89cecbd6d808.service",
+        "includes_observer": true,
+        "invocation_id": "51b0a297ecad4f13a8e309036753809e",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 1701205827\nuser_usec 1634568836\nsystem_usec 66636991\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "212328448\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "305967104\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 3840261,
+        "main_start_ticks": "753676843",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1796902704.9426768,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-f87c5464-1d25-4662-aedf-89cecbd6d808.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3798,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d4/d4fdb06e5d16bcc2d0432bd577e3460183ee8a9243f0d81e234dddb99345427a",
+        "schema_version": 3,
+        "sha256": "d4fdb06e5d16bcc2d0432bd577e3460183ee8a9243f0d81e234dddb99345427a",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7337,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/af/af406dcb4bc4057d704df9883cdbdbfec282387b25e6316b90174ca95bb1ffb4",
+        "schema_version": 3,
+        "sha256": "af406dcb4bc4057d704df9883cdbdbfec282387b25e6316b90174ca95bb1ffb4",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 1544.3906853282824
+    },
+    {
+      "actual_model_revision": "4b47f543e88adff70dbf4d4c3af4d5c272b0144532a5d551ea0165ab49ddd2c3",
+      "condition_id": "dtl2_branch_span100_c1000pf_ns_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "Elder",
+      "job_id": "train-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-elder",
+      "peak_bytes": 93278208,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-51c39e49-200e-46ac-952a-42f04b6194b9.service",
+        "collector_pid": 308016,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-51c39e49-200e-46ac-952a-42f04b6194b9.service",
+        "includes_observer": true,
+        "invocation_id": "927cb54ee9ae4e5385e54caf32c10777",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 1540445850\nuser_usec 1511864488\nsystem_usec 28581361\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "22085632\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "93278208\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 308012,
+        "main_start_ticks": "658016334",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797011862.114403,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-51c39e49-200e-46ac-952a-42f04b6194b9.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5438,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/5c/5c649222be82b14153f7e115ea63acee83149cb0a9e8e186d720cd6e227e2d70",
+        "schema_version": 3,
+        "sha256": "5c649222be82b14153f7e115ea63acee83149cb0a9e8e186d720cd6e227e2d70",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 8947,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/4c/4c4ac69352517da8a9d85d09b79a9a8fd904e73bc885dd1df9eb10c5c5bfa7cf",
+        "schema_version": 3,
+        "sha256": "4c4ac69352517da8a9d85d09b79a9a8fd904e73bc885dd1df9eb10c5c5bfa7cf",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 1470.0244072908536
+    },
+    {
+      "actual_model_revision": "4b47f543e88adff70dbf4d4c3af4d5c272b0144532a5d551ea0165ab49ddd2c3",
+      "condition_id": "dtl2_branch_span100_c1000pf_ns_canonical_b2048_f1",
+      "frequency_hz": 2000,
+      "host": "M40",
+      "job_id": "train-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-m40",
+      "peak_bytes": 97943552,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-3dbf42d5-dcea-44a8-a02c-bcf1fe3b6f2f.service",
+        "collector_pid": 1473965,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-3dbf42d5-dcea-44a8-a02c-bcf1fe3b6f2f.service",
+        "includes_observer": true,
+        "invocation_id": "16e1638a584d44de83602009fdc93714",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 696050907\nuser_usec 685385953\nsystem_usec 10664953\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+          "io.stat": null,
+          "memory.current": "94900224\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+          "memory.peak": "97943552\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 1473961,
+        "main_start_ticks": "608516655",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797010636.4167972,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-3dbf42d5-dcea-44a8-a02c-bcf1fe3b6f2f.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5774,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/92/92be5b3d5ba622634f83026dcd5d7155c527379f875d4223b97e2a8bcb420865",
+        "schema_version": 3,
+        "sha256": "92be5b3d5ba622634f83026dcd5d7155c527379f875d4223b97e2a8bcb420865",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 9362,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/b5/b51b98c3490b39f4d25a73e4bb305f51001613493d2acd95ab125ad28902b27c",
+        "schema_version": 3,
+        "sha256": "b51b98c3490b39f4d25a73e4bb305f51001613493d2acd95ab125ad28902b27c",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 667.901006330736
+    },
+    {
+      "actual_model_revision": "4b47f543e88adff70dbf4d4c3af4d5c272b0144532a5d551ea0165ab49ddd2c3",
+      "condition_id": "dtl2_branch_span100_c1000pf_ns_canonical_b2048_f5",
+      "frequency_hz": 2000,
+      "host": "Jump12",
+      "job_id": "train-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+      "peak_bytes": 93683712,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-a9497850-8147-41dd-a019-bad955a31628.service",
+        "collector_pid": 2969321,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-a9497850-8147-41dd-a019-bad955a31628.service",
+        "includes_observer": true,
+        "invocation_id": "0e161c75fd384acaacabb4ecae326ba7",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 1071135709\nuser_usec 1035411572\nsystem_usec 35724136\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "22204416\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "93683712\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 2969292,
+        "main_start_ticks": "764608486",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797011451.2780807,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-a9497850-8147-41dd-a019-bad955a31628.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5447,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/56/567a4497c21ede232b6bbc043f5310d8b789f416b8a5cfd6767a6f623f4afd6f",
+        "schema_version": 3,
+        "sha256": "567a4497c21ede232b6bbc043f5310d8b789f416b8a5cfd6767a6f623f4afd6f",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 8964,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/f7/f756ff0daa674693f185f282b721639de6da7a984c7d8b32e45b6274c983262b",
+        "schema_version": 3,
+        "sha256": "f756ff0daa674693f185f282b721639de6da7a984c7d8b32e45b6274c983262b",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 974.3629879755899
+    },
+    {
+      "actual_model_revision": "b30303654f3dc83a563deb7145755788649526eaa558c50fd3f22a1178dea824",
+      "condition_id": "dtl2_branch_span100_c1000pf_rs_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "M40",
+      "job_id": "train-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-m40",
+      "peak_bytes": 56741888,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-71858e74-6594-4b5d-a023-a5a6c1910369.service",
+        "collector_pid": 1545321,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-71858e74-6594-4b5d-a023-a5a6c1910369.service",
+        "includes_observer": true,
+        "invocation_id": "8a572d68c7164396a2d81d865701efca",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 65539153\nuser_usec 64224763\nsystem_usec 1314390\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+          "io.stat": null,
+          "memory.current": "48832512\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+          "memory.peak": "56741888\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 1545317,
+        "main_start_ticks": "608668989",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797011555.5513506,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-71858e74-6594-4b5d-a023-a5a6c1910369.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5767,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/b1/b1942d3c5e94b72a7abf2125c2dfadd8f36233b4960a307eaa4e49377984822b",
+        "schema_version": 3,
+        "sha256": "b1942d3c5e94b72a7abf2125c2dfadd8f36233b4960a307eaa4e49377984822b",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 9353,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/47/47ce007f0e9bb1c78d7018049299151a84a8b108092b770f2240ab869e954ae6",
+        "schema_version": 3,
+        "sha256": "47ce007f0e9bb1c78d7018049299151a84a8b108092b770f2240ab869e954ae6",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 63.71987162530422
+    },
+    {
+      "actual_model_revision": "b30303654f3dc83a563deb7145755788649526eaa558c50fd3f22a1178dea824",
+      "condition_id": "dtl2_branch_span100_c1000pf_rs_canonical_b2048_f1",
+      "frequency_hz": 2000,
+      "host": "Jump12",
+      "job_id": "train-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-jump12",
+      "peak_bytes": 56033280,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-51a128d9-0ede-49c8-bfa6-5f515f361583.service",
+        "collector_pid": 3095140,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-51a128d9-0ede-49c8-bfa6-5f515f361583.service",
+        "includes_observer": true,
+        "invocation_id": "1522af3adf474ccb9e06915172b80e38",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 120423595\nuser_usec 115334507\nsystem_usec 5089088\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "16584704\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "56033280\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 3095036,
+        "main_start_ticks": "764779126",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797012293.9577804,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-51a128d9-0ede-49c8-bfa6-5f515f361583.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5444,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/50/50e40e551426822d6609fa22768ce153a99c8b125c0af1a8478ec61e7e6df174",
+        "schema_version": 3,
+        "sha256": "50e40e551426822d6609fa22768ce153a99c8b125c0af1a8478ec61e7e6df174",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 8960,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/05/05ff32aef2b471ed4bff717bcb6cb5772454f6d1cf7633dd954f23c0272f1ced",
+        "schema_version": 3,
+        "sha256": "05ff32aef2b471ed4bff717bcb6cb5772454f6d1cf7633dd954f23c0272f1ced",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 110.64671199582517
+    },
+    {
+      "actual_model_revision": "b30303654f3dc83a563deb7145755788649526eaa558c50fd3f22a1178dea824",
+      "condition_id": "dtl2_branch_span100_c1000pf_rs_canonical_b2048_f5",
+      "frequency_hz": 2000,
+      "host": "M40",
+      "job_id": "train-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-m40",
+      "peak_bytes": 56672256,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-46c8870f-b8b7-4b08-8332-7a2fc1a97258.service",
+        "collector_pid": 1568356,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-46c8870f-b8b7-4b08-8332-7a2fc1a97258.service",
+        "includes_observer": true,
+        "invocation_id": "195c7250d2ee43f0a89a8ad251efcdba",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 63986950\nuser_usec 62430903\nsystem_usec 1556046\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+          "io.stat": null,
+          "memory.current": "17485824\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+          "memory.peak": "56672256\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 1568347,
+        "main_start_ticks": "608723100",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797012095.0043764,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-46c8870f-b8b7-4b08-8332-7a2fc1a97258.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5772,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d4/d4dc54471fd5ed083c64a0584bb38eb676ae0640ab865f374f4837e2b5521162",
+        "schema_version": 3,
+        "sha256": "d4dc54471fd5ed083c64a0584bb38eb676ae0640ab865f374f4837e2b5521162",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 9359,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/bd/bdfae10d84594024e7ba5aa922a4258d4b15d16551c28ef46c536e68d3b2b45a",
+        "schema_version": 3,
+        "sha256": "bdfae10d84594024e7ba5aa922a4258d4b15d16551c28ef46c536e68d3b2b45a",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 62.053856696002185
+    },
+    {
+      "actual_model_revision": "993b3064bda9cfca510e549a34113caab8af96cf14696b298686cbdde1a83c86",
+      "condition_id": "dtl2_classic_span100_c1000pf_ns_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "M40",
+      "job_id": "train-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-m40",
+      "peak_bytes": 74731520,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-0b709706-5e19-4731-8c41-aa2bba8a4a8b.service",
+        "collector_pid": 1593688,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-0b709706-5e19-4731-8c41-aa2bba8a4a8b.service",
+        "includes_observer": true,
+        "invocation_id": "e58c975bd6b340598ceb2341f0186891",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 110247297\nuser_usec 107460518\nsystem_usec 2786779\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+          "io.stat": null,
+          "memory.current": "30359552\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+          "memory.peak": "74731520\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 1593677,
+        "main_start_ticks": "608776032",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797012668.435137,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-0b709706-5e19-4731-8c41-aa2bba8a4a8b.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5770,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/a3/a3acf355e5fd05ffd7bb144b4412ac4391aef07136294dccb4bbc3b3141e1983",
+        "schema_version": 3,
+        "sha256": "a3acf355e5fd05ffd7bb144b4412ac4391aef07136294dccb4bbc3b3141e1983",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 9359,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/0d/0d18d767df9d2f3d6f5ec3bcec444c798d97d20b126f6948122ef7b201a7b0a2",
+        "schema_version": 3,
+        "sha256": "0d18d767df9d2f3d6f5ec3bcec444c798d97d20b126f6948122ef7b201a7b0a2",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 106.12753629591316
+    },
+    {
+      "actual_model_revision": "993b3064bda9cfca510e549a34113caab8af96cf14696b298686cbdde1a83c86",
+      "condition_id": "dtl2_classic_span100_c1000pf_ns_canonical_b2048_f1",
+      "frequency_hz": 2000,
+      "host": "Elder",
+      "job_id": "train-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-elder",
+      "peak_bytes": 74231808,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b4c8b284-07b0-48b6-ad04-1dc8b212bd19.service",
+        "collector_pid": 428242,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-b4c8b284-07b0-48b6-ad04-1dc8b212bd19.service",
+        "includes_observer": true,
+        "invocation_id": "6e21c7b6bcef42d1b8957b4ada32414b",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 128239524\nuser_usec 125239415\nsystem_usec 3000109\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "29569024\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "74231808\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 428234,
+        "main_start_ticks": "658290088",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797013253.1657805,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-b4c8b284-07b0-48b6-ad04-1dc8b212bd19.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5435,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/97/97e417b6e5f697cc5c4056d200c053f5b24759ccaee7cbc2100e818049e66a5f",
+        "schema_version": 3,
+        "sha256": "97e417b6e5f697cc5c4056d200c053f5b24759ccaee7cbc2100e818049e66a5f",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 8944,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/e9/e9700fdbd72f14b1b3f0913d9604d54be2291668694599cc46d03a9154bed8fb",
+        "schema_version": 3,
+        "sha256": "e9700fdbd72f14b1b3f0913d9604d54be2291668694599cc46d03a9154bed8fb",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 123.5246121417731
+    },
+    {
+      "actual_model_revision": "993b3064bda9cfca510e549a34113caab8af96cf14696b298686cbdde1a83c86",
+      "condition_id": "dtl2_classic_span100_c1000pf_ns_canonical_b2048_f5",
+      "frequency_hz": 2000,
+      "host": "Elder",
+      "job_id": "train-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-elder",
+      "peak_bytes": 73834496,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-5d82eb11-cdc0-42cd-9db2-31cc627425e0.service",
+        "collector_pid": 456632,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-5d82eb11-cdc0-42cd-9db2-31cc627425e0.service",
+        "includes_observer": true,
+        "invocation_id": "e2b34c43e86446549e827bc9d0583277",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 127297242\nuser_usec 124313088\nsystem_usec 2984153\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "29237248\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "73834496\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 456628,
+        "main_start_ticks": "658362062",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797013972.0094907,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-5d82eb11-cdc0-42cd-9db2-31cc627425e0.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5438,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/8e/8efdbd1d4292c2634c107cd32c7297ae248f030a62e19ce191d4d2bb7a197c6e",
+        "schema_version": 3,
+        "sha256": "8efdbd1d4292c2634c107cd32c7297ae248f030a62e19ce191d4d2bb7a197c6e",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 8947,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/42/4226c85a6b809222d5d08d06c84fdda3c4e961c21cd4933efe15eaa2cc47bca4",
+        "schema_version": 3,
+        "sha256": "4226c85a6b809222d5d08d06c84fdda3c4e961c21cd4933efe15eaa2cc47bca4",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 122.67286027688533
+    },
+    {
+      "actual_model_revision": "2e945a16247b5de749938ba07c9dd86df7a27086d04e33c362a428432173d4a9",
+      "condition_id": "dtl2_classic_span100_c1000pf_rs_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "Jump12",
+      "job_id": "train-dtl2_classic_span100_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-jump12",
+      "peak_bytes": 98050048,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-ab4028bb-718b-4010-b609-6d0d0522fc01.service",
+        "collector_pid": 3348714,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-ab4028bb-718b-4010-b609-6d0d0522fc01.service",
+        "includes_observer": true,
+        "invocation_id": "968f1d0dc6674907aa91230d556c5eaa",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 866924676\nuser_usec 837374078\nsystem_usec 29550598\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "33644544\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "98050048\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 3348710,
+        "main_start_ticks": "765093508",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797016115.2733362,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-ab4028bb-718b-4010-b609-6d0d0522fc01.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5443,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d4/d47c0e4917521e76319205bdad189354ac3b73c339c73335501ee1778391cd13",
+        "schema_version": 3,
+        "sha256": "d47c0e4917521e76319205bdad189354ac3b73c339c73335501ee1778391cd13",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 8963,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/cb/cb15c9375489a701a468cd05a0dc0e4fc8aa2cb5dcba03c151ad66052e08c843",
+        "schema_version": 3,
+        "sha256": "cb15c9375489a701a468cd05a0dc0e4fc8aa2cb5dcba03c151ad66052e08c843",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 788.172109214589
+    },
+    {
+      "actual_model_revision": "2e945a16247b5de749938ba07c9dd86df7a27086d04e33c362a428432173d4a9",
+      "condition_id": "dtl2_classic_span100_c1000pf_rs_canonical_b2048_f1",
+      "frequency_hz": 2000,
+      "host": "M40",
+      "job_id": "train-dtl2_classic_span100_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-m40",
+      "peak_bytes": 98672640,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-ced07b31-79f5-4981-a945-4bef6f63afa2.service",
+        "collector_pid": 1763522,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-ced07b31-79f5-4981-a945-4bef6f63afa2.service",
+        "includes_observer": true,
+        "invocation_id": "b4dd2f39a9e14e6b9d0e7f22fbac36d0",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 576242303\nuser_usec 567674623\nsystem_usec 8567680\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+          "io.stat": null,
+          "memory.current": "33828864\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+          "memory.peak": "98672640\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 1763509,
+        "main_start_ticks": "609046504",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797015819.8862336,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-ced07b31-79f5-4981-a945-4bef6f63afa2.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5777,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/05/0559c39d29c13bb0415d5906cef80bdf0c30d336d21ce4cd2d03f7457d39a4f0",
+        "schema_version": 3,
+        "sha256": "0559c39d29c13bb0415d5906cef80bdf0c30d336d21ce4cd2d03f7457d39a4f0",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 9368,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/60/600a23677835ee109fcc07cdd98e7ac003981d3a051833e116fb9cb4ee5e6d1b",
+        "schema_version": 3,
+        "sha256": "600a23677835ee109fcc07cdd98e7ac003981d3a051833e116fb9cb4ee5e6d1b",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 552.8646511975676
+    },
+    {
+      "actual_model_revision": "2e945a16247b5de749938ba07c9dd86df7a27086d04e33c362a428432173d4a9",
+      "condition_id": "dtl2_classic_span100_c1000pf_rs_canonical_b2048_f5",
+      "frequency_hz": 2000,
+      "host": "Elder",
+      "job_id": "train-dtl2_classic_span100_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-elder",
+      "peak_bytes": 98226176,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-ec8bf6f0-59d4-489a-84d5-ac35ed8b2d3b.service",
+        "collector_pid": 574437,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-ec8bf6f0-59d4-489a-84d5-ac35ed8b2d3b.service",
+        "includes_observer": true,
+        "invocation_id": "d046d26c91dd45dda8e55964fd9f276e",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 1005220635\nuser_usec 986150714\nsystem_usec 19069921\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "32899072\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "98226176\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 574433,
+        "main_start_ticks": "658645403",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797017641.7390587,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-ec8bf6f0-59d4-489a-84d5-ac35ed8b2d3b.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5443,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/6a/6ac80482c37be27fc76ff80d237f7dae252c334cd9e3774f43e7e00e068a2576",
+        "schema_version": 3,
+        "sha256": "6ac80482c37be27fc76ff80d237f7dae252c334cd9e3774f43e7e00e068a2576",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 8955,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/f0/f08deb9aedb49eef721ff1458b28c45ac58c402d8822f36b50233007ef4fe1b2",
+        "schema_version": 3,
+        "sha256": "f08deb9aedb49eef721ff1458b28c45ac58c402d8822f36b50233007ef4fe1b2",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 958.9728674432263
+    },
+    {
+      "actual_model_revision": "73846bad7942124a7c1327136493c2bdb5d7bb0cebd998d773b8354e7b4acc19",
+      "condition_id": "dtl2_branch_span200_c1000pf_ns_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "Jump12",
+      "job_id": "train-dtl2_branch_span200_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-jump12",
+      "peak_bytes": 94330880,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-0481653c-1677-4188-8154-35c3966942fe.service",
+        "collector_pid": 3511758,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-0481653c-1677-4188-8154-35c3966942fe.service",
+        "includes_observer": true,
+        "invocation_id": "e1794c5449704e8dacdfe9ecb68995a2",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 1078491439\nuser_usec 1042906280\nsystem_usec 35585159\ncore_sched.force_idle_usec 0\n",
+          "io.stat": null,
+          "memory.current": "22487040\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+          "memory.peak": "94330880\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 3511748,
+        "main_start_ticks": "765303304",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797018406.3630955,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-0481653c-1677-4188-8154-35c3966942fe.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5446,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/a9/a90a6bc27466a2741da6bccfc49ca786226289509ebf77430c14348723052bf2",
+        "schema_version": 3,
+        "sha256": "a90a6bc27466a2741da6bccfc49ca786226289509ebf77430c14348723052bf2",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 8963,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d9/d9a7698a86a8de3de2a2dabcb97ef64822a82ab6003c5c65569789a0404bb303",
+        "schema_version": 3,
+        "sha256": "d9a7698a86a8de3de2a2dabcb97ef64822a82ab6003c5c65569789a0404bb303",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 981.3021761830896
+    },
+    {
+      "actual_model_revision": "73846bad7942124a7c1327136493c2bdb5d7bb0cebd998d773b8354e7b4acc19",
+      "condition_id": "dtl2_branch_span200_c1000pf_ns_canonical_b2048_f1",
+      "frequency_hz": 2000,
+      "host": "M40",
+      "job_id": "train-dtl2_branch_span200_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-m40",
+      "peak_bytes": 94863360,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-3fcacd37-a1bb-4ae3-804b-73b0ec0be926.service",
+        "collector_pid": 1965240,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-3fcacd37-a1bb-4ae3-804b-73b0ec0be926.service",
+        "includes_observer": true,
+        "invocation_id": "13740ffd15f141c2b006343a3f4f4bd1",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 855529271\nuser_usec 843936811\nsystem_usec 11592460\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+          "io.stat": null,
+          "memory.current": "64851968\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+          "memory.peak": "94863360\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 1965227,
+        "main_start_ticks": "609319256",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797018815.9759092,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-3fcacd37-a1bb-4ae3-804b-73b0ec0be926.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5775,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/48/4859cdb756f5adb11344e5abc3602c0bde19f85e912b8042a0ce64159d9c80fd",
+        "schema_version": 3,
+        "sha256": "4859cdb756f5adb11344e5abc3602c0bde19f85e912b8042a0ce64159d9c80fd",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 9364,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d7/d72d50260827b897b4e63c12d4317d5cc9823912011f98c5535e13cb18ad5e1e",
+        "schema_version": 3,
+        "sha256": "d72d50260827b897b4e63c12d4317d5cc9823912011f98c5535e13cb18ad5e1e",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 821.4413067046553
+    },
+    {
+      "actual_model_revision": "b34906e283f4ad25d80f6842818b8849c069e63436fcd594c5842f1c0807cffd",
+      "condition_id": "dtl2_branch_span200_c1000pf_rs_canonical_b2048_f",
+      "frequency_hz": 2000,
+      "host": "M40",
+      "job_id": "train-dtl2_branch_span200_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-m40",
+      "peak_bytes": 58974208,
+      "physical_windows": 60,
+      "resource_observation": {
+        "collector_control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e6267817-eb82-4a51-9263-e45305d6dab5.service",
+        "collector_pid": 2086987,
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-e6267817-eb82-4a51-9263-e45305d6dab5.service",
+        "includes_observer": true,
+        "invocation_id": "bb24c88919ef470bb95888720dae2dfd",
+        "kernel_values": {
+          "cpu.stat": "usage_usec 96097298\nuser_usec 94126316\nsystem_usec 1970981\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+          "io.stat": null,
+          "memory.current": "17620992\n",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+          "memory.peak": "58974208\n",
+          "pids.peak": "8\n"
+        },
+        "kind": "timelearner_closed_cgroup_resource_usage",
+        "main_pid": 2086974,
+        "main_start_ticks": "609460111",
+        "observer_kept_cgroup_alive": true,
+        "recorded_unix": 1797019496.300359,
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "unit": "timelearner-e6267817-eb82-4a51-9263-e45305d6dab5.service"
+      },
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5766,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d2/d24528c4d0bba26704368947ef20f94e2dee227db7601aea8388d469c124f274",
+        "schema_version": 3,
+        "sha256": "d24528c4d0bba26704368947ef20f94e2dee227db7601aea8388d469c124f274",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 9354,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/aa/aa6730acfc0f0c02ff4165a98dc13ebbc35482d617b993b489260ab3e5158a52",
+        "schema_version": 3,
+        "sha256": "aa6730acfc0f0c02ff4165a98dc13ebbc35482d617b993b489260ab3e5158a52",
+        "study_id": "dendr-timelearner2"
+      },
+      "wall_seconds": 93.21501063928008
+    }
+  ],
+  "closed_F60_phases": 24,
+  "completed_Train_results_examined": 66,
+  "frequencies": {
+    "2000": {
+      "cases": 19,
+      "maximum_native_peak_bytes": 102211584,
+      "maximum_wall_seconds": 1470.0244072908536,
+      "minimum_wall_seconds": 62.053856696002185
+    },
+    "20000": {
+      "cases": 5,
+      "maximum_native_peak_bytes": 306229248,
+      "maximum_wall_seconds": 1546.590472641401,
+      "minimum_wall_seconds": 391.52593311760575
+    }
+  },
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_closed_postrestore_wall_census",
+  "limitations": [
+    "Historical measurements from different hosts, models and concurrent work; not an A/B throughput experiment.",
+    "Native phase peaks exclude simultaneous controllers; no blanket Cal or Train memory reduction authorized.",
+    "One second is only the existing invocation threshold and does not provide a measured execution/finalization reserve.",
+    "No final search/export/F60 split is admitted before full-history/export qualification."
+  ],
+  "new_memory_admission": false,
+  "new_native_calls": 0,
+  "new_scientific_Train_calls": 0,
+  "physical_presentations": 1440,
+  "queue_snapshot_sha256": "0946e3066b7e4f01991fc63d60a6100990ada19077b78069d32166c94e8abdb9",
+  "schema_version": 1,
+  "threshold_or_physics_changed": false
+}
