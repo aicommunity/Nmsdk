@@ -1,0 +1,188 @@
+{
+  "Cal_executed": false,
+  "Train_executed": false,
+  "central_capacity_ticket": {
+    "attempt_id": "p8-peer-numeric584-n8-span25-r01-01",
+    "case_id": "p8num_span25_r01_matrix7_n8",
+    "created_utc_unix": 1796983099.4212763,
+    "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+    "kind": "axone_main_disk_reservation",
+    "owner_nonce": "51541fca08ad4c8a9c95b2b6230de30f",
+    "owner_pid_at_reservation": 9880,
+    "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+    "purpose": "native",
+    "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+    "reserved_bytes": 1073741824,
+    "root_commit": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+    "schema_version": 1,
+    "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+    "token": "a0ab50d4-087d-49f3-9179-c9ee56d4e35e",
+    "volume_serial": "CC129017"
+  },
+  "compiler_executed": false,
+  "complete": true,
+  "consolidation_and_independent_comparison_still_required": true,
+  "execution_node": "MINIPC",
+  "execution_scope": "P8_peer_first_target_numerical_control",
+  "expected_cases": 1,
+  "finished": true,
+  "first_claim_record": {
+    "bytes": 7869,
+    "path": "Y:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8PeerNumericalControl\\ed6cc69a2c436fd129c1559ac54be007f210760750dfce1a2f277661183bfce7\\first-native-claim.json",
+    "sha256": "c3624aeb0c8818cebf9c46d16bac8899fc01e5faea99ab818509b15ca0738451"
+  },
+  "full_P8_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "data_inputs": {
+      "descriptor": {
+        "kernel_closure_attested": false,
+        "kind": "timelearner_collector_required_files",
+        "roles": {
+          "input0": {
+            "bytes": 1706,
+            "maximum_bytes": 67108864,
+            "relative_path": "export-manifest.json",
+            "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs",
+            "sha256": "b009f0639a04008e070f2d9bb9278226d39bbeb7492b09c53548412f3e5d7076",
+            "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs\\export-manifest.json",
+            "staged_name": "P8_export_manifest"
+          },
+          "input1": {
+            "bytes": 1075,
+            "maximum_bytes": 67108864,
+            "relative_path": "evaluation-freeze.json",
+            "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs",
+            "sha256": "81eb08b435a83c56c14896535ebf476296932f1300880704c3e50681d9b13d58",
+            "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs\\evaluation-freeze.json",
+            "staged_name": "P8_external_freeze"
+          },
+          "input2": {
+            "bytes": 85307,
+            "maximum_bytes": 67108864,
+            "relative_path": "frozen-archive.json.zlib",
+            "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs",
+            "sha256": "8df2204ccf417d667f5b66dee83b38274ebdb0a2a12b8eb5459cde608c1e4ea7",
+            "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs\\frozen-archive.json.zlib",
+            "staged_name": "P8_frozen_archive"
+          },
+          "input3": {
+            "bytes": 23089,
+            "maximum_bytes": 67108864,
+            "relative_path": "frozen-calibration-report.json.zlib",
+            "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs",
+            "sha256": "14e7f207a34374e47afd08328899bb9d6ad8e26b6dfd06a54ad7bd6014b6a0e9",
+            "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs\\frozen-calibration-report.json.zlib",
+            "staged_name": "P8_calibration_report"
+          },
+          "input4": {
+            "bytes": 54667,
+            "maximum_bytes": 67108864,
+            "relative_path": "evaluation-phase-packet.jsonl",
+            "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs",
+            "sha256": "ed112da427236903e8f41687198d956dcc1114c31e8c12ff72bb4233f8ae3a56",
+            "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\inputs\\evaluation-phase-packet.jsonl",
+            "staged_name": "P8_evaluation_phase_packet"
+          }
+        },
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "test_success_attested": false
+      },
+      "native_execution_attested": false,
+      "scientific_verdict": null,
+      "source_bytes_unchanged": true,
+      "staged_bytes_unchanged": true
+    },
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 1,
+      "failed_test_ids": [],
+      "observed": 1,
+      "sha256": "45614a33a0986218cde0e4812ac2741d378266993cafaab82ef67dedb86895e7"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "kind": "axone_windows_peer_p8_numerical_control_native_gate",
+  "models_executed": true,
+  "native_checks_passed": true,
+  "native_launch_consumed": true,
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-037a572a-4441-4403-a6ef-fb0e9486a7cf",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 47,
+    "process_times": {
+      "creation_filetime": "134414569909131519",
+      "exit_filetime": "134414573275610948",
+      "kernel_time_100ns": "10781250",
+      "user_time_100ns": "3335312500"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 341.59771920001367
+  },
+  "numerical_equivalence_attested": false,
+  "physical_execution_sha256": "ed6cc69a2c436fd129c1559ac54be007f210760750dfce1a2f277661183bfce7",
+  "producer_bin": "0830e82894284a06bc2288e8ca9a4b28e9761e1f",
+  "producer_root": "ea53633717736f6a80efce200b23e29ba20b82a3",
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 5372,
+    "filesystem_samples": 328,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 133,
+      "free_bytes": 101081976832,
+      "log_bytes": 698,
+      "total_bytes": 45258381
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 67108864,
+      "maximum_memory_bytes": 2147483648,
+      "maximum_primary_bytes": 536870912,
+      "maximum_wall_seconds": 3600,
+      "minimum_free_bytes": 34359738368
+    },
+    "maximum_observed_bytes": 45258381,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 3920,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "retained_original_525_not_replayed": true,
+  "runtime_fingerprint": "cb47f8bd8284d0caa4bdee910d8376e772e2faf8ed5ce9516aad489bd052c439",
+  "schema_version": 1,
+  "scientific_dispatch_admitted": false,
+  "selected_test_id": "AxoneP8PeerNumericalControl.ImportsAcceptedFrozenModelAndCapturesFirstTargetWithoutTraining",
+  "threshold_selected": false,
+  "whole_scientific_Test_replayed": false
+}
