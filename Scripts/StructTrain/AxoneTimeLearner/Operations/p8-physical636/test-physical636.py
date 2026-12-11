@@ -61,8 +61,10 @@ def worker():
     initial=study.json('initial-fingerprints.json');value=study.json('train0.json')
     before=dict(proof=record(accepted/'verification.json'),condition=record(primary/'inputs/runtime-case.json'))
     checks=[];streams=[]
+    regression_root=D/'Reviews/p8-interleaved-physical636-regression-01'
+    regression_root.mkdir(exist_ok=False)
     for name,module in [('old607',old),('new636',new)]:
-        target=OUT/name;target.mkdir(exist_ok=False)
+        target=regression_root/name;target.mkdir(exist_ok=False)
         stream=module.ManagedTrainStream(condition,initial,target);checked=stream.consume(study.root,value)
         checks.append(checked);streams.append(stream)
     a,b=streams
