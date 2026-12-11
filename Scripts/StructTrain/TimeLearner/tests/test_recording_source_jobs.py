@@ -84,3 +84,18 @@ class RecordingSourceJobsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'bytes_changed'):
                 snapshot_sources(root,base/'damaged',sources,maximum_bytes=record['bytes'])
             self.assertFalse((base/'damaged'/'job.json').exists())
+
+    def test_input_provenance_binds_a_signed_envelope_without_resolving_its_old_path(self):
+        from ..recording_source_jobs import validate_input_provenance, _signed
+        envelope=wrap_source_job(self.job(),self.sources())
+        body=dict(kind='timelearner_recording_input_context',schema_version=1,
+                  source_job_sha256=envelope['sha256'],original_input_path='C:/original/job.json',
+                  recording_sources=envelope['recording_sources'])
+        document=_signed(body)
+        self.assertEqual(validate_input_provenance(document,envelope=envelope),document)
+        for field,value in (('schema_version',True),('original_input_path','relative.json'),
+                            ('source_job_sha256','b'*64)):
+            changed=_signed({**body,field:value})
+            with self.assertRaises(ValueError):validate_input_provenance(changed,envelope=envelope)
+        changed=copy.deepcopy(document);changed['original_input_path']='/different/job.json'
+        with self.assertRaisesRegex(ValueError,'digest'):validate_input_provenance(changed)

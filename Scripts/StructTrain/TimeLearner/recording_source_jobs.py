@@ -78,6 +78,29 @@ def unwrap_source_job(document, capabilities):
     return copy.deepcopy(document['job']), validate_sources(document['recording_sources'])
 
 
+def validate_input_provenance(document, *, envelope=None):
+    """Check provenance bytes/shape; source content and science need a resolver."""
+    from pathlib import PurePosixPath, PureWindowsPath
+    _require(type(document) is dict and set(document) == {'kind', 'schema_version', 'source_job_sha256',
+             'original_input_path', 'recording_sources', 'sha256'} and
+             document['kind'] == 'timelearner_recording_input_context' and
+             type(document['schema_version']) is int and document['schema_version'] == 1,
+             'recording_input_provenance_schema')
+    _require(_signed(document) == document, 'recording_input_provenance_digest')
+    _digest(document['source_job_sha256'])
+    path = document['original_input_path']
+    _require(type(path) is str and bool(path) and len(path.encode('utf-8')) <= 32768 and
+             not any(ord(c) < 32 for c in path) and
+             (PurePosixPath(path).is_absolute() or PureWindowsPath(path).is_absolute()),
+             'recording_input_provenance_path')
+    validate_sources(document['recording_sources'])
+    if envelope is not None:
+        _, sources = unwrap_source_job(envelope, [CAPABILITY])
+        _require(document['source_job_sha256'] == envelope['sha256'] and
+                 document['recording_sources'] == sources, 'recording_input_provenance_binding_changed')
+    return copy.deepcopy(document)
+
+
 def snapshot_sources(root, destination, sources, *, maximum_bytes):
     """Copy explicit proof carriers to a fresh portable namespace, checking bytes.
 

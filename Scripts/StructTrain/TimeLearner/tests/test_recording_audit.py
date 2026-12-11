@@ -56,6 +56,25 @@ class RecordingAuditTest(unittest.TestCase):
                 with self.assertRaises((ValueError,FileNotFoundError)):
                     audit_recording_artifacts(root,execution)
 
+    def test_input_context_metadata_is_checked_separately_from_observations(self):
+        from .test_recording_source_jobs import RecordingSourceJobsTest
+        from ..recording_source_jobs import wrap_source_job
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);execution=self.fixture(root)
+            envelope=wrap_source_job(json.loads((root/'job.json').read_bytes()),RecordingSourceJobsTest().sources())
+            body=dict(kind='timelearner_recording_input_context',schema_version=1,
+                      source_job_sha256=envelope['sha256'],original_input_path='/original/job.json',
+                      recording_sources=envelope['recording_sources'])
+            path=root/'recording-input.json';path.write_text(json.dumps(_signed(body)),encoding='utf-8')
+            self.records(root,execution)
+            result=audit_recording_artifacts(root,execution)
+            self.assertIn(path.name,result['auxiliary_paths'])
+            self.assertEqual(result['logical_observations'],0)
+            self.assertIsNone(result['scientific_verdict'])
+            path.write_text(json.dumps(_signed({**body,'schema_version':True})),encoding='utf-8')
+            self.records(root,execution)
+            with self.assertRaisesRegex(ValueError,'provenance_schema'):audit_recording_artifacts(root,execution)
+
     def test_snapshot_retains_the_exact_checked_namespace(self):
         with tempfile.TemporaryDirectory() as name:
             base=Path(name);root=base/'source';root.mkdir();execution=self.fixture(root)

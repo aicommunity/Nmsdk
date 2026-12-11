@@ -47,11 +47,16 @@ def audit_recording_artifacts(directory, execution):
         if path.is_file() and path!=directory/'execution.json':
             actual.add(path.relative_to(directory).as_posix())
     require(required<=actual,'recording_artifact_closure')
+    input_metadata=set()
+    if 'recording-input.json' in names:
+        from .recording_source_jobs import validate_input_provenance
+        validate_input_provenance(load(directory/'recording-input.json'))
+        input_metadata.add('recording-input.json')
     if legacy:
         require(actual==names,'recording_artifact_closure')
         require(not names.intersection({'recording-status.json','recording.nmrec','recording.nmrec.index'}),
                 'legacy_recording_has_binary_artifacts')
-        return dict(policy=policy,status=None,auxiliary_paths=['recording-envelope.json'],
+        return dict(policy=policy,status=None,auxiliary_paths=sorted({'recording-envelope.json'}|input_metadata),
                     logical_observations=None,scientific_verdict=None)
     status=load(directory/'recording-status.json')
     require(set(status)=={'kind','schema_version','closed','invalid','samples','observations','scientific_verdict'} |
@@ -92,7 +97,7 @@ def audit_recording_artifacts(directory, execution):
             summary['samples']==status['samples'] and summary['observations']==status['observations'] and
             summary.get('artifacts',0)==status.get('artifacts',0),
             'recording_counters_or_execution_changed')
-    extras=required|{n for n in names if n.startswith('model-objects/')}
+    extras=required|input_metadata|{n for n in names if n.startswith('model-objects/')}
     if 'recording-objects/index.jsonl' in names:extras.add('recording-objects/index.jsonl')
     if enabled:
         diagnostics.finish(load(directory/'recording-diagnostics.json'));extras.add('recording-diagnostics.json')
