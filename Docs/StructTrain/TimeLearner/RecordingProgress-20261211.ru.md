@@ -119,3 +119,48 @@ Rdk `82e296a345fe856b3cdbacbd697512762d4df0e8`, PulseLib
 
 Это продолжение технической проверки, **не полная приёмка R1–R4**.
 Default не изменён; integration merge в `dendr_timelearner` не выполнен.
+
+
+## Проверки полного SDK и readers
+
+Windows p10 завершён: 136/136 Python tests, без пропусков,
+[квитанция](RecordingPythonProofValidation-20261211-v2.json).
+Windows p11 завершён: 138/138 Python tests, без пропусков,
+[квитанция](RecordingPythonProofValidation-20261211-v3.json).
+Последний прогон включает чтение evaluation spec и trials как логических
+members и совместное использование одного проверенного carrier; другие
+carriers с тем же content ID остаются неоднозначными и отвергаются.
+Положительная нативная проверка новых compact report renderers ещё требуется.
+
+CLI analyze/report больше не требует материализованного файла для затронутых
+recognition/evaluation/PostTune members. Analyze связывает явно переданные
+source/model/evaluation с их подписанными execution inventories. Для ref2
+одиночного recognition trial добавлен `--trial-duration`: время из end-begin
+не выводится. Путь исходного файла в recording-input остаётся provenance;
+reader не открывает его автоматически. Metadata validator может дополнительно
+сопоставить эту запись с конкретной подписанной SourceJob оболочкой, но одна
+такая запись не удостоверяет содержимое carriers или физический результат.
+
+Полная Linux SDK конфигурация на Worker4 прошла с приватным SDK-f5:
+59 проверенных пакетов, C++20 smoke и сохранённый реестр SHA/размеров.
+Qt Charts/Svg/SerialPort/Test/Xml, Boost и gtest извлечены только в новый
+каталог; системные packages/alternatives/environment не менялись.
+Configure-f1 остановился на отсутствии Qt Charts; этот отказ сохранён.
+Configure-f2 завершён, его cgroup закрыт и Main lease освобождён.
+
+Полная Linux SDK-f1 сборка (Root7f272b2/Rdk82e296a/Pulse8362d6b) выполняется
+отдельно: один CPU3 с nice10, whole-cgroup memory3GiB, Main disk reservation8GiB,
+floor16GiB. Приватный SDK только читается. Полная Windows SDK-a8 сборка идёт
+в своём каталоге. Ни одна из этих сборок пока не считается нативной приёмкой.
+
+Подготовлены отдельные gates на 31 точный native test ID для Windows и Linux,
+а также Windows gate на два существующих calibrated-state fixture.
+Linux driver использует существующие contained_runner и audit_junit,
+явно задаёт scheduling нативному unit и отдельно учитывает controller/native
+memory. Gates пока не запускались: сначала необходимы успешное завершение
+сборки и закрытие её owned groups.
+
+Refs dendr_timelearner обновлены и проверены в корне/Rdk/PulseLib/BasicLib/Bin:
+целевые ветки остаются предками рабочих, новых интеграционных конфликтов
+не возникло. Выполнены только backup pushes рабочих веток. Приёмка, rollout
+нового default и no-ff integration в целевые ветки остаются впереди.
