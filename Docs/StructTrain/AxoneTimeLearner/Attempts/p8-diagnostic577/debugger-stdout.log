@@ -1,0 +1,206 @@
+
+Microsoft (R) Windows Debugger Version 10.0.22621.755 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+CommandLine: C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\Test_PulseLib_StorageComponents.exe --gtest_filter=AxoneArborEvaluationDecoder.PreservesM4BitsAndPrimaryProjection --gtest_output=xml:C:\Projects\nmsdk-axone-control\p8-peer577-minipc-01\diagnostic-native.xml
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\Projects\nmsdk-axone-control\p8-peer577-minipc-01\empty-symbols
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\Projects\nmsdk-axone-control\p8-peer577-minipc-01\empty-symbols
+Symbol search path is: C:\Projects\nmsdk-axone-control\p8-peer577-minipc-01\empty-symbols
+Executable search path is: 
+ModLoad: 00007ff6`7e170000 00007ff6`80275000   Test_PulseLib_StorageComponents.exe
+ModLoad: 00007ffb`4e650000 00007ffb`4e8bc000   ntdll.dll
+ModLoad: 00007ffb`4d2e0000 00007ffb`4d3ab000   C:\WINDOWS\System32\KERNEL32.DLL
+ModLoad: 00007ffb`4b950000 00007ffb`4bd57000   C:\WINDOWS\System32\KERNELBASE.dll
+ModLoad: 00007ffb`4d210000 00007ffb`4d290000   C:\WINDOWS\System32\WS2_32.dll
+ModLoad: 00007ffb`4be10000 00007ffb`4bf5c000   C:\WINDOWS\System32\ucrtbase.dll
+ModLoad: 00007ffb`224a0000 00007ffb`224f8000   C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\boost_program_options-vc143-mt-x64-1_92.dll
+ModLoad: 00007ffb`23f60000 00007ffb`23f75000   C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\Qt5SerialPort.dll
+ModLoad: 00007ffb`19060000 00007ffb`190d3000   C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\gtest.dll
+ModLoad: 00007ffb`4d400000 00007ffb`4d518000   C:\WINDOWS\System32\RPCRT4.dll
+ModLoad: 00007ffb`23d30000 00007ffb`23d46000   C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\boost_thread-vc143-mt-x64-1_92.dll
+ModLoad: 00007ffb`4dce0000 00007ffb`4e168000   C:\WINDOWS\System32\SETUPAPI.dll
+ModLoad: 00007ffb`4c500000 00007ffb`4c5a9000   C:\WINDOWS\System32\msvcrt.dll
+ModLoad: 00007ffb`23bd0000 00007ffb`23c19000   C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\glog.dll
+ModLoad: 00007ffb`4dc10000 00007ffb`4dccc000   C:\WINDOWS\System32\ADVAPI32.dll
+ModLoad: 00007ffb`239c0000 00007ffb`239e8000   C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\boost_filesystem-vc143-mt-x64-1_92.dll
+ModLoad: 00007ffb`4c320000 00007ffb`4c3c8000   C:\WINDOWS\System32\sechost.dll
+ModLoad: 00007ffa`e5210000 00007ffa`e57d6000   C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\Qt5Core.dll
+ModLoad: 00007ffb`376c0000 00007ffb`376de000   C:\WINDOWS\SYSTEM32\VCRUNTIME140.dll
+ModLoad: 00007ffb`31b20000 00007ffb`31ba9000   C:\WINDOWS\SYSTEM32\MSVCP140.dll
+ModLoad: 00007ffb`31b10000 00007ffb`31b1c000   C:\WINDOWS\SYSTEM32\VCRUNTIME140_1.dll
+ModLoad: 00007ffb`4cf90000 00007ffb`4d129000   C:\WINDOWS\System32\ole32.dll
+ModLoad: 00007ffb`22cc0000 00007ffb`22ce1000   C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\gflags.dll
+ModLoad: 00007ffb`440c0000 00007ffb`4430c000   C:\WINDOWS\SYSTEM32\dbghelp.dll
+ModLoad: 00007ffb`4bd60000 00007ffb`4be03000   C:\WINDOWS\System32\msvcp_win.dll
+ModLoad: 00007ffb`4d590000 00007ffb`4d935000   C:\WINDOWS\System32\combase.dll
+ModLoad: 00007ffb`4c780000 00007ffb`4c7ab000   C:\WINDOWS\System32\GDI32.dll
+ModLoad: 00007ffb`4d520000 00007ffb`4d588000   C:\WINDOWS\System32\SHLWAPI.dll
+ModLoad: 00007ffb`4b7d0000 00007ffb`4b7f7000   C:\WINDOWS\System32\win32u.dll
+ModLoad: 00007ffb`4d130000 00007ffb`4d20a000   C:\WINDOWS\System32\OLEAUT32.dll
+ModLoad: 00007ffb`4c100000 00007ffb`4c229000   C:\WINDOWS\System32\gdi32full.dll
+ModLoad: 00007ffb`4e420000 00007ffb`4e5ff000   C:\WINDOWS\System32\USER32.dll
+ModLoad: 00007ffb`336f0000 00007ffb`33712000   C:\WINDOWS\SYSTEM32\MPR.dll
+ModLoad: 00007ffb`4aad0000 00007ffb`4ab03000   C:\WINDOWS\SYSTEM32\USERENV.dll
+ModLoad: 00007ffb`4c7b0000 00007ffb`4cf7c000   C:\WINDOWS\System32\SHELL32.dll
+ModLoad: 00007ffb`371b0000 00007ffb`371bb000   C:\WINDOWS\SYSTEM32\VERSION.dll
+ModLoad: 00007ffb`376a0000 00007ffb`376ba000   C:\WINDOWS\SYSTEM32\NETAPI32.dll
+ModLoad: 00007ffb`360e0000 00007ffb`36116000   C:\WINDOWS\SYSTEM32\WINMM.dll
+ModLoad: 00007ffb`3fd00000 00007ffb`3fd09000   C:\WINDOWS\SYSTEM32\MSVCP140_1.dll
+ModLoad: 00007ffb`4b320000 00007ffb`4b372000   C:\WINDOWS\SYSTEM32\cfgmgr32.DLL
+ModLoad: 00007ffb`49df0000 00007ffb`49dfd000   C:\WINDOWS\SYSTEM32\NETUTILS.DLL
+ModLoad: 00007ffb`3bbf0000 00007ffb`3bc19000   C:\WINDOWS\SYSTEM32\SRVCLI.DLL
+ModLoad: 00007ffb`4ad40000 00007ffb`4ad4c000   C:\WINDOWS\SYSTEM32\CRYPTBASE.DLL
+(ff4.22e8): Break instruction exception - code 80000003 (first chance)
+ntdll!RtlGetReturnAddressHijackTarget+0xa45:
+00007ffb`4e775245 cc              int     3
+0:000> cdb: Reading initial command '.echo AX577_INITIAL_STOP; .exr -1; kb; lm; sxe -c ".echo AX577_CAPTURED_EXCEPTION; .exr -1; .ecxr; kb; lm; .dump /ma Y:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-cpp577-diagnostic-heavy-01\startup-exception.dmp; q" 0xc0000409; sxe -c ".echo AX577_CAPTURED_EXCEPTION; .exr -1; .ecxr; kb; lm; .dump /ma Y:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-cpp577-diagnostic-heavy-01\startup-exception.dmp; q" eh; g'
+AX577_INITIAL_STOP
+ExceptionAddress: 00007ffb4e775245 (ntdll!RtlGetReturnAddressHijackTarget+0x0000000000000a45)
+   ExceptionCode: 80000003 (Break instruction exception)
+  ExceptionFlags: 00000000
+NumberParameters: 1
+   Parameter[0]: 0000000000000000
+RetAddr               : Args to Child                                                           : Call Site
+00007ffb`4e6d4a90     : 0000002d`0a2ff400 00007ffb`4e7f0918 00007ffb`4e7f0918 0000002d`0a05d000 : ntdll!RtlGetReturnAddressHijackTarget+0xa45
+00007ffb`4e6d2c28     : 00000000`00000000 0000002d`0a2ff400 00000000`00000000 0000002d`0a05d000 : ntdll!EtwEventWriteNoRegistration+0x2870
+00007ffb`4e6d2a12     : 00000000`00000000 00007ffb`4e650000 0000002d`0a05d000 0000002d`0a05e000 : ntdll!EtwEventWriteNoRegistration+0xa08
+00007ffb`4e72ff1e     : 0000002d`0a2ff480 00000000`00000000 00000000`00000000 00000000`00000000 : ntdll!EtwEventWriteNoRegistration+0x7f2
+00000000`00000000     : 00000000`00000000 00000000`00000000 00000000`00000000 00000000`00000000 : ntdll!LdrInitializeThunk+0xe
+start             end                 module name
+00007ff6`7e170000 00007ff6`80275000   Test_PulseLib_StorageComponents   (deferred)             
+00007ffa`e5210000 00007ffa`e57d6000   Qt5Core    (deferred)             
+00007ffb`19060000 00007ffb`190d3000   gtest      (deferred)             
+00007ffb`224a0000 00007ffb`224f8000   boost_program_options_vc143_mt_x64_1_92   (deferred)             
+00007ffb`22cc0000 00007ffb`22ce1000   gflags     (deferred)             
+00007ffb`239c0000 00007ffb`239e8000   boost_filesystem_vc143_mt_x64_1_92   (deferred)             
+00007ffb`23bd0000 00007ffb`23c19000   glog       (deferred)             
+00007ffb`23d30000 00007ffb`23d46000   boost_thread_vc143_mt_x64_1_92   (deferred)             
+00007ffb`23f60000 00007ffb`23f75000   Qt5SerialPort   (deferred)             
+00007ffb`31b10000 00007ffb`31b1c000   VCRUNTIME140_1   (deferred)             
+00007ffb`31b20000 00007ffb`31ba9000   MSVCP140   (deferred)             
+00007ffb`336f0000 00007ffb`33712000   MPR        (deferred)             
+00007ffb`360e0000 00007ffb`36116000   WINMM      (deferred)             
+00007ffb`371b0000 00007ffb`371bb000   VERSION    (deferred)             
+00007ffb`376a0000 00007ffb`376ba000   NETAPI32   (deferred)             
+00007ffb`376c0000 00007ffb`376de000   VCRUNTIME140   (deferred)             
+00007ffb`3bbf0000 00007ffb`3bc19000   SRVCLI     (deferred)             
+00007ffb`3fd00000 00007ffb`3fd09000   MSVCP140_1   (deferred)             
+00007ffb`440c0000 00007ffb`4430c000   dbghelp    (deferred)             
+00007ffb`49df0000 00007ffb`49dfd000   NETUTILS   (deferred)             
+00007ffb`4aad0000 00007ffb`4ab03000   USERENV    (deferred)             
+00007ffb`4ad40000 00007ffb`4ad4c000   CRYPTBASE   (deferred)             
+00007ffb`4b320000 00007ffb`4b372000   cfgmgr32   (deferred)             
+00007ffb`4b7d0000 00007ffb`4b7f7000   win32u     (deferred)             
+00007ffb`4b950000 00007ffb`4bd57000   KERNELBASE   (deferred)             
+00007ffb`4bd60000 00007ffb`4be03000   msvcp_win   (deferred)             
+00007ffb`4be10000 00007ffb`4bf5c000   ucrtbase   (deferred)             
+00007ffb`4c100000 00007ffb`4c229000   gdi32full   (deferred)             
+00007ffb`4c320000 00007ffb`4c3c8000   sechost    (deferred)             
+00007ffb`4c500000 00007ffb`4c5a9000   msvcrt     (deferred)             
+00007ffb`4c780000 00007ffb`4c7ab000   GDI32      (deferred)             
+00007ffb`4c7b0000 00007ffb`4cf7c000   SHELL32    (deferred)             
+00007ffb`4cf90000 00007ffb`4d129000   ole32      (deferred)             
+00007ffb`4d130000 00007ffb`4d20a000   OLEAUT32   (deferred)             
+00007ffb`4d210000 00007ffb`4d290000   WS2_32     (deferred)             
+00007ffb`4d2e0000 00007ffb`4d3ab000   KERNEL32   (deferred)             
+00007ffb`4d400000 00007ffb`4d518000   RPCRT4     (deferred)             
+00007ffb`4d520000 00007ffb`4d588000   SHLWAPI    (deferred)             
+00007ffb`4d590000 00007ffb`4d935000   combase    (deferred)             
+00007ffb`4dc10000 00007ffb`4dccc000   ADVAPI32   (deferred)             
+00007ffb`4dce0000 00007ffb`4e168000   SETUPAPI   (deferred)             
+00007ffb`4e420000 00007ffb`4e5ff000   USER32     (deferred)             
+00007ffb`4e650000 00007ffb`4e8bc000   ntdll      (export symbols)       C:\WINDOWS\SYSTEM32\ntdll.dll
+ModLoad: 00007ffb`4d2a0000 00007ffb`4d2d1000   C:\WINDOWS\System32\IMM32.DLL
+(ff4.22e8): C++ EH exception - code e06d7363 (first chance)
+AX577_CAPTURED_EXCEPTION
+ExceptionAddress: 00007ffb4ba156ca (KERNELBASE!RaiseException+0x000000000000008a)
+   ExceptionCode: e06d7363 (C++ EH exception)
+  ExceptionFlags: 00000081
+NumberParameters: 4
+   Parameter[0]: 0000000019930520
+   Parameter[1]: 0000002d0a2feb50
+   Parameter[2]: 00007ff67ff6f2e8
+   Parameter[3]: 00007ff67e170000
+unable to find C-Runtime symbols, even with unqualified search
+Unable to get exception context, HRESULT 0x8000FFFF
+RetAddr               : Args to Child                                                           : Call Site
+00007ffb`376c52c7     : 0000002d`0a2feb40 00007ffa`e5336f3d 00000000`00000080 00007ff6`7e2fee44 : KERNELBASE!RaiseException+0x8a
+*** WARNING: Unable to verify checksum for Test_PulseLib_StorageComponents.exe
+00007ff6`7e429ec9     : 000001f7`c7fa1ce0 00000000`00000000 00000000`00000000 00000000`00000080 : VCRUNTIME140!CxxThrowException+0x97
+00007ff6`7e42ede8     : 000001f7`c7f90f60 000001f7`c7f90f60 00007ff6`7f923ad0 00007ff6`7f923b00 : Test_PulseLib_StorageComponents!NMSDK::TimeLearner::AxonePrivateMutationReceipt::~AxonePrivateMutationReceipt+0xb3e39
+00007ff6`7e439c01     : 000001f7`c6200000 0000002d`0a2ff1b8 000001f7`c7f89790 00000000`00000000 : Test_PulseLib_StorageComponents!NMSDK::TimeLearner::AxonePrivateMutationReceipt::~AxonePrivateMutationReceipt+0xb8d58
+00007ff6`7e42fc8a     : 000001f7`c7f89790 00000000`00000000 0000002d`0a2ff1a0 00000000`00000000 : Test_PulseLib_StorageComponents!NMSDK::TimeLearner::AxonePrivateMutationReceipt::~AxonePrivateMutationReceipt+0xc3b71
+*** WARNING: Unable to verify checksum for C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\gtest.dll
+00007ffb`190990f9     : 000001f7`c620bcb0 000001f7`c6691808 000001f7`c66918c8 000001f7`c620bcb0 : Test_PulseLib_StorageComponents!NMSDK::TimeLearner::AxonePrivateMutationReceipt::~AxonePrivateMutationReceipt+0xb9bfa
+00007ffb`19094140     : 000001f7`c620bcb0 000001f7`c620a040 0000002d`0a2ff780 000001f7`c620a040 : gtest!testing::internal::UnitTestImpl::RegisterParameterizedTests+0x39
+00007ffb`19063913     : 0000002d`0a2ff780 000001f7`c7e62290 00000000`00000003 000001f7`c7e622d0 : gtest!testing::internal::UnitTestImpl::PostFlagParsingInit+0x40
+00007ff6`7efe2f03     : 000001f7`c620a040 ffffffff`00000000 000001f7`c620a058 ffffffff`ffffffff : gtest!testing::internal::UnitTestOptions::operator=+0x2f3
+00007ff6`7f754ec4     : 00007ff6`7fb7a890 00000000`00000000 000001f7`c620a040 00000000`00000000 : Test_PulseLib_StorageComponents!RDK::UPerformanceElement::UPerformanceElement+0x173553
+00007ffb`4d30dda7     : 00000000`00000000 00000000`00000000 00000000`00000000 00000000`00000000 : Test_PulseLib_StorageComponents!RDK::UFileDataset::New+0xd64
+00007ffb`4e719c6c     : 00000000`00000000 00000000`00000000 000004f0`fffffb30 000004d0`fffffb30 : KERNEL32!BaseThreadInitThunk+0x17
+00000000`00000000     : 00000000`00000000 00000000`00000000 00000000`00000000 00000000`00000000 : ntdll!RtlUserThreadStart+0x2c
+start             end                 module name
+00007ff6`7e170000 00007ff6`80275000   Test_PulseLib_StorageComponents C (export symbols)       C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\Test_PulseLib_StorageComponents.exe
+00007ffa`e5210000 00007ffa`e57d6000   Qt5Core    (deferred)             
+00007ffb`19060000 00007ffb`190d3000   gtest    C (export symbols)       C:\Projects\nmsdk-axone-control\p8-peer574-minipc-01\runtime\gtest.dll
+00007ffb`224a0000 00007ffb`224f8000   boost_program_options_vc143_mt_x64_1_92   (deferred)             
+00007ffb`22cc0000 00007ffb`22ce1000   gflags     (deferred)             
+00007ffb`239c0000 00007ffb`239e8000   boost_filesystem_vc143_mt_x64_1_92   (deferred)             
+00007ffb`23bd0000 00007ffb`23c19000   glog       (deferred)             
+00007ffb`23d30000 00007ffb`23d46000   boost_thread_vc143_mt_x64_1_92   (deferred)             
+00007ffb`23f60000 00007ffb`23f75000   Qt5SerialPort   (deferred)             
+00007ffb`31b10000 00007ffb`31b1c000   VCRUNTIME140_1   (deferred)             
+00007ffb`31b20000 00007ffb`31ba9000   MSVCP140   (deferred)             
+00007ffb`336f0000 00007ffb`33712000   MPR        (deferred)             
+00007ffb`360e0000 00007ffb`36116000   WINMM      (deferred)             
+00007ffb`371b0000 00007ffb`371bb000   VERSION    (deferred)             
+00007ffb`376a0000 00007ffb`376ba000   NETAPI32   (deferred)             
+00007ffb`376c0000 00007ffb`376de000   VCRUNTIME140   (export symbols)       C:\WINDOWS\SYSTEM32\VCRUNTIME140.dll
+00007ffb`3bbf0000 00007ffb`3bc19000   SRVCLI     (deferred)             
+00007ffb`3fd00000 00007ffb`3fd09000   MSVCP140_1   (deferred)             
+00007ffb`440c0000 00007ffb`4430c000   dbghelp    (deferred)             
+00007ffb`49df0000 00007ffb`49dfd000   NETUTILS   (deferred)             
+00007ffb`4aad0000 00007ffb`4ab03000   USERENV    (deferred)             
+00007ffb`4ad40000 00007ffb`4ad4c000   CRYPTBASE   (deferred)             
+00007ffb`4b320000 00007ffb`4b372000   cfgmgr32   (deferred)             
+00007ffb`4b7d0000 00007ffb`4b7f7000   win32u     (deferred)             
+00007ffb`4b950000 00007ffb`4bd57000   KERNELBASE   (export symbols)       C:\WINDOWS\System32\KERNELBASE.dll
+00007ffb`4bd60000 00007ffb`4be03000   msvcp_win   (deferred)             
+00007ffb`4be10000 00007ffb`4bf5c000   ucrtbase   (export symbols)       C:\WINDOWS\System32\ucrtbase.dll
+00007ffb`4c100000 00007ffb`4c229000   gdi32full   (deferred)             
+00007ffb`4c320000 00007ffb`4c3c8000   sechost    (deferred)             
+00007ffb`4c500000 00007ffb`4c5a9000   msvcrt     (export symbols)       C:\WINDOWS\System32\msvcrt.dll
+00007ffb`4c780000 00007ffb`4c7ab000   GDI32      (deferred)             
+00007ffb`4c7b0000 00007ffb`4cf7c000   SHELL32    (deferred)             
+00007ffb`4cf90000 00007ffb`4d129000   ole32      (deferred)             
+00007ffb`4d130000 00007ffb`4d20a000   OLEAUT32   (deferred)             
+00007ffb`4d210000 00007ffb`4d290000   WS2_32     (deferred)             
+00007ffb`4d2a0000 00007ffb`4d2d1000   IMM32      (deferred)             
+00007ffb`4d2e0000 00007ffb`4d3ab000   KERNEL32   (export symbols)       C:\WINDOWS\System32\KERNEL32.DLL
+00007ffb`4d400000 00007ffb`4d518000   RPCRT4     (deferred)             
+00007ffb`4d520000 00007ffb`4d588000   SHLWAPI    (deferred)             
+00007ffb`4d590000 00007ffb`4d935000   combase    (deferred)             
+00007ffb`4dc10000 00007ffb`4dccc000   ADVAPI32   (deferred)             
+00007ffb`4dce0000 00007ffb`4e168000   SETUPAPI   (deferred)             
+00007ffb`4e420000 00007ffb`4e5ff000   USER32     (deferred)             
+00007ffb`4e650000 00007ffb`4e8bc000   ntdll      (export symbols)       C:\WINDOWS\SYSTEM32\ntdll.dll
+Creating Y:Nmsdk-AxoneTimeLearner-DataReviewsp8-cpp577-diagnostic-heavy-01startup-exception.dmp - mini user dump
+Dump successfully written
+quit:
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\winrt.natvis'
