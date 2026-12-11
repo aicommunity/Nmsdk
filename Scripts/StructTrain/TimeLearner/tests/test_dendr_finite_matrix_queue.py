@@ -27,11 +27,11 @@ class MatrixQueueSafety(unittest.TestCase):
         self.assertEqual([c['variant'] for c in sorted(conditions,key=priority)],['B','F','F1','F5'])
 
     def manager(self,answers):
-        m=object.__new__(Manager);m.remote=Mock(side_effect=answers);m.event=Mock();m.submit=Mock();m.finish_source=Mock()
+        m=object.__new__(Manager);m.remote=Mock(side_effect=answers);m.event=Mock();m.submit=Mock();m.finish_source=Mock();m.train_frequency_admitted=Mock(return_value=True)
         return m
 
     def descriptor(self):
-        return dict(job_id='fixture',worker_host='Elder',phase='Train',state='known',submitted={})
+        return dict(job_id='fixture',worker_host='Elder',phase='Train',frequency_hz=2000,state='known',submitted={})
 
     def test_Test_intent_is_not_counted_as_another_Train(self):
         import json

@@ -71,7 +71,7 @@ def cal_need(host,frequency,compact=False):
 def parallel_admission_ready(host,jobs,resources,cleanup):
     """A second operation needs a live owned reservation, not just a live PID."""
     if host in cleanup:return False
-    pending=[d for d in jobs.values() if d['worker_host']==host and d['state'] not in ('complete','failed')]
+    pending=[d for d in jobs.values() if d['worker_host']==host and d['state'] not in ('complete','failed','held_runtime_qualification')]
     if len(pending)>=2 or any(d['state']!='live' for d in pending):return False
     held={r['job_id']:r for r in resources.get('held',[])}
     return all(held.get('dtl2-'+d['job_id'],{}).get('owner_status')=='identity_live' for d in pending)
@@ -225,6 +225,11 @@ class Manager:
             d.update(state='failed',failure=dict(reason='submitted_run_handle_missing_without_terminal',automatic_retry=False))
             self.event(job_id=d['job_id'],**d['failure']);return
         if not allow_submission:return
+        if d['phase']=='Train' and not self.train_frequency_admitted(d['frequency_hz']):
+            if d['state']!='held_runtime_qualification':
+                self.event(job_id=d['job_id'],state='held_runtime_qualification',
+                    reason='Closed memory/wall failures require a new qualified runtime before unstarted 20000Hz Train')
+            d['state']='held_runtime_qualification';return
         p=self.remote(d['worker_host'],'observe',d,preflight=True)
         if p['state']=='completed':self.submit(d,False)
         elif p['state']=='not_started' and not d['submitted'].get('preflight'):self.submit(d,True)
@@ -268,6 +273,10 @@ class Manager:
             d['result']['scientific_trains']==1 and 'source_snapshot' in d['result']]
         return primaries,controls,cals
 
+    def train_frequency_admitted(self,frequency):
+        from .dendr_runtime_resource_hold import training_allowed
+        return training_allowed(self.primary,frequency)
+
     def compact_Cal(self,host,d):
         from .dendr_compact_calibration import BASELINES,INITIAL_REVISION
         if host!='Worker4' or d['frequency_hz']!=2000 or d['condition_id'] not in BASELINES:return False
@@ -276,6 +285,9 @@ class Manager:
 
     def schedule(self,resources):
         primaries,controls,cals=self.pending()
+        admitted={f:self.train_frequency_admitted(f) for f in (2000,20000)}
+        primaries=[c for c in primaries if admitted[primary_frequency(c)]]
+        controls=[d for d in controls if admitted[20000]]
         for host in ('Worker4','Elder','M40','Jump12'):
             if host not in resources or resources[host]['main_available']['slots']<1:continue
             if not parallel_admission_ready(host,self.jobs,resources[host],self.cleanup):continue

@@ -1,0 +1,41 @@
+{
+  "Cal_or_Test_selected_frequency": false,
+  "Train_wall_ceiling_seconds": 86400,
+  "closed_failure_audits": [
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 53956,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/f5/f57cdeeca2877de6d3343b62b9da88a16fd985b96fbc72e9f6695a30b3455cd1",
+      "schema_version": 3,
+      "sha256": "f57cdeeca2877de6d3343b62b9da88a16fd985b96fbc72e9f6695a30b3455cd1",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 72510,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/d8/d8945d59e774170f877b63bc89313af5e6d0d2067ca93ab9ffb0c6df132d9a96",
+      "schema_version": 3,
+      "sha256": "d8945d59e774170f877b63bc89313af5e6d0d2067ca93ab9ffb0c6df132d9a96",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 61546,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/ec/ec1cefa83a1d57a672286b85fbc215d4a48874631fe673497b40b8e9a9e3153c",
+      "schema_version": 3,
+      "sha256": "ec1cefa83a1d57a672286b85fbc215d4a48874631fe673497b40b8e9a9e3153c",
+      "study_id": "dendr-timelearner2"
+    }
+  ],
+  "existing_live_operations_cancelled": false,
+  "frequency_hz": 20000,
+  "kind": "dendr_timelearner2_Train_runtime_resource_hold",
+  "method_conditions_removed": 0,
+  "native_memory_ceiling_bytes": 17179869184,
+  "reason": "Retained 25pF/25ms sources prove OOM16GiB and missing terminal at24h; qualify compact raw storage and proper terminal budget before new20k Train",
+  "release_requires_new_qualified_runtime_and_manager_snapshot": true,
+  "schema_version": 1
+}

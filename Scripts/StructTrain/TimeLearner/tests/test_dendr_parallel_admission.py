@@ -64,6 +64,7 @@ class ParallelAdmission(unittest.TestCase):
         for remaining,expected_calls in ((12*GIB,1),(12*GIB-1,0)):
             with self.subTest(memory=remaining), TemporaryDirectory() as directory:
                 m=object.__new__(Manager);m.root=Path(directory);m.sdk=Path(directory)
+                m.train_frequency_admitted=Mock(return_value=True)
                 (m.root/'runs/study-control').mkdir(parents=True)
                 m.primary=object();m.campaign='fixture';m.cleanup={};m.mass=object()
                 m.jobs={'first':dict(job_id='first',worker_host='Elder',state='live')}
