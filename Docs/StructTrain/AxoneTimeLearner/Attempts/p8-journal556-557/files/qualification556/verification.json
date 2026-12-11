@@ -1,0 +1,14 @@
+{
+  "Native_executed": false,
+  "compiler_executed": false,
+  "complete": false,
+  "dense_or_feedback_rereading_attested": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-local-journal556.py\", line 126, in worker\n    checked=module.audit_journal(report,**kwargs)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-journal556-source-01\\p8_local_journal_reading.py\", line 80, in audit_journal\n    report['peer_transitions']==[] and report['feedback_context']['mode']==declared['feedback_mode'],\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^\nKeyError: 'peer_transitions'\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "new_P8_local_Train_attested": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "whole_local_training_reader_attested": false
+}

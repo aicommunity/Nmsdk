@@ -56,7 +56,7 @@ def certificate(report,captures,paths,tolerances):
     return dict(present=True,initial_references_available=True,exact=exact,all_four_residuals_recomputed=True)
 
 
-def audit_journal(report,captures,paths,declared,pattern_hash):
+def audit_journal(report,captures,paths,declared,pattern_hash,*,schema_profile='current_sequential_v1'):
     """Captures come from the physical-window reader, never from trial journal.
 
     Required capture fields: purpose,input,trial,revision,epoch,valid,
@@ -73,11 +73,15 @@ def audit_journal(report,captures,paths,declared,pattern_hash):
         report['teacher_first_isi_s']==declared['teacher_first_isi_s'] and report['rules']==declared['rules'] and
         report['plasticity_enabled'] is declared['plasticity_enabled'] and report['feedback_event_threshold']==.5,
         'actual_declared_local_domain_and_counts')
+    need(schema_profile in ('current_sequential_v1','legacy_P5_without_peer_transitions_v1'),'explicit_known_report_profile')
+    if schema_profile=='current_sequential_v1':
+        need('peer_transitions' in report and report['peer_transitions']==[],'current_report_requires_explicit_empty_peer_transitions')
+    else:need('peer_transitions' not in report,'legacy_profile_requires_original_absent_field')
     need(report['normalization']=='frozen_receiving_banks' and
         report['rule_input_policy']=='actual_terminal_and_delivered_feedback_edges_only' and
         report['trace_reset_policy']=='fresh_traces_per_reset_presentation_fractional_delay_retained' and
         report['classification_evaluated'] is report['portable_training_proof'] is False and
-        report['peer_transitions']==[] and report['feedback_context']['mode']==declared['feedback_mode'],
+        report['feedback_context']['mode']==declared['feedback_mode'],
         'local_sequential_scope_and_trace_policy')
     protocol=report['verification_protocol']
     need(protocol['schema_version']==3 and protocol['routing']=='axone_full_burst' and
