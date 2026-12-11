@@ -5,6 +5,7 @@ bounded worker. No model execution, threshold selection or resource release.
 Sealing and quantity settlement remain explicit caller responsibilities.
 """
 from pathlib import Path
+import inspect
 from p8_peer_closed_transport import read,record,save
 import p8_cohort_case_archive as contract
 
@@ -14,9 +15,16 @@ def need(value,reason):
 
 
 def read_case(primary,output,*,parent_reader):
-    primary=Path(primary);output=Path(output)
+    primary=Path(primary).resolve(strict=True);output=Path(output).resolve(strict=True)
     need(output.is_dir() and not output.is_symlink() and not output.is_junction(),'private_existing_output')
     need(not output.is_relative_to(primary) and not primary.is_relative_to(output),'reading_cannot_modify_primary')
+    # read_parent imports this class by its canonical module name. Reject an
+    # accidentally installed legacy fixture profile before opening any data.
+    from p8_local_train_reading import LocalTrainStream
+    parameters=inspect.signature(LocalTrainStream.__init__).parameters
+    need(parameters['report_schema_profile'].default=='current_sequential_v1' and
+        parameters['capture_metadata_profile'].default=='current_P8_full_native_events_v1',
+        'qualified_current_local_profiles_required')
     status=contract.terminal(primary)
     need(status['publication_record_durable'] is True and status['original_scientific_owner_closed'] is True,
         'actual_durable_closed_scientific_case')
