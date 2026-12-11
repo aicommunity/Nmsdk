@@ -466,3 +466,46 @@ capture и физические snapshots, переносит результат
 report paths), отдельные model/metadata/file-count измерения и исторический
 корпус; полная performance matrix; финальный source closure, default новых
 preparers нового runner, пять no-ff integrations/push и develop sync.
+
+
+## Проверки stock consumers и новый PostTune runtime
+
+Реальная попытка Producers-a3 выявила missing_post_tune_peak только у nmrec:
+MeasureGap читал пустой vector вместо bound reader. Исправление Pulse03a8821
+использует NativeRecognitionSampleCursor; новый native ID сравнивает LT/Soma
+и отвергает неверные declared counts. Root36d5ec2 закрепляет gitlink и33-й test.
+Linux SDK-f4 и Windows SDK-a12 собираются отдельно, с обычными Release flags.
+SDK-a11 отменена как superseded: собственный named Job закрыт после проверки
+PID/creation identity и членства; все9members закрылись. SDK-a11 не PASS.
+
+Python p24:158/158, skips/errors/failures0, whole process closed. Receipt v14.
+stock_failure_reports больше не угадывает CSV и physical glob: общие
+iter_probe_packets/probe_trace_path/artifact_scope, потоковый hash artifact;
+для recorded report snapshot копируется проверенное namespace с контейнером.
+
+Исторический s07-stock-threshold-pair-normal-a3 восстановлен из Data4 object
+6d0820f92c13bf4e91f5b86b7e26da5957dfba991730fca3c64a31858bc71c1c:
+12829920archive bytes,1370members,220742212expanded bytes. Original descriptor,
+manifest SHA и все member hashes сохранены/проверены. StockConsumer-a1:11/11
+реальных тестов четырёх controls, без skips/errors, включая сравнение legacy
+CSV и явного standalone nmrec, capture SHA refusal и повреждённые timestamps.
+
+StockConsumer-a2:12tests,1error в новой packed fixture. Fixture ошибочно
+поместила aggregate Branch summary67890519bytes в bounded small-member path
+с лимитом16MiB. Runtime TrainingJob всегда пишет aggregate summary отдельным
+файлом; исправлена fixture, не увеличен memory/read budget. A2 остаётся failed;
+свежий a3 должен проверить реальные packets/trace refs как логические members.
+
+Подготовлена a7 matrix:16profiles/160native jobs, пять чередующихся пар, новая
+C++ closure Root36d5/Pulse03a8821. Локальный controller последовательно ждёт
+живую SDK-f4 binding, затем native33, затем Producers-a4 (8jobs), затемmatrix.
+Каждый compute job заново проходит текущий Main/volume admission, CPU3/nice10,
+собственные cgroups/каталоги, прежние memory/disk floors. Windows native-a6
+ждёт конкретный SDK-a12 supervisor с проверенной creation identity.
+Подготовленные или ожидающие gates не считаются passed.
+
+Остаётся проверить source-job proof envelope именно в Calibration/PostTune
+Python worker: pipeline Evaluate путь уже принят, но calibration worker ещё
+не распаковывает timelearner_recorded_source_job. Полная совместимость всех
+новых handoff этим не доказана. Также остаются model/metadata measurements,
+полная matrix, финальный default и no-ff integration; full_R1_R4_acceptance=false.
