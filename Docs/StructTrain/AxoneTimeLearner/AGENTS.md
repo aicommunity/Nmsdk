@@ -116,3 +116,9 @@ nmsdk-axone-review как каталог новых научных выпуск�
 аудиты и тексты-исходники в Git, а также запечатанные архивы .15 сохраняются.
 Пользователь подтвердил это разграничение. См. ScientificPublicationRoot-20261206.ru.md
 в Docs/StructTrain/AxoneTimeLearner (для корневого файла — относительно репозитория).
+
+Десять новых hetero-условий уже имеют tickets и actual-конфиги597:
+не резервировать их заново. Отдельный pool80ГиБ p8-local-ten596-capacity-v1
+на .15 не заменяет прежний96ГиБ. Native ещё не запущен; требуется
+production dispatcher4на .15/6на .8 с aggregate12ГиБ/64 и watchdog.
+См. LocalTen597Prepared-20261211.ru.md. Полная P8 остаётся открытой.
