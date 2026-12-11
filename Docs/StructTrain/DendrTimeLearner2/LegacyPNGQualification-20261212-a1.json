@@ -1,0 +1,60 @@
+{
+  "extractions": [
+    {
+      "PNG_files": 85,
+      "controller": {
+        "ActiveState": "inactive",
+        "Id": "dendr-timelearner2-gallery-png-early-classic-legacy-20261212-a1.service",
+        "LoadState": "not-found",
+        "MainPID": "0"
+      },
+      "full_size_PNGs_visually_reviewed": false,
+      "job_id": "gallery-png-early-classic-legacy-20261212-a1",
+      "reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 31555,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/ba/ba9f7c02710325a866ca28c39a58051480a313ce2bef3035781b8aedf1ae517f",
+        "schema_version": 3,
+        "sha256": "ba9f7c02710325a866ca28c39a58051480a313ce2bef3035781b8aedf1ae517f",
+        "study_id": "dendr-timelearner2"
+      },
+      "source_profile": "exact_pinned_first_Classic_Ns_1nF_480ms"
+    },
+    {
+      "PNG_files": 85,
+      "controller": {
+        "ActiveState": "inactive",
+        "Id": "dendr-timelearner2-gallery-png-early-classic-ns25pf-20261212-a1.service",
+        "LoadState": "not-found",
+        "MainPID": "0"
+      },
+      "full_size_PNGs_visually_reviewed": false,
+      "job_id": "gallery-png-early-classic-ns25pf-20261212-a1",
+      "reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 31524,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/e3/e3d468feb53399699b39f5f2f7e6ad0eeecf4daa3bec32e9443163014e9c389a",
+        "schema_version": 3,
+        "sha256": "e3d468feb53399699b39f5f2f7e6ad0eeecf4daa3bec32e9443163014e9c389a",
+        "study_id": "dendr-timelearner2"
+      },
+      "source_profile": "typed_closed_Cal"
+    }
+  ],
+  "full_visual_acceptance": false,
+  "goal_complete": false,
+  "initial_preparation_failure": {
+    "error": "KeyError('source_job')",
+    "helper": "cal-png-viewer-20261210-a2.py",
+    "native_model_calls": 0,
+    "occurred_before_packet_creation": true
+  },
+  "kind": "dendr_timelearner2_exact_legacy_PNG_extraction_qualification",
+  "native_model_calls": 0,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "scientific_observations_decoded": 0,
+  "tests_passed": 4
+}
