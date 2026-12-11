@@ -35,3 +35,19 @@ Worker2GiB/16/3600с, весь derivative cache≤64MiB вне Git, без ре�
 batch edit journal, phase budget, certificate, cleanup и whole Train/Cal/Test.
 Также не принимает interleaved journals. До серверных checks source548
 не квалифицирован. Live541/525/542/527/547 работают с прежними исходниками.
+
+## Фактическая квалификация
+
+548 на .15 принят:AST4/два finite Git packets/ValidateOnly; worker18144,
+creation134414246046075633→exit134414246621264063,natural0/valid/allclosed/noforce,
+57.5с. Все20checks:4positive actual windows/120004samples/2640088paired
+scalars и16semantic faults. Проверены teacher/activity × plastic/frozen,
+все исходные numeric tokens и binary64 значения сохранены, полный P5 seal
+проверен до/после; primary и8repoSDK неизменны. Только форматные производные
+сохранённых P5 данных, без нового P8 локального опыта.
+
+Proof951B/SHAf6cd27ffc623e1160d12987d24e18510df6b39a82a0f1ca0b6581d4c7b89e73b;
+checks20785B/SHA43c74a9cefb48d4cd0893d5e298ad134f5939d8469fd53f3fb2ffe50bc6e2671.
+WholeLocalTrainStream/batch application/typed auxiliary/certificate и
+interleaved semantics ещё не приняты. Рабочие научные processes продолжаются:
+541Native23484жив/13Cal,525Test65окон,547worker18324ждёт закрытия542.
