@@ -71,6 +71,27 @@ def build_phase_suite(evaluation_raw,panel_raw,corpus_raw,freeze_raw):
         native_cold_import_performed=False,Train_reexecuted=False,runtime_admission_attested=False)
 
 
+def build_phase_packet(evaluation_raw, panel_raw, corpus_raw, freeze_raw):
+    """Native JSON-lines input, with one distinct cold import per target.
+
+    This only declares post-Cal observations. The caller must independently
+    bind the real accepted parent, frozen files, runtime and capacity admission.
+    """
+    suite=build_phase_suite(evaluation_raw,panel_raw,corpus_raw,freeze_raw)
+    source=strict(evaluation_raw);frozen=strict(freeze_raw)
+    header=dict(kind='axone_p8_scientific_evaluation_phase_packet',schema_version=1,
+        case_id=frozen['run_id'],source_evaluation_record=panels.raw_record(evaluation_raw),
+        requests=len(suite['requests']),unique_targets=source['unique_target_classes'])
+    rows=[header]+[dict(request=request) for request in suite['requests']]
+    lines=[evaluation.canonical(row) for row in rows]
+    need(all(len(line)<=1024**2 for line in lines),'bounded_phase_packet_line')
+    packet=b''.join(lines)
+    need(len(packet)<=32*1024**2,'bounded_complete_phase_packet')
+    return packet,dict(expected_windows=sum(len(r['trials']) for r in suite['requests']),
+        expected_fresh_imports=1+suite['cold_fresh_imports_required'],
+        phase_requests=len(suite['requests']),Train_reexecuted=False,runtime_admission_attested=False)
+
+
 def build(evaluation_raw, panel_raw, corpus_raw, freeze_raw, phase, *, cold_index=None):
     """One whole phase; ColdTargetReplay is ONE target after a fresh import.
 
