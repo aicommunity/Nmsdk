@@ -3997,3 +3997,10 @@ actual100ms case39902Bd253cbce… и8GiBticket777B69d49754…/tokenf0c4c7b2…
 подготовлены. Физический key не потреблён; Native ещё нет. Публикация exact
 case bytes в Bin обязательна до551; separate552 ждёт closed541 до его старта.
 
+551 source: первый exact100ms Train/Cal на .14 после реального closed541.
+Новый schema2 claim сохраняет текущего originalcoordinator и actual named
+WindowsJob observation; прежние source/Native/physicalkey неизменны. Source
+до .14AST/ValidateOnly и helperchecks552 не принят; напрямую551 не пускать,
+зарегистрировать один раз через bounded deferred552 после closed541.
+См. P8Span100Peer551-20261211.ru.md.
+
