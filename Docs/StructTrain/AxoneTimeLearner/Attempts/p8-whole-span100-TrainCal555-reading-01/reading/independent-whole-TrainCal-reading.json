@@ -1,0 +1,200 @@
+{
+  "Cal_dense_scalars": 22950765,
+  "archive_graph": {
+    "all_final_physical_nodes_match": true,
+    "class_images": 39,
+    "complete": true,
+    "full_typed_graph_nodes": 178,
+    "native_XML_roundtrip_attested": false,
+    "source_is_last_declared_Cal_packet": true,
+    "source_matches_declared_packet": true
+  },
+  "artifact_bytes": {
+    "complete": true,
+    "files": 143,
+    "raw_bytes": 357563796,
+    "semantic_window_audits_not_attested": true,
+    "stored_bytes": 20453884
+  },
+  "calibration": {
+    "complete": true,
+    "final_receiver_fingerprints": {
+      "R01": {
+        "model_sha256": "8f350c57ea3ea39ab7492397ae6568f72f1afca974e252661fca7ba9c650cb60",
+        "threshold": 0.048411783512896156
+      }
+    },
+    "full_P8_accepted": false,
+    "full_native_samples": 1530051,
+    "independent_Test_performed": false,
+    "models_executed": false,
+    "only_declared_threshold_parameter_changed": true,
+    "peak_features_retained_instead_of_full_window_history": true,
+    "receivers": 1,
+    "recipient_outcomes": [
+      {
+        "candidate_projection_read": true,
+        "characterization_proposal_independently_recomputed": true,
+        "confirmation_projection_read": true,
+        "proposal_sha256": "466846012dd049b4dfd83228e36af850cae974277f6934a90b3008b646c36baa",
+        "receiver_id": "R01",
+        "state": "Confirmed",
+        "threshold": 0.048411783512896156
+      }
+    ],
+    "tree_sha256": "9afc52c390438c2d4e1482a4a8f42856ee93b407dbb7f49898c27b9643dcdf4a",
+    "windows": 51
+  },
+  "case_id": "p8s_span100_r01_same_o7_uniform_managed_seq",
+  "closed_native_provenance_attested_by_reader": false,
+  "complete": true,
+  "export": {
+    "archive_sha256": "f2e8503b70bfe8e9211c8ac5e154c5188670b4167edd5d72537013bbabbf3729",
+    "artifact_export_integrity_complete": true,
+    "calibration_report_sha256": "a02de43f2b17dbf4df45f8a2497f48d2e065f5bcb3a0b0800224be17add665db",
+    "case_id": "p8s_span100_r01_same_o7_uniform_managed_seq",
+    "complete": true,
+    "export_manifest_sha256": "7165278814fe63a004ef293a35008a4e98037950dffc0dc49af81f6f478a2a80",
+    "freeze_sha256": "15086fe26056835ba26c7601b5e7cf38ac8220b9abf854d0bb1e1f7557b85644",
+    "full_P8_accepted": false,
+    "independent_Test_performed": false,
+    "native_XML_to_model_roundtrip_attested": false,
+    "native_cold_import_performed": false,
+    "recipient_states": [
+      "Confirmed"
+    ],
+    "whole_TrainCal_semantics_accepted": false
+  },
+  "fresh_joint": {
+    "complete": true,
+    "readings": [
+      {
+        "all_recipients_read": true,
+        "ordinal": 0,
+        "scalars": 450015
+      }
+    ],
+    "windows": 1
+  },
+  "full_P8_accepted": false,
+  "independent_Test_performed": false,
+  "models_executed": false,
+  "native_cold_import_performed": false,
+  "store": {
+    "actual_store_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal551-n14-span100-r01-seq-01\\native-gate\\native\\P8ScientificCalStore",
+    "bytes": 11772880,
+    "closed_transport_and_origin_binding_attested_by_this_function": false,
+    "complete": true,
+    "explicit_relocation": true,
+    "files": 205,
+    "original_report_rewritten": false,
+    "original_report_root": "C:/Projects/nmsdk-axone-control/p8-peer551-ryzen7-5825u-01/native-gate/native/P8ScientificCalStore"
+  },
+  "training": {
+    "complete": true,
+    "dense_scalars": 6300210,
+    "independent_Test_performed": false,
+    "normalization_changes_allowed": false,
+    "receiver_outcomes": [
+      {
+        "all_actual_transactions_and_terminal_residuals_checked": true,
+        "complete": true,
+        "delay_edits": 3,
+        "exact": true,
+        "presentations": 14,
+        "receiver_id": "R01",
+        "search_order_reimplemented": false,
+        "state": "Exact",
+        "valid_observations": 14
+      }
+    ],
+    "terminal_packet_counts": [
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "windows": 14
+  },
+  "whole_TrainCal_data_semantics_read": true
+}
