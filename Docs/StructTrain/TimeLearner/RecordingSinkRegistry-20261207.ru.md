@@ -1,7 +1,8 @@
 # Реестр sinks R1–R4
 
 Основание: [исходный план R0–R4](NeuroModelerRecordingReductionPlan-20261206.ru.md).
-Состояние реализации и незакрытые проверки: [журнал](RecordingProgress-20261207.ru.md).
+Состояние реализации и незакрытые проверки: [журнал 11.12](RecordingProgress-20261211.ru.md).
+Уточнение реестра 11.12: различаются новый native runner и сохранённый legacy lifecycle.
 Это реестр обнаруженных записей; наличие строки не означает завершённый перенос.
 
 | Sink / владелец | Trigger и состав | Потребители и назначение | Текущий перенос |
@@ -9,18 +10,18 @@
 | `EvidenceWriter`, Console Train/Probe | `onPrepared`, каждый `onSample`, `onObservation`; фактические time/stimulus/Soma, события входов, packet | native_evidence, learned/composite evidence, probe diagnostics; обязательная физическая trace | Общая RecordingSession; legacy CSV сохранён. Per-trial packet и `.nmtrace` — logical members при новой политике |
 | `ConfiguredNativeEvidenceSinks`, Classic/Branch | callbacks физического executor, включая reference/candidate/stopped evidence | training proof, package/state readers | Точки callbacks сохранены; запись не задаёт частоту расчёта |
 | `NativeRecognitionTrialExecutor` | После children: stimulus/Soma/LT output, опциональный старый LT potential, сырые истории | Общий C++ validator, recognition_metrics, threshold calibration, PostTune | Schema3 со ссылкой, общий vector/streaming validator. Schema1/2 сохранены |
-| `RecordRecognitionTrial`, Console Evaluate/Train calibration | Каждый sample; граница каждого trial | Тот же C++ validator и Python RecordedFrames | Истории кодируются segmented deltas; writer не удерживает предыдущие массивы. Добавлены отдельные LT potential/output/threshold streams и availability mask; полная native проверка этих новых readouts ещё нужна |
-| `UStatistic` DoubleMatrix/IntMatrix | Штатный capture при ACalculate; Reset закрывает последовательность; изменение shape | statistic_traces и export; пользовательские числовые ряды | Независимый RecordingFormat. Тип и shape сохраняются, standalone/shared session API есть; job scoped traversal подключает запросившие raw-format компоненты графа и отсоединяет при любом выходе; actual graph runtime ещё требует native проверки |
-| Branch `AppendTrainingDynamicsSample` | `EnableDebug && IterationActive`; каждое обращение, head/every, optional `BuildAuditComponentStateSnapshot` | Dynamics/audit tools; смесь обязательной динамики и диагностики | Старый `TimeLearnerTrainingDynamics.log`; необходимо разделить numeric/events и адресную диагностику |
-| Classic/Branch `AppendTrainingIterationAudit` | Reset, завершение/изменения итерации; `EnableDebug || EnableTrainingAudit` | `TimeLearnerTrainingAudit.log`, audit consumers; controller decisions и параметры | Найдены реальные writers обоих owners; перенос событий не завершён |
-| Classic PostTune debug | Несколько inference/free-run/mid-probe точек; `posttune_mid_dbg.txt`, `/tmp/posttune_infer_mid_dbg.txt` | Техническая диагностика | Требуется адресный budget и исключение безусловного `/tmp` из новой политики |
-| Branch PostTune debug | Free-run/inference точки; `/tmp/posttune_freerun_dbg.txt` | Техническая диагностика | Требуется адаптер новой политики |
+| `RecordRecognitionTrial`, Console Evaluate/Train calibration | Каждый sample; граница каждого trial | Тот же C++ validator и Python RecordedFrames | Истории кодируются segmented deltas; writer не удерживает предыдущие массивы. Добавлены отдельные LT potential/output/threshold streams и availability mask; Linux Native-f3: 33/33; реальные Calibration/Evaluate и Data4 plots проверены. Windows на последнем замыкании ещё ожидается |
+| `UStatistic` DoubleMatrix/IntMatrix | Штатный capture при ACalculate; Reset закрывает последовательность; изменение shape | statistic_traces и export; пользовательские числовые ряды | Независимый RecordingFormat. Тип и shape сохраняются, standalone/shared session API есть; job scoped traversal подключает запросившие raw-format компоненты графа и отсоединяет при любом выходе; Linux NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary и StandaloneSessionsCloseAfterReset прошли; последняя Windows проверка ожидается |
+| Branch `AppendTrainingDynamicsSample` | `EnableDebug && IterationActive`; каждое обращение, head/every, optional `BuildAuditComponentStateSnapshot` | Dynamics/audit tools; смесь обязательной динамики и диагностики | Legacy log сохранён для прежнего lifecycle. Новый native owner выходит из ACalculate до этой ветки; обязательная trace идёт через executor, события через TrainingControllerCapture, component state через AddressedDiagnostics с квотами |
+| Classic/Branch `AppendTrainingIterationAudit` | Reset, завершение/изменения итерации; `EnableDebug || EnableTrainingAudit` | `TimeLearnerTrainingAudit.log`, audit consumers; controller decisions и параметры | Legacy audit сохраняется в прежнем lifecycle. В новом runner controller events записывает TrainingControllerCapture; фактические clock/reset проверены NativeRecordingController.ChangesAndResetUseActualClockWithoutDuplicateTickEvents |
+| Classic PostTune debug | Несколько inference/free-run/mid-probe точек; `posttune_mid_dbg.txt`, `/tmp/posttune_infer_mid_dbg.txt` | Техническая диагностика | Ветви прежнего lifecycle сохранены. NativeRecognition/NativeTrainingOwned возвращаются раньше них; новый runner использует AddressedDiagnostics с явными адресами и byte/model-time budgets |
+| Branch PostTune debug | Free-run/inference точки; `/tmp/posttune_freerun_dbg.txt` | Техническая диагностика | Legacy ветвь не исполняется новым native owner; диагностический адаптер нового runner общий — AddressedDiagnostics. Исчерпание квот проверено NativeRecordingDiagnostics |
 | Classic/Branch SelectivityLog | Старые PostTune/inference результаты, `SelectivityLog/results.csv`, terminal flag | Исторические selectivity readers | Диалект отдельно от обязательной probe trace; не объявлен поддержанным converter |
 | `NClassifierDynamicsRecorder` | Signals в порядке подключений, model_time; append/truncate и Reset | Classifier CSV tools; header включает фактические source component/property paths | Инвентаризирован. Отдельный legacy producer, не смешивать с UStatistic SaveMode |
-| `ModelArchive.cpp`, Console snapshots | Обязательные start/end и изменившийся revision; native XML, identity, class definitions, storage images, graph | Строгие native import/model identity и Python state/transport readers | Transport с SHA точных сериализованных объектов; C++/Python codec cross-read проверен на Classic. Добавлена schema2 упаковка objects в nmrec members; codec cross-read пройден. Новые native roundtrip/packing cases ещё требуют исполнения |
+| `ModelArchive.cpp`, Console snapshots | Обязательные start/end и изменившийся revision; native XML, identity, class definitions, storage images, graph | Строгие native import/model identity и Python state/transport readers | Transport с SHA точных сериализованных объектов; C++/Python codec cross-read проверен на Classic. Добавлена schema2 упаковка objects в nmrec members; codec cross-read пройден. Linux Native-f3: четыре Factored/Packed Classic/Branch cases пройдены; реальные Train/PostTune сохраняют каждый SHA object один раз. См. RecordingModelStorageAccounting-20261211-v1.json |
 | Console execution/terminal/job/manifest | Границы задания и публикация | Runner, collectors, publisher, portable audit | Управляющие записи остаются отдельными; RunManifest6 opt-in содержит recording bindings |
-| Малые per-trial/controller JSON | Закрытие наблюдения/решение контроллера | Evidence/recognition collectors | Per-trial и composite JSON подключены к logical-member API; перенос controller writers и всех оставшихся metadata ещё нужен |
-| `UApplication::SaveProject`, `FixSavePoint` | Каждый save добавляет `save_point_N` (UserName/UserId/Time); текущие Project/Model/Parameters/States и History.xml записываются при сохранении | GUI/RPC project load и история сохранений | History.xml содержит отдельные логические save points. Устранение точных повторов содержимого должно сохранить каждую точку; не заменять историю последним состоянием |
+| Малые per-trial/controller JSON | Закрытие наблюдения/решение контроллера | Evidence/recognition collectors | Per-trial и composite JSON подключены к logical-member API; controller events включены в общий контейнер. Реальные 100-trial Evaluate: 108→11 native files при 35100 samples/job; управляющие job/execution/terminal/manifest остаются отдельными |
+| `UApplication::SaveProject`, `FixSavePoint` | Каждый save добавляет `save_point_N` (UserName/UserId/Time); текущие Project/Model/Parameters/States и History.xml записываются при сохранении | GUI/RPC project load и история сохранений | FixSavePoint сохраняет каждый save_point_N и его атрибуты. R0 tree_primary_bundle дедуплицирует только точные байты, оставляя каждый logical path; ProjectHistory-a1: production R0 create/restore сохраняет все 3 logical save points, History.xml и изменённые States; 10 logical files → 6 unique contents. Это fixture закрытого дерева, не запуск GUI SaveProject |
 | `UFileLogSink`, RLOG/debug messages | Сообщения и уровни журналирования | Операционная диагностика | Остаётся текстовым message sink; singleton не используется для рядов |
 
 Исходники: `App/NeuroModelerConsole/TimeLearnerProbeEvidenceWriter.h`,
@@ -53,9 +54,13 @@ SHA `1c8d50628e7eea87c2bad230428526000802ec73e9627bd5d7d7f414bb69e05c`.
 По измерению exact-content refs 2172250 raw bytes соответствуют 1838462 unique bytes.
 Transport C++ 341809 bytes, Python 341816 bytes: на этом примере меньше R0 он не стал.
 
-Branch и крупный исторический корпус, раздельные component/model/metadata итоги,
-local/SMB пять чередующихся A/B пар ещё не измерены. Эти строки нельзя считать
-закрытыми по результату небольших codec fixtures или прежней native18 приёмки.
+Дополнение 11.12: S07 historical — 600 conversions / 2160600 samples, полный
+Data4 restore и шесть просмотренных контрольных графиков; см.
+RecordingHistoricalData4Validation-20261211-v1.json и RecordingHistoricalVisualValidation-20261211-v1.json.
+Реальные model objects Train/PostTune измерены отдельно в RecordingModelStorageAccounting-20261211-v1.json.
+Финальная performance-a8 matrix ещё исполняется: пять пар на каждом из 16 profiles;
+неполная matrix не закрывает rollout gate. Раздельные private-image/cache/component
+итоги не следует подменять общим model-object коэффициентом.
 
 ## Контракт сегментированных историй
 

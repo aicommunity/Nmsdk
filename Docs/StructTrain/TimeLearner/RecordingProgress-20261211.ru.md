@@ -610,3 +610,11 @@ HistoricalData4Plots-a2: fresh restore опубликованных Data4 object
 выбранные пробы сохранили valid=false. A1 сохранён как superseded, его whole
 Windows Job проверенно закрыт. Квитанция RecordingHistoricalVisualValidation-v1.
 Полная приёмка R1–R4 и финальные merge пока не выполнены.
+
+ProjectHistory-a1: 1/1 explicit closed-tree save-point fixture, no skips/errors;
+10 logical files / 6 unique contents, all 3 history entries and differing states
+preserved. Production R0 create/restore, not GUI SaveProject execution. Whole
+Windows Job closed; RecordingProjectHistoryValidation-v1.
+Windows native-a7 queued behind actual a6 supervisor handle: 20 existing native
+tests for graph boundaries at 2000/20000, attach failure, inherited activity/local
+frequency and owner policy at 20000. Declaration is not execution evidence.
