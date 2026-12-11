@@ -41,3 +41,5 @@ Current P8 local cleanup должен подтвердиться на новых
 Interleaved reader, independent Test, cold import, полные56local и все
 остальные сценарии P8 ещё нужны. P7 отложен; source566 до AST/actualrun
 не принят. Compiler, Native, новые Train/Cal/Test в566 не запускаются.
+
+Фактический566 принят: AST2/2finitepacks/115Bin scopes/ValidateOnly; source44d34a82cb165bd0e864d0d3826dc05924021581/Bin5885c79083876df6a80899f8328a6220028be09f. Worker11488/FT134414388524865094→exit134414389168552659/Job62eac886-f579-459e-954a-197e44a486c2 natural0/valid/allclosed/noforce64.380с. Все114generated Git configs проверены; один8GiBticket792B/4d928671… создан. Actualcase39981B/0e7f1442…, admission4612B/c461debf…. Proof1522B/SHA590c690857cb6ecd43efb750032ed8cea5214a2edd5be885b8e2660a14762ac6.17raw81348B иactualcase сохраняются перед Native567. Permanent firstclaim ещё отсутствует; Native/TrainCalTest не выполнялись. Full56local cohort execution и currentlocalcleanup не приняты. Повторно566 не регистрировать: ticket уже существует.

@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_local25_peer566_TrainCal_admission",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "execution_node": "RYZEN7-5825U",
+  "case_id": "p8s_span25_r01_same_o7_uniform_teacher_plastic_seq",
+  "attempt_id": "p8-local567-n14-span25-r01-teacher-plastic-01",
+  "physical_execution_sha256": "805326341f0c6ef0c94a86bfff36ca574b2ce33b49b076aa83c1d05e2debf0d9",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "scientific_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "execution_SDK_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+  "capacity_realm_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "generated_config_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span25_r01_same_o7_uniform_teacher_plastic_seq-567-n14.json",
+  "reserved_bytes": 8589934592,
+  "native_limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000
+  },
+  "outer_limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800
+  },
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "first_physical_claim_consumption_allowed": false,
+  "independent_Test_admitted": false,
+  "automatic_native_retry_allowed": false,
+  "P7_results_required": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "declared_local_cohort_cases": 56,
+  "current_reservation_cases": 1,
+  "full_local_cohort_execution_admitted": false,
+  "qualified_local_source565": "a551e03209e7512ed98168d54c5a104708eca6e4",
+  "Git_published_generated_configs": 114,
+  "original_managed25_Train_reexecution_allowed": false
+}
