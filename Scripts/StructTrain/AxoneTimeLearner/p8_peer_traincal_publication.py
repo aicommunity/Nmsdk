@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import time
 import traceback
 
 
@@ -80,10 +81,29 @@ def qualify_helpers():
         try:audit_first_claim(changed,identity)
         except ValueError as error:claim_faults.append(dict(field=label,rejected=True,reason=str(error)))
         else:raise ValueError('p8_peer_publication_changed_original_claim_accepted_'+label)
-    need(len(accepted)+len(faults)+1+len(claim_faults)==POLICY['closed_control_helper_checks']==10,'ten_real_metadata_checks')
-    save(ctx.out/'closed-control-helper-checks.json',dict(complete=True,positive_actors=accepted,negative_controls=faults,
+    marker_controls=[]
+    if POLICY.get('closed_parent_controller_required',False):
+        prior=C/'p8-peer567-ryzen7-5825u-01';rc='3158400b0462ddcc2a152705d478765ea0f18bad';bc='86256116ea378445d3ea68059d2ce6a24464d1fc'
+        original=read(prior/'closed-controller.json');audit_controller(prior,rc,bc,original)
+        marker_controls.append(dict(control='actual_closed_negative567_controller',accepted=True,marker=ref(prior/'closed-controller.json')))
+        for label in ('source_root','owner_exit','case_digest'):
+            changed=copy.deepcopy(original)
+            if label=='source_root':changed['producer_root']='0'*40
+            elif label=='owner_exit':changed['actual_closed_owner']['process_times']['exit_filetime']='134414396495517678'
+            else:changed['case_result']['sha256']='0'*64
+            try:audit_controller(prior,rc,bc,changed)
+            except ValueError as error:marker_controls.append(dict(control=label,rejected=True,reason=str(error)))
+            else:raise ValueError('p8_peer_publication_changed_closed_controller_accepted_'+label)
+        original_source=read(prior/'execution-context/source.json')
+        existing_context(prior/'execution-context',original_source,C/'p8-peer567-source-01')
+        marker_controls.append(dict(control='actual_existing_closed_context567_all_eight_sources',accepted=True))
+    count=len(accepted)+len(faults)+1+len(claim_faults)+len(marker_controls)
+    need(count==POLICY['closed_control_helper_checks'],'all_declared_real_metadata_checks')
+    result=dict(complete=True,positive_actors=accepted,negative_controls=faults,
         original_first_claim=ref(PRIMARY/'first-native-claim.json'),positive_claim_checks=1,negative_claim_controls=claim_faults,
-        actual_checks=10,models_executed=False,Native_replayed=False))
+        actual_checks=count,models_executed=False,Native_replayed=False)
+    if marker_controls:result['closed_controller_and_existing_context_controls']=marker_controls
+    save(ctx.out/'closed-control-helper-checks.json',result)
 
 
 def evidence(parent,own,root):
@@ -100,7 +120,7 @@ def evidence(parent,own,root):
         runtime_content_identity(manifest)==manifest['runtime_identity'] and digest_json(manifest['runtime_identity'])==FP and
         manifest['runtime_fingerprint']==FP,'exact_unchanged_scientific_runtime_and_clean_SDK')
     result=read(PRIMARY/'result.json')
-    need(result['kind']=='axone_windows_peer_p8_traincal_native_gate' and result['schema_version']==1 and
+    need(result['kind']==POLICY.get('execution_result_kind','axone_windows_peer_p8_traincal_native_gate') and result['schema_version']==1 and
         result['case_id']==CASE and result['attempt_id']==ATTEMPT and result['execution_node']==ctx.node and
         result['selected_test_id']==ID and result['producer_root']==SOURCE and result['producer_bin']==BIN and
         result['execution_scope']==POLICY['execution_scope'] and
@@ -154,8 +174,22 @@ def evidence(parent,own,root):
         need(guard['stop_requested'] is False and guard['process_termination_performed_by_this_guard'] is False and
             guard['limits']['maximum_wall_seconds']==POLICY['native_limits']['maximum_wall_seconds'] and
             guard['wall_ownership']['actual_Native_wall_seconds']==POLICY['native_limits']['maximum_wall_seconds'] and
-            guard['wall_ownership']['legacy_constructor_wall_projection']==86400 and preflight['own_peer_host_slots_held'] is True and
+            guard['wall_ownership']['legacy_constructor_wall_projection']==86400 and
             preflight['central15_Native_lock_acquired'] is False,'actual_declared_guard_and_host_admission')
+        if POLICY.get('closed_parent_controller_required',False):
+            memory=guard['cohost_memory_guard'];checked=PRIMARY/'cohost-helper-checks.json';checks=read(checked)
+            need(preflight['own_cohost_lane_held'] is True and preflight['original551_locks_or_limits_modified'] is
+                preflight['original551_peer_native_lock_acquired'] is False and memory['actual_OS_provider'] is True and
+                memory['only_own_cancel_file_written'] is True and memory['process_termination_performed_by_this_guard'] is False and
+                memory['samples']>=1 and memory['minimum_observed_available_bytes']>=2*GIB and
+                memory['lane']['minimum_total_physical_bytes']==18*GIB and
+                memory['lane']['existing_scientific_slot_budget_bytes']==memory['lane']['new_scientific_slot_budget_bytes']==8*GIB and
+                memory['lane']['minimum_available_before_start_bytes']==12*GIB and
+                memory['lane']['minimum_available_during_run_bytes']==2*GIB,'actual_cohost_memory_guard_and_original551_lane')
+            need(record(checked)==POLICY['expected_cohost_checks'] and first['cohost_helper_checks']==ref(checked) and
+                checks['complete'] is True and checks['actual_checks']==7 and checks['models_executed'] is
+                checks['processes_created_or_stopped_by_controls'] is False,'same_actual_seven_preclaim_cohost_checks')
+        else:need(preflight['own_peer_host_slots_held'] is True,'actual_peer_host_slots')
     except Exception:issues.append(dict(scope='native_provenance',error=traceback.format_exc()))
     positive=(not issues and owner['natural_success'] and owner['reported_peak_within_budget'] and native is not None and
         native['natural_success'] and native['reported_peak_within_budget'] and gate['validity']=='valid' and gate['assertion_status']=='passed' and
@@ -170,6 +204,38 @@ def evidence(parent,own,root):
         independent_TrainCal_reading_complete=False,scientific_verdict=None)
 
 
+def audit_controller(primary,source,bin_commit,value):
+    need(value['complete'] is True and value['producer_root']==source and value['producer_bin']==bin_commit and
+        value['actual_closed_owner']==read(primary/'owner.json')==read(primary/'owned-job/result.json') and
+        value['actual_closed_owner']['all_processes_closed'] is True and value['case_result']==ref(primary/'result.json') and
+        value['case_complete']==read(primary/'result.json')['complete'] and value['Native_replayed'] is
+        value['scientific_reading_complete'] is False,'actual_final_closed_parent_controller')
+
+
+def wait_closed_controller():
+    """The owner receipt precedes568's final context copy; wait for its marker."""
+    deadline=time.monotonic()+POLICY['closed_controller_maximum_wait_seconds'];path=PRIMARY/'closed-controller.json'
+    while True:
+        value=None
+        if path.is_file():
+            try:value=read(path)
+            except (OSError,ValueError):pass
+        if value is not None:
+            audit_controller(PRIMARY,SOURCE,BIN,value)
+            return ref(path)
+        need(time.monotonic()<deadline,'parent_controller_marker_missing_without_retry_authority');time.sleep(.25)
+
+
+def existing_context(directory,parent_source,parent_own):
+    """Verify already copied execution evidence, without adding files to it."""
+    need(read(directory/'source.json')==parent_source,'same_closed_parent_source_descriptor')
+    for row in parent_source['files']:
+        need(Path(row['name']).name==row['name'] and record(directory/row['name'])==
+            {k:row[k] for k in ('bytes','sha256')}==record(parent_own/row['name']),'every_closed_parent_source_byte')
+    for name in ('source.json','protocol.json','source-packet-verification.json'):
+        need(record(directory/name)==record(parent_own/name),'every_closed_parent_context_byte')
+
+
 def worker():
     state=dict(complete=False,finished=False,Native_executed=False,models_executed=False,compiler_executed=False,
         new_claims_created=False,new_reservations_created=False,scientific_reading_attested=False,full_P8_accepted=False)
@@ -182,16 +248,22 @@ def worker():
         parent=load('P8_publication_actual_parent',path);parent.ctx.out=ctx.out/'parent-source-reading';parent.ctx.out.mkdir(exist_ok=False)
         parent_source,_=parent.ctx.declaration();need(parent_source['root_commit']==SOURCE and parent_source['bin_commit']==BIN,'original_source_pair')
         observed=transport.wait_owner(PRIMARY,p['expected_owner'],p['maximum_wait_seconds']);save(ctx.out/'actual-owner-wait.json',observed)
+        if p.get('closed_parent_controller_required',False):
+            marker=wait_closed_controller();existing_context(PRIMARY/'execution-context',parent_source,parent_own)
+            save(ctx.out/'actual-closed-controller.json',dict(complete=True,marker=marker,models_executed=False))
         root=parent.shared_root();checked=evidence(parent,parent_source,root);save(ctx.out/'closed-peer-evidence.json',checked)
         rows,total=transport.inventory(PRIMARY,p['maximum_primary_bytes'],p['maximum_files']);target=root/p['central_attempt_relative']
         need(not target.exists() and shutil.disk_usage(root).free>=8*GIB,'fresh_central_attempt_and_space')
         target.mkdir(exist_ok=False)
         for name,value in rows.items():transport.copy_new(PRIMARY/name,target/name,value)
-        context=target/'execution-context';context.mkdir(exist_ok=False)
-        for row in parent_source['files']:
-            transport.copy_new(parent_own/row['name'],context/row['name'],{k:row[k] for k in ('bytes','sha256')})
-        for name in ('source.json','protocol.json','source-packet-verification.json'):
-            transport.copy_new(parent_own/name,context/name,record(parent_own/name))
+        context=target/'execution-context'
+        if p.get('closed_parent_controller_required',False):existing_context(context,parent_source,parent_own)
+        else:
+            context.mkdir(exist_ok=False)
+            for row in parent_source['files']:
+                transport.copy_new(parent_own/row['name'],context/row['name'],{k:row[k] for k in ('bytes','sha256')})
+            for name in ('source.json','protocol.json','source-packet-verification.json'):
+                transport.copy_new(parent_own/name,context/name,record(parent_own/name))
         need(transport.inventory(PRIMARY,p['maximum_primary_bytes'],p['maximum_files'])==(rows,total),'entire_original_attempt_unchanged_after_copy')
         save(target/POLICY['transport_name'],dict(complete=True,producer_root=own['root_commit'],producer_bin=own['bin_commit'],execution_node=ctx.node,
             origin=str(PRIMARY),authoritative_destination=str(D/p['central_attempt_relative']),files=rows,total_origin_bytes=total,evidence=checked,
