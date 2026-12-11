@@ -20,13 +20,13 @@ def source_job_scope(path, capabilities):
     from pathlib import Path
     from .native_evidence import load
     from .recording_proofs import ProofContext
-    path = Path(path)
-    _require(not path.is_symlink(), 'recording_source_job_symlink')
-    path = path.resolve(strict=True)
+    supplied_path = Path(path)
+    path = supplied_path.resolve(strict=True)
     document = load(path)
     if document.get('kind') != 'timelearner_recorded_source_job':
         yield document, None, None
         return
+    _require(not supplied_path.is_symlink(), 'recording_source_job_symlink')
     job, declarations = unwrap_source_job(document, capabilities)
     with ProofContext(path.parent, declarations) as context:
         yield job, context, document

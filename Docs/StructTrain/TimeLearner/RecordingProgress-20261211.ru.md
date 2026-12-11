@@ -303,3 +303,43 @@ proof_source и объединяет его с собственным checked ou
 аудитор. Абсолютный original_input_path не открывается. Этот маленький Python
 increment ещё требует frozen whole-suite проверки; полноценная передача input
 proof dependencies через preparers/runner/RunManifest остаётся отдельной работой.
+
+## Закрытые Linux capture и Data4 проверки; следующий input-context increment
+
+SDK-f2 завершила полную Linux Release-сборку Console и native test executable.
+[Native32](RecordingLinuxNativeValidation-20261211-v2.json) прошли без пропусков,
+включая vector/stream raw recognition digest. [Functional Calibration A/B](RecordingCalibrationAB-20261211-v1.json)
+выполнила четыре настоящих Console jobs: Classic/Branch × explicit legacy/nmrec.
+В каждой паре совпали внутренний job SHA, physical model revision, ticks,
+model-time boundaries, calibration status и исходный binary64 capture digest:
+1404samples/4observations. Одна пара на модель не заменяет пять чередующихся
+performance-пар каждого профиля. Все native/controller groups закрыты,
+Main reservations освобождены.
+
+[Windows calibration-a4](RecordingWindowsCalibrationValidation-20261211-v1.json)
+завершила оба Classic/Branch N1_2000 tests; это SDK-a8, без позднего c7 callback.
+[Frozen Python p15](RecordingPythonProofValidation-20261211-v6.json) прошёл141tests.
+Новая Windows SDK-a9 отдельно собирает Root895/Pulsec7 и не меняет SDK-a8.
+
+[Новый Data4 путь](RecordingData4Restore-20261211-v1.json) опубликовал и прочитал
+три адресуемых по SHA объекта с четырьмя реальными RunManifest6 executions.
+Linux restore и все четыре повторных аудита прошли. Linux attempt затем остался
+failed из-за отсутствия matplotlib; это не скрыто и не исправлялось установкой
+пакетов на сервер. Отдельный Windows p3 восстановил байты из Data4 readback,
+повторил четыре аудита и независимо пересчитал raw recognition digest из
+nmrec обоих моделей: по1404samples/4trials, точное совпадение с C++ capture.
+Построены96Branch и128Classic PNG плюс SVG/PDF/derived primary JSON, без CSV.
+Вручную просмотрены10 представительных PNG: Soma1/Soma2, LT overview/detail,
+положительная область, foil и fresh confirmation. Это представительная проверка,
+а не заявление о просмотре всех224PNG или окончательной визуальной приёмке.
+Полный restore с независимыми файлами сохранён отдельно от analysis view.
+
+В feature commit e04bf25176 добавлена передача explicit source envelope через
+pipeline runner: проверяемый scope до preflight, ограниченный по байтам snapshot
+carriers, portable native input, отдельная storage identity попытки, binding
+native provenance к исходному process argument и portable archive inclusion.
+Console объявляет recording-proof-sources-v1. Старые jobs/default не меняются.
+Frozen p16 прошёл146из146Python tests для этого increment, без ошибок и пропусков.
+Полный native source-job import/evaluation и восстановление нескольких поколений
+зависимостей ещё предстоят. Полная R1–R4 приёмка, performance/memory gates,
+окончательная смена default и интеграционные merge --no-ff пока не выполнены.
