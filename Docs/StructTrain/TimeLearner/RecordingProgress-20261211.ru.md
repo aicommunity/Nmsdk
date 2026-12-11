@@ -703,3 +703,16 @@ RolloutPreparerValidation-v1: actual168 Python tests (158 recording +10 real
 cold-template matrix cases), source89de235e, no skips/errors/failures.
 Initial Windows 8.3-path fixture expectation failure is retained in the receipt;
 production ArtifactResolver was unchanged.
+
+SMB ClassicN1-f2000-a10: four pairs/ten native jobs, post-native audit refused
+artifact_container_changed_during_verification. Wholegroups closed, Main/volume
+released; IdentityRefusal-v1. The original metadata tuple was not saved and
+is not reconstructed. Actual strict reanalysis is declared in fresh a11.
+ArtifactResolver now pins fstat after open and retains SHA/post-read identity/
+pinned-frame checks; no automatic retry or weakened immutable-source rule.
+Negative control reproduces old pre-open-stat failure. OpenHandleValidation-v1:
+Windows170 and frozen Jump12-170 actual tests passed with no skips/errors;
+Jump Main released and whole unit closed. An intermediate local run passed
+assertions but changed source before final snapshot and was not accepted.
+Last ClassicN1-f20000-a10 runs independently; all accepted prior profiles remain
+bound to their original source identities. C++/writer/physics are unchanged.
