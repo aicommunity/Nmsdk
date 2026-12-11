@@ -1,0 +1,94 @@
+{
+  "kind": "recording_native_enospc_validation",
+  "schema_version": 1,
+  "job_id": "Recording-NativeENOSPC-20261210-e3",
+  "rdk_commit": "7831dc9ddfe38de6dad8b9cad1ab106c66cf703b",
+  "testsRun": 11,
+  "skipped": 0,
+  "failures": 0,
+  "test_ids": [
+    "recording_model_store",
+    "recording_contract",
+    "recording_file_exclusivity",
+    "recording_faults",
+    "recording_addressed_diagnostics",
+    "recording_artifacts",
+    "recording_semantic_reader",
+    "recording_interleaved_streams",
+    "recording_model_revisions",
+    "recording_semantic_session",
+    "recording_tiled_matrix"
+  ],
+  "result": {
+    "kind": "recording_native_actual_enospc",
+    "execution": "completed",
+    "actual_os_errno": 28,
+    "tmpfs_capacity_bytes": 16777216,
+    "free_before_writer_failure": 126976,
+    "free_after_writer_failure": 0,
+    "namespace": "mnt:[4026533057]",
+    "diagnostic_status": {
+      "kind": "recording_status",
+      "physical_complete": false,
+      "lifecycle_closed": false,
+      "error": "truncated_recording",
+      "samples": 2,
+      "observations": 1,
+      "scientific_verdict": null
+    },
+    "strict_reader_error": "truncated_recording",
+    "partial_bytes": 131072,
+    "partial_sha256": "b05bc1038dbcfe0fbaeb8883093e2f4ef2d59b6f105dc332fdf57b64915252e3",
+    "no_neural_models_calculated": true,
+    "scientific_verdict": null,
+    "full_R1_R4_acceptance": false
+  },
+  "all_processes_closed": true,
+  "reservation": "released",
+  "signed_zero_timestamp_and_17_values_bitwise_verified": true,
+  "evidence": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\native-enospc-e3-readback\\binary.json",
+      "bytes": 3071,
+      "sha256": "3f25bda3eba476ed8b93faad2820527e733256986d6c8d35b529124bdd1cb7b7"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\native-enospc-e3-readback\\closure-and-reservation.json",
+      "bytes": 3030,
+      "sha256": "acd0cad5aaf03438b7bbcb32ce2380d47dd37eb9452a0acf29c276944cf3a6c8"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\native-enospc-e3-readback\\ctest.xml",
+      "bytes": 2239,
+      "sha256": "09790657ee0582e65cc9f68504a1d5faa062fdf8cc7bfc6f64681776e76aa835"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\native-enospc-e3-readback\\partial.nmrec",
+      "bytes": 131072,
+      "sha256": "b05bc1038dbcfe0fbaeb8883093e2f4ef2d59b6f105dc332fdf57b64915252e3"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\native-enospc-e3-readback\\result.json",
+      "bytes": 743,
+      "sha256": "e4fdd4b35785dc33feb74cf37bfda23563886ca47f3b57f9e025f753cd5cfbf3"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\native-enospc-e3-readback\\terminal.json",
+      "bytes": 127,
+      "sha256": "260e70fce99515c82344dfc9ec38b8d47240ce9a5a398f65302204431e523941"
+    }
+  ],
+  "preserved_preparation_failures": [
+    {
+      "job_id": "Recording-NativeENOSPC-20261210-e1",
+      "reason": "missing parent jobs directory; no compilation",
+      "closed": true
+    },
+    {
+      "job_id": "Recording-NativeENOSPC-20261210-e2",
+      "reason": "absolute packet path rejected by restore; no compilation",
+      "closed": true
+    }
+  ],
+  "full_R1_R4_acceptance": false
+}

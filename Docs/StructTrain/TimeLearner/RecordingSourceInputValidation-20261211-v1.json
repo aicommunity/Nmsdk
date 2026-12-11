@@ -1,0 +1,219 @@
+{
+  "execution": "completed",
+  "all_native_processes_closed": true,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "kind": "nmsdk_recording_native_portable_source_input_validation",
+  "schema_version": 1,
+  "python_controller_commit": "f022e1e0c864d67b4eb8191f117bdd9fad73d111",
+  "native_source_commit": "e04bf2517676bcff0c43dc44084bf47327ba1a5a",
+  "evidence_files": {
+    "ab-result.json": {
+      "bytes": 5119,
+      "sha256": "cc55ea722f28212108b3b8294c97cb6bb3523bd968988c1f153ef9bee4822315"
+    },
+    "portable-audits.json": {
+      "bytes": 2423,
+      "sha256": "f43434cbe7c27c235b2d3f7e77e70fbea1df404e00112b61ed3fad8368c127e1"
+    },
+    "reservation.json": {
+      "bytes": 1941,
+      "sha256": "e6eb3374f1648534f3acaa03dac5c4e47c9c0cb38d3f1b1d7413f29e4c24a23e"
+    },
+    "runtime.json": {
+      "bytes": 13318,
+      "sha256": "a543b468299fda2d9180fcb8b8f837944c5208dc27bf1a7056533d4c70cd74dc"
+    },
+    "terminal.json": {
+      "bytes": 134,
+      "sha256": "1028c73381339c7a124310e70a67ad639a12c4316462ac64b366b60c7b683690"
+    }
+  },
+  "result": {
+    "execution": "completed",
+    "pairs": 2,
+    "runs": [
+      {
+        "model": "Classic",
+        "format": "legacy",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSourceInput-20261211-a2/Classic-legacy/run-manifest.json",
+          "sha256": "014304885f80d1813de5b1f505a01d19e98e35c8c5919b06861378c039afc160",
+          "size": 79706
+        },
+        "capture": {
+          "captured_before_text_export": true,
+          "encoding": "recognition-trials-counted-utf8-binary64-le-v1",
+          "kind": "nmsdk_recognition_capture_digest",
+          "samples": 702,
+          "schema_version": 1,
+          "sha256": "6c4751e0781a64e8203dac21eff8f2d5646acc308bc84b55ed13525fb96d01db",
+          "sha256_samples": "412de6a6fa2d53a45d44ed8b39f3972531aeb423066aa30ea0d0a79ee78fc2b8",
+          "trials": 2
+        },
+        "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416",
+        "input_content_ids": 4,
+        "source_calibration_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-RecordedData4-20261211-f1/restored/Classic-nmrec/run-manifest.json",
+          "sha256": "2bee9743c8ec7a3adf600ee9902652d30139a82c20110d3a760799006920483e",
+          "size": 77743
+        }
+      },
+      {
+        "model": "Classic",
+        "format": "nmrec",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSourceInput-20261211-a2/Classic-nmrec/run-manifest.json",
+          "sha256": "8600c89d84191e640c6acf9eeb24bfc1b6c051dddefc36ae672487b158d804e3",
+          "size": 80215
+        },
+        "capture": {
+          "captured_before_text_export": true,
+          "encoding": "recognition-trials-counted-utf8-binary64-le-v1",
+          "kind": "nmsdk_recognition_capture_digest",
+          "samples": 702,
+          "schema_version": 1,
+          "sha256": "6c4751e0781a64e8203dac21eff8f2d5646acc308bc84b55ed13525fb96d01db",
+          "sha256_samples": "412de6a6fa2d53a45d44ed8b39f3972531aeb423066aa30ea0d0a79ee78fc2b8",
+          "trials": 2
+        },
+        "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416",
+        "input_content_ids": 4,
+        "source_calibration_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-RecordedData4-20261211-f1/restored/Classic-nmrec/run-manifest.json",
+          "sha256": "2bee9743c8ec7a3adf600ee9902652d30139a82c20110d3a760799006920483e",
+          "size": 77743
+        }
+      },
+      {
+        "model": "Branch",
+        "format": "legacy",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSourceInput-20261211-a2/Branch-legacy/run-manifest.json",
+          "sha256": "ed4b69bd4a21d4347f287fb2ff439a04de7218f023a1f51d47ffcafb033982a8",
+          "size": 78653
+        },
+        "capture": {
+          "captured_before_text_export": true,
+          "encoding": "recognition-trials-counted-utf8-binary64-le-v1",
+          "kind": "nmsdk_recognition_capture_digest",
+          "samples": 702,
+          "schema_version": 1,
+          "sha256": "6518857f7f905393d2bcf136bea3bb80ba624c04f55aeb1ba1f6d00abab295cc",
+          "sha256_samples": "155a846ae3f3604e3785ff0f92e27bb07492ec40d67915a74858c3f3434cfa3f",
+          "trials": 2
+        },
+        "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573",
+        "input_content_ids": 4,
+        "source_calibration_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-RecordedData4-20261211-f1/restored/Branch-nmrec/run-manifest.json",
+          "sha256": "ce9c6cf94369f33cc4e0b6c3088433ff6463b6930f57a622158550b0531a383f",
+          "size": 76690
+        }
+      },
+      {
+        "model": "Branch",
+        "format": "nmrec",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSourceInput-20261211-a2/Branch-nmrec/run-manifest.json",
+          "sha256": "0bcc6f5a4104422da44cfe6e66cb987d638e776eb5bea11d54d3c5ea133e8cc4",
+          "size": 79162
+        },
+        "capture": {
+          "captured_before_text_export": true,
+          "encoding": "recognition-trials-counted-utf8-binary64-le-v1",
+          "kind": "nmsdk_recognition_capture_digest",
+          "samples": 702,
+          "schema_version": 1,
+          "sha256": "6518857f7f905393d2bcf136bea3bb80ba624c04f55aeb1ba1f6d00abab295cc",
+          "sha256_samples": "155a846ae3f3604e3785ff0f92e27bb07492ec40d67915a74858c3f3434cfa3f",
+          "trials": 2
+        },
+        "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573",
+        "input_content_ids": 4,
+        "source_calibration_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-RecordedData4-20261211-f1/restored/Branch-nmrec/run-manifest.json",
+          "sha256": "ce9c6cf94369f33cc4e0b6c3088433ff6463b6930f57a622158550b0531a383f",
+          "size": 76690
+        }
+      }
+    ],
+    "pre_text_digest_equal": true,
+    "scope": "Data4-restored compact calibrated input to fresh native Evaluate, explicit legacy/nmrec pairs and portable audits; not performance or independent scientific Test acceptance",
+    "full_R1_R4_acceptance": false,
+    "scientific_verdict": null
+  },
+  "portable_audits": {
+    "runs": [
+      {
+        "model": "Classic",
+        "format": "legacy",
+        "audit": {
+          "run_evidence_consistent": true,
+          "operation": "evaluate",
+          "native_execution_verified": false,
+          "independent_partition_verified": false,
+          "evaluation_verdict": null
+        },
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSourceInput-20261211-a2/portable/Classic-legacy/run-manifest.json",
+          "sha256": "014304885f80d1813de5b1f505a01d19e98e35c8c5919b06861378c039afc160",
+          "size": 79706
+        }
+      },
+      {
+        "model": "Classic",
+        "format": "nmrec",
+        "audit": {
+          "run_evidence_consistent": true,
+          "operation": "evaluate",
+          "native_execution_verified": false,
+          "independent_partition_verified": false,
+          "evaluation_verdict": null
+        },
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSourceInput-20261211-a2/portable/Classic-nmrec/run-manifest.json",
+          "sha256": "8600c89d84191e640c6acf9eeb24bfc1b6c051dddefc36ae672487b158d804e3",
+          "size": 80215
+        }
+      },
+      {
+        "model": "Branch",
+        "format": "legacy",
+        "audit": {
+          "run_evidence_consistent": true,
+          "operation": "evaluate",
+          "native_execution_verified": false,
+          "independent_partition_verified": false,
+          "evaluation_verdict": null
+        },
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSourceInput-20261211-a2/portable/Branch-legacy/run-manifest.json",
+          "sha256": "ed4b69bd4a21d4347f287fb2ff439a04de7218f023a1f51d47ffcafb033982a8",
+          "size": 78653
+        }
+      },
+      {
+        "model": "Branch",
+        "format": "nmrec",
+        "audit": {
+          "run_evidence_consistent": true,
+          "operation": "evaluate",
+          "native_execution_verified": false,
+          "independent_partition_verified": false,
+          "evaluation_verdict": null
+        },
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSourceInput-20261211-a2/portable/Branch-nmrec/run-manifest.json",
+          "sha256": "0bcc6f5a4104422da44cfe6e66cb987d638e776eb5bea11d54d3c5ea133e8cc4",
+          "size": 79162
+        }
+      }
+    ],
+    "inclusion": {
+      "run_snapshots_verified": 4,
+      "artifact_entries_verified": 302,
+      "scientific_verdict": null
+    }
+  }
+}

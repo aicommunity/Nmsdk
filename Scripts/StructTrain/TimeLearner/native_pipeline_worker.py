@@ -7,6 +7,7 @@ Portable audits verify consistency; they do not attest arbitrary process records
 """
 from pathlib import Path, PurePosixPath
 import hashlib
+from contextlib import ExitStack
 
 from .native_evidence import count, equal, load, number, require
 from .model_identity import canonical_model_sha256 as sha
@@ -62,7 +63,7 @@ def _load_source_case(mode, path):
     return load_case(path)
 
 
-def _audit_source(job, source_case, mode):
+def _audit_source(job, source_case, mode, *, proof_source=None):
     if mode == "physical-model-evaluate":
         from .physical_model_data_evidence import audit_physical_model_data
         require(job["source_model_data"] == source_case[0], "pipeline_physical_data_source_changed")
@@ -78,13 +79,13 @@ def _audit_source(job, source_case, mode):
         package = job["source_recognition"]
         if package.get("kind") == "timelearner_calibrated_recognition_state":
             from .calibrated_evidence import audit_calibrated_state
-            audit_calibrated_state(package, source_case)
+            audit_calibrated_state(package, source_case, proof_source=proof_source)
         else:
             audit_recognition_source(package, source_case)
 
 
 @_evidence_boundary
-def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=False):
+def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=False, proof_source=None):
     require(type(historical_evaluation_reset) is bool and
             (not historical_evaluation_reset or mode in ('evaluate','diagnostic-evaluate','physical-model-evaluate')),
             'unsupported_pipeline_historical_reset_scope')
@@ -135,7 +136,7 @@ def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=Fa
                 "invalid_training_control_mode")
     else:
         require(source_case is not None, "pipeline_original_primary_source_required")
-        _audit_source(job, source_case, mode)
+        _audit_source(job, source_case, mode, proof_source=proof_source)
         config = source_case[0]["configuration"]
         source = job["source_model_data"] if mode == "physical-model-evaluate" else job["source_solo"] if mode == "export" else job["source_stopped"] if mode == "diagnostic-evaluate" else job["source_recognition"]
         require(job["implementation_id"] == source["implementation_id"], "pipeline_implementation_changed")
@@ -203,12 +204,16 @@ def _validate_job(mode, job, source_case=None, *, historical_evaluation_reset=Fa
     return result
 
 
-def validate_job(mode, job, source_case=None):
+def validate_job(mode, job, source_case=None, *, proof_source=None):
     """Admission of a new operation always uses the verified reset scope."""
-    return _validate_job(mode,job,source_case)
+    return _validate_job(mode,job,source_case,proof_source=proof_source)
 
 
 def _artifact_records(directory, execution):
+    if (Path(directory)/'recording-envelope.json').is_file():
+        from .recording_audit import audit_recording_artifacts
+        recording=audit_recording_artifacts(directory,execution)
+        return {r['path'] for r in execution['artifacts']}-set(recording['auxiliary_paths'])
     records = execution["artifacts"]
     require(type(records) is list and all(type(r) is dict and set(r) == {"path", "bytes", "sha256"} and
             type(r["path"]) is str for r in records), "pipeline_artifact_schema")
@@ -239,8 +244,14 @@ def _artifact_records(directory, execution):
 
 
 @_evidence_boundary
-def _audit_execution(mode, directory, job, source_case=None, *, historical_evaluation_reset=False):
-    _validate_job(mode,job,source_case,historical_evaluation_reset=historical_evaluation_reset)
+def _audit_execution(mode, directory, job, source_case=None, *, historical_evaluation_reset=False, proof_source=None):
+    from .recording_proofs import job_proof_source
+    with job_proof_source(directory,input_source=proof_source) as source:
+        return _audit_execution_in_scope(mode,directory,job,source_case,historical_evaluation_reset=historical_evaluation_reset,proof_source=source)
+
+
+def _audit_execution_in_scope(mode,directory,job,source_case=None,*,historical_evaluation_reset=False,proof_source=None):
+    _validate_job(mode,job,source_case,historical_evaluation_reset=historical_evaluation_reset,proof_source=proof_source)
     if mode == "probe":
         from .native_characterization import audit_execution as audit_probe_execution
         require(load(Path(directory)/"job.json") == job, "pipeline_probe_job_changed")
@@ -453,15 +464,15 @@ def _audit_execution(mode, directory, job, source_case=None, *, historical_evalu
             from .recognition_metrics import load_diagnostic_evaluation, score_diagnostic_recognition_evaluation
             metrics = score_diagnostic_recognition_evaluation(*load_diagnostic_evaluation(directory/"evaluation.json"), model, source_case)
         else:
-            metrics = score_recognition_evaluation(*load_evaluation(directory/"evaluation.json"), model)
+            metrics = score_recognition_evaluation(*load_evaluation(directory/"evaluation.json", proof_source=proof_source), model, proof_source=proof_source)
         require(metrics["validity"] == "valid", "pipeline_evaluation_invalid")
     return {"frozen_model_verified": True, **({"diagnostic_only": True, "source_diagnostic_audit": diagnostic_audit} if diagnostic else {}),
             **({"data_only": True, "source_training_evidence_checked": False} if physical_data else {}),
             "metrics": metrics, "native_execution_verified": False, "evaluation_verdict": None}
 
 
-def audit_execution(mode, directory, job, source_case=None):
-    return _audit_execution(mode,directory,job,source_case)
+def audit_execution(mode, directory, job, source_case=None, *, proof_source=None):
+    return _audit_execution(mode,directory,job,source_case,proof_source=proof_source)
 
 
 def _structured_live_exit(mode, job, process, directory):
@@ -485,6 +496,9 @@ def _structured_training_exit(mode, job, process, directory):
 
 def _snapshot_source(source, destination, *, diagnostic=False, physical_data=False):
     source = Path(source).resolve(strict=True)
+    if (source.parent/'recording-envelope.json').is_file():
+        from .recording_audit import copy_recorded_source
+        return copy_recorded_source(source,destination)
     if physical_data:
         from .physical_model_data_evidence import audit_physical_model_data
         audit_physical_model_data(load(source), frozen=True)
@@ -530,7 +544,19 @@ def _snapshot_source(source, destination, *, diagnostic=False, physical_data=Fal
 
 @_evidence_boundary
 def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seconds, *, process_policy=None,
-            job_source_transport=None, monitor=None):
+            job_source_transport=None, monitor=None, recording_policy=None, maximum_input_recording_bytes=None):
+    from .recording_source_jobs import source_job_scope, CAPABILITY
+    with ExitStack() as scopes:
+        document,proof_source,source_envelope=scopes.enter_context(source_job_scope(job_path,[CAPABILITY]))
+        return _run_job(mode,job_path,source_path,runtime_path,output,maximum_wall_seconds,
+            process_policy=process_policy,job_source_transport=job_source_transport,monitor=monitor,
+            recording_policy=recording_policy,job_document=document,proof_source=proof_source,
+            source_envelope=source_envelope,maximum_input_recording_bytes=maximum_input_recording_bytes,scopes=scopes)
+
+
+def _run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seconds, *, process_policy,
+             job_source_transport, monitor, recording_policy, job_document, proof_source,
+             source_envelope, maximum_input_recording_bytes, scopes):
     """Run one job; an optional operational monitor receives None before launch
     and the actual contained state while running. It changes no model/job data.
     A raised monitor error propagates through the existing whole-group cleanup.
@@ -540,9 +566,16 @@ def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seco
     require(monitor is None or policy is not None, 'pipeline_monitor_requires_containment')
     if monitor is not None:
         monitor(None)
-    job = load(Path(job_path).resolve(strict=True))
+    job = job_document
+    if job.get('kind') == 'timelearner_recorded_job':
+        from .recording_policy import unwrap_job
+        from .recording_run import CAPABILITIES
+        job, supplied_policy = unwrap_job(job, CAPABILITIES)
+        require(recording_policy is None or recording_policy == supplied_policy,
+                'recording_conflicting_policy')
+        recording_policy = supplied_policy
     source_case = _load_source_case(mode, Path(source_path).resolve(strict=True)) if source_path is not None else None
-    preflight = validate_job(mode, job, source_case)
+    preflight = validate_job(mode, job, source_case, proof_source=proof_source)
     # Native78 and paired Classic/Branch Console completed/restored controls
     # admit the versioned wire. New terminal Train requires whole-group ownership;
     # this does not recommend every controller/physics mode or certify convergence.
@@ -559,6 +592,17 @@ def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seco
     require(not file_source or (mode in ('export','evaluate','diagnostic-evaluate','physical-model-evaluate') and
             source_path is not None and policy is not None), 'pipeline_file_source_requires_contained_source_job')
     cli = inspect_native_cli(runtime,[mode],require_file_source=True) if file_source else inspect_native_cli(runtime,[mode])
+    recording_envelope = None
+    if recording_policy is not None:
+        from .recording_run import prepare
+        recording_envelope = prepare(job, recording_policy, mode, cli,
+                                     contained=policy is not None, file_source=file_source)
+    if source_envelope is not None:
+        from .recording_source_jobs import CAPABILITY
+        require(recording_envelope is not None, 'recording_sources_require_recorded_job')
+        require(CAPABILITY in cli['help_text'].split(), 'runtime_recording_source_capability_missing')
+        require(type(maximum_input_recording_bytes) is int and maximum_input_recording_bytes > 0,
+                'recording_source_copy_budget_required')
     if monitor is not None:
         monitor(None)
     output = Path(output).resolve();output.mkdir(parents=True, exist_ok=False)
@@ -574,7 +618,7 @@ def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seco
         snapshot = _snapshot_source(source_path, inputs/"source", diagnostic=mode == "diagnostic-evaluate" or mode == "probe",
                                     physical_data=mode == "physical-model-evaluate")
         source_case = _load_source_case(mode, snapshot);source_relative = snapshot.relative_to(output).as_posix()
-        require(validate_job(mode, job, source_case) == preflight, "pipeline_source_changed_during_snapshot")
+        require(validate_job(mode, job, source_case, proof_source=proof_source) == preflight, "pipeline_source_changed_during_snapshot")
     _write(inputs/"job.json", job)
     native_job_path=inputs/"job.json"
     transport_record={}
@@ -583,6 +627,21 @@ def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seco
         envelope=make_envelope(job,snapshot,inputs)
         _write(native_job_path,envelope)
         transport_record={'transport':TRANSPORT,'path':'input/native-job-source.json'}
+    if recording_envelope is not None:
+        native_job_path=inputs/"recorded-job.json"
+        _write(native_job_path,recording_envelope)
+    portable_source_envelope=None
+    if source_envelope is not None:
+        from .recording_source_jobs import snapshot_source_envelope, wrap_source_job
+        portable_source_envelope=snapshot_source_envelope(source_envelope,Path(job_path).resolve(strict=True).parent,
+            inputs,maximum_bytes=maximum_input_recording_bytes)
+        portable_source_envelope=wrap_source_job(recording_envelope,portable_source_envelope['recording_sources'])
+        from .recording_proofs import ProofContext
+        proof_source=scopes.enter_context(ProofContext(inputs,portable_source_envelope['recording_sources']))
+        require(validate_job(mode,job,source_case,proof_source=proof_source)==preflight,
+                'pipeline_proof_source_changed_during_snapshot')
+        native_job_path=inputs/'recorded-source-job.json'
+        _write(native_job_path,portable_source_envelope)
     if policy is not None:
         _write(inputs/"process-policy.json", policy)
     executor = execute if policy is None else execute_native
@@ -601,11 +660,21 @@ def run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_seco
     from .operational_diagnostics import permits_positive_audit
     operational_clear = permits_positive_audit(output/'process', process.get('operational_diagnostics'))
     if operational_clear and (process["execution"] == "completed" or _structured_training_exit(mode, job, process, output/"native")):
+        from .artifact_context import artifact_scope
+        scopes.enter_context(artifact_scope(output/'native'))
         require(process["runtime_provenance"] == "loaded_files_captured", "pipeline_loaded_runtime_missing")
-        audit = audit_execution(mode, output/"native", job, source_case)
+        audit = audit_execution(mode, output/"native", job, source_case, proof_source=proof_source)
         if process["execution"] != "completed":
             require(load(output/"native/execution.json")["execution"] != "completed", "pipeline_nonzero_claims_completed_execution")
-    result = {"kind": "timelearner_native_pipeline_run_manifest", "schema_version": 5 if file_source else 4 if policy is not None else 3 if mode == "diagnostic-evaluate" else 2, "operation": mode,
+    recording_record = {}
+    if recording_envelope is not None:
+        from .recording_run import summary
+        recording_record = {'recording': summary(output/'native',job,recording_envelope,auditable=audit is not None)}
+        if portable_source_envelope is not None:
+            from .recording_source_jobs import bind_input_summary
+            recording_record['recording']=bind_input_summary(output/'native',recording_record['recording'],
+                portable_source_envelope,auditable=audit is not None,expected_input_path=str(native_job_path))
+    result = {"kind": "timelearner_native_pipeline_run_manifest", **recording_record, "schema_version": 6 if recording_envelope is not None else 5 if file_source else 4 if policy is not None else 3 if mode == "diagnostic-evaluate" else 2, "operation": mode,
         **({"process_policy": policy} if policy is not None else {}),
         **({'job_source_transport':transport_record} if file_source else {}),
         "execution": process["execution"], "validity": "valid" if audit else "unverified_execution",
@@ -673,6 +742,11 @@ def _historical_reset_analysis(old, current, mode, job):
 
 @_evidence_boundary
 def audit_run_manifest(path, *, historical_analysis=None):
+    with ExitStack() as scopes:
+        return _audit_run_manifest(path,historical_analysis=historical_analysis,scopes=scopes)
+
+
+def _audit_run_manifest(path, *, historical_analysis, scopes):
     """Recompute portable source, native result and process/runtime bindings."""
     require(historical_analysis in (None, 'learned-v2-no-capacitance',
                                    'training-v3-no-capacitance-history',
@@ -680,13 +754,14 @@ def audit_run_manifest(path, *, historical_analysis=None):
     historical_reset = historical_analysis == 'evaluation-v1-native-reset-policy'
     path = Path(path).resolve(strict=True);root = path.parent
     manifest = load(path);_digest(manifest)
-    contained = type(manifest.get("schema_version")) is int and manifest["schema_version"] in (4,5)
+    contained = type(manifest.get("schema_version")) is int and manifest["schema_version"] in (4,5,6)
     file_source = type(manifest.get('schema_version')) is int and manifest['schema_version']==5
+    recorded = manifest.get("schema_version") == 6
     require(set(manifest) == {"kind", "schema_version", "operation", "execution", "validity", "job_sha256",
             "source_package_path", "runtime_fingerprint", "source_closure", "preflight", "analysis", "analysis_code",
-            "artifacts", "independent_partition_verified", "evaluation_verdict", "sha256"} | ({"process_policy"} if contained else set()) | ({'job_source_transport'} if file_source else set()) and
+            "artifacts", "independent_partition_verified", "evaluation_verdict", "sha256"} | ({"process_policy"} if contained else set()) | ({'job_source_transport'} if file_source else set()) | ({'recording'} if recorded else set()) and
             manifest["kind"] == "timelearner_native_pipeline_run_manifest" and
-            type(manifest["schema_version"]) is int and manifest["schema_version"] in (1, 2, 3, 4, 5) and
+            type(manifest["schema_version"]) is int and manifest["schema_version"] in (1, 2, 3, 4, 5, 6) and
             (contained or (manifest["schema_version"] == 3) == (manifest["operation"] == "diagnostic-evaluate")) and
             manifest["operation"] in FIELDS and manifest["independent_partition_verified"] is False and
             manifest["evaluation_verdict"] is None, "unknown_native_pipeline_run_manifest")
@@ -706,6 +781,26 @@ def audit_run_manifest(path, *, historical_analysis=None):
             'unsupported_pipeline_historical_reset_scope')
     job = load(root/"input/job.json")
     native_job_relative='input/job.json'
+    recording_envelope = None
+    proof_source=None;source_envelope=None
+    if recorded:
+        from .recording_run import prepare
+        native_job_relative='input/recorded-job.json'
+        require(native_job_relative in names, 'recording_input_missing')
+        cli=load(root/'runtime-cli-interface.json')
+        recording_envelope=prepare(job,manifest['recording']['effective_policy'],mode,cli,
+                                   contained=contained,file_source=file_source)
+        require(load(root/native_job_relative)==recording_envelope, 'recording_input_changed')
+        if 'input_sources' in manifest['recording']:
+            from .recording_source_jobs import unwrap_source_job, CAPABILITY
+            from .recording_proofs import ProofContext
+            native_job_relative='input/recorded-source-job.json'
+            require(native_job_relative in names, 'recording_source_input_missing')
+            source_envelope=load(root/native_job_relative)
+            inner,declarations=unwrap_source_job(source_envelope,[CAPABILITY])
+            require(inner==recording_envelope,'recording_source_inner_changed')
+            require(CAPABILITY in cli['help_text'].split(),'runtime_recording_source_capability_missing')
+            proof_source=scopes.enter_context(ProofContext(root/'input',declarations))
     if file_source:
         from .job_source_transport import TRANSPORT,verify_envelope
         require(manifest['job_source_transport']=={'transport':TRANSPORT,'path':'input/native-job-source.json'} and
@@ -723,7 +818,7 @@ def audit_run_manifest(path, *, historical_analysis=None):
                 "pipeline_source_path_changed")
         source_case = _load_source_case(mode, root/source)
     require(manifest["job_sha256"] == job["sha256"] and
-            _validate_job(mode,job,source_case,historical_evaluation_reset=historical_reset) == manifest["preflight"],
+            _validate_job(mode,job,source_case,historical_evaluation_reset=historical_reset,proof_source=proof_source) == manifest["preflight"],
             "pipeline_run_preflight_changed")
     process, runtime = load(root/"process/result.json"), load(root/"process/runtime.json")
     from .runtime import digest_json, runtime_content_identity
@@ -767,7 +862,10 @@ def audit_run_manifest(path, *, historical_analysis=None):
                 owned["runtime_fingerprint"] == runtime["runtime_fingerprint"] and count(owned["pid"]) > 0 and
                 process["returncode"] == (0 if process["execution"] == "completed" else 2) and process["ownership_scope"] == ("bound_cgroup" if contained else "launched_executable_only") and
                 process["runtime_provenance"] == "loaded_files_captured", "pipeline_owned_runtime_changed")
-    audit = _audit_execution(mode,root/"native",job,source_case,historical_evaluation_reset=historical_reset) if auditable else None
+    if auditable:
+        from .artifact_context import artifact_scope
+        scopes.enter_context(artifact_scope(root/'native'))
+    audit = _audit_execution(mode,root/"native",job,source_case,historical_evaluation_reset=historical_reset,proof_source=proof_source) if auditable else None
     if mode in ("preflight", "probe") and auditable:
         arguments = request["arguments"]
         if "--timelearner-capture-directory" in arguments:
@@ -780,7 +878,7 @@ def audit_run_manifest(path, *, historical_analysis=None):
                     arguments[::2] == ["--app-ini", "--timelearner-"+mode, "--timelearner-output",
                                       "--timelearner-capture-directory"] and
                     arguments[1] == runtime["app_ini"]["path"] and
-                    PurePosixPath(arguments[3]).name == "job.json" and
+                    PurePosixPath(arguments[3]).name == PurePosixPath(native_job_relative).name and
                     PurePosixPath(arguments[3]).parent.name == "input" and
                     PurePosixPath(arguments[5]).name == "native" and
                     PurePosixPath(arguments[3]).parents[1] == PurePosixPath(arguments[5]).parent ==
@@ -796,6 +894,15 @@ def audit_run_manifest(path, *, historical_analysis=None):
                     "cooperative_capture_argument_missing")
     if auditable and process["execution"] != "completed":
         require(load(root/"native/execution.json")["execution"] != "completed", "pipeline_nonzero_claims_completed_execution")
+    if recorded:
+        from .recording_run import summary
+        expected_recording=summary(root/'native',job,recording_envelope,auditable=audit is not None)
+        if source_envelope is not None:
+            from .recording_source_jobs import bind_input_summary
+            expected_recording=bind_input_summary(root/'native',expected_recording,source_envelope,
+                auditable=audit is not None,expected_input_path=request['arguments'][3])
+        require(manifest['recording']==expected_recording,
+                'recording_manifest_changed')
     comparison = audit
     adapter_used = False
     if historical_analysis is not None and not historical_reset:

@@ -86,19 +86,39 @@ def load_json(path: Path) -> Any:
     if not path.is_file() and path.with_name(path.name+'.archive.json').is_file():
         from .external_archive import locate
         physical = locate(path)
-    raw = physical.read_bytes()
+    if physical.is_file():
+        raw = physical.read_bytes()
+    else:
+        from .artifact_context import read_member
+        raw = read_member(path)
     if path.suffix == ".gz":
         try:
             raw = gzip.decompress(raw)
         except (gzip.BadGzipFile, EOFError, zlib.error) as error:
             raise EvidenceError("invalid_compressed_json") from error
-    return parse_json_bytes(raw)
+    value = parse_json_bytes(raw)
+    if isinstance(value, dict) and value.get('kind') == 'nmsdk_model_transport':
+        from .model_transport import resolve_model_transport
+        return resolve_model_transport(value, path.parent)
+    return value
 
 
 def load(path: Path) -> dict[str, Any]:
     result = load_json(path)
     require(isinstance(result, dict), "not_an_object")
     return result
+
+
+def iter_probe_packets(directory: Path, prefix: str):
+    """Load legacy or logical packets, distinguishing the reserved capture file."""
+    from .artifact_context import artifact_paths
+    for path in artifact_paths(directory, prefix+'*.json'):
+        packet=load(path)
+        if path.name==prefix+'capture.json':
+            from .recording_audit import validate_capture_digest
+            validate_capture_digest(packet,recognition=False)
+            continue
+        yield path,packet
 
 
 def require_primary_trace_clock(spec: dict[str, Any], sample_count: Any, times: list[float]) -> None:
@@ -235,71 +255,12 @@ def _audit_probe(packet: dict[str, Any], trace: Path | None = None) -> dict[str,
     else:
         require(observation["spike_count"] is None and not observation["spikes"], "unknown_spikes_became_zero")
     require(trace is not None, "missing_primary_trace")
-    with trace.open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.reader(stream))
-    require(bool(rows) and rows[0] == ["time", "stimulus"] + [f"soma{i}" for i in range(len(baseline))], "unknown_trace_schema")
-    require(all(len(row) == len(rows[0]) for row in rows[1:]), "ragged_trace")
-    try:
-        values = [[float(token) for token in row] for row in rows[1:]]
-    except ValueError as error:
-        raise EvidenceError("damaged_numeric_token") from error
-    require(all(math.isfinite(value) for row in values for value in row), "nonfinite_trace")
-    times = [row[0] for row in values]
-    require_primary_trace_clock(spec, observation["sample_count"], times)
-
-    def at(time: float) -> list[float]:
-        index = bisect.bisect_left(times, time)
-        matches = [i for i in (index - 1, index) if 0 <= i < len(times) and equal(times[i], time)]
-        require(len(matches) == 1, "timestamp_missing_or_ambiguous_in_trace")
-        return values[matches[0]]
-
-    for event_time in event_times:
-        require(at(event_time)[1] > 0, "stimulus_timestamp_not_observed")
-    for channel, assignment in assignments.items():
-        signal = [row[channel + 2] - baseline[channel] for row in values]
-        minimum = number(spec["minimum_amplitude"])
-        require(not (signal[0] >= minimum and signal[0] >= signal[1]) and
-                not (signal[-1] >= minimum and signal[-1] >= signal[-2]), "clipped_trace_wave")
-        measured_waves = measured_wave_plateaus(signal, minimum)
-        require(len(measured_waves) == len(assignment["waves"]), "trace_wave_count_mismatch")
-        for wave, (first, last) in zip(assignment["waves"], measured_waves):
-            require(equal(wave["time"], times[first]) and equal(wave["plateau_end"], times[last]),
-                    "wave_is_not_the_measured_trace_maximum")
-            require(equal(at(number(wave["time"]))[channel + 2], wave["raw_potential"]), "raw_peak_trace_mismatch")
-            require(equal(at(number(wave["plateau_end"]))[channel + 2], wave["raw_potential"]), "plateau_trace_mismatch")
-    # Both policies require actual samples around the selected plateau.
-    # Only explicit assigned_burst_wave permits several maxima in a window.
-    for window in windows:
-        channel = count(window["channel"])
-        indices = [i for i, time in enumerate(times)
-                   if not after(number(window["begin"]), time) and not after(time, number(window["end"]))]
-        require(len(indices) >= 3, "incomplete_peak_window")
-        peak = peaks[window["input_id"]]
-        if selection == "assigned_burst_wave":
-            first = next((i for i in indices if equal(times[i], peak["time"])), None)
-            finish = next((i for i in indices if equal(times[i], peak["plateau_end"])), None)
-            require(first is not None and finish is not None and
-                    first - 1 in indices and finish + 1 in indices, "clipped_assigned_wave")
-            continue
-        signal = [values[i][channel + 2] - baseline[channel] for i in indices]
-        maximum = max(range(len(signal)), key=signal.__getitem__)
-        last = maximum
-        while last + 1 < len(signal) and signal[last + 1] == signal[maximum]:
-            last += 1
-        require(maximum > 0 and last + 1 < len(signal), "clipped_window_maximum")
-        candidates, index = 0, 1
-        while index + 1 < len(signal):
-            finish = index
-            while finish + 1 < len(signal) and signal[finish + 1] == signal[index]:
-                finish += 1
-            if finish + 1 < len(signal) and signal[index] >= number(spec["minimum_amplitude"]) and signal[index] > signal[index - 1] and signal[finish] > signal[finish + 1]:
-                candidates += 1
-            index = finish + 1
-        require(candidates == 1, "ambiguous_isolated_peak_window")
-        require(equal(times[indices[maximum]], peak["time"]) and equal(times[indices[last]], peak["plateau_end"]),
-                "isolated_window_peak_mismatch")
+    from .trace_io import probe_rows
+    from .streaming_probe import audit_rows
+    sample_count = audit_rows(probe_rows(trace, packet), spec, observation, assignments, windows,
+                              peaks, event_times, selection)
     return {"valid_observation": True, "trace_checked": True, "trial_id": spec["trial_id"],
-            "sample_count": len(values), "native_status": status, "evaluation_verdict": None}
+            "sample_count": sample_count, "native_status": status, "evaluation_verdict": None}
 
 
 def audit_probe(packet: dict[str, Any], trace: Path | None = None) -> dict[str, Any]:

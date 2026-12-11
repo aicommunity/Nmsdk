@@ -1,0 +1,621 @@
+{
+  "kind": "recording_intermediate_performance_readback",
+  "schema_version": 1,
+  "series": [
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f2000-20261211-a4",
+      "profile": "Branch-N0-f2000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "all_pair_primaries_equal": true,
+      "formats": {
+        "legacy": {
+          "job_wall_seconds": 10.982439928688109,
+          "native_probe_wall_seconds": 6.349382011,
+          "physical_native_files": 9,
+          "physical_native_bytes": 1002424,
+          "physical_job_files": 39,
+          "physical_job_bytes": 1126248,
+          "samples_per_full_job_second": 1821.180004613892,
+          "cpu_seconds": 6.69,
+          "peak_rss_bytes": 63594496,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 1032192
+        },
+        "nmrec": {
+          "job_wall_seconds": 11.56884259916842,
+          "native_probe_wall_seconds": 6.552712033,
+          "physical_native_files": 10,
+          "physical_native_bytes": 533142,
+          "physical_job_files": 40,
+          "physical_job_bytes": 657491,
+          "samples_per_full_job_second": 1728.867847284714,
+          "cpu_seconds": 6.89,
+          "peak_rss_bytes": 67764224,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 3252224,
+          "container_categories_median": {
+            "trace": {
+              "records": 18,
+              "raw_payload_bytes": 3280164,
+              "stored_bytes": 368164,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "events": {
+              "records": 4,
+              "raw_payload_bytes": 320,
+              "stored_bytes": 642,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "model_objects": {
+              "records": 2,
+              "raw_payload_bytes": 2211,
+              "stored_bytes": 2379,
+              "logical_members": 2,
+              "logical_member_bytes": 1773
+            },
+            "snapshots": {
+              "records": 0,
+              "raw_payload_bytes": 0,
+              "stored_bytes": 0,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "metadata": {
+              "records": 13,
+              "raw_payload_bytes": 14618,
+              "stored_bytes": 6309,
+              "logical_members": 2,
+              "logical_member_bytes": 6864
+            },
+            "container_framing": {
+              "records": 1,
+              "raw_payload_bytes": 16,
+              "stored_bytes": 108,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            }
+          }
+        }
+      },
+      "median_new_over_legacy": 1.0533945711779877,
+      "within_5_percent": false,
+      "full_job_space_reduction_percent": 41.62111719621255,
+      "full_job_file_count_change": 1,
+      "evidence": [
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a4\\readback.json",
+          "bytes": 877,
+          "sha256": "e39f967cb8cd6cb7ad28141ec6cd67c71eef89fd5b498703a94ed174abbba3fc"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a4\\terminal.json",
+          "bytes": 575,
+          "sha256": "f069c666b7a23f6a614cbe6b3498771b7c26dbdecc9d371cb33521a7608cf6bf"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a4\\pair-1.json",
+          "bytes": 27775,
+          "sha256": "a97cfc2a0882c9c3ea334087cd0c0622702a6b1ff45a4e5db8141667e22c9c3e"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a4\\pair-2.json",
+          "bytes": 27774,
+          "sha256": "4034250d4676522f00e56efd02a42b4e0b1e5a126e337373ee56f782be7e0916"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a4\\pair-3.json",
+          "bytes": 27775,
+          "sha256": "e027dd1dc8f5e19ecbb448bdf5803b6ea9b3c967155b59a0b78862f43f12c19d"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a4\\pair-4.json",
+          "bytes": 27774,
+          "sha256": "880ee44963ac7c6ca54d944ed063a4db72d1078a9f108e5d01075d49d4868e7f"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a4\\pair-5.json",
+          "bytes": 27774,
+          "sha256": "882a2cab0c9038b06f38a0fa325ae17c317db07531a1212ac74503df4abebc1f"
+        }
+      ]
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f2000-20261211-a5",
+      "profile": "Branch-N0-f2000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "all_pair_primaries_equal": true,
+      "formats": {
+        "legacy": {
+          "job_wall_seconds": 10.960527386981994,
+          "native_probe_wall_seconds": 6.378411919,
+          "physical_native_files": 9,
+          "physical_native_bytes": 1002424,
+          "physical_job_files": 39,
+          "physical_job_bytes": 1126249,
+          "samples_per_full_job_second": 1824.8209501082522,
+          "cpu_seconds": 6.71,
+          "peak_rss_bytes": 63594496,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 1032192
+        },
+        "nmrec": {
+          "job_wall_seconds": 11.416849486995488,
+          "native_probe_wall_seconds": 6.497333867,
+          "physical_native_files": 10,
+          "physical_native_bytes": 533142,
+          "physical_job_files": 40,
+          "physical_job_bytes": 657491,
+          "samples_per_full_job_second": 1751.8843550300282,
+          "cpu_seconds": 6.82,
+          "peak_rss_bytes": 67764224,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 3252224,
+          "container_categories_median": {
+            "trace": {
+              "records": 18,
+              "raw_payload_bytes": 3280164,
+              "stored_bytes": 368164,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "events": {
+              "records": 4,
+              "raw_payload_bytes": 320,
+              "stored_bytes": 642,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "model_objects": {
+              "records": 2,
+              "raw_payload_bytes": 2211,
+              "stored_bytes": 2379,
+              "logical_members": 2,
+              "logical_member_bytes": 1773
+            },
+            "snapshots": {
+              "records": 0,
+              "raw_payload_bytes": 0,
+              "stored_bytes": 0,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "metadata": {
+              "records": 13,
+              "raw_payload_bytes": 14618,
+              "stored_bytes": 6309,
+              "logical_members": 2,
+              "logical_member_bytes": 6864
+            },
+            "container_framing": {
+              "records": 1,
+              "raw_payload_bytes": 16,
+              "stored_bytes": 108,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            }
+          }
+        }
+      },
+      "median_new_over_legacy": 1.0416332247438638,
+      "within_5_percent": true,
+      "full_job_space_reduction_percent": 41.62116903100469,
+      "full_job_file_count_change": 1,
+      "evidence": [
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a5\\readback.json",
+          "bytes": 877,
+          "sha256": "cc858e5a7c64fd472e9cf5ddf30e762f4ed2f2b90e9bf054eea849747752f922"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a5\\terminal.json",
+          "bytes": 575,
+          "sha256": "c87e4a3f94760a082c050544e0eea10ccd3a7adf7412a41b22933ed489a31b43"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a5\\pair-1.json",
+          "bytes": 27775,
+          "sha256": "1ae5b1e36009fd7d2dbd3f04aead15c34f09fc2bfa654aec5b5d50907e2ce21c"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a5\\pair-2.json",
+          "bytes": 27775,
+          "sha256": "d239a4a1d792178e55045c9291bba7a37caad225fe0b37408f4a75c8d32d3f93"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a5\\pair-3.json",
+          "bytes": 27776,
+          "sha256": "9f15abae346dc38997c06bda436adca90feb906d1a876897d9d88f99390fc3cd"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a5\\pair-4.json",
+          "bytes": 27776,
+          "sha256": "5fe1076f77f525bf63d8037872e36a257286bd82ff5716feef61c1407952ebb3"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f2000-20261211-a5\\pair-5.json",
+          "bytes": 27779,
+          "sha256": "e58727e679f1ec4282792062050866e8742ef98de06866cdab5499cce0b715fc"
+        }
+      ]
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f20000-20261211-a5",
+      "profile": "Branch-N0-f20000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "all_pair_primaries_equal": true,
+      "formats": {
+        "legacy": {
+          "job_wall_seconds": 69.7577661126852,
+          "native_probe_wall_seconds": 63.489520044,
+          "physical_native_files": 9,
+          "physical_native_bytes": 8591897,
+          "physical_job_files": 39,
+          "physical_job_bytes": 8715740,
+          "samples_per_full_job_second": 2867.078622857886,
+          "cpu_seconds": 53.86,
+          "peak_rss_bytes": 81920000,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 8630272
+        },
+        "nmrec": {
+          "job_wall_seconds": 73.88661866821349,
+          "native_probe_wall_seconds": 65.22289979,
+          "physical_native_files": 10,
+          "physical_native_bytes": 4578078,
+          "physical_job_files": 40,
+          "physical_job_bytes": 4702451,
+          "samples_per_full_job_second": 2706.8636189470362,
+          "cpu_seconds": 55.47,
+          "peak_rss_bytes": 85221376,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 7299072,
+          "container_categories_median": {
+            "trace": {
+              "records": 44,
+              "raw_payload_bytes": 32800164,
+              "stored_bytes": 4412596,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "events": {
+              "records": 4,
+              "raw_payload_bytes": 320,
+              "stored_bytes": 642,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "model_objects": {
+              "records": 2,
+              "raw_payload_bytes": 2214,
+              "stored_bytes": 2382,
+              "logical_members": 2,
+              "logical_member_bytes": 1776
+            },
+            "snapshots": {
+              "records": 0,
+              "raw_payload_bytes": 0,
+              "stored_bytes": 0,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "metadata": {
+              "records": 13,
+              "raw_payload_bytes": 14676,
+              "stored_bytes": 6328,
+              "logical_members": 2,
+              "logical_member_bytes": 6889
+            },
+            "container_framing": {
+              "records": 1,
+              "raw_payload_bytes": 16,
+              "stored_bytes": 108,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            }
+          }
+        }
+      },
+      "median_new_over_legacy": 1.0591884285522937,
+      "within_5_percent": false,
+      "full_job_space_reduction_percent": 46.04645159217691,
+      "full_job_file_count_change": 1,
+      "evidence": [
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a5\\readback.json",
+          "bytes": 877,
+          "sha256": "b12307b3f25f13070c797a61a942a1faf13cb6cfd583d4faf613d80ce7b9c497"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a5\\terminal.json",
+          "bytes": 574,
+          "sha256": "381592f4a639795ac2208138d4bc8b88c0c70c8fb0f52c255858c6e4b31cb4cf"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a5\\pair-1.json",
+          "bytes": 27852,
+          "sha256": "e2a6de347ba604ec346f9de6547e72a6350dc8b7c76e461b3590a3e0e4a7fc16"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a5\\pair-2.json",
+          "bytes": 27850,
+          "sha256": "92e850c69fcc3ec6edd2a26b9c7395b4c22cefcd352c82501bd6b37653c4cc54"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a5\\pair-3.json",
+          "bytes": 27851,
+          "sha256": "dfdb6e9cc92837618c6cd29fdb1ad9476c1cf79919253e069e365ffa2bd651aa"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a5\\pair-4.json",
+          "bytes": 27851,
+          "sha256": "0cc44809cf750edae84bd8c755905bd117c78a7c4fcf4a3ca5ba63c7004545d6"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a5\\pair-5.json",
+          "bytes": 27850,
+          "sha256": "f63a155df4189311f6f3cb61fa5061d235f153829f00f9edf1a647aa8b499fce"
+        }
+      ]
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f20000-20261211-a6",
+      "profile": "Branch-N0-f20000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "all_pair_primaries_equal": true,
+      "formats": {
+        "legacy": {
+          "job_wall_seconds": 69.65712034702301,
+          "native_probe_wall_seconds": 63.351647097,
+          "physical_native_files": 9,
+          "physical_native_bytes": 8591897,
+          "physical_job_files": 39,
+          "physical_job_bytes": 8715741,
+          "samples_per_full_job_second": 2871.221190362452,
+          "cpu_seconds": 53.94,
+          "peak_rss_bytes": 81793024,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 8630272
+        },
+        "nmrec": {
+          "job_wall_seconds": 72.8673123284243,
+          "native_probe_wall_seconds": 65.563029073,
+          "physical_native_files": 10,
+          "physical_native_bytes": 4578078,
+          "physical_job_files": 40,
+          "physical_job_bytes": 4702451,
+          "samples_per_full_job_second": 2744.7286527951574,
+          "cpu_seconds": 55.76,
+          "peak_rss_bytes": 85106688,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 7303168,
+          "container_categories_median": {
+            "trace": {
+              "records": 44,
+              "raw_payload_bytes": 32800164,
+              "stored_bytes": 4412596,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "events": {
+              "records": 4,
+              "raw_payload_bytes": 320,
+              "stored_bytes": 642,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "model_objects": {
+              "records": 2,
+              "raw_payload_bytes": 2214,
+              "stored_bytes": 2382,
+              "logical_members": 2,
+              "logical_member_bytes": 1776
+            },
+            "snapshots": {
+              "records": 0,
+              "raw_payload_bytes": 0,
+              "stored_bytes": 0,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "metadata": {
+              "records": 13,
+              "raw_payload_bytes": 14676,
+              "stored_bytes": 6328,
+              "logical_members": 2,
+              "logical_member_bytes": 6889
+            },
+            "container_framing": {
+              "records": 1,
+              "raw_payload_bytes": 16,
+              "stored_bytes": 108,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            }
+          }
+        }
+      },
+      "median_new_over_legacy": 1.0460856257825262,
+      "within_5_percent": true,
+      "full_job_space_reduction_percent": 46.04645778253392,
+      "full_job_file_count_change": 1,
+      "evidence": [
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a6\\readback.json",
+          "bytes": 877,
+          "sha256": "17454c55034caee78ebd21c3c0a8e9043f7a0421a6b7a55a85c6be8f80e7efdc"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a6\\terminal.json",
+          "bytes": 573,
+          "sha256": "e730b9c4c0e4315c8c16fc3d7c7d0401079081998729400320300a49fdb0c473"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a6\\pair-1.json",
+          "bytes": 27853,
+          "sha256": "37935b7c738b64ce60f30dbb4d480405e2983cb6146975af850e08865bad904a"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a6\\pair-2.json",
+          "bytes": 27854,
+          "sha256": "251fa0ee05b24d0332e995e3859c98137b7709dbc11c634a35cbbfd3d0626225"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a6\\pair-3.json",
+          "bytes": 27851,
+          "sha256": "936a8d405ea4edace6f0a56f7e0aa99cfc1edb163d26dd17a1fc78cad8280412"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a6\\pair-4.json",
+          "bytes": 27851,
+          "sha256": "c2a69da412c487efbad3dbca2a682ff9bda2ff97bc8c8102fd4b835c3b54fd67"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Branch-N0-f20000-20261211-a6\\pair-5.json",
+          "bytes": 27850,
+          "sha256": "3a1e852f2fbd8e306ef128920921fb69208f2d74f7df50e055effc41b898316f"
+        }
+      ]
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N0-f2000-20261211-a4",
+      "profile": "Classic-N0-f2000",
+      "storage": "local",
+      "pairs": 5,
+      "native_jobs": 10,
+      "all_pair_primaries_equal": true,
+      "formats": {
+        "legacy": {
+          "job_wall_seconds": 18.064940912183374,
+          "native_probe_wall_seconds": 13.249670054,
+          "physical_native_files": 9,
+          "physical_native_bytes": 2678389,
+          "physical_job_files": 39,
+          "physical_job_bytes": 2802281,
+          "samples_per_full_job_second": 1107.1721793737452,
+          "cpu_seconds": 12.459999999999999,
+          "peak_rss_bytes": 65933312,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 2711552
+        },
+        "nmrec": {
+          "job_wall_seconds": 18.601930029224604,
+          "native_probe_wall_seconds": 13.421871459,
+          "physical_native_files": 10,
+          "physical_native_bytes": 851975,
+          "physical_job_files": 40,
+          "physical_job_bytes": 976389,
+          "samples_per_full_job_second": 1075.2110113615836,
+          "cpu_seconds": 12.62,
+          "peak_rss_bytes": 69681152,
+          "kernel_read_bytes": 0,
+          "kernel_write_bytes": 3571712,
+          "container_categories_median": {
+            "trace": {
+              "records": 18,
+              "raw_payload_bytes": 3760188,
+              "stored_bytes": 387485,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "events": {
+              "records": 4,
+              "raw_payload_bytes": 320,
+              "stored_bytes": 642,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "model_objects": {
+              "records": 2,
+              "raw_payload_bytes": 2212,
+              "stored_bytes": 2380,
+              "logical_members": 2,
+              "logical_member_bytes": 1774
+            },
+            "snapshots": {
+              "records": 0,
+              "raw_payload_bytes": 0,
+              "stored_bytes": 0,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            },
+            "metadata": {
+              "records": 13,
+              "raw_payload_bytes": 14965,
+              "stored_bytes": 6334,
+              "logical_members": 2,
+              "logical_member_bytes": 6925
+            },
+            "container_framing": {
+              "records": 1,
+              "raw_payload_bytes": 16,
+              "stored_bytes": 108,
+              "logical_members": 0,
+              "logical_member_bytes": 0
+            }
+          }
+        }
+      },
+      "median_new_over_legacy": 1.0297254842765122,
+      "within_5_percent": true,
+      "full_job_space_reduction_percent": 65.15734860279893,
+      "full_job_file_count_change": 1,
+      "evidence": [
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Classic-N0-f2000-20261211-a4\\readback.json",
+          "bytes": 877,
+          "sha256": "b2712857b498c62e03e7f231ccdf8d5724ef3b7d0a2b25d76303c0c894bb9c5e"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Classic-N0-f2000-20261211-a4\\terminal.json",
+          "bytes": 576,
+          "sha256": "a9cf0d76915fa411c4439149e864f3e7947224367d6fa8e3d37d26c8015dfb4b"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Classic-N0-f2000-20261211-a4\\pair-1.json",
+          "bytes": 28032,
+          "sha256": "fbc295268ce90172e5bf683229436af2764804ed0d4abf86595c3ef61770cf92"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Classic-N0-f2000-20261211-a4\\pair-2.json",
+          "bytes": 28029,
+          "sha256": "e712c4dac4840a84f86c8e17c54da74a62e2c1ccb8bda70f96042f2f6b7b2dde"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Classic-N0-f2000-20261211-a4\\pair-3.json",
+          "bytes": 28032,
+          "sha256": "92fb31b6e6f7d49ffb6c5757ebda79782d6b7abd923c99d7c22e2d1e6b18c989"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Classic-N0-f2000-20261211-a4\\pair-4.json",
+          "bytes": 28037,
+          "sha256": "c4d76eb39bc53d1b383aff2505923dee90dde38500a29cb19619e863a036b3cd"
+        },
+        {
+          "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\performance-readbacks-past-a1\\Recording-Perf-local-Classic-N0-f2000-20261211-a4\\pair-5.json",
+          "bytes": 28030,
+          "sha256": "aa51aa5e432ca1c43e6acf42f7a5aa44a8bea2874b265c5965bcf8b9f7b2fb86"
+        }
+      ]
+    }
+  ],
+  "native_jobs": 50,
+  "all_source_profiles": "Previous a4/a5/a6 technical revisions, not final SDK-f4/a7 acceptance",
+  "limitations": [
+    "Single-observation profiles have one more physical file with nmrec; this does not prove the required many-observation file-count reduction.",
+    "Model-object wire payloads are already compressed serialized objects; these figures do not measure expanded native XML deduplication.",
+    "Peak RSS and OS IO cover the native main process/threads before capture ACK; Python overhead and late teardown are excluded. Kernel IO is not SMB network-traffic measurement.",
+    "All five series are local; SMB and the full final sixteen-profile matrix remain outstanding."
+  ],
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

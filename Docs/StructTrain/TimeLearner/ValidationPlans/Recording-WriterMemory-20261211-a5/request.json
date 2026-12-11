@@ -1,0 +1,28 @@
+{
+  "job_id": "Recording-WriterMemory-20261211-a5",
+  "source": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f3/source",
+  "sdk_root": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f3",
+  "source_commit": "e04bf2517676bcff0c43dc44084bf47327ba1a5a",
+  "private_sdk": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk",
+  "compiler_path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/bin/x86_64-linux-gnu-g++-11",
+  "tools": {
+    "/usr/bin/cmake": "fd22547781b64bb2db04370970b93db1f3fada1e41e60873b015ee0747009fc0",
+    "/usr/bin/make": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db",
+    "/usr/bin/ctest": "5907669b8851c24b629db2cba4be3968285734c53bbeb204ad67d7cfaf14a901",
+    "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/bin/x86_64-linux-gnu-g++-11": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0",
+    "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+    "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/bin/x86_64-linux-gnu-gcc-11": "821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89"
+  },
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "controls": {
+    "driver.py": "1a249b1089e7095b7704c05e4f83e212502e86c282620074db3c9a48db4c5a4e",
+    "native-enospc.py": "9ab80bd6a103defe896c79ce205176facea2247d7b70b84fa61ede0f88385d7b",
+    "python-enospc.py": "336752fa720736924ce06a1581d2b4316bc0f21a08ae0923da1b805edcfcd97b"
+  }
+}
