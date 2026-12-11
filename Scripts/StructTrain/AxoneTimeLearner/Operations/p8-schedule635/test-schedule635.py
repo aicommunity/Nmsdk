@@ -18,7 +18,7 @@ def worker():
         ast.parse(raw)
     suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p8_interleaved_schedule_reading'])
     result=unittest.TextTestRunner(verbosity=2).run(suite)
-    record=dict(complete=result.wasSuccessful(),tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),metadata_only=True,models_executed=False,new_reservations_created=False,whole_archive_scientific_acceptance=False,sealer_source_AST_checked=True)
+    record=dict(complete=result.wasSuccessful(),tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),metadata_only=True,models_executed=False,new_reservations_created=False,whole_archive_scientific_acceptance=False,schedule_sources_AST_checked=True)
     (OUT/'verification.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
     return 0 if result.wasSuccessful() else 1
 if __name__=='__main__':
