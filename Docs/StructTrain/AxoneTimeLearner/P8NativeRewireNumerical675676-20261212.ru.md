@@ -34,3 +34,6 @@
 
 678 проверил все367пар source/copy, но закрылся до reserve: для RR фактический код arbor_interleaved_attachment_failed, для seq arbor_sequence_controller_attachment_failed. Оба старых study имеют пустой training_report и только case/initial-fingerprints.679 сохраняет точную классификацию каждого расписания; отказ678 retained Attempts/p8-refusal678. Ни claims, ни tickets в677/678 не создавались.
 
+
+679 repeat admission PASSED: all367actual source/copy files verified; exact seq/RR preTrain error codes retained;10fault controls rejected; twoNEW8GiB tickets in unchanged96GiB pool, claims unconsumed. Parent1460 FT134415034541529275→134415034634438884,natural0/valid/allclosed/noforce9.325s. Actual configs -679.json raw81061/81138B published with exactGit blob checks; Attempts/p8-pair679. Full13-source repaired dispatcher/guard680 Stage+ValidateOnly passed, but Register SSH connection timed out. Task680 execution/registration UNKNOWN, not accepted; read actual Windows task/job state on restored link before registering again. New pair Native has not been observed/claimed; no old scientific restart authorized by observation loss. See P8RewiredR2Admission679-20261212.ru.md. FullP8/P7/goal remain open.
+
