@@ -10,6 +10,7 @@ import io
 import json
 import math
 from pathlib import Path
+from .composite_primary import decode_primary_blob, PRIMARY_ZLIB_ENCODING
 
 
 def require(value, reason):
@@ -20,7 +21,15 @@ def require(value, reason):
 class JSONStream:
     def __init__(self, stream, maximum_value_bytes):
         self.stream=stream;self.maximum=maximum_value_bytes;self.buffer='';self.eof=False
-        self.sha=hashlib.sha256();self.bytes=0;self.decoder=json.JSONDecoder()
+        self.sha=hashlib.sha256();self.bytes=0;self.decoder=json.JSONDecoder(object_pairs_hook=self.unique_pairs)
+
+    @staticmethod
+    def unique_pairs(pairs):
+        result={}
+        for key,value in pairs:
+            require(key not in result,'passive_payload_duplicate_or_invalid_key')
+            result[key]=value
+        return result
 
     def more(self):
         raw=self.stream.read(1024*1024)
@@ -45,6 +54,7 @@ class JSONStream:
         while True:
             try:
                 result,end=self.decoder.raw_decode(self.buffer)
+                require(end<=self.maximum,'passive_payload_value_ceiling')
                 self.buffer=self.buffer[end:]
                 return result
             except json.JSONDecodeError:
@@ -72,9 +82,10 @@ def _near(actual, expected):
 
 
 def audit_payload(path, trials, channels, *, frames_per_trial=30001, maximum_file_bytes=24*1024**3,
-                  maximum_value_bytes=32*1024**2, monitor=lambda:None):
+                  maximum_value_bytes=32*1024**2, compressed=False, monitor=lambda:None):
     require(type(trials) is int and trials>0 and channels in (1,4) and frames_per_trial>10,
             'passive_payload_declared_shape')
+    require(type(compressed) is bool,'passive_payload_transport_mode')
     path=Path(path);before=path.stat()
     require(path.is_file() and not path.is_symlink() and 0<before.st_size<=maximum_file_bytes,
             'passive_payload_file_ceiling_or_empty')
@@ -85,16 +96,23 @@ def audit_payload(path, trials, channels, *, frames_per_trial=30001, maximum_fil
             require(field in ('kind','valid_training_archive','primary_blobs'),'passive_payload_unknown_field')
             fields.add(field)
             if field=='kind':
-                require(reader.value()=='passive_raw_payload_memory_benchmark','passive_payload_wrong_kind')
+                expected='passive_raw_payload_compressed_memory_benchmark' if compressed else 'passive_raw_payload_memory_benchmark'
+                require(reader.value()==expected,'passive_payload_wrong_kind')
             elif field=='valid_training_archive':
                 require(reader.value() is False,'passive_payload_cannot_be_training_archive')
             else:
                 for sha in reader.members():
                     monitor();encoded=reader.value()
-                    require(len(sha)==64 and all(c in '0123456789abcdef' for c in sha) and type(encoded) is str,
+                    require(len(sha)==64 and all(c in '0123456789abcdef' for c in sha),
                             'passive_payload_blob_identity')
-                    require(len(encoded)<=maximum_value_bytes,'passive_payload_blob_ceiling')
-                    raw=base64.b64decode(encoded,validate=True)
+                    if compressed:
+                        require(type(encoded) is dict and encoded.get('encoding')==PRIMARY_ZLIB_ENCODING,
+                                'passive_payload_compressed_blob_required')
+                        raw=decode_primary_blob(encoded,maximum_value_bytes)
+                    else:
+                        require(type(encoded) is str,'passive_payload_blob_identity')
+                        require(len(encoded)<=maximum_value_bytes,'passive_payload_blob_ceiling')
+                        raw=base64.b64decode(encoded,validate=True)
                     require(hashlib.sha256(raw).hexdigest()==sha,'passive_payload_blob_sha256')
                     table=csv.reader(io.TextIOWrapper(io.BytesIO(raw),encoding='ascii',newline=''))
                     require(next(table,None)==['time','stimulus']+['soma'+str(c) for c in range(channels)],
@@ -124,6 +142,7 @@ def audit_payload(path, trials, channels, *, frames_per_trial=30001, maximum_fil
     return dict(kind='dendr_timelearner2_synthetic_payload_full_stream_audit',schema_version=1,
                 trials=trials,channels=channels,frames=counts,potential_values=counts*channels,
                 bytes=reader.bytes,sha256=reader.sha.hexdigest(),raw_primary_bytes=raw_bytes,
+                primary_encoding=PRIMARY_ZLIB_ENCODING if compressed else 'base64',
                 all_blob_hashes_checked=True,all_synthetic_rows_and_channels_checked=True,
                 synthetic_rounding_comparison_maximum_ULPs=8,valid_training_archive=False,
                 scientific_model_export_qualified=False,native_model_calls=0)

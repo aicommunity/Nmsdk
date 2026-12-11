@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import zlib
 from Scripts.StructTrain.TimeLearner.dendr_passive_payload_audit import audit_payload
 
 
@@ -54,6 +55,42 @@ class PassivePayloadAudit(unittest.TestCase):
             with self.assertRaises(ValueError):audit_payload(p,2,1,frames_per_trial=12)
             self.fixture(p)
             with self.assertRaisesRegex(ValueError,'ceiling'):audit_payload(p,2,1,frames_per_trial=12,maximum_value_bytes=4)
+
+    def compressed_fixture(self,path,channels=1):
+        doc=self.fixture(path,channels);doc['kind']='passive_raw_payload_compressed_memory_benchmark'
+        for sha,encoded in doc['primary_blobs'].items():
+            raw=base64.b64decode(encoded);packed=zlib.compress(raw,1)
+            doc['primary_blobs'][sha]=dict(bytes=len(raw),encoding='zlib-rfc1950-base64-v1',
+                encoded_bytes=len(packed),base64=base64.b64encode(packed).decode())
+        path.write_text(json.dumps(doc));return doc
+
+    def test_compressed_all_rows_one_and_four_channels_and_explicit_mode(self):
+        with tempfile.TemporaryDirectory() as d:
+            for channels in (1,4):
+                p=Path(d)/str(channels);self.compressed_fixture(p,channels)
+                result=audit_payload(p,2,channels,frames_per_trial=12,compressed=True)
+                self.assertEqual(result['potential_values'],24*channels)
+                self.assertEqual(result['primary_encoding'],'zlib-rfc1950-base64-v1')
+                with self.assertRaises(ValueError):audit_payload(p,2,channels,frames_per_trial=12)
+
+    def test_compressed_rehashed_wrong_potential_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'data';doc=self.compressed_fixture(p);key=next(iter(doc['primary_blobs']))
+            value=doc['primary_blobs'].pop(key);raw=zlib.decompress(base64.b64decode(value['base64']))
+            raw=raw.replace(b'0,0,0\n',b'0,0,7\n',1);packed=zlib.compress(raw,1)
+            doc['primary_blobs'][hashlib.sha256(raw).hexdigest()]={**value,'bytes':len(raw),
+                'encoded_bytes':len(packed),'base64':base64.b64encode(packed).decode()}
+            p.write_text(json.dumps(doc))
+            with self.assertRaisesRegex(ValueError,'potential'):audit_payload(p,2,1,frames_per_trial=12,compressed=True)
+
+    def test_compressed_inner_duplicate_fields_and_stream_tail_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'data';doc=self.compressed_fixture(p)
+            text=p.read_text();p.write_text(text.replace('"encoded_bytes":','"bytes":1,"encoded_bytes":',1))
+            with self.assertRaisesRegex(ValueError,'duplicate'):audit_payload(p,2,1,frames_per_trial=12,compressed=True)
+            value=next(iter(doc['primary_blobs'].values()));packed=base64.b64decode(value['base64'])+b'garbage'
+            value.update(encoded_bytes=len(packed),base64=base64.b64encode(packed).decode());p.write_text(json.dumps(doc))
+            with self.assertRaises(ValueError):audit_payload(p,2,1,frames_per_trial=12,compressed=True)
 
 
 if __name__=='__main__':unittest.main()
