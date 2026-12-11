@@ -251,7 +251,9 @@ def qualification_worker(ctx,support,p):
         rows=admitted_cases(ctx,support,p,root,require_unstarted=True)
         controls=qualify(ctx,support,p,rows)
         state.update(complete=True,producer_root=own['root_commit'],producer_bin=own['bin_commit'],
-            controls=controls,models_executed=False,production_dispatch_admitted=False)
+            controls=controls,models_executed=False,production_dispatch_admitted=False,
+            critical_source_records={r['name']:support.record(ctx.own/r['name']) for r in own['files']
+                if r['name'] not in (ctx.entry.name,'Register-AxoneOwnedPipeline.ps1')})
     except Exception:state['error']=traceback.format_exc()
     state['finished']=True;support.save(ctx.out/'verification.json',state);return 0 if state['complete'] else 1
 
@@ -347,6 +349,9 @@ def dispatch_worker(ctx,support,p):
             qualified['controls']['actual_configurations_read']==10 and
             len(qualified['controls']['semantic_faults_rejected'])==13 and support.natural(qualified_owner),
             'closed_actual_new_dispatch_semantics_qualification')
+        need(len(qualified['critical_source_records'])==10 and
+            all(support.record(ctx.own/name)==record for name,record in qualified['critical_source_records'].items()),
+            'same_actual_qualified_dispatch_case_and_guard_code')
         runtime(ctx,support,root);previous=existing_actors(ctx,support)
         primary=D/'Cohorts/p8-local-ten597-aqua3060-01' if ctx.node=='AQUA3060' else ctx.out/'cases'
         primary.mkdir(parents=True,exist_ok=False)
