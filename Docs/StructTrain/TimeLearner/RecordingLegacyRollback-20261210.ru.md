@@ -33,4 +33,4 @@ CSV/JSON и closure файлов. Он не выдумывает binary counters
 distinct attempt identity и изменение CSV), recording_recognition_reader
 (фактический C++ envelope decoder/BeginJobRecording и отсутствие binary files).
 Последующий native A/B должен дополнительно сравнить unwrapped legacy,
-explicit legacy и nmrec на одном подписанном inner job. Default ещё не меняется.
+explicit legacy и nmrec на одном подписанном inner job. Новый preparer принят как стандарт новых заданий нового runner; прежний prepare и bare jobs сохраняют legacy. См. RecordingNewRunnerRelease-20261211.ru.md.

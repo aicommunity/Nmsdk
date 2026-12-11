@@ -716,3 +716,14 @@ Jump Main released and whole unit closed. An intermediate local run passed
 assertions but changed source before final snapshot and was not accepted.
 Last ClassicN1-f20000-a10 runs independently; all accepted prior profiles remain
 bound to their original source identities. C++/writer/physics are unchanged.
+
+Final performance: all16profiles/80pairs/160nativejobs accepted, max slowdown4.28093%.
+Replacement a11 includes exact two-read/strict pair5 recovery, preserving original
+failure. Data4 performance metadata: threeobjects103522bytes,146files restored
+exact and80pairs revalidated. Wholejob filesizes reduced41.6169..77.2895%;
+Probe model snapshots grew0.535..1.673%, reported separately from Train/PostTune
+exact-object savings. Allgroups closed/Main+volume released.
+Four child target/develop noff merges published and remote SHAs verified; Root
+7d739a1c pins accepted gitlinks. All three unchanged gitlinks fetched from origin.
+Final source qualification/acceptance/new-preparer default docs prepared; Root
+noff publication and final ref readback remain the release operation.

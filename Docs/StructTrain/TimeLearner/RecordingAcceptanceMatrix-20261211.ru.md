@@ -1,34 +1,29 @@
-# R1–R4: рабочая таблица приёмки на 11.12.2026
+# R1–R4: таблица приёмки выпуска 11.12.2026
 
-Основание: [план R0–R4](NeuroModelerRecordingReductionPlan-20261206.ru.md) и
-[реестр sinks](RecordingSinkRegistry-20261207.ru.md). Это рабочая таблица,
-не финальный акт. Историческая успешная квитанция не заменяет проверку последнего
-замыкания кода. Полная приёмка, rollout и интеграция пока не выполнены.
+Функциональный объём принят: 20/20 требований проверок закрыты. Пункт Git-выпуска связывается с опубликованным Root merge, содержащим этот акт, и readback origin refs. Подробные source identities, test IDs, counts и границы доказательства — в квитанциях; перекрывающиеся наборы не суммируются.
 
-| Требование | Фактическое доказательство | Что ещё необходимо |
+| Требование | Фактическая приёмка и границы | Доказательство |
 |---|---|---|
-| Изоляция, согласованное замыкание | Linux SDK-f4 / Native-f3: Root36d5ec2a, Pulse03a8821; exact closure в RecordingLinuxNativeValidation-20261211-v3.json | Windows SDK-a12 Release/O2 и native33 пройдены; Jump12 actual Python158 пройден. Отдельный Windows native20 исполняется; свежие target refs перед интеграцией |
-| Wire/API, explicit session, отдельный status | RecordingWireApi-20261207.ru.md; общий Rdk Recording, проверочные C++ binaries и Python fixtures | RecordingWireSourceQualification-v1: все 20 записанных Rdk wire/contract files побайтно совпадают с выполненными Linux13 contracts. Actual JumpCross-a1: обе стороны C++/Python, history140001 и signed-zero bits проверены; RecordingCrossLanguageJumpValidation-v1. Четыре изменённых producer/transaction файла принимаются отдельно |
-| Legacy jobs и явная оболочка | RecordingPythonProofValidation-20261211-v14.json: 158 actual tests, no failures/errors/skips; старые inner signatures сохраняются | На Jump12 повторены 158/158 (RecordingPythonJumpValidation-v1), без skips/errors; rollout только для новых preparers нового runner |
-| Mandatory trace без skip/average | Pre-text capture digests реальных producer A/B и many-observation A/B совпадают | Закончить все 16 performance profiles; SMB-a9 high-rate отказал по полноте OS metrics, seven remaining profiles запущены a10 после capture-ready fix |
-| IEEE754 bits, integers, Unicode, широкие строки, строгий prefix | Wire fixtures и test_recording_foundation / session / recognition conversion | Финальная сводка точного покрытого набора, без засчитывания отсутствующих fixtures |
-| Ограниченная память writer | RecordingWriterMemoryValidation-20261211-v1.json: VmHWM delta 4218880 / 7458816 / 6402048 bytes, включая codec/readback | Указать отдельно память native import/export и Python analysis; не выдавать её за buffer writer |
-| IO errors и publication deny | RecordingWriterMemoryValidation: actual EACCES/ENOSPC; RecordingSMBFaultValidation: short write, slow, close failure | Не выдавать client fault injection на CIFS за физический обрыв общей сети |
-| Train, Probe, Calibration, Evaluate, PostTune | RecordingProducersValidation-v1, RecordingData4Restore-v1, SourceInputValidation-v1; реальные native jobs | Windows native33 пройден; отдельный native20 исполняется |
-| Controller events и адресная диагностика | NativeRecordingController и NativeRecordingDiagnostics в Linux native33; новый owner обходит legacy debug ветви | Финальная сводка policy→sink bindings |
-| Recognition streaming и LT | Vector/stream raw-bit digest, calibration/PostTune parity; actual LT plots после Data4 restore | Не обозначать отсутствующие LT legacy CSV как ноль или измеренный канал |
-| UStatistic shared/standalone, Double/Int, shape/reset | NativeRecordingStatistic SharedDoubleIntShapeResetAndFailureBoundary и StandaloneSessionsCloseAfterReset прошли на Linux | Windows native33 пройден; сверить финальную сводку |
-| Model transport и exact SHA object reuse | NativeArchive Factored/Packed Classic/Branch: 4 actual tests; RecordingModelStorageAccounting-v1 на реальных Train/PostTune | RecordingModelAnatomyValidation-v1 отдельно считает native XML/identity/private derived images/caches/nested sources в четырёх реальных inputs. Это canonical projection, не producer raw storage; пересекающиеся категории не складываются |
-| Малые observations и число физических файлов | RecordingManyObservationsValidation-v1: 100 trials/job, 35100 samples/job, 108→11 native files; raw samples и physics совпали | Не обобщать этот native-subtree ratio на весь job или на single-trial profiles |
-| История проекта | RecordingProjectHistoryValidation-v1: 3 logical save points, 10 files→6 unique contents, exact restore и атрибуты History.xml | GUI SaveProject не исполнялся; runtime-история не заменялась последним состоянием |
-| Явный materialize/CSV export | production recording_materialize / recording_export и Python regressions | Финальная cross-reference фактических IDs и limits |
-| Миграция native probe CSV, recognition1/2, UStatistic | Converter dry-run/hash/roundtrip tests; RecordingLegacyMigrationValidation-v2: 14 actual conversions, published restore и plots | Перечислить UStatistic layouts и actual fixture IDs; неизвестные диалекты остаются R0 |
-| Закреплённый крупный supported corpus | RecordingHistoricalData4Validation-v1: 600 conversions / 2160600 samples; RecordingHistoricalVisualValidation-v1: 6 reviewed images | Сохранить 596 valid / 4 invalid; графики не дают новый scientific verdict |
-| Неподдержанный исторический BranchDynamics | W04 сохранён и восстановлен через R0, exact bytes; не объявлен поддержанным CSV dialect | Включить существующую квитанцию R0 в финальную сводку |
-| Пять alternating A/B pairs local и SMB | Performance-a8: 8local-a8 и первыйSMB-a9:9/16 прошли предел 5%; actual owned cgroup следующего профиля жив | Все 16 profiles / 160 native jobs, CPU/RSS/IO/bytes/files и раздельные коэффициенты; полный readback |
-| Default и rollback | Bare legacy jobs сохраняют прежний путь; recording_prepare --legacy создаёт новую явную попытку | Финальный default новых preparers разрешён только после всех correctness/performance/archive gates |
-| Публикация Git и окончательное замыкание | Feature branches опубликованы; крупные inputs заменены Data4 refs; hooks сохранены | No-ff merges сабмодулей и Root, push dendr_timelearner, согласованный develop sync, проверка доступности всех gitlinks |
+| Изоляция и замыкание | Полные SDK Linux/Windows; все child merges сохраняют trees | [RecordingReleaseSourceQualification-20261211-v1.json](RecordingReleaseSourceQualification-20261211-v1.json) |
+| Wire/API и отдельный status | Little-endian typed nmrec-v1, lifecycle, seqno/hash/terminal; strict/prefix | [RecordingWireApi-20261207.ru.md](RecordingWireApi-20261207.ru.md) |
+| Legacy и capabilities | Прежние inner signatures; wrapper/capability отказ до calculation | [RecordingOpenHandleIdentityValidation-20261211-v1.json](RecordingOpenHandleIdentityValidation-20261211-v1.json) |
+| Mandatory raw capture | Никакого skip/average; pre-text bit digests всех 80 пар равны | [RecordingPerformanceValidation-20261211-v1.json](RecordingPerformanceValidation-20261211-v1.json) |
+| Bits/целые/Unicode/wide/prefix | Portable13 и actual cross-language Jump; специальные значения не превращают scientific invalid в valid | [RecordingCrossLanguageJumpValidation-20261211-v1.json](RecordingCrossLanguageJumpValidation-20261211-v1.json) |
+| Память writer | VmHWM delta 4218880/7458816/6402048 <=8MiB, включая codec/readback | [RecordingWriterMemoryValidation-20261211-v1.json](RecordingWriterMemoryValidation-20261211-v1.json) |
+| IO и publication deny | Фактические EACCES/ENOSPC; real CIFS slow/short/close/EIO; client injection, не отключение сети | [RecordingSMBFaultValidation-20261211-v1.json](RecordingSMBFaultValidation-20261211-v1.json) |
+| Train/Probe/Calibration/Evaluate/PostTune | Реальные A/B producers8, source-input4, calibration4; Linux33/Windows33+20 | [RecordingProducersData4Validation-20261211-v1.json](RecordingProducersData4Validation-20261211-v1.json) |
+| Controller и диагностика | NativeRecordingController и NativeRecordingDiagnostics; фактические clocks и quotas | [RecordingLinuxNativeValidation-20261211-v3.json](RecordingLinuxNativeValidation-20261211-v3.json) |
+| Recognition streaming/LT | Vector/stream cursor, exact history segments, masks; actual LT plots reviewed | [RecordingData4Restore-20261211-v1.json](RecordingData4Restore-20261211-v1.json) |
+| UStatistic | Double/Int shape/reset, standalone/shared, incompatible raw settings rejected | [RecordingWindowsNativeValidation-20261211-v3.json](RecordingWindowsNativeValidation-20261211-v3.json) |
+| Модельные объекты | Четыре Factored/Packed Classic/Branch cases; точные SHA reuse; anatomy отдельно | [RecordingModelStorageAccounting-20261211-v1.json](RecordingModelStorageAccounting-20261211-v1.json) |
+| Мелкие файлы | 100 trials/job: 108→11 native files; управляющие записи отдельны | [RecordingManyObservationsValidation-20261211-v1.json](RecordingManyObservationsValidation-20261211-v1.json) |
+| История проекта | Все три logical save points/атрибуты/States восстановлены; 10files→6contents; GUI не исполнялся | [RecordingProjectHistoryValidation-20261211-v1.json](RecordingProjectHistoryValidation-20261211-v1.json) |
+| Export/materialize | Явные команды и бюджеты; не автоматический CSV; source bytes не изменяются | [RecordingWireApi-20261207.ru.md](RecordingWireApi-20261207.ru.md) |
+| Converter | Probe CSV, recognition1/2, time-values/index-time-values UStatistic; float64/int32, explicit width/shape/units | [RecordingLegacyMigrationValidation-20261211-v2.json](RecordingLegacyMigrationValidation-20261211-v2.json) |
+| S07 historical | 600 conversions/2160600samples, all1370 original files, 596valid/4invalid и шесть просмотренных графиков | [RecordingHistoricalData4Validation-20261211-v1.json](RecordingHistoricalData4Validation-20261211-v1.json) |
+| Неподдержанные диалекты | W04 exact R0 restore; не выдан за новый supported CSV adapter | [RecordingSinkRegistry-20261207.ru.md](RecordingSinkRegistry-20261207.ru.md) |
+| Performance и Data4 | 16/16profiles, 80pairs/160jobs, все<=+5%; metadata146files restore exact и все пары revalidated | [RecordingPerformanceData4Validation-20261211-v1.json](RecordingPerformanceData4Validation-20261211-v1.json) |
+| Новый default/rollback | Новый explicit preparer default nmrec; прежние prepare/barejobs legacy; новая --legacy попытка | [RecordingNewRunnerRelease-20261211.ru.md](RecordingNewRunnerRelease-20261211.ru.md) |
+| Git-выпуск | Child target/develop no-ff опубликованы; Root containing-merge/ref readback завершает выпуск | [RecordingGitClosure-20261211.ru.md](RecordingGitClosure-20261211.ru.md) |
 
-Квитанции находятся в этом каталоге. Их полный job_id, test_ids, source closure,
-SHA и ограничения являются частью доказательства; сокращённые названия в таблице
-не означают, что все проверки выполнялись на одном source commit.
+[Итоговый акт](RecordingFinalAcceptance-20261211.ru.md) сохраняет ограничения: client fault injection не является физическим отключением SMB; project-history fixture не является GUI run; разные source commits не выдаются за один полный повтор. Корректные FP/FN, invalid observations и budget/search statuses сохранены.

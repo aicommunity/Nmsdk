@@ -58,8 +58,8 @@ Transport C++ 341809 bytes, Python 341816 bytes: на этом примере м
 Data4 restore и шесть просмотренных контрольных графиков; см.
 RecordingHistoricalData4Validation-20261211-v1.json и RecordingHistoricalVisualValidation-20261211-v1.json.
 Реальные model objects Train/PostTune измерены отдельно в RecordingModelStorageAccounting-20261211-v1.json.
-Финальная performance-a8 matrix ещё исполняется: пять пар на каждом из 16 profiles;
-неполная matrix не закрывает rollout gate. Раздельные private-image/cache/component
+Финальная performance matrix принята: пять пар на каждом из 16 profiles; см. RecordingPerformanceReport-20261211.ru.md;
+все 80 пар/160 jobs и опубликованный metadata restore проверены. Раздельные private-image/cache/component
 итоги не следует подменять общим model-object коэффициентом.
 
 ## Контракт сегментированных историй
