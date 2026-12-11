@@ -180,6 +180,7 @@ class Manager:
         if r['state']!='deferred_resources' or d.get('last_submission_state')!=r['state']:
             self.event(job_id=d['job_id'],phase=phase,**r)
         d['last_submission_state']=r['state']
+        self.save()
 
     def finish_source(self,d,r):
         reply=self.remote(d['worker_host'],'publish_lookups',d)

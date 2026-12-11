@@ -49,6 +49,17 @@ class MatrixQueueSafety(unittest.TestCase):
         m=self.manager([dict(state='not_started')]);d=self.descriptor();d['submitted']['run']=True
         m.advance(d);self.assertEqual(d['state'],'failed');m.submit.assert_not_called()
 
+    def test_explicit_resource_refusal_is_persisted_before_submit_returns(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as directory:
+            m=object.__new__(Manager);m.output=Path(directory);m.event=Mock()
+            m.remote=Mock(return_value=dict(state='deferred_resources'));d=self.descriptor();observed=[]
+            m.save=lambda:observed.append(dict(d['submitted']))
+            m.submit(d,True)
+            self.assertEqual(observed,[dict(preflight=True),dict(preflight=False)])
+            self.assertEqual(d['last_submission_state'],'deferred_resources')
+
     def test_live_native_after_controller_loss_remains_a_verified_wait(self):
         m=self.manager([dict(state='native_live_without_controller',native_groups=[dict(unit='actual-handle')])]);d=self.descriptor()
         m.advance(d);self.assertEqual(d['state'],'live');m.submit.assert_not_called();m.finish_source.assert_not_called()
