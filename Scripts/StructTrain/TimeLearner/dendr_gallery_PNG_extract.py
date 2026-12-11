@@ -14,20 +14,36 @@ import time
 import uuid
 
 
+def publication_source_job(publication, reference):
+    """Recover a missing name only for the exact first archived publication."""
+    if publication.get('source_job'):
+        return publication['source_job']
+    if ('kind' not in publication and 'source_job' not in publication and
+            reference.get('sha256') == '1201b348f21bec109b4142bc862383ff26fb8d95ce57f3c61f3ab4da2dcf6a1b' and
+            reference.get('bytes') == 3266 and reference.get('study_id') == 'dendr-timelearner2'):
+        return 'first-cal-gallery-20261210-a1'
+    raise ValueError('gallery_PNG_extract_source_identity_missing')
+
+
 def validate_publication(publication, reference, source_job):
-    """Admit modern publications or one immutable, already audited legacy case."""
+    """Admit modern publications or two exact immutable legacy publications."""
     modern = publication.get('kind') == 'dendr_timelearner2_closed_gallery_publication'
     legacy = ('kind' not in publication and
               reference.get('sha256') == 'c2dc295f6f262efafa7af7268b0ed1e2aa243f1a7446b54973c91631ce790958' and
               reference.get('bytes') == 3347 and
               reference.get('study_id') == 'dendr-timelearner2' and
               source_job == 'cal-gallery-classic-rs1nf-20261210-a1')
-    if not ((modern or legacy) and publication.get('execution') == 'completed' and
+    first = ('kind' not in publication and 'source_job' not in publication and
+             reference.get('sha256') == '1201b348f21bec109b4142bc862383ff26fb8d95ce57f3c61f3ab4da2dcf6a1b' and
+             reference.get('bytes') == 3266 and reference.get('study_id') == 'dendr-timelearner2' and
+             source_job == 'first-cal-gallery-20261210-a1')
+    if not ((modern or legacy or first) and publication.get('execution') == 'completed' and
             publication.get('validity') == 'valid' and publication.get('observations') == 17 and
-            publication.get('renderer_invocations') == 34 and publication.get('source_job') == source_job and
+            publication.get('renderer_invocations') == 34 and publication_source_job(publication, reference) == source_job and
             publication.get('native_model_calls') == 0):
         raise ValueError('gallery_PNG_extract_source_not_closed_Cal')
-    return 'typed_closed_Cal' if modern else 'exact_pinned_legacy_Classic_Rs_1nF_480ms'
+    return ('typed_closed_Cal' if modern else 'exact_pinned_first_Classic_Ns_1nF_480ms'
+            if first else 'exact_pinned_legacy_Classic_Rs_1nF_480ms')
 
 
 def run(controls):
