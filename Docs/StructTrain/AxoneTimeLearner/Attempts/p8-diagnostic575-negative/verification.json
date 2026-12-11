@@ -1,0 +1,13 @@
+{
+  "Cal_executed": false,
+  "Test_executed": false,
+  "Train_executed": false,
+  "compiler_executed": false,
+  "complete": false,
+  "debugger_started": true,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\diagnose-minipc-startup575.py\", line 94, in worker\n    child=subprocess.Popen(args,cwd=ctx.out,env=environment,stdout=output,stderr=errors,\n        stdin=subprocess.DEVNULL,creationflags=0x08000000)\n  File \"C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\Lib\\subprocess.py\", line 1040, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\Lib\\subprocess.py\", line 1555, in _execute_child\n    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\n                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n                             # no special security\n                             ^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n                             cwd,\n                             ^^^^\n                             startupinfo)\n                             ^^^^^^^^^^^^\nTypeError: environment can only contain strings\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "scientific_dispatch_admitted": false
+}
