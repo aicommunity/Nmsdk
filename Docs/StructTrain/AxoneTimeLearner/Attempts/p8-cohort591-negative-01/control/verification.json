@@ -1,0 +1,12 @@
+{
+  "Native_executed": false,
+  "P7_accepted": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-owned-cohort591.py\", line 126, in worker\n    results=[scenario(name,core,probe,bounded) for name in p['scenarios']]\n             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-owned-cohort591.py\", line 94, in scenario\n    need(result['execution_complete'] is result['all_started_jobs_closed'] is True and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        result['case_retries_performed']==0 and result['process_start_strategy']=='sequential_handle_safe' and state['ready'],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        'complete_finite_orchestration_without_replay')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer591-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_complete_finite_orchestration_without_replay\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "new_capacity_reservations_created": false,
+  "scientific_claims_created": false,
+  "scientific_dispatch_admitted": false
+}

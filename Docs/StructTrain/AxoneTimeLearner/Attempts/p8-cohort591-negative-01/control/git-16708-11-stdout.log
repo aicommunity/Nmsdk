@@ -1,0 +1,31 @@
+{
+  "kind": "axone_P8_owned_cohort591_controls",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "scenarios": [
+    "single",
+    "ten",
+    "nonzero",
+    "cancel",
+    "before_resume",
+    "memory_limit"
+  ],
+  "maximum_concurrent_case_jobs": 10,
+  "expected_maximum_nested_processes": 21,
+  "case_memory_bytes": 268435456,
+  "leaf_memory_bytes": 134217728,
+  "allocation_control_case_bytes": 67108864,
+  "actual_allocation_attempt_bytes": 100663296,
+  "Native_allowed": false,
+  "models_allowed": false,
+  "scientific_claims_allowed": false,
+  "new_capacity_reservations_allowed": false,
+  "scientific_dispatch_admitted": false,
+  "P7_accepted": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 64,
+    "maximum_wall_seconds": 1800
+  }
+}
