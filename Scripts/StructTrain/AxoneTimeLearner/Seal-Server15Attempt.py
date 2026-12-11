@@ -103,6 +103,11 @@ def terminal(attempt, role):
         document=read(attempt/'result.json');module.inventory(document)
         return dict(role='analysis',analysis_complete=True,process_closure='not_captured_for_auxiliary_analysis_process',scientific_verdict=None)
     if role == "native":
+        if document.get('kind') == 'axone_P8_frozen_Evaluation_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('frozen_p8_Evaluation_archive_contract',Path(__file__).with_name('p8_frozen_evaluation_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
         if document.get('kind') == 'axone_P8_local_cohort_case':
             import importlib.util
             spec=importlib.util.spec_from_file_location('cohort_p8_case_archive_contract',Path(__file__).with_name('p8_cohort_case_archive.py'))

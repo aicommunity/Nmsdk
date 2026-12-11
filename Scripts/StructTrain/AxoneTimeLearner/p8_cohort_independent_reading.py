@@ -65,7 +65,7 @@ def load_reader_context(directory,records):
     return parent
 
 
-def seal_and_account(primary,*,data_root,sealer,pool):
+def seal_and_account(primary,*,data_root,sealer,pool,archive_contract=contract):
     """Verify complete bytes before settling the original ticket, exactly once.
 
     A reader retry may reuse an identical committed pointer. It never releases
@@ -74,7 +74,7 @@ def seal_and_account(primary,*,data_root,sealer,pool):
     from Scripts.StructTrain.AxoneTimeLearner.run_main_evaluation_pipeline import exclusive_dispatch
     primary=Path(primary).resolve(strict=True);data_root=Path(data_root).resolve(strict=True)
     need(primary.parent==data_root/'NativeChecks','canonical_authoritative_case_location')
-    binding=contract.bindings(primary/'cohort-binding.json');expected=binding['cases'][primary.name]
+    binding=archive_contract.bindings(primary/'cohort-binding.json');expected=binding['cases'][primary.name]
     ticket_path=data_root/'Reservations/MainDisk'/(primary.name+'.json')
     ticket=read(ticket_path);admission=expected['admission']['central_capacity_admission']
     need(ticket==admission['ticket'] and record(ticket_path)==admission['ticket_record'] and
@@ -89,7 +89,7 @@ def seal_and_account(primary,*,data_root,sealer,pool):
                 sealer.seal(SimpleNamespace(**args,attempt=primary,role='native',seal_id=primary.name))
             sealer.verify(SimpleNamespace(**args,verify_pointer=pointer_path))
         pointer=read(pointer_path)
-        need(pointer['status']==contract.terminal(primary) and pointer['attempt_relative']=='NativeChecks/'+primary.name,
+        need(pointer['status']==archive_contract.terminal(primary) and pointer['attempt_relative']=='NativeChecks/'+primary.name,
             'same_full_closed_case_and_verified_pointer')
         with pool.transaction() as db:
             allocation=db.execute('SELECT state,actual,closure_record FROM allocations WHERE token=?',(ticket['token'],)).fetchone()
