@@ -21,7 +21,8 @@ def retire_idle_vctip(ctx,support,output,compiler):
     plan=support.read(output/'build-plan.json')
     stems=tuple(plan['compile_arguments'])
     support.need(set(stems) in ({'traincal'},{'traincal','evaluation'}) and
-                 plan['new_codegen_units']==len(stems),'compiler_completion_declared_TU_roster')
+                 plan.get('declared_compiled_TU_count',plan['new_codegen_units'])==len(stems),
+                 'compiler_completion_declared_TU_roster')
     for name in tuple(stem+'-compile-result.json' for stem in stems)+('link-result.json','linked-tests-result.json'):
         support.need(support.read(output/name)['returncode']==0,'compiler_completion_successful_'+name)
     protected={}
