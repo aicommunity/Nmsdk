@@ -51,6 +51,26 @@ def trial(row):
                 source_ticks=copy.deepcopy(row['source_ticks']), end_tick=row['end_tick'])
 
 
+def build_phase_suite(evaluation_raw,panel_raw,corpus_raw,freeze_raw):
+    """Author all declared readout phases; never admit or execute a model.
+
+    Applicable to every original duration and terminal Cal state, including
+    NoMeasuredGap. Each cold request requires its own actual fresh import.
+    The caller must bind the independently read original export beforehand.
+    """
+    source=strict(evaluation_raw)
+    ordinary=[build(evaluation_raw,panel_raw,corpus_raw,freeze_raw,phase)
+        for phase in ('IndependentTest','HistoricalReadout')]
+    cold=[build(evaluation_raw,panel_raw,corpus_raw,freeze_raw,'ColdTargetReplay',cold_index=i)
+        for i in range(source['unique_target_classes'])]
+    need(all(len(request['trials'])==1 and request['first_ordinal']==i for i,request in enumerate(cold)),
+        'each_cold_target_has_one_distinct_import_request')
+    return dict(kind='axone_P8_frozen_evaluation_phase_suite',schema_version=1,
+        requests=ordinary+cold,cold_fresh_imports_required=len(cold),
+        independent_Test_executed=False,historical_readout_executed=False,
+        native_cold_import_performed=False,Train_reexecuted=False,runtime_admission_attested=False)
+
+
 def build(evaluation_raw, panel_raw, corpus_raw, freeze_raw, phase, *, cold_index=None):
     """One whole phase; ColdTargetReplay is ONE target after a fresh import.
 
