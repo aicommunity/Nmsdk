@@ -8,6 +8,8 @@ from pathlib import Path
 import inspect
 import json
 import io
+import time
+import traceback
 from contextlib import redirect_stdout
 from types import SimpleNamespace
 from p8_peer_closed_transport import read,record,save
@@ -105,3 +107,44 @@ def read_case(primary,output,*,parent_reader):
         Cal_dense_scalars=reading['Cal_dense_scalars'],models_executed=False,
         threshold_selected_by_reader=False,independent_Test_still_required=True,
         native_cold_import_still_required=True,seal_and_quantity_must_be_verified_separately=True,full_P8_accepted=False)
+
+
+def read_published_cases(*,data_root,output,binding_path,sealer,pool,parent_reader,
+                         maximum_wait_seconds,poll_seconds=2.):
+    """Consume ready archives without waiting for the first declared model.
+
+    Must run in a separately admitted, bounded server worker with the current
+    qualified reader modules. This function starts no processes and performs
+    no automatic retry of a failed reading or scientific model.
+    """
+    need(type(maximum_wait_seconds) in (int,float) and 0<maximum_wait_seconds<=604800,'bounded_wait')
+    need(type(poll_seconds) in (int,float) and .25<=poll_seconds<=10,'bounded_poll')
+    data_root=Path(data_root).resolve(strict=True);output=Path(output).resolve(strict=True)
+    need(not output.is_relative_to(data_root/'NativeChecks'),'reader_outputs_outside_scientific_archives')
+    binding=contract.bindings(binding_path)
+    pending=dict(binding['cases']);finished=[];failed=[];deadline=time.monotonic()+maximum_wait_seconds
+    while pending and time.monotonic()<deadline:
+        for attempt,expected in list(pending.items()):
+            primary=data_root/'NativeChecks'/attempt
+            if not (primary/'case-publication.json').is_file():continue
+            # A complete marker is last-written, but its exclusive-create JSON
+            # may still be flushing. Only that transient parse failure waits.
+            try:marker=read(primary/'case-publication.json')
+            except json.JSONDecodeError:continue
+            need(marker['attempt_id']==attempt and marker['case_id']==expected['case_id'],'exact_ready_case_marker')
+            directory=output/attempt;directory.mkdir(exist_ok=False)
+            value=dict(case_id=expected['case_id'],attempt_id=attempt,complete=False,models_executed=False,
+                full_P8_accepted=False,independent_Test_still_required=True)
+            try:
+                value['accounting']=seal_and_account(primary,data_root=data_root,sealer=sealer,pool=pool)
+                value['reading']=read_case(primary,directory,parent_reader=parent_reader)
+                value['complete']=True;finished.append(attempt)
+            except Exception:value['error']=traceback.format_exc();failed.append(attempt)
+            save(directory/'case-reader-result.json',value)
+            del pending[attempt]
+        if pending:time.sleep(min(poll_seconds,max(0.,deadline-time.monotonic())))
+    result=dict(complete=not pending and not failed,finished=finished,failed=failed,
+        pending_not_read=list(pending),models_executed=False,model_replays_performed=0,
+        reading_retries_performed=0,independent_Test_performed=False,full_P8_accepted=False)
+    save(output/'cohort-reader-result.json',result)
+    return result
