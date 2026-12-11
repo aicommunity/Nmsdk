@@ -1,0 +1,9 @@
+# Исходная R2 пара: dispatcher649 и первое исполнение650
+
+11.12.2026. Сохраняются исходные два условия647: 25мс, M4,20кГц, uniform, managed, получатели R01/matrix_0 и R02/matrix_1. Различается только внешнее расписание complete_sessions/safe_step_round_robin; общий корпус, Train/Cal/Test и параметры неизменны. Получатели не являются независимыми повторами.
+
+Квалификация649 на .15 закончилась natural0/all_processes_closed/noforce за8.298с. Owner FT134414945111781050→134414945194579950, Job ff3aedbf-3eb7-49fb-89fe-e603ba76bd6a. Проверены действующие tickets647, exact Git inputs, receiver, frozen646, runtime c1; семь границ ресурсов и настоящий187200с guard. Источники Root54559500fc3df5d8135b4172548cb4c0d3f9f157/Bina9a389b711bbd1c462a529236d6abd398775afa9. Raw Attempts/p8-dispatch649 и .15E Reviews/p8-original-R2-dispatch649-qualification-01.
+
+650 разрешает только первое исполнение этих условий без новых tickets. Native6GiB/16/187200с, case8GiB/32/198000с; aggregate12GiB/64/199800с, parallel2, sequential spawn/concurrent poll. Start RAM>=16GiB, run>=2GiB, disk>=64GiB; суммарные primary12GiB, headroom для иных исходных научных выходов24GiB. Primary .15E Cohorts/p8-original-R2-pair647-aqua3060-01. Own cancel действует только на retained children, прежние задачи/SDK не меняются. Первая claim directory создаётся exclusively; automatic retry запрещён.
+
+Запуск не доказывается этим документом: нужны actual owned-process/request/kernel observations и первые claims. После естественного закрытия обязательны консолидация, запечатывание/учёт исходных tickets и независимое полное чтение (seq либо новый managed interleaved646). Частичный/отрицательный исход сохраняется без автоматического повтора. Test/холодный импорт отдельно, P8/P7 и общая цель не завершены.
