@@ -38,3 +38,5 @@ derivatives≤256MiB; archive≤8GiB/50000files. Source/AST/11checks,
 полное научное чтение и cold import — разные уровни приёмки.
 Independent Test и cold import остаются отдельными задачами.
 Full P8 открыт, P7 отложен и для этого чтения не нужен.
+
+Фактический563: AST7/finite2packs/ValidateOnly; sourceRootd894d2a736097eef8ec47c7218637353e7768044/Bin36a914477bab4fb4aa6940b797c13ba72e784a81. Все11контролей прошли. Worker16036/FT134414371381290361→exit134414371399880204/Job75d13dcc-d1a2-485c-800d-68775b0fa2d9 закрылся return1/valid/allclosed/noforce1.878с до ожидания/чтения/settlement. Ошибочно указан квалифицированный SHA 2f3046eab76657f052677faa8830f2cccd35be76314d вместо настоящего560 2f3046eab76657f052677faa8830f2cc9999ac32; поэтому helper отверг published_git_blob. Это ошибка ссылки обработчика, а не научный результат200мс. Native562 продолжается, егоclaim не сбрасывается. 12raw receipts12387B сохранены в Attempts/p8-reading563; новыйmetadata-only564 исправит эту ссылку и сохранит исходныйотказ.

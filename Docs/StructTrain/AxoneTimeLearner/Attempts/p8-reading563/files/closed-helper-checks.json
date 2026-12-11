@@ -1,0 +1,67 @@
+{
+  "actual_checks": 11,
+  "complete": true,
+  "models_executed": false,
+  "negative_claim_controls": [
+    {
+      "field": "pid",
+      "reason": "p8_cohost_traincal200_archive_original_kernel_identity_and_named_Job",
+      "rejected": true
+    },
+    {
+      "field": "creation",
+      "reason": "p8_cohost_traincal200_archive_original_kernel_identity_and_named_Job",
+      "rejected": true
+    },
+    {
+      "field": "membership",
+      "reason": "p8_cohost_traincal200_archive_original_kernel_identity_and_named_Job",
+      "rejected": true
+    },
+    {
+      "field": "gate_bytes",
+      "reason": "p8_cohost_traincal200_archive_exact_original_owner_and_gate_references",
+      "rejected": true
+    }
+  ],
+  "negative_controls": [
+    {
+      "field": "pid",
+      "reason": "p8_peer_closed_transport_actual_closed_bound_actor",
+      "rejected": true
+    },
+    {
+      "field": "creation",
+      "reason": "p8_peer_closed_transport_actual_closed_bound_actor",
+      "rejected": true
+    },
+    {
+      "field": "wall",
+      "reason": "p8_peer_closed_transport_exact_request_budget",
+      "rejected": true
+    },
+    {
+      "field": "other_native_kind537",
+      "reason": "p8_cohost_traincal200_archive_exact_terminal_cohost_scope",
+      "rejected": true
+    },
+    {
+      "field": "other_TrainCal_span50",
+      "reason": "p8_cohost_traincal200_archive_exact_terminal_cohost_scope",
+      "rejected": true
+    }
+  ],
+  "positive_actual544": {
+    "creation_filetime": "134414225250242388",
+    "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+    "job_name": "Local\\AxoneWorker-60f10690-35b8-47ba-a704-28f18a9ec73e",
+    "pid": 9056,
+    "suspended_until_limits_applied": true
+  },
+  "positive_actual_original562_claim": {
+    "bytes": 4696,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal562-n15-span200-r01-cohost-01\\first-native-claim.json",
+    "sha256": "27d74ccf66a74ea091c85ba1cf7c352e7c1b99855c37ba39b583b93e659716ec"
+  },
+  "whole562_contract_attested": false
+}

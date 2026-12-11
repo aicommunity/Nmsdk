@@ -1,0 +1,41 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "d894d2a736097eef8ec47c7218637353e7768044",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_cohost_traincal200_archive.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading563/read-whole-span200-traincal563.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_parent_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_store_relocation.py"
+      ],
+      "verified_selected_objects": 14,
+      "blobs": 7,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "36a914477bab4fb4aa6940b797c13ba72e784a81",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-whole-cohost-span200-TrainCal-reading563-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
