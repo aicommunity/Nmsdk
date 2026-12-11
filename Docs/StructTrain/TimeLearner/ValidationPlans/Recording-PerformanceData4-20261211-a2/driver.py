@@ -11,7 +11,7 @@ assert file_record(Path(__file__))['sha256']==q['driver_sha256'] and os.sched_ge
 r=Reservations.open_existing(base/'resource-reservations.sqlite3');v=Reservations.open_existing(base/'resource-reservations-archive-publication.sqlite3')
 roots=[base/'readbacks'/n for n in q['profiles']]
 for p in roots:assert inspect(base/'controls'/p.name/'process')['all_processes_closed'] and json.loads((p/'terminal.json').read_bytes())['execution']=='completed'
-resources=[dict(path=str(p),access=a) for p,a in [(control,'read'),(source,'read'),(out,'write')]+[(p,'read') for p in roots]]
+resources=[dict(path=str(p),access=a) for p,a in [(control,'read'),(source,'read'),(out,'write')]+[(p,'read') for p in roots]+[(Path(x['path']),'read') for x in q['native_roots'] if x['storage']=='local']]
 lease=r.reserve(q['job_id'],resources,ttl_seconds=1800,demands=dict(slots=1,memory_bytes=2*1024**3,disk_bytes=q['maximum_new_bytes']))
 stop=threading.Event();errors=[];vlease=None;accepted=False
 
@@ -53,10 +53,33 @@ try:
   for n in ['terminal.json','runtime.json','reservation.json']+['pair-'+str(i)+'.json' for i in range(1,6)]+(['storage-mount.json','volume-reservation.json'] if t['storage']=='SMB' else [])+(['prior-failure-reanalysis.json'] if (p/'prior-failure-reanalysis.json').is_file() else []):
    shutil.copyfile(p/n,d/n);assert file_record(p/n)['sha256']==file_record(d/n)['sha256']
  original=check(evidence);write('original-validation.json',original);write('kernel-observations.json',observations);budget()
- result=tree_primary_bundle.create({'profiles':evidence},out/'packed',maximum_files=300,maximum_bytes=16*1024**2)
+ vlease=v.reserve(q['job_id']+'-Data4',[dict(path=str(archive/'objects/sha256'),access='write')]+[dict(path=x['path'],access='read') for x in q['native_roots'] if x['storage']=='SMB'],ttl_seconds=1800,demands=dict(disk_bytes=q['maximum_archive_bytes']));write('archive-reservation.json',vlease)
+ category_rows=[];native_roots={x['job_id']:Path(x['path']) for x in q['native_roots']}
+ for name in q['profiles']:
+  for i in range(1,6):
+   pair=json.loads((evidence/name/('pair-'+str(i)+'.json')).read_bytes())
+   for protocol,run in pair['runs'].items():
+    folder=Path(run['manifest']['path']).parent;assert folder.parent==native_roots[name]
+    files=[p for p in folder.rglob('*') if p.is_file()];assert len(files)==run['physical_job_files'] and sum(p.stat().st_size for p in files)==run['physical_job_bytes']
+    categories={k:0 for k in ['trace','model_snapshots_and_objects','events','component_state','metadata_and_inputs','messages']}
+    for p in files:
+     size=p.stat().st_size;relative=p.relative_to(folder).as_posix()
+     if relative=='native/recording.nmrec':continue
+     if relative.startswith('native/') and p.suffix=='.csv':key='trace'
+     elif relative in ['native/initial-state.json','native/final-state.json']:key='model_snapshots_and_objects'
+     elif not relative.startswith('native/') and (p.suffix in ['.log','.txt'] or p.name.startswith(('stdout','stderr'))):key='messages'
+     else:key='metadata_and_inputs'
+     categories[key]+=size
+    if protocol=='nmrec':
+     accounting=run['storage_accounting'];parts=accounting['categories'];assert sum(v['stored_bytes'] for v in parts.values())==accounting['container']['size']
+     categories['trace']+=parts['trace']['stored_bytes'];categories['model_snapshots_and_objects']+=sum(parts[k]['stored_bytes'] for k in ['model_objects','snapshots']);categories['events']+=parts['events']['stored_bytes'];categories['metadata_and_inputs']+=sum(parts[k]['stored_bytes'] for k in ['metadata','container_framing'])
+     policy=json.loads((folder/'input/recorded-job.json').read_bytes())['recording'];assert not policy['diagnostics']['components']
+    assert sum(categories.values())==run['physical_job_bytes']
+    category_rows.append(dict(job_id=name,pair=i,format=protocol,categories=categories,job_bytes=run['physical_job_bytes'],job_files=len(files)))
+ assert len(category_rows)==160;(out/'accounting').mkdir();write('accounting/category-storage.json',dict(scope='Whole-job bytes; models means initial/final state documents plus model-object/snapshot frames; job/config carriers are metadata/inputs; diagnostic component state disabled',rows=category_rows))
+ result=tree_primary_bundle.create({'profiles':evidence,'accounting':out/'accounting'},out/'packed',maximum_files=300,maximum_bytes=16*1024**2)
  assert result['verification']['all_original_bytes_verified'] and result['source_namespace_unchanged']
  mapping={'primary.tar.xz':out/'packed/bundle/primary.tar.xz','bundle.json':out/'packed/bundle/bundle.json','result.json':out/'packed/result.json'};assert sum(p.stat().st_size for p in mapping.values())<q['maximum_archive_bytes']
- vlease=v.reserve(q['job_id']+'-Data4',[dict(path=str(archive/'objects/sha256'),access='write')],ttl_seconds=1800,demands=dict(disk_bytes=q['maximum_archive_bytes']));write('archive-reservation.json',vlease)
  refs={n:external_archive.store(p,archive) for n,p in mapping.items()};write('Data4-references.json',refs);cache=out/'archive-cache';(cache/'bundle').mkdir(parents=True)
  for n,ref in refs.items():
   target=cache/'bundle'/n if n in ['primary.tar.xz','bundle.json'] else cache/n
