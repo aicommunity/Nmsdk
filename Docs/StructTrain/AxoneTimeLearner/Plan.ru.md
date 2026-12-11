@@ -4004,3 +4004,11 @@ WindowsJob observation; прежние source/Native/physicalkey неизмен�
 зарегистрировать один раз через bounded deferred552 после closed541.
 См. P8Span100Peer551-20261211.ru.md.
 
+552 deferred controller: .14 AST/checks4/currentnamedJob + actual551
+source/config/ticket readback, затем retained-handle wait конкретного541.
+Только после allclosed — permanent dispatch claim и один registrar551 без
+retry. Научные118800/108000с не расходуются ожиданием. Metadata552 closure
+публикуется на .15E, whole551/schema2 publication/reading отдельно.
+551AST5/ValidateOnly пройдены, Task ещё не зарегистрирован. См.
+P8DeferredSpan100Dispatch552-20261211.ru.md.
+
