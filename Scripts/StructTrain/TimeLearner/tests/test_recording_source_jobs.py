@@ -119,3 +119,85 @@ class RecordingSourceJobsTest(unittest.TestCase):
             with self.assertRaises(ValueError):validate_input_provenance(changed,envelope=envelope)
         changed=copy.deepcopy(document);changed['original_input_path']='/different/job.json'
         with self.assertRaisesRegex(ValueError,'digest'):validate_input_provenance(changed)
+
+    def test_source_scope_and_portable_envelope_keep_only_explicit_checked_routes(self):
+        import tempfile,json
+        from pathlib import Path
+        from .test_recording_proofs import RecordingProofSourceTest
+        from ..recording_source_jobs import source_job_scope,snapshot_source_envelope
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name);source=base/'source';source.mkdir();inputs=base/'input';inputs.mkdir()
+            legacy,packet,record,index,duration=RecordingProofSourceTest().fixture(source)
+            declarations=[dict(container=record,index=index,maximum_index_bytes=1048576,
+                               content_ids=[packet['samples_ref']['content_id']])]
+            document=wrap_source_job(wrap_job(self.job()),declarations)
+            path=source/'job.json';path.write_text(json.dumps(document),encoding='utf-8')
+            with source_job_scope(path,[CAPABILITY]) as (job,context,original):
+                self.assertEqual(job,document['job']);self.assertEqual(original,document)
+                self.assertEqual(context.resolve(packet,duration),legacy)
+                portable=snapshot_source_envelope(original,source,inputs,maximum_bytes=record['bytes'])
+            with self.assertRaisesRegex(ValueError,'closed'):context.contains(packet['samples_ref']['content_id'])
+            self.assertEqual(portable['job'],document['job'])
+            self.assertNotEqual(portable['sha256'],document['sha256'])
+            portable_path=inputs/'job.json';portable_path.write_text(json.dumps(portable),encoding='utf-8')
+            path.unlink()  # The restored view cannot fall back to the old job path.
+            with source_job_scope(portable_path,[CAPABILITY]) as (_,context,_):
+                self.assertEqual(context.resolve(packet,duration),legacy)
+            with self.assertRaisesRegex(ValueError,'capability_required'):
+                with source_job_scope(portable_path,[]):pass
+
+    def test_ordinary_job_scope_does_not_discover_neighbouring_recordings(self):
+        import tempfile,json
+        from pathlib import Path
+        from ..recording_source_jobs import source_job_scope
+        with tempfile.TemporaryDirectory() as name:
+            path=Path(name)/'job.json';path.write_text(json.dumps(self.job()),encoding='utf-8')
+            path.with_name('recording.nmrec').write_bytes(b'not an implicitly trusted source')
+            with source_job_scope(path,[]) as (job,context,envelope):
+                self.assertEqual(job,self.job());self.assertIsNone(context);self.assertIsNone(envelope)
+
+    def test_pipeline_keeps_declared_input_context_alive_and_closes_it_on_failure(self):
+        import tempfile,json
+        from pathlib import Path
+        from unittest.mock import patch
+        from .test_recording_proofs import RecordingProofSourceTest
+        from .. import native_pipeline_worker as worker
+        with tempfile.TemporaryDirectory() as name:
+            source=Path(name)
+            legacy,packet,record,index,duration=RecordingProofSourceTest().fixture(source)
+            declarations=[dict(container=record,index=index,maximum_index_bytes=1048576,
+                               content_ids=[packet['samples_ref']['content_id']])]
+            document=wrap_source_job(wrap_job(self.job()),declarations)
+            path=source/'job.json';path.write_text(json.dumps(document),encoding='utf-8')
+            seen=[]
+            def failing(*args,**kwargs):
+                context=kwargs['proof_source'];seen.append(context)
+                self.assertEqual(context.resolve(packet,duration),legacy)
+                self.assertEqual(kwargs['job_document'],document['job'])
+                self.assertEqual(kwargs['maximum_input_recording_bytes'],record['bytes'])
+                raise ValueError('injected_preflight_failure')
+            with patch.object(worker,'_run_job',side_effect=failing):
+                with self.assertRaisesRegex(ValueError,'injected_preflight_failure'):
+                    worker.run_job('evaluate',path,None,None,source/'unused',60,
+                                   maximum_input_recording_bytes=record['bytes'])
+            self.assertFalse((source/'unused').exists())
+            with self.assertRaisesRegex(ValueError,'closed'):seen[0].contains(packet['samples_ref']['content_id'])
+
+    def test_input_attempt_identity_and_native_process_path_are_bound(self):
+        import tempfile,json
+        from pathlib import Path
+        from ..recording_source_jobs import bind_input_summary,_signed
+        envelope=wrap_source_job(self.job(),self.sources())
+        summary=dict(attempt_identity='a'*64,status='verified')
+        with tempfile.TemporaryDirectory() as name:
+            directory=Path(name)
+            provenance=_signed(dict(kind='timelearner_recording_input_context',schema_version=1,
+                source_job_sha256=envelope['sha256'],original_input_path='/original/input/recorded-source-job.json',
+                recording_sources=envelope['recording_sources']))
+            (directory/'recording-input.json').write_text(json.dumps(provenance),encoding='utf-8')
+            checked=bind_input_summary(directory,summary,envelope,auditable=True,
+                                       expected_input_path=provenance['original_input_path'])
+            self.assertNotEqual(checked['attempt_identity'],summary['attempt_identity'])
+            self.assertEqual(checked['input_sources'],self.sources())
+            with self.assertRaisesRegex(ValueError,'process_path_changed'):
+                bind_input_summary(directory,summary,envelope,auditable=True,expected_input_path='/other/job.json')

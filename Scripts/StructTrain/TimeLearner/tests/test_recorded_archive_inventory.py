@@ -71,6 +71,24 @@ class RecordedArchiveInventoryTest(unittest.TestCase):
             run['schema_version']=2;run.pop('recording')
             self.assertIsNone(verify_packaged_run_closure(self.seal(files,run))['scientific_verdict'])
 
+    def test_explicit_input_recording_carriers_and_provenance_survive_archive_inclusion(self):
+        files=self.fixture();run=json.loads(files['run/run-manifest.json'])
+        raw=b'explicit input carrier; the inclusion gate does not decode it'
+        ref=dict(path='recording-sources/source.nmrec',bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+        run['recording'].update(input_sources=[dict(container=ref,
+            index=dict(path='recording-objects/index.jsonl',bytes=1,sha256='b'*64),
+            maximum_index_bytes=1048576,content_ids=['c'*64])],source_envelope_sha256='d'*64)
+        run['recording']['attempt_identity']=sha(dict(recording_attempt=run['recording']['attempt_identity'],
+                                                     source_envelope_sha256='d'*64))
+        files['run/input/'+ref['path']]=raw
+        files['run/input/recorded-source-job.json']=b'opaque signed input at inclusion gate'
+        files['run/native/recording-input.json']=b'opaque provenance at inclusion gate'
+        self.assertIsNone(verify_packaged_run_closure(self.seal(files,run))['scientific_verdict'])
+        for missing in ('run/input/'+ref['path'],'run/input/recorded-source-job.json','run/native/recording-input.json'):
+            changed=dict(files);changed.pop(missing)
+            with self.subTest(missing=missing),self.assertRaises(ValueError):
+                verify_packaged_run_closure(self.seal(changed,run))
+
     def test_rehashed_missing_inputs_or_terminal_files_do_not_pass(self):
         for missing in ('input/job.json','input/recorded-job.json','native/recording.nmrec','native/recording.nmrec.index',
                         'native/recording-envelope.json','native/recording-status.json'):

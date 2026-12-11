@@ -1,12 +1,63 @@
 """Signed external proof dependencies without changing the inner native job."""
 import copy
 import re
+from contextlib import contextmanager
 from .model_identity import canonical_model_sha256
 from .recording_members import MemberPaths, check_path
 from .recording_policy import unwrap_job
 
 CAPABILITY = 'recording-proof-sources-v1'
 RECORDING_CAPABILITIES = ('recording-envelope-v1', 'nmrec-v1', 'legacy-recording-v1', 'addressed-component-numeric-v1')
+
+
+@contextmanager
+def source_job_scope(path, capabilities):
+    """Keep explicitly declared proof readers alive through preflight/execution.
+
+    Ordinary signed jobs retain their existing decoder. A source envelope is
+    never accepted on the strength of a discovered neighbouring container.
+    """
+    from pathlib import Path
+    from .native_evidence import load
+    from .recording_proofs import ProofContext
+    path = Path(path)
+    _require(not path.is_symlink(), 'recording_source_job_symlink')
+    path = path.resolve(strict=True)
+    document = load(path)
+    if document.get('kind') != 'timelearner_recorded_source_job':
+        yield document, None, None
+        return
+    job, declarations = unwrap_source_job(document, capabilities)
+    with ProofContext(path.parent, declarations) as context:
+        yield job, context, document
+
+
+def snapshot_source_envelope(document, root, inputs, *, maximum_bytes):
+    """Return a portable signed envelope after checking all copied carriers.
+
+    The caller owns a fresh input directory and its disk reservation. No job
+    file is published here; a failed copy remains diagnostic evidence only.
+    """
+    from pathlib import Path
+    job, declarations = unwrap_source_job(document, [CAPABILITY])
+    copied = snapshot_sources(root, Path(inputs)/'recording-sources', declarations,
+                              maximum_bytes=maximum_bytes)
+    for source in copied:
+        source['container']['path'] = 'recording-sources/'+source['container']['path']
+    return wrap_source_job(job, copied)
+
+
+def bind_input_summary(directory, summary, envelope, *, auditable, expected_input_path):
+    """Bind input storage identity separately from the physical inner job."""
+    from pathlib import Path
+    from .native_evidence import load
+    _, sources = unwrap_source_job(envelope, [CAPABILITY])
+    if auditable:
+        provenance=validate_input_provenance(load(Path(directory)/'recording-input.json'), envelope=envelope)
+        _require(provenance['original_input_path']==expected_input_path,'recording_input_process_path_changed')
+    return {**summary, 'input_sources': sources, 'source_envelope_sha256': envelope['sha256'],
+            'attempt_identity': canonical_model_sha256(dict(recording_attempt=summary['attempt_identity'],
+                                                         source_envelope_sha256=envelope['sha256']))}
 
 
 def _require(value, reason):

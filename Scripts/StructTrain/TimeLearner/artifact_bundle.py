@@ -52,12 +52,31 @@ def _recorded_run_inclusion(run, prefix, expected, records):
     fields={'effective_policy','envelope_sha256','attempt_identity','status','containers','indexes',
             'samples','logical_observations','scientific_verdict'}
     invalid=type(value) is dict and value.get('status')=='recording_invalid'
-    require(type(value) is dict and set(value)==fields|({'diagnostic_reason'} if invalid else set()) and
+    sourced=type(value) is dict and 'input_sources' in value
+    require(type(value) is dict and set(value)==fields|({'diagnostic_reason'} if invalid else set()) |
+            ({'input_sources','source_envelope_sha256'} if sourced else set()) and
             'process_policy' in run and value['scientific_verdict'] is None,'packaged_recording_schema')
     policy=validate_policy(value['effective_policy'])
+    require(type(run.get('job_sha256')) is str and re.fullmatch('[0-9a-f]{64}',run['job_sha256']),
+            'packaged_recording_identity')
+    attempt=canonical_model_sha256(dict(job_sha256=run['job_sha256'],recording=policy))
+    if sourced:
+        from .recording_source_jobs import validate_sources
+        declarations=validate_sources(value['input_sources'])
+        signature=value['source_envelope_sha256']
+        require(type(signature) is str and re.fullmatch('[0-9a-f]{64}',signature),
+                'packaged_recording_source_identity')
+        attempt=canonical_model_sha256(dict(recording_attempt=attempt,source_envelope_sha256=signature))
+        require(prefix+'input/recorded-source-job.json' in expected,'packaged_recording_source_input_missing')
+        for declaration in declarations:
+            ref=declaration['container'];path=prefix+'input/'+_name(ref['path'])
+            require(path in expected and records[path]=={k:ref[k] for k in ('bytes','sha256')},
+                    'packaged_recording_source_carrier_changed')
+        if value['status'] in ('verified','legacy_validated'):
+            require(prefix+'native/recording-input.json' in expected,'packaged_recording_input_provenance_missing')
     require(type(run.get('job_sha256')) is str and re.fullmatch('[0-9a-f]{64}',run['job_sha256']) and
             type(value['envelope_sha256']) is str and re.fullmatch('[0-9a-f]{64}',value['envelope_sha256']) and
-            value['attempt_identity']==canonical_model_sha256(dict(job_sha256=run['job_sha256'],recording=policy)),
+            value['attempt_identity']==attempt,
             'packaged_recording_identity')
     require(prefix+'input/job.json' in expected and prefix+'input/recorded-job.json' in expected,
             'packaged_recording_input_missing')

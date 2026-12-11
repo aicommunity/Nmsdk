@@ -50,7 +50,7 @@ int main(int argc, char* argv[])
  QCoreApplication a(argc, argv);
 
  QCommandLineParser parser;
- parser.setApplicationDescription("NeuroModelerConsole automation arguments. Native recording: recording-envelope-v1 nmrec-v1 legacy-recording-v1 addressed-component-numeric-v1 (explicit opt-in).");
+ parser.setApplicationDescription("NeuroModelerConsole automation arguments. Native recording: recording-envelope-v1 nmrec-v1 legacy-recording-v1 addressed-component-numeric-v1 recording-proof-sources-v1 (explicit opt-in).");
  parser.addHelpOption();
  const QCommandLineOption configOption(QStringList() << "c" << "config",
                                        "Path to project ini to open.",
