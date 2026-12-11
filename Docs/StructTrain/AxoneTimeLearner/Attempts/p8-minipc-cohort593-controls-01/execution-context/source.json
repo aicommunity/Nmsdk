@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "bytes": 12093,
+      "name": "qualify-owned-cohort593.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer593/qualify-owned-cohort593.py",
+      "sha256": "e3c97a6ba2c72be6b3d052c3e51ef80dbfe0fe61cbd447a90fc436c7d97f69cf"
+    },
+    {
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "bytes": 8146,
+      "name": "p8_owned_cohort.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_owned_cohort.py",
+      "sha256": "015fc8436f4850a423307ad191e608cc738ffa38975ed0047027a3c4df5ec4b8"
+    },
+    {
+      "bytes": 6349,
+      "name": "cohort-probe593.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer593/cohort-probe593.py",
+      "sha256": "20e6c9623c185eb8274d0b85fabc81b5d11dcddbe4d7aaa1ab5820c3c5e25029"
+    }
+  ],
+  "root_commit": "d491583614b4e3a3875e6fccc93f1477f744bc6e",
+  "entry_record": {
+    "bytes": 12093,
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-owned-cohort593.py",
+    "sha256": "e3c97a6ba2c72be6b3d052c3e51ef80dbfe0fe61cbd447a90fc436c7d97f69cf"
+  },
+  "bin_commit": "82afd2fc77d55336ab499808477b36ee244f8ea9",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-owned-cohort593-controls-v1.json",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 55014,
+      "sha256": "97dfecfd09cb361f5e8980f37d2e66fa41f120652ab4b041128100d1e5c23562",
+      "finite_named_files": 6,
+      "descendant_trees": 5,
+      "objects": 13,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 24097,
+      "sha256": "531d0e955c14c41b4975208a4283a4b4a3731ae77a78f3dc22de25148578d16a",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "kind": "axone_P8_peer593_source"
+}
