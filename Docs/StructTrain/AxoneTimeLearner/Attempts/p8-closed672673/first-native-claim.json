@@ -1,0 +1,139 @@
+{
+  "Cal_allowed": false,
+  "Train_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 22012800970,
+      "reserved_bytes": 44023414784
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-fixed-numeric672-n15-span25-r01-01",
+      "case_id": "p8num_span25_r01_matrix7_fixed_header",
+      "created_utc_unix": 1797027444.1635563,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "8e3ab32e47ec47498685985e786c6dce",
+      "owner_pid_at_reservation": 11516,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 1073741824,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "1c348388-6aea-48b4-ab62-4bbb1ffc55f1",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 771,
+      "sha256": "d5eb6da6107e34fdef8f4117ed79d63eda4b01ad1585fe89a7928014715b5f89"
+    }
+  },
+  "configuration": {
+    "bytes": 7400,
+    "sha256": "11beefe2f2e1f2a123f73c9c7fae6a7dad67804b9008cdd4a102052107ae0761"
+  },
+  "kind": "axone_P8_fixed_header_numerical_first_claim",
+  "physical_definition": {
+    "INI_sha256": "8f3a4bd6c3c1bb8ad2d60146b68ba9c8c174f861d83e42f90a6969983fed5ae2",
+    "M": 4,
+    "executable_sha256": "bc1c2a653f77cef5f903106bda3d9e17ea24e04c66a64e0b509558be7364d7e5",
+    "execution_node": "AQUA3060",
+    "frequency_hz": 20000,
+    "input_bytes": [
+      {
+        "bytes": 1706,
+        "name": "P8_export_manifest",
+        "sha256": "b009f0639a04008e070f2d9bb9278226d39bbeb7492b09c53548412f3e5d7076"
+      },
+      {
+        "bytes": 1075,
+        "name": "P8_external_freeze",
+        "sha256": "81eb08b435a83c56c14896535ebf476296932f1300880704c3e50681d9b13d58"
+      },
+      {
+        "bytes": 85307,
+        "name": "P8_frozen_archive",
+        "sha256": "8df2204ccf417d667f5b66dee83b38274ebdb0a2a12b8eb5459cde608c1e4ea7"
+      },
+      {
+        "bytes": 23089,
+        "name": "P8_calibration_report",
+        "sha256": "14e7f207a34374e47afd08328899bb9d6ad8e26b6dfd06a54ad7bd6014b6a0e9"
+      },
+      {
+        "bytes": 54667,
+        "name": "P8_evaluation_phase_packet",
+        "sha256": "ed112da427236903e8f41687198d956dcc1114c31e8c12ff72bb4233f8ae3a56"
+      }
+    ],
+    "kind": "axone_fixed_header_M4_first_target_numerical_control",
+    "library_sha256": [
+      "03cdfe1d3356131375e2ea3c5f48029d6e5d6321a8bfe6b78ca75e2906e113d8",
+      "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528",
+      "225f985766e34bf9c7672798678de0f80cddb2291124b185830fafc620a718db",
+      "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb",
+      "41c5fe9569b24fa6962d53f537cb95e94cea681cfcf2db8c1fb2ef4709a0ce7e",
+      "4c99052994f6eab7960be68fbb9edcbd31a811e316864b86e694120025c46349",
+      "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac",
+      "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325",
+      "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801",
+      "895ef6578c6af96cc633507342d1f6b2f4bc7054eac3f9ddb39ff6da193a9ad2",
+      "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+      "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394",
+      "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792",
+      "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d",
+      "e18e5e6c9d330886fd73577dd57c16b0bfeb1ab5f2ec78cb4a6aea5f50f35269",
+      "f9a8f6ca3aa69feee8ed39e692756cf116f4f49bc3f0420adc52eaa0c9d9809f",
+      "fe6ad69b6e6f755382dcec8a7a7126b4e27ad29d891c879c84b121a3a5cef8d1"
+    ],
+    "native_ID": "AxoneP8PeerNumericalControl.ImportsAcceptedFrozenModelAndCapturesFirstTargetWithoutTraining",
+    "ordinal": 0,
+    "phase": "IndependentTest",
+    "samples": 30001,
+    "schema_version": 1
+  },
+  "physical_execution_sha256": "ec01490ea36026e1a00bdf6ce80ecf39bbf1d01244e651248b4e6d2ab9baa1eb",
+  "private_inputs": [
+    {
+      "bytes": 1706,
+      "name": "P8_export_manifest",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-fixed-numeric672-n15-span25-r01-01\\inputs\\export-manifest.json",
+      "sha256": "b009f0639a04008e070f2d9bb9278226d39bbeb7492b09c53548412f3e5d7076"
+    },
+    {
+      "bytes": 1075,
+      "name": "P8_external_freeze",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-fixed-numeric672-n15-span25-r01-01\\inputs\\evaluation-freeze.json",
+      "sha256": "81eb08b435a83c56c14896535ebf476296932f1300880704c3e50681d9b13d58"
+    },
+    {
+      "bytes": 85307,
+      "name": "P8_frozen_archive",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-fixed-numeric672-n15-span25-r01-01\\inputs\\frozen-archive.json.zlib",
+      "sha256": "8df2204ccf417d667f5b66dee83b38274ebdb0a2a12b8eb5459cde608c1e4ea7"
+    },
+    {
+      "bytes": 23089,
+      "name": "P8_calibration_report",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-fixed-numeric672-n15-span25-r01-01\\inputs\\frozen-calibration-report.json.zlib",
+      "sha256": "14e7f207a34374e47afd08328899bb9d6ad8e26b6dfd06a54ad7bd6014b6a0e9"
+    },
+    {
+      "bytes": 54667,
+      "name": "P8_evaluation_phase_packet",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-fixed-numeric672-n15-span25-r01-01\\inputs\\evaluation-phase-packet.jsonl",
+      "sha256": "ed112da427236903e8f41687198d956dcc1114c31e8c12ff72bb4233f8ae3a56"
+    }
+  ],
+  "producer_bin": "75d0c9777af6ef5c519aa04e9114e6436482470d",
+  "producer_root": "8dc6f56843b4e85e037d7a012ec42aceb388338d",
+  "runtime_fingerprint": "19fa69a30096b99af663f8c686b3c3a08418d44a0cf294468e25bc784c35d1f0",
+  "schema_version": 1,
+  "whole_Test_replay_allowed": false
+}
