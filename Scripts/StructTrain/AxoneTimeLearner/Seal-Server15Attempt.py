@@ -104,6 +104,11 @@ def terminal(attempt, role):
         return dict(role='analysis',analysis_complete=True,process_closure='not_captured_for_auxiliary_analysis_process',scientific_verdict=None)
     if role == "native":
         document = read(attempt/"result.json")
+        if document.get('kind') == 'axone_windows_peer_p8_traincal_native_gate':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('peer_p8_traincal_archive_contract',Path(__file__).with_name('p8_peer_traincal_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
         peer_p8_control = document.get('kind') == 'axone_windows_peer_p8_numerical_control_native_gate'
         if peer_p8_control:
             import importlib.util

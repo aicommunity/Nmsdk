@@ -3946,3 +3946,10 @@ negative control отсутствующей причины. Native и Train не
 адаптации; механизм extra spike пока не установлен. Whole541/542/Cal/Test
 не объявляются принятыми. 121raw technical receipts/382404B в обоихGit.
 
+547: на .15 подготовить bounded ожидание закрытого publication542, затем
+новым контрактом kind541 выполнить seal/verify/учёт исходного ticket540 и
+полное независимое read_parent всех Train/fresh joint/Cal/export/freeze.
+Применить negative-prefix546 и explicit Store relocation543; отрицательный
+Train50 сохраняется, Native/Train не повторяются, отдельный Test ещё нужен.
+До whole actual чтения547 pending. См. P8WholePeerTrainCal547-20261211.ru.md.
+
