@@ -1,0 +1,159 @@
+{
+  "complete": true,
+  "current_owned_aggregate": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134414743354520865",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134414743354520865",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "job_name": "Local\\AxoneWorker-b3cd9857-5305-49bd-8a84-e8f6eda850dd",
+      "pid": 5164,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 260,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer619-minipc-01\\owned-job\\owned-process.json",
+      "sha256": "f9f9bcaf3c4d0bac810fd1fd94798c86408bd1ca200a06bccdb97b43348a8f86"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 64,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 212357120
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 711,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer619-minipc-01\\owned-job\\request.json",
+      "sha256": "ad51a73fd37a2925514e5b10475ab6b9c330036416488dfd8ced841e2b35eb20"
+    },
+    "schema_version": 1
+  },
+  "existing_cohort_budget_bytes": 12884901888,
+  "maximum_parallel": 1,
+  "new_aggregate_budget_bytes": 8589934592,
+  "old_limits_modified": false,
+  "original_actors": [
+    {
+      "Native_replayed": false,
+      "actual_kernel_identity": {
+        "creation_filetime": "134414596747226656",
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe"
+      },
+      "closed_Job_attested": false,
+      "identity": {
+        "creation_filetime": "134414596747226656",
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "job_name": "Local\\AxoneWorker-18fbb3c0-e835-42f6-9ec1-ebd623370cf3",
+        "pid": 13396,
+        "suspended_until_limits_applied": true
+      },
+      "identity_record": {
+        "bytes": 261,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer589-minipc-01\\owned-job\\owned-process.json",
+        "sha256": "d97ecd42626b25c33f65fa8ccb52c6ee135fd799c16d2d5191d583566a03adeb"
+      },
+      "kernel_limits": {
+        "flags": 8712,
+        "maximum_processes": 32,
+        "memory_bytes": 8589934592,
+        "peak_job_memory_bytes": 220282880
+      },
+      "limits": {
+        "maximum_processes": 32,
+        "maximum_wall_seconds": 118800,
+        "memory_bytes": 8589934592
+      },
+      "named_Job_membership": true,
+      "request": {
+        "bytes": 711,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer589-minipc-01\\owned-job\\request.json",
+        "sha256": "0e334c4d40b4f1b760034a59b0181d685a592d38e735f4825c7420c1ae37c1e4"
+      },
+      "state": "running"
+    },
+    {
+      "Native_replayed": false,
+      "actual_kernel_identity": {
+        "creation_filetime": "134414596899720635",
+        "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer589-minipc-01\\runtime\\Test_PulseLib_StorageComponents.exe"
+      },
+      "closed_Job_attested": false,
+      "identity": {
+        "creation_filetime": "134414596899720635",
+        "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer589-minipc-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+        "job_name": "Local\\TimeLearner-c160f70c-5217-4645-949a-55b3bf7cf8ea",
+        "pid": 4940,
+        "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+        "suspended_until_limits_applied": true
+      },
+      "identity_record": {
+        "bytes": 392,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer589-minipc-01\\native-gate\\process\\owned-process.json",
+        "sha256": "70a2b1140006d9cbe64a9e39b2e58b70bfcb7f3f174824733600b04e23e33c0b"
+      },
+      "kernel_limits": {
+        "flags": 8712,
+        "maximum_processes": 16,
+        "memory_bytes": 6442450944,
+        "peak_job_memory_bytes": 100577280
+      },
+      "limits": {
+        "maximum_processes": 16,
+        "maximum_wall_seconds": 108000,
+        "memory_bytes": 6442450944
+      },
+      "named_Job_membership": true,
+      "request": {
+        "bytes": 18048,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer589-minipc-01\\native-gate\\process\\request.json",
+        "sha256": "a08950ccd1fd3af437b4f0f3b963f1a5f198c9ee5b46bba8278c3dd6fd3230b6"
+      },
+      "state": "running"
+    },
+    {
+      "Native_replayed": false,
+      "actual_kernel_identity": {
+        "creation_filetime": "134414674029130719",
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe"
+      },
+      "closed_Job_attested": false,
+      "identity": {
+        "creation_filetime": "134414674029130719",
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "job_name": "Local\\AxoneWorker-ee98d8e3-9672-4988-bffb-8ed68bd7baaf",
+        "pid": 9628,
+        "suspended_until_limits_applied": true
+      },
+      "identity_record": {
+        "bytes": 260,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\owned-job\\owned-process.json",
+        "sha256": "2db48a11c033c973bb10102e39071b5b2484537f70aff231a7056eae3412a611"
+      },
+      "kernel_limits": {
+        "flags": 8712,
+        "maximum_processes": 64,
+        "memory_bytes": 12884901888,
+        "peak_job_memory_bytes": 1210699776
+      },
+      "limits": {
+        "maximum_processes": 64,
+        "maximum_wall_seconds": 120600,
+        "memory_bytes": 12884901888
+      },
+      "named_Job_membership": true,
+      "request": {
+        "bytes": 708,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\owned-job\\request.json",
+        "sha256": "719749dff1496b5922234b7ee5e47f4505c7aa60d7771a983bd2b0bae2eceb70"
+      },
+      "state": "running"
+    }
+  ],
+  "original_slot_budget_bytes": 8589934592
+}
