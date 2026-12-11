@@ -1,0 +1,1121 @@
+{
+  "kind": "axone_recovery_alternative_confirmation_contract",
+  "schema_version": 1,
+  "protocol_id": "P1-recovery-alternative-confirmation-v1",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "profile_input": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/recovery-alternative-profile-v1.json",
+  "selected_profile": {
+    "capacity_f": 2.5e-11,
+    "lt_time_constant_s": 0.00144,
+    "membrane_base_image": "NPMembraneBio",
+    "ltzone_base_image": "NPLTZone",
+    "threshold": 0.02,
+    "threshold_off": 0,
+    "pulse_amplitude": 1,
+    "UseLTZIntegtation": true,
+    "UseSpikeStabilizer": true
+  },
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneBurstDiagnostic.cpp",
+      "canonical_lf_bytes": 19398,
+      "canonical_lf_sha256": "63888c404b0e7ea777f21c33a08597f8c0e62dc17f2a3519d8320b3f73a81189"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/recovery-alternative-profile-v1.json",
+      "canonical_lf_bytes": 7212,
+      "canonical_lf_sha256": "92eccb1bdbfd6289519c6180ac191ce106027ac0b077e7f418e6d2ad908c67c8"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/AxoneHistoricalTargets.inc",
+      "canonical_lf_bytes": 937,
+      "canonical_lf_sha256": "14d7b1959d469d7262d3bc6a787df03d87116f880516a9b1bdbacefa5123820f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span25ms.json",
+      "canonical_lf_bytes": 10438,
+      "canonical_lf_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span480ms.json",
+      "canonical_lf_bytes": 9573,
+      "canonical_lf_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2"
+    }
+  ],
+  "prerequisite_analysis_pointer": "Docs/StructTrain/AxoneTimeLearner/Attempts/recovery-alternative-full-18c3e23b-01-analysis-01.archive.json",
+  "prerequisite_analysis_manifest_sha256": "5ab51255ad31a3a0fc0896e48a6494c13c41e39fcaf35617b4684168c0bd9d58",
+  "prerequisite_scientific_result": "All 12 independently valid screen conditions preserved every source event at every node and terminal.",
+  "cases": [
+    {
+      "id": "NAxoneChain_f20000_n1_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 1,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n1_single"
+    },
+    {
+      "id": "NAxoneChain_f20000_n7_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 7,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n7_single"
+    },
+    {
+      "id": "NAxoneChain_f20000_n15_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 15,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n15_single"
+    },
+    {
+      "id": "NAxoneChain_f20000_n31_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n31_single"
+    },
+    {
+      "id": "NAxoneChain_f20000_n3_span480",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "span480",
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "window_s": 0.75,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_span480"
+    },
+    {
+      "id": "NAxoneChain_f20000_n3_m2_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "m2_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_m2_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f20000_n3_m4_isi5ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "m4_isi5ms",
+      "source_isi_s": [
+        0.01,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_m4_isi5ms"
+    },
+    {
+      "id": "NAxoneChain_f20000_n3_m8_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "m8_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_m8_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f20000_n3_m16_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "m16_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_m16_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n1_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 1,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n1_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n7_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 7,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n7_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n15_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 15,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n15_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n31_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 31,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n31_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n3_span480",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "span480",
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "window_s": 0.75,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_span480"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n3_m2_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "m2_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_m2_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n3_m4_isi5ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "m4_isi5ms",
+      "source_isi_s": [
+        0.01,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_m4_isi5ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n3_m8_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "m8_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_m8_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000_n3_m16_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "pattern": "m16_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_m16_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f40000_n1_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 1,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n1_single"
+    },
+    {
+      "id": "NAxoneChain_f40000_n7_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 7,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n7_single"
+    },
+    {
+      "id": "NAxoneChain_f40000_n15_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 15,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n15_single"
+    },
+    {
+      "id": "NAxoneChain_f40000_n31_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 31,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n31_single"
+    },
+    {
+      "id": "NAxoneChain_f40000_n3_span480",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "span480",
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "window_s": 0.75,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_span480"
+    },
+    {
+      "id": "NAxoneChain_f40000_n3_m2_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "m2_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_m2_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f40000_n3_m4_isi5ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "m4_isi5ms",
+      "source_isi_s": [
+        0.01,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_m4_isi5ms"
+    },
+    {
+      "id": "NAxoneChain_f40000_n3_m8_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "m8_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_m8_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f40000_n3_m16_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "m16_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_m16_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n1_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 1,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n1_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n7_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 7,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n7_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n15_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 15,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n15_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n31_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 31,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n31_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n3_span480",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "span480",
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "window_s": 0.75,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_span480"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n3_m2_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "m2_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_m2_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n3_m4_isi5ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "m4_isi5ms",
+      "source_isi_s": [
+        0.01,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_m4_isi5ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n3_m8_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "m8_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_m8_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000_n3_m16_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "pattern": "m16_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_m16_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f100000_n1_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 1,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n1_single"
+    },
+    {
+      "id": "NAxoneChain_f100000_n3_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_single"
+    },
+    {
+      "id": "NAxoneChain_f100000_n7_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 7,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n7_single"
+    },
+    {
+      "id": "NAxoneChain_f100000_n15_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 15,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n15_single"
+    },
+    {
+      "id": "NAxoneChain_f100000_n31_single",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 31,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n31_single"
+    },
+    {
+      "id": "NAxoneChain_f100000_n3_span25",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "span25",
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_span25"
+    },
+    {
+      "id": "NAxoneChain_f100000_n3_span480",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "span480",
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "window_s": 0.75,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_span480"
+    },
+    {
+      "id": "NAxoneChain_f100000_n3_m2_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m2_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m2_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f100000_n3_m4_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m4_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m4_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f100000_n3_m4_isi5ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m4_isi5ms",
+      "source_isi_s": [
+        0.01,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m4_isi5ms"
+    },
+    {
+      "id": "NAxoneChain_f100000_n3_m8_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m8_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m8_isi2ms"
+    },
+    {
+      "id": "NAxoneChain_f100000_n3_m16_isi2ms",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m16_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": null,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m16_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n1_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 1,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n1_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n3_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n7_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 7,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n7_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n15_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 15,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n15_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n31_single",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 31,
+      "pattern": "single",
+      "source_isi_s": [
+        0.01
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n31_single"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n3_span25",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "span25",
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_span25"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n3_span480",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "span480",
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "window_s": 0.75,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_span480"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n3_m2_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m2_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m2_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n3_m4_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m4_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m4_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n3_m4_isi5ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m4_isi5ms",
+      "source_isi_s": [
+        0.01,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m4_isi5ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n3_m8_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m8_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m8_isi2ms"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f100000_n3_m16_isi2ms",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 100000,
+      "segments": 3,
+      "pattern": "m16_isi2ms",
+      "source_isi_s": [
+        0.01,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "window_s": 0.25,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m16_isi2ms"
+    }
+  ],
+  "expected_test_ids": [
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n1_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n7_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n15_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n31_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_span480",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_m2_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_m4_isi5ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_m8_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f20000_n3_m16_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n1_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n7_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n15_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n31_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_span480",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_m2_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_m4_isi5ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_m8_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f20000_n3_m16_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n1_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n7_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n15_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n31_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_span480",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_m2_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_m4_isi5ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_m8_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f40000_n3_m16_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n1_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n7_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n15_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n31_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_span480",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_m2_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_m4_isi5ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_m8_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f40000_n3_m16_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n1_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n7_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n15_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n31_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_span25",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_span480",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m2_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m4_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m4_isi5ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m8_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChain_f100000_n3_m16_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n1_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n7_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n15_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n31_single",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_span25",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_span480",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m2_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m4_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m4_isi5ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m8_isi2ms",
+    "P1RecoveryConfirmation/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/NAxoneChainAndDelay_f100000_n3_m16_isi2ms"
+  ],
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "state_generation": 1,
+    "time_generation_s": 1,
+    "delay_s": 2,
+    "amplitude": 1,
+    "pulse_width_s": 0.001,
+    "frequency_deviation": 0,
+    "loop": false,
+    "advance_sample_after_burst": false
+  },
+  "parameter_intervention": "Use C=25 pF for both channels and LT time constant=1.44 ms on every node. Other complete node physics must match the existing isolated recovery profile.",
+  "reset": "Full fresh root reset at time zero for every condition. No forced reset between pulses.",
+  "recorded_signals": [
+    "tick",
+    "time",
+    "source",
+    "axon",
+    "every_segment_output"
+  ],
+  "artifact_subdirectory": "AxoneBurstDiagnostic",
+  "event_threshold": 0.5,
+  "temporal_association_lag_s": [
+    0,
+    0.2
+  ],
+  "comparison": "With the completed 12-condition screen, covers the same 72-condition grid as the failed first-ranked profile. Relative to the original 60-condition stabilized baseline only C changes; relative to the first-ranked profile both C and LT time constant change.",
+  "capture_verdict": "Finite complete recorded signals and unchanged declared physics; actual conduction is independently measured, never required as a capture assertion.",
+  "maximum_wall_seconds": 10800,
+  "maximum_memory_bytes": 2147483648,
+  "maximum_expected_primary_bytes": 1073741824,
+  "native_execution_performed": false,
+  "training": false,
+  "receiver_present": false,
+  "scientific_result": null,
+  "limitations": [
+    "No deterministic rerun of the already completed 12 screen conditions.",
+    "One execution per condition, not independent random replication.",
+    "Numerical coefficients, conduction, neurophysiological interpretation and carrier selection remain separate claims.",
+    "No training or full P1 acceptance from capture alone."
+  ]
+}
