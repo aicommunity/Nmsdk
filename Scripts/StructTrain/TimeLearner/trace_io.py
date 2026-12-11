@@ -425,7 +425,11 @@ def _iter_trace_records(stream, *, diagnostic=False, include_sample_tiles=True):
                         channel['name'] not in names, 'recording_channel')
                 names.add(channel['name'])
             schemas[frame.stream] = value
-            geometry[frame.stream]=(schema_elements(value),8 if value['value_type']=='float64' else 4)
+            elements=schema_elements(value);width=8 if value['value_type']=='float64' else 4
+            stride=4+PART.size+elements*width
+            full_tile_codec=(struct.Struct('<IQ8xQQI'+str(elements*width)+'x')
+                             if not include_sample_tiles and stride<=MAX_CHUNK else None)
+            geometry[frame.stream]=(elements,width,full_tile_codec)
         elif frame.kind == 3:
             require(frame.stream in schemas and frame.stream not in active and
                     frame.trial == last_trial+1, 'recording_trial_sequence')
@@ -443,10 +447,26 @@ def _iter_trace_records(stream, *, diagnostic=False, include_sample_tiles=True):
                     (state['trial'], state['revision']), 'recording_inactive_trial')
             if frame.kind == 4:
                 schema = schemas[frame.stream]
-                elements,width = geometry[frame.stream]
+                elements,width,full_tile_codec = geometry[frame.stream]
                 payload=frame.payload;limit=len(payload);part_size=PART.size;cursor=0
                 rows=state['rows'];tile_offset=state['offset'];tile_time=state['timestamp']
                 require(bool(payload), 'empty_sample_chunk')
+                if (full_tile_codec is not None and tile_offset==0 and limit%full_tile_codec.size==0):
+                    # Most metadata scans contain complete fixed-width vectors.
+                    # iter_unpack checks their headers without allocating values
+                    # or timestamps. Nonuniform legal tiling takes the generic
+                    # path; no cursor/counter is committed until the whole batch
+                    # satisfies the exact same row/offset/shape requirements.
+                    next_row=rows
+                    for length,ordinal,offset,total,count in full_tile_codec.iter_unpack(payload):
+                        if not (length==full_tile_codec.size-4 and ordinal==next_row and
+                                offset==0 and total==elements and count==elements):
+                            break
+                        next_row+=1
+                    else:
+                        samples+=next_row-rows
+                        state.update(rows=next_row,offset=0,timestamp=None)
+                        continue
                 # Keep the active cursor local while scanning one bounded frame.
                 # Commit it before the next event/observation or continuation frame.
                 while cursor < limit:

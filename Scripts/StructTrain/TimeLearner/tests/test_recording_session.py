@@ -6,6 +6,27 @@ from ..trace_io import TraceSessionWriter, iter_trace_records, TraceError, Frame
 
 
 class RecordingSessionTest(unittest.TestCase):
+    def test_metadata_full_vector_scan_falls_back_for_aligned_mixed_tiling(self):
+        from ..trace_io import FrameReader,PART
+        output,writer,stream=self.writer(5)
+        for i in range(3):writer.append_sample(stream,float(i),[float(i)]*5)
+        writer.end_observation(stream,complete=True,valid=True,reason='closed');writer.end_run({'execution':'completed'})
+        def part(row,offset,count):
+            payload=PART.pack(row,float(row),offset,5,count)+struct.pack('<'+'d'*count,*([float(row)]*count))
+            return struct.pack('<I',len(payload))+payload
+        # 80 + (56+64) + (56+64) = 320, divisible by the full-vector stride.
+        mixed=part(0,0,5)+part(1,0,2)+part(1,2,3)+part(2,0,2)+part(2,2,3)
+        self.assertEqual(len(mixed)%80,0)
+        changed=io.BytesIO();physical=FrameWriter(changed)
+        for frame in FrameReader(io.BytesIO(output.getvalue())):
+            physical.append(frame.kind,mixed if frame.kind==4 else frame.payload,stream=frame.stream,
+                            trial=frame.trial,schema=frame.schema,revision=frame.revision)
+        physical.finish();raw=changed.getvalue()
+        full=list(iter_trace_records(io.BytesIO(raw)))
+        metadata=list(iter_trace_records(io.BytesIO(raw),include_sample_tiles=False))
+        self.assertEqual(metadata,[r for r in full if r['kind']!='sample_tile'])
+        self.assertEqual(metadata[-1]['samples'],3)
+
     def test_tiled_timestamp_bits_are_checked_across_frames_in_both_projections(self):
         from ..trace_io import FrameReader
         output=io.BytesIO();policy=default_policy();policy['chunk_bytes']=4096
