@@ -127,9 +127,14 @@ def terminal(attempt, role):
             return contract.terminal(attempt)
         if document.get('kind') == 'axone_windows_peer_p8_traincal_native_gate':
             import importlib.util
-            contract_name = ('p8_peer_traincal100_archive.py'
-                if document.get('execution_scope') == 'P8_first_private_span100_TrainCal'
-                else 'p8_peer_traincal_archive.py')
+            scope=document.get('execution_scope')
+            contracts={
+                'P8_first_private_span50_TrainCal':'p8_peer_traincal_archive.py',
+                'P8_first_private_span100_TrainCal':'p8_peer_traincal100_archive.py',
+                'P8_first_private_span480_TrainCal_MINIPC':'p8_minipc_traincal480_archive.py',
+            }
+            if scope not in contracts:raise ValueError('unsupported_peer_TrainCal_archive_scope')
+            contract_name=contracts[scope]
             spec=importlib.util.spec_from_file_location('peer_p8_traincal_archive_contract',Path(__file__).with_name(contract_name))
             contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
             return contract.terminal(attempt)

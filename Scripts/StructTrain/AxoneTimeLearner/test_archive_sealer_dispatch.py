@@ -13,10 +13,10 @@ sealer=importlib.util.module_from_spec(spec);spec.loader.exec_module(sealer)
 
 
 class NativeArchiveDispatch(unittest.TestCase):
-    def route(self,kind,filename):
+    def route(self,kind,filename,**fields):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
-            (root/'result.json').write_text(json.dumps(dict(kind=kind)),encoding='utf-8')
+            (root/'result.json').write_text(json.dumps(dict(kind=kind,**fields)),encoding='utf-8')
             sentinel=dict(metadata_dispatch_fixture=True,scientific_acceptance_attested=False)
             contract=SimpleNamespace(terminal=Mock(return_value=sentinel))
             loader=SimpleNamespace(exec_module=Mock())
@@ -33,6 +33,22 @@ class NativeArchiveDispatch(unittest.TestCase):
 
     def test_original_local_cohort_document_loaded_before_dispatch(self):
         self.route('axone_P8_local_cohort_case','p8_cohort_case_archive.py')
+
+    def test_explicit_peer_TrainCal_scopes(self):
+        for scope,filename in (
+            ('P8_first_private_span50_TrainCal','p8_peer_traincal_archive.py'),
+            ('P8_first_private_span100_TrainCal','p8_peer_traincal100_archive.py'),
+            ('P8_first_private_span480_TrainCal_MINIPC','p8_minipc_traincal480_archive.py')):
+            with self.subTest(scope=scope):
+                self.route('axone_windows_peer_p8_traincal_native_gate',filename,execution_scope=scope)
+
+    def test_unknown_peer_scope_refused_before_contract_loading(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            (root/'result.json').write_text(json.dumps(dict(kind='axone_windows_peer_p8_traincal_native_gate',
+                execution_scope='undeclared')),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'unsupported_peer_TrainCal_archive_scope'):
+                sealer.terminal(root,'native')
 
 
 if __name__=='__main__':unittest.main()
