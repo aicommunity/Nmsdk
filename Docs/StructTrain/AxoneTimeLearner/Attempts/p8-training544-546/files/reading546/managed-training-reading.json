@@ -1,0 +1,64 @@
+{
+  "complete": true,
+  "diagnostics": {
+    "channels": [
+      {
+        "channel": 0,
+        "expected_stimulus_count": 4,
+        "measured_wave_count": 5,
+        "recorded_assignment_validity": "ambiguous"
+      },
+      {
+        "channel": 1,
+        "expected_stimulus_count": 4,
+        "measured_wave_count": 5,
+        "recorded_assignment_validity": "ambiguous"
+      },
+      {
+        "channel": 2,
+        "expected_stimulus_count": 4,
+        "measured_wave_count": 5,
+        "recorded_assignment_validity": "ambiguous"
+      },
+      {
+        "channel": 3,
+        "expected_stimulus_count": 4,
+        "measured_wave_count": 5,
+        "recorded_assignment_validity": "ambiguous"
+      }
+    ],
+    "reason": "wave_arrays_checked_only_assignment_not_certified",
+    "recorded_waves_checked": true,
+    "valid_observation": false
+  },
+  "every_actual_typed_tree_and_receiver_checked": true,
+  "reading": {
+    "complete": true,
+    "dense_scalars": 450015,
+    "independent_Test_performed": false,
+    "normalization_changes_allowed": false,
+    "receiver_outcomes": [
+      {
+        "all_actual_transactions_and_terminal_residuals_checked": true,
+        "complete": true,
+        "delay_edits": 0,
+        "exact": false,
+        "presentations": 1,
+        "receiver_id": "R01",
+        "search_order_reimplemented": false,
+        "state": "InvalidObservation",
+        "valid_observations": 0
+      }
+    ],
+    "terminal_packet_counts": [
+      [
+        5,
+        5,
+        5,
+        5
+      ]
+    ],
+    "windows": 1
+  },
+  "whole_TrainCal_accepted": false
+}

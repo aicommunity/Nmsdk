@@ -3919,3 +3919,30 @@ peer workers и независимый reader реализованы. Первы
 проверить [исправление I/O](CaptureReadyPublicationProtocol-20261204.ru.md)
 в отдельном исполнителе и продолжить лишь70 не начатых
 условий. Предыдущие180 и рассчитанные десять h12 не обучать заново.
+# Закрытый Train-префикс 50 мс (544)
+
+До whole closure541 независимо прочитать уже закрытые Train-данные: пять
+файлов переносит544, последующий .15 reader проверяет полную dense trace,
+физические события/образы и отрицательный журнал. Не повторять Train и не
+останавливать Cal; префикс не заменяет whole541/542 и независимый Test.
+См. P8Span50TrainingPrefix544-20261211.ru.md. P8 приоритетен, P7 отложен.
+
+545 выполняет независимое чтение префикса на .15:450015 dense scalars,
+четыре terminal packet, typed identity/probe/journal и3negative controls.
+Физическое чтение и семантическая приёмка журнала сохраняются раздельно;
+whole Train/Cal и Test не подменяются префиксом. См.
+P8Span50TrainingReading545-20261211.ru.md.
+
+545 закрыт с отказом reader: negative Native сохраняет префикс terminal
+event lists до первого нарушившего пачку канала. 546 проверяет этот точный
+формат, сохраняя реконструкцию всех4 каналов по dense trace и добавляя
+negative control отсутствующей причины. Native и Train не повторяются.
+См. P8NegativeTerminalPrefix546-20261211.ru.md.
+
+546 принят на .15:450015scalars,4fault controls, неизменные primary/SDK.
+Источник4спайка, все4terminal по5спайков; journal R01/InvalidObservation,
+1presentation/0valid observations/0delay edits. Сохранены truthful negative
+и закрытый отказ старого reader545. Это отрицательный Train50мс до
+адаптации; механизм extra spike пока не установлен. Whole541/542/Cal/Test
+не объявляются принятыми. 121raw technical receipts/382404B в обоихGit.
+
