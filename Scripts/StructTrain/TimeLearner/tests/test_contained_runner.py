@@ -176,7 +176,9 @@ class ContainedRunnerTest(unittest.TestCase):
         script.write_text(original.replace(ready,
             'deadline=time.monotonic()+10\n'
             'while not (p/"publish.ready").exists() and time.monotonic()<deadline:time.sleep(.01)\n'
-            'assert (p/"publish.ready").exists()\n'+ready))
+            'assert (p/"publish.ready").exists()\n'
+            '(p/"capture-ready.pending").write_text(json.dumps(ready))\n'
+            '(p/"capture-ready.pending").replace(p/"capture-ready.json")'))
         manifest = self.manifest('capture-race.rs1', sys.executable)
         output = self.root/'capture-race';self.outputs.append(output)
         capture = NativePerformanceCapture(output, manifest['executable']['path'])
