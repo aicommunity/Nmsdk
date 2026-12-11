@@ -35,12 +35,16 @@ def parameters(rules):
 
 
 def read_feedback_window(root,reference,receiver_ids,actor_id,*,mode,teacher_events,rules,event_journal,
-                         plastic_phase,feedback_delay_ticks=40):
+                         plastic_phase,feedback_delay_ticks=40,allow_unrecorded_terminal_events=False):
     need(type(receiver_ids) is list and 1<=len(receiver_ids)<=16 and len(set(receiver_ids))==len(receiver_ids) and
         all(type(r) is str and re.fullmatch('[A-Za-z0-9_]+',r) for r in receiver_ids) and actor_id in receiver_ids,'known_physical_actor')
     need(mode in ('physical_teacher','receiver_activity') and type(plastic_phase) is bool and
         type(feedback_delay_ticks) is int and 0<=feedback_delay_ticks<=30000,'declared_feedback_profile')
-    need(type(event_journal) is list and len(event_journal)<=4*30001 and (plastic_phase or event_journal==[]),'bounded_phase_journal')
+    need(type(allow_unrecorded_terminal_events) is bool and
+        ((type(event_journal) is list and len(event_journal)<=4*30001 and (plastic_phase or event_journal==[]) and
+          not allow_unrecorded_terminal_events) or
+         (event_journal is None and plastic_phase and allow_unrecorded_terminal_events)),
+        'bounded_phase_journal_or_explicit_unrecorded_terminal_events')
     need((mode=='receiver_activity' and teacher_events is None) or (mode=='physical_teacher' and type(teacher_events) is dict and
         set(teacher_events)=={'rising','falling'} and len(teacher_events['rising'])==len(teacher_events['falling'])==1 and
         all(type(v) is int for v in teacher_events['rising']+teacher_events['falling']) and
@@ -83,7 +87,9 @@ def read_feedback_window(root,reference,receiver_ids,actor_id,*,mode,teacher_eve
                 (before['feedback_age']+lead*before['feedback'] if arrival else 0.)-(lead if arrival and delivered else 0.))
             need(math.isfinite(delta),'finite_measured_local_increment');after=dict(before)
             after['arrival']+=int(arrival);after['feedback']+=int(delivered);states[i]=after;increments[i]+=delta
-            need(event_count<len(event_journal),'no_omitted_measured_event');saved=event_journal[event_count];event_count+=1
+            event_count+=1
+            if event_journal is None:continue
+            need(event_count<=len(event_journal),'no_omitted_measured_event');saved=event_journal[event_count-1]
             need(set(saved)=={'tick','time','path','arrival_edge','feedback_edge','before','after','delay_increment_s'} and
                 type(saved['tick']) is type(saved['path']) is int and saved['tick']==rows and saved['path']==i and
                 saved['arrival_edge'] is arrival and saved['feedback_edge'] is delivered,'actual_local_edge_inventory')
@@ -92,7 +98,7 @@ def read_feedback_window(root,reference,receiver_ids,actor_id,*,mode,teacher_eve
                 need(set(saved[label])==set(wanted),'all_eligibility_state_fields')
                 for key,value in wanted.items():near(saved[label][key],value,'eligibility_state_from_actual_history')
         rows+=1;last=time
-    need(rows==30001 and event_count==len(event_journal),'complete_window_and_no_invented_journal_events')
+    need(rows==30001 and (event_journal is None or event_count==len(event_journal)),'complete_window_and_no_invented_journal_events')
     observed=origin_events.finish(rows)
     if mode=='physical_teacher':
         need([v['onset_tick'] for v in observed]==teacher_events['rising'] and [v['end_tick'] for v in observed]==teacher_events['falling'] and
@@ -101,6 +107,7 @@ def read_feedback_window(root,reference,receiver_ids,actor_id,*,mode,teacher_eve
     return dict(complete=True,samples=rows,dense_scalars=rows*len(header),feedback_scalars=rows*7,
         receiver_id=actor_id,mode=mode,plastic_phase=plastic_phase,feedback_delay_ticks=feedback_delay_ticks,
         actual_origin_events=observed,local_events=event_count,increments_s=increments,
+        recorded_local_journal_attested=event_journal is not None,unrecorded_native_event_lists_invented=False,
         every_feedback_sample_checked=True,every_actual_local_edge_and_trace_state_checked=True,
         sparse_event_recurrence=True,mathematical_relative_tolerance=3e-11,mathematical_absolute_tolerance=2e-13,
         cross_host_binary64_equivalence_attested=False,delay_edit_application_attested=False,

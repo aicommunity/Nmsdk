@@ -1,0 +1,42 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "677b9dd66829e83260ad2deffa4f4a8e1bdd662d",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-local558/qualify-local-stream558.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_parent_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_local_train_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_local_feedback_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_local_batch_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_local_journal_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_store_relocation.py"
+      ],
+      "verified_selected_objects": 15,
+      "blobs": 8,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "9ae057c91a87d8759f56cb8ccae1153f39ca2053",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-local-stream558-qualification-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

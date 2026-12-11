@@ -1,8 +1,8 @@
-"""Read scientific private P8 managed sequential Train/fresh-joint/Cal/export.
+"""Read scientific private P8 sequential Train/fresh-joint/Cal/export.
 
 One full primary window at a time; no simulator and no Test input. This first
-reader intentionally refuses local/interleaved training until their independent
-journal semantics are implemented. Caller separately attests closed execution,
+reader refuses interleaved training until its independent journal semantics
+are implemented. Caller separately attests closed execution,
 runtime, permanent primary claim and sealed inventory. A valid negative Train
 or Cal is an outcome, not a reason to require Exact or Confirmed.
 """
@@ -180,17 +180,27 @@ def training_terminal_prefix(actual,recorded,source,*,packet_preserved,reasons):
         actual_terminal_packet_counts=[len(v) for v in actual],packet_preserved=packet_preserved)
 
 
-class ManagedTrainStream:
-    def __init__(self,condition,initial,output):
-        need(condition['training_binding']['method']=='managed' and condition['schedule']=='complete_sessions',
-            'only_currently_implemented_managed_sequential_semantics')
+class PhysicalTrainStream:
+    method_names=frozenset()
+
+    def __init__(self,condition,initial,output,*,capture_metadata_profile='current_P8_full_native_events_v1'):
+        need(condition['training_binding']['method'] in self.method_names and condition['schedule']=='complete_sessions',
+            'explicit_supported_method_and_complete_receiver_sessions')
         self.condition=condition;self.targets=condition['training_binding']['receiver_targets'];self.ids=[r['receiver_id'] for r in self.targets]
         need([r['receiver_id'] for r in initial['recipients']]==self.ids,'initial_roster')
         self.initial=initial;self.output=Path(output);self.tree=TreeHistory(condition);self.captures={rid:[] for rid in self.ids}
         self.first_receiver={};self.sequence=[];self.scalars=0;self.terminal_packets=[];self.source=None
+        need(capture_metadata_profile in ('current_P8_full_native_events_v1','legacy_P5_dense_events_only_v1'),
+            'explicit_physical_capture_metadata_profile')
+        self.capture_profile=capture_metadata_profile
 
     def consume(self,root,value):
         rid=value['receiver_id'];need(rid in self.ids and value['capture_complete'] is True,'complete_training_capture')
+        native_fields={'source_events','terminal_events','reasons'}
+        if self.capture_profile=='current_P8_full_native_events_v1':
+            need(native_fields<=set(value),'current_native_source_terminal_and_reason_tables_required')
+        else:need(not native_fields.intersection(value) and value['packet_preserved'] is True,
+            'explicit_legacy_capture_without_native_event_tables_only_for_preserved_packet')
         ordinal=len(self.sequence);paths=ordered_paths(self.ids,rid);target=self.targets[self.ids.index(rid)]
         self.sequence.append(rid);need(self.sequence==sorted(self.sequence,key=self.ids.index),'complete_receiver_session_order')
         delays=self.tree.observe(value['tree_model_identity'],rid)
@@ -205,10 +215,20 @@ class ManagedTrainStream:
         need(combined['source']==self.source and digest(self.source)==self.initial['source_model_sha256'],'ordinary_source_profile_unchanged')
         reference=value['traces'];projection=self.output/('train'+str(ordinal)+'-actor.csv')
         checked=read_window(root,reference,self.ids,target['original_row']['expected_source_ticks'],projection=projection,actor_id=rid)
-        same_events(checked['source_events'],value['source_events']);actor=checked['receivers'][self.ids.index(rid)]
+        actor=checked['receivers'][self.ids.index(rid)]
         source=checked['source_events']
-        terminal_reading=training_terminal_prefix(actor['terminal_events'],value['terminal_events'],source,
-            packet_preserved=value['packet_preserved'],reasons=value['reasons'])
+        if self.capture_profile=='current_P8_full_native_events_v1':
+            same_events(source,value['source_events'])
+            terminal_reading=training_terminal_prefix(actor['terminal_events'],value['terminal_events'],source,
+                packet_preserved=value['packet_preserved'],reasons=value['reasons'])
+        else:
+            need(all(len(events)==4 and not any(e['right_censored'] for e in events) and
+                all(e['onset_tick']>=s['onset_tick'] for e,s in zip(events,source)) for events in actor['terminal_events']),
+                'legacy_packet_independently_reconstructed_from_every_dense_terminal')
+            terminal_reading=dict(complete=True,physical_terminal_channels=4,all_four_reconstructed_from_dense=True,
+                actual_terminal_packet_counts=[len(v) for v in actor['terminal_events']],packet_preserved=True,
+                serialized_native_terminal_channels=None,native_event_tables_available=False,
+                unserialized_native_event_lists_invented=False)
         preserved=value['packet_preserved']
         packet=value['evidence'];probe=audit_axone_probe(packet,projection);observation=packet['observation'];prepared=packet['prepared'];revision=digest(combined)
         need(prepared['base_model_revision']==prepared['effective_model_revision']==packet['current_base_revision']==revision and
@@ -228,6 +248,9 @@ class ManagedTrainStream:
             terminal_reading=terminal_reading))
         self.scalars+=checked['scalars'];self.terminal_packets.append([len(e) for e in actor['terminal_events']])
         return checked
+
+class ManagedTrainStream(PhysicalTrainStream):
+    method_names=frozenset({'managed'})
 
     def finish(self,report):
         need(report['kind']=='axone_arbor_managed_sequential_training' and report['schema_version']==1 and report['phase']=='Complete' and
@@ -303,14 +326,20 @@ def archive_graph(study,training,cal,bindings,*,archive_name='frozen-archive.jso
 def read_parent(root,condition,output,*,original_store_root=None):
     output=Path(output);need(output.is_dir(),'existing_own_output')
     study=Study(root);export=postcal_export(study,condition);initial=study.json('initial-fingerprints.json')
-    train=ManagedTrainStream(condition,initial,output);references=study.json('training-windows.json')['windows']
+    training_report=study.json('training-report.json')
+    if condition['training_binding']['method']=='managed':train=ManagedTrainStream(condition,initial,output)
+    else:
+        from p8_local_train_reading import LocalTrainStream
+        train=LocalTrainStream(condition,initial,output,{r['receiver_id']:r['training_at_closed_session'] for r in training_report['receivers']})
+    references=study.json('training-windows.json')['windows']
     need(type(references) is list and 1<=len(references)<=128*len(train.ids) and len(references)==study.summary['training_windows'],
         'all_training_window_inventory')
     for ordinal,reference in enumerate(references):
         expected=study.named('train'+str(ordinal)+'.json');need(reference==expected,'ordered_exact_training_artifacts')
         value=study.json('train'+str(ordinal)+'.json');train.consume(study.root,value);study.accept_frame(value['traces']['dense'])
-        need(set(value['traces'])=={'samples','dense'},'managed_has_no_feedback_stream')
-    train_result=train.finish(study.json('training-report.json'));joint_result,bindings=fresh_joint(study,train)
+        if condition['training_binding']['method']=='managed':need(set(value['traces'])=={'samples','dense'},'managed_has_no_feedback_stream')
+        else:study.accept_frame(value['traces']['feedback'])
+    train_result=train.finish(training_report);joint_result,bindings=fresh_joint(study,train)
     cal_source=condition['calibration_declaration'];cal=CalibrationStream(cal_source,study.json('calibration-report.json'))
     store=Path(root).parent/'P8ScientificCalStore';expected={};dense_scalars=0
     for ordinal in range(cal.total):
@@ -340,7 +369,8 @@ def read_parent(root,condition,output,*,original_store_root=None):
         fp['bindings_sha256']==initial['bindings_sha256']==digest(bindings),'final_physical_fingerprints_joined')
     need(fp['recipients']==[dict(receiver_id=rid,**cal.latest[rid]) for rid in train.ids],'export_equals_last_actual_Cal_images')
     graph_result=archive_graph(study,train,cal,bindings);byte_result=study.remaining_bytes()
-    need(len(references)+len(train.ids)+cal.total==sum(1 for r in study.records.values() if r['encoding']=='qt-qcompress-frames-v1'),
+    streams_per_train=1 if condition['training_binding']['method']=='managed' else 2
+    need(streams_per_train*len(references)+len(train.ids)+cal.total==sum(1 for r in study.records.values() if r['encoding']=='qt-qcompress-frames-v1'),
         'no_unread_or_extra_physical_windows')
     return dict(complete=True,case_id=condition['id'],training=train_result,fresh_joint=joint_result,calibration=cal_result,
         Cal_dense_scalars=dense_scalars,store=store_result,artifact_bytes=byte_result,export=export,archive_graph=graph_result,
