@@ -1,0 +1,32 @@
+{
+  "kind": "nmsdk_recording_native_probe_performance_request",
+  "schema_version": 1,
+  "job_id": "Recording-Perf-SMB-Classic-N0-f2000-20261211-a10",
+  "matrix_id": "Recording-ProbePerf-SMB-Worker4-20261211-a10",
+  "profile": "Classic-N0-f2000",
+  "storage": "SMB",
+  "pairs": 5,
+  "output": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a10/Classic-N0-f2000",
+  "sdk": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f4/source",
+  "runtime": null,
+  "sdk_root_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "actor_commit": "c67660530c214c26a46163673f9e72c5e09000df",
+  "driver_sha256": "12d03ad28906e93833c3326083864b148af08a9589783d273360c02e28bb71ee",
+  "job_file_sha256": "aa80a346dda783de8385a178bb59d1bcb2e3db5ae93aca8a0b5bb987073170b9",
+  "anchor": {
+    "name": "Classic-N0-f2000",
+    "path": "jobs/Classic-N0-f2000.json",
+    "sha256": "085e50516a7e7bcb2adcbd8f9272a481386a0d816753c34f4ef0526e781d476e",
+    "job_sha256": "9ab54a945742bc92b746db38a3496731db73ea5a4caaf8609246174604d87d61"
+  },
+  "sdk_build": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f4",
+  "loader_library_path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu",
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "python_source": "/home/user/Nmsdk-experiments/operators/recording-c6766053-20261211-a1"
+}

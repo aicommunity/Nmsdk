@@ -676,3 +676,21 @@ Source calculation/writer/workloads не менялись;8local-a8 не пер�
 Первый SMB-a9 BranchN0-2000:5pairs/10jobs, actualpretext+physics равны,
 medianratio1.038535(+3.854%), within5. Все10nativegroups/outerclosed, Main и
 volumeleases released. Итого9/16profiles accepted;7SMBещёисполняются/ожидаются.
+
+SMB-a9 BranchN0-20000:4completepairs+9nativejobs, pair5legacy не получил
+performance snapshot; physical run завершён, но profile не принят. Все9native
+groups/outerclosed, Main/volumeleasesreleased. PerformanceCaptureRefusal-v1.
+Причина — ready появился послеmonitor poll идоack. ContainedRunner теперь
+повторно вызывает monitor на удерживаемом процессе передack (1c2c0082d2).
+Native calculation/recording wire не менялись. Atomic race fixture c6766053.
+JumpCapture-a1 на c676:161/161 actualpositive tests (158+3realcgroup cases),
+noerrors/skips. Старый runner воспроизвёл именно performance_metrics_incomplete
+как ожидаемыйnegativecontrol. Wholegroupsclosed/Mainreleased; RaceValidation-v1.
+Новый Python actor c676 восстановлен отдельно на Worker4; SDK4 не меняется.
+Семь незавершённых SMBprofiles объявлены a10 в freshdirectories, sourceCpp36/
+Pulse03/Rdk82 иsignedphysicaljobs прежние. Первые9acceptedprofiles сохраняются
+с их исходными source identities; объединённый final report пока не принят.
+ProducersData4-a1: R0публикация3objects(2077777bytes), freshrestore483files,
+8portableaudits equal иpackagedinventoryequal. Всеbytesпроверены, Main/volume
+released. ЭтоR0архивобоихlegacy/new, некоэффициентэкономииnmrec writer.
+Квитанция RecordingProducersData4Validation-v1; новыхphysicalрасчётовнет.
