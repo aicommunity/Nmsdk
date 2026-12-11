@@ -6,6 +6,7 @@ import re
 import sqlite3
 import struct
 import tempfile
+import weakref
 from .trace_io import TraceError
 
 PART=struct.Struct('<QQI') # member byte offset, total bytes, metadata bytes
@@ -33,7 +34,11 @@ class MemberPaths:
     """A bounded SQLite cache with a unique path index, never a Python set."""
     def __init__(self):
         self.directory=tempfile.TemporaryDirectory(prefix='nmrec-members-')
-        self.database=sqlite3.connect(str(Path(self.directory.name)/'paths.sqlite'))
+        try:self.database=sqlite3.connect(str(Path(self.directory.name)/'paths.sqlite'))
+        except BaseException:
+            self.directory.cleanup()
+            raise
+        self._finalizer=weakref.finalize(self,_close_member_files,self.database,self.directory)
         self.database.execute('PRAGMA cache_size=-256')
         self.database.execute('PRAGMA temp_store=FILE')
         self.database.execute('CREATE TABLE paths(path TEXT PRIMARY KEY) WITHOUT ROWID')
@@ -44,13 +49,17 @@ class MemberPaths:
         except sqlite3.IntegrityError as error:raise TraceError('recording_member_duplicate_path') from error
 
     def close(self):
-        database=getattr(self,'database',None)
-        if database is not None:database.close();self.database=None
-        directory=getattr(self,'directory',None)
-        if directory is not None:directory.cleanup();self.directory=None
+        finalizer=getattr(self,'_finalizer',None)
+        if finalizer is not None:finalizer()
+        self.database=None;self.directory=None
 
     def __del__(self):
         self.close()
+
+
+def _close_member_files(database,directory):
+    try:database.close()
+    finally:directory.cleanup()
 
 
 def append_member(session,path,source,size,sha256,source_status='stored'):

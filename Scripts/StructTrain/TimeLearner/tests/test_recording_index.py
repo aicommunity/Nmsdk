@@ -8,6 +8,27 @@ from ..trace_io import TraceError
 
 
 class RecordingIndexTest(unittest.TestCase):
+    def test_retained_lazy_indexes_close_handles_before_interpreter_temp_cleanup(self):
+        import json,subprocess,sys,tempfile
+        root=Path(__file__).resolve().parents[4]
+        code='''import sys,json,tempfile
+from pathlib import Path
+sys.path.insert(0,sys.argv[1]);tempfile.tempdir=sys.argv[2]
+from Scripts.StructTrain.TimeLearner.recording_index import VerificationIndex
+from Scripts.StructTrain.TimeLearner.recording_members import MemberPaths
+retained=[VerificationIndex(),MemberPaths()]
+retained[0].append(0,b'x'*32);retained[0].seal()
+retained[1].add('retained-until-interpreter-exit')
+(Path(sys.argv[2])/'paths.json').write_text(json.dumps([v.directory.name for v in retained]))
+'''
+        with tempfile.TemporaryDirectory() as name:
+            result=subprocess.run([sys.executable,'-I','-B','-c',code,str(root),name],
+                                  stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+            self.assertEqual(result.returncode,0,result.stderr.decode(errors='replace'))
+            self.assertEqual(result.stderr,b'')
+            for path in json.loads((Path(name)/'paths.json').read_bytes()):
+                self.assertFalse(Path(path).exists(),path)
+
     def test_model_revisions_are_stable_disk_ordinals_and_rehashed_mismatch_fails(self):
         from ..trace_io import TraceSessionWriter,iter_trace_records,FrameReader,FrameWriter
         data=io.BytesIO();session=TraceSessionWriter(data,dict(synthetic_codec_fixture=True))

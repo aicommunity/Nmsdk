@@ -6,6 +6,7 @@ Only contiguous verified frame/trial ordinals may address these tables.
 import struct
 import tempfile
 import threading
+import weakref
 from pathlib import Path
 from .trace_io import TraceError
 
@@ -35,8 +36,18 @@ class VerificationIndex:
     def __init__(self):
         self.directory=tempfile.TemporaryDirectory(prefix='nmrec-index-')
         root=Path(self.directory.name).resolve(strict=True)
-        self.frames=(root/'frames.bin').open('x+b')
-        self.packets=(root/'packets.bin').open('x+b')
+        frames=packets=None
+        try:
+            frames=(root/'frames.bin').open('x+b')
+            packets=(root/'packets.bin').open('x+b')
+        except BaseException:
+            _close_verification_files(frames,packets,self.directory)
+            raise
+        self.frames,self.packets=frames,packets
+        # Register after TemporaryDirectory's own finalizer. Retained lazy views
+        # can survive until interpreter shutdown: close their handles first,
+        # including on Windows where an open file cannot be unlinked.
+        self._finalizer=weakref.finalize(self,_close_verification_files,frames,packets,self.directory)
         self.count=self.trials=0
         self.sealed=False
         self.lock=threading.Lock()
@@ -93,13 +104,17 @@ class VerificationIndex:
         return raw[8:].hex() if actual==stream else None
 
     def close(self):
-        self.frames.close();self.packets.close();self.directory.cleanup()
+        finalizer=getattr(self,'_finalizer',None)
+        if finalizer is not None:finalizer()
 
     def __del__(self):
-        for name in ('frames','packets'):
-            stream=getattr(self,name,None)
-            if stream is not None:
-                stream.close()
-        directory=getattr(self,'directory',None)
-        if directory is not None:
-            directory.cleanup()
+        self.close()
+
+
+def _close_verification_files(frames,packets,directory):
+    try:
+        if frames is not None:frames.close()
+    finally:
+        try:
+            if packets is not None:packets.close()
+        finally:directory.cleanup()

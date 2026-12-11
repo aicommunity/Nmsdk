@@ -201,3 +201,45 @@ class RecordingSourceJobsTest(unittest.TestCase):
             self.assertEqual(checked['input_sources'],self.sources())
             with self.assertRaisesRegex(ValueError,'process_path_changed'):
                 bind_input_summary(directory,summary,envelope,auditable=True,expected_input_path='/other/job.json')
+
+    def test_preparer_creates_an_explicit_portable_source_job_without_changing_the_physical_job(self):
+        import tempfile,json,contextlib,io
+        from pathlib import Path
+        from .test_recording_proofs import RecordingProofSourceTest
+        from ..recording_prepare import main
+        from ..recording_source_jobs import source_job_scope
+        from ..recording_policy import unwrap_job
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name);source=base/'source';source.mkdir()
+            legacy,packet,record,index,duration=RecordingProofSourceTest().fixture(source)
+            declarations=[dict(container=record,index=index,maximum_index_bytes=1048576,
+                               content_ids=[packet['samples_ref']['content_id']])]
+            job=base/'input.json';job.write_text(json.dumps(self.job()),encoding='utf-8');original=job.read_bytes()
+            declaration=base/'sources.json';declaration.write_text(json.dumps(declarations),encoding='utf-8')
+            output=base/'prepared'
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main([str(job),str(output),'--proof-sources',str(declaration),
+                    '--proof-source-root',str(source),'--maximum-proof-source-bytes',str(record['bytes'])]),0)
+            self.assertEqual(job.read_bytes(),original)
+            with source_job_scope(output/'job.json',[CAPABILITY]) as (recorded,context,_):
+                inner,_=unwrap_job(recorded,['recording-envelope-v1','nmrec-v1'])
+                self.assertEqual(inner,self.job());self.assertEqual(context.resolve(packet,duration),legacy)
+            receipt=json.loads((output/'source-preparation.json').read_bytes())
+            self.assertEqual(receipt['physical_job_sha256'],self.job()['sha256'])
+            self.assertFalse(receipt['native_execution']);self.assertIsNone(receipt['scientific_verdict'])
+            with contextlib.redirect_stdout(io.StringIO()),self.assertRaises(FileExistsError):
+                main([str(job),str(output),'--proof-sources',str(declaration),'--proof-source-root',str(source),
+                      '--maximum-proof-source-bytes',str(record['bytes'])])
+
+    def test_preparer_refuses_incomplete_source_options_before_creating_output(self):
+        import tempfile,contextlib,io
+        from pathlib import Path
+        from ..recording_prepare import main
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name);output=base/'must-not-exist'
+            for arguments in (['--proof-sources','sources.json'],
+                    ['--proof-source-root','root'],['--maximum-proof-source-bytes','10'],
+                    ['--proof-sources','sources.json','--proof-source-root','root','--maximum-proof-source-bytes','0']):
+                with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit) as result:
+                    main([str(base/'unused-input.json'),str(output),*arguments])
+                self.assertEqual(result.exception.code,2);self.assertFalse(output.exists())
