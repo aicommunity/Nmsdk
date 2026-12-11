@@ -40,7 +40,7 @@ def context(own, stage, mode):
          'original_R2_finite_policy')
     need((mode == 'qualify' and p['qualification'] is None) or
          (mode == 'dispatch' and type(p['qualification']) is dict), 'explicit_R2_qualification')
-    ctx = support.PeerControl(stage, Path(descriptor['entry_record']['path']), p, source_files=12)
+    ctx = support.PeerControl(stage, Path(descriptor['entry_record']['path']), p, source_files=13)
     need(ctx.node == 'AQUA3060' and ctx.own == own, 'original_R2_owned_source')
     return ctx, support, p
 
@@ -53,6 +53,21 @@ def git_record(ctx, support, own, path, workspace):
 
 def admitted_cases(ctx, support, p, root, *, require_unstarted):
     own = support.read(ctx.own/'source.json')
+    # 650 never reached Native or a claim. Its closed failure is permanent
+    # evidence, not something a later source packet may silently overwrite.
+    old = C/'p8-peer650-aqua3060-01'
+    raw650 = 'Docs/StructTrain/AxoneTimeLearner/Attempts/p8-refusal650/'
+    old_owner = git_record(ctx,support,own,old/'owner.json',raw650+'owner.json')
+    old_result = git_record(ctx,support,own,old/'result.json',raw650+'result.json')
+    need(support.natural(old_owner) and old_result['all_cases_closed'] is True and
+         old_result['Native_executed'] is False, 'original_R2_preNative650_closed')
+    for label in ('seq','roundrobin'):
+        case_directory = D/'Cohorts/p8-original-R2-pair647-aqua3060-01'/('p8-traincal647-n15-span25-r02-managed-'+label+'-01')
+        closed = git_record(ctx,support,own,case_directory/'result.json',raw650+label+'-result.json')
+        owner650 = git_record(ctx,support,own,case_directory/'owner.json',raw650+label+'-owner.json')
+        need(owner650['all_processes_closed'] is True and owner650['descendants_terminated'] is False and
+             closed['complete'] is closed['Native_executed'] is closed['first_claim_consumed'] is False and
+             not (case_directory/'native-gate').exists(), 'original_R2_no_scientific_retry650')
     prefix = C/'p8-peer647-aqua3060-01'
     proof = git_record(ctx, support, own, prefix/'verification.json', RAW647+'verification.json')
     owner = git_record(ctx, support, own, prefix/'owner.json', RAW647+'owner.json')
@@ -123,13 +138,19 @@ def qualification_worker(ctx, support, p):
         guard = load('r2_qualification_guard', ctx.own/'p8_longwall_output_guard.py')
         sample = ctx.out/'guard-control'; sample.mkdir(exist_ok=False)
         instance = guard.make_guard(sample, p, manifest)
+        memory = load('r2_qualification_memory', ctx.own/'p8_server15_cohost_resources.py')
+        memory.LANE = dict(name='P8_original_R2_pair647_AQUA3060', minimum_available_before_start_bytes=2*GIB,
+                           minimum_available_during_run_bytes=2*GIB, only_own_cancel_file_written=True)
+        monitor = memory.MemoryGuard(instance, memory_provider=resources)
+        preflight = monitor.preflight()
         need(instance.limits['maximum_wall_seconds'] == 187200 and
              instance.wall_ownership['legacy_constructor_wall_projection'] == 86400,
              'original_R2_actual52h_not_legacy_projection')
         state.update(complete=True, producer_root=own['root_commit'], producer_bin=own['bin_commit'],
                      actual_configurations_read=len(rows), resource_controls=controls,
                      critical_source_records=critical(ctx,support,own), actual_resource_snapshot=resources(),
-                     longwall_guard=instance.report(), new_tickets_created=False, scientific_dispatch_admitted=False)
+                     longwall_guard=instance.report(), actual_combined_memory_guard_preflight=preflight,
+                     combined_guard_report=monitor.report(), new_tickets_created=False, scientific_dispatch_admitted=False)
     except Exception: state['error'] = traceback.format_exc()
     state['finished'] = True; support.save(ctx.out/'verification.json',state)
     return 0 if state['complete'] else 1
@@ -137,12 +158,13 @@ def qualification_worker(ctx, support, p):
 
 def require_qualification(ctx, support, p, root):
     q = p['qualification']; directory = Path(q['directory'])
-    need(directory == C/'p8-peer649-aqua3060-01', 'original_R2_exact_qualification_directory')
+    need(directory == C/'p8-peer651-aqua3060-01', 'original_R2_exact_qualification_directory')
     need(support.record(directory/'verification.json') == q['proof'] and
          support.record(directory/'owner.json') == q['owner'], 'original_R2_qualified_receipts')
     proof = support.read(directory/'verification.json'); owner = support.read(directory/'owner.json')
     need(proof['complete'] is True and proof['producer_root'] == q['producer_root'] and
          proof['actual_configurations_read'] == 2 and len(proof['resource_controls']) == 7 and
+         proof['actual_combined_memory_guard_preflight']['lane']['minimum_available_before_start_bytes'] == 2*GIB and
          proof['Native_executed'] is proof['first_claim_consumed'] is False and support.natural(owner) and
          proof['critical_source_records'] == critical(ctx,support,support.read(ctx.own/'source.json')),
          'original_R2_closed_qualification_and_same_actual_code')
@@ -238,7 +260,7 @@ def dispatch_worker(ctx,support,p):
         own,_=ctx.declaration();root=shared(support,ctx.node);rows=admitted_cases(ctx,support,p,root,require_unstarted=True)
         require_qualification(ctx,support,p,root)
         runtime(ctx,support,root)
-        primary=D/'Cohorts/p8-original-R2-pair647-aqua3060-01'
+        primary=D/'Cohorts/p8-original-R2-pair647-aqua3060-02'
         primary.mkdir(parents=True,exist_ok=False)
         reason=resource_reason(p,resources(),0,shutil.disk_usage(primary).free,starting=True);need(reason is None,'host_preflight_'+str(reason))
         ownership=load('P8_cohort_parent_owner',ctx.own/'p8_private_claim_ownership.py')
