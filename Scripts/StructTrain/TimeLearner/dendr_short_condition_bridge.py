@@ -17,7 +17,7 @@ CONDITION_BUDGETS = {CONDITION: 128, BACKFILL_CONDITION: 512}
 PILOT = 'dtl2_classic_span480_c1000pf_ns_canonical_b2048_f'
 
 
-def admission(context, reference, condition):
+def admission(context, reference, condition, *, compact=False):
     require(condition['id'] in CONDITION_BUDGETS and condition['method'] == 'classic' and
         condition['normalization'] == 'ns' and condition['receiver_capacity_f'] == 1e-9 and
         condition['nominal_span_ms'] == 25 and condition['variant'] == 'B' and
@@ -41,9 +41,13 @@ def admission(context, reference, condition):
         peaks.append(int(u['kernel_values']['memory.peak']))
     require(peaks and any(r['phase'] == 'train' for r in p['native_resources']), 'short_bridge_missing_Train')
     parent = int(p['controller_resources']['memory.peak'])
+    require(type(compact) is bool and (not compact or condition['id']==BACKFILL_CONDITION),
+        'compact_bridge_only_named_B512')
+    native_limit=(3 if compact else 8)*GIB
+    worker_limit=(5 if compact else 10)*GIB
     padded = lambda n: (n * 3 + 1) // 2
     primary = v['expanded_bytes'] + 2 * v['archive_bytes'] + 2 * pub['references']['bundle/bundle.json']['bytes']
-    require(parent > 0 and min(peaks) > 0 and padded(max(peaks)) <= 8 * GIB and
+    require(parent > 0 and min(peaks) > 0 and padded(max(peaks)) <= native_limit and
         padded(parent) <= 2 * GIB and padded(v['expanded_bytes']) <= 2 * GIB and
         padded(p['working_disk_peak_observed_bytes']) <= 8 * GIB and padded(primary) <= 3 * GIB,
         'short_bridge_measured_profile_plus_50_percent_exceeds_limits')
@@ -52,13 +56,13 @@ def admission(context, reference, condition):
         mass_series_admitted=False, reserve_factor=1.5,
         measured_native_peak_bytes=max(peaks), measured_controller_peak_bytes=parent,
         measured_primary_bytes=v['expanded_bytes'], measured_working_bytes=p['working_disk_peak_observed_bytes'],
-        native_memory_bytes=8*GIB, controller_memory_during_native_bytes=2*GIB,
-        worker_memory_bytes=10*GIB, worker_disk_bytes=8*GIB+128*1024**2,
+        native_memory_bytes=native_limit, controller_memory_during_native_bytes=2*GIB,
+        worker_memory_bytes=worker_limit, worker_disk_bytes=8*GIB+128*1024**2,
         primary_disk_bytes=3*GIB, source_ceiling_bytes=2*GIB,
         actual_initial_graph_requires_private_numerical_preview=True, scientific_trains_launched=0)
 
 
-def stage(sdk, context, campaign, *, condition_id=CONDITION):
+def stage(sdk, context, campaign, *, condition_id=CONDITION, compact=False):
     from .dendr_condition_requests import PREFIX, WORKER_FILES, concrete_job, encoded, load_matrix
     root = context.checked(); sdk = Path(sdk); matrix = load_matrix(sdk)
     require(condition_id in CONDITION_BUDGETS, 'short_bridge_requires_named_short_B_budget')
@@ -74,7 +78,7 @@ def stage(sdk, context, campaign, *, condition_id=CONDITION):
     pilot = 'resource-pilot-classic-ns-c1000pf-f2000-20261207-a1'
     source = root/'incoming'/pilot; template = load(source/'request.json')
     reference = load(root/'runs'/pilot/'terminal.json.archive.json')
-    proof = admission(context, reference, condition)
+    proof = admission(context, reference, condition, compact=compact)
     values = {'condition.json':condition,
         'corpus.json':load(sdk/PREFIX/'measured-corpus-v1/span25-f2000.json')}
     for name in ('kernel.json', 'receiver-archive.json'):
@@ -95,7 +99,7 @@ def stage(sdk, context, campaign, *, condition_id=CONDITION):
         admissions=template['admissions'], short_bridge_pilot=reference, short_bridge_admission=proof,
         runtime_admission=runtime_gate, resource_pilot=False, technical_repeat=False, technical_retry=False,
         included_in_method_conditions_640=True, actual_initial_graph_requires_private_numerical_preview=True,
-        verified_restoration_location='executor_local')
+        verified_restoration_location='executor_local', short_bridge_compact=compact)
     files['request.json'] = encoded(q); destination = root/'incoming'/job_id; destination.mkdir(exist_ok=True)
     for name,raw in files.items():
         target=destination/name

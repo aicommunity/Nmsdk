@@ -32,6 +32,18 @@ def pilot():
 
 
 class ShortBudgetBridge(unittest.TestCase):
+    def test_compact_profile_is_measured_and_only_admits_named_B512(self):
+        with patch.object(bridge,'resolve',return_value=Path('pilot.json')),patch.object(bridge,'load',return_value=pilot()):
+            value=bridge.admission(None,{},condition(),compact=True)
+            self.assertEqual(value['native_memory_bytes'],3*bridge.GIB)
+            self.assertEqual(value['worker_memory_bytes'],5*bridge.GIB)
+            with self.assertRaises(EvidenceError):bridge.admission(None,{},condition(bridge.CONDITION),compact=True)
+
+    def test_compact_profile_refuses_peak_without_fifty_percent_headroom(self):
+        p=pilot();p['native_resources'][0]['usage']['kernel_values']['memory.peak']=str(3*bridge.GIB)
+        with patch.object(bridge,'resolve',return_value=Path('pilot.json')),patch.object(bridge,'load',return_value=p):
+            with self.assertRaises(EvidenceError):bridge.admission(None,{},condition(),compact=True)
+
     def admit(self,c,p=None):
         with patch.object(bridge,'resolve',return_value=Path('retained-pilot.json')), \
              patch.object(bridge,'load',return_value=pilot() if p is None else p):

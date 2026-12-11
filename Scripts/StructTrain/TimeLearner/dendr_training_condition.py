@@ -184,7 +184,7 @@ def run(controls, *, preflight=False):
         full='Scripts.StructTrain.TimeLearner.dendr_short_condition_bridge'
         spec=importlib.util.spec_from_file_location(full,controls/'dendr_short_condition_bridge.py')
         bridge=importlib.util.module_from_spec(spec);sys.modules[full]=bridge;spec.loader.exec_module(bridge)
-        limits=bridge.admission(context,q['short_bridge_pilot'],condition)
+        limits=bridge.admission(context,q['short_bridge_pilot'],condition,compact=q.get('short_bridge_compact',False))
         require(limits==q['short_bridge_admission'] and corpus['frequency_hz']==2000 and
             q['resource_pilot'] is q['technical_repeat'] is q['technical_retry'] is False,
             'short_bridge_resource_proof_changed')
