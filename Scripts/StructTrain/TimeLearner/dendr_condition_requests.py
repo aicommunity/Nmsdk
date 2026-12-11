@@ -15,7 +15,7 @@ from .native_evidence import load,require
 
 PREFIX=Path('Bin/Configs/SpikeSamples/StructTrain/DendrTimeLearner2')
 WORKER_FILES=('dendr_training_condition.py','dendr_postrestore.py','dendr_closed_publication.py',
-    'dendr_numerics.py','dendr_frequency.py','contained_process.py','contained_runner.py')
+    'dendr_numerics.py','dendr_frequency.py','contained_process.py','contained_runner.py','dendr_cas_publication.py')
 
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode('utf8')
@@ -94,7 +94,7 @@ def stage_primary(sdk,context,mass_admission,campaign):
             worker_sha256=hashlib.sha256(workers['dendr_training_condition.py']).hexdigest(),
             files={name:hashlib.sha256(raw).hexdigest() for name,raw in files.items()},
             archive_id=context.archive_id,storage_id=context.storage_id,condition_id=condition['id'],
-            admissions=admissions,resource_pilot=False,included_in_method_conditions_640=True,
+            admissions=admissions,resource_pilot=False,included_in_method_conditions_640=True,phase_scoped_cas_reservation=True,
             technical_repeat=False,technical_retry=False,actual_initial_graph_requires_private_numerical_preview=True)
         files['dendr_training_condition.py']=workers['dendr_training_condition.py'];files['request.json']=encoded(q)
         destination=root/'incoming'/job_id
@@ -162,7 +162,7 @@ def stage_control(sdk,context,source_job_id,mass_admission,campaign):
         unit='dendr-timelearner2-'+job_id,condition_id=condition['id'],archive_id=context.archive_id,storage_id=context.storage_id,
         worker_sha256=hashlib.sha256(workers['dendr_training_condition.py']).hexdigest(),
         files={name:hashlib.sha256(raw).hexdigest() for name,raw in files.items()},
-        admissions=dict(original['admissions'],mass_resources=mass_admission),resource_pilot=False,
+        admissions=dict(original['admissions'],mass_resources=mass_admission),resource_pilot=False,phase_scoped_cas_reservation=True,
         included_in_method_conditions_640=True,technical_repeat=False,technical_retry=False,
         primary_result=result_ref,primary_terminal=terminal_ref,
         primary_job=load(published/('training-job.json.archive.json' if previous['scientific_trains'] else 'numerical-job.json.archive.json')),
@@ -233,7 +233,7 @@ def stage_for_host(sdk,context,identity,mass_admission,worker_host,campaign,*,so
         runtime_admission=None if profile['runtime_gate'] is None else
             load(root/'runs'/profile['runtime_gate']/'admission.json.archive.json'),
         resource_pilot=False,included_in_method_conditions_640=True,technical_repeat=False,technical_retry=False,
-        conditional_frequency_control=control,actual_initial_graph_requires_private_numerical_preview=True)
+        conditional_frequency_control=control,actual_initial_graph_requires_private_numerical_preview=True,phase_scoped_cas_reservation=True)
     if control:
         q.update({k:original[k] for k in ('primary_result','primary_terminal','primary_job')})
     files['request.json']=encoded(q);destination=root/'incoming'/job_id;destination.mkdir(exist_ok=True)

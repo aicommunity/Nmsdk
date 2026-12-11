@@ -220,8 +220,11 @@ def run(controls, *, preflight=False):
     require(shutil.disk_usage(BASE).free >= limits['worker_disk_bytes']+local_floor and
             shutil.disk_usage(PRIMARY).free >= limits['primary_disk_bytes']+64*GIB,
             'pilot_full_export_and_restore_reserve_unavailable')
-    modules = {}
-    for name in ('dendr_postrestore', 'dendr_closed_publication','dendr_numerics'):
+    modules = {};phased_cas=q.get('phase_scoped_cas_reservation',False)
+    require(type(phased_cas) is bool,'condition_cas_scope_boolean')
+    module_names=('dendr_postrestore', 'dendr_closed_publication','dendr_numerics')
+    if phased_cas:module_names+=('dendr_cas_publication',)
+    for name in module_names:
         full = 'Scripts.StructTrain.TimeLearner.'+name
         spec = importlib.util.spec_from_file_location(full, controls/(name+'.py'))
         module = importlib.util.module_from_spec(spec); sys.modules[full] = module; spec.loader.exec_module(module)
@@ -249,7 +252,7 @@ def run(controls, *, preflight=False):
     limit=condition['training']['physical_packet_limit'];reserve=condition['training']['reserved_final_and_restore_presentations']
     host = Reservations.open_existing(HOST/'resource-reservations.sqlite3')
     volume = Reservations.open_existing(HOST/'resource-reservations-disk2tb.sqlite3')
-    lease = disk = None; native_directories = []; last = [0.]; deadline = None
+    lease = disk = cas_scope = None; native_directories = []; last = [0.]; deadline = None
     resource_records = []; working_peak = [0]
     def monitor(state=None):
         if time.monotonic()-last[0] < 2:return
@@ -286,6 +289,12 @@ def run(controls, *, preflight=False):
         for logical,path in paths.items():
             reference=store(path,context)
             write_json_record(published/(logical+'.archive.json'),reference,output_root=published)
+    def lock_cas_publication():
+        nonlocal cas_scope
+        if phased_cas:
+            cas_scope=modules['dendr_cas_publication'].acquire(host,lease['token'],volume,disk['token'],
+                PRIMARY,'dtl2-'+q['job_id'],required_primary_bytes=limits['primary_disk_bytes'],monitor=monitor)
+            write(source_output/'cas-publication-reservation.json',cas_scope)
     try:
         lease = host.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access=a) for p,a in
             ((controls, 'read'), (sdk, 'read'), (runtime_path.parent, 'read'), (output, 'write'))],
@@ -293,8 +302,9 @@ def run(controls, *, preflight=False):
         published = PRIMARY/'runs'/q['job_id']
         materialized = output/'verified-restoration' if local_restore else PRIMARY/'historical-input-cache'/q['job_id']
         package_copy = materialized.with_name(materialized.name+'-package')
-        disk = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access='write') for p in
-            ((PRIMARY/'objects',published) if local_restore else (PRIMARY/'objects',published, materialized, package_copy))],
+        disk_paths=(published,) if local_restore else (published, materialized, package_copy)
+        if not phased_cas:disk_paths=(PRIMARY/'objects',)+disk_paths
+        disk = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access='write') for p in disk_paths],
             ttl_seconds=112000, demands=dict(disk_bytes=limits['primary_disk_bytes']))
         publication_limits=dict(maximum_files=30000,maximum_bytes=limits['source_ceiling_bytes'])
         if local_restore:publication_limits['maximum_archive_bytes']=limits['primary_disk_bytes']-16*1024**2
@@ -320,6 +330,7 @@ def run(controls, *, preflight=False):
             require(source_closure(sdk)==before,'condition_numerical_preview_source_changed')
             write(source_output/'native-closures.json',dict(all_processes_closed=True,cases=[dict(output=str(numerical_case),
                 state=inspect(numerical_case/'process/contained'))]))
+            lock_cas_publication()
             publication=modules['dendr_closed_publication'].publish_closed_tree({'controller':source_output},output/'package',
                 published,materialized,context,**publication_limits)
             write(output/'terminal.json',dict(kind='dendr_timelearner2_condition_Train_result',schema_version=1,
@@ -412,6 +423,7 @@ def run(controls, *, preflight=False):
         write(source_output/'native-closures.json', dict(all_processes_closed=True, cases=[dict(output=str(p),
             state=inspect(p/'process/contained')) for p in native_directories]))
         primary_bytes = tree_bytes(source_output); require(primary_bytes <= limits['source_ceiling_bytes'], 'pilot_primary_resource_ceiling')
+        lock_cas_publication()
         publication = modules['dendr_closed_publication'].publish_closed_tree({'controller':source_output}, output/'package',
             published, materialized, context, **publication_limits)
         group = Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':', 2)[2].lstrip('/')
@@ -435,6 +447,7 @@ def run(controls, *, preflight=False):
         closed = all(row['state']['all_processes_closed'] for row in rows)
         write(output/'native-closures.json', dict(all_processes_closed=closed, cases=rows))
         if closed:
+            if cas_scope:modules['dendr_cas_publication'].release(volume,cas_scope)
             if disk:volume.release(disk['token'], note='Single resource pilot and publication writers closed')
             if lease:host.release(lease['token'], note='Single resource pilot and publication writers closed')
 

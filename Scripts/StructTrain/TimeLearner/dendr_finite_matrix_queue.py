@@ -60,7 +60,10 @@ def fits(resources,host,need):
         resources['actual_primary_free']>=need['primary']+64*GIB)
 
 
-def cal_need(host,frequency):
+def cal_need(host,frequency,compact=False):
+    if compact:
+        require(host=='Worker4' and frequency==2000,'finite_compact_Cal_host_frequency')
+        return dict(memory=4*GIB,disk=2*GIB+128*1024**2,primary=3*GIB+128*1024**2,parent=2*GIB)
     return phase_resources(dict(kind='dendr_timelearner2_condition_Cal',source_frequency_hz=frequency,
         executor_local_restoration=host in ('Jump12','M40')),host)
 
@@ -264,12 +267,18 @@ class Manager:
             d['result']['scientific_trains']==1 and 'source_snapshot' in d['result']]
         return primaries,controls,cals
 
+    def compact_Cal(self,host,d):
+        from .dendr_compact_calibration import BASELINES,INITIAL_REVISION
+        if host!='Worker4' or d['frequency_hz']!=2000 or d['condition_id'] not in BASELINES:return False
+        r=load(resolve(d['result_reference'],self.primary))
+        return r.get('full_source_join_verified') is True and r.get('actual_model_revision')==INITIAL_REVISION
+
     def schedule(self,resources):
         primaries,controls,cals=self.pending()
         for host in ('Worker4','Elder','M40','Jump12'):
             if host not in resources or resources[host]['main_available']['slots']<1:continue
             if not parallel_admission_ready(host,self.jobs,resources[host],self.cleanup):continue
-            ready_cal=next((d for d in cals if fits(resources[host],host,cal_need(host,d['frequency_hz']))),None)
+            ready_cal=next((d for d in cals if fits(resources[host],host,cal_need(host,d['frequency_hz'],self.compact_Cal(host,d)))),None)
             train_fits=False
             if host!='Worker4':
                 profile=training_profile(host)
@@ -278,7 +287,7 @@ class Manager:
             # At most one newly bound job per worker per pass. The server
             # independently checks its entire real phase reserve before launch.
             if ready_cal is not None and (host=='Worker4' or len(cals)>=8 or self.mass is None or not train_fits or not (primaries or controls)):
-                d=ready_cal;cals.remove(d);r=stage_Cal(self.sdk,self.primary,d['job_id'],host,self.campaign+'-'+host.lower())
+                d=ready_cal;cals.remove(d);r=stage_Cal(self.sdk,self.primary,d['job_id'],host,self.campaign+'-'+host.lower(),compact=self.compact_Cal(host,d))
                 if r['status']=='existing_Cal_intent_preserved':self.describe(r['intent']['job_id']);continue
                 new=self.describe(r['job_id']);folder=self.root/'runs/study-control/Cal-dispatch-intents';folder.mkdir(exist_ok=True)
                 path=folder/(new['key']+'.json')

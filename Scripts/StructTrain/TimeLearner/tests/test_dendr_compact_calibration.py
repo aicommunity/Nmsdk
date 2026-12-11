@@ -18,6 +18,12 @@ class CompactCalTest(unittest.TestCase):
     def test_other_graph_is_not_admitted(self):
         p,t,r,ref=self.values();p['actual_model_revision']='other'
         with self.assertRaises(EvidenceError):measured(p,t,r,ref)
+    def test_named_Rs_budgets_require_own_closed_baseline(self):
+        for n in (128,512):
+            p,t,r,ref=self.values();p['condition_id']=f'dtl2_classic_span25_c1000pf_rs_canonical_b{n}_b'
+            with self.assertRaises(EvidenceError):measured(p,t,r,ref)
+            r['condition_id']='dtl2_classic_span25_c1000pf_rs_canonical_b2048_b'
+            self.assertEqual(measured(p,t,r,ref)['condition_id'],p['condition_id'])
     def test_native_or_parent_peak_requires_full_headroom(self):
         for parent in (False,True):
             p,t,r,ref=self.values()

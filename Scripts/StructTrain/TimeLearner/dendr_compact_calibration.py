@@ -3,18 +3,24 @@ from .native_evidence import load,require
 from .external_archive import resolve
 CONDITION='dtl2_classic_span25_c1000pf_ns_canonical_b512_b'
 BASELINE='cal-dtl2_classic_span25_c1000pf_ns_canonical_b128_b-f2000-20261210-a1'
+BASELINES={CONDITION:(BASELINE,'dtl2_classic_span25_c1000pf_ns_canonical_b128_b')}
+BASELINES.update({f'dtl2_classic_span25_c1000pf_rs_canonical_b{n}_b':
+    ('cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-worker4',
+     'dtl2_classic_span25_c1000pf_rs_canonical_b2048_b') for n in (128,512)})
+INITIAL_REVISION='653095b85077542aca8923c60a6e066116ea54b1c1019a5ca521337e4ddefcf3'
 GIB=1024**3
 def admission(context,previous):
-    root=context.checked();pub=root/'runs'/BASELINE
+    require(previous['condition_id'] in BASELINES,'compact_Cal_named_conditions_only')
+    root=context.checked();pub=root/'runs'/BASELINES[previous['condition_id']][0]
     refs={n:load(pub/(n+'.json.archive.json')) for n in ('terminal','scientific-result')}
     terminal=load(resolve(refs['terminal'],context));result=load(resolve(refs['scientific-result'],context))
     return measured(previous,terminal,result,refs)
 def measured(previous,terminal,result,refs):
-    require(previous['condition_id']==CONDITION and previous['frequency_hz']==2000 and
+    require(previous['condition_id'] in BASELINES and previous['frequency_hz']==2000 and
         previous['scientific_trains']==1 and previous['full_source_join_verified'] and
         previous['actual_model_revision']==result['selected_model_revision'], 'compact_Cal_requires_same_short_model_revision')
     require(terminal['execution']=='completed' and terminal['validity']=='valid' and
-        result['condition_id']=='dtl2_classic_span25_c1000pf_ns_canonical_b128_b' and
+        result['condition_id']==BASELINES[previous['condition_id']][1] and
         result['frequency_hz']==2000 and result['physical_windows']==17 and
         result['threshold_proposal_status']=='nonseparable' and result['original_Train_changed'] is False,
         'compact_Cal_requires_closed_same_graph_baseline')
@@ -33,4 +39,4 @@ def measured(previous,terminal,result,refs):
         'compact_Cal_peaks_exceed_reserved_limits')
     return dict(native_memory_bytes=2*GIB,controller_memory_bytes=2*GIB,worker_memory_bytes=4*GIB,
         reserve_factor=1.5,baseline=refs,native_peak_bytes=max(peaks),controller_peak_bytes=parent,
-        condition_id=CONDITION,selected_model_revision=result['selected_model_revision'])
+        condition_id=previous['condition_id'],selected_model_revision=result['selected_model_revision'])

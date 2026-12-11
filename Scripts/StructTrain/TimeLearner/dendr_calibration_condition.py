@@ -87,7 +87,13 @@ def run(controls, *, preflight=False):
         closed['frequency_hz']==previous['frequency_hz'] and previous['scientific_trains']==1,
         'Cal_wrong_actual_training_condition')
     condition=load(controls/'condition.json');corpus=load(controls/'corpus.json');frequency=corpus['frequency_hz']
-    compact_admission=None
+    compact_admission=None;cas_module=None
+    phased_cas=q.get('phase_scoped_cas_reservation',False)
+    require(type(phased_cas) is bool,'Cal_cas_scope_boolean')
+    if phased_cas:
+        full='Scripts.StructTrain.TimeLearner.dendr_cas_publication'
+        spec=importlib.util.spec_from_file_location(full,controls/'dendr_cas_publication.py')
+        cas_module=importlib.util.module_from_spec(spec);sys.modules[full]=cas_module;spec.loader.exec_module(cas_module)
     if q.get('compact_calibration',False):
         require(worker4,'compact_Cal_worker_required')
         full='Scripts.StructTrain.TimeLearner.dendr_compact_calibration'
@@ -145,7 +151,7 @@ def run(controls, *, preflight=False):
     output.mkdir();work=output/'source';work.mkdir();cases=work/'cases';cases.mkdir()
     main=Reservations.open_existing(HOST/'resource-reservations.sqlite3')
     volume=Reservations.open_existing(HOST/'resource-reservations-disk2tb.sqlite3')
-    lease=disk=None;directories=[];resources=[];begun=time.monotonic();last=[0.];windows=[0];native_seconds=[0.]
+    lease=disk=cas_scope=None;directories=[];resources=[];begun=time.monotonic();last=[0.];windows=[0];native_seconds=[0.]
     def monitor(state=None):
         if time.monotonic()-last[0]<10:return
         require(shutil.disk_usage(BASE).free>=local_floor and shutil.disk_usage(PRIMARY).free>=64*GIB,'Cal_disk_floor')
@@ -200,12 +206,18 @@ def run(controls, *, preflight=False):
             ((controls,'read'),(sdk,'read'),(runtime_path.parent,'read'),(output,'write'))],ttl_seconds=25200,
             demands=dict(slots=1,memory_bytes=total_memory,disk_bytes=local_reserve))
         published=PRIMARY/'runs'/q['job_id'];materialized=output/'verified-restoration' if local_restore else PRIMARY/'historical-input-cache'/q['job_id']
-        disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in
-            ((PRIMARY/'objects',published) if local_restore else
-             (PRIMARY/'objects',published,materialized,materialized.with_name(materialized.name+'-package')))],ttl_seconds=25200,
+        disk_paths=(published,) if local_restore else (published,materialized,materialized.with_name(materialized.name+'-package'))
+        if not phased_cas:disk_paths=(PRIMARY/'objects',)+disk_paths
+        disk=volume.reserve('dtl2-'+q['job_id'],[dict(path=str(p),access='write') for p in disk_paths],ttl_seconds=25200,
             demands=dict(disk_bytes=primary_reserve))
         write(work/'reservations.json',dict(worker=lease,primary=disk));write(work/'declaration.json',q)
-        source=read_source()
+        if phased_cas:
+            read_scope=cas_module.acquire(main,lease['token'],volume,disk['token'],PRIMARY,'dtl2-'+q['job_id'],
+                access='read',required_primary_bytes=primary_reserve,monitor=monitor)
+            try:source=read_source()
+            finally:cas_module.release(volume,read_scope)
+            write(work/'cas-source-read-reservation.json',read_scope)
+        else:source=read_source()
         intents=PRIMARY/'runs/study-control/evaluation-intents';intents.mkdir(parents=True,exist_ok=True)
         write(intents/(previous['condition_id']+'-f'+str(frequency)+'-Cal.json'),dict(job_id=q['job_id'],phase='Cal',
             maximum_physical_windows=51,maximum_total_evaluation_windows=317,source_model=q['physical_model'],
@@ -236,7 +248,12 @@ def run(controls, *, preflight=False):
             evaluation_wall_seconds_remaining=max(0,21600-(time.monotonic()-begun)),
             Test_launched=False,global_preTest_variant_selection_pending=True,native_resources=resources,
             original_Train_changed=False,scientific_trains=0,scientific_verdict=None))
-        monitor();packed=publication.publish_closed_tree({'controller':work},output/'package',published,materialized,
+        monitor()
+        if phased_cas:
+            cas_scope=cas_module.acquire(main,lease['token'],volume,disk['token'],PRIMARY,'dtl2-'+q['job_id'],
+                required_primary_bytes=primary_reserve,monitor=monitor)
+            write(work/'cas-publication-reservation.json',cas_scope)
+        packed=publication.publish_closed_tree({'controller':work},output/'package',published,materialized,
             context,maximum_files=3000,maximum_bytes=source_limit,
             maximum_archive_bytes=primary_reserve-16*1024**2 if local_restore else source_limit+16*1024**2)
         group=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split(':',2)[2].lstrip('/')
@@ -264,6 +281,7 @@ def run(controls, *, preflight=False):
         closed=all(row['state']['all_processes_closed'] for row in states)
         write(output/'native-closures.json',dict(all_processes_closed=closed,cases=states))
         if closed:
+            if cas_scope:cas_module.release(volume,cas_scope)
             if disk:volume.release(disk['token'],note='Cal source and physical windows preserved; Test not launched')
             if lease:main.release(lease['token'],note='Finite Cal phase, native groups and independent readers closed')
 
