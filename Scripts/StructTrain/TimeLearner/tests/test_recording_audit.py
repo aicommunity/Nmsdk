@@ -10,6 +10,44 @@ from ..recording_audit import audit_recording_artifacts,copy_recorded_source
 
 
 class RecordingAuditTest(unittest.TestCase):
+    def test_scoped_repeated_audit_shares_verification_but_rejects_changed_bytes_with_restored_mtime(self):
+        import os
+        from unittest.mock import patch
+        from ..artifact_context import artifact_scope
+        from .. import artifact_ref
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);execution=_signed(self.fixture(root,'nested/trial.json'))
+            (root/'execution.json').write_text(json.dumps(execution),encoding='utf-8')
+            with artifact_scope(root):
+                original=artifact_ref.iter_trace_records
+                with patch.object(artifact_ref,'iter_trace_records',wraps=original) as scan:
+                    first=audit_recording_artifacts(root,execution)
+                    self.assertEqual(audit_recording_artifacts(root,execution),first)
+                    self.assertEqual(scan.call_count,1)
+                container=root/'recording.nmrec';before=container.stat();raw=container.read_bytes()
+                container.write_bytes(raw[:-1]+bytes([raw[-1]^1]))
+                os.utime(container,ns=(before.st_atime_ns,before.st_mtime_ns))
+                with self.assertRaisesRegex(ValueError,'artifact_changed'):
+                    audit_recording_artifacts(root,execution)
+
+    def test_scoped_metadata_cannot_be_rebound_to_a_rehashed_execution_inventory(self):
+        import copy
+        from ..artifact_context import artifact_scope
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);execution=_signed(self.fixture(root))
+            (root/'execution.json').write_text(json.dumps(execution),encoding='utf-8')
+            with artifact_scope(root):
+                audit_recording_artifacts(root,execution)
+                status=json.loads((root/'recording-status.json').read_bytes());status['samples']=1
+                changed=root/'recording-status.json';changed.write_text(json.dumps(status),encoding='utf-8')
+                other=copy.deepcopy(execution)
+                for record in other['artifacts']:
+                    if record['path']==changed.name:
+                        record.update(bytes=changed.stat().st_size,sha256=hashlib.sha256(changed.read_bytes()).hexdigest())
+                other=_signed(other);(root/'execution.json').write_text(json.dumps(other),encoding='utf-8')
+                with self.assertRaisesRegex(ValueError,'scope_execution_changed'):
+                    audit_recording_artifacts(root,other)
+
     def fixture(self,root,member=None):
         job=_signed(dict(kind='timelearner_native_probe_job',schema_version=1,synthetic_codec_fixture=True))
         envelope=wrap_job(job)

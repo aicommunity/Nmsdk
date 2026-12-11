@@ -30,6 +30,14 @@ def validate_capture_digest(document, *, recognition):
 
 
 def audit_recording_artifacts(directory, execution):
+    from contextlib import ExitStack
+    from .artifact_context import artifact_scope
+    with ExitStack() as scopes:
+        scope=scopes.enter_context(artifact_scope(directory)) if (Path(directory)/'execution.json').is_file() else None
+        return _audit_recording_artifacts(directory,execution,scope,scopes)
+
+
+def _audit_recording_artifacts(directory, execution, scope, scopes):
     directory = Path(directory).resolve(strict=True)
     envelope = load(directory/'recording-envelope.json')
     job, policy = unwrap_job(envelope,['recording-envelope-v1','nmrec-v1','legacy-recording-v1','addressed-component-numeric-v1'])
@@ -94,24 +102,29 @@ def audit_recording_artifacts(directory, execution):
     diagnostics=DiagnosticAudit(policy)
     enabled=bool(policy['diagnostics']['components'])
     require(('recording-diagnostics.json' in names)==enabled,'diagnostic_status_missing_or_unexpected')
-    begin=end=summary=None;members=set()
-    with (directory/'recording.nmrec').open('rb') as data:
-        for record in iter_trace_records(data):
-            if enabled or (record['kind']=='record' and record['type']==2):diagnostics.consume(record)
-            if record['kind']=='record' and record['type']==1:
-                if begin is None:
-                    begin=record['value']
-                else:
-                    end=record['value']
-            elif record['kind']=='recording_status':
-                summary=record
-            elif record['kind']=='artifact_part' and record['offset']==0:
-                name=record['metadata']['path']
-                require(name not in actual,'recording_member_file_collision');members.add(name)
-    require(names==actual|members,'recording_artifact_closure')
-    if deferred:
+    if scope is not None:
+        require(scope.root==directory and scope.records=={r['path']:r for r in records},
+                'recording_scope_execution_changed')
+        resolver=scope.resolver
+    else:
         from .artifact_ref import ArtifactResolver
         resolver=ArtifactResolver(directory,[next(r for r in records if r['path']=='recording.nmrec')])
+        scopes.callback(resolver.close)
+    # ArtifactResolver already checks every frame, semantic closure and member
+    # hash while building its disk index. Reuse those facts inside this explicit
+    # job scope; physical file SHA checks above still run on every audit call.
+    facts=resolver.recording_metadata('recording.nmrec')
+    begin,end,summary=facts['begin'],facts['end'],facts['status']
+    members=set(resolver.paths('recording.nmrec'))
+    require(not members.intersection(actual),'recording_member_file_collision')
+    if enabled:
+        with (directory/'recording.nmrec').open('rb') as data:
+            for record in iter_trace_records(data):diagnostics.consume(record)
+    else:
+        for stream,schema in resolver.schemas('recording.nmrec'):
+            diagnostics.consume(dict(kind='record',type=2,stream=stream,value=schema))
+    require(names==actual|members,'recording_artifact_closure')
+    if deferred:
         for r in deferred:
             ref=resolver.reference_for(r['path'],'recording.nmrec')
             require(type(r['bytes']) in (int,float) and not isinstance(r['bytes'],bool) and

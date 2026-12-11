@@ -343,3 +343,42 @@ Frozen p16 прошёл146из146Python tests для этого increment, бе�
 Полный native source-job import/evaluation и восстановление нескольких поколений
 зависимостей ещё предстоят. Полная R1–R4 приёмка, performance/memory gates,
 окончательная смена default и интеграционные merge --no-ff пока не выполнены.
+
+## Переносимый preparer и освобождение reader-ресурсов
+
+В f022e1e0c8 preparer получил явный режим proof sources: декларации, source root
+и обязательный лимит копирования. Он создаёт новый каталог с проверенными
+carriers, подписанным source envelope и квитанцией подготовки; исходный physical
+job SHA сохраняется. Старый режим вывода одного JSON-файла сохранён.
+
+Реальный migration-a2 выполнил14преобразований и локальное R0-восстановление,
+но при завершении Windows-процесса TemporaryDirectory пытался удалить открытые
+frames.bin. Его completed terminal не принимается как чистая приёмка. Исправление
+регистрирует owner finalizer после временного каталога и закрывает файловые/SQLite
+handles перед удалением каталога. [Frozen p18](RecordingPythonProofValidation-20261211-v9.json)
+прошёл149из149tests, включая отдельный процесс, который сохраняет оба вида индекса
+до завершения интерпретатора. Пропусков и диагностик stderr нет.
+
+[Migration-a3](RecordingLegacyMigrationValidation-20261211-v1.json) прошёл на
+исправленном коде:12реальных recognition schema2 и2native probe CSV,
+3854samples,14равных scientific audits после локального R0 restore.
+Все206исходных файлов (83108692bytes) восстановлены побайтно. Процессы закрыты,
+stderr пуст. Schema1 отдельно проверяется контрактными fixtures; неизвестные
+исторические диалекты остаются R0. Для нового migration bundle публикация Data4
+и повторный анализ опубликованного readback ещё не выполнены.
+
+SDK-f3 завершила полную Linux Release-сборку с capability
+recording-proof-sources-v1; compiler/native-test groups закрыты. Для применения
+актуальных Python-изменений подготовлен и восстановлен отдельный полный
+8-role controller source f022. [Сравнение исходников](RecordingCppSourceEquivalence-20261211-v1.json)
+показало точное совпадение2785не-Scripts файлов SDK-e04 и controller-f022,
+включая App, Tests, библиотеки, Bin и CMake/dependency inputs. Native runtime
+продолжает явно указывать свой настоящий build source e04; controller указывает f022.
+
+Source-input-a1 отказал до native запуска: управляющий сценарий передал
+calibration criterion без обязательного Evaluate id. Попытка сохранена как failed.
+Source-input-a2 добавляет только известный id post_anchor_target_whole_window_foil_v1
+к тем же четырём полям окна и запускает подготовку через новый CLI. Проверка
+использует Data4-restored calibrated package и отдельный перенос результата.
+Её завершение ещё ожидается. Performance controls-a3 подготовлены для текущего
+Python controller f022; все160native jobs остаются невыполненными до закрытия gate.

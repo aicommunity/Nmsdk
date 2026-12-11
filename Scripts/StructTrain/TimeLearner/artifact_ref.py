@@ -49,6 +49,7 @@ class _ArtifactStream(io.RawIOBase):
 class _Container:
     def __init__(self):
         self.paths=MemberPaths();self.frames=VerificationIndex()
+        self.run_begin=self.run_end=self.recording_status=None
         self.paths.database.execute('CREATE TABLE members(id INTEGER PRIMARY KEY,path TEXT UNIQUE,position TEXT,metadata TEXT,total INTEGER)')
         self.paths.database.execute('CREATE TABLE schemas(stream INTEGER PRIMARY KEY,definition TEXT)')
         self.paths.database.execute('CREATE TABLE trials(trial INTEGER PRIMARY KEY,stream INTEGER,external_id TEXT,position TEXT,role TEXT,physical_id TEXT,metadata TEXT)')
@@ -91,7 +92,11 @@ class ArtifactResolver:
         position=None
         with path.open('rb') as data:
             for record in iter_trace_records(data):
-                if record['kind']=='frame_integrity':
+                if record['kind']=='record' and record['type']==1:
+                    if table.run_begin is None:table.run_begin=record['value']
+                    else:table.run_end=record['value']
+                elif record['kind']=='recording_status':table.recording_status=record
+                elif record['kind']=='frame_integrity':
                     table.frames.append(record['sequence'],record['checksum'])
                     position={k:record[k] for k in ('offset','sequence','preceding_raw_bytes')}
                 elif record['kind']=='artifact_part' and record['offset']==0:
@@ -167,6 +172,22 @@ class ArtifactResolver:
         _require(record is not None,'artifact_container_binding_missing')
         _,table=self._container(container,record['sha256'])
         for row in table.paths.database.execute('SELECT path FROM members ORDER BY path'):yield row[0]
+
+    def recording_metadata(self,container):
+        """Return closures from the same complete, checksum-pinned index pass."""
+        record=self.records.get(check_path(container))
+        _require(record is not None,'artifact_container_binding_missing')
+        _,table=self._container(container,record['sha256'])
+        _require(record['bytes']==table.identity[2],'artifact_container_size')
+        import copy
+        return copy.deepcopy(dict(begin=table.run_begin,end=table.run_end,status=table.recording_status))
+
+    def schemas(self,container):
+        record=self.records.get(check_path(container))
+        _require(record is not None,'artifact_container_binding_missing')
+        _,table=self._container(container,record['sha256'])
+        for stream,definition in table.paths.database.execute('SELECT stream,definition FROM schemas ORDER BY stream'):
+            yield stream,json.loads(definition)
 
     def iter_bytes(self,reference):
         _require(type(reference) is dict and reference.get('kind')=='nmsdk_artifact_ref' and

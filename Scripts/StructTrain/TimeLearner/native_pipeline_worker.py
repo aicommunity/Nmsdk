@@ -660,6 +660,8 @@ def _run_job(mode, job_path, source_path, runtime_path, output, maximum_wall_sec
     from .operational_diagnostics import permits_positive_audit
     operational_clear = permits_positive_audit(output/'process', process.get('operational_diagnostics'))
     if operational_clear and (process["execution"] == "completed" or _structured_training_exit(mode, job, process, output/"native")):
+        from .artifact_context import artifact_scope
+        scopes.enter_context(artifact_scope(output/'native'))
         require(process["runtime_provenance"] == "loaded_files_captured", "pipeline_loaded_runtime_missing")
         audit = audit_execution(mode, output/"native", job, source_case, proof_source=proof_source)
         if process["execution"] != "completed":
@@ -860,6 +862,9 @@ def _audit_run_manifest(path, *, historical_analysis, scopes):
                 owned["runtime_fingerprint"] == runtime["runtime_fingerprint"] and count(owned["pid"]) > 0 and
                 process["returncode"] == (0 if process["execution"] == "completed" else 2) and process["ownership_scope"] == ("bound_cgroup" if contained else "launched_executable_only") and
                 process["runtime_provenance"] == "loaded_files_captured", "pipeline_owned_runtime_changed")
+    if auditable:
+        from .artifact_context import artifact_scope
+        scopes.enter_context(artifact_scope(root/'native'))
     audit = _audit_execution(mode,root/"native",job,source_case,historical_evaluation_reset=historical_reset,proof_source=proof_source) if auditable else None
     if mode in ("preflight", "probe") and auditable:
         arguments = request["arguments"]
