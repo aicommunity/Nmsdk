@@ -17,8 +17,8 @@ NATIVE=dict(memory_bytes=6*GIB,maximum_processes=16,maximum_wall_seconds=187200)
 CHILD=dict(memory_bytes=8*GIB,maximum_processes=32,maximum_wall_seconds=198000)
 PRIMARY=dict(maximum_primary_bytes=6*GIB,maximum_log_bytes=64*1024**2,minimum_free_bytes=64*GIB,guard_poll_seconds=1.)
 ORIGINALS={
- 'seq':dict(bytes=43039,sha256='891e1369d9ebd9ab1b3b7d034e388f37f380956726ed8bafdf104fa580c3e397',key='cbf78575b95b9433259526ba34cacdcb90ce629f6a77864dbff5c09bc0c9bccf',schedule='complete_sessions'),
- 'roundrobin':dict(bytes=43084,sha256='1c9685c9fbc033df37b672496e69ccbdeea9080e7bbeef5c95ad32d71e3b9ade',key='e4056def5fda3c16ae5d9c293bb79bdf9dcef7f02ecdd5f49d53016804ec0307',schedule='safe_step_round_robin')}
+ 'seq':dict(bytes=43039,sha256='891e1369d9ebd9ab1b3b7d034e388f37f380956726ed8bafdf104fa580c3e397',key='cbf78575b95b9433259526ba34cacdcb90ce629f6a77864dbff5c09bc0c9bccf',schedule='complete_sessions',error='arbor_sequence_controller_attachment_failed'),
+ 'roundrobin':dict(bytes=43084,sha256='1c9685c9fbc033df37b672496e69ccbdeea9080e7bbeef5c95ad32d71e3b9ade',key='e4056def5fda3c16ae5d9c293bb79bdf9dcef7f02ecdd5f49d53016804ec0307',schedule='safe_step_round_robin',error='arbor_interleaved_attachment_failed')}
 ROOT=PureWindowsPath(r'E:\Nmsdk-AxoneTimeLearner-Data')
 
 
@@ -41,7 +41,7 @@ def candidate(raw,label,authority,lineage,manifest):
     need(lineage['kind']=='axone_p8_closed_preTrain_attachment_failure' and lineage['original_physical_execution_sha256']==old['key'] and
         lineage['original_configuration']['bytes']==old['bytes'] and lineage['original_configuration']['sha256']==old['sha256'] and
         lineage['original_claim_consumed'] is True and lineage['original_Train_windows']==0 and
-        lineage['original_error']=='arbor_sequence_controller_attachment_failed' and lineage['automatic_retry_allowed'] is False,'closed652_consumed_lineage')
+        lineage['original_error']==old['error'] and lineage['automatic_retry_allowed'] is False,'closed652_consumed_lineage')
     physical=dict(kind='axone_p8_fixed_native_R2_technical_repeat',schema_version=1,
         original_condition={k:old[k] for k in ('bytes','sha256')},schedule=original['schedule'],
         training_binding=original['training_binding'],calibration_declaration=original['calibration_declaration'],
@@ -51,7 +51,7 @@ def candidate(raw,label,authority,lineage,manifest):
     key=hashlib.sha256(canonical(physical)).hexdigest();need(key!=old['key'],'fixed_payload_new_physical_identity')
     value=copy.deepcopy(original)
     value.update(actual_runtime_authority=copy.deepcopy(authority),actual_resource_ticket=None,repaired_runtime_fingerprint=FP,
-        native_attempt_id='p8-traincal678-n15-span25-r02-managed-'+label+'-01',planned_physical_execution_sha256=key,
+        native_attempt_id='p8-traincal679-n15-span25-r02-managed-'+label+'-01',planned_physical_execution_sha256=key,
         runtime_execution_allowed=False,technical_repeat_lineage=copy.deepcopy(lineage),technical_repeat_physical_definition=physical,
         technical_repeat_of_preTrain_failure=True,automatic_native_retry_allowed=False)
     value['wall_time_envelope']['qualified_runtime_fingerprint']=FP
