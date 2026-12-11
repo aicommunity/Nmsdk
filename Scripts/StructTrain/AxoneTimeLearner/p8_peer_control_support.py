@@ -59,7 +59,7 @@ class PeerControl:
     def __init__(self,stage,entry,protocol,*,source_files):
         self.stage,self.entry,self.protocol,self.source_files=stage,Path(entry),protocol,source_files
         self.node=socket.gethostname().upper();need(os.name=='nt' and self.node==protocol['node'] and
-            self.node in ('RYZEN7-5825U','AQUA3060'),'authorized_declared_executor')
+            self.node in ('RYZEN7-5825U','AQUA3060','MINIPC'),'authorized_declared_executor')
         self.own=C/('p8-peer'+str(stage)+'-source-01');self.receiver=self.own/'git-receiver'
         self.out=C/('p8-peer'+str(stage)+'-'+self.node.lower()+'-01');self.job=self.out/'owned-job';self.sequence=0
         os.environ.update(GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0',PATH=str(GIT.parent)+os.pathsep+os.environ.get('PATH',''))

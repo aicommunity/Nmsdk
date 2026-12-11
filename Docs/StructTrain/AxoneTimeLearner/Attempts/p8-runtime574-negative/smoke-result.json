@@ -1,0 +1,48 @@
+{
+  "gate": {
+    "assertion_status": "not_assessed",
+    "execution": "process_error",
+    "inventory": null,
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "windows_native_gate_closure_or_capture_missing",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "incomplete_test_observation"
+  },
+  "models_executed": false,
+  "numerical_equivalence_attested": false,
+  "process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "not_ready",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\TimeLearner-562f155b-f242-45bb-b805-a4a3fac5dfa4",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "process_times": {
+      "creation_filetime": "134414484631346258",
+      "exit_filetime": "134414485036768302",
+      "kernel_time_100ns": "156250",
+      "user_time_100ns": "0"
+    },
+    "reason": "windows_cooperative_capture_not_ready",
+    "returncode": 3221226505,
+    "runtime_provenance": "not_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "provenance_missing",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 45.282640600024024
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "axone_P8_peer579_compiled_fixture_alias",
+  "schema_version": 1,
+  "node": "MINIPC",
+  "compiled_root_alias": "C:\\Projects\\nmsdk-axone-sdks\\686dbaf1",
+  "target": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+  "execution_SDK_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+  "Bin_head": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+  "fixtures": [
+    "P1/recovery-selected-profile-v1.json",
+    "P1/recovery-alternative-profile-v1.json",
+    "protocols/P1-recovery-followup-bursts-v1.json",
+    "protocols/P1-recovery-alternative-screen-v1.json",
+    "protocols/P1-recovery-alternative-confirmation-v1.json",
+    "protocols/P1-recovery-convergence-v1.json"
+  ],
+  "requires_fresh_alias": true,
+  "original_686_commit_attested": false,
+  "offline578_proof": {
+    "bytes": 811,
+    "sha256": "2b03eacc78810a6224a1efc86f1c20679149de36326f7189c40b328e0d8a628a"
+  },
+  "source578_root": "7f9d385adea05225805f95126baea61636a78031",
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "new_reservations_allowed": false,
+  "global_CRT_or_debugger_changes_allowed": false,
+  "existing_SDK_mutation_allowed": false,
+  "numerical_equivalence_attested": false,
+  "scientific_dispatch_admitted": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}
