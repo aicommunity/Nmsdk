@@ -18,6 +18,8 @@ LANE=dict(owner_lock=str(C/'p8-n14-cohost-owner.lock'),
     existing_scientific_slot_budget_bytes=8*GIB,new_scientific_slot_budget_bytes=8*GIB,
     minimum_available_before_start_bytes=12*GIB,minimum_available_during_run_bytes=2*GIB,
     original551_locks_or_limits_modified=False,other_processes_terminated=False)
+LANE['minimum_total_physical_bytes']=(LANE['existing_scientific_slot_budget_bytes']+
+    LANE['new_scientific_slot_budget_bytes']+LANE['minimum_available_during_run_bytes'])
 
 
 def need(condition,reason):
@@ -81,7 +83,8 @@ ORIGINALS=[dict(directory=str(C/'p8-peer551-ryzen7-5825u-01/owned-job'),
 
 
 def snapshot(*,require_start_memory=True):
-    memory=memory_status();need(memory['total_physical_bytes']>=30*GIB,'physical_capacity_for_two_scientific_slots')
+    memory=memory_status();need(memory['total_physical_bytes']>=LANE['minimum_total_physical_bytes'],
+        'physical_capacity_for_two_scientific_slots_and_headroom')
     if require_start_memory:need(memory['available_physical_bytes']>=LANE['minimum_available_before_start_bytes'],'start_memory_headroom')
     observations=[actor(row['directory'],row['identity'],row['limits']) for row in ORIGINALS]
     return dict(complete=True,node='RYZEN7-5825U',lane=dict(LANE),memory=memory,original551_actors=observations,
