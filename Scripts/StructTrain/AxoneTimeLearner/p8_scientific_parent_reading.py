@@ -348,8 +348,18 @@ def read_parent(root,condition,output,*,original_store_root=None):
         if condition['training_binding']['method']=='managed':need(set(value['traces'])=={'samples','dense'},'managed_has_no_feedback_stream')
         else:study.accept_frame(value['traces']['feedback'])
     train_result=train.finish(training_report);joint_result,bindings=fresh_joint(study,train)
+    return read_calibrated_export(study,condition,train,train_result,joint_result,bindings,initial,export,
+        training_windows=len(references),original_store_root=original_store_root)
+
+
+def read_calibrated_export(study,condition,train,train_result,joint_result,bindings,initial,export,*,
+                           training_windows,original_store_root=None):
+    """Common complete Cal/store/export checks after independently read Train/joint."""
+    need(type(training_windows) is int and training_windows==len(train.sequence)==study.summary['training_windows'] and
+        1<=training_windows<=128*len(train.ids) and train_result['complete'] is joint_result['complete'] is True and
+        export['artifact_export_integrity_complete'] is True,'complete_prior_phases_and_exact_training_count')
     cal_source=condition['calibration_declaration'];cal=CalibrationStream(cal_source,study.json('calibration-report.json'))
-    store=Path(root).parent/'P8ScientificCalStore';expected={};dense_scalars=0
+    store=study.root.parent/'P8ScientificCalStore';expected={};dense_scalars=0
     for ordinal in range(cal.total):
         entry=study.json('cal-window'+str(ordinal)+'.json');phase=('Characterization','Candidate','Confirmation')[ordinal//cal.n]
         reference=entry['window_reference'];need(entry['ordinal']==ordinal and entry['phase']==phase and entry['capture_complete'] is True and
@@ -378,7 +388,7 @@ def read_parent(root,condition,output,*,original_store_root=None):
     need(fp['recipients']==[dict(receiver_id=rid,**cal.latest[rid]) for rid in train.ids],'export_equals_last_actual_Cal_images')
     graph_result=archive_graph(study,train,cal,bindings);byte_result=study.remaining_bytes()
     streams_per_train=1 if condition['training_binding']['method']=='managed' else 2
-    need(streams_per_train*len(references)+len(train.ids)+cal.total==sum(1 for r in study.records.values() if r['encoding']=='qt-qcompress-frames-v1'),
+    need(streams_per_train*training_windows+len(train.ids)+cal.total==sum(1 for r in study.records.values() if r['encoding']=='qt-qcompress-frames-v1'),
         'no_unread_or_extra_physical_windows')
     return dict(complete=True,case_id=condition['id'],training=train_result,fresh_joint=joint_result,calibration=cal_result,
         Cal_dense_scalars=dense_scalars,store=store_result,artifact_bytes=byte_result,export=export,archive_graph=graph_result,
