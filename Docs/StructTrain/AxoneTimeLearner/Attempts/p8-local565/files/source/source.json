@@ -1,0 +1,67 @@
+{
+  "kind": "axone_P8_local565_source",
+  "schema_version": 1,
+  "root_commit": "a551e03209e7512ed98168d54c5a104708eca6e4",
+  "bin_commit": "b393f249f5d67bec174d093264cdc6d580f82f6f",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-local-cohort565-input-preparation-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-local565/prepare-local-cohort565.py",
+      "bytes": 13565,
+      "name": "prepare-local-cohort565.py",
+      "sha256": "18dd43f4131341cec8d11cefc78c851346e8193dc722493f5afed56c82371417"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_scientific_cohort.py",
+      "bytes": 1178,
+      "name": "p8_local_scientific_cohort.py",
+      "sha256": "1f23655b3fe3156baa3620cb8ea5d07f1feb3952e77f5938acfa427e48074a83"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 45961,
+      "sha256": "69474152113b24ed689899ab68f6b3c96cb55a789fcbfc6d1f107ce70965a048",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 23238,
+      "sha256": "6c6e33b81dde03e246b5b433b37628a907115e4898e12becffbcf40d5bcb07c5",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "inputs.pack",
+      "repository_path": "Bin",
+      "bytes": 521499,
+      "sha256": "125098acd1648e1c769492169371f1d44316d27e6b76f5c87b7378d534e62520",
+      "finite_named_files": 122,
+      "descendant_trees": 13,
+      "objects": 137,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "18dd43f4131341cec8d11cefc78c851346e8193dc722493f5afed56c82371417",
+    "bytes": 13565,
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-local-cohort565.py"
+  }
+}
