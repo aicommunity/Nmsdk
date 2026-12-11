@@ -1,0 +1,115 @@
+
+Microsoft (R) Windows Debugger Version 10.0.22621.755 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+
+Loading Dump File [E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-cpp577-diagnostic-heavy-01\startup-exception.dmp]
+User Mini Dump File with Full Memory: Only application data is available
+
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-longwall-runtime519-01\runtime
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\Projects\nmsdk-axone-control\p8-peer578-aqua3060-01\empty-symbols
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\Projects\nmsdk-axone-control\p8-peer578-aqua3060-01\empty-symbols
+Symbol search path is: C:\Projects\nmsdk-axone-control\p8-peer578-aqua3060-01\empty-symbols
+Executable search path is: E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-longwall-runtime519-01\runtime
+Windows 10 Version 26200 MP (16 procs) Free x64
+Product: WinNt, suite: SingleUserTS
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Machine Name:
+Debug session time: Fri Dec 11 11:06:33.000 2026 (UTC + 3:00)
+System Uptime: 2 days 2:39:56.804
+Process Uptime: not available
+............................................
+
+************* Symbol Loading Error Summary **************
+Module name            Error
+ntdll                  The system cannot find the file specified
+
+You can troubleshoot most symbol related issues by turning on symbol loading diagnostics (!sym noisy) and repeating the command that caused symbols to be loaded.
+You should also verify that your symbol search path (.sympath) is correct.
+This dump file has an exception of interest stored in it.
+The stored exception information can be accessed via .ecxr.
+(ff4.22e8): C++ EH exception - code e06d7363 (first/second chance not available)
+For analysis of this file, run !analyze -v
+KERNELBASE!RaiseException+0x8a:
+00007ffb`4ba156ca 0f1f440000      nop     dword ptr [rax+rax]
+0:000> cdb: Reading initial command '.echo AX578_OFFLINE_EXCEPTION; .exr -1; .ecxr; kb; .echo AX578_EXCEPTION_OBJECT; dq 0x0000002d0a2feb50 L8; da poi(0x0000002d0a2feb50+0x8) L100; da poi(0x0000002d0a2feb50+0x10) L100; .echo AX578_THROW_TYPE; r @$t0=0x00007ff67e170000; r @$t1=0x00007ff67ff6f2e8; r @$t2=@$t0+dwo(@$t1+0xc); dd @$t2 L8; r @$t3=@$t0+dwo(@$t2+0x4); dd @$t3 L8; r @$t4=@$t0+dwo(@$t3+0x4); da @$t4+0x10 L100; q'
+AX578_OFFLINE_EXCEPTION
+ExceptionAddress: 00007ffb4ba156ca (KERNELBASE!RaiseException+0x000000000000008a)
+   ExceptionCode: e06d7363 (C++ EH exception)
+  ExceptionFlags: 00000081
+NumberParameters: 4
+   Parameter[0]: 0000000019930520
+   Parameter[1]: 0000002d0a2feb50
+   Parameter[2]: 00007ff67ff6f2e8
+   Parameter[3]: 00007ff67e170000
+unable to find C-Runtime symbols, even with unqualified search
+rax=0000000000000005 rbx=0000000000000000 rcx=000001f7c7f9d7e0
+rdx=0000000000000000 rsi=0000002d0a2fe9c0 rdi=0000002d0a2fe370
+rip=00007ffb4ba156ca rsp=0000002d0a2fe9a0 rbp=0000000000000004
+ r8=000001f7c7f96540  r9=0000000100000000 r10=000001f7c6200000
+r11=0000000000000005 r12=000001f7c7f86f00 r13=0000000000000000
+r14=0000002d0a2fec50 r15=0000000000000080
+iopl=0         nv up ei pl nz na po nc
+cs=0033  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00000204
+KERNELBASE!RaiseException+0x8a:
+00007ffb`4ba156ca 0f1f440000      nop     dword ptr [rax+rax]
+  *** Stack trace for last set context - .thread/.cxr resets it
+RetAddr               : Args to Child                                                           : Call Site
+00007ffb`376c52c7     : 0000002d`0a2feb40 00007ffa`e5336f3d 00000000`00000080 00007ff6`7e2fee44 : KERNELBASE!RaiseException+0x8a
+*** WARNING: Unable to verify checksum for Test_PulseLib_StorageComponents.exe
+00007ff6`7e429ec9     : 000001f7`c7fa1ce0 00000000`00000000 00000000`00000000 00000000`00000080 : VCRUNTIME140!CxxThrowException+0x97
+00007ff6`7e42ede8     : 000001f7`c7f90f60 000001f7`c7f90f60 00007ff6`7f923ad0 00007ff6`7f923b00 : Test_PulseLib_StorageComponents!NMSDK::TimeLearner::AxonePrivateMutationReceipt::~AxonePrivateMutationReceipt+0xb3e39
+00007ff6`7e439c01     : 000001f7`c6200000 0000002d`0a2ff1b8 000001f7`c7f89790 00000000`00000000 : Test_PulseLib_StorageComponents!NMSDK::TimeLearner::AxonePrivateMutationReceipt::~AxonePrivateMutationReceipt+0xb8d58
+00007ff6`7e42fc8a     : 000001f7`c7f89790 00000000`00000000 0000002d`0a2ff1a0 00000000`00000000 : Test_PulseLib_StorageComponents!NMSDK::TimeLearner::AxonePrivateMutationReceipt::~AxonePrivateMutationReceipt+0xc3b71
+*** WARNING: Unable to verify checksum for gtest.dll
+00007ffb`190990f9     : 000001f7`c620bcb0 000001f7`c6691808 000001f7`c66918c8 000001f7`c620bcb0 : Test_PulseLib_StorageComponents!NMSDK::TimeLearner::AxonePrivateMutationReceipt::~AxonePrivateMutationReceipt+0xb9bfa
+(Inline Function)     : --------`-------- --------`-------- --------`-------- --------`-------- : gtest!testing::internal::ParameterizedTestSuiteRegistry::RegisterTests+0x22
+00007ffb`19094140     : 000001f7`c620bcb0 000001f7`c620a040 0000002d`0a2ff780 000001f7`c620a040 : gtest!testing::internal::UnitTestImpl::RegisterParameterizedTests+0x39
+00007ffb`19063913     : 0000002d`0a2ff780 000001f7`c7e62290 00000000`00000003 000001f7`c7e622d0 : gtest!testing::internal::UnitTestImpl::PostFlagParsingInit+0x40
+00007ff6`7efe2f03     : 000001f7`c620a040 ffffffff`00000000 000001f7`c620a058 ffffffff`ffffffff : gtest!testing::internal::InitGoogleTestImpl<char>+0x133
+00007ff6`7f754ec4     : 00007ff6`7fb7a890 00000000`00000000 000001f7`c620a040 00000000`00000000 : Test_PulseLib_StorageComponents!RDK::UPerformanceElement::UPerformanceElement+0x173553
+00007ffb`4d30dda7     : 00000000`00000000 00000000`00000000 00000000`00000000 00000000`00000000 : Test_PulseLib_StorageComponents!RDK::UFileDataset::New+0xd64
+00007ffb`4e719c6c     : 00000000`00000000 00000000`00000000 000004f0`fffffb30 000004d0`fffffb30 : kernel32!BaseThreadInitThunk+0x17
+00000000`00000000     : 00000000`00000000 00000000`00000000 00000000`00000000 00000000`00000000 : ntdll!RtlUserThreadStart+0x2c
+AX578_EXCEPTION_OBJECT
+0000002d`0a2feb50  00007ff6`7f906e18 000001f7`c7f96550
+0000002d`0a2feb60  00000000`00000001 000001f7`c7f8c700
+0000002d`0a2feb70  00000000`00000000 00000000`00000000
+0000002d`0a2feb80  00000000`0000000f 0000cbcf`8c39808c
+000001f7`c7f96550  "axone_followup_input_file"
+00000000`00000001  "????????????????????????????????"
+00000000`00000021  "????????????????????????????????"
+00000000`00000041  "????????????????????????????????"
+00000000`00000061  "????????????????????????????????"
+00000000`00000081  "????????????????????????????????"
+00000000`000000a1  "????????????????????????????????"
+00000000`000000c1  "????????????????????????????????"
+00000000`000000e1  "????????????????????????????????"
+AX578_THROW_TYPE
+Last set context:
+00007ff6`7ff6f308  00000002 01dff2c0 01dff080 00000000
+00007ff6`7ff6f318  00000000 00000000 00000000 0016db60
+00007ff6`7ff6f2c0  00000000 01e94508 00000000 ffffffff
+00007ff6`7ff6f2d0  00000000 00000018 0018ed70 00000000
+00007ff6`80004518  ".?AVruntime_error@std@@"
+quit:
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\winrt.natvis'
