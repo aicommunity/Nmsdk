@@ -5,9 +5,28 @@ import shutil
 import subprocess
 import sys
 import uuid
+import time
 
 from .native_evidence import load,require
 from .runtime import file_record
+
+
+def reserve_with_wait(registry, attempt, paths, *, demands, ttl_seconds,
+                      maximum_wait_seconds=180, clock=time.monotonic, sleep=time.sleep,
+                      heartbeat=lambda: None):
+    """Wait for a bounded admission race; never repeat retirement or deletion."""
+    from .resource_reservations import ReservationError
+    require(0 < maximum_wait_seconds <= 600,'gallery_retirement_admission_wait_bound')
+    deadline=clock()+maximum_wait_seconds
+    while True:
+        try:
+            return registry.reserve(attempt,paths,ttl_seconds=ttl_seconds,demands=demands)
+        except ReservationError as error:
+            if str(error) not in ('reservation_resource_conflict','reservation_capacity_exhausted'):
+                raise
+            remaining=deadline-clock()
+            if remaining<=0:raise
+            heartbeat();sleep(min(1.,remaining))
 
 
 def executor_layout(worker):
@@ -82,11 +101,12 @@ def retire(context,replica,base,host,source_job,publication_job,*,dry_run=True,e
     lease=disk=None;published=root/'runs'/publication_job
     try:
         attempt='dtl2-gallery-retire-'+uuid.uuid4().hex
-        lease=main.reserve(attempt,[dict(path=str(source),access='write'),dict(path=str(publication),access='write'),
+        lease=reserve_with_wait(main,attempt,[dict(path=str(source),access='write'),dict(path=str(publication),access='write'),
             dict(path=str(base/'controls'/source_job),access='read')],
             ttl_seconds=3600,demands=dict(slots=1,memory_bytes=1024**3,disk_bytes=64*1024**2))
-        disk=volume.reserve(attempt,[dict(path=str(root/'objects'),access='write'),dict(path=str(published),access='write')],
-            ttl_seconds=3600,demands=dict(disk_bytes=64*1024**2))
+        disk=reserve_with_wait(volume,attempt,[dict(path=str(root/'objects'),access='write'),dict(path=str(published),access='write')],
+            ttl_seconds=3600,demands=dict(disk_bytes=64*1024**2),
+            heartbeat=lambda:main.heartbeat(lease['token'],ttl_seconds=3600))
         def beat():
             main.heartbeat(lease['token'],ttl_seconds=3600);volume.heartbeat(disk['token'],ttl_seconds=3600)
         refs=[]
