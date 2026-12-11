@@ -1,0 +1,166 @@
+{
+  "additional_capacity_changes_this_inspection": 0,
+  "evidence": {
+    "fleet": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 6605,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a5/a589cd12068634c1179c321c6f9a468927c4bf373be58a3e61649256d40ef904",
+      "schema_version": 3,
+      "sha256": "a589cd12068634c1179c321c6f9a468927c4bf373be58a3e61649256d40ef904",
+      "study_id": "dendr-timelearner2"
+    },
+    "fleet-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 12354,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/33/3371cb594f5871d218dfa4fcdaf7078b64794c084bddb36d226060f658dd23f4",
+      "schema_version": 3,
+      "sha256": "3371cb594f5871d218dfa4fcdaf7078b64794c084bddb36d226060f658dd23f4",
+      "study_id": "dendr-timelearner2"
+    },
+    "inspection": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 4825,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/6b/6b78a60670ee350e6b585f584d967a91a71f20f86331dde3e29e7bb44b454ade",
+      "schema_version": 3,
+      "sha256": "6b78a60670ee350e6b585f584d967a91a71f20f86331dde3e29e7bb44b454ade",
+      "study_id": "dendr-timelearner2"
+    },
+    "inspection-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2801,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/52/52ef9c8a6569ddaae7bb6806a418fc1b7b30df6fbe04c905ea7e36de537f8073",
+      "schema_version": 3,
+      "sha256": "52ef9c8a6569ddaae7bb6806a418fc1b7b30df6fbe04c905ea7e36de537f8073",
+      "study_id": "dendr-timelearner2"
+    },
+    "retention-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 9631,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/fd/fd48c4c680b3abf781c7f9d710bd25f08b9ffef8e5fd50e4a65723757c6531b2",
+      "schema_version": 3,
+      "sha256": "fd48c4c680b3abf781c7f9d710bd25f08b9ffef8e5fd50e4a65723757c6531b2",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "fleet_UTC": "2026-12-11T22:00:22.371535+00:00",
+  "foreign_leases_modified": false,
+  "goal_complete": false,
+  "inspection_UTC": "2026-12-11T21:59:41.231209+00:00",
+  "jobs_restarted": 0,
+  "kind": "dendr_timelearner2_parallel_resource_recheck",
+  "manager_source_files_verified": 1291,
+  "previously_changed_M40_Main_GiB": {
+    "disk": 160,
+    "memory": 40
+  },
+  "previously_enabled_slots_per_host": 2,
+  "rows": [
+    {
+      "Main_available": {
+        "disk_bytes": 0,
+        "memory_bytes": 0,
+        "slots": 1
+      },
+      "OS_available_memory_bytes": 28184530944,
+      "cpu_busy_percent": 26.535626535626534,
+      "held": [
+        {
+          "demands": {
+            "disk_bytes": 85899345920,
+            "memory_bytes": 25769803776,
+            "slots": 1
+          },
+          "job_id": "dtl2-train-dtl2_branch_span480_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-elder",
+          "owner_status": "identity_live"
+        }
+      ],
+      "host": "Elder",
+      "logical_cpus": 8,
+      "native_processes": 1,
+      "physical_memory_bytes": 33520996352,
+      "primary_available": {
+        "disk_bytes": 0
+      }
+    },
+    {
+      "Main_available": {
+        "disk_bytes": 68719476736,
+        "memory_bytes": 17179869184,
+        "slots": 1
+      },
+      "OS_available_memory_bytes": 42930061312,
+      "cpu_busy_percent": 16.76206050695012,
+      "held": [
+        {
+          "demands": {
+            "disk_bytes": 103079215104,
+            "memory_bytes": 25769803776,
+            "slots": 1
+          },
+          "job_id": "dtl2-train-dtl2_branch_span480_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-m40",
+          "owner_status": "identity_live"
+        }
+      ],
+      "host": "M40",
+      "logical_cpus": 12,
+      "native_processes": 1,
+      "physical_memory_bytes": 50436325376,
+      "primary_available": {
+        "disk_bytes": 0
+      }
+    },
+    {
+      "Main_available": {
+        "disk_bytes": 0,
+        "memory_bytes": 0,
+        "slots": 1
+      },
+      "OS_available_memory_bytes": 35195953152,
+      "cpu_busy_percent": 14.113250934176488,
+      "held": [
+        {
+          "demands": {
+            "disk_bytes": 103079215104,
+            "memory_bytes": 25769803776,
+            "slots": 1
+          },
+          "job_id": "dtl2-train-dtl2_branch_span480_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+          "owner_status": "identity_live"
+        }
+      ],
+      "host": "Jump12",
+      "logical_cpus": 32,
+      "native_processes": 1,
+      "physical_memory_bytes": 67253485568,
+      "primary_available": {
+        "disk_bytes": 1073741824
+      }
+    },
+    {
+      "Main_available": {
+        "disk_bytes": 25769803776,
+        "memory_bytes": 17179869184,
+        "slots": 2
+      },
+      "OS_available_memory_bytes": 11415019520,
+      "cpu_busy_percent": 19.753086419753085,
+      "held": [],
+      "host": "Worker4",
+      "logical_cpus": 4,
+      "native_processes": 0,
+      "physical_memory_bytes": 33551585280,
+      "primary_available": {
+        "disk_bytes": 42278584320
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scientific_jobs_submitted": 0,
+  "scientific_limits_changed": false,
+  "source_manifest_sha256": "55d656042c0a86c9edea906233c3487ea39aa51fd40ac17d88bc4d40223a8e46"
+}
