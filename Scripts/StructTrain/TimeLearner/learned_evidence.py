@@ -105,7 +105,7 @@ def load_case(package_path: Path) -> tuple[dict, dict, dict, dict]:
 
 
 def _load_case_in_scope(package_path):
-    from .artifact_context import artifact_paths
+    from .native_evidence import iter_probe_packets
     from .trace_io import probe_trace_path
     require(package_path.name.endswith("_learned_state.json"), "unexpected_package_filename")
     stem = package_path.name.removesuffix("_learned_state.json")
@@ -118,8 +118,7 @@ def _load_case_in_scope(package_path):
         return package, load(summary_path) if summary_path.exists() else None, {}, {}
     summary = load(package_path.with_name(stem + "_learned_summary.json"))
     packets, traces = {}, {}
-    for path in artifact_paths(package_path.parent,stem + "_state_trial_*.json"):
-        packet = load(path)
+    for path,packet in iter_probe_packets(package_path.parent,stem + "_state_trial_"):
         trial = packet["requested_specification"]["trial_id"]
         require(trial not in packets, "duplicate_primary_trial")
         packets[trial], traces[trial] = packet, probe_trace_path(path)

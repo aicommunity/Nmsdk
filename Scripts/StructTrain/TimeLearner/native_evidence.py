@@ -109,6 +109,18 @@ def load(path: Path) -> dict[str, Any]:
     return result
 
 
+def iter_probe_packets(directory: Path, prefix: str):
+    """Load legacy or logical packets, distinguishing the reserved capture file."""
+    from .artifact_context import artifact_paths
+    for path in artifact_paths(directory, prefix+'*.json'):
+        packet=load(path)
+        if path.name==prefix+'capture.json':
+            from .recording_audit import validate_capture_digest
+            validate_capture_digest(packet,recognition=False)
+            continue
+        yield path,packet
+
+
 def require_primary_trace_clock(spec: dict[str, Any], sample_count: Any, times: list[float]) -> None:
     """Shared strict whole-window clock check for valid and diagnostic probes."""
     require(len(times) == count(sample_count) >= 3, "sample_count_mismatch")
