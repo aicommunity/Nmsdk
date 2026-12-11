@@ -123,3 +123,10 @@ nmsdk-axone-review как каталог новых научных выпуск�
 независимое local Train/Cal чтение, Test и холодные импорты; полнаяP8
 остаётся открытой. См. LocalCohort600601Started-20261211.ru.md.
 Оригинальные525/589 продолжаются отдельно, .14 новых заданий не получает.
+
+Публикационные604/605 уже запущены для4/6исходных cases600/601.
+Их code metadata29controls прошёл602; полный новый archive path ещё
+ждёт первого закрытого случая. Reader должен разрешать publisher root
+69e8ad0392e23123fec31e4d166dd7ef977ecd3b в собственном Git protocol,
+не брать authority из проверяемого архива. Следующее — независимый полный
+local Train/Cal reader/quantity/Test/cold import. См. CohortPublishers604605Started-20261211.ru.md.
