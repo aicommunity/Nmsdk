@@ -250,3 +250,20 @@ Main slot1/RAM3GiB/disk8GiB, CPU3 nice10, параллелизм1, новый к
 обоих физических jobs прошёл. Входы лежат в
 C:/nmrec-windows/calibration-ab-inputs-f2, inventory фиксирует bytes/SHA.
 Это подготовка A/B, а не выполненная пара или доказательство независимого Test.
+
+
+Functional CalibrationAB-f1 controller подготовлен в отдельном control:
+4native runs (Classic/Branch × explicit legacy/nmrec), schema3 scheduling CPU3
+nice10, NativeProcessPolicy memory2GiB, общий Main reservation3GiB/512MiB disk/1slot.
+Он ещё не запущен. Admission требует закрытого SDK-f2 и завершённого32-test gate,
+а также закрытия его controller group и фактического свободного Main budget.
+Контроллер повторно аудирует RunManifest6, сравнивает raw capture digests,
+model revision, calibration status, ticks и model-time boundaries. Это ровно
+одна функциональная пара на модель, без performance verdict.
+
+Read-only проверка существующего archive volume registry Worker4 показала
+свободные512MiB на device92. Это действующий
+resource-reservations-archive-publication.sqlite3, использованный R0 Data4 gate.
+Он может допустить небольшой новый archive/SMB check после отдельного
+резервирования; объём крупного performance workload ещё нужно посчитать.
+Регистры и лимиты действующих исследований не изменялись.
