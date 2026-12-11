@@ -4,6 +4,7 @@
 #include "TimeLearner/NativeCalibrationAssessment.h"
 #include "TimeLearner/NativeCalibrationProposal.h"
 #include "TimeLearner/NativeCalibratedState.h"
+#include "TimeLearner/NativePostTuneTransaction.h"
 #include "TimeLearner/NativeRecognitionRawContext.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
@@ -400,6 +401,42 @@ TEST(NativeRecordingProofs, CompactMatrixRejectsMissingChangedAndWritableSources
     EXPECT_THROW(DecodeNativeCalibrationMatrix(compact,&changedContext),std::invalid_argument);
     const auto old=DecodeNativeCalibrationMatrix(legacy);
     EXPECT_EQ(EncodeNativeCalibrationMatrix(old),legacy);
+}
+
+TEST(NativeRecordingPostTune, VectorAndBoundReaderHaveSameGapAndRejectBadCounts)
+{
+    struct Reader:NativeRecognitionSampleReader {
+        std::shared_ptr<const std::vector<NativeRecognitionTrialSample>> rows;std::size_t next=0;
+        explicit Reader(std::shared_ptr<const std::vector<NativeRecognitionTrialSample>> rows):rows(std::move(rows)){}
+        bool Next(NativeRecognitionTrialSample& value) override {
+            if(next==rows->size())return false;value=rows->at(next++);return true;
+        }
+    };
+    NativeCalibrationMatrix vectors,streams;
+    for(bool target:{true,false}) {
+        NativeRecognitionTrialRequest q;q.label=target?"target":"foil";q.maximumSamples=3;
+        vectors.requests.push_back(q);streams.requests.push_back(q);
+        NativeRecognitionTrialObservation o;o.request=q;
+        for(int i=0;i<3;++i) {
+            NativeRecognitionTrialSample sample;sample.time=i/2000.;
+            sample.somaPotentials={target?double(i):.5,target?1.:.25};
+            sample.thresholdPotential=target?double(i):.5;o.samples.push_back(sample);
+        }
+        vectors.observations.push_back(o);
+        auto rows=std::make_shared<const std::vector<NativeRecognitionTrialSample>>(o.samples);
+        o.samples.clear();o.recordedSampleCount=rows->size();o.request.recording=std::make_shared<NativeRecognitionRecording>();
+        o.request.recording->openSamples=[rows]()->std::unique_ptr<NativeRecognitionSampleReader>{return std::make_unique<Reader>(rows);};
+        streams.observations.push_back(std::move(o));
+    }
+    for(bool ltz:{true,false}) {
+        EXPECT_DOUBLE_EQ(MeasureNativePostTuneGap(vectors,ltz),ltz?1.5:2.25);
+        EXPECT_DOUBLE_EQ(MeasureNativePostTuneGap(streams,ltz),MeasureNativePostTuneGap(vectors,ltz));
+        for(std::size_t count:{0u,2u,4u}) {
+            streams.observations.front().recordedSampleCount=count;
+            EXPECT_THROW(MeasureNativePostTuneGap(streams,ltz),std::invalid_argument);
+        }
+        streams.observations.front().recordedSampleCount=3;
+    }
 }
 
 TEST(NativeRecordingCalibration, VectorAndBoundReaderHaveSameAssessments)
