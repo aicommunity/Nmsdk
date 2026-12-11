@@ -6,12 +6,60 @@ Sealing and quantity settlement remain explicit caller responsibilities.
 """
 from pathlib import Path
 import inspect
+import json
+import io
+from contextlib import redirect_stdout
+from types import SimpleNamespace
 from p8_peer_closed_transport import read,record,save
 import p8_cohort_case_archive as contract
 
 
 def need(value,reason):
     if not value:raise ValueError('p8_cohort_independent_reading_'+reason)
+
+
+def seal_and_account(primary,*,data_root,sealer,pool):
+    """Verify complete bytes before settling the original ticket, exactly once.
+
+    A reader retry may reuse an identical committed pointer. It never releases
+    an allocation on process age and never issues a replacement reservation.
+    """
+    from Scripts.StructTrain.AxoneTimeLearner.run_main_evaluation_pipeline import exclusive_dispatch
+    primary=Path(primary).resolve(strict=True);data_root=Path(data_root).resolve(strict=True)
+    need(primary.parent==data_root/'NativeChecks','canonical_authoritative_case_location')
+    binding=contract.bindings(primary/'cohort-binding.json');expected=binding['cases'][primary.name]
+    ticket_path=data_root/'Reservations/MainDisk'/(primary.name+'.json')
+    ticket=read(ticket_path);admission=expected['admission']['central_capacity_admission']
+    need(ticket==admission['ticket'] and record(ticket_path)==admission['ticket_record'] and
+        Path(ticket['registry_directory'])==pool.directory and ticket['reserved_bytes']==8*1024**3,
+        'original_active_or_identically_settled_ticket')
+    args=dict(data_root=data_root,archive_id='7d37d9df-beda-4bdd-9cc2-7068e364f154',
+        maximum_bytes=8*1024**3,maximum_files=50000)
+    pointer_path=data_root/'Seals'/primary.name/'pointer.archive.json'
+    with exclusive_dispatch(data_root/'Locks'/('cohort-reading-'+primary.name+'.lock')):
+        with redirect_stdout(io.StringIO()):
+            if not pointer_path.exists():
+                sealer.seal(SimpleNamespace(**args,attempt=primary,role='native',seal_id=primary.name))
+            sealer.verify(SimpleNamespace(**args,verify_pointer=pointer_path))
+        pointer=read(pointer_path)
+        need(pointer['status']==contract.terminal(primary) and pointer['attempt_relative']=='NativeChecks/'+primary.name,
+            'same_full_closed_case_and_verified_pointer')
+        with pool.transaction() as db:
+            allocation=db.execute('SELECT state,actual,closure_record FROM allocations WHERE token=?',(ticket['token'],)).fetchone()
+            need(allocation is not None,'original_allocation_exists')
+            state=allocation['state']
+            if state=='committed':
+                need(allocation['actual']==pointer['total_bytes'] and json.loads(allocation['closure_record'])==pointer,
+                    'retry_reuses_exact_verified_committed_closure')
+        if state=='reserved':
+            pool.admit(ticket_path,case_id=expected['case_id'],root_commit=ticket['root_commit'],
+                storage_id=ticket['storage_id'],minimum_bytes=8*1024**3)
+            settlement=pool.commit_closed(ticket['token'],pointer['total_bytes'],pointer)
+            need(settlement['exceeded_reservation'] is settlement['over_capacity'] is False,'settlement_within_existing_quantity')
+        else:need(state=='committed','no_unknown_allocation_state')
+    return dict(complete=True,pointer=dict(path=str(pointer_path),**record(pointer_path)),
+        quantity_settled=True,existing_commit_reused=state=='committed',new_reservations_created=False,
+        scientific_data_semantics_attested=False)
 
 
 def read_case(primary,output,*,parent_reader):
