@@ -1,3 +1,15 @@
+543 принят на .15: AST4/два finite Git packets/ValidateOnly; worker3300,creation134414215315084679→exit134414215451147810, return0/valid/allclosed/noforce. Все6checks пройдены: actualrelocated537Store5files181700B корректен, четыре неверных origin/root/phase/bytes отклонены и legacyrootguard остался строгим. Proof787B/308dc6e0…; checks1947B/dca761f8…. Первичный report, весь Store/seal и SDK неизменны. 14raw receipts14509B сохраняются в обоихGit. Приёмка толькоrelocationhelper, полный read_parent541 ещё не выполнялся. Уточнение мониторинга541: прежний glob train*.json.zlib ошибочно считал training-report/training-windows как окна. Исправлен счётчик ^train[0-9]+: фактически1Train,1freshjoint,5Cal на00:14UTC, Native23484жив. Закрытый training-report предварительно сообщает InvalidObservation после1presentation/0completed: axone_training_complete_assigned_full_packet_required. В train0 source4спайка, выбранный terminal5; packet_preservedfalse. Это предварительный отрицательный материал до полной независимой проверки; Native/Cal не останавливались и не повторялись. 542worker1308жив/ожидаетwhole541,525Testпродолжается,P8открыт/P7отложен.
+
+11 декабря/543 source: read_parent получает явный original_store_root для перенесённого .14C→.15E Store. Новый helper сверяет original report.root, все declarations/manifests/namespace/files/accounting без переписывания primary; defaultlegacy rootguard остаётся прежним. Квалификация на sealed actual537Store:1positive+4origin/root/phase/bytesfaults+legacyguardnegative=6checks, .15 2GiB16/1800с, безNative/models/compiler/claims. Source543доAST/checksнепринят; full541TrainCalreading этим не заявляется.542AST4/helperchecks5passed,worker1308/FT134414206955049149 жив и ждёт конкретный541owner19784wholeclosure. Native541/525 продолжаются,P8открыт/P7отложен. См.P8StoreRelocation543-20261211.ru.md.
+
+Actual542: peerAST4, два finite Git packets и registrar ValidateOnly прошли, задача зарегистрирована один раз. Worker1308/creation134414206955049149/Jobe4e3134b… подтверждён живым; closed-control-helper-checks complete:2actualclosed actors537 и3неверных PID/creation/wall отклонены. Новых моделей/Native не запускалось. Whole542 ещё не принят: он ожидает конкретный541owner19784 и его wholeclosure, затем должен перенести и проверить закрытые байты. Root363ecdd3/Bin4581cf34 являются фактическим source. Не трактовать отсутствие transport/latecapture посреди541 как разрешение перезапуска.
+
+11 декабря/542 source: metadata-only публикация будущего closed541 результата. Общий transport-helper проверяет2actualclosed537actors+3PID/FT/wallfaults, удерживает конкретныйowner19784 handle/creation доwholeclosure; не запускает/не повторяетNative. Послеclosure строгие541source/request/kernel/capture/maps/2inputs/runtime/claim проверки, полная .15E копия8GiB/50000files иclosedreceipts; positive/closednegative/provenanceunknown раздельны. Source542доAST/checks/actualrunнепринят;2GiB16/122400с сwait118800с. Дальше .15nativekindcontract/seal/ticket540settlement/read_parent полныйTrain/Cal; observation-store report требует явногоoriginC→Erelocation без переписыванияprimary. На23:45UTC541Nativeжив3Trainокна,525жив50/266Test;P8открыт/P7отложен. См.P8Span50PeerPublication542-20261211.ru.md.
+
+Actual541: peer AST4/оба finite Git packets/ValidateOnly прошли, scheduler task зарегистрирован один раз. ProducerRootb0a66e59…/Binbb4ca727…. Owner19784/creation134414188900277007/Jobf34baf29… и Native23484/creation134414189054514337/Job40efce3f… подтверждены живыми с теми же creation times. Actualpreflight870B/18dc2a55…:availableRAM14728355840B/freeC950755090432B,обаownhostslots удержаны, .15Native lock не захватывался. Исходный TrainCalclaim88446329… впервые потреблён:2922B/bc0c6f8c…. Gate specification1207B/d489ec30… содержит ровно два inputs (actualcase39809B и receiver1074213B), scientificFPc1a0ad77… и реальный Nativewall108000с с adapter524. Начат новый50мсTrainCal; Cal/экспорт/научное чтение/отдельныйTest ещё не завершены и не приняты. Повторять Native при таймауте наблюдения или ради metadata нельзя.
+
+11 декабря/541 source: следующий первый Native50мс на .14, actual-case39809B/7304a3e3…/physical88446329… из принятого540 опубликован в Bin. Private20assets scientificFPc1a0ad77… из532/533, cleanSDKfd6950fa, два data inputs, guard524, Native108000с/6GiB16 и outer118800с/8GiB32. После realresources/двухhostslots проверок однократно потребляется исходныйTrainCalclaim на .15E; 25мс/control537/Test/CPP не повторяются. Source541 до peerAST/actualrun не принят. Послеclosure нужны отдельная .15E публикация/архивныйконтракт новогоnativekind/seal/quantity/полноеTrainCalreading. 540raw17/63509B и config уже приняты--noFF в pending527 Rootb1653489/Bina272b397. FullP8открыт/P7отложен/525+527неизменны. См.P8Span50PeerTrainCal541-20261211.ru.md.
+
 Подготовка540 принята: AST2/два finite Git packets/ValidateOnly; worker6664,creation134414180395780928→exit134414180649060660, return0/valid/allclosed/noforce. Proof1503B/31d1548e…; actual config39809B/7304a3e3… и admission4456B/d9ed218d… сохранены. Один reserve8GiB для50мс/541; проверено наличие48GiB для шести оставшихся TrainCal. Все исходные биты и physicalkey88446329… неизменны, firstclaim не потреблён. 17raw receipts63509B и exactconfig сохраняются в обоихGit/Bin. Следующий шаг — первый Native541 на .14; CPPсборка/25мсретрейн/независимыйTest в540 не выполнялись. FullP8открыт,P7отложен.
 
 11 декабря/540 source: после принятого полного битового контроля539 подготовлен допуск следующего исходного P8 условия50мс/M4/matrix_7/R01/uniform/managed/seq. Source49432799B/cd7bbb6c… и candidate52138452B/2b0add1d…/physical88446329… неизменны. Только .15 metadata: один actual reserve8GiB, общий preflight48GiB для шести оставшихся TrainCal, binding521.promote и воспроизводимый actual-case для Bin/Configs. Realm686dbaf1 в ticket отделён от executionSDKfd6950fa и runtimec1a0ad77. Native/TrainCal claim540 не запускает/не потребляет; source до AST/actualrun не принят. Следом peer541 требует ресурсов/hostslots/20assets/2inputs/одного исходного claim; Native108000с/outer118800с, без независимогоTest. 25мс/ретрейн/P7/чужиеjobs не трогаются. См.P8Span50PeerAdmission540-20261211.ru.md.
@@ -3907,3 +3919,97 @@ peer workers и независимый reader реализованы. Первы
 проверить [исправление I/O](CaptureReadyPublicationProtocol-20261204.ru.md)
 в отдельном исполнителе и продолжить лишь70 не начатых
 условий. Предыдущие180 и рассчитанные десять h12 не обучать заново.
+# Закрытый Train-префикс 50 мс (544)
+
+До whole closure541 независимо прочитать уже закрытые Train-данные: пять
+файлов переносит544, последующий .15 reader проверяет полную dense trace,
+физические события/образы и отрицательный журнал. Не повторять Train и не
+останавливать Cal; префикс не заменяет whole541/542 и независимый Test.
+См. P8Span50TrainingPrefix544-20261211.ru.md. P8 приоритетен, P7 отложен.
+
+545 выполняет независимое чтение префикса на .15:450015 dense scalars,
+четыре terminal packet, typed identity/probe/journal и3negative controls.
+Физическое чтение и семантическая приёмка журнала сохраняются раздельно;
+whole Train/Cal и Test не подменяются префиксом. См.
+P8Span50TrainingReading545-20261211.ru.md.
+
+545 закрыт с отказом reader: negative Native сохраняет префикс terminal
+event lists до первого нарушившего пачку канала. 546 проверяет этот точный
+формат, сохраняя реконструкцию всех4 каналов по dense trace и добавляя
+negative control отсутствующей причины. Native и Train не повторяются.
+См. P8NegativeTerminalPrefix546-20261211.ru.md.
+
+546 принят на .15:450015scalars,4fault controls, неизменные primary/SDK.
+Источник4спайка, все4terminal по5спайков; journal R01/InvalidObservation,
+1presentation/0valid observations/0delay edits. Сохранены truthful negative
+и закрытый отказ старого reader545. Это отрицательный Train50мс до
+адаптации; механизм extra spike пока не установлен. Whole541/542/Cal/Test
+не объявляются принятыми. 121raw technical receipts/382404B в обоихGit.
+
+547: на .15 подготовить bounded ожидание закрытого publication542, затем
+новым контрактом kind541 выполнить seal/verify/учёт исходного ticket540 и
+полное независимое read_parent всех Train/fresh joint/Cal/export/freeze.
+Применить negative-prefix546 и explicit Store relocation543; отрицательный
+Train50 сохраняется, Native/Train не повторяются, отдельный Test ещё нужен.
+До whole actual чтения547 pending. См. P8WholePeerTrainCal547-20261211.ru.md.
+
+547 фактически запущен на .15, worker18324/creation134414238408917358:
+AST7/finite packets/ValidateOnly/5closed helper checks пройдены, ожидает
+существующий publication542. Новых моделей/Train/Cal/Test не запускает.
+Whole547 остаётся pending, P8 открыт, P7 отложен.
+
+548: параллельно ожиданию текущих научных процессов подготовить и проверить
+независимое чтение measured local feedback и всех eligibility/event increments.
+Квалификация на4actual sealed P5windows с явными format fixtures/20checks,
+без Native/Train/Test. Не объявлять весь local/interleaved reader готовым:
+batch edits, phase/journal/certificate/typed auxiliary и whole cases остаются.
+См. P8LocalFeedbackReading548-20261211.ru.md.
+
+548 принят на .15:worker18144natural0/allclosed/noforce,20checks,
+4actualP5formatfixtures/120004samples/2640088pairedscalars/16faults;
+numeric tokens/binary64/seal/SDK unchanged. Это только local feedback/event
+reader, не full local/interleaved Train. P8 открыт, P7 отложен.
+
+549: проверить два последовательных actual local delay batch в четырёх
+P5 teacher/activity×plastic/frozen случаях:8positive/24fault controls.
+Использовать accepted548 measured first increments и ещё4полных saved
+окон; сверять дробную память, integer edits, typed physics, epoch/revision
+и фиксированную опору. Без Native/replay. Whole LocalTrainStream ещё не
+принимается. См. P8LocalBatchReading549-20261211.ru.md.
+
+549 принят на .15:8actual consecutive batches/24fault controls=32checks,
+worker5216natural0/allclosed/noforce. Ещё4retained окна/2640088paired
+scalars прочитаны,548 first measurements reused; typed unownedphysics и
+SDK unchanged. Fractional state/fixed reference/frozen controls проверены.
+WholeLocalTrainStream/phase/certificate/auxiliary/cleanup/interleaved ещё
+не приняты. P8 открыт, P7 отложен.
+
+550: подготовить actual Train/Cal admission100мс/R01/matrix_7/uniform/managed
+из accepted521, без изменения исходных binary64/ticks/physicalkey. Только
+один8GiB ticket после aggregate40GiB preflight; actual config в Bin до551.
+Перед551 отдельный bounded trigger дождётся closed541 на .14, сохраняя
+полный declared wall budget будущего scientific owner. Не повторять25/50мс,
+не останавливать текущие541/525/542/527/547. P8 открыт/P7 отложен.
+См. P8Span100Admission550-20261211.ru.md.
+
+550 принят на .15:worker16932natural0/allclosed/noforce,proof1507B563fbd65…;
+actual100ms case39902Bd253cbce… и8GiBticket777B69d49754…/tokenf0c4c7b2…
+подготовлены. Физический key не потреблён; Native ещё нет. Публикация exact
+case bytes в Bin обязательна до551; separate552 ждёт closed541 до его старта.
+
+553/actual closure: whole547 принят на .15, весь541/542 archive342files/
+53767965B sealed/verified/quantity540settled. Train50 R01InvalidObservation
+после1presentation/0edits; CalNoMeasuredGap после17фактических окон,
+510017nativeframes/7650255scalars, threshold1у.е. сохранён, Candidate/
+Confirmation законно отсутствуют. Все Train/fresh joint/Cal/export/freeze
+независимо проверены; Test50 ещё не выполнен, не придумывать skip вместо
+исходной evaluation policy. P8 не завершён, P7 отложен.
+
+В separate552 branch actual dispatch controller закрылся natural0 после
+4current_owner checks и genuine closed541; единственный551 стартовал на .14:
+owner296/FT134414275279016222,Native14596/FT134414275486211376 live.
+Первый key100 потреблён, schema2 coordinator/kernel observation сохранена.
+Для100мс следующий шаг — full closed publication/reader с учётом schema2,
+без повторов Native. 225compact technical receipts/768542B в обоихGit,
+тяжёлые данные .15E. См. P8ClosedSpan50AndNextSpan100553-20261211.ru.md.
+

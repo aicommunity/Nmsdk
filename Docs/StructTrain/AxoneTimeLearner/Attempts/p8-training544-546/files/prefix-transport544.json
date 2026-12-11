@@ -1,0 +1,165 @@
+{
+  "Native_replayed": false,
+  "actual_parent_bin": "bb4ca727284137eba8542b97131de988a144ca93",
+  "actual_parent_root": "b0a66e59586232e873ff528879006a0fbfc07d26",
+  "authoritative_destination": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-span50-Train0-prefix544-01",
+  "complete": true,
+  "context_files": {
+    "configuration.json": {
+      "bytes": 39809,
+      "sha256": "7304a3e32e983b3bf4a8783614b9dfa5eceb2319c33340854df0fa07517596c2"
+    },
+    "first-native-claim.json": {
+      "bytes": 2922,
+      "sha256": "bc0c6f8c481db39bc57b282d6a5433c224c4303c34f4c5377548412e4b343d9f"
+    },
+    "native-identity.json": {
+      "bytes": 399,
+      "sha256": "303f65136a08cff536dac22c5f2259b5edf2b9e0936393f8a29c40b78da393ca"
+    },
+    "native-request.json": {
+      "bytes": 17465,
+      "sha256": "f1db719c990dabdd084ac37beb4069629268f872deb8810e475840e3b2021b1b"
+    },
+    "runtime.json": {
+      "bytes": 16100,
+      "sha256": "8d71ac35eb0a7a86a492a9cc3a8d9eb75f6bb127cdfa20e180aa39bd8e12a2f5"
+    }
+  },
+  "execution_node": "RYZEN7-5825U",
+  "files": {
+    "initial-fingerprints.json.zlib": {
+      "bytes": 296,
+      "sha256": "aa49338821af77f356dbab411d932bfab4c131be9bdf74b0dc6013c5b154adfb"
+    },
+    "train0.csv.qcf": {
+      "bytes": 199760,
+      "sha256": "3b6096177490708d7503e292e47fb3ddb16892cbaf923628a69ca6c0be952eaf"
+    },
+    "train0.json.zlib": {
+      "bytes": 22447,
+      "sha256": "2cc1558ea8054a192dd4fdd6129cda0f8b5c7ae9dc9c72e8b450fef51b604322"
+    },
+    "training-report.json.zlib": {
+      "bytes": 1838,
+      "sha256": "de50aaf1bba640a0425f0af39ce4ae2aa39a2c497206781155c8b93e4b74e724"
+    },
+    "training-windows.json.zlib": {
+      "bytes": 233,
+      "sha256": "a15fbfe13f1b2ad7515cc89cce45b7650edb14edf0ccabc746c3c4b97f2e31d9"
+    }
+  },
+  "full_P8_accepted": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "observations": [
+    {
+      "actual_identity": {
+        "creation_filetime": "134414189054514337",
+        "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Test_PulseLib_StorageComponents.exe"
+      },
+      "handle_signaled": false,
+      "identity": {
+        "creation_filetime": "134414189054514337",
+        "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+        "job_name": "Local\\TimeLearner-40efce3f-7226-49dc-9be4-e2bdf0fc1b7d",
+        "pid": 23484,
+        "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+        "suspended_until_limits_applied": true
+      },
+      "whole_TrainCal_accepted": false
+    },
+    {
+      "actual_identity": {
+        "creation_filetime": "134414189054514337",
+        "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Test_PulseLib_StorageComponents.exe"
+      },
+      "handle_signaled": false,
+      "identity": {
+        "creation_filetime": "134414189054514337",
+        "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+        "job_name": "Local\\TimeLearner-40efce3f-7226-49dc-9be4-e2bdf0fc1b7d",
+        "pid": 23484,
+        "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+        "suspended_until_limits_applied": true
+      },
+      "whole_TrainCal_accepted": false
+    }
+  ],
+  "origin": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\native-gate\\native\\P8ScientificTrainCal",
+  "original_source": {
+    "bin_commit": "bb4ca727284137eba8542b97131de988a144ca93",
+    "entry_record": {
+      "bytes": 18191,
+      "path": "C:\\Projects\\nmsdk-axone-control\\run-span50-peer-traincal541.py",
+      "sha256": "ad39f84986e2998bbc975cb5ea90bffd376faef5537f180da600282f4a6314eb"
+    },
+    "files": [
+      {
+        "bytes": 3388,
+        "name": "Register-AxoneOwnedPipeline.ps1",
+        "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+      },
+      {
+        "bytes": 18191,
+        "name": "run-span50-peer-traincal541.py",
+        "sha256": "ad39f84986e2998bbc975cb5ea90bffd376faef5537f180da600282f4a6314eb",
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer541/run-span50-peer-traincal541.py"
+      },
+      {
+        "bytes": 6624,
+        "name": "p8_peer_control_support.py",
+        "sha256": "f8a4d905984599bc4133614a7ca067e82af67104546dd5ec7a47c962630b9060",
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+      },
+      {
+        "bytes": 1882,
+        "name": "bounded_windows_job_membership.py",
+        "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+      },
+      {
+        "bytes": 2607,
+        "name": "p8_longwall_output_guard.py",
+        "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406",
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py"
+      }
+    ],
+    "kind": "axone_P8_peer541_source",
+    "packs": [
+      {
+        "all_scope_trees_included": true,
+        "bytes": 51361,
+        "descendant_trees": 5,
+        "finite_named_files": 5,
+        "gitlink_records": [],
+        "name": "root.pack",
+        "objects": 12,
+        "repository_path": "",
+        "sha256": "1906b8d447a0948ccc0f9ec4369b416e97d515960cffe11222a500fdaa71bf4f"
+      },
+      {
+        "all_scope_trees_included": true,
+        "bytes": 33272,
+        "descendant_trees": 7,
+        "finite_named_files": 2,
+        "gitlink_records": [],
+        "name": "Bin.pack",
+        "objects": 11,
+        "repository_path": "Bin",
+        "sha256": "f907f3b49a5582abacf0b48a0466d1cf5c3352c3a1f359531fffcde96e3d40db"
+      }
+    ],
+    "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-span50-traincal541-v1.json",
+    "root_commit": "b0a66e59586232e873ff528879006a0fbfc07d26",
+    "schema_version": 1
+  },
+  "physical_execution_sha256": "88446329c280f6cb0e7c41889cef9b824184d49ebcf36f1be1851d7a524b1591",
+  "producer_bin": "cd4412d7f9a95626f853af5dbd11f0f0cdb53eb8",
+  "producer_root": "b5a3e040a832faa71c37102ae7245e458c796331",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "scientific_reading_attested": false,
+  "total_training_bytes": 224574,
+  "whole_TrainCal_closure_attested": false
+}

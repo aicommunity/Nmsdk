@@ -1,0 +1,36 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "0a605ee78b93985039ce2d3f906b49034a6e0ef1",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading545/read-closed-span50-training545.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+      ],
+      "verified_selected_objects": 9,
+      "blobs": 2,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "0756b13e9f9bd856d077ce3ea57930a1082ff030",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-span50-closed-training-reading545-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

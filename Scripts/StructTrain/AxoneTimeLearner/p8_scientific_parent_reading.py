@@ -156,6 +156,30 @@ def journal_reading(report,captures,paths,target):
         search_order_reimplemented=False,all_actual_transactions_and_terminal_residuals_checked=True)
 
 
+def training_terminal_prefix(actual,recorded,source,*,packet_preserved,reasons):
+    """Native Finish appends a channel before checking its packet assignment.
+
+    On the first failed assignment it throws and serializes that prefix only.
+    All channels remain present in dense primary data. Never invent absent
+    native event lists, or mistake the prefix length for the physical roster.
+    """
+    need(type(actual) is list and len(actual)==4 and type(recorded) is list and
+        1<=len(recorded)<=4 and type(source) is list and len(source)==4 and
+        type(packet_preserved) is bool and type(reasons) is list,'training_terminal_prefix_shape')
+    for own,saved in zip(actual,recorded):same_events(own,saved)
+    valid=[len(events)==4 and not any(e['right_censored'] for e in events) and
+        all(e['onset_tick']>=s['onset_tick'] for e,s in zip(events,source)) for events in actual]
+    if packet_preserved:
+        need(len(recorded)==4 and all(valid),'full_positive_training_terminal_roster')
+    else:
+        need('axone_probe_terminal_packet_loss_extra_or_censored' in reasons and
+            all(valid[:len(recorded)-1]) and not valid[len(recorded)-1],
+            'negative_prefix_ends_at_first_actual_failed_terminal')
+    return dict(complete=True,physical_terminal_channels=4,serialized_native_terminal_channels=len(recorded),
+        all_four_reconstructed_from_dense=True,unserialized_native_event_lists_invented=False,
+        actual_terminal_packet_counts=[len(v) for v in actual],packet_preserved=packet_preserved)
+
+
 class ManagedTrainStream:
     def __init__(self,condition,initial,output):
         need(condition['training_binding']['method']=='managed' and condition['schedule']=='complete_sessions',
@@ -182,10 +206,10 @@ class ManagedTrainStream:
         reference=value['traces'];projection=self.output/('train'+str(ordinal)+'-actor.csv')
         checked=read_window(root,reference,self.ids,target['original_row']['expected_source_ticks'],projection=projection,actor_id=rid)
         same_events(checked['source_events'],value['source_events']);actor=checked['receivers'][self.ids.index(rid)]
-        need(len(value['terminal_events'])==4,'four_saved_actor_terminals')
-        for a,b in zip(actor['terminal_events'],value['terminal_events']):same_events(a,b)
-        source=checked['source_events'];preserved=all(len(events)==4 and all(e['onset_tick']>=s['onset_tick'] for e,s in zip(events,source)) for events in actor['terminal_events'])
-        need(value['packet_preserved'] is preserved,'packet_preservation_from_full_trace')
+        source=checked['source_events']
+        terminal_reading=training_terminal_prefix(actor['terminal_events'],value['terminal_events'],source,
+            packet_preserved=value['packet_preserved'],reasons=value['reasons'])
+        preserved=value['packet_preserved']
         packet=value['evidence'];probe=audit_axone_probe(packet,projection);observation=packet['observation'];prepared=packet['prepared'];revision=digest(combined)
         need(prepared['base_model_revision']==prepared['effective_model_revision']==packet['current_base_revision']==revision and
             value['input_index'] in range(4) and prepared['input_id']==paths[value['input_index']]['id'] and
@@ -200,7 +224,8 @@ class ManagedTrainStream:
             diagnostics=audit_recorded_wave_diagnostics(o,spec,samples,quality)
         self.captures[rid].append(dict(observation=observation,revision=revision,epoch=prepared['model_epoch'],purpose=value['purpose'],
             input=value['input_index'],trial=(observation['specification']['run_id'],observation['specification']['trial_id']),
-            valid=probe['valid_observation'],delays=delays,packet_preserved=preserved,diagnostics=diagnostics))
+            valid=probe['valid_observation'],delays=delays,packet_preserved=preserved,diagnostics=diagnostics,
+            terminal_reading=terminal_reading))
         self.scalars+=checked['scalars'];self.terminal_packets.append([len(e) for e in actor['terminal_events']])
         return checked
 
@@ -275,7 +300,7 @@ def archive_graph(study,training,cal,bindings,*,archive_name='frozen-archive.jso
         source_matches_declared_packet=True,source_is_last_declared_Cal_packet=source_trial is None,native_XML_roundtrip_attested=False)
 
 
-def read_parent(root,condition,output):
+def read_parent(root,condition,output,*,original_store_root=None):
     output=Path(output);need(output.is_dir(),'existing_own_output')
     study=Study(root);export=postcal_export(study,condition);initial=study.json('initial-fingerprints.json')
     train=ManagedTrainStream(condition,initial,output);references=study.json('training-windows.json')['windows']
@@ -304,7 +329,11 @@ def read_parent(root,condition,output):
         same_events(checked['source_events'],packet[0]['source_events'])
         dense_scalars+=checked['scalars'];study.accept_frame(entry['traces']['dense'])
         del packet,checked
-    cal_result=cal.finish();store_result=store_report(store,study.json('calibration-store.json'),expected)
+    cal_result=cal.finish();original_store_report=study.json('calibration-store.json')
+    if original_store_root is None:store_result=store_report(store,original_store_report,expected)
+    else:
+        from p8_peer_store_relocation import audit_relocated_store
+        store_result=audit_relocated_store(store,original_store_report,expected,original_root=original_store_root)
     for rid in train.ids:need(cal.initial[rid]==train.first_receiver[rid],'Cal_starts_with_exact_trained_receiver')
     manifest=study.json('export-manifest.json');fp=manifest['fingerprints']
     need(fp['tree_sha256']==cal.tree_sha==train.tree.sha and fp['source_model_sha256']==initial['source_model_sha256'] and

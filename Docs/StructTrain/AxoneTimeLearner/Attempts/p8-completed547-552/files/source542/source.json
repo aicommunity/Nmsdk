@@ -1,0 +1,68 @@
+{
+  "kind": "axone_P8_peer542_source",
+  "schema_version": 1,
+  "root_commit": "363ecdd326c24f1c7ccbd29bb3379158d4e63794",
+  "bin_commit": "4581cf3418c32c086ff250efa4a13f1d3b95488a",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-span50-publication542-v1.json",
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388
+    },
+    {
+      "sha256": "7df81795dd0d7ca4911409bb63120176def56d3d79f95f76799bf813d52f1c53",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer542/publish-closed-span50-traincal542.py",
+      "name": "publish-closed-span50-traincal542.py",
+      "bytes": 17601
+    },
+    {
+      "sha256": "f8a4d905984599bc4133614a7ca067e82af67104546dd5ec7a47c962630b9060",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "name": "p8_peer_control_support.py",
+      "bytes": 6624
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882
+    },
+    {
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "name": "p8_peer_closed_transport.py",
+      "bytes": 6800
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 52154,
+      "sha256": "8996668b446de6a06a768a65dd83a9d749dbf31947acdbb4d5a835f196369379",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22913,
+      "sha256": "d9c5f6fbeb71a81b2fcbffe7b6a5d73ebd434f7ead993e6574b4b7cbe9f13a92",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 17601,
+    "sha256": "7df81795dd0d7ca4911409bb63120176def56d3d79f95f76799bf813d52f1c53",
+    "path": "C:\\Projects\\nmsdk-axone-control\\publish-closed-span50-traincal542.py"
+  }
+}

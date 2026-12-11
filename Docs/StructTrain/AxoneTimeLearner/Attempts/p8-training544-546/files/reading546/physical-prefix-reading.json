@@ -1,0 +1,240 @@
+{
+  "actual_source_count": 4,
+  "actual_terminal_counts": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "complete": true,
+  "negative_controls": [
+    {
+      "field": "wrong_expected_source_tick",
+      "reason": "p8_scientific_dense_actual_M4_source_onsets",
+      "rejected": true
+    },
+    {
+      "field": "invented_terminal_event",
+      "reason": "p8_scientific_dense_event_count",
+      "rejected": true
+    },
+    {
+      "field": "wrong_primary_trace_digest",
+      "reason": "framed_artifact_digest_mismatch",
+      "rejected": true
+    },
+    {
+      "field": "negative_prefix_without_required_failure_reason",
+      "reason": "p8_scientific_parent_negative_prefix_ends_at_first_actual_failed_terminal",
+      "rejected": true
+    }
+  ],
+  "original_closed_window": {
+    "bytes": 22447,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-span50-Train0-prefix544-01\\primary\\train0.json.zlib",
+    "sha256": "2cc1558ea8054a192dd4fdd6129cda0f8b5c7ae9dc9c72e8b450fef51b604322"
+  },
+  "reading": {
+    "begin": 0.0,
+    "classification_evaluated": false,
+    "complete": true,
+    "end": 1.5,
+    "every_dense_scalar_read": true,
+    "every_native_frame_compared": false,
+    "framed_verification": {
+      "frame_count": 80,
+      "raw_bytes": 5204107,
+      "stored_bytes": 199760,
+      "verified": true
+    },
+    "full_P8_accepted": false,
+    "model_executed_by_reader": false,
+    "potential_units": "arbitrary_model_units",
+    "receivers": [
+      {
+        "lt_input_max": 0.05884513027420424,
+        "lt_input_min": 0.0,
+        "lt_potential_max": 0.05884513027420424,
+        "lt_potential_min": 0.0,
+        "lt_zone_output_events": [],
+        "neuron_events": [],
+        "receiver_id": "R01",
+        "terminal_events": [
+          [
+            {
+              "end_tick": 153,
+              "onset_tick": 129,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 987,
+              "onset_tick": 963,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1070,
+              "onset_tick": 1049,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1160,
+              "onset_tick": 1135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1217,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          [
+            {
+              "end_tick": 153,
+              "onset_tick": 129,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 987,
+              "onset_tick": 963,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1070,
+              "onset_tick": 1049,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1160,
+              "onset_tick": 1135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1217,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          [
+            {
+              "end_tick": 153,
+              "onset_tick": 129,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 987,
+              "onset_tick": 963,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1070,
+              "onset_tick": 1049,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1160,
+              "onset_tick": 1135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1217,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          [
+            {
+              "end_tick": 153,
+              "onset_tick": 129,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 987,
+              "onset_tick": 963,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1070,
+              "onset_tick": 1049,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1160,
+              "onset_tick": 1135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1217,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ]
+        ]
+      }
+    ],
+    "samples": 30001,
+    "scalars": 450015,
+    "source_events": [
+      {
+        "end_tick": 41,
+        "onset_tick": 21,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 875,
+        "onset_tick": 855,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 958,
+        "onset_tick": 938,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1041,
+        "onset_tick": 1021,
+        "peak": 1.0,
+        "right_censored": false
+      }
+    ]
+  },
+  "recorded_packet_preserved": false,
+  "scientific_mechanism_of_extra_events_attested": false,
+  "terminal_reading": {
+    "actual_terminal_packet_counts": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "all_four_reconstructed_from_dense": true,
+    "complete": true,
+    "packet_preserved": false,
+    "physical_terminal_channels": 4,
+    "serialized_native_terminal_channels": 1,
+    "unserialized_native_event_lists_invented": false
+  },
+  "whole_TrainCal_accepted": false
+}

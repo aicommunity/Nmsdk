@@ -1,0 +1,80 @@
+{
+  "kind": "axone_P8_reading547_source",
+  "schema_version": 1,
+  "root_commit": "a8b27de55d7a3e5a72d368917b02d1f114512aad",
+  "bin_commit": "5938384de30dfdcfe068394cac0d73a70e455142",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-whole-peer-span50-TrainCal-reading547-v1.json",
+  "files": [
+    {
+      "sha256": "3bd92687fcb8ceaf90521ea9c7edc3bb80e7dc80e1f217e460d96c45b1b51e32",
+      "bytes": 29687,
+      "name": "Seal-Server15Attempt.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py"
+    },
+    {
+      "sha256": "dcd3afd0ae37385a10d7a05b1c0a923ad52a6291e24c359e005214122fa1a5d9",
+      "bytes": 9472,
+      "name": "p8_peer_traincal_archive.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_traincal_archive.py"
+    },
+    {
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "bytes": 6800,
+      "name": "p8_peer_closed_transport.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py"
+    },
+    {
+      "sha256": "94ca708cf797deeb7d6330f32fd502f94b5d219650890f945e911b1d83de4609",
+      "bytes": 14850,
+      "name": "read-whole-span50-traincal547.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading547/read-whole-span50-traincal547.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "sha256": "bb63ebf1a8b4c557a7a92606c1f3b916cebbdd8958322db149efd79fac2e6dba",
+      "bytes": 40599,
+      "name": "p8_scientific_parent_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_parent_reading.py"
+    },
+    {
+      "sha256": "2ff12972263f2b23389e1d1ba2c4f6d56a6d21a51a95f38948523887b579c40c",
+      "bytes": 2991,
+      "name": "p8_peer_store_relocation.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_store_relocation.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 69488,
+      "sha256": "4affb1af314829feb97d23fbf17da596ebda8487500ceceffc730080d580e3f3",
+      "finite_named_files": 7,
+      "descendant_trees": 5,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22723,
+      "sha256": "a600b70cb70de15095b7948fd3ce572d1ad8599d5116bae34af60c03a87ca240",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "94ca708cf797deeb7d6330f32fd502f94b5d219650890f945e911b1d83de4609",
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-whole-span50-traincal547.py",
+    "bytes": 14850
+  }
+}
