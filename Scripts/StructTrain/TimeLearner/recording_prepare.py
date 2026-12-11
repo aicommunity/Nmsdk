@@ -6,6 +6,40 @@ from .native_evidence import load
 from .recording_policy import wrap_job, default_policy, legacy_policy
 
 
+def write_recorded_matrix(specification_path, output, policy=None):
+    """New-runner matrix preparation; retain the old generator's physical jobs."""
+    from .prepare import prepare_matrix
+    from .recording_policy import validate_policy
+    from .native_calibration_worker import _write, _record, _signed
+    from .model_identity import canonical_model_sha256
+    specification = load(Path(specification_path).resolve(strict=True))
+    effective = validate_policy(default_policy() if policy is None else policy)
+    physical = prepare_matrix(specification)
+    jobs = {name: wrap_job(job, effective) for name, job in physical.items()}
+    output = Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    _write(output/'specification.json', specification)
+    _write(output/'recording-policy.json', effective)
+    (output/'jobs').mkdir()
+    for name, job in jobs.items():
+        _write(output/'jobs'/(name+'.json'), job)
+    capabilities = ['recording-envelope-v1',
+                    'legacy-recording-v1' if effective['format']=='legacy' else 'nmrec-v1']
+    if effective['diagnostics']['components']:
+        capabilities.append('addressed-component-numeric-v1')
+    manifest = _signed(dict(kind='timelearner_recorded_prepared_matrix', schema_version=1,
+        specification_sha256=canonical_model_sha256(specification), recording=effective,
+        job_sha256={name: job['sha256'] for name, job in jobs.items()},
+        physical_job_sha256={name: job['sha256'] for name, job in physical.items()},
+        required_runtime_capabilities=capabilities,
+        reference_policy='repeat_nonreference_keep_last', runtime_checked=False,
+        effective_model_checked=False, training_started=False,
+        artifacts=[_record(p, output) for p in sorted(output.rglob('*')) if p.is_file()],
+        evaluation_verdict=None))
+    _write(output/'manifest.json', manifest)
+    return manifest
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('job',type=Path)
@@ -13,6 +47,8 @@ def main(argv=None):
     selection=parser.add_mutually_exclusive_group()
     selection.add_argument('--policy',type=Path)
     selection.add_argument('--legacy',action='store_true',help='Create a fresh job with an explicit legacy recording policy')
+    parser.add_argument('--matrix',action='store_true',
+                        help='Prepare a new recorded matrix from an unchanged native matrix specification')
     parser.add_argument('--proof-sources',type=Path,
                         help='Explicit source declaration list; output is then a fresh directory containing job.json')
     parser.add_argument('--proof-source-root',type=Path,help='Read-only root for the declared source carriers')
@@ -23,7 +59,14 @@ def main(argv=None):
         parser.error('proof sources require --proof-sources, --proof-source-root and --maximum-proof-source-bytes')
     if args.maximum_proof_source_bytes is not None and args.maximum_proof_source_bytes<=0:
         parser.error('--maximum-proof-source-bytes must be positive')
-    envelope=wrap_job(load(args.job),load(args.policy) if args.policy else legacy_policy() if args.legacy else default_policy())
+    if args.matrix and any(v is not None for v in source_options):
+        parser.error('cold matrix preparation does not accept external recognition proof sources')
+    policy=load(args.policy) if args.policy else legacy_policy() if args.legacy else default_policy()
+    if args.matrix:
+        manifest=write_recorded_matrix(args.job,args.output,policy)
+        print(manifest['sha256'])
+        return 0
+    envelope=wrap_job(load(args.job),policy)
     target=args.output
     if args.proof_sources is not None:
         import hashlib
