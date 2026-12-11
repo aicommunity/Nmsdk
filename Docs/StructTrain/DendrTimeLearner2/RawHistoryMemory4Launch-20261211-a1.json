@@ -1,0 +1,59 @@
+{
+  "archive_references": {
+    "launch": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 606,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/7a/7ad6ea1c33b57b1a727ce943e480b4242cb84cafa7812603d6a5b8a92170cb0a",
+      "schema_version": 3,
+      "sha256": "7ad6ea1c33b57b1a727ce943e480b4242cb84cafa7812603d6a5b8a92170cb0a",
+      "study_id": "dendr-timelearner2"
+    },
+    "launch-retention-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 4653,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e3/e35cb2c5dee3ec6bfe54f614923a6bf9cefeddf8b02591396abb9078f7d48957",
+      "schema_version": 3,
+      "sha256": "e35cb2c5dee3ec6bfe54f614923a6bf9cefeddf8b02591396abb9078f7d48957",
+      "study_id": "dendr-timelearner2"
+    },
+    "launch-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 46678,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/3e/3e82cae0147bd2028e81460bf08a191e22b6597aafc2a534aa84b10277f2453a",
+      "schema_version": 3,
+      "sha256": "3e82cae0147bd2028e81460bf08a191e22b6597aafc2a534aa84b10277f2453a",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "channels": 4,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_passive_four_channel_controller_live",
+  "launch": {
+    "Native_probe_launched": false,
+    "launch_stderr": "Running as unit: dendr-timelearner2-raw-history-memory4-20261211-a1.service; invocation ID: eafa02522ee24c45bac2797a6c55303c\n",
+    "launch_stdout": "",
+    "readback": {
+      "ActiveState": "active",
+      "InvocationID": "eafa02522ee24c45bac2797a6c55303c",
+      "LoadState": "loaded",
+      "MainPID": "2225525",
+      "MemoryMax": "4294967296",
+      "MemorySwapMax": "0"
+    },
+    "scientific_Train_calls": 0,
+    "unit": "dendr-timelearner2-raw-history-memory4-20261211-a1.service",
+    "waiting_for": [
+      "all216",
+      "one-channel-completed-and-released"
+    ]
+  },
+  "maximum_frames": 61442048,
+  "maximum_potential_values": 245768192,
+  "new_runtime_admitted": false,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "valid_training_archive": false
+}
