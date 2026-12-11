@@ -514,3 +514,43 @@ StockConsumer-a3 завершился:12/12,failures/errors/skipped0,all process
 Четыре actual controls совпали для legacy/standalone nmrec/packed packet+refs;
 физические CSV/nmtrace members не создавались. Receipt StockConsumer-v2.
 Это не заменяет ещё не выполненный full recorded report render/source audit.
+
+
+## Полная сборка новой Pulse и следующие измерения
+
+SDK-f4 закрылась успешно: обычный Release, Root36d5ec2/Pulse03a8821,
+Console и Test_PulseLib_StorageComponents. Подтверждены whole-unit closure
+и released Main lease; LinuxSDK-v4. Native33 запущен отдельно на новой сборке,
+результат ещё ожидается. Windows SDK-a12 продолжает сборку.
+
+С пяти прошлых performance series a4/a5/a6 независимо считаны все25pairs/
+50jobs. IntermediatePerformance-v1 проверяет все pair primaries, порядок,
+медианы wall/CPU/RSS/IO, physical counts и полную сумму wire categories.
+Сохранены два превышения5%:Branch2k-a4(+5.339%) иBranch20k-a5(+5.919%).
+Поздние a5/a6 уменьшили эти показатели до4.163%/4.609%; Classic2k-a4=2.973%.
+Whole-job bytes уменьшаются на41.621/46.046/65.157% соответственно.
+Для одиночной пробы физических файлов на1больше: это не положительная
+проверка many-observation file-count gate. Wire model_objects уже сжаты и
+не подменяют измерение expanded native XML deduplication.
+
+Перед полной a7 matrix объявлен ManyObservations-a1: Classic/Branch,
+legacy/nmrec,100реальных trials/job,400trials всего. Технические повторы двух
+существующих source trials; duration/criterion/frequency/physics сохранены,
+меняются только уникальные trial IDs и общий fixed budget200000ticks.
+Требуются одинаковые35100samples/job, capture/physics, portable audits,
+снижение native bytes/file count. Runtime/code source не меняется.
+
+HistoricalCorpus-a1 работает в отдельном bounded Windows Job: все600реальных
+probe CSV/JSON pairs из s07 corpus, dry-run, converter, независимые decoded-bit
+и scientific scorer comparisons, R0 restore1370исходных members+converted.
+Data4 publication/restore и plots для этого полного корпуса ещё не пройдены.
+Частичный progress не выдаётся за acceptance.
+
+Root pre-push отклонил4raw JSON validation inputs (7777846bytes). Пользователь
+разрешил пересоздать только два неопубликованных documentation commits.
+Сохранена backup/recording/pre-archive-fix-20261211; source/Rdk/Pulse SHAs
+не менялись, кодовый Root36d5 остался предком. Новые documentation commits:
+d89541ee53d5 и28e15b43a8cb. Полный history guard от опубликованногоfe7dda
+прошёл; diff содержит только4raw files→4archive descriptors. Root push ждёт
+публикации этих4объектов и SHA readback; ValidationInputArchive-a1 выполняется
+между Producer-a4 и остальными gates. Hooks/опубликованная история не менялись.
