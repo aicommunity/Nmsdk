@@ -245,8 +245,22 @@ TEST_F(AxoneP8ScientificTrainCal, BuildsSymmetricM4ArborWithoutCalculations){
         ASSERT_EQ(recipe["receiver_count"].toInt(),int(count));ASSERT_EQ(recipe["physical_and_algorithm_parameters"].toObject()["receiver_reference"].toObject()["archive_sha256"].toString(),Sha(referenceRaw));
         arbor=ConstructPrivateArbor(*model,recipe,reference,"P8BuildR"+std::to_string(count));const auto description=NmsdkTools::InspectAxoneArborBindings(arbor);
         ASSERT_EQ(arbor.receivers.size(),count);EXPECT_EQ(NAxoneTreeChain::ParseTopology(arbor.tree->Topology.GetData()).sections.size(),1+4*count);
+        QJsonArray dependencies;
+        for(const auto& receiver:arbor.receivers){
+            std::vector<UEPtr<UContainer>> changed;
+            for(const auto& path:receiver.paths){
+                auto leaf=dynamic_pointer_cast<NAxoneChainAndDelay>(arbor.tree->GetPortComponent(path.port));
+                ASSERT_TRUE(leaf);auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);
+                ASSERT_TRUE(delay);changed.push_back(delay.Get());
+            }
+            const auto audit=DiscoverAxoneTreeDependencies(*model,*arbor.tree,changed);
+            ASSERT_TRUE(audit.complete)<<QJsonDocument(audit.evidence).toJson(QJsonDocument::Compact).toStdString();
+            EXPECT_TRUE(audit.feedForwardSafe);ASSERT_EQ(audit.affectedReceivers.size(),1u);
+            EXPECT_EQ(audit.affectedReceivers.front().Get(),receiver.receiver.Get());
+            dependencies.append(QJsonObject{{"receiver_id",QString::fromStdString(receiver.id)},{"audit",audit.evidence}});
+        }
         reports.append(QJsonObject{{"receiver_count",int(count)},{"bindings",description},{"fingerprints",Fingerprints(arbor)},
-            {"physical_calculations",0},{"common_stem_nodes",1},{"private_nodes_per_path",3},{"paths_per_receiver",4}});}
+            {"dependencies",dependencies},{"physical_calculations",0},{"common_stem_nodes",1},{"private_nodes_per_path",3},{"paths_per_receiver",4}});}
     files->Finish(QJsonObject{{"kind","axone_p8_symmetric_M4_construction"},{"schema_version",1},{"complete",true},{"reports",reports},{"physical_calculations",0},{"scientific_P8_complete",false}});
 }
 TEST_F(AxoneP8ScientificTrainCal, ExecutesPublishedTrainingAndJointCalibration){

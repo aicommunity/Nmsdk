@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="1" disabled="0" errors="0" time="3.597" timestamp="2026-12-12T00:17:45.478" name="AllTests">
+  <testsuite name="AxoneP8ScientificTrainCal" tests="1" failures="1" disabled="0" skipped="0" errors="0" time="3.597" timestamp="2026-12-12T00:17:45.478">
+    <testcase name="DiagnosesManagedControllerAttachmentWithoutCalculations" file="E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-attachment658-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp" line="260" status="run" result="completed" time="3.596" timestamp="2026-12-12T00:17:45.478" classname="AxoneP8ScientificTrainCal">
+      <failure message="E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-attachment658-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp:321&#x0A;Value of: attached&#x0A;  Actual: false&#x0A;Expected: true&#x0A;{&quot;attached&quot;:false,&quot;classification_evaluated&quot;:false,&quot;clock_advanced&quot;:false,&quot;delay_authority_acquired&quot;:false,&quot;kind&quot;:&quot;axone_arbor_training_controller_attachment&quot;,&quot;old_certificates_reused&quot;:false,&quot;physical_rollback_verified&quot;:false,&quot;reason&quot;:&quot;arbor_training_unlisted_terminal_dependency&quot;,&quot;recovery_required&quot;:false,&quot;root_reset_performed&quot;:false,&quot;schema_version&quot;:1,&quot;shared_parameters_edited&quot;:false,&quot;training_performed&quot;:false}&#x0A;" type=""><![CDATA[E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-attachment658-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp:321
+Value of: attached
+  Actual: false
+Expected: true
+{"attached":false,"classification_evaluated":false,"clock_advanced":false,"delay_authority_acquired":false,"kind":"axone_arbor_training_controller_attachment","old_certificates_reused":false,"physical_rollback_verified":false,"reason":"arbor_training_unlisted_terminal_dependency","recovery_required":false,"root_reset_performed":false,"schema_version":1,"shared_parameters_edited":false,"training_performed":false}
+]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -93,15 +93,36 @@ inline AxoneArborBindings ConstructPrivateArbor(UNet& owner,const QJsonObject& b
             auto path=arbor.receivers[0].paths[i];path.port=port;item.paths.push_back(path);}
         arbor.receivers.push_back(item);
     }
+    // A cold cloned receiver initially retains the original boundary links.
+    // DetachFrom alone clears only the property's forward data pointer; its
+    // native connector/source reverse registration must also be removed.
+    // Break the coherent old links while their tree sections are still alive,
+    // before Build can replace them, then bind every bank to its private leaf.
+    const auto marker=owner.OperationFailureSequence();
+    for(auto& receiver:arbor.receivers)for(const auto& path:receiver.paths){
+        auto synapse=receiver.receiver->GetComponentL<NPulseSynapseCommon>(path.membranePath+".ExcSynapse1",true);
+        Require(bool(synapse),"p8_science_cold_receiver_bank");
+        std::vector<UCItem> registered;synapse->GetCItem("Input",registered);
+        Require(registered.size()==1&&registered[0].Item&&synapse->Input.GetDataSources().size()==1,
+            "p8_science_one_native_cold_bank_input");
+        const auto old=registered[0];
+        Require(old.Item==arbor.tree.Get()||old.Item->CheckOwner(arbor.tree.Get()),
+            "p8_science_cold_bank_input_owned_by_axon");
+        Require(owner.BreakLink(old.Item->GetLongName(&owner),old.Name,synapse->GetLongName(&owner),"Input"),
+            "p8_science_break_cold_native_bank_link");
+        Require(synapse->GetNumActiveInputs("Input")==0&&!synapse->Input.IsConnected()&&
+            synapse->Input.GetDataSources().empty(),"p8_science_cold_native_bank_fully_detached");
+    }
     topology["sections"]=sections;topology["ports"]=ports;arbor.tree->Topology=QJsonDocument(topology).toJson(QJsonDocument::Compact).toStdString();
-    const auto marker=owner.OperationFailureSequence();Require(arbor.tree->Build(),"p8_science_extended_tree_build");
+    Require(arbor.tree->Build(),"p8_science_extended_tree_build");
     for(unsigned r=0;r<count;++r)for(unsigned i=0;i<4;++i){auto& receiver=arbor.receivers[r];
         auto leaf=dynamic_pointer_cast<NAxoneChainAndDelay>(arbor.tree->GetPortComponent(receiver.paths[i].port));Require(bool(leaf),"p8_science_private_CAD_leaf");
         if(r){leaf->LTZoneClassName=nodeClass;Require(leaf->Build(),"p8_science_new_leaf_profile_build");NodeCapacity(leaf,3,spec.nodeChannelCapacity);}
         const double ticks=initial[int(i)].toDouble(-1.);Require(ticks>=1&&ticks<=12000&&std::floor(ticks)==ticks,"p8_science_initial_delay_ticks");
         auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);Require(bool(delay),"p8_science_private_delay");delay->DelayTime=ticks/20000.;Require(delay->Build(),"p8_science_initial_delay_build");
         auto synapse=receiver.receiver->GetComponentL<NPulseSynapseCommon>(receiver.paths[i].membranePath+".ExcSynapse1",true);
-        Require(bool(synapse),"p8_science_receiver_bank");synapse->Input.DetachFrom();
+        Require(bool(synapse)&&synapse->GetNumActiveInputs("Input")==0&&!synapse->Input.IsConnected(),
+            "p8_science_receiver_bank_unbound_before_private_link");
         const auto terminal=arbor.tree->ResolvePortPath(receiver.paths[i].port);const auto dot=terminal.rfind('.');Require(dot!=std::string::npos,"p8_science_terminal_endpoint");
         Require(owner.CreateLink("Axon."+terminal.substr(0,dot),terminal.substr(dot+1),receiver.receiver->GetName()+"."+receiver.paths[i].membranePath+".ExcSynapse1","Input"),"p8_science_private_bank_link");
     }
