@@ -1,0 +1,56 @@
+{
+  "entry_record": {
+    "bytes": 10781,
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-minipc-placement588.py",
+    "sha256": "2e2035471216d10d98f1f67b14d098206599968b2fd50517e2c8ced25b2ff1bc"
+  },
+  "kind": "axone_P8_peer588_source",
+  "root_commit": "ac899146114de20018de8136f48ba4686599c7ed",
+  "schema_version": 1,
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-minipc-span480-placement588-v1.json",
+  "bin_commit": "2a7d47d7e1fd960e3c6308f957745f20e76cf7d4",
+  "files": [
+    {
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "bytes": 10781,
+      "name": "prepare-minipc-placement588.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer588/prepare-minipc-placement588.py",
+      "sha256": "2e2035471216d10d98f1f67b14d098206599968b2fd50517e2c8ced25b2ff1bc"
+    },
+    {
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 47006,
+      "sha256": "54554f77ae4b00a238fab00a533c087eb9e164bc869751886694b21745971f5a",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 34755,
+      "sha256": "dd3d3cbf32dbe7cd9fc8f5e7cb73081c0d2640736a9c5b009b7cc40901629d81",
+      "finite_named_files": 2,
+      "descendant_trees": 7,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ]
+}

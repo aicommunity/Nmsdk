@@ -1,0 +1,32 @@
+{
+  "kind": "axone_P8_minipc_span480_placement588",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "previous_execution_node": "RYZEN7-5825U",
+  "execution_node": "MINIPC",
+  "case_id": "p8s_span480_r01_same_o7_uniform_managed_seq",
+  "attempt_id": "p8-traincal583-n14-span480-r01-seq-01",
+  "physical_execution_sha256": "35b23993c419c29e47f530d3e93ea88738e355c9b0c9d2f556d89246d933ecb0",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "original_configuration": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span480_r01_same_o7_uniform_managed_seq-583-n14.json",
+  "generated_placement_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/platform-placement-v1/p8s_span480_r01_same_o7_uniform_managed_seq-588-n8.json",
+  "existing_reserved_bytes": 8589934592,
+  "new_reservations_allowed": false,
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "first_claim_consumption_allowed": false,
+  "original_inputs_or_runtime_case_mutation_allowed": false,
+  "qualified581_runtime_required": true,
+  "compiled_fixture_context_required": true,
+  "numerical586_required": true,
+  "independent_Test_admitted": false,
+  "automatic_native_retry_allowed": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}
