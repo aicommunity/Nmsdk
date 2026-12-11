@@ -3527,8 +3527,13 @@ template<class Owner> void ConfigureWindowPackageCold(NativeCompositeFixture<Own
 }
 template<class Owner> void SaveWindowPackage(NativeCompositeFixture<Owner>& f,const std::string& stage,const QJsonObject& package) {
     const auto name=std::string(NativeCompositeFixture<Owner>::branch?"package6-branch/":"package6-classic/")+stage;
-    const auto archive=EncodeNativeCandidateWindowServiceArchive(f.owner->NativeTrainingController());
-    Require(archive.document==package["measurement_archive"].toObject(),"window_package_primary_not_exact_export");SaveCompositeArchive(archive,name.c_str());
+    auto archive=EncodeNativeCandidateWindowServiceArchive(f.owner->NativeTrainingController());
+    const auto packageArchive=package["measurement_archive"].toObject();
+    // Both original document digests and every exact plaintext CSV hash are
+    // mandatory. Package compression changes transport, not records or CSV.
+    Require(NmsdkTests::CompositePrimaryComparisonView(archive.document)==
+        NmsdkTests::CompositePrimaryComparisonView(packageArchive),"window_package_primary_not_exact_export");
+    archive.document=packageArchive;SaveCompositeArchive(archive,name.c_str());
     const auto source=archive.document["source_binding"].toObject();
     SavePortableObject(name.c_str(),package["kind"]==QJsonValue("timelearner_stopped_state")?"train_stopped_state.json":"train_learned_state.json",package);
     SavePortableObject(name.c_str(),package["kind"]==QJsonValue("timelearner_stopped_state")?"train_stopped_summary.json":"train_learned_summary.json",
