@@ -29,3 +29,6 @@ owned_compiler_completion расширен на объявленный roster1и
 
 668 completed: one added fixed-header numerical-control TU compiled and linked with96 accepted663 objects (97total),648source files. Parent16636 FT134415005236716971→134415005853331332,natural0/valid/allclosed/noforce61.681s. OBJ6671338B/48fba2d37657183cbba2d3581c9823a1ca4776cc487ee760a412359ad05ca1d6; EXE34634240B/bc1c2a653f77cef5f903106bda3d9e17ea24e04c66a64e0b509558be7364d7e5. Own idle vctip17384 controlled9002 explicitly accounted; scientific/worker processes not terminated. No test bodies/models/scientific retries. Raw Attempts/p8-closed668; scientific admission/numerical equivalence still false.669 independently audits full new source/header/object/runtime before any numerical control body.
 
+
+669 staged/AST only, task_registered=false: pre-registration review found accidental report source_files948 instead of648 after transport count edit. No worker/Native/compiler/claim. Frozen source669 retained unused.670 preserves same independent audit with correct648 report; no compilation repeated.
+
