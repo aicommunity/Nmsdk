@@ -87,6 +87,14 @@ def run(controls, *, preflight=False):
         closed['frequency_hz']==previous['frequency_hz'] and previous['scientific_trains']==1,
         'Cal_wrong_actual_training_condition')
     condition=load(controls/'condition.json');corpus=load(controls/'corpus.json');frequency=corpus['frequency_hz']
+    compact_admission=None
+    if q.get('compact_calibration',False):
+        require(worker4,'compact_Cal_worker_required')
+        full='Scripts.StructTrain.TimeLearner.dendr_compact_calibration'
+        spec=importlib.util.spec_from_file_location(full,controls/'dendr_compact_calibration.py')
+        module=importlib.util.module_from_spec(spec);sys.modules[full]=module;spec.loader.exec_module(module)
+        compact_admission=module.admission(context,previous)
+        require(compact_admission==q['compact_calibration_admission'],'compact_Cal_admission_changed')
     prefix=sdk/'Bin/Configs/SpikeSamples/StructTrain/DendrTimeLearner2'
     require(condition['id']==q['condition_id'] and condition==load(prefix/'method-matrix-source-v1'/(condition['id']+'.json')) and
         corpus==load(prefix/'measured-corpus-v1'/('span'+str(condition['nominal_span_ms'])+'-f'+str(frequency)+'.json')) and
@@ -129,6 +137,8 @@ def run(controls, *, preflight=False):
     local_reserve=source_limit*(4 if local_restore else 2)+128*1024**2
     primary_reserve=(GIB if m40 else source_limit+16*1024**2) if local_restore else source_limit*3+128*1024**2
     native_memory=(6 if worker4 else 8)*GIB;total_memory=native_memory+4*GIB
+    if compact_admission:
+        native_memory=compact_admission['native_memory_bytes'];total_memory=compact_admission['worker_memory_bytes']
     available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
     require(available>=total_memory+GIB and shutil.disk_usage(BASE).free>=local_floor+local_reserve and
         shutil.disk_usage(PRIMARY).free>=64*GIB+primary_reserve,'Cal_memory_or_disk_admission')

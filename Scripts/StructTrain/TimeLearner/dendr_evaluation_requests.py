@@ -13,7 +13,7 @@ WORKERS = ('dendr_calibration_condition.py', 'dendr_evaluation.py',
     'dendr_closed_publication.py', 'contained_process.py', 'contained_runner.py')
 
 
-def stage_Cal(sdk, context, training_job_id, worker_host, campaign):
+def stage_Cal(sdk, context, training_job_id, worker_host, campaign, *, compact=False):
     sdk = Path(sdk).resolve(strict=True); root = context.checked()
     require(worker_host in ('Elder', 'Jump12', 'Worker4', 'M40') and
         all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in training_job_id) and training_job_id and
@@ -21,10 +21,10 @@ def stage_Cal(sdk, context, training_job_id, worker_host, campaign):
         'Cal_request_host_or_identity')
     # Condition Train names can contain underscores. Preserve exactly those
     # safe names as well as the older resource-pilot names.
-    return _stage(sdk, context, root, training_job_id, worker_host, campaign)
+    return _stage(sdk, context, root, training_job_id, worker_host, campaign,compact=compact)
 
 
-def _stage(sdk, context, root, training_job_id, worker_host, campaign):
+def _stage(sdk, context, root, training_job_id, worker_host, campaign, *, compact=False):
     published = root/'runs'/training_job_id
     terminal_ref = load(published/'terminal.json.archive.json')
     result_ref = load(published/'scientific-result.json.archive.json')
@@ -78,6 +78,11 @@ def _stage(sdk, context, root, training_job_id, worker_host, campaign):
     source = Path(__file__).parent
     files = {name:(source/name).read_bytes() for name in WORKERS}
     files.update({'condition.json':encoded(condition), 'corpus.json':encoded(corpus)})
+    if compact:
+        from .dendr_compact_calibration import admission
+        require(worker_host=='Worker4','compact_Cal_host')
+        compact_admission=admission(context,result)
+        files['dendr_compact_calibration.py']=(source/'dendr_compact_calibration.py').read_bytes()
     job = 'cal-'+identity+'-f'+str(frequency)+'-'+campaign
     runtime_admission = None
     if worker_host != 'Elder':
@@ -96,6 +101,9 @@ def _stage(sdk, context, root, training_job_id, worker_host, campaign):
         maximum_physical_windows=51, maximum_evaluation_windows=317, Test_launched=False,
         scientific_trains=0, technical_repeat=False,executor_local_restoration=worker_host in ('Jump12','M40'))
     files['request.json'] = encoded(q)
+    if compact:
+        q.update(compact_calibration=True,compact_calibration_admission=compact_admission)
+        files['request.json']=encoded(q)
     output = root/'incoming'/job; output.mkdir(exist_ok=True)
     for name, raw in files.items():
         target = output/name
