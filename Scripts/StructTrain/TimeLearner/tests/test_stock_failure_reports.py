@@ -107,6 +107,41 @@ class StockFailureBoundaryTest(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, 'duplicate_trial_id'):
             select_failure_boundary(folder)
 
+    def test_reserved_capture_is_validated_and_not_selected_as_a_trial(self):
+        from ..recording_policy import _signed
+        folder = self.subset('Classic-threshold-training100')
+        before = select_failure_boundary(folder)
+        capture = _signed(dict(kind='nmsdk_probe_capture_digest', schema_version=1,
+            encoding='trial-u64-time-stimulus-soma-binary64-le-v1', soma_channels=4,
+            samples=1, trials=1, captured_before_text_export=True, sha256_samples='0'*64))
+        path = folder/'train_stopped_trial_capture.json'
+        path.write_text(json.dumps(capture), encoding='utf-8')
+        self.assertEqual(select_failure_boundary(folder), before)
+        capture['sha256'] = '0'*64
+        path.write_text(json.dumps(capture), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'capture_signature'):
+            select_failure_boundary(folder)
+
+    def test_real_failure_selection_and_wave_diagnostics_match_binary_trace(self):
+        from ..recording_convert import convert, file_hash
+        for name in self.selected:
+            with self.subTest(name=name):
+                folder = self.subset(name)
+                before = select_failure_boundary(folder)
+                for row in before['probes']:
+                    trace = folder/row['trace']
+                    target = folder/(trace.stem+'-conversion')
+                    convert(trace, target, layout='native-probe-csv',
+                            expected_sha256=file_hash(trace), packet_path=folder/row['packet'])
+                    shutil.copyfile(target/'recording.nmrec', trace.with_suffix('.nmtrace'))
+                    trace.unlink()
+                after = select_failure_boundary(folder)
+                for result in (before, after):
+                    for row in result['probes']:
+                        row.pop('trace_sha256')
+                        row['trace'] = Path(row['trace']).stem
+                self.assertEqual(after, before)
+
     def test_corrupt_primary_timestamp_is_rejected(self):
         name = 'Branch-threshold-training100';folder = self.subset(name)
         trace = folder/self.selected[name]['probes'][-1]['trace']
