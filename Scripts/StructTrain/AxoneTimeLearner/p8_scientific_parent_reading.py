@@ -275,7 +275,7 @@ def archive_graph(study,training,cal,bindings,*,archive_name='frozen-archive.jso
         source_matches_declared_packet=True,source_is_last_declared_Cal_packet=source_trial is None,native_XML_roundtrip_attested=False)
 
 
-def read_parent(root,condition,output):
+def read_parent(root,condition,output,*,original_store_root=None):
     output=Path(output);need(output.is_dir(),'existing_own_output')
     study=Study(root);export=postcal_export(study,condition);initial=study.json('initial-fingerprints.json')
     train=ManagedTrainStream(condition,initial,output);references=study.json('training-windows.json')['windows']
@@ -304,7 +304,11 @@ def read_parent(root,condition,output):
         same_events(checked['source_events'],packet[0]['source_events'])
         dense_scalars+=checked['scalars'];study.accept_frame(entry['traces']['dense'])
         del packet,checked
-    cal_result=cal.finish();store_result=store_report(store,study.json('calibration-store.json'),expected)
+    cal_result=cal.finish();original_store_report=study.json('calibration-store.json')
+    if original_store_root is None:store_result=store_report(store,original_store_report,expected)
+    else:
+        from p8_peer_store_relocation import audit_relocated_store
+        store_result=audit_relocated_store(store,original_store_report,expected,original_root=original_store_root)
     for rid in train.ids:need(cal.initial[rid]==train.first_receiver[rid],'Cal_starts_with_exact_trained_receiver')
     manifest=study.json('export-manifest.json');fp=manifest['fingerprints']
     need(fp['tree_sha256']==cal.tree_sha==train.tree.sha and fp['source_model_sha256']==initial['source_model_sha256'] and
