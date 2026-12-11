@@ -32,3 +32,6 @@ owned_compiler_completion расширен на объявленный roster1и
 
 669 staged/AST only, task_registered=false: pre-registration review found accidental report source_files948 instead of648 after transport count edit. No worker/Native/compiler/claim. Frozen source669 retained unused.670 preserves same independent audit with correct648 report; no compilation repeated.
 
+
+670 independent artifact audit PASSED natural0/valid/allclosed/noforce23.993s; parent11880 FT134415008070988430→134415008310763736. All648sources,1414actualcontrolheaders,97objects(96retained including2fixed661 +1control668),actualcompilerresponse/dependencies/linkresponse/assets and controlled auxiliary9002 checked. Control-only runtimeFP19fa69a30096b99af663f8c686b3c3a08418d44a0cf294468e25bc784c35d1f0; manifest17848B SHA6fd3e7bcb4d225eb3c89f196238c9f48f3afafd7ee2ec51033be88f484f9f3bf. Compact Attempts/p8-admission670 in Root/Bin; full source/OBJ/EXE primary remains .15E. No Native/model execution in670. Next: separately admitted original-five-input first-target numerical control30001ticks/450015scalars vsaccepted525/526, independent full comparison, then scientific technical-repeat admission652lineage. No automatic replay/resetclaims. FullP8/P7/goal open.
+
