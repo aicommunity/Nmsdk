@@ -3977,3 +3977,10 @@ P5 teacher/activity×plastic/frozen случаях:8positive/24fault controls.
 и фиксированную опору. Без Native/replay. Whole LocalTrainStream ещё не
 принимается. См. P8LocalBatchReading549-20261211.ru.md.
 
+549 принят на .15:8actual consecutive batches/24fault controls=32checks,
+worker5216natural0/allclosed/noforce. Ещё4retained окна/2640088paired
+scalars прочитаны,548 first measurements reused; typed unownedphysics и
+SDK unchanged. Fractional state/fixed reference/frozen controls проверены.
+WholeLocalTrainStream/phase/certificate/auxiliary/cleanup/interleaved ещё
+не приняты. P8 открыт, P7 отложен.
+
