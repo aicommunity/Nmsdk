@@ -49,3 +49,5 @@ Interleaved/local journal semantics требуют самостоятельно�
 Source542 до peer AST/helper checks/реального выполнения не принят. Пока541
 жив,542 может подтвердить только собственную подготовку и verified wait.
 FullP8 и научное завершение50мс этим не заявляются; P7 остаётся отложенным.
+
+Actual542: peerAST4, два finite Git packets и registrar ValidateOnly прошли, задача зарегистрирована один раз. Worker1308/creation134414206955049149/Jobe4e3134b… подтверждён живым; closed-control-helper-checks complete:2actualclosed actors537 и3неверных PID/creation/wall отклонены. Новых моделей/Native не запускалось. Whole542 ещё не принят: он ожидает конкретный541owner19784 и его wholeclosure, затем должен перенести и проверить закрытые байты. Root363ecdd3/Bin4581cf34 являются фактическим source. Не трактовать отсутствие transport/latecapture посреди541 как разрешение перезапуска.
