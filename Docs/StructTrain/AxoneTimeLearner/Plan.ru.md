@@ -3984,3 +3984,11 @@ SDK unchanged. Fractional state/fixed reference/frozen controls проверен
 WholeLocalTrainStream/phase/certificate/auxiliary/cleanup/interleaved ещё
 не приняты. P8 открыт, P7 отложен.
 
+550: подготовить actual Train/Cal admission100мс/R01/matrix_7/uniform/managed
+из accepted521, без изменения исходных binary64/ticks/physicalkey. Только
+один8GiB ticket после aggregate40GiB preflight; actual config в Bin до551.
+Перед551 отдельный bounded trigger дождётся closed541 на .14, сохраняя
+полный declared wall budget будущего scientific owner. Не повторять25/50мс,
+не останавливать текущие541/525/542/527/547. P8 открыт/P7 отложен.
+См. P8Span100Admission550-20261211.ru.md.
+
