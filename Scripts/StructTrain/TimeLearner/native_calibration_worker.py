@@ -214,10 +214,10 @@ def validate_job(job, source_case, *, post_tune=False):
 
 
 @_evidence_boundary
-def audit_execution(directory, job, source_case, *, post_tune=False):
+def audit_execution(directory, job, source_case, *, post_tune=False, proof_source=None):
     from .recording_proofs import job_proof_source
-    with job_proof_source(directory) as proof_source:
-        return _audit_execution_in_scope(directory,job,source_case,post_tune=post_tune,proof_source=proof_source)
+    with job_proof_source(directory,input_source=proof_source) as context:
+        return _audit_execution_in_scope(directory,job,source_case,post_tune=post_tune,proof_source=context)
 
 
 def _audit_execution_in_scope(directory,job,source_case,*,post_tune=False,proof_source=None):

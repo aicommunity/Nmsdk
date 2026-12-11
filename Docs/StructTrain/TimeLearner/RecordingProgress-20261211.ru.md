@@ -267,3 +267,39 @@ resource-reservations-archive-publication.sqlite3, использованный 
 Он может допустить небольшой новый archive/SMB check после отдельного
 резервирования; объём крупного performance workload ещё нужно посчитать.
 Регистры и лимиты действующих исследований не изменялись.
+
+
+## Windows SDK admission и31native regressions
+
+WindowsSDK-a8 успешно скомпилировала/слинковала Console и StorageComponents,
+но её control завершился failed: переменная dependency inventories была
+перезаписана списком link dependencies, и финальный Python guard вызвал.items()
+у list. Исходный terminal не менялся. Отдельный read-only postconditions-v3
+повторно проверил4018source files, все четыре дерева зависимостей до/после,
+8-role closure, toolchain SHA, Release/O2 и private gflags link path. Его
+Windows Job закрыт полностью. [Квитанция admission](RecordingWindowsSDKValidation-20261211-v1.json)
+связывает успешные compile/link и независимую проверку, сохраняя исходный отказ.
+Postconditions-v1 прошёл проверки bytes, но оставил descendant на выходе main;
+backend закрыл owned Job и попытка осталась failed. v2 отказал при слишком
+малом four-process cap для wrapper+recursive Git. v3 использует bounded16processes
+и wrapper с FreeConsole/ожиданием всех Job members, без исключений или detach.
+
+WindowsNative-a2 не начал tests:0xC0000135, приватные DLL не были включены в
+loader PATH. PE import audit определил QtSerialPort/Boost/glog и их транзитивные
+зависимости. a3 сохранил ещё один setup отказ: минимальному PATH недоставалоGit
+для source_closure до native launch. a4 явно фиксирует7external DLL SHA,
+приватные Qt/Boost/gflags/glog/zlib directories, offscreen platform и SHA Git.
+Глобальный PATH и failed attempts не менялись.
+
+[WindowsNative-a4:31/31](RecordingWindowsNativeValidation-20261211-v1.json),
+без failures/errors/skipped, native423.021s, process433.627s, cooperative capture
+completed,47observed modules, все native processes закрыты. SDK/source inventories
+после tests не изменились. Это Root7f/Rdk82/Pulse836; поздний c7 recognition digest
+increment не приписывается этому gate. Отдельно запущены два Windows calibrated-state
+fixtures (a4); результат ещё ожидается.
+
+Public native_calibration_worker.audit_execution получил optional explicit
+proof_source и объединяет его с собственным checked output context, как pipeline
+аудитор. Абсолютный original_input_path не открывается. Этот маленький Python
+increment ещё требует frozen whole-suite проверки; полноценная передача input
+proof dependencies через preparers/runner/RunManifest остаётся отдельной работой.
