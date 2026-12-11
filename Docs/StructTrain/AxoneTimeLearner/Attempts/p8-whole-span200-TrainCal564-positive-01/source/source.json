@@ -1,0 +1,80 @@
+{
+  "kind": "axone_P8_reading564_source",
+  "schema_version": 1,
+  "root_commit": "238f7acbfb9ad47a2248b67cb56c895250514532",
+  "bin_commit": "c84bfc0a3017d75668a5e751fd42b854d7147ca3",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-whole-cohost-span200-TrainCal-reading564-v1.json",
+  "files": [
+    {
+      "bytes": 30287,
+      "name": "Seal-Server15Attempt.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "sha256": "c88b053a2a54e9735d2afca459768ddb26c65c1bb5e3915a44db11538961d392"
+    },
+    {
+      "bytes": 14141,
+      "name": "p8_cohost_traincal200_archive.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_cohost_traincal200_archive.py",
+      "sha256": "c5754b1046ea7c4d6b6993d53dabc7932def7e0cd4922b0643a0dd9d53f9092a"
+    },
+    {
+      "bytes": 6800,
+      "name": "p8_peer_closed_transport.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    {
+      "bytes": 16711,
+      "name": "read-whole-span200-traincal564.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading564/read-whole-span200-traincal564.py",
+      "sha256": "d0e105df1f6c2ca2a6f62bd3b6096877add6ee477f0b613856b1afa2e558a4c6"
+    },
+    {
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "bytes": 42715,
+      "name": "p8_scientific_parent_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_parent_reading.py",
+      "sha256": "3524fedd250e17d2dbed5ed7e4d04718dc0c1da04e9de2ec8714fd99a0be6d83"
+    },
+    {
+      "bytes": 2991,
+      "name": "p8_peer_store_relocation.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_store_relocation.py",
+      "sha256": "2ff12972263f2b23389e1d1ba2c4f6d56a6d21a51a95f38948523887b579c40c"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 72274,
+      "sha256": "148eda387d3df2b54de187296fe8fa3182d6b95de47071a41ded4c2dbccf66b2",
+      "finite_named_files": 7,
+      "descendant_trees": 5,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 23118,
+      "sha256": "61f2fb000c0247a7b07dca81f6112207b288ce611c1551295950c3abce539d8c",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 16711,
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-whole-span200-traincal564.py",
+    "sha256": "d0e105df1f6c2ca2a6f62bd3b6096877add6ee477f0b613856b1afa2e558a4c6"
+  }
+}

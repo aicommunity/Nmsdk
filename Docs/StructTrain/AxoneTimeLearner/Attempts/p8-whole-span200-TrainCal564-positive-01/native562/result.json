@@ -1,0 +1,197 @@
+{
+  "Train25_reexecuted": false,
+  "actual_export_manifest_exists": true,
+  "attempt_id": "p8-traincal562-n15-span200-r01-cohost-01",
+  "calibration_requested": true,
+  "case_id": "p8s_span200_r01_same_o7_uniform_managed_seq",
+  "central_capacity_ticket": {
+    "attempt_id": "p8-traincal562-n15-span200-r01-cohost-01",
+    "case_id": "p8s_span200_r01_same_o7_uniform_managed_seq",
+    "created_utc_unix": 1796961315.5858703,
+    "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+    "kind": "axone_main_disk_reservation",
+    "owner_nonce": "96d9c5ff718845318fe7047fe25fe405",
+    "owner_pid_at_reservation": 3992,
+    "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+    "purpose": "native",
+    "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+    "reserved_bytes": 8589934592,
+    "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+    "schema_version": 1,
+    "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+    "token": "8e1563c7-bef4-4930-b592-6afcffe7e7d8",
+    "volume_serial": "CC129017"
+  },
+  "closed_publication_seal_quantity_and_independent_TrainCal_reading_still_required": true,
+  "compiler_executed": false,
+  "complete": true,
+  "execution_node": "AQUA3060",
+  "execution_scope": "P8_first_private_span200_TrainCal_server15_cohost",
+  "expected_cases": 1,
+  "finished": true,
+  "first_claim_directory_created": true,
+  "first_claim_record": {
+    "bytes": 4696,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8PrivateTrainCal\\1bdd7498889960dd58f818fe57da3fe773fe9325294d97033df2b9a0209c0ecb\\first-native-claim.json",
+    "sha256": "27d74ccf66a74ea091c85ba1cf7c352e7c1b99855c37ba39b583b93e659716ec"
+  },
+  "full_P8_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "data_inputs": {
+      "descriptor": {
+        "kernel_closure_attested": false,
+        "kind": "timelearner_collector_required_files",
+        "roles": {
+          "input0": {
+            "bytes": 39950,
+            "maximum_bytes": 67108864,
+            "relative_path": "runtime-case.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal562-n15-span200-r01-cohost-01\\inputs",
+            "sha256": "542d1b73bddc9ff37f4083d1ae168b5a92eaf6cbc3f90558de6a9845b4902031",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal562-n15-span200-r01-cohost-01\\inputs\\runtime-case.json",
+            "staged_name": "P8_private_train_cal_case"
+          },
+          "input1": {
+            "bytes": 1074213,
+            "maximum_bytes": 67108864,
+            "relative_path": "receiver-reference.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal562-n15-span200-r01-cohost-01\\inputs",
+            "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal562-n15-span200-r01-cohost-01\\inputs\\receiver-reference.json",
+            "staged_name": "P8_receiver_reference"
+          }
+        },
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "test_success_attested": false
+      },
+      "native_execution_attested": false,
+      "scientific_verdict": null,
+      "source_bytes_unchanged": true,
+      "staged_bytes_unchanged": true
+    },
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 1,
+      "failed_test_ids": [],
+      "observed": 1,
+      "sha256": "bc16fad7ab292b4aaf550061749b04d9ab185ff59418b1d1b083e1d11d7daaee"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "independent_Test_executed": false,
+  "kind": "axone_windows_cohost_p8_traincal_native_gate",
+  "models_executed": true,
+  "native_checks_passed": true,
+  "native_launch_consumed": true,
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-13f27d9f-ba9c-4f00-9318-18f50daef0f8",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 47,
+    "process_times": {
+      "creation_filetime": "134414366926078411",
+      "exit_filetime": "134414597546429785",
+      "kernel_time_100ns": "26875000",
+      "user_time_100ns": "230450000000"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 23069.1748430999
+  },
+  "physical_execution_sha256": "1bdd7498889960dd58f818fe57da3fe773fe9325294d97033df2b9a0209c0ecb",
+  "producer_bin": "8bdd688b8174276fd5fda29f52555faad6a19b2e",
+  "producer_root": "361ad6b607aafe1003e8c577906cba76a123615a",
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 403724,
+    "cohost_memory_guard": {
+      "actual_OS_provider": true,
+      "lane": {
+        "existing_scientific_slot_budget_bytes": 8589934592,
+        "maximum_new_scientific_owners": 1,
+        "minimum_available_before_start_bytes": 12884901888,
+        "minimum_available_during_run_bytes": 2147483648,
+        "native_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-native.lock",
+        "new_scientific_slot_budget_bytes": 8589934592,
+        "original525_locks_or_limits_modified": false,
+        "other_processes_terminated": false,
+        "owner_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-owner.lock"
+      },
+      "latest": {
+        "available_physical_bytes": 24957685760,
+        "logical_processors": 12,
+        "total_physical_bytes": 34207805440
+      },
+      "minimum_observed_available_bytes": 24516976640,
+      "only_own_cancel_file_written": true,
+      "process_termination_performed_by_this_guard": false,
+      "samples": 22446
+    },
+    "filesystem_samples": 22446,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 475,
+      "free_bytes": 1670293684224,
+      "log_bytes": 637,
+      "total_bytes": 84549115
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 67108864,
+      "maximum_memory_bytes": 6442450944,
+      "maximum_primary_bytes": 6442450944,
+      "maximum_wall_seconds": 108000,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 84549115,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 17156,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false,
+    "wall_ownership": {
+      "actual_Native_wall_seconds": 108000,
+      "elapsed_time_termination_owner": "qualified_windows_Native_Job_backend",
+      "kind": "axone_P8_explicit_longwall_file_guard_adapter",
+      "legacy_constructor_wall_projection": 86400,
+      "nonwall_validation_and_sampling_unchanged": true,
+      "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+      "schema_version": 1,
+      "this_guard_enforces_elapsed_time": false
+    }
+  },
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "schema_version": 1,
+  "scientific_reading_complete": false,
+  "scientific_verdict": null,
+  "selected_test_id": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "training_requested": true
+}
