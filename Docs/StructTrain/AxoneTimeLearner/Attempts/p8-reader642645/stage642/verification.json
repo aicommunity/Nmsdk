@@ -1,0 +1,9 @@
+{
+  "actual_M4_interleaved_Native_read": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-parent642.py\", line 67, in worker\n    reading=parent.read_parent(primary/'native-gate/native/P8ScientificTrainCal',condition,output,**kwargs)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer642-source-01\\p8_scientific_parent_reading.py\", line 351, in read_parent\n    return read_calibrated_export(study,condition,train,train_result,joint_result,bindings,initial,export,\n        training_windows=len(references),original_store_root=original_store_root)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer642-source-01\\p8_scientific_parent_reading.py\", line 383, in read_calibrated_export\n    store_result=audit_relocated_store(store,original_store_report,expected,original_root=original_store_root)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader607-context-frozen-01\\modules\\p8_peer_store_relocation.py\", line 18, in audit_relocated_store\n    need(type(original_root) is str and type(report.get('root')) is str,'explicit_original_root')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader607-context-frozen-01\\modules\\p8_peer_store_relocation.py\", line 13, in need\n    if not condition:raise ValueError('p8_peer_store_relocation_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: p8_peer_store_relocation_explicit_original_root\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "new_reservations_created": false
+}
