@@ -183,9 +183,15 @@ def training_terminal_prefix(actual,recorded,source,*,packet_preserved,reasons):
 class PhysicalTrainStream:
     method_names=frozenset()
 
-    def __init__(self,condition,initial,output,*,capture_metadata_profile='current_P8_full_native_events_v1'):
-        need(condition['training_binding']['method'] in self.method_names and condition['schedule']=='complete_sessions',
-            'explicit_supported_method_and_complete_receiver_sessions')
+    def __init__(self,condition,initial,output,*,capture_metadata_profile='current_P8_full_native_events_v1',
+                 schedule_profile='current_complete_sessions_v1'):
+        need(schedule_profile in ('current_complete_sessions_v1','current_interleaved_managed_v1'),
+            'explicit_known_physical_schedule_profile')
+        schedule='complete_sessions' if schedule_profile=='current_complete_sessions_v1' else 'safe_step_round_robin'
+        need(condition['training_binding']['method'] in self.method_names and condition['schedule']==schedule and
+            (schedule_profile=='current_complete_sessions_v1' or condition['training_binding']['method']=='managed'),
+            'explicit_supported_method_and_schedule')
+        self.schedule_profile=schedule_profile
         self.condition=condition;self.targets=condition['training_binding']['receiver_targets'];self.ids=[r['receiver_id'] for r in self.targets]
         need([r['receiver_id'] for r in initial['recipients']]==self.ids,'initial_roster')
         self.initial=initial;self.output=Path(output);self.tree=TreeHistory(condition);self.captures={rid:[] for rid in self.ids}
@@ -202,7 +208,9 @@ class PhysicalTrainStream:
         else:need(not native_fields.intersection(value) and value['packet_preserved'] is True,
             'explicit_legacy_capture_without_native_event_tables_only_for_preserved_packet')
         ordinal=len(self.sequence);paths=ordered_paths(self.ids,rid);target=self.targets[self.ids.index(rid)]
-        self.sequence.append(rid);need(self.sequence==sorted(self.sequence,key=self.ids.index),'complete_receiver_session_order')
+        self.sequence.append(rid)
+        if self.schedule_profile=='current_complete_sessions_v1':
+            need(self.sequence==sorted(self.sequence,key=self.ids.index),'complete_receiver_session_order')
         delays=self.tree.observe(value['tree_model_identity'],rid)
         if ordinal==0:need(self.tree.sha==self.initial['tree_sha256'],'initial_tree_fingerprint')
         receiver=value['receiver_model_identity'];rs=identity(receiver,4);expected=self.initial['recipients'][self.ids.index(rid)]
