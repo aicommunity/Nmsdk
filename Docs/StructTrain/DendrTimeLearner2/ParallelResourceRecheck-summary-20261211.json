@@ -1,0 +1,30 @@
+{
+  "UTC": "2026-12-11T19:44:33.754506+00:00",
+  "actual_native_counts": {
+    "Elder": 1,
+    "Jump12": 1,
+    "M40": 2,
+    "Worker4": 0
+  },
+  "completed_Cal": 58,
+  "completed_primary_Train": 61,
+  "conclusions": [
+    "All four Main registries already permit two slots.",
+    "M40 has simultaneous Train and fixture qualification; its full 40 GiB Main memory is reserved.",
+    "Elder and Jump12 running Train hold all Main RAM/disk; no live resize permitted.",
+    "Worker4 is idle in this study but has approximately 10.6 GiB actual RAM available; ordinary Cal needs 10 GiB plus 1 GiB OS margin.",
+    "Existing compact Cal admission is restricted to three already evaluated conditions; current evidence does not authorize a blanket reduction.",
+    "CPU utilization alone does not establish safe concurrency; retained raw histories and terminal export have demonstrated memory failures."
+  ],
+  "current_scientific_Train_hosts": [
+    "Jump12",
+    "M40",
+    "Elder"
+  ],
+  "foreign_leases_released": 0,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_parallel_resource_recheck",
+  "manager_snapshot": "a11",
+  "new_capacity_mutations": 0,
+  "scientific_operations_submitted": 0
+}
