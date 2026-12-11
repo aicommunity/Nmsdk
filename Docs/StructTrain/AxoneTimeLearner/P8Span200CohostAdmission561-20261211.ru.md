@@ -47,3 +47,27 @@ cohost-admission с действительными observations и ticket.
 создать schema2 claim с actual contained owner и запустить только один
 исходный Native. Эти обязанности561 сам не исполняет; source561
 до AST/actualrun не принят. Full P8 открыт, P7 отложен.
+
+## Фактическая приёмка подготовки
+
+Source561 Root0759968c07876f75ff49c97569fb3482bd42f8a1 /
+Bin7f1ac05a20cb4692bb219efaf32f37659c18bded;
+AST5, два finite Git packets и ValidateOnly пройдены, задача создана один раз.
+Worker3992/creation134414348896584747→exit134414349157633075,
+Job `Local\AxoneWorker-6fabbcd0-3ef8-42cb-ad59-b4b6ab6f469b`,
+natural0/valid/allclosed/noforce,26.117с. Все7checks пройдены.
+Proof1525B/SHAd8d46d73b32cb469a2d5130e24037304c7ac2d2c52f9e6498532ed21511c9ab2;
+checks10989B/SHA2759ea8658775d91e7da5ef0c49e0b1872ad58686edb58eaf2814c32cc5d7e7c.
+
+Original525 owner и Native найдены живыми с исходными creation times,
+доказанными memberships и kernel limits8/6GiB. Actual available RAM
+25096335360B из34207805440B. Три неверных identity/budget отклонены;
+оба RAM-monitor fixtures дали ожидаемые own-cancel результаты без процессов.
+
+Runtime-case39950B/SHA542d1b73bddc9ff37f4083d1ae168b5a92eaf6cbc3f90558de6a9845b4902031
+публикуется byte-exact в Bin/Configs; cohost admission9638B/c482a5e4….
+Единственный ticket8GiB779B/SHA342f00ce5a51e83a039ab3158abce3d8025b04f05f854f7dfedf4f881ab0dd09
+зарезервирован, исходный physical claim ещё не потреблён.
+19технических receipts82092B сохраняются exactbytes в Root/Bin
+под `Attempts/p8-span200-admission561`. Ни Native562, ни Train/Cal/Test
+здесь не запускались; после публикации нужен отдельный first-execution stage.

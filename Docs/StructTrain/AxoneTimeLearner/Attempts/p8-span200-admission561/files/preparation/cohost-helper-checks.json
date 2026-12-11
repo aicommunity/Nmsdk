@@ -1,0 +1,279 @@
+{
+  "actual_checks": 7,
+  "complete": true,
+  "memory_guard_controls": [
+    {
+      "Native_executed": false,
+      "injected_memory_fixture": true,
+      "label": "sufficient_memory",
+      "report": {
+        "atomic_byte_ceiling_enforced": false,
+        "calls": 1,
+        "cohost_memory_guard": {
+          "actual_OS_provider": false,
+          "lane": {
+            "existing_scientific_slot_budget_bytes": 8589934592,
+            "maximum_new_scientific_owners": 1,
+            "minimum_available_before_start_bytes": 12884901888,
+            "minimum_available_during_run_bytes": 2147483648,
+            "native_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-native.lock",
+            "new_scientific_slot_budget_bytes": 8589934592,
+            "original525_locks_or_limits_modified": false,
+            "other_processes_terminated": false,
+            "owner_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-owner.lock"
+          },
+          "latest": {
+            "available_physical_bytes": 12884901888,
+            "logical_processors": 12,
+            "total_physical_bytes": 34359738368
+          },
+          "minimum_observed_available_bytes": 12884901888,
+          "only_own_cancel_file_written": true,
+          "process_termination_performed_by_this_guard": false,
+          "samples": 1
+        },
+        "filesystem_samples": 1,
+        "first_stop": null,
+        "kind": "axone_main_output_guard_report",
+        "latest": {
+          "files": 0,
+          "free_bytes": 1671009267712,
+          "log_bytes": 0,
+          "total_bytes": 0
+        },
+        "limits": {
+          "guard_poll_seconds": 1.0,
+          "maximum_log_bytes": 67108864,
+          "maximum_memory_bytes": 6442450944,
+          "maximum_primary_bytes": 6442450944,
+          "maximum_wall_seconds": 108000,
+          "minimum_free_bytes": 68719476736
+        },
+        "maximum_observed_bytes": 0,
+        "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+        "pid": 3992,
+        "process_termination_performed_by_this_guard": false,
+        "schema_version": 1,
+        "stop_requested": false,
+        "wall_ownership": {
+          "actual_Native_wall_seconds": 108000,
+          "elapsed_time_termination_owner": "qualified_windows_Native_Job_backend",
+          "kind": "axone_P8_explicit_longwall_file_guard_adapter",
+          "legacy_constructor_wall_projection": 86400,
+          "nonwall_validation_and_sampling_unchanged": true,
+          "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+          "schema_version": 1,
+          "this_guard_enforces_elapsed_time": false
+        }
+      }
+    },
+    {
+      "Native_executed": false,
+      "injected_memory_fixture": true,
+      "label": "below_2GiB",
+      "report": {
+        "atomic_byte_ceiling_enforced": false,
+        "calls": 1,
+        "cohost_memory_guard": {
+          "actual_OS_provider": false,
+          "lane": {
+            "existing_scientific_slot_budget_bytes": 8589934592,
+            "maximum_new_scientific_owners": 1,
+            "minimum_available_before_start_bytes": 12884901888,
+            "minimum_available_during_run_bytes": 2147483648,
+            "native_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-native.lock",
+            "new_scientific_slot_budget_bytes": 8589934592,
+            "original525_locks_or_limits_modified": false,
+            "other_processes_terminated": false,
+            "owner_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-owner.lock"
+          },
+          "latest": {
+            "available_physical_bytes": 1073741824,
+            "logical_processors": 12,
+            "total_physical_bytes": 34359738368
+          },
+          "minimum_observed_available_bytes": 1073741824,
+          "only_own_cancel_file_written": true,
+          "process_termination_performed_by_this_guard": false,
+          "samples": 1
+        },
+        "filesystem_samples": 1,
+        "first_stop": {
+          "kind": "axone_main_resource_stop",
+          "limits": {
+            "guard_poll_seconds": 1.0,
+            "maximum_log_bytes": 67108864,
+            "maximum_memory_bytes": 6442450944,
+            "maximum_primary_bytes": 6442450944,
+            "maximum_wall_seconds": 108000,
+            "minimum_free_bytes": 68719476736
+          },
+          "observed": {
+            "available_physical_bytes": 1073741824,
+            "logical_processors": 12,
+            "minimum_available_physical_bytes": 2147483648,
+            "total_physical_bytes": 34359738368
+          },
+          "pid": 3992,
+          "reason": "minimum_available_physical_memory",
+          "schema_version": 1,
+          "termination_owner": "existing_windows_job_backend",
+          "wall_seconds": 0.0
+        },
+        "kind": "axone_main_output_guard_report",
+        "latest": {
+          "files": 1,
+          "free_bytes": 1671009267712,
+          "log_bytes": 0,
+          "total_bytes": 633
+        },
+        "limits": {
+          "guard_poll_seconds": 1.0,
+          "maximum_log_bytes": 67108864,
+          "maximum_memory_bytes": 6442450944,
+          "maximum_primary_bytes": 6442450944,
+          "maximum_wall_seconds": 108000,
+          "minimum_free_bytes": 68719476736
+        },
+        "maximum_observed_bytes": 633,
+        "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+        "pid": 3992,
+        "process_termination_performed_by_this_guard": false,
+        "schema_version": 1,
+        "stop_requested": true,
+        "wall_ownership": {
+          "actual_Native_wall_seconds": 108000,
+          "elapsed_time_termination_owner": "qualified_windows_Native_Job_backend",
+          "kind": "axone_P8_explicit_longwall_file_guard_adapter",
+          "legacy_constructor_wall_projection": 86400,
+          "nonwall_validation_and_sampling_unchanged": true,
+          "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+          "schema_version": 1,
+          "this_guard_enforces_elapsed_time": false
+        }
+      }
+    }
+  ],
+  "models_executed": false,
+  "negative_actor_controls": [
+    {
+      "field": "pid",
+      "reason": "p8_server15_cohost_specific_original_identity",
+      "rejected": true
+    },
+    {
+      "field": "creation",
+      "reason": "p8_server15_cohost_specific_original_identity",
+      "rejected": true
+    },
+    {
+      "field": "wall",
+      "reason": "p8_server15_cohost_original_declared_limits",
+      "rejected": true
+    }
+  ],
+  "original525": {
+    "complete": true,
+    "lane": {
+      "existing_scientific_slot_budget_bytes": 8589934592,
+      "maximum_new_scientific_owners": 1,
+      "minimum_available_before_start_bytes": 12884901888,
+      "minimum_available_during_run_bytes": 2147483648,
+      "native_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-native.lock",
+      "new_scientific_slot_budget_bytes": 8589934592,
+      "original525_locks_or_limits_modified": false,
+      "other_processes_terminated": false,
+      "owner_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-owner.lock"
+    },
+    "memory": {
+      "available_physical_bytes": 25096335360,
+      "logical_processors": 12,
+      "total_physical_bytes": 34207805440
+    },
+    "node": "AQUA3060",
+    "old_scientific_slot_budget_counted_even_if_closed": true,
+    "original525_actors": [
+      {
+        "Native_replayed": false,
+        "actual_kernel_identity": {
+          "creation_filetime": "134414036739645376",
+          "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+        },
+        "closed_Job_attested": false,
+        "identity": {
+          "creation_filetime": "134414036739645376",
+          "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "job_name": "Local\\AxoneWorker-70e4f97f-4797-410e-928b-397d1d482682",
+          "pid": 15796,
+          "suspended_until_limits_applied": true
+        },
+        "identity_record": {
+          "bytes": 271,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-evaluation525-native-job-01\\owned-process.json",
+          "sha256": "abfe9d94959414d1f8ed20a944909ee8c6c685cead6e86ed55898ec172e177c5"
+        },
+        "kernel_limits": {
+          "flags": 8712,
+          "maximum_processes": 32,
+          "memory_bytes": 8589934592,
+          "peak_job_memory_bytes": 159571968
+        },
+        "limits": {
+          "maximum_processes": 32,
+          "maximum_wall_seconds": 170400,
+          "memory_bytes": 8589934592
+        },
+        "named_Job_membership": true,
+        "request": {
+          "bytes": 737,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-evaluation525-native-job-01\\request.json",
+          "sha256": "29b72ef6e3c11e4f1ce2f69728eadbcd0932d89a65ed8e9c9055e34c0e8585ae"
+        },
+        "state": "running"
+      },
+      {
+        "Native_replayed": false,
+        "actual_kernel_identity": {
+          "creation_filetime": "134414038362443504",
+          "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-runtime519-01\\runtime\\Test_PulseLib_StorageComponents.exe"
+        },
+        "closed_Job_attested": false,
+        "identity": {
+          "creation_filetime": "134414038362443504",
+          "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-runtime519-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+          "job_name": "Local\\TimeLearner-e87b0270-0bc5-4166-b51c-5fff80f37403",
+          "pid": 11484,
+          "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+          "suspended_until_limits_applied": true
+        },
+        "identity_record": {
+          "bytes": 405,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-evaluation525-span25-r01-seq-01\\native-gate\\process\\owned-process.json",
+          "sha256": "825c3e7a540f992236305d645987d037c0c3b3e4362d55d41889ba0d71dc6cef"
+        },
+        "kernel_limits": {
+          "flags": 8712,
+          "maximum_processes": 16,
+          "memory_bytes": 6442450944,
+          "peak_job_memory_bytes": 113102848
+        },
+        "limits": {
+          "maximum_processes": 16,
+          "maximum_wall_seconds": 159600,
+          "memory_bytes": 6442450944
+        },
+        "named_Job_membership": true,
+        "request": {
+          "bytes": 17800,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-evaluation525-span25-r01-seq-01\\native-gate\\process\\request.json",
+          "sha256": "0918a8709604f0bc81d472c55c171e43bdaafc8232bd96da3ed956b6e397079a"
+        },
+        "state": "running"
+      }
+    ],
+    "other_processes_enumerated_or_modified": false,
+    "own_new_Native_allowed_by_this_function": false,
+    "source_runtime_provenance_attested_by_this_function": false
+  },
+  "processes_created_or_stopped_by_controls": false
+}
