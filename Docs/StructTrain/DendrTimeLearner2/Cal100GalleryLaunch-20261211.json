@@ -1,0 +1,91 @@
+{
+  "all_PNGs_reviewed": false,
+  "archive_references": {
+    "launch": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 114,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/6d/6d0df60e5d7fed6d49bd654cad37eabdefbbf2407d40c639f2c3b4421a12fdcc",
+      "schema_version": 3,
+      "sha256": "6d0df60e5d7fed6d49bd654cad37eabdefbbf2407d40c639f2c3b4421a12fdcc",
+      "study_id": "dendr-timelearner2"
+    },
+    "launcher": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 617,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/10/10da219a83404fbec94ce9a4146fcc1db80fa7d8d715c3bab70bb755d7b0ef5c",
+      "schema_version": 3,
+      "sha256": "10da219a83404fbec94ce9a4146fcc1db80fa7d8d715c3bab70bb755d7b0ef5c",
+      "study_id": "dendr-timelearner2"
+    },
+    "live-readback": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 880,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e4/e4032c5386baf785fb69056da160cd3d130c87451a6f6e896e6ee19347d4cb03",
+      "schema_version": 3,
+      "sha256": "e4032c5386baf785fb69056da160cd3d130c87451a6f6e896e6ee19347d4cb03",
+      "study_id": "dendr-timelearner2"
+    },
+    "selection": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1236,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/39/39b27754f6af7f6d0da0631ad0086cf3036f38246d2dd0ea8045cbe56b2c6b12",
+      "schema_version": 3,
+      "sha256": "39b27754f6af7f6d0da0631ad0086cf3036f38246d2dd0ea8045cbe56b2c6b12",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "completed_galleries": 0,
+  "controller": {
+    "Launcher": "cal100-galleries-20261211-a1",
+    "PID": 8968,
+    "Started": "2026-12-11T20:01:14.5184866Z"
+  },
+  "galleries": 12,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_12_Cal100_gallery_live_submission",
+  "live_observation": {
+    "UTC": "2026-12-11T20:01:44.764466+00:00",
+    "observations": [
+      {
+        "host": "Worker4",
+        "observation": {
+          "ActiveState": "active",
+          "CPUUsageNSec": "27067079000",
+          "InvocationID": "3864956e7aa64e3b886cda8d354f9af1",
+          "MainPID": "1095996",
+          "MemoryCurrent": "248733696"
+        },
+        "unit": "dendr-timelearner2-cal-gallery-100ms-001-worker4-20261211-a1.service"
+      },
+      {
+        "host": "M40",
+        "observation": {
+          "ActiveState": "active",
+          "CPUUsageNSec": "267500803000",
+          "InvocationID": "aa30147af83946dbbc8e2aab98f2206a",
+          "MainPID": "1865338",
+          "MemoryCurrent": "228610048"
+        },
+        "unit": "dendr-timelearner2-recorded-eight-20261211-a1.service"
+      },
+      {
+        "host": "M40",
+        "observation": {
+          "ActiveState": "active",
+          "CPUUsageNSec": "281771000",
+          "InvocationID": "9ebb9ccfda274a099c980655d8b8d727",
+          "MainPID": "2018676",
+          "MemoryCurrent": "7933952"
+        },
+        "unit": "dendr-timelearner2-fresh-208-20261211-a1.service"
+      }
+    ],
+    "scientific_Train_calls": 0
+  },
+  "schema_version": 1,
+  "scientific_Train_calls": 0
+}
