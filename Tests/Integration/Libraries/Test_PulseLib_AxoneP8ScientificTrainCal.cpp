@@ -6,6 +6,7 @@
 #include "TimeLearner/AxoneArborInterleavedTraining.h"
 #include "TimeLearner/AxoneArborThresholdCalibration.h"
 #include "TimeLearner/AxoneArborObservationStore.h"
+#include "TimeLearner/AxoneTreeDependencies.h"
 #include <cstdint>
 #include <cstring>
 
@@ -274,6 +275,26 @@ TEST_F(AxoneP8ScientificTrainCal, DiagnosesManagedControllerAttachmentWithoutCal
         const auto before=NmsdkTools::IdentifyModel(model.Get());
         const auto clock=environment->GetTime().GetTime();
         files->Json("case.json",condition,false);files->Json("before-attachment.json",before);
+        // Attachment intentionally has one conservative refusal for several
+        // dependency predicates. Preserve the native audit before that guard
+        // so incomplete analysis is distinguishable from an actual extra
+        // recipient or cycle. This grants no mutation authority.
+        QJsonArray dependencyReports;
+        for(const auto& receiver:arbor.receivers){
+            std::vector<UEPtr<UContainer>> changed;
+            for(const auto& path:receiver.paths){
+                auto leaf=dynamic_pointer_cast<NAxoneChainAndDelay>(arbor.tree->GetPortComponent(path.port));
+                Require(bool(leaf),"p8_attachment_diagnostic_private_leaf");
+                auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);
+                Require(bool(delay),"p8_attachment_diagnostic_private_delay");changed.push_back(delay.Get());
+            }
+            const auto dependency=DiscoverAxoneTreeDependencies(*model,*arbor.tree,changed);
+            dependencyReports.append(QJsonObject{{"receiver_id",QString::fromStdString(receiver.id)},
+                {"complete",dependency.complete},{"feed_forward_safe",dependency.feedForwardSafe},
+                {"affected_receiver_count",int(dependency.affectedReceivers.size())},{"native_evidence",dependency.evidence}});
+        }
+        files->Json("dependencies-before-attachment.json",QJsonObject{{"receivers",dependencyReports},
+            {"physical_calculations",0},{"mutation_authority_granted",false}},false);
         bool attached=false,detached=false,recovery=false;QJsonObject report;
         if(schedule=="complete_sessions"){
             const auto result=AttachAxoneArborTrainingController(arbor,Controller(0,false));
