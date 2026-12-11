@@ -138,7 +138,8 @@ class Manager:
         self.jobs[job]=d;return d
 
     def discover(self):
-        for folder in ('scientific-intents','dispatch-intents','evaluation-intents','Cal-dispatch-intents'):
+        for folder in ('scientific-intents','dispatch-intents','evaluation-intents','Cal-dispatch-intents',
+                       'technical-retry-dispatch-intents','technical-retry-intents'):
             directory=self.root/'runs/study-control'/folder
             for path in directory.glob('*.json'):
                 value=load(path)

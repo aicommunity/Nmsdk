@@ -86,9 +86,23 @@ def _read(path):
     return value
 
 
-def _show(unit):
-    result = subprocess.run(['systemctl', '--user', 'show', unit, '--property='+','.join(_PROPERTIES)],
-                            capture_output=True, text=True, timeout=15)
+def _show(unit, *, on_transient=None):
+    # A missing readback is not a terminal state. Retry only this read-only
+    # query, never a launch/stop or a scientific operation. Native RuntimeMax
+    # remains unchanged and is enforced independently by the user manager.
+    for attempt in range(1, 4):
+        try:
+            result = subprocess.run(['systemctl', '--user', 'show', unit, '--property='+','.join(_PROPERTIES)],
+                                    capture_output=True, text=True, timeout=15)
+            break
+        except subprocess.TimeoutExpired as error:
+            if on_transient is not None:
+                on_transient(dict(unit=unit, attempt=attempt, maximum_attempts=3,
+                    reason='readonly_manager_query_timeout', timeout_seconds=15,
+                    scientific_verdict=None))
+            if attempt == 3:
+                raise
+            time.sleep(.25)
     values = dict(line.split('=', 1) for line in result.stdout.splitlines() if '=' in line)
     require(values.get('LoadState') == 'not-found' or result.returncode == 0, 'contained_manager_unavailable')
     return values
@@ -280,14 +294,14 @@ def _start(manifest, arguments, working_directory, output, *, memory_bytes, task
     return binding
 
 
-def inspect(directory):
+def inspect(directory, *, on_manager_transient=None):
     directory, request = _request(directory)
     binding = adopt(directory)
     require(binding.get('kind') == 'timelearner_contained_binding' and type(binding.get('schema_version')) is int and
             binding['schema_version'] == 1 and binding['unit'] == request['unit'] and
             _group_path(binding['control_group']).name == request['unit'] and
             re.fullmatch('[0-9a-f]{32}', binding['invocation_id']) is not None, 'contained_binding_changed')
-    group = _group_path(binding['control_group']);state = _show(binding['unit'])
+    group = _group_path(binding['control_group']);state = _show(binding['unit'], on_transient=on_manager_transient)
     if state.get('LoadState') == 'not-found':
         require(not group.exists(), 'contained_manager_lost_populated_group')
         return {'execution': 'unknown', 'all_processes_closed': True, 'reason': 'bound_unit_and_group_absent',

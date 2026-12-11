@@ -4,6 +4,7 @@ This explicit backend leaves legacy pidfd attempts unchanged. A successful main
 exit cannot complete an attempt while any descendant remains in its cgroup.
 """
 import os
+import json
 from pathlib import Path
 import shutil
 import time
@@ -71,6 +72,9 @@ def execute(manifest, arguments, working_directory, output, maximum_wall_seconds
     begin = time.monotonic()
     outcome, reason, mappings, mapping_error = 'process_error', 'launch_not_completed', None, None
     provenance, closure, last, binding = 'invalid_or_incomplete_runtime', None, None, None
+    def manager_transient(event):
+        with (output/'manager-query-transients.jsonl').open('a', encoding='utf8') as stream:
+            stream.write(json.dumps(dict(event, observed_unix=time.time()), allow_nan=False)+'\n')
     try:
         binding = contained_process.start(manifest, args, cwd, output/'contained', memory_bytes=memory_bytes,
                   tasks=tasks, maximum_wall_seconds=maximum_wall_seconds, environment=environment,
@@ -85,7 +89,7 @@ def execute(manifest, arguments, working_directory, output, maximum_wall_seconds
             on_started(binding)
         capture_attempted = False
         while True:
-            last = contained_process.inspect(output/'contained')
+            last = contained_process.inspect(output/'contained', on_manager_transient=manager_transient)
             if monitor is not None:
                 monitor(last)
             if last['all_processes_closed']:
