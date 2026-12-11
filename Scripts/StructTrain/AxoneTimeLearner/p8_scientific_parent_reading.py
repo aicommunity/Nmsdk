@@ -332,6 +332,7 @@ def archive_graph(study,training,cal,bindings,*,archive_name='frozen-archive.jso
 
 
 def read_parent(root,condition,output,*,original_store_root=None):
+    need(original_store_root is None or type(original_store_root) is str,'explicit_original_store_root_string')
     output=Path(output);need(output.is_dir(),'existing_own_output')
     study=Study(root);export=postcal_export(study,condition);initial=study.json('initial-fingerprints.json')
     training_report=study.json('training-report.json')
@@ -355,6 +356,7 @@ def read_parent(root,condition,output,*,original_store_root=None):
 def read_calibrated_export(study,condition,train,train_result,joint_result,bindings,initial,export,*,
                            training_windows,original_store_root=None):
     """Common complete Cal/store/export checks after independently read Train/joint."""
+    need(original_store_root is None or type(original_store_root) is str,'explicit_original_store_root_string')
     need(type(training_windows) is int and training_windows==len(train.sequence)==study.summary['training_windows'] and
         1<=training_windows<=128*len(train.ids) and train_result['complete'] is joint_result['complete'] is True and
         export['artifact_export_integrity_complete'] is True,'complete_prior_phases_and_exact_training_count')

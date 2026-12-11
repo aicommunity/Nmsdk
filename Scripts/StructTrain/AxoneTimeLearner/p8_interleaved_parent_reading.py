@@ -11,6 +11,7 @@ from p8_interleaved_receipt_reading import audit_managed_private_receipts
 
 
 def read_parent(root,condition,output,*,original_store_root=None):
+    need(original_store_root is None or type(original_store_root) is str,'explicit_original_store_root_string')
     need(condition['training_binding']['method']=='managed' and condition['schedule']=='safe_step_round_robin',
         'explicit_complete_managed_interleaved_reader')
     output=Path(output);need(output.is_dir(),'existing_own_output')
