@@ -38,7 +38,12 @@ def audit_auxiliary(report,declared,receiver_count,*,legacy=False):
         audit_dataset_source(nodes,dict(dataset_class='NDatasetMatrix'),dict(generator_class='NPulseGeneratorTransit',
             frequency_hz=20000,amplitude=1.,pulse_length=.001,frequency_deviation=0.,
             use_transit_signal=False,use_pattern_output=False),[declared['teacher_first_isi_s']])
-        for key,value in (('Iteration','0'),('StateGeneration','2')):
+        # ModelIdentity serializes ptParameter, not ptPubState. Runtime modes
+        # StateGeneration/ResetDelay are checked by Native TeacherControls;
+        # their actual delivered pulse is independently read from the trace.
+        need(all(key not in nodes['$']['parameters'] for key in ('StateGeneration','ResetDelay','TimeGeneration')),
+            'dynamic_teacher_state_not_fabricated_as_static_parameters')
+        for key,value in (('Iteration','0'),):
             parameter=nodes['$']['parameters'][key]
             need(parameter['binding'] is False and parameter['data']==dict(type='signed_integer',value=value),'teacher_single_packet_controls')
         for key in ('LoopSamples','AdvanceSampleAfterBurst'):
@@ -53,17 +58,21 @@ def audit_auxiliary(report,declared,receiver_count,*,legacy=False):
             type(report['physical_feedback_cohort_admission_used']) is bool,'current_retained_receiver_scope')
     return dict(complete=True,typed_routes=4,teacher_normalized_image_checked=teacher,
         every_tick_FIFO_and_origin_still_requires_paired_data=True,native_identity_checks_are_native_attestations=True,
+        teacher_runtime_state_independently_present_in_static_image=False,
         auxiliary_dynamic_lifetimes_independently_replayed=False)
 
 
 class LocalTrainStream(PhysicalTrainStream):
     method_names=frozenset({'teacher_plastic','teacher_frozen','activity_plastic','activity_frozen'})
 
-    def __init__(self,condition,initial,output,session_reports,*,report_schema_profile='current_sequential_v1'):
-        super().__init__(condition,initial,output)
+    def __init__(self,condition,initial,output,session_reports,*,report_schema_profile='current_sequential_v1',
+                 capture_metadata_profile='current_P8_full_native_events_v1'):
+        super().__init__(condition,initial,output,capture_metadata_profile=capture_metadata_profile)
         need(report_schema_profile in ('current_sequential_v1','legacy_P5_without_peer_transitions_v1') and
             set(session_reports)==set(self.ids),'explicit_local_reports_and_profile')
         self.reports=session_reports;self.profile=report_schema_profile;self.pending=None
+        need((capture_metadata_profile=='legacy_P5_dense_events_only_v1') is
+            (report_schema_profile=='legacy_P5_without_peer_transitions_v1'),'paired_explicit_legacy_report_and_capture_contracts')
         self.parameters={};self.local_captures={rid:[] for rid in self.ids};self.feedback={rid:[] for rid in self.ids}
         self.batches={rid:[] for rid in self.ids};self.auxiliary={};self.unrecorded=0
         parameters=condition['training_binding']['physical_and_algorithm_parameters']
