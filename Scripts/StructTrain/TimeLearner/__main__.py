@@ -753,6 +753,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     elif args.command == "report":
         from .native_evidence import EvidenceError
+        from .artifact_context import _logical_path
         from .reports import render_evaluation
         try:
             from .native_evidence import require
@@ -793,8 +794,8 @@ def main(argv: list[str] | None = None) -> int:
                 from .posttune_transaction_reports import render_posttune_transaction
                 require(args.source_solo is not None and args.trace is None and args.model is None,
                         "posttune_report_requires_source_solo_not_model_or_trace")
-                result = render_posttune_transaction(args.source.resolve(strict=True),
-                    args.source_solo.resolve(strict=True), args.output.resolve())
+                result = render_posttune_transaction(_logical_path(args.source),
+                    _logical_path(args.source_solo), args.output.resolve())
             elif args.format == "dataset-clock":
                 from .dataset_clock_reports import render_dataset_clock_report
                 require(args.artifacts is not None and args.trace is None and args.model is None,
@@ -841,10 +842,10 @@ def main(argv: list[str] | None = None) -> int:
                 from .reports import render_physical_data_evaluation
                 require(args.model is not None and args.trace is None and args.source_solo is None and args.artifacts is None,
                         'physical_report_requires_own_model_and_evaluation')
-                result = render_physical_data_evaluation(args.source.resolve(strict=True), args.model.resolve(strict=True), args.output.resolve())
+                result = render_physical_data_evaluation(_logical_path(args.source), _logical_path(args.model), args.output.resolve())
             else:
                 require(args.model is not None and args.trace is None, "recognition_report_requires_model_not_trace")
-                result = render_evaluation(args.source.resolve(strict=True), args.model.resolve(strict=True), args.output.resolve(),
+                result = render_evaluation(_logical_path(args.source), _logical_path(args.model), args.output.resolve(),
                                            calibration_probe=args.format == "threshold-candidate-evaluation")
             print(json.dumps(result, ensure_ascii=False))
         except (EvidenceError, OSError, ValueError, ImportError) as error:
