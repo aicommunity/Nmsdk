@@ -53,6 +53,24 @@ class NativeEvaluationRequestTests(unittest.TestCase):
                     self.assertFalse(suite['runtime_admission_attested'])
                     self.assertFalse(suite['Train_reexecuted'])
 
+    def test_native_packet_all_durations_and_cold_import_counts(self):
+        for span in p.SPANS:
+            for count in (1,16):
+                with self.subTest(span=span,count=count):
+                    raw,panel,corpus,frozen=self.inputs(span,count)
+                    packet,summary=n.build_phase_packet(raw,panel,corpus,e.canonical(frozen))
+                    rows=[json.loads(line) for line in packet.splitlines()]
+                    source=json.loads(raw);u=source['unique_target_classes']
+                    self.assertEqual(len(rows),3+u)
+                    self.assertEqual(rows[0]['case_id'],frozen['run_id'])
+                    self.assertEqual(rows[0]['source_evaluation_record'],p.raw_record(raw))
+                    self.assertEqual(rows[0]['requests'],2+u)
+                    self.assertEqual(summary['expected_windows'],264+2*u)
+                    self.assertEqual(summary['expected_fresh_imports'],1+u)
+                    self.assertEqual([row['request']['first_ordinal'] for row in rows[3:]],list(range(u)))
+                    self.assertTrue(all(row['request']['recipients']==frozen['recipients'] for row in rows[1:]))
+                    self.assertFalse(summary['runtime_admission_attested'])
+
     def test_all400_whole_packets_exact_phases_and_cold_ordinals(self):
         seen = set(); requests = 0
         for span in p.SPANS:
