@@ -59,14 +59,15 @@ def origin_modules(primary):
     return value
 
 
-def publish_case(ctx,support,binding,binding_path,expected,root):
+def publish_case(ctx,support,binding,binding_path,expected,root,*,contract=archive):
     primary=Path(expected['origin_primary']);node=binding['nodes'][ctx.node]
     need(expected['execution_node']==ctx.node,'only_own_host_origin')
-    owner=closed_actor(primary/'owned-job',archive.actor_expected(expected['owner_identity']),archive.OWNER_LIMITS)
+    owner=closed_actor(primary/'owned-job',contract.actor_expected(expected['owner_identity']),contract.OWNER_LIMITS)
     marker=read(primary/'closed-controller.json')
     need(marker['complete'] is True and marker['actual_closed_owner']==owner['result'],'scientific_child_really_closed')
-    archive.claim_scope(primary,expected,node)
-    permanent=root/'PrimaryClaims/P8PrivateTrainCal'/expected['physical_execution_sha256']/'first-native-claim.json'
+    contract.claim_scope(primary,expected,node)
+    realm=getattr(contract,'CLAIM_REALM','P8PrivateTrainCal')
+    permanent=root/'PrimaryClaims'/realm/expected['physical_execution_sha256']/'first-native-claim.json'
     need(record(permanent)==record(primary/'first-native-claim.json'),'original_permanent_first_claim_unchanged')
     rows,total=inventory(primary,6*GIB,48000)
     target=root/'NativeChecks'/expected['attempt_id'];need(not target.exists(),'fresh_case_archive_no_implicit_retry')
@@ -78,7 +79,7 @@ def publish_case(ctx,support,binding,binding_path,expected,root):
     module_reading=origin_modules(primary)
     target.mkdir(exist_ok=False)
     for name,value in rows.items():copy_new(primary/name,target/name,value)
-    copy_new(binding_path,target/'cohort-binding.json',archive.BINDING_RECORD)
+    copy_new(binding_path,target/'cohort-binding.json',contract.BINDING_RECORD)
     for name,value in node['parent_files'].items():
         copy_new(Path(node['parent_origin'])/name,target/'cohort-evidence'/name,value)
     assets=[manifest['executable'],manifest['app_ini'],*manifest['resolved_libraries'],*manifest['runtime_auxiliary_files'].values()]
@@ -102,9 +103,9 @@ def publish_case(ctx,support,binding,binding_path,expected,root):
         publisher_original_current_observation=observation,publisher_still_live_at_copy=True,
         aggregate_parent_exit_not_inferred=True,Native_executed=False,new_claims_created=False,
         new_reservations_created=False,scientific_completion_attested=False)
-    candidate=archive.terminal(target,publication=receipt)
+    candidate=contract.terminal(target,publication=receipt)
     save(target/'case-publication.json',receipt)
-    status=archive.terminal(target)
+    status=contract.terminal(target)
     need(status['publication_record_durable'] is True and
         status['positive_closed_Native_evidence_complete']==candidate['positive_closed_Native_evidence_complete'],
         'same_validated_candidate_and_durable_case')
@@ -113,7 +114,7 @@ def publish_case(ctx,support,binding,binding_path,expected,root):
         scientific_TrainCal_semantics_read=False,seal_quantity_and_independent_reading_still_required=True)
 
 
-def watch_cases(ctx,support,binding):
+def watch_cases(ctx,support,binding,*,contract=archive,binding_filename='cohort600601-bindings.json'):
     """Retain exact process handles; absence/timeouts never authorize replay."""
     from Scripts.StructTrain.TimeLearner.windows_process import _Windows
     windows=_Windows();kernel=ctypes.WinDLL('kernel32',use_last_error=True);opening=kernel.OpenProcess
@@ -123,7 +124,7 @@ def watch_cases(ctx,support,binding):
         for expected in binding['cases'].values():
             if expected['execution_node']!=ctx.node:continue
             primary=Path(expected['origin_primary']);identity=read(primary/'owned-job/owned-process.json')
-            need(archive.actor_expected(identity)==archive.actor_expected(expected['owner_identity']),'one_original_case_owner_before_wait')
+            need(contract.actor_expected(identity)==contract.actor_expected(expected['owner_identity']),'one_original_case_owner_before_wait')
             handle=None
             if not (primary/'owner.json').exists():
                 handle=opening(0x1000|0x100000,False,identity['pid'])
@@ -143,7 +144,7 @@ def watch_cases(ctx,support,binding):
                         need(read(owner)['all_processes_closed'] is True and read(marker)['complete'] is True,'complete_closed_child_marker')
                     except (OSError,ValueError):continue # Exclusive-create JSON may still be flushing.
                     try:
-                        result=publish_case(ctx,support,binding,ctx.own/'cohort600601-bindings.json',row['expected'],root)
+                        result=publish_case(ctx,support,binding,ctx.own/binding_filename,row['expected'],root,contract=contract)
                         save(ctx.out/(row['expected']['attempt_id']+'-publication.json'),result);results.append(result)
                     except Exception:failures.append(dict(case_id=row['expected']['case_id'],error=traceback.format_exc(),Native_replayed=False))
                     if row['handle']:windows.close(row['handle']);row['handle']=None

@@ -5,7 +5,7 @@ closed source/runtime/claims and sealed inventory. This module never executes
 models, chooses thresholds or attests completion of the whole P8 program.
 """
 import hashlib
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import struct
 
 from Scripts.StructTrain.TimeLearner.model_identity import canonical_model_sha256 as digest
@@ -185,7 +185,20 @@ class EvaluationStream:
             Train_or_Cal_acceptance_attested_by_this_reader=False,full_P8_accepted=False)
 
 
-def read_case(root,source,freeze):
+def audit_final_store(root,report,expected_windows,*,original_root=None):
+    """Preserve a transported producer's absolute Store root without rewriting.
+
+    The caller must bind original_root to the closed execution/archive, rather
+    than infer authority from the report being checked.
+    """
+    current=PureWindowsPath(str(Path(root).resolve(strict=True)))
+    if original_root is None or PureWindowsPath(original_root)==current:
+        return store_report(root,report,expected_windows)
+    from p8_peer_store_relocation import audit_relocated_store
+    return audit_relocated_store(root,report,expected_windows,original_root=original_root)
+
+
+def read_case(root,source,freeze,*,original_store_root=None):
     study=Study(root);summary=study.summary;stream=EvaluationStream(source,freeze)
     need(summary['kind']=='axone_p8_post_Cal_evaluation_run' and summary['schema_version']==1 and
         summary['complete'] is True and summary['case_id']==freeze['run_id'] and
@@ -207,6 +220,7 @@ def read_case(root,source,freeze):
             wanted.update((name+'.zlib',entry['traces']['dense']['path']))
         name='phase'+str(n)+'.json';stream.report(study.json(name),phase,first,trials)
         need(summary['phase_reports'][n]==study.named(name),'summary_phase_record');wanted.add(name+'.zlib')
-    result=stream.finish();stored=store_report(store,study.json('observation-store.json'),stream.expected_store)
+    result=stream.finish();stored=audit_final_store(store,study.json('observation-store.json'),stream.expected_store,
+        original_root=original_store_root)
     need(set(study.records)==wanted,'exact_complete_Evaluation_artifact_inventory')
     return dict(**result,rows=stream.rows,store=stored,artifact_bytes=study.remaining_bytes(),native_XML_roundtrip_attested=False)
