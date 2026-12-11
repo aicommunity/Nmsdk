@@ -31,7 +31,7 @@ class ArtifactRefTest(unittest.TestCase):
                     resolver.trace_source(path.name,stream,'same-human-label')
                 for reference,packet in references:
                     admitted,table,schema=resolver.trace_source_at(path.name,reference)
-                    self.assertEqual(admitted,path)
+                    self.assertEqual(admitted,path.resolve(strict=True))
                     self.assertEqual(schema['channels'][0]['name'],'signal')
                     self.assertEqual(table.frames.get_packet((stream,reference['trial'])),canonical_model_sha256(packet))
                     with self.assertRaisesRegex(TraceError,'numeric_binding_changed'):
