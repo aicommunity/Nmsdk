@@ -4099,3 +4099,5 @@ owner296/FT134414275279016222,Native14596/FT134414275486211376 live.
 2026-12-11 / 580: alias579 принят с точными P1 inputs и clean8 fd; подготовлен новый normal gate580 с исходными20 c1 assets и зафиксированным compiled_fixture_context. Без CDB, новых моделей/обучения/компиляции/CRT update. После него independent runtime readback и numeric control обязательны; научный допуск .8 пока отсутствует.
 
 2026-12-11 / 581: normal580 положительно закрыт (исходные20 c1 assets, valid ready/ack,45 modules, noforce, source8/fixtures неизменны). 78 metadata-files/270292 B сохранены и консолидированы .15E. Подготовлено независимое чтение581 без Native. После него отдельный numeric контроль и scientific admission всё ещё обязательны.
+
+2026-12-11 / 582: .8 runtime581 независимо подтверждён (c1/20 assets/45 modules/2 actors/fixture context; numeric admission ещё нужен). Подготовлен один central ticket/admission для неизменного starting-cohort managed480 R1 на освободившейся .14 primary lane. Candidate/source/key исходные521/494;24ГиБ headroom только для трёх оставшихся стартовых условий, полный P8 не сокращён. Первый claim и Native на этапе582 не запускаются.
