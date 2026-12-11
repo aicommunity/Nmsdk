@@ -69,6 +69,8 @@ class RecordingRunTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name)
             execution=test_recording_audit.RecordingAuditTest().fixture(root)
+            from ..recording_policy import _signed
+            execution=_signed(execution)
             (root/'execution.json').write_text(json.dumps(execution))
             job=json.loads((root/'job.json').read_bytes())
             envelope=wrap_job(job)
