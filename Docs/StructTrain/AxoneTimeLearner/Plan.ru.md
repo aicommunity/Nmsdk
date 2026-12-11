@@ -3939,3 +3939,10 @@ event lists до первого нарушившего пачку канала. 
 negative control отсутствующей причины. Native и Train не повторяются.
 См. P8NegativeTerminalPrefix546-20261211.ru.md.
 
+546 принят на .15:450015scalars,4fault controls, неизменные primary/SDK.
+Источник4спайка, все4terminal по5спайков; journal R01/InvalidObservation,
+1presentation/0valid observations/0delay edits. Сохранены truthful negative
+и закрытый отказ старого reader545. Это отрицательный Train50мс до
+адаптации; механизм extra spike пока не установлен. Whole541/542/Cal/Test
+не объявляются принятыми. 121raw technical receipts/382404B в обоихGit.
+

@@ -1,0 +1,15 @@
+{
+  "Native_executed": false,
+  "TrainCal_replayed": false,
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\read-closed-span50-training545.py\", line 133, in worker\n    actor=checked['receivers'][0];need(len(value['terminal_events'])==4,'all_four_terminal_paths')\n                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\read-closed-span50-training545.py\", line 40, in need\n    if not condition:raise ValueError('P8_reading545_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_reading545_all_four_terminal_paths\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "full_physical_trace_read": false,
+  "managed_training_semantics_accepted": false,
+  "models_executed": false,
+  "new_claims_created": false,
+  "threshold_selected": false,
+  "whole_TrainCal_accepted": false
+}

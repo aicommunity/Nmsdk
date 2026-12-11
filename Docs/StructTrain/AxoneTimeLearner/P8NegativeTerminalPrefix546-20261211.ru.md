@@ -26,3 +26,31 @@ Native bytes и SDK не меняются. Отказ545 и исходные5 ф
 
 546 до фактического серверного чтения не принят. Полная программа P8
 остаётся открытой, P7 отложен; полная Train/Cal приёмка этим не заменяется.
+
+## Фактическая приёмка 546
+
+На .15 worker15084,creation134414231733996075→exit134414231886978436,
+завершился natural0/valid/allclosed/noforce за15.3с. Все450015 dense scalars
+проверены, framed verification:80frames/199760storedB/5204107rawB.
+Все4fault controls прошли. Источник:4 события,onset ticks21/855/938/1021.
+Каждый из4 терминалов:5 событий,onset ticks129/963/1049/1135/1217,
+без правого цензурирования. Native успел записать1 из4 списков событий;
+все4 полностью восстановлены по dense trace, первый записанный совпал.
+
+Журнал независимо принят как отрицательный: R01/InvalidObservation,
+1presentation/0valid observations/0delay edits. Все typed образы и probe
+diagnostics проверены: по5 измеренных волн на каждом канале, assignment
+ambiguous. Это проблема сохранения пачки до адаптации задержек, не
+подтверждение ошибки закона обучения или установленного механизма генерации
+лишнего импульса. Анализ отдельных внутренних сегментов ещё не выполнен.
+LT input/potential max0.05884513027420424у.е.; выходных событий нет.
+
+Proof1489B/SHA614beab3ec538f4ecc087801814462657c2616c37e4c44a81419179b53f4cf32;
+physical reading6098B/SHA2e4c419fa1cf7f017d6255e31f373c128d1314e9aa0eaf6bd798656e2cac73bd;
+managed reading1592B/SHA1800e48a087e3aa0f004255a5ed0fc6c2e1a5a040082a7dfe9d6ecf18cb05603.
+Закрытый reader545 с первоначальным отказом сохранён отдельно:18372,
+creation134414228101957176→exit134414228206488378,natural1/allclosed/noforce.
+Transport544:9056,creation134414225250242388→exit134414225275369749,
+natural0/allclosed/noforce. 121raw technical receipts/382404B сохраняются
+в Root и Bin. Primary/SDK неизменны. Whole541/542, Cal и Test открыты;
+приёмка546 относится только к закрытому Train-префиксу.
