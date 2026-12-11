@@ -1,0 +1,116 @@
+{
+  "kind": "dendr_timelearner2_closed_stop_witness_declaration",
+  "new_scientific_Train_calls": 0,
+  "original_ownership_reattested": false,
+  "remaining": "Interpret first/last records and independently reconstruct assignment features after byte-bound full raw inventory",
+  "request": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "cas_sha256": "5cf38b448619b797b00fa438ff098b871e3009a224023d8ea0c7f4f7be34c591",
+    "job_id": "stop-witness-20261211-a1",
+    "kind": "dendr_timelearner2_closed_stop_witness_request",
+    "local_disk_bytes": 17179869184,
+    "main_memory_bytes": 8589934592,
+    "maximum_analysis_seconds": 1800,
+    "native_model_calls": 0,
+    "schema_version": 1,
+    "sources": [
+      {
+        "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b512_b-f2000-compact-20261211-a1",
+        "result": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 4178,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/11/11a99d3e2808cc510147464afcbae7b1536d16d0a80b95be44c082877d6765d7",
+          "schema_version": 3,
+          "sha256": "11a99d3e2808cc510147464afcbae7b1536d16d0a80b95be44c082877d6765d7",
+          "study_id": "dendr-timelearner2"
+        },
+        "terminal": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 7297,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/e9/e97ee01d9ede51a6798b76757ac8e839f36b1677aa393e86515811523bd11b4a",
+          "schema_version": 3,
+          "sha256": "e97ee01d9ede51a6798b76757ac8e839f36b1677aa393e86515811523bd11b4a",
+          "study_id": "dendr-timelearner2"
+        }
+      },
+      {
+        "job_id": "train-dtl2_branch_span50_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-m40",
+        "result": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 4404,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/b7/b7a9a3ae23ce0c5245d7374db79b93e2f504d5876353d145b197dee1cf8e006e",
+          "schema_version": 3,
+          "sha256": "b7a9a3ae23ce0c5245d7374db79b93e2f504d5876353d145b197dee1cf8e006e",
+          "study_id": "dendr-timelearner2"
+        },
+        "terminal": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 7592,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/f6/f6a60551471e5da518276729c60ede0ad6584a0ecdc8964ae881017a0ffad859",
+          "schema_version": 3,
+          "sha256": "f6a60551471e5da518276729c60ede0ad6584a0ecdc8964ae881017a0ffad859",
+          "study_id": "dendr-timelearner2"
+        }
+      },
+      {
+        "job_id": "train-dtl2_branch_span100_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-m40",
+        "result": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 4397,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/32/32862fd9bed69f027775ff6b2a495ff39370d7e49b4d1af466d186815113b568",
+          "schema_version": 3,
+          "sha256": "32862fd9bed69f027775ff6b2a495ff39370d7e49b4d1af466d186815113b568",
+          "study_id": "dendr-timelearner2"
+        },
+        "terminal": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 7619,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/f7/f78961410466bc1ced74ea4c9baa57c8fc14b11c7bcd37abf7fbb751b0df52ba",
+          "schema_version": 3,
+          "sha256": "f78961410466bc1ced74ea4c9baa57c8fc14b11c7bcd37abf7fbb751b0df52ba",
+          "study_id": "dendr-timelearner2"
+        }
+      }
+    ],
+    "storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+    "worker_sha256": "74440700e1e89dd3a3f6dd464e5e0f9310fdbd6421964a5d8856e3a0f1e26d50"
+  },
+  "schema_version": 1,
+  "source_references": {
+    "cas.py": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1963,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/5c/5cf38b448619b797b00fa438ff098b871e3009a224023d8ea0c7f4f7be34c591",
+      "schema_version": 3,
+      "sha256": "5cf38b448619b797b00fa438ff098b871e3009a224023d8ea0c7f4f7be34c591",
+      "study_id": "dendr-timelearner2"
+    },
+    "request.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 3521,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9f/9f64eb0ef85f20d7b6d2b8ec705465ac18aacd69c7a311844961ce7aa83383a9",
+      "schema_version": 3,
+      "sha256": "9f64eb0ef85f20d7b6d2b8ec705465ac18aacd69c7a311844961ce7aa83383a9",
+      "study_id": "dendr-timelearner2"
+    },
+    "worker.py": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 8701,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/74/74440700e1e89dd3a3f6dd464e5e0f9310fdbd6421964a5d8856e3a0f1e26d50",
+      "schema_version": 3,
+      "sha256": "74440700e1e89dd3a3f6dd464e5e0f9310fdbd6421964a5d8856e3a0f1e26d50",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "unit": "dendr-timelearner2-stop-witness-20261211-a1.service",
+  "worker_host": "Elder"
+}
