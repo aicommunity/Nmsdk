@@ -9,6 +9,14 @@ from .external_archive import resolve
 from .native_evidence import load,require
 
 
+# Superseded after direct reinspection found clipped lower-row axis labels.
+# Keep the historical record intact, but never reuse it as positive evidence.
+REVOKED_VISUAL_REVIEWS = {
+    'f613dfda3d0a50b6bed90e6afa887a4e5df263a206b3550eefc626616dbb9bf9':
+        'Classic50 positive-full four-Soma PNG labels clipped; see VisualReviewCorrection-20261211-a1.json',
+}
+
+
 def remaining_queue_errors(errors,prior_stop):
     """Account for one archived coordinator transition, preserving later errors."""
     expected="RuntimeError('Gallery batch stopped before further submission')"
@@ -41,6 +49,8 @@ def build(contexts,declaration,state,review_references,*,require_complete=True,p
         queue_errors=remaining_queue_errors(queue_errors,prior)
         prior_errors=state['errors'][:1]
     for review_ref,publication_job in review_references:
+        require(review_ref['sha256'] not in REVOKED_VISUAL_REVIEWS,
+            'gallery_batch_audit_visual_review_revoked')
         review=load(twice(review_ref));rows=review.get('PNG_files_reviewed',review.get('files'))
         require(review['total_observations']==17 and len(rows)==85 and (
             review.get('all_observations_reviewed') is True or review.get('all_gallery_PNGs_reviewed') is True or

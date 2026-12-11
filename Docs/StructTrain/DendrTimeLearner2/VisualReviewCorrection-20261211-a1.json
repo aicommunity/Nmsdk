@@ -1,0 +1,496 @@
+{
+  "actual_regression_batch": "cal-layout-fix-20261211-a1",
+  "archive_references": {
+    "correction": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 18011,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/d1/d18dd00ff6a050f70e84201baad1fdf0c5a199ecf2a45d07f4674b26e1fa2af5",
+      "schema_version": 3,
+      "sha256": "d18dd00ff6a050f70e84201baad1fdf0c5a199ecf2a45d07f4674b26e1fa2af5",
+      "study_id": "dendr-timelearner2"
+    },
+    "fixed-preview-transfer": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 4630,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/f4/f487319f0653d9b93b7f6c0a20ba86649434aa9d1f1b70d56ea3b0a2b4667974",
+      "schema_version": 3,
+      "sha256": "f487319f0653d9b93b7f6c0a20ba86649434aa9d1f1b70d56ea3b0a2b4667974",
+      "study_id": "dendr-timelearner2"
+    },
+    "old17-audit": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1565240,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/c2/c26950ba36dfda3a114399507cbf15a0b61041dfb8cbfc006912219e8f5e8655",
+      "schema_version": 3,
+      "sha256": "c26950ba36dfda3a114399507cbf15a0b61041dfb8cbfc006912219e8f5e8655",
+      "study_id": "dendr-timelearner2"
+    },
+    "regression-launch": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 110,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e8/e83d561305752037658857783d3f54e3410b99ec9fc05e75377e7ec4dea665c6",
+      "schema_version": 3,
+      "sha256": "e83d561305752037658857783d3f54e3410b99ec9fc05e75377e7ec4dea665c6",
+      "study_id": "dendr-timelearner2"
+    },
+    "renderer": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 38323,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/d5/d5a4e1af88fbc8ce5bbc130da2bd50dbc39c8f962b49f5f777a03180d0b5acbc",
+      "schema_version": 3,
+      "sha256": "d5a4e1af88fbc8ce5bbc130da2bd50dbc39c8f962b49f5f777a03180d0b5acbc",
+      "study_id": "dendr-timelearner2"
+    },
+    "retention-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 6514,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/6a/6a71b50d3e05bfec962bf8b1f211226a17bde556de071757d95d655ce32b4d90",
+      "schema_version": 3,
+      "sha256": "6a71b50d3e05bfec962bf8b1f211226a17bde556de071757d95d655ce32b4d90",
+      "study_id": "dendr-timelearner2"
+    },
+    "review-auditor": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 10506,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/ae/ae772801150806d5aa3714be79bd3e042184822ae6579231a8a8fee9d05e6c99",
+      "schema_version": 3,
+      "sha256": "ae772801150806d5aa3714be79bd3e042184822ae6579231a8a8fee9d05e6c99",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "catalogue289_no_longer_valid_for_blanket_reuse": true,
+  "direct_reinspection_examples": [
+    {
+      "PNG": {
+        "archive_member": "figures/0-soma/f9e143e54ed8cd13964d-positive-full.png",
+        "bytes": 139670,
+        "channel": "soma",
+        "local_name": "0-soma-positive_full_view.png",
+        "observation": 0,
+        "sha256": "8361700079c36c388b55c141aac17fb8aa34cdf7a377611145f8ae5e79a396cd",
+        "view": "positive_full_view"
+      },
+      "directly_inspected": true,
+      "observed_defect": "Lower Soma rows: left labels and tick text clipped",
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3519,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/63/638cfb14cd3701aebb25d8a1e992e0f2d943484a8e47aadd772aaa063c7bf60f",
+        "schema_version": 3,
+        "sha256": "638cfb14cd3701aebb25d8a1e992e0f2d943484a8e47aadd772aaa063c7bf60f",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-pending011-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/0-lt_potential/61652c6a3223604b9c4f.png",
+        "bytes": 106877,
+        "channel": "lt_potential",
+        "local_name": "0-lt_potential-standard.png",
+        "observation": 0,
+        "sha256": "3e4f034f9eb053ff42451d833c97dc99ada960243493840d9cdab596e9b4c8e2",
+        "view": "standard"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/0-lt_potential/61652c6a3223604b9c4f-positive-full.png",
+        "bytes": 90824,
+        "channel": "lt_potential",
+        "local_name": "0-lt_potential-positive_full_view.png",
+        "observation": 0,
+        "sha256": "3f977846a691acd5fd4ca2863ecde725eedad62782938a532e32212393398da7",
+        "view": "positive_full_view"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/0-lt_potential/61652c6a3223604b9c4f-native-detail.png",
+        "bytes": 114802,
+        "channel": "lt_potential",
+        "local_name": "0-lt_potential-native_event_detail.png",
+        "observation": 0,
+        "sha256": "75a8d79badbd015a9b81d6a4e94f9d5d7e55cc0066dfbe3446517b3a399dfc87",
+        "view": "native_event_detail"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/0-soma/61652c6a3223604b9c4f.png",
+        "bytes": 221147,
+        "channel": "soma",
+        "local_name": "0-soma-standard.png",
+        "observation": 0,
+        "sha256": "cc08dce0e6b7a242626a1dc880e1c345f235326a43a81b8aa31138330a27ae4f",
+        "view": "standard"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/0-soma/61652c6a3223604b9c4f-positive-full.png",
+        "bytes": 151448,
+        "channel": "soma",
+        "local_name": "0-soma-positive_full_view.png",
+        "observation": 0,
+        "sha256": "73055c890c5c4ec6a7988e41b95a6bb7427e8b4e0c356cb06327467843ddef77",
+        "view": "positive_full_view"
+      },
+      "directly_inspected": true,
+      "observed_defect": "Lower Soma rows: left labels and tick text clipped",
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/1-lt_potential/9b7e0a2130613b951be0.png",
+        "bytes": 106074,
+        "channel": "lt_potential",
+        "local_name": "1-lt_potential-standard.png",
+        "observation": 1,
+        "sha256": "1e7a0414530d8f4becf0374e2d82f4a3ecb02e947ff5115e34ec0fac4c732a30",
+        "view": "standard"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/1-lt_potential/9b7e0a2130613b951be0-positive-full.png",
+        "bytes": 90200,
+        "channel": "lt_potential",
+        "local_name": "1-lt_potential-positive_full_view.png",
+        "observation": 1,
+        "sha256": "c5db1556f5b0bac12c8cec82523921ae656fa6efe457ecadc1f652d269373530",
+        "view": "positive_full_view"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/1-lt_potential/9b7e0a2130613b951be0-native-detail.png",
+        "bytes": 114075,
+        "channel": "lt_potential",
+        "local_name": "1-lt_potential-native_event_detail.png",
+        "observation": 1,
+        "sha256": "bf4f531a3f6e7c9fed6e0ac66069996abb4e32a6e98f7e09b91c91d06ac71547",
+        "view": "native_event_detail"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/1-soma/9b7e0a2130613b951be0.png",
+        "bytes": 218863,
+        "channel": "soma",
+        "local_name": "1-soma-standard.png",
+        "observation": 1,
+        "sha256": "3c511f6a1fa59257ecf9a16868fb3d581ddd594952774a4f4b70438071bae4c2",
+        "view": "standard"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/1-soma/9b7e0a2130613b951be0-positive-full.png",
+        "bytes": 150767,
+        "channel": "soma",
+        "local_name": "1-soma-positive_full_view.png",
+        "observation": 1,
+        "sha256": "0d14d7525f791c40d61a11e2febbb050aaf4ab7f174631eaa2cfa9cd28294f07",
+        "view": "positive_full_view"
+      },
+      "directly_inspected": true,
+      "observed_defect": "Lower Soma rows: left labels and tick text clipped",
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/2-lt_potential/367cac7f02f215731017.png",
+        "bytes": 107322,
+        "channel": "lt_potential",
+        "local_name": "2-lt_potential-standard.png",
+        "observation": 2,
+        "sha256": "523227cb6e11cba7ee42726253c719370d267fc5ffa6fdf21a61b434398fd5e9",
+        "view": "standard"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/2-lt_potential/367cac7f02f215731017-positive-full.png",
+        "bytes": 91226,
+        "channel": "lt_potential",
+        "local_name": "2-lt_potential-positive_full_view.png",
+        "observation": 2,
+        "sha256": "d34ae23728053e8b04340661ca2a783101776e187c65bf363789b2816e3c67d8",
+        "view": "positive_full_view"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/2-lt_potential/367cac7f02f215731017-native-detail.png",
+        "bytes": 115411,
+        "channel": "lt_potential",
+        "local_name": "2-lt_potential-native_event_detail.png",
+        "observation": 2,
+        "sha256": "cd4593ed337070503410f5749451270f02d68873860fe9f50a7af5c86d9cf3cd",
+        "view": "native_event_detail"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/2-soma/367cac7f02f215731017.png",
+        "bytes": 219245,
+        "channel": "soma",
+        "local_name": "2-soma-standard.png",
+        "observation": 2,
+        "sha256": "f49e10c08858b44bd453344c71ae898a1edd00322082ae7d480390c3503105d7",
+        "view": "standard"
+      },
+      "directly_inspected": true,
+      "observed_defect": null,
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    },
+    {
+      "PNG": {
+        "archive_member": "figures/2-soma/367cac7f02f215731017-positive-full.png",
+        "bytes": 151955,
+        "channel": "soma",
+        "local_name": "2-soma-positive_full_view.png",
+        "observation": 2,
+        "sha256": "f7083ce42855a7c1c1cd1d50ff726d6178988c4f98fdbbe64cf1cf403ecd7ab9",
+        "view": "positive_full_view"
+      },
+      "directly_inspected": true,
+      "observed_defect": "Lower Soma rows: left labels and tick text clipped",
+      "publication": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 3513,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/75/75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "schema_version": 3,
+        "sha256": "75dc535f65961c808f32f5096da448861a2a5081d6bfe53576be657cfe2435f5",
+        "study_id": "dendr-timelearner2"
+      },
+      "viewer": "gallery-png-cal100-008-worker4-20261211-a1"
+    }
+  ],
+  "fixed_preview": {
+    "PNG": {
+      "bytes": 150234,
+      "name": "61652c6a3223604b9c4f-positive-full.png",
+      "sha256": "64a5d0ec87f136ce089e54a4ae428f7d782e217b83dc00bb6c05b538c57c5b5b"
+    },
+    "all_four_Soma_labels_and_ticks_legible": true,
+    "clipping_observed": false,
+    "directly_inspected": true,
+    "viewer": "layout-fix-preview-20261211-a1",
+    "whole_gallery_accepted": false
+  },
+  "goal_complete": false,
+  "historical_complete17_acceptance_superseded": true,
+  "kind": "dendr_timelearner2_visual_acceptance_correction",
+  "new100_Classic_gallery_not_accepted": "cal-gallery-100ms-008-publication-20261211-a1",
+  "new_native_calls": 0,
+  "new_scientific_Train_calls": 0,
+  "old17_byte_verified_galleries": 17,
+  "old17_reopened_galleries": [
+    "cal-gallery-pending-011-publication-20261211-a1",
+    "cal-gallery-pending-012-publication-20261211-a1",
+    "cal-gallery-pending-013-publication-20261211-a1",
+    "cal-gallery-pending-014-publication-20261211-a1",
+    "cal-gallery-pending-015-publication-20261211-a1",
+    "cal-gallery-pending-016-publication-20261211-a1",
+    "cal-gallery-pending-017-publication-20261211-a1",
+    "cal-gallery-pending-018-publication-20261211-a1"
+  ],
+  "old17_still_visually_accepted_galleries": [
+    "cal-gallery-pending-001-publication-20261211-a1",
+    "cal-gallery-pending-002-publication-20261211-a1",
+    "cal-gallery-pending-003-publication-20261211-a1",
+    "cal-gallery-pending-004-publication-20261211-a1",
+    "cal-gallery-pending-005-publication-20261211-a1",
+    "cal-gallery-pending-006-publication-20261211-a1",
+    "cal-gallery-pending-007-publication-20261211-a1",
+    "cal-gallery-pending-008-publication-20261211-a1",
+    "cal-gallery-pending-009-publication-20261211-a1"
+  ],
+  "original_primary_or_images_modified": false,
+  "other_100ms_Classic_PNGs_not_yet_directly_reviewed": true,
+  "reason": "Direct reinspection reveals clipping on lower rows of multi-Soma positive-full PNGs; earlier no-defect conclusion was incorrect.",
+  "refusal_contract": "gallery_batch_audit_visual_review_revoked",
+  "renderer_full_qualification_pending": true,
+  "revoked_publication_representative": "cal-gallery-pending-011-publication-20261211-a1",
+  "revoked_visual_review": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 153816,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/f6/f613dfda3d0a50b6bed90e6afa887a4e5df263a206b3550eefc626616dbb9bf9",
+    "schema_version": 3,
+    "sha256": "f613dfda3d0a50b6bed90e6afa887a4e5df263a206b3550eefc626616dbb9bf9",
+    "study_id": "dendr-timelearner2"
+  },
+  "schema_version": 1,
+  "seven_100ms_Branch_visual_acceptances_remain_bound_to_unrevoked_reviews": true
+}

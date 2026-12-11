@@ -35,6 +35,19 @@ def _checked_heading(figure, lines, height):
         raise ValueError('Scientific figure heading exceeds the image bounds')
 
 
+def _checked_axis_canvas(figure, axes):
+    """Check actual drawn decorations before exporting a fixed-size canvas."""
+    figure.canvas.draw()
+    renderer = figure.canvas.get_renderer()
+    canvas = figure.bbox
+    for axis in axes:
+        extent = axis.get_tightbbox(renderer)
+        if (extent is None or not all(math.isfinite(v) for v in extent.extents)
+                or extent.x0 < canvas.x0 or extent.x1 > canvas.x1
+                or extent.y0 < canvas.y0 or extent.y1 > canvas.y1):
+            raise ValueError('Scientific figure axis decorations exceed the image bounds')
+
+
 def physical_trial_title(observation):
     """Name the reset and measured intervals, preserving clock quantization."""
     from ..native_evidence import number, require
@@ -372,7 +385,11 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
             # A zoom around events and maxima can end before a later, lower
             # positive lobe. Keep the full-time positive-scale view as well.
             full,full_axes=plt.subplots(count,1,figsize=(6.35,height),squeeze=False)
-            full.subplots_adjust(left=.13,right=.98,bottom=.52/height,
+            # With several twinned axes, a tight-bbox export can move the lower
+            # rows' y labels outside the saved viewport. Keep a fixed canvas
+            # and enough left space for the actual four-channel tick labels.
+            fixed_full_canvas = count > 1
+            full.subplots_adjust(left=.20 if fixed_full_canvas else .13,right=.98,bottom=.52/height,
                                  top=1-(.67+extra_header)/height,hspace=.72)
             for channel,values in enumerate(potentials):
                 axis=full_axes[channel,0];low,high=response_limits[(row['case_id'],channel)]
@@ -390,11 +407,16 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                 input_axis=axis.twinx();input_axis.set_ylim(0,1.25);input_axis.set_yticks([])
                 input_axis.vlines(stimuli,0,1,color='#df7b20',linewidth=.9,alpha=.8,zorder=2)
                 for time in spikes:axis.axvline(time,color='#a51b23',linestyle='--',linewidth=1,zorder=4)
+            if fixed_full_canvas:
+                full.set_dpi(220)
             _checked_heading(full, heading, height)
+            if fixed_full_canvas:
+                _checked_axis_canvas(full, full_axes[:,0])
             full_paths=[]
-            for suffix in ('png','svg'):
-                path=output/(row['id']+'-positive-full.'+suffix)
-                full.savefig(path,dpi=220);full_paths.append(path)
+            with plt.rc_context({'savefig.bbox':None} if fixed_full_canvas else {}):
+                for suffix in ('png','svg'):
+                    path=output/(row['id']+'-positive-full.'+suffix)
+                    full.savefig(path,dpi=220);full_paths.append(path)
             plt.close(full)
             native_detail=None
             if channel_source=='lt_potential':
@@ -454,6 +476,7 @@ def render(specification, output, *, matplotlib_libs=None, channel_source='soma'
                 limits_scope='all declared illustrated trials of this case',
                 response_limits_scope='right panels: above recorded initial level; shared within case and channel; full recharge remains in left panels',
                 positive_full_view=dict(full_observation_window=True,late_positive_lobes_retained=True,
+                    fixed_canvas=fixed_full_canvas,axis_decorations_within_canvas_checked=fixed_full_canvas,
                     negative_recharge_shown_in_primary_full_window=True,
                     amplitude_limits_shared_with_other_trials_of_case=True,
                     potential_limits=[list(axis.get_ylim()) for axis in full_axes[:,0]],
