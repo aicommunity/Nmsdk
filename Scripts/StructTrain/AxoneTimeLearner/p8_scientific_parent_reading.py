@@ -183,16 +183,24 @@ def training_terminal_prefix(actual,recorded,source,*,packet_preserved,reasons):
 class PhysicalTrainStream:
     method_names=frozenset()
 
-    def __init__(self,condition,initial,output):
+    def __init__(self,condition,initial,output,*,capture_metadata_profile='current_P8_full_native_events_v1'):
         need(condition['training_binding']['method'] in self.method_names and condition['schedule']=='complete_sessions',
             'explicit_supported_method_and_complete_receiver_sessions')
         self.condition=condition;self.targets=condition['training_binding']['receiver_targets'];self.ids=[r['receiver_id'] for r in self.targets]
         need([r['receiver_id'] for r in initial['recipients']]==self.ids,'initial_roster')
         self.initial=initial;self.output=Path(output);self.tree=TreeHistory(condition);self.captures={rid:[] for rid in self.ids}
         self.first_receiver={};self.sequence=[];self.scalars=0;self.terminal_packets=[];self.source=None
+        need(capture_metadata_profile in ('current_P8_full_native_events_v1','legacy_P5_dense_events_only_v1'),
+            'explicit_physical_capture_metadata_profile')
+        self.capture_profile=capture_metadata_profile
 
     def consume(self,root,value):
         rid=value['receiver_id'];need(rid in self.ids and value['capture_complete'] is True,'complete_training_capture')
+        native_fields={'source_events','terminal_events','reasons'}
+        if self.capture_profile=='current_P8_full_native_events_v1':
+            need(native_fields<=set(value),'current_native_source_terminal_and_reason_tables_required')
+        else:need(not native_fields.intersection(value) and value['packet_preserved'] is True,
+            'explicit_legacy_capture_without_native_event_tables_only_for_preserved_packet')
         ordinal=len(self.sequence);paths=ordered_paths(self.ids,rid);target=self.targets[self.ids.index(rid)]
         self.sequence.append(rid);need(self.sequence==sorted(self.sequence,key=self.ids.index),'complete_receiver_session_order')
         delays=self.tree.observe(value['tree_model_identity'],rid)
@@ -207,10 +215,20 @@ class PhysicalTrainStream:
         need(combined['source']==self.source and digest(self.source)==self.initial['source_model_sha256'],'ordinary_source_profile_unchanged')
         reference=value['traces'];projection=self.output/('train'+str(ordinal)+'-actor.csv')
         checked=read_window(root,reference,self.ids,target['original_row']['expected_source_ticks'],projection=projection,actor_id=rid)
-        same_events(checked['source_events'],value['source_events']);actor=checked['receivers'][self.ids.index(rid)]
+        actor=checked['receivers'][self.ids.index(rid)]
         source=checked['source_events']
-        terminal_reading=training_terminal_prefix(actor['terminal_events'],value['terminal_events'],source,
-            packet_preserved=value['packet_preserved'],reasons=value['reasons'])
+        if self.capture_profile=='current_P8_full_native_events_v1':
+            same_events(source,value['source_events'])
+            terminal_reading=training_terminal_prefix(actor['terminal_events'],value['terminal_events'],source,
+                packet_preserved=value['packet_preserved'],reasons=value['reasons'])
+        else:
+            need(all(len(events)==4 and not any(e['right_censored'] for e in events) and
+                all(e['onset_tick']>=s['onset_tick'] for e,s in zip(events,source)) for events in actor['terminal_events']),
+                'legacy_packet_independently_reconstructed_from_every_dense_terminal')
+            terminal_reading=dict(complete=True,physical_terminal_channels=4,all_four_reconstructed_from_dense=True,
+                actual_terminal_packet_counts=[len(v) for v in actor['terminal_events']],packet_preserved=True,
+                serialized_native_terminal_channels=None,native_event_tables_available=False,
+                unserialized_native_event_lists_invented=False)
         preserved=value['packet_preserved']
         packet=value['evidence'];probe=audit_axone_probe(packet,projection);observation=packet['observation'];prepared=packet['prepared'];revision=digest(combined)
         need(prepared['base_model_revision']==prepared['effective_model_revision']==packet['current_base_revision']==revision and
