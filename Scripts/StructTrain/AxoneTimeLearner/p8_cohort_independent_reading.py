@@ -18,6 +18,16 @@ def need(value,reason):
     if not value:raise ValueError('p8_cohort_independent_reading_'+reason)
 
 
+def validate_allocation(allocation,pointer):
+    need(allocation is not None,'original_allocation_exists')
+    state=allocation['state']
+    need(state in ('reserved','committed'),'no_unknown_allocation_state')
+    if state=='committed':
+        need(allocation['actual']==pointer['total_bytes'] and json.loads(allocation['closure_record'])==pointer,
+            'retry_reuses_exact_verified_committed_closure')
+    return state
+
+
 def seal_and_account(primary,*,data_root,sealer,pool):
     """Verify complete bytes before settling the original ticket, exactly once.
 
@@ -46,11 +56,7 @@ def seal_and_account(primary,*,data_root,sealer,pool):
             'same_full_closed_case_and_verified_pointer')
         with pool.transaction() as db:
             allocation=db.execute('SELECT state,actual,closure_record FROM allocations WHERE token=?',(ticket['token'],)).fetchone()
-            need(allocation is not None,'original_allocation_exists')
-            state=allocation['state']
-            if state=='committed':
-                need(allocation['actual']==pointer['total_bytes'] and json.loads(allocation['closure_record'])==pointer,
-                    'retry_reuses_exact_verified_committed_closure')
+            state=validate_allocation(allocation,pointer)
         if state=='reserved':
             pool.admit(ticket_path,case_id=expected['case_id'],root_commit=ticket['root_commit'],
                 storage_id=ticket['storage_id'],minimum_bytes=8*1024**3)
