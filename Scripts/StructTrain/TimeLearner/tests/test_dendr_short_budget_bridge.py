@@ -32,6 +32,17 @@ def pilot():
 
 
 class ShortBudgetBridge(unittest.TestCase):
+    def test_two_named_Rs_budgets_use_their_own_pilot_and_four_GiB(self):
+        for identity in bridge.RS_CONDITIONS:
+            c=condition(identity);c['normalization']='rs'
+            p=pilot();p['condition_id']=bridge.PILOT.replace('_ns_','_rs_')
+            with patch.object(bridge,'resolve',return_value=Path('pilot.json')),patch.object(bridge,'load',return_value=p):
+                value=bridge.admission(None,{},c,compact=True)
+                self.assertEqual(value['native_memory_bytes'],2*bridge.GIB)
+                self.assertEqual(value['worker_memory_bytes'],4*bridge.GIB)
+            with patch.object(bridge,'resolve',return_value=Path('pilot.json')),patch.object(bridge,'load',return_value=pilot()):
+                with self.assertRaises(EvidenceError):bridge.admission(None,{},c,compact=True)
+
     def test_compact_profile_is_measured_and_only_admits_named_B512(self):
         with patch.object(bridge,'resolve',return_value=Path('pilot.json')),patch.object(bridge,'load',return_value=pilot()):
             value=bridge.admission(None,{},condition(),compact=True)

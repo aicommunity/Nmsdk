@@ -1,4 +1,4 @@
-"""Two named short B budgets, bounded by their completed physical-profile pilot.
+"""Named short B budgets, bounded by their own completed physical-profile pilot.
 
 This does not admit a mass series or any other physical cell. The eight-profile
 gate remains mandatory for the mass producer. No additional method condition,
@@ -15,11 +15,14 @@ CONDITION = 'dtl2_classic_span25_c1000pf_ns_canonical_b128_b'
 BACKFILL_CONDITION = 'dtl2_classic_span25_c1000pf_ns_canonical_b512_b'
 CONDITION_BUDGETS = {CONDITION: 128, BACKFILL_CONDITION: 512}
 PILOT = 'dtl2_classic_span480_c1000pf_ns_canonical_b2048_f'
+RS_CONDITIONS = {f'dtl2_classic_span25_c1000pf_rs_canonical_b{n}_b':n for n in (128,512)}
+CONDITION_BUDGETS.update(RS_CONDITIONS)
 
 
 def admission(context, reference, condition, *, compact=False):
+    rs=condition['id'] in RS_CONDITIONS
     require(condition['id'] in CONDITION_BUDGETS and condition['method'] == 'classic' and
-        condition['normalization'] == 'ns' and condition['receiver_capacity_f'] == 1e-9 and
+        condition['normalization'] == ('rs' if rs else 'ns') and condition['receiver_capacity_f'] == 1e-9 and
         condition['nominal_span_ms'] == 25 and condition['variant'] == 'B' and
         condition['initial_state']['kind'] == 'canonical' and
         condition['training']['physical_packet_limit'] == CONDITION_BUDGETS[condition['id']] and
@@ -28,7 +31,7 @@ def admission(context, reference, condition, *, compact=False):
     p = load(resolve(reference, context)); pub = p['publication']; v = pub['packing']['verification']
     require(p['kind'] == 'dendr_timelearner2_resource_pilot_result' and
         p['execution'] == 'completed' and p['validity'] == 'valid' and
-        p['scientific_trains'] == 1 and p['condition_id'] == PILOT and p['frequency_hz'] == 2000 and
+        p['scientific_trains'] == 1 and p['condition_id'] == (PILOT.replace('_ns_','_rs_') if rs else PILOT) and p['frequency_hz'] == 2000 and
         v['all_original_bytes_verified'] and pub['restoration']['source_archive_modified'] is False and
         pub['restoration']['archive_members_verified'] == v['files'], 'short_bridge_actual_profile_not_retained')
     peaks = []
@@ -41,10 +44,10 @@ def admission(context, reference, condition, *, compact=False):
         peaks.append(int(u['kernel_values']['memory.peak']))
     require(peaks and any(r['phase'] == 'train' for r in p['native_resources']), 'short_bridge_missing_Train')
     parent = int(p['controller_resources']['memory.peak'])
-    require(type(compact) is bool and (not compact or condition['id']==BACKFILL_CONDITION),
-        'compact_bridge_only_named_B512')
-    native_limit=(3 if compact else 8)*GIB
-    worker_limit=(5 if compact else 10)*GIB
+    require(type(compact) is bool and (not compact or condition['id']==BACKFILL_CONDITION or rs),
+        'compact_bridge_only_named_short_budgets')
+    native_limit=((2 if rs else 3) if compact else 8)*GIB
+    worker_limit=native_limit+2*GIB
     padded = lambda n: (n * 3 + 1) // 2
     primary = v['expanded_bytes'] + 2 * v['archive_bytes'] + 2 * pub['references']['bundle/bundle.json']['bytes']
     require(parent > 0 and min(peaks) > 0 and padded(max(peaks)) <= native_limit and
@@ -75,7 +78,7 @@ def stage(sdk, context, campaign, *, condition_id=CONDITION, compact=False):
     dispatch = root/'runs/study-control/dispatch-intents'/(condition_id+'-f2000.json')
     if dispatch.exists():
         return dict(status='existing_dispatch_preserved', binding=load(dispatch), scientific_trains_launched=0)
-    pilot = 'resource-pilot-classic-ns-c1000pf-f2000-20261207-a1'
+    pilot = 'resource-pilot-classic-'+condition['normalization']+'-c1000pf-f2000-20261207-a1'
     source = root/'incoming'/pilot; template = load(source/'request.json')
     reference = load(root/'runs'/pilot/'terminal.json.archive.json')
     proof = admission(context, reference, condition, compact=compact)

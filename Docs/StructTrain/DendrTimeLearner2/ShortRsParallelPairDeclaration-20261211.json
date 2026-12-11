@@ -1,0 +1,166 @@
+{
+  "entries": [
+    {
+      "admission": {
+        "actual_initial_graph_requires_private_numerical_preview": true,
+        "condition_id": "dtl2_classic_span25_c1000pf_rs_canonical_b128_b",
+        "controller_memory_during_native_bytes": 2147483648,
+        "kind": "dendr_timelearner2_single_short_condition_resource_admission",
+        "mass_series_admitted": false,
+        "measured_controller_peak_bytes": 578973696,
+        "measured_native_peak_bytes": 1147850752,
+        "measured_primary_bytes": 347115370,
+        "measured_working_bytes": 362097122,
+        "native_memory_bytes": 2147483648,
+        "primary_disk_bytes": 3221225472,
+        "reserve_factor": 1.5,
+        "schema_version": 1,
+        "scientific_trains_launched": 0,
+        "source_ceiling_bytes": 2147483648,
+        "source_pilot": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 7270,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/b7/b7b4ea119f9b5b023dd0377321faeae8379ff1fb88446299d3d830a2c37097c8",
+          "schema_version": 3,
+          "sha256": "b7b4ea119f9b5b023dd0377321faeae8379ff1fb88446299d3d830a2c37097c8",
+          "study_id": "dendr-timelearner2"
+        },
+        "validity": "valid",
+        "worker_disk_bytes": 8724152320,
+        "worker_host": "Worker4",
+        "worker_memory_bytes": 4294967296
+      },
+      "budget": 128,
+      "condition_id": "dtl2_classic_span25_c1000pf_rs_canonical_b128_b",
+      "job_id": "train-dtl2_classic_span25_c1000pf_rs_canonical_b128_b-f2000-compact-rs-20261211-a1",
+      "qualification": {
+        "condition_id": "dtl2_classic_span25_c1000pf_rs_canonical_b128_b",
+        "execution": "completed",
+        "kind": "dendr_timelearner2_named_Rs_pair_actor_qualification",
+        "native_model_calls": 0,
+        "remote_source_sha256": "b78e4e0b98ca06804b93a92dcd744c9c2363eb48f876b73d4a6fd0158b6cf1b3",
+        "resource_contracts": [
+          {
+            "accepted": true,
+            "case": "exact_named_Rs_budget"
+          },
+          {
+            "case": "other_condition",
+            "rejected": true
+          },
+          {
+            "case": "other_host",
+            "rejected": true
+          },
+          {
+            "case": "other_schema",
+            "rejected": true
+          },
+          {
+            "case": "frequency_control",
+            "rejected": true
+          },
+          {
+            "case": "retry",
+            "rejected": true
+          },
+          {
+            "case": "reduced_resource_claim",
+            "rejected": true
+          }
+        ],
+        "schema_version": 1,
+        "total_resource_contracts": 7,
+        "validity": "valid"
+      },
+      "request_sha256": "9826751e002e9e6ddf78c46c5120a40c108b1c894546a85065a6c2c452e10e86",
+      "work": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short25-rs-parallel-pair-20261211-a1\\b128"
+    },
+    {
+      "admission": {
+        "actual_initial_graph_requires_private_numerical_preview": true,
+        "condition_id": "dtl2_classic_span25_c1000pf_rs_canonical_b512_b",
+        "controller_memory_during_native_bytes": 2147483648,
+        "kind": "dendr_timelearner2_single_short_condition_resource_admission",
+        "mass_series_admitted": false,
+        "measured_controller_peak_bytes": 578973696,
+        "measured_native_peak_bytes": 1147850752,
+        "measured_primary_bytes": 347115370,
+        "measured_working_bytes": 362097122,
+        "native_memory_bytes": 2147483648,
+        "primary_disk_bytes": 3221225472,
+        "reserve_factor": 1.5,
+        "schema_version": 1,
+        "scientific_trains_launched": 0,
+        "source_ceiling_bytes": 2147483648,
+        "source_pilot": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 7270,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/b7/b7b4ea119f9b5b023dd0377321faeae8379ff1fb88446299d3d830a2c37097c8",
+          "schema_version": 3,
+          "sha256": "b7b4ea119f9b5b023dd0377321faeae8379ff1fb88446299d3d830a2c37097c8",
+          "study_id": "dendr-timelearner2"
+        },
+        "validity": "valid",
+        "worker_disk_bytes": 8724152320,
+        "worker_host": "Worker4",
+        "worker_memory_bytes": 4294967296
+      },
+      "budget": 512,
+      "condition_id": "dtl2_classic_span25_c1000pf_rs_canonical_b512_b",
+      "job_id": "train-dtl2_classic_span25_c1000pf_rs_canonical_b512_b-f2000-compact-rs-20261211-a1",
+      "qualification": {
+        "condition_id": "dtl2_classic_span25_c1000pf_rs_canonical_b512_b",
+        "execution": "completed",
+        "kind": "dendr_timelearner2_named_Rs_pair_actor_qualification",
+        "native_model_calls": 0,
+        "remote_source_sha256": "de76177b5034369cb8307633a882c8e4fb0e3228f56e2ab63baa7e55ad3807c7",
+        "resource_contracts": [
+          {
+            "accepted": true,
+            "case": "exact_named_Rs_budget"
+          },
+          {
+            "case": "other_condition",
+            "rejected": true
+          },
+          {
+            "case": "other_host",
+            "rejected": true
+          },
+          {
+            "case": "other_schema",
+            "rejected": true
+          },
+          {
+            "case": "frequency_control",
+            "rejected": true
+          },
+          {
+            "case": "retry",
+            "rejected": true
+          },
+          {
+            "case": "reduced_resource_claim",
+            "rejected": true
+          }
+        ],
+        "schema_version": 1,
+        "total_resource_contracts": 7,
+        "validity": "valid"
+      },
+      "request_sha256": "838eb11545e599b90adcc6b518b1188090af005e51fe8f60eeba890974b89586",
+      "work": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short25-rs-parallel-pair-20261211-a1\\b512"
+    }
+  ],
+  "frequency_hz": 2000,
+  "included_in_original_640": true,
+  "kind": "dendr_timelearner2_named_short_Rs_parallel_pair",
+  "maximum_scientific_Trains": 2,
+  "new_method_conditions": 0,
+  "schema_version": 1,
+  "scientific_limits_changed": false,
+  "technical_repeats": 0
+}
