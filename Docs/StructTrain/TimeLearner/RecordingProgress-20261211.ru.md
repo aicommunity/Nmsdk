@@ -509,3 +509,8 @@ Python worker: pipeline Evaluate путь уже принят, но calibration 
 не распаковывает timelearner_recorded_source_job. Полная совместимость всех
 новых handoff этим не доказана. Также остаются model/metadata measurements,
 полная matrix, финальный default и no-ff integration; full_R1_R4_acceptance=false.
+
+StockConsumer-a3 завершился:12/12,failures/errors/skipped0,all processes closed.
+Четыре actual controls совпали для legacy/standalone nmrec/packed packet+refs;
+физические CSV/nmtrace members не создавались. Receipt StockConsumer-v2.
+Это не заменяет ещё не выполненный full recorded report render/source audit.
