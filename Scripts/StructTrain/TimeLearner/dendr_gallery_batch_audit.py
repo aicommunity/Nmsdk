@@ -9,7 +9,16 @@ from .external_archive import resolve
 from .native_evidence import load,require
 
 
-def build(contexts,declaration,state,review_references,*,require_complete=True):
+def remaining_queue_errors(errors,prior_stop):
+    """Account for one archived coordinator transition, preserving later errors."""
+    expected="RuntimeError('Gallery batch stopped before further submission')"
+    require(type(errors) is list and prior_stop.get('error')==expected and
+        prior_stop.get('native_model_calls')==0 and prior_stop.get('automatic_retry') is False and
+        errors[:1]==[expected],'gallery_batch_audit_prior_stop_not_proven')
+    return errors[1:]
+
+
+def build(contexts,declaration,state,review_references,*,require_complete=True,prior_coordinator_stop_reference=None):
     primary=contexts['primary'];replica=contexts['replica'];root=primary.checked();other=replica.checked()
     require(primary.storage_id!=replica.storage_id and primary.archive_id==replica.archive_id and
         primary.study_id==replica.study_id=='dendr-timelearner2','gallery_batch_audit_distinct_storage_identity')
@@ -26,6 +35,11 @@ def build(contexts,declaration,state,review_references,*,require_complete=True):
         require(raw==(other/path).read_bytes(),'gallery_batch_audit_replica_sidecar_changed')
         ref=load(root/path);p=twice(ref);require(p is not None,'gallery_batch_audit_compact_metadata_required')
         return ref,load(p)
+    queue_errors=list(state['errors']);prior_errors=[]
+    if prior_coordinator_stop_reference is not None:
+        prior=load(twice(prior_coordinator_stop_reference))
+        queue_errors=remaining_queue_errors(queue_errors,prior)
+        prior_errors=state['errors'][:1]
     for review_ref,publication_job in review_references:
         review=load(twice(review_ref));rows=review.get('PNG_files_reviewed',review.get('files'))
         require(review['total_observations']==17 and len(rows)==85 and (
@@ -93,11 +107,12 @@ def build(contexts,declaration,state,review_references,*,require_complete=True):
             retirement_reference=actualref,retirement_proof_reference=retiredref,retired_bytes=retired['retired_bytes'],
             retired_files=sum(d['files'] for d in retired['derivatives']),PNG_files=pngs,
             PNGs_reusing_existing_visual_acceptance=sum(p['accepted_identical_PNG'] is not None for p in pngs),SVG_visually_reviewed=False))
-    complete=len(results)==len(entries) and not state['errors']
+    complete=len(results)==len(entries) and not queue_errors
     if require_complete:require(complete,'gallery_batch_audit_not_all_declared_galleries_closed')
     return dict(kind='dendr_timelearner2_finite_Cal_gallery_byte_metadata_audit',schema_version=1,
         declared_galleries=len(entries),completed_verified_galleries=len(results),all_declared_galleries_closed=complete,
         verified_unique_objects=len(verified),verified_unique_bytes=sum(r['bytes'] for r in verified.values()),
         distinct_storages=[primary.storage_id,replica.storage_id],retired_derivative_bytes=sum(r['retired_bytes'] for r in results),
-        original_objects_deleted=0,cases=results,queue_errors=state['errors'],scientific_observations_decoded=0,
+        original_objects_deleted=0,cases=results,queue_errors=queue_errors,prior_queue_errors=prior_errors,
+        prior_coordinator_stop_reference=prior_coordinator_stop_reference,scientific_observations_decoded=0,
         new_PNGs_rendered=0,native_model_calls=0,PNG_identity_is_not_physical_model_identity=True,goal_complete=False)
