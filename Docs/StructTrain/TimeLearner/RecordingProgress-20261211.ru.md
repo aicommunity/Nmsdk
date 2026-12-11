@@ -224,3 +224,29 @@ cancelled observations до report encoding. Callbacks не сериализую
 auxiliary, включая существующие Probe/Train capture records. Локально8/8
 source-job tests прошли, но это не заменяет frozen whole-suite/native проверку
 нового increment и фактическую pre-text A/B пару.
+
+
+### Проверка increment raw recognition capture
+
+Windows s5:14/14 production translation units скомпилированы; testsRun0,
+[квитанция](RecordingConsoleSyntaxValidation-20261211-v1.json). Source closure
+Root90a8b7e/Pulsec7a376c/Rdk82e296a. Python p14:141/141 без failures/errors/skipped,
+[квитанция](RecordingPythonProofValidation-20261211-v5.json). Неуспешная попыткаp13
+сохранена: все141tests прошли, но helper ошибочно ожидал140 и вернул1. Исправлен
+только control новогоp14, старый readback не менялся.
+
+На Worker4 запущена свежая полная Release SDK-f2 сборка того же closure:
+Main slot1/RAM3GiB/disk8GiB, CPU3 nice10, параллелизм1, новый каталог.
+Подготовлен gate32nativeIDs, включая новый recognition digest test;
+он ещё не запущен. Прежняя полная WindowsSDK-a8 продолжает сборку Root7f/Pulse836;
+это отдельное замыкание, новый digest ей не приписывается.
+
+Сохранённые206native fixture files LinuxCalibration-f1 перенесены в короткий
+локальный каталог C:/nmrec-windows/calibration-fixtures-f1/native. Первая копия
+в длинный workspace cache не удалась из-за ограничений WindowsOpenSSH на пути;
+её partial output не используется. Из реальных Classic/Branch fixtures подготовлены
+по две explicit legacy/nmrec оболочки с одинаковым внутренним physical job SHA:
+2trials,1candidate,2000Hz,фиксированный maximum_model_ticks20000. Python preflight
+обоих физических jobs прошёл. Входы лежат в
+C:/nmrec-windows/calibration-ab-inputs-f2, inventory фиксирует bytes/SHA.
+Это подготовка A/B, а не выполненная пара или доказательство независимого Test.

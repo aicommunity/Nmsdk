@@ -1,0 +1,193 @@
+{
+  "kind": "recording_console_syntax_validation",
+  "schema_version": 1,
+  "job_id": "Recording-SessionContract-20261210-s5",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "90a8b7e9eec3d99b305c2dac089c34bf5560a30d"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "82e296a345fe856b3cdbacbd697512762d4df0e8"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "c7a376cf056bcd15eb2bafb8b0bc2eff05300c55"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    }
+  ],
+  "execution": "completed",
+  "testsRun": 0,
+  "syntax_units": 14,
+  "scope": "compile-only production units; no native assertions or physical verdict",
+  "all_processes_closed": true,
+  "objects": [
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\ModelIdentity.obj",
+      "sha256": "4610e1daf2bc15524b7b311e618d3760df1cb451ddb15001eeee8489e85df348",
+      "size": 1622495
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NativeCalibratedState.obj",
+      "sha256": "d86207cfde5aafafc89a7eb8696e96c61916e1f1d37e462fcd29be3acff4e132",
+      "size": 882798
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NativeCalibrationAssessment.obj",
+      "sha256": "cc91090ed9d2adb0f5bd930002da720a0cee3b6f6d299fe9f0cd0480dfd4ce75",
+      "size": 938333
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NativeCalibrationProposal.obj",
+      "sha256": "7957c39699e78bc942e835de83289f68731ff2a73cae2cc4233d9a852778a3e7",
+      "size": 729215
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NativeRecognitionObservationValidation.obj",
+      "sha256": "826663e528d318d47f812d8e4cc9d37220cbebf1a6b045c5aac5f432df64a3af",
+      "size": 232427
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NativeRecognitionState.obj",
+      "sha256": "01b4f21481fdf62fd2a939272e728a230673233f542e625c9e45a703278c649f",
+      "size": 1344438
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NativeRecognitionTrial.obj",
+      "sha256": "0fbfb5d7de8e7b3669510af1d8e47460432e68c9a016d8ce46e36e2a66ed8f08",
+      "size": 707679
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NativeRecognitionTrialCodec.obj",
+      "sha256": "6bf7b6c512a273e1121deccbc057cca302109f3cddcb94635c0439149c72c954",
+      "size": 208364
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NNeuronTimeLearner.obj",
+      "sha256": "d8c6bcc05c484445fd84aac936f22a9f7acc5c980a70acf23422e05d809596b7",
+      "size": 9261192
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\NNeuronTimeLearnerBranch.obj",
+      "sha256": "6389582ecf8b06081f95cac0656e9de885d099128d091f2701d7b976fc0abd3e",
+      "size": 9607836
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\TimeLearnerCalibrationJob.obj",
+      "sha256": "e3807a914a92b89089d542c924ebcf2035f1ea8cd33e9ddcf0bdf1e5bc4fbc1b",
+      "size": 8341935
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\TimeLearnerProbeJob.obj",
+      "sha256": "aebe5766b053f0ecf75ea1a79a953b1a38a8d38c1531e7d7a7022955430078e3",
+      "size": 8498283
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\TimeLearnerTrainingJob.obj",
+      "sha256": "5ccad037fe2bd8420f1e5cdea8fa77020dd797053a5f3d6e7372c34dd7955ec9",
+      "size": 11105428
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\build\\recording_console_syntax.dir\\Release\\TimeLearnerTransportJob.obj",
+      "sha256": "ebc7f3bb880fc12d18eb88e06d504328cdc71d1907190a8981bb2ae586be72d9",
+      "size": 7378034
+    }
+  ],
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\build-command.json",
+      "bytes": 208,
+      "sha256": "1d18c6fb78febd95cab43fa22142c04f9f39969f40090e08eddd485bf78f4b32"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\build-environment.json",
+      "bytes": 86,
+      "sha256": "17e5c9e303bac248d4428b051ecf1c2db720597cc3918c817a34d3e830f03e13"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\build-result.json",
+      "bytes": 697,
+      "sha256": "5715b34ae46e8acf4518e82058b4e503d0834748eb87e02752a5999d153d642c"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\build-runtime.json",
+      "bytes": 20770,
+      "sha256": "6611a6fc2e0cc218bd61cb6df34d02ddab2819ad9ce3ac7b1b2d523b9fa6ecac"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\build-tool-runtime.json",
+      "bytes": 20735,
+      "sha256": "baffa756f05a875ab1320af076ff27bb14cb4b1cc532aa4ad3b5d5c0ffbf96fc"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\build-wrapper-command.json",
+      "bytes": 538,
+      "sha256": "7ee54f89b160afcc586e586b27abeaa9e2977c76d484fc786b2e589284d6e5d5"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\compiler-profile.json",
+      "bytes": 82,
+      "sha256": "92bd6c91922a1d6b74cff4bf0fc40a7f81d6c2f38d21c60d04ed5ca47dca5209"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\configure-command.json",
+      "bytes": 664,
+      "sha256": "37c4cb138fd9fba64b005cf4a28084abfeb3cd24c830e030b35268de27167339"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\configure-result.json",
+      "bytes": 696,
+      "sha256": "e90d9efce76f1b08a94d46fb4a1b4679b3014497b38ae580cc6ab8da3b806900"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\configure-runtime.json",
+      "bytes": 20778,
+      "sha256": "1fb42687859b17be26f49c28fc2a91412193ad6e8d71e6d3d544aed33117ba95"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\configure-tool-runtime.json",
+      "bytes": 20743,
+      "sha256": "bb79e5255be0bc15de99f58c2fb4fe7b00bdc8d88eb72a111161d918a887ee62"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\configure-wrapper-command.json",
+      "bytes": 998,
+      "sha256": "1f0ca94dcd00c32c5a3ea412ed7d2f0ad8b54fab44e79038e614cd2c448d9a4d"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\restore.json",
+      "bytes": 1349,
+      "sha256": "d213ec44d97b87936620a9b30f5b2d1cf1b44aeec9a6a2a8c904e5b869124e8a"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\syntax-objects.json",
+      "bytes": 3609,
+      "sha256": "72c092757046e46ceb3aebdf2f8611b85d1154cf1bdfc854eef1baed8412740a"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-s5\\readback\\terminal.json",
+      "bytes": 242,
+      "sha256": "c951cd024b7b74bfe7928df7148932d56a653e5c5b6058fe35a8bec99216300f"
+    }
+  ],
+  "controls": {
+    "Basic.pack": "cb73826762f1ce0fc1a41251a6983be8a712926a2881e37127b8c0756b06b28d",
+    "driver.py": "86f5eee302bc0f2120b4614a919d33537ba60205706de3a5538dfe22c3a328eb",
+    "Libraries-Nmsdk-PulseLib.pack": "7a1602f67c7d405bcc21487b7fc2b7bb7afa47421659e38226a9e787c3faac11",
+    "Rdk.pack": "4ca3168b055afb61864a5440782d3c99e2f57732044e989413baa46451796beb",
+    "root.pack": "733585c3b71e9b7b286976f7f747cc51c3b0923a7204d2f39296f8c9d030a01e",
+    "sdk-Rdk-CvBasicLib-deploy.pack": "103b2e81e812ba3e08cbd3982291c732743c18b62ce8eeecf9ce4c2ee74d6ac0",
+    "sources.json": "e27a83130a72c827c0d17ce3bd16797d004416020e8f946d6d665dfd11eb2a37",
+    "stage.py": "d153cc4730b28d06360320c22132ad6df9cfd165e3c914b6be23679af3aa923e"
+  },
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}
