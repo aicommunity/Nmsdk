@@ -51,7 +51,7 @@ def candidate(raw,label,authority,lineage,manifest):
     key=hashlib.sha256(canonical(physical)).hexdigest();need(key!=old['key'],'fixed_payload_new_physical_identity')
     value=copy.deepcopy(original)
     value.update(actual_runtime_authority=copy.deepcopy(authority),actual_resource_ticket=None,repaired_runtime_fingerprint=FP,
-        native_attempt_id='p8-traincal677-n15-span25-r02-managed-'+label+'-01',planned_physical_execution_sha256=key,
+        native_attempt_id='p8-traincal678-n15-span25-r02-managed-'+label+'-01',planned_physical_execution_sha256=key,
         runtime_execution_allowed=False,technical_repeat_lineage=copy.deepcopy(lineage),technical_repeat_physical_definition=physical,
         technical_repeat_of_preTrain_failure=True,automatic_native_retry_allowed=False)
     value['wall_time_envelope']['qualified_runtime_fingerprint']=FP
