@@ -1,0 +1,68 @@
+{
+  "kind": "axone_P8_admission561_source",
+  "schema_version": 1,
+  "root_commit": "0759968c07876f75ff49c97569fb3482bd42f8a1",
+  "bin_commit": "7f1ac05a20cb4692bb219efaf32f37659c18bded",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-span200-cohost561-TrainCal-admission-v1.json",
+  "files": [
+    {
+      "sha256": "d9a7afc33c89c84d66370f16e14acf39a66b92211b8b4d6e615d7ed2b1363552",
+      "bytes": 15994,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-admission561/prepare-span200-cohost561.py",
+      "name": "prepare-span200-cohost561.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py"
+    },
+    {
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a",
+      "bytes": 7485,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+      "name": "p8_server15_cohost_resources.py"
+    },
+    {
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "bytes": 6800,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "name": "p8_peer_closed_transport.py"
+    },
+    {
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406",
+      "bytes": 2607,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py",
+      "name": "p8_longwall_output_guard.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 52515,
+      "sha256": "c657b7d284f2eb9e0af4a648f26909d75b4efd77e14de2f2fda80e398d63facb",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 33788,
+      "sha256": "9b4767e5397d66e29238937c5b363fd84c2e89a6a32a52bfafb3607edea0e39f",
+      "finite_named_files": 2,
+      "descendant_trees": 7,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "d9a7afc33c89c84d66370f16e14acf39a66b92211b8b4d6e615d7ed2b1363552",
+    "bytes": 15994,
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-span200-cohost561.py"
+  }
+}
