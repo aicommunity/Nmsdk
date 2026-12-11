@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\p8-physical637-tests-01\test-physical637.py", line 103, in <module>
+    if sys.argv[1:]==['--worker']:raise SystemExit(worker())
+                                                   ~~~~~~^^
+  File "C:\Projects\nmsdk-axone-control\p8-physical637-tests-01\test-physical637.py", line 49, in worker
+    'FileNotFoundError' in (previous/'owned-job/stderr.log').read_text(encoding='utf-8') and
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 633, in read_text
+    return f.read()
+           ~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xcd in position 2931: invalid continuation byte
