@@ -133,7 +133,10 @@ class StockFailureBoundaryTest(unittest.TestCase):
                     target = folder/(trace.stem+'-conversion')
                     convert(trace, target, layout='native-probe-csv',
                             expected_sha256=file_hash(trace), packet_path=folder/row['packet'])
-                    shutil.copyfile(target/'recording.nmrec', trace.with_suffix('.nmtrace'))
+                    reference = dict(kind='nmsdk_trace_reference', schema_version=1,
+                        container=target.name+'/recording.nmrec', stream=1,
+                        packet_trial_id=row['trial_id'])
+                    trace.with_suffix('.nmtrace').write_text(json.dumps(reference), encoding='utf-8')
                     trace.unlink()
                 after = select_failure_boundary(folder)
                 for result in (before, after):
