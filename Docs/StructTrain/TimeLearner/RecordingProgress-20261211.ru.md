@@ -164,3 +164,30 @@ Refs dendr_timelearner обновлены и проверены в корне/Rd
 целевые ветки остаются предками рабочих, новых интеграционных конфликтов
 не возникло. Выполнены только backup pushes рабочих веток. Приёмка, rollout
 нового default и no-ff integration в целевые ветки остаются впереди.
+
+
+## Последние проверки и оставшаяся граница A/B
+
+Windows p12: **140/140** Python tests, без failures/errors/skipped,
+[квитанция](RecordingPythonProofValidation-20261211-v4.json). Проверка
+recording-input сопоставляет signed provenance с конкретной SourceJob оболочкой;
+recording audit учитывает эту запись отдельно от observations. Это не заменяет
+проверки source containers через resolver и ещё не завершает их перенос runner.
+
+Повторная read-only проверка действующих research profiles установила реальные
+Main registries: Elder и Jump12 — `/home/user/timelearner-refactor`, M40 —
+`/media/user/Data/TimeLearnerRefactor`. На момент проверки у Elder/Jump12
+нет свободных slot/RAM/disk budgets. У M40 остаются slot и8GiB RAM, но нет
+Main disk budget и свободного budget существующего disk2tb volume registry.
+Свободный старый `/home/user/Nmsdk-experiments` ledger на Jump12 не является
+registry текущего исследования и не используется как обход допуска.
+
+Для финальной A/B проверки требуется отдельно закрыть pre-text recognition
+capture. Probe/Train EvidenceWriter уже имеет ProbeSampleDigest до форматирования
+и включает его у явно обёрнутых attempts. Recognition/Calibration пока сравнивались
+по восстановленным observations; старый контроль1204samples не доказывает
+сохранение каждого исходного signed-zero/NaN payload до legacy JSON formatting.
+Нужен такой же независимый bounded digest сырых recognition samples перед
+экспортом для explicit validation attempts, с отдельным учётом performance scope.
+Это незакрытый критерий; результаты существующей пары не переименовываются
+в его прохождение.

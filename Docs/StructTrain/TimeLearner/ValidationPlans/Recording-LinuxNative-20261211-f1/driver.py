@@ -18,8 +18,12 @@ assert os.sched_getaffinity(0)==set(q['scheduling']['cpu_affinity']) and os.getp
 assert shutil.disk_usage(base).free>=q['minimum_free_bytes']+q['maximum_new_bytes']
 assert inspect(base/'controls'/sdk.name/'process')['all_processes_closed']
 registry=Reservations.open_existing(base/'resource-reservations.sqlite3')
+demands=dict(slots=1,memory_bytes=3*1024**3,disk_bytes=q['maximum_new_bytes'])
+options={}
+if registry.managed_units:
+ demands['tasks']=96;options['controller_directory']=control/'process'
 lease=registry.reserve(q['job_id'],[dict(path=str(p),access=a) for p,a in ((sdk,'read'),(Path(q['loader_library_path']).parents[2],'read'),(control,'read'),(out,'write'))],
- ttl_seconds=7200,demands=dict(slots=1,memory_bytes=3*1024**3,disk_bytes=q['maximum_new_bytes']))
+ ttl_seconds=7200,demands=demands,**options)
 end=threading.Event();errors=[];accepted=False
 def write(name,value):
  with (out/name).open('x') as stream:json.dump(value,stream,indent=2);stream.write('\n')
@@ -53,7 +57,8 @@ try:
  write('command.json',dict(arguments=arguments,scheduling=q['scheduling']))
  with applied_loader_environment(manifest),_environment(environment):
   result=execute(manifest,arguments,executable.parent,out/'process',q['maximum_wall_seconds'],
-   memory_bytes=2*1024**3,tasks=64,cooperative_capture=True,scheduling=q['scheduling'],monitor=budget)
+   memory_bytes=2*1024**3,tasks=64,cooperative_capture=True,scheduling=q['scheduling'],monitor=budget,
+   managed_reservation=(registry,lease['token']) if registry.managed_units else None)
  write('process-result.json',result)
  assert result['schema_version']==2 and result['ownership_scope']=='bound_cgroup' and result['execution']=='completed' and result['returncode']==0 and result['all_processes_closed'] and result['runtime_provenance']=='loaded_files_captured'
  inventory=audit_junit(out/'native.xml',q['expected_test_ids'],full_names=True)
