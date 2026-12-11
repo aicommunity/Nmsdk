@@ -99,7 +99,7 @@ def semantics(a,value,span,method,*,claim_exists=False):
         value['native_attempt_id']==a['attempt_id'] and value['planned_physical_execution_sha256']==key and
         value['runtime_execution_allowed'] is True and value['independent_Test_available_to_training'] is False and
         value['repaired_runtime_fingerprint']==FP and value['schedule']=='complete_sessions' and
-        value['factors']==dict(span_ms=span,receiver_count=1,target_policy='same',target_offset=7,initial='hetero',method=method),
+        value['factors']==dict(span_ms=span,receiver_count=1,target_policy='same_historical_target',target_offset=7,initial='hetero',method=method),
         'unchanged_prespecified_physics_and_scope')
     b=value['training_binding'];targets=b['receiver_targets']
     need(b['method']==method and len(targets)==1 and targets[0]['target_sample_id']=='matrix_7' and
@@ -199,6 +199,7 @@ def runtime(ctx,support,root):
 def qualify(ctx,support,p,rows):
     a,value=rows[0]['admission'],rows[0]['configuration'];faults=[]
     edits=[('initial',lambda x,y:y['factors'].__setitem__('initial','uniform')),
+        ('target_policy',lambda x,y:y['factors'].__setitem__('target_policy','same')),
         ('target',lambda x,y:y['training_binding']['receiver_targets'][0].__setitem__('target_sample_id','matrix_1')),
         ('plasticity',lambda x,y:y['training_binding']['receiver_targets'][0].__setitem__('plasticity_enabled',False)),
         ('teacher',lambda x,y:y['training_binding']['receiver_targets'][0].__setitem__('teacher_enabled',False)),
@@ -334,15 +335,18 @@ def dispatch_worker(ctx,support,p):
     state=dict(complete=False,finished=False,Native_executed=False,full_P8_accepted=False)
     try:
         own,_=ctx.declaration();root=shared(support,ctx.node);rows=admitted_cases(ctx,support,p,root,require_unstarted=True)
-        qualification=root/'Reviews/p8-cohort598-dispatch-qualification-01/verification.json'
+        qualification_directory=Path(p['qualification']['directory'])
+        need(qualification_directory.parent==D/'Reviews' and re.fullmatch('p8-cohort[0-9]+-dispatch-qualification-01',qualification_directory.name),
+            'exact_declared_qualification_directory')
+        qualification=mapped(root,qualification_directory)/'verification.json'
         qualified=support.read(qualification);qualified_owner=support.read(qualification.parent/'owner.json')
         need(support.record(qualification)==p['qualification']['proof'] and
             support.record(qualification.parent/'owner.json')==p['qualification']['owner'] and
             qualified['producer_root']==p['qualification']['producer_root'] and
             qualified['complete'] is True and qualified['Native_executed'] is qualified['first_claim_consumed'] is False and
             qualified['controls']['actual_configurations_read']==10 and
-            len(qualified['controls']['semantic_faults_rejected'])==12 and support.natural(qualified_owner),
-            'closed_actual598_new_dispatch_semantics_qualification')
+            len(qualified['controls']['semantic_faults_rejected'])==13 and support.natural(qualified_owner),
+            'closed_actual_new_dispatch_semantics_qualification')
         runtime(ctx,support,root);previous=existing_actors(ctx,support)
         primary=D/'Cohorts/p8-local-ten597-aqua3060-01' if ctx.node=='AQUA3060' else ctx.out/'cases'
         primary.mkdir(parents=True,exist_ok=False)
