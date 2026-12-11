@@ -77,6 +77,46 @@ class ArtifactRefTest(unittest.TestCase):
             changed=bytearray(path.read_bytes());changed[-1]^=1;path.write_bytes(changed)
             with self.assertRaises(TraceError):ArtifactResolver(root,[record]).read_bytes(ref)
 
+    def test_uncached_container_pins_open_handle_after_metadata_revalidation(self):
+        from unittest.mock import patch
+        from .. import artifact_ref
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);path,raw,ref,record=self.fixture(root)
+            opened=False;original_open=Path.open;original_identity=artifact_ref._identity
+            def tracked_open(p,*args,**kwargs):
+                nonlocal opened
+                data=original_open(p,*args,**kwargs)
+                if p.resolve()==path.resolve():opened=True
+                return data
+            def cached_identity(p):
+                value=original_identity(p)
+                return value if opened else (*value[:-1],value[-1]-1000000000)
+            resolver=ArtifactResolver(root,[record])
+            try:
+                with patch.object(Path,'open',tracked_open),patch.object(artifact_ref,'_identity',cached_identity):
+                    self.assertEqual(resolver.read_bytes(ref),raw)
+            finally:resolver.close()
+
+    def test_metadata_change_after_hash_still_rejects_container(self):
+        import os
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);path,raw,ref,record=self.fixture(root)
+            original_open=Path.open;opens=0
+            def changed_open(p,*args,**kwargs):
+                nonlocal opens
+                data=original_open(p,*args,**kwargs)
+                if p.resolve()==path.resolve():
+                    opens+=1
+                    if opens==2:
+                        stat=path.stat();os.utime(path,ns=(stat.st_atime_ns,stat.st_mtime_ns+1000000000))
+                return data
+            resolver=ArtifactResolver(root,[record])
+            try:
+                with patch.object(Path,'open',changed_open),self.assertRaisesRegex(TraceError,'changed_during_verification'):
+                    resolver.read_bytes(ref)
+            finally:resolver.close()
+
     def test_cached_member_detects_rehashed_frame_with_preserved_file_stat(self):
         import os
         import zlib

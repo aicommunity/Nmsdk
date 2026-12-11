@@ -78,15 +78,21 @@ class ArtifactResolver:
         return path
 
     def _container(self,name,digest):
-        path=self._path(name);identity=_identity(path)
+        path=self._path(name)
         existing=self.containers.get(name)
         if existing is not None:
-            _require(existing.identity==identity and existing.digest==digest,'artifact_container_changed')
+            _require(existing.identity==_identity(path) and existing.digest==digest,'artifact_container_changed')
             return path,existing
         _require(len(self.containers)<256,'artifact_container_cache_budget')
-        table=_Container();table.identity=identity;table.digest=digest
+        table=_Container();table.digest=digest
         actual=hashlib.sha256()
         with path.open('rb') as data:
+            # Opening revalidates network filesystem metadata. Pin the handle
+            # actually read, rather than a potentially stale pre-open stat.
+            stat=os.fstat(data.fileno())
+            identity=stat.st_dev,stat.st_ino,stat.st_size,stat.st_mtime_ns
+            _require(_identity(path)==identity,'artifact_container_changed_during_verification')
+            table.identity=identity
             for block in iter(lambda:data.read(1048576),b''):actual.update(block)
         _require(actual.hexdigest()==digest,'artifact_container_digest')
         position=None
