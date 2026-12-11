@@ -1,0 +1,46 @@
+{
+  "kind": "axone_P8_span100_peer550_TrainCal_admission",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "execution_node": "RYZEN7-5825U",
+  "case_id": "p8s_span100_r01_same_o7_uniform_managed_seq",
+  "attempt_id": "p8-traincal551-n14-span100-r01-seq-01",
+  "physical_execution_sha256": "870f37cde1839b812905fd3590a657d36edccb53cdb5d8e6a2a1d3efecf6725c",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "scientific_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "execution_SDK_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+  "capacity_realm_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "generated_config_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span100_r01_same_o7_uniform_managed_seq-551-n14.json",
+  "reserved_bytes": 8589934592,
+  "remaining_five_TrainCal_aggregate_bytes": 42949672960,
+  "native_limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000
+  },
+  "outer_limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800
+  },
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "first_physical_claim_consumption_allowed": false,
+  "independent_Test_admitted": false,
+  "Train25_reexecution_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "P7_results_required": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}
