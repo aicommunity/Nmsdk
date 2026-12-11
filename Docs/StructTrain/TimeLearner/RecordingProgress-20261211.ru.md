@@ -694,3 +694,12 @@ ProducersData4-a1: R0публикация3objects(2077777bytes), freshrestore483
 8portableaudits equal иpackagedinventoryequal. Всеbytesпроверены, Main/volume
 released. ЭтоR0архивобоихlegacy/new, некоэффициентэкономииnmrec writer.
 Квитанция RecordingProducersData4Validation-v1; новыхphysicalрасчётовнет.
+
+Windows native-a7: additional20/20 passed, no skips/errors/failures; actual XML
+and complete Windows Job closure verified. WindowsNativeExtendedValidation-v1.
+New recording_prepare --matrix preserves all32 physical job signatures and
+uses nmrec only in this explicit new preparer; --legacy creates a fresh attempt.
+RolloutPreparerValidation-v1: actual168 Python tests (158 recording +10 real
+cold-template matrix cases), source89de235e, no skips/errors/failures.
+Initial Windows 8.3-path fixture expectation failure is retained in the receipt;
+production ArtifactResolver was unchanged.
