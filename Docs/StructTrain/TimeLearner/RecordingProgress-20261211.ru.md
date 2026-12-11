@@ -382,3 +382,31 @@ Source-input-a2 добавляет только известный id post_ancho
 использует Data4-restored calibrated package и отдельный перенос результата.
 Её завершение ещё ожидается. Performance controls-a3 подготовлены для текущего
 Python controller f022; все160native jobs остаются невыполненными до закрытия gate.
+
+
+## Проверки после оптимизации повторного чтения
+
+Source-input-a2 завершился успешно: четыре настоящих Evaluate-задания
+Classic/Branch × legacy/nmrec, по702samples/2trials, одинаковые capture digests
+и physical revisions внутри каждой пары. Четыре portable audits и проверки
+archive inclusion прошли, все native process groups закрыты.
+
+Writer-memory-a5 подтвердил VmHWM delta4.22/7.46/6.40MB для1/4широких
+и256узких потоков, включая codec/allocator/readback. Python и C++ writers
+получили настоящий ENOSPC в отдельных16MiB tmpfs/private namespaces;
+строгий reader отказал, диагностический восстановил предыдущее закрытое
+наблюдение. Пиковая память native model import/export этим не измерена.
+
+Frozen p20:151/151Python tests, без ошибок и пропусков, все процессы закрыты.
+Предыдущий p19 сохранён с одной ошибкой неподписанного persisted execution
+fixture; исправлен fixture, обязательная проверка подписи сохранена.
+Job-scoped disk index теперь повторно используется научным аудитом и manifest
+summary; физические SHA проверяются при каждом аудите, изменение файла с
+возвращённым mtime и переподписанный inventory покрыты regression tests.
+
+Performance-a3 Classic-N0-2000 отклонён: пять пар, +16.85%median wall.
+После оптимизации performance-a4 того же профиля:18.065slegacy/18.602snmrec,
++2.97%, порог5% соблюдён. Все обязательные данные и physics совпали.
+В исходных пяти парах median full job bytes2802280→976389: экономия65.16%.
+Остальные профили, полный Data4 migration readback и окончательная интеграция
+ещё не принимаются автоматически по результату одного профиля.
