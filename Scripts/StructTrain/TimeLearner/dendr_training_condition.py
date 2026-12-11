@@ -110,6 +110,16 @@ def run(controls, *, preflight=False):
         require('/' not in name and file_record(controls/name)['sha256'] == binding, 'pilot_input_changed:'+name)
     condition, corpus, kernel, archive, job = [load(controls/name) for name in
         ('condition.json', 'corpus.json', 'kernel.json', 'receiver-archive.json', 'job.json')]
+    retry_module = None
+    technical_retry = q.get('technical_retry', False)
+    require(type(technical_retry) is bool and q['technical_repeat'] is technical_retry,
+        'condition_technical_retry_flags')
+    if technical_retry:
+        require(portable and q.get('technical_repeat') is True, 'technical_Train_retry_requires_portable_request')
+        full = 'Scripts.StructTrain.TimeLearner.dendr_technical_train_retry'
+        spec = importlib.util.spec_from_file_location(full, controls/'dendr_technical_train_retry.py')
+        retry_module = importlib.util.module_from_spec(spec);sys.modules[full]=retry_module;spec.loader.exec_module(retry_module)
+        retry_module.validate(controls,q,context)
     require(re.fullmatch('[a-z0-9_]{1,128}',condition['id']) is not None and condition==load(
         sdk/'Bin/Configs/SpikeSamples/StructTrain/DendrTimeLearner2/method-matrix-source-v1'/(condition['id']+'.json')),
         'condition_not_in_pinned_640_matrix')
@@ -290,6 +300,8 @@ def run(controls, *, preflight=False):
         if local_restore:publication_limits['maximum_archive_bytes']=limits['primary_disk_bytes']-16*1024**2
         write(source_output/'reservations.json', dict(worker=lease, primary=disk))
         write(source_output/'declaration.json', q)
+        if retry_module is not None:
+            write(source_output/'technical-repeat-slot.json',retry_module.consume(controls,q,context))
         write(case/'cli.json', inspect_native_cli(runtime, ['train', 'probe','numerical-admission']))
         # This private preview executes zero model ticks and starts no learner.
         # It covers the actual seed/geometry/source declaration, not just one
@@ -316,11 +328,13 @@ def run(controls, *, preflight=False):
                 publication=publication,replica_publication='pending',scientific_verdict=None))
             retain_terminal_references()
             return
-        intents = PRIMARY/'runs/study-control/scientific-intents'; intents.mkdir(exist_ok=True)
-        write(intents/(condition['id']+'-f'+str(corpus['frequency_hz'])+'.json'),
+        intents = PRIMARY/'runs/study-control'/('technical-retry-intents' if technical_retry else 'scientific-intents'); intents.mkdir(exist_ok=True)
+        intent_name=q['job_id'] if technical_retry else condition['id']+'-f'+str(corpus['frequency_hz'])
+        write(intents/(intent_name+'.json'),
             dict(condition_id=condition['id'], frequency_hz=corpus['frequency_hz'], job_id=q['job_id'],
                 job_sha256=job['sha256'], native_train_launch_reserved=True, actual_started_not_yet_attested=True,
-                technical_retry=False, resource_pilot=False, maximum_physical_windows=limit,
+                technical_retry=technical_retry, resource_pilot=False, maximum_physical_windows=limit,
+                technical_repeat_authorization=q.get('technical_repeat_authorization'),
                 runtime_fingerprint=runtime['runtime_fingerprint'], conditional_frequency_control=cold_control,
                 primary_result=q.get('primary_result')))
         deadline = time.monotonic()+86400
@@ -390,7 +404,8 @@ def run(controls, *, preflight=False):
             frequency_control_20000_eligible=corpus['frequency_hz'] == 2000 and not converged,
             frequency_decision_before_cal_or_test=True, calibration_or_test_executed=False,
             source_snapshot=file_record(snapshot_path), full_source_join_verified=True,
-            native_execution_attested_separately=True, technical_retry=False, scientific_trains=1,
+            native_execution_attested_separately=True, technical_retry=technical_retry, scientific_trains=1,
+            technical_repeat_authorization=q.get('technical_repeat_authorization'),
             native_resources=resource_records))
         del package, history, references, snapshots, physical; gc.collect()
         require(source_closure(sdk) == before, 'pilot_sdk_changed'); verify_runtime(runtime); monitor()

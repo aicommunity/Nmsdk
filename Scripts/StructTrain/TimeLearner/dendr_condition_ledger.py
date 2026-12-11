@@ -85,10 +85,39 @@ def closed(context,descriptor):
     return row
 
 
+def select_attempts(context,descriptors):
+    """Keep every failed predecessor; select only an authorized retry chain."""
+    if len(descriptors)==1:return descriptors[0],[]
+    from .dendr_technical_train_retry import validate
+    by_id={d['job_id']:d for d in descriptors};require(len(by_id)==len(descriptors),'condition_ledger_duplicate_job')
+    successors={}
+    for d in descriptors:
+        incoming=context.checked()/'incoming'/d['job_id'];q=load(incoming/'request.json')
+        if q.get('technical_retry') is not True:continue
+        require(hashlib.sha256((incoming/'request.json').read_bytes()).hexdigest()==d['request_sha256'],
+            'condition_ledger_retry_request_changed')
+        a=validate(incoming,q,context);previous=a['previous_job']
+        require(previous in by_id and by_id[previous]['state']=='failed' and previous not in successors,
+            'condition_ledger_retry_previous_not_unique_failed_attempt')
+        successors[previous]=d['job_id']
+    roots=set(by_id)-set(successors.values());require(len(roots)==1,'condition_ledger_unrelated_duplicate_Train')
+    current=roots.pop();history=[];seen=set()
+    while current in successors:
+        require(current not in seen,'condition_ledger_retry_cycle');seen.add(current)
+        old=by_id[current];history.append(dict(job_id=current,state=old['state'],failure=old.get('failure')))
+        current=successors[current]
+    require(len(seen)+1==len(descriptors),'condition_ledger_disconnected_retry_chain')
+    return by_id[current],history
+
 def build(sdk,context,state):
     matrix=load_matrix(sdk);conditions={c['id']:c for c in matrix};trains={};cals={}
     index_path=Path(sdk)/PREFIX/'method-matrix-source-v1/index.json';index_raw=index_path.read_bytes()
-    for descriptor in state['jobs'].values():
+    grouped={}
+    for d in state['jobs'].values():grouped.setdefault((d['phase'],d['condition_id'],d['frequency_hz']),[]).append(d)
+    for (group_phase,_,_),descriptors in grouped.items():
+        if group_phase=='Train':descriptor,previous_attempts=select_attempts(context,descriptors)
+        else:
+            require(len(descriptors)==1,'condition_ledger_duplicate_frequency_phase');descriptor=descriptors[0];previous_attempts=[]
         identity=descriptor['condition_id'];require(identity in conditions,'condition_ledger_foreign_condition')
         phase=descriptor['phase'];require(phase in ('Train','Cal'),'condition_ledger_unknown_phase')
         key=(identity,descriptor['frequency_hz']);target=trains if phase=='Train' else cals
@@ -100,6 +129,7 @@ def build(sdk,context,state):
         target[key]=closed(context,descriptor) if descriptor['state']=='complete' else dict(
             job_id=descriptor['job_id'],worker_host=descriptor['worker_host'],frequency_hz=descriptor['frequency_hz'],
             state=descriptor['state'],failure=descriptor.get('failure'),live_handle_rechecked_here=False)
+        if previous_attempts:target[key]['technical_previous_attempts']=previous_attempts
     rows=[]
     for identity,condition in conditions.items():
         primary=2000 if condition['receiver_capacity_f']==1e-9 else 20000;realizations=[]

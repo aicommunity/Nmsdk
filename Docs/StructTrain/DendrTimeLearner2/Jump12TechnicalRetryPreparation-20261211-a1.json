@@ -1,0 +1,47 @@
+{
+  "Test_authorized": false,
+  "actual_observer_qualification": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 425,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/dc/dc17cec6974469efc96ecd42af327dffc05f8c325981f1a14822e781dd26546c",
+    "schema_version": 3,
+    "sha256": "dc17cec6974469efc96ecd42af327dffc05f8c325981f1a14822e781dd26546c",
+    "study_id": "dendr-timelearner2"
+  },
+  "authorization": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 1860,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/0b/0bdfb41d0b2de4f061d3ad0c89518896eee1c9307ee11f048b38a2f850ecc9bc",
+    "schema_version": 3,
+    "sha256": "0bdfb41d0b2de4f061d3ad0c89518896eee1c9307ee11f048b38a2f850ecc9bc",
+    "study_id": "dendr-timelearner2"
+  },
+  "condition_id": "dtl2_branch_span25_c25pf_ns_canonical_b2048_f",
+  "dispatch_not_activated": true,
+  "frequency_hz": 20000,
+  "kind": "dendr_timelearner2_addressed_technical_Train_retry_preparation",
+  "method_conditions": 640,
+  "native_job_only_run_id_and_digest_changed": true,
+  "physical_inputs_unchanged": true,
+  "previous_job": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+  "primary_original_intent_preserved": true,
+  "recovery_audit": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 53956,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/f5/f57cdeeca2877de6d3343b62b9da88a16fd985b96fbc72e9f6695a30b3455cd1",
+    "schema_version": 3,
+    "sha256": "f57cdeeca2877de6d3343b62b9da88a16fd985b96fbc72e9f6695a30b3455cd1",
+    "study_id": "dendr-timelearner2"
+  },
+  "replacement_job": "retry-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-tech6-20261211-a1-elder",
+  "request_sha256": "18b5070f597b4f9fa70f44a3c0391c8d5f43380ec1dcc744e242f77cf25f162f",
+  "schema_version": 1,
+  "scientific_budgets_unchanged": true,
+  "scientific_operations_submitted": 0,
+  "technical_slot_planned": 6,
+  "technical_slots_consumed_before_launch": 5,
+  "worker_host": "Elder"
+}
