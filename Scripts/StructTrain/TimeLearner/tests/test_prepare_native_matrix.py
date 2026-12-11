@@ -125,7 +125,7 @@ class PrepareNativeMatrixTest(unittest.TestCase):
             environment = dict(os.environ)
             root = str(Path(__file__).resolve().parents[4])
             environment["PYTHONPATH"] = root + (os.pathsep+environment["PYTHONPATH"] if environment.get("PYTHONPATH") else "")
-            result = subprocess.run([sys.executable, "-m", "Scripts.StructTrain.TimeLearner", "prepare", str(spec),
+            result = subprocess.run([sys.executable, "-B", "-m", "Scripts.StructTrain.TimeLearner", "prepare", str(spec),
                                      "--output", str(output)], capture_output=True, text=True,
                                     cwd=temporary, env=environment)
             self.assertEqual(result.returncode, 0, result.stderr)
