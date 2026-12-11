@@ -33,17 +33,26 @@ def _spec(matrix, candidate, criterion):
             "criterion": {"id": "post_anchor_target_whole_window_foil_v1", **criterion}, "trials": trials}
 
 
-def render_calibration_transaction(source: Path, output: Path):
+def render_calibration_transaction(source: Path, output: Path, *, proof_source=None):
+    plotting_runtime()
+    from .recording_proofs import job_proof_source, combine_sources
+    with job_proof_source(source) as own:
+        return render_calibration_transaction_data(load(source), output, proof_source=combine_sources(proof_source, own))
+
+
+def render_calibration_transaction_data(report, output: Path, *, proof_source=None):
     # As for the other report entry points, backend/schema failures must occur
     # before any output directory is created.
     runtime = plotting_runtime()
-    report = load(source)
-    audit = audit_native_calibration_transaction(report)
+    audit = audit_native_calibration_transaction(report, proof_source=proof_source)
     jobs = [(f"candidate-{i:04d}", row["candidate"], row["matrix"])
             for i, row in enumerate(report["candidates"])]
     if report["status"] in {"calibrated", "confirmation_failed"}:
         candidate = report["candidates"][report["selected_index"]]["candidate"]
         jobs.append(("fresh-confirmation", candidate, report["confirmation"]))
+    from .recording_calibration import decode_calibration_matrix
+    jobs = [(name, candidate, decode_calibration_matrix(matrix, proof_source=proof_source))
+            for name, candidate, matrix in jobs]
     for _, candidate, matrix in jobs:
         spec = _spec(matrix, candidate, report["criterion"])
         scored = score_threshold_candidate(spec, matrix["observations"], candidate)

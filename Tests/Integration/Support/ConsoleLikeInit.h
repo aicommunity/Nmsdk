@@ -2,10 +2,8 @@
 #define NMSDK_TESTS_CONSOLE_LIKE_INIT_H
 
 #include "../../../Rdk/Deploy/Include/rdk.h"
-#include "../../../Rdk/Core/Application/UAppCore.h"
-#include "../../../Rdk/Core/Application/UEngineControl.h"
-#include "../../../Rdk/Core/Application/UServerTransportTcp.h"
-#include "../../../Rdk/Core/Application/UProjectDeployer.h"
+// Test clients use the result below. Application/dispatcher implementation
+// dependencies belong to ConsoleLikeInit.cpp, not every physics test unit.
 
 namespace NmsdkTests {
 

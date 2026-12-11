@@ -1,0 +1,21 @@
+{
+  "job_id": "Recording-PrivateQtSDK-20261211-f4",
+  "actor": "/home/user/Nmsdk-experiments/operators/recording-c4cee333-20261210-a1",
+  "actor_commit": "c4cee3334d8b94584146fc65088562cbd56c371a",
+  "controls": {
+    "driver.py": "e153dc10768b6e61f74a72229640ea0189590000cf5d4c330c63eced98b25712",
+    "packages.json": "3b9c70dd2edce136b4d4633815b6a72e7d252770815fd7f74afc3c46ebc2e8f0"
+  },
+  "tools": {
+    "/usr/bin/apt-get": "ccdbe7152bac903a2990a9688cf0ddbddda5bca9fac8bc362a6f2a831b6d202e",
+    "/usr/bin/dpkg-deb": "25ecb9e986bbbf6184f13617c2a31d8afc556d8b0fd5b764cd1eef506f9c9e73"
+  },
+  "scope": "Private Qt/GCC11 SDK extraction plus C++20 toolchain smoke only; no system package changes or physical simulation",
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  }
+}

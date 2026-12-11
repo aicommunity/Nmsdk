@@ -31,8 +31,8 @@ def _read_partial_probe(packet, trace):
         require(type(requested[name]) is str and bool(requested[name]), "missing_partial_probe_identity:"+name)
     observation = packet["observation"]
     spec = observation["specification"] if observation is not None else requested
-    with trace.open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.reader(stream))
+    from .trace_io import probe_rows
+    rows = list(probe_rows(trace, packet))
     require(not rows or (len(rows[0]) >= 2 and rows[0] == ["time", "stimulus"]+
             [f"soma{i}" for i in range(len(rows[0])-2)]), "unknown_partial_trace_schema")
     require(not rows or all(len(row) == len(rows[0]) for row in rows[1:]), "ragged_partial_trace")

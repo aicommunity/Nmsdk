@@ -1,0 +1,1388 @@
+{
+  "kind": "recording_data4_restore_validation",
+  "schema_version": 1,
+  "jobs": [
+    "Recording-RecordedData4-20261211-f1",
+    "Recording-RecordedData4Plots-20261211-p3"
+  ],
+  "scope": "Four actual Calibration RunManifest6 executions, Data4 publication/readback, independent restore and reanalysis; representative visual review",
+  "linux_attempt": {
+    "execution": "failed",
+    "successful_phases": [
+      "publication",
+      "readback",
+      "restore",
+      "four manifest audits"
+    ],
+    "failure": "matplotlib unavailable in isolated Linux Python; original failure retained"
+  },
+  "windows_result": {
+    "kind": "recorded_data4_windows_reanalysis",
+    "schema_version": 1,
+    "execution": "completed",
+    "restore": {
+      "kind": "timelearner_native_bundle_restoration",
+      "schema_version": 1,
+      "archive_sha256": "bd6f22a7fbf90221d78e0ab150a11f17df00365d07d47567bfb79655aaa46386",
+      "archive_members_verified": 290,
+      "retained_regular_files": 290,
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "omitted_redundant_aliases": [],
+      "source_archive_modified": false,
+      "native_execution_attested": false,
+      "scientific_verdict": null,
+      "filesystem_links_restored": 0,
+      "original_absolute_link_targets_translated": 0,
+      "original_link_records_preserved": true,
+      "external_objects_materialized": 0,
+      "external_materialized_bytes": 0,
+      "directory_links_restored": 0,
+      "directory_links_not_restored": 0
+    },
+    "source_Data4_refs": {
+      "primary.tar.xz": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/bd/bd6f22a7fbf90221d78e0ab150a11f17df00365d07d47567bfb79655aaa46386",
+        "sha256": "bd6f22a7fbf90221d78e0ab150a11f17df00365d07d47567bfb79655aaa46386",
+        "bytes": 1132940
+      },
+      "bundle.json": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/e7/e7baced71d203fb34bed0bc2f872b50fd74de3bbea27ec0350b4d6464e9eafe2",
+        "sha256": "e7baced71d203fb34bed0bc2f872b50fd74de3bbea27ec0350b4d6464e9eafe2",
+        "bytes": 60680
+      },
+      "result.json": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 1,
+        "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+        "object": "objects/sha256/b3/b36506bbe47879b1ae8a492932193ff47523849938cb1cdae2febac4e45da359",
+        "sha256": "b36506bbe47879b1ae8a492932193ff47523849938cb1cdae2febac4e45da359",
+        "bytes": 2482
+      }
+    },
+    "run_manifests": 4,
+    "audits": {
+      "Branch-legacy": {
+        "run_evidence_consistent": true,
+        "full_grid_model_binding_verified": true,
+        "native_execution_verified": false,
+        "independent_partition_verified": false,
+        "evaluation_verdict": null
+      },
+      "Branch-nmrec": {
+        "run_evidence_consistent": true,
+        "full_grid_model_binding_verified": true,
+        "native_execution_verified": false,
+        "independent_partition_verified": false,
+        "evaluation_verdict": null
+      },
+      "Classic-legacy": {
+        "run_evidence_consistent": true,
+        "full_grid_model_binding_verified": true,
+        "native_execution_verified": false,
+        "independent_partition_verified": false,
+        "evaluation_verdict": null
+      },
+      "Classic-nmrec": {
+        "run_evidence_consistent": true,
+        "full_grid_model_binding_verified": true,
+        "native_execution_verified": false,
+        "independent_partition_verified": false,
+        "evaluation_verdict": null
+      }
+    },
+    "python_reader_digests": [
+      {
+        "model": "Branch-nmrec",
+        "samples": 1404,
+        "trials": 4,
+        "sha256_samples": "ece72f781ab1b0e89254c543275caf533cb5e0db6dedd0ca64b756cca4bcd501",
+        "matches_cpp_capture": true
+      },
+      {
+        "model": "Classic-nmrec",
+        "samples": 1404,
+        "trials": 4,
+        "sha256_samples": "3cad73a8791968d81830db6e8669f4c22c3bc34b74438f86f8822c0c1098bdda",
+        "matches_cpp_capture": true
+      }
+    ],
+    "plots": [
+      {
+        "model": "Branch-nmrec",
+        "result": {
+          "kind": "timelearner_calibration_transaction_visual_report",
+          "status": "diagnostic",
+          "completed_matrices": 2,
+          "trial_soma_pairs": 4,
+          "files": 322,
+          "evaluation_verdict": null,
+          "source_primary_checked": true,
+          "run_evidence_consistent": true
+        },
+        "images": [
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\series-soma-001\\series-overview.png",
+            "sha256": "af4b4cc1b56241810b21ebec6631bf6cc3f5465169e95b44e3a4bde4f790d5bf",
+            "size": 142808
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\measured-peak-00098-detail.png",
+            "sha256": "238859d56281627e1e2e0f54d54d2ca44e58b8bdfd80f86a72b346beeb59ea80",
+            "size": 129838
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\overview.png",
+            "sha256": "a694a24f7644170d38ef6f089f7b3fd04e849d33bba620d4af9d559cdca57c32",
+            "size": 118791
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\measured-peak-00098-detail.png",
+            "sha256": "5e9ef74fabe0e8643248503a6e5c52c97129845b46871d6350c607626a2da106",
+            "size": 132854
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\overview.png",
+            "sha256": "4b0b54221ef95e78ca2288c75c8b170d9796c6782c3b724e6bdfe3a8b7960e21",
+            "size": 136996
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\zoom-001.png",
+            "sha256": "afa45f541cca4b0129eb3239aeaa9fc988d8830f36d3994646f9e8ab1830ca36",
+            "size": 138619
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\zoom-002.png",
+            "sha256": "481a2393be571d014b7cacad77babf1bbf51574d7f69f08ad37614d480595b09",
+            "size": 114891
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\zoom-001.png",
+            "sha256": "dddc80d7ff535da6f2f813e69552ef37f0be3824215bb44e767e4355b5b94624",
+            "size": 112410
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\zoom-002.png",
+            "sha256": "05c6257c5afecdd0b276e4c9e9769e30a663f4603f28b78509d7b82ab9f61956",
+            "size": 111461
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-soma-001\\overview.png",
+            "sha256": "d8756ab240a63e8f0ef7e327fbb712adec585b61da5f3234e902d0fd7ff44682",
+            "size": 128642
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-soma-001\\zoom-001.png",
+            "sha256": "bfe77ea9dd19a1fdf8d8c233b259355459fe3f904bd28e16b9bb865673e5ba7f",
+            "size": 123587
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-soma-001\\zoom-002.png",
+            "sha256": "434220cc500c90f434da7db50790e0836e43d8d876249882965d802e4fd5b548",
+            "size": 111753
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\measured-peak-00535-detail.png",
+            "sha256": "2bfe8d42526013bb47fa45ee9cc6eef283e4d3a98c1e768f1473ebc26a909719",
+            "size": 132373
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\overview-detail.png",
+            "sha256": "d8c34dc3ab7abe5bedfa91d6a20540c2418181d5bfee7d91f3f3b7a6f1fbb53d",
+            "size": 126523
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\overview.png",
+            "sha256": "a7be74fb5a1610888e8ab029d237cf816e024ad9c4cd5dce057cfd1c20b511ec",
+            "size": 100738
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\measured-peak-00535-detail.png",
+            "sha256": "06ad22b63d97eee6bd352a4402723eeb10c0cbfb2bb410a982cd43521a081e4f",
+            "size": 141497
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\overview.png",
+            "sha256": "3660eefa3e65560ed72625da8a571b7e6cd0b97077d88a9cb4b45860ab97b90a",
+            "size": 132920
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-001.png",
+            "sha256": "4b49d332e984ee28ad34939b7ba958d88b25b459035983d45fc667de3c289a98",
+            "size": 131506
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-002.png",
+            "sha256": "959ecfe3665c5f2267d6cf7cd32147025a2b247b4bd8d53315041272ddfaaf59",
+            "size": 121222
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-003-detail.png",
+            "sha256": "42127dd739c793f0c0c6123914460f09ef125dd90a303e95ae52fea01b06f8b0",
+            "size": 134194
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-003.png",
+            "sha256": "b8abded5f7f79b56fbb333eac1f2f13c62f53bf8bb40af6e24b633861550af0b",
+            "size": 113677
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-004-detail.png",
+            "sha256": "4adbd8b8e70fa983eadc244683d28d39a05420f1f293eece045f4ce1916f0cbb",
+            "size": 130889
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-004.png",
+            "sha256": "582b525a08c1084c96c12204c6ea9151fe33629ccd667027f532b46cfe869e2f",
+            "size": 111823
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-005-detail.png",
+            "sha256": "49c9f1d8f72bc50cf86c3a9061ec53ac6ad2641854926f2ae23d4e5e67fbb5c7",
+            "size": 120899
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-005.png",
+            "sha256": "84ba8f9a9ecfdb1f4886e24be37ea4d6f19cfd10167621bfb8801ee8d1b1f7ea",
+            "size": 112603
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-006.png",
+            "sha256": "f0e4c4486c8d8a90be872aaebd12554f0c2334b5979ca3a1bcfa51bff120e66a",
+            "size": 129657
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-001-detail.png",
+            "sha256": "aafce370d66088c1bc96806e05d502f3be31c85df4c25814c6217ca16b3caf9d",
+            "size": 125322
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-001.png",
+            "sha256": "b11e096d3b013389ec125c8221ddbf25c87124075c0e435fb0fb09ac7ebca07f",
+            "size": 100920
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-002-detail.png",
+            "sha256": "4c301056895fa3befb87de6ed4ea94991128a86063bcb6171a79abe64e496907",
+            "size": 121307
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-002.png",
+            "sha256": "f98db6b446f23028f656e242fbdd636b2ffe4cfbf9317e9842d28829bb2020b7",
+            "size": 98707
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-003-detail.png",
+            "sha256": "ca90a35b1751ebb67888f8e8c923a43781b029dc68d1392ef22e2b51f7b788ae",
+            "size": 124890
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-003.png",
+            "sha256": "a26dfd7772ac29bf6a4c87e3b4acfe61a48a3f698500591048d39c61a1b36c3f",
+            "size": 97812
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-004-detail.png",
+            "sha256": "9f2362a429604830143f3fa23666569ded4f85f063737df5a54a360ed32e725a",
+            "size": 121641
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-004.png",
+            "sha256": "691ea828e2aafab8af8b2107800e0bb9641ac92aabd12a89947c0e17479e85aa",
+            "size": 97032
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-005-detail.png",
+            "sha256": "9889a12f28a41b654e2ab6976fcec5a6079b8e25910c5f393e42e7f0aceac42a",
+            "size": 111747
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-005.png",
+            "sha256": "7481ecb94babba7db0c80eb153de0f40979ac62105d37f347587ea0a53289870",
+            "size": 98247
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-006-detail.png",
+            "sha256": "10ef57d7053fc0bbeb6ad99bd3be74626782589dc572e5ad654de840be0800b8",
+            "size": 122771
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\zoom-006.png",
+            "sha256": "c8c3ae98d0a14a6f56d111a01e990b5d726c2153181706c18862571d79c4263d",
+            "size": 102280
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\overview.png",
+            "sha256": "aa59aa3b1aeb15557105ea2748224042cfee466965f23dcb09e7c9a0cc554d0b",
+            "size": 117386
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-001.png",
+            "sha256": "1d5dd08acdf93756870d242dc56a69d8d6b7bd65aab798490f0ae59ced3a4ce0",
+            "size": 116134
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-002.png",
+            "sha256": "cca24de6e6f2552e146eff24beeb469580b33f63bccd8e80e2c16a681f618c26",
+            "size": 104755
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-003-detail.png",
+            "sha256": "9fef8afc321fde7a56edc6251d4efcfd703fbe8fbbc3d4e20a8b5afda649ba23",
+            "size": 106249
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-003.png",
+            "sha256": "e1c85512f83b4a220192f522f435a89da1dfb35bd3be72b9b42fad4a5b412593",
+            "size": 97865
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-004-detail.png",
+            "sha256": "7a8107079b1e9dd86c7434cc32a3858afef593c0529089d43d672dfd82947bf5",
+            "size": 111219
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-004.png",
+            "sha256": "809c8da95640a47892a98b8344cbbde78f620d50023c786767d3fdcce255b239",
+            "size": 95927
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-005-detail.png",
+            "sha256": "abd5176b0cffa768294eb6bef2ee08dcfbad53282284e5d935373d18f18b8764",
+            "size": 100533
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-005.png",
+            "sha256": "1b9bc2e5f060ab89694604ad712b27fed97d19bf020568e7d2e4350cb17a56fb",
+            "size": 97076
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-soma-001\\zoom-006.png",
+            "sha256": "94a7553f3aabbdd5d61c279eb9773f8bef9fde9740d0f51ed59343569fb99ca3",
+            "size": 114608
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\series-soma-001\\series-overview.png",
+            "sha256": "8ba911bbab9c9172351385d92a12933cbac01c4420460f322087de001c93de58",
+            "size": 143487
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-lt-decision\\measured-peak-00098-detail.png",
+            "sha256": "d70ccddfafd447482d0a3d94bd2c686bea6a24f275c5c94e2562c0d4ba708dca",
+            "size": 130880
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-lt-decision\\overview.png",
+            "sha256": "9b92d51b0cdfe27bc8caeda1f0b932f6c3fe6559ff05874f52d26f65107f9a1a",
+            "size": 119747
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-lt-decision\\positive-lobe-detail\\measured-peak-00098-detail.png",
+            "sha256": "fa5c55c4ae758645587af3d90ba26c65467a12780fecc93e470f5a3c661ab22b",
+            "size": 133920
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-lt-decision\\positive-lobe-detail\\overview.png",
+            "sha256": "422dc78ced54fd4e1d8b83a74fdce64ff104a0b2017573dbb098639a9154798d",
+            "size": 137885
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-lt-decision\\positive-lobe-detail\\zoom-001.png",
+            "sha256": "3266e856ab797dd89d17ed90c5ec989c7b59a193e2c00a61e583399562162aaf",
+            "size": 139896
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-lt-decision\\positive-lobe-detail\\zoom-002.png",
+            "sha256": "ab3d0abf5af74d383d5d2cf2cbe2154c089eb0c6ad1b54546d692e8041777f37",
+            "size": 113857
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-lt-decision\\zoom-001.png",
+            "sha256": "3973c2283676d2c847a44f996cbb9c6040219bca7048d3bff772e3374498ab10",
+            "size": 113692
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-lt-decision\\zoom-002.png",
+            "sha256": "8748f17c23d7ed720a8b6dfb10bc6b16ef3fc80c759e76ce72dcab4045f0f3a2",
+            "size": 110323
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-soma-001\\overview.png",
+            "sha256": "6720098666fd081cd9d141dba9aafedca0c3f34a27ed657561af826e41666e87",
+            "size": 129547
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-soma-001\\zoom-001.png",
+            "sha256": "e73d041d98644f44e9354d6444ef1779dfafa2b9c6aed1c04db5861d59595c9a",
+            "size": 124840
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0000-soma-001\\zoom-002.png",
+            "sha256": "bda527d9fcc67a59802278201bc19b1514d2c41116580d2eee93d041f4e19783",
+            "size": 110798
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\measured-peak-00535-detail.png",
+            "sha256": "8da56273d8e6952c007d77ac2ec8d97f3a5d1355eedd6aaf826548dee4c6d912",
+            "size": 132802
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\overview-detail.png",
+            "sha256": "a2676e6a65a99a41e0c776bed3358e827b5a35232adf09c6be32d5a44482b47e",
+            "size": 126737
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\overview.png",
+            "sha256": "9342b22371ab498981de3cb7bd071f2e6a0fa3ea8165ed8b3a1dc3228cbbd3b8",
+            "size": 100969
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\measured-peak-00535-detail.png",
+            "sha256": "2fbc44beb607f1992541deafb75b465f962b8980b30c315b79c1bcdca94803ae",
+            "size": 141905
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\overview.png",
+            "sha256": "de2b1e1d14343b431b31d950378b5b59059ab81bde81875d2b156b8b64b56d56",
+            "size": 133143
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-001.png",
+            "sha256": "66584f1253d8045976544da6792c0d627706255a0bfa25a63d3a1111d0b24f06",
+            "size": 131302
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-002.png",
+            "sha256": "5860be82841a4ef27d6a8b3d54fc9ea03891a9e2628bfdfad93c5b115fcaa172",
+            "size": 122289
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-003-detail.png",
+            "sha256": "b5fe50d138f7f72f3f3ad18d2933c4b16b1ec5d811b91c2c4fe7413be2df8ac6",
+            "size": 134721
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-003.png",
+            "sha256": "dfc9861eeb305e6cd4df9ae68567b85de4290664a3352dcf0bcb0334c6f2428c",
+            "size": 113774
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-004-detail.png",
+            "sha256": "6868125dd5a884634c675e66b18b7d6150454d13e86731749a07c3559509c9c3",
+            "size": 131972
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-004.png",
+            "sha256": "5e7b15ca379752d88587d0526a29bb3f340080d6dfccd5d9b7db8529a45f10f7",
+            "size": 112616
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-005-detail.png",
+            "sha256": "e2efc2b009aa0256f5e4db16d5b740ee9a55020c0881b666ab32ec30020013ca",
+            "size": 113079
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-005.png",
+            "sha256": "399ac582bc6b3d901ae86f993e5457d84ae7363b131bf93d83831bdf1dcd8d08",
+            "size": 112655
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-006.png",
+            "sha256": "51946a478499497b03de599f21124bceb2eea55420cb0b8218c583de39b3568b",
+            "size": 130490
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-001-detail.png",
+            "sha256": "c58e874657b4ae0cc272e14513dda71578f665bf07f65cddd947c1be050ced35",
+            "size": 125173
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-001.png",
+            "sha256": "04520fefc9024156fa60aca1173ba9f635e717298c5906f5e80cebae2dd3fe29",
+            "size": 100638
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-002-detail.png",
+            "sha256": "9e8323243c51405842d22f6b88610d363e7276eb0f9342fb2b81f69133fd4dc5",
+            "size": 122476
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-002.png",
+            "sha256": "82cbb0f643413e89cc53b10cb6392af74a1cdccba7f17cd827d369d7bc14d8d7",
+            "size": 99456
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-003-detail.png",
+            "sha256": "94f9a7380e62cfc418af007debaab12c8896a75a579e47830c4b2e5a28ea835f",
+            "size": 125444
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-003.png",
+            "sha256": "caf819bf05e61503232cee5b855dca44793ba87aef2f7915b0b20dce4697cd5b",
+            "size": 97892
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-004-detail.png",
+            "sha256": "d9253d7e6574c1d32bdfba985d54a09e60b8983bc2097f9cba7b678d4f9d822e",
+            "size": 122654
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-004.png",
+            "sha256": "f43d1b697541fa94c60e40c089352b8e167689d5c263a45af1c9e9f1755bca46",
+            "size": 97811
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-005-detail.png",
+            "sha256": "68a822d9a4aa16d081a986d88e59bd445cbe5c9378cacfabfe4120dd154bdfc2",
+            "size": 103783
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-005.png",
+            "sha256": "6c85cf57b2792bffd4495df122fe7c32c9780c8766fa461ee42fcda8d9009f57",
+            "size": 98251
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-006-detail.png",
+            "sha256": "b4f950c16199690ef346948794db1ac90f7148a25eb9066daa5754e882819e96",
+            "size": 123650
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-lt-decision\\zoom-006.png",
+            "sha256": "c967257dda5ad7864ffbd6a2f2de194fbd6c29d8c672e275167d2dcd64c03d89",
+            "size": 103094
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\overview.png",
+            "sha256": "6d5fcfcbe874e30623315100e22707f4f3d541ccc3b781f35899131c0b5b15b9",
+            "size": 117577
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-001.png",
+            "sha256": "df284e1e2490db59301251e1899cfd383f3cb2e4ba5842818e850961c93c4a3f",
+            "size": 115981
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-002.png",
+            "sha256": "e5330542b25a1bce82205afb650c6849834f571804bcd9ea07109f04cba4ce87",
+            "size": 105748
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-003-detail.png",
+            "sha256": "d86bada776c3c112c4b93386a4237bf3669c70b5a5ef0419c778ed025cc9cc03",
+            "size": 106639
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-003.png",
+            "sha256": "90850d048211853b650ccbd666b3739579f5ba0c47286cd87423b97764c95b29",
+            "size": 97946
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-004-detail.png",
+            "sha256": "200c4831628e89f3fcd019bcb6d9c124d946cbaef11ea3c3692d6537290023ae",
+            "size": 112321
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-004.png",
+            "sha256": "c917c7d1fe9088b88a375070a5b6ab8cb87597cd73065e3f0eccacbd9f2fd91a",
+            "size": 96743
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-005-detail.png",
+            "sha256": "acd7c49dcb64d76bee47414ae3bd7c3cd8633bb2d2acbde62d5b19259ae83fdd",
+            "size": 108198
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-005.png",
+            "sha256": "c0ce473cea38ca5656c376f554fc84faf47492f8f11ef624c1e5eb9f7fc293fc",
+            "size": 97087
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\trial-0001-soma-001\\zoom-006.png",
+            "sha256": "34fe22d315dd02efa12f4616107fea24034d4b39b7f15cf6ffa4ae88c6b0049f",
+            "size": 115339
+          }
+        ],
+        "visual_acceptance_complete": false
+      },
+      {
+        "model": "Classic-nmrec",
+        "result": {
+          "kind": "timelearner_calibration_transaction_visual_report",
+          "status": "diagnostic",
+          "completed_matrices": 2,
+          "trial_soma_pairs": 8,
+          "files": 418,
+          "evaluation_verdict": null,
+          "source_primary_checked": true,
+          "run_evidence_consistent": true
+        },
+        "images": [
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\series-soma-001\\series-overview.png",
+            "sha256": "d4def48140b734c407e217682cd9cb6a37477ff2df62744e2707fe57c4f1a834",
+            "size": 141889
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\series-soma-002\\series-overview.png",
+            "sha256": "5ee8ce9aa3e72f00265e6197fafd0fe2b7a9e2ea06ff8eddc63905a2b21c15fc",
+            "size": 144223
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\measured-peak-00098-detail.png",
+            "sha256": "65ac4d4eee2af494356cfbe4e71661d117dcdb33029dbcd6780430561728f019",
+            "size": 128961
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\overview.png",
+            "sha256": "fb1058fb9f65880797ff34d59b727f847099a45fa96fe0db9a418f2cddb33f41",
+            "size": 117935
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\measured-peak-00098-detail.png",
+            "sha256": "b95590bd44934ae80cdb5ca0d09a35091b7212f2702de7d0862f59fa557feeea",
+            "size": 131159
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\overview.png",
+            "sha256": "fccc896d2134a39692b02a77ede3eba3bbce7e66e16f9bb2c12980311804c4fa",
+            "size": 135554
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\zoom-001.png",
+            "sha256": "1b9764742ab0708755482d2556ca627e1420210b9941a085181f6a0bb62a4a1a",
+            "size": 137310
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\zoom-002.png",
+            "sha256": "007c34bfe11f2298cc990704f9dc7437c9a5853971272633aae04b5be129f4e6",
+            "size": 114201
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\zoom-001.png",
+            "sha256": "3351235e2aba832292c98443524e9338786fbac77d0fce5d4ad692e1f6c0ccb6",
+            "size": 111720
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\zoom-002.png",
+            "sha256": "c7ae8034fc1ce0ba167175a2c1ccd9d863cfe56222e96faf2dacf9e9994ee634",
+            "size": 110996
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-soma-001\\overview.png",
+            "sha256": "2d638be0bbe63e545a633e0535a3a7d5480ad5c1d8874c3b9e649ab1f81f4e14",
+            "size": 126669
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-soma-001\\zoom-001.png",
+            "sha256": "43eaf42445a05d6539308cab40be37bd00dda8a76861eb83533b76103fbe06db",
+            "size": 120983
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-soma-001\\zoom-002-detail.png",
+            "sha256": "dff8e3229d1493fe4487276d54d38de4ff95fcc902c180e85c3c2c7799e43a67",
+            "size": 130340
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-soma-001\\zoom-002.png",
+            "sha256": "72e439dd1eb5943223fea555890b31c05986f7a7194323ec59ea252db2dd6da9",
+            "size": 109745
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-soma-002\\overview.png",
+            "sha256": "e6812abb51171e8083fedad2f13904d1e6d619217b2a7a72f319aa1ff9039195",
+            "size": 131995
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-soma-002\\zoom-001.png",
+            "sha256": "28bd21de17b715a7de690c59c04cfa9ab6fc3c408471189e5bd57c8d1ee84e37",
+            "size": 126226
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-soma-002\\zoom-002.png",
+            "sha256": "2e8ab8bcca4d5e42a13a3a4c38593909437bca113cd240d6598a35c7237160c8",
+            "size": 115100
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\measured-peak-00535-detail.png",
+            "sha256": "51c442df6d4ba352e4c3551184800044f52e283371554846aae2dbf427bd4c36",
+            "size": 129947
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\overview-detail.png",
+            "sha256": "2e355ecd92eed8b6533acff204d063970503054a01b2c6fe036ec13474225c06",
+            "size": 125169
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\overview.png",
+            "sha256": "079c4b2924a7963205ceaa01ded119bdddfd4575fa0c7b1044c5816ca3b7c0d1",
+            "size": 99646
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\measured-peak-00535-detail.png",
+            "sha256": "58d44581f02bd1cd106ed4775e0a47feb8b495b89b7edd2b387efbd1b94f3c5e",
+            "size": 139258
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\overview.png",
+            "sha256": "3323d1dab001e1c15387af7ea665a78f7ca74c35c8f65e29855ec7288c1076b9",
+            "size": 131942
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-001.png",
+            "sha256": "37e0c8c1dc514a71ca2859c9ac80b8d513fdefadc2089b18771c2da0c934a450",
+            "size": 130478
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-002.png",
+            "sha256": "d2363af56fb71511ad33deaa273efaa3d6851309c1638ac515a28d86fa6f2621",
+            "size": 120432
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-003-detail.png",
+            "sha256": "c8eeb74f990db8e7b16c2c515ed53d2d458a6b95d1943ffff4658b463ddb3fb9",
+            "size": 123354
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-003.png",
+            "sha256": "874f569031988b2d65bd778899d0c27268a257db74647fa776849a088d1d40a5",
+            "size": 112710
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-004-detail.png",
+            "sha256": "b4597b94824d3c0f225357de4e398332ad387295335b6db6c7a2542162f24e97",
+            "size": 123243
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-004.png",
+            "sha256": "81696cc55dabab46a96441cf8fecdab93a037e90e4c134d368a41fcdb91cdb2e",
+            "size": 111268
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-005-detail.png",
+            "sha256": "f0c50719d940dad75961bc2e7cb6c7a59f9e7eb20812d2574907f65c790c6c21",
+            "size": 108274
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-005.png",
+            "sha256": "ad28856d670590dde5fdcb7cc58cdce4c7fd45ff5fb38e9f9f7a3ee4976fbd32",
+            "size": 111447
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-006.png",
+            "sha256": "bc8c50ddd3160ae1e2610b2ba82e3ac86ed86e0fba96d8a77796e71ccf5c9b39",
+            "size": 128555
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-001-detail.png",
+            "sha256": "91599b367972f9dac8369ba1fc1441e4493e469988a91d715377d6a672093eb8",
+            "size": 123937
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-001.png",
+            "sha256": "57ba1df9785c0f0c68a59e523ba6f2336e34736e0a3a5c6d5038d213ca91f528",
+            "size": 100370
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-002-detail.png",
+            "sha256": "39b89015327ea84ae3b1b17d45709b3d3516be8c3157b09e73efaffeac3eecf2",
+            "size": 121236
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-002.png",
+            "sha256": "1b4969586efb3e7ca91e2ae335dbe712c1e2262c431826932bd7fd025f9514f9",
+            "size": 98644
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-003-detail.png",
+            "sha256": "1f8ce506bf0a7f5d32482c9c47fa38e4797356a3040147bffca5b6e7377a0739",
+            "size": 114052
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-003.png",
+            "sha256": "319351b978311d70d1529d5f945550e34f3db63741dcccf58a032399753ce1c5",
+            "size": 97022
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-004-detail.png",
+            "sha256": "ebda8969a71ea29245b067ad1a5a198885434c302804d3bfed743596cbae39d3",
+            "size": 113856
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-004.png",
+            "sha256": "a18a8181b626c8cf0f5a553043f7b5dc25f2f95a3aa4051b2e538e67c33b26bd",
+            "size": 96694
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-005-detail.png",
+            "sha256": "6a282610092a32355b6669d1486ca74b3d63994de6a6bdbe0be0663e9d33d958",
+            "size": 98874
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-005.png",
+            "sha256": "9be98a36d009492fabe2de1ac07307e03de9dd0746ff12aec7ffe7d9a691e401",
+            "size": 97547
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-006-detail.png",
+            "sha256": "03877f45ff794d3c1053129a28381ef9e5cb0ba3773e81ae151e914977086a40",
+            "size": 121224
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-lt-decision\\zoom-006.png",
+            "sha256": "a10fd6a32e3adb8ffc6292dae1858e38bf584e2073492f83e3454c1bfd1b4cbe",
+            "size": 101063
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\overview.png",
+            "sha256": "c44c82e88eb4c54d656b2fc95ce68d3ff890237fe7dc229ca83314cecec112b2",
+            "size": 117171
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-001.png",
+            "sha256": "4331b02c3047073ca10127b0aae7964afafb561ed6d5be7d9db5bf92a008b82c",
+            "size": 115032
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-002.png",
+            "sha256": "9c314da48d8262dbf1eac229ec6011deadd844a501cf60caded8494c6c0f30c1",
+            "size": 106848
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-003-detail.png",
+            "sha256": "d467f7b3bdc8891e39c2310842b8a682bfe689d16b29024bde783d1cc0817477",
+            "size": 107570
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-003.png",
+            "sha256": "80c7f07d7cb6951f7816ae0c0f358e71d40d1b3634efec7dcf66e03f1c2fc0b1",
+            "size": 97875
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-004-detail.png",
+            "sha256": "749ed6221c124e971013127bc712e765dfcbb978e81f60b1bdd4b6942f11f07e",
+            "size": 110400
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-004.png",
+            "sha256": "cafb65b5c0ec1082de37c75667d7f7d95b9776ba117632c7df20643b1e21bfba",
+            "size": 96313
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-005-detail.png",
+            "sha256": "a2a723e84c681fa3a9f3b88a38b67df3e7af57e4d1e110f83a9f98895378b833",
+            "size": 88476
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-005.png",
+            "sha256": "eb02683a6e84b23bece98ea5323e568ed553381a3aa0dc3b3f706f240f4f8ed4",
+            "size": 96652
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-001\\zoom-006.png",
+            "sha256": "bd14c5e88b78fe249317ae9fd40d9cdc906870d5e8cefb08ac9437919e682d6a",
+            "size": 113112
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\overview.png",
+            "sha256": "d706ef94b5123d1042b135c7f9dfb0cfe27f0b082d6dfa131b1a07b8c1818809",
+            "size": 116328
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-001.png",
+            "sha256": "c4fa370a34f9a5c3f865fa4a63ba24a4040e734d7f893f263d5d3ad56b41f1ce",
+            "size": 116900
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-002-detail.png",
+            "sha256": "f18b536b3871f96748273ecfb1376312731e0cecea826e17cbc145b9cd6f9ecf",
+            "size": 113827
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-002.png",
+            "sha256": "54db1dc9b7bce79c034bc9901e8c02f51546e6f34f4b08a850b2612db26c0dae",
+            "size": 100166
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-003-detail.png",
+            "sha256": "f9078ffb8528affa1e1612e6f8990dab8a02ec72b9e52b4febe6ec4fb3240822",
+            "size": 110228
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-003.png",
+            "sha256": "d561d8c769442cd251ed401cd06f3903196494cc935b47d0ed3cd8291bc4358d",
+            "size": 95139
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-004-detail.png",
+            "sha256": "29314c95ab3d99ac030fc475eb1bea4264404550d4e79aae52a1bba444b51a1f",
+            "size": 109839
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-004.png",
+            "sha256": "f84f14d7004b116a05f1a5ca1f42e02ad7c5d45866a23dd38ab2ba7ddceb809a",
+            "size": 94452
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-005-detail.png",
+            "sha256": "eb664dc239babee8e441d971ebb1f776f13e74be03e580507df4eaa06ebaaf95",
+            "size": 98139
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-005.png",
+            "sha256": "f5bec00eab5acaaf3c4b0a82d74d44357c4ff5c9c5db8f87ecf583351ed6fe8f",
+            "size": 95097
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0001-soma-002\\zoom-006.png",
+            "sha256": "c1d33d96f9adb88d08c547aa22ca544176af8cd10f99a0a023640b3172ec357e",
+            "size": 117121
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\series-soma-001\\series-overview.png",
+            "sha256": "e88bcf2d5942b5c48ecbd67e476e9bb72b06a57f3b2edfd9d31c001095c7fde0",
+            "size": 142654
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\series-soma-002\\series-overview.png",
+            "sha256": "3352a32198bd9f8dcd654a151961faf3073f6807664cc2a917dd84fd70f5295e",
+            "size": 144971
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-lt-decision\\measured-peak-00098-detail.png",
+            "sha256": "708f66d2bdd3994fcb7a0606ec09ff00b880c457067472bf5ffcaa6d57ebafef",
+            "size": 130055
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-lt-decision\\overview.png",
+            "sha256": "6adb6743e38bf912cb2802cab37b0562a35f46d39d23068dad8119463f907a92",
+            "size": 118868
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-lt-decision\\positive-lobe-detail\\measured-peak-00098-detail.png",
+            "sha256": "e2301c0be1f8a9bd99742294b365dec06778daab16092eb4a6944e79edd0425d",
+            "size": 132202
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-lt-decision\\positive-lobe-detail\\overview.png",
+            "sha256": "22135719a88f380042895e2d01a9118fb1e05216ae1b131375f413ea267ed939",
+            "size": 136439
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-lt-decision\\positive-lobe-detail\\zoom-001.png",
+            "sha256": "6290df0574ffc761f3548d0f57e397ac7f9db2d94e5bb229d99469ec7be6e948",
+            "size": 138663
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-lt-decision\\positive-lobe-detail\\zoom-002.png",
+            "sha256": "b03dfe27f735416d5aedd79020d996d8e28d79c9f74c5b711bc71d1132786648",
+            "size": 113221
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-lt-decision\\zoom-001.png",
+            "sha256": "cf03246e5457cd367b60438ecb49a57ace446424ed11864cbb794795cb711979",
+            "size": 112999
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-lt-decision\\zoom-002.png",
+            "sha256": "5cc49f5d4a7eb7cef4153d0e2b4697da1f540fcd27474265b242fb007753c417",
+            "size": 109942
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-soma-001\\overview.png",
+            "sha256": "47491fd60d2c209498e45a5799661d768e79aaa51557b5d02dd899e87522316b",
+            "size": 127626
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-soma-001\\zoom-001.png",
+            "sha256": "7483162477d6ef83951aecfdea099bedc853e73fb4206b72a993a9d78061916c",
+            "size": 122227
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-soma-001\\zoom-002-detail.png",
+            "sha256": "2c5f11f8feb43fd85df6342cc3e678027fa3bc92f07a7bd7308908de9f86f269",
+            "size": 129407
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-soma-001\\zoom-002.png",
+            "sha256": "ab47c0f7cb067ffedab7d247a9ad06521652180b2ac1b4e8bd231231848e8a38",
+            "size": 108792
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-soma-002\\overview.png",
+            "sha256": "6e6370f9a721f04ebec6b4c1cd0da90782eda30553cca8a41492e21ae62aede8",
+            "size": 132900
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-soma-002\\zoom-001.png",
+            "sha256": "9d962fda396947c676f23fb99748098f4bafb0a12a9d4a388595df3aedd6c565",
+            "size": 127514
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0000-soma-002\\zoom-002.png",
+            "sha256": "a5338f8ae36c8efb042b6e29e1b2569d7d014bc50f75211adf664df97bbfc3f3",
+            "size": 114122
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\measured-peak-00535-detail.png",
+            "sha256": "8fb619bd009684be5b22f4847def4f69005da42823632cb8c602ecf5553638aa",
+            "size": 130453
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\overview-detail.png",
+            "sha256": "a2ae6f0bb63eed54c7af9ff7eb7251fe849b595e3fc9d531c76e9f5ad0df863f",
+            "size": 125372
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\overview.png",
+            "sha256": "ab9df5fc3eac569ed136ed0c891794e1608264bc6e38f940d9f34bc4b2dbeb9f",
+            "size": 99877
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\measured-peak-00535-detail.png",
+            "sha256": "617e9f67ff0d43381f68faf633e31c2b334aaae42cde72471601ee0cfd0b6cee",
+            "size": 139756
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\overview.png",
+            "sha256": "25ac1f226138805ae92777dcb4d265705328d1a885cc3fce963c9de94fe1ce1c",
+            "size": 132197
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-001.png",
+            "sha256": "30d5d8b567184fb744f5fead5eced79ec9ce107cd52bd33b607ee04fe52388c3",
+            "size": 130292
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-002.png",
+            "sha256": "f06be0366dbe7dcd1ea2a8e6d09d35885208860e0a0d0fa78087c717156a0123",
+            "size": 121507
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-003-detail.png",
+            "sha256": "464d014e20d6e9dc10e3125bca0871d2454636350c41c35b2437c22591d18c5b",
+            "size": 123888
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-003.png",
+            "sha256": "b8e19474a9a2d9588d0d2f8bc4cf40d3c6eb9580b4adb98fda683e513a8d7428",
+            "size": 112791
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-004-detail.png",
+            "sha256": "f108198cfaf69c10489f3be6828e7139c7acc106de1058a671a6d2fbbfc7be6d",
+            "size": 124320
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-004.png",
+            "sha256": "b7ca4e2d7325e6c25068b488446be69f19341eccf0317624c5060384998999dc",
+            "size": 112066
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-005-detail.png",
+            "sha256": "b5f49b52ac63183cf34b3b4c7268e49e0384a1e6db043bd236dd993280253cfc",
+            "size": 114309
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-005.png",
+            "sha256": "38bb610b8cf17f69dc4f00503d8fe617e89d9b59347e172630d58c47a546250a",
+            "size": 111505
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\positive-lobe-detail\\zoom-006.png",
+            "sha256": "b15953eaa7fee9562607084b043a53198f2318953ff4a024b5cdd04b08fdda10",
+            "size": 129432
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-001-detail.png",
+            "sha256": "20993b1cbdb6710093a3a4a96cb576efef152cb44676302777f3b2a24939f257",
+            "size": 123770
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-001.png",
+            "sha256": "15acf35ff15f6de62a9b24a95dcd86952d72a1561dcae425217f080e3a5c6f00",
+            "size": 100113
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-002-detail.png",
+            "sha256": "940f9a052eced5bdd097803438eba4b8fad7dde0a607ce410de5df49fa56befa",
+            "size": 122532
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-002.png",
+            "sha256": "08e68b477a59567ae4e429ed86c73d48579cc6a361b4b6cad5fb6f3438b2b5f1",
+            "size": 99399
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-003-detail.png",
+            "sha256": "af2b351206973d82ac81b29ac2038be7338dd0510b2865a90651f5268f2ff6c1",
+            "size": 114600
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-003.png",
+            "sha256": "5b26560201d1e1c91ed028ecfcd9e50b197d8fdb9b59d39814d8fa6d9e674b37",
+            "size": 97121
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-004-detail.png",
+            "sha256": "f8a9e525b07b5d948a42f0b0c68d7cb5927b22d8a87d502ca3ca9a0020781f32",
+            "size": 115027
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-004.png",
+            "sha256": "9e9b8242c84e9c20243874edbe50190848b7f6f2bfe55b8bafd4c951c2b25391",
+            "size": 97481
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-005-detail.png",
+            "sha256": "436aba1a94437cffa017f8e6dbce5dc9525f40acd8c4da3384663a3de5002295",
+            "size": 104965
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-005.png",
+            "sha256": "fca13bcfaa06d3be62473718bc5026f36372cf5ece425ad4bc3a2f1afb2a0e3a",
+            "size": 97575
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-006-detail.png",
+            "sha256": "77fb13e1b4d419e9c599ec6c0df765b9891293f149c6426f4893b829fe8b62d1",
+            "size": 122033
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-lt-decision\\zoom-006.png",
+            "sha256": "a92250865eeb498ae5abaef3be78d051a1078581c41093d3bdf41ef5253e764d",
+            "size": 101834
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\overview.png",
+            "sha256": "ff480cc079ff6c4ace56207ae4b43749e6fd3b954bcef29a580c11e8ff281cfb",
+            "size": 117356
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-001.png",
+            "sha256": "b0a3210ecbc0a61b02785dcbdf1204324e410331dd61ae699e281c55b9628826",
+            "size": 114831
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-002.png",
+            "sha256": "9f597876311409d92ec6f40a5d61eeda9d36da77dbe4bf09d3dbc722d6ee4796",
+            "size": 107857
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-003-detail.png",
+            "sha256": "2a4e61fdb46d35b6a7a31a1a0efee78fe0444f00ab52d647c04a2a2c6e9f5cff",
+            "size": 107984
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-003.png",
+            "sha256": "89ab2681a35d2272b4cf126a47c53fe43e8966aae54240745aecec9d0680cbf4",
+            "size": 97913
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-004-detail.png",
+            "sha256": "fd351433fd37db56f2f3150ec3d8a19887e64a8e754e3d4d64621c74a8c6a1a3",
+            "size": 111544
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-004.png",
+            "sha256": "df255672ab1d21523962c08f79307dde62dda6194f5d3ec6f3ae5dbad6833008",
+            "size": 97121
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-005-detail.png",
+            "sha256": "9f37608335e92c8a96e7bf89b435554169402c9c90a35d83378a7780c313f0b6",
+            "size": 94465
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-005.png",
+            "sha256": "48c814c3a3db0d4a37de912c215e55adda0206fe57b41e4a40a20c5f44159773",
+            "size": 96646
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-001\\zoom-006.png",
+            "sha256": "8296661126d09a22b8f70611cedce9e9ebecee2eaf243b3ceda872df8ee1d674",
+            "size": 113896
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\overview.png",
+            "sha256": "749ad305e03a0808e76ab27d399e5a6a8e81900bb3bad4d2b38e1cd697eea74e",
+            "size": 116519
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-001.png",
+            "sha256": "c3aa6ba47afdb590eece1b0b050ee9a04e0b793e89aa0915dcf9d813126f1799",
+            "size": 116766
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-002-detail.png",
+            "sha256": "fa07cd0a46141385b14f102d680839a42b93233647e1533155c17806860affff",
+            "size": 115171
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-002.png",
+            "sha256": "a92e32285d7113e44157c69cdc4ede69cc58d833743d61346dcf4a677c9582f9",
+            "size": 101041
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-003-detail.png",
+            "sha256": "bef155ef3bf8dee382483d14931f908be96b2b62ef8eb83bd75a2ed93a46a4ed",
+            "size": 110598
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-003.png",
+            "sha256": "89ff19235841fd8c186ab31396a39bbd6189d8fcf83d7b1f86999a5785a72832",
+            "size": 95211
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-004-detail.png",
+            "sha256": "a3dab14ed79197464002a41523ef96320f0953ae15be860d68ae9f540a20a488",
+            "size": 110954
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-004.png",
+            "sha256": "8c3df6de1cbe085c9be8f89ee35ebe7fc98a30c3b11720309b0a470065590cb2",
+            "size": 95256
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-005-detail.png",
+            "sha256": "7d9c9d3bb35314c14e2405e0ae39fea314297c8b7257be13b70268001e963fd9",
+            "size": 108240
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-005.png",
+            "sha256": "39c44f54e3051927270527a3327f5d178f54e2d31162d5b674fd10fe28a93084",
+            "size": 95094
+          },
+          {
+            "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\trial-0001-soma-002\\zoom-006.png",
+            "sha256": "ca53d155f67885b84b529469301f916f95681fd08a62f6d436aa6b5ec60506bd",
+            "size": 117794
+          }
+        ],
+        "visual_acceptance_complete": false
+      }
+    ],
+    "plotting_runtime": {
+      "python": "3.13.7",
+      "python_executable": "C:\\Users\\Bakhshiev\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "matplotlib": "3.10.6",
+      "pillow": "11.3.0"
+    },
+    "complete_independent_file_restore_retained": true,
+    "analysis_view": "only signed RunManifest regular artifact paths; original glog links retained in source descriptor/full restore",
+    "visual_acceptance_complete": false,
+    "native_execution": false,
+    "full_R1_R4_acceptance": false,
+    "scientific_verdict": null
+  },
+  "visual_review": {
+    "scope": "Representative figures only, not all 224 generated PNG files or full release visual acceptance",
+    "files": [
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\overview.png",
+        "bytes": 117935,
+        "sha256": "fb1058fb9f65880797ff34d59b727f847099a45fa96fe0db9a418f2cddb33f41"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\series-soma-001\\series-overview.png",
+        "bytes": 141889,
+        "sha256": "d4def48140b734c407e217682cd9cb6a37477ff2df62744e2707fe57c4f1a834"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\overview.png",
+        "bytes": 118791,
+        "sha256": "a694a24f7644170d38ef6f089f7b3fd04e849d33bba620d4af9d559cdca57c32"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\series-soma-001\\series-overview.png",
+        "bytes": 142808,
+        "sha256": "af4b4cc1b56241810b21ebec6631bf6cc3f5465169e95b44e3a4bde4f790d5bf"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\measured-peak-00098-detail.png",
+        "bytes": 128961,
+        "sha256": "65ac4d4eee2af494356cfbe4e71661d117dcdb33029dbcd6780430561728f019"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0000-lt-decision\\measured-peak-00098-detail.png",
+        "bytes": 129838,
+        "sha256": "238859d56281627e1e2e0f54d54d2ca44e58b8bdfd80f86a72b346beeb59ea80"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\candidate-0000\\trial-0000-lt-decision\\positive-lobe-detail\\overview.png",
+        "bytes": 135554,
+        "sha256": "fccc896d2134a39692b02a77ede3eba3bbce7e66e16f9bb2c12980311804c4fa"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\candidate-0000\\trial-0001-lt-decision\\overview.png",
+        "bytes": 100738,
+        "sha256": "a7be74fb5a1610888e8ab029d237cf816e024ad9c4cd5dce057cfd1c20b511ec"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Classic\\fresh-confirmation\\series-soma-002\\series-overview.png",
+        "bytes": 144971,
+        "sha256": "3352a32198bd9f8dcd654a151961faf3073f6807664cc2a917dd84fd70f5295e"
+      },
+      {
+        "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\plots-Branch\\fresh-confirmation\\series-soma-001\\series-overview.png",
+        "bytes": 143487,
+        "sha256": "8ba911bbab9c9172351385d92a12933cbac01c4420460f322087de001c93de58"
+      }
+    ],
+    "observations": [
+      "Actual input, Soma and LT channels are labelled and readable.",
+      "LT threshold crossing and spike are visible in positive-lobe detail; ordinary views retain the negative reset/recovery range.",
+      "Foil LT stays below threshold without a spike; fresh confirmation preserves actual absolute times, input intervals and reset boundaries."
+    ]
+  },
+  "source_cache": [
+    {
+      "path": "C:\\nmrec-windows\\recorded-data4-cache-f1\\bundle\\bundle.json",
+      "bytes": 60680,
+      "sha256": "e7baced71d203fb34bed0bc2f872b50fd74de3bbea27ec0350b4d6464e9eafe2"
+    },
+    {
+      "path": "C:\\nmrec-windows\\recorded-data4-cache-f1\\bundle\\primary.tar.xz",
+      "bytes": 1132940,
+      "sha256": "bd6f22a7fbf90221d78e0ab150a11f17df00365d07d47567bfb79655aaa46386"
+    },
+    {
+      "path": "C:\\nmrec-windows\\recorded-data4-cache-f1\\Data4-references.json",
+      "bytes": 1108,
+      "sha256": "a987cce5d6c3a3cdc52137cfb309abb4ef85b3cc503b6e2d4d355371f88a3ea0"
+    },
+    {
+      "path": "C:\\nmrec-windows\\recorded-data4-cache-f1\\linux-restore.json",
+      "bytes": 696,
+      "sha256": "cea20271efc12e40cda282fa5d180f44fb62469d13d7909c7ee8c28e92e2aa71"
+    },
+    {
+      "path": "C:\\nmrec-windows\\recorded-data4-cache-f1\\linux-restored-audits.json",
+      "bytes": 1101,
+      "sha256": "ab910989859870d6d7e8348385e28ddf87c54adac3a8e3d620156c785e4727ce"
+    },
+    {
+      "path": "C:\\nmrec-windows\\recorded-data4-cache-f1\\result.json",
+      "bytes": 2482,
+      "sha256": "b36506bbe47879b1ae8a492932193ff47523849938cb1cdae2febac4e45da359"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\result.json",
+      "bytes": 68091,
+      "sha256": "2bbf0cc3fb50f38eb3fa479df9b4d42f430974ca5b0c1cb11341c03e9df4cba5"
+    },
+    {
+      "path": "C:\\nmrec-windows\\recorded-data4-plots-p3\\terminal.json",
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    }
+  ],
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

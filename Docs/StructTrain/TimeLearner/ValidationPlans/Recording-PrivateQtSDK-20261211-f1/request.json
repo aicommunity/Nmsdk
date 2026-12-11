@@ -1,0 +1,21 @@
+{
+  "job_id": "Recording-PrivateQtSDK-20261211-f1",
+  "actor": "/home/user/Nmsdk-experiments/operators/recording-c4cee333-20261210-a1",
+  "actor_commit": "c4cee3334d8b94584146fc65088562cbd56c371a",
+  "controls": {
+    "driver.py": "35a836bc3878fdaadc8a140096d82a99e2ce18265d960385cc28681910686a58",
+    "packages.json": "4268f813c95402d2ce53636f57b8cd8b30eb5a80803fda00b822c7e1ad7a94e8"
+  },
+  "tools": {
+    "/usr/bin/apt-get": "ccdbe7152bac903a2990a9688cf0ddbddda5bca9fac8bc362a6f2a831b6d202e",
+    "/usr/bin/dpkg-deb": "25ecb9e986bbbf6184f13617c2a31d8afc556d8b0fd5b764cd1eef506f9c9e73"
+  },
+  "scope": "Private extracted Qt/glog/gflags development SDK; no global installation, compilation or scientific execution",
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  }
+}

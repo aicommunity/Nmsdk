@@ -1,0 +1,170 @@
+{
+  "profiles": [
+    {
+      "baseline_rss_bytes": 9363456,
+      "final_exec_rusage_peak_bytes": 67088384,
+      "includes_codec_allocator_and_readback": true,
+      "inherited_exec_rusage_peak_bytes": 67088384,
+      "kind": "nmrec_writer_memory_measurement",
+      "peak_rss_bytes": 13582336,
+      "peak_rss_delta_bytes": 4218880,
+      "peak_source": "proc_self_status_VmHWM_current_exec_image",
+      "preexisting_peak_rss_bytes": 9699328,
+      "samples": 1,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "streams": 1,
+      "synthetic_fixture": true,
+      "wide_matrix": true,
+      "container": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Recording-WriterMemory-20261211-a5/cases/memory-1.nmrec",
+        "sha256": "42e70a2dd111b79fd8b85ec94c242e1f28c1993579049a3e5a3d964628b8c13f",
+        "size": 1990919
+      }
+    },
+    {
+      "baseline_rss_bytes": 9379840,
+      "final_exec_rusage_peak_bytes": 67088384,
+      "includes_codec_allocator_and_readback": true,
+      "inherited_exec_rusage_peak_bytes": 67088384,
+      "kind": "nmrec_writer_memory_measurement",
+      "peak_rss_bytes": 16838656,
+      "peak_rss_delta_bytes": 7458816,
+      "peak_source": "proc_self_status_VmHWM_current_exec_image",
+      "preexisting_peak_rss_bytes": 9715712,
+      "samples": 4,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "streams": 4,
+      "synthetic_fixture": true,
+      "wide_matrix": true,
+      "container": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Recording-WriterMemory-20261211-a5/cases/memory-4.nmrec",
+        "sha256": "555dd011a02d03e775efaec69b6e02fec7517812ca08d44630cb6d2d9b9d7818",
+        "size": 7962311
+      }
+    },
+    {
+      "baseline_rss_bytes": 9396224,
+      "final_exec_rusage_peak_bytes": 67088384,
+      "includes_codec_allocator_and_readback": true,
+      "inherited_exec_rusage_peak_bytes": 67088384,
+      "kind": "nmrec_writer_memory_measurement",
+      "peak_rss_bytes": 15798272,
+      "peak_rss_delta_bytes": 6402048,
+      "peak_source": "proc_self_status_VmHWM_current_exec_image",
+      "preexisting_peak_rss_bytes": 9732096,
+      "samples": 32768,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "streams": 256,
+      "synthetic_fixture": true,
+      "wide_matrix": false,
+      "container": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Recording-WriterMemory-20261211-a5/cases/memory-256.nmrec",
+        "sha256": "1eeae105f8dc137c1ff31587a31189bd595bdbc838cadc273f52e8bc8841923c",
+        "size": 1081116
+      }
+    }
+  ],
+  "faults": [
+    {
+      "kind": "nmsdk_recording_actual_ENOSPC",
+      "schema_version": 1,
+      "execution": "completed",
+      "writer": "Python TraceSessionWriter only; native C++ ENOSPC remains a separate gate",
+      "isolated_mount_namespace": "mnt:[4026532943]",
+      "isolated_user_namespace": "user:[4026532942]",
+      "parent_mount_namespace": "mnt:[4026531841]",
+      "parent_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-0351915e-4271-442e-bad8-bad9aca525f0.service\n",
+      "mount": [
+        "1930 784 0:97 / /home/user/Nmsdk-experiments/readbacks/Recording-WriterMemory-20261211-a5/python-enospc/tmpfs rw,nosuid,nodev,noexec,relatime",
+        "tmpfs nmrec-owned-enospc rw,size=16384k,mode=700,uid=1000,gid=1000,inode64"
+      ],
+      "tmpfs_capacity_bytes": 16777216,
+      "free_before_writer_failure": 126976,
+      "free_after_writer_failure": 0,
+      "actual_os_errno": 28,
+      "writer_error": {
+        "type": "OSError",
+        "reason": "short_recording_write",
+        "errno": null
+      },
+      "generated_rows_before_failure": 5957,
+      "diagnostic_status": {
+        "kind": "recording_status",
+        "physical_complete": false,
+        "lifecycle_closed": false,
+        "error": "truncated_recording",
+        "samples": 2,
+        "observations": 1,
+        "scientific_verdict": null
+      },
+      "strict_reader_error": "truncated_recording",
+      "closed_observations_recovered": 1,
+      "partial_bytes": 131072,
+      "partial_sha256": "cf10e5459828c4acbc3fdbed1c3df66c9a99bafcb55d2914a1ba088c3386fe03",
+      "no_neural_models_calculated": true,
+      "scientific_verdict": null,
+      "full_R1_R4_acceptance": false
+    },
+    {
+      "kind": "nmsdk_recording_actual_ENOSPC",
+      "schema_version": 1,
+      "execution": "completed",
+      "writer": "native C++ RecordingSession",
+      "isolated_mount_namespace": "mnt:[4026532944]",
+      "isolated_user_namespace": "user:[4026532943]",
+      "parent_mount_namespace": "mnt:[4026531841]",
+      "parent_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-0351915e-4271-442e-bad8-bad9aca525f0.service\n",
+      "mount": [
+        "1930 784 0:97 / /home/user/Nmsdk-experiments/readbacks/Recording-WriterMemory-20261211-a5/native-enospc/tmpfs rw,nosuid,nodev,noexec,relatime",
+        "tmpfs nmrec-owned-native-enospc rw,size=16384k,mode=700,uid=1000,gid=1000,inode64"
+      ],
+      "tmpfs_capacity_bytes": 16777216,
+      "actual_os_errno": 28,
+      "diagnostic_status": {
+        "kind": "recording_status",
+        "physical_complete": false,
+        "lifecycle_closed": false,
+        "error": "truncated_recording",
+        "samples": 2,
+        "observations": 1,
+        "scientific_verdict": null
+      },
+      "strict_reader_error": "truncated_recording",
+      "closed_observations_recovered": 1,
+      "partial_bytes": 4096,
+      "partial_sha256": "9d6bcc2b759218489a0b5ba95bb09b2c8e47781cd654658aa234f80e622e96df",
+      "native_process_closed": true,
+      "no_neural_models_calculated": true,
+      "scientific_verdict": null,
+      "full_R1_R4_acceptance": false
+    }
+  ],
+  "all_RSS_deltas_within_8MiB_including_codec": true,
+  "codec_allocator_readback_in_RSS": true,
+  "native_model_import_export_measured": false,
+  "SMB_disconnect_tested": false,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "kind": "nmsdk_recording_writer_memory_and_actual_enospc_validation",
+  "schema_version": 1,
+  "job_id": "Recording-WriterMemory-20261211-a5",
+  "root_commit": "e04bf2517676bcff0c43dc44084bf47327ba1a5a",
+  "rdk_commit": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+  "evidence_files": {
+    "measurements.json": {
+      "bytes": 5989,
+      "sha256": "1599337e91632c61466d001bb7fe113a7fd1b38bd71655f9a9b78460d196857d"
+    },
+    "reservation.json": {
+      "bytes": 1416,
+      "sha256": "2cab4a56093a3f5aed0a8e91dae9e1205312124ef94a2f2346803b70f7a80bcd"
+    },
+    "terminal.json": {
+      "bytes": 95,
+      "sha256": "ff33c92a7fb72d74712a24867077ae4f8652af473d896f13edb829c1c335592e"
+    }
+  }
+}

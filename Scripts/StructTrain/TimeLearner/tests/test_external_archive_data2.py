@@ -21,6 +21,8 @@ class ExternalArchiveData2Test(unittest.TestCase):
         self.primary = self.base/'primary'; self.primary.mkdir()
         (self.primary/'archive.root.json').write_text(json.dumps(dict(kind=archive.ARCHIVE_KIND,
             schema_version=1, authoritative_root=archive.DEFAULT_ROOT)))
+        environment = patch.dict(os.environ, {archive.ROOT_ENV: str(self.primary)})
+        environment.start(); self.addCleanup(environment.stop)
         self.source = self.base/'source'; self.source.write_bytes(bytes(range(256))*21)
 
     @contextlib.contextmanager
@@ -107,6 +109,13 @@ class ExternalArchiveData2Test(unittest.TestCase):
         (self.primary/'archive.root.json').write_text('{"kind":"wrong"}')
         with self.assertRaisesRegex(EvidenceError, 'archive_root_identity_mismatch'):
             archive.resolve(record, self.primary, data_root=self.data)
+
+    def test_unreachable_optional_primary_does_not_block_independent_data2(self):
+        record = archive.store_data2(self.source, self.data)
+        with patch.object(Path, 'exists', side_effect=PermissionError('optional SMB mount denied')):
+            self.assertEqual(archive.resolve(record, data_root=self.data).read_bytes(), self.source.read_bytes())
+            with self.assertRaises(PermissionError):
+                archive.resolve(record, self.primary, data_root=self.data)
 
     def test_cli_placement_is_explicit_and_reader_verifies_the_same_bytes(self):
         output = io.StringIO()

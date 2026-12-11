@@ -1,0 +1,46 @@
+{
+  "kind": "nmsdk_recording_history_cross_language_checks",
+  "schema_version": 1,
+  "checks": [
+    {
+      "kind": "nmsdk_recording_history_cross_language",
+      "direction": "C++ writer -> Python reader",
+      "samples": 5,
+      "largest_history": 140001,
+      "reset_prefix_and_signed_zero": true,
+      "container_sha256": "50c79254a0942958004891a386e7fe0c9e7c9263afe202108608968188c4fe50",
+      "scientific_verdict": null,
+      "native_execution": false
+    },
+    {
+      "kind": "nmsdk_recording_history_cross_language",
+      "direction": "Python writer -> C++ reader",
+      "samples": 5,
+      "largest_history": 140001,
+      "reset_prefix_and_signed_zero": true,
+      "container_sha256": "936ea3924aa47f113aa8c086e7fbb1d1eba71e3c557eaf492603019f54fc72c7",
+      "scientific_verdict": null,
+      "native_execution": false
+    }
+  ],
+  "code": [
+    {
+      "path": "App/NeuroModelerConsole/RecordingEventHistories.h",
+      "sha256": "0e7f51e0f9b9d4c00d223a7de4b9dce04c03d41f583704fadb8df81e469d73ad"
+    },
+    {
+      "path": "App/NeuroModelerConsole/TimeLearnerRecognitionRecording.h",
+      "sha256": "f32a116a8d4b982aa14e1ed1748234914b815020e43e1687b19e646bd083e97c"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/recording_histories.py",
+      "sha256": "5fff4e7c779b0091ca603e02f4f72db0df160d6ac1086f7080c5def05341ad73"
+    },
+    {
+      "path": "Rdk/Tests/Recording/recognition_reader_contract.cpp",
+      "sha256": "fa74d0b24f9b5a3fbe8cb69abc7f7ad3bbb60fc14f3bd0044ad3e1e8edd03d41"
+    }
+  ],
+  "scientific_verdict": null,
+  "native_execution": false
+}

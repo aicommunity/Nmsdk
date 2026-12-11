@@ -1,0 +1,81 @@
+{
+  "job_id": "Recording-LinuxSDKConfigure-20261211-f1",
+  "actor": "/home/user/Nmsdk-experiments/operators/recording-c4cee333-20261210-a1",
+  "actor_commit": "c4cee3334d8b94584146fc65088562cbd56c371a",
+  "controls": {
+    "driver.py": "db12ac396ac17507f05cec316aeb1c6c62d73d4b54568dee7756a96808a2aba6",
+    "glog-unwind.cmake": "3c3e848913d0b0d0ea6111dea6838ee55a84a679f0324d4bb39e40e58e6cc322",
+    "sdk-Bin.pack": "64b2e60d7c858945d65aad29f3dc2f26d0dc08ec4d8af8252eb5d555c99757c8",
+    "sdk-files.json": "f9a91e9f82333ad205c2b15c2c332ced79cac0c7a9ad5fdaac4c99d9c1ad2295",
+    "sdk-Nmsdk-MotionControlLib-deploy.pack": "5cf5682d917c69457d592f67458d5a6140e35c87fcfa8dbd099999514cc63832",
+    "sdk-Nmsdk-PulseLib.pack": "2f8a0f72d3d02711a93a5da781016bd133e311a750fa0dd8ad6b6ece33653569",
+    "sdk-Rdk-BasicLib.pack": "2d0003efadde8ccff4dcbae38eca7f07f3a47dd3b5e402536a7b71729dcb2a3a",
+    "sdk-Rdk-CvBasicLib-deploy.pack": "103b2e81e812ba3e08cbd3982291c732743c18b62ce8eeecf9ce4c2ee74d6ac0",
+    "sdk-Rdk-HardwareLib-deploy.pack": "24744c5718e82b51acaea8b21b9d26ef07efbc1e2fcc5e243ed2e6d7dc5e85aa",
+    "sdk-Rdk.pack": "af92cf2f32f7273443d6515621385969aea44d345594341a06dcd1d9434726eb",
+    "sdk-root-current.pack": "6c167a3955dd169a89e3825337515b91423cf2816f987079658b4048cedef75b",
+    "sources.json": "8572aa86a5f6b609591f65fb6879d4133be88bc1db2abc740a0bed3584aaba1f"
+  },
+  "tools": {
+    "/usr/bin/cmake": "fd22547781b64bb2db04370970b93db1f3fada1e41e60873b015ee0747009fc0",
+    "/usr/bin/make": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db",
+    "/usr/bin/ctest": "5907669b8851c24b629db2cba4be3968285734c53bbeb204ad67d7cfaf14a901",
+    "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f4/sdk/usr/bin/x86_64-linux-gnu-g++-11": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0",
+    "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382"
+  },
+  "scope": "Full source SDK configure only; no build, test or physical verdict",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "7f272b26b615ae391653c87846c33936103379a9"
+    },
+    {
+      "relative": "Bin",
+      "commit": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116"
+    },
+    {
+      "relative": "Libraries/Nmsdk-MotionControlLib",
+      "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "8362d6b8197bb8d28c619c2248dc3da40e765efd"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    },
+    {
+      "relative": "Libraries/Rdk-HardwareLib",
+      "commit": "de40b008e990105856726e01230dde19f42a90a9"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "82e296a345fe856b3cdbacbd697512762d4df0e8"
+    }
+  ],
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "private_sdk": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f4/sdk",
+  "compiler_path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f4/sdk/usr/bin/x86_64-linux-gnu-g++-11",
+  "features_off": [
+    "CUDA",
+    "DARKNET",
+    "LLM",
+    "MATLAB",
+    "ODESOLVER",
+    "OPENCV",
+    "PYTHON",
+    "SQL",
+    "TENSORFLOW"
+  ]
+}

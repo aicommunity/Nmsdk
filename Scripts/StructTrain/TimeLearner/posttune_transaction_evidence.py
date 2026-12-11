@@ -29,9 +29,23 @@ def _semantic(rows):
     return [{k: v for k, v in q.items() if k != "run_id"} for q in rows]
 
 
-def _matrix(row, design, run_id, metric):
+def _sample_peak(observation, metric):
+    peak, samples = None, 0
+    for sample in observation["samples"]:
+        value = number(sample["lt_potential"]) if metric == "ltzone" else number(sum(number(v) for v in sample["soma"]))
+        if peak is None or value > peak:
+            peak = value
+        samples += 1
+    require(samples > 0, "missing_post_tune_peak")
+    return peak, samples
+
+
+def _matrix(row, design, run_id, metric, *, compact=False, proof_source=None):
     package, matrix = row["candidate"], row["matrix"]
-    require(set(matrix) == {"requests", "observations"} and _semantic(matrix["requests"]) == _semantic(design),
+    from .recording_calibration import check_matrix_representation, decode_calibration_matrix
+    check_matrix_representation(matrix, compact=compact)
+    matrix = decode_calibration_matrix(matrix, proof_source=proof_source)
+    require(_semantic(matrix["requests"]) == _semantic(design),
             "post_tune_measurement_design_changed")
     requests = matrix["requests"]
     wanted = {(q["run_id"], q["trial_id"]): q for q in requests}
@@ -46,11 +60,9 @@ def _matrix(row, design, run_id, metric):
                 all(o[k] == q[k] for k in ("sample_id", "label", "pattern_hash", "pattern_isi", "reset_policy", "maximum_samples")) and
                 equal(number(o["end"]), number(o["begin"])+number(q["duration"])) and
                 o["schema_version"] == (2 if q["record_threshold_potential"] else 1), "invalid_post_tune_observation")
-        values = [number(s["lt_potential"]) if metric == "ltzone" else number(sum(number(v) for v in s["soma"]))
-                  for s in o["samples"]]
-        require(bool(values), "missing_post_tune_peak")
-        (targets if q["label"] == "target" else foils).append(max(values))
-        samples += len(values)
+        peak, recorded = _sample_peak(o, metric)
+        (targets if q["label"] == "target" else foils).append(peak)
+        samples += recorded
         begin = number(o["begin"]) if begin is None else min(begin, number(o["begin"]))
         end = number(o["end"]) if end is None else max(end, number(o["end"]))
     require(targets and foils, "unbalanced_post_tune_matrix")
@@ -60,16 +72,23 @@ def _matrix(row, design, run_id, metric):
     return gap, samples, begin, end
 
 
-def audit_posttune_transaction(report, source_case):
+def audit_posttune_transaction(report, source_case, *, proof_source=None):
     try:
         r = report
-        explicit_probe = type(r) is dict and type(r.get("schema_version")) is int and r["schema_version"] == 3
-        fixed = type(r) is dict and type(r.get("schema_version")) is int and (
-            r["schema_version"] == 2 or (explicit_probe and r.get("finalization") == "keep_fixed_threshold"))
+        require(type(r) is dict and type(r.get("schema_version")) is int, "unknown_post_tune_transaction")
+        compact = r["schema_version"] == 4
+        schema = r.get("source_report_schema") if compact else r["schema_version"]
+        require(type(schema) is int and schema in (1, 2, 3), "unknown_post_tune_transaction")
+        if compact:
+            require(r.get("recording_representation") == "portable-recognition-content-v1" and proof_source is not None,
+                    "recorded_recognition_proof_source_required")
+        explicit_probe = schema == 3
+        fixed = schema == 2 or (explicit_probe and r.get("finalization") == "keep_fixed_threshold")
         extras = (FIXED_FIELDS if fixed else {"finalization"} if explicit_probe else set()) | (PROBE_FIELDS if explicit_probe else set())
+        extras |= {"source_report_schema", "recording_representation"} if compact else set()
         require(type(r) is dict and set(r) == FIELDS | extras and
                 r["kind"] == "native_post_tune_transaction" and type(r["schema_version"]) is int and
-                r["schema_version"] == (3 if explicit_probe else 2 if fixed else 1) and r["algorithm"] == (
+                r["schema_version"] == (4 if compact else 3 if explicit_probe else 2 if fixed else 1) and r["algorithm"] == (
                     "bounded-coordinate-explicit-weight-threshold-native-driver-v1" if explicit_probe else
                     "bounded-coordinate-fixed-threshold-native-driver-v1" if fixed else
                     "bounded-coordinate-full-pattern-native-calibration-v1"), "unknown_post_tune_transaction")
@@ -83,6 +102,9 @@ def audit_posttune_transaction(report, source_case):
                     r["selection_proof_embedded_in_model"] is False and r["recognition_success_confirmed"] is False,
                     "unsupported_fixed_post_tune_claim")
         require(r["sha256"] == sha({k: v for k, v in r.items() if k != "sha256"}), "post_tune_digest_mismatch")
+        from .recording_calibration import check_matrix_representation
+        empty = {"requests": [], "observations": [], **({"kind": "native_calibration_matrix", "schema_version": 2} if compact else {})}
+        check_matrix_representation(r["active_matrix"], compact=compact)
         source = r["source_recognition"];audit_recognition_derivation(source, source_case)
         require(source["conversion_spec"]["schema_version"] == 1, "unsupported_post_tune_source_continuation")
         status = r["status"]
@@ -149,7 +171,7 @@ def audit_posttune_transaction(report, source_case):
                         equal(number(model["threshold"]), number(r["weight_probe_threshold"])),
                         "post_tune_measurement_threshold_or_source_changed")
                 measured = {**row, "candidate": model}
-            gap, n, begin, end = _matrix(measured, design, r["confirmation_specification"]["attempt_id"]+"/weights/"+str(i), metric)
+            gap, n, begin, end = _matrix(measured, design, r["confirmation_specification"]["attempt_id"]+"/weights/"+str(i), metric, compact=compact, proof_source=proof_source)
             require(previous_end is None or after(begin, previous_end), "post_tune_weight_matrices_overlap")
             previous_end = end;gaps.append(gap);samples += n
         selected = max(range(len(gaps)), key=gaps.__getitem__) if gaps else None
@@ -169,7 +191,7 @@ def audit_posttune_transaction(report, source_case):
             require(len(rows)+len(rejected) == proposals and count(r["recorded_weight_samples"]) == samples,
                     "incomplete_closed_post_tune_search")
             final_phase = explicit_probe and fixed and selected is not None and gaps[selected] > number(r["minimum_positive_gap"])
-            require(final_phase or r["active_matrix"] == {"requests": [], "observations": []}, "closed_post_tune_has_active_matrix")
+            require(final_phase or r["active_matrix"] == empty, "closed_post_tune_has_active_matrix")
             rejects = {q["proposal"]: q["reason"] for q in rejected};seen=set();measured=0;best=None
             for i in range(proposals):
                 mode = "canon_rmin" if r["mode"] == "search_synthetic" and i == 0 else (
@@ -204,7 +226,9 @@ def audit_posttune_transaction(report, source_case):
         require(type(child) is dict, "invalid_post_tune_calibration_container")
         require(not fixed or not child, "fixed_post_tune_claims_calibration")
         if child:
-            child_audit = audit_native_calibration_transaction(child, source_case)
+            require(type(child.get("schema_version")) is int and child["schema_version"] == (2 if compact else 1),
+                    "post_tune_calibration_representation_changed")
+            child_audit = audit_native_calibration_transaction(child, source_case, proof_source=proof_source)
             require(selected is not None and gaps[selected] > number(r["minimum_positive_gap"]) and
                     child["source_recognition"] == rows[selected]["candidate"] and child["trials"] == design and
                     child["thresholds"] == r["thresholds"] and child["maximum_candidates"] == r["maximum_calibration_candidates"] and
@@ -226,17 +250,18 @@ def audit_posttune_transaction(report, source_case):
                 require(r["selected_package"] is None, "fixed_post_tune_noncommitted_selection_claim")
         final_samples = 0
         if explicit_probe:
-            require(type(r["final_model_matrix"]) is dict and set(r["final_model_matrix"]) == {"requests", "observations"},
+            require(type(r["final_model_matrix"]) is dict and set(r["final_model_matrix"]) == set(empty),
                     "invalid_post_tune_final_model_matrix")
+            check_matrix_representation(r["final_model_matrix"], compact=compact)
             if fixed and status == "weights_selected":
                 require(r["final_threshold_responses_observed"] is True and
-                        r["active_matrix"] == {"requests": [], "observations": []}, "missing_post_tune_final_responses")
+                        r["active_matrix"] == empty, "missing_post_tune_final_responses")
                 _, final_samples, begin, _ = _matrix({"candidate": r["selected_package"], "matrix": r["final_model_matrix"]},
-                    design, confirmation["attempt_id"]+"/final-model", metric)
+                    design, confirmation["attempt_id"]+"/final-model", metric, compact=compact, proof_source=proof_source)
                 require(previous_end is not None and after(begin, previous_end), "post_tune_final_matrix_not_fresh")
                 require(count(r["recorded_final_samples"]) == final_samples, "post_tune_final_sample_count_changed")
             else:
-                require(r["final_model_matrix"] == {"requests": [], "observations": []} and
+                require(r["final_model_matrix"] == empty and
                         r["final_threshold_responses_observed"] is (status == "calibrated"),
                         "post_tune_unverified_final_matrix_claim")
             require(count(r["recorded_final_samples"])+count(r["recorded_weight_samples"]) <= count(r["maximum_recorded_samples"]),

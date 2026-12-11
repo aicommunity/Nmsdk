@@ -340,6 +340,11 @@ def expected_import_model(job):
 
 @_evidence_boundary
 def audit_execution(directory):
+    from .artifact_context import artifact_scope
+    with artifact_scope(directory):return _audit_execution_in_scope(directory)
+
+
+def _audit_execution_in_scope(directory):
     directory = Path(directory)
     job, execution = load(directory/'job.json'), load(directory/'execution.json')
     validate_job(job);_digest(execution)
@@ -384,6 +389,9 @@ def audit_execution(directory):
     if (directory/'cancel.request').exists():
         require((directory/'cancel.request').stat().st_size <= 65536, 'characterization_cancel_request_too_large')
         expected_files.add('cancel.request')
+    from .recording_run import binary_recording
+    if binary_recording(directory):
+        expected_files={n[:-4]+'.nmtrace' if n.endswith('.csv') else n for n in expected_files}
     require(_artifact_records(directory, execution) == expected_files, 'characterization_artifact_closure_changed')
     require(all(execution[k] is False for k in ('training_started', 'search_executed', 'certificate_available')) and
             execution['evaluation_verdict'] is None, 'characterization_claims_training')
@@ -461,7 +469,8 @@ def audit_execution(directory):
                     baseline['observation']['complete'] is True and
                     baseline['requested_specification']['trial_id'] == job['probe']['trial_id']+'/source-baseline' and
                     baseline['prepared']['base_model_revision'] == source['model_revision'], 'characterization_edit_boundary_not_measured')
-            baseline_trace = directory/'baseline_trial_1.csv'
+            from .trace_io import probe_trace_path
+            baseline_trace = probe_trace_path(directory/'baseline_trial_1.json')
             if subset:
                 from .stimulus_subset_evidence import read_console_subset_observation
                 read_console_subset_observation(baseline, baseline_trace, job['model']['initial_isi'],
@@ -488,7 +497,9 @@ def audit_execution(directory):
     require(0 < ticks <= job['maximum_model_ticks'] and frequency == job['model']['frequency_hz'] and
             equal(execution['model_time_begin'], 0) and equal(execution['model_time_end'], ticks/frequency),
             'characterization_clock_changed')
-    packet, trace = load(directory/(terminal_prefix+'1.json')), directory/(terminal_prefix+'1.csv')
+    from .trace_io import probe_trace_path
+    packet_path=directory/(terminal_prefix+'1.json')
+    packet, trace = load(packet_path), probe_trace_path(packet_path)
     requested, p = packet['requested_specification'], job['probe']
     require(requested['trial_id'] == p['trial_id']+('/source-baseline' if baseline_terminal else '') and
             all(requested[k] == p[k] for k in ('run_id', 'sample_id', 'maximum_sample_gap', 'minimum_amplitude',

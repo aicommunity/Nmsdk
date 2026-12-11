@@ -1,0 +1,247 @@
+{
+  "job_id": "Recording-SessionContract-20261210-p13",
+  "root": "C:/nmrec-windows/session-contract-p13",
+  "helper_source": "C:/nmrec-windows/sdk-a6/source",
+  "helper_commit": "a49bb951608740d8dcd9102d85a1b337f62a239b",
+  "tools": {
+    "cmake": {
+      "path": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "sha256": "83e75e09bdb0cdfeb29a13b29efeabcdb25cff7f71fc92306f8c0e717f73ad54",
+      "size": 10187040
+    },
+    "compiler": {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+      "size": 677736
+    },
+    "ctest": {
+      "path": "C:\\Program Files\\CMake\\bin\\ctest.exe",
+      "sha256": "4e4c339c2123ff5690aec4840d7868681e23c850bb7bf94b88c60f3ac8ec3e07",
+      "size": 11124000
+    },
+    "python": {
+      "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "sha256": "d932e5e2f324d57f392e8fd063dcf6d0185be8a664c57c6d24e7762ed02c28ca",
+      "size": 105816
+    }
+  },
+  "qt_prefix": "C:/Qt/5.15.2/msvc2019_64;C:/Users/Bakhshiev/.codex/worktrees/nm-recording/nmsdk-git/dependencies/install",
+  "zlib_include": "E:/vcpkg/installed/x64-windows/include",
+  "zlib_library": "E:/vcpkg/installed/x64-windows/lib/zlib.lib",
+  "loader_path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\bin;C:/Qt/5.15.2/msvc2019_64/bin;E:/vcpkg/installed/x64-windows/bin",
+  "dependencies": [
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+      "size": 6023664
+    },
+    {
+      "path": "E:\\vcpkg\\installed\\x64-windows\\bin\\zlib1.dll",
+      "sha256": "62b7df59b78c625cbb37b52268ea9dccd110ab0019941103761a921d50e4c01c",
+      "size": 89600
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\vctip.exe",
+      "size": 335288,
+      "sha256": "c344a9dba77c62d271abb0a982486cfc9ae26b1f96dda6f5ec02703ff55526e6"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\bin\\gflags.dll",
+      "sha256": "6ea67f91a6695a8a811c976a51b36f5016e95a65d14f66abe75f58d9a369a6c6",
+      "size": 132096
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\bin\\gflags_nothreads.dll",
+      "sha256": "38d7b57b0e97f436f535c4373e51fa0b03afc7996aa5e13cd48516062ebbdd49",
+      "size": 130560
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\bin\\glog.dll",
+      "sha256": "e2108002ea8fe2f25aece0e1036ee7db0439a094895e88a1b6dce7edc553aa05",
+      "size": 219136
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\gflags.lib",
+      "sha256": "7ffa32f924b10bf4c2bdd0b66a9895df823d19b4cfb1a90052bced2ea24c9b40",
+      "size": 29946
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\gflags_nothreads.lib",
+      "sha256": "88be1468df4ef612774dae34e55e339221a8291fdd61d774777c6f989c73007a",
+      "size": 30848
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\glog.lib",
+      "sha256": "7ffe879f5b7cc3af70650e8af14eda5d394799c9eff1f44c286ed2537101303c",
+      "size": 73456
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\gflags\\gflags-config-version.cmake",
+      "sha256": "e7d704918082ea3936275a66f8a2f6e2422290123c9d2d40b3c6354801039938",
+      "size": 689
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\gflags\\gflags-config.cmake",
+      "sha256": "629d35135149d50432f750107bcc42d210e494f1bb90225fa311f687ecd02a25",
+      "size": 6408
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\gflags\\gflags-nonamespace-targets-release.cmake",
+      "sha256": "69f6dcf80d8ed6607fd24a92215f5645f7f7eba380886893ba3a7109a389546f",
+      "size": 1481
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\gflags\\gflags-nonamespace-targets.cmake",
+      "sha256": "9aa4ca39d1130081221ede95ae1b52f41832ac7b345cec763b88bb21bfe98537",
+      "size": 3942
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\gflags\\gflags-targets-release.cmake",
+      "sha256": "43466b25a2dbbb8d207c8f8e5f563002203624b5fb9e394978a8624c115b90bf",
+      "size": 1561
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\gflags\\gflags-targets.cmake",
+      "sha256": "a9d4174dc184d08cb0c39fbef133d7ec020cc4c8b227980c940b494e19e46a08",
+      "size": 3994
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\glog\\glog-config-version.cmake",
+      "sha256": "ab196ace927ae3b7406d9b294e48ed5335474a9297d851db05a1d073766682e7",
+      "size": 2948
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\glog\\glog-config.cmake",
+      "sha256": "6b3ee059e1cb2abcfdbfd5fbb84eb839decc525c84676872d5ddac0f7c05f5e7",
+      "size": 1002
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\glog\\glog-modules.cmake",
+      "sha256": "e39735041887035d5182a21333518d43d9190698137aec8e00139f959897217d",
+      "size": 730
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\glog\\glog-targets-release.cmake",
+      "sha256": "2b3b9bd28db76abcaae124e384781aebe7b1bcb95621518bcb4b5d53309a7bfa",
+      "size": 866
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\lib\\cmake\\glog\\glog-targets.cmake",
+      "sha256": "22adddbf5828447abd807d455362d0d3a0cf86f9b4cc3526c95775595543a1e5",
+      "size": 3655
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\gflags\\gflags.h",
+      "sha256": "f0af2fe10405032a58fbfd68864631139807d3e1777559a438270eb6fc8a355f",
+      "size": 31142
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\gflags\\gflags_completions.h",
+      "sha256": "c7a074ab3216c36b01e5034339b8930c43b4a7df3fce50cffcdf81712a45877a",
+      "size": 5882
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\gflags\\gflags_declare.h",
+      "sha256": "e9351d245c4a46181eddefffae2760e0fa076f377e835a543a4a7da5b98e5e1c",
+      "size": 5522
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\export.h",
+      "sha256": "975d0b8896b5fb2eb3195188a40d37cfd5b4b7c208fe82ea64fa64ad5b8bc9cc",
+      "size": 928
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\flags.h",
+      "sha256": "2b7b13370f469066c17ff6e30ef754abb28b891ae95799f76c69fd40f91cac65",
+      "size": 6181
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\logging.h",
+      "sha256": "6104573fe314f86769645842e028fb1da70120dc24434ccece1a1481b3ff352f",
+      "size": 74760
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\log_severity.h",
+      "sha256": "e55c8b7fca6b0a7bc17f9d0953a1e410501e0ebae33f33e0d9acd61488d07f30",
+      "size": 4332
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\platform.h",
+      "sha256": "18b7396ed25652647a548d4e1ef8af468eb04f18de17ef6dd1068733f78dc665",
+      "size": 2572
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\raw_logging.h",
+      "sha256": "058e65849c09dcdbf9225239c0b6b27c07c7f91cff94c0343b3d1e39d3dc5598",
+      "size": 7189
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\stl_logging.h",
+      "sha256": "3411843baf7ebfefc716ba749b99a9f3c136ab2133ebe3ed06c704fa1b915385",
+      "size": 7070
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\types.h",
+      "sha256": "92d2ca8db98d754f1a24728ecfd3b9b2c0ba0fc3b8b9a054c642f2c2743a9a45",
+      "size": 2963
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\include\\glog\\vlog_is_on.h",
+      "sha256": "b87b73d7b91b5a304ee7412a59d6a3a693833db72b12113c15c7de6a3c738cf9",
+      "size": 6251
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Gui.dll",
+      "sha256": "5e7d2d41b8b92a880e83b8cc0ca173f5da61218604186196787ee1600956be1e",
+      "size": 7008240
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Gui.lib",
+      "sha256": "4fc8173fd66d19b49fafee73ee5e93ccd37f5835adfe2ddd4a7494814a01cf82",
+      "size": 10168152
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Widgets.dll",
+      "sha256": "3788c669d4b645e5a576de9fc77fca776bf516d43c89143dc2ca28291ba14358",
+      "size": 5498352
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Widgets.lib",
+      "sha256": "6a88bcea7d30d4c3aa68a933355eb1d15a318e07ca2880049d3c55e60a850bf2",
+      "size": 3370522
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Network.dll",
+      "sha256": "4ef341ae9302e793878020f0740b09b0f31cb380408a697f75c69fdbd20fc7a1",
+      "size": 1340400
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Network.lib",
+      "sha256": "b9602c5597cb8a5c6be49459a8ba996711d751a0ac4694bda3628e6ea98b14d5",
+      "size": 575896
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Sql.dll",
+      "sha256": "9ca14f8d46c25c7c5be2ffbd070231859906204a775e8b8b3f762630efd5f721",
+      "size": 208880
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Sql.lib",
+      "sha256": "1507f4266c79b278f99bb744bdcbbb7e083848b5547ef3ab76a662572f79be54",
+      "size": 175464
+    }
+  ],
+  "controls": {
+    "Basic.pack": "cb73826762f1ce0fc1a41251a6983be8a712926a2881e37127b8c0756b06b28d",
+    "driver.py": "987081a1dac656bf081c90f55590e9e5c8c53c2042746828eba0df776913c239",
+    "Libraries-Nmsdk-PulseLib.pack": "7a1602f67c7d405bcc21487b7fc2b7bb7afa47421659e38226a9e787c3faac11",
+    "Rdk.pack": "4ca3168b055afb61864a5440782d3c99e2f57732044e989413baa46451796beb",
+    "root.pack": "733585c3b71e9b7b286976f7f747cc51c3b0923a7204d2f39296f8c9d030a01e",
+    "run_tests.py": "6e013c133365b15cbb29e8be937712b3bd8d5adeed2083bdae3453aa35593783",
+    "sdk-Rdk-CvBasicLib-deploy.pack": "103b2e81e812ba3e08cbd3982291c732743c18b62ce8eeecf9ce4c2ee74d6ac0",
+    "sources.json": "e27a83130a72c827c0d17ce3bd16797d004416020e8f946d6d665dfd11eb2a37",
+    "stage.py": "d153cc4730b28d06360320c22132ad6df9cfd165e3c914b6be23679af3aa923e"
+  },
+  "msbuild_environment_source": "https://github.com/dotnet/msbuild/blob/main/documentation/wiki/MSBuild-Environment-Variables.md",
+  "scope": "116 Python recording regressions, explicit proof sources and raw content identities; no native execution"
+}

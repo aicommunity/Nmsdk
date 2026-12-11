@@ -20,8 +20,12 @@ def _write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
 
 
-def render_evaluation(source: Path, model: Path, output: Path, *, calibration_probe=False):
-    return _render_evaluation(source, model, output, calibration_probe=calibration_probe)
+def render_evaluation(source: Path, model: Path, output: Path, *, calibration_probe=False, proof_source=None):
+    plotting_runtime()
+    from .recording_proofs import job_proof_source, combine_sources
+    with job_proof_source(source) as observations, job_proof_source(model) as package:
+        return _render_evaluation(source, model, output, calibration_probe=calibration_probe,
+                                 proof_source=combine_sources(proof_source, observations, package))
 
 
 def render_physical_data_evaluation(source: Path, model: Path, output: Path, *, include_native_tiles=True):
@@ -46,7 +50,7 @@ def render_diagnostic_evaluation_case(source: Path, model: Path, source_case, ou
 
 
 def _render_evaluation(source, model, output, *, calibration_probe=False, source_case=None, physical_data=False,
-                       include_native_tiles=True):
+                       include_native_tiles=True, proof_source=None):
     require(type(include_native_tiles) is bool and (include_native_tiles or physical_data),
             'compact_views_require_physical_DATA_report')
     runtime = plotting_runtime()
@@ -59,7 +63,7 @@ def _render_evaluation(source, model, output, *, calibration_probe=False, source
         from .recognition_metrics import load_physical_model_data_evaluation
         spec, observations = load_physical_model_data_evaluation(source)
     else:
-        spec, observations = load_evaluation(source)
+        spec, observations = load_evaluation(source, proof_source=proof_source)
     package = load(model)
     context_label = 'Stopped Train: '+source_case[0]["training_outcome"] if diagnostic else None
     if physical_data:
@@ -68,8 +72,12 @@ def _render_evaluation(source, model, output, *, calibration_probe=False, source
         scorer = score_physical_model_data_evaluation
     else:
         scorer = score_threshold_candidate if calibration_probe else score_recognition_evaluation
-    analysis = (score_partial_diagnostic_evaluation(spec, observations, package, source_case)
-                if diagnostic else scorer(spec, observations, package))
+    if diagnostic:
+        analysis = score_partial_diagnostic_evaluation(spec, observations, package, source_case)
+    elif physical_data or calibration_probe:
+        analysis = scorer(spec, observations, package)
+    else:
+        analysis = scorer(spec, observations, package, proof_source=proof_source)
     timing = (summarize_trial_timing(spec,observations,analysis)
               if analysis['validity']=='valid' else None)
     calibrated = package.get("kind") == "timelearner_calibrated_recognition_state"

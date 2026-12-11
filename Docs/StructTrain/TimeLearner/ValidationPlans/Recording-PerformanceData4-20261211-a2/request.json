@@ -1,0 +1,115 @@
+{
+  "job_id": "Recording-PerformanceData4-20261211-a2",
+  "source": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f4/source",
+  "source_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "profiles": [
+    "Recording-Perf-local-Branch-N0-f2000-20261211-a8",
+    "Recording-Perf-local-Branch-N0-f20000-20261211-a8",
+    "Recording-Perf-local-Branch-N1-f2000-20261211-a8",
+    "Recording-Perf-local-Branch-N1-f20000-20261211-a8",
+    "Recording-Perf-local-Classic-N0-f2000-20261211-a8",
+    "Recording-Perf-local-Classic-N0-f20000-20261211-a8",
+    "Recording-Perf-local-Classic-N1-f2000-20261211-a8",
+    "Recording-Perf-local-Classic-N1-f20000-20261211-a8",
+    "Recording-Perf-SMB-Branch-N0-f2000-20261211-a9",
+    "Recording-Perf-SMB-Branch-N0-f20000-20261211-a10",
+    "Recording-Perf-SMB-Branch-N1-f2000-20261211-a10",
+    "Recording-Perf-SMB-Branch-N1-f20000-20261211-a10",
+    "Recording-Perf-SMB-Classic-N0-f2000-20261211-a10",
+    "Recording-Perf-SMB-Classic-N0-f20000-20261211-a10",
+    "Recording-Perf-SMB-Classic-N1-f2000-20261211-a11",
+    "Recording-Perf-SMB-Classic-N1-f20000-20261211-a10"
+  ],
+  "maximum_new_bytes": 268435456,
+  "maximum_archive_bytes": 16777216,
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "driver_sha256": "c51d0d66ae82de6fd8a037e582e9aeb96766ac19a128414047c56b4eaf730d0f",
+  "native_roots": [
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f2000-20261211-a8",
+      "path": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a8/Branch-N0-f2000",
+      "storage": "local"
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f20000-20261211-a8",
+      "path": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a8/Branch-N0-f20000",
+      "storage": "local"
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N1-f2000-20261211-a8",
+      "path": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a8/Branch-N1-f2000",
+      "storage": "local"
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N1-f20000-20261211-a8",
+      "path": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a8/Branch-N1-f20000",
+      "storage": "local"
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N0-f2000-20261211-a8",
+      "path": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a8/Classic-N0-f2000",
+      "storage": "local"
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N0-f20000-20261211-a8",
+      "path": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a8/Classic-N0-f20000",
+      "storage": "local"
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N1-f2000-20261211-a8",
+      "path": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a8/Classic-N1-f2000",
+      "storage": "local"
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N1-f20000-20261211-a8",
+      "path": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a8/Classic-N1-f20000",
+      "storage": "local"
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Branch-N0-f2000-20261211-a9",
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a9/Branch-N0-f2000",
+      "storage": "SMB"
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Branch-N0-f20000-20261211-a10",
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a10/Branch-N0-f20000",
+      "storage": "SMB"
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Branch-N1-f2000-20261211-a10",
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a10/Branch-N1-f2000",
+      "storage": "SMB"
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Branch-N1-f20000-20261211-a10",
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a10/Branch-N1-f20000",
+      "storage": "SMB"
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Classic-N0-f2000-20261211-a10",
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a10/Classic-N0-f2000",
+      "storage": "SMB"
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Classic-N0-f20000-20261211-a10",
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a10/Classic-N0-f20000",
+      "storage": "SMB"
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Classic-N1-f2000-20261211-a11",
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a11/Classic-N1-f2000",
+      "storage": "SMB"
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Classic-N1-f20000-20261211-a10",
+      "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-ProbePerf-SMB-Worker4-20261211-a10/Classic-N1-f20000",
+      "storage": "SMB"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "kind": "nmsdk_recording_native_packed_model_validation",
+  "schema_version": 1,
+  "worker": "10.245.1.17",
+  "SDK_attempt": "Recording-SDK-20261210-a3",
+  "gate_attempt": "Recording-NativePacked-20261210-a1",
+  "source_closure": {
+    "root": {
+      "head": "a3f3846256f80c24d0e1cc28af4a3ba8805c5a83",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "24f829d40ea50b6eb660fa1fb69afd7834f700d1",
+      "head": "24f829d40ea50b6eb660fa1fb69afd7834f700d1",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "head": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "56a3f751bf0d495cd76d64288cfd192f91371026",
+      "head": "56a3f751bf0d495cd76d64288cfd192f91371026",
+      "status": ""
+    }
+  },
+  "testsRun": 2,
+  "test_ids": [
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/0",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/1"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "junit_sha256": "314b31059e3c06a3665e87a0ca4e678cf2a921106fff593ac3d9052e79e54f25",
+  "gate_result": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "assertion_status": "passed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 2,
+      "observed": 2,
+      "failed_test_ids": [],
+      "assertion_status": "passed",
+      "sha256": "314b31059e3c06a3665e87a0ca4e678cf2a921106fff593ac3d9052e79e54f25"
+    },
+    "scientific_verdict": null
+  },
+  "worker_closed": true,
+  "lease_released": true,
+  "stderr": {
+    "sha256": "9430f391f224798a15431ba1958021c02497fea233ae7976f8a4596bdfbdbfc4",
+    "bytes": 368,
+    "review": "Two PulseLibTestRuntime executable/ini/work-directory identification lines; no failure diagnostics."
+  },
+  "checks": [
+    "actual NativeJobRecording packed schema2",
+    "before/after shared exact objects",
+    "five physical files at Close",
+    "strict native archive import",
+    "model identity before/after waveform",
+    "asymmetric high precision and heterogeneous private graph",
+    "source/imported inputs, Soma, model clock and waveform at 2000/20000Hz"
+  ],
+  "complete_Classic_Branch_job_matrix": false,
+  "performance_acceptance": false,
+  "scientific_verdict": null,
+  "full_R1_R4_acceptance": false
+}
