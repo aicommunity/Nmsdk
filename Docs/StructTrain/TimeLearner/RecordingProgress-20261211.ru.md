@@ -636,3 +636,11 @@ caches и вложенные source_solo/source_recognition. В PostTune два 
 складываются. Actual stored object savings остаются в ModelStorageAccounting.
 A1 сохранён: его список nested source keys был неполон; для этой категории
 используется только a2. Все собственные Windows Job processes закрыты.
+
+Windows Native-a6: actual 33/33, failures/errors/skips=0. XML IDs совпали с
+объявленными33, whole Job закрыт, runtime capture completed. Root36d5ec/Pulse03a8821;
+NativeValidation-v3. После закрытия a6 автоматически начался отдельный native20
+a7 на той же immutable SDK. Не считать его уже пройденным.
+Main read-only recheck 15:20 MSK: Jump12 /home/user/timelearner-refactor свободен
+(1slot/24GiB RAM/96GiB disk). Elder всё ещё занят; M40 Main disk budget=0.
+Legacy Nmsdk-experiments registry на Jump12 для допуска не используется.
