@@ -16,7 +16,7 @@ P=support.read(OWN/'protocol.json')
 support.need(P['kind']=='axone_P8_fixed_control669_runtime_audit' and P['node']=='AQUA3060' and
     P['Native_allowed'] is P['compiler_allowed'] is P['scientific_runtime_admitted'] is False and
     P['limits']==dict(memory_bytes=2*1024**3,maximum_processes=16,maximum_wall_seconds=1800),'finite669_metadata_only')
-ctx=support.PeerControl(669,Path(__file__),P,source_files=6)
+ctx=support.PeerControl(669,Path(__file__),P,source_files=9)
 BUILD=D/'Reviews/p8-fixed-header668-control-build-01';OLD=D/'Reviews/p8-dependency664-runtime-admission-01'
 OUT=D/'Reviews/p8-fixed-control669-runtime-admission-01';SOURCE=D/'Reviews/p8-attachment661-build-01'
 TEST='Tests/Integration/Libraries/Test_PulseLib_AxoneP8PeerNumericalControl.cpp'
@@ -123,7 +123,7 @@ def audit(own):
     verify_runtime(manifest);check_windows_backend(manifest,manifest['windows_backend'])
     need(source_closure(SDK)==before and all(record(path)==row for path,row in protected.items()),'all_original_inputs_unchanged')
     save(OUT/'runtime.json',manifest);save(OUT/'protected-inputs.json',protected)
-    return dict(complete=True,producer_root=own['root_commit'],source_files=648,consumed_headers=len(paths),linked_objects=97,
+    return dict(complete=True,producer_root=own['root_commit'],source_files=948,consumed_headers=len(paths),linked_objects=97,
         new_codegen_units=1,retained_objects=96,retained_fixed661_units=2,Native_executed=False,scientific_runtime_admitted=False,
         numerical_equivalence_attested=False,runtime_fingerprint=manifest['runtime_fingerprint'],runtime_manifest=support.ref(OUT/'runtime.json'),
         protected_inputs=support.ref(OUT/'protected-inputs.json'))
