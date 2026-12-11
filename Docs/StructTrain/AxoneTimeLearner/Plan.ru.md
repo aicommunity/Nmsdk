@@ -3933,3 +3933,9 @@ peer workers и независимый reader реализованы. Первы
 whole Train/Cal и Test не подменяются префиксом. См.
 P8Span50TrainingReading545-20261211.ru.md.
 
+545 закрыт с отказом reader: negative Native сохраняет префикс terminal
+event lists до первого нарушившего пачку канала. 546 проверяет этот точный
+формат, сохраняя реконструкцию всех4 каналов по dense trace и добавляя
+negative control отсутствующей причины. Native и Train не повторяются.
+См. P8NegativeTerminalPrefix546-20261211.ru.md.
+
