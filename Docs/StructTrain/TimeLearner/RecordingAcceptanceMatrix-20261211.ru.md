@@ -7,9 +7,9 @@
 
 | Требование | Фактическое доказательство | Что ещё необходимо |
 |---|---|---|
-| Изоляция, согласованное замыкание | Linux SDK-f4 / Native-f3: Root36d5ec2a, Pulse03a8821; exact closure в RecordingLinuxNativeValidation-20261211-v3.json | Windows SDK-a12 Release/O2 пройдена (RecordingWindowsSDKValidation-v3); Windows native33 пройден (NativeValidation-v3), отдельный native20 исполняется; свежие target refs перед интеграцией |
+| Изоляция, согласованное замыкание | Linux SDK-f4 / Native-f3: Root36d5ec2a, Pulse03a8821; exact closure в RecordingLinuxNativeValidation-20261211-v3.json | Windows SDK-a12 Release/O2 и native33 пройдены; Jump12 actual Python158 пройден. Отдельный Windows native20 исполняется; свежие target refs перед интеграцией |
 | Wire/API, explicit session, отдельный status | RecordingWireApi-20261207.ru.md; общий Rdk Recording, проверочные C++ binaries и Python fixtures | RecordingWireSourceQualification-v1: все 20 записанных Rdk wire/contract files побайтно совпадают с выполненными Linux13 contracts. Четыре изменённых producer/transaction файла принимаются отдельно |
-| Legacy jobs и явная оболочка | RecordingPythonProofValidation-20261211-v14.json: 158 actual tests, no failures/errors/skips; старые inner signatures сохраняются | Rollout только для новых preparers нового runner |
+| Legacy jobs и явная оболочка | RecordingPythonProofValidation-20261211-v14.json: 158 actual tests, no failures/errors/skips; старые inner signatures сохраняются | На Jump12 повторены 158/158 (RecordingPythonJumpValidation-v1), без skips/errors; rollout только для новых preparers нового runner |
 | Mandatory trace без skip/average | Pre-text capture digests реальных producer A/B и many-observation A/B совпадают | Закончить все 16 performance profiles |
 | IEEE754 bits, integers, Unicode, широкие строки, строгий prefix | Wire fixtures и test_recording_foundation / session / recognition conversion | Финальная сводка точного покрытого набора, без засчитывания отсутствующих fixtures |
 | Ограниченная память writer | RecordingWriterMemoryValidation-20261211-v1.json: VmHWM delta 4218880 / 7458816 / 6402048 bytes, включая codec/readback | Указать отдельно память native import/export и Python analysis; не выдавать её за buffer writer |

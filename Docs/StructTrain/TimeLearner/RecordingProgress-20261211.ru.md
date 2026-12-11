@@ -644,3 +644,12 @@ a7 на той же immutable SDK. Не считать его уже пройд�
 Main read-only recheck 15:20 MSK: Jump12 /home/user/timelearner-refactor свободен
 (1slot/24GiB RAM/96GiB disk). Elder всё ещё занят; M40 Main disk budget=0.
 Legacy Nmsdk-experiments registry на Jump12 для допуска не используется.
+
+Jump12-a1 отказал до передачи основного пакета: CPU controller не delegated,
+cpu.max отсутствует. Whole unit закрыт, Main lease released. A2 явно использовал
+affinity CPU31/nice19, RLIMIT_CPU120s, whole cgroup2GiB/32tasks и1800s wall;
+CPU quota не заявляется. Запуск выполнен в /home/user/timelearner-refactor с
+допуском действующего Main, а не свободного legacy Nmsdk-experiments ledger.
+Jump12-a2: 158/158 actual Python tests на source7e6929, no failures/errors/skips;
+оба unit закрыты (MainPID0/empty cgroup), обе Main leases released.
+Квитанция RecordingPythonJumpValidation-v1. Нативная физика этим не проверялась.
