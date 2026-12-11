@@ -1,0 +1,844 @@
+{
+  "job_id": "Recording-AuditProfile-20261211-a1",
+  "python_source": "/home/user/Nmsdk-experiments/readbacks/Recording-PythonController-20261211-a2/source",
+  "source_commit": "cb8bdea5a043eee735aa4090cbe34a89e278351d",
+  "input_root": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a4/Branch-N0-f2000",
+  "archive_root": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive",
+  "maximum_new_bytes": 536870912,
+  "maximum_archive_bytes": 16777216,
+  "minimum_free_bytes": 17179869184,
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "driver_sha256": "ff744a8b8ad5e7baecdd708b9a614de062933611c03df487fb752f4e9317ed3a",
+  "original_inventory": {
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_expectation.json": {
+      "bytes": 312,
+      "sha256": "afbdf8773b3f8be3c24339ca8cbfd77269ed2cf8f4466225aa77f173d298d0dd"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_0.json": {
+      "bytes": 47311,
+      "sha256": "f669928ce2d5db1fe1f17918fe6eab78a0ab20a3f073e8608c7a45eeedd059d3"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_1.json": {
+      "bytes": 182772,
+      "sha256": "7ac8353457310bd27112732e8f24cfcc6d00e05b8e823df9dbfe0cf091f740df"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_2.json": {
+      "bytes": 48149,
+      "sha256": "bb98b044a70a421ea614ff927a203df843d22958b0fe8a28232bb8a5fd5879fd"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_3.json": {
+      "bytes": 196598,
+      "sha256": "e77706c8b9d7f5f44df97823e490766e56487d811c44601188d27cedd94b8e0e"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_cancelled.json": {
+      "bytes": 1700,
+      "sha256": "179f8b61b08777d5694d7935ab80a42e7efbb13a51d3bf03a5eb211f67d8fbf4"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_gap.json": {
+      "bytes": 1692,
+      "sha256": "bed6aaa3d295ae63d4fb1ca5c877f23887c0a4f415ec2f32f8d0baeee1458f41"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_state.json": {
+      "bytes": 5723752,
+      "sha256": "4c2637c1b888676c66cb4e18c8043d5ae5a59796ff981edf2df4a940bdfc4ac0"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_calibration_assessment.json": {
+      "bytes": 5494,
+      "sha256": "6e3bf01809692616361fa1434e8d98851013ef32c7476446d4db5075a5e304a2"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_calibration_design.json": {
+      "bytes": 2698,
+      "sha256": "c7c63aa630bb1a3a0fc850fae1f6a51cd1811f364aa97f855bac8a2ed0b0865f"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_calibration_persistence.json": {
+      "bytes": 238,
+      "sha256": "68197897a6f0b19f7a9247c4ec634ce94607129c919da70e9f844ae86487abbc"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_expectation.json": {
+      "bytes": 293,
+      "sha256": "5220cd6082f76f42239cbfe7ab626cf5899cd067ef5e104e82a4b4c428cd4df8"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_0.json": {
+      "bytes": 46268,
+      "sha256": "747923d9236fe8e0869f342259a58345aabdf1b271c11604ad46664806362efb"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_1.json": {
+      "bytes": 182788,
+      "sha256": "191b5609647c287042f78bfcc338497c2a2956780e02a2ad66f113e23e7ad23b"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_2.json": {
+      "bytes": 47026,
+      "sha256": "bc6f18f6909bb2c376733e45f0b3e471a6262c4cadc31146804d6c5e5ebca92b"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_3.json": {
+      "bytes": 183493,
+      "sha256": "b84a4da45a79d310f51fe5bafc25c2bf9af3ea93bd17ec9ac71820726431db61"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_cancelled.json": {
+      "bytes": 1693,
+      "sha256": "1ad903cb4bdceed372ad73a3411aa7398585f42d6b1ba6b67b5dbb338758f5a9"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_gap.json": {
+      "bytes": 1696,
+      "sha256": "4f49afb410ce8021bb8d139f99b3285f3bcada740305afbcdafac9c5fb5b4f8a"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_primary_calibration_assessment.json": {
+      "bytes": 3386,
+      "sha256": "1721a40cbfb89fd9556742357fd7d6f90ec86647a8b44c1e23ecaba235719d3a"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_recognition_candidate.json": {
+      "bytes": 3631523,
+      "sha256": "9b234a650493f4b9213675831925e3183f175739960218adcf966a6097f86497"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_calibration_assessment.json": {
+      "bytes": 5552,
+      "sha256": "95bf46b230a15b52e12c55ca3a51671239d6be59068099391f691c7fd4ee34c1"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_calibration_design.json": {
+      "bytes": 2697,
+      "sha256": "4451ed3ca8af746f3fc0dd3557853fb9fec686566fa2223abc372efb695d346f"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_calibration_persistence.json": {
+      "bytes": 238,
+      "sha256": "e3964f17300433a954a65f5874b7d656d2bee28d67859899073e62e72fb3c3ee"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_expectation.json": {
+      "bytes": 298,
+      "sha256": "08ec54cdbb07dbd3163e631834ebbdf345d7b8c83745bbf665d3742827711de3"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_0.json": {
+      "bytes": 48809,
+      "sha256": "1b7fc9010d7e4fb45544b6603f8125aff8ceda0ec1791b033dc17e2598e6c721"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_1.json": {
+      "bytes": 195354,
+      "sha256": "4cefd8f251f711102343c771195f47c588c70fa92288fb8202aa2c91798b34a3"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_2.json": {
+      "bytes": 51794,
+      "sha256": "d521f8e6e7accf49978534561da30334b835431f5df2ac82bcd1e9a20ed1e673"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_3.json": {
+      "bytes": 210073,
+      "sha256": "d9fa7d1e196c75f274ff69d1c8bd6b93fd8ebc1865a63a0ad299db0a6e0977c3"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_cancelled.json": {
+      "bytes": 1692,
+      "sha256": "214684dfcde842b011a18431baf6887cf1a866aab69e07694a9156fc306e22da"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_gap.json": {
+      "bytes": 1695,
+      "sha256": "61eb9fce2ef449836c9f0925cb7dd7cd9998576fb29d93054239e5a07285d3f8"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_primary_calibration_assessment.json": {
+      "bytes": 3396,
+      "sha256": "c88cd415ccb8da05e6e84b8f2f5240606969b292a4974bf69673dc4622c5943e"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_recognition_candidate.json": {
+      "bytes": 3631548,
+      "sha256": "9424e47c08667058acd52eb74941dbf90ba4d8aff44592b58221a4debf629a04"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_learned_state.json": {
+      "bytes": 1169051,
+      "sha256": "6f77878354dd38538ad9083a29d28fa77ab29def0b2387ed1aa2969196c01f27"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_learned_summary.json": {
+      "bytes": 816051,
+      "sha256": "6334519d43bb8d4dd360c8a6466475375a02dc93cd1baadc5a3570f95a2ef388"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_legacy_v1_candidate.json": {
+      "bytes": 3631548,
+      "sha256": "33e52b14c30faa997cbbc872d60b4a8c0a58a1586aa0910a9c9509e09761f0db"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_numeric_domain_negative_candidate.json": {
+      "bytes": 3631528,
+      "sha256": "e4ea435095fb0a43b93556dab18e6632c791bdc1bee05e91849f9b97777c18d9"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_numeric_domain_negative_zero_candidate.json": {
+      "bytes": 3631524,
+      "sha256": "ce6111bb255cc7fb38ae363914591e711b2ffaa2154a74424df743a3b3974f90"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_numeric_domain_zero_candidate.json": {
+      "bytes": 3631523,
+      "sha256": "3e9aa945938c21569316532b78c8b6cb07c53655c01bf8ac2297c2fe42ee8b06"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_candidate.json": {
+      "bytes": 3631619,
+      "sha256": "92b2feffe7a43a237fcb2f746790edb68aebb534cd4b95691083747072fffd44"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_calibration_assessment.json": {
+      "bytes": 5570,
+      "sha256": "7d82f1c58068a04787158d773bc50b5c10389d3732a8a741b74a99b85c6b38ac"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_calibration_design.json": {
+      "bytes": 2705,
+      "sha256": "1cc6fba9bd18d5fd183160a0c8ec8f70b7ae924947efc9996e242325e48c1cd1"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_calibration_persistence.json": {
+      "bytes": 238,
+      "sha256": "3f2350665127d95cc2c60cd0f70303b62bc4fb9cb1846cdcac01bb7df85c9845"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_expectation.json": {
+      "bytes": 312,
+      "sha256": "afbdf8773b3f8be3c24339ca8cbfd77269ed2cf8f4466225aa77f173d298d0dd"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_0.json": {
+      "bytes": 47266,
+      "sha256": "9a60aa63237c5996fc2dbf4346a39595fef55442476ee2bf0fecc50063869818"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_1.json": {
+      "bytes": 182796,
+      "sha256": "93e8ccc32c8f9fe80f5c61af05b12629e8d0a688f4d49d1fc4e598e1c9aae11d"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_2.json": {
+      "bytes": 48158,
+      "sha256": "6baf30b23b995db8fb7e9b68711aaa90135f27ba2f970a845454394a604cf6ab"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_3.json": {
+      "bytes": 196607,
+      "sha256": "f14def657d5a724b9d2f5d7ab3620e689507f1d2ae8dff1e6f2e18e90ddf745c"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_cancelled.json": {
+      "bytes": 1700,
+      "sha256": "d8427615c17433d8bb283779b4b911f2d53139413f13ab21521f74847e533ae2"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_gap.json": {
+      "bytes": 1715,
+      "sha256": "e79d37e965b680af4a615fbca14c41bc9d15af316a5c8be6dabcab73a602f465"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_primary_calibration_assessment.json": {
+      "bytes": 3425,
+      "sha256": "4a716c0266d04267fb92fcf08dd286e73a8dd5e971ce5d70f1ecfa01d9d4a1f5"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_protocol.json": {
+      "bytes": 832,
+      "sha256": "5eea689dd769a260c3d5ef78c5ab89b3f4d444ac87a0a74b5b95140ceb88cedd"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_restoration.json": {
+      "bytes": 319,
+      "sha256": "ac0a20e7acf89d9e9ceaa6c694001efc9cad3ca41b180e1417488c3386039102"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_calibration_assessment.json": {
+      "bytes": 5541,
+      "sha256": "7db95f700881ceb30b453417bbf771b41ca37cb9a55f11d1880938a797eeb304"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_calibration_design.json": {
+      "bytes": 2699,
+      "sha256": "6547412cfa62c8df24033e40193a546665bb6675b8ae1c80571b3ccdf8078f89"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_calibration_persistence.json": {
+      "bytes": 238,
+      "sha256": "a79d34413cf82a6170ffe44d1b010ddd3ef8909980f36967be932c15a0a28b34"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_expectation.json": {
+      "bytes": 312,
+      "sha256": "afbdf8773b3f8be3c24339ca8cbfd77269ed2cf8f4466225aa77f173d298d0dd"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_0.json": {
+      "bytes": 47305,
+      "sha256": "2178ab365c66c0f3f812c7213c5dd3ab507d2973a02c4fad643f271f51b6d212"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_1.json": {
+      "bytes": 182775,
+      "sha256": "5a33e7bab81526b779df83689634d8de05c137bee07a91ed5fdb440eb10e7550"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_2.json": {
+      "bytes": 48153,
+      "sha256": "06d0b17bf73bea29b831a0ea247bf4e695bda0e436850baebde1294c04c3da5d"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_3.json": {
+      "bytes": 196616,
+      "sha256": "933b0bb1a31b4eaedd115e44b878ef98ac7547c9a4190f2633a8f2d8ee463b8d"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_cancelled.json": {
+      "bytes": 1694,
+      "sha256": "30d82eea978acd572fb84d55616b31f5972fa4582277f81de77f8601725e3adf"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_gap.json": {
+      "bytes": 1690,
+      "sha256": "062f72f25f392fb0f1833f6c9e178228c5cdc64d0cc48fb09f001493e8322e1f"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_primary_calibration_assessment.json": {
+      "bytes": 3384,
+      "sha256": "432c95e4ee41b73040802d0461d32feca12c2d9b42cc94d006ab9535b6594745"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_signed_bounds_threshold_proposal.json": {
+      "bytes": 2651,
+      "sha256": "7e46ef0ac5d01af38b18bd5cacf786ff4244ef8a4eacfaa549d0c787a1f3f800"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_startup_after.json": {
+      "bytes": 197385,
+      "sha256": "9b89ae458557e472c92bd94e180c56e6d71c528f7188c6349fd32742021315c5"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_startup_before.json": {
+      "bytes": 197382,
+      "sha256": "b7f882496a57da45de39904afcfac5dca467dd45eccc4f3f28468465c3eaed27"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_1.csv": {
+      "bytes": 21964,
+      "sha256": "75f1187ef62bbedcdf505fe9b7121a3e349f6a93ca5761e587f087b44c51f064"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_1.json": {
+      "bytes": 6042,
+      "sha256": "9763fa5caa41506ed65cff9a0b2154ea4775918bf5844f68581d6ae3dac0cef8"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_10.csv": {
+      "bytes": 18863,
+      "sha256": "e1cb6507eb06b379b6e073b4d47a3988817149033ef71dddbfe3fd2068533d9c"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_10.json": {
+      "bytes": 6002,
+      "sha256": "267a91099e9073611b4232dc9da8dcc2adbf5092d2f2c89aa6a96fd05f4ee4fc"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_11.csv": {
+      "bytes": 18928,
+      "sha256": "ef092e3a78d1a63c3c934e31dde92eaf254104e53af25a741623d513be91e964"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_11.json": {
+      "bytes": 6015,
+      "sha256": "4fe4d5db8bdad154691833ccde042af64dccdcb3433269bbd6701263bb6fb782"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_12.csv": {
+      "bytes": 18880,
+      "sha256": "81ea55b198078e39ceb3ceead2aa90114792c0d29376683438748f65f7102e4a"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_12.json": {
+      "bytes": 6004,
+      "sha256": "09b14e9901922a147fe5ec3458665cd9aacdb5c201ddc4398f739c699f59cdaf"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_13.csv": {
+      "bytes": 18895,
+      "sha256": "89b04ed6f599ac294bece6e36ae15d39af059576bb2feb57abcc19f3221652c7"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_13.json": {
+      "bytes": 6015,
+      "sha256": "d4bbe2b13eb504fb5acab4221bc5cc1ef17e9ec6d70aa955596356d649e1ce31"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_14.csv": {
+      "bytes": 18911,
+      "sha256": "df786629761d1efe525b91c666697fe9089b7fe507955bd3be3665c0d10c4c11"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_14.json": {
+      "bytes": 6005,
+      "sha256": "724c800c19e3638d7663718a7af574a64f47abba420c738c537e03f8dad35c8e"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_15.csv": {
+      "bytes": 18928,
+      "sha256": "0e6e15c8d9dbafeb275d977f5bd214214346d5320d14661b5fd0a18ffcbca473"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_15.json": {
+      "bytes": 6070,
+      "sha256": "5c0fa43ecd6d93114a823f28fa147119ba3dcafe3133307037972b5dc93a88f8"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_16.csv": {
+      "bytes": 18888,
+      "sha256": "ee98a1b5db706e856fe9ef441c0f0422d62fbfb011f1c81a0432870f560c954d"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_16.json": {
+      "bytes": 6041,
+      "sha256": "cd54f108d709078b87bf55f8e0e664c9a1e53bb7e322a8daee122ab9c73e4a4d"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_2.csv": {
+      "bytes": 21963,
+      "sha256": "2cdb6bd4140f8efb95d7721cc457154d63a667f4ae312feda17fdc8aac3ff4ed"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_2.json": {
+      "bytes": 6026,
+      "sha256": "0861deb860a29b0f6afd0dc565e6bb7c6efbedf385eb166c7f134f64e6098d08"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_3.csv": {
+      "bytes": 21989,
+      "sha256": "4a373acf2be8ac7554bfd9fa314fe35814cf7b339ff6c3614513f99fb762e3b2"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_3.json": {
+      "bytes": 5995,
+      "sha256": "5fde0887c58cade14abc0b4b602654176947d51d99fd808bb23713f34527fe31"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_4.csv": {
+      "bytes": 21972,
+      "sha256": "aa31a2bbc8ec2f2865bd1d7610fa42557ac8755533d48551484818cf80450768"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_4.json": {
+      "bytes": 6001,
+      "sha256": "cc4e944ca83334c101fbb5dc8f390f6951a6ff99f287e805850bee3cc0355560"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_5.csv": {
+      "bytes": 21963,
+      "sha256": "7cdb1173e35fd0b0173e237f87a725fa14a460468920f7b902202148fbed2fc2"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_5.json": {
+      "bytes": 6021,
+      "sha256": "81ce66ba46b962932dba82183a42ccc618633fc9dbf88919c53b24aa1c69c09c"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_6.csv": {
+      "bytes": 21972,
+      "sha256": "65f29433a1db8ccb3f2146e3aed095a59a5b1c6e3a33cd9cbbc92ba157aa98a6"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_6.json": {
+      "bytes": 5991,
+      "sha256": "89d59873e185375f68d589c625b6b30d2149fbdf9c67480f73cc474eb0cbf0e9"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_7.csv": {
+      "bytes": 21482,
+      "sha256": "6fb6962d7a3483e186810828dc58149ebf512fb6d6f4c7b0aae8b52ce01458b3"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_7.json": {
+      "bytes": 5999,
+      "sha256": "6fe8ca2caacbf55bc155f11317af4cc9009f4d97d5524bd0e644705ecdf96760"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_8.csv": {
+      "bytes": 18886,
+      "sha256": "8f3df0f588280509f1dfa47d776e69f83d8977408f8ed96297bb9f6b105fa943"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_8.json": {
+      "bytes": 6009,
+      "sha256": "332695cff7dcf6623d90524d5afb8fa88a47674523a80c44c99e33bac35ab14f"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_9.csv": {
+      "bytes": 18918,
+      "sha256": "94888104e898b773a1213e9797593c0f5a715473f994826610951bccfe8c7181"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_9.json": {
+      "bytes": 6015,
+      "sha256": "81af9e5b255691e8ded013d4cfa3a17ac5f698a31a1e6a324731cfcb7142a922"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_threshold_proposal.json": {
+      "bytes": 2652,
+      "sha256": "2e89799e51b7c897bc691f5db34adfe05ef9a5a9e6e8110e0d15c5e1aa9b128f"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_threshold_source.json": {
+      "bytes": 2369928,
+      "sha256": "f61a7a6b8319b6af7856177970955c4983d1f2a3c66496dc4919aca7695973cf"
+    },
+    "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_transport_training_precondition.json": {
+      "bytes": 888467,
+      "sha256": "296b6a308619ec740a370d440adfa5e0c0d121faf1999fef86ed931f0eb2985d"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_expectation.json": {
+      "bytes": 312,
+      "sha256": "11a0353bd9ed9167bf3b3538be32a3d2bd7987293768ea3d463e8897a5473e21"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_0.json": {
+      "bytes": 52156,
+      "sha256": "6688956039be1289fea16b2f304d4fbc09f291b2a09ba1bd6195377466d0c541"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_1.json": {
+      "bytes": 203868,
+      "sha256": "a61f4da7de0f975bffc90fe407ba2ce6030fe808e3969e0555be500c7fc57dc7"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_2.json": {
+      "bytes": 53410,
+      "sha256": "e1e7b5606c38718224347e2e78b81eeaf372e17b12514edc4a7316822b03ed0c"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_3.json": {
+      "bytes": 217449,
+      "sha256": "513c199fa08e092a8061a995308702b03c424352304096da53cbc62798d5397e"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_cancelled.json": {
+      "bytes": 1706,
+      "sha256": "30e4a46086559e7c92e05181821f88c15f5c26309856a80b5cbe72ed1682ab27"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_gap.json": {
+      "bytes": 1709,
+      "sha256": "c22e944d516932a1f0a9067350646b2ca2c500593f853d9b6caccbdf33b3eb40"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_state.json": {
+      "bytes": 6152072,
+      "sha256": "38aec404777c7c2028716c68addc94aeb18e71c38729fe85c497572edbcfa0a7"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_calibration_assessment.json": {
+      "bytes": 5455,
+      "sha256": "5235d13ff2fa3f0094880b8f3067f2ebe8d414eab14b6e9118abd072a2ca41ad"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_calibration_design.json": {
+      "bytes": 2699,
+      "sha256": "04abf281832ae892271aa5077bd6c9e79ef37be84737503ee9eb67a1c1211147"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_calibration_persistence.json": {
+      "bytes": 238,
+      "sha256": "eeca763ae604649aa71427479278bff490cb77bd98cb140c346b1816bc8092dc"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_expectation.json": {
+      "bytes": 293,
+      "sha256": "fbe609b6b092be1095163d015ff4fd5776f85b198aafd00dd1b9a1cb61e4c283"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_0.json": {
+      "bytes": 51208,
+      "sha256": "73e9623c5464167e839b776ac0f85c25a5ecafc36e33971a6e5329da7e43a969"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_1.json": {
+      "bytes": 203862,
+      "sha256": "f216324d5431cfe6bf9aabbe3368cf1570caf9032999c398aaa9e55ae36606ba"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_2.json": {
+      "bytes": 52355,
+      "sha256": "fe185837cdc16a5f36052debc7b6c7c1e79a37b909b13b0efa4fbf81ae86acc9"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_3.json": {
+      "bytes": 205008,
+      "sha256": "7029dbe46bfbba7523d69fc08993e2ee44c83c8c65cb59b1f538fdf524cdda8b"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_cancelled.json": {
+      "bytes": 1710,
+      "sha256": "8605a9e6c426ccacd8187a0ddc55770b57d75a235a8c6ff62053220f3dbbbfd2"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_frozen_trial_gap.json": {
+      "bytes": 1725,
+      "sha256": "2932d01881459a0d632d18e0a6a55f9cbc9d283a5ac4d107c31ab83e3a1bee86"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_primary_calibration_assessment.json": {
+      "bytes": 3353,
+      "sha256": "98b860858f2b227e028ab9586ecdcb9f9400f12446c50e261abc63f3a59a26b3"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_high_recognition_candidate.json": {
+      "bytes": 3890286,
+      "sha256": "f0af5f02bf5bb3c6fd2ca3ff4bacadac1a53ef043f8fd760bb7687dcb1db9ade"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_calibration_assessment.json": {
+      "bytes": 5514,
+      "sha256": "a823bc94a5eff26e1a5fa2c398b753496dfc34267f94678750b52e1019094253"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_calibration_design.json": {
+      "bytes": 2698,
+      "sha256": "b7cf1fac298279820aeea8612986064006bf02d56624048d6ff99385e152df44"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_calibration_persistence.json": {
+      "bytes": 238,
+      "sha256": "2e393725faf1de1dbb9af3f609f102ffe94e0e0495b1b31e58db341c3a550335"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_expectation.json": {
+      "bytes": 298,
+      "sha256": "414a57f6aeb873557a67abcd8c618035c347ef22bea59f6f4ea11190bb8883fe"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_0.json": {
+      "bytes": 53932,
+      "sha256": "51a6300044a06c41aefcda3685215c6648785ed3409b9753d7d3bbd0949324c3"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_1.json": {
+      "bytes": 215279,
+      "sha256": "13678b6c03d98327566c007001fd635e20ad132506cfde7af926124683f2c3d8"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_2.json": {
+      "bytes": 55585,
+      "sha256": "69a4f0be8ff5ca998c9ec9249ddff359a391763388e828d08d1a7be91a1f1d25"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_3.json": {
+      "bytes": 218858,
+      "sha256": "b113b099baea67dca14e82b8cb83bfdd1b0435c20cda31c639b30adc1a871b62"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_cancelled.json": {
+      "bytes": 1709,
+      "sha256": "acb29259bf739013dd2a4e80d6eb1fe37e038b1fb470a6cfc53cc814d8907e28"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_frozen_trial_gap.json": {
+      "bytes": 1712,
+      "sha256": "4617472b1309095eaf3d48ab50247aef230c6d841d44beeac92bd7c57fc87c0b"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_primary_calibration_assessment.json": {
+      "bytes": 3395,
+      "sha256": "07504559931604859597a775e545374792c6b5b9cfb5b4e12aecdc698d5c377e"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_candidate_low_recognition_candidate.json": {
+      "bytes": 3890311,
+      "sha256": "96307aa548faf6f1d1e6a2b0f22e5a0c2f9dede0f1bbe783e51855ab8790990f"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_learned_state.json": {
+      "bytes": 1250912,
+      "sha256": "cb1b83c29ec25ef675c9d24a287b3a4aba798a89d5488271ef1acc855034debb"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_learned_summary.json": {
+      "bytes": 1123572,
+      "sha256": "2b72fe48594dfa6558d12c1a3fac7ce6f12365f8d38664fd1279fc205beccd55"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_legacy_v1_candidate.json": {
+      "bytes": 3890311,
+      "sha256": "78ad2af81fbcd81d8cfd5a429c3db01435b1d852652a0deb91693b4e2b2526b2"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_numeric_domain_negative_candidate.json": {
+      "bytes": 3890291,
+      "sha256": "26a8780fd632b2b46b3e3bccfb88c21c43172aba4eaf11cc145c9c954c4c90b9"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_numeric_domain_negative_zero_candidate.json": {
+      "bytes": 3890287,
+      "sha256": "a7e3e8d71721d5d905109dbbe86f6aa40a66dc06c04b8813ed00b92223e8ad27"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_numeric_domain_zero_candidate.json": {
+      "bytes": 3890286,
+      "sha256": "d9a1cd730f8af71629b53bf8c7eec301c750fd8bd4388add77754f980e5afc8c"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_candidate.json": {
+      "bytes": 3890382,
+      "sha256": "a4c23c98e508be04d7c211bc2845525b388e46f0b15a27b0cc0611a7b06e9efc"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_calibration_assessment.json": {
+      "bytes": 5534,
+      "sha256": "7457cfda16a1bee549d2ead6f8ca88e0da3bb09460fa17fa9c2e40b08f301585"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_calibration_design.json": {
+      "bytes": 2706,
+      "sha256": "8562a0cbdafd512089fdc0c013109d9d34a9c757c3748153dac3e19534c68d26"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_calibration_persistence.json": {
+      "bytes": 238,
+      "sha256": "d4ae2c5a0d661cf0a589ce09347d0b50a263e62121cfc25ada94df7a5fc8176e"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_expectation.json": {
+      "bytes": 312,
+      "sha256": "11a0353bd9ed9167bf3b3538be32a3d2bd7987293768ea3d463e8897a5473e21"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_0.json": {
+      "bytes": 52212,
+      "sha256": "c2b5fbe0a6e5e9142860b46850712cb8d8512b0a8a37633d6fb231ef4558bd08"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_1.json": {
+      "bytes": 203877,
+      "sha256": "7cdc1ad7cc854c75a5436c775d4360b159f4e68f0b8f8ee0c8d11b3e8be83147"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_2.json": {
+      "bytes": 53421,
+      "sha256": "bdfb477f3f4095d663d2ae622a1a4e784cc9cf63da9cfc3ab226b43b095c008e"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_3.json": {
+      "bytes": 217462,
+      "sha256": "b3543fd4e3250e931d851b5dcdd39065a7ce960f01b245b45921f8021236d55c"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_cancelled.json": {
+      "bytes": 1717,
+      "sha256": "a438750c4d2394f828eec910c71b853c6ab9699cbbac2a456052e36be668b7ce"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_frozen_trial_gap.json": {
+      "bytes": 1716,
+      "sha256": "0777fc4b27c46bcaa834e1f7857196fb6051282ce74ba1dc081b396da6adb21f"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_confirmation_primary_calibration_assessment.json": {
+      "bytes": 3396,
+      "sha256": "e81bf547ca5a777f52d120d217a5d15a5848b6b350b7fbb51475704c40ef477d"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_protocol.json": {
+      "bytes": 834,
+      "sha256": "5cf254071415c492275c4f738ea4524a6a37fec5c38347d4a968885ed33c354c"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_restoration.json": {
+      "bytes": 319,
+      "sha256": "fa8a9de8d5f74601c2193d4488f30e2e439aa5c758f0513f6a972ab8b26c0d0d"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_calibration_assessment.json": {
+      "bytes": 5596,
+      "sha256": "82582959868a075707c2e8980a3e066f924dfc42b4753a09a594d3ffd6b99ee3"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_calibration_design.json": {
+      "bytes": 2700,
+      "sha256": "d2adfbc76f1b9f8c3e4ee327057a08c74a62ebb9978d5a8808ab29ddfd23d2b6"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_calibration_persistence.json": {
+      "bytes": 238,
+      "sha256": "38aedf462fb9a6b0dbf1ad2e8344a3283ffdc45a454594484f4ff63f7ef0044f"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_expectation.json": {
+      "bytes": 312,
+      "sha256": "11a0353bd9ed9167bf3b3538be32a3d2bd7987293768ea3d463e8897a5473e21"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_0.json": {
+      "bytes": 52217,
+      "sha256": "c912f74a0d4f00363202f0834df1edc4c1818b1a49b07cf3a8406a943bc141f4"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_1.json": {
+      "bytes": 203885,
+      "sha256": "86f0cbcd600910bc66338895f247ee80a3841ba72c3eed9cc696f3005209c0e2"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_2.json": {
+      "bytes": 53426,
+      "sha256": "2110064546a503b266a1b456fa452a2ea397a96f6ab0edb14780ca6b059cc231"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_3.json": {
+      "bytes": 217468,
+      "sha256": "15012730f36339107e1344575af53b8af98457d81736b9454dabd09a21870b8f"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_cancelled.json": {
+      "bytes": 1722,
+      "sha256": "01fb7e768f1928e2357e3174ee998002ae507cbe12febf821a13613716c303dd"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_frozen_trial_gap.json": {
+      "bytes": 1714,
+      "sha256": "1d336fdb0b2cebab690370c70eb10583a256315fbf0b3fb5a92b92922b9ac9be"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_proposal_search_primary_calibration_assessment.json": {
+      "bytes": 3424,
+      "sha256": "0915980d99cd98af7cec9d122b867278425f98b22d2c0f1ea82c2b85f48c28f4"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_signed_bounds_threshold_proposal.json": {
+      "bytes": 2615,
+      "sha256": "764a025898056b8e7fa55e501b012aa86860abfbf8c43d008ec0e4d17b0ee46f"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_startup_after.json": {
+      "bytes": 263491,
+      "sha256": "a7ecf6afe925de8a8fd4496b9fcfe5e12fa28eac04932b57d5ba368149671f4e"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_startup_before.json": {
+      "bytes": 263486,
+      "sha256": "66282a54ff7722067e345f073493bd52501aa7a7dc5e6873f7df571d4ea71736"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_1.csv": {
+      "bytes": 32122,
+      "sha256": "1ec4a04718a69bfe80016c2dbbcff935d76aeff220b7a51a0bd722d1eecebdc9"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_1.json": {
+      "bytes": 5957,
+      "sha256": "9f12878d2c6eaffef63daa6255b346615d0e7025bfb43d1bc8270365acefc65f"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_10.csv": {
+      "bytes": 32162,
+      "sha256": "231c30382e1c3041008bbb0d862c26810fdca82e0ca470185971efa5c03ede9e"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_10.json": {
+      "bytes": 6042,
+      "sha256": "84569926b7113071fd353c02e4fae5fa855e062a2f1aa7887107b49269837326"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_11.csv": {
+      "bytes": 32176,
+      "sha256": "2bda7f5c556e5329bcc9679238a10601f594854ed89d041c350e6e58bddc19c2"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_11.json": {
+      "bytes": 6048,
+      "sha256": "4c0c919869c456c876a76a06165d9d12524c8c61b5e4be5a01b3cdd4a0ed4efe"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_12.csv": {
+      "bytes": 32196,
+      "sha256": "46711e90d0fa4c795b96146c944f9a35f4fa9b5980ef23152f266ba7f9692603"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_12.json": {
+      "bytes": 6006,
+      "sha256": "19772efe49483ee65c9eb20d36bde50a2413a4bf7decf3d3413fcc7bf207216f"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_13.csv": {
+      "bytes": 32145,
+      "sha256": "0f4423424483addc67272890032675318a16f846452fd3ed889ccb98753c387e"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_13.json": {
+      "bytes": 6043,
+      "sha256": "effbb1279ca6790c9e3692f8bd9c2f2d4224ff89fdd2830c79d097dfe98fd7cf"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_14.csv": {
+      "bytes": 32157,
+      "sha256": "f4bb27a4728602b83f200e240599c7bad780f0e3ed13a78f9b208ae2a08b2f5b"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_14.json": {
+      "bytes": 6012,
+      "sha256": "acaba30401f797e7dcca07d6de1accd9bf7b2c4d1da54e98c5bfcf68b912e8c5"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_15.csv": {
+      "bytes": 32187,
+      "sha256": "ee67137a6887459325e5fc160665525dcb4e7c960dccf1b129b17d1bc472ead4"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_15.json": {
+      "bytes": 6024,
+      "sha256": "204c028c7c0df22c447bf17cf0e171396e89bcc469da432b1fdd72339fbb7afe"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_16.csv": {
+      "bytes": 32672,
+      "sha256": "3db6f7f0c7e28885ce8a8ec74133920a6ea5a830e98dd78f3f587d439efc08f5"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_16.json": {
+      "bytes": 6014,
+      "sha256": "80756dfd1599d9535788994d7d2f059e552b5490777515a799610d18ce2e92b6"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_17.csv": {
+      "bytes": 32926,
+      "sha256": "ba7604e0c2b110ee6517b11995abe777b6538cf50f1adb8f3a054ac9f2a5b7ff"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_17.json": {
+      "bytes": 6055,
+      "sha256": "1b9990368584ae0e99599d111e7814d9167ef68e656e84132e942c0fe95ca041"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_18.csv": {
+      "bytes": 32925,
+      "sha256": "9cbccac711b35e053d782f99bfdba6323d6667341fcf45f0752ac02e91fb74da"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_18.json": {
+      "bytes": 6078,
+      "sha256": "d13323578a56c20dcb8e6435d22fa07e0266526a7ed343b8b4cbed401037e178"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_2.csv": {
+      "bytes": 33076,
+      "sha256": "406f3a3489ece8b5f973e1dba42258a9827fefb40cec900920e6b08774f29055"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_2.json": {
+      "bytes": 6041,
+      "sha256": "799fcff90ed8ff5ab084cc0a827ae21fec73833dfff43253dc97cba33b7b5f23"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_3.csv": {
+      "bytes": 33649,
+      "sha256": "4bebf45280861ab9f2ae0a6e7f8123cbbff82cbed4f1f7c36b0d7e74b443b322"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_3.json": {
+      "bytes": 6017,
+      "sha256": "ecfffe697ca4a712b5e0b2193833695f9ac410874cfa896eb5d388066e5b6267"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_4.csv": {
+      "bytes": 33139,
+      "sha256": "573499960be89a29872fd5e1d6545210030ecf6aecfb9a9618d09f24231215e2"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_4.json": {
+      "bytes": 6015,
+      "sha256": "b79245bca49f73f324041cfe04262e7c9d6b13ca5ed1fec47d7e5c6f6cdcb2a5"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_5.csv": {
+      "bytes": 30678,
+      "sha256": "e3b7dec9628f5cec3e8def95a5df956144c05fc01c31bc535929b164a0ceca53"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_5.json": {
+      "bytes": 6021,
+      "sha256": "cb27033a5f81997336462105a629eccdce6858d63cef4b08bedac00e38011979"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_6.csv": {
+      "bytes": 30719,
+      "sha256": "0d647d81114cede27db43c4ba0d4976f0481ef2ce35763a48908ef5375ca60c1"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_6.json": {
+      "bytes": 6015,
+      "sha256": "8cccff0eb86c0abbca17c537242fe39241c3bd75692ba703f714263c2425829c"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_7.csv": {
+      "bytes": 30733,
+      "sha256": "a9057dde53e2efaaf3b857e071c896efe081d3be392097f954971110bddfc0fe"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_7.json": {
+      "bytes": 6021,
+      "sha256": "bc19e647d7faa105768faa00d24824727e11fd2eb4b68c3c3298d1d0e092d5c9"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_8.csv": {
+      "bytes": 31196,
+      "sha256": "2cfa69b8c1d65e508367969b4b602248b2e41a2e2ef1c605a3c3050a1658ed7a"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_8.json": {
+      "bytes": 6046,
+      "sha256": "88969556a309d00d242943a4a8e05d922bddca4e83eb337537286860f6220063"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_9.csv": {
+      "bytes": 32162,
+      "sha256": "480c6a93f6d788e5c4732b4f6984322cd03c857bb233eeb21cacbf374c573f3b"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_9.json": {
+      "bytes": 6023,
+      "sha256": "5b1701ba1bb8c706758319e7f1bc860b86508f9f9313af49de570a588abdae59"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_threshold_proposal.json": {
+      "bytes": 2616,
+      "sha256": "bc27aab5c281d7d31c53d8277a1dd52ecc9aa908350733a75df0cd951816f26c"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_threshold_source.json": {
+      "bytes": 2538048,
+      "sha256": "5188a72db9cbfbddc0fce85b2368e0001f570878f0363a0f0f48fc0d501f0a60"
+    },
+    "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_transport_training_precondition.json": {
+      "bytes": 1223008,
+      "sha256": "e49181fd663276ddd37ccea1075e927641cac7edaf3f1590ee4e966b12ed28bb"
+    }
+  }
+}

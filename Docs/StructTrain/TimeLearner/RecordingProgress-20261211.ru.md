@@ -410,3 +410,59 @@ Performance-a3 Classic-N0-2000 отклонён: пять пар, +16.85%median 
 В исходных пяти парах median full job bytes2802280→976389: экономия65.16%.
 Остальные профили, полный Data4 migration readback и окончательная интеграция
 ещё не принимаются автоматически по результату одного профиля.
+
+
+## Последующие проверки и оставшиеся реальные дефекты
+
+Windows SDK-a9 завершена обычной Release-сборкой; native-a5 прошёл32/32,
+без failures/skips, процессы закрыты. SDK-a10 не имеет terminal, основной
+процесс21440 с creation FILETIME134414483092243837 отсутствует; активных
+компиляторов с её путями не обнаружено. Эта попытка не принимается. Новая
+SDK-a11 собирается отдельно на4f4bc495a4, Console и все её зависимости,
+BUILD_TESTING=OFF; test executable в этой попытке не строится. Запущен
+отдельный скрытый controller25284/134414537193151112 с прежним bounded
+Windows Job backend для дочерних инструментов. Старые SDK не меняются.
+
+Data4 migration: опубликованы три проверенных объекта, повторно восстановлены
+206исходных файлов/83108692bytes,14преобразований/3854samples. Linux reanalysis
+и чистый Windows reanalysis-a2 совпали; просмотрены четыре waveform и два
+дополнительных LT-detail PNG. Видны фактические input, Soma, LT, threshold,
+spikes и отрицательный reset; положительная область показана отдельно.
+Предыдущий renderer-a1 сохранил failed strict-stderr gate из-за сообщения
+первой сборки Matplotlib font cache; a2 имеет пустой stderr.
+
+SMB-fault-a2 прошёл baseline, задержки только собственных write, short-write+EIO
+и ошибку close собственного файла. В close случае footer физически полон,
+но recording status invalid и publication недопустима. Общий mount/соединение
+не прерывались: это адресная client fault injection на настоящем CIFS.
+A1 до создания fixture был отвергнут Main из-за попытки включить SMB write в
+local reservation; a2 использует отдельный действующий volume ledger.
+
+Python p22:155/155; p23:158/158, без skips/failures/errors, whole jobs закрыты.
+В155 оптимизированы bounded frame cursors и uniform metadata batches с
+проверяемым fallback на смешанные tiles. Дополнительные тесты защищают
+signed-zero timestamp частей через frames и легальный mixed tiling.
+В158 исправлен реальный consumer defect: *_trial_capture.json больше не
+считается packet; reserved capture проверяется отдельно по schema/SHA.
+Покрыты learned/stopped loaders, physical files/logical members и отказ
+повреждённому capture либо другим malformed packets.
+
+Performance-a5 Branch-N0-20000 отклонён:69.758slegacy/73.887snmrec,+5.919%.
+После оптимизации metadata reader a6:69.657slegacy/72.867snmrec,+4.609%,
+пять пар, все pre-text samples/physical snapshots совпали. Остальная a6
+матрица ещё не завершена. Закрытые результаты других версий не подменяют
+её полный итог.
+
+Console Train/PostTune E2E: a1 обнаружил ошибку capture/packet loader,
+a2 выполнил два matched Classic Train и один PostTune, но управляющая
+проверка ошибочно ожидала calibration_status у PostTune execution.
+PostTune имеет собственный post_tune_status; это исправлено в свежем a3.
+A1/A2 остаются failed. A3 запускает восемь настоящих jobs, сравнивает raw
+capture и физические snapshots, переносит результаты и повторяет audits.
+Память native import/export оценивается честно как верхняя граница по VmHWM
+целого процесса после импорта, расчёта и экспорта, отдельно от8MiB writer.
+
+Ещё не закрыты: полный охват consumers/sinks (включая legacy stock-failure
+report paths), отдельные model/metadata/file-count измерения и исторический
+корпус; полная performance matrix; финальный source closure, default новых
+preparers нового runner, пять no-ff integrations/push и develop sync.
