@@ -1,0 +1,9 @@
+# Native bank rewiring: сборка661
+
+Изменён общий AxoneP8ScientificModel.h: исходные coherent bank Input связи разрываются штатным owner.BreakLink до tree.Build, проверяются source ownership, native input count0 и отсутствие forward binding; затем строятся прежние private links. Все численные параметры/корпус/алгоритмы прежние. Existing construction test проверяет native dependency closure для каждого receiver при1/2/4/8/16. Защитная проверка не ослабляется. Это пока проверяемое исправление, не доказанное решение.
+
+661 отдельно компилирует оба потребителя header: TrainCal и Evaluation TU. Материализуются647source files, дваCPP+sharedheaders берутся из текущего Git,94остальных OBJ остаются точно сохранёнными. СтарыйEvaluation489.obj не входит в новый link. У каждогоTU отдельные OBJ/PDB/sourceDependencies/consumed-header records; union rechecked. Другие старые SDK/source/runtime/cache/OBJ не меняются. Output .15E Reviews/p8-attachment661-build-01,6GiB16/7200с,<=4GiB. Ни одного test body, только listing5IDs.
+
+owned_compiler_completion расширен на объявленный roster1или2TU; до controlled ownvctip exit проверяются результаты компиляции и hashes обоих новых OBJ иEXE. Квитанция сохраняет controlled/natural distinction. Эта версияhelper также требует actual661 closure;655/658 предыдущие receipts не переписываются.
+
+После closed661 — отдельный независимый2-TU source/header/object/runtime audit. Далее engineering-only construction roster1/2/4/8/16 и seq/RR attachment; затем численный compatibility control, и лишь после успеха новый явно оформленный technical-repeat scientific admission с lineage652. Научные claims652 не сбрасываются. ПолнаяP8/P7/цель остаются открытыми.

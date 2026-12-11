@@ -18,10 +18,14 @@ def retire_idle_vctip(ctx,support,output,compiler):
     support.need(identity['pid']==os.getpid() and request['job_name']==identity['job_name'] and
                  request['memory_bytes']==6*1024**3 and request['maximum_processes']==16,
                  'compiler_completion_current_owned_context')
-    for name in ('traincal-compile-result.json','link-result.json','linked-tests-result.json'):
+    plan=support.read(output/'build-plan.json')
+    stems=tuple(plan['compile_arguments'])
+    support.need(set(stems) in ({'traincal'},{'traincal','evaluation'}) and
+                 plan['new_codegen_units']==len(stems),'compiler_completion_declared_TU_roster')
+    for name in tuple(stem+'-compile-result.json' for stem in stems)+('link-result.json','linked-tests-result.json'):
         support.need(support.read(output/name)['returncode']==0,'compiler_completion_successful_'+name)
     protected={}
-    for name,field in [('traincal-object.json','object'),('linked-executable.json','executable')]:
+    for name,field in [(stem+'-object.json','object') for stem in stems]+[('linked-executable.json','executable')]:
         row=support.read(output/name)[field]
         support.need(support.record(row['path'])=={k:row[k] for k in ('bytes','sha256')},'compiler_completion_existing_artifact')
         protected[row['path']]={k:row[k] for k in ('bytes','sha256')}
