@@ -10,6 +10,8 @@ import json
 import io
 import time
 import traceback
+import importlib.util
+import sys
 from contextlib import redirect_stdout
 from types import SimpleNamespace
 from p8_peer_closed_transport import read,record,save
@@ -28,6 +30,39 @@ def validate_allocation(allocation,pointer):
         need(allocation['actual']==pointer['total_bytes'] and json.loads(allocation['closure_record'])==pointer,
             'retry_reuses_exact_verified_committed_closure')
     return state
+
+
+def load_reader_context(directory,records):
+    """Install the exact declared full-reader closure after checking all bytes.
+
+    records must come from the caller's Git-qualified source inventory. Validate
+    the complete inventory before changing canonical module bindings. The SDK
+    package root must already be installed by the contained worker bootstrap.
+    """
+    directory=Path(directory).resolve(strict=True);sys.dont_write_bytecode=True
+    modules=[('Scripts.StructTrain.TimeLearner.model_identity','model_identity'),
+        *[('Scripts.StructTrain.AxoneTimeLearner.'+n,n) for n in ('joint_calibration_observation',
+            'joint_calibration_series','framed_artifacts','durable_arbor_store_reading',
+            'native_threshold_proposal_reading','native23_calibration_reading','durable_store_case_reading')],
+        *[('Scripts.StructTrain.TimeLearner.'+n,n) for n in ('native_evidence','probe_diagnostics')],
+        *[(n,n) for n in ('p8_scientific_artifact_reading','p8_streaming_calibration_reading',
+            'p8_scientific_dense_reading','p8_peer_store_relocation','p8_scientific_parent_reading',
+            'p8_local_feedback_reading','p8_local_batch_reading','p8_local_journal_reading','p8_local_train_reading')]]
+    need(set(records)=={leaf+'.py' for _,leaf in modules},'complete_exact_19_module_reader_closure')
+    for _,leaf in modules:
+        path=directory/(leaf+'.py')
+        need(not path.is_symlink() and record(path)==records[path.name],'every_qualified_reader_byte_before_import')
+    sys.path.insert(0,str(directory));loaded={}
+    for canonical,leaf in modules:
+        spec=importlib.util.spec_from_file_location(canonical,directory/(leaf+'.py'))
+        module=importlib.util.module_from_spec(spec);sys.modules[canonical]=module;spec.loader.exec_module(module)
+        loaded[leaf]=module
+    parent=loaded['p8_scientific_parent_reading'];local=loaded['p8_local_train_reading']
+    need(local.PhysicalTrainStream is parent.PhysicalTrainStream,'one_actual_common_physical_reader_class')
+    signature=inspect.signature(local.LocalTrainStream.__init__).parameters
+    need(signature['report_schema_profile'].default=='current_sequential_v1' and
+        signature['capture_metadata_profile'].default=='current_P8_full_native_events_v1','current_local_context_no_legacy_fallback')
+    return parent
 
 
 def seal_and_account(primary,*,data_root,sealer,pool):
