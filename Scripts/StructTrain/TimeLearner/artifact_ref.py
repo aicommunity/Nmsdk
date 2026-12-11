@@ -91,7 +91,7 @@ class ArtifactResolver:
         _require(actual.hexdigest()==digest,'artifact_container_digest')
         position=None
         with path.open('rb') as data:
-            for record in iter_trace_records(data):
+            for record in iter_trace_records(data,include_sample_tiles=False):
                 if record['kind']=='record' and record['type']==1:
                     if table.run_begin is None:table.run_begin=record['value']
                     else:table.run_end=record['value']

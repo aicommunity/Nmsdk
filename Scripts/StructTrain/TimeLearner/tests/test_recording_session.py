@@ -6,6 +6,43 @@ from ..trace_io import TraceSessionWriter, iter_trace_records, TraceError, Frame
 
 
 class RecordingSessionTest(unittest.TestCase):
+    def test_metadata_projection_keeps_exact_validated_records_and_counts(self):
+        for scalar in ('float64','int32'):
+            with self.subTest(scalar=scalar):
+                output=io.BytesIO();policy=default_policy();policy['chunk_bytes']=4096
+                writer=TraceSessionWriter(output,{'run_id':'metadata'},policy=policy)
+                stream=writer.register_stream([dict(name='matrix',source='fixture',units='raw')],
+                                             value_type=scalar,dimensions=[2,1000])
+                writer.begin_trial(stream,{'trial_id':'tiled'})
+                writer.append_sample(stream,-0.,list(range(2000)))
+                writer.end_observation(stream,complete=False,valid=False,reason='cancelled')
+                writer.end_run({'execution':'cancelled'})
+                raw=output.getvalue()
+                full=list(iter_trace_records(io.BytesIO(raw)))
+                metadata=list(iter_trace_records(io.BytesIO(raw),include_sample_tiles=False))
+                self.assertEqual(metadata,[r for r in full if r['kind']!='sample_tile'])
+                self.assertEqual(metadata[-1]['samples'],1)
+                with self.assertRaisesRegex(TraceError,'sample_projection_mode'):
+                    list(iter_trace_records(io.BytesIO(raw),diagnostic=True,include_sample_tiles=False))
+
+    def test_metadata_projection_rejects_rehashed_bad_tile_and_truncated_footer(self):
+        from ..trace_io import FrameReader
+        output,writer,stream=self.writer(17)
+        writer.append_sample(stream,0.,[0.]*17)
+        writer.end_observation(stream,complete=True,valid=True,reason='closed')
+        writer.end_run({'execution':'completed'})
+        raw=output.getvalue();broken=io.BytesIO();physical=FrameWriter(broken)
+        for frame in FrameReader(io.BytesIO(raw)):
+            payload=frame.payload
+            if frame.kind==4:
+                payload=payload[:4]+struct.pack('<Q',1)+payload[12:]
+            physical.append(frame.kind,payload,stream=frame.stream,trial=frame.trial,
+                            schema=frame.schema,revision=frame.revision)
+        physical.finish()
+        for source in (broken.getvalue(),raw[:-1]):
+            with self.subTest(rehashed=source==broken.getvalue()),self.assertRaises(TraceError):
+                list(iter_trace_records(io.BytesIO(source),include_sample_tiles=False))
+
     def test_matrix_shape_is_metadata_and_large_rows_remain_tiled(self):
         output=io.BytesIO();writer=TraceSessionWriter(output,{'synthetic_codec_fixture':True})
         stream=writer.register_stream([dict(name='matrix',source='fixture',units='raw')],

@@ -309,10 +309,14 @@ class TraceSessionWriter:
         if hasattr(self,'model_revisions'):self.model_revisions.close()
 
 
-def iter_trace_records(stream, *, diagnostic=False):
+def iter_trace_records(stream, *, diagnostic=False, include_sample_tiles=True):
+    # Metadata consumers still validate every tile and all lifecycle counters.
+    # Prefix diagnostics need yielded tiles to report their partial counters.
+    if type(include_sample_tiles) is not bool or diagnostic and not include_sample_tiles:
+        raise TraceError('recording_sample_projection_mode')
     samples=observations=0
     try:
-        for record in _iter_trace_records(stream,diagnostic=diagnostic):
+        for record in _iter_trace_records(stream,diagnostic=diagnostic,include_sample_tiles=include_sample_tiles):
             if record['kind']=='sample_tile':
                 width=8 if record['value_type']=='float64' else 4
                 if record['offset']+len(record['values'])//width==record['total']:
@@ -327,7 +331,7 @@ def iter_trace_records(stream, *, diagnostic=False):
                    error=str(error),samples=samples,observations=observations,scientific_verdict=None)
 
 
-def _iter_trace_records(stream, *, diagnostic=False):
+def _iter_trace_records(stream, *, diagnostic=False, include_sample_tiles=True):
     """Validate semantic lifecycle and yield bounded sample tiles, never a verdict.
 
     Sample chunks contain repeated uint32 length + <QdQQI + typed values:
@@ -335,7 +339,7 @@ def _iter_trace_records(stream, *, diagnostic=False):
     Callers must consume the iterator to establish physical closure.
     """
     reader = FrameReader(stream, diagnostic=diagnostic)
-    schemas, active = {}, {}
+    schemas, active, geometry = {}, {}, {}
     run = ended = False
     last_trial = 0
     observations = samples = 0
@@ -421,7 +425,7 @@ def _iter_trace_records(stream, *, diagnostic=False):
                         channel['name'] not in names, 'recording_channel')
                 names.add(channel['name'])
             schemas[frame.stream] = value
-            schema_elements(value)
+            geometry[frame.stream]=(schema_elements(value),8 if value['value_type']=='float64' else 4)
         elif frame.kind == 3:
             require(frame.stream in schemas and frame.stream not in active and
                     frame.trial == last_trial+1, 'recording_trial_sequence')
@@ -439,7 +443,7 @@ def _iter_trace_records(stream, *, diagnostic=False):
                     (state['trial'], state['revision']), 'recording_inactive_trial')
             if frame.kind == 4:
                 schema = schemas[frame.stream]
-                width = 8 if schema['value_type'] == 'float64' else 4
+                elements,width = geometry[frame.stream]
                 cursor = 0
                 require(bool(frame.payload), 'empty_sample_chunk')
                 while cursor < len(frame.payload):
@@ -448,16 +452,17 @@ def _iter_trace_records(stream, *, diagnostic=False):
                     require(length >= PART.size and cursor + length <= len(frame.payload), 'sample_tile_length')
                     row, timestamp, offset, total, count = PART.unpack_from(frame.payload, cursor)
                     require(length == PART.size + count * width and count > 0 and
-                            total == schema_elements(schema) and row == state['rows'] and
+                            total == elements and row == state['rows'] and
                             offset == state['offset'] and offset + count <= total, 'sample_tile_shape_or_order')
                     # Preserve timestamp bits, including signed zero and NaN payload.
                     bits = frame.payload[cursor+8:cursor+16]
                     require(offset == 0 or bits == state['timestamp'], 'sample_tile_timestamp')
                     state['timestamp'] = bits
-                    yield dict(kind='sample_tile', stream=frame.stream, trial=frame.trial,
-                               revision=frame.revision, row=row, time=timestamp, offset=offset,
-                               total=total, value_type=schema['value_type'],
-                               values=frame.payload[cursor+PART.size:cursor+length])
+                    if include_sample_tiles:
+                        yield dict(kind='sample_tile', stream=frame.stream, trial=frame.trial,
+                                   revision=frame.revision, row=row, time=timestamp, offset=offset,
+                                   total=total, value_type=schema['value_type'],
+                                   values=frame.payload[cursor+PART.size:cursor+length])
                     state['offset'] += count
                     if state['offset'] == total:
                         state['offset'] = 0; state['rows'] += 1; samples += 1
