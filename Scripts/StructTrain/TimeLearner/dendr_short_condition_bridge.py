@@ -1,6 +1,6 @@
-"""One short existing condition, bounded by its completed physical-profile pilot.
+"""Two named short B budgets, bounded by their completed physical-profile pilot.
 
-This does not admit a mass series or any other condition. The eight-profile
+This does not admit a mass series or any other physical cell. The eight-profile
 gate remains mandatory for the mass producer. No additional method condition,
 technical retry, changed search budget or model calculation is introduced.
 """
@@ -12,17 +12,19 @@ from .external_archive import resolve
 
 GIB = 1024**3
 CONDITION = 'dtl2_classic_span25_c1000pf_ns_canonical_b128_b'
+BACKFILL_CONDITION = 'dtl2_classic_span25_c1000pf_ns_canonical_b512_b'
+CONDITION_BUDGETS = {CONDITION: 128, BACKFILL_CONDITION: 512}
 PILOT = 'dtl2_classic_span480_c1000pf_ns_canonical_b2048_f'
 
 
 def admission(context, reference, condition):
-    require(condition['id'] == CONDITION and condition['method'] == 'classic' and
+    require(condition['id'] in CONDITION_BUDGETS and condition['method'] == 'classic' and
         condition['normalization'] == 'ns' and condition['receiver_capacity_f'] == 1e-9 and
         condition['nominal_span_ms'] == 25 and condition['variant'] == 'B' and
         condition['initial_state']['kind'] == 'canonical' and
-        condition['training']['physical_packet_limit'] == 128 and
+        condition['training']['physical_packet_limit'] == CONDITION_BUDGETS[condition['id']] and
         condition['training']['reserved_final_and_restore_presentations'] == 0,
-        'short_bridge_is_only_one_declared_condition')
+        'short_bridge_requires_named_short_B_budget')
     p = load(resolve(reference, context)); pub = p['publication']; v = pub['packing']['verification']
     require(p['kind'] == 'dendr_timelearner2_resource_pilot_result' and
         p['execution'] == 'completed' and p['validity'] == 'valid' and
@@ -46,7 +48,7 @@ def admission(context, reference, condition):
         padded(p['working_disk_peak_observed_bytes']) <= 8 * GIB and padded(primary) <= 3 * GIB,
         'short_bridge_measured_profile_plus_50_percent_exceeds_limits')
     return dict(kind='dendr_timelearner2_single_short_condition_resource_admission', schema_version=1,
-        validity='valid', condition_id=CONDITION, source_pilot=reference, worker_host='Worker4',
+        validity='valid', condition_id=condition['id'], source_pilot=reference, worker_host='Worker4',
         mass_series_admitted=False, reserve_factor=1.5,
         measured_native_peak_bytes=max(peaks), measured_controller_peak_bytes=parent,
         measured_primary_bytes=v['expanded_bytes'], measured_working_bytes=p['working_disk_peak_observed_bytes'],
@@ -56,15 +58,19 @@ def admission(context, reference, condition):
         actual_initial_graph_requires_private_numerical_preview=True, scientific_trains_launched=0)
 
 
-def stage(sdk, context, campaign):
+def stage(sdk, context, campaign, *, condition_id=CONDITION):
     from .dendr_condition_requests import PREFIX, WORKER_FILES, concrete_job, encoded, load_matrix
     root = context.checked(); sdk = Path(sdk); matrix = load_matrix(sdk)
-    condition = next(c for c in matrix if c['id'] == CONDITION)
+    require(condition_id in CONDITION_BUDGETS, 'short_bridge_requires_named_short_B_budget')
+    condition = next(c for c in matrix if c['id'] == condition_id)
     require(campaign and len(campaign) <= 32 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in campaign),
         'short_bridge_campaign')
-    intent = root/'runs/study-control/scientific-intents'/(CONDITION+'-f2000.json')
+    intent = root/'runs/study-control/scientific-intents'/(condition_id+'-f2000.json')
     if intent.exists():
         return dict(status='existing_scientific_intent_preserved', intent=load(intent), scientific_trains_launched=0)
+    dispatch = root/'runs/study-control/dispatch-intents'/(condition_id+'-f2000.json')
+    if dispatch.exists():
+        return dict(status='existing_dispatch_preserved', binding=load(dispatch), scientific_trains_launched=0)
     pilot = 'resource-pilot-classic-ns-c1000pf-f2000-20261207-a1'
     source = root/'incoming'/pilot; template = load(source/'request.json')
     reference = load(root/'runs'/pilot/'terminal.json.archive.json')
@@ -75,7 +81,7 @@ def stage(sdk, context, campaign):
         raw = (source/name).read_bytes()
         require(hashlib.sha256(raw).hexdigest() == template['files'][name], 'short_bridge_original_profile_changed')
         values[name] = load(source/name)
-    job_id = 'train-'+CONDITION+'-f2000-'+campaign
+    job_id = 'train-'+condition_id+'-f2000-'+campaign
     values['job.json'] = concrete_job(condition, values['corpus.json'], values['kernel.json'], values['receiver-archive.json'], job_id)
     files = {name:encoded(value) for name,value in values.items()}
     for name in (*WORKER_FILES, 'dendr_short_condition_bridge.py'):
@@ -85,7 +91,7 @@ def stage(sdk, context, campaign):
         job_id=job_id, unit='dendr-timelearner2-'+job_id, worker_host='Worker4',
         worker_sha256=hashlib.sha256(files['dendr_training_condition.py']).hexdigest(),
         files={name:hashlib.sha256(raw).hexdigest() for name,raw in files.items() if name!='dendr_training_condition.py'},
-        archive_id=context.archive_id, storage_id=context.storage_id, condition_id=CONDITION,
+        archive_id=context.archive_id, storage_id=context.storage_id, condition_id=condition_id,
         admissions=template['admissions'], short_bridge_pilot=reference, short_bridge_admission=proof,
         runtime_admission=runtime_gate, resource_pilot=False, technical_repeat=False, technical_retry=False,
         included_in_method_conditions_640=True, actual_initial_graph_requires_private_numerical_preview=True,
@@ -97,6 +103,6 @@ def stage(sdk, context, campaign):
         else:
             with target.open('xb') as stream:stream.write(raw)
     require({p.name for p in destination.iterdir()}==set(files), 'short_bridge_extra_packet')
-    return dict(status='prepared_not_launched', job_id=job_id, condition_id=CONDITION,
+    return dict(status='prepared_not_launched', job_id=job_id, condition_id=condition_id,
         request_sha256=hashlib.sha256(files['request.json']).hexdigest(), native_job_sha256=values['job.json']['sha256'],
         resource_admission=proof, scientific_trains_launched=0)
