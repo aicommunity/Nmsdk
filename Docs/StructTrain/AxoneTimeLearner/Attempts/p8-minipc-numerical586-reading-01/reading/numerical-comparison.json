@@ -1,0 +1,147 @@
+{
+  "Train_or_Cal_or_Test_replayed": false,
+  "actual_native_one_ULP_fault_detected": true,
+  "actual_peer_window_reading": {
+    "all_frozen_receiver_and_tree_images_checked": true,
+    "begin": 0.0,
+    "complete": true,
+    "end": 1.5,
+    "every_native_frame_compared": true,
+    "ordinal": 0,
+    "phase": "IndependentTest",
+    "potential_units": "arbitrary_model_units",
+    "rows": [
+      {
+        "calibration_state": "Confirmed",
+        "classification": "TP",
+        "label": "target",
+        "native_observation_sha256": "61679ea563bcb0657fbde558ccf74b16f80446c29a05f3dd147a2d01aaac2cb8",
+        "native_spike_onset_ticks": [
+          694
+        ],
+        "native_waveform_sha256": "983a0937cc5a3cc3a9e006edd547f2b0e8405db1e0ca7405b026a04422721fee",
+        "ordinal": 0,
+        "phase": "IndependentTest",
+        "receiver_id": "R01",
+        "response": {
+          "criterion_met": true,
+          "early": 0,
+          "inside": 1,
+          "late": 0,
+          "target": true
+        },
+        "sample_id": "matrix_7",
+        "target_outside": false,
+        "terminal_packet_counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "threshold": 0.054520671118012246
+      }
+    ],
+    "samples": 30001,
+    "scalars": 450015,
+    "source_and_terminal_and_neuron_events_reconstructed": true
+  },
+  "complete": true,
+  "dense": {
+    "complete": true,
+    "differing_scalars": 0,
+    "epsilon_used": false,
+    "every_binary64_bit_compared": true,
+    "first_differences": [],
+    "framed_verification": [
+      {
+        "frame_count": 82,
+        "raw_bytes": 5361473,
+        "stored_bytes": 257720,
+        "verified": true
+      },
+      {
+        "frame_count": 82,
+        "raw_bytes": 5361473,
+        "stored_bytes": 257720,
+        "verified": true
+      }
+    ],
+    "original_binary64_sha256": "ed1408010de82d6c720335995d898d0d8f36d000786e4cf5a3a8d6994cb3ecd9",
+    "peer_binary64_sha256": "ed1408010de82d6c720335995d898d0d8f36d000786e4cf5a3a8d6994cb3ecd9",
+    "rows": 30001,
+    "scalars": 450015
+  },
+  "first_packet_differences": [],
+  "full_P8_accepted": false,
+  "native_and_full_physical_original": {
+    "containers": 130136,
+    "floats": 208061,
+    "integers": 61451,
+    "sha256": "0c1272eafb80803ed8a3c9aaa69cf58f74b824515d5d2d4644eaeb97e6e090dc",
+    "strings": 249789
+  },
+  "native_and_full_physical_peer": {
+    "containers": 130136,
+    "floats": 208061,
+    "integers": 61451,
+    "sha256": "0c1272eafb80803ed8a3c9aaa69cf58f74b824515d5d2d4644eaeb97e6e090dc",
+    "strings": 249789
+  },
+  "numerical_equivalence_for_one_window": true,
+  "original_accepted526_window_reading": {
+    "all_frozen_receiver_and_tree_images_checked": true,
+    "begin": 0.0,
+    "complete": true,
+    "end": 1.5,
+    "every_native_frame_compared": true,
+    "ordinal": 0,
+    "phase": "IndependentTest",
+    "potential_units": "arbitrary_model_units",
+    "rows": [
+      {
+        "calibration_state": "Confirmed",
+        "classification": "TP",
+        "label": "target",
+        "native_observation_sha256": "61679ea563bcb0657fbde558ccf74b16f80446c29a05f3dd147a2d01aaac2cb8",
+        "native_spike_onset_ticks": [
+          694
+        ],
+        "native_waveform_sha256": "983a0937cc5a3cc3a9e006edd547f2b0e8405db1e0ca7405b026a04422721fee",
+        "ordinal": 0,
+        "phase": "IndependentTest",
+        "receiver_id": "R01",
+        "response": {
+          "criterion_met": true,
+          "early": 0,
+          "inside": 1,
+          "late": 0,
+          "target": true
+        },
+        "sample_id": "matrix_7",
+        "target_outside": false,
+        "terminal_packet_counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "threshold": 0.054520671118012246
+      }
+    ],
+    "samples": 30001,
+    "scalars": 450015,
+    "source_and_terminal_and_neuron_events_reconstructed": true
+  },
+  "phase0_whole_Test_intentionally_incomplete": true,
+  "potentials_in_arbitrary_model_units": true,
+  "scientific_dispatch_admitted": false,
+  "scope": "span25_R01_M4_20kHz_first_target_only",
+  "study_byte_inventory": {
+    "complete": true,
+    "files": 8,
+    "raw_bytes": 5380437,
+    "semantic_window_audits_not_attested": true,
+    "stored_bytes": 263438
+  },
+  "valid_numerical_differences_preserved": true
+}
