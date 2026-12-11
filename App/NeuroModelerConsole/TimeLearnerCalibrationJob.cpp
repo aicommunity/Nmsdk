@@ -1,6 +1,7 @@
 #include "TimeLearnerCalibrationJob.h"
 #include "TimeLearnerJobSupport.h"
 #include "TimeLearnerRecognitionRecording.h"
+#include "TimeLearnerRecognitionCapture.h"
 #include "TimeLearnerRecordingProofContext.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
@@ -99,6 +100,16 @@ template<class Owner> int Execute(const Job& declaration,const QString& output)
             job.grid.proofStore=proofStore;job.postTune.calibration.proofStore=proofStore;
         }
     }
+    std::shared_ptr<RecognitionSampleDigest> capture;
+    if(job.recording) {
+        capture=std::make_shared<RecognitionSampleDigest>();
+        const auto observe=[capture,recording](const NativeRecognitionTrialObservation& observation) {
+            if(recording) {
+                recording->Boundary([&]{capture->Add(observation);});recording->Check();
+            } else capture->Add(observation);
+        };
+        job.grid.observationCapture=observe;job.postTune.calibration.observationCapture=observe;
+    }
     std::unique_ptr<NativeThresholdCalibrationTransaction<Owner>> calibration;
     if(job.isPostTune)owner->BeginNativePostTunePhase(job.postTune,job.implementation);
     else calibration=std::make_unique<NativeThresholdCalibrationTransaction<Owner>>(*owner,job.grid,job.implementation);
@@ -132,6 +143,7 @@ template<class Owner> int Execute(const Job& declaration,const QString& output)
     artifacts.append(recording?recording->WriteModel("transaction.json",report):Write(output,"transaction.json",report));
     artifacts.append(recording?recording->WriteModel("model.json",after):Write(output,"model.json",after));
     if(job.isPostTune)artifacts.append(Write(output,"phase-execution.json",owner->NativePostTunePhaseExecution()));
+    if(capture)artifacts.append(Write(output,"recognition-capture.json",capture->Document()));
     if(proofStore)artifacts.append(proofStore->FinishIndex());
     if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
     QJsonObject result{{"kind",job.isPostTune?"timelearner_native_post_tune_execution":"timelearner_native_calibration_execution"},{"schema_version",job.isPostTune?2:1},

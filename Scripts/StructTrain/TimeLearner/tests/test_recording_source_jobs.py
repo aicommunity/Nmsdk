@@ -85,6 +85,26 @@ class RecordingSourceJobsTest(unittest.TestCase):
                 snapshot_sources(root,base/'damaged',sources,maximum_bytes=record['bytes'])
             self.assertFalse((base/'damaged'/'job.json').exists())
 
+    def test_capture_metadata_is_signed_auxiliary_and_never_a_scientific_verdict(self):
+        from ..recording_audit import validate_capture_digest
+        from ..recording_policy import _signed
+        for recognition in (False,True):
+            value=dict(kind='nmsdk_recognition_capture_digest' if recognition else 'nmsdk_probe_capture_digest',
+                schema_version=1,encoding='recognition-trials-counted-utf8-binary64-le-v1' if recognition
+                else 'trial-u64-time-stimulus-soma-binary64-le-v1',samples=2,trials=1,
+                captured_before_text_export=True,sha256_samples='0'*64)
+            if not recognition:value['soma_channels']=17
+            document=_signed(value)
+            self.assertEqual(validate_capture_digest(document,recognition=recognition),document)
+            self.assertNotIn('scientific_verdict',document)
+            for key,changed in [('samples',-1),('captured_before_text_export',False),
+                    ('sha256_samples','x'*64),('schema_version',True)]:
+                invalid=_signed(dict(value,**{key:changed}))
+                with self.subTest(key=key),self.assertRaises(ValueError):
+                    validate_capture_digest(invalid,recognition=recognition)
+            with self.assertRaises(ValueError):
+                validate_capture_digest(dict(document,samples=3),recognition=recognition)
+
     def test_input_provenance_binds_a_signed_envelope_without_resolving_its_old_path(self):
         from ..recording_source_jobs import validate_input_provenance, _signed
         envelope=wrap_source_job(self.job(),self.sources())

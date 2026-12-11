@@ -1,0 +1,321 @@
+{
+  "kind": "recording_linux_sdk_build_validation",
+  "schema_version": 1,
+  "job_id": "Recording-LinuxSDK-20261211-f1",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "7f272b26b615ae391653c87846c33936103379a9"
+    },
+    {
+      "relative": "Bin",
+      "commit": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116"
+    },
+    {
+      "relative": "Libraries/Nmsdk-MotionControlLib",
+      "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "8362d6b8197bb8d28c619c2248dc3da40e765efd"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    },
+    {
+      "relative": "Libraries/Rdk-HardwareLib",
+      "commit": "de40b008e990105856726e01230dde19f42a90a9"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "82e296a345fe856b3cdbacbd697512762d4df0e8"
+    }
+  ],
+  "execution": "completed",
+  "full_sdk_built": true,
+  "testsRun": 0,
+  "targets": [
+    "NeuroModelerConsole",
+    "Test_PulseLib_StorageComponents"
+  ],
+  "executables": {
+    "NeuroModelerConsole": {
+      "executable": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f1/runtime/NeuroModelerConsole",
+        "sha256": "b47e283e490fea82ec7002ed9b32a361260d96046dd89863ebc740537fe5deb4",
+        "size": 28441896
+      },
+      "resolved_libraries": [
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libQt5Core.so.5.15.3",
+          "sha256": "2947cd1e41a64bc2d6faea86e908cdd327d0ed0910b0d439e1bbe04a6be0bf82",
+          "size": 5613992
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libQt5SerialPort.so.5.15.3",
+          "sha256": "dd57666f073f56ff30011ac5c0099a857516d3fb2acab98630579fdb015ae7b5",
+          "size": 97704
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.74.0",
+          "sha256": "545886948b178af06160dfd7590ee8be108bd1e28263bf63816e4a2c43cd0a59",
+          "size": 125112
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0",
+          "sha256": "ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482",
+          "size": 276664
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libboost_thread.so.1.74.0",
+          "sha256": "41c8fe93ef58c42bc46798ce7bb84cbb964185b7529547dec7e501f15bd8a2a0",
+          "size": 133312
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "1785fc8cd9a2ba72f773b0b60b20e58ff79bf30ce2fd8e241c8b31303dcea17e",
+          "size": 146000
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2",
+          "sha256": "f3c7dc509e8da8f780666a7c74c92b98af95aecd26d3ef0f3e36470c7490e400",
+          "size": 162808
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libglog.so.0.4.0",
+          "sha256": "c040a6f396c62c619197210241d14ff63e6c0c379d15e0c05fac189f9f939194",
+          "size": 146776
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "sha256": "fffbe6d8bad58795568e1ad15ba95f5862c3e98af7a43efa7f8cf594be913b5f",
+          "size": 2526680
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1",
+          "sha256": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+          "size": 63744
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "fd9f181227edf8dbfa188b23bb67266f54af7682955073d019144609f41a6536",
+          "size": 2220400
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+          "sha256": "50ccfac99b282467125c8ae1a8cb64df5f450bba0f623719de622a5fa20f2efb",
+          "size": 79952
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.7200.4",
+          "sha256": "86acf2c843bcfaf5e8c24ab959737960c797da53b41658dc8ec6f257c786048c",
+          "size": 1281808
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.70.1",
+          "sha256": "eaa4e0ce0ff86a483353b28697f3eaa16b138f1c0b9d7588bebb662489932683",
+          "size": 29476480
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.70.1",
+          "sha256": "0f4daf38872f26c3d3c7333f3a316cefc6371d60faad890bb682dd4226311c72",
+          "size": 3328480
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.70.1",
+          "sha256": "17c315b3d7bfde0b52ca109164eb5371924dba54bce98873ba887c6bffeb18b8",
+          "size": 2062672
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5",
+          "sha256": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037",
+          "size": 170456
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "5bbeccf498b31c0713a88328f042c34edc2a0f4763d9641d577c97ce7a5c969c",
+          "size": 940560
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3",
+          "sha256": "baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93",
+          "size": 477296
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.10.4",
+          "sha256": "2512133a733f128391f2004a555d97dcbe1fdc4ba69d54ee2d09676b9f2222b4",
+          "size": 559816
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+          "size": 21448
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.2",
+          "sha256": "08b989e58a49b85468db9be8f5f915d756ae70865a291bb524bc87d9fedf6dda",
+          "size": 166240
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11",
+          "sha256": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+          "size": 108936
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8",
+          "sha256": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667",
+          "size": 841808
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "f2e3050a5df4f9888b4140f6031712250b4d5650a3374fa31029a3150cff50a7",
+          "size": 240936
+        }
+      ]
+    },
+    "Test_PulseLib_StorageComponents": {
+      "executable": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f1/runtime/Test_PulseLib_StorageComponents",
+        "sha256": "527e2c220488578d14820823b3994500ed0caf62594e7603b685a2557ac345f6",
+        "size": 56658920
+      },
+      "resolved_libraries": [
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libQt5Core.so.5.15.3",
+          "sha256": "2947cd1e41a64bc2d6faea86e908cdd327d0ed0910b0d439e1bbe04a6be0bf82",
+          "size": 5613992
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libQt5SerialPort.so.5.15.3",
+          "sha256": "dd57666f073f56ff30011ac5c0099a857516d3fb2acab98630579fdb015ae7b5",
+          "size": 97704
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.74.0",
+          "sha256": "545886948b178af06160dfd7590ee8be108bd1e28263bf63816e4a2c43cd0a59",
+          "size": 125112
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0",
+          "sha256": "ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482",
+          "size": 276664
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libboost_thread.so.1.74.0",
+          "sha256": "41c8fe93ef58c42bc46798ce7bb84cbb964185b7529547dec7e501f15bd8a2a0",
+          "size": 133312
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "1785fc8cd9a2ba72f773b0b60b20e58ff79bf30ce2fd8e241c8b31303dcea17e",
+          "size": 146000
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2",
+          "sha256": "f3c7dc509e8da8f780666a7c74c92b98af95aecd26d3ef0f3e36470c7490e400",
+          "size": 162808
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libglog.so.0.4.0",
+          "sha256": "c040a6f396c62c619197210241d14ff63e6c0c379d15e0c05fac189f9f939194",
+          "size": 146776
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "sha256": "fffbe6d8bad58795568e1ad15ba95f5862c3e98af7a43efa7f8cf594be913b5f",
+          "size": 2526680
+        },
+        {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1",
+          "sha256": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+          "size": 63744
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "fd9f181227edf8dbfa188b23bb67266f54af7682955073d019144609f41a6536",
+          "size": 2220400
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3.1",
+          "sha256": "50ccfac99b282467125c8ae1a8cb64df5f450bba0f623719de622a5fa20f2efb",
+          "size": 79952
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.7200.4",
+          "sha256": "86acf2c843bcfaf5e8c24ab959737960c797da53b41658dc8ec6f257c786048c",
+          "size": 1281808
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libicudata.so.70.1",
+          "sha256": "eaa4e0ce0ff86a483353b28697f3eaa16b138f1c0b9d7588bebb662489932683",
+          "size": 29476480
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libicui18n.so.70.1",
+          "sha256": "0f4daf38872f26c3d3c7333f3a316cefc6371d60faad890bb682dd4226311c72",
+          "size": 3328480
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.70.1",
+          "sha256": "17c315b3d7bfde0b52ca109164eb5371924dba54bce98873ba887c6bffeb18b8",
+          "size": 2062672
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5",
+          "sha256": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037",
+          "size": 170456
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "5bbeccf498b31c0713a88328f042c34edc2a0f4763d9641d577c97ce7a5c969c",
+          "size": 940560
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3",
+          "sha256": "baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93",
+          "size": 477296
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpcre2-16.so.0.10.4",
+          "sha256": "2512133a733f128391f2004a555d97dcbe1fdc4ba69d54ee2d09676b9f2222b4",
+          "size": 559816
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+          "size": 21448
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libudev.so.1.7.2",
+          "sha256": "08b989e58a49b85468db9be8f5f915d756ae70865a291bb524bc87d9fedf6dda",
+          "size": 166240
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11",
+          "sha256": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+          "size": 108936
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8",
+          "sha256": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667",
+          "size": 841808
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "f2e3050a5df4f9888b4140f6031712250b4d5650a3374fa31029a3150cff50a7",
+          "size": 240936
+        }
+      ]
+    }
+  },
+  "controller_group_closed": true,
+  "main_leases_released": true,
+  "scope": "Release SDK build; native assertions recorded separately",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

@@ -1,6 +1,7 @@
 #include "TimeLearnerTransportJob.h"
 #include "TimeLearnerJobSupport.h"
 #include "TimeLearnerRecognitionRecording.h"
+#include "TimeLearnerRecognitionCapture.h"
 #include "TimeLearnerRecordingProofContext.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
@@ -110,6 +111,8 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
         RecordingGraphBinding recordingComponents(model,recording);
         artifacts.append(recording?recording->WriteModel("model.json",frozen):Write(output,"model.json",frozen));
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0,index=0;std::string execution="completed";
+        std::unique_ptr<RecognitionSampleDigest> capture;
+        if(job.recording)capture=std::make_unique<RecognitionSampleDigest>();
         for(const auto& request:job.trials)
         {
             Require(currentModel()==frozen,"evaluation_frozen_model_changed");
@@ -130,6 +133,10 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
                 result=owner->TakeNativeRecognitionTrialResult();
             }
             Require(bool(result),"evaluation_result_missing");
+            if(capture) {
+                if(recording){recording->Boundary([&]{capture->Add(*result);});recording->Check();}
+                else capture->Add(*result);
+            }
             const QString filename="trial-"+QString::number(qulonglong(index))+".json";
             artifacts.append(recording?recording->WriteMember(filename,NativeRecognitionTrialJson(*result),
                 result->valid?"valid":result->complete?"invalid":"censored"):Write(output,filename,NativeRecognitionTrialJson(*result)));
@@ -147,6 +154,7 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
             for(const auto& key:{"run_id","pattern_isi","maximum_samples","record_threshold_potential"})trial.remove(key);
             trial["presentation_index"]=double(i);trial["observation"]="trial-"+QString::number(qulonglong(i))+".json";design.append(trial);
         }
+        if(capture)artifacts.append(Write(output,"recognition-capture.json",capture->Document()));
         QJsonObject evaluation{{"kind",job.physicalData?"timelearner_physical_model_data_evaluation_spec":job.diagnostic?"timelearner_diagnostic_recognition_evaluation_spec":"timelearner_recognition_evaluation_spec"},{"schema_version",1},
             {"run_id",QString::fromStdString(job.runId)},{"model_revision",frozen["model_revision"]},
             {"coverage_policy",QString::fromStdString(job.coverage)},{"criterion",job.criterion},{"trials",design}};

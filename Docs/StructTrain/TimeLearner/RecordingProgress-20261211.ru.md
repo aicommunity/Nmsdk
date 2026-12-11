@@ -191,3 +191,36 @@ capture. Probe/Train EvidenceWriter уже имеет ProbeSampleDigest до ф�
 экспортом для explicit validation attempts, с отдельным учётом performance scope.
 Это незакрытый критерий; результаты существующей пары не переименовываются
 в его прохождение.
+
+
+## Linux SDK и нативные gates: завершены
+
+Полная Release Linux SDK-f1 сборка на Root7f272b2/Rdk82e296a/Pulse8362d6b
+завершена: Console и Test_PulseLib_StorageComponents собраны и слинкованы.
+[Квитанция сборки](RecordingLinuxSDKValidation-20261211-v1.json) не приписывает
+сборке testsRun: нативные assertions учитываются отдельно.
+
+[31/31 native regressions](RecordingLinuxNativeValidation-20261211-v1.json)
+прошли без skipped/failures/errors; native time205.667s. Отдельно прошли
+[2/2 NativeCalibratedState fixtures](RecordingLinuxCalibrationValidation-20261211-v1.json),
+ClassicN1_2000 и BranchN1_2000, native time310.729s. Native и controller groups
+закрыты, Main leases освобождены. Это реальные нативные проверки выбранного
+замыкания, но не полный физический A/B gate R1–R4 и не performance acceptance.
+
+Добавлен следующий незавершённый increment: bounded RecognitionSampleDigest
+с 4KiB буфером для явно обёрнутых Evaluate/Calibration/PostTune attempts,
+включая explicit legacy. Он обходит legacy vectors или checked sample cursor,
+хэширует framing run/trial, исходные binary64 timestamps/stimulus/Soma/LT,
+доступный threshold potential и обе полные истории событий. Калибровочные
+транзакции вызывают optional observationCapture при получении обычных и
+cancelled observations до report encoding. Callbacks не сериализуются в
+физический запрос, частота и порядок моделирования не меняются.
+
+Добавлен native test RecognitionVectorAndStreamDigestPreserveRawBitsAndHistories
+с независимым wire expectation для signed zero, Inf, NaN payloads,17channels,
+историй, empty и truncated stream. Новый native test ещё не запускался;
+предыдущие31tests относятся к прежнему frozen closure. Python metadata validator
+проверяет signature/schema/counts capture records и классифицирует их как
+auxiliary, включая существующие Probe/Train capture records. Локально8/8
+source-job tests прошли, но это не заменяет frozen whole-suite/native проверку
+нового increment и фактическую pre-text A/B пару.

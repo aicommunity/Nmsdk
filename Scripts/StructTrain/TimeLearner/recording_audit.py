@@ -8,6 +8,27 @@ from .recording_policy import unwrap_job
 from .trace_io import iter_trace_records
 
 
+def validate_capture_digest(document, *, recognition):
+    """Check auxiliary capture metadata; this does not assert an A/B verdict."""
+    from .model_identity import canonical_model_sha256
+    fields={'kind','schema_version','encoding','samples','trials',
+            'captured_before_text_export','sha256_samples','sha256'}
+    if not recognition:fields.add('soma_channels')
+    require(type(document) is dict and set(document)==fields,'recording_capture_schema')
+    require(document['sha256']==canonical_model_sha256({k:v for k,v in document.items() if k!='sha256'}),
+            'recording_capture_signature')
+    require(document['kind']==('nmsdk_recognition_capture_digest' if recognition else 'nmsdk_probe_capture_digest')
+            and type(document['schema_version']) is int and document['schema_version']==1
+            and document['encoding']==('recognition-trials-counted-utf8-binary64-le-v1' if recognition
+                else 'trial-u64-time-stimulus-soma-binary64-le-v1')
+            and document['captured_before_text_export'] is True
+            and type(document['sha256_samples']) is str
+            and re.fullmatch('[0-9a-f]{64}',document['sha256_samples']), 'recording_capture_schema')
+    count(document['samples']);count(document['trials'])
+    if not recognition:require(0<=count(document['soma_channels'])<=10000,'recording_capture_channel_budget')
+    return document
+
+
 def audit_recording_artifacts(directory, execution):
     directory = Path(directory).resolve(strict=True)
     envelope = load(directory/'recording-envelope.json')
@@ -48,6 +69,10 @@ def audit_recording_artifacts(directory, execution):
             actual.add(path.relative_to(directory).as_posix())
     require(required<=actual,'recording_artifact_closure')
     input_metadata=set()
+    for name in names.intersection({'recognition-capture.json','baseline_trial_capture.json',
+            'probe_trial_capture.json','train_stopped_trial_capture.json','train_state_trial_capture.json'}):
+        validate_capture_digest(load(directory/name),recognition=name=='recognition-capture.json')
+        input_metadata.add(name)
     if 'recording-input.json' in names:
         from .recording_source_jobs import validate_input_provenance
         validate_input_provenance(load(directory/'recording-input.json'))

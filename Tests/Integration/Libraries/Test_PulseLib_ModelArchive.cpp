@@ -17,6 +17,7 @@
 #include "../../../App/NeuroModelerConsole/TimeLearnerRecording.h"
 #include "../../../App/NeuroModelerConsole/TimeLearnerControllerRecording.h"
 #include "../../../App/NeuroModelerConsole/TimeLearnerProbeEvidenceWriter.h"
+#include "../../../App/NeuroModelerConsole/TimeLearnerRecognitionCapture.h"
 #include "../../../Libraries/Rdk-BasicLib/Core/UStatistic.h"
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -123,6 +124,52 @@ TEST(NativeRecordingCapture, PreTextDigestPreservesAllBinary64BitsAndTrialOrder)
     EXPECT_NE(digest.Result(),reordered.Result());
     sample.potentials.pop_back();EXPECT_THROW(digest.Add(1,sample),std::invalid_argument);
     EXPECT_THROW(NmsdkWorker::ProbeSampleDigest(10001),std::invalid_argument);
+}
+
+TEST(NativeRecordingCapture, RecognitionVectorAndStreamDigestPreserveRawBitsAndHistories)
+{
+    const std::uint64_t bits[]{0x8000000000000000ULL,0ULL,0x7ff0000000000000ULL,
+        0xfff0000000000000ULL,0x7ff8000000000001ULL,0x7ff8000000000002ULL,1ULL};
+    const auto value=[&](std::size_t i){double x;std::memcpy(&x,&bits[i%7],8);return x;};
+    NativeRecognitionTrialObservation vector;vector.request.runId="run";vector.request.trialId="trial";
+    vector.request.recordThresholdPotential=true;
+    NativeRecognitionTrialSample sample;sample.time=value(0);sample.stimulus=value(1);
+    sample.ltOutput=value(4);sample.thresholdPotential=value(5);
+    for(std::size_t i=0;i<17;++i)sample.somaPotentials.push_back(value(i));
+    sample.stimulusHistory={value(0),value(6)};sample.spikeHistory={value(4)};
+    vector.samples.push_back(sample);vector.samples.push_back(sample);
+    struct Reader:NativeRecognitionSampleReader {
+        const std::vector<NativeRecognitionTrialSample>& rows;std::size_t i=0;
+        explicit Reader(const std::vector<NativeRecognitionTrialSample>& rows):rows(rows){}
+        bool Next(NativeRecognitionTrialSample& out)override {
+            if(i==rows.size())return false;out=rows[i++];return true;
+        }
+    };
+    auto stream=vector;stream.samples.clear();stream.recordedSampleCount=vector.samples.size();
+    stream.request.recording=std::make_shared<NativeRecognitionRecording>();
+    stream.request.recording->openSamples=[&]{return std::make_unique<Reader>(vector.samples);};
+    NmsdkWorker::RecognitionSampleDigest a,b;a.Add(vector);b.Add(stream);
+    const auto expected=a.Document();EXPECT_EQ(expected,b.Document());EXPECT_EQ(expected["samples"],2);
+    QByteArray wire;
+    const auto put=[&](std::uint64_t x){for(int i=0;i<8;++i)wire.append(char((x>>(8*i))&255));};
+    put(1);put(3);wire.append("run");put(5);wire.append("trial");put(2);put(1);
+    for(int row=0;row<2;++row) {
+        put(bits[0]);put(bits[1]);put(17);
+        for(std::size_t i=0;i<17;++i)put(bits[i%7]);
+        put(bits[4]);put(bits[5]);put(2);put(bits[0]);put(bits[6]);put(1);put(bits[4]);
+    }
+    EXPECT_EQ(expected["sha256_samples"].toString(),QString::fromLatin1(
+        QCryptographicHash::hash(wire,QCryptographicHash::Sha256).toHex()));
+    // Histories, optional potential, sample order and signed zero all belong to
+    // the digest, independently of scientific finite-value validation.
+    vector.samples[1].stimulusHistory[0]=0.;
+    NmsdkWorker::RecognitionSampleDigest changed;changed.Add(vector);
+    EXPECT_NE(expected["sha256_samples"],changed.Document()["sha256_samples"]);
+    stream.recordedSampleCount=3;
+    NmsdkWorker::RecognitionSampleDigest truncated;
+    EXPECT_THROW(truncated.Add(stream),std::invalid_argument);
+    NativeRecognitionTrialObservation empty;NmsdkWorker::RecognitionSampleDigest zero;zero.Add(empty);
+    EXPECT_EQ(zero.Document()["samples"],0);EXPECT_EQ(zero.Document()["trials"],1);
 }
 
 TEST(NativeRecordingStatistic, SharedDoubleIntShapeResetAndFailureBoundary)
