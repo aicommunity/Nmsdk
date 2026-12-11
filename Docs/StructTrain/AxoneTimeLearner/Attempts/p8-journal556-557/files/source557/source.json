@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_journal557_source",
+  "schema_version": 1,
+  "root_commit": "019071cbe4398f4aace5a6439f7953d4b495c428",
+  "bin_commit": "2396f7617b722b85aa4be31fbdad17e9b8897858",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-local-phase-journal557-legacy-profile-v1.json",
+  "files": [
+    {
+      "name": "qualify-local-journal557.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-journal557/qualify-local-journal557.py",
+      "bytes": 13669,
+      "sha256": "34ea6977c99ab4e0fc005a0670d75a9c373c7caad57b38afd6993b360e8ae77e"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "name": "p8_local_journal_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_journal_reading.py",
+      "bytes": 11735,
+      "sha256": "a5177d4063b76588f1f8bafcc31d8ca017ad83e7e436c5f30fa73eed8582ec17"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 48531,
+      "sha256": "a75acf69c04539bcf56617489e60ae4ca33650af0764f7df800d6e2c0899add7",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22925,
+      "sha256": "adb0cfee799ab1c2b3fc0da7e0c889eb83e1e9336e103221e2792bc675c88c71",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-local-journal557.py",
+    "bytes": 13669,
+    "sha256": "34ea6977c99ab4e0fc005a0670d75a9c373c7caad57b38afd6993b360e8ae77e"
+  }
+}
