@@ -129,6 +129,10 @@ def execute(manifest, arguments, working_directory, output, maximum_wall_seconds
                         mappings = loaded_process_files(pid, executable)
                         _write(output/'loaded-files.json', mappings)
                         if cooperative_capture:
+                            # Ready can appear after the poll's first monitor
+                            # call. Observe the held process before releasing it.
+                            if monitor is not None:
+                                monitor(last)
                             _write(output/'capture-ack.json', {'kind': 'native_runtime_capture_ack',
                                    'schema_version': 1, 'pid': pid, 'start_ticks': binding['initial_start_ticks']})
                     except (FileNotFoundError, ProcessLookupError) as error:
