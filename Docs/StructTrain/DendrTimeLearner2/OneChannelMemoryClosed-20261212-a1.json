@@ -1,0 +1,57 @@
+{
+  "Main_reservation_released": true,
+  "controllers": {
+    "passive-payload-audit-20261212-a1": {
+      "ActiveState": "active",
+      "InvocationID": "89bf588206784ec78937cc86c7f2ab8f",
+      "LoadState": "loaded",
+      "MainPID": "2593711"
+    },
+    "raw-history-memory-20261211-a3": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "LoadState": "not-found",
+      "MainPID": "0"
+    },
+    "raw-history-memory4-20261211-a1": {
+      "ActiveState": "active",
+      "InvocationID": "eafa02522ee24c45bac2797a6c55303c",
+      "LoadState": "loaded",
+      "MainPID": "2225525"
+    }
+  },
+  "full_payload_independent_audit_pending": true,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_one_channel_passive_memory_closed",
+  "measurements": [
+    {
+      "frames": 7680256,
+      "native_peak_bytes": 1680998400,
+      "payload_bytes": 389701360,
+      "trials": 256,
+      "wall_seconds": 15.07645237725228
+    },
+    {
+      "frames": 61442048,
+      "native_peak_bytes": 11693527040,
+      "payload_bytes": 3122161000,
+      "trials": 2048,
+      "wall_seconds": 134.9597986107692
+    }
+  ],
+  "new_runtime_admitted": false,
+  "new_scientific_Train_calls": 0,
+  "owned_groups_closed": true,
+  "readback_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 20433,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/98/98fd9fbabc81065d07203a728932d61ed02178ee06e65fe26ea92b00f9f48ef7",
+    "schema_version": 3,
+    "sha256": "98fd9fbabc81065d07203a728932d61ed02178ee06e65fe26ea92b00f9f48ef7",
+    "study_id": "dendr-timelearner2"
+  },
+  "schema_version": 1,
+  "scientific_model_export_qualified": false,
+  "valid_training_archive": false
+}

@@ -1,0 +1,120 @@
+{
+  "all_groups_geometry_closure_rejection_recomputed": true,
+  "all_packets_complete": true,
+  "all_raw_frames_finite_monotonic": true,
+  "condition_id": "dtl2_classic_span200_c1000pf_rs_canonical_b2048_f",
+  "execution_bundle_and_physical_hashes_match": true,
+  "frames": 432144,
+  "geometry_counts": {
+    "ambiguous": 5,
+    "valid": 19
+  },
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_closed_200ms_stop_witness",
+  "last_geometry": {
+    "candidates": [
+      {
+        "controls": [
+          "preserved",
+          "unknown",
+          "unknown",
+          "preserved"
+        ],
+        "left": {
+          "first_sample": 0,
+          "last_sample": 101,
+          "record_edge": true
+        },
+        "maximum": {
+          "amplitude": 0.026964834751540545,
+          "first_sample": 724,
+          "last_sample": 724,
+          "plateau_end": 207.452,
+          "raw_potential": 0.026964834751540545,
+          "time": 207.452
+        },
+        "necessary_inputs": [],
+        "reasons": [
+          "basin_control_geometry_unknown"
+        ],
+        "right": {
+          "first_sample": 2293,
+          "last_sample": 3000,
+          "record_edge": true
+        },
+        "status": "unknown"
+      }
+    ],
+    "measured_maximum": null,
+    "reasons": [
+      "highest_window_basin_peak_has_ambiguous_necessity"
+    ],
+    "selected_candidate": null,
+    "validity": "ambiguous"
+  },
+  "logical_groups": 24,
+  "new_geometry_replay": false,
+  "new_native_model_calls": 0,
+  "new_runtime_admitted": false,
+  "original_failure_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 116325,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/a6/a696c30f736561a4301fc1b15968202cee38b5dfb4f65e387f9f1a8f047c36c1",
+    "schema_version": 3,
+    "sha256": "a696c30f736561a4301fc1b15968202cee38b5dfb4f65e387f9f1a8f047c36c1",
+    "study_id": "dendr-timelearner2"
+  },
+  "original_independent_replay_exact_index_join": true,
+  "original_ownership_reattested": false,
+  "purpose_counts": {
+    "reference": 4,
+    "search": 20
+  },
+  "readback_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 45190,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/f7/f7ff91a466cb40e1b4b26828d57c780946e75ef73e6ad5e7befade9af99ba3f8",
+    "schema_version": 3,
+    "sha256": "f7ff91a466cb40e1b4b26828d57c780946e75ef73e6ad5e7befade9af99ba3f8",
+    "study_id": "dendr-timelearner2"
+  },
+  "schema_version": 1,
+  "source_Train": "train-dtl2_classic_span200_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-m40",
+  "source_packet_status_counts": {
+    "completed": 144
+  },
+  "technical_Train_retry_slots_consumed": 0,
+  "trials": 144,
+  "witness_references": {
+    "1-witness.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2174754,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/c0/c0d6c60d54202fe6080d7aea02399cc6cb7293905d883de8705568c5d68a8acd",
+      "schema_version": 3,
+      "sha256": "c0d6c60d54202fe6080d7aea02399cc6cb7293905d883de8705568c5d68a8acd",
+      "study_id": "dendr-timelearner2"
+    },
+    "inventory-contracts.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 593,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/ea/eae8e3dbd42888c10dda187bc5113f6d0108481e72618bf5cd7086fc0597bfc8",
+      "schema_version": 3,
+      "sha256": "eae8e3dbd42888c10dda187bc5113f6d0108481e72618bf5cd7086fc0597bfc8",
+      "study_id": "dendr-timelearner2"
+    },
+    "terminal.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 758,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/fc/fc983d5fc660c5a90a3644515bb44ae38d79cc3369e689fe90a88c8e1db2c46e",
+      "schema_version": 3,
+      "sha256": "fc983d5fc660c5a90a3644515bb44ae38d79cc3369e689fe90a88c8e1db2c46e",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "witness_status_projection_correct": false
+}
