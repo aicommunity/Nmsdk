@@ -24,3 +24,5 @@ seal/settlement единственного561ticket и полное незави
 output256MiB, archive8GiB/50000files. Source до AST и реального
 исполнения не принят. Полный200 contract зависит от завершения562;
 независимый Test/cold import и fullP8 остаются открыты. P7 отложен.
+
+Фактический564: source238f7acbfb9ad47a2248b67cb56c895250514532/Binc84bfc0a3017d75668a5e751fd42b854d7147ca3, AST7/2finitepacks/ValidateOnly; registrar AX564-P8-Whole-Span200-TrainCal-n15-01 вызван единожды. Все11контролей пройдены, closed563 и exactqualified560 проверены. Reader17580/FT134414374117797558/Job67e4df72-f816-4e32-a279-f880d9d3b56c ожидает original562closed-controller. На04:37:42UTC owner14980/Native17156/reader17580 живы с теми жеcreation; у562 закрыты2Train окна, Cal ещё0. Whole562contract/seal/quantity/полное научное чтение ещё не приняты. На04:37UTC original25Test104/266; original100Train14/Cal13. Все исходные вычисления продолжаются без повторов.
