@@ -1,0 +1,155 @@
+{
+  "F60_phase_profile_qualified": false,
+  "actual_CLI_stop_qualified": false,
+  "candidate_profile": {
+    "automatic_retry": false,
+    "kind": "dendr_timelearner2_training_phase_budget",
+    "postrestore_internal_seconds": 3300,
+    "postrestore_process_seconds": 3600,
+    "postrestore_startup_export_seconds": 300,
+    "profile_id": "train24h-search21h-export2h-final1h-v1",
+    "schema_version": 1,
+    "scientific_limits_increased": false,
+    "search_seconds": 75600,
+    "startup_terminal_export_seconds": 7200,
+    "total_seconds": 86400,
+    "training_process_seconds": 82800
+  },
+  "evidence": {
+    "execution": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 404,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/f5/f504b1732550f8aa3bdbff44db2803ac4f0ba024de3c672624c9d69cd4329197",
+      "schema_version": 3,
+      "sha256": "f504b1732550f8aa3bdbff44db2803ac4f0ba024de3c672624c9d69cd4329197",
+      "study_id": "dendr-timelearner2"
+    },
+    "independent581-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 6483,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/27/27272363afd8cc8aeff29cb42dd409dd825cae0cf97c18fdfbd75e4e87298bb6",
+      "schema_version": 3,
+      "sha256": "27272363afd8cc8aeff29cb42dd409dd825cae0cf97c18fdfbd75e4e87298bb6",
+      "study_id": "dendr-timelearner2"
+    },
+    "phase-module": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 4519,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/b1/b1d564f90ecb9b52b44ff02576b9b744017f5a40b658a791e22a1d8db96f87be",
+      "schema_version": 3,
+      "sha256": "b1d564f90ecb9b52b44ff02576b9b744017f5a40b658a791e22a1d8db96f87be",
+      "study_id": "dendr-timelearner2"
+    },
+    "phase-report": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 8625,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/4f/4fbfc3bf1aabb8b6730b9f9f554d34739f2c95dba09a9c9810dbe192b5ec6393",
+      "schema_version": 3,
+      "sha256": "4fbfc3bf1aabb8b6730b9f9f554d34739f2c95dba09a9c9810dbe192b5ec6393",
+      "study_id": "dendr-timelearner2"
+    },
+    "probe-request": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 47106,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e0/e094de742fdfa10d9944bf24ec8f1f956a2f8ea1fb3ae69746e08ceb5fa7214a",
+      "schema_version": 3,
+      "sha256": "e094de742fdfa10d9944bf24ec8f1f956a2f8ea1fb3ae69746e08ceb5fa7214a",
+      "study_id": "dendr-timelearner2"
+    },
+    "remote-status": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2103,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/90/9098c8810a2e1166d24621a68f0ac34cc1ca57d90502dc9a76afff2329070708",
+      "schema_version": 3,
+      "sha256": "9098c8810a2e1166d24621a68f0ac34cc1ca57d90502dc9a76afff2329070708",
+      "study_id": "dendr-timelearner2"
+    },
+    "retention-correction": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 371,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/29/291173824a38a748bf86d4c8bc905f28d848b4d8a051b2dca45bec28774c9096",
+      "schema_version": 3,
+      "sha256": "291173824a38a748bf86d4c8bc905f28d848b4d8a051b2dca45bec28774c9096",
+      "study_id": "dendr-timelearner2"
+    },
+    "retention-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 9033,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/73/734510c9386933a229e4edaaef36563245185b79bbecebf14d8d1e24b8a4b280",
+      "schema_version": 3,
+      "sha256": "734510c9386933a229e4edaaef36563245185b79bbecebf14d8d1e24b8a4b280",
+      "study_id": "dendr-timelearner2"
+    },
+    "stderr": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2358,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e5/e52931710bf3f8b647770de439da43a3a5f5dac9f9ac4df10661550c02194be9",
+      "schema_version": 3,
+      "sha256": "e52931710bf3f8b647770de439da43a3a5f5dac9f9ac4df10661550c02194be9",
+      "study_id": "dendr-timelearner2"
+    },
+    "stdout": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 0,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "schema_version": 3,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "study_id": "dendr-timelearner2"
+    },
+    "tests": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 6352,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/84/84e78ced8d27b268adc352c17e0b82f9d8e00707afae4c54e2f51944202f8a11",
+      "schema_version": 3,
+      "sha256": "84e78ced8d27b268adc352c17e0b82f9d8e00707afae4c54e2f51944202f8a11",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_training_phase_budget_candidate",
+  "maximum_valid_export_qualified": false,
+  "new_probe_handle": {
+    "ActiveState": "active",
+    "InvocationID": "d57ff533a07749be87502ab7406cde51",
+    "LoadState": "loaded",
+    "MainPID": "2997903"
+  },
+  "new_probe_job": "compressed-primary-probe-20261212-a2",
+  "new_probe_stage": {
+    "dependency": "compressed-primary-build-queue-20261212-a2",
+    "stage": "waiting_for_closed_dependency"
+  },
+  "new_runtime_admitted": false,
+  "original_log_preserved": true,
+  "original_returncode": 0,
+  "production_cold_import_qualified": false,
+  "pure_contract_test_names": [
+    "test_changed_input_digest_and_reapplication_are_rejected",
+    "test_early_search_does_not_inflate_f60_or_create_missing_references",
+    "test_f60_requires_the_whole_hour_even_at_exact_boundary",
+    "test_larger_or_rebalanced_policy_is_explicitly_rejected",
+    "test_nested_limits_preserve_24h_including_both_process_tails",
+    "test_nonfinite_reverse_and_boolean_clocks_are_rejected",
+    "test_numeric_lookalikes_cannot_enable_policy_flags",
+    "test_outer_training_timer_cannot_restart_after_startup_or_export",
+    "test_postrestore_preserves_complete_two_pass_job_and_source",
+    "test_search_retiming_changes_no_physics_counts_tolerances_or_inputs"
+  ],
+  "pure_contracts_passed": 10,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "scientific_worker_integrated": false,
+  "technical_retry_slots_consumed": 0,
+  "tests_repeated": false
+}
