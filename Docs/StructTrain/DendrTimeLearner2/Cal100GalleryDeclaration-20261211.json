@@ -1,0 +1,194 @@
+{
+  "Test_launched": false,
+  "campaign": "cal100-20261211-a1",
+  "configuration": {
+    "access_provenance": {
+      "primary": {
+        "access_note": "The E: drive mapping is absent in this Windows session; use its same verified UNC provider. No physical data move or identity change.",
+        "original_windows_alias": "E:\\Nmsdk-DendrTimeLearner-2-Data"
+      }
+    },
+    "aliases_not_independent": [
+      "Original E: and Y: mappings refer to one volume; current access uses the same UNC provider."
+    ],
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "configuration_host": "10.245.1.14",
+    "kind": "dendr_timelearner2_storage_configuration",
+    "locations": {
+      "primary": {
+        "root": "\\\\10.245.1.15\\E\\Nmsdk-DendrTimeLearner-2-Data",
+        "storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+        "volume_evidence": {
+          "provider": "\\\\10.245.1.15\\E",
+          "volume_serial": "CC129017"
+        }
+      },
+      "replica": {
+        "root": "X:\\Nmsdk-DendrTimeLearner-2-Data",
+        "storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+        "volume_evidence": {
+          "provider": "\\\\10.245.1.17\\disk4tb",
+          "volume_serial": "70C38DE5"
+        }
+      }
+    },
+    "native_execution_allowed": false,
+    "replica_canonical_posix_root": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Data",
+    "schema_version": 1,
+    "study_id": "dendr-timelearner2"
+  },
+  "entries": [
+    {
+      "producer_job": "cal-gallery-100ms-001-worker4-20261211-a1",
+      "producer_request_sha256": "63d9a51f30aa4097ee264029aaa37a47bf203ad2f751a69e075c08a42e295888",
+      "publisher_job": "cal-gallery-100ms-001-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-001-retirement-20261211-a1",
+      "retirement_request_sha256": "a20068d4891cac11ea416d1ec76de1728abed90e8838da21a21d79a1545b96b2",
+      "source_Cal": "cal-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-jump12",
+      "source_cal": "cal-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-jump12",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-002-worker4-20261211-a1",
+      "producer_request_sha256": "d08194f768fd2e67b93180bc8c7c8e860244fa8f239a3a1ac3f769e00dd6bf66",
+      "publisher_job": "cal-gallery-100ms-002-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-002-retirement-20261211-a1",
+      "retirement_request_sha256": "af85286a873517401242108d3f8dc5031a789fa82de783afccd446c56b88556f",
+      "source_Cal": "cal-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-m40",
+      "source_cal": "cal-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-m40",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-003-worker4-20261211-a1",
+      "producer_request_sha256": "fb61b10fad39f5d8f9950d9ac10afc067da059d6c871e3afd1142432b73435b8",
+      "publisher_job": "cal-gallery-100ms-003-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-003-retirement-20261211-a1",
+      "retirement_request_sha256": "1a31fa2fe239775631eafca274a712242cf83df3ad819f612247a63fdc4c9165",
+      "source_Cal": "cal-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+      "source_cal": "cal-dtl2_branch_span100_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-004-worker4-20261211-a1",
+      "producer_request_sha256": "a41cb3c21124a6587d4714bde88c9c56d8bad0fecafb1930a870d5287919e77b",
+      "publisher_job": "cal-gallery-100ms-004-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-004-retirement-20261211-a1",
+      "retirement_request_sha256": "b4aac1c902d41630d1046e9b5440452ab2f4e17e0b319100ce9675dcab8bb353",
+      "source_Cal": "cal-dtl2_branch_span100_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-jump12",
+      "source_cal": "cal-dtl2_branch_span100_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-jump12",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-005-worker4-20261211-a1",
+      "producer_request_sha256": "93c4c7323ad1da80b864a160f760b8840bc724c862a7a1fc1775b2a7ccfac6d1",
+      "publisher_job": "cal-gallery-100ms-005-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-005-retirement-20261211-a1",
+      "retirement_request_sha256": "a96515faa2c791ff583fb40cac83f41b0fa57ef9e3b9cfdfa81b4f713720631b",
+      "source_Cal": "cal-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-jump12",
+      "source_cal": "cal-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-jump12",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-006-worker4-20261211-a1",
+      "producer_request_sha256": "276115e773aec80740ab5e2a2cb60fa60387b2b45fffa9364de055e08abe9816",
+      "publisher_job": "cal-gallery-100ms-006-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-006-retirement-20261211-a1",
+      "retirement_request_sha256": "1f7166703d48dff93a27f3e1bb1f2e0b55773088ea89b9e4951d1d7f6ccd9f5c",
+      "source_Cal": "cal-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-jump12",
+      "source_cal": "cal-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-jump12",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-007-worker4-20261211-a1",
+      "producer_request_sha256": "f584c94897c321fcd944845db743dccee5bb05564b1a5e8759412be636af97f1",
+      "publisher_job": "cal-gallery-100ms-007-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-007-retirement-20261211-a1",
+      "retirement_request_sha256": "a1f89c30a825846cf4d96598f8491e74e8f397fb5f95fc2a7765cab70b4d02e7",
+      "source_Cal": "cal-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+      "source_cal": "cal-dtl2_branch_span100_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-008-worker4-20261211-a1",
+      "producer_request_sha256": "335a829fbe4e0c795614712e2f8123c6dc6b44a2e407c8d4195ba0fcba9a5966",
+      "publisher_job": "cal-gallery-100ms-008-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-008-retirement-20261211-a1",
+      "retirement_request_sha256": "41c21907ff1ef62e81413c9e324690e397bfe9d8e3a4e0d4f7e2e3a888864867",
+      "source_Cal": "cal-dtl2_classic_span100_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-elder",
+      "source_cal": "cal-dtl2_classic_span100_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-elder",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-009-worker4-20261211-a1",
+      "producer_request_sha256": "3579c36d25eb659b3d5a62b1a1504e49cf97065499481742b555023b2fed3807",
+      "publisher_job": "cal-gallery-100ms-009-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-009-retirement-20261211-a1",
+      "retirement_request_sha256": "f8f67436e69c5be3392f04f1171afca374479e047142b606384f27a44555f640",
+      "source_Cal": "cal-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-elder",
+      "source_cal": "cal-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-elder",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-010-worker4-20261211-a1",
+      "producer_request_sha256": "2eccd6da6ff8fbd33743ad2eca2fe7878d2b3d9da6659d29a09045118aa9b0a4",
+      "publisher_job": "cal-gallery-100ms-010-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-010-retirement-20261211-a1",
+      "retirement_request_sha256": "21804d7251e130c483a1ffdd5f01ea46b6c8602e533d26d552528d9fdc359c5c",
+      "source_Cal": "cal-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-elder",
+      "source_cal": "cal-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-elder",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-011-worker4-20261211-a1",
+      "producer_request_sha256": "9cc7daec8ee9cd8d5618850d0807a4ef0977d3b77099144daed265f9d5ba76f8",
+      "publisher_job": "cal-gallery-100ms-011-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-011-retirement-20261211-a1",
+      "retirement_request_sha256": "47455850e3c589c5e208c580a6dfe6c0714e5618cd750028c7afb95a5588461c",
+      "source_Cal": "cal-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-elder",
+      "source_cal": "cal-dtl2_classic_span100_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-elder",
+      "source_phase": "characterisation"
+    },
+    {
+      "producer_job": "cal-gallery-100ms-012-worker4-20261211-a1",
+      "producer_request_sha256": "384cb6341f613d4bf78588171b489f9d7dcc4e51a19eb3d87fa95e255fa76089",
+      "publisher_job": "cal-gallery-100ms-012-publication-20261211-a1",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-100ms-012-retirement-20261211-a1",
+      "retirement_request_sha256": "ce101f9eb1c40c2e0b8d1326e87331a0554c2f549f3488c65cb49f1da06f8f9a",
+      "source_Cal": "cal-dtl2_classic_span100_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-elder",
+      "source_cal": "cal-dtl2_classic_span100_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-elder",
+      "source_phase": "characterisation"
+    }
+  ],
+  "kind": "dendr_timelearner2_finite_Cal_gallery_batch",
+  "maximum_wall_seconds": 86400,
+  "native_model_calls": 0,
+  "qualified_frozen_code_files": {
+    "dendr_cal_gallery_batch.py": "39ec521323a5801a6caca393e09a20c52a67449a7e4a30bc02349b6f5e4c6909",
+    "dendr_figure_scales.py": "30e6ddd12ad72b4fa87a35a6926c946ea0cfd39797c3f47b39941edcf2623879",
+    "dendr_figure_sources.py": "3fe576e7cb6699b6c4ad3fd2bd16c15cdd5195b062c0b98892f1dc41186a5d5c",
+    "dendr_first_gallery.py": "3744688ea50fdfb1faca0ea99b3bac0825336ae14840691790dc67b0aa998852",
+    "dendr_gallery_phases.py": "3dcfe6f4020e250188dba038bbb3e48679371ab9928e23969675148095cb8d3c",
+    "dendr_gallery_publication.py": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+    "dendr_gallery_remote.py": "e7cc6be79c4424332b099ad83978269fa1fcf1654a36b29eb1572a629c532eaf",
+    "dendr_gallery_requests.py": "3281a13347f311e00e7b5f378f3754640680aa9a33d792200ebb60ccd325ce58",
+    "dendr_gallery_retirement.py": "cc2e74f3eb0190ebd3dbe66ceaa08d75a675391c720daceeec00a2c1e08800f8",
+    "dendr_gallery_retirement_worker.py": "a03736740f88fcd368d909a02ff5487d42f82bdaef2977aabf5326c75707fd04",
+    "publications/plot_algorithm_trials.py": "03a5b192367c5281568ece34f411ce45fe27a770f34206cf1fccc449eb04f60c",
+    "tests/test_dendr_gallery_retirement.py": "06391f9a9c7e1488504d5676bf41e087010d79e0500474ffdaf013f1a726ba13"
+  },
+  "schema_version": 1,
+  "scientific_training_retry_consumed": false,
+  "visual_review_automatic": false
+}
