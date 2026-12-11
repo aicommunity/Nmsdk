@@ -89,6 +89,11 @@ def worker():
         from Scripts.StructTrain.AxoneTimeLearner.main_capacity import DiskCapacity
         manifest=support.read(runtime.OUT/'runtime.json');verify_runtime(manifest)
         need(manifest['runtime_fingerprint']==FP and source_closure(support.SDK)==manifest['source_closure'],'unchanged_scientific_c1_runtime')
+        basis=authority
+        while 'previous_runtime_authority' in basis:basis=basis['previous_runtime_authority']
+        receiver=basis['receiver_archive'];load_ref(receiver)
+        need(support.record(D/'archive.root.json')==dict(bytes=417,sha256='0a116b89ea17f8a716f306960a3f6eb8f2945cb3a4a5281dca43c5caa731f7b4'),
+            'identified_actual_primary_archive_before_reservation')
         pool=DiskCapacity(support.C/'bound-runtime-control-primary-capacity-v1')
         need(pool.capability['capacity_bytes']==96*GIB and pool.capability['disk_root']==str(D) and
             pool.capability['storage_id']=='7d37d9df-beda-4bdd-9cc2-7068e364f154','same_original96GiB_pool')
@@ -104,9 +109,6 @@ def worker():
         tickets=pool.reserve_many([dict(attempt_id=r['attempt_id'],case_id=r['case_id'],root_commit=REALM,
             amount=8*GIB,owner_nonce=uuid.uuid4().hex,purpose='native') for r in prepared])
         value['reservations_created']=True;results=[]
-        basis=authority
-        while 'previous_runtime_authority' in basis:basis=basis['previous_runtime_authority']
-        receiver=basis['receiver_archive'];load_ref(receiver)
         for r in prepared:
             ticket=tickets[r['attempt_id']]
             admission=pool.admit(ticket,case_id=r['case_id'],root_commit=REALM,storage_id=pool.capability['storage_id'],minimum_bytes=8*GIB)
