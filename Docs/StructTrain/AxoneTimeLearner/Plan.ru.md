@@ -3946,3 +3946,70 @@ negative control отсутствующей причины. Native и Train не
 адаптации; механизм extra spike пока не установлен. Whole541/542/Cal/Test
 не объявляются принятыми. 121raw technical receipts/382404B в обоихGit.
 
+547: на .15 подготовить bounded ожидание закрытого publication542, затем
+новым контрактом kind541 выполнить seal/verify/учёт исходного ticket540 и
+полное независимое read_parent всех Train/fresh joint/Cal/export/freeze.
+Применить negative-prefix546 и explicit Store relocation543; отрицательный
+Train50 сохраняется, Native/Train не повторяются, отдельный Test ещё нужен.
+До whole actual чтения547 pending. См. P8WholePeerTrainCal547-20261211.ru.md.
+
+547 фактически запущен на .15, worker18324/creation134414238408917358:
+AST7/finite packets/ValidateOnly/5closed helper checks пройдены, ожидает
+существующий publication542. Новых моделей/Train/Cal/Test не запускает.
+Whole547 остаётся pending, P8 открыт, P7 отложен.
+
+548: параллельно ожиданию текущих научных процессов подготовить и проверить
+независимое чтение measured local feedback и всех eligibility/event increments.
+Квалификация на4actual sealed P5windows с явными format fixtures/20checks,
+без Native/Train/Test. Не объявлять весь local/interleaved reader готовым:
+batch edits, phase/journal/certificate/typed auxiliary и whole cases остаются.
+См. P8LocalFeedbackReading548-20261211.ru.md.
+
+548 принят на .15:worker18144natural0/allclosed/noforce,20checks,
+4actualP5formatfixtures/120004samples/2640088pairedscalars/16faults;
+numeric tokens/binary64/seal/SDK unchanged. Это только local feedback/event
+reader, не full local/interleaved Train. P8 открыт, P7 отложен.
+
+549: проверить два последовательных actual local delay batch в четырёх
+P5 teacher/activity×plastic/frozen случаях:8positive/24fault controls.
+Использовать accepted548 measured first increments и ещё4полных saved
+окон; сверять дробную память, integer edits, typed physics, epoch/revision
+и фиксированную опору. Без Native/replay. Whole LocalTrainStream ещё не
+принимается. См. P8LocalBatchReading549-20261211.ru.md.
+
+549 принят на .15:8actual consecutive batches/24fault controls=32checks,
+worker5216natural0/allclosed/noforce. Ещё4retained окна/2640088paired
+scalars прочитаны,548 first measurements reused; typed unownedphysics и
+SDK unchanged. Fractional state/fixed reference/frozen controls проверены.
+WholeLocalTrainStream/phase/certificate/auxiliary/cleanup/interleaved ещё
+не приняты. P8 открыт, P7 отложен.
+
+550: подготовить actual Train/Cal admission100мс/R01/matrix_7/uniform/managed
+из accepted521, без изменения исходных binary64/ticks/physicalkey. Только
+один8GiB ticket после aggregate40GiB preflight; actual config в Bin до551.
+Перед551 отдельный bounded trigger дождётся closed541 на .14, сохраняя
+полный declared wall budget будущего scientific owner. Не повторять25/50мс,
+не останавливать текущие541/525/542/527/547. P8 открыт/P7 отложен.
+См. P8Span100Admission550-20261211.ru.md.
+
+550 принят на .15:worker16932natural0/allclosed/noforce,proof1507B563fbd65…;
+actual100ms case39902Bd253cbce… и8GiBticket777B69d49754…/tokenf0c4c7b2…
+подготовлены. Физический key не потреблён; Native ещё нет. Публикация exact
+case bytes в Bin обязательна до551; separate552 ждёт closed541 до его старта.
+
+553/actual closure: whole547 принят на .15, весь541/542 archive342files/
+53767965B sealed/verified/quantity540settled. Train50 R01InvalidObservation
+после1presentation/0edits; CalNoMeasuredGap после17фактических окон,
+510017nativeframes/7650255scalars, threshold1у.е. сохранён, Candidate/
+Confirmation законно отсутствуют. Все Train/fresh joint/Cal/export/freeze
+независимо проверены; Test50 ещё не выполнен, не придумывать skip вместо
+исходной evaluation policy. P8 не завершён, P7 отложен.
+
+В separate552 branch actual dispatch controller закрылся natural0 после
+4current_owner checks и genuine closed541; единственный551 стартовал на .14:
+owner296/FT134414275279016222,Native14596/FT134414275486211376 live.
+Первый key100 потреблён, schema2 coordinator/kernel observation сохранена.
+Для100мс следующий шаг — full closed publication/reader с учётом schema2,
+без повторов Native. 225compact technical receipts/768542B в обоихGit,
+тяжёлые данные .15E. См. P8ClosedSpan50AndNextSpan100553-20261211.ru.md.
+

@@ -1,0 +1,800 @@
+{
+  "actual_case_complete": true,
+  "actual_closed_Native": {
+    "identity": {
+      "creation_filetime": "134414189054514337",
+      "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+      "job_name": "Local\\TimeLearner-40efce3f-7226-49dc-9be4-e2bdf0fc1b7d",
+      "pid": 23484,
+      "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+      "suspended_until_limits_applied": true
+    },
+    "kernel": {
+      "limits-after.json": {
+        "flags": 8712,
+        "maximum_processes": 16,
+        "memory_bytes": 6442450944,
+        "peak_job_memory_bytes": 200695808
+      },
+      "limits-before-exec.json": {
+        "flags": 8712,
+        "maximum_processes": 16,
+        "memory_bytes": 6442450944,
+        "peak_job_memory_bytes": 0
+      }
+    },
+    "natural_success": true,
+    "reported_peak_within_budget": true,
+    "request": {
+      "arguments": [
+        "--gtest_filter=AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+        "--gtest_output=xml:C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\native-gate\\native.xml",
+        "--timelearner-capture-directory",
+        "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\native-gate\\process"
+      ],
+      "cancel_file": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\resource-cancel.json",
+      "job_name": "Local\\TimeLearner-40efce3f-7226-49dc-9be4-e2bdf0fc1b7d",
+      "maximum_processes": 16,
+      "maximum_wall_seconds": 108000.0,
+      "memory_bytes": 6442450944,
+      "runtime": {
+        "app_ini": {
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\NeuroModelerConsole.ini",
+          "sha256": "4072720bbf3de600f80062791e14a920ca189180370fd915fa524c62e247811f",
+          "size": 470
+        },
+        "build_flags": {
+          "BUILD_SHARED_LIBS": "OFF",
+          "CMAKE_BUILD_TYPE": "Release",
+          "CMAKE_CXX_COMPILER": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.40.33807/bin/Hostx64/x64/cl.exe",
+          "CMAKE_CXX_FLAGS": "/DWIN32 /D_WINDOWS /GR /EHsc",
+          "CMAKE_CXX_FLAGS_DEBUG": "/Zi /Ob0 /Od /RTC1",
+          "CMAKE_CXX_FLAGS_MINSIZEREL": "/O1 /Ob1 /DNDEBUG",
+          "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+          "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "/Zi /O2 /Ob1 /DNDEBUG",
+          "CMAKE_CXX_STANDARD": "20",
+          "CMAKE_C_COMPILER": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.40.33807/bin/Hostx64/x64/cl.exe",
+          "CMAKE_EXE_LINKER_FLAGS": "/machine:x64",
+          "CMAKE_EXE_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+          "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+          "CMAKE_EXE_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+          "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+          "CMAKE_MODULE_LINKER_FLAGS": "/machine:x64",
+          "CMAKE_MODULE_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+          "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+          "CMAKE_MODULE_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+          "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+          "CMAKE_SHARED_LINKER_FLAGS": "/machine:x64",
+          "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+          "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+          "CMAKE_SHARED_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+          "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+          "CMAKE_STATIC_LINKER_FLAGS": "/machine:x64",
+          "CMAKE_STATIC_LINKER_FLAGS_DEBUG": "",
+          "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL": "",
+          "CMAKE_STATIC_LINKER_FLAGS_RELEASE": "",
+          "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO": "",
+          "Cal_continuation_without_Train": "true",
+          "NMSDK_DEPLOY_ROOT": "E:/Nmsdk-AxoneTimeLearner-Data/Runtime/686dbaf1-axone-packet-ready-release-01",
+          "NMSDK_RESOURCE_ROOT": "C:/Projects/nmsdk-axone-sdks/686dbaf1/Bin",
+          "NO_MOTION_CONTROL": "ON",
+          "QT_VERSION_MAJOR": "5",
+          "RDK_LLM_BUILD_EMBEDDED": "OFF",
+          "SDK_projection_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+          "admission_controller_sha256": "41c5c39c9abc039963194798d02a9162acbad17643664a11c02b6aea16810a30",
+          "carried442_object_count": "94",
+          "closed_build_owner_sha256": "27d494b187fc8c8276536613d05365887c312fdbee929d09341d50d41800c76f",
+          "closed_build_proof_sha256": "ee68ddf6caf13caab6d7a43d6ab739b998f12abe174bf6de2d37327de41fd180",
+          "compiled_library_basis_pulse": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+          "compiled_library_basis_root": "297733cd6c6096d13de587126f00c08f66d99398",
+          "compiled_test_bin": "0b0a82fcc375bde1193fdb320cc750276c19ee25",
+          "compiled_test_root": "7b1fb7cf99e6b243780e16aa1d9d0dc284d788f3",
+          "consumed_header_index_sha256": "a49c7bad619132f4495e38f55f1cc25b1cb2349fcd446c984d2209b2714677ef",
+          "full_current_sdk_rebuilt": "false",
+          "link_controller_root": "7b1fb7cf99e6b243780e16aa1d9d0dc284d788f3",
+          "longwall_qualified_source_root": "845b13c13bc3a79a1dd4d4ed7ded8b27484b4875",
+          "materialized_source_index_sha256": "b8981d604f008dd9010c1d27e1e9b67cd9776f012287a3f46c618338f4fe1edb",
+          "new_codegen_units": "1",
+          "previous_runtime_fingerprint": "8ac2cb1013b10420c77243cd03cf9a247dc2a78023e245abd6a21c7956ddb610",
+          "qt_conf_sha256": "52ed9add5c4def7a30c99bc18714f9f9c560acd10801f495a59cd60b51cdce3b",
+          "repeated_codegen_units": "0",
+          "reused_Evaluation489_object_count": "1",
+          "role": "axon_P8_scientific_longwall_runtime",
+          "runtime_projection_producer_root": "93428124159385951c5b49d68557686d3fd4cc9c",
+          "windows_backend_sha256": "b526c4ee7fccc3271752bcb7f120a6a78a9a74f4124b09e93992eb4808f9de58",
+          "windows_maximum_wall_seconds": "604800",
+          "windows_wall_budget_policy": "bounded_7day_v1"
+        },
+        "compiler": {
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer532-ryzen7-5825u-01\\compiler-provenance\\cl.exe",
+          "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad",
+          "size": 851936
+        },
+        "executable": {
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+          "sha256": "0170c0e17f6dde78a276a557ccc35689dc5eb0e55ee4f7ef51963374c03ff752",
+          "size": 34576384
+        },
+        "loaded_process_files": null,
+        "loader_environment": {
+          "PATH": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime;C:\\Program Files\\Git\\cmd;C:\\Windows\\System32",
+          "QT_PLUGIN_PATH": null,
+          "QT_QPA_PLATFORM": "offscreen"
+        },
+        "resolved_libraries": [
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Qt5Core.dll",
+            "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+            "size": 6023664
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Qt5SerialPort.dll",
+            "sha256": "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d",
+            "size": 75760
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_atomic-vc143-mt-x64-1_92.dll",
+            "sha256": "4c99052994f6eab7960be68fbb9edcbd31a811e316864b86e694120025c46349",
+            "size": 15872
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_chrono-vc143-mt-x64-1_92.dll",
+            "sha256": "03cdfe1d3356131375e2ea3c5f48029d6e5d6321a8bfe6b78ca75e2906e113d8",
+            "size": 35840
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_container-vc143-mt-x64-1_92.dll",
+            "sha256": "fe6ad69b6e6f755382dcec8a7a7126b4e27ad29d891c879c84b121a3a5cef8d1",
+            "size": 54784
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_date_time-vc143-mt-x64-1_92.dll",
+            "sha256": "41c5fe9569b24fa6962d53f537cb95e94cea681cfcf2db8c1fb2ef4709a0ce7e",
+            "size": 10240
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_filesystem-vc143-mt-x64-1_92.dll",
+            "sha256": "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325",
+            "size": 144896
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_program_options-vc143-mt-x64-1_92.dll",
+            "sha256": "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528",
+            "size": 344576
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_thread-vc143-mt-x64-1_92.dll",
+            "sha256": "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801",
+            "size": 75776
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\gflags.dll",
+            "sha256": "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792",
+            "size": 121344
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\glog.dll",
+            "sha256": "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac",
+            "size": 211456
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\gmock.dll",
+            "sha256": "e18e5e6c9d330886fd73577dd57c16b0bfeb1ab5f2ec78cb4a6aea5f50f35269",
+            "size": 515072
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\gmock_main.dll",
+            "sha256": "f9a8f6ca3aa69feee8ed39e692756cf116f4f49bc3f0420adc52eaa0c9d9809f",
+            "size": 515072
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\gtest.dll",
+            "sha256": "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394",
+            "size": 446976
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\gtest_main.dll",
+            "sha256": "895ef6578c6af96cc633507342d1f6b2f4bc7054eac3f9ddb39ff6da193a9ad2",
+            "size": 75776
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\libcurl.dll",
+            "sha256": "225f985766e34bf9c7672798678de0f80cddb2291124b185830fafc620a718db",
+            "size": 741888
+          },
+          {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\z.dll",
+            "sha256": "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb",
+            "size": 91136
+          }
+        ],
+        "runtime_auxiliary_files": {
+          "qt.conf": {
+            "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\qt.conf",
+            "sha256": "52ed9add5c4def7a30c99bc18714f9f9c560acd10801f495a59cd60b51cdce3b",
+            "size": 33
+          }
+        },
+        "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+        "runtime_identity": {
+          "app_ini": "4072720bbf3de600f80062791e14a920ca189180370fd915fa524c62e247811f",
+          "build_flags": {
+            "BUILD_SHARED_LIBS": "OFF",
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_CXX_FLAGS": "/DWIN32 /D_WINDOWS /GR /EHsc",
+            "CMAKE_CXX_FLAGS_DEBUG": "/Zi /Ob0 /Od /RTC1",
+            "CMAKE_CXX_FLAGS_MINSIZEREL": "/O1 /Ob1 /DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "/Zi /O2 /Ob1 /DNDEBUG",
+            "CMAKE_CXX_STANDARD": "20",
+            "CMAKE_EXE_LINKER_FLAGS": "/machine:x64",
+            "CMAKE_EXE_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+            "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+            "CMAKE_EXE_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+            "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+            "CMAKE_MODULE_LINKER_FLAGS": "/machine:x64",
+            "CMAKE_MODULE_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+            "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+            "CMAKE_MODULE_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+            "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+            "CMAKE_SHARED_LINKER_FLAGS": "/machine:x64",
+            "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+            "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+            "CMAKE_SHARED_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+            "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+            "CMAKE_STATIC_LINKER_FLAGS": "/machine:x64",
+            "CMAKE_STATIC_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "Cal_continuation_without_Train": "true",
+            "NO_MOTION_CONTROL": "ON",
+            "QT_VERSION_MAJOR": "5",
+            "RDK_LLM_BUILD_EMBEDDED": "OFF",
+            "SDK_projection_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+            "admission_controller_sha256": "41c5c39c9abc039963194798d02a9162acbad17643664a11c02b6aea16810a30",
+            "carried442_object_count": "94",
+            "closed_build_owner_sha256": "27d494b187fc8c8276536613d05365887c312fdbee929d09341d50d41800c76f",
+            "closed_build_proof_sha256": "ee68ddf6caf13caab6d7a43d6ab739b998f12abe174bf6de2d37327de41fd180",
+            "compiled_library_basis_pulse": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+            "compiled_library_basis_root": "297733cd6c6096d13de587126f00c08f66d99398",
+            "compiled_test_bin": "0b0a82fcc375bde1193fdb320cc750276c19ee25",
+            "compiled_test_root": "7b1fb7cf99e6b243780e16aa1d9d0dc284d788f3",
+            "consumed_header_index_sha256": "a49c7bad619132f4495e38f55f1cc25b1cb2349fcd446c984d2209b2714677ef",
+            "full_current_sdk_rebuilt": "false",
+            "link_controller_root": "7b1fb7cf99e6b243780e16aa1d9d0dc284d788f3",
+            "longwall_qualified_source_root": "845b13c13bc3a79a1dd4d4ed7ded8b27484b4875",
+            "materialized_source_index_sha256": "b8981d604f008dd9010c1d27e1e9b67cd9776f012287a3f46c618338f4fe1edb",
+            "new_codegen_units": "1",
+            "previous_runtime_fingerprint": "8ac2cb1013b10420c77243cd03cf9a247dc2a78023e245abd6a21c7956ddb610",
+            "qt_conf_sha256": "52ed9add5c4def7a30c99bc18714f9f9c560acd10801f495a59cd60b51cdce3b",
+            "repeated_codegen_units": "0",
+            "reused_Evaluation489_object_count": "1",
+            "role": "axon_P8_scientific_longwall_runtime",
+            "runtime_projection_producer_root": "93428124159385951c5b49d68557686d3fd4cc9c",
+            "windows_backend_sha256": "b526c4ee7fccc3271752bcb7f120a6a78a9a74f4124b09e93992eb4808f9de58",
+            "windows_maximum_wall_seconds": "604800",
+            "windows_wall_budget_policy": "bounded_7day_v1"
+          },
+          "compiler": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad",
+          "executable": "0170c0e17f6dde78a276a557ccc35689dc5eb0e55ee4f7ef51963374c03ff752",
+          "kind": "timelearner_runtime_content",
+          "loaded_process_files": null,
+          "resolved_libraries": [
+            "03cdfe1d3356131375e2ea3c5f48029d6e5d6321a8bfe6b78ca75e2906e113d8",
+            "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528",
+            "225f985766e34bf9c7672798678de0f80cddb2291124b185830fafc620a718db",
+            "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb",
+            "41c5fe9569b24fa6962d53f537cb95e94cea681cfcf2db8c1fb2ef4709a0ce7e",
+            "4c99052994f6eab7960be68fbb9edcbd31a811e316864b86e694120025c46349",
+            "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac",
+            "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325",
+            "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801",
+            "895ef6578c6af96cc633507342d1f6b2f4bc7054eac3f9ddb39ff6da193a9ad2",
+            "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+            "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394",
+            "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792",
+            "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d",
+            "e18e5e6c9d330886fd73577dd57c16b0bfeb1ab5f2ec78cb4a6aea5f50f35269",
+            "f9a8f6ca3aa69feee8ed39e692756cf116f4f49bc3f0420adc52eaa0c9d9809f",
+            "fe6ad69b6e6f755382dcec8a7a7126b4e27ad29d891c879c84b121a3a5cef8d1"
+          ],
+          "schema_version": 2
+        },
+        "schema_version": 2,
+        "source_closure": {
+          "Bin": {
+            "head": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+            "recorded_gitlink": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+            "status": ""
+          },
+          "Libraries/Nmsdk-MotionControlLib": {
+            "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+            "status": ""
+          },
+          "Libraries/Nmsdk-PulseLib": {
+            "head": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+            "recorded_gitlink": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+            "status": ""
+          },
+          "Libraries/Rdk-BasicLib": {
+            "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+            "status": ""
+          },
+          "Libraries/Rdk-CvBasicLib": {
+            "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+            "status": ""
+          },
+          "Libraries/Rdk-HardwareLib": {
+            "head": "de40b008e990105856726e01230dde19f42a90a9",
+            "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+            "status": ""
+          },
+          "Rdk": {
+            "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+            "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+            "status": ""
+          },
+          "root": {
+            "head": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+            "status": ""
+          }
+        },
+        "windows_backend": {
+          "path": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01\\Scripts\\StructTrain\\TimeLearner\\windows_process.py",
+          "sha256": "b526c4ee7fccc3271752bcb7f120a6a78a9a74f4124b09e93992eb4808f9de58",
+          "size": 26623
+        },
+        "windows_source_root": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01"
+      },
+      "working_directory": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime"
+    },
+    "result": {
+      "all_processes_closed": true,
+      "capture_ready_read": {
+        "first_errors": [],
+        "io_refusals": 0,
+        "maximum_retry_seconds": 2.0,
+        "retries_extend_process_wall_budget": false
+      },
+      "child_resumed": true,
+      "cooperative_capture": "completed",
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "execution": "completed",
+      "job_name": "Local\\TimeLearner-40efce3f-7226-49dc-9be4-e2bdf0fc1b7d",
+      "job_pids_after_main_signal": [],
+      "kind": "timelearner_windows_process_result",
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "natural_job_closure_grace_seconds": 0.25,
+      "observed_module_files": 47,
+      "process_times": {
+        "creation_filetime": "134414189054514337",
+        "exit_filetime": "134414261227516628",
+        "kernel_time_100ns": "47500000",
+        "user_time_100ns": "70091093750"
+      },
+      "reason": "exit_zero",
+      "returncode": 0,
+      "runtime_provenance": "loaded_files_captured",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "validity": "valid",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "wall_seconds": 7225.508385099936
+    }
+  },
+  "actual_closed_owner": {
+    "identity": {
+      "creation_filetime": "134414188900277007",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "job_name": "Local\\AxoneWorker-f34baf29-6b8e-46fb-813b-69572e2d2bc8",
+      "pid": 19784,
+      "suspended_until_limits_applied": true
+    },
+    "kernel": {
+      "limits-after.json": {
+        "flags": 8712,
+        "maximum_processes": 32,
+        "memory_bytes": 8589934592,
+        "peak_job_memory_bytes": 237912064
+      },
+      "limits-before-exec.json": {
+        "flags": 8712,
+        "maximum_processes": 32,
+        "memory_bytes": 8589934592,
+        "peak_job_memory_bytes": 0
+      }
+    },
+    "natural_success": true,
+    "reported_peak_within_budget": true,
+    "request": {
+      "arguments": [
+        "--worker"
+      ],
+      "entry": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\run-span50-peer-traincal541.py",
+        "sha256": "ad39f84986e2998bbc975cb5ea90bffd376faef5537f180da600282f4a6314eb",
+        "size": 18191
+      },
+      "job_name": "Local\\AxoneWorker-f34baf29-6b8e-46fb-813b-69572e2d2bc8",
+      "maximum_processes": 32,
+      "maximum_wall_seconds": 118800,
+      "memory_bytes": 8589934592,
+      "parent_pid": 9908,
+      "python": {
+        "path": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+        "size": 105696
+      },
+      "working_directory": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\owned-job"
+    },
+    "result": {
+      "all_processes_closed": true,
+      "child_resumed": true,
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "execution": "completed",
+      "job_name": "Local\\AxoneWorker-f34baf29-6b8e-46fb-813b-69572e2d2bc8",
+      "job_pids_after_main_signal": [],
+      "kind": "axone_windows_owned_worker_result",
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "ownership_scope": "bound_windows_worker_job",
+      "process_times": {
+        "creation_filetime": "134414188900277007",
+        "exit_filetime": "134414261341051700",
+        "kernel_time_100ns": "9380156250",
+        "user_time_100ns": "3437968750"
+      },
+      "reason": "main_exited",
+      "returncode": 0,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "validity": "valid",
+      "wall_seconds": 7244.09855980007
+    }
+  },
+  "actual_known_code_mappings": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+      "sha256": "0170c0e17f6dde78a276a557ccc35689dc5eb0e55ee4f7ef51963374c03ff752",
+      "size": 34576384
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Qt5SerialPort.dll",
+      "sha256": "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d",
+      "size": 75760
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_thread-vc143-mt-x64-1_92.dll",
+      "sha256": "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801",
+      "size": 75776
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_program_options-vc143-mt-x64-1_92.dll",
+      "sha256": "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528",
+      "size": 344576
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\gtest.dll",
+      "sha256": "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394",
+      "size": 446976
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\glog.dll",
+      "sha256": "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac",
+      "size": 211456
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\boost_filesystem-vc143-mt-x64-1_92.dll",
+      "sha256": "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325",
+      "size": 144896
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\gflags.dll",
+      "sha256": "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792",
+      "size": 121344
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime\\Qt5Core.dll",
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+      "size": 6023664
+    }
+  ],
+  "actual_native_checks_passed": true,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21748417336,
+      "reserved_bytes": 17179869184
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-traincal541-n14-span50-r01-seq-01",
+      "case_id": "p8s_span50_r01_same_o7_uniform_managed_seq",
+      "created_utc_unix": 1796944464.7285516,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "44f9465308fa4badadcde3620a4cf56c",
+      "owner_pid_at_reservation": 6664,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "c7c05818-bcec-49d8-9700-2a4531dfb3d2",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 774,
+      "sha256": "a7bd268d48dad34979d3fdeb29793483ca34c38e768e41a76025c2245eb291a6"
+    }
+  },
+  "case_result": {
+    "bytes": 6939,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\result.json",
+    "sha256": "b77875d371986b35d3347fdcd8f8ae14365c305c7a7214cc5791a3f2249e563e"
+  },
+  "independent_TrainCal_reading_complete": false,
+  "mappings_are_point_in_time_or_poll_set_not_lifetime_closure": true,
+  "original_first_claim": {
+    "bytes": 2922,
+    "path": "Y:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8PrivateTrainCal\\88446329c280f6cb0e7c41889cef9b824184d49ebcf36f1be1851d7a524b1591\\first-native-claim.json",
+    "sha256": "bc0c6f8c481db39bc57b282d6a5433c224c4303c34f4c5377548412e4b343d9f"
+  },
+  "original_first_claim_directory_present": true,
+  "original_first_claim_present": true,
+  "other_actual_peer_mappings": [
+    {
+      "path": "C:\\Windows\\System32\\ntdll.dll",
+      "sha256": "36b1a62e4bf6bf7d68458fff6e8a33b39f6527ec6a46e55ecdd12cde83894c8d",
+      "size": 2029496
+    },
+    {
+      "path": "C:\\Windows\\System32\\kernel32.dll",
+      "sha256": "4636f65d449b1353100578c6cb139933cf2b134f5e246119d18968873a058bed",
+      "size": 783720
+    },
+    {
+      "path": "C:\\Windows\\System32\\KernelBase.dll",
+      "sha256": "b4ad8c8e3632104f4d2132ecb8979b8df279f0046dc42e79bed5acb744751871",
+      "size": 3111488
+    },
+    {
+      "path": "C:\\Windows\\System32\\apphelp.dll",
+      "sha256": "9ac3ea9a7b061460d621983ae4bebf4d36cc47e81c51fc07ac2853e8879685b4",
+      "size": 590848
+    },
+    {
+      "path": "C:\\Windows\\System32\\ws2_32.dll",
+      "sha256": "5e9857a80a301ad21d0e0a0928a4ff2b5360c305a97bfc88886e3b686bf8d503",
+      "size": 429408
+    },
+    {
+      "path": "C:\\Windows\\System32\\rpcrt4.dll",
+      "sha256": "b9decb81fcf8ef9a6b674072da5676322b925c73b3c8c9253805db7510d9c493",
+      "size": 1176192
+    },
+    {
+      "path": "C:\\Windows\\System32\\ucrtbase.dll",
+      "sha256": "3c60056371f82e4744185b6f2fa0c69042b1e78804685944132974dd13f3b6d9",
+      "size": 1046080
+    },
+    {
+      "path": "C:\\Windows\\System32\\setupapi.dll",
+      "sha256": "3777075e8391c40c21fd5662845f5e2928d3cfd2b6abdf4003e087d2089cb853",
+      "size": 4680096
+    },
+    {
+      "path": "C:\\Windows\\System32\\msvcrt.dll",
+      "sha256": "a7f4196d9476d36894ce17c3b0dd97504ca2cc31b3e0a774fee326e867565885",
+      "size": 638552
+    },
+    {
+      "path": "C:\\Windows\\System32\\cfgmgr32.dll",
+      "sha256": "7fefd329b398827d6babf33973eaa2c0dc580fe1f3b291efa4793e795e4df8fa",
+      "size": 305952
+    },
+    {
+      "path": "C:\\Windows\\System32\\bcrypt.dll",
+      "sha256": "811af66dd7e323a74db80648610bbebb956093ae7bd91c5b950ed6aca13d8026",
+      "size": 146944
+    },
+    {
+      "path": "C:\\Windows\\System32\\advapi32.dll",
+      "sha256": "bde5f0e6f36a706a8a2e0fab1b362eea267aa6ee9f18aab1f899f38888c21280",
+      "size": 712320
+    },
+    {
+      "path": "C:\\Windows\\System32\\sechost.dll",
+      "sha256": "54756c8bc96e3baf57ee58e4f73ca10183c8267d208efe7819a256eca53361a0",
+      "size": 642624
+    },
+    {
+      "path": "C:\\Windows\\System32\\msvcp140.dll",
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+      "size": 643512
+    },
+    {
+      "path": "C:\\Windows\\System32\\vcruntime140_1.dll",
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+      "size": 50112
+    },
+    {
+      "path": "C:\\Windows\\System32\\vcruntime140.dll",
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+      "size": 178616
+    },
+    {
+      "path": "C:\\Windows\\System32\\dbghelp.dll",
+      "sha256": "6357f697069e90b475f78520f235aae782da79d32a0e70c733168082cb933c25",
+      "size": 1986560
+    },
+    {
+      "path": "C:\\Windows\\System32\\shlwapi.dll",
+      "sha256": "eb70b465352f04f188cd12affd72b44f14770e6bfd98f6a6570b62ef21873297",
+      "size": 369320
+    },
+    {
+      "path": "C:\\Windows\\System32\\ole32.dll",
+      "sha256": "4a7b8ed9f2aeca875f948d9a1bce8b8d177744475f253704362792d7182d55f2",
+      "size": 1217488
+    },
+    {
+      "path": "C:\\Windows\\System32\\mpr.dll",
+      "sha256": "c88767385db737683142ef952a595ca9d882bafc6fb1d327651bee8fa0acc55b",
+      "size": 110688
+    },
+    {
+      "path": "C:\\Windows\\System32\\userenv.dll",
+      "sha256": "c515d413b083c785a0549a78fb0803b18cf0b3c606f13e2e571f6299473824a9",
+      "size": 178328
+    },
+    {
+      "path": "C:\\Windows\\System32\\combase.dll",
+      "sha256": "e1ed05c78ccd1056f106468b551f846a4f7e1d46d925223755c44f3191730993",
+      "size": 3501400
+    },
+    {
+      "path": "C:\\Windows\\System32\\gdi32.dll",
+      "sha256": "b5f5a3f16d03366cdb02020fc4dadceb0892e243f8aa94d205e124045da9457f",
+      "size": 163312
+    },
+    {
+      "path": "C:\\Windows\\System32\\version.dll",
+      "sha256": "af45a728552ccfdcd9435c40ace60a9354d7c1b52abf507a2f1cb371dada4fde",
+      "size": 32584
+    },
+    {
+      "path": "C:\\Windows\\System32\\netapi32.dll",
+      "sha256": "29a7485f79fb695c0f87fcfa170eac497899916d337213be20dc6a0652b8dcf2",
+      "size": 89024
+    },
+    {
+      "path": "C:\\Windows\\System32\\win32u.dll",
+      "sha256": "20ac4556b0b3fc82bd5632ffc623a45497184483e14a2841ac30213e162daf1f",
+      "size": 133848
+    },
+    {
+      "path": "C:\\Windows\\System32\\gdi32full.dll",
+      "sha256": "724754c47bcd7a2739816c7cefbc75382515538a15ccb73a8342043a16453772",
+      "size": 1133272
+    },
+    {
+      "path": "C:\\Windows\\System32\\msvcp_win.dll",
+      "sha256": "2a7825c2925347e0cb767a0dcb611f3eb80d0f71cbec981069b227bdc7cb871a",
+      "size": 635952
+    },
+    {
+      "path": "C:\\Windows\\System32\\user32.dll",
+      "sha256": "82870be1e008d5232cb175ebc815f645a2add4c0b164fd4ba20744192c1c81f7",
+      "size": 1709160
+    },
+    {
+      "path": "C:\\Windows\\System32\\shell32.dll",
+      "sha256": "936c33a8283196a070aa6f844a65a29a8f99f760eae0016754c1cbf17d62bdb7",
+      "size": 7832296
+    },
+    {
+      "path": "C:\\Windows\\System32\\winmm.dll",
+      "sha256": "ead9055dc522bcab041c8eb7b875adb681a2f1fa851d4075789d78d0242711a0",
+      "size": 148376
+    },
+    {
+      "path": "C:\\Windows\\System32\\msvcp140_1.dll",
+      "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
+      "size": 35768
+    },
+    {
+      "path": "C:\\Windows\\System32\\netutils.dll",
+      "sha256": "a4d14e1089578ecea3942553376af0e48009bd8a57644722432425808dc9ec71",
+      "size": 43000
+    },
+    {
+      "path": "C:\\Windows\\System32\\srvcli.dll",
+      "sha256": "c39fcc2292a86bb3e51e2d43f05d1a7368b18c78031ad16a55e9ec0c53f4de7e",
+      "size": 118984
+    },
+    {
+      "path": "C:\\Windows\\System32\\cryptbase.dll",
+      "sha256": "f2904441a36aa3bb535e42a6ab2dcd004fd84564a0e5a85cc42c8a54af6176d3",
+      "size": 35352
+    },
+    {
+      "path": "C:\\Windows\\System32\\imm32.dll",
+      "sha256": "2a882bc0df58f4f6dd906889b1fb6d7b7bc70da7109e016e0f1e67b264d073b6",
+      "size": 184456
+    },
+    {
+      "path": "C:\\Windows\\System32\\kernel.appcore.dll",
+      "sha256": "abff38d9efaca07602acc2a31775f8790ac720261842dbb6d7d9e1a46bba91f8",
+      "size": 61528
+    },
+    {
+      "path": "C:\\Windows\\System32\\bcryptprimitives.dll",
+      "sha256": "f0a1662d0f55533a21d609f8dc737288ede77d314d90e885ca9e6ef79d429c3b",
+      "size": 528072
+    }
+  ],
+  "peer_module_bytes_checked_at_publication": true,
+  "positive_closed_Native_evidence_complete": true,
+  "provenance_issues": [],
+  "reported_models_executed": true,
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "runtime_manifest": {
+    "bytes": 16100,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\runtime.json",
+    "sha256": "8d71ac35eb0a7a86a492a9cc3a8d9eb75f6bb127cdfa20e180aa39bd8e12a2f5"
+  },
+  "scientific_verdict": null,
+  "source_closure": {
+    "Bin": {
+      "head": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+      "recorded_gitlink": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "head": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "recorded_gitlink": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "status": ""
+    },
+    "root": {
+      "head": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+      "status": ""
+    }
+  }
+}
