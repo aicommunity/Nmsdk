@@ -1,0 +1,158 @@
+{
+  "Test_authorized": false,
+  "UTC": "2026-12-11T13:18:00.528205+00:00",
+  "actual_Linux_system_process_regressions_passed": 2,
+  "all_640_conditions_preserved": true,
+  "global_technical_repeat_slots_consumed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "kind": "dendr_timelearner2_Jump12_failure_fixed_retry_activated",
+  "manager": {
+    "CPU": 0.75,
+    "Id": 21340,
+    "ProcessName": "pythonw",
+    "StartTime": "/Date(1796995001986)/"
+  },
+  "manager_preparation": {
+    "Native_model_calls": 0,
+    "additional_previously_published_dependency": "Scripts/StructTrain/TimeLearner/dendr_global_lock_readiness.py",
+    "code_files": 1248,
+    "code_manifest_sha256": "e7dd034b7681bd2f464a28f35cb4fa10f467b74c9bd9f4de3e82d4ce543d3274",
+    "datasdk_files_byte_verified": 652,
+    "kind": "dendr_timelearner2_observer_retry_manager_closure_completion",
+    "live_a6_source_not_modified": true,
+    "new_snapshot": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\matrix-manager-20261211-a7",
+    "parent_snapshot": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\matrix-manager-20261211-a6",
+    "schema_version": 1
+  },
+  "manager_snapshot": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\matrix-manager-20261211-a7",
+  "metadata_ledger_with_authorized_failed_predecessor_passed": true,
+  "metadata_qualification": {
+    "Test_launched": false,
+    "all_640_declarations_checked": true,
+    "completed_Cals": 26,
+    "completed_Trains": 26,
+    "execution": "completed",
+    "kind": "dendr_timelearner2_matrix_manager_metadata_qualification",
+    "known_jobs": 56,
+    "live_jobs": [
+      "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_b-f20000-q20261210-a1-m40",
+      "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f1-f20000-q20261210-a1-elder"
+    ],
+    "schema_version": 1,
+    "scientific_operations_submitted": 0,
+    "validity": "valid"
+  },
+  "original_Native": {
+    "Elder": {
+      "expected_original_PID": 80219,
+      "observed": {
+        "ActiveEnterTimestamp": "Thu 2026-12-10 19:41:23 MSK",
+        "ActiveState": "active",
+        "CPUUsageNSec": "77811983869000",
+        "MainPID": "80219",
+        "MemoryCurrent": "12737994752",
+        "SubState": "running"
+      },
+      "unit": "timelearner-1f058697-e5fb-4f3e-b2dc-c3fda5e66130.service"
+    },
+    "M40": {
+      "expected_original_PID": 1046168,
+      "observed": {
+        "ActiveEnterTimestamp": "Thu 2026-12-10 19:38:50 MSK",
+        "ActiveState": "active",
+        "CPUUsageNSec": "77596377850000",
+        "MainPID": "1046168",
+        "MemoryCurrent": "17179668480",
+        "SubState": "running"
+      },
+      "unit": "timelearner-f5850011-134b-49a6-adfb-d5eaee2e12b7.service"
+    }
+  },
+  "original_failed_source_preserved": true,
+  "original_primary_intent_preserved": true,
+  "owner": {
+    "Test_authorized": false,
+    "automatic_scientific_retry": false,
+    "campaign": "q20261210-a1",
+    "maximum_frequency_Trains": 1280,
+    "maximum_primary_conditions": 640,
+    "output": "C:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-DendrTimeLearner-2\\2026-12-10-resumed\\MatrixTrainCalCampaign-20261210-a1",
+    "phase": "complete_matrix_Train_Cal",
+    "pid": 21340,
+    "started_unix": 1796995002.3382573
+  },
+  "planned_retry_slot": 6,
+  "preparation": {
+    "Test_authorized": false,
+    "actual_observer_qualification": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 425,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/dc/dc17cec6974469efc96ecd42af327dffc05f8c325981f1a14822e781dd26546c",
+      "schema_version": 3,
+      "sha256": "dc17cec6974469efc96ecd42af327dffc05f8c325981f1a14822e781dd26546c",
+      "study_id": "dendr-timelearner2"
+    },
+    "authorization": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1860,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/0b/0bdfb41d0b2de4f061d3ad0c89518896eee1c9307ee11f048b38a2f850ecc9bc",
+      "schema_version": 3,
+      "sha256": "0bdfb41d0b2de4f061d3ad0c89518896eee1c9307ee11f048b38a2f850ecc9bc",
+      "study_id": "dendr-timelearner2"
+    },
+    "condition_id": "dtl2_branch_span25_c25pf_ns_canonical_b2048_f",
+    "dispatch_not_activated": true,
+    "frequency_hz": 20000,
+    "kind": "dendr_timelearner2_addressed_technical_Train_retry_preparation",
+    "method_conditions": 640,
+    "native_job_only_run_id_and_digest_changed": true,
+    "physical_inputs_unchanged": true,
+    "previous_job": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+    "primary_original_intent_preserved": true,
+    "recovery_audit": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 53956,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/f5/f57cdeeca2877de6d3343b62b9da88a16fd985b96fbc72e9f6695a30b3455cd1",
+      "schema_version": 3,
+      "sha256": "f57cdeeca2877de6d3343b62b9da88a16fd985b96fbc72e9f6695a30b3455cd1",
+      "study_id": "dendr-timelearner2"
+    },
+    "replacement_job": "retry-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-tech6-20261211-a1-elder",
+    "request_sha256": "18b5070f597b4f9fa70f44a3c0391c8d5f43380ec1dcc744e242f77cf25f162f",
+    "schema_version": 1,
+    "scientific_budgets_unchanged": true,
+    "scientific_operations_submitted": 0,
+    "technical_slot_planned": 6,
+    "technical_slots_consumed_before_launch": 5,
+    "worker_host": "Elder"
+  },
+  "preparation_namespace": "retry-preparation-jump12-20261211-a1",
+  "published_software_root": "832072b1619ad550434df2e368b1e238b7c8e0c2",
+  "pure_contracts_passed": 27,
+  "retry": {
+    "cleanup_done": false,
+    "condition_id": "dtl2_branch_span25_c25pf_ns_canonical_b2048_f",
+    "conditional_frequency_control": false,
+    "frequency_hz": 20000,
+    "job_id": "retry-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-tech6-20261211-a1-elder",
+    "key": "dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000",
+    "last_submission_state": "deferred_resources",
+    "phase": "Train",
+    "request_sha256": "18b5070f597b4f9fa70f44a3c0391c8d5f43380ec1dcc744e242f77cf25f162f",
+    "state": "known",
+    "submitted": {
+      "preflight": true
+    },
+    "worker_host": "Elder"
+  },
+  "schema_version": 1,
+  "technical_repeat_not_yet_started": true
+}
