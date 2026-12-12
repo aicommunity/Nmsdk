@@ -50,6 +50,9 @@ def execute(ctx,support,*,row,source_raw,configuration_raw,admission,shared_root
             'Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity691/cases/'+row['case_id']+'/admission.json'))
         canonical=lambda value:json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
         need(canonical(published)==canonical(admission),'entire_original691_admission_including_receiver_and_ticket')
+        state.update(case_id=row['case_id'],attempt_id=admission['attempt_id'],
+            physical_execution_sha256=admission['physical_execution_sha256'],
+            producer_root=own['root_commit'],producer_bin=own['bin_commit'])
         need(directory.name==admission['attempt_id'] and admission['span_ms']==50 and admission['initial']=='uniform',
             'one_original50_uniform_case')
         root=Path(shared_root);need(support.record(root/'archive.root.json')==MARKER,'identified_central_archive')
