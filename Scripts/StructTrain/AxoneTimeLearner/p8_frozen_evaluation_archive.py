@@ -4,6 +4,7 @@ Ownership, source, frozen inputs and complete capture are distinct from an
 independent scientific read. A case may close while its queue parent lives.
 """
 from pathlib import Path
+import copy
 from p8_peer_closed_transport import read,record,closed_actor,inventory
 from p8_cohort_case_archive import actor_expected,member,exact_ref
 
@@ -20,7 +21,47 @@ def need(condition,reason):
     if not condition:raise ValueError('p8_frozen_archive_'+reason)
 
 
-def bindings(path):
+def selected_authority():
+    """Consumer policy is Git-authenticated by its contained entry, not by an archive."""
+    policy=Path(__file__).with_name('protocol.json')
+    return read(policy,65536).get('selected_frozen_binding') if policy.is_file() else None
+
+
+def selected_bindings(path,authority):
+    """One actual616 child; the trusted record must be supplied outside the payload."""
+    need(authority['kind']=='axone_P8_single_started_frozen_binding_authority' and authority['schema_version']==1 and
+        authority['span_ms'] in (50,200),'declared_single_case_authority')
+    expected_record=authority['binding_record']
+    need(type(expected_record['bytes']) is int and 0<expected_record['bytes']<=1024**2 and
+        type(expected_record['sha256']) is str and len(expected_record['sha256'])==64 and
+        set(expected_record['sha256'])<=set('0123456789abcdef') and record(path)==expected_record,'exact_independently_admitted_single_binding')
+    value=read(path);span=authority['span_ms'];attempt=f'p8-evaluation613-n15-span{span}-r01-seq-01'
+    need(value['kind']=='axone_P8_frozen_Evaluation_execution_bindings' and value['schema_version']==1 and
+        set(value['cases'])=={attempt} and set(value['nodes'])=={'AQUA3060'} and
+        value['models_executed'] is value['new_claims_created'] is value['new_reservations_created'] is
+        value['scientific_completion_attested'] is False and
+        value['outstanding_unstarted_spans_ms']==([100,200] if span==50 else []),'one_started_case_only')
+    case=value['cases'][attempt];node=value['nodes']['AQUA3060']
+    need(case['attempt_id']==attempt and case['case_id']==f'p8eval_span{span}_r01_same_o7_uniform_managed_seq' and
+        case['span_ms']==span and case['execution_node']=='AQUA3060' and
+        case['source_root']=='4bf44566c4493cc559008257509cf756b4bd5b0f' and
+        case['source_bin']=='83fdd809c15c807cdd1a0b4332d27e77a9f004d5' and
+        case['admission_Git_record']==authority['admission_record'] and
+        node['source']['root_commit']==case['source_root'] and node['source']['bin_commit']==case['source_bin'] and
+        Path(node['parent_origin'])==Path(r'C:\Projects\nmsdk-axone-control\p8-peer616-aqua3060-01'),
+        'specific_original_queue_and_frozen_admission')
+    need(Path(case['origin_primary'])==Path(r'E:\Nmsdk-AxoneTimeLearner-Data\Cohorts\p8-frozen-evaluation613-aqua3060-01')/attempt and
+        case['native_identity']['runtime_fingerprint']==FP and
+        all(type(case[k]['pid']) is int and case[k]['pid']>0 and
+            type(case[k]['creation_filetime']) is str and case[k]['creation_filetime'].isdigit() and
+            case[k]['job_name'].startswith('Local\\') for k in ('owner_identity','native_identity')),
+        'actual_started_child_not_an_unstarted_declaration')
+    return value
+
+
+def bindings(path,*,authority=None):
+    authority=selected_authority() if authority is None else authority
+    if authority is not None:return selected_bindings(path,authority)
     need(record(path)==BINDING_RECORD,'exact_published620_binding')
     value=read(path)
     need(value['kind']=='axone_P8_frozen_Evaluation_execution_bindings' and value['schema_version']==1 and
@@ -154,8 +195,8 @@ def capture(primary,expected,native,document):
     return True
 
 
-def terminal(attempt,*,binding_path=None,publication=None):
-    primary=Path(attempt);binding=bindings(primary/'cohort-binding.json' if binding_path is None else binding_path)
+def terminal(attempt,*,binding_path=None,publication=None,binding_authority=None):
+    primary=Path(attempt);binding=bindings(primary/'cohort-binding.json' if binding_path is None else binding_path,authority=binding_authority)
     need(primary.name in binding['cases'],'one_of_two_actually_started_Evaluations')
     expected=binding['cases'][primary.name];node=binding['nodes'][expected['execution_node']]
     document=read(primary/'result.json');marker=read(primary/'closed-controller.json')
@@ -195,3 +236,26 @@ def terminal(attempt,*,binding_path=None,publication=None):
         publication_record_durable=durable,original_native_startup_proven=True,original_scientific_owner_closed=True,
         aggregate_parent_terminal_required_for_independent_case=False,independent_Evaluation_data_semantics_read=False,
         full_P8_accepted=False,scientific_verdict=None)
+
+
+class SelectedContract:
+    """Reuse all ownership/capture checks with one independently pinned binding.
+
+    Existing620 default consumers retain their original two-case byte pin.
+    A new publisher/reader passes a policy published before consuming its case.
+    The sealer's separately loaded copy obtains that same policy by __file__.
+    """
+    OWNER_LIMITS=OWNER_LIMITS
+    NATIVE_LIMITS=NATIVE_LIMITS
+    CLAIM_REALM=CLAIM_REALM
+    actor_expected=staticmethod(actor_expected)
+    claim_scope=staticmethod(claim_scope)
+
+    def __init__(self,authority):
+        self.authority=copy.deepcopy(authority)
+        self.BINDING_RECORD=copy.deepcopy(authority['binding_record'])
+
+    def bindings(self,path):return bindings(path,authority=self.authority)
+
+    def terminal(self,attempt,*,binding_path=None,publication=None):
+        return terminal(attempt,binding_path=binding_path,publication=publication,binding_authority=self.authority)
