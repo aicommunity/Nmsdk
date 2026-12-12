@@ -1,0 +1,46 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "cdf2390a90c4a842f5b784c883e5991f535e3ef5",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer762/read-detached-leaf762.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_independent_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_case_archive.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer761/read-detached-leaf761.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer760/run-leaf-d4-760.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py"
+      ],
+      "verified_selected_objects": 19,
+      "blobs": 10,
+      "trees": 7,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "24943aee549db856ad24ea3e920e4dab0ff44738",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/read-detached-leaf762.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/run-leaf-D4-760.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/conduction-diagnostics-v1/D4-span50-r01-hetero-leaf-inputs.json"
+      ],
+      "verified_selected_objects": 12,
+      "blobs": 3,
+      "trees": 7,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
