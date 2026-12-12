@@ -1,3 +1,7 @@
+## Обновление691: центральные допуски activity20 подготовлены
+
+На.15 приняты20 фактических activity runtime-конфигов и20 билетов по8GiB; исходные научные данные565/physical keys сохранены, claims не потреблялись, Native не исполнялся. Исправлен только глобальный учёт диска: все прежние allocations сохранены, невыделенные квоты не объявляются занятым OS-диском. Закрытый отказ690 сохранён. Конфиги публикуются в Bin/Configs с точными bytes. Для запуска ещё нужны production wrapper, Git readback, archive contract/publisher и свободные слоты; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
+
 ## Обновление689: activity-серия подготовлена до границы первого запуска
 
 Зафиксированы20 прежних activity-условий565 (5длительностей×2initial×plastic/frozen). Приняты проверки686/687/688 научных параметров, пар и подготовки runtime;689 подтвердил на.15 реальный билет, runtime/SDK, полные inputs, resource preflight и текущий Windows Job без постоянногоclaim/Native. Написаны отдельное ядро activity-исполнителя и адаптер полного reader. Научные20условий ещё не запущены: нужны production admissions/config publication, wrapper8GiB, archive contract/publisher и actual full reading. Отдельный технический8GiBрезерв689 сохранён в учёте до проверенного archive/settlement. R2Native681/издатель683/читатель684 живы с исходнымиFT; полнаяP8/P7/цель открыты. Подробности: P8Activity20Queue-20261212.ru.md. Промежуточный научный отчёт опубликован в OneDrive, см.ScientificInterimReport-20261212.ru.md.

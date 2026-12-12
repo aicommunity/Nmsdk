@@ -1,0 +1,1290 @@
+{
+  "Train_reexecution_allowed": false,
+  "actual_native_execution_performed": false,
+  "actual_parent_archive": null,
+  "actual_resource_ticket": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 171798691840,
+      "committed_bytes": 0,
+      "reserved_bytes": 171798691840
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-activity691-n8-span480-r01-hetero-activity-frozen-01",
+      "case_id": "p8s_span480_r01_same_o7_hetero_activity_frozen_seq",
+      "created_utc_unix": 1797035693.939915,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "026c0a0676504a78877625afe2d9f4b5",
+      "owner_pid_at_reservation": 9916,
+      "pool_id": "4e019ed5-1239-4bf6-8a10-80a75cd722e2",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "21c5616d-2748-4ce4-94c4-79f51640ee52",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 785,
+      "sha256": "b522828139e76e3e9238a41d3325054226502bcba9f7280fb33a259e7d419866"
+    }
+  },
+  "actual_runtime_authority": {
+    "kind": "axone_p8_actual520508493_runtime_binding",
+    "platform_owner": {
+      "bytes": 810,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-readback520-01\\owner.json",
+      "sha256": "3d7532c9352ca32c8d6a2f94b26bdb8863f4a97e3d92e62fb0f41dfc06da7a26"
+    },
+    "platform_reader": {
+      "bytes": 1140,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-readback520-01\\verification.json",
+      "sha256": "5c9dabfe9df7e06894fc3d34fb97e157bac909673619303c162e28c62a5dc762"
+    },
+    "previous_runtime_authority": {
+      "artifact_owner": {
+        "bytes": 810,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-cal-runtime508-artifact-01\\owner.json",
+        "sha256": "f82d4ece9e062ee7d77a08802648bf2486522007b2d7209ae9d1384ac364f7a6"
+      },
+      "artifact_proof": {
+        "bytes": 1989,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-cal-runtime508-artifact-01\\verification.json",
+        "sha256": "83d0fe0e389576f1e8ff493a2cbfdd90bdada7ae2980dc845e1f819f48686017"
+      },
+      "constructor_source_equivalence": {
+        "bytes": 2214,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-repaired-candidates514-01\\constructor-equivalence.json",
+        "sha256": "b3231e0e2a93d4b916303c09857b94e8142cad1dbef55ceafac74a90cde42910"
+      },
+      "kind": "axone_p8_actual508493_runtime_binding",
+      "previous_runtime_authority": {
+        "artifact_owner": {
+          "bytes": 810,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-scientific491-artifact-01\\owner.json",
+          "sha256": "45d4b1778abeebef8b5c17dcc6594051b2991e6fd9a5d902ed2fbe780daa9aa6"
+        },
+        "artifact_proof": {
+          "bytes": 1868,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-scientific491-artifact-01\\verification.json",
+          "sha256": "c8c66b90fe983071d3f556d6bd60db27a7e39c6c0094d76efa758e0b33464bd0"
+        },
+        "constructor_controller": {
+          "bytes": 3443,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-symmetric493-owner-01\\result.json",
+          "sha256": "dff0ce78a47bc68458f09538fe44d09cfd12f2b36b59f426e5315d9bc47af961"
+        },
+        "constructor_reader": {
+          "bytes": 1748,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-symmetric493-reading-01\\verification.json",
+          "sha256": "a391da1377c8964235898610b6aeb8fd74b06929b4ea5f367ee11609ad7d291b"
+        },
+        "kind": "axone_p8_actual491493_runtime_binding",
+        "producer_root": "605eb4723f8e25b6813b0076841d274a96f457f4",
+        "receiver_archive": {
+          "bytes": 1074213,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+          "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+        },
+        "runtime_manifest": {
+          "bytes": 15255,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-scientific491-artifact-01\\runtime.json",
+          "sha256": "10511f7afaea73ffaec932ee1baace2eb41712989dc3e3d16d69a88d6c4f2dae"
+        },
+        "schema_version": 1
+      },
+      "producer_root": "3cd49d98cf7d94f3bf3239fdbb49931a9afcdd8b",
+      "runtime_manifest": {
+        "bytes": 15632,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-cal-runtime508-artifact-01\\runtime.json",
+        "sha256": "86709b855312f2e6743ea2d127ecaaabb7f8e05af118f42255d4b44f0e84b0cb"
+      },
+      "schema_version": 1
+    },
+    "producer_root": "df065eefff885779b26770e7e3788c5563d0e4fb",
+    "runtime_manifest": {
+      "bytes": 16368,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-runtime519-01\\runtime.json",
+      "sha256": "ff1be4cd886b7d9f4dfc6925dde37a65396b7bd7c5db875345565fa0f939fc80"
+    },
+    "schema_version": 1
+  },
+  "calibration_declaration": {
+    "M": 4,
+    "acquisition": {
+      "absolute_clock_rewind_allowed": false,
+      "freeze_export_and_separate_Test_executor_still_required": true,
+      "full_joint_window_must_be_persisted_before_phase_advance": true,
+      "independent_Test_rows_available": false,
+      "one_actual_root_calculation_per_tick": true,
+      "one_complete_common_source_window_for_all_receivers": true,
+      "other_receivers_targets_in_primary_projection": false,
+      "per_receiver_negative_outcomes_preserved": true,
+      "primary_projection": "own_target_then_original_sixteen_Cal_foils",
+      "queue_then_whole_root_reset": true,
+      "retained_complete_matrices_at_once": 1,
+      "retained_joint_windows_at_once": 1,
+      "stored_observation_sha256_must_match_before_projection": true,
+      "threshold_changes_only_between_closed_windows": true
+    },
+    "calibration_executed": false,
+    "corpus": {
+      "bin_commit": "e3fffd3f3f25df3fa9905a8de16fc684dc3e96b0",
+      "record": {
+        "bytes": 157048,
+        "sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+      },
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json"
+    },
+    "end_tick": 30000,
+    "foil_sample_ids": [
+      "mainv1_span480_calibration_foil_000",
+      "mainv1_span480_calibration_foil_001",
+      "mainv1_span480_calibration_foil_002",
+      "mainv1_span480_calibration_foil_003",
+      "mainv1_span480_calibration_foil_004",
+      "mainv1_span480_calibration_foil_005",
+      "mainv1_span480_calibration_foil_006",
+      "mainv1_span480_calibration_foil_007",
+      "mainv1_span480_calibration_foil_008",
+      "mainv1_span480_calibration_foil_009",
+      "mainv1_span480_calibration_foil_010",
+      "mainv1_span480_calibration_foil_011",
+      "mainv1_span480_calibration_foil_012",
+      "mainv1_span480_calibration_foil_013",
+      "mainv1_span480_calibration_foil_014",
+      "mainv1_span480_calibration_foil_015"
+    ],
+    "frequency_hz": 20000,
+    "full_P8_accepted": false,
+    "full_scientific_case": false,
+    "id": "p8_cal_span480_r01_same_offset7",
+    "input_panel": {
+      "path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/common-input-panels-v1/p8_inputs_span480_r01_same_offset7.json",
+      "record": {
+        "bytes": 4032,
+        "sha256": "401aaa0a22f254da169699fc72f26d9b01f030f03780f87947304ec7bdc6f156"
+      }
+    },
+    "kind": "axone_p8_joint_calibration_source",
+    "maximum_global_presentations": 51,
+    "maximum_root_samples": 1530051,
+    "maximum_window_native_events": 200000,
+    "maximum_window_native_scalars": 16000000,
+    "maximum_window_physical_scalars": 16000000,
+    "phases": [
+      "Characterization",
+      "Candidate",
+      "Confirmation"
+    ],
+    "proposal_algorithm": "nonspiking-native-ltz-bracket-v2",
+    "receiver_count": 1,
+    "recipients": [
+      {
+        "maximum_primary_presentations": 51,
+        "maximum_threshold": 1.0,
+        "minimum_threshold": 1e-09,
+        "primary_trial_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "receiver_id": "R01",
+        "response": {
+          "anchor": "last_stimulus",
+          "begin_offset_s": 0.0,
+          "end_offset_s": null,
+          "reject_target_outside_window": true
+        },
+        "target_sample_id": "matrix_7"
+      }
+    ],
+    "response_algorithm": "post-anchor-target-whole-window-foil-v1",
+    "runtime_execution_allowed": false,
+    "schema_version": 1,
+    "source": {
+      "advance_sample_after_burst": false,
+      "amplitude": 1,
+      "dataset_class": "NDatasetMatrix",
+      "frequency_deviation": 0,
+      "generator_class": "NPulseGeneratorTransit",
+      "labels_for_external_observation_only": true,
+      "loop_samples": false,
+      "one_generator_full_packet_to_every_physical_path": true,
+      "pulse_ordinal_routing": false,
+      "pulse_width_s": 0.001,
+      "source_delay_ticks_lower_bound": 30002,
+      "state_generation": 2,
+      "use_pattern_output": false,
+      "use_transit_signal": false
+    },
+    "threshold_units": "arbitrary_model_units",
+    "trials": [
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.4,
+          0.04,
+          0.04
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            8000,
+            8800,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            8200,
+            9000,
+            9800
+          ],
+          "historical_isi_decimal_s": [
+            "0.01",
+            "0.40",
+            "0.04",
+            "0.04"
+          ],
+          "id": "matrix_7",
+          "isi_s": [
+            0.01,
+            0.4,
+            0.04,
+            0.04
+          ],
+          "role": "legacy_foil"
+        },
+        "receiver_labels": {
+          "R01": "target"
+        },
+        "sample_id": "matrix_7",
+        "source_ticks": [
+          200,
+          8200,
+          9000,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.01375,
+          0.0807,
+          0.38555
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            275,
+            1889,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            475,
+            2089,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_000",
+          "isi_json_sha256": "fd8cfa342e1f387c52b4da2389a42cfa34d91376a56d3158660ea1bd93dfbeb5",
+          "isi_s": [
+            0.01,
+            0.01375,
+            0.0807,
+            0.38555
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "e86454f268f133c2158861348b95539532496641fcdc93be94294968eeee99d3"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_000",
+        "source_ticks": [
+          200,
+          475,
+          2089,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.292,
+          0.07375,
+          0.11425
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            5840,
+            7315,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            6040,
+            7515,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_001",
+          "isi_json_sha256": "7e1b79b2186cd543be8324c1fcd81320f325b5be40605dc67b4ce95619cffc7e",
+          "isi_s": [
+            0.01,
+            0.292,
+            0.07375,
+            0.11425
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "839c3957866f80683f930f9fa67a6c3a36f9ed0b5fb2963c72ebd65b8d6715b3"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_001",
+        "source_ticks": [
+          200,
+          6040,
+          7515,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.0483,
+          0.04945,
+          0.38225
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            966,
+            1955,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            1166,
+            2155,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_002",
+          "isi_json_sha256": "b50cd8b20c2c81fdad584c9fa2d2bb4994a7299df200f48a8154be64d8d9e1a3",
+          "isi_s": [
+            0.01,
+            0.0483,
+            0.04945,
+            0.38225
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "110db2d3b28c34dbcaf39cd8e705d74dcd050d0fed96677499d3b84ab6957747"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_002",
+        "source_ticks": [
+          200,
+          1166,
+          2155,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.16345,
+          0.0677,
+          0.24885
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            3269,
+            4623,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            3469,
+            4823,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_003",
+          "isi_json_sha256": "d2c6181c411933418eade9c75df8c03bb6b9f59b335fd973391d60870d332d7b",
+          "isi_s": [
+            0.01,
+            0.16345,
+            0.0677,
+            0.24885
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "6061a0bd440af3893109ef683979f3112b3793047406f9b7c981d48dfd7a860b"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_003",
+        "source_ticks": [
+          200,
+          3469,
+          4823,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.08555,
+          0.3143,
+          0.08015
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            1711,
+            7997,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            1911,
+            8197,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_004",
+          "isi_json_sha256": "4ad2633e5d2b2d63f5aa5257ddff88f3679007752180ee03e5e9a2969b475af9",
+          "isi_s": [
+            0.01,
+            0.08555,
+            0.3143,
+            0.08015
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "b013ef4b06386554d556df20f4e566327117e39891695d0a130eadd8d6a87ca3"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_004",
+        "source_ticks": [
+          200,
+          1911,
+          8197,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.07455,
+          0.3812,
+          0.02425
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            1491,
+            9115,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            1691,
+            9315,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_005",
+          "isi_json_sha256": "8283a1d1e4db8b132efebbfbf389e76e2692ac2f886e053ef1ae9582839d5787",
+          "isi_s": [
+            0.01,
+            0.07455,
+            0.3812,
+            0.02425
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "d49f4beee6ea5523e83c0e39e76266eed1ef9711e2e4c7a2cba4fd5214ed8ec1"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_005",
+        "source_ticks": [
+          200,
+          1691,
+          9315,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.1388,
+          0.31315,
+          0.02805
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            2776,
+            9039,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            2976,
+            9239,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_006",
+          "isi_json_sha256": "b4d07b659b4ec6eede2c8fd026ee96916dc7a81e995adb3ab063ed56278db750",
+          "isi_s": [
+            0.01,
+            0.1388,
+            0.31315,
+            0.02805
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "75b5ee17a3fd441157ddc480346074b2e140b41c81bbd0af840c2406dda0490c"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_006",
+        "source_ticks": [
+          200,
+          2976,
+          9239,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.10205,
+          0.22905,
+          0.1489
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            2041,
+            6622,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            2241,
+            6822,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_007",
+          "isi_json_sha256": "e116dd387ee91b4dd743f676b77d7af13d0bacd060c338572b7c485157cbc5f2",
+          "isi_s": [
+            0.01,
+            0.10205,
+            0.22905,
+            0.1489
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "f5bfb6526a66965055ec469ce5c46c50c7eddde73279dacc3c5e4b83f234608a"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_007",
+        "source_ticks": [
+          200,
+          2241,
+          6822,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.06205,
+          0.3721,
+          0.04585
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            1241,
+            8683,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            1441,
+            8883,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_008",
+          "isi_json_sha256": "7476524beaef255b82894f2b290818cd690747e4cbb6d5691d2dfafc9002cdff",
+          "isi_s": [
+            0.01,
+            0.06205,
+            0.3721,
+            0.04585
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "13366cd03aae37f1d5d7145f6ad14674fdc9abe4a470a4bc9f61fe1f5a1eac94"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_008",
+        "source_ticks": [
+          200,
+          1441,
+          8883,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.1951,
+          0.0582,
+          0.2267
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            3902,
+            5066,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            4102,
+            5266,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_009",
+          "isi_json_sha256": "577002214c2b9fe976487f516a6ff7b296b0f5f00d23478907031b68bb5379ae",
+          "isi_s": [
+            0.01,
+            0.1951,
+            0.0582,
+            0.2267
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "65e1134b9faa05b3763e3f9311e8093a7a7baa2d73e7f5c8199c19ce8328344f"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_009",
+        "source_ticks": [
+          200,
+          4102,
+          5266,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.22505,
+          0.1767,
+          0.07825
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            4501,
+            8035,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            4701,
+            8235,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_010",
+          "isi_json_sha256": "1a3d1ee29a505b519e677aeab18d22d24301984ad7573b65bed9c086ae5bcbcd",
+          "isi_s": [
+            0.01,
+            0.22505,
+            0.1767,
+            0.07825
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "c7ff0fb123f7ac02e837646118d100bddddaa3924d69b6d753f1ee86ef5e28fe"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_010",
+        "source_ticks": [
+          200,
+          4701,
+          8235,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.0535,
+          0.37525,
+          0.05125
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            1070,
+            8575,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            1270,
+            8775,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_011",
+          "isi_json_sha256": "2c58cfb14fd772b980b09c1b83894410a4a0955a542e7b9526f28fcbf043306e",
+          "isi_s": [
+            0.01,
+            0.0535,
+            0.37525,
+            0.05125
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "5d5ae7f24b79ce73c10f51977449d2992e6a5309d3decd40b54915dab8b1c27a"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_011",
+        "source_ticks": [
+          200,
+          1270,
+          8775,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.0959,
+          0.0107,
+          0.3734
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            1918,
+            2132,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            2118,
+            2332,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_012",
+          "isi_json_sha256": "e2e259e34691b6326af121b7268f01237b7d3fa2787a99f70f68f0c762f41048",
+          "isi_s": [
+            0.01,
+            0.0959,
+            0.0107,
+            0.3734
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "5029509ffdb2c2b044f5330847a27fd2b187fdc30a8292709499c13e8b397b05"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_012",
+        "source_ticks": [
+          200,
+          2118,
+          2332,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.08385,
+          0.05025,
+          0.3459
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            1677,
+            2682,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            1877,
+            2882,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_013",
+          "isi_json_sha256": "58d7cb5a35d0dc83d7e336772bb375d979d8f6793d826bcdec6130516ab4ffa8",
+          "isi_s": [
+            0.01,
+            0.08385,
+            0.05025,
+            0.3459
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "7e867df394b3cb6b3f779b9573ee26dd26af4b2cf18302c559b82331e35da0f8"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_013",
+        "source_ticks": [
+          200,
+          1877,
+          2882,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.2892,
+          0.18645,
+          0.00435
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            5784,
+            9513,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            5984,
+            9713,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_014",
+          "isi_json_sha256": "8b37818a7a2c390190761f3a35ecb9ef91a343de671c6807f9f1822fd515e116",
+          "isi_s": [
+            0.01,
+            0.2892,
+            0.18645,
+            0.00435
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "97878763a3b433e1c1a47bb1e74b401b1dc9ae31573bb9fc0323cbda6f761038"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_014",
+        "source_ticks": [
+          200,
+          5984,
+          9713,
+          9800
+        ]
+      },
+      {
+        "end_tick": 30000,
+        "isi_s": [
+          0.01,
+          0.17435,
+          0.01005,
+          0.2956
+        ],
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            3487,
+            3688,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            3687,
+            3888,
+            9800
+          ],
+          "id": "mainv1_span480_calibration_foil_015",
+          "isi_json_sha256": "67be0458c9003008deecd1c39a5c76085640efb687ed97af10a80937040291d8",
+          "isi_s": [
+            0.01,
+            0.17435,
+            0.01005,
+            0.2956
+          ],
+          "role": "calibration_foil",
+          "source_tick_json_sha256": "d3eef496d9ee1141a89ef539d84547a9ebe227318fd9792f5e8861317b2dc313"
+        },
+        "receiver_labels": {
+          "R01": "foil"
+        },
+        "sample_id": "mainv1_span480_calibration_foil_015",
+        "source_ticks": [
+          200,
+          3687,
+          3888,
+          9800
+        ]
+      }
+    ],
+    "unique_target_classes": 1
+  },
+  "diagnostic_training_and_calibration_outcomes_retained": true,
+  "evaluation_requires_separate_admitted_process": true,
+  "existing_Train_requires_retained_continuation": false,
+  "factors": {
+    "initial": "hetero",
+    "method": "activity_frozen",
+    "receiver_count": 1,
+    "span_ms": 480,
+    "target_offset": 7,
+    "target_policy": "same_historical_target"
+  },
+  "first_execution_key_excludes_branch_paths_and_repackaging": true,
+  "fresh_joint_windows": 1,
+  "full_scientific_scenario_matrix": false,
+  "id": "p8s_span480_r01_same_o7_hetero_activity_frozen_seq",
+  "independent_Test_available_to_training": false,
+  "input_bin_commit": "8f985b17b6e245e4f4950912d67cc1666a1abd7e",
+  "input_records": {
+    "calibration": {
+      "bytes": 20350,
+      "sha256": "fd4530aa600603e2112a83895cb1d95f86d87060e531f574ba75f9c905c017d4",
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/joint-calibration-source-v1/p8_cal_span480_r01_same_offset7.json"
+    },
+    "corpus": {
+      "bytes": 157048,
+      "sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc",
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json"
+    },
+    "evaluation": {
+      "bytes": 148106,
+      "sha256": "06d4cf268a18a4de6395203eb4b01f88f2e92ba61f55f7e395e8bbef38a755e3",
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/independent-evaluation-source-v1/p8_eval_span480_r01_same_offset7.json"
+    },
+    "panel": {
+      "bytes": 4032,
+      "sha256": "401aaa0a22f254da169699fc72f26d9b01f030f03780f87947304ec7bdc6f156",
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/common-input-panels-v1/p8_inputs_span480_r01_same_offset7.json"
+    },
+    "prototype": {
+      "bytes": 3866,
+      "sha256": "b914f54cd90319e28ba864a535bdd4992ad000931e5c610b9f61314000ad4cdc",
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_hetero_activity_frozen.json"
+    },
+    "training_binding": {
+      "bytes": 6756,
+      "sha256": "07905bbde7a2044b800b3eb753129205840f1a9e28fb1e1499744ead336de4a5",
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/training-input-bindings-v1/p8_training_inputs_span480_r01_same_offset7_hetero_activity_frozen.json"
+    }
+  },
+  "kind": "axone_p8_private_train_cal_case",
+  "later_evaluation_windows": 266,
+  "later_fresh_imports": 2,
+  "later_primary_Test_windows_per_receiver": 257,
+  "maximum_Cal_windows": 51,
+  "maximum_total_root_samples": 5400180,
+  "maximum_train_windows": 128,
+  "native_attempt_id": "p8-activity691-n8-span480-r01-hetero-activity-frozen-01",
+  "native_case_id": "p8s_span480_r01_same_o7_hetero_activity_frozen_seq",
+  "new_TrainCal_execution_allowed": true,
+  "outstanding": [
+    "whole_scientific_scenario_manifest",
+    "first_execution_claim_and_aggregate_resources",
+    "actual_TrainCal_parent_freeze_and_export",
+    "independent_reader_and_separate_Test"
+  ],
+  "permanent_physical_claim_must_be_absent": true,
+  "planned_physical_execution_sha256": "06e7a742feeccdb1e46114306321a0da1b72c3ec4731f55275bc7fb29db8e6db",
+  "platform_qualification_is_not_case_admission": true,
+  "repaired_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "retained_constructor_evidence_reused": true,
+  "runtime_candidate_requires_permanent_physical_claim": true,
+  "runtime_execution_allowed": true,
+  "schedule": "complete_sessions",
+  "schema_version": 1,
+  "scientific_P8_complete": false,
+  "source_case_record": {
+    "bytes": 32750,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-cohort565-inputs-01\\generated\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P8\\private-scientific-source-v1\\p8s_span480_r01_same_o7_hetero_activity_frozen_seq.json",
+    "sha256": "81beabdb49b5a739fffd60cdcbe50329e6c71e0944dad6b0ca283a1173ae917b"
+  },
+  "source_evaluation_record": {
+    "bytes": 148106,
+    "sha256": "06d4cf268a18a4de6395203eb4b01f88f2e92ba61f55f7e395e8bbef38a755e3"
+  },
+  "topology": "common_stem_private_leaves",
+  "training_binding": {
+    "M": 4,
+    "corpus": {
+      "bin_commit": "e3fffd3f3f25df3fa9905a8de16fc684dc3e96b0",
+      "record": {
+        "bytes": 157048,
+        "sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+      },
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json"
+    },
+    "end_tick": 30000,
+    "frequency_hz": 20000,
+    "full_P8_accepted": false,
+    "id": "p8_training_inputs_span480_r01_same_offset7_hetero_activity_frozen",
+    "initial": "hetero",
+    "kind": "axone_p8_training_input_binding",
+    "method": "activity_frozen",
+    "models_executed": false,
+    "outstanding_admission": [
+      "exact_physical_topology_and_all_bindings",
+      "actual_executor_and_window_writer",
+      "scalar_byte_file_count_reservation",
+      "full_scientific_scenario_matrix",
+      "real_model_export_joint_Cal_and_frozen_Test",
+      "independent_scientific_reader"
+    ],
+    "panel": {
+      "record": {
+        "bytes": 4032,
+        "sha256": "401aaa0a22f254da169699fc72f26d9b01f030f03780f87947304ec7bdc6f156"
+      },
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/common-input-panels-v1/p8_inputs_span480_r01_same_offset7.json"
+    },
+    "physical_and_algorithm_parameters": {
+      "axon": {
+        "initial_internode_delay_s": 0.002,
+        "maximum_internode_delay_s": 0.6,
+        "node_channel_capacity_f": 2.5e-11,
+        "node_integration": true,
+        "node_stabilizer": true,
+        "node_threshold": 0.02,
+        "node_threshold_off": 0.0,
+        "node_time_constant_s": 0.00144,
+        "private_leaf": "NAxoneChainAndDelay",
+        "private_leaf_nodes": 3,
+        "private_paths": 4,
+        "shared_stem": "NAxoneChain",
+        "shared_stem_nodes": 1,
+        "source_packet_routing": "entire unchanged packet on every path"
+      },
+      "feedback_delay_s": 0.002,
+      "initial_delay_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "learning_presentations": 120,
+      "maximum_delay_ticks": 12000,
+      "maximum_presentations": 128,
+      "normalization_changes_allowed": false,
+      "receiver_reference": {
+        "analysis_manifest_sha256": "a1fe7f6bcf26751b68ae5333d6840af89c91d7d7c7081f757c6d7d69e603c136",
+        "analysis_relative": "Experiments/common-conditions-full-89d084b1-01-kernel-analysis-01",
+        "archive_relative": "NativeChecks/common-conditions-full-89d084b1-01/native-gate/native/AxoneReceiverKernel/independent_c25pf/receiver-archive.json",
+        "archive_sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+        "capacity_f": 2.5e-11,
+        "native_gate_relative": "NativeChecks/common-conditions-full-89d084b1-01",
+        "native_manifest_sha256": "3415e8d02df139c712c18cb7960ac1956aec7835d079dd96d6bd1abbe27937bd",
+        "neuron_class": "AxoneReceiverKernel_independent_c25pf_Neuron",
+        "short_cable_length": 1,
+        "soma_fwhm_s": 0.0016681288881611658,
+        "somas": 4,
+        "synchronization_tolerance_s": 0.0001,
+        "tolerance_rule": "max(2dt,0.05*measured_soma_FWHM)"
+      },
+      "receiving_bank_domain": {
+        "resistance_ohm": [
+          86000000.0
+        ],
+        "synapses": [
+          1
+        ]
+      },
+      "rule": {
+        "declared_feedback_latency_s": 0.002,
+        "desired_lead_s": 0.001,
+        "learning_rate_s": 0.005,
+        "trace_time_constant_s": 0.02
+      },
+      "source": {
+        "amplitude": 1.0,
+        "clock_calibration_and_test": "monotonic with explicit full reset",
+        "clock_train": "rewind before each window",
+        "dataset": "NDatasetMatrix",
+        "frequency_deviation": 0.0,
+        "generator": "NPulseGeneratorTransit",
+        "pulse_width_s": 0.001,
+        "repeat_delay_s": 2.0,
+        "state_generation": 2
+      },
+      "tolerances": {
+        "amplitude_absolute": 0.0,
+        "amplitude_relative": 0.01,
+        "sync_s": 0.0001
+      }
+    },
+    "prototype": {
+      "record": {
+        "bytes": 3866,
+        "sha256": "b914f54cd90319e28ba864a535bdd4992ad000931e5c610b9f61314000ad4cdc"
+      },
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_hetero_activity_frozen.json"
+    },
+    "receiver_count": 1,
+    "receiver_targets": [
+      {
+        "isi_binary64_be": [
+          "3f847ae147ae147b",
+          "3fd999999999999a",
+          "3fa47ae147ae147b",
+          "3fa47ae147ae147b"
+        ],
+        "learning_presentations": 120,
+        "local_feedback_enabled": true,
+        "maximum_presentations": 128,
+        "original_row": {
+          "expected_relative_ticks": [
+            0,
+            8000,
+            8800,
+            9600
+          ],
+          "expected_source_ticks": [
+            200,
+            8200,
+            9000,
+            9800
+          ],
+          "historical_isi_decimal_s": [
+            "0.01",
+            "0.40",
+            "0.04",
+            "0.04"
+          ],
+          "id": "matrix_7",
+          "isi_s": [
+            0.01,
+            0.4,
+            0.04,
+            0.04
+          ],
+          "role": "legacy_foil"
+        },
+        "plasticity_enabled": false,
+        "receiver_id": "R01",
+        "target_historical_index": 7,
+        "target_sample_id": "matrix_7",
+        "teacher_enabled": false,
+        "teacher_first_isi_binary64_be": "3fdfa58bf2b45f65",
+        "teacher_first_isi_s": 0.494479167
+      }
+    ],
+    "role": "rule_comparison",
+    "runtime_execution_allowed": false,
+    "scheduling": {
+      "budgets_are_per_receiver": true,
+      "extra_measurements_charged_to_same_budget": true,
+      "final_fresh_joint_readout_required": true,
+      "local_trace_policy": "original_algorithm_reset_before_new_presentation",
+      "one_physical_window_open_at_once": true,
+      "round_robin_step": "managed_anchor_input_pair_or_local_epoch_including_ensuing_whole_final_pass",
+      "scheduling_is_external_experimental_control": true,
+      "sessions_restarted_at_switch": false,
+      "supported_coordinators": [
+        "complete_sessions",
+        "safe_step_round_robin"
+      ]
+    },
+    "schema_version": 1,
+    "scientific_case_complete": false,
+    "scientific_training_performed": false,
+    "span_ms": 480,
+    "target_offset": 7,
+    "target_policy": "same_historical_target",
+    "teacher_timing": {
+      "actual_source_and_teacher_onsets_must_be_recorded": true,
+      "offset_after_last_input_s": 0.004479166999999951,
+      "other_targets_rule": "binary64_left_to_right_sum_of_original_ISI_plus_original_span_offset",
+      "prototype_matrix_0_value_preserved": true,
+      "timing_selected_using_Test": false
+    },
+    "training_input_policy": {
+      "Cal_or_Test_rows_available_to_training": false,
+      "one_ordinary_generator_full_packet_to_every_path": true,
+      "only_selected_receiver_private_delays_may_change": true,
+      "pulse_ordinal_routing": false,
+      "shared_plasticity_requires_separate_coordinated_phase": true,
+      "targets_are_not_independent_training_replicates": true
+    },
+    "unique_target_classes": 1
+  },
+  "wall_time_envelope": {
+    "Native_maximum_wall_seconds": 108000,
+    "current_backend_admits_declared_TrainCal": true,
+    "current_windows_backend_maximum_wall_seconds": 604800,
+    "declared_TrainCal_root_samples": 5400180,
+    "declared_TrainCal_windows": 180,
+    "evaluation_included_in_TrainCal_admission": false,
+    "kind": "axone_p8_prospective_whole_execution_limits",
+    "measured_on_additional_node": false,
+    "node_specific_resource_admission_still_required": true,
+    "observed_reference": "Cal510_window0_to2_320_321_369_seconds",
+    "outer_maximum_wall_seconds": 118800,
+    "physical_end_tick": 30000,
+    "physical_frequency_hz": 20000,
+    "qualified_backend_source_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+    "qualified_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+    "schema_version": 1,
+    "seconds_per_window": 400.0,
+    "separate_evaluation_maximum_wall_seconds": 159600,
+    "separate_evaluation_windows": 266,
+    "separately_qualified_long_wall_backend_required": false,
+    "slowdown_factor": 1.5
+  }
+}
