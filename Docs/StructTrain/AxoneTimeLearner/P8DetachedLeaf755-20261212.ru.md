@@ -85,3 +85,27 @@ records черезGit, реконструкция аргументов комп�
 закрытие Job и отдельно учтённый idle auxiliary. Runtime manifest имеет
 scientific_runtime_admitted=false; ни научноеD4, ни pure decoder этим
 аудитом не запускаются. Actual756 ещё требует исполнения.
+
+## Независимый756 принят
+
+SourceRoot3bb1fda9964071dd58452a33a6e39b26c04b267a,
+Binab6aa1c2c6ef9350ae93044bb5e36bfb8cf2e5c2. Worker creation
+134415409118057411 → exit134415409705997772, Job
+Local\AxoneWorker-48b9aabe-e63a-4b6b-ae26-bf1d93921945,
+natural0/valid/allclosed/noforce58.862903с. Все648sources/1410headers/97OBJ
+и аргументы компилятора/линковки проверены независимо, отдельный idle
+vctip exit учтён по exact retained handle/Job/identity. Научные процессы
+и основные compiler/worker не завершались. Новых моделей/компиляции нет.
+
+Runtime f987c21d15b2e6f3060cabcf5779b6fb5acd4f753b13ca0d7c7e3e89ec59afed,
+manifest17883B SHA03021079ea6ef775f4a75d8d30a73b640a662129f806e5ccf18e93ed4558ec89;
+protected-inputs661446B/d8590bce4047bc19ee96c7f880a8fa1a778046b094f3be3d1186fde37e623932.
+15raw files+inventory+attributes — Attempts/p8-admission756 обоихGit,
+первичное чтение .15E Reviews/p8-detached-leaf756-runtime-admission-01.
+
+Следующий757: копия тех же20assets в отдельный runtime с квалифицированным
+исполняющимSDKfd и compiled fixture686, без rebuild/DLL/INI изменений.
+Единственный pure-decoder ID не вычисляет модель, smoke guard180s при
+декларированном Native3600s. Scientific dispatch=false. После фактического
+закрытия — независимый758runtime readback, затем отдельныйD4admission.
+Это ещё не вычислениеA/B и не доказательство их численной эквивалентности.
