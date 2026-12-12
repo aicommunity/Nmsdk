@@ -1,0 +1,97 @@
+{
+  "complete": false,
+  "documents_opened": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\export-word782.py\", line 111, in worker\n    s.need(not api.pids(job),'own_Word_job_naturally_closed')\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer782-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_own_Word_job_naturally_closed\n",
+  "finished": true,
+  "helper_exit": 1,
+  "models_executed": false,
+  "own_probe_force_closed": true,
+  "owned_windows": [
+    [
+      133524,
+      "HardwareMonitorWindowClass"
+    ],
+    [
+      199022,
+      "MsoStdCompMgr"
+    ],
+    [
+      133560,
+      "MsoPeopleSearchMessages"
+    ],
+    [
+      199032,
+      "NUIDialog"
+    ],
+    [
+      264610,
+      "MSO_BORDEREFFECT_WINDOW_CLASS"
+    ],
+    [
+      133540,
+      "MSO_BORDEREFFECT_WINDOW_CLASS"
+    ],
+    [
+      133544,
+      "MSO_BORDEREFFECT_WINDOW_CLASS"
+    ],
+    [
+      133552,
+      "MSO_BORDEREFFECT_WINDOW_CLASS"
+    ],
+    [
+      133584,
+      "OpusApp"
+    ],
+    [
+      21563696,
+      "OpusApp"
+    ],
+    [
+      133600,
+      "_WwO"
+    ],
+    [
+      133526,
+      "OfficePowerManagerWindow"
+    ],
+    [
+      526730,
+      "ARC Event Window 00"
+    ],
+    [
+      330118,
+      "ARC Event Window 00"
+    ],
+    [
+      133546,
+      "ARC Event Window 00"
+    ],
+    [
+      10291492,
+      "OleDdeWndClass"
+    ],
+    [
+      723186,
+      "MsoWorkPane"
+    ],
+    [
+      60426500,
+      "MSCTFIME UI"
+    ],
+    [
+      117442880,
+      "IME"
+    ]
+  ],
+  "phases": "2026-12-12T13:03:49.2198065Z started\n2026-12-12T13:03:49.7163519Z $limit=\n2026-12-12T13:03:49.7687661Z $window=[OwnWindow]::Find\n2026-12-12T13:03:49.8406485Z if(!$window\n2026-12-12T13:03:50.9490436Z $doc=$window.Document\n2026-12-12T13:03:51.0892166Z if($doc.FullName\n",
+  "renderer_qualified": false,
+  "sample_docx": {
+    "bytes": 1650,
+    "sha256": "da018612cf0c20a1545febfd6423525d6a1b8c83c26795bde2058eeef0345025"
+  },
+  "stderr": "wrong document\r\nC:\\Projects\\nmsdk-axone-control\\p8-peer782-source-01\\render-owned782.ps1:49 \ufffd\ufffd\ufffd\ufffd:100\r\n+ ... ) -or $doc.Application.Documents.Count -ne 1){throw 'wrong document'}\r\n+                                                   ~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (wrong document:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : wrong document\r\n \r\n",
+  "stdout": "",
+  "word_assigned_before_resume": true,
+  "word_job_all_processes_closed": true
+}
