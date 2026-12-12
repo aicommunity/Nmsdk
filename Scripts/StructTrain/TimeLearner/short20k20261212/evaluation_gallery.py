@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import sqlite3
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -208,9 +209,9 @@ def main(job, attempt):
     replica = ArchiveContext(REPLICA,'dendr-timelearner2',study,'bdce05f4-ffe2-467a-a71d-0748dc269d40','replica')
     primary.checked()
     replica.checked()
-    reads = [source,package,SDK,proof_path,Path(__file__).resolve()]
+    reads = [source,package,SDK,proof_path.parent,Path(__file__).resolve().parent]
     if '-test-' in job:
-        reads.append(PRIMARY/'runs/short20k-study-control-20261212-a1/preTest-lock.json')
+        reads.append(PRIMARY/'runs/short20k-study-control-20261212-a1')
     resources = [dict(path=str(p), access='read') for p in reads]+[dict(path=str(out),access='write')]
     gib = 1024**3
     claim = registry.reserve('dtl2-'+gallery, resources, ttl_seconds=1800,
@@ -250,6 +251,11 @@ def main(job, attempt):
         figures = out/'figures'
         figures.mkdir()
         result = build(source,job,figures,json.loads(bundle_data),beat)
+        previews = out/'pages'
+        previews.mkdir()
+        subprocess.run(['pdftoppm','-png','-scale-to','830',figures/'gallery.pdf',previews/'page'],
+                       check=True, timeout=600)
+        assert len(list(previews.glob('page-*.png'))) == len(result['rows'])
         result['source_proof_sha256'] = hashlib.sha256(proof_path.read_bytes()).hexdigest()
         write(figures/'index.json',result)
         files = sorted(figures.iterdir())+[Path(__file__).resolve()]
@@ -285,6 +291,12 @@ def main(job, attempt):
                 copy = (review if path.suffix=='.png' else pub)/path.name
                 shutil.copyfile(path,copy)
                 assert hashlib.sha256(copy.read_bytes()).hexdigest()==reference['sha256']
+        (pub/'pages').mkdir()
+        for preview in previews.glob('page-*.png'):
+            beat()
+            target=pub/'pages'/preview.name
+            shutil.copyfile(preview,target)
+            assert target.read_bytes()==preview.read_bytes()
         terminal = dict(job=gallery, source=job, patterns=len(result['rows']), replica_verified=True,
                         Native_calls=0, new_model_windows=0, visual_review_complete=False)
         write(out/'terminal.json',terminal)
