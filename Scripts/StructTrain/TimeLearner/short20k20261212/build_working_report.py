@@ -6,7 +6,10 @@ from docx.shared import Mm,Pt,RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-W=Path(__file__).parent;R=W.parent.parent/'nmsdk';source=R/'Docs/StructTrain/DendrTimeLearner2/ShortSynthesisWorking-20261212.ru.md';out=W/'report-draft';out.mkdir(exist_ok=True)
+from report_figures import insert, FIGURES
+source,out,primary,replica=map(Path,sys.argv[1:])
+out.mkdir(exist_ok=False)
+figures=[]
 doc=Document();section=doc.sections[0];section.page_width=Mm(210);section.page_height=Mm(297);section.left_margin=Mm(30);section.right_margin=Mm(15);section.top_margin=section.bottom_margin=Mm(20);section.different_first_page_header_footer=True
 for name in ('Normal','Title','Heading 1','Heading 2','Caption','Footer'):
  style=doc.styles[name];style.font.name='Times New Roman';style.font.size=Pt(14);style.font.color.rgb=RGBColor(0,0,0)
@@ -35,6 +38,12 @@ while i<len(lines):
    if not all(re.fullmatch(r':?-+:?',c) for c in cells):rows.append(cells)
    i+=1
   table=doc.add_table(rows=0,cols=len(rows[0]));table.autofit=False;widths={5:[35,23,27,22,58],3:[38,46,81]}[len(rows[0])]
+  borders=OxmlElement('w:tblBorders')
+  for edge in ('top','bottom','insideH'):
+   border=OxmlElement('w:'+edge)
+   for key,value in [('val','single'),('sz','6' if edge!='insideH' else '4'),('color','000000' if edge!='insideH' else '999999')]:border.set(qn('w:'+key),value)
+   borders.append(border)
+  table._tbl.tblPr.append(borders)
   if any(len(row)!=len(widths) for row in rows):raise ValueError('inconsistent table columns')
   for column,width in zip(table.columns,widths):column.width=Mm(width)
   for index,values in enumerate(rows):
@@ -43,7 +52,7 @@ while i<len(lines):
    for col,(cell,value) in enumerate(zip(cells,values)):
     cell.width=Mm(widths[col]);cell.text='—' if value=='не определено' else value
     for p in cell.paragraphs:
-     p.paragraph_format.first_line_indent=Mm(0);p.paragraph_format.line_spacing=1.0;p.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.LEFT
+     p.paragraph_format.first_line_indent=Mm(0);p.paragraph_format.line_spacing=1.0;p.paragraph_format.space_before=Pt(3);p.paragraph_format.space_after=Pt(3);p.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.LEFT
      for run in p.runs:run.font.size=Pt(12);run.bold=index==0
    if index==0:repeat=OxmlElement('w:tblHeader');table.rows[index]._tr.get_or_add_trPr().append(repeat)
   continue
@@ -52,7 +61,14 @@ while i<len(lines):
  text=' '.join(paragraph);p=doc.add_paragraph(text)
  if re.match(r'^\d+\. ',text):p.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.LEFT
  if text.startswith('Таблица '):p.paragraph_format.first_line_indent=Mm(0);p.paragraph_format.keep_with_next=True
+ match=re.search(r'На рисунке (\d+) ',text)
+ if match:
+  p.paragraph_format.keep_with_next=True
+  number=int(match.group(1))
+  if number!=len(figures)+1:raise ValueError('figure order')
+  figures.append(insert(doc,(primary,replica),number))
+if len(figures)!=len(FIGURES):raise ValueError('missing figures')
 doc.core_properties.title='Дендритное обучение: короткое исследование';doc.core_properties.subject='Рабочая редакция; не окончательный отчёт';doc.core_properties.author=''
 target=out/'DendrTimeLearner2-ShortResearch-working-20261212.docx';doc.save(target)
-manifest=dict(kind='dendr_timelearner2_working_report_build',source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),output_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),output=str(target),python=sys.executable,native_paragraphs=len(doc.paragraphs),native_tables=len(doc.tables),layout_profile='gost-next-edition-profile.json; A4 30/15/20/20 mm TNR14 1.5',final_report=False,rendered=False,every_page_reviewed=False,figures_embedded=False,remaining='Close scientific runs, complete results and sources, add reviewed figures, verify fields and render every page.')
+manifest=dict(kind='dendr_timelearner2_working_report_build',source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),output_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),output=str(target),python=sys.executable,native_paragraphs=len(doc.paragraphs),native_tables=len(doc.tables),layout_profile='gost-next-edition-profile.json; A4 30/15/20/20 mm TNR14 1.5',final_report=False,rendered=False,every_page_reviewed=False,figures_embedded=True,figures=figures,remaining='Close scientific runs, complete results and sources, verify fields and render every page.')
 (out/'build.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest))
