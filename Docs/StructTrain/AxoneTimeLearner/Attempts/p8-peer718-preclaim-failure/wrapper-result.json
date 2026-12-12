@@ -1,0 +1,8 @@
+{
+  "Native_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer718-source-01\\p8_activity_peer_production.py\", line 43, in worker\n    with (dest/name).open('xb') as stream:stream.write(raw(RAW+scope+'/'+name))\n                                                       ~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer718-source-01\\p8_activity_peer_production.py\", line 38, in raw\n    def raw(path):return ctx.blob(ctx.receiver/'Bin',declaration['bin_commit'],path)\n                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer718-source-01\\p8_peer_control_support.py\", line 76, in blob\n    def blob(self,repo,commit,path):return self.command('-C',str(repo),'show',commit+':'+path)\n                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer718-source-01\\p8_peer_control_support.py\", line 74, in command\n    need(done.returncode==0,'actual_git_read_or_private_import');return done.stdout\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer718-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_actual_git_read_or_private_import\n",
+  "finished": true,
+  "first_claim_consumed": false,
+  "new_reservations_created": false
+}

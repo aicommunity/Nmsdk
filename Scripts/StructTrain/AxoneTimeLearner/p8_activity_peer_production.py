@@ -28,7 +28,8 @@ def main(own,stage,entry):
     ctx=support.PeerControl(stage,entry,policy,source_files=policy['source_files'])
     import p8_longwall_output_guard as guard
     method='plastic' if policy['case_id']==PAIR[0] else 'frozen'
-    ctx.out=DATA/('p8-activity691-n8-span50-r01-uniform-activity-'+method+'-01')
+    support.need(policy['production_directory']=='production'+str(stage),'fresh_explicit_production_directory')
+    ctx.out=DATA/policy['production_directory']/('p8-activity691-n8-span50-r01-uniform-activity-'+method+'-01')
     ctx.job=ctx.out/'owned-job'
 
     def worker():
