@@ -14,7 +14,9 @@ def check(folder):
     assert listed=={p for p in folder.rglob('*') if p.is_file() and p!=table}
     audit=folder/'Neuron-Models-Comparison/MATLAB/Direct'
     expected={}
-    for name in ['Signal-Repeat.csv','N02-Repeat.csv']:
+    manifests=['Signal-Repeat.csv','N02-Repeat.csv']
+    if (audit/'N03-Repeat.csv').is_file():manifests.append('N03-Repeat.csv')
+    for name in manifests:
         with (audit/name).open(encoding='utf-8-sig') as file:
             for r in csv.DictReader(file):
                 assert r['first_sha256']==r['second_sha256']
@@ -23,6 +25,7 @@ def check(folder):
                     assert key not in expected
                     expected[key]=r['first_sha256']
     count=len(expected)
+    expected_runs={(series,rep) for series,rep,_ in expected}
     runs=set()
     with zipfile.ZipFile(folder/'Simulink-runs.zip') as archive:
         for entry in archive.namelist():
@@ -37,7 +40,9 @@ def check(folder):
             if name.startswith('b') and name.endswith('.csv'):
                 key=(series,rep,Path(name).stem)
                 assert hashlib.sha256(archive.read(entry)).hexdigest()==expected.pop(key),entry
-    assert not expected and len(runs)==96 and count==9630,(len(expected),len(runs),count)
+    assert not expected and runs==expected_runs,(len(expected),runs^expected_runs)
+    expected_counts=(102,9690) if len(manifests)==3 else (96,9630)
+    assert (len(runs),count)==expected_counts,(len(runs),count)
     print(len(listed),'hashed files,',len(runs),'MAT files,',count,'signals verified')
 
 if __name__=='__main__':check(Path(sys.argv[1]).resolve())

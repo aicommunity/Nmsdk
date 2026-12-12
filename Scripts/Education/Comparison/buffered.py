@@ -4,7 +4,7 @@ from pathlib import Path
 from native import execute,read,save,setp
 import numpy as np
 
-def capture(exe,folder,count):
+def capture(exe,folder,count,*,in_memory=False):
     folder=folder.resolve()
     dest=folder/'trace.tsv'
     if dest.exists():raise FileExistsError(dest)
@@ -22,6 +22,9 @@ def capture(exe,folder,count):
     assert data.shape==(count,sum(widths)) and np.isfinite(data).all()
     assert np.array_equal(data[:,0],np.arange(count))
     assert np.all(np.diff(data[:,1])>0)
+    if in_memory:
+        cols=np.cumsum([0]+widths)
+        return {name:data[:,cols[i]:cols[i+1]] for i,name in enumerate(names)}
     out=folder/'StatisticLog'
     out.mkdir(exist_ok=True)
     j=2

@@ -32,6 +32,7 @@ $sc = (Resolve-Path Scripts/Education/Comparison).Path
 | fixed1 | Неизменённая структура Neuroinfo21Msk при фиксированном шаге 0,5, 0,25 и 0,125 мс |
 | paper2 | [Сборка исследовательской схемы](../../../../Scripts/Education/Comparison/paper2022.m) из блоков исходной схемы. Сохранены маски звеньев, кроме явно перечисленных изменений. Исходный решатель и пять фиксированных шагов от 0,5 до 0,03125 мс |
 | legacy1 | Раздельное возбуждение на четырёх расстояниях N02, интервалы 150 и 600 мс в N03, три варианта возвратного торможения N05 |
+| n03tol | Три интервала 150, 300 и 600 мс при RelTol = 10⁻⁷. Во всех трёх случаях сверяются маски с парным опытом при 10⁻³ |
 | n02tol | Четыре исходные схемы частотных характеристик и дендритов N02. Повторный расчёт с единственным изменением RelTol до 10⁻⁷ |
 
 Один запуск группы имеет вид `run_all_experiments([], 'paper2', 'Neuroinfo21Msk', '^B_matrix$', [0 2000 4000 8000 16000 32000])`. Аргументы задают источник, новый каталог, фильтр схем, фильтр серий и частоты. Ноль означает расчёт без перехода на фиксированный шаг. Для серии A_tol дополнительно задаётся относительный допуск. При отдельном запуске после расчётов вызовите `export_runs('paper2')` для табличной выгрузки метаданных. В полной серии это выполняется автоматически.
@@ -58,6 +59,11 @@ python "$sc/n02_frequency.py" .lab/repeat-ff "$run/baseline1"
 python "$sc/n02_dendrites.py" .lab/repeat-dend "$run/baseline1"
 python "$sc/n02_tolerance.py" "$run/baseline1" "$run/n02tol"
 python "$sc/n02_figure.py"
+python "$sc/inertia.py" .lab/repeat-inertia
+python "$sc/inertia_results.py" $run
+python "$sc/inertia_filter.py" .lab/repeat-inertia
+python "$sc/inertia_figure.py"
+python "$sc/inertia_regression.py" .lab/repeat-instantaneous
 python "$sc/legacy_gui.py" .lab/repeat-n02-gui N02Tree N02Rate
 ```
 

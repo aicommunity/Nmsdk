@@ -14,6 +14,8 @@ if nargin==0
     run_all_experiments([],fullfile(base,'paper2'),'Neuroinfo21Msk','^B_matrix$',[0 2000 4000 8000 16000 32000]);
     run_all_experiments([],fullfile(base,'legacy1'),'N02 .*/MultiSizeCells.mdl|N03 |MN_Renshow_system','^B_D[0-3]$|^B_T(150|600)$|^B_20_open$|^B_50$|^B_50_open$',0);
     run_all_experiments([],fullfile(base,'n02tol'),'N02 .*/(FFCharacteristic|LongDendriteCells)','^A_tol$',0);
+    run_all_experiments([],fullfile(base,'n03tol'),'N03 ','_tol$',0);
+    export_runs(fullfile(base,'n03tol'));
     export_runs(fullfile(base,'n02tol'));
     export_runs(fullfile(base,'baseline1'),fullfile(base,'primary1'),fullfile(base,'fixed1'),fullfile(base,'paper2'),fullfile(base,'legacy1'));
     return
@@ -102,14 +104,14 @@ for i=1:height(files)
         elseif strcmp(name,'MultiSizeCells') && startsWith(rel,'N02 ')
             modes={'A','A_fixed','B_D3','B_D2','B_D1','B_D0'};
         elseif strcmp(name,'PulseNeuronMembraneCapacityTest')
-            modes={'A','A_fixed','B_T150','B_T600'};
+            modes={'A','A_fixed','B_T150','B_T600','A_tol','B_T150_tol','B_T600_tol'};
         elseif strcmp(name,'MN_Renshow_system')
             modes={'A','A_fixed','B_20_open','B_50','B_50_open'};
         end
         for mode=modes
             if isempty(regexp(mode{1},selectMode,'once')), continue; end
             hz=0;
-            if ~any(strcmp(mode{1},{'A','A_tol'}))
+            if ~strcmp(mode{1},'A') && ~endsWith(mode{1},'_tol')
                 ix=find(strcmp({spec.batches.group},'Fig5'),1);
                 hz=reshape(spec.batches(ix).frequency_hz,1,[]);
                 if derived && ~isempty(selectRates)
@@ -122,7 +124,7 @@ for i=1:height(files)
                     if startsWith(mode{1},'B_50'), hz=[hz 16000 32000]; end
                 end
             end
-            if startsWith(mode{1},'B_'), hz=[0 hz]; end
+            if startsWith(mode{1},'B_') && ~endsWith(mode{1},'_tol'), hz=[0 hz]; end
             for rate=hz
                 if ~isempty(selectRates) && ~ismember(rate,selectRates), continue; end
                 for repetition=1:spec.repeat
@@ -178,12 +180,12 @@ for i=1:height(files)
                     end
                     if startsWith(mode{1},'B_') && any(strcmp(name, ...
                             {'MultiSizeCells','PulseNeuronMembraneCapacityTest','MN_Renshow_system'}))
-                        [in,changes]=legacyTreatment(in,name,blocks,mode{1});
+                        [in,changes]=legacyTreatment(in,name,blocks,erase(mode{1},'_tol'));
                     end
                     if strcmp(mode{1},'B_subthreshold'),assert(size(changes,1)==8);end
                     if startsWith(mode{1},'B_'), assert(~isempty(changes),'No original masks matched the requested treatment.'); end
-                    if strcmp(mode{1},'A_tol')
-                        result=toleranceControl(in,blocks,name);
+                    if endsWith(mode{1},'_tol')
+                        result=toleranceControl(in,blocks,name,changes);
                     else
                         result=runOne(in,blocks,name,changes,derived);
                     end
@@ -214,13 +216,13 @@ for i=1:height(files)
 end
 assert(failed==0,'%d models failed. Inspect FAILED.txt.',failed);
 end
-function result=toleranceControl(in,blocks,name)
+function result=toleranceControl(in,blocks,name,changes)
 % Change one solver setting on the private copy and restore it between runs.
 assert(strcmp(get_param(name,'Solver'),'ode45'));
 before=get_param(name,'RelTol');
 restore=onCleanup(@() set_param(name,'RelTol',before));
 set_param(name,'RelTol','1e-7');
-result=runOne(in,blocks,name,{},false);
+result=runOne(in,blocks,name,changes,false);
 assert(str2double(result.solverSettings.RelTol)==1e-7);
 end
 function result=runOne(in,blocks,name,changes,derived)

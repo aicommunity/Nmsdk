@@ -115,3 +115,7 @@
 [2] [NeuroMatlab, исследованная версия](https://github.com/aicommunity/NeuroMatlab/tree/38938b6858dd26b4492f1f8e1c2b08bcbcd611a0).
 
 [3] Бахшиев, Гунделах. [Mathematical Model of the Impulses Transformation Processes in Natural Neurons for Biologically Inspired Control Systems Development](https://ceur-ws.org/Vol-1452/paper1.pdf), 2015.
+
+## Дополнительный контроль N03
+
+К 48 сериям добавлены три контрольные серии при неизменных параметрах масок для каждого заданного интервала. [Все 30 пар сигналов](N03-Repeat.csv) совпали. В полном комплекте 51 серия, 102 запуска, 4845 пар сигналов. Сопоставление прежней и уточнённой точности ode45 с двумя вариантами C++ приведено [отдельно](../../Inertia-RU.md).

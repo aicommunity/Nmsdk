@@ -12,10 +12,14 @@ batches=json.loads(description.read_text())['batches']
 def prepare(d,b,hz,stage,detail=False):
     assemble(d,b['group'],hz,b['cases'],'C2',detail=detail)
     tree=read(d/'Model_00.xml')
+    configure(tree,b,hz,stage,align_delay=True)
+    store_pair(tree,d)
+
+def configure(tree,b,hz,stage,align_delay=False):
     comp=tree.find('Model/Components')
     links=tree.find('Model/Links')
     start=b['cases'][0]['stimulus']['start']
-    setp(comp.find('PGenerator'),Delay=(round(hz*start)-.1)*(1000000//hz)*1e-6)
+    if align_delay:setp(comp.find('PGenerator'),Delay=(round(hz*start)-.1)*(1000000//hz)*1e-6)
     for c in b['cases']:
         if c['Mode']==2:continue
         uid='N'+c['id']
@@ -26,7 +30,14 @@ def prepare(d,b,hz,stage,detail=False):
             for name in ['NegGenerator','PosGenerator']:parts.find(name).set('Class','NPulseRestSource')
         if stage>=3:
             setp(n,LTZoneClassName='NPulseLTZoneMidpoint')
-            parts.find('LTZone').set('Class','NPulseLTZoneMidpoint')
+            zone=parts.find('LTZone')
+            zone.set('Class','NPulseLTZoneMidpoint')
+            p=zone.find('Parameters')
+            for name in ['UseSpikeStabilizer','UseLTZIntegtation']:
+                if p.find(name) is not None:p.remove(p.find(name))
+            opts=c.get('properties',{})
+            if opts.get('UseGeneratorInertia'):
+                setp(zone,TimeConstant=opts['GeneratorTimeConstant'])
             link=xml.SubElement(links,'elem',Type='ULink')
             xml.SubElement(link,'Item',Type='ULinkSide',Name='SwitchOffset',Index='-1').text=uid+'.LTZone'
             xml.SubElement(link,'Connector',Type='ULinkSide',Name='InputMatrixData',Index='-1').text='Recorder'
@@ -45,6 +56,9 @@ def prepare(d,b,hz,stage,detail=False):
                     ch.set('Class','NPulseChannelMidpoint')
                     setp(ch,UpstreamSegment=0<j<=nd)
     links.set('Size',str(len(links)))
+
+def store_pair(tree,d):
+    links=tree.find('Model/Links')
     save(d/'Model_00.xml',tree)
     tree.tag='SaveProperties'
     tree.find('Model').remove(links)
