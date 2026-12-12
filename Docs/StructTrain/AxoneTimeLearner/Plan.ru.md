@@ -1,3 +1,7 @@
+## Обновление711: полный frozen480 reader работает и ждёт710
+
+Actual711Root9a12f60d16a9bbb9d06019dd4dccf42cdcdfa818, worker5652/FT134415174546095777/Jobfcb74758-1e34-4848-856a-87a4f931e1ff на.15 подтверждён живым. Preflight загрузил25exact646modules/55qualified tests, current fullEvaluation module и exact710source/Job binding.4GiB16/219600s; после natural710closure — independent original705quantity/seal/archive, exact480inputs/freeze и full266windows/nativeframes/dense/store/cold reading. Native/TrainCalTest/claims/tickets не создаются. Raw Attempts/p8-reader711-startup. Численный результат ещё отсутствует. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление710: publisher480 работает и ждёт original707 closure
 
 Actual710sourceRoot1b21035fa9f2c6049be556152152f9e6165830d8, worker4864/FT134415169759560564/Job8e0f7b73-a139-4dfa-b3a0-e324d7024288 на.15 подтверждён живым. Preflight принял qualified709contract, actual697whole-copy helper, exact708binding и ownkernel limits2GiB16/187200s. Полное original closure/copy/capture/publication/seal/quantity ещё впереди; Native/claims/reserves не создаются. Raw Attempts/p8-publisher710-startup. Следующее: full266reader по exact frozen context с проверкой actual710source и naturalclosure, без TrainCal/Test повторов. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.

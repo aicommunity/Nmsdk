@@ -206,3 +206,43 @@ Attempts/p8-publisher710-startup и .15E Reviews/p8-publisher710-startup-01.
 context, original store root строкой и scope.reader_owner_relative645;
 он должен отдельно дождаться natural710 closure и publication/seal/quantity.
 Test480 ещё выполняется; numerical acceptance и полнаяP8/P7/цель открыты.
+
+## Full reader711 запущен, preflight принят
+
+Actual Root9a12f60d16a9bbb9d06019dd4dccf42cdcdfa818 /
+Bine046c7033... (полныйSHA в source.json);16Own sources и оба finite packs
+проверены, серверные parser/ValidateOnly приняты, регистрация однократная.
+Worker5652/creation134415174546095777,
+Jobfcb74758-1e34-4848-856a-87a4f931e1ff,4GiB/16/219600с,
+ожидание закрытия publisher ограничено190800с. Процесс5652 подтверждён живым.
+
+Preflight сверил exact frozen646 inventory10009B/
+3d55af344f264feb1d2f8d0eb3ec6543f7f443941c36f3b80ea29dc509ef91a6,
+actual646 proof/owner и55qualified tests, загрузил25modules без fallback.
+Current Evaluation module17547B/
+6def36f9432dedd2fc4e7cdaedc2f6c7222df542322768300cbc7cc9e2328375
+проверен Own Git declaration; это полная версия с explicit store relocation.
+Actual710 source descriptor/protocol, все12исполнявшихся source files,
+исходные request/identity/preflight закреплены по отдельному Git snapshot;
+publisher4864/FT134415169759560564 подтверждён current kernel/named Job/limits.
+
+После natural exact710closure reader независимо проверит original705
+committed quantity/closure pointer, весь seal и terminal archive, исходные
+corpus/panel/evaluation480 и packet266окон/2imports. Scope645
+reader_owner_relative используется явно, без изменения исходного review.
+Замороженные Cal tree/models/thresholds связываются с точным принятым645.
+Original Store root передаётся строкой из actual707 primary, а не берётся
+как источник доверия из перемещённого report. Полное read_case охватывает
+каждое окно, dense scalar, native frame, typed store и cold repeats.
+
+Два независимых исхода различаются: закрытый отрицательный/неполный capture
+сохраняется без numeric acceptance; полный capture читается с сохранением
+настоящих FP/FN/cold differences. Читатель не выполняет модель, не выбирает
+порог, не создаёт claims/tickets и не повторяет Test. После чтения повторно
+проверяются весь seal/status и25context source bytes. XML roundtrip не заявлен.
+
+Восемь компактных startup records+inventory/attributes сохранены в Root/Bin
+Attempts/p8-reader711-startup и .15E Reviews/p8-reader711-startup-01.
+Output будущего чтения .15E Reviews/p8-full-frozen480-reader711-01.
+Научный результат711 пока отсутствует: reader ждёт исходного707/710 закрытия.
+ПолнаяP8/P7/цель открыты.
