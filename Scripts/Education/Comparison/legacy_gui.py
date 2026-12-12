@@ -29,6 +29,26 @@ def configure(d,key):
         panels=[('Spaced','Вход генератора после фильтрации'),('Spaced','Потенциал тела до фильтрации')]
         positions={f'Pulse{500+50*j}':(3,3+8*j) for j in range(4)}
         positions.update(MuxSpaced=(19,24),NSpaced=(33,6),Spaced=(33,24))
+    elif key in ['N02Multi','N02Electric','N02Inputs']:
+        import coupling
+        multi,electric=json.loads(coupling.protocol.read_text())['batches']
+        b=multi if key=='N02Multi' else electric
+        b['group']=key
+        if key=='N02Multi':
+            panels=[('Multi','Вход генератора после фильтрации'),('Multi','Выходные импульсы')]
+            positions={'PGenerator':(3,5),'Second':(3,20),'NMulti':(27,5),'Multi':(27,20)}
+        elif key=='N02Electric':
+            b['cases']=b['cases'][2:]
+            panels=[('Driver','Нейрон с химическим входом'),('Receiver','Нейрон с электрическим входом')]
+            positions={'StartPattern':(3,14),'PGenerator':(16,14),'NDriver':(30,5),'Driver':(30,23),
+                       'NReceiver':(47,5),'Receiver':(47,23),'Zero':(30,14)}
+        else:
+            b['cases']=b['cases'][:2]
+            panels=[('Chem','Химический вход'),('Direct','Электрический вход')]
+            positions={'StartPattern':(3,16),'PGenerator':(16,16),'NChem':(35,3),'Chem':(35,12),
+                       'NDirect':(35,21),'Direct':(35,30),'Zero':(16,3),'ZeroDirect':(16,30)}
+        coupling.prepare(d,b,32000)
+        duration=1.
     elif key in ['N02Six','N02Long']:
         import oscillation as osc
         b=json.loads(osc.protocol.read_text())['batches'][0]
@@ -84,6 +104,21 @@ def configure(d,key):
         tree=read(d/fn)
         comp=tree.find('Model/Components')
         comp.remove(comp.find('Recorder'))
+        if key=='N02Inputs':
+            # Separate constant sources keep the two independent pairs apart.
+            zero=deepcopy(comp.find('Zero'))
+            zero.tag='ZeroDirect'
+            comp.insert(0,zero)
+            links=tree.find('Model/Links')
+            if links is not None:
+                original=links.find("elem[Item='Zero']")
+                direct=deepcopy(original)
+                direct.find('Item').text='ZeroDirect'
+                for edge in original.findall('Connector'):
+                    if 'Direct' in edge.text:original.remove(edge)
+                for edge in direct.findall('Connector'):
+                    if 'Direct' not in edge.text:direct.remove(edge)
+                links.append(direct)
         comp.set('Size',str(len(comp)))
         if key=='N02Tree':
             for j in range(4):
@@ -119,10 +154,19 @@ def configure(d,key):
         plot.find('AxisYmin').text='-0.1'
         plot.find('AxisYmax').text='1.1'
         plot.find('AxisYName').text='Level'
-        if key in ['N02Tree','N02Rate','N02Pace','N02Six','N02Long']:
+        if key in ['N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
             plot.find('AxisXName').text='Время, с'
             plot.find('AxisYName').text='Уровень'
             if plot is inputplot:plot.find('ChartTitle').text='Входные импульсы'
+    if key=='N02Multi':
+        base=inputplot.find('serie_0')
+        line=deepcopy(base)
+        line.tag='serie_1'
+        line.find('SerieNameComponent').text='Second'
+        line.find('SerieName').text='Second: Output(0, 0)'
+        line.find('SerieColor').text='-2857687'
+        inputplot.find('SeriesCount').text='2'
+        inputplot.append(line)
     if key=='N02Tree':
         base=inputplot.find('serie_0')
         inputplot.remove(base)
@@ -153,6 +197,11 @@ def configure(d,key):
             g.find('AxisYName').text='U, у.е.'
             g.find('AxisYmin').text='-0.002'
             g.find('AxisYmax').text='0.025'
+        if key in ['N02Multi','N02Electric','N02Inputs'] and not (key=='N02Multi' and g is second):
+            tracks=[('N'+uid+'.LTZone','OutputPotential',-14852024),(uid,'GeneratorTrace',-2857687)]
+            g.find('AxisYName').text='U, у.е.'
+            g.find('AxisYmin').text='-0.017'
+            g.find('AxisYmax').text='0.004'
         if key=='N02Pace':
             inputplot.find('ChartTitle').text='Внешнее воздействие отключено на всём интервале опыта'
             tracks=[('N'+uid+'.LTZone','OutputPotential',-14852024),(uid,'GeneratorTrace',-2857687)]
@@ -171,7 +220,7 @@ def configure(d,key):
                 s.find(k).text=str(v)
             g.append(s)
     save(d/'Interface.xml',ui)
-    if key in ['N02Tree','N02Rate','N02Pace','N02Six','N02Long']:
+    if key in ['N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
         # The Qt watch editor reads UTF-8, independently of Model_00.xml.
         p=d/'Interface.xml'
         p.write_bytes(p.read_bytes().decode('cp1251').encode('utf-8'))
@@ -186,9 +235,9 @@ def selected(file):
             'Ns','Nd','Nsyn','UseLTZIntegtation','UseGeneratorInertia','GeneratorTimeConstant']
     if file.parent.name=='N02Pace':
         fields+=['SomaResistance','AdditionalSomaNegativeOffset','DendriteFeedbackDepth','UseAveragePotential']
-    if file.parent.name in ['CSNMMethods','N02Pace','N02Six','N02Long']:
+    if file.parent.name in ['CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
         fields+=['UpstreamSegment','Amplitude','Resistance','SecretionTC','DissociationTC','ZeroInitialChannels']
-    if file.parent.name in ['N01Branch','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long']:
+    if file.parent.name in ['N01Branch','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
         fields+=['ModelVariant','StructureBuildMode','Frequency','PositiveRestPotential','NegativeRestPotential']
     result={}
     for e in model.iter():
@@ -212,8 +261,8 @@ def capture(base,key):
                       for e in model.find('Links') for v in e.findall('Connector'))
     edges=wiring()
     def compare(stage):
-        if key in ('N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long'):assert wiring()==edges,(key,stage,'links')
-        if key in ['CSNMMethods','N02Pace','N02Six','N02Long']:
+        if key in ('N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs'):assert wiring()==edges,(key,stage,'links')
+        if key in ['CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
             tree=read(d/'Model_00.xml')
             old=read(dest/'Model_00.xml')
             def types(doc):
@@ -249,6 +298,12 @@ if __name__=='__main__':
     if sys.argv[2:]==['N02Tree','N02Rate']:
         for key in sys.argv[2:]:rows.extend(capture(base,key))
         table('Results/N02-dendrites/SaveCycles','project stage settings_checked available status',rows)
+        sys.exit(0)
+    if sys.argv[2:]==['N02Multi','N02Electric','N02Inputs']:
+        for key in sys.argv[2:]:rows.extend(capture(base,key))
+        table('Results/Coupling/SaveCycles','project stage settings_checked available status',rows)
+        from coupling import check_reloaded
+        check_reloaded(base)
         sys.exit(0)
     if sys.argv[2:]==['N02Six','N02Long']:
         for key in sys.argv[2:]:rows.extend(capture(base,key))

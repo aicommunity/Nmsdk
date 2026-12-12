@@ -87,7 +87,7 @@ python "$sc/legacy_gui.py" .lab/gui-legacy
 
 Первая программа собрана с NMSDK_EDUCATION_TEST=OFF. Вторая собрана с NMSDK_EDUCATION_TEST=ON. Дополнительно к пошаговому расчёту исследовательская консоль поддерживает NMSDK_EDUCATION_TRACE. При выборе этого способа buffered.py переводит стандартный регистратор в ручной режим на частной копии и записывает соответствующие выходы в один файл после каждой итерации. Основная программа не включает этот код. В контрольных проектах для пяти размеров тела все численные сигналы за два повтора при 2 кГц совпали с обычной консолью. Время штатного регистратора соответствует началу интервала. Время отдельного наблюдателя относится к концу. Проверяется равенство соседних абсолютных меток, а также всех относительных времён и значений на том же номере шага.
 
-Набор ArticleReference.cpp содержит 43 проверки. Для геометрии диаграмм используется link_path_test.cpp. Пример для среды Visual Studio с путём к Qt 5.15.2 в QTDIR приведён ниже.
+Набор ArticleReference.cpp содержит 50 проверок. Для геометрии диаграмм используется link_path_test.cpp. Пример для среды Visual Studio с путём к Qt 5.15.2 в QTDIR приведён ниже.
 
 ```powershell
 cl /nologo /EHsc /MD /std:c++20 /utf-8 /O2 "/I$env:QTDIR/include" "/I$env:QTDIR/include/QtCore" "/I$env:QTDIR/include/QtGui" /Fo.lab/links.obj /Fe.lab/links.exe Scripts/Education/Comparison/link_path_test.cpp /link "/LIBPATH:$env:QTDIR/lib" Qt5Core.lib Qt5Gui.lib
@@ -177,3 +177,20 @@ $env:NM_CONSOLE=$prod
 $env:NM_CAPTURE_GUI=$gui
 python "$s/legacy_gui.py" .lab/pair-ui N02Six N02Long
 ```
+
+## Электрические связи и составная мембрана
+
+Для последних двух схем используются каталоги baseline1 и n02special из того же пакета прямых запусков MATLAB. В PulseLib добавлены два варианта NArticleNeuron, сохранены ранее зарегистрированные классы и значения по умолчанию. В Bin добавлены N02Multi, N02Electric и N02Inputs, обновлены описания четырёх регистраций NArticleNeuron.
+
+```powershell
+$env:NM_CONSOLE=$diag
+python "$s/coupling.py" design
+python "$s/coupling_sources.py"
+python "$s/coupling.py" .lab/coupling-repeat
+python "$s/coupling_results.py" .lab/mw
+$env:NM_CONSOLE=$prod
+$env:NM_CAPTURE_GUI=$gui
+python "$s/legacy_gui.py" .lab/coupling-ui-repeat N02Multi N02Electric N02Inputs
+```
+
+Сборка исследовательского пакета производится по приведённым выше правилам. Файлы установщика в него не включаются.
