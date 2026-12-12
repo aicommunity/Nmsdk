@@ -96,7 +96,9 @@ def immutable_scope(primary,expected,*,diagnostic_probe=False,execution_node='AQ
     return first,spec
 
 
-def terminal(primary,*,execution_node='AQUA3060'):
+def terminal(primary,*,execution_node='AQUA3060',peer_wrapper=False):
+    need(type(peer_wrapper) is bool and (not peer_wrapper or execution_node=='MINIPC'),
+         'explicit_MINIPC_producer_wrapper_contract')
     primary=Path(primary).resolve(strict=True)
     binding=bindings(primary/'activity-binding.json',execution_node=execution_node)
     diagnostic_probe=binding.get('profile')=='archive_probe'
@@ -118,7 +120,15 @@ def terminal(primary,*,execution_node='AQUA3060'):
          result['first_claim_consumed'] is (not diagnostic_probe) and
          result['independent_Test_executed'] is result['full_P8_accepted'] is False and
          result['native_process']==native['result'] and result['gate']==gate,'original_closed_activity_result')
-    need(wrapper['finished'] is True and wrapper['actual_dispatch_performed'] is True and
+    # Original MINIPC producer722/723 records the two actual outcomes instead
+    # of the AQUA wrapper's redundant dispatch flag. Both Jobs and the exact
+    # first claim have already been independently checked above. Do not invent
+    # or patch a field in a running producer's eventual receipt.
+    dispatch_attested=(wrapper.get('actual_dispatch_performed') is True)
+    if peer_wrapper:
+        dispatch_attested=(wrapper['Native_executed'] is result['Native_executed'] is True and
+                           wrapper['first_claim_consumed'] is result['first_claim_consumed'] is True)
+    need(wrapper['finished'] is True and dispatch_attested and
          wrapper['case_id']==expected['case_id'] and wrapper['attempt_id']==expected['attempt_id'] and
          wrapper['result_record']['bytes']==record(primary/'result.json')['bytes'] and
          wrapper['result_record']['sha256']==record(primary/'result.json')['sha256'],'original_wrapper_result')

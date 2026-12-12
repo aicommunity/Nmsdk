@@ -25,9 +25,9 @@ def bindings(path,*,trusted_record=None):
 
 def immutable_scope(primary,expected,*,diagnostic_probe=False):
     require_profile();base.need(diagnostic_probe is False,'no_MINIPC_probe_as_activity_science')
-    first=base.immutable_scope(primary,expected,diagnostic_probe=False,execution_node='MINIPC')
+    first,specification=base.immutable_scope(primary,expected,diagnostic_probe=False,execution_node='MINIPC')
     audit_capacity_rpc(primary,first,expected['admission'])
-    return first
+    return first,specification
 
 
 def validate_capacity_exchange(admission,owner,readback,request,response,ready,request_record,response_record,ready_record,
@@ -70,4 +70,4 @@ def terminal(primary):
     binding=bindings(Path(primary)/'activity-binding.json')
     expected=next(r for r in binding['cases'] if r['attempt_id']==Path(primary).name)
     immutable_scope(primary,expected)
-    return base.terminal(primary,execution_node='MINIPC')
+    return base.terminal(primary,execution_node='MINIPC',peer_wrapper=True)
