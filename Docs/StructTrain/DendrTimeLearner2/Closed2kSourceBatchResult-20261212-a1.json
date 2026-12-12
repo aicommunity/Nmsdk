@@ -1,0 +1,53 @@
+{
+  "all_compact_outputs_verified_on_both_storages": true,
+  "all_completed_postrestore_audits_equal_to_originals": true,
+  "all_independent_training_audits_equal_to_originals": true,
+  "cases": 61,
+  "controls_clean": true,
+  "evidence": {
+    "query-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 4043,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/63/63eb7471b47fcf69ff2f728a89c65b51b922f24df8257bf641154c46cf11a7be",
+      "schema_version": 3,
+      "sha256": "63eb7471b47fcf69ff2f728a89c65b51b922f24df8257bf641154c46cf11a7be",
+      "study_id": "dendr-timelearner2"
+    },
+    "readback": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 117125,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/7c/7cadbeb36b1a5b188e48a2f183da4589b756d2e0663c3245d49809ddb174f396",
+      "schema_version": 3,
+      "sha256": "7cadbeb36b1a5b188e48a2f183da4589b756d2e0663c3245d49809ddb174f396",
+      "study_id": "dendr-timelearner2"
+    },
+    "retainer-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 7628,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/0f/0f74e1b20970c1dd00b582497e7d934a8dc5810eb464b7355caaa8fcb92ce050",
+      "schema_version": 3,
+      "sha256": "0f74e1b20970c1dd00b582497e7d934a8dc5810eb464b7355caaa8fcb92ce050",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "final_windows": 900,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_closed_2k_independent_audit_batch_result",
+  "lease_states": {
+    "main": "released",
+    "primary": "released"
+  },
+  "new_Native_model_calls": 0,
+  "new_scientific_presentations": 0,
+  "original_Native_ownership_freshly_reattested": false,
+  "postrestore_cases": 15,
+  "remaining_large_or_20k_sources": 33,
+  "schema_version": 1,
+  "source_expanded_bytes": 4346907128,
+  "source_unchanged": true,
+  "training_frames": 9093030,
+  "training_windows": 3030
+}
