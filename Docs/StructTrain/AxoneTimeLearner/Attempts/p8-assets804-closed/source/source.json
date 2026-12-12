@@ -1,0 +1,62 @@
+{
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 54652,
+      "sha256": "331ebc730695768714f6e581417b64603bbba1422883eccfd894fa5451c8ade5",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 32479,
+      "sha256": "5d1b052923fe67873ba2a03ddaa5950166abe35cc542acf3cc134b63e423a57a",
+      "finite_named_files": 7,
+      "descendant_trees": 13,
+      "objects": 22,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "bin_commit": "7df7d86319f0817aed7c3f2de87c0c787ba25744",
+  "root_commit": "833d13c0b505d06ea6a44994e67ce2281aa92a46",
+  "entry_record": {
+    "bytes": 4645,
+    "sha256": "49b73ec06945747544ead122d032d6f1f105d159b81477c796055e5ecbdc7582",
+    "path": "C:\\Projects\\nmsdk-axone-control\\assets804.py"
+  },
+  "files": [
+    {
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 4645,
+      "sha256": "49b73ec06945747544ead122d032d6f1f105d159b81477c796055e5ecbdc7582",
+      "name": "assets804.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer804/assets804.py"
+    },
+    {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "kind": "axone_P8_peer804_source",
+  "schema_version": 1,
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/assets804.json"
+}
