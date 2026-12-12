@@ -1,0 +1,1445 @@
+{
+  "kind": "dendr_timelearner2_short20k_comparison_contract",
+  "schema_version": 1,
+  "recorded_unix": 1797078790.3215315,
+  "declarations_only": true,
+  "scientific_results_not_inferred": true,
+  "rows": [
+    {
+      "job": "short20k-search-classic-f-20261212-a1",
+      "source_job": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-classic-f-20261212-a1\\train-job.json",
+        "bytes": 876449,
+        "sha256": "35d6e0aad12e078f1e1ba8a7161a261c7b6a59d0a2fa71b83d8f8ac74236c665"
+      },
+      "source_request": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-classic-f-20261212-a1\\request.json",
+        "bytes": 3534,
+        "sha256": "1ad2d19a687b83800f146a281dc5287e70fc5027152b24c1d15fec0b1826b9fa"
+      },
+      "selected_reference_case": "short20k-ref-classic-rs-c25pf-d25",
+      "frequency_hz": 20000,
+      "topology": "classic",
+      "normalization": "rs",
+      "capacitance_pf": 25,
+      "initial_state": "canonical",
+      "model": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 8600000.0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.001,
+          0.004,
+          0.0085,
+          0.0125
+        ],
+        "initial_threshold": 1.0,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 512,
+        "maximum_resistance_ratio": 86.0,
+        "neuron_class": "AxoneReceiverKernel_independent_c25pf_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_profile": {
+        "amplitude": 1.0,
+        "frequency_deviation": 0.0,
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "pulse_length": 0.001,
+        "use_pattern_output": false,
+        "use_transit_signal": false
+      },
+      "target_expected_source_ticks": [
+        20,
+        100,
+        270,
+        520
+      ],
+      "target_isi_s": [
+        0.001,
+        0.004,
+        0.0085,
+        0.0125
+      ],
+      "corpus": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\nmsdk\\Bin\\Configs\\SpikeSamples\\StructTrain\\DendrTimeLearner2\\measured-corpus-v1\\span25-f20000.json",
+        "bytes": 185422,
+        "sha256": "a76ed55312f3c063fa926cb9aa5a4d35ad31997465d8dab7f14279af247e21c8"
+      },
+      "duration_s": 1.5,
+      "maximum_samples": 30001,
+      "search_bounds": [
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 1,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        }
+      ],
+      "tolerances": {
+        "amplitude_absolute": 1e-05,
+        "amplitude_relative": 0.0,
+        "sync": 0.0001
+      },
+      "composite_measurement": {
+        "attempt_limits": {
+          "maximum_groups": 75,
+          "maximum_native_probes": 450,
+          "maximum_total_samples": 13500450
+        },
+        "candidate_window_policy": {
+          "coordinate_mode": "declared_native_frame_interval",
+          "inputs": [
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            }
+          ],
+          "maximum_feature_terms": 4096,
+          "policy_id": "declared-native-envelope-window-v2",
+          "proposals_per_logical_request": 1,
+          "schema_version": 2,
+          "seed_rule": "immutable_reference_full_before"
+        },
+        "context_policy": {
+          "baseline_absolute": 1e-12,
+          "comparison_radius_ticks": 1,
+          "influence_absolute": 1e-06,
+          "influence_relative": 0.0,
+          "maximum_native_probes": 6,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "repeatability_relative": 0.0,
+          "schema_version": 1,
+          "time_comparison_tolerance": 1e-10
+        },
+        "geometry_policy": {
+          "maximum_inputs": 4,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "schema_version": 1
+        },
+        "maximum_group_model_seconds": 20.0,
+        "maximum_group_wall_seconds": 1800.0,
+        "maximum_total_primary_bytes": 34359738368,
+        "method_id": "declared-window-basin-necessity-v1",
+        "schema_version": 2
+      },
+      "maximum_Train_seconds": 3600,
+      "whole_case_seconds": 7200,
+      "physical_window_limit": 512,
+      "reserved_fresh_final_windows": 60,
+      "relative_amplitude_tolerance": 0.0,
+      "Cal_window_limit": 51,
+      "Test_Historical_Cold_window_limit": 266
+    },
+    {
+      "job": "short20k-search-classic-f1-20261212-a1",
+      "source_job": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-classic-f1-20261212-a1\\train-job.json",
+        "bytes": 876451,
+        "sha256": "26fbd1201fb112a943e43e001b48ca875d0cc0834cf7b609856e20bf387abf5a"
+      },
+      "source_request": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-classic-f1-20261212-a1\\request.json",
+        "bytes": 3538,
+        "sha256": "2807f3cdba487d59ce61b7931f0eb71bb3f05a6a212c326233cf8828364d545a"
+      },
+      "selected_reference_case": "short20k-ref-classic-rs-c25pf-d25",
+      "frequency_hz": 20000,
+      "topology": "classic",
+      "normalization": "rs",
+      "capacitance_pf": 25,
+      "initial_state": "canonical",
+      "model": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 8600000.0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.001,
+          0.004,
+          0.0085,
+          0.0125
+        ],
+        "initial_threshold": 1.0,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 512,
+        "maximum_resistance_ratio": 86.0,
+        "neuron_class": "AxoneReceiverKernel_independent_c25pf_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_profile": {
+        "amplitude": 1.0,
+        "frequency_deviation": 0.0,
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "pulse_length": 0.001,
+        "use_pattern_output": false,
+        "use_transit_signal": false
+      },
+      "target_expected_source_ticks": [
+        20,
+        100,
+        270,
+        520
+      ],
+      "target_isi_s": [
+        0.001,
+        0.004,
+        0.0085,
+        0.0125
+      ],
+      "corpus": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\nmsdk\\Bin\\Configs\\SpikeSamples\\StructTrain\\DendrTimeLearner2\\measured-corpus-v1\\span25-f20000.json",
+        "bytes": 185422,
+        "sha256": "a76ed55312f3c063fa926cb9aa5a4d35ad31997465d8dab7f14279af247e21c8"
+      },
+      "duration_s": 1.5,
+      "maximum_samples": 30001,
+      "search_bounds": [
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 1,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        }
+      ],
+      "tolerances": {
+        "amplitude_absolute": 1e-05,
+        "amplitude_relative": 0.01,
+        "sync": 0.0001
+      },
+      "composite_measurement": {
+        "attempt_limits": {
+          "maximum_groups": 75,
+          "maximum_native_probes": 450,
+          "maximum_total_samples": 13500450
+        },
+        "candidate_window_policy": {
+          "coordinate_mode": "declared_native_frame_interval",
+          "inputs": [
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            }
+          ],
+          "maximum_feature_terms": 4096,
+          "policy_id": "declared-native-envelope-window-v2",
+          "proposals_per_logical_request": 1,
+          "schema_version": 2,
+          "seed_rule": "immutable_reference_full_before"
+        },
+        "context_policy": {
+          "baseline_absolute": 1e-12,
+          "comparison_radius_ticks": 1,
+          "influence_absolute": 1e-06,
+          "influence_relative": 0.0,
+          "maximum_native_probes": 6,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "repeatability_relative": 0.0,
+          "schema_version": 1,
+          "time_comparison_tolerance": 1e-10
+        },
+        "geometry_policy": {
+          "maximum_inputs": 4,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "schema_version": 1
+        },
+        "maximum_group_model_seconds": 20.0,
+        "maximum_group_wall_seconds": 1800.0,
+        "maximum_total_primary_bytes": 34359738368,
+        "method_id": "declared-window-basin-necessity-v1",
+        "schema_version": 2
+      },
+      "maximum_Train_seconds": 3600,
+      "whole_case_seconds": 7200,
+      "physical_window_limit": 512,
+      "reserved_fresh_final_windows": 60,
+      "relative_amplitude_tolerance": 0.01,
+      "Cal_window_limit": 51,
+      "Test_Historical_Cold_window_limit": 266
+    },
+    {
+      "job": "short20k-search-classic-f5-20261212-a1",
+      "source_job": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-classic-f5-20261212-a1\\train-job.json",
+        "bytes": 876451,
+        "sha256": "e907c9b45f16d87f6858fa6e9d0b8dbc159619a2c0207936aa77a4426f108168"
+      },
+      "source_request": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-classic-f5-20261212-a1\\request.json",
+        "bytes": 3538,
+        "sha256": "288295f392d242381977d0c78c79031a754cec70fa1e1c9dcb430b22bad84012"
+      },
+      "selected_reference_case": "short20k-ref-classic-rs-c25pf-d25",
+      "frequency_hz": 20000,
+      "topology": "classic",
+      "normalization": "rs",
+      "capacitance_pf": 25,
+      "initial_state": "canonical",
+      "model": {
+        "allocated_cable_lengths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": false,
+        "configured_minimum_resistance": 8600000.0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.001,
+          0.004,
+          0.0085,
+          0.0125
+        ],
+        "initial_threshold": 1.0,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 512,
+        "maximum_resistance_ratio": 86.0,
+        "neuron_class": "AxoneReceiverKernel_independent_c25pf_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N1",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_profile": {
+        "amplitude": 1.0,
+        "frequency_deviation": 0.0,
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "pulse_length": 0.001,
+        "use_pattern_output": false,
+        "use_transit_signal": false
+      },
+      "target_expected_source_ticks": [
+        20,
+        100,
+        270,
+        520
+      ],
+      "target_isi_s": [
+        0.001,
+        0.004,
+        0.0085,
+        0.0125
+      ],
+      "corpus": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\nmsdk\\Bin\\Configs\\SpikeSamples\\StructTrain\\DendrTimeLearner2\\measured-corpus-v1\\span25-f20000.json",
+        "bytes": 185422,
+        "sha256": "a76ed55312f3c063fa926cb9aa5a4d35ad31997465d8dab7f14279af247e21c8"
+      },
+      "duration_s": 1.5,
+      "maximum_samples": 30001,
+      "search_bounds": [
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 1,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        }
+      ],
+      "tolerances": {
+        "amplitude_absolute": 1e-05,
+        "amplitude_relative": 0.05,
+        "sync": 0.0001
+      },
+      "composite_measurement": {
+        "attempt_limits": {
+          "maximum_groups": 75,
+          "maximum_native_probes": 450,
+          "maximum_total_samples": 13500450
+        },
+        "candidate_window_policy": {
+          "coordinate_mode": "declared_native_frame_interval",
+          "inputs": [
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            }
+          ],
+          "maximum_feature_terms": 4096,
+          "policy_id": "declared-native-envelope-window-v2",
+          "proposals_per_logical_request": 1,
+          "schema_version": 2,
+          "seed_rule": "immutable_reference_full_before"
+        },
+        "context_policy": {
+          "baseline_absolute": 1e-12,
+          "comparison_radius_ticks": 1,
+          "influence_absolute": 1e-06,
+          "influence_relative": 0.0,
+          "maximum_native_probes": 6,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "repeatability_relative": 0.0,
+          "schema_version": 1,
+          "time_comparison_tolerance": 1e-10
+        },
+        "geometry_policy": {
+          "maximum_inputs": 4,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "schema_version": 1
+        },
+        "maximum_group_model_seconds": 20.0,
+        "maximum_group_wall_seconds": 1800.0,
+        "maximum_total_primary_bytes": 34359738368,
+        "method_id": "declared-window-basin-necessity-v1",
+        "schema_version": 2
+      },
+      "maximum_Train_seconds": 3600,
+      "whole_case_seconds": 7200,
+      "physical_window_limit": 512,
+      "reserved_fresh_final_windows": 60,
+      "relative_amplitude_tolerance": 0.05,
+      "Cal_window_limit": 51,
+      "Test_Historical_Cold_window_limit": 266
+    },
+    {
+      "job": "short20k-search-branch-f-20261212-a1",
+      "source_job": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-branch-f-20261212-a1\\train-job.json",
+        "bytes": 658577,
+        "sha256": "8bc733306135e989ad261ed64b230a773e9cbc68747be167e31184697d3954a3"
+      },
+      "source_request": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-branch-f-20261212-a1\\request.json",
+        "bytes": 3532,
+        "sha256": "c50dfe5c48081ac0eac0347adc755455049e8693b43242a51fab18aa70215c21"
+      },
+      "selected_reference_case": "short20k-ref-branch-ns-c25pf-d25",
+      "frequency_hz": 20000,
+      "topology": "branch",
+      "normalization": "ns",
+      "capacitance_pf": 25,
+      "initial_state": "canonical",
+      "model": {
+        "allocated_cable_lengths": [
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": true,
+        "configured_minimum_resistance": 8600000.0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.001,
+          0.004,
+          0.0085,
+          0.0125
+        ],
+        "initial_threshold": 1.0,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 512,
+        "maximum_resistance_ratio": 86.0,
+        "neuron_class": "AxoneReceiverKernel_branch_c25pf_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N0",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_profile": {
+        "amplitude": 1.0,
+        "frequency_deviation": 0.0,
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "pulse_length": 0.001,
+        "use_pattern_output": false,
+        "use_transit_signal": false
+      },
+      "target_expected_source_ticks": [
+        20,
+        100,
+        270,
+        520
+      ],
+      "target_isi_s": [
+        0.001,
+        0.004,
+        0.0085,
+        0.0125
+      ],
+      "corpus": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\nmsdk\\Bin\\Configs\\SpikeSamples\\StructTrain\\DendrTimeLearner2\\measured-corpus-v1\\span25-f20000.json",
+        "bytes": 185422,
+        "sha256": "a76ed55312f3c063fa926cb9aa5a4d35ad31997465d8dab7f14279af247e21c8"
+      },
+      "duration_s": 1.5,
+      "maximum_samples": 30001,
+      "search_bounds": [
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 1,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        }
+      ],
+      "tolerances": {
+        "amplitude_absolute": 1e-05,
+        "amplitude_relative": 0.0,
+        "sync": 0.0001
+      },
+      "composite_measurement": {
+        "attempt_limits": {
+          "maximum_groups": 75,
+          "maximum_native_probes": 450,
+          "maximum_total_samples": 13500450
+        },
+        "candidate_window_policy": {
+          "coordinate_mode": "declared_native_frame_interval",
+          "inputs": [
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            }
+          ],
+          "maximum_feature_terms": 4096,
+          "policy_id": "declared-native-envelope-window-v2",
+          "proposals_per_logical_request": 1,
+          "schema_version": 2,
+          "seed_rule": "immutable_reference_full_before"
+        },
+        "context_policy": {
+          "baseline_absolute": 1e-12,
+          "comparison_radius_ticks": 1,
+          "influence_absolute": 1e-06,
+          "influence_relative": 0.0,
+          "maximum_native_probes": 6,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "repeatability_relative": 0.0,
+          "schema_version": 1,
+          "time_comparison_tolerance": 1e-10
+        },
+        "geometry_policy": {
+          "maximum_inputs": 4,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "schema_version": 1
+        },
+        "maximum_group_model_seconds": 20.0,
+        "maximum_group_wall_seconds": 1800.0,
+        "maximum_total_primary_bytes": 34359738368,
+        "method_id": "declared-window-basin-necessity-v1",
+        "schema_version": 2
+      },
+      "maximum_Train_seconds": 3600,
+      "whole_case_seconds": 7200,
+      "physical_window_limit": 512,
+      "reserved_fresh_final_windows": 60,
+      "relative_amplitude_tolerance": 0.0,
+      "Cal_window_limit": 51,
+      "Test_Historical_Cold_window_limit": 266
+    },
+    {
+      "job": "short20k-search-branch-f1-20261212-a1",
+      "source_job": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-branch-f1-20261212-a1\\train-job.json",
+        "bytes": 658579,
+        "sha256": "7d446b7c00697e8c4c68204610ac5a5d9a6b2ebae0fb217260d0f8b74999f1ee"
+      },
+      "source_request": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-branch-f1-20261212-a1\\request.json",
+        "bytes": 3536,
+        "sha256": "e43b42e0583494d69b630be9e6da033d42d61e9ed71d83716e4c82176ebecca1"
+      },
+      "selected_reference_case": "short20k-ref-branch-ns-c25pf-d25",
+      "frequency_hz": 20000,
+      "topology": "branch",
+      "normalization": "ns",
+      "capacitance_pf": 25,
+      "initial_state": "canonical",
+      "model": {
+        "allocated_cable_lengths": [
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": true,
+        "configured_minimum_resistance": 8600000.0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.001,
+          0.004,
+          0.0085,
+          0.0125
+        ],
+        "initial_threshold": 1.0,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 512,
+        "maximum_resistance_ratio": 86.0,
+        "neuron_class": "AxoneReceiverKernel_branch_c25pf_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N0",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_profile": {
+        "amplitude": 1.0,
+        "frequency_deviation": 0.0,
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "pulse_length": 0.001,
+        "use_pattern_output": false,
+        "use_transit_signal": false
+      },
+      "target_expected_source_ticks": [
+        20,
+        100,
+        270,
+        520
+      ],
+      "target_isi_s": [
+        0.001,
+        0.004,
+        0.0085,
+        0.0125
+      ],
+      "corpus": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\nmsdk\\Bin\\Configs\\SpikeSamples\\StructTrain\\DendrTimeLearner2\\measured-corpus-v1\\span25-f20000.json",
+        "bytes": 185422,
+        "sha256": "a76ed55312f3c063fa926cb9aa5a4d35ad31997465d8dab7f14279af247e21c8"
+      },
+      "duration_s": 1.5,
+      "maximum_samples": 30001,
+      "search_bounds": [
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 1,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        }
+      ],
+      "tolerances": {
+        "amplitude_absolute": 1e-05,
+        "amplitude_relative": 0.01,
+        "sync": 0.0001
+      },
+      "composite_measurement": {
+        "attempt_limits": {
+          "maximum_groups": 75,
+          "maximum_native_probes": 450,
+          "maximum_total_samples": 13500450
+        },
+        "candidate_window_policy": {
+          "coordinate_mode": "declared_native_frame_interval",
+          "inputs": [
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            }
+          ],
+          "maximum_feature_terms": 4096,
+          "policy_id": "declared-native-envelope-window-v2",
+          "proposals_per_logical_request": 1,
+          "schema_version": 2,
+          "seed_rule": "immutable_reference_full_before"
+        },
+        "context_policy": {
+          "baseline_absolute": 1e-12,
+          "comparison_radius_ticks": 1,
+          "influence_absolute": 1e-06,
+          "influence_relative": 0.0,
+          "maximum_native_probes": 6,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "repeatability_relative": 0.0,
+          "schema_version": 1,
+          "time_comparison_tolerance": 1e-10
+        },
+        "geometry_policy": {
+          "maximum_inputs": 4,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "schema_version": 1
+        },
+        "maximum_group_model_seconds": 20.0,
+        "maximum_group_wall_seconds": 1800.0,
+        "maximum_total_primary_bytes": 34359738368,
+        "method_id": "declared-window-basin-necessity-v1",
+        "schema_version": 2
+      },
+      "maximum_Train_seconds": 3600,
+      "whole_case_seconds": 7200,
+      "physical_window_limit": 512,
+      "reserved_fresh_final_windows": 60,
+      "relative_amplitude_tolerance": 0.01,
+      "Cal_window_limit": 51,
+      "Test_Historical_Cold_window_limit": 266
+    },
+    {
+      "job": "short20k-search-branch-f5-20261212-a1",
+      "source_job": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-branch-f5-20261212-a1\\train-job.json",
+        "bytes": 658579,
+        "sha256": "cec8033229430ecc24ffcaf0e595ab619ac45b21cdfa97c59478813422f6cbff"
+      },
+      "source_request": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\management\\short20k-20261212-a1\\short20k-search-branch-f5-20261212-a1\\request.json",
+        "bytes": 3536,
+        "sha256": "666f3462a3cf6b469d7a91270be1d50b9262b34eafc3a1d571281be356f574f8"
+      },
+      "selected_reference_case": "short20k-ref-branch-ns-c25pf-d25",
+      "frequency_hz": 20000,
+      "topology": "branch",
+      "normalization": "ns",
+      "capacitance_pf": 25,
+      "initial_state": "canonical",
+      "model": {
+        "allocated_cable_lengths": [
+          1
+        ],
+        "allow_muted_input_baseline": false,
+        "branch": true,
+        "configured_minimum_resistance": 8600000.0,
+        "dataset_class": "NDatasetMatrix",
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "inhibition": [],
+        "initial_isi": [
+          0.001,
+          0.004,
+          0.0085,
+          0.0125
+        ],
+        "initial_threshold": 1.0,
+        "inputs": [
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          },
+          {
+            "attachment": 1,
+            "resistance": 86000000.0,
+            "synapses": 1
+          }
+        ],
+        "maximum_cable_length": 512,
+        "maximum_resistance_ratio": 86.0,
+        "neuron_class": "AxoneReceiverKernel_branch_c25pf_Neuron",
+        "neuron_structure_mode": 2,
+        "normalization": "N0",
+        "preserve_allocated_cable": false,
+        "scale_inhibition_with_input": true,
+        "schema_version": 2
+      },
+      "source_profile": {
+        "amplitude": 1.0,
+        "frequency_deviation": 0.0,
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "pulse_length": 0.001,
+        "use_pattern_output": false,
+        "use_transit_signal": false
+      },
+      "target_expected_source_ticks": [
+        20,
+        100,
+        270,
+        520
+      ],
+      "target_isi_s": [
+        0.001,
+        0.004,
+        0.0085,
+        0.0125
+      ],
+      "corpus": {
+        "path": "C:\\Users\\User\\.codex\\worktrees\\dendr-timelearner2\\nmsdk\\Bin\\Configs\\SpikeSamples\\StructTrain\\DendrTimeLearner2\\measured-corpus-v1\\span25-f20000.json",
+        "bytes": 185422,
+        "sha256": "a76ed55312f3c063fa926cb9aa5a4d35ad31997465d8dab7f14279af247e21c8"
+      },
+      "duration_s": 1.5,
+      "maximum_samples": 30001,
+      "search_bounds": [
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 128,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 1,
+          "maximum_resistance": 86000000.0,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000.0,
+          "minimum_synapses": 1
+        }
+      ],
+      "tolerances": {
+        "amplitude_absolute": 1e-05,
+        "amplitude_relative": 0.05,
+        "sync": 0.0001
+      },
+      "composite_measurement": {
+        "attempt_limits": {
+          "maximum_groups": 75,
+          "maximum_native_probes": 450,
+          "maximum_total_samples": 13500450
+        },
+        "candidate_window_policy": {
+          "coordinate_mode": "declared_native_frame_interval",
+          "inputs": [
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            },
+            {
+              "base_left_guard_frames": 0,
+              "base_right_guard_frames": 0,
+              "capacitance_change_guard_frames": 0,
+              "delay_frames_per_segment": 0,
+              "hard_first_frame": 0,
+              "hard_last_frame": 30000,
+              "length_guard_frames": 0,
+              "maximum_window_frames": 30001,
+              "resistance_change_guard_frames": 0,
+              "synapse_count_guard_frames": 0
+            }
+          ],
+          "maximum_feature_terms": 4096,
+          "policy_id": "declared-native-envelope-window-v2",
+          "proposals_per_logical_request": 1,
+          "schema_version": 2,
+          "seed_rule": "immutable_reference_full_before"
+        },
+        "context_policy": {
+          "baseline_absolute": 1e-12,
+          "comparison_radius_ticks": 1,
+          "influence_absolute": 1e-06,
+          "influence_relative": 0.0,
+          "maximum_native_probes": 6,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "repeatability_relative": 0.0,
+          "schema_version": 1,
+          "time_comparison_tolerance": 1e-10
+        },
+        "geometry_policy": {
+          "maximum_inputs": 4,
+          "maximum_samples": 30001,
+          "maximum_total_samples": 180006,
+          "repeatability_absolute": 1e-10,
+          "schema_version": 1
+        },
+        "maximum_group_model_seconds": 20.0,
+        "maximum_group_wall_seconds": 1800.0,
+        "maximum_total_primary_bytes": 34359738368,
+        "method_id": "declared-window-basin-necessity-v1",
+        "schema_version": 2
+      },
+      "maximum_Train_seconds": 3600,
+      "whole_case_seconds": 7200,
+      "physical_window_limit": 512,
+      "reserved_fresh_final_windows": 60,
+      "relative_amplitude_tolerance": 0.05,
+      "Cal_window_limit": 51,
+      "Test_Historical_Cold_window_limit": 266
+    }
+  ],
+  "recognition_criterion": {
+    "id": "post_anchor_target_whole_window_foil_v1",
+    "anchor": "last_stimulus",
+    "begin_offset": 0.0,
+    "end_offset": null,
+    "reject_target_outside_window": true
+  },
+  "threshold_rule": "strict_midgap_above_all_Cal_foils_and_early_target_below_post_last_target_v1",
+  "Cal": {
+    "targets": 1,
+    "negative_patterns": 16,
+    "maximum_candidates": 1,
+    "actual_candidate_and_confirmation_required": true
+  },
+  "Test": {
+    "targets": 1,
+    "negative_patterns": 256
+  },
+  "reset_policy": "reset_per_trial",
+  "input_layer_source_commit": "90488b88dd1d9a23ac490416fea2928bc72c3593",
+  "current_Axone_jobs_read_or_changed": false,
+  "current_Axone_runtime_equivalence_proven": false,
+  "comparison_requires_exact_match": [
+    "frequency_hz",
+    "actual_input_events",
+    "pulse_width_and_amplitude",
+    "initial_structures_and_parameters",
+    "receiving_capacitance_and_LT_configuration",
+    "all_physical_window_costs",
+    "search_and_whole_case_wall_limits",
+    "Cal_Test_partitions_and_reset",
+    "target_and_negative_response_criteria"
+  ],
+  "Native_calls": 0,
+  "new_scientific_windows": 0
+}
