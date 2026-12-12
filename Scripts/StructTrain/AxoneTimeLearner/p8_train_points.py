@@ -38,7 +38,12 @@ def read_points(archive,span,method,initial):
         need(i==0 or first is not None,'missing_baseline')
         e=expand(archive.raw(names[0]))
         need(e['purpose']==purpose(i) and e['input_index']==0 and e['receiver_id']==rid,'matched_input')
-        delays=tree.observe(e['tree_model_identity'],rid,frozen=not target['plasticity_enabled'])
+        # The first snapshot establishes and checks the declared baseline.
+        # Only subsequent observations have a preceding transition to freeze.
+        fixed=i!=0 and not target['plasticity_enabled']
+        previous=tree.sha
+        delays=tree.observe(e['tree_model_identity'],rid,frozen=fixed)
+        if fixed:need(previous==tree.sha,'frozen_tree_changed')
         model=e['identity']
         receiver=identity(e['receiver_model_identity'],4)
         need(model['tree_sha256']==tree.sha and model['receiver_sha256']==receiver and
