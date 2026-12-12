@@ -135,3 +135,22 @@ b60ba7f34d9e808de8402f335af98d8972eecb3169b73d4a1c42ca230f1d3d62.
 все20assets,45actual mapped modules, executingSDK/compiledFixture и все
 protected source/header/object inputs756. До его приёмки и отдельного
 case/resource admission научноеD4 не допущено. НикакихA/Bещё не считалось.
+
+## Runtime758 независимо принят; подготовлен конечный допуск759
+
+SourceRooteefc7add35cbc7edd3f0b40509a488f24dee2278,
+Bindf990c9cfd106be51d543fa1793585597636b91a2. Actual758 natural0/valid/
+allclosed/noforce38.274206с, creation134415419030772738 →
+exit134415419413067653, JobLocal\AxoneWorker-9bebfca3-3c72-4c3d-89c9-695cbe87f52e.
+Приняты actual757/JUnit/kernel budgets,20assets,45loaded module files,
+2798protected inputs, обаSDK и честное разделение compiled/executing roots.
+Моделей/Native/compiler/claims0. Fingerprint иmanifestb60ba7... прежние.
+12technical files+inventory+attributes — Attempts/p8-admission758 обоихGit.
+
+759подготавливает ровно один новый диагностический протокол: максимум2окна,
+минимум1при отрицательнойAэквивалентности. Проверяет принятый758 и все
+753inputs черезGit, фиксирует8ролей входных файлов, полныйphysical definition
+и егоSHA; только после всех проверок резервирует1GiB в прежнем центральном
+реестре. Service IDs сразу lowercase. Claims не потребляются; после этого
+конфиги требуется опубликовать вBin/Configs и проверить перед отдельным760.
+НаучныйD4ещё не запускался, initial/baseline equivalence не заявлена.
