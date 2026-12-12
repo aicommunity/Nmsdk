@@ -1,0 +1,45 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "753dbdfed8e72c7f7bc7df51115ee6004f33e246",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer732/report-teacher50-events732.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py"
+      ],
+      "verified_selected_objects": 12,
+      "blobs": 5,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "f5e372f694c42436cb00279f749a330a7fd95be0",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/report-teacher50-events732.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-observation731-closed/verification.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-observation731-closed/owner.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-observation731-closed/plastic/diagnosis.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-teacher50-closed630/plastic/reading/case-reader-result.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-observation731-closed/frozen/diagnosis.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-teacher50-closed630/frozen/reading/case-reader-result.json"
+      ],
+      "verified_selected_objects": 27,
+      "blobs": 7,
+      "trees": 18,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
