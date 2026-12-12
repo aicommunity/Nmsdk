@@ -22,6 +22,9 @@
 #include "../../../Rdk/Core/Application/UEngineControl.h"
 #include "../../../Rdk/Core/Application/UServerTransportTcp.h"
 #include "../../../Rdk/Core/Application/UProjectDeployer.h"
+#if defined(NMSDK_EDUCATION_TEST)
+#include "../../Scripts/Education/Comparison/probe.h"
+#endif
 using namespace std;
 
 //namespace po = boost::program_options;
@@ -283,6 +286,21 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   return 1;
  }
 
+#if defined(NMSDK_EDUCATION_TEST)
+ if(qEnvironmentVariableIsSet("NMSDK_EDUCATION_STEPS"))
+ {
+  const int count=qEnvironmentVariableIntValue("NMSDK_EDUCATION_STEPS");
+  if(cliConfigPath.isEmpty() || count<1 || count>10000000) return 14;
+  MEnv_Reset(0,0);
+  for(int i=0;i<count;++i) MEnv_Calculate(0,0);
+  return 0;
+ }
+ if(const char *output=std::getenv("NMSDK_EDUCATION_PROBE"))
+ {
+  if(cliConfigPath.isEmpty()) return 10;
+  return education::probe(output,qEnvironmentVariableIntValue("NMSDK_EDUCATION_HZ"));
+ }
+#endif
  // Apply calc-time before starting channels so --calc-time / --exit-after-calc work.
  auto configureAutomation = [&AppCore, cliSaveProject, cliExitAfterCalc]()
  {

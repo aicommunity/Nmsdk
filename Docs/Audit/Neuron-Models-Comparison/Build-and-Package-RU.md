@@ -1,0 +1,60 @@
+# Сборка и повторение опытов
+
+## Исходники
+
+Используется ветка work/nm-education каждого из четырёх репозиториев. Идентификаторы подмодулей закреплены в основном репозитории. В исследовательской копии комплекта они продублированы в Revisions.csv внутри Source.zip. Этот архив содержит изменённые исходники и конфигурации с первого этапа. Для сборки требуется полное дерево Nmsdk с зависимостями. Готовые программы, библиотеки сторонних проектов и установщик в комплект не входят.
+
+| Часть | Изменение |
+|---|---|
+| Rdk | Вещественные и целые значения XML, точность матриц, обработка ошибки в массиве, инвалидация кэша, остановка расчёта, регрессионные проверки |
+| Nmsdk-PulseLib | Article2022, NArticleNeuron, прототипы 2015 и 2022, независимые каналы на общей сетке, инициализация дочерних звеньев, постоянные времени и вход генератора |
+| Bin | Три проекта в Configs/SpikeSamples/NM-Neurons/ModelComparison, русские описания шести компонентов. Спорные старые конфигурации сохранены |
+| Nmsdk | Отдельно включаемая диагностика NeuroModelerConsole, сценарии в Scripts/Education/Comparison, протоколы и результаты |
+
+## Сборка
+
+Рабочая платформа — Windows x64, Visual Studio 18 Community, Ninja, Qt 5.15.2, Release, локальные пакеты vcpkg и GTest. Используется подготовленная среда vcvars64. Пути к Qt, toolchain и уже установленным библиотекам должны соответствовать локальной конфигурации SDK. При повторении выбирайте новый каталог сборки в своём дереве. Параметры основной проверки приведены ниже.
+
+```powershell
+cmake -S . -B .lab/repeat-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBUILD_SHARED_LIBS=OFF -DRDK_LLM_BUILD_EMBEDDED=OFF -DNMSDK_USE_WEBENGINE=OFF -DNMSDK_EDUCATION_TEST=OFF -DNO_MOTION_CONTROL=OFF -DNMSDK_BUILD_PARALLEL_JOBS=4 -DCMAKE_AUTOGEN_PARALLEL=1
+cmake --build .lab/repeat-build -j 4 --target Test_MatrixNodeTextFormat Test_UProperty_DirectUpdateVisibility NeuroModelerConsole NeuroModeler
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab\article.obj /Fe.lab\article.exe Libraries\Nmsdk-PulseLib\Tests\ArticleReference.cpp
+.lab\article.exe
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab\stationary.obj /Fe.lab\stationary.exe Scripts\Education\Comparison\stationary.cpp
+.lab\stationary.exe
+```
+
+Перенесите программы из runtime/Release с зависимостями и платформенными расширениями Qt в отдельную копию Bin/Platform/Win, сохранив относительное положение каталогов ClDesc и Configs. Для автономного Qt требуется также модуль offscreen. Обе программы Test запускаются по очереди из этого каталога. Нельзя использовать общий рабочий Bin для пересохранения исследуемых проектов. Неполная регистрация способна приводить к потере части схемы.
+
+Для регистрации состояний и снимков нужен второй каталог сборки с NMSDK_EDUCATION_TEST=ON. Эта конфигурация включает дополнительные входы в main.cpp. В основной сборке они исключены препроцессором. Для подготовки поставки следует использовать вариант OFF, проверить состав зарегистрированных имён и описаний, прогнать регрессии, проверить наличие Qt и локализованных ресурсов. Сборку установщика не проводили.
+
+## Повторение численного опыта
+
+Из корня SDK используется Python 3 с numpy, lxml и psutil. Сначала сохраните исходный отчёт. Команды report, postprocess, catalog и evidence создают таблицы в Docs/Audit/Neuron-Models-Comparison. Для прямого повторения используйте отдельную исследовательскую копию. Серии выполняются последовательно. Рабочие каталоги с verified.json повторно не рассчитываются, поэтому для независимого повторения нужен новый путь. Контроль старых проектов требует комплекта Bin с первым этапом исследования.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:QT_QPA_PLATFORM='offscreen'
+$env:NM_CONSOLE=(Resolve-Path .lab/production/Bin/Platform/Win/NeuroModelerConsole.exe).Path
+$s='Scripts/Education/Comparison'
+python "$s/campaign.py" run .lab/repeat
+python "$s/compatibility.py" verify_grid .lab/repeat
+python "$s/compatibility.py" legacy .lab/repeat
+python "$s/campaign.py" report .lab/repeat
+python "$s/reflex.py" .lab/repeat-network
+python "$s/postprocess.py" .lab/repeat
+python "$s/evidence.py"
+$env:NM_CONSOLE=(Resolve-Path .lab/diagnostics/Bin/Platform/Win/NeuroModelerConsole.exe).Path
+python "$s/lifecycle.py" probe .lab/repeat-probe
+python "$s/lifecycle.py" screens .lab/repeat-screens
+python "$s/catalog.py"
+```
+
+Файл experiments.json поставляется готовым. campaign.py design восстанавливает матрицу, затем catalog.py добавляет значения по умолчанию. Срез Before-Init получен до исправления инициализации и используется только для сравнения. rescale.py перечитывает сохранённые журналы того среза. Повторный запуск исправленного кода не создаст исторические данные. В каждом каталоге основной серии хранятся модель, файл параметров, описание наблюдений, настройки проекта, журнал консоли и временные ряды. В отчёт включён один экземпляр каждой пары одинаковых рядов и контрольные суммы обоих повторов. Время в третьем столбце выхода эталонного нейрона отсчитывается от начала текущего такта.
+
+## MATLAB и передача
+
+В [памятке MATLAB](MATLAB/README-RU.md) описан запуск на копии исходников NeuroMatlab. Для статической проверки используются sources.py с путём к распакованному дереву и simulink.py без параметров. После получения результатов прямого запуска каталог передаётся simulink.py явно. Полученные данные хранятся отдельно.
+
+Сценарий package.py принимает путь к ещё не существующему каталогу. Он сверяет имена веток, фиксирует идентификаторы репозиториев, проверяет контрольные суммы входных схем, целостность ZIP и совпадение копий отчётов с оригиналами. Контрольный файл SHA256SUMS.txt относится к переданным файлам. Старый раздел CSNM-2022 сохранён в прежнем виде и содержит прежнее представление величин. Для текущих расчётов используется исключительно шкала, заданная в новом отчёте.

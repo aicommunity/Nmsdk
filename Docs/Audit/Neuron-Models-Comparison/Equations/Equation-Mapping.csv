@@ -1,0 +1,13 @@
+﻿mechanism,paper,matlab,native,independent,status,qualification
+Секреция и распад,"2015 (2), 2022","SecretionTC, DecompositionTC",NPulseSynapse::ACalculate2,"dρ/dt=(x/A−ρ)/τ, τ по x>0",5,Эйлер против RK4 в исходном опыте
+Торможение,"2015 (2), таблица 2022","ksi=1, UseKsi=off в SLX",PresynapticInhibitionConductance,"g=max(0,4ξρ(1−ξρ))/Rs либо ρ/Rs",4,Настройка переключает форму. Сверять также ветвление при насыщении
+Сегмент,2022 (6),"ACm, ECm, ARm, ERm","NPulseChannel, NPulseChannelGrid","τ=C/(1/R+G), du/dt=(uвх−kY−(1+GR)u)/τ",3,При Rпок=R и одинаковых начальных данных
+Суммирование,2022,"1/NM, NM=1",NPulseLTZoneCommon::ACalculate,Σ(u⁺+u⁻)/Ns или сумма,2,Для Ns=1 совпадают. Проверять действительное число входов
+Генератор,"2015, с. 9 PDF","IT, T, FB",NPLTZone без стабилизации,"Tg dz/dt=U−z, начальное z=0, гистерезис",6,Пороги исторических схем различны
+Генератор,2022,T и switchOff,NPulseLTZoneThresholdBio,"Включение U≥Ton, выключение U≤Toff",4,Штатное выключение строгое <. Событие внутри шага в эталоне
+Обратная связь,"2015, 2022","FB и сопротивления ARFm, ERFm",NPulseMembrane::ACalculate2,Вычитание kY из входа двух механизмов тела,5,Последовательная обработка вносит задержку. Grid читает прошлый выход зоны
+Интегратор с утечкой,"2022, рис. 5","tau_m, Cm, E_L, V_reset, V_th","NPulseChannelIaF, NPulseChannelIaFGrid",dV/dt=(EL−V)/τ+(I0−EсG)/C,4,Особые правила начального состояния и сброса. Grid применяет сброс в такте пересечения
+Ранний вариант,N01,"Small NewNeuron v0.1, LTZone v0.1","NPNeuron, NSPNeuron",ModelVariant=1 исследует только фильтр,6,Размерности ранних коэффициентов не восстановлены однозначно
+Возбудимость,N02,"Simple Cell, Size3 Cell","NSPNeuronGenPreinh, NPNeuron","Ns, Nd, ξ, инерция",6,Возможны дополнительные каналы
+Временная суммация,N03,Simple Cell MembraneCap,NPulseChannel.Capacity,C=10⁻⁹ либо 10⁻⁸ Ф в опыте,2,В масках встречается 10⁻⁷ Ф. Изменять отдельно
+Кабельное распространение,контроль,Другой класс моделей,"NPulseNeuronCable, NPulseNeuronCableMulti",Нет кабельного уравнения,4,Сегмент и кабель не эквивалентны

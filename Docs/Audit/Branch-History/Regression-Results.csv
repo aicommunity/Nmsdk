@@ -1,0 +1,265 @@
+﻿suite,version,test,result,detail
+XML-overlay,base,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,same ABI
+XML-overlay,base,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,same ABI
+XML-overlay,base,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,same ABI
+XML-overlay,base,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,same ABI
+XML-overlay,base,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,same ABI
+XML-overlay,base,NumericXml.LocalesAndRepeatedRoundTrips,fail,same ABI
+XML-overlay,base,NumericXml.MatrixCommaAndFullPrecision,fail,same ABI
+XML-overlay,base,NumericXml.ReloadSameName,pass,same ABI
+XML-overlay,base,NumericXml.ExactIntegersAndAttributes,fail,same ABI
+XML-overlay,base,NumericXml.RejectPartialArrays,fail,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,same ABI
+XML-overlay,parallel,NumericXml.LocalesAndRepeatedRoundTrips,fail,same ABI
+XML-overlay,parallel,NumericXml.MatrixCommaAndFullPrecision,fail,same ABI
+XML-overlay,parallel,NumericXml.ReloadSameName,pass,same ABI
+XML-overlay,parallel,NumericXml.ExactIntegersAndAttributes,fail,same ABI
+XML-overlay,parallel,NumericXml.RejectPartialArrays,fail,same ABI
+XML-overlay,current,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,same ABI
+XML-overlay,current,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,same ABI
+XML-overlay,current,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,same ABI
+XML-overlay,current,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,same ABI
+XML-overlay,current,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,same ABI
+XML-overlay,current,NumericXml.LocalesAndRepeatedRoundTrips,pass,same ABI
+XML-overlay,current,NumericXml.MatrixCommaAndFullPrecision,pass,same ABI
+XML-overlay,current,NumericXml.ReloadSameName,pass,same ABI
+XML-overlay,current,NumericXml.ExactIntegersAndAttributes,fail,same ABI
+XML-overlay,current,NumericXml.RejectPartialArrays,fail,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,same ABI
+XML-overlay,selected,NumericXml.LocalesAndRepeatedRoundTrips,pass,same ABI
+XML-overlay,selected,NumericXml.MatrixCommaAndFullPrecision,pass,same ABI
+XML-overlay,selected,NumericXml.ReloadSameName,pass,same ABI
+XML-overlay,selected,NumericXml.ExactIntegersAndAttributes,pass,same ABI
+XML-overlay,selected,NumericXml.RejectPartialArrays,pass,same ABI
+Pause-event-double,base,own wait warnings,difference,1
+Pause-event-double,base,external stall warnings,pass,1
+Pause-event-double,base,single mode still running,difference,1
+Pause-event-double,base,metadata calls,pass,4
+Pause-event-double,parallel,own wait warnings,pass,0
+Pause-event-double,parallel,external stall warnings,pass,1
+Pause-event-double,parallel,single mode still running,pass,0
+Pause-event-double,parallel,metadata calls,pass,4
+Pause-event-double,current,own wait warnings,pass,0
+Pause-event-double,current,external stall warnings,pass,1
+Pause-event-double,current,single mode still running,difference,1
+Pause-event-double,current,metadata calls,pass,4
+Pause-event-double,selected,own wait warnings,pass,0
+Pause-event-double,selected,external stall warnings,pass,1
+Pause-event-double,selected,single mode still running,pass,0
+Pause-event-double,selected,metadata calls,pass,4
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.ReshapeCableGridInPlace,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.LocalesAndRepeatedRoundTrips,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.WholeTokensOnly,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.MatrixCommaAndFullPrecision,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.ReloadSameName,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.ExactIntegersAndAttributes,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.RejectPartialArrays,pass,
+compiled,Test_UProperty_DirectUpdateVisibility,UPropertyDirectUpdate.SetDataDirectIsImmediatelyVisible,pass,
+compiled,Test_UProperty_DirectUpdateVisibility,UPropertyDirectUpdate.LastDirectUpdateWins,pass,
+standalone,reference,init,pass,
+standalone,reference,secretion,pass,
+standalone,reference,decay,pass,
+standalone,reference,"six soma, seven dendrite segments",pass,
+standalone,reference,"separate and synchronous inputs, two pulses",pass,
+standalone,reference,inhibitory address,pass,
+standalone,reference,incorrect input width rejected,pass,
+standalone,reference,invalid sites rejected,pass,
+standalone,reference,zero capacitance rejected,pass,
+standalone,reference,threshold order,pass,
+standalone,reference,inhibition,pass,
+standalone,reference,substeps,pass,
+standalone,reference,IaF passive recovery,pass,
+standalone,reference,constant conductance asymptote,pass,
+standalone,reference,relay feedback and recovery,pass,
+application,three saves,SingleComparison,pass,131 fields after normalization
+application,three saves,IaFComparison,pass,113 fields after normalization
+application,three saves,SlowComparison,pass,178 fields after normalization
+project copy,0,0,timeout,
+project copy,1,Configs\SpikeSamples\MC1-PCN\MotionControl_Test,incomplete registration,NDCEngine NEngineMotionControl NIntervalSeparator NManipulatorInput NManipulatorSource NNewMotionElement
+project copy,2,Configs\SpikeSamples\MC1-PCN\MultiPC_TwoLevelsTask,incomplete registration,NMultiPositionControl
+project copy,3,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_RememberStateTest,incomplete registration,NDCEngine NEngineMotionControl NMultiPositionControl NNewPositionControlElement
+project copy,4,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_SimpleTest,incomplete registration,NDCEngine NEngineMotionControl NMultiPositionControl NNewPositionControlElement
+project copy,5,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_SoloModeTest,incomplete registration,NMultiPositionControl
+project copy,6,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_TaskTest,incomplete registration,NMultiPositionControl
+project copy,7,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_Test,incomplete registration,NMultiPositionControl
+project copy,8,Configs\SpikeSamples\Memory\MEM-OneNeuron3,exited,
+project copy,9,Configs\SpikeSamples\Memory\MEM-SimpleMemory2,exited,
+project copy,10,Configs\SpikeSamples\NeuralElements\ChannelTs0.00001,exited,
+project copy,11,Configs\SpikeSamples\NeuralElements\ChannelTs0.0005,exited,
+project copy,12,Configs\SpikeSamples\NeuralElements\SynapseTs0.00001,exited,
+project copy,13,Configs\SpikeSamples\NeuralElements\SynapseTs0.0005,exited,
+project copy,14,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuron,exited,
+project copy,15,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronClassic,exited,
+project copy,16,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti,exited,
+project copy,17,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_Nd,exited,
+project copy,18,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_Nsyn,exited,
+project copy,19,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_ver95,exited,
+project copy,20,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters,exited,
+project copy,21,21,failed,
+project copy,22,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver93,exited,
+project copy,23,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver94,exited,
+project copy,24,24,failed,
+project copy,25,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_II_Diameters,exited,
+project copy,26,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_II_Lengths,exited,
+project copy,27,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lenghts_ver101,exited,
+project copy,28,28,failed,
+project copy,29,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths,exited,
+project copy,30,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths_ver93,exited,
+project copy,31,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths_ver94,exited,
+project copy,32,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_NSPNeuronBio2,exited,
+project copy,33,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_NSPNeuronBio2_syns,exited,
+project copy,34,34,failed,
+project copy,35,35,failed,
+project copy,36,36,failed,
+project copy,37,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_ver101_Nsyn,exited,
+project copy,38,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronParametersTest,exited,
+project copy,39,Configs\SpikeSamples\NM-Neurons\LIF-Neuron,exited,
+project copy,40,Configs\Users\a.demcheva\01_MotionControl_Test\MotionControl_Test,incomplete registration,NDCEngine NEngineMotionControl NIntervalSeparator NManipulatorInput NManipulatorSource NNewMotionElement
+project copy,41,Configs\Users\a.demcheva\03_MultiPositionControl_SimpleTest,incomplete registration,NDCEngine NEngineMotionControl NMultiPositionControl NNewPositionControlElement
+project copy,42,Configs\Users\a.demcheva\04_MultiPositionControl_SoloModeTest,incomplete registration,NMultiPositionControl
+project copy,43,Configs\Users\a.demcheva\07_MultiPositionControl_Feedbacks_PostInp-PostInp,incomplete registration,NMultiPositionControl
+project copy,44,Configs\Users\a.demcheva\08_MultiPositionControl_Tresholds+Normalization,incomplete registration,NMultiPositionControl
+project copy,45,Configs\Users\a.demcheva\09_TrajectoryElement_SimpleTest,incomplete registration,NMultiPositionControl NTrajectoryElement
+project copy,46,Configs\Users\a.demcheva\10_MazeMemory_HandmadeScheme,incomplete registration,NMultiPositionControl NTrajectoryElement
+project copy,47,Configs\Users\a.demcheva\11_MazeMemory_BlockDebugging,incomplete registration,NMazeMemory NMultiPositionControl NTrajectoryElement
+project copy,48,Configs\Users\a.demcheva\12_MazeMemory_HandmadeExperiment,exited,
+project copy,49,Configs\Users\a.demcheva\12_MazeMemory_HandmadeExperiment_sec_alg,exited,
+project copy,50,Configs\Users\a.demcheva\13_MazeMemory_HandmadeExperiment_first_alg,incomplete registration,NMazeMemorySimplified
+project copy,51,Configs\Users\Alexab\SpikingNeuron,exited,
+project copy,52,Configs\Users\Boiko\ChannelTs0.00001,exited,
+project copy,53,Configs\Users\Boiko\ChannelTs0.0005,exited,
+project copy,54,Configs\Users\Boiko\SynapseTs0.00001,exited,
+project copy,55,Configs\Users\Boiko\SynapseTs0.0005,exited,
+project copy,56,Configs\Users\ivan\NavSchemes\32_pic1,exited,
+project copy,57,Configs\Users\ivan\NavSchemes\33_pic1314_scheme,exited,
+project copy,58,Configs\Users\ivan\NavSchemes\AndSample,exited,
+project copy,59,Configs\Users\ivan\NavSchemes\Ivan_VKR_3-2_8,exited,
+project copy,60,Configs\Users\ivan\NavSchemes\Ivan_VKR_3-2_9,exited,
+project copy,61,Configs\Users\ivan\NavSchemes\NotSample,exited,
+project copy,62,Configs\Users\ivan\NavSchemes\OrSample,exited,
+project copy,63,Configs\Users\ivan\NeuroMouse\23ab2,exited,
+project copy,64,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_12,exited,
+project copy,65,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_13,exited,
+project copy,66,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_21,exited,
+project copy,67,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_22,exited,
+project copy,68,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_23ab,exited,
+project copy,69,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_25,exited,
+project copy,70,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_4,exited,
+project copy,71,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8,exited,
+project copy,72,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8_renamed,exited,
+project copy,73,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_13,exited,
+project copy,74,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_21,exited,
+project copy,75,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_4,exited,
+Resize-Control,base,160x27 to 637x4,fail,"outside logical rows 477, outside capacity 397"
+Resize-Control,parallel,160x27 to 637x4,pass,"outside logical rows 0, outside capacity 0"
+Resize-Control,current,160x27 to 637x4,fail,"outside logical rows 477, outside capacity 397"
+Resize-Control,selected,160x27 to 637x4,pass,"outside logical rows 0, outside capacity 0"
+Thread-Control,base,self timeouts for three runs,difference,3
+Thread-Control,base,blocked caller warning,pass,1
+Thread-Control,base,still active single mode,difference,1
+Thread-Control,base,last sample callbacks,pass,7
+Thread-Control,base,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+Thread-Control,parallel,self timeouts for three runs,pass,0
+Thread-Control,parallel,blocked caller warning,pass,1
+Thread-Control,parallel,still active single mode,pass,0
+Thread-Control,parallel,last sample callbacks,pass,7
+Thread-Control,parallel,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+Thread-Control,current,self timeouts for three runs,pass,0
+Thread-Control,current,blocked caller warning,pass,1
+Thread-Control,current,still active single mode,difference,1
+Thread-Control,current,last sample callbacks,pass,7
+Thread-Control,current,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+Thread-Control,selected,self timeouts for three runs,pass,0
+Thread-Control,selected,blocked caller warning,pass,1
+Thread-Control,selected,still active single mode,pass,0
+Thread-Control,selected,last sample callbacks,pass,7
+Thread-Control,selected,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+Complete registry,0,Configs\!OldConfigs\OldExperiments\IzhikevichTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MotionControl_Test,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPC_TwoLevelsTask,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_RememberStateTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_SimpleTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_SoloModeTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_TaskTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_Test,exited,
+Complete registry,0,Configs\SpikeSamples\Memory\MEM-OneNeuron3,exited,
+Complete registry,0,Configs\SpikeSamples\Memory\MEM-SimpleMemory2,exited,
+Complete registry,0,Configs\SpikeSamples\NeuralElements\ChannelTs0.00001,exited,
+Complete registry,0,Configs\SpikeSamples\NeuralElements\ChannelTs0.0005,exited,
+Complete registry,0,Configs\SpikeSamples\NeuralElements\SynapseTs0.00001,exited,
+Complete registry,0,Configs\SpikeSamples\NeuralElements\SynapseTs0.0005,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuron,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronClassic,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_Nd,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_Nsyn,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_ver95,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver101,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver93,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver94,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver95,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_II_Diameters,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel Model.CableNeuron10.Soma1.ExcChannel Model.CableNeuron11.Soma1.ExcChannel Model.CableNeuron12.Soma1.ExcChannel Model.CableNeuron2.Soma1.ExcChannel Model.CableNeuron3.Soma1.ExcChannel Model.CableNeuron4.Soma1.ExcChannel Model.CableNeuron5.Soma1.ExcChannel Model.CableNeuron6.Soma1.ExcChannel Model.CableNeuron7.Soma1.ExcChannel Model.CableNeuron8.Soma1.ExcChannel Model.CableNeuron9.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_II_Lengths,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel Model.CableNeuron2.Soma1.ExcChannel Model.CableNeuron3.Soma1.ExcChannel Model.CableNeuron4.Soma1.ExcChannel Model.CableNeuron5.Soma1.ExcChannel Model.CableNeuron6.Soma1.ExcChannel Model.CableNeuron7.Soma1.ExcChannel Model.CableNeuron8.Soma1.ExcChannel Model.CableNeuron9.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lenghts_ver101,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lenghts_ver95,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths,completed with diagnostic,Model.CableNeuron4.Soma1.ExcChannel Model.CableNeuron5.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths_ver93,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths_ver94,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_NSPNeuronBio2,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_NSPNeuronBio2_syns,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_short_dx,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel Model.CableNeuron3.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_ver101_Nd,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_ver101_Nd_matching,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_ver101_Nsyn,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronParametersTest,completed with diagnostic,Model.CableNeuron2.Soma1.ExcChannel Model.CableNeuron4.Soma1.ExcChannel Model.CableNeuron5.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\LIF-Neuron,exited,
+Complete registry,0,Configs\Users\a.demcheva\01_MotionControl_Test\MotionControl_Test,exited,
+Complete registry,0,Configs\Users\a.demcheva\03_MultiPositionControl_SimpleTest,exited,
+Complete registry,0,Configs\Users\a.demcheva\04_MultiPositionControl_SoloModeTest,exited,
+Complete registry,0,Configs\Users\a.demcheva\07_MultiPositionControl_Feedbacks_PostInp-PostInp,exited,
+Complete registry,0,Configs\Users\a.demcheva\08_MultiPositionControl_Tresholds+Normalization,exited,
+Complete registry,0,Configs\Users\a.demcheva\09_TrajectoryElement_SimpleTest,exited,
+Complete registry,0,Configs\Users\a.demcheva\10_MazeMemory_HandmadeScheme,exited,
+Complete registry,0,Configs\Users\a.demcheva\11_MazeMemory_BlockDebugging,exited,
+Complete registry,0,Configs\Users\a.demcheva\12_MazeMemory_HandmadeExperiment,exited,
+Complete registry,0,Configs\Users\a.demcheva\12_MazeMemory_HandmadeExperiment_sec_alg,exited,
+Complete registry,0,Configs\Users\a.demcheva\13_MazeMemory_HandmadeExperiment_first_alg,exited,
+Complete registry,0,Configs\Users\Alexab\SpikingNeuron,exited,
+Complete registry,0,Configs\Users\Boiko\ChannelTs0.00001,exited,
+Complete registry,0,Configs\Users\Boiko\ChannelTs0.0005,exited,
+Complete registry,0,Configs\Users\Boiko\SynapseTs0.00001,exited,
+Complete registry,0,Configs\Users\Boiko\SynapseTs0.0005,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\32_pic1,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\33_pic1314_scheme,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\AndSample,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\Ivan_VKR_3-2_8,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\Ivan_VKR_3-2_9,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\NotSample,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\OrSample,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\23ab2,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_12,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_13,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_21,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_22,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_23ab,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_25,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_4,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8_renamed,exited,
+Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_13,exited,
+Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_21,exited,
+Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_4,exited,
