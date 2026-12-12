@@ -1,0 +1,32 @@
+{
+  "kind": "axone_P8_linked821",
+  "node": "AQUA3060",
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "compiler_allowed": false,
+  "Native_allowed": false,
+  "scientific_TrainCal_allowed": false,
+  "namespace": "9a962f2c64ec4a2a5f34debbfde1c674d0b18f134dc0b859b21efaea3c626b5d",
+  "build_files": [
+    "8ac5283a416648e4d39ced8a7f1656a96105c4173a2209016316dfb2e9ccec49",
+    "f28fe6be066d194b08a18b504089b36ffe182c37d5f0810decb5c008f445c7e5",
+    "93d1d0fb3f239800325babf67f56f3a13e8a52e0013685ebdb17eb2d79634d23"
+  ],
+  "exe": "448067b4f950ffb41ebe3f66afdb1ff158c010c0a3a5d403e0e7743c886a1cee",
+  "ninja": "45f47fa632e0b662659c366875c23bb4a19d996a2d65aaeaf0bd397edb5b2bc6",
+  "verification": "be0a010a4f4a8a740c37fda64acf4d6b297785178c4174a134de4a0d0f6fd2d6",
+  "owner": "bd905743632b7f3e18651d51fb41f39ba5f91b4214644e2548dae2dbc35cf3d1",
+  "evidence": [
+    "verification.json",
+    "owner.json",
+    "outer-membership-query.json",
+    "owned-job/limits-after.json",
+    "owned-job/limits-before-exec.json",
+    "owned-job/owned-process.json",
+    "owned-job/request.json",
+    "owned-job/result.json"
+  ]
+}
