@@ -1,0 +1,69 @@
+{
+  "Test_launched": false,
+  "calibration_success": 0,
+  "census_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 130439,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/01/01e30118453d295bb060eec266bf22ee8d037f8010e01b20c3b469d156472b10",
+    "schema_version": 3,
+    "sha256": "01e30118453d295bb060eec266bf22ee8d037f8010e01b20c3b469d156472b10",
+    "study_id": "dendr-timelearner2"
+  },
+  "closed_Cal": 74,
+  "exact_Train_object_joins_verified": true,
+  "full_scientific_DATA_reaudited_here": false,
+  "goal_complete": false,
+  "groups": [
+    {
+      "calibration_success": 0,
+      "closed_Cal": 20,
+      "physical_windows": 340,
+      "span_ms": 25,
+      "threshold_proposal_statuses": {
+        "nonseparable": 20
+      }
+    },
+    {
+      "calibration_success": 0,
+      "closed_Cal": 16,
+      "physical_windows": 272,
+      "span_ms": 50,
+      "threshold_proposal_statuses": {
+        "nonseparable": 16
+      }
+    },
+    {
+      "calibration_success": 0,
+      "closed_Cal": 16,
+      "physical_windows": 272,
+      "span_ms": 100,
+      "threshold_proposal_statuses": {
+        "nonseparable": 16
+      }
+    },
+    {
+      "calibration_success": 0,
+      "closed_Cal": 13,
+      "physical_windows": 221,
+      "span_ms": 200,
+      "threshold_proposal_statuses": {
+        "nonseparable": 13
+      }
+    },
+    {
+      "calibration_success": 0,
+      "closed_Cal": 9,
+      "physical_windows": 153,
+      "span_ms": 480,
+      "threshold_proposal_statuses": {
+        "nonseparable": 9
+      }
+    }
+  ],
+  "kind": "dendr_timelearner2_closed_Cal_compact_census",
+  "native_model_calls": 0,
+  "objects_verified_on_both_storages": true,
+  "schema_version": 1,
+  "scientific_Train_calls": 0
+}

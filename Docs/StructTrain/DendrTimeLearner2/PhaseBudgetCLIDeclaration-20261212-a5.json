@@ -1,0 +1,64 @@
+{
+  "F60_20000_qualified": false,
+  "actual_engineering_Train_CLI_calls_at_launch": 0,
+  "candidate_profile_admitted": false,
+  "cases": [
+    {
+      "F60_required": false,
+      "base_job": "partial-classic25-f20000-base.json",
+      "case_id": "partial-classic25-f20000",
+      "expected_reference_complete": false,
+      "internal_search_seconds": 0.1,
+      "job": "partial-classic25-f20000-job.json",
+      "maximum_engineering_Train_CLI_calls": 1,
+      "outer_train_seconds": 900,
+      "production_cold_import_required": true,
+      "scientific_Train_calls": 0
+    },
+    {
+      "F60_required": true,
+      "base_job": "search-branch480-f2000-base.json",
+      "case_id": "search-branch480-f2000",
+      "expected_reference_complete": true,
+      "internal_search_seconds": 600.0,
+      "job": "search-branch480-f2000-job.json",
+      "maximum_engineering_Train_CLI_calls": 1,
+      "outer_train_seconds": 1800,
+      "production_cold_import_required": true,
+      "scientific_Train_calls": 0
+    }
+  ],
+  "full_581_join_required": true,
+  "goal_complete": false,
+  "job_id": "phase-budget-cli-20261212-a5",
+  "kind": "dendr_timelearner2_phase_budget_CLI_qualification",
+  "launch": {
+    "handle": {
+      "ActiveState": "active",
+      "InvocationID": "da1204c709aa4a20b5118b5b89ae42ab",
+      "MainPID": "4102008"
+    },
+    "launch": "Running as unit: dendr-timelearner2-phase-budget-cli-20261212-a5.service; invocation ID: da1204c709aa4a20b5118b5b89ae42ab\n",
+    "scientific_Train_calls": 0,
+    "unit": "dendr-timelearner2-phase-budget-cli-20261212-a5.service"
+  },
+  "maximum_F60_CLI_calls": 1,
+  "maximum_cold_export_CLI_calls": 2,
+  "maximum_engineering_Train_CLI_calls": 2,
+  "maximum_valid_export_qualified": false,
+  "new_runtime_admitted": false,
+  "request_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 50125,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/b2/b2b1e4bba819aaa8a88786f860cde46e31507b1d37b21df3ea0daf81deed537e",
+    "schema_version": 3,
+    "sha256": "b2b1e4bba819aaa8a88786f860cde46e31507b1d37b21df3ea0daf81deed537e",
+    "study_id": "dendr-timelearner2"
+  },
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "source_Pulse_commit": "dcd444b9bfdfb790bd75e834fb948f44f416f4d5",
+  "source_root_commit": "3b2efac4dbb7cd66228b361a23b1da05a6ea590c",
+  "technical_retry_slots_consumed": 0
+}

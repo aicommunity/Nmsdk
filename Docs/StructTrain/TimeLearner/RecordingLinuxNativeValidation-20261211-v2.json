@@ -1,0 +1,358 @@
+{
+  "kind": "recording_validation_receipt",
+  "schema_version": 1,
+  "job_id": "Recording-LinuxNative-20261211-f2",
+  "scope": "Actual Release Linux native recording and storage regressions, including raw recognition digest",
+  "terminal": {
+    "execution": "completed",
+    "testsRun": 32,
+    "all_native_processes_closed": true,
+    "full_R1_R4_acceptance": false,
+    "scientific_verdict": null
+  },
+  "details": {
+    "testsRun": 32,
+    "skipped": 0,
+    "failures": 0,
+    "test_ids": [
+      {
+        "suite": "NativeRecordingController",
+        "name": "ChangesAndResetUseActualClockWithoutDuplicateTickEvents",
+        "status": "run",
+        "result": "completed",
+        "time": "0.002",
+        "timestamp": "2026-12-11T05:35:20.135",
+        "classname": "NativeRecordingController"
+      },
+      {
+        "suite": "NativeRecordingDocuments",
+        "name": "JobEnvelopeAndSnapshotsShareExactModelObjects",
+        "status": "run",
+        "result": "completed",
+        "time": "0.027",
+        "timestamp": "2026-12-11T05:35:20.137",
+        "classname": "NativeRecordingDocuments"
+      },
+      {
+        "suite": "NativeRecordingCapture",
+        "name": "PreTextDigestPreservesAllBinary64BitsAndTrialOrder",
+        "status": "run",
+        "result": "completed",
+        "time": "0",
+        "timestamp": "2026-12-11T05:35:20.164",
+        "classname": "NativeRecordingCapture"
+      },
+      {
+        "suite": "NativeRecordingCapture",
+        "name": "RecognitionVectorAndStreamDigestPreserveRawBitsAndHistories",
+        "status": "run",
+        "result": "completed",
+        "time": "0",
+        "timestamp": "2026-12-11T05:35:20.164",
+        "classname": "NativeRecordingCapture"
+      },
+      {
+        "suite": "NativeRecordingStatistic",
+        "name": "SharedDoubleIntShapeResetAndFailureBoundary",
+        "status": "run",
+        "result": "completed",
+        "time": "2.09",
+        "timestamp": "2026-12-11T05:35:20.165",
+        "classname": "NativeRecordingStatistic"
+      },
+      {
+        "suite": "NativeRecordingStatistic",
+        "name": "StandaloneSessionsCloseAfterReset",
+        "status": "run",
+        "result": "completed",
+        "time": "0.004",
+        "timestamp": "2026-12-11T05:35:22.255",
+        "classname": "NativeRecordingStatistic"
+      },
+      {
+        "suite": "NativeRecordingDiagnostics",
+        "name": "QuotasPreserveRequiredGraphRecordingAndRejectMissingAddress",
+        "status": "run",
+        "result": "completed",
+        "time": "0.013",
+        "timestamp": "2026-12-11T05:35:22.259",
+        "classname": "NativeRecordingDiagnostics"
+      },
+      {
+        "suite": "NativeRecordingProofs",
+        "name": "CompactMatrixRejectsMissingChangedAndWritableSources",
+        "status": "run",
+        "result": "completed",
+        "time": "0.002",
+        "timestamp": "2026-12-11T05:35:22.273",
+        "classname": "NativeRecordingProofs"
+      },
+      {
+        "suite": "NativeRecordingCalibration",
+        "name": "VectorAndBoundReaderHaveSameAssessments",
+        "status": "run",
+        "result": "completed",
+        "time": "0.005",
+        "timestamp": "2026-12-11T05:35:22.275",
+        "classname": "NativeRecordingCalibration"
+      },
+      {
+        "suite": "NativeRecordingLifecycle",
+        "name": "DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+        "status": "run",
+        "result": "completed",
+        "time": "0",
+        "timestamp": "2026-12-11T05:35:22.281",
+        "classname": "NativeRecordingLifecycle"
+      },
+      {
+        "suite": "NativeTrainingService",
+        "name": "ExactAutoCompletionResetWarmRestartAndRetarget",
+        "status": "run",
+        "result": "completed",
+        "time": "18.396",
+        "timestamp": "2026-12-11T05:35:22.281",
+        "classname": "NativeTrainingService"
+      },
+      {
+        "suite": "NativeTrainingService",
+        "name": "ClassicExternalStopPreservesCensoredEvidence",
+        "status": "run",
+        "result": "completed",
+        "time": "0.328",
+        "timestamp": "2026-12-11T05:35:40.677",
+        "classname": "NativeTrainingService"
+      },
+      {
+        "suite": "NativeTrainingService",
+        "name": "BranchExternalStopPreservesCensoredEvidence",
+        "status": "run",
+        "result": "completed",
+        "time": "0.264",
+        "timestamp": "2026-12-11T05:35:41.006",
+        "classname": "NativeTrainingService"
+      },
+      {
+        "suite": "NativeTrainingService",
+        "name": "ModelTimeBudgetCannotManufactureConvergence",
+        "status": "run",
+        "result": "completed",
+        "time": "0.225",
+        "timestamp": "2026-12-11T05:35:41.270",
+        "classname": "NativeTrainingService"
+      },
+      {
+        "suite": "NativeTrainingService",
+        "name": "DeclaredPatternHashMustMatchTheActualNativeDataset",
+        "status": "run",
+        "result": "completed",
+        "time": "0.165",
+        "timestamp": "2026-12-11T05:35:41.496",
+        "classname": "NativeTrainingService"
+      },
+      {
+        "suite": "NativeTrainingService",
+        "name": "ClassicObserverDetectsTinyExternalPhysicsChange",
+        "status": "run",
+        "result": "completed",
+        "time": "0.303",
+        "timestamp": "2026-12-11T05:35:41.661",
+        "classname": "NativeTrainingService"
+      },
+      {
+        "suite": "NativeTrainingService",
+        "name": "BranchObserverDetectsTinyExternalPhysicsChange",
+        "status": "run",
+        "result": "completed",
+        "time": "0.256",
+        "timestamp": "2026-12-11T05:35:41.965",
+        "classname": "NativeTrainingService"
+      },
+      {
+        "suite": "NativePostTuneOwnerPolicy",
+        "name": "ClassicN0_2000",
+        "status": "run",
+        "result": "completed",
+        "time": "15.569",
+        "timestamp": "2026-12-11T05:35:42.222",
+        "classname": "NativePostTuneOwnerPolicy"
+      },
+      {
+        "suite": "NativePostTuneOwnerPolicy",
+        "name": "BranchN0_2000",
+        "status": "run",
+        "result": "completed",
+        "time": "12.333",
+        "timestamp": "2026-12-11T05:35:57.792",
+        "classname": "NativePostTuneOwnerPolicy"
+      },
+      {
+        "suite": "NativePostTuneOwnerPolicy",
+        "name": "ClassicN1_2000",
+        "status": "run",
+        "result": "completed",
+        "time": "16.056",
+        "timestamp": "2026-12-11T05:36:10.125",
+        "classname": "NativePostTuneOwnerPolicy"
+      },
+      {
+        "suite": "NativePostTuneOwnerPolicy",
+        "name": "BranchN1_2000",
+        "status": "run",
+        "result": "completed",
+        "time": "12.494",
+        "timestamp": "2026-12-11T05:36:26.182",
+        "classname": "NativePostTuneOwnerPolicy"
+      },
+      {
+        "suite": "NativePostTuneOwnerPolicy",
+        "name": "EquivalentCertificateCannotHideChangedReferenceProvenance",
+        "status": "run",
+        "result": "completed",
+        "time": "12.104",
+        "timestamp": "2026-12-11T05:36:38.676",
+        "classname": "NativePostTuneOwnerPolicy"
+      },
+      {
+        "suite": "NativeWallSchedule",
+        "name": "ClassicObservationSinkChange",
+        "status": "run",
+        "result": "completed",
+        "time": "2.158",
+        "timestamp": "2026-12-11T05:36:50.781",
+        "classname": "NativeWallSchedule"
+      },
+      {
+        "suite": "NativeWallSchedule",
+        "name": "BranchObservationSinkChange",
+        "status": "run",
+        "result": "completed",
+        "time": "1.627",
+        "timestamp": "2026-12-11T05:36:52.940",
+        "classname": "NativeWallSchedule"
+      },
+      {
+        "suite": "NativeTrainingTermination",
+        "name": "ClassicN0SweepBudgetBoundary",
+        "status": "run",
+        "result": "completed",
+        "time": "19.308",
+        "timestamp": "2026-12-11T05:36:54.567",
+        "classname": "NativeTrainingTermination"
+      },
+      {
+        "suite": "NativeTrainingTermination",
+        "name": "ClassicN1SweepBudgetBoundary",
+        "status": "run",
+        "result": "completed",
+        "time": "19.32",
+        "timestamp": "2026-12-11T05:37:13.876",
+        "classname": "NativeTrainingTermination"
+      },
+      {
+        "suite": "NativeTrainingTermination",
+        "name": "BranchN0SweepBudgetBoundary",
+        "status": "run",
+        "result": "completed",
+        "time": "14.628",
+        "timestamp": "2026-12-11T05:37:33.196",
+        "classname": "NativeTrainingTermination"
+      },
+      {
+        "suite": "NativeTrainingTermination",
+        "name": "BranchN1SweepBudgetBoundary",
+        "status": "run",
+        "result": "completed",
+        "time": "15.141",
+        "timestamp": "2026-12-11T05:37:47.825",
+        "classname": "NativeTrainingTermination"
+      },
+      {
+        "suite": "SingleRate/NativeArchive",
+        "name": "FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+        "value_param": "2000",
+        "status": "run",
+        "result": "completed",
+        "time": "3.393",
+        "timestamp": "2026-12-11T05:38:02.968",
+        "classname": "SingleRate/NativeArchive"
+      },
+      {
+        "suite": "SingleRate/NativeArchive",
+        "name": "FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1",
+        "value_param": "20000",
+        "status": "run",
+        "result": "completed",
+        "time": "18.561",
+        "timestamp": "2026-12-11T05:38:06.361",
+        "classname": "SingleRate/NativeArchive"
+      },
+      {
+        "suite": "SingleRate/NativeArchive",
+        "name": "PackedTransportPreservesNativeGraphAndWaveform/0",
+        "value_param": "2000",
+        "status": "run",
+        "result": "completed",
+        "time": "3.283",
+        "timestamp": "2026-12-11T05:38:24.922",
+        "classname": "SingleRate/NativeArchive"
+      },
+      {
+        "suite": "SingleRate/NativeArchive",
+        "name": "PackedTransportPreservesNativeGraphAndWaveform/1",
+        "value_param": "20000",
+        "status": "run",
+        "result": "completed",
+        "time": "18.564",
+        "timestamp": "2026-12-11T05:38:28.206",
+        "classname": "SingleRate/NativeArchive"
+      }
+    ],
+    "root_commit": "90a8b7e9eec3d99b305c2dac089c34bf5560a30d",
+    "pulselib_commit": "c7a376cf056bcd15eb2bafb8b0bc2eff05300c55"
+  },
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "evidence": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\linux-native-a2-readback\\closure-and-reservation.json",
+      "bytes": 2659,
+      "sha256": "1a3026c341757868cb3993cca7504779454c24eb3636bb6d621126743962d523"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\linux-native-a2-readback\\command.json",
+      "bytes": 2368,
+      "sha256": "acf0a5c9f7b787196e2e2e4da8e4142a218fb687c09222e15fe0443d02e6a14e"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\linux-native-a2-readback\\inventory.json",
+      "bytes": 176,
+      "sha256": "83d8b4dcaf6ee0a0f869148672b2013fb777db908d182afbf7907313fb0d1d3d"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\linux-native-a2-readback\\native.xml",
+      "bytes": 8289,
+      "sha256": "ac73d5a028d72595ae3c77a5af9de4f8c9dd706cfdd5c25a6a4d1bfeaf32f21c"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\linux-native-a2-readback\\process-result.json",
+      "bytes": 1822,
+      "sha256": "b2b82266f0755854a239ec51fb2c054cd356ba0752cc19486129c4002b0f4292"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\linux-native-a2-readback\\reservation.json",
+      "bytes": 1397,
+      "sha256": "8a0f651c6e291a8535dcb2ffbd372e099756b23434bad92368cab26c6a7c2b3e"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\linux-native-a2-readback\\runtime.json",
+      "bytes": 13330,
+      "sha256": "2d55f08a9c8472d38029f632d72107417de51f4b2f5eeb9d5655db9fb13b3ddd"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\linux-native-a2-readback\\terminal.json",
+      "bytes": 152,
+      "sha256": "fb69ec48d529daa17667a1d19346bcbda51d2df86edf3911518bf7a91b56724c"
+    }
+  ]
+}

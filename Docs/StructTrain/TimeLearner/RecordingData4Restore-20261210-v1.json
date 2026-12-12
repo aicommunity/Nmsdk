@@ -1,0 +1,95 @@
+{
+  "kind": "nmsdk_recording_Data4_restoration_validation",
+  "schema_version": 1,
+  "archive_references": {
+    "primary.tar.xz": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/91/91b1f674b82206b606b0e51dab3eaa75ce7f2d14081c022f001e05a713868055",
+      "sha256": "91b1f674b82206b606b0e51dab3eaa75ce7f2d14081c022f001e05a713868055",
+      "bytes": 703976
+    },
+    "bundle.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/33/3328dba3229f97a6a8169c1d16a32fccad69d328dcaa8fc7f3d6ef971a29380b",
+      "sha256": "3328dba3229f97a6a8169c1d16a32fccad69d328dcaa8fc7f3d6ef971a29380b",
+      "bytes": 88699
+    },
+    "result.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/f7/f7cd513980a89d5187c0f7c0569c94c5ce42d5556dc4514390f46ad2482c2c5a",
+      "sha256": "f7cd513980a89d5187c0f7c0569c94c5ce42d5556dc4514390f46ad2482c2c5a",
+      "bytes": 876
+    }
+  },
+  "restore": {
+    "kind": "timelearner_native_bundle_restoration",
+    "schema_version": 1,
+    "archive_sha256": "91b1f674b82206b606b0e51dab3eaa75ce7f2d14081c022f001e05a713868055",
+    "archive_members_verified": 529,
+    "retained_regular_files": 529,
+    "compatibility": "retain-regular-glog-aliases-v1",
+    "omitted_redundant_aliases": [],
+    "source_archive_modified": false,
+    "native_execution_attested": false,
+    "scientific_verdict": null,
+    "filesystem_links_restored": 0,
+    "original_absolute_link_targets_translated": 0,
+    "original_link_records_preserved": false,
+    "external_objects_materialized": 0,
+    "external_materialized_bytes": 0,
+    "directory_links_restored": 0,
+    "directory_links_not_restored": 0
+  },
+  "worker": "10.245.1.4",
+  "worker_closed": true,
+  "leases_released": true,
+  "remote_plot_failure_preserved": "plotting_runtime_unavailable:No module named 'matplotlib'",
+  "plotting_runtime": {
+    "python": "3.13.7",
+    "python_executable": "C:\\Users\\Bakhshiev\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "matplotlib": "3.10.6",
+    "pillow": "11.3.0"
+  },
+  "source_commit": "a3f3846256f80c24d0e1cc28af4a3ba8805c5a83",
+  "trials": 88,
+  "samples": 29646,
+  "scorers_equal": true,
+  "plots": [
+    {
+      "ordinal": 1,
+      "topology": "Classic",
+      "result": {
+        "kind": "timelearner_native_probe_visual_report",
+        "status": "diagnostic",
+        "soma_count": 2,
+        "files": 40,
+        "scientific_verdict": null,
+        "primary_trace": "trace.nmrec"
+      },
+      "pngs": 12
+    },
+    {
+      "ordinal": 34,
+      "topology": "Branch",
+      "result": {
+        "kind": "timelearner_native_probe_visual_report",
+        "status": "diagnostic",
+        "soma_count": 1,
+        "files": 22,
+        "scientific_verdict": null,
+        "primary_trace": "trace.nmrec"
+      },
+      "pngs": 6
+    }
+  ],
+  "render_only_recovery": true,
+  "native_execution": false,
+  "large_historical_corpus": false,
+  "scientific_verdict": null
+}

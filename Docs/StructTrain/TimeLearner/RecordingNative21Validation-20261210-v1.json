@@ -1,0 +1,104 @@
+{
+  "kind": "nmsdk_recording_native_validation_receipt",
+  "schema_version": 1,
+  "worker": "10.245.1.17",
+  "SDK_attempt": "Recording-SDK-20261210-a2",
+  "gate_attempt": "Recording-Native21-20261210-a1",
+  "source_closure": {
+    "root": {
+      "head": "86fca1b3f0f020d680f848cfc206e33c48ea8fc3",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "24f829d40ea50b6eb660fa1fb69afd7834f700d1",
+      "head": "24f829d40ea50b6eb660fa1fb69afd7834f700d1",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "head": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "b0b1903ed38619c347b546ffbc01f065eb52246c",
+      "head": "b0b1903ed38619c347b546ffbc01f065eb52246c",
+      "status": ""
+    }
+  },
+  "testsRun": 21,
+  "test_ids": [
+    "NativeRecordingLifecycle.DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+    "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+    "NativeTrainingService.ClassicExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.BranchExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.ModelTimeBudgetCannotManufactureConvergence",
+    "NativeTrainingService.DeclaredPatternHashMustMatchTheActualNativeDataset",
+    "NativeTrainingService.ClassicObserverDetectsTinyExternalPhysicsChange",
+    "NativeTrainingService.BranchObserverDetectsTinyExternalPhysicsChange",
+    "NativePostTuneOwnerPolicy.ClassicN0_2000",
+    "NativePostTuneOwnerPolicy.BranchN0_2000",
+    "NativePostTuneOwnerPolicy.ClassicN1_2000",
+    "NativePostTuneOwnerPolicy.BranchN1_2000",
+    "NativePostTuneOwnerPolicy.EquivalentCertificateCannotHideChangedReferenceProvenance",
+    "NativeWallSchedule.ClassicObservationSinkChange",
+    "NativeWallSchedule.BranchObservationSinkChange",
+    "NativeTrainingTermination.ClassicN0SweepBudgetBoundary",
+    "NativeTrainingTermination.ClassicN1SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN0SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN1SweepBudgetBoundary",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "junit_sha256": "1cbb54b436cffd7cd8c84d658f04f4bb5120acefc12418eb9c36b266bb1d886d",
+  "gate_result": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "assertion_status": "passed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 21,
+      "observed": 21,
+      "failed_test_ids": [],
+      "assertion_status": "passed",
+      "sha256": "1cbb54b436cffd7cd8c84d658f04f4bb5120acefc12418eb9c36b266bb1d886d"
+    },
+    "scientific_verdict": null
+  },
+  "closed": true,
+  "stderr": {
+    "sha256": "c52d3247e4d13ac6767d781f8bbd4f2001fc252f2748f34cd08dec33022f1f81",
+    "bytes": 364,
+    "review": "Two PulseLibTestRuntime executable/ini/work-directory identification lines; no failure diagnostics."
+  },
+  "includes_recording18": true,
+  "includes_deferred_reference_regression": true,
+  "includes_factored_native_roundtrip": true,
+  "includes_packed_schema2": false,
+  "scientific_verdict": null,
+  "full_R1_R4_acceptance": false
+}

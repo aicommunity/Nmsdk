@@ -1,0 +1,109 @@
+{
+  "kind": "nmsdk_recording_release_source_qualification",
+  "schema_version": 1,
+  "candidate_root_commit": "7d739a1cf24a1db415ccec029ae3e4539916bd7a",
+  "native_sdk_root_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "repositories": [
+    {
+      "repository": "root",
+      "built_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "candidate_commit": "7d739a1cf24a1db415ccec029ae3e4539916bd7a",
+      "all_non_documentation_non_python_non_gitlink_blobs_identical": true,
+      "unchanged_blobs": 88607,
+      "blob_inventory_sha256": "8ec730617dc5c46160f7ca1422107e9bb018039e189e0bd6e80afa1c61ea377a"
+    },
+    {
+      "repository": "Bin",
+      "built_commit": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "candidate_commit": "25df245775310b8f064950287396721554351799",
+      "tree": "ca91ef34049d4d38ab674d564b07f52948a79d87",
+      "entire_tree_identical": true
+    },
+    {
+      "repository": "Libraries/Nmsdk-MotionControlLib",
+      "built_commit": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "candidate_commit": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "identical_commit": true
+    },
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "built_commit": "03a8821200006dc2c2a98766c9897f3b00d154be",
+      "candidate_commit": "6f35ea1090ad1b22b971bded0bfe4455dd3c9d82",
+      "tree": "f017d734958562f165c4c919692ebacefdadcc41",
+      "entire_tree_identical": true
+    },
+    {
+      "repository": "Libraries/Rdk-BasicLib",
+      "built_commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "candidate_commit": "767495af87dd35ca8e856b8b4f5b9f7fa053b11f",
+      "tree": "b25929fb84756f610170a92bde11ccf89f70deed",
+      "entire_tree_identical": true
+    },
+    {
+      "repository": "Libraries/Rdk-CvBasicLib",
+      "built_commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "candidate_commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "identical_commit": true
+    },
+    {
+      "repository": "Libraries/Rdk-HardwareLib",
+      "built_commit": "de40b008e990105856726e01230dde19f42a90a9",
+      "candidate_commit": "de40b008e990105856726e01230dde19f42a90a9",
+      "identical_commit": true
+    },
+    {
+      "repository": "Rdk",
+      "built_commit": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+      "candidate_commit": "c24627e3d0574004c7c917225c4799a6ce0b08f9",
+      "tree": "3df7983cff9d236cd314c3f8cc55a6cf7e458a8c",
+      "entire_tree_identical": true
+    }
+  ],
+  "changed_python": [
+    {
+      "path": "Scripts/StructTrain/TimeLearner/contained_runner.py",
+      "tested_commit": "c67660530c214c26a46163673f9e72c5e09000df",
+      "git_blob": "e039e10be940bcbf0a8d4c9fdce102805fef29ec"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/tests/test_contained_runner.py",
+      "tested_commit": "c67660530c214c26a46163673f9e72c5e09000df",
+      "git_blob": "10eaabd64a2cad813937fd471f21cca1ffa029cb"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/recording_prepare.py",
+      "tested_commit": "5ea2e461698748718435e66be463e1d0e8107fe6",
+      "git_blob": "0fff63839890fe0abf54f8fd7180b462b5ae1b2d"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/tests/test_prepare_native_matrix.py",
+      "tested_commit": "5ea2e461698748718435e66be463e1d0e8107fe6",
+      "git_blob": "fe51078490c8da810a6577152b0c46682e8518f5"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/tests/test_artifact_ref.py",
+      "tested_commit": "5ea2e461698748718435e66be463e1d0e8107fe6",
+      "git_blob": "6320f599881cace038df5ce4176d051747dffff7"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/artifact_ref.py",
+      "tested_commit": "5ea2e461698748718435e66be463e1d0e8107fe6",
+      "git_blob": "c528e47bbaa23c9367d45e91e7cd5560b3643378"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/stock_failure_reports.py",
+      "tested_commit": "7e6929ade6ef8c65255c3040b4257432da90af6d",
+      "git_blob": "667987cda523820c929841eec8de051f03a6cc46"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/tests/test_stock_failure_reports.py",
+      "tested_commit": "7e6929ade6ef8c65255c3040b4257432da90af6d",
+      "git_blob": "285142afdd31c36634e0d6b191df4a95c4d74ab5"
+    }
+  ],
+  "scope": "Complete Git tree equality for child repositories and every other root production/build blob; changed Python bound individually to actual qualification commits",
+  "new_build_or_test_run": false,
+  "testsRun": 0,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

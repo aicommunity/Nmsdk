@@ -1,0 +1,39 @@
+{
+  "kind": "recording_project_history_validation",
+  "schema_version": 1,
+  "execution": "completed",
+  "testsRun": 1,
+  "test_ids": [
+    "ProjectHistory.ThreeLogicalSavePointsSurviveExactContentDeduplication"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "logical_files": 10,
+  "unique_content_files": 6,
+  "all_original_bytes_preserved": true,
+  "all_logical_save_points_preserved": true,
+  "history_attributes_preserved": true,
+  "changed_states_not_deduplicated": true,
+  "source_files_deleted": 0,
+  "scope": "Closed save-point trees exercising production R0 create/restore. Does not execute GUI UApplication::SaveProject.",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "job_id": "Recording-ProjectHistory-20261211-a1",
+  "source_commit": "7e6929ade6ef8c65255c3040b4257432da90af6d",
+  "all_processes_closed": true,
+  "evidence_files": {
+    "validation.json": {
+      "bytes": 731,
+      "sha256": "94b74be92485bfcac736edda60a45ea8088b9c9ea5aebbeacd2ba237e07c69c2"
+    },
+    "process-result.json": {
+      "bytes": 697,
+      "sha256": "cbbd44ab5f1186b97d3cfe74bfc7e6445f4518b71dabceed348d51e0d66b97b9"
+    },
+    "terminal.json": {
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    }
+  }
+}

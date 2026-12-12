@@ -1,0 +1,56 @@
+{
+  "Native_probe_launched": false,
+  "all216_gates_required": true,
+  "archive_references": {
+    "launch": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 429,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/57/57e4197a96d1e0c712415c2e9a7bd1ed27c7925de180292a35fe142bba29ea5d",
+      "schema_version": 3,
+      "sha256": "57e4197a96d1e0c712415c2e9a7bd1ed27c7925de180292a35fe142bba29ea5d",
+      "study_id": "dendr-timelearner2"
+    },
+    "predecessor-closure": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2388,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/bb/bbe0babf050c96a637fc37a31cf6f09f241b4e255a2bf1a17e650e82b3d496a2",
+      "schema_version": 3,
+      "sha256": "bbe0babf050c96a637fc37a31cf6f09f241b4e255a2bf1a17e650e82b3d496a2",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "frames_per_trial": 30001,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_passive_history_controller_live",
+  "launch": {
+    "launch_stderr": "Running as unit: dendr-timelearner2-raw-history-memory-20261211-a3.service; invocation ID: 8b4a7877fd3347249ebf8d9658799b14\n",
+    "launch_stdout": "",
+    "readback": {
+      "ActiveState": "active",
+      "InvocationID": "8b4a7877fd3347249ebf8d9658799b14",
+      "MainPID": "2129766",
+      "MemoryMax": "4294967296",
+      "MemorySwapMax": "0"
+    },
+    "scientific_Train_calls": 0,
+    "unit": "dendr-timelearner2-raw-history-memory-20261211-a3.service"
+  },
+  "local_disk_bytes": 25769803776,
+  "main_memory_bytes": 17179869184,
+  "maximum_admission_wait_seconds": 1800,
+  "maximum_dependency_wait_seconds": 150000,
+  "maximum_frames": 61442048,
+  "native_memory_bytes": 12884901888,
+  "new_runtime_admitted": false,
+  "parent_memory_bytes": 4294967296,
+  "passive_trial_counts": [
+    256,
+    2048
+  ],
+  "predecessor_execution": "dependency_refusal_before_reservation_compiler_or_probe",
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "valid_training_archive": false
+}

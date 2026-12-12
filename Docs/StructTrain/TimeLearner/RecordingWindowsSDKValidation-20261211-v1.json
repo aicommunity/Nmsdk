@@ -1,0 +1,191 @@
+{
+  "kind": "recording_windows_sdk_admission",
+  "schema_version": 1,
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "7f272b26b615ae391653c87846c33936103379a9"
+    },
+    {
+      "relative": "Bin",
+      "commit": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116"
+    },
+    {
+      "relative": "Libraries/Nmsdk-MotionControlLib",
+      "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "8362d6b8197bb8d28c619c2248dc3da40e765efd"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    },
+    {
+      "relative": "Libraries/Rdk-HardwareLib",
+      "commit": "de40b008e990105856726e01230dde19f42a90a9"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "82e296a345fe856b3cdbacbd697512762d4df0e8"
+    }
+  ],
+  "verification": {
+    "kind": "recording_windows_sdk_post_build_verification",
+    "schema_version": 1,
+    "execution": "completed",
+    "full_sdk_built": true,
+    "source_build_attempt": "Recording-WindowsSDK-20261211-a8",
+    "source_commit": "7f272b26b615ae391653c87846c33936103379a9",
+    "source_closure": {
+      "root": {
+        "head": "7f272b26b615ae391653c87846c33936103379a9",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+        "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "8362d6b8197bb8d28c619c2248dc3da40e765efd",
+        "head": "8362d6b8197bb8d28c619c2248dc3da40e765efd",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+        "head": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+        "head": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+        "status": ""
+      }
+    },
+    "original_attempt_execution": "failed",
+    "original_failure": "controller variable dependencies shadowed by link dependency list after successful compilation",
+    "build_processes_closed": true,
+    "source_namespace_unchanged": true,
+    "dependencies_unchanged": true,
+    "compiler_tools_unchanged": true,
+    "normal_release_O2": true,
+    "executables": {
+      "NeuroModelerConsole.exe": {
+        "path": "C:\\nmrec-windows\\sdk-a8\\runtime\\NeuroModelerConsole.exe",
+        "sha256": "d017c5903fc64ecf5b3396f1b7abb8ba90ac51f12f100a5a93fd18605cd7605d",
+        "size": 13315072
+      },
+      "Test_PulseLib_StorageComponents.exe": {
+        "path": "C:\\nmrec-windows\\sdk-a8\\runtime\\Test_PulseLib_StorageComponents.exe",
+        "sha256": "6d3d551cb75a2bb41f2e982f899dbd8d9125c02860af6351ed6557cf3a0821ad",
+        "size": 29149184
+      }
+    },
+    "testsRun": 0,
+    "scope": "independent read-only completion of failed controller postconditions; no rebuild or native tests",
+    "full_R1_R4_acceptance": false,
+    "scientific_verdict": null
+  },
+  "verification_process": {
+    "kind": "timelearner_windows_process_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "reason": "exit_zero",
+    "returncode": 0,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "descendants_at_main_exit": [],
+    "all_processes_closed": true,
+    "cooperative_capture": "not_requested",
+    "runtime_provenance": "loaded_files_captured",
+    "observed_module_files": 33,
+    "wall_seconds": 187.54768729995703,
+    "child_resumed": true,
+    "job_name": "Local\\TimeLearner-95e71ea3-84fb-473d-9374-0434c00d61fd"
+  },
+  "original_build_control_execution": "failed",
+  "compile_and_link_execution": "completed",
+  "original_control_failure": "dependency inventory variable shadowed by link dependencies list after compilation",
+  "admission_execution": "completed",
+  "testsRun": 0,
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\sdk-a8\\readback\\terminal.json",
+      "bytes": 200,
+      "sha256": "035ded9fa5be2c20bbd46dc05b2f8164f69a01432fedfe10280131cfba31a098"
+    },
+    {
+      "path": "C:\\nmrec-windows\\sdk-a8\\readback\\build-result.json",
+      "bytes": 678,
+      "sha256": "b2e96fc4230cf8a727b8ed70093a2ba657d5fd7dbdc5d9e6ae3abf94e8e23cec"
+    },
+    {
+      "path": "C:\\nmrec-windows\\sdk-a8\\readback\\dependencies-before.json.gz",
+      "bytes": 1975311,
+      "sha256": "f9714343856f6b003884ba571e023507a9dfdd03778cb41be4117a20e3cb9fa2"
+    },
+    {
+      "path": "C:\\nmrec-windows\\sdk-a8\\readback\\source-before.json.gz",
+      "bytes": 209361,
+      "sha256": "9d88037d141a9bca59c8b7dee351d9b0e9813e1f2b20c17a116b115999fa178e"
+    },
+    {
+      "path": "C:\\nmrec-windows\\sdk-a8-verify-v3\\terminal.json",
+      "bytes": 143,
+      "sha256": "d64f10c8c008a6eded8436080ade000b5d458d1d0c42c079083e717859ae9a98"
+    },
+    {
+      "path": "C:\\nmrec-windows\\sdk-a8-verify-v3\\verification.json",
+      "bytes": 2759,
+      "sha256": "e4f8bc8e3b57b4b01eddfc816e855ab35ef139a5408e2d59920db14bfb376b9b"
+    },
+    {
+      "path": "C:\\nmrec-windows\\sdk-a8-verify-v3\\runtime-files.json.gz",
+      "bytes": 979,
+      "sha256": "057f89b6d304308528df681f586a9ce015080b1cfb733bd30d5a894aed5e2d54"
+    },
+    {
+      "path": "C:\\nmrec-windows\\sdk-a8-verify-v3\\process-result.json",
+      "bytes": 697,
+      "sha256": "8b7e8a13c130fc24f4e83867d000437f23fb7a594b234d186704b69804f6780d"
+    }
+  ],
+  "prior_verification_failures": [
+    {
+      "attempt": "v1",
+      "reason": "descendant remained at main exit; all Job members subsequently closed",
+      "data_checks_passed": true
+    },
+    {
+      "attempt": "v2",
+      "reason": "four-process cap insufficient for wrapper plus recursive Git; no successful verification"
+    }
+  ],
+  "scope": "full selected Console/Test SDK build plus independent postconditions; not full R1-R4 acceptance",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

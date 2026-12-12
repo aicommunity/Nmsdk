@@ -1,0 +1,18 @@
+# Retain find_package's original scope and relocate only glog's packaged
+# unversioned dev reference to its pinned existing SONAME implementation.
+function(_nmrec_relocate_glog_unwind)
+  if(NOT TARGET glog::glog)
+    return()
+  endif()
+  get_target_property(_nmrec_links glog::glog INTERFACE_LINK_LIBRARIES)
+  set(_nmrec_relocated)
+  foreach(_nmrec_library IN LISTS _nmrec_links)
+    if(_nmrec_library STREQUAL "/usr/lib/x86_64-linux-gnu/libunwind.so")
+      set(_nmrec_library "/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1")
+    endif()
+    list(APPEND _nmrec_relocated "${_nmrec_library}")
+  endforeach()
+  set_property(TARGET glog::glog PROPERTY INTERFACE_LINK_LIBRARIES "${_nmrec_relocated}")
+  file(WRITE "${CMAKE_BINARY_DIR}/glog-relocation.txt" "${_nmrec_relocated}\n")
+endfunction()
+cmake_language(DEFER CALL _nmrec_relocate_glog_unwind)

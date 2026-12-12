@@ -215,6 +215,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_N0Geometry.cpp
     Test_PulseLib_N0LengthFamily.cpp
     Test_PulseLib_CompositeTraining.cpp
+    Test_PulseLib_RawRecordStorage.cpp
     Test_PulseLib_CandidateWindowDeclarations.cpp
     Test_PulseLib_CandidateWindowProposalData.cpp
     Test_PulseLib_MeasuredResistanceSearch.cpp

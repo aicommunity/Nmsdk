@@ -1,0 +1,35 @@
+{
+  "job_id": "Recording-ModelAnatomy-20261211-a2",
+  "source": "C:/nmrec-windows/session-contract-p26/source",
+  "source_commit": "7e6929ade6ef8c65255c3040b4257432da90af6d",
+  "helper_source": "C:/nmrec-windows/sdk-a8/source",
+  "output": "C:/nmrec-windows/model-anatomy-a2",
+  "controls": {
+    "driver.py": "2fd55d1eb1b5b369b4cd8283fad37d3b92153e8958e7baddc06d0986fc61de0b",
+    "stage.py": "aaf111258c1266105dd30023e4efbfae8a93c931502307dadf4588596114661e",
+    "render.py": "64b14cc9323ab78f15153423aaad6d4dc2a02012e4f59477553de00ce5a05f77",
+    "sources.json": "40ca5e08789c93e133b5e33893f334cf2d686d523d1979164cde4eebe7c22f3c"
+  },
+  "input_files": [
+    {
+      "path": "C:\\nmrec-windows\\git-payloads-a1\\input\\Classic-Train-nmrec.json",
+      "bytes": 959226,
+      "sha256": "f9239d9609cfff28cdb16e22fb884a1375265e72dc3196615fe6871c22597785"
+    },
+    {
+      "path": "C:\\nmrec-windows\\git-payloads-a1\\input\\Classic-PostTune-nmrec.json",
+      "bytes": 2013491,
+      "sha256": "048793916b0dc7a1b5c9f6fa96ff91d173316bb3567c54012742b033d0b5707b"
+    },
+    {
+      "path": "C:\\nmrec-windows\\git-payloads-a1\\input\\Branch-Train-nmrec.json",
+      "bytes": 891250,
+      "sha256": "92140839b90fc9201fdfca86a5dafc7af09c7512ab586c876dd9baa1fc1d8f2a"
+    },
+    {
+      "path": "C:\\nmrec-windows\\git-payloads-a1\\input\\Branch-PostTune-nmrec.json",
+      "bytes": 1875451,
+      "sha256": "4e511a6c34bc75ca3d520cc916747f7223b4aed484222b07883fed8ac0e7ef22"
+    }
+  ]
+}

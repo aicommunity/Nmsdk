@@ -1,0 +1,67 @@
+{
+  "kind": "recording_cross_language_checks",
+  "schema_version": 1,
+  "testsRun": 2,
+  "test_ids": [
+    "CrossLanguage.CppWriterPythonReader.ExactHistoriesAndSampleBits",
+    "CrossLanguage.PythonWriterCppReader.ExactHistories"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "samples_each_direction": 5,
+  "largest_history": 140001,
+  "signed_zero_prefix_rewrite_append_and_empty_reset": true,
+  "cpp_executable_sha256": "921a7e91b8b3b6df886438ce17860bb55fcd3092b451faffede012abcd50a376",
+  "cpp_container_sha256": "50c79254a0942958004891a386e7fe0c9e7c9263afe202108608968188c4fe50",
+  "python_container_sha256": "5742f515407bf5c0181dc382b347685a6596e86cfbf53cd90127724d3b3b987a",
+  "source_commit": "7e6929ade6ef8c65255c3040b4257432da90af6d",
+  "cpp_binary_source_job": "Recording-PortableContract-20261211-f9",
+  "cpp_rdk_commit": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+  "cpp_source_qualification": "RecordingWireSourceQualification-20261211-v1.json",
+  "native_execution": false,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "job_id": "Recording-JumpCross-20261211-a1",
+  "worker": "Jump12",
+  "all_processes_closed": true,
+  "main_lease_released": true,
+  "limits": {
+    "unit": "recording-jump-cross-20261211-a1.service",
+    "pid": 2094850,
+    "start_ticks": "762866801",
+    "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/recording-jump-cross-20261211-a1.service",
+    "invocation_id": "eb2927ee00e142cb8f1c33e5edb827a6",
+    "memory_max": 2147483648,
+    "tasks_max": 32,
+    "cpu_max": null,
+    "cpu_quota_enforced": false,
+    "cpu_time_limit_seconds": 120,
+    "nice": 19,
+    "cpu_affinity": [
+      31
+    ]
+  },
+  "evidence_files": {
+    "cross-validation.json": {
+      "bytes": 1067,
+      "sha256": "2bd945e09129278f21c09b04cb8557c64b023256ed5a15746ae0b921120e6057"
+    },
+    "terminal.json": {
+      "bytes": 141,
+      "sha256": "2d1ab244292fe06badbe0eac4fc847b89eff763cc09c529623797b2152b07d48"
+    },
+    "owned-unit.json": {
+      "bytes": 455,
+      "sha256": "b8047873dd60415e11f8790ba74a41101833b3cda8eb8e29fb5b95e2fbb464f0"
+    },
+    "cpp-runtime.json": {
+      "bytes": 3434,
+      "sha256": "abc13020ef9a2415252164c0e0d9ceb87a949b28076f7f3aa928a8e958f5056a"
+    },
+    "readback.json": {
+      "bytes": 400,
+      "sha256": "3feaccd7d62bd2bddccd3aa991b502bb34b4b5767008426476fbab7a1afdfd21"
+    }
+  }
+}

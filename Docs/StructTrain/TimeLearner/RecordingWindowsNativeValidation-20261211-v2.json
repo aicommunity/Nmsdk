@@ -1,0 +1,71 @@
+{
+  "kind": "nmsdk_recording_windows_native_validation",
+  "schema_version": 1,
+  "execution": "completed",
+  "job_id": "Recording-WindowsNative-20261211-a5",
+  "root_commit": "895e830c8c414c0f937bfb454f068af8a8f0bbdf",
+  "testsRun": 32,
+  "test_ids": [
+    "NativeRecordingController.ChangesAndResetUseActualClockWithoutDuplicateTickEvents",
+    "NativeRecordingDocuments.JobEnvelopeAndSnapshotsShareExactModelObjects",
+    "NativeRecordingCapture.PreTextDigestPreservesAllBinary64BitsAndTrialOrder",
+    "NativeRecordingCapture.RecognitionVectorAndStreamDigestPreserveRawBitsAndHistories",
+    "NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary",
+    "NativeRecordingStatistic.StandaloneSessionsCloseAfterReset",
+    "NativeRecordingDiagnostics.QuotasPreserveRequiredGraphRecordingAndRejectMissingAddress",
+    "NativeRecordingProofs.CompactMatrixRejectsMissingChangedAndWritableSources",
+    "NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments",
+    "NativeRecordingLifecycle.DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+    "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+    "NativeTrainingService.ClassicExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.BranchExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.ModelTimeBudgetCannotManufactureConvergence",
+    "NativeTrainingService.DeclaredPatternHashMustMatchTheActualNativeDataset",
+    "NativeTrainingService.ClassicObserverDetectsTinyExternalPhysicsChange",
+    "NativeTrainingService.BranchObserverDetectsTinyExternalPhysicsChange",
+    "NativePostTuneOwnerPolicy.ClassicN0_2000",
+    "NativePostTuneOwnerPolicy.BranchN0_2000",
+    "NativePostTuneOwnerPolicy.ClassicN1_2000",
+    "NativePostTuneOwnerPolicy.BranchN1_2000",
+    "NativePostTuneOwnerPolicy.EquivalentCertificateCannotHideChangedReferenceProvenance",
+    "NativeWallSchedule.ClassicObservationSinkChange",
+    "NativeWallSchedule.BranchObservationSinkChange",
+    "NativeTrainingTermination.ClassicN0SweepBudgetBoundary",
+    "NativeTrainingTermination.ClassicN1SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN0SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN1SweepBudgetBoundary",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/0",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/1"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "all_processes_closed": true,
+  "scope": "32 focused native recording, lifecycle, training, archive and waveform checks; not full release",
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\native-a5\\result.json",
+      "bytes": 440,
+      "sha256": "9b411fd81f5fa6490fe2c080961d83f7c51fbc2dad7add6af8351f2b07881204"
+    },
+    {
+      "path": "C:\\nmrec-windows\\native-a5\\terminal.json",
+      "bytes": 113,
+      "sha256": "2e18f8d3e924182718c07ee3f643e4adbd2bba3ed73cb23b42c92ed67123d515"
+    },
+    {
+      "path": "C:\\nmrec-windows\\native-a5\\gate\\process\\result.json",
+      "bytes": 674,
+      "sha256": "18e8737849794da6157aaf4349627d7c325af7204b06bb255c13fc555bed5fdc"
+    },
+    {
+      "path": "C:\\nmrec-windows\\native-a5\\gate\\process\\stdout.log",
+      "bytes": 9330,
+      "sha256": "cccbd684bbc6efba2ba04b4a67ca47fb09cf382bb966d216ffcb82d23fb214cf"
+    }
+  ],
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

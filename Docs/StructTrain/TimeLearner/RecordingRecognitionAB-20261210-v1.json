@@ -1,0 +1,906 @@
+{
+  "kind": "nmsdk_recording_actual_recognition_AB_validation",
+  "schema_version": 1,
+  "worker": "10.245.1.17",
+  "SDK_attempt": "Recording-SDK-20261210-a5",
+  "job_id": "Recording-RecognitionAB-20261210-a1",
+  "terminal": {
+    "kind": "nmsdk_recording_native_recognition_ab",
+    "schema_version": 1,
+    "execution": "completed",
+    "trials": 4,
+    "native_jobs": 3,
+    "identical_binary64_samples_and_histories": true,
+    "identical_metadata_and_scores": true,
+    "actual_LT_potential_recorded": true,
+    "no_extra_LT_membrane_requested": true,
+    "source_training_history_checked": false,
+    "training_certificate_transferred": false,
+    "performance_five_pairs_completed": false,
+    "monitor_errors": [],
+    "full_R1_R4_acceptance": false,
+    "scientific_verdict": null
+  },
+  "legacy": {
+    "observations": [
+      {
+        "metadata": {
+          "armed": true,
+          "begin": 0,
+          "censored": false,
+          "closed_at": 0.15,
+          "complete": true,
+          "end": 0.15,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "target",
+          "maximum_samples": 1000,
+          "model_after": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "model_before": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+          "pattern_isi": [
+            0.01,
+            0.08
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [],
+          "relative_stimulus_times": [
+            0,
+            0.08
+          ],
+          "reset_policy": "reset_per_trial",
+          "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+          "sample_id": "target",
+          "schema_version": 2,
+          "spike_count": 0,
+          "spike_times": [],
+          "stimulus_onset": 0.01,
+          "stimulus_times": [
+            0.01,
+            0.09
+          ],
+          "threshold_potential_source": {
+            "class": "NativeCandidateWindowPackage_ClassicActualPhysicalRoundtrip_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-0",
+          "valid": true
+        },
+        "samples": 301,
+        "binary64_sha256": "045d7007db02036d0fb0c5b5d165d6c5e584ba1919b4c7dead76eca6b05669dd"
+      },
+      {
+        "metadata": {
+          "armed": true,
+          "begin": 0.1505,
+          "censored": false,
+          "closed_at": 0.3005,
+          "complete": true,
+          "end": 0.3005,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "foil",
+          "maximum_samples": 1000,
+          "model_after": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "model_before": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "pattern_hash": "d15e9c4d9d64bd680b4e2b0ec11ec12bb1cdcfda3dc4368a6668d43420a978be",
+          "pattern_isi": [
+            0.01,
+            0.09
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [],
+          "relative_stimulus_times": [
+            0,
+            0.09
+          ],
+          "reset_policy": "reset_per_trial",
+          "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+          "sample_id": "foil",
+          "schema_version": 2,
+          "spike_count": 0,
+          "spike_times": [],
+          "stimulus_onset": 0.1605,
+          "stimulus_times": [
+            0.1605,
+            0.2505
+          ],
+          "threshold_potential_source": {
+            "class": "NativeCandidateWindowPackage_ClassicActualPhysicalRoundtrip_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-1",
+          "valid": true
+        },
+        "samples": 301,
+        "binary64_sha256": "cd87d838baafda65a728c7f5bcc96186764dce203200eec572bff04aceb2b3a0"
+      },
+      {
+        "metadata": {
+          "armed": true,
+          "begin": 0.301,
+          "censored": false,
+          "closed_at": 0.451,
+          "complete": true,
+          "end": 0.45099999999999996,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "target",
+          "maximum_samples": 1000,
+          "model_after": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "model_before": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+          "pattern_isi": [
+            0.01,
+            0.08
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [],
+          "relative_stimulus_times": [
+            0,
+            0.08000000000000002
+          ],
+          "reset_policy": "preserve_neuron_dynamics",
+          "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+          "sample_id": "target",
+          "schema_version": 2,
+          "spike_count": 0,
+          "spike_times": [],
+          "stimulus_onset": 0.311,
+          "stimulus_times": [
+            0.311,
+            0.391
+          ],
+          "threshold_potential_source": {
+            "class": "NativeCandidateWindowPackage_ClassicActualPhysicalRoundtrip_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-2",
+          "valid": true
+        },
+        "samples": 301,
+        "binary64_sha256": "0f63077e8b561250d2b89df8b67b005f99a4a9bffad7b3b8fbef835d4983ddb5"
+      },
+      {
+        "metadata": {
+          "armed": true,
+          "begin": 0.4515,
+          "censored": false,
+          "closed_at": 0.6015,
+          "complete": true,
+          "end": 0.6015,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "foil",
+          "maximum_samples": 1000,
+          "model_after": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "model_before": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "pattern_hash": "d15e9c4d9d64bd680b4e2b0ec11ec12bb1cdcfda3dc4368a6668d43420a978be",
+          "pattern_isi": [
+            0.01,
+            0.09
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [],
+          "relative_stimulus_times": [
+            0,
+            0.08999999999999997
+          ],
+          "reset_policy": "preserve_neuron_dynamics",
+          "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+          "sample_id": "foil",
+          "schema_version": 2,
+          "spike_count": 0,
+          "spike_times": [],
+          "stimulus_onset": 0.4615,
+          "stimulus_times": [
+            0.4615,
+            0.5515
+          ],
+          "threshold_potential_source": {
+            "class": "NativeCandidateWindowPackage_ClassicActualPhysicalRoundtrip_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-3",
+          "valid": true
+        },
+        "samples": 301,
+        "binary64_sha256": "7db21f2840f72fc7d1dd9a973c425d7e47c7fcc94d5d0ed2fc3f937e00f44b9a"
+      }
+    ],
+    "score": {
+      "schema_version": 1,
+      "criterion": {
+        "anchor": "onset",
+        "begin_offset": 0,
+        "end_offset": null,
+        "id": "post_anchor_target_whole_window_foil_v1",
+        "reject_target_outside_window": true
+      },
+      "evaluation_spec_digest": "bc659edec0f9dafbcd4ba8c077dcff13e1a5718db913d5b9434e01a8a9d161b4",
+      "coverage_policy": "per_trial_windows",
+      "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+      "model_revision": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+      "declared_training_outcome": null,
+      "source_training_evidence_checked": false,
+      "calibration": {
+        "ltzone_path": "$.LTZone",
+        "protocol": "fixed-inherited-from-solo",
+        "source_solo_sha256": "db1feb83f281ab691352887e5085f10248fa22990f3dbaf7f8e4d0a04e2692a1",
+        "status": "fixed",
+        "threshold": 1
+      },
+      "effective_threshold": 1.0,
+      "native_execution_verified": false,
+      "evaluation_verdict": null,
+      "invalid_trial_ids": [],
+      "data_only": true,
+      "source_boundary": {
+        "kind": "timelearner_completed_state",
+        "model_revision": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+        "schema_version": 6,
+        "sha256": "db1feb83f281ab691352887e5085f10248fa22990f3dbaf7f8e4d0a04e2692a1",
+        "state_kind": "learned_solo"
+      },
+      "training_completed": null,
+      "training_certificate_present": false,
+      "calibration_evidence_checked": false,
+      "calibration_confirmed": false,
+      "validity": "valid",
+      "reason": "complete_declared_evaluation",
+      "pooled_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 2,
+        "TN": 2,
+        "targets": 2,
+        "foils": 2,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.5,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "by_reset_policy": {
+        "reset_per_trial": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 1,
+          "targets": 1,
+          "foils": 1,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.5,
+          "target_hit_rate": 0.0,
+          "foil_response_rate": 0.0,
+          "criterion_satisfied": false,
+          "criterion_assessed": true
+        },
+        "preserve_neuron_dynamics": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 1,
+          "targets": 1,
+          "foils": 1,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.5,
+          "target_hit_rate": 0.0,
+          "foil_response_rate": 0.0,
+          "criterion_satisfied": false,
+          "criterion_assessed": true
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-0",
+          "sample_id": "target",
+          "label": "target",
+          "presentation_index": 0,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 0.01,
+          "response_end": 0.15,
+          "spike_count": 0,
+          "window_spikes": [],
+          "early_spikes": [],
+          "late_spikes": [],
+          "classification": "FN"
+        },
+        {
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-1",
+          "sample_id": "foil",
+          "label": "foil",
+          "presentation_index": 1,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 0.1605,
+          "response_end": 0.3005,
+          "spike_count": 0,
+          "window_spikes": [],
+          "early_spikes": [],
+          "late_spikes": [],
+          "classification": "TN"
+        },
+        {
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-2",
+          "sample_id": "target",
+          "label": "target",
+          "presentation_index": 2,
+          "reset_policy": "preserve_neuron_dynamics",
+          "response_begin": 0.311,
+          "response_end": 0.45099999999999996,
+          "spike_count": 0,
+          "window_spikes": [],
+          "early_spikes": [],
+          "late_spikes": [],
+          "classification": "FN"
+        },
+        {
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-3",
+          "sample_id": "foil",
+          "label": "foil",
+          "presentation_index": 3,
+          "reset_policy": "preserve_neuron_dynamics",
+          "response_begin": 0.4615,
+          "response_end": 0.6015,
+          "spike_count": 0,
+          "window_spikes": [],
+          "early_spikes": [],
+          "late_spikes": [],
+          "classification": "TN"
+        }
+      ]
+    },
+    "performance": {
+      "kind": "nmsdk_native_performance_capture",
+      "schema_version": 1,
+      "phase": "native_work_closed_before_runtime_capture_ack",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "9cde6632df6dfd3bca4c9a03aa90518098c35f2f6a1853094604445ebc2119f4",
+        "unit": "timelearner-3a1b9791-ef6c-4fa0-b812-4fabb2b493d8.service",
+        "invocation_id": "102da9e041544376b812f6e347344c65",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-3a1b9791-ef6c-4fa0-b812-4fabb2b493d8.service",
+        "initial_main_pid": 336656,
+        "initial_start_ticks": "597235444",
+        "sha256": "cfbba7ca49f3147f61ea3b9cdcc20b4a63383bc2f3f9c055f4c02e774490ec35"
+      },
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "executable": "/media/user/Data/TimeLearnerRefactor/runtime-Recording-SDK-20261210-a5/NeuroModelerConsole",
+      "runtime_fingerprint": "bf5bfdbfb1682acbd35411ddb15e741f9b119da3e1bc654fe8a869f5c17a39dc",
+      "metrics": {
+        "cpu_user_seconds": 2.52,
+        "cpu_system_seconds": 0.07,
+        "cpu_user_ticks": 252,
+        "cpu_system_ticks": 7,
+        "clock_ticks_per_second": 100,
+        "peak_rss_bytes": 75833344,
+        "rss_at_capture_bytes": 75833344,
+        "io": {
+          "rchar": 6039733,
+          "wchar": 9422977,
+          "syscr": 438,
+          "syscw": 16,
+          "read_bytes": 0,
+          "write_bytes": 9449472,
+          "cancelled_write_bytes": 0
+        }
+      },
+      "includes_native_import_export": true,
+      "late_process_teardown_not_measured": true,
+      "scope": "native main process and its threads; excludes Python controller",
+      "kernel_io_is_network_traffic_measurement": false,
+      "scientific_verdict": null
+    },
+    "job_wall_seconds": 5.781704131513834,
+    "manifest": {
+      "path": "/media/user/Data/TimeLearnerRefactor/jobs/Recording-RecognitionAB-20261210-a1/legacy/run-manifest.json",
+      "sha256": "c36aab74610c0d17a4b3ed08ddc73a725c9f486dfa3a07b117540630630263db",
+      "size": 69153
+    },
+    "physical_files": 10,
+    "physical_bytes": 9422535
+  },
+  "nmrec": {
+    "observations": [
+      {
+        "metadata": {
+          "armed": true,
+          "begin": 0,
+          "censored": false,
+          "closed_at": 0.15,
+          "complete": true,
+          "end": 0.15,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "target",
+          "maximum_samples": 1000,
+          "model_after": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "model_before": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+          "pattern_isi": [
+            0.01,
+            0.08
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [],
+          "relative_stimulus_times": [
+            0,
+            0.08
+          ],
+          "reset_policy": "reset_per_trial",
+          "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+          "sample_id": "target",
+          "schema_version": 2,
+          "spike_count": 0,
+          "spike_times": [],
+          "stimulus_onset": 0.01,
+          "stimulus_times": [
+            0.01,
+            0.09
+          ],
+          "threshold_potential_source": {
+            "class": "NativeCandidateWindowPackage_ClassicActualPhysicalRoundtrip_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-0",
+          "valid": true
+        },
+        "samples": 301,
+        "binary64_sha256": "045d7007db02036d0fb0c5b5d165d6c5e584ba1919b4c7dead76eca6b05669dd"
+      },
+      {
+        "metadata": {
+          "armed": true,
+          "begin": 0.1505,
+          "censored": false,
+          "closed_at": 0.3005,
+          "complete": true,
+          "end": 0.3005,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "foil",
+          "maximum_samples": 1000,
+          "model_after": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "model_before": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "pattern_hash": "d15e9c4d9d64bd680b4e2b0ec11ec12bb1cdcfda3dc4368a6668d43420a978be",
+          "pattern_isi": [
+            0.01,
+            0.09
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [],
+          "relative_stimulus_times": [
+            0,
+            0.09
+          ],
+          "reset_policy": "reset_per_trial",
+          "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+          "sample_id": "foil",
+          "schema_version": 2,
+          "spike_count": 0,
+          "spike_times": [],
+          "stimulus_onset": 0.1605,
+          "stimulus_times": [
+            0.1605,
+            0.2505
+          ],
+          "threshold_potential_source": {
+            "class": "NativeCandidateWindowPackage_ClassicActualPhysicalRoundtrip_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-1",
+          "valid": true
+        },
+        "samples": 301,
+        "binary64_sha256": "cd87d838baafda65a728c7f5bcc96186764dce203200eec572bff04aceb2b3a0"
+      },
+      {
+        "metadata": {
+          "armed": true,
+          "begin": 0.301,
+          "censored": false,
+          "closed_at": 0.451,
+          "complete": true,
+          "end": 0.45099999999999996,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "target",
+          "maximum_samples": 1000,
+          "model_after": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "model_before": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "pattern_hash": "0d0e9aa732ccc9002d8bd4a81b1eef3b5c657a85a8648ce82c63706a9934b15b",
+          "pattern_isi": [
+            0.01,
+            0.08
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [],
+          "relative_stimulus_times": [
+            0,
+            0.08000000000000002
+          ],
+          "reset_policy": "preserve_neuron_dynamics",
+          "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+          "sample_id": "target",
+          "schema_version": 2,
+          "spike_count": 0,
+          "spike_times": [],
+          "stimulus_onset": 0.311,
+          "stimulus_times": [
+            0.311,
+            0.391
+          ],
+          "threshold_potential_source": {
+            "class": "NativeCandidateWindowPackage_ClassicActualPhysicalRoundtrip_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-2",
+          "valid": true
+        },
+        "samples": 301,
+        "binary64_sha256": "0f63077e8b561250d2b89df8b67b005f99a4a9bffad7b3b8fbef835d4983ddb5"
+      },
+      {
+        "metadata": {
+          "armed": true,
+          "begin": 0.4515,
+          "censored": false,
+          "closed_at": 0.6015,
+          "complete": true,
+          "end": 0.6015,
+          "evaluation_verdict": null,
+          "frequency_hz": 2000,
+          "kind": "native_recognition_trial",
+          "label": "foil",
+          "maximum_samples": 1000,
+          "model_after": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "model_before": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+          "pattern_hash": "d15e9c4d9d64bd680b4e2b0ec11ec12bb1cdcfda3dc4368a6668d43420a978be",
+          "pattern_isi": [
+            0.01,
+            0.09
+          ],
+          "reason": "window_closed",
+          "relative_spike_times": [],
+          "relative_stimulus_times": [
+            0,
+            0.08999999999999997
+          ],
+          "reset_policy": "preserve_neuron_dynamics",
+          "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+          "sample_id": "foil",
+          "schema_version": 2,
+          "spike_count": 0,
+          "spike_times": [],
+          "stimulus_onset": 0.4615,
+          "stimulus_times": [
+            0.4615,
+            0.5515
+          ],
+          "threshold_potential_source": {
+            "class": "NativeCandidateWindowPackage_ClassicActualPhysicalRoundtrip_LTZone",
+            "path": "$.LTZone.Potential",
+            "sample_phase": "native_after_children",
+            "units": "model_units_SI_unverified"
+          },
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-3",
+          "valid": true
+        },
+        "samples": 301,
+        "binary64_sha256": "7db21f2840f72fc7d1dd9a973c425d7e47c7fcc94d5d0ed2fc3f937e00f44b9a"
+      }
+    ],
+    "score": {
+      "schema_version": 1,
+      "criterion": {
+        "anchor": "onset",
+        "begin_offset": 0,
+        "end_offset": null,
+        "id": "post_anchor_target_whole_window_foil_v1",
+        "reject_target_outside_window": true
+      },
+      "evaluation_spec_digest": "bc659edec0f9dafbcd4ba8c077dcff13e1a5718db913d5b9434e01a8a9d161b4",
+      "coverage_policy": "per_trial_windows",
+      "run_id": "Recording-RecognitionAB-20261210-a1-trials",
+      "model_revision": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+      "declared_training_outcome": null,
+      "source_training_evidence_checked": false,
+      "calibration": {
+        "ltzone_path": "$.LTZone",
+        "protocol": "fixed-inherited-from-solo",
+        "source_solo_sha256": "db1feb83f281ab691352887e5085f10248fa22990f3dbaf7f8e4d0a04e2692a1",
+        "status": "fixed",
+        "threshold": 1
+      },
+      "effective_threshold": 1.0,
+      "native_execution_verified": false,
+      "evaluation_verdict": null,
+      "invalid_trial_ids": [],
+      "data_only": true,
+      "source_boundary": {
+        "kind": "timelearner_completed_state",
+        "model_revision": "5d4a761a4a9570ba6e44e1e8e0055cc187e25bcfe51407d124c382f36c700ea0",
+        "schema_version": 6,
+        "sha256": "db1feb83f281ab691352887e5085f10248fa22990f3dbaf7f8e4d0a04e2692a1",
+        "state_kind": "learned_solo"
+      },
+      "training_completed": null,
+      "training_certificate_present": false,
+      "calibration_evidence_checked": false,
+      "calibration_confirmed": false,
+      "validity": "valid",
+      "reason": "complete_declared_evaluation",
+      "pooled_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 2,
+        "TN": 2,
+        "targets": 2,
+        "foils": 2,
+        "target_trials_with_outside_spikes": 0,
+        "accuracy": 0.5,
+        "target_hit_rate": 0.0,
+        "foil_response_rate": 0.0
+      },
+      "by_reset_policy": {
+        "reset_per_trial": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 1,
+          "targets": 1,
+          "foils": 1,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.5,
+          "target_hit_rate": 0.0,
+          "foil_response_rate": 0.0,
+          "criterion_satisfied": false,
+          "criterion_assessed": true
+        },
+        "preserve_neuron_dynamics": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 1,
+          "targets": 1,
+          "foils": 1,
+          "target_trials_with_outside_spikes": 0,
+          "accuracy": 0.5,
+          "target_hit_rate": 0.0,
+          "foil_response_rate": 0.0,
+          "criterion_satisfied": false,
+          "criterion_assessed": true
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-0",
+          "sample_id": "target",
+          "label": "target",
+          "presentation_index": 0,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 0.01,
+          "response_end": 0.15,
+          "spike_count": 0,
+          "window_spikes": [],
+          "early_spikes": [],
+          "late_spikes": [],
+          "classification": "FN"
+        },
+        {
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-1",
+          "sample_id": "foil",
+          "label": "foil",
+          "presentation_index": 1,
+          "reset_policy": "reset_per_trial",
+          "response_begin": 0.1605,
+          "response_end": 0.3005,
+          "spike_count": 0,
+          "window_spikes": [],
+          "early_spikes": [],
+          "late_spikes": [],
+          "classification": "TN"
+        },
+        {
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-2",
+          "sample_id": "target",
+          "label": "target",
+          "presentation_index": 2,
+          "reset_policy": "preserve_neuron_dynamics",
+          "response_begin": 0.311,
+          "response_end": 0.45099999999999996,
+          "spike_count": 0,
+          "window_spikes": [],
+          "early_spikes": [],
+          "late_spikes": [],
+          "classification": "FN"
+        },
+        {
+          "trial_id": "Recording-RecognitionAB-20261210-a1-trials-3",
+          "sample_id": "foil",
+          "label": "foil",
+          "presentation_index": 3,
+          "reset_policy": "preserve_neuron_dynamics",
+          "response_begin": 0.4615,
+          "response_end": 0.6015,
+          "spike_count": 0,
+          "window_spikes": [],
+          "early_spikes": [],
+          "late_spikes": [],
+          "classification": "TN"
+        }
+      ]
+    },
+    "performance": {
+      "kind": "nmsdk_native_performance_capture",
+      "schema_version": 1,
+      "phase": "native_work_closed_before_runtime_capture_ack",
+      "binding": {
+        "kind": "timelearner_contained_binding",
+        "schema_version": 1,
+        "request_sha256": "30ff0fbf711bfb9b83453c5c740866fdc4d193c405360fd6af436a85c64176f7",
+        "unit": "timelearner-c82311d5-537b-4541-b598-f5e7c1002b35.service",
+        "invocation_id": "85902465e3b241a6a1529e40752668a3",
+        "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-c82311d5-537b-4541-b598-f5e7c1002b35.service",
+        "initial_main_pid": 336858,
+        "initial_start_ticks": "597236164",
+        "sha256": "0421b5cfe12d36f220c0639bafae075746cb4804aaf5cd1032f53ae743cbaf8f"
+      },
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "executable": "/media/user/Data/TimeLearnerRefactor/runtime-Recording-SDK-20261210-a5/NeuroModelerConsole",
+      "runtime_fingerprint": "bf5bfdbfb1682acbd35411ddb15e741f9b119da3e1bc654fe8a869f5c17a39dc",
+      "metrics": {
+        "cpu_user_seconds": 2.56,
+        "cpu_system_seconds": 0.07,
+        "cpu_user_ticks": 256,
+        "cpu_system_ticks": 7,
+        "clock_ticks_per_second": 100,
+        "peak_rss_bytes": 76062720,
+        "rss_at_capture_bytes": 76062720,
+        "io": {
+          "rchar": 7423642,
+          "wchar": 7490853,
+          "syscr": 634,
+          "syscw": 125,
+          "read_bytes": 0,
+          "write_bytes": 7548928,
+          "cancelled_write_bytes": 2650112
+        }
+      },
+      "includes_native_import_export": true,
+      "late_process_teardown_not_measured": true,
+      "scope": "native main process and its threads; excludes Python controller",
+      "kernel_io_is_network_traffic_measurement": false,
+      "scientific_verdict": null
+    },
+    "job_wall_seconds": 6.1647459184750915,
+    "manifest": {
+      "path": "/media/user/Data/TimeLearnerRefactor/jobs/Recording-RecognitionAB-20261210-a1/nmrec/run-manifest.json",
+      "sha256": "6f10fd306e993321dda6c3ab7dfcd428d5fc400c908e05a839bda1854705f3c4",
+      "size": 69352
+    },
+    "physical_files": 9,
+    "physical_bytes": 4864760
+  },
+  "conversion_performance": {
+    "kind": "nmsdk_native_performance_capture",
+    "schema_version": 1,
+    "phase": "native_work_closed_before_runtime_capture_ack",
+    "binding": {
+      "kind": "timelearner_contained_binding",
+      "schema_version": 1,
+      "request_sha256": "84cd86d01309bf91834ce95c1cfbd4a322a99998503941c187383589c67e5d72",
+      "unit": "timelearner-091185a8-7780-4de8-8288-916a3eba00d1.service",
+      "invocation_id": "835b59256ce0436ebaf950dbbb4b78c8",
+      "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-091185a8-7780-4de8-8288-916a3eba00d1.service",
+      "initial_main_pid": 336481,
+      "initial_start_ticks": "597234959",
+      "sha256": "3265b5fe693977da09d3187bb2f35180e3ffa8a58c789b1b50adabe11854c4a2"
+    },
+    "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+    "executable": "/media/user/Data/TimeLearnerRefactor/runtime-Recording-SDK-20261210-a5/NeuroModelerConsole",
+    "runtime_fingerprint": "bf5bfdbfb1682acbd35411ddb15e741f9b119da3e1bc654fe8a869f5c17a39dc",
+    "metrics": {
+      "cpu_user_seconds": 2.49,
+      "cpu_system_seconds": 0.06,
+      "cpu_user_ticks": 249,
+      "cpu_system_ticks": 6,
+      "clock_ticks_per_second": 100,
+      "peak_rss_bytes": 75206656,
+      "rss_at_capture_bytes": 71131136,
+      "io": {
+        "rchar": 5153498,
+        "wchar": 2159588,
+        "syscr": 438,
+        "syscw": 9,
+        "read_bytes": 0,
+        "write_bytes": 2179072,
+        "cancelled_write_bytes": 0
+      }
+    },
+    "includes_native_import_export": true,
+    "late_process_teardown_not_measured": true,
+    "scope": "native main process and its threads; excludes Python controller",
+    "kernel_io_is_network_traffic_measurement": false,
+    "scientific_verdict": null
+  },
+  "original_model_source_sha256": "1c8d50628e7eea87c2bad230428526000802ec73e9627bd5d7d7f414bb69e05c",
+  "validation": [
+    "four actual target/foil x reset/preserve trials",
+    "1204 raw binary64 samples per protocol",
+    "exact timestamp/Soma/LT potential/LT output and full per-sample stimulus/spike histories",
+    "exact observation boundaries, metadata, temporal verdict and scorer output",
+    "FN=2 and TN=2 retained as physical results"
+  ],
+  "native_CPU_affinity_and_priority_captured": false,
+  "native_CPU_profile_accepted": false,
+  "note": "The Python driver affinity/priority does not constrain a separate systemd native unit; scheduling correction is required before performance acceptance.",
+  "performance_five_pairs_completed": false,
+  "worker_closed": true,
+  "lease_released": true,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "evidence": [
+    {
+      "path": "closure-and-reservation.json",
+      "bytes": 3826,
+      "sha256": "34475cf828e3176c7e30ba8f13a6d3eea28359a49fd305315fe7357049befdaa"
+    },
+    {
+      "path": "conversion-performance.json",
+      "bytes": 1666,
+      "sha256": "bdacbc088219ed42c4a6763d6c4f463212344d1ea20bd3afdba4cc1671062ce3"
+    },
+    {
+      "path": "conversion-process.json",
+      "bytes": 1176,
+      "sha256": "e50ad7b575f7b58ffedd03c406fe731956dc5ec844ae6d732170bd39ec742f34"
+    },
+    {
+      "path": "legacy.json",
+      "bytes": 13143,
+      "sha256": "8db1978502ef2498119b0b14fbd8c0955442212d397923bb1aee833910d90612"
+    },
+    {
+      "path": "nmrec.json",
+      "bytes": 13149,
+      "sha256": "5ed67a463653c6c3b4770af45c1ffe3ad756e6eba203bb7ab3fe2a3a58d0901c"
+    },
+    {
+      "path": "reservation.json",
+      "bytes": 1919,
+      "sha256": "77ede07c42f79639ef6d388883297c77c3f81d61572ad15ec9ddf4f3abac9273"
+    },
+    {
+      "path": "source-projection.json",
+      "bytes": 728,
+      "sha256": "9d130582d391e4fd328cb85766443ec5ce8fb88be69789cf03689f4ef09bf26c"
+    },
+    {
+      "path": "terminal.json",
+      "bytes": 537,
+      "sha256": "f8158b302f9134f820f4101382ef7719986e57ec72586d4a7beb3f01d4f53269"
+    }
+  ]
+}

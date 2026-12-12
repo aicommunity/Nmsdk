@@ -1,0 +1,46 @@
+{
+  "kind": "dendr_timelearner2_short20k_actual_selector_contracts",
+  "schema_version": 1,
+  "execution": "completed",
+  "validity": "valid",
+  "source_job": "short20k-evaluation-queue-20261212-a2",
+  "source_worker_sha256": "8f70e3fe58e865078fccbaadfe99ad2bef09a7fe5fed9b0408c75c50ecaa39b5",
+  "checks": [
+    {
+      "name": "priority_F1",
+      "passed": true,
+      "Test_models": 2,
+      "read_only_closed_Cal_results": true
+    },
+    {
+      "name": "fallback_F5",
+      "passed": true,
+      "Test_models": 1,
+      "read_only_closed_Cal_results": true
+    },
+    {
+      "name": "valid_F_cannot_open_Test_alone",
+      "passed": true,
+      "Test_models": 0,
+      "read_only_closed_Cal_results": true
+    },
+    {
+      "name": "F_not_admitted_without_own_Cal",
+      "passed": true,
+      "Test_models": 1,
+      "read_only_closed_Cal_results": true
+    },
+    {
+      "name": "independent_topologies_max4",
+      "passed": true,
+      "Test_models": 4,
+      "read_only_closed_Cal_results": true
+    }
+  ],
+  "checks_passed": 5,
+  "Native_calls": 0,
+  "model_windows": 0,
+  "scientific_DATA_decoders": 0,
+  "positive_owned_Main": true,
+  "source_unchanged": true
+}

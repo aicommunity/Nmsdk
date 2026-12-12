@@ -1,0 +1,43 @@
+{
+  "job_id": "Recording-PortableContract-20261210-e6",
+  "actor": "/home/user/timelearner-refactor/operators/recording-a49bb951-20261210-a1",
+  "actor_commit": "a49bb951608740d8dcd9102d85a1b337f62a239b",
+  "controls": {
+    "driver.py": "2b3457c705b909ff92a7ae3fa03b5fb3a6ded51d7e68b40fcade7e5ba13c89a8",
+    "sources.json": "3fd6b642d2aff8d2e7736b165c916d92f87ae79113bbae7ced371bfaab9259c6",
+    "Basic.pack": "cb73826762f1ce0fc1a41251a6983be8a712926a2881e37127b8c0756b06b28d",
+    "Libraries-Nmsdk-PulseLib.pack": "83e7c5fd71b1e7369f9b75736626a1f206965028a699c0a1bd1c17d12b9d68bf",
+    "Rdk.pack": "d370c548f51b3926e683c6dde4e9fadf6928d835f1ad1073eaf5c2819c3c0f10",
+    "root.pack": "8817707e2049059992caa885945f2e1473791beb41682ab3bd6952d1cf95fb2b",
+    "sdk-Rdk-CvBasicLib-deploy.pack": "103b2e81e812ba3e08cbd3982291c732743c18b62ce8eeecf9ce4c2ee74d6ac0"
+  },
+  "tools": {
+    "/usr/bin/cmake": "fd22547781b64bb2db04370970b93db1f3fada1e41e60873b015ee0747009fc0",
+    "/usr/bin/make": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db",
+    "/usr/bin/ctest": "5907669b8851c24b629db2cba4be3968285734c53bbeb204ad67d7cfaf14a901",
+    "/usr/bin/x86_64-linux-gnu-g++-11": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+  },
+  "scope": "twelve recording contracts including raw identity and streaming member copy; thirteen console/Pulse syntax units; not full SDK",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "cdf58b09e0d8b752c5e0cfd70003ba703a000b52"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "e79d552b3460a8915291787486fb4d5d97e06873"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "37adb78983218da47ff636ae1f0970330c52bd05"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    }
+  ]
+}

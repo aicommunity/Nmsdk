@@ -1,0 +1,25 @@
+{
+  "kind": "nmsdk_recording_Data4_check",
+  "schema_version": 1,
+  "job_id": "Recording-Data4-20261210-a1",
+  "actor_commit": "a3f3846256f80c24d0e1cc28af4a3ba8805c5a83",
+  "driver_sha256": "480463d2568aaf0e524864c550c7f1fb8ba2c9d63e1c5345d586eeeac0d39542",
+  "inputs": {
+    "primary.tar.xz": {
+      "bytes": 703976,
+      "sha256": "91b1f674b82206b606b0e51dab3eaa75ce7f2d14081c022f001e05a713868055"
+    },
+    "bundle.json": {
+      "bytes": 88699,
+      "sha256": "3328dba3229f97a6a8169c1d16a32fccad69d328dcaa8fc7f3d6ef971a29380b"
+    },
+    "result.json": {
+      "bytes": 876,
+      "sha256": "f7cd513980a89d5187c0f7c0569c94c5ce42d5556dc4514390f46ad2482c2c5a"
+    }
+  },
+  "expected_restored_files": 529,
+  "expected_trials": 88,
+  "expected_samples": 29646,
+  "scope": "pinned native18 Classic/Branch corpus, no new physics, no large historical acceptance"
+}

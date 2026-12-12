@@ -1,0 +1,43 @@
+{
+  "job_id": "Recording-PortableContract-20261210-e8",
+  "actor": "/home/user/timelearner-refactor/operators/recording-a49bb951-20261210-a1",
+  "actor_commit": "a49bb951608740d8dcd9102d85a1b337f62a239b",
+  "controls": {
+    "driver.py": "b99b9fe53e61815636d5ee4ec4461293e7539e5c58952546289fb768131fbe6d",
+    "sources.json": "e33a6c50d784ec1ab17582c6057397613b5ea12ce46f4062fde52c3555da0f56",
+    "Basic.pack": "cb73826762f1ce0fc1a41251a6983be8a712926a2881e37127b8c0756b06b28d",
+    "Libraries-Nmsdk-PulseLib.pack": "02322568fb51f6019bf75663162eb59a4622c08e33188fa785a32c76b8ed8ea2",
+    "Rdk.pack": "471aac5726038e32790ce231532855196584378733f469ac8e984d3418da978e",
+    "root.pack": "326d32b879acaa01abf20fdb794e43d1f795d7e6d77974b11dc79cde5fb6399f",
+    "sdk-Rdk-CvBasicLib-deploy.pack": "103b2e81e812ba3e08cbd3982291c732743c18b62ce8eeecf9ce4c2ee74d6ac0"
+  },
+  "tools": {
+    "/usr/bin/cmake": "fd22547781b64bb2db04370970b93db1f3fada1e41e60873b015ee0747009fc0",
+    "/usr/bin/make": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db",
+    "/usr/bin/ctest": "5907669b8851c24b629db2cba4be3968285734c53bbeb204ad67d7cfaf14a901",
+    "/usr/bin/x86_64-linux-gnu-g++-11": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+  },
+  "scope": "thirteen C++ recording contracts plus full declared recording Python suite on one frozen source; thirteen syntax units; streamed job-member boundary; no full SDK or physics verdict",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "28eca9cbc7e8ca20c27e4926ac0e9728d6f188af"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "852e338b55525d425a551e794d4ddc56d75d075a"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "77f3c0b7c2784a487818275a5bc87537063aeb4e"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    }
+  ]
+}

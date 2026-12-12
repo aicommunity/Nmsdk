@@ -1,0 +1,116 @@
+{
+  "kind": "recording_windows_native_validation",
+  "schema_version": 1,
+  "job_id": "Recording-WindowsNative-20261211-a4",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "7f272b26b615ae391653c87846c33936103379a9"
+    },
+    {
+      "relative": "Bin",
+      "commit": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116"
+    },
+    {
+      "relative": "Libraries/Nmsdk-MotionControlLib",
+      "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "8362d6b8197bb8d28c619c2248dc3da40e765efd"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    },
+    {
+      "relative": "Libraries/Rdk-HardwareLib",
+      "commit": "de40b008e990105856726e01230dde19f42a90a9"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "82e296a345fe856b3cdbacbd697512762d4df0e8"
+    }
+  ],
+  "testsRun": 31,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "test_ids": [
+    "NativeRecordingController.ChangesAndResetUseActualClockWithoutDuplicateTickEvents",
+    "NativeRecordingDocuments.JobEnvelopeAndSnapshotsShareExactModelObjects",
+    "NativeRecordingCapture.PreTextDigestPreservesAllBinary64BitsAndTrialOrder",
+    "NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary",
+    "NativeRecordingStatistic.StandaloneSessionsCloseAfterReset",
+    "NativeRecordingDiagnostics.QuotasPreserveRequiredGraphRecordingAndRejectMissingAddress",
+    "NativeRecordingProofs.CompactMatrixRejectsMissingChangedAndWritableSources",
+    "NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments",
+    "NativeRecordingLifecycle.DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+    "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+    "NativeTrainingService.ClassicExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.BranchExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.ModelTimeBudgetCannotManufactureConvergence",
+    "NativeTrainingService.DeclaredPatternHashMustMatchTheActualNativeDataset",
+    "NativeTrainingService.ClassicObserverDetectsTinyExternalPhysicsChange",
+    "NativeTrainingService.BranchObserverDetectsTinyExternalPhysicsChange",
+    "NativePostTuneOwnerPolicy.ClassicN0_2000",
+    "NativePostTuneOwnerPolicy.BranchN0_2000",
+    "NativePostTuneOwnerPolicy.ClassicN1_2000",
+    "NativePostTuneOwnerPolicy.BranchN1_2000",
+    "NativePostTuneOwnerPolicy.EquivalentCertificateCannotHideChangedReferenceProvenance",
+    "NativeWallSchedule.ClassicObservationSinkChange",
+    "NativeWallSchedule.BranchObservationSinkChange",
+    "NativeTrainingTermination.ClassicN0SweepBudgetBoundary",
+    "NativeTrainingTermination.ClassicN1SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN0SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN1SweepBudgetBoundary",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/0",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/1"
+  ],
+  "native_seconds": 423.021,
+  "process_wall_seconds": 433.627078599995,
+  "assertion_status": "passed",
+  "all_processes_closed": true,
+  "cooperative_capture": "completed",
+  "runtime_provenance": "loaded_files_captured",
+  "sdk_admission": {
+    "path": "C:\\nmrec-windows\\sdk-a8-verify-v3\\verification.json",
+    "sha256": "e4f8bc8e3b57b4b01eddfc816e855ab35ef139a5408e2d59920db14bfb376b9b"
+  },
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\native-a4\\terminal.json",
+      "bytes": 113,
+      "sha256": "669b4fef40033367d9be7f5cc5ef36f19a16aca911ed55889746e55caa0421c0"
+    },
+    {
+      "path": "C:\\nmrec-windows\\native-a4\\gate\\native.xml",
+      "bytes": 11606,
+      "sha256": "88f30784ba5f5e8d5105fa9dbeea988c11dfc9674e72b1085b15e7b0dc62a8cb"
+    },
+    {
+      "path": "C:\\nmrec-windows\\native-a4\\gate\\result.json",
+      "bytes": 440,
+      "sha256": "7490293f75cec6ebe6a5f930c771ca02b77f490d66f8be5fd0aee940445b2c04"
+    },
+    {
+      "path": "C:\\nmrec-windows\\native-a4\\gate\\process\\result.json",
+      "bytes": 673,
+      "sha256": "a796de7062346841adc348c0e759467d1685edd2bb7abd5569e3b5a84b870cc3"
+    },
+    {
+      "path": "C:\\nmrec-windows\\native-a4\\gate\\runtime.json",
+      "bytes": 10085,
+      "sha256": "1fcf60645b31ea73d6a3f9ec6e6b17359778058194c9f8428869166260aaf84d"
+    }
+  ],
+  "scope": "native regression subset on Root7f/Pulse836; excludes later c7 recognition digest increment",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

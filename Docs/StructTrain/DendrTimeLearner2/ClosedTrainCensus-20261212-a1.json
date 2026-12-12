@@ -1,0 +1,84 @@
+{
+  "census_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 114392,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/ec/ec8a8cbeb197667203d86358a4e3cf20a250fc5b870815cb59e7b4a5d36d22d7",
+    "schema_version": 3,
+    "sha256": "ec8a8cbeb197667203d86358a4e3cf20a250fc5b870815cb59e7b4a5d36d22d7",
+    "study_id": "dendr-timelearner2"
+  },
+  "compact_result_and_terminal_objects_verified_on_both_storages": true,
+  "conditional_controls_closed": 1,
+  "declared_primary_conditions": 640,
+  "full_scientific_DATA_reaudited_here": false,
+  "goal_complete": false,
+  "groups": [
+    {
+      "converged": 0,
+      "graph_changed": 0,
+      "graph_identity_unknown": 0,
+      "graph_unchanged": 20,
+      "new_since_previous": 0,
+      "primary_closed": 20,
+      "span_ms": 25,
+      "stop_reasons": {
+        "composite_train_assignment_ambiguous;omission_group_closed": 20
+      }
+    },
+    {
+      "converged": 0,
+      "graph_changed": 0,
+      "graph_identity_unknown": 0,
+      "graph_unchanged": 16,
+      "new_since_previous": 0,
+      "primary_closed": 16,
+      "span_ms": 50,
+      "stop_reasons": {
+        "composite_train_assignment_ambiguous;omission_group_closed": 16
+      }
+    },
+    {
+      "converged": 0,
+      "graph_changed": 16,
+      "graph_identity_unknown": 0,
+      "graph_unchanged": 0,
+      "new_since_previous": 3,
+      "primary_closed": 16,
+      "span_ms": 100,
+      "stop_reasons": {
+        "rejected_candidate_window:ambiguous": 16
+      }
+    },
+    {
+      "converged": 0,
+      "graph_changed": 14,
+      "graph_identity_unknown": 0,
+      "graph_unchanged": 0,
+      "new_since_previous": 14,
+      "primary_closed": 14,
+      "span_ms": 200,
+      "stop_reasons": {
+        "rejected_candidate_window:ambiguous": 14
+      }
+    },
+    {
+      "converged": 0,
+      "graph_changed": 0,
+      "graph_identity_unknown": 8,
+      "graph_unchanged": 0,
+      "new_since_previous": 0,
+      "primary_closed": 8,
+      "span_ms": 480,
+      "stop_reasons": {
+        "not_recorded_in_legacy_schema": 8
+      }
+    }
+  ],
+  "kind": "dendr_timelearner2_closed_compact_result_census",
+  "native_model_calls": 0,
+  "new_closed_since_previous": 17,
+  "primary_conditions_closed": 74,
+  "schema_version": 1,
+  "scientific_Train_calls": 0
+}

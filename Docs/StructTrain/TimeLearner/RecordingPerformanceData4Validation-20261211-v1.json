@@ -1,0 +1,142 @@
+{
+  "kind": "recording_performance_published_restore",
+  "schema_version": 1,
+  "execution": "completed",
+  "profiles": 16,
+  "pairs": 80,
+  "native_jobs": 160,
+  "all_original_bytes_verified": true,
+  "all_pairs_revalidated_after_restore": true,
+  "rows": [
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f2000-20261211-a8",
+      "profile": "Branch-N0-f2000",
+      "storage": "local",
+      "ratio": 1.0312552753397466
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N0-f20000-20261211-a8",
+      "profile": "Branch-N0-f20000",
+      "storage": "local",
+      "ratio": 1.0249043974873386
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N1-f2000-20261211-a8",
+      "profile": "Branch-N1-f2000",
+      "storage": "local",
+      "ratio": 1.0228021194871637
+    },
+    {
+      "job_id": "Recording-Perf-local-Branch-N1-f20000-20261211-a8",
+      "profile": "Branch-N1-f20000",
+      "storage": "local",
+      "ratio": 1.0396960438850877
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N0-f2000-20261211-a8",
+      "profile": "Classic-N0-f2000",
+      "storage": "local",
+      "ratio": 1.0428092962158793
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N0-f20000-20261211-a8",
+      "profile": "Classic-N0-f20000",
+      "storage": "local",
+      "ratio": 0.9804140794982333
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N1-f2000-20261211-a8",
+      "profile": "Classic-N1-f2000",
+      "storage": "local",
+      "ratio": 1.0264201210667638
+    },
+    {
+      "job_id": "Recording-Perf-local-Classic-N1-f20000-20261211-a8",
+      "profile": "Classic-N1-f20000",
+      "storage": "local",
+      "ratio": 0.9981480585141086
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Branch-N0-f2000-20261211-a9",
+      "profile": "Branch-N0-f2000",
+      "storage": "SMB",
+      "ratio": 1.0385353863883184
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Branch-N0-f20000-20261211-a10",
+      "profile": "Branch-N0-f20000",
+      "storage": "SMB",
+      "ratio": 1.0267619685140057
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Branch-N1-f2000-20261211-a10",
+      "profile": "Branch-N1-f2000",
+      "storage": "SMB",
+      "ratio": 1.0352703841665285
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Branch-N1-f20000-20261211-a10",
+      "profile": "Branch-N1-f20000",
+      "storage": "SMB",
+      "ratio": 1.0235861274404312
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Classic-N0-f2000-20261211-a10",
+      "profile": "Classic-N0-f2000",
+      "storage": "SMB",
+      "ratio": 1.0057371055081434
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Classic-N0-f20000-20261211-a10",
+      "profile": "Classic-N0-f20000",
+      "storage": "SMB",
+      "ratio": 1.0122911934895864
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Classic-N1-f2000-20261211-a11",
+      "profile": "Classic-N1-f2000",
+      "storage": "SMB",
+      "ratio": 1.041589342870923
+    },
+    {
+      "job_id": "Recording-Perf-SMB-Classic-N1-f20000-20261211-a10",
+      "profile": "Classic-N1-f20000",
+      "storage": "SMB",
+      "ratio": 1.0119596318002426
+    }
+  ],
+  "restored_files": 146,
+  "scope": "Auxiliary performance/capture/physical-digest metadata only; original native trace outputs retained separately",
+  "no_new_native_calculation": true,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "job_id": "Recording-PerformanceData4-20261211-a2",
+  "all_processes_closed": true,
+  "main_and_volume_leases_released": true,
+  "Data4_references": {
+    "primary.tar.xz": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/94/948f83b0256cf6b1ee8815dd72a5cf5e6775fda570b46494c4663738a9763bf0",
+      "sha256": "948f83b0256cf6b1ee8815dd72a5cf5e6775fda570b46494c4663738a9763bf0",
+      "bytes": 74000
+    },
+    "bundle.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/a3/a3feeb24559e249fa2cc472f5bf24dc9f59c2934129971db8e90e6804e462306",
+      "sha256": "a3feeb24559e249fa2cc472f5bf24dc9f59c2934129971db8e90e6804e462306",
+      "bytes": 28584
+    },
+    "result.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/eb/ebaaf26fc362b054597aa1e3426271ddea52c31658807ae2d06ff31711df2332",
+      "sha256": "ebaaf26fc362b054597aa1e3426271ddea52c31658807ae2d06ff31711df2332",
+      "bytes": 938
+    }
+  }
+}

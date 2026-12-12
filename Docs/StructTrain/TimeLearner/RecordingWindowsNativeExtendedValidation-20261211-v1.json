@@ -1,0 +1,121 @@
+{
+  "kind": "nmsdk_recording_windows_native_validation",
+  "schema_version": 1,
+  "execution": "completed",
+  "job_id": "Recording-WindowsNative-20261211-a7",
+  "root_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "testsRun": 20,
+  "test_ids": [
+    "NativePostTuneGraphBoundary.ClassicN0_2000",
+    "NativePostTuneGraphBoundary.BranchN0_2000",
+    "NativePostTuneGraphBoundary.ClassicN1_2000",
+    "NativePostTuneGraphBoundary.BranchN1_2000",
+    "NativePostTuneGraphBoundary.ClassicN0_20000",
+    "NativePostTuneGraphBoundary.BranchN0_20000",
+    "NativePostTuneGraphBoundary.ClassicN1_20000",
+    "NativePostTuneGraphBoundary.BranchN1_20000",
+    "NativePostTuneGraphBoundary.ClassicAttachFailure",
+    "NativePostTuneGraphBoundary.BranchAttachFailure",
+    "NativePostTuneOwnerPolicy.ClassicN1_20000",
+    "NativePostTuneOwnerPolicy.BranchN1_20000",
+    "NativeInheritedProperties.ClassicActivity20000",
+    "NativeInheritedProperties.BranchActivity20000",
+    "NativeInheritedProperties.ClassicLocalFrequency20000",
+    "NativeInheritedProperties.BranchLocalFrequency20000",
+    "NativeInheritedProperties.ClassicN0Activity20000",
+    "NativeInheritedProperties.BranchN0Activity20000",
+    "NativeInheritedProperties.ClassicN0LocalFrequency20000",
+    "NativeInheritedProperties.BranchN0LocalFrequency20000"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "all_processes_closed": true,
+  "runtime_fingerprint": "e83270feec54457b20af11528f2e91c0421827952ae384b50acd721138fbd96c",
+  "native_runtime_source_closure": {
+    "root": {
+      "head": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "03a8821200006dc2c2a98766c9897f3b00d154be",
+      "head": "03a8821200006dc2c2a98766c9897f3b00d154be",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "head": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+      "head": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+      "status": ""
+    }
+  },
+  "evidence_files": {
+    "terminal.json": {
+      "bytes": 113,
+      "sha256": "9765ce1d60b870984221d4cc88448dac6b2ce00ae85278d27fcf74b083c20a25"
+    },
+    "result.json": {
+      "bytes": 440,
+      "sha256": "18f9986ebe458059b166dd81b55a9eda3bfc8f1eb052e95251347e298dc0b0b2"
+    },
+    "runtime.json": {
+      "bytes": 10094,
+      "sha256": "d61a6262a8fbbfaafcf42dd6f3ea5f27addcf5696683c97c0f735f8988094ff9"
+    },
+    "gate/native.xml": {
+      "bytes": 6319,
+      "sha256": "f9824d6dccf95f3fc3624d0353846556f93f1f4492ead04077998f38fc931bfd"
+    },
+    "gate/process/result.json": {
+      "bytes": 674,
+      "sha256": "21fe0236746fe44eadf03759fa05deb43b4828713e29e3b04c6c63a0fa64888d"
+    }
+  },
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "additional_scope": "GraphBoundary10, OwnerPolicy20k2 and inherited properties8; complements the separate native33 run",
+  "process_result": {
+    "kind": "timelearner_windows_process_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "reason": "exit_zero",
+    "returncode": 0,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "descendants_at_main_exit": [],
+    "all_processes_closed": true,
+    "cooperative_capture": "completed",
+    "runtime_provenance": "loaded_files_captured",
+    "observed_module_files": 46,
+    "wall_seconds": 5723.687363200006,
+    "child_resumed": true,
+    "job_name": "Local\\TimeLearner-7360d001-5014-4f44-9b07-34ae4c5996a9"
+  }
+}

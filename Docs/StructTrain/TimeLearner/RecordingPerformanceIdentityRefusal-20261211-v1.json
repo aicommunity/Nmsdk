@@ -1,0 +1,60 @@
+{
+  "kind": "recording_performance_identity_refusal",
+  "schema_version": 1,
+  "job_id": "Recording-Perf-SMB-Classic-N1-f2000-20261211-a10",
+  "accepted_as_benchmark": false,
+  "completed_pairs": 4,
+  "native_jobs": 10,
+  "all_native_groups_and_outer_closed": true,
+  "main_and_volume_leases_released": true,
+  "reason": "malformed_native_calibration_worker:artifact_container_changed_during_verification",
+  "original_identity_tuple_at_failure_unknown": true,
+  "container_digest_check_preceded_failure": true,
+  "diagnosis": "Deterministic negative control reproduces stale pre-open stat; pinning an opened handle preserves SHA and post-read identity checks. Actual source bytes and pair5 physics require separate strict reanalysis.",
+  "replacement": "Recording-Perf-SMB-Classic-N1-f2000-20261211-a11",
+  "source_commit": "c67660530c214c26a46163673f9e72c5e09000df",
+  "evidence_files": {
+    "failure.json": {
+      "bytes": 4714,
+      "sha256": "e09c0aa98fb352d03907c48bb741df34df6551b5dba593d6f90d7dffddb2f3d6"
+    },
+    "pair-1.json": {
+      "bytes": 28187,
+      "sha256": "f1e0f91345a1207f39005b5eab3ba6df846573320d453861defae9cad92d2781"
+    },
+    "pair-2.json": {
+      "bytes": 28183,
+      "sha256": "b97f1a8c52c4f0e6e20e3f98cddb82e27ed0f4dc9bce1dff417c101fb9b9f9cf"
+    },
+    "pair-3.json": {
+      "bytes": 28187,
+      "sha256": "e2f02dc078897dd40f3e1c407ab2ece8262eca573d12a38c1510f07bcb226745"
+    },
+    "pair-4.json": {
+      "bytes": 28183,
+      "sha256": "c86d9fd77e5d474e2468b24a2c8e030fee319d4046122a0aa1dba613b45ce633"
+    },
+    "readback.json": {
+      "bytes": 19882,
+      "sha256": "eaf5e3396b1cbc540e5f311171307c4bb696ba8ae92b2556a6712128aa57260d"
+    },
+    "reservation.json": {
+      "bytes": 1717,
+      "sha256": "b6b1849c8c3e59fc43294a58ba50caad41e9f547a3466e9f68056d124c9c7c46"
+    },
+    "runtime.json": {
+      "bytes": 13318,
+      "sha256": "34edb64358276dbc0f985cf7401c670c09b94d162712f3291105c727c43f795e"
+    },
+    "storage-mount.json": {
+      "bytes": 105,
+      "sha256": "bcfe023344b1185fd5f0b4582d583699bf72e4077c8006dd726067453dbdafbc"
+    },
+    "volume-reservation.json": {
+      "bytes": 719,
+      "sha256": "0e163fd5bd43608bd4c3ab89255ce0c4b1af6686073068838b282d953a5e0578"
+    }
+  },
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

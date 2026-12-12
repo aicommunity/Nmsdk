@@ -94,6 +94,15 @@ endif()
 # Common definitions and dependencies (OpenCV/Boost/etc.)
 include(RdkDefines OPTIONAL)
 
+# glog packages may retain an unqualified gflags dependency even when callers
+# request namespaced targets. Import at root scope so sibling apps and tests
+# resolve the same configuration-specific library instead of bare gflags.lib.
+find_package(gflags CONFIG QUIET)
+if(NOT TARGET gflags AND TARGET gflags::gflags)
+  add_library(gflags INTERFACE IMPORTED)
+  set_property(TARGET gflags PROPERTY INTERFACE_LINK_LIBRARIES gflags::gflags)
+endif()
+
 # Resolve the test switch before Rdk reads BUILD_TESTING. Keep the historical
 # BUILD_TESTS spelling as an input alias, not a second independent cache flag.
 if(DEFINED BUILD_TESTS)

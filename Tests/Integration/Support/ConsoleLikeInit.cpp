@@ -1,4 +1,8 @@
 #include "ConsoleLikeInit.h"
+#include "../../../Rdk/Core/Application/UAppCore.h"
+#include "../../../Rdk/Core/Application/UEngineControl.h"
+#include "../../../Rdk/Core/Application/UServerTransportTcp.h"
+#include "../../../Rdk/Core/Application/UProjectDeployer.h"
 
 #include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include "../../../Rdk/Deploy/Include/rdk_engine_support.h"

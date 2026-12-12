@@ -131,6 +131,20 @@ class ContainedRunnerTest(unittest.TestCase):
         self.assertEqual(kernel['memory.max'], str(128*1024**2))
         self.assertEqual(kernel['pids.max'], '32')
 
+    def test_resource_measurement_and_explicit_scheduling_work_together(self):
+        output=self.root/'attempt';self.outputs.append(output)
+        scheduling=dict(cpu_affinity=[min(os.sched_getaffinity(0))],nice=0,require_cpu_quota=False)
+        result=execute(self.manifest(),['.7'],self.root,output,8,
+            memory_bytes=128*1024**2,tasks=32,resource_usage=True,scheduling=scheduling)
+        self.assertEqual(result['execution'],'completed',result)
+        self.assertEqual(result['returncode'],0)
+        self.assertTrue(result['all_processes_closed'])
+        request=json.loads((output/'contained/request.json').read_bytes())
+        self.assertEqual(request['scheduling'],scheduling)
+        usage=contained_process.resource_usage(output/'contained')
+        self.assertTrue(usage['observer_kept_cgroup_alive'])
+        self.assertGreater(int(usage['kernel_values']['memory.peak']),0)
+
     def test_nonzero_exit_preserves_actual_output_and_status(self):
         result = self.run_process(self.manifest('console.e05b', '/bin/sh'),
                                   ['-c', 'printf stdout_actual; printf stderr_actual >&2; exit 7'])
@@ -194,16 +208,50 @@ class ContainedRunnerTest(unittest.TestCase):
 
     def test_cooperative_capture_reads_actual_python_process_maps_before_ack(self):
         script = self.capture_program()
-        result = self.run_process(self.manifest('capture.rs1', sys.executable), [str(script)], cooperative=True)
+        result = self.run_process(self.manifest('capture.rs1', sys.executable), ['-B',str(script)], cooperative=True)
         self.assertEqual(result['execution'], 'completed', result)
         self.assertEqual(result['runtime_provenance'], 'loaded_files_captured')
         self.assertTrue((self.root/'attempt/loaded-files.json').exists())
         self.assertTrue((self.root/'attempt/capture-ack.json').exists())
         self.assertIn('actual handshake completed', (self.root/'attempt/stdout.log').read_text())
 
+    def test_ready_after_first_monitor_is_measured_before_ack(self):
+        from ..recording_performance import NativePerformanceCapture
+        script = self.capture_program()
+        original = script.read_text()
+        ready = '(p/"capture-ready.json").write_text(json.dumps(ready))'
+        script.write_text(original.replace(ready,
+            'deadline=time.monotonic()+10\n'
+            'while not (p/"publish.ready").exists() and time.monotonic()<deadline:time.sleep(.01)\n'
+            'assert (p/"publish.ready").exists()\n'
+            '(p/"capture-ready.pending").write_text(json.dumps(ready))\n'
+            '(p/"capture-ready.pending").replace(p/"capture-ready.json")'))
+        manifest = self.manifest('capture-race.rs1', sys.executable)
+        output = self.root/'capture-race';self.outputs.append(output)
+        capture = NativePerformanceCapture(output, manifest['executable']['path'])
+        published = False
+        def monitor(state):
+            nonlocal published
+            capture(state)
+            if not published and state is not None and not state['all_processes_closed']:
+                self.assertIsNone(capture.result)
+                (output/'publish.ready').write_text('release native ready publication\n')
+                self.wait(lambda:(output/'capture-ready.json').is_file())
+                published = True
+        result = execute(manifest, ['-B',str(script)], self.root, output, 15,
+            memory_bytes=128*1024**2, tasks=32, cooperative_capture=True, monitor=monitor)
+        self.assertEqual(result['execution'], 'completed', result)
+        self.assertTrue(result['all_processes_closed'])
+        self.assertTrue(published)
+        measured = capture.require_complete()
+        self.assertEqual(measured['phase'], 'native_work_closed_before_runtime_capture_ack')
+        self.assertGreater(measured['metrics']['peak_rss_bytes'], 0)
+        self.assertTrue((output/'native-performance.json').is_file())
+        self.assertTrue((output/'capture-ack.json').is_file())
+
     def test_wrong_capture_identity_stops_the_owned_group_without_ack(self):
         script = self.capture_program(wrong=True)
-        result = self.run_process(self.manifest('capture.rs1', sys.executable), [str(script)], cooperative=True)
+        result = self.run_process(self.manifest('capture.rs1', sys.executable), ['-B',str(script)], cooperative=True)
         self.assertEqual(result['execution'], 'process_error', result)
         self.assertIn('cooperative_capture_identity_changed', result['reason'])
         self.assertTrue(result['all_processes_closed'])
@@ -216,7 +264,7 @@ class ContainedRunnerTest(unittest.TestCase):
                 'from Scripts.StructTrain.TimeLearner.contained_runner import execute;'
                 'execute(json.loads(Path(sys.argv[1]).read_text()),["20"],sys.argv[2],sys.argv[3],'
                 '8,memory_bytes=134217728,tasks=32)')
-        controller = subprocess.Popen([sys.executable, '-c', code, str(runtime), str(self.root), str(output)],
+        controller = subprocess.Popen([sys.executable, '-B','-c', code, str(runtime), str(self.root), str(output)],
                                       cwd=Path(__file__).resolve().parents[4])
         try:
             self.wait(lambda:(output/'owned-process.json').exists())

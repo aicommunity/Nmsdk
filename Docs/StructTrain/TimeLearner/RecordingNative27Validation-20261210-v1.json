@@ -1,0 +1,118 @@
+{
+  "kind": "nmsdk_recording_native_27_validation",
+  "schema_version": 1,
+  "worker": "10.245.1.17",
+  "SDK_attempt": "Recording-SDK-20261210-a6",
+  "gate_attempt": "Recording-Native27-20261210-a1",
+  "source_closure": {
+    "root": {
+      "head": "c93753c5a97f869ff56a2d16a761c2a4f3493900",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "5931ab12d0ccde1b26a6dc7d6185126f41d04bb8",
+      "head": "5931ab12d0ccde1b26a6dc7d6185126f41d04bb8",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "head": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "f21e78de84156aa2def00f79aefa77b2431391f7",
+      "head": "f21e78de84156aa2def00f79aefa77b2431391f7",
+      "status": ""
+    }
+  },
+  "testsRun": 27,
+  "test_ids": [
+    "NativeRecordingCapture.PreTextDigestPreservesAllBinary64BitsAndTrialOrder",
+    "NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary",
+    "NativeRecordingStatistic.StandaloneSessionsCloseAfterReset",
+    "NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments",
+    "NativeRecordingLifecycle.DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+    "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+    "NativeTrainingService.ClassicExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.BranchExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.ModelTimeBudgetCannotManufactureConvergence",
+    "NativeTrainingService.DeclaredPatternHashMustMatchTheActualNativeDataset",
+    "NativeTrainingService.ClassicObserverDetectsTinyExternalPhysicsChange",
+    "NativeTrainingService.BranchObserverDetectsTinyExternalPhysicsChange",
+    "NativePostTuneOwnerPolicy.ClassicN0_2000",
+    "NativePostTuneOwnerPolicy.BranchN0_2000",
+    "NativePostTuneOwnerPolicy.ClassicN1_2000",
+    "NativePostTuneOwnerPolicy.BranchN1_2000",
+    "NativePostTuneOwnerPolicy.EquivalentCertificateCannotHideChangedReferenceProvenance",
+    "NativeWallSchedule.ClassicObservationSinkChange",
+    "NativeWallSchedule.BranchObservationSinkChange",
+    "NativeTrainingTermination.ClassicN0SweepBudgetBoundary",
+    "NativeTrainingTermination.ClassicN1SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN0SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN1SweepBudgetBoundary",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/0",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/1"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "junit_sha256": "8284973ed4c08a0e467dec6324323784a419f4ae9f31a38e4b9d89f8ad00cd6a",
+  "gate_result": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "assertion_status": "passed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 27,
+      "observed": 27,
+      "failed_test_ids": [],
+      "assertion_status": "passed",
+      "sha256": "8284973ed4c08a0e467dec6324323784a419f4ae9f31a38e4b9d89f8ad00cd6a"
+    },
+    "scientific_verdict": null
+  },
+  "worker_closed": true,
+  "lease_released": true,
+  "stderr": {
+    "sha256": "0b6dafa304855209433b429c2b79b0893d701fe965e210316f76819bbf8937aa",
+    "bytes": 364,
+    "review": "Two PulseLibTestRuntime executable/ini/work-directory identification lines; no failure diagnostics."
+  },
+  "checks": [
+    "all original 18 recording regressions",
+    "deferred revision reference cancellation before preparation",
+    "factored and packed native asymmetric heterogeneous archive roundtrips at both rates",
+    "vector and bound-reader calibration assessments and canonical SHA equality",
+    "actual shared Double/Int UStatistic graph, wide shape, Reset, lifecycle failure boundary",
+    "actual standalone Double/Int UStatistic sessions and Reset closure",
+    "pre-text binary64 digest preserves special payload bits and trial order"
+  ],
+  "complete_Classic_Branch_job_matrix": false,
+  "performance_acceptance": false,
+  "scientific_verdict": null,
+  "full_R1_R4_acceptance": false
+}

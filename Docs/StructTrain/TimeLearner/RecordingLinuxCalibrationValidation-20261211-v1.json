@@ -1,0 +1,81 @@
+{
+  "kind": "recording_linux_native_validation",
+  "schema_version": 1,
+  "job_id": "Recording-LinuxNativeCalibration-20261211-f1",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "7f272b26b615ae391653c87846c33936103379a9"
+    },
+    {
+      "relative": "Bin",
+      "commit": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116"
+    },
+    {
+      "relative": "Libraries/Nmsdk-MotionControlLib",
+      "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "8362d6b8197bb8d28c619c2248dc3da40e765efd"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    },
+    {
+      "relative": "Libraries/Rdk-HardwareLib",
+      "commit": "de40b008e990105856726e01230dde19f42a90a9"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "82e296a345fe856b3cdbacbd697512762d4df0e8"
+    }
+  ],
+  "source_scope": "full frozen SDK build closure",
+  "testsRun": 2,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "test_ids": [
+    "NativeCalibratedState.ClassicN1_2000",
+    "NativeCalibratedState.BranchN1_2000"
+  ],
+  "junit_sha256": "f96c4d17a75e853dd993e8528bee598bc65467ca133fa00bcbbe830988769bf8",
+  "native_test_seconds": 310.729,
+  "process_wall_seconds": 312.4006724599749,
+  "assertion_status": "passed",
+  "all_native_processes_closed": true,
+  "controller_group_closed": true,
+  "main_leases_released": true,
+  "scope": "real legacy calibrated-state fixtures; not compact calibration A/B acceptance",
+  "readback_path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxNativeCalibration-20261211-f1",
+  "evidence": {
+    "terminal.json": {
+      "bytes": 151,
+      "sha256": "bdd9f5bea87359349da0485e2055dfb469c38abe0c535ae9512420147ae04d98"
+    },
+    "inventory.json": {
+      "bytes": 174,
+      "sha256": "b96136215e4507009aacc382ba0fd224a33fd89ee561ee198f222f2d9675953c"
+    },
+    "process-result.json": {
+      "bytes": 1832,
+      "sha256": "b96bdb4bc9d34d664974924d566be8ba01be8ff629f6e3d79bc34656adb666b1"
+    },
+    "native.xml": {
+      "bytes": 659,
+      "sha256": "f96c4d17a75e853dd993e8528bee598bc65467ca133fa00bcbbe830988769bf8"
+    },
+    "closure-and-reservation.json": {
+      "bytes": 2721,
+      "sha256": "2ad17bff08e4a2ddac22fe4f7ede67fbf9c337c7d7bbcb6acbab5e02a2f5ff18"
+    }
+  },
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

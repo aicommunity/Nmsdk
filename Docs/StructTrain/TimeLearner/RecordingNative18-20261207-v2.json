@@ -1,0 +1,1649 @@
+{
+  "kind": "nmsdk_recording_native18_validation",
+  "schema_version": 1,
+  "worker": "M40",
+  "source_closure": {
+    "root": {
+      "head": "72b5a84654fa18a2f482ff13ec1570016d556693",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "8df75696b98c222559d031bfabe783d693e23fb2",
+      "head": "8df75696b98c222559d031bfabe783d693e23fb2",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "f7edb21cbdd73105d13507698a548b0733bd8010",
+      "head": "f7edb21cbdd73105d13507698a548b0733bd8010",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "f2a81a69241ee28eb52fb93a4ee1af4c2cd12470",
+      "head": "f2a81a69241ee28eb52fb93a4ee1af4c2cd12470",
+      "status": ""
+    }
+  },
+  "job_id": "Recording-Native18-20261207-a2",
+  "result": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "assertion_status": "passed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 18,
+      "observed": 18,
+      "failed_test_ids": [],
+      "assertion_status": "passed",
+      "sha256": "78bc0aee9e21ad87eaf16e479d2f34dc44d4731abe3c9715c514485c5527b9d6"
+    },
+    "scientific_verdict": null
+  },
+  "terminal": {
+    "kind": "nmsdk_recording_native_validation",
+    "schema_version": 1,
+    "execution": "completed",
+    "native_result": {
+      "kind": "timelearner_native_test_gate_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "assertion_status": "passed",
+      "reason": "complete_declared_test_inventory",
+      "inventory": {
+        "expected": 18,
+        "observed": 18,
+        "failed_test_ids": [],
+        "assertion_status": "passed",
+        "sha256": "78bc0aee9e21ad87eaf16e479d2f34dc44d4731abe3c9715c514485c5527b9d6"
+      },
+      "scientific_verdict": null
+    },
+    "source": "/media/user/Data/TimeLearnerRefactor/source-Recording-SDK-20261207-a6",
+    "runtime": "/media/user/Data/TimeLearnerRefactor/runtime-Recording-SDK-20261207-a6",
+    "native_gate_result": {
+      "path": "/media/user/Data/TimeLearnerRefactor/jobs/Recording-Native18-20261207-a2/result.json",
+      "sha256": "5b15ae00bcdbb03c967888e12772a61e0572134cda6fe76017ea3a692c11cf1c",
+      "size": 440
+    },
+    "monitor_errors": [],
+    "scientific_verdict": null
+  },
+  "inventory": {
+    "kind": "timelearner_native_test_inventory",
+    "schema_version": 2,
+    "fixture_contract": "Source-declared 18 recording regressions at numeric rootd06585d. 88 independently recorded packets/CSV pairs, six exact JSON aliases of negative observations. Real short cold/warm Exact control uses explicit tolerance0.2; not scientific classification.",
+    "tests": 18,
+    "groups": [
+      {
+        "identity": "Classic_2000_N0_sweep_budget_boundary_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_sweep_budget_boundary_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_sweep_budget_boundary_training_proof_1.csv",
+            "trial_id": "Classic_2000_N0_sweep_budget_boundary/automatic/session/9/capture/9/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "e3b0e2e9b9440688a51821fbe471fa56b621c216ee97983ab07e42afdf0b35bf",
+            "trace_sha256": "774b559c43ebee95c0b604422360d4daaa79824d4d56f4d9bc472fd30aa21ab6"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_sweep_budget_boundary_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_sweep_budget_boundary_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_sweep_budget_boundary_training_proof_2.csv",
+            "trial_id": "Classic_2000_N0_sweep_budget_boundary/automatic/session/9/capture/9/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "26e0e50e0c1138599e74e1c91357a388ca041a804a35846a25f07dd7c1be5cd1",
+            "trace_sha256": "7e0512781cb21f8f9a18b3e2b2b2de7714bead42b95d953270eb4ca0fefc00ee"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_sweep_budget_boundary_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_sweep_budget_boundary_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_sweep_budget_boundary_training_proof_3.csv",
+            "trial_id": "Classic_2000_N0_sweep_budget_boundary/automatic/session/9/search/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "72130d50f08ec61f882802ed1db65c3c86fbc9b58eb7b54e33a0bc70e602e3b6",
+            "trace_sha256": "ffd9535cf16106bb52da23d837ce6997b8e59650799bb02986dae5531114a3ac"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_sweep_budget_boundary_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_sweep_budget_boundary_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_sweep_budget_boundary_training_proof_4.csv",
+            "trial_id": "Classic_2000_N0_sweep_budget_boundary/automatic/session/9/search/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "800f564300807fb45f5703267686fcd3329c3cf4f74828bde019ac3037f40788",
+            "trace_sha256": "ee43475e8f0c3da931375e0a7bd843e9bd6ed887673dda1a1264d48f93bd7cf2"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_sweep_budget_boundary_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_sweep_budget_boundary_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_sweep_budget_boundary_training_proof_5.csv",
+            "trial_id": "Classic_2000_N0_sweep_budget_boundary/automatic/session/9/search/3",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "7dc59446736819b14325b5827ff8fefc49cca03b65dffdab59163a39b2ec0398",
+            "trace_sha256": "65ccb9aa3b93f8239299ad06d10e319cbd8265dc84f57a698872231cf6057f30"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_sweep_budget_boundary_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_sweep_budget_boundary_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_sweep_budget_boundary_training_proof_6.csv",
+            "trial_id": "Classic_2000_N0_sweep_budget_boundary/automatic/session/9/search/4",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "7538b032c252de15711c8e8703f657248ef5619a33e9ee1983a48f1b5e352720",
+            "trace_sha256": "6f69939ea014bed5cda8f0fbd7374144aa4e420e1b95af4af12d32ab56ffb883"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_sweep_budget_boundary_training_proof_7.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_sweep_budget_boundary_training_proof_7.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_sweep_budget_boundary_training_proof_7.csv",
+            "trial_id": "Classic_2000_N0_sweep_budget_boundary/automatic/session/9/final/0/verify/0/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "251b91cb7b3b2af7a2edfeedc8a9c80b47ad10e75dffbd3f65a7fdb82bc8cf34",
+            "trace_sha256": "5ab82023fc8ff8cac9e11f518ada2d1cf2090796414158f708a1982fe4e233f5"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_sweep_budget_boundary_training_proof_8.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_sweep_budget_boundary_training_proof_8.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_sweep_budget_boundary_training_proof_8.csv",
+            "trial_id": "Classic_2000_N0_sweep_budget_boundary/automatic/session/9/final/0/verify/0/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "509270facae465e853290f1279b62e407825f3531fc0645ed41826819ee241cb",
+            "trace_sha256": "b5805343d214565c6a50c65172b3b0eb9a8fb7e5ee9d042b1f66b15801b18513"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_policy_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_policy_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_policy_training_proof_1.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_policy/automatic/session/6/capture/6/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "bd749b1476869ba94d518e67257929a262a80c60da3f8678c18ece29fa638b44",
+            "trace_sha256": "ce5cacd5c19c3bafd242b94fa773b82d0a54ab11d13d16edba9aef0c2769794d"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_policy_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_policy_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_policy_training_proof_2.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_policy/automatic/session/6/capture/6/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "b81e712128bcccc82bab103f0cfd0ad4d9c2cb9ac77af43c044281844302610b",
+            "trace_sha256": "ea264388fb94988249772a4c8239075c9022582c6900eb5e75a83d33cd06a3bd"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_policy_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_policy_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_policy_training_proof_3.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_policy/automatic/session/6/search/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "e9c037f974d06df4f4cb9422344d589ba2cc8ecf63bc3e32b2b0c7d9a5690f0e",
+            "trace_sha256": "ebf266f8099c7b9e4bdac25a0bf2fb0d4734c6675ba6379ca66078e95c9dcbc1"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_policy_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_policy_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_policy_training_proof_4.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_policy/automatic/session/6/search/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "eb0d5b9f6a6fa0d535fdc287eca99837566d39ec26b3420f66e1dff46b81c10e",
+            "trace_sha256": "4f5a50213c5bba5b97da98460b3b4b54b467fe36db531330f9e3aa891aedc1d8"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_policy_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_policy_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_policy_training_proof_5.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_policy/automatic/session/6/final/0/verify/0/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "0082ef8004169d15f3e8184a5d5c18afdf830f7ab8ae494f7267c4105bc2389c",
+            "trace_sha256": "d15ff67599159e9518d9b028e95373d68de06ade95bdf24aa1d1c6a1efd073ba"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_policy_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_policy_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_policy_training_proof_6.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_policy/automatic/session/6/final/0/verify/0/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "4c6f81399e82c17aa1a83edddd69457839ae8b2e0db3f72c3ab184b003d1d214",
+            "trace_sha256": "a15ff660852d8adea614a92c59ee6591f9ef99452a7f8dc0c34068f5f0dad723"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_policy_probe_2_evidence.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_policy_probe_2_evidence.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_policy_probe_2.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_policy/trial/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "c7cfd22d56c2e413a55faa2ccead482382a7517c92a459e3a1dac5b6c65bed56",
+            "trace_sha256": "a742177290409c388b8e21dfe009fe9f52ff9ec0de9c4e7a53f3750c044e1d32"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_policy_probe_4_evidence.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_policy_probe_4_evidence.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_policy_probe_4.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_policy/trial/3",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "dfd95f697cecd898398993fbd31e39252fb6ddbf20f795d716f537b4249ddb54",
+            "trace_sha256": "a742177290409c388b8e21dfe009fe9f52ff9ec0de9c4e7a53f3750c044e1d32"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_sweep_budget_boundary_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_sweep_budget_boundary_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_sweep_budget_boundary_training_proof_1.csv",
+            "trial_id": "Classic_2000_N1_sweep_budget_boundary/automatic/session/10/capture/10/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "24f9422d119a1096bcbd7176fd1af8edf9a0943604b7e1ee3facc37f193d4219",
+            "trace_sha256": "02fc3e1890a427640faaee196ede9bd7b1d7d0ab35d40eb71ff01915c9420fb2"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_sweep_budget_boundary_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_sweep_budget_boundary_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_sweep_budget_boundary_training_proof_2.csv",
+            "trial_id": "Classic_2000_N1_sweep_budget_boundary/automatic/session/10/capture/10/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "a7d2017c0d7fb0bc8fa12e099fff0cf76536a3664336d00ea73b8107eec8ad0c",
+            "trace_sha256": "6d4651af48cead04f4a8af1a7699e3f27a605e17fdee9e1d80deefa5e604b29b"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_sweep_budget_boundary_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_sweep_budget_boundary_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_sweep_budget_boundary_training_proof_3.csv",
+            "trial_id": "Classic_2000_N1_sweep_budget_boundary/automatic/session/10/search/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "eb5b4e0aded46cc9d19e6e679fa1447913a63081e0c7cb6676ca299b793cd4dc",
+            "trace_sha256": "7af5c4d6f73d1331f399c9768f5c9ab7a3350f6ef2f52389126cad525d17ca64"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_sweep_budget_boundary_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_sweep_budget_boundary_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_sweep_budget_boundary_training_proof_4.csv",
+            "trial_id": "Classic_2000_N1_sweep_budget_boundary/automatic/session/10/search/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "33eee558dd10b150246a4d661553ec0757e9d557cf6a102ed02e6fa2ed4c0cd7",
+            "trace_sha256": "a5e6679dcf5ce44b9c7431b8691ae63c6a73ea0888c988f0e51df6742cb5c154"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_sweep_budget_boundary_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_sweep_budget_boundary_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_sweep_budget_boundary_training_proof_5.csv",
+            "trial_id": "Classic_2000_N1_sweep_budget_boundary/automatic/session/10/search/3",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "3c5f02e82e297608fbeb33875fca5002e96704eacdeb14331d90ed651e88b3b6",
+            "trace_sha256": "3a6f96b6f32ee675cc6af60efb9275847604b27e75195213ade5367bd2601161"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_sweep_budget_boundary_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_sweep_budget_boundary_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_sweep_budget_boundary_training_proof_6.csv",
+            "trial_id": "Classic_2000_N1_sweep_budget_boundary/automatic/session/10/search/4",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "6d8702b803c5ce3d71026c51dc6de7c09c2fb01953b2abb1813b56b998e1a531",
+            "trace_sha256": "75bfceac031c3b245a8bdda7ca105a3e076dcbb8a57a7e18e91fbb1023162970"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_sweep_budget_boundary_training_proof_7.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_sweep_budget_boundary_training_proof_7.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_sweep_budget_boundary_training_proof_7.csv",
+            "trial_id": "Classic_2000_N1_sweep_budget_boundary/automatic/session/10/final/0/verify/0/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "c1d7c1b1b596f90687e1071cca6d045fabfa1015826f33c0149ea6a1762a433c",
+            "trace_sha256": "0735ae23b86f4034b183de44ec9f19a6210c7d32d659c653ae2d9840f5421f9b"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_sweep_budget_boundary_training_proof_8.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_sweep_budget_boundary_training_proof_8.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_sweep_budget_boundary_training_proof_8.csv",
+            "trial_id": "Classic_2000_N1_sweep_budget_boundary/automatic/session/10/final/0/verify/0/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "35e5af488618277aacc0d98d3a56fc40009daa39be310e3d8873b2e89453ac8c",
+            "trace_sha256": "f07c4b60de97e3c4281e6ded2aa8229bb280628497e0a199a2ed25d83ebdfb4e"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_posttune_owner_policy_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_posttune_owner_policy_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_posttune_owner_policy_training_proof_1.csv",
+            "trial_id": "Classic_2000_N1_posttune_owner_policy/automatic/session/7/capture/7/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "84e46c8d866036977f7c1c9df13475b6e1fad352a4fdc5b1eeba8b6d8d49273d",
+            "trace_sha256": "440587c714250c125e4d4ee17705cd273eb608b0907e09fa38db9af36526c330"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_posttune_owner_policy_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_posttune_owner_policy_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_posttune_owner_policy_training_proof_2.csv",
+            "trial_id": "Classic_2000_N1_posttune_owner_policy/automatic/session/7/capture/7/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "d87d850a574c01204bb3029be30ceec5155612ba63428088d69ee7e51b6bea56",
+            "trace_sha256": "b7bd0af75c4170758e5d20f958528de53b3496be0148eed05d4c2e3f047cc194"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_posttune_owner_policy_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_posttune_owner_policy_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_posttune_owner_policy_training_proof_3.csv",
+            "trial_id": "Classic_2000_N1_posttune_owner_policy/automatic/session/7/search/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "e6fec6b905d1da5592eff42d8cbdb35583095a9467691b5a8dcaffd6438ea858",
+            "trace_sha256": "57dc166926283f8803c84f664a804eecca6650b99f4128f9276da66aa9889bc6"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_posttune_owner_policy_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_posttune_owner_policy_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_posttune_owner_policy_training_proof_4.csv",
+            "trial_id": "Classic_2000_N1_posttune_owner_policy/automatic/session/7/search/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "7a4b4fc05b3357772c1d89d34e5c3b572c87d000c38b2c80396f9d3f8b4f4270",
+            "trace_sha256": "fdb9292f0eeb5126c1eb141fb43425e30b8a7f043e276f7c4f83ab7739f26d33"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_posttune_owner_policy_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_posttune_owner_policy_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_posttune_owner_policy_training_proof_5.csv",
+            "trial_id": "Classic_2000_N1_posttune_owner_policy/automatic/session/7/final/0/verify/0/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "ac4f4ba6eb6d3c69e63051cdce16e1fdf06fd4ff53d3ba8f11969f4a0f849841",
+            "trace_sha256": "e3db28c00932b404eb221f2c2eb81b0e181c48c68e4ae1aa10706814535bd207"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_posttune_owner_policy_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_posttune_owner_policy_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_posttune_owner_policy_training_proof_6.csv",
+            "trial_id": "Classic_2000_N1_posttune_owner_policy/automatic/session/7/final/0/verify/0/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "c1de952e66df4308f4f9c389351753cfed55e3cd530bf4574477f407773e5604",
+            "trace_sha256": "431d8d4ef24ab4f44a7b2bf3e5be72ec3eca778c4d5e5726296a0072e2a2dc31"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_posttune_owner_policy_probe_2_evidence.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_posttune_owner_policy_probe_2_evidence.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_posttune_owner_policy_probe_2.csv",
+            "trial_id": "Classic_2000_N1_posttune_owner_policy/trial/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "15c9b5bf41b10c3cee7016cc2efd4dd5643d6a2aa125fa0d2a9bc12932f07271",
+            "trace_sha256": "a742177290409c388b8e21dfe009fe9f52ff9ec0de9c4e7a53f3750c044e1d32"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_posttune_owner_policy_probe_4_evidence.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_posttune_owner_policy_probe_4_evidence.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_posttune_owner_policy_probe_4.csv",
+            "trial_id": "Classic_2000_N1_posttune_owner_policy/trial/3",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "af98a7e55d1d7c94d88a7b6072a6c3de7d8d94859db5f6b7f4b0b7df21d5d53f",
+            "trace_sha256": "a742177290409c388b8e21dfe009fe9f52ff9ec0de9c4e7a53f3750c044e1d32"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_wall_observation_sink_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_wall_observation_sink_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_wall_observation_sink_training_proof_1.csv",
+            "trial_id": "Classic_2000_N1_wall_observation_sink/automatic/session/8/capture/8/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "208bc8289a82668de1192ce3172e86c563035303b2771b78f83eeb7e6ef39c58",
+            "trace_sha256": "0d051d074bd0b6e3a23bbcb9ab7b031b3098d4e96fd589ee07f16fb62115d222"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_sweep_budget_boundary_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_sweep_budget_boundary_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_sweep_budget_boundary_training_proof_1.csv",
+            "trial_id": "Branch_2000_N0_sweep_budget_boundary/automatic/session/7/capture/7/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "981ba11636b1b4fbe6d2641fd2a76addeecb11016afdb9ee0cae44a16d3ddffa",
+            "trace_sha256": "af4e68e02670e725f46ff70cfc1bac0a6259d6855daeacad1cc5df1f0e83fdfc"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_sweep_budget_boundary_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_sweep_budget_boundary_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_sweep_budget_boundary_training_proof_2.csv",
+            "trial_id": "Branch_2000_N0_sweep_budget_boundary/automatic/session/7/capture/7/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "256d07a1dd2a17e8b0c4ec9d573e03403f17dc29f98aa75c3526345458934ba1",
+            "trace_sha256": "10fdd4fdd88c6bd9ea3305ba3dee0231da7d55c6ce3673dc4c16099560db3ee4"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_sweep_budget_boundary_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_sweep_budget_boundary_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_sweep_budget_boundary_training_proof_3.csv",
+            "trial_id": "Branch_2000_N0_sweep_budget_boundary/automatic/session/7/search/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "985dcb9f7f62080617ad4659651790f3d90da0b41a69635726ba9d0a2e4af044",
+            "trace_sha256": "8a7cc4b51361bab425d67cfc7809152e6cb620681396553230b413729c7a0659"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_sweep_budget_boundary_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_sweep_budget_boundary_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_sweep_budget_boundary_training_proof_4.csv",
+            "trial_id": "Branch_2000_N0_sweep_budget_boundary/automatic/session/7/search/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "f14f41c7ca01d6a4250e6d1a2b4f4f81752be0c07c9324b107c75139b700d467",
+            "trace_sha256": "ad0cbf8e6aef7debc70d9218170369d7d84479f65dfb56dd2d5fa98445fb6d73"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_sweep_budget_boundary_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_sweep_budget_boundary_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_sweep_budget_boundary_training_proof_5.csv",
+            "trial_id": "Branch_2000_N0_sweep_budget_boundary/automatic/session/7/search/3",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "4cfe042b2a04aace0d0126706934e392c95b94299494fcd95de302638d9f5d0c",
+            "trace_sha256": "bcd4188ce5dc2d3264ebaeb6142e99fa4c8af50eb9f31f6333766ff4560f1741"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_sweep_budget_boundary_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_sweep_budget_boundary_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_sweep_budget_boundary_training_proof_6.csv",
+            "trial_id": "Branch_2000_N0_sweep_budget_boundary/automatic/session/7/search/4",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "ee4dd7ad108160262a4896f53387e517ab7c0717b08ae24c00ce7f28a75a5af1",
+            "trace_sha256": "99aff7151e0762c5c6d9d59076cb5d1b5241bd88b4476de9085a10b95f195cf5"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_sweep_budget_boundary_training_proof_7.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_sweep_budget_boundary_training_proof_7.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_sweep_budget_boundary_training_proof_7.csv",
+            "trial_id": "Branch_2000_N0_sweep_budget_boundary/automatic/session/7/final/0/verify/0/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "86b96e5ed5202b70d4a66e506dc061095eb551cd760902931177b1bd2e2bfe66",
+            "trace_sha256": "8867f22f3f4d52c0bfc33a7020c0104edc52548c5ee0dbecd77bd07e85a1ca94"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_sweep_budget_boundary_training_proof_8.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_sweep_budget_boundary_training_proof_8.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_sweep_budget_boundary_training_proof_8.csv",
+            "trial_id": "Branch_2000_N0_sweep_budget_boundary/automatic/session/7/final/0/verify/0/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "38bc99b3117909cf0be36a044e3cbd3c6bb89dd614cdf0287c275095eef711d9",
+            "trace_sha256": "94fc0d03157221a798f0f0efcfebfc3fa06e7f623f51feaacddfb682ec9e37fb"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_posttune_owner_policy_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_posttune_owner_policy_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_posttune_owner_policy_training_proof_1.csv",
+            "trial_id": "Branch_2000_N0_posttune_owner_policy/automatic/session/4/capture/4/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "f7ca9095ca5ce0bc82a75fafee7bab948cb2d6364e130a52502a039c5365cceb",
+            "trace_sha256": "69baa40ad83ba28db0119f67348a73c8acd9fc4ead58661d9c6846cf97ea4b58"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_posttune_owner_policy_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_posttune_owner_policy_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_posttune_owner_policy_training_proof_2.csv",
+            "trial_id": "Branch_2000_N0_posttune_owner_policy/automatic/session/4/capture/4/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "a7b8447b137b6571e311d534b0fc88665a6962a840f9f99428552a15e5f3392c",
+            "trace_sha256": "708464a89b6e831df252c587c66821290579cd2cf1ce41ecd76670fe3d135035"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_posttune_owner_policy_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_posttune_owner_policy_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_posttune_owner_policy_training_proof_3.csv",
+            "trial_id": "Branch_2000_N0_posttune_owner_policy/automatic/session/4/search/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "52c3227221409d5fe15b6a771a4986562375d068760e2bfd34176ea2b4de111b",
+            "trace_sha256": "3e8ca2b003043da02d0b8292fa63ba1b1a4f42326164410a1cbcd9a403afc616"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_posttune_owner_policy_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_posttune_owner_policy_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_posttune_owner_policy_training_proof_4.csv",
+            "trial_id": "Branch_2000_N0_posttune_owner_policy/automatic/session/4/search/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "7baa2e069d11b52d45b1cce9c2f979c64768bfde5d5616dc16093ab24e83866d",
+            "trace_sha256": "38971bc7c739d94454cf1d035278ecc012285ccf6e76e4ef22127fcc0c094eb2"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_posttune_owner_policy_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_posttune_owner_policy_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_posttune_owner_policy_training_proof_5.csv",
+            "trial_id": "Branch_2000_N0_posttune_owner_policy/automatic/session/4/final/0/verify/0/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "624a508ed5e0f0dac19d0970f66df1c7b475c19ec00b8cfa5c98cc516c4676cd",
+            "trace_sha256": "259b28389f97ac7c695149dd6359c4d613501ac04908ba61da3e3a9953fc2fca"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_posttune_owner_policy_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_posttune_owner_policy_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_posttune_owner_policy_training_proof_6.csv",
+            "trial_id": "Branch_2000_N0_posttune_owner_policy/automatic/session/4/final/0/verify/0/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "26f26efc4fb265fbaa85cd1f2dafb5a98af33a31cf7cb0f31250a2f884d6a287",
+            "trace_sha256": "3ecc07bbcfa2a05249d45fd7595c5c42c26779da4c2ba78310ae9a0603d121a0"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_posttune_owner_policy_probe_2_evidence.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_posttune_owner_policy_probe_2_evidence.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_posttune_owner_policy_probe_2.csv",
+            "trial_id": "Branch_2000_N0_posttune_owner_policy/trial/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "46f2bdf245403034bf2f89af7a39965060d91eaa38f44c2774a890d134632217",
+            "trace_sha256": "2187baf68fccb5e1ba2c4efa38e53e167aee386d0f3feac60f1c0d3e099c5717"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_posttune_owner_policy_probe_4_evidence.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_posttune_owner_policy_probe_4_evidence.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_posttune_owner_policy_probe_4.csv",
+            "trial_id": "Branch_2000_N0_posttune_owner_policy/trial/3",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "c5f9cab64cfc25fbf1b7803e72448a271c3395ae5a23a130f3b98b0691de20bb",
+            "trace_sha256": "2187baf68fccb5e1ba2c4efa38e53e167aee386d0f3feac60f1c0d3e099c5717"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_sweep_budget_boundary_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_sweep_budget_boundary_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_sweep_budget_boundary_training_proof_1.csv",
+            "trial_id": "Branch_2000_N1_sweep_budget_boundary/automatic/session/8/capture/8/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "f2cb2d22584e960a9dd58b34d3e2f829d7e3232c5c6367dd1de0f4b85361ac69",
+            "trace_sha256": "fd4683b41c4413fe0ae7c1a5d1bfe61265b6d159767bc16d107f5eb25eb1bd9a"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_sweep_budget_boundary_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_sweep_budget_boundary_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_sweep_budget_boundary_training_proof_2.csv",
+            "trial_id": "Branch_2000_N1_sweep_budget_boundary/automatic/session/8/capture/8/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "79698d46d39b7994889007195c04a131899e03cc04d96659bec9825b7446701e",
+            "trace_sha256": "c2707d60a45ebd6ad21d6a2547f630cada51b730c5bc215255b107b5d202702d"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_sweep_budget_boundary_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_sweep_budget_boundary_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_sweep_budget_boundary_training_proof_3.csv",
+            "trial_id": "Branch_2000_N1_sweep_budget_boundary/automatic/session/8/search/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "c499eed43632ed0fcee323116e02de107f47ab86d3978f7aab38e26be26154f0",
+            "trace_sha256": "b79ed4e1a13b635ac49ea16616b598b055b587171177a8c1a166dde59437bb2b"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_sweep_budget_boundary_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_sweep_budget_boundary_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_sweep_budget_boundary_training_proof_4.csv",
+            "trial_id": "Branch_2000_N1_sweep_budget_boundary/automatic/session/8/search/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "380990beb3c3f3de680d06a4f7e38adb8e7676dec4c03c7bab12d1c4fa93e707",
+            "trace_sha256": "033e78cd41f771dbcc22f2390a965aae0b5ba63784a368a99fcebf705f75bfa2"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_sweep_budget_boundary_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_sweep_budget_boundary_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_sweep_budget_boundary_training_proof_5.csv",
+            "trial_id": "Branch_2000_N1_sweep_budget_boundary/automatic/session/8/search/3",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "234c9d33e94fd4b740da17187bf0556ae043b494afed14a67f1a7be659e96f4a",
+            "trace_sha256": "4f4532b7e0bc7cebc11be35925aec41e997b0bf2e2bd266ca5ce548cec1bb206"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_sweep_budget_boundary_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_sweep_budget_boundary_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_sweep_budget_boundary_training_proof_6.csv",
+            "trial_id": "Branch_2000_N1_sweep_budget_boundary/automatic/session/8/search/4",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "459edad38ef5050538862ea9f9b3a2f3259056045294bf8382658516f82b4f00",
+            "trace_sha256": "ade08f6916cd1444f21d21866e1ddf15e345f8aa7e4cf4ba9191d71ced04a68a"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_sweep_budget_boundary_training_proof_7.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_sweep_budget_boundary_training_proof_7.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_sweep_budget_boundary_training_proof_7.csv",
+            "trial_id": "Branch_2000_N1_sweep_budget_boundary/automatic/session/8/final/0/verify/0/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "7e4de395b7d8f23be7b3b866b1a657c843e38e9cc6b650923c576e2808e256fa",
+            "trace_sha256": "c4df75e10e8fa7812a46cb00e9c6248057022eda79546a2e586281698673e734"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_sweep_budget_boundary_training_proof_8.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_sweep_budget_boundary_training_proof_8.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_sweep_budget_boundary_training_proof_8.csv",
+            "trial_id": "Branch_2000_N1_sweep_budget_boundary/automatic/session/8/final/0/verify/0/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "383e0def06346570868a162cb032fd7db6581974300f1ae14a409f72a4a57c40",
+            "trace_sha256": "80f4029b69355c44d9659cfcf7f1585fb3ea6a78ba74abdf782a9370fad2590e"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_posttune_owner_policy_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_posttune_owner_policy_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_posttune_owner_policy_training_proof_1.csv",
+            "trial_id": "Branch_2000_N1_posttune_owner_policy/automatic/session/5/capture/5/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "c3436d963c3e4a87014d0d25d0216a7d48345a64c9ee7214ad48878ab2d7c4e2",
+            "trace_sha256": "69baa40ad83ba28db0119f67348a73c8acd9fc4ead58661d9c6846cf97ea4b58"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_posttune_owner_policy_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_posttune_owner_policy_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_posttune_owner_policy_training_proof_2.csv",
+            "trial_id": "Branch_2000_N1_posttune_owner_policy/automatic/session/5/capture/5/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "849be7ed2020063864b0ca5624349a44c6e241c637a1b1e033ce7ea42a313ff0",
+            "trace_sha256": "708464a89b6e831df252c587c66821290579cd2cf1ce41ecd76670fe3d135035"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_posttune_owner_policy_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_posttune_owner_policy_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_posttune_owner_policy_training_proof_3.csv",
+            "trial_id": "Branch_2000_N1_posttune_owner_policy/automatic/session/5/search/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "f04213bd7e3f92d91c6ed9863fddfdcbf86275aba46615dda2992c6d4f1e7bc8",
+            "trace_sha256": "3e8ca2b003043da02d0b8292fa63ba1b1a4f42326164410a1cbcd9a403afc616"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_posttune_owner_policy_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_posttune_owner_policy_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_posttune_owner_policy_training_proof_4.csv",
+            "trial_id": "Branch_2000_N1_posttune_owner_policy/automatic/session/5/search/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "88746b5c7c78dd68cd3b826a3664a0c0a39889f1d3b169aee26c16574f20b372",
+            "trace_sha256": "38971bc7c739d94454cf1d035278ecc012285ccf6e76e4ef22127fcc0c094eb2"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_posttune_owner_policy_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_posttune_owner_policy_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_posttune_owner_policy_training_proof_5.csv",
+            "trial_id": "Branch_2000_N1_posttune_owner_policy/automatic/session/5/final/0/verify/0/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "6a87094688f90b8fe5cd738d9bc51091854cde3f3f8486d5453ed130208cc076",
+            "trace_sha256": "259b28389f97ac7c695149dd6359c4d613501ac04908ba61da3e3a9953fc2fca"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_posttune_owner_policy_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_posttune_owner_policy_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_posttune_owner_policy_training_proof_6.csv",
+            "trial_id": "Branch_2000_N1_posttune_owner_policy/automatic/session/5/final/0/verify/0/2",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "bd5b803fff417fa495e86cfa760e9c5e0a9c2a1c7c34730d31329a769a17546a",
+            "trace_sha256": "3ecc07bbcfa2a05249d45fd7595c5c42c26779da4c2ba78310ae9a0603d121a0"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_posttune_owner_policy_probe_2_evidence.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_posttune_owner_policy_probe_2_evidence.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_posttune_owner_policy_probe_2.csv",
+            "trial_id": "Branch_2000_N1_posttune_owner_policy/trial/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "a359240a2564b27b4778edf525cb0c95b5a3fbfc395219b8159b1c4929db4f15",
+            "trace_sha256": "2187baf68fccb5e1ba2c4efa38e53e167aee386d0f3feac60f1c0d3e099c5717"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_posttune_owner_policy_probe_4_evidence.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_posttune_owner_policy_probe_4_evidence.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_posttune_owner_policy_probe_4.csv",
+            "trial_id": "Branch_2000_N1_posttune_owner_policy/trial/3",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "83d60e462de8ed0ef209e9db8927547da4b63b51f241f7a3b789d6cb0a3a5274",
+            "trace_sha256": "2187baf68fccb5e1ba2c4efa38e53e167aee386d0f3feac60f1c0d3e099c5717"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_wall_observation_sink_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_wall_observation_sink_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_wall_observation_sink_training_proof_1.csv",
+            "trial_id": "Branch_2000_N1_wall_observation_sink/automatic/session/6/capture/6/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": true,
+            "packet_sha256": "9c07a8208a68fa51ba50d787f9a256e3e6a04a4ac2c3019f9c8026bc4149a85a",
+            "trace_sha256": "2b028654a22b5be3b7267e6423bff2c955aa91434acb41406e77c8acc41d5fb8"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_provenance_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_provenance_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_provenance_training_proof_1.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_provenance/automatic/session/1/capture/1/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "258036ee971f3c7d3af843fae4042241770231ac02f4dbf0a1715cace19ebbe4",
+            "trace_sha256": "440587c714250c125e4d4ee17705cd273eb608b0907e09fa38db9af36526c330"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_provenance_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_provenance_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_provenance_training_proof_2.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_provenance/automatic/session/1/capture/1/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "fb2378b914a2de76753f9b2c51abc6998e0a2f9657aa39eb3065f4d44d8a4592",
+            "trace_sha256": "b7bd0af75c4170758e5d20f958528de53b3496be0148eed05d4c2e3f047cc194"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_provenance_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_provenance_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_provenance_training_proof_3.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_provenance/automatic/session/1/search/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "455850fd9e057f2a6a9bf44a160158d3a969dbde4d5629678c746ec604d02007",
+            "trace_sha256": "57dc166926283f8803c84f664a804eecca6650b99f4128f9276da66aa9889bc6"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_provenance_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_provenance_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_provenance_training_proof_4.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_provenance/automatic/session/1/search/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "a1a026792a0a38d195ce7ea555a47ea4f502df6b18ab2944232b35d6bca6b015",
+            "trace_sha256": "fdb9292f0eeb5126c1eb141fb43425e30b8a7f043e276f7c4f83ab7739f26d33"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_provenance_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_provenance_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_provenance_training_proof_5.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_provenance/automatic/session/1/final/0/verify/0/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "4a89b5901a7308fb5f77049862969f9d6f2cdc2708f179e4d9788b9e25da6e7d",
+            "trace_sha256": "e3db28c00932b404eb221f2c2eb81b0e181c48c68e4ae1aa10706814535bd207"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_posttune_owner_provenance_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_posttune_owner_provenance_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_posttune_owner_provenance_training_proof_6.csv",
+            "trial_id": "Classic_2000_N0_posttune_owner_provenance/automatic/session/1/final/0/verify/0/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "edaace2d644271be6637a50c059f2bc5a69b5b2764ff20c773ae7b9d36ba957d",
+            "trace_sha256": "431d8d4ef24ab4f44a7b2bf3e5be72ec3eca778c4d5e5726296a0072e2a2dc31"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_1.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/1/capture/1/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "36c3edf3276355afc630da9be012a7539bd487abac62b29757ca367c957e6509",
+            "trace_sha256": "06b5e4e40abf57e5ed4a8a585558a20857e70b93bce6acefc4dd6142ba2d7137"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_2.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_2.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_2.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/1/capture/1/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "08410286d6be73ccbaddf0b829bb98df927236f3b8079fcce7c76555e3f65643",
+            "trace_sha256": "096b0ec1fc5b77b40670213c48e24e2358681b9fa39f732c09ac0a765b899a30"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_3.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_3.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_3.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/1/search/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "c0ddb41fc0913d07c494aa80bc1ebea86d0685b68b7eb3b5197df42ddfa1047e",
+            "trace_sha256": "35ccf3e5e473461aca8e84f92099b1fea39d9ace59b96cc1367a4789be81a20b"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_4.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_4.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_4.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/1/search/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "5bac971f160ca110b573080b30388dc79636a8752e8cbc2b32411c071cbcce7b",
+            "trace_sha256": "a3430b9b77ed2a772df9418cf56260fc6c0f881347043ca87124a157eac683c3"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_5.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_5.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_5.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/1/final/0/verify/0/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "1d43e9d051f585adc8a22e58e3c1c952aeae2431ecc617d1eae6a9ec4b37ba5e",
+            "trace_sha256": "a414f6c8112b3ce7f13d8296152d283288f53c74a715616c36fb5004d7fe3081"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_6.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_6.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_6.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/1/final/0/verify/0/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "1d4c7d023ee703bc1ef3ef3ecec3b2870d0f26d145f18fe469f2c5a08d69f60f",
+            "trace_sha256": "fc5f6d7ffcb2023346e3fdb3b9e5a9909add9cfc97312d90e5afc8d5a83d540b"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_7.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_7.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_7.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/2/search/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "a78614bf69a65e0847df2e925679d4594cea62fcb23f039ecf889b92d88009aa",
+            "trace_sha256": "905f6571205ae4308607ab4fea8c03fdf3724171eac14e152c61ccdd4a73b402"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_8.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_8.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_8.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/2/search/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "60e77c79b8c2a1ab15eb9ec0cbebb99beed94ca329de5d79435ee50cbd5e9209",
+            "trace_sha256": "595fbb29f7a7ad78b8e1efb1baf77159a6f350a7b520cedac91ed25aaca8025f"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_9.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_9.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_9.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/2/final/0/verify/0/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "382f318e4e986afc8912967cd755565a4aa92e9f06aadb3d77cb16cc887a055f",
+            "trace_sha256": "7ff63d1753af86c8810901685e184ca3fc4ebd56d1331781cedf9c7a77c68e43"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N1_service_exact_warm_training_proof_10.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N1_service_exact_warm_training_proof_10.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N1_service_exact_warm_training_proof_10.csv",
+            "trial_id": "Classic_2000_N1_service_exact_warm/automatic/session/2/final/0/verify/0/2",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": true,
+            "packet_sha256": "6a72e3d4c4e0957861a7a10f563fb73d731178c7dbd4adb2d7effc095830ef90",
+            "trace_sha256": "bde95f4068ce444cd0d35fafc003190e599b9ecb9b92ef124ebdbbce2fa3bd06"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_observer_external_physics_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_observer_external_physics_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_observer_external_physics_training_proof_1.csv",
+            "trial_id": "Classic_2000_N0_observer_external_physics/automatic/session/5/capture/5/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": false,
+            "packet_sha256": "83a03ffdd240ad0b7fa22455dd7c93a076e1378573221c469ca57744abaaaa39",
+            "trace_sha256": "e7069b1008773b2f973b26496e3b7b58f7dc4f0cf9090612909eeb5f686ef29c"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_observer_external_physics_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_observer_external_physics_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_observer_external_physics_training_proof_1.csv",
+            "trial_id": "Branch_2000_N0_observer_external_physics/automatic/session/3/capture/3/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": false,
+            "packet_sha256": "77162d7dabdfa863e5660b6efcfd06307a693ae9f532a0dd5e9cafb3ce86476c",
+            "trace_sha256": "14d80987f0f09599f5c69632cc218a2064fb414f04a1b7a9c8ea6432bfdaf3bb"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_service_external_stop_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_service_external_stop_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_service_external_stop_training_proof_1.csv",
+            "trial_id": "Classic_2000_N0_service_external_stop/automatic/session/3/capture/3/1",
+            "channels": 2,
+            "plottable_channels": 2,
+            "data_complete": false,
+            "packet_sha256": "45047352033e0648673e6b4741b2aec06e9e04eb895d1f209e46ad42ce4ac9bf",
+            "trace_sha256": "78106cbbf9c62be27a7f1683a9b7a85788738a92712ff30b9371544830d13cc8"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N0_service_external_stop_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N0_service_external_stop_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N0_service_external_stop_training_proof_1.csv",
+            "trial_id": "Branch_2000_N0_service_external_stop/automatic/session/1/capture/1/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": false,
+            "packet_sha256": "a919464d8c0cae2506d77849ce5d56abaf7349ed2c34ea6f88bb13a9c2491d29",
+            "trace_sha256": "29d9c786775e8074f71e43c98caa4e5127f8d3b2d56eabe20954aea041df9170"
+          }
+        ]
+      },
+      {
+        "identity": "Branch_2000_N1_service_deadline_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Branch_2000_N1_service_deadline_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Branch_2000_N1_service_deadline_training_proof_1.csv",
+            "trial_id": "Branch_2000_N1_service_deadline/automatic/session/2/capture/2/1",
+            "channels": 1,
+            "plottable_channels": 1,
+            "data_complete": false,
+            "packet_sha256": "0ae082bae3ce9a1f8798d10c8c8f43973ca617a470ffa72ee69ff0ee31c5f835",
+            "trace_sha256": "306d6c21ffd1cb2374b0e60ee35d310e5d79cc82fbc42c448754dfef4b757d70"
+          }
+        ]
+      },
+      {
+        "identity": "Classic_2000_N0_service_spoofed_hash_training_proof_1.json",
+        "summary": null,
+        "trials": [
+          {
+            "source_packet": "Classic_2000_N0_service_spoofed_hash_training_proof_1.json",
+            "json_pointer": "",
+            "source_trace": "Classic_2000_N0_service_spoofed_hash_training_proof_1.csv",
+            "trial_id": "Classic_2000_N0_service_spoofed_hash/automatic/session/4/capture/4/1",
+            "channels": 0,
+            "plottable_channels": 0,
+            "data_complete": false,
+            "packet_sha256": "5908c9ad19faf90b3a6c80864341b05bc0d470efe04f4ef1f2007592a7355cdd",
+            "trace_sha256": "468e80a8470aa6127af0a0c332deeb036a9caa88d9789ac86d9b189c5d743cc0"
+          }
+        ]
+      }
+    ],
+    "trials": 88,
+    "known_trial_soma_pairs": 138,
+    "plottable_trial_soma_pairs": 138,
+    "data_complete": false,
+    "untraced": [],
+    "packet_aliases": [
+      {
+        "packet": "Classic_2000_N0_observer_external_physics_rejected.json",
+        "of_packet": "Classic_2000_N0_observer_external_physics_training_proof_1.json",
+        "packet_sha256": "83a03ffdd240ad0b7fa22455dd7c93a076e1378573221c469ca57744abaaaa39",
+        "independent_measurement": false
+      },
+      {
+        "packet": "Branch_2000_N0_observer_external_physics_rejected.json",
+        "of_packet": "Branch_2000_N0_observer_external_physics_training_proof_1.json",
+        "packet_sha256": "77162d7dabdfa863e5660b6efcfd06307a693ae9f532a0dd5e9cafb3ce86476c",
+        "independent_measurement": false
+      },
+      {
+        "packet": "Classic_2000_N0_service_external_stop_cancelled.json",
+        "of_packet": "Classic_2000_N0_service_external_stop_training_proof_1.json",
+        "packet_sha256": "45047352033e0648673e6b4741b2aec06e9e04eb895d1f209e46ad42ce4ac9bf",
+        "independent_measurement": false
+      },
+      {
+        "packet": "Branch_2000_N0_service_external_stop_cancelled.json",
+        "of_packet": "Branch_2000_N0_service_external_stop_training_proof_1.json",
+        "packet_sha256": "a919464d8c0cae2506d77849ce5d56abaf7349ed2c34ea6f88bb13a9c2491d29",
+        "independent_measurement": false
+      },
+      {
+        "packet": "Branch_2000_N1_service_deadline_budget.json",
+        "of_packet": "Branch_2000_N1_service_deadline_training_proof_1.json",
+        "packet_sha256": "0ae082bae3ce9a1f8798d10c8c8f43973ca617a470ffa72ee69ff0ee31c5f835",
+        "independent_measurement": false
+      },
+      {
+        "packet": "Classic_2000_N0_service_spoofed_hash_rejected.json",
+        "of_packet": "Classic_2000_N0_service_spoofed_hash_training_proof_1.json",
+        "packet_sha256": "5908c9ad19faf90b3a6c80864341b05bc0d470efe04f4ef1f2007592a7355cdd",
+        "independent_measurement": false
+      }
+    ],
+    "observability_gaps": [],
+    "primary_packet_count": 88,
+    "visual_acceptance_complete": false,
+    "scientific_verdict": null
+  },
+  "all_groups_closed": true,
+  "main_lease_released": true,
+  "nmrec_AB_acceptance": false,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

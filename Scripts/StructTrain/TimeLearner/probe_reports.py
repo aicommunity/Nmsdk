@@ -4,7 +4,6 @@ The default accepts completed, independently audited primary JSON/CSV only.
 An explicit diagnostic policy displays partial raw traces without certifying them.
 It does not fabricate frozen recognition trials, labels, units or spike absence.
 """
-import csv
 import gzip
 import hashlib
 import html
@@ -12,6 +11,10 @@ import json
 import math
 import platform
 from pathlib import Path
+from .trace_io import probe_rows
+from .artifact_context import artifact_scope, artifact_exists, _logical_path
+from .probe_primary import primary_trace_source, small_source_bytes
+from .runtime import file_record
 
 from .native_evidence import audit_probe, load, measured_wave_plateaus, number, require
 from .plotting import padded_limits, render_soma, plotting_runtime
@@ -30,8 +33,7 @@ def _read_probe_data(packet_path: Path, trace_path: Path, allow_incomplete=False
     require(type(profile) is dict, "probe_plot_frequency_not_recorded")
     frequency = number(profile["frequency_hz"])
     require(frequency > 0, "invalid_probe_plot_frequency")
-    with trace_path.open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.reader(stream))
+    rows = list(probe_rows(trace_path, packet))
     # audit_probe verified every header, token, dimension and time against packet.
     samples = [{"time": float(row[0]), "stimulus": float(row[1]), "soma": [float(v) for v in row[2:]]}
                for row in rows[1:]]
@@ -45,14 +47,20 @@ def _read_probe_data(packet_path: Path, trace_path: Path, allow_incomplete=False
 
 
 def render_probe(packet_path: Path, trace_path: Path, output: Path, comparison_limits=None, allow_incomplete=False):
+    with artifact_scope(packet_path), primary_trace_source(trace_path) as source:
+        packet_bytes=small_source_bytes(packet_path)
+        return _render_probe(packet_path,trace_path,output,comparison_limits,allow_incomplete,source,packet_bytes)
+
+
+def _render_probe(packet_path,trace_path,output,comparison_limits,allow_incomplete,source,packet_bytes):
     plotting_runtime()
     packet, audit, observation, spec, frequency, samples, count, quality = _read_probe_data(packet_path, trace_path, allow_incomplete)
+    require(small_source_bytes(packet_path)==packet_bytes,'probe_report_packet_changed')
     output.mkdir(parents=True, exist_ok=False)
     primary = output/"primary";primary.mkdir()
-    packet_bytes=packet_path.read_bytes()
     if packet_path.suffix == ".gz":packet_bytes=gzip.decompress(packet_bytes)
     (primary/"probe.json").write_bytes(packet_bytes)
-    (primary/"trace.csv").write_bytes(trace_path.read_bytes())
+    primary_trace=source.copy(primary)
     figures, links = [], []
     for channel in range(count):
         folder=output/f"soma-{channel+1:03d}";folder.mkdir()
@@ -97,7 +105,8 @@ def render_probe(packet_path: Path, trace_path: Path, output: Path, comparison_l
               "observed_model_revision":spec.get("effective_model_revision") or None,"frequency_hz":frequency,"figures":figures,
               "primary_audit":audit,"spike_recording_enabled":spec["record_spikes"],
               "source_packet_sha256":hashlib.sha256(packet_bytes).hexdigest(),
-              "source_trace_sha256":hashlib.sha256(trace_path.read_bytes()).hexdigest(),
+              "source_trace_sha256":source.source_sha256,
+              "primary_trace":primary_trace,
               "runtime":{"python":platform.python_version(),"matplotlib":matplotlib.__version__,"backend":"Agg"},
               "comparison_scope":"individual probe" if comparison_limits is None else "explicit shared probe set",
               "visual_acceptance_complete":False,"scientific_verdict":None}
@@ -119,13 +128,14 @@ def render_probe(packet_path: Path, trace_path: Path, output: Path, comparison_l
         +str(spec["record_spikes"])+'. If disabled, absence of markers means unknown spike response. '
         'Y scales are recorded in the manifest; local detail views are explicitly labelled. '
         'Compare multiple probes using common limits.</p>'
-        '<p><a href="primary/probe.json">Primary packet</a> · <a href="primary/trace.csv">Primary CSV</a></p>'
+        '<p><a href="primary/probe.json">Primary packet</a> · <a href="primary/'+primary_trace+'">Primary trace</a></p>'
         + ('<p>Partial/unobserved diagnostic: unobserved intervals are unknown; no response is inferred beyond recorded samples.</p>'
            if quality is not None and not quality["recorded_window_complete"] else '')
         +"\n".join(links)+'</html>\n',encoding="utf-8")
-    sums={p.relative_to(output).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in output.rglob('*') if p.is_file()}
+    sums={p.relative_to(output).as_posix():file_record(p)['sha256'] for p in output.rglob('*') if p.is_file()}
     (output/"SHA256SUMS.json").write_text(json.dumps(sums,indent=2)+"\n",encoding="utf-8")
-    result={"kind":manifest["kind"],"status":"diagnostic","soma_count":count,"files":len(sums),"scientific_verdict":None}
+    result={"kind":manifest["kind"],"status":"diagnostic","soma_count":count,"files":len(sums),"scientific_verdict":None,
+            "primary_trace":primary_trace}
     if quality is not None:
         result.update(plotted_soma_count=sum(bool(f["views"]) for f in figures),
                       observed_soma_count=count if quality["context_observed"] else None,
@@ -134,6 +144,11 @@ def render_probe(packet_path: Path, trace_path: Path, output: Path, comparison_l
 
 
 def render_probe_set(specification: Path, output: Path):
+    with artifact_scope(specification):
+        return _render_probe_set(specification,output)
+
+
+def _render_probe_set(specification,output):
     """An expected trial set with common per-soma numeric axes, no inferred labels."""
     plotting_runtime()
     spec=load(specification)
@@ -147,8 +162,8 @@ def render_probe_set(specification: Path, output: Path):
     def artifact(relative):
         require(type(relative) is str and relative and "\\" not in relative and ":" not in relative
                 and not Path(relative).is_absolute() and ".." not in Path(relative).parts, "invalid_probe_report_path")
-        path=(root/relative).resolve(strict=True)
-        require(path.is_relative_to(root), "probe_report_path_escapes_root")
+        path=_logical_path(root/relative)
+        require(path.is_relative_to(root) and artifact_exists(path), "probe_report_path_escapes_root")
         return path
     for trial in spec["trials"]:
         require(type(trial) is dict and set(trial)=={"trial_id","packet","trace"}, "unknown_probe_report_trial")
@@ -173,14 +188,14 @@ def render_probe_set(specification: Path, output: Path):
     for index,(trial,packet_path,trace_path) in enumerate(prepared):
         folder=output/f"probe-{index:04d}"
         result=render_probe(packet_path,trace_path,folder,limits,allow_incomplete)
-        entry={"trial_id":trial["trial_id"],"folder":folder.name,"soma_count":result["soma_count"]}
+        entry={"trial_id":trial["trial_id"],"folder":folder.name,"soma_count":result["soma_count"],"primary_trace":result['primary_trace']}
         if allow_incomplete:entry.update(plotted_soma_count=result["plotted_soma_count"],observed_soma_count=result["observed_soma_count"],
                                         data_complete=result["data_complete"])
         entries.append(entry)
         links.append(f'<li><a href="{folder.name}/index.html">{html.escape(trial["trial_id"])}</a></li>')
     portable={"kind":spec["kind"],"schema_version":spec["schema_version"],"trials":[
         {"trial_id":entry["trial_id"],"packet":entry["folder"]+"/primary/probe.json",
-         "trace":entry["folder"]+"/primary/trace.csv"} for entry in entries]}
+         "trace":entry["folder"]+"/primary/"+entry['primary_trace']} for entry in entries]}
     if allow_incomplete:portable["observation_policy"]="complete_or_partial"
     (output/"report-spec.json").write_text(json.dumps(portable,indent=2)+"\n",encoding="utf-8")
     manifest={"kind":"timelearner_probe_set_visual_report","schema_version":spec["schema_version"],"status":"diagnostic",
@@ -199,7 +214,7 @@ def render_probe_set(specification: Path, output: Path):
         'SI units remain unverified. Local detail views are additional and explicitly labelled. '
         'Training diagnostics, no classification verdict. '
         '<a href="report-spec.json">Portable report specification</a>.</p><ul>'+''.join(links)+'</ul></html>\n',encoding="utf-8")
-    sums={p.relative_to(output).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in output.rglob('*') if p.is_file()}
+    sums={p.relative_to(output).as_posix():file_record(p)['sha256'] for p in output.rglob('*') if p.is_file()}
     (output/"SHA256SUMS.json").write_text(json.dumps(sums,indent=2)+"\n",encoding="utf-8")
     return {"kind":manifest["kind"],"status":"diagnostic","trials":len(entries),
             "trial_soma_pairs":sum(e.get("plotted_soma_count",e["soma_count"]) for e in entries),

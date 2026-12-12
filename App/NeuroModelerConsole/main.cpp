@@ -26,12 +26,12 @@
 #include "TimeLearnerTransportJob.h"
 #include "TimeLearner/ModelInspection.h"
 #include "TimeLearner/ModelIdentity.h"
-#include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
-#include "../../../Rdk/Core/Application/UAppCore.h"
+#include "../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
+#include "../../Rdk/Core/Application/UAppCore.h"
 // Use base RDK classes without Qt dependencies for console build
-#include "../../../Rdk/Core/Application/UEngineControl.h"
-#include "../../../Rdk/Core/Application/UServerTransportTcp.h"
-#include "../../../Rdk/Core/Application/UProjectDeployer.h"
+#include "../../Rdk/Core/Application/UEngineControl.h"
+#include "../../Rdk/Core/Application/UServerTransportTcp.h"
+#include "../../Rdk/Core/Application/UProjectDeployer.h"
 using namespace std;
 
 //namespace po = boost::program_options;
@@ -50,7 +50,7 @@ int main(int argc, char* argv[])
  QCoreApplication a(argc, argv);
 
  QCommandLineParser parser;
- parser.setApplicationDescription("NeuroModelerConsole automation arguments");
+ parser.setApplicationDescription("NeuroModelerConsole automation arguments. Native recording: recording-envelope-v1 nmrec-v1 legacy-recording-v1 addressed-component-numeric-v1 recording-proof-sources-v1 (explicit opt-in).");
  parser.addHelpOption();
  const QCommandLineOption configOption(QStringList() << "c" << "config",
                                        "Path to project ini to open.",

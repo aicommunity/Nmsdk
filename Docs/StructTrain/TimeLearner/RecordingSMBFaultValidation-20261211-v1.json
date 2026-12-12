@@ -1,0 +1,157 @@
+{
+  "execution": "completed",
+  "cases": [
+    {
+      "mode": "baseline",
+      "native_recording_status": {
+        "closed": true,
+        "error": "",
+        "invalid": false,
+        "observations": 2,
+        "samples": 20002
+      },
+      "reader_status": {
+        "kind": "recording_status",
+        "physical_complete": true,
+        "lifecycle_closed": true,
+        "error": null,
+        "samples": 20002,
+        "observations": 2,
+        "scientific_verdict": null
+      },
+      "closed_observations": 2,
+      "container": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-SMBFault-20261211-a2/baseline/recording.nmrec",
+        "sha256": "aa433961419cb65319cabe0f9a9cfe8023f9984585629c8859d224b44894399e",
+        "size": 2816143
+      },
+      "operations": "",
+      "process_closed": true
+    },
+    {
+      "mode": "slow",
+      "native_recording_status": {
+        "closed": true,
+        "error": "",
+        "invalid": false,
+        "observations": 2,
+        "samples": 20002
+      },
+      "reader_status": {
+        "kind": "recording_status",
+        "physical_complete": true,
+        "lifecycle_closed": true,
+        "error": null,
+        "samples": 20002,
+        "observations": 2,
+        "scientific_verdict": null
+      },
+      "closed_observations": 2,
+      "container": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-SMBFault-20261211-a2/slow/recording.nmrec",
+        "sha256": "aa433961419cb65319cabe0f9a9cfe8023f9984585629c8859d224b44894399e",
+        "size": 2816143
+      },
+      "operations": "owned_target_delayed_2ms\nowned_target_delayed_2ms\nowned_target_delayed_2ms\nowned_target_delayed_2ms\nowned_target_delayed_2ms\nowned_target_delayed_2ms\nowned_target_delayed_2ms\nowned_target_delayed_2ms\nowned_target_delayed_2ms\n",
+      "process_closed": true
+    },
+    {
+      "mode": "short_eio",
+      "native_recording_status": {
+        "closed": false,
+        "error": "recording_write_failed",
+        "invalid": true,
+        "observations": 1,
+        "samples": 5959
+      },
+      "reader_status": {
+        "kind": "recording_status",
+        "physical_complete": false,
+        "lifecycle_closed": false,
+        "error": "truncated_recording",
+        "samples": 2,
+        "observations": 1,
+        "scientific_verdict": null
+      },
+      "closed_observations": 1,
+      "container": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-SMBFault-20261211-a2/short_eio/recording.nmrec",
+        "sha256": "47bc493624badfd8622553efc9d910a731f80c55673135c32c80b79b901f6f92",
+        "size": 1005
+      },
+      "operations": "owned_target_short_write_17bytes\nowned_target_injected_EIO\nowned_target_injected_EIO\n",
+      "process_closed": true
+    },
+    {
+      "mode": "close",
+      "native_recording_status": {
+        "closed": true,
+        "error": "recording_file_close_failed",
+        "invalid": true,
+        "observations": 2,
+        "samples": 20002
+      },
+      "reader_status": {
+        "kind": "recording_status",
+        "physical_complete": true,
+        "lifecycle_closed": true,
+        "error": null,
+        "samples": 20002,
+        "observations": 2,
+        "scientific_verdict": null
+      },
+      "closed_observations": 2,
+      "container": {
+        "path": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-SMBFault-20261211-a2/close/recording.nmrec",
+        "sha256": "aa433961419cb65319cabe0f9a9cfe8023f9984585629c8859d224b44894399e",
+        "size": 2816143
+      },
+      "operations": "owned_target_injected_close_EIO_after_real_close\n",
+      "process_closed": true
+    }
+  ],
+  "actual_SMB_target": "/mnt/disk4tb/Nmsdk-StructTrainExpArchive/recording-R1-R4/Recording-SMBFault-20261211-a2",
+  "client_fault_injection_only": true,
+  "shared_network_not_disconnected": true,
+  "global_mounts_or_sessions_modified": false,
+  "no_neural_models_calculated": true,
+  "scientific_verdict": null,
+  "full_R1_R4_acceptance": false,
+  "kind": "nmsdk_recording_scoped_SMB_fault_validation",
+  "schema_version": 1,
+  "job_id": "Recording-SMBFault-20261211-a2",
+  "cpp_source_commit": "e04bf2517676bcff0c43dc44084bf47327ba1a5a",
+  "rdk_commit": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+  "earlier_attempt": {
+    "job_id": "Recording-SMBFault-20261211-a1",
+    "execution": "failed_before_fixture",
+    "reason": "Main registry correctly rejected SMB write path on local disk reservation; a2 reserves SMB writes only through the existing volume ledger"
+  },
+  "evidence": [
+    {
+      "path": ".structtrain-cache\\recording-20261210-a1\\smb-fault-a2-readback\\binaries.json",
+      "bytes": 3454,
+      "sha256": "3e882daceed22c9f5e72d23d8fe9a7f4be269c3cca8a7d2d5b29a7057f030353"
+    },
+    {
+      "path": ".structtrain-cache\\recording-20261210-a1\\smb-fault-a2-readback\\reservation.json",
+      "bytes": 1396,
+      "sha256": "8d94fd8f8e505e24473ef6c557a6920423676542d21637b7afce4f630450c93c"
+    },
+    {
+      "path": ".structtrain-cache\\recording-20261210-a1\\smb-fault-a2-readback\\result.json",
+      "bytes": 4065,
+      "sha256": "bb281a008fc20c772ffdd47871d1fb5ced8cbe9fc17c0cfa3f898d24a1f45ab7"
+    },
+    {
+      "path": ".structtrain-cache\\recording-20261210-a1\\smb-fault-a2-readback\\terminal.json",
+      "bytes": 95,
+      "sha256": "ff33c92a7fb72d74712a24867077ae4f8652af473d896f13edb829c1c335592e"
+    },
+    {
+      "path": ".structtrain-cache\\recording-20261210-a1\\smb-fault-a2-readback\\volume-reservation.json",
+      "bytes": 669,
+      "sha256": "40ace4de5f1da63a93f402146b50f1b9d5091965b293e9e070116a928913c095"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "automatic_scientific_retry": false,
+  "controllers": [
+    {
+      "handle": {
+        "ActiveState": "active",
+        "InvocationID": "b48fe32f71e34b7c8a065b38476ddce5",
+        "MainPID": "1325004"
+      },
+      "maximum_conditions": 12,
+      "maximum_diagnostics": 48,
+      "maximum_reference_windows": 288,
+      "search_Train_calls": 0,
+      "unit": "dendr-timelearner2-short20k-reference-screen-b1-20261212-a1.service"
+    },
+    {
+      "handle": {
+        "ActiveState": "active",
+        "InvocationID": "ffb39c38194c4566b1b7abafbfe3b0ac",
+        "MainPID": "1327765"
+      },
+      "maximum_conditions": 12,
+      "maximum_diagnostics": 48,
+      "maximum_reference_windows": 288,
+      "search_Train_calls": 0,
+      "unit": "dendr-timelearner2-short20k-reference-screen-b2-20261212-a1.service"
+    }
+  ],
+  "deadlines": {
+    "final_deadline_unix": 1797236571,
+    "started_unix": 1797063771,
+    "stop_new_operations_unix": 1797207771,
+    "technical_deadline_unix": 1797092571
+  },
+  "declaration": {
+    "controllers": [
+      {
+        "cases": [
+          "short20k-ref-classic-ns-c25pf-d25",
+          "short20k-ref-classic-ns-c25pf-d100",
+          "short20k-ref-classic-ns-c1000pf-d25",
+          "short20k-ref-classic-rs-c25pf-d25",
+          "short20k-ref-classic-rs-c25pf-d100",
+          "short20k-ref-classic-rs-c1000pf-d25",
+          "short20k-ref-branch-ns-c25pf-d25",
+          "short20k-ref-branch-ns-c25pf-d100",
+          "short20k-ref-branch-ns-c1000pf-d25",
+          "short20k-ref-branch-rs-c25pf-d25",
+          "short20k-ref-branch-rs-c25pf-d100",
+          "short20k-ref-branch-rs-c1000pf-d25"
+        ],
+        "job": "short20k-reference-screen-b1-20261212-a1",
+        "request_sha256": "d6cbb57daa255b286b30a26274265bec76a2a44af57ec4c0fa618d505f73a2ed"
+      },
+      {
+        "cases": [
+          "short20k-ref-classic-ns-c25pf-d50",
+          "short20k-ref-classic-ns-c25pf-d200",
+          "short20k-ref-classic-ns-c1000pf-d200",
+          "short20k-ref-classic-rs-c25pf-d50",
+          "short20k-ref-classic-rs-c25pf-d200",
+          "short20k-ref-classic-rs-c1000pf-d200",
+          "short20k-ref-branch-ns-c25pf-d50",
+          "short20k-ref-branch-ns-c25pf-d200",
+          "short20k-ref-branch-ns-c1000pf-d200",
+          "short20k-ref-branch-rs-c25pf-d50",
+          "short20k-ref-branch-rs-c25pf-d200",
+          "short20k-ref-branch-rs-c1000pf-d200"
+        ],
+        "job": "short20k-reference-screen-b2-20261212-a1",
+        "request_sha256": "cf7478b05af76ce29c890d54d8fdd3b599b5aaa7e793fc2567d521c149515c7c"
+      }
+    ],
+    "maximum_physical_windows": 672,
+    "search_Train_calls": 0,
+    "total_cases": 24
+  },
+  "kind": "dendr_timelearner2_short20k_execution_checkpoint",
+  "maximum_scientific_windows": 5146,
+  "observed_unix": 1797070549.166126,
+  "old_matrix_STOP_preserved": true,
+  "old_repeat_slots_consumed": 0,
+  "recognition_replay_windows_started": 0,
+  "replica_verified": true,
+  "schema_version": 1,
+  "scientific_reference_conditions_completed": "read_individual_closed_result_files",
+  "scientific_reference_conditions_declared": 24,
+  "scientific_search_Train_calls_started": 0,
+  "source_publication": "short20k-engineering-source-publication-20261212-a3",
+  "stage": "24_reference_conditions_launched",
+  "status": "active",
+  "technical_gate_closed": true
+}

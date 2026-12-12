@@ -1,0 +1,34 @@
+{
+  "job_id": "Recording-ValidationInputArchive-20261211-a2",
+  "source": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f3/source",
+  "source_commit": "e04bf2517676bcff0c43dc44084bf47327ba1a5a",
+  "input_root": "/home/user/Nmsdk-experiments/controls/Recording-Producers-20261211-a3",
+  "records": {
+    "Branch-PostTune-legacy.json": {
+      "bytes": 1875432,
+      "sha256": "dfaf8fca91d9148c5255a9150bcf6515b62a5c816c0ee59081b9eb79f93eb98e"
+    },
+    "Branch-PostTune-nmrec.json": {
+      "bytes": 1875451,
+      "sha256": "4e511a6c34bc75ca3d520cc916747f7223b4aed484222b07883fed8ac0e7ef22"
+    },
+    "Classic-PostTune-legacy.json": {
+      "bytes": 2013472,
+      "sha256": "dc7aa0145e5d9f427675ef82fb1a8f85ff3e73c9deac9be4ed1b5e9e76fe7482"
+    },
+    "Classic-PostTune-nmrec.json": {
+      "bytes": 2013491,
+      "sha256": "048793916b0dc7a1b5c9f6fa96ff91d173316bb3567c54012742b033d0b5707b"
+    }
+  },
+  "maximum_new_bytes": 33554432,
+  "maximum_archive_bytes": 16777216,
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "driver_sha256": "a5afc371c6922e6d4f9b10120143a899b46aaf9613d39b5227d3e734eb2c06d8"
+}

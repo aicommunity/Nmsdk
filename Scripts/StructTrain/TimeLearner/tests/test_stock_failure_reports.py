@@ -107,6 +107,94 @@ class StockFailureBoundaryTest(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, 'duplicate_trial_id'):
             select_failure_boundary(folder)
 
+    def test_reserved_capture_is_validated_and_not_selected_as_a_trial(self):
+        from ..recording_policy import _signed
+        folder = self.subset('Classic-threshold-training100')
+        before = select_failure_boundary(folder)
+        capture = _signed(dict(kind='nmsdk_probe_capture_digest', schema_version=1,
+            encoding='trial-u64-time-stimulus-soma-binary64-le-v1', soma_channels=4,
+            samples=1, trials=1, captured_before_text_export=True, sha256_samples='0'*64))
+        path = folder/'train_stopped_trial_capture.json'
+        path.write_text(json.dumps(capture), encoding='utf-8')
+        self.assertEqual(select_failure_boundary(folder), before)
+        capture['sha256'] = '0'*64
+        path.write_text(json.dumps(capture), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'capture_signature'):
+            select_failure_boundary(folder)
+
+    def test_real_failure_selection_and_wave_diagnostics_match_binary_trace(self):
+        from ..recording_convert import convert, file_hash
+        for name in self.selected:
+            with self.subTest(name=name):
+                folder = self.subset(name)
+                before = select_failure_boundary(folder)
+                for row in before['probes']:
+                    trace = folder/row['trace']
+                    target = folder/(trace.stem+'-conversion')
+                    convert(trace, target, layout='native-probe-csv',
+                            expected_sha256=file_hash(trace), packet_path=folder/row['packet'])
+                    reference = dict(kind='nmsdk_trace_reference', schema_version=1,
+                        container=target.name+'/recording.nmrec', stream=1,
+                        packet_trial_id=row['trial_id'])
+                    trace.with_suffix('.nmtrace').write_text(json.dumps(reference), encoding='utf-8')
+                    trace.unlink()
+                after = select_failure_boundary(folder)
+                for result in (before, after):
+                    for row in result['probes']:
+                        row.pop('trace_sha256')
+                        row['trace'] = Path(row['trace']).stem
+                self.assertEqual(after, before)
+
+    def test_real_failure_selection_reads_packed_packets_and_trace_references(self):
+        import io
+        from ..recording_policy import _signed, wrap_job
+        from ..trace_io import TraceSessionWriter, probe_rows
+        for name in self.selected:
+            with self.subTest(name=name):
+                folder = self.subset(name)
+                before = select_failure_boundary(folder)
+                packed = folder/'packed';packed.mkdir()
+                # Runtime keeps the aggregate summary as a physical control
+                # artifact; the historical Branch summary is over64MiB.
+                shutil.copyfile(folder/'train_stopped_summary.json', packed/'train_stopped_summary.json')
+                members = []
+                with (packed/'recording.nmrec').open('xb') as data:
+                    writer = TraceSessionWriter(data, dict(source='actual_stock_failure_test'))
+                    values = {}
+                    for row in before['probes']:
+                        packet = load(folder/row['packet'])
+                        samples = iter(probe_rows(folder/row['trace'], packet));columns = next(samples)
+                        stream = writer.register_stream([dict(name=n, units='model_units_SI_unverified',
+                            source='declared_legacy:'+n) for n in columns[1:]])
+                        writer.begin_trial(stream, dict(trial_id=row['trial_id']))
+                        for sample in samples:
+                            writer.append_sample(stream, float(sample[0]), [float(v) for v in sample[1:]])
+                        writer.end_observation(stream, complete=row['complete'], valid=row['valid'],
+                            reason=packet['native_status'], packet=packet)
+                        values[row['packet']] = packet
+                        values[Path(row['trace']).with_suffix('.nmtrace').name] = dict(
+                            kind='nmsdk_trace_reference', schema_version=1, container='recording.nmrec',
+                            stream=stream, packet_trial_id=row['trial_id'])
+                    for path, value in values.items():
+                        raw = json.dumps(value).encode('utf-8')
+                        ref = writer.append_member(path, io.BytesIO(raw), len(raw), hashlib.sha256(raw).hexdigest())
+                        members.append({k:ref[k] for k in ('path','bytes','sha256')})
+                    writer.end_run(dict(execution='converted'))
+                job = _signed(dict(kind='timelearner_native_probe_job', schema_version=1))
+                (packed/'recording-envelope.json').write_text(json.dumps(wrap_job(job)), encoding='utf-8')
+                records = [dict(path=p.name, bytes=p.stat().st_size,
+                    sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in packed.iterdir()]
+                execution = load(folder/'execution.json');execution.pop('sha256', None)
+                execution['artifacts'] = records+members
+                (packed/'execution.json').write_text(json.dumps(_signed(execution)), encoding='utf-8')
+                after = select_failure_boundary(packed)
+                for result in (before, after):
+                    for row in result['probes']:
+                        row.pop('trace_sha256');row.pop('packet_sha256')
+                        row['trace'] = Path(row['trace']).stem
+                self.assertEqual(after, before)
+                self.assertFalse(any(p.suffix in ('.csv','.nmtrace') for p in packed.iterdir()))
+
     def test_corrupt_primary_timestamp_is_rejected(self):
         name = 'Branch-threshold-training100';folder = self.subset(name)
         trace = folder/self.selected[name]['probes'][-1]['trace']

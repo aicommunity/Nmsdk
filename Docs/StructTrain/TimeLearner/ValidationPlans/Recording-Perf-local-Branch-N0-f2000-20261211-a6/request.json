@@ -1,0 +1,31 @@
+{
+  "kind": "nmsdk_recording_native_probe_performance_request",
+  "schema_version": 1,
+  "job_id": "Recording-Perf-local-Branch-N0-f2000-20261211-a6",
+  "matrix_id": "Recording-ProbePerf-local-Worker4-20261211-a6",
+  "profile": "Branch-N0-f2000",
+  "storage": "local",
+  "pairs": 5,
+  "output": "/home/user/Nmsdk-experiments/jobs/Recording-ProbePerf-local-Worker4-20261211-a6/Branch-N0-f2000",
+  "sdk": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f3/source",
+  "runtime": null,
+  "sdk_root_commit": "e04bf2517676bcff0c43dc44084bf47327ba1a5a",
+  "actor_commit": "3e4ca797a31ae230f4e83877a8a83ed92613bb39",
+  "driver_sha256": "4d540ce6535cd236c0ab850f643c4b8f77e3f753df64cdf73157b85c8b149a9e",
+  "job_file_sha256": "1bb6925e0ae2a099d043cf2a173c845a1ee219973145a0872610337417415ede",
+  "anchor": {
+    "name": "Branch-N0-f2000",
+    "path": "jobs/Branch-N0-f2000.json",
+    "sha256": "fe174a16fa33850d3a9fff20f40615d91bac05afc21f30228d7c3814c54d693d",
+    "job_sha256": "33fec96e38474de7bb2e0166136bb3fc9fcc22fe7291bfd9a0ade7c5817660ee"
+  },
+  "sdk_build": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f3",
+  "loader_library_path": "/home/user/Nmsdk-experiments/readbacks/Recording-PrivateQtSDK-20261211-f5/sdk/usr/lib/x86_64-linux-gnu",
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  }
+}

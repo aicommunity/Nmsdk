@@ -1,0 +1,337 @@
+{
+  "job": "short20k-search-classic-f-20261212-a1",
+  "sources": {
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-queue-20261212-a2\\closures\\short20k-search-classic-f-20261212-a1.json": "57b07953b8cc1d2f2aeecd7e740397658c8e74714b9056af010ce106d4528c39",
+    "\\\\10.245.1.15\\E\\Nmsdk-DendrTimeLearner-2-Data\\runs\\short20k-search-archive-bridge-20261212-a2\\short20k-search-classic-f-20261212-a1.json": "d7569fd2154bce16a8108726671921a232901a9bb838190b6cd2f4df8ad8912f",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\terminal.json": "47a140caa19742f3784e708de673d7dbcfa0a1da61cf5fd460dfcb1613bafb06",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\result.json": "c7579b48b47e0ad35e0d144dc58c72e866a5f52f0a47b9efa85a8326526f09f7",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\controls\\short20k-search-classic-f-20261212-a1\\selected-condition.json": "99850caec6b0d50ab8d7438d18c7abdcc9f7b1a133d337e3dae7026e37ad67f9",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\controls\\short20k-search-classic-f-20261212-a1\\train-job.json": "35d6e0aad12e078f1e1ba8a7161a261c7b6a59d0a2fa71b83d8f8ac74236c665",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\case\\independent-training.json": "beb55b169dd1642262428cff932469edd5b3f33402c7aa39988713d5da411276",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\case\\train-native\\execution.json": "a7042ba4ebb02eb1a658a9be29647e5208e95baa9436f042ffd335a711833e92",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\case\\initial-preflight-process-closed.json": "ba9fbc46e37853d651e1608509943dde3941de1f8829ab9925bdd94f1d35b9a0",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\case\\train-process-closed.json": "14218bdf702d4f1c437150c3eeed6222683885779b797c773dcd18318c55f87e",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\case\\cold-import-process-closed.json": "f6bd37279bf43bf72b86db334c8b83d27c3d9c43dbacf986518905d8a2b3f8e6",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\case\\fresh-final-process-closed.json": "7e6438fc244a62decd586a99b910aec2ad276492b4c415dd4407b1678e80d6e7",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-classic-f-20261212-a1\\case\\independent-final.json": "133b376249bceb6a74ad245004489672324dfa6825eeb7d4eaa0778fb948c2e7"
+  },
+  "windows": 142,
+  "budget_charge": 142,
+  "status": "closed",
+  "archive_verified": true,
+  "training_detail": {
+    "training_windows": 82,
+    "samples": 2454633,
+    "source_initial_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+    "source_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+    "restored_epoch": 5,
+    "transcript_epoch": 4,
+    "transcript_revision": "dc7599b95c3261dd2c6b5660be82d8c022e4f75c2a0e8bd74fc645c5902055ac",
+    "restored_matches_initial": true,
+    "stages": {
+      "reference": {
+        "windows": 24,
+        "consumed_paths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "unconsumed_windows": 0
+      },
+      "search": {
+        "windows": 58,
+        "consumed_paths": [
+          4,
+          1,
+          4,
+          1,
+          4,
+          1,
+          4,
+          1,
+          4
+        ],
+        "unconsumed_windows": 4
+      }
+    },
+    "sequence": [
+      {
+        "stage": "reference",
+        "path": 1,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "reference",
+        "path": 2,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "reference",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "reference",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 1,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 1,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 1,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 1,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 1,
+        "consumed": false,
+        "measured": false,
+        "windows": 4,
+        "frames": 114555,
+        "geometry": null,
+        "evidence": "insufficient_evidence"
+      }
+    ],
+    "candidates_recomputed": 4
+  },
+  "training_windows": 82,
+  "fresh_windows": 60,
+  "outcome": "budget_exhausted",
+  "reason": "native_training_time_budget_exhausted",
+  "final_status": "completed_two_fresh_passes",
+  "condition": "short20k-ref-classic-rs-c25pf-d25",
+  "scores": {
+    "passes": [
+      {
+        "pass_number": 1,
+        "paths": [
+          {
+            "path": 1,
+            "reference": 0.05766583242236101,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -24.99999999999858,
+              -24.99999999999858
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 2,
+            "reference": 0.058961337829749105,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -21.049999999998903,
+              -21.049999999998903
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 3,
+            "reference": 0.057678683884599735,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -12.499999999995737,
+              -12.499999999995737
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 4,
+            "reference": 0.05766604126102959,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              0.0,
+              0.0
+            ],
+            "timing_ok": true
+          }
+        ],
+        "criteria": {
+          "F": false,
+          "F1": false,
+          "F5": false
+        }
+      },
+      {
+        "pass_number": 2,
+        "paths": [
+          {
+            "path": 1,
+            "reference": 0.05766583242236101,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -25.000000000005684,
+              -25.000000000005684
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 2,
+            "reference": 0.058961337829749105,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -21.050000000002456,
+              -21.050000000002456
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 3,
+            "reference": 0.057678683884599735,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -12.500000000009948,
+              -12.500000000009948
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 4,
+            "reference": 0.05766604126102959,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              0.0,
+              0.0
+            ],
+            "timing_ok": true
+          }
+        ],
+        "criteria": {
+          "F": false,
+          "F1": false,
+          "F5": false
+        }
+      }
+    ],
+    "joint": {
+      "F": false,
+      "F1": false,
+      "F5": false
+    },
+    "sync_seconds": 0.0001
+  },
+  "initial_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+  "final_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+  "model_phase_seconds": 5320.442260403186,
+  "native_wall_seconds": {
+    "initial-preflight": 1.9465609602630138,
+    "train": 4011.7988261403516,
+    "cold-import": 165.9984802082181,
+    "fresh-final": 872.6083075143397
+  },
+  "case_start_unix": 1797084500.746539,
+  "archive_recorded_unix": 1797089888.2850914
+}

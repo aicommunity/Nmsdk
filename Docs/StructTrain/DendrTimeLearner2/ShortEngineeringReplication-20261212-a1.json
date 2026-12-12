@@ -1,0 +1,55 @@
+{
+  "all_destinations_verified": true,
+  "all_sources_preserved": true,
+  "bytes": 542556639,
+  "exact_control_files": [
+    "request.json",
+    "worker.py"
+  ],
+  "job_id": "short20k-engineering-source-publication-20261212-a3",
+  "kind": "dendr_timelearner2_case_replication",
+  "native_calls": 0,
+  "objects": [
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 214602,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/7e/7ec438bd443b25839f1cc51f026f064d35dfa5a3b8700b8b5fc944d336d6f9c2",
+      "schema_version": 3,
+      "sha256": "7ec438bd443b25839f1cc51f026f064d35dfa5a3b8700b8b5fc944d336d6f9c2",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 542336976,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/2c/2c694faf997c828ced714d71a90dfccfb20ed92fe084375e25c0430115431858",
+      "schema_version": 3,
+      "sha256": "2c694faf997c828ced714d71a90dfccfb20ed92fe084375e25c0430115431858",
+      "study_id": "dendr-timelearner2"
+    },
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 5061,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/d9/d9e1758083348a6bffa14c1da57541bdaffdb2eba2b678784b4e748178ce357e",
+      "schema_version": 3,
+      "sha256": "d9e1758083348a6bffa14c1da57541bdaffdb2eba2b678784b4e748178ce357e",
+      "study_id": "dendr-timelearner2"
+    }
+  ],
+  "replica_reserve_bytes_accounted": 103079215104,
+  "schema_version": 1,
+  "scientific_DATA_readers_executed": 0,
+  "sidecars": [
+    "runs/short20k-engineering-source-publication-20261212-a3/bundle/bundle.json.archive.json",
+    "runs/short20k-engineering-source-publication-20261212-a3/bundle/primary.tar.xz.archive.json",
+    "runs/short20k-engineering-source-publication-20261212-a3/result.json.archive.json"
+  ],
+  "source_files_deleted": 0,
+  "source_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+  "status": "verified",
+  "target_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+  "transfer_host": "10.245.1.14",
+  "unique_objects": 3
+}

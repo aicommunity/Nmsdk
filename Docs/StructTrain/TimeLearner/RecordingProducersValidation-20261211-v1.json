@@ -1,0 +1,210 @@
+{
+  "kind": "recording_actual_producers_validation",
+  "schema_version": 1,
+  "job_id": "Recording-Producers-20261211-a4",
+  "native_source_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "pairs": 4,
+  "native_jobs": 8,
+  "runs": [
+    {
+      "model": "Classic",
+      "mode": "Train",
+      "format": "legacy",
+      "physical_execution": {
+        "model_revision": "833674ee3ffa6cf0219113d288529d8f6f0251e853d0e6bcafb1b5efa661e27c",
+        "model_ticks": 4168,
+        "model_time_begin": 0,
+        "model_time_end": 2.084,
+        "training_outcome": "budget_exhausted",
+        "completed_boundary": false
+      },
+      "capture_counts": {
+        "train_stopped_trial_capture.json": {
+          "samples": 4168,
+          "trials": 8,
+          "sha256_samples": "0e87ac4b1ec13d7bc527cd0b6b416b3c0c945c07a27fc208c9355b5313912c99"
+        }
+      },
+      "peak_native_rss_bytes": 73093120,
+      "native_cpu_seconds": 5.57
+    },
+    {
+      "model": "Classic",
+      "mode": "Train",
+      "format": "nmrec",
+      "physical_execution": {
+        "model_revision": "833674ee3ffa6cf0219113d288529d8f6f0251e853d0e6bcafb1b5efa661e27c",
+        "model_ticks": 4168,
+        "model_time_begin": 0,
+        "model_time_end": 2.084,
+        "training_outcome": "budget_exhausted",
+        "completed_boundary": false
+      },
+      "capture_counts": {
+        "train_stopped_trial_capture.json": {
+          "samples": 4168,
+          "trials": 8,
+          "sha256_samples": "0e87ac4b1ec13d7bc527cd0b6b416b3c0c945c07a27fc208c9355b5313912c99"
+        }
+      },
+      "peak_native_rss_bytes": 72249344,
+      "native_cpu_seconds": 5.670000000000001
+    },
+    {
+      "model": "Classic",
+      "mode": "PostTune",
+      "format": "legacy",
+      "physical_execution": {
+        "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416",
+        "model_ticks": 2109,
+        "model_time_begin": 0,
+        "model_time_end": 1.0545,
+        "post_tune_status": "calibrated"
+      },
+      "capture_counts": {
+        "recognition-capture.json": {
+          "samples": 2106,
+          "trials": 6,
+          "sha256_samples": "09e0fbe3bf3d2d477bcb957d6877c9f8580e69ab5816f8a5ed05f9fca2c4a627"
+        }
+      },
+      "peak_native_rss_bytes": 110526464,
+      "native_cpu_seconds": 30.639999999999997
+    },
+    {
+      "model": "Classic",
+      "mode": "PostTune",
+      "format": "nmrec",
+      "physical_execution": {
+        "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416",
+        "model_ticks": 2109,
+        "model_time_begin": 0,
+        "model_time_end": 1.0545,
+        "post_tune_status": "calibrated"
+      },
+      "capture_counts": {
+        "recognition-capture.json": {
+          "samples": 2106,
+          "trials": 6,
+          "sha256_samples": "09e0fbe3bf3d2d477bcb957d6877c9f8580e69ab5816f8a5ed05f9fca2c4a627"
+        }
+      },
+      "peak_native_rss_bytes": 77402112,
+      "native_cpu_seconds": 30.62
+    },
+    {
+      "model": "Branch",
+      "mode": "Train",
+      "format": "legacy",
+      "physical_execution": {
+        "model_revision": "0869782a2902e84543fa84fbb3a7671bc3deafb1deb73078038d60eaa7a07513",
+        "model_ticks": 4168,
+        "model_time_begin": 0,
+        "model_time_end": 2.084,
+        "training_outcome": "budget_exhausted",
+        "completed_boundary": false
+      },
+      "capture_counts": {
+        "train_stopped_trial_capture.json": {
+          "samples": 4168,
+          "trials": 8,
+          "sha256_samples": "c2cc99b2b5704b9ef6dcc6e1597dc2f8bb183727beefa6c5f51736be292bb870"
+        }
+      },
+      "peak_native_rss_bytes": 72507392,
+      "native_cpu_seconds": 4.92
+    },
+    {
+      "model": "Branch",
+      "mode": "Train",
+      "format": "nmrec",
+      "physical_execution": {
+        "model_revision": "0869782a2902e84543fa84fbb3a7671bc3deafb1deb73078038d60eaa7a07513",
+        "model_ticks": 4168,
+        "model_time_begin": 0,
+        "model_time_end": 2.084,
+        "training_outcome": "budget_exhausted",
+        "completed_boundary": false
+      },
+      "capture_counts": {
+        "train_stopped_trial_capture.json": {
+          "samples": 4168,
+          "trials": 8,
+          "sha256_samples": "c2cc99b2b5704b9ef6dcc6e1597dc2f8bb183727beefa6c5f51736be292bb870"
+        }
+      },
+      "peak_native_rss_bytes": 71004160,
+      "native_cpu_seconds": 5.0
+    },
+    {
+      "model": "Branch",
+      "mode": "PostTune",
+      "format": "legacy",
+      "physical_execution": {
+        "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573",
+        "model_ticks": 2109,
+        "model_time_begin": 0,
+        "model_time_end": 1.0545,
+        "post_tune_status": "calibrated"
+      },
+      "capture_counts": {
+        "recognition-capture.json": {
+          "samples": 2106,
+          "trials": 6,
+          "sha256_samples": "458153543bafcc1027c6001e0122682dc426d53450879e8e1a7b6e05ddf048a5"
+        }
+      },
+      "peak_native_rss_bytes": 107044864,
+      "native_cpu_seconds": 29.400000000000002
+    },
+    {
+      "model": "Branch",
+      "mode": "PostTune",
+      "format": "nmrec",
+      "physical_execution": {
+        "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573",
+        "model_ticks": 2109,
+        "model_time_begin": 0,
+        "model_time_end": 1.0545,
+        "post_tune_status": "calibrated"
+      },
+      "capture_counts": {
+        "recognition-capture.json": {
+          "samples": 2106,
+          "trials": 6,
+          "sha256_samples": "458153543bafcc1027c6001e0122682dc426d53450879e8e1a7b6e05ddf048a5"
+        }
+      },
+      "peak_native_rss_bytes": 75931648,
+      "native_cpu_seconds": 29.310000000000002
+    }
+  ],
+  "all_pre_text_samples_and_physical_snapshots_equal": true,
+  "portable_audits": 8,
+  "all_processes_closed": true,
+  "scope": "Actual Train/PostTune fixed-budget Classic/Branch jobs; whole native-process RSS conservatively bounds import/export; no isolated allocator peak claim",
+  "evidence": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\producer-archive-readbacks-a1\\Recording-Producers-20261211-a4\\ab-result.json",
+      "bytes": 38883,
+      "sha256": "c152119cdef12de8b9f12f00f761f24fe5e7f229d8d37d8b0b5170829b9a1c61"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\producer-archive-readbacks-a1\\Recording-Producers-20261211-a4\\portable-audits.json",
+      "bytes": 2747,
+      "sha256": "293bc1b3ece8ff18185f5c6eec2343e21d3968a0b35e16def4574de2d39e34a7"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\producer-archive-readbacks-a1\\Recording-Producers-20261211-a4\\terminal.json",
+      "bytes": 134,
+      "sha256": "1028c73381339c7a124310e70a67ad639a12c4316462ac64b366b60c7b683690"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\producer-archive-readbacks-a1\\Recording-Producers-20261211-a4\\readback.json",
+      "bytes": 598,
+      "sha256": "b1a0da6e8ca4e9cb4951f95da5a90c6113f5141f1d999c3d9b5fcd59ff3e86c5"
+    }
+  ],
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

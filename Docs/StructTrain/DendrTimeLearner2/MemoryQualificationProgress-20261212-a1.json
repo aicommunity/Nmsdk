@@ -1,0 +1,101 @@
+{
+  "actual_runtime_direct_job_maximum_bytes": 268435456,
+  "actual_runtime_source_reader_maximum_bytes": 1073741824,
+  "actual_runtime_string_learned_parser_maximum_bytes": 134217728,
+  "complete_unique_registered_partition_verified": true,
+  "controllers": {
+    "fresh-208-20261211-a1": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "LoadState": "not-found",
+      "MainPID": "0"
+    },
+    "passive-payload-audit-20261212-a1": {
+      "ActiveState": "active",
+      "InvocationID": "89bf588206784ec78937cc86c7f2ab8f",
+      "LoadState": "loaded",
+      "MainPID": "2593711"
+    },
+    "raw-history-memory-20261211-a3": {
+      "ActiveState": "active",
+      "InvocationID": "8b4a7877fd3347249ebf8d9658799b14",
+      "LoadState": "loaded",
+      "MainPID": "2129766"
+    },
+    "raw-history-memory4-20261211-a1": {
+      "ActiveState": "active",
+      "InvocationID": "eafa02522ee24c45bac2797a6c55303c",
+      "LoadState": "loaded",
+      "MainPID": "2225525"
+    },
+    "recorded-eight-20261211-a1": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "LoadState": "not-found",
+      "MainPID": "0"
+    }
+  },
+  "current2048": {
+    "all_processes_closed": false,
+    "binding": {
+      "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-f1e20499-fbd8-44a7-abf7-bb00f64bec36.service",
+      "initial_main_pid": 2613764,
+      "initial_start_ticks": "610060784",
+      "invocation_id": "892c565ffaa84e4983c89c432d78be7c",
+      "kind": "timelearner_contained_binding",
+      "request_sha256": "8aa05b5a770d0bf038cd9cc32de2fdf1c05cb8d03832f232b09a50efbf548cfc",
+      "schema_version": 1,
+      "sha256": "5ade14821627f22b8158a47dc55fae0b9f1c99b3718cada5833dc806f677f527",
+      "unit": "timelearner-f1e20499-fbd8-44a7-abf7-bb00f64bec36.service"
+    },
+    "execution": "running",
+    "memory_max": 12884901888,
+    "reason": "kernel_cgroup_observed",
+    "scientific_verdict": null,
+    "state": {
+      "ActiveState": "active",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-f1e20499-fbd8-44a7-abf7-bb00f64bec36.service",
+      "Description": "TimeLearner contained attempt f1e20499-fbd8-44a7-abf7-bb00f64bec36",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "InvocationID": "892c565ffaa84e4983c89c432d78be7c",
+      "KillMode": "control-group",
+      "LoadState": "loaded",
+      "MainPID": "2613764",
+      "MemoryMax": "12884901888",
+      "RemainAfterExit": "yes",
+      "Restart": "no",
+      "Result": "success",
+      "SubState": "running",
+      "TasksMax": "128",
+      "Type": "exec"
+    },
+    "tasks_max": 128
+  },
+  "full_valid_maximum_history_export_and_production_import_still_required": true,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_216_assertion_qualification_and_passive_progress",
+  "native_assertions_passed": 216,
+  "new_runtime_admitted": false,
+  "new_scientific_Train_calls": 0,
+  "old_test_controllers_closed": true,
+  "passive256_execution_completed": true,
+  "passive256_full_payload_independent_audit_pending": true,
+  "passive256_native_peak_bytes": 1680998400,
+  "payload_sizes_only": {
+    "payload-256.json": {
+      "bytes": 389701360,
+      "content_not_read": true
+    }
+  },
+  "readback_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 429547,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/d3/d3a2783b8c6170a2786c065e9aee2a51d7ccc77eb33fc01108d6f21d83944437",
+    "schema_version": 3,
+    "sha256": "d3a2783b8c6170a2786c065e9aee2a51d7ccc77eb33fc01108d6f21d83944437",
+    "study_id": "dendr-timelearner2"
+  },
+  "schema_version": 1
+}

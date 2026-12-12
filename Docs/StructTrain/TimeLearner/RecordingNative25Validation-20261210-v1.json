@@ -1,0 +1,97 @@
+{
+  "kind": "nmsdk_recording_native_validation",
+  "schema_version": 1,
+  "worker": "10.245.1.17",
+  "SDK_attempt": "Recording-SDK-20261210-a5",
+  "gate_attempt": "Recording-Native25-20261210-a1",
+  "source_closure": {
+    "root": {
+      "head": "e6459db63224b493b99758dc194f9cc729dc4581",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "5931ab12d0ccde1b26a6dc7d6185126f41d04bb8",
+      "head": "5931ab12d0ccde1b26a6dc7d6185126f41d04bb8",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "head": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "a7eff555c4227e86c108a1994fcf618880cd6320",
+      "head": "a7eff555c4227e86c108a1994fcf618880cd6320",
+      "status": ""
+    }
+  },
+  "testsRun": 25,
+  "passed": 24,
+  "failed": 1,
+  "failures": [
+    {
+      "id": "NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary",
+      "messages": [
+        "/media/user/Data/TimeLearnerRefactor/source-Recording-SDK-20261210-a5/Tests/Integration/Libraries/Test_PulseLib_ModelArchive.cpp:101\nExpected equality of these values:\n  resets\n    Which is: 0\n  2u\n    Which is: 2\n",
+        "/media/user/Data/TimeLearnerRefactor/source-Recording-SDK-20261210-a5/Tests/Integration/Libraries/Test_PulseLib_ModelArchive.cpp:101\nExpected equality of these values:\n  shapes\n    Which is: 0\n  2u\n    Which is: 2\n"
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "test_ids": [
+    "NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary",
+    "NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments",
+    "NativeRecordingLifecycle.DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+    "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+    "NativeTrainingService.ClassicExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.BranchExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.ModelTimeBudgetCannotManufactureConvergence",
+    "NativeTrainingService.DeclaredPatternHashMustMatchTheActualNativeDataset",
+    "NativeTrainingService.ClassicObserverDetectsTinyExternalPhysicsChange",
+    "NativeTrainingService.BranchObserverDetectsTinyExternalPhysicsChange",
+    "NativePostTuneOwnerPolicy.ClassicN0_2000",
+    "NativePostTuneOwnerPolicy.BranchN0_2000",
+    "NativePostTuneOwnerPolicy.ClassicN1_2000",
+    "NativePostTuneOwnerPolicy.BranchN1_2000",
+    "NativePostTuneOwnerPolicy.EquivalentCertificateCannotHideChangedReferenceProvenance",
+    "NativeWallSchedule.ClassicObservationSinkChange",
+    "NativeWallSchedule.BranchObservationSinkChange",
+    "NativeTrainingTermination.ClassicN0SweepBudgetBoundary",
+    "NativeTrainingTermination.ClassicN1SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN0SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN1SweepBudgetBoundary",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/0",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/1"
+  ],
+  "junit_sha256": "7d9e2c69f8434487ccc8be0fcaf1494ff246ef5f1ca921ea67371f1dc751ffbd",
+  "assertion_status": "failed",
+  "fixture_defect": "Dangling QJsonValueRef from temporary decoded QJsonObject when counting reset/shape reasons; corrected in source, rerun required.",
+  "native_matrix_values_and_types_assertions_passed": true,
+  "worker_closed": true,
+  "lease_released": true,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

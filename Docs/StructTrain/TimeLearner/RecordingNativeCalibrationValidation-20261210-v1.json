@@ -1,0 +1,89 @@
+{
+  "kind": "nmsdk_recording_native_calibration_validation",
+  "schema_version": 1,
+  "worker": "10.245.1.17",
+  "SDK_attempt": "Recording-SDK-20261210-a4",
+  "gate_attempt": "Recording-NativeCalibration-20261210-a1",
+  "source_closure": {
+    "root": {
+      "head": "88460b61817cec2bfe8c0f203bf2f94beb644a97",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "5931ab12d0ccde1b26a6dc7d6185126f41d04bb8",
+      "head": "5931ab12d0ccde1b26a6dc7d6185126f41d04bb8",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "head": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "a1b4d85d5f5097788346250e8c1b6c8117e431e1",
+      "head": "a1b4d85d5f5097788346250e8c1b6c8117e431e1",
+      "status": ""
+    }
+  },
+  "testsRun": 1,
+  "test_ids": [
+    "NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "junit_sha256": "66bdfcfed676a890ef6cfb8628a3a612e75ee4ac23a5f5503614618adfc9be80",
+  "gate_result": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "assertion_status": "passed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 1,
+      "observed": 1,
+      "failed_test_ids": [],
+      "assertion_status": "passed",
+      "sha256": "66bdfcfed676a890ef6cfb8628a3a612e75ee4ac23a5f5503614618adfc9be80"
+    },
+    "scientific_verdict": null
+  },
+  "worker_closed": true,
+  "lease_released": true,
+  "stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "review": "Empty stderr; no failure diagnostics."
+  },
+  "checks": [
+    "actual NativeRecognitionSampleCursor vector and bound-reader representations",
+    "both reset policies; target and foil; three event histories",
+    "identical evidence, canonical SHA, assessment and proposal",
+    "identical TP/FP/FN/TN and timing criteria; empty count reference rejected"
+  ],
+  "complete_Classic_Branch_job_matrix": false,
+  "performance_acceptance": false,
+  "scientific_verdict": null,
+  "full_R1_R4_acceptance": false
+}

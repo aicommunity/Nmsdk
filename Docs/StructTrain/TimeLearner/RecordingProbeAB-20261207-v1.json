@@ -1,0 +1,1049 @@
+{
+  "kind": "nmsdk_recording_native_probe_ab_receipt",
+  "schema_version": 1,
+  "worker": "M40",
+  "source_closure": {
+    "root": {
+      "head": "72b5a84654fa18a2f482ff13ec1570016d556693",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "8df75696b98c222559d031bfabe783d693e23fb2",
+      "head": "8df75696b98c222559d031bfabe783d693e23fb2",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "f7edb21cbdd73105d13507698a548b0733bd8010",
+      "head": "f7edb21cbdd73105d13507698a548b0733bd8010",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "f2a81a69241ee28eb52fb93a4ee1af4c2cd12470",
+      "head": "f2a81a69241ee28eb52fb93a4ee1af4c2cd12470",
+      "status": ""
+    }
+  },
+  "runtime_fingerprint": "d580f8ed02d942fe74204d0f2141ee9522602708834065bde199d234969cfc6a",
+  "native_jobs": 16,
+  "paired_cases": 8,
+  "total_samples_per_protocol": 158408,
+  "cases": [
+    {
+      "case": "Branch-N0-f2000",
+      "samples": 3601,
+      "trace": {
+        "columns": [
+          "time",
+          "stimulus",
+          "soma0"
+        ],
+        "samples": 3601,
+        "binary64_sha256": "ab5b11ef50ff0348e4d98aaf8392c5509dd3510f62d817c47392dba3bc34f415"
+      },
+      "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+      "execution": "completed",
+      "legacy": {
+        "bytes": 305323,
+        "files": 7,
+        "manifest_sha256": "848057edce28d404027d434401636905441b04e6429b592f6673dc3a76af95b5"
+      },
+      "nmrec": {
+        "bytes": 196591,
+        "files": 9,
+        "manifest_sha256": "bff3eda749c06a39fd68d0765e68e611fe12cdfc24a5fcfb7e2b58d72891d2a5"
+      },
+      "full_job_byte_ratio": 1.5530873742948559
+    },
+    {
+      "case": "Branch-N0-f20000",
+      "samples": 36001,
+      "trace": {
+        "columns": [
+          "time",
+          "stimulus",
+          "soma0"
+        ],
+        "samples": 36001,
+        "binary64_sha256": "0673fd42a09ac91678ac5637b39f4292f8387e7ee9a9844f0d60d8c4dd13888b"
+      },
+      "model_revision": "79e433dbf45dc4c9121bfe3383320612ea0a354a7f264d581a39bcd87567c5a0",
+      "execution": "completed",
+      "legacy": {
+        "bytes": 1627617,
+        "files": 7,
+        "manifest_sha256": "b6d3117e0a17d8591dabca3f1a240f4e9a91647574ec553ae5295ff87ce9a292"
+      },
+      "nmrec": {
+        "bytes": 534998,
+        "files": 9,
+        "manifest_sha256": "c539b5bf404118a57dcbd61c019612bdee828e96a4248bdf7e936cb90f4cff18"
+      },
+      "full_job_byte_ratio": 3.042286139387437
+    },
+    {
+      "case": "Branch-N1-f2000",
+      "samples": 3601,
+      "trace": {
+        "columns": [
+          "time",
+          "stimulus",
+          "soma0"
+        ],
+        "samples": 3601,
+        "binary64_sha256": "ab5b11ef50ff0348e4d98aaf8392c5509dd3510f62d817c47392dba3bc34f415"
+      },
+      "model_revision": "5a916bc7c77f2176c065d57e3d68dd0783902b40418eec42cf089eb10b36abf5",
+      "execution": "completed",
+      "legacy": {
+        "bytes": 305409,
+        "files": 7,
+        "manifest_sha256": "efca9c018a672712488b72d545938a34f6128c71bc3cc25df00cbae6bb622a7d"
+      },
+      "nmrec": {
+        "bytes": 196688,
+        "files": 9,
+        "manifest_sha256": "442de46ce9f3707abcafe2f32ddbfbc0463b9f37b46141475fb8e4f1f6ed6dc9"
+      },
+      "full_job_byte_ratio": 1.5527586838037908
+    },
+    {
+      "case": "Branch-N1-f20000",
+      "samples": 36001,
+      "trace": {
+        "columns": [
+          "time",
+          "stimulus",
+          "soma0"
+        ],
+        "samples": 36001,
+        "binary64_sha256": "0673fd42a09ac91678ac5637b39f4292f8387e7ee9a9844f0d60d8c4dd13888b"
+      },
+      "model_revision": "79e433dbf45dc4c9121bfe3383320612ea0a354a7f264d581a39bcd87567c5a0",
+      "execution": "completed",
+      "legacy": {
+        "bytes": 1627703,
+        "files": 7,
+        "manifest_sha256": "d8d19ec6324fb206052af81e5c9e7fe4381b7357f192e1277268f58c0aac1d91"
+      },
+      "nmrec": {
+        "bytes": 535094,
+        "files": 9,
+        "manifest_sha256": "24ac24e71103f182e5087272299404ff8c91b0258d960e1470f7ecde7fd1e848"
+      },
+      "full_job_byte_ratio": 3.0419010491614555
+    },
+    {
+      "case": "Classic-N0-f2000",
+      "samples": 3601,
+      "trace": {
+        "columns": [
+          "time",
+          "stimulus",
+          "soma0",
+          "soma1",
+          "soma2",
+          "soma3"
+        ],
+        "samples": 3601,
+        "binary64_sha256": "505fb30229edbfa189e6a92c18d40db694af9140290c76f268c10f8d1c0ae084"
+      },
+      "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+      "execution": "completed",
+      "legacy": {
+        "bytes": 849632,
+        "files": 7,
+        "manifest_sha256": "96ab71ca313785915db62b5dde018b41b0e6e5061f242469a86f98ee5cb389e7"
+      },
+      "nmrec": {
+        "bytes": 502992,
+        "files": 9,
+        "manifest_sha256": "b3ab1621839af569dfa0186b4df1e0bdc5dbbc85f73a4ab905dd61a334e9902e"
+      },
+      "full_job_byte_ratio": 1.6891560899576932
+    },
+    {
+      "case": "Classic-N0-f20000",
+      "samples": 36001,
+      "trace": {
+        "columns": [
+          "time",
+          "stimulus",
+          "soma0",
+          "soma1",
+          "soma2",
+          "soma3"
+        ],
+        "samples": 36001,
+        "binary64_sha256": "fd51018413118434690afd68da2c86aeb91004ee3436b72f587e305b3af1b652"
+      },
+      "model_revision": "51a9ea35783b6577dad355e01c80a2e2aa6e51273efaf75cc1f5d087a700067c",
+      "execution": "completed",
+      "legacy": {
+        "bytes": 4375097,
+        "files": 7,
+        "manifest_sha256": "72a9fc5502d24e3e390fe8d1ccabcd3fc206d221210aa2b2072a6146343e350c"
+      },
+      "nmrec": {
+        "bytes": 901270,
+        "files": 9,
+        "manifest_sha256": "c119285b32326ad3861529e4963174b51f2b2a8fb2a0f58720eb6ed99bc6c2af"
+      },
+      "full_job_byte_ratio": 4.854368835088264
+    },
+    {
+      "case": "Classic-N1-f2000",
+      "samples": 3601,
+      "trace": {
+        "columns": [
+          "time",
+          "stimulus",
+          "soma0",
+          "soma1",
+          "soma2",
+          "soma3"
+        ],
+        "samples": 3601,
+        "binary64_sha256": "505fb30229edbfa189e6a92c18d40db694af9140290c76f268c10f8d1c0ae084"
+      },
+      "model_revision": "f2e0e2d02303e15f4118dc248fdb4ff390a8b30993c16c9169ba140dc385754a",
+      "execution": "completed",
+      "legacy": {
+        "bytes": 849718,
+        "files": 7,
+        "manifest_sha256": "54548bad425391b6d7e959b2364fe77cf0cca80a7bb5753de70fa16c60449112"
+      },
+      "nmrec": {
+        "bytes": 503093,
+        "files": 9,
+        "manifest_sha256": "8b57ed78f19daa5366dc3abfedddd7d6af6a120824a12e912be0a105909ca78a"
+      },
+      "full_job_byte_ratio": 1.6889879207224112
+    },
+    {
+      "case": "Classic-N1-f20000",
+      "samples": 36001,
+      "trace": {
+        "columns": [
+          "time",
+          "stimulus",
+          "soma0",
+          "soma1",
+          "soma2",
+          "soma3"
+        ],
+        "samples": 36001,
+        "binary64_sha256": "fd51018413118434690afd68da2c86aeb91004ee3436b72f587e305b3af1b652"
+      },
+      "model_revision": "51a9ea35783b6577dad355e01c80a2e2aa6e51273efaf75cc1f5d087a700067c",
+      "execution": "completed",
+      "legacy": {
+        "bytes": 4375183,
+        "files": 7,
+        "manifest_sha256": "05c849cd23c3a9382a88dea11c88cbc7033964db1bf6b51e9c7776f999847eca"
+      },
+      "nmrec": {
+        "bytes": 901369,
+        "files": 9,
+        "manifest_sha256": "a21c8faade183be52c09c29800e6cdb077cf41ae09ddff3f4c91c50177a3774f"
+      },
+      "full_job_byte_ratio": 4.853931075952246
+    }
+  ],
+  "byte_inventory": {
+    "kind": "nmsdk_recording_probe_ab_byte_inventory",
+    "schema_version": 1,
+    "cases": [
+      {
+        "case": "Branch-N0-f2000-legacy",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 1894,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 72272,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 72311,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2564,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4005,
+            "group": "metadata"
+          },
+          {
+            "path": "probe_trial_1.csv",
+            "bytes": 145589,
+            "group": "trace"
+          },
+          {
+            "path": "probe_trial_1.json",
+            "bytes": 6688,
+            "group": "metadata"
+          }
+        ],
+        "wall_seconds": 2.549701329320669,
+        "execution": "completed"
+      },
+      {
+        "case": "Branch-N0-f2000-nmrec",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 2618,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 72272,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 72311,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2564,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4005,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-envelope.json",
+            "bytes": 3534,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-status.json",
+            "bytes": 204,
+            "group": "metadata"
+          },
+          {
+            "path": "recording.nmrec",
+            "bytes": 38811,
+            "group": "trace"
+          },
+          {
+            "path": "recording.nmrec.index",
+            "bytes": 272,
+            "group": "trace"
+          }
+        ],
+        "wall_seconds": 2.75921013019979,
+        "execution": "completed"
+      },
+      {
+        "case": "Branch-N0-f20000-legacy",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 1898,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 72300,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 72339,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2569,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4008,
+            "group": "metadata"
+          },
+          {
+            "path": "probe_trial_1.csv",
+            "bytes": 1467789,
+            "group": "trace"
+          },
+          {
+            "path": "probe_trial_1.json",
+            "bytes": 6714,
+            "group": "metadata"
+          }
+        ],
+        "wall_seconds": 9.859360530041158,
+        "execution": "completed"
+      },
+      {
+        "case": "Branch-N0-f20000-nmrec",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 2622,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 72300,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 72339,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2569,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4008,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-envelope.json",
+            "bytes": 3539,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-status.json",
+            "bytes": 205,
+            "group": "metadata"
+          },
+          {
+            "path": "recording.nmrec",
+            "bytes": 377128,
+            "group": "trace"
+          },
+          {
+            "path": "recording.nmrec.index",
+            "bytes": 288,
+            "group": "trace"
+          }
+        ],
+        "wall_seconds": 8.351470617577434,
+        "execution": "completed"
+      },
+      {
+        "case": "Branch-N1-f2000-legacy",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 1894,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 72272,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 72311,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2582,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4025,
+            "group": "metadata"
+          },
+          {
+            "path": "probe_trial_1.csv",
+            "bytes": 145589,
+            "group": "trace"
+          },
+          {
+            "path": "probe_trial_1.json",
+            "bytes": 6736,
+            "group": "metadata"
+          }
+        ],
+        "wall_seconds": 2.3779336167499423,
+        "execution": "completed"
+      },
+      {
+        "case": "Branch-N1-f2000-nmrec",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 2618,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 72272,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 72311,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2582,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4025,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-envelope.json",
+            "bytes": 3552,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-status.json",
+            "bytes": 204,
+            "group": "metadata"
+          },
+          {
+            "path": "recording.nmrec",
+            "bytes": 38852,
+            "group": "trace"
+          },
+          {
+            "path": "recording.nmrec.index",
+            "bytes": 272,
+            "group": "trace"
+          }
+        ],
+        "wall_seconds": 2.3524085795506835,
+        "execution": "completed"
+      },
+      {
+        "case": "Branch-N1-f20000-legacy",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 1898,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 72300,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 72339,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2587,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4028,
+            "group": "metadata"
+          },
+          {
+            "path": "probe_trial_1.csv",
+            "bytes": 1467789,
+            "group": "trace"
+          },
+          {
+            "path": "probe_trial_1.json",
+            "bytes": 6762,
+            "group": "metadata"
+          }
+        ],
+        "wall_seconds": 7.766405790112913,
+        "execution": "completed"
+      },
+      {
+        "case": "Branch-N1-f20000-nmrec",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 2622,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 72300,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 72339,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2587,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4028,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-envelope.json",
+            "bytes": 3557,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-status.json",
+            "bytes": 205,
+            "group": "metadata"
+          },
+          {
+            "path": "recording.nmrec",
+            "bytes": 377168,
+            "group": "trace"
+          },
+          {
+            "path": "recording.nmrec.index",
+            "bytes": 288,
+            "group": "trace"
+          }
+        ],
+        "wall_seconds": 7.767201096750796,
+        "execution": "completed"
+      },
+      {
+        "case": "Classic-N0-f2000-legacy",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 1896,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 221990,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 222029,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2606,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4052,
+            "group": "metadata"
+          },
+          {
+            "path": "probe_trial_1.csv",
+            "bytes": 390311,
+            "group": "trace"
+          },
+          {
+            "path": "probe_trial_1.json",
+            "bytes": 6748,
+            "group": "metadata"
+          }
+        ],
+        "wall_seconds": 3.765683149918914,
+        "execution": "completed"
+      },
+      {
+        "case": "Classic-N0-f2000-nmrec",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 2620,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 221990,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 222029,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2606,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4052,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-envelope.json",
+            "bytes": 3588,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-status.json",
+            "bytes": 204,
+            "group": "metadata"
+          },
+          {
+            "path": "recording.nmrec",
+            "bytes": 45631,
+            "group": "trace"
+          },
+          {
+            "path": "recording.nmrec.index",
+            "bytes": 272,
+            "group": "trace"
+          }
+        ],
+        "wall_seconds": 3.2510363468900323,
+        "execution": "completed"
+      },
+      {
+        "case": "Classic-N0-f20000-legacy",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 1901,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 222078,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 222117,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2611,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4055,
+            "group": "metadata"
+          },
+          {
+            "path": "probe_trial_1.csv",
+            "bytes": 3915561,
+            "group": "trace"
+          },
+          {
+            "path": "probe_trial_1.json",
+            "bytes": 6774,
+            "group": "metadata"
+          }
+        ],
+        "wall_seconds": 15.165471380576491,
+        "execution": "completed"
+      },
+      {
+        "case": "Classic-N0-f20000-nmrec",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 2625,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 222078,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 222117,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2611,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4055,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-envelope.json",
+            "bytes": 3593,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-status.json",
+            "bytes": 205,
+            "group": "metadata"
+          },
+          {
+            "path": "recording.nmrec",
+            "bytes": 443698,
+            "group": "trace"
+          },
+          {
+            "path": "recording.nmrec.index",
+            "bytes": 288,
+            "group": "trace"
+          }
+        ],
+        "wall_seconds": 18.473295964300632,
+        "execution": "completed"
+      },
+      {
+        "case": "Classic-N1-f2000-legacy",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 1896,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 221990,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 222029,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2624,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4072,
+            "group": "metadata"
+          },
+          {
+            "path": "probe_trial_1.csv",
+            "bytes": 390311,
+            "group": "trace"
+          },
+          {
+            "path": "probe_trial_1.json",
+            "bytes": 6796,
+            "group": "metadata"
+          }
+        ],
+        "wall_seconds": 3.136029900982976,
+        "execution": "completed"
+      },
+      {
+        "case": "Classic-N1-f2000-nmrec",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 2620,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 221990,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 222029,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2624,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4072,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-envelope.json",
+            "bytes": 3606,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-status.json",
+            "bytes": 204,
+            "group": "metadata"
+          },
+          {
+            "path": "recording.nmrec",
+            "bytes": 45676,
+            "group": "trace"
+          },
+          {
+            "path": "recording.nmrec.index",
+            "bytes": 272,
+            "group": "trace"
+          }
+        ],
+        "wall_seconds": 3.2581911301240325,
+        "execution": "completed"
+      },
+      {
+        "case": "Classic-N1-f20000-legacy",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 1901,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 222078,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 222117,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2629,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4075,
+            "group": "metadata"
+          },
+          {
+            "path": "probe_trial_1.csv",
+            "bytes": 3915561,
+            "group": "trace"
+          },
+          {
+            "path": "probe_trial_1.json",
+            "bytes": 6822,
+            "group": "metadata"
+          }
+        ],
+        "wall_seconds": 15.091413343325257,
+        "execution": "completed"
+      },
+      {
+        "case": "Classic-N1-f20000-nmrec",
+        "files": [
+          {
+            "path": "execution.json",
+            "bytes": 2625,
+            "group": "metadata"
+          },
+          {
+            "path": "final-state.json",
+            "bytes": 222078,
+            "group": "models"
+          },
+          {
+            "path": "initial-state.json",
+            "bytes": 222117,
+            "group": "models"
+          },
+          {
+            "path": "job.json",
+            "bytes": 2629,
+            "group": "metadata"
+          },
+          {
+            "path": "owner-configuration.json",
+            "bytes": 4075,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-envelope.json",
+            "bytes": 3611,
+            "group": "metadata"
+          },
+          {
+            "path": "recording-status.json",
+            "bytes": 205,
+            "group": "metadata"
+          },
+          {
+            "path": "recording.nmrec",
+            "bytes": 443741,
+            "group": "trace"
+          },
+          {
+            "path": "recording.nmrec.index",
+            "bytes": 288,
+            "group": "trace"
+          }
+        ],
+        "wall_seconds": 16.04696675390005,
+        "execution": "completed"
+      }
+    ],
+    "scientific_verdict": null
+  },
+  "full_sdk_build": {
+    "terminal": {
+      "execution": "completed",
+      "full_sdk_built": true,
+      "native_tests_executed": false,
+      "scientific_verdict": null,
+      "monitor_errors": []
+    },
+    "console_runtime_sha256": "5ba2db4528983843fcecebbc331756f40f039248a575cb6c574b1fd07db946e7"
+  },
+  "limitations": [
+    "CSV values were parsed back to binary64; a pre-text-export sample hook is still required.",
+    "This source closure precedes LT auxiliary readouts, graph-owned statistic attachment and the bounded multi-stream buffer pool.",
+    "One pair per cell is a correctness check, not the five alternating local/SMB performance pairs.",
+    "One-trial jobs have 9 physical files versus 7 legacy files; large multi-trial file-count acceptance remains open."
+  ],
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

@@ -1,0 +1,110 @@
+{
+  "kind": "recording_linux_native_validation",
+  "schema_version": 1,
+  "job_id": "Recording-LinuxNative-20261211-f1",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "7f272b26b615ae391653c87846c33936103379a9"
+    },
+    {
+      "relative": "Bin",
+      "commit": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116"
+    },
+    {
+      "relative": "Libraries/Nmsdk-MotionControlLib",
+      "commit": "85e4494e8596b0998feebff7da2f8d421a6df66f"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "8362d6b8197bb8d28c619c2248dc3da40e765efd"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    },
+    {
+      "relative": "Libraries/Rdk-HardwareLib",
+      "commit": "de40b008e990105856726e01230dde19f42a90a9"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "82e296a345fe856b3cdbacbd697512762d4df0e8"
+    }
+  ],
+  "source_scope": "full frozen SDK build closure",
+  "testsRun": 31,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "test_ids": [
+    "NativeRecordingController.ChangesAndResetUseActualClockWithoutDuplicateTickEvents",
+    "NativeRecordingDocuments.JobEnvelopeAndSnapshotsShareExactModelObjects",
+    "NativeRecordingCapture.PreTextDigestPreservesAllBinary64BitsAndTrialOrder",
+    "NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary",
+    "NativeRecordingStatistic.StandaloneSessionsCloseAfterReset",
+    "NativeRecordingDiagnostics.QuotasPreserveRequiredGraphRecordingAndRejectMissingAddress",
+    "NativeRecordingProofs.CompactMatrixRejectsMissingChangedAndWritableSources",
+    "NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments",
+    "NativeRecordingLifecycle.DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+    "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+    "NativeTrainingService.ClassicExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.BranchExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.ModelTimeBudgetCannotManufactureConvergence",
+    "NativeTrainingService.DeclaredPatternHashMustMatchTheActualNativeDataset",
+    "NativeTrainingService.ClassicObserverDetectsTinyExternalPhysicsChange",
+    "NativeTrainingService.BranchObserverDetectsTinyExternalPhysicsChange",
+    "NativePostTuneOwnerPolicy.ClassicN0_2000",
+    "NativePostTuneOwnerPolicy.BranchN0_2000",
+    "NativePostTuneOwnerPolicy.ClassicN1_2000",
+    "NativePostTuneOwnerPolicy.BranchN1_2000",
+    "NativePostTuneOwnerPolicy.EquivalentCertificateCannotHideChangedReferenceProvenance",
+    "NativeWallSchedule.ClassicObservationSinkChange",
+    "NativeWallSchedule.BranchObservationSinkChange",
+    "NativeTrainingTermination.ClassicN0SweepBudgetBoundary",
+    "NativeTrainingTermination.ClassicN1SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN0SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN1SweepBudgetBoundary",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/0",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/1"
+  ],
+  "junit_sha256": "bbe013126bd5a72fe70e7199e48763cedd06d8ef3a2a510553a1eb6425476131",
+  "native_test_seconds": 205.667,
+  "process_wall_seconds": 207.4508458590135,
+  "assertion_status": "passed",
+  "all_native_processes_closed": true,
+  "controller_group_closed": true,
+  "main_leases_released": true,
+  "scope": "native regression subset; not complete R1-R4 physical/performance acceptance",
+  "readback_path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxNative-20261211-f1",
+  "evidence": {
+    "terminal.json": {
+      "bytes": 152,
+      "sha256": "6b811f7139d5d07b5a1c52ceecbe6b3ed0464b5142da7b164a326d9ebc551637"
+    },
+    "inventory.json": {
+      "bytes": 176,
+      "sha256": "97f81ad975de57ba42c33b2f56d1a4469b710a7c3730056ff582e0ca4cb7cc45"
+    },
+    "process-result.json": {
+      "bytes": 1822,
+      "sha256": "b1a8c4707ecd562e6bfa3471da7fb6a6dd660a3b4220026637f3e3f3092a820d"
+    },
+    "native.xml": {
+      "bytes": 8095,
+      "sha256": "bbe013126bd5a72fe70e7199e48763cedd06d8ef3a2a510553a1eb6425476131"
+    },
+    "closure-and-reservation.json": {
+      "bytes": 3245,
+      "sha256": "d5973586f745bbc836703beb2ff930874903096c99f396883e3e6735dc15d8df"
+    }
+  },
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

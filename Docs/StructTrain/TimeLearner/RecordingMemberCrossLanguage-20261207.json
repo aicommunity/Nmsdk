@@ -1,0 +1,58 @@
+{
+  "kind": "nmsdk_recording_member_cross_language",
+  "schema_version": 1,
+  "cpp_to_python": {
+    "members": 2003,
+    "bytes": 1200016,
+    "container_sha256": "363bc3a288454d7ecbabae41839a2ac6497d0595925df96f0e40ddd90d33e629"
+  },
+  "python_to_cpp": {
+    "members": 3,
+    "container_sha256": "940b0f1df3279c32cd8d39866388c0ac4cfa4721c789cd37545f097a4377db3d"
+  },
+  "cpp_rejected": [
+    "dropped",
+    "repeated",
+    "content",
+    "interleaved",
+    "duplicate_path"
+  ],
+  "unicode_path": "каталог/packet.json",
+  "unicode_utf8_hex": "d0bad0b0d182d0b0d0bbd0bed0b32f7061636b65742e6a736f6e",
+  "exact_bytes": true,
+  "empty_and_unicode": true,
+  "wide_member": true,
+  "native_execution": false,
+  "scientific_verdict": null,
+  "unicode_verification": {
+    "previous_container_also_verified": true,
+    "old_and_new_container_equal": true,
+    "reason": "Initial replacement characters were stdout code-page display, not stored bytes. Added explicit MSVC /utf-8 and independent hex assertion; both containers have the expected UTF-8 bytes."
+  },
+  "code": [
+    {
+      "path": "Rdk/Core/Utilities/Recording/ArtifactMember.h",
+      "sha256": "37a85301d032b28880320623c92d3eee35de15f1e8e832c22111605d6733398c"
+    },
+    {
+      "path": "Rdk/Core/Utilities/Recording/DiskPathSet.h",
+      "sha256": "3bee1d0249b71ce9d493276b49a5681a1db9d192eb04f39499ddbd8be497e1b6"
+    },
+    {
+      "path": "Rdk/Core/Utilities/Recording/RecordingSession.cpp",
+      "sha256": "47cdc17ce61764b5ef2343a407bfe144f2e657a52866d1fa4e4b8b5c04428b2a"
+    },
+    {
+      "path": "Rdk/Tests/Recording/CMakeLists.txt",
+      "sha256": "7b4fb69b6238ea5d411f813c0f4c7ccf32247f3950dec8b73e32ffd9cc221d83"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/recording_members.py",
+      "sha256": "52c6e03c0815da20d290b4138475d976c841e65d2c49b3d8cd87710bad9de576"
+    },
+    {
+      "path": "Scripts/StructTrain/TimeLearner/artifact_ref.py",
+      "sha256": "e62d4c745c2cf211179ba247b8cc81af622195403a283d9174fdfdd18e1f275a"
+    }
+  ]
+}

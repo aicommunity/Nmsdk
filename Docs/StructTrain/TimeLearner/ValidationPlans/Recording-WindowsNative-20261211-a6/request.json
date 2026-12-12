@@ -1,0 +1,95 @@
+{
+  "job_id": "Recording-WindowsNative-20261211-a6",
+  "sdk_root": "C:/nmrec-windows/sdk-a12",
+  "output": "C:/nmrec-windows/native-a6",
+  "source_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "expected_test_ids": [
+    "NativeTrainingTermination.ClassicN0SweepBudgetBoundary",
+    "NativeTrainingTermination.ClassicN1SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN0SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN1SweepBudgetBoundary",
+    "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+    "NativeTrainingService.ClassicExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.BranchExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.ModelTimeBudgetCannotManufactureConvergence",
+    "NativeTrainingService.DeclaredPatternHashMustMatchTheActualNativeDataset",
+    "NativeTrainingService.ClassicObserverDetectsTinyExternalPhysicsChange",
+    "NativeTrainingService.BranchObserverDetectsTinyExternalPhysicsChange",
+    "NativeWallSchedule.ClassicObservationSinkChange",
+    "NativeWallSchedule.BranchObservationSinkChange",
+    "NativePostTuneOwnerPolicy.ClassicN0_2000",
+    "NativePostTuneOwnerPolicy.ClassicN1_2000",
+    "NativePostTuneOwnerPolicy.BranchN0_2000",
+    "NativePostTuneOwnerPolicy.BranchN1_2000",
+    "NativePostTuneOwnerPolicy.EquivalentCertificateCannotHideChangedReferenceProvenance",
+    "NativeRecordingLifecycle.DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/0",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/1",
+    "NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments",
+    "NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary",
+    "NativeRecordingStatistic.StandaloneSessionsCloseAfterReset",
+    "NativeRecordingCapture.PreTextDigestPreservesAllBinary64BitsAndTrialOrder",
+    "NativeRecordingController.ChangesAndResetUseActualClockWithoutDuplicateTickEvents",
+    "NativeRecordingDocuments.JobEnvelopeAndSnapshotsShareExactModelObjects",
+    "NativeRecordingDiagnostics.QuotasPreserveRequiredGraphRecordingAndRejectMissingAddress",
+    "NativeRecordingProofs.CompactMatrixRejectsMissingChangedAndWritableSources",
+    "NativeRecordingCapture.RecognitionVectorAndStreamDigestPreserveRawBitsAndHistories",
+    "NativeRecordingPostTune.VectorAndBoundReaderHaveSameGapAndRejectBadCounts"
+  ],
+  "maximum_wall_seconds": 3600,
+  "memory_bytes": 2147483648,
+  "maximum_new_bytes": 2147483648,
+  "minimum_free_bytes": 68719476736,
+  "maximum_processes": 16,
+  "driver_sha256": "0e5db1e65789f1834f88f41b9baf09334a9117645f2771c2190ee22244912c08",
+  "sdk_admission_root": "C:/nmrec-windows/sdk-a12/readback",
+  "loader_environment": {
+    "PATH": "C:\\nmrec-windows\\sdk-a12\\runtime;C:\\Windows\\System32;C:\\Windows;C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\bin;C:\\Qt\\5.15.2\\msvc2019_64\\bin;C:\\nmrec-windows\\deps-boost182-a2\\bin;E:\\vcpkg\\installed\\x64-windows\\bin;C:\\Program Files\\Git\\cmd",
+    "QT_PLUGIN_PATH": "C:\\Qt\\5.15.2\\msvc2019_64\\plugins",
+    "QT_QPA_PLATFORM": "offscreen"
+  },
+  "extra_libraries": [
+    {
+      "path": "C:\\nmrec-windows\\deps-boost182-a2\\bin\\boost_filesystem-vc142-mt-x64-1_82.dll",
+      "size": 139264,
+      "sha256": "9e6a8524b9c461a096e38cf14736b7a89ab1c56c53575231aeef72f483343210"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+      "size": 6023664,
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\bin\\glog.dll",
+      "size": 219136,
+      "sha256": "e2108002ea8fe2f25aece0e1036ee7db0439a094895e88a1b6dce7edc553aa05"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\dependencies\\install\\bin\\gflags.dll",
+      "size": 132096,
+      "sha256": "6ea67f91a6695a8a811c976a51b36f5016e95a65d14f66abe75f58d9a369a6c6"
+    },
+    {
+      "path": "C:\\nmrec-windows\\deps-boost182-a2\\bin\\boost_thread-vc142-mt-x64-1_82.dll",
+      "size": 78336,
+      "sha256": "00c886be1165e5f3bf0e5d20acc4d7caa1d1b6bb83ac13367334eefef3a295b6"
+    },
+    {
+      "path": "C:\\nmrec-windows\\deps-boost182-a2\\bin\\boost_program_options-vc142-mt-x64-1_82.dll",
+      "size": 347136,
+      "sha256": "30771e75b1bdbf5272ffd075269b34c01c697765002ec67461daac41aef623f4"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5SerialPort.dll",
+      "size": 75760,
+      "sha256": "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d"
+    }
+  ],
+  "metadata_git": {
+    "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "size": 45032,
+    "sha256": "4ab2b391de7fb5eb3afb34b5bd19ee7f71d0450bf7e4c207b201a0392e3825ae"
+  }
+}

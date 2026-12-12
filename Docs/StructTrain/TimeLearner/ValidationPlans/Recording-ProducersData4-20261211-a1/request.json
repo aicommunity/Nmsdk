@@ -1,0 +1,28 @@
+{
+  "job_id": "Recording-ProducersData4-20261211-a1",
+  "source": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f4/source",
+  "source_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "source_job": "Recording-Producers-20261211-a4",
+  "expected_source_files": 480,
+  "expected_source_bytes": 123445611,
+  "maximum_new_bytes": 1073741824,
+  "maximum_archive_bytes": 268435456,
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "runs": [
+    "Classic-Train-legacy",
+    "Classic-Train-nmrec",
+    "Classic-PostTune-legacy",
+    "Classic-PostTune-nmrec",
+    "Branch-Train-legacy",
+    "Branch-Train-nmrec",
+    "Branch-PostTune-legacy",
+    "Branch-PostTune-nmrec"
+  ],
+  "driver_sha256": "3ebeeee83de8bd93972b2b1968b72c7cceb49779da64c06157b0c552e0c2af5e"
+}

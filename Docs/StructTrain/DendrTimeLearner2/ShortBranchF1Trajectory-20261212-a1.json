@@ -1,0 +1,1075 @@
+{
+  "job": "short20k-search-branch-f1-20261212-a1",
+  "root": "/home/user/dendr-timelearner2/archive-restores/short20k-search-archive-bridge-20261212-a3/short20k-search-branch-f1-20261212-a1/short20k-search-branch-f1-20261212-a1",
+  "source": {
+    "bytes": 3898296,
+    "path": "train_stopped_summary.json",
+    "sha256": "5f97cac12c66ebcae87d0efdb7a0181d4246bc1b8622b8246bfcea59230ee05d"
+  },
+  "package_sha256": "43882103cb6c3edb7b45bf55e68ab3c1f526f633a589d0786644412a0195904a",
+  "tolerances": {
+    "amplitude_absolute": 1e-05,
+    "amplitude_relative": 0.01,
+    "sync": 0.0001
+  },
+  "initial_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+  "actual_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+  "transcript_revision": "83719de4cbd8718549f740e59e5cd24f4d722f46957a4ff6932519f09f51401a",
+  "terminal": {
+    "actual_model_epoch": 9,
+    "actual_model_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+    "fresh_all_input_verification": false,
+    "historical_measurements_rebound_to_actual_epoch": false,
+    "kind": "timelearner_native_terminal_selection_event",
+    "native_transactions": 1,
+    "portable_export_supported": true,
+    "reason": "",
+    "rollback_attempted": false,
+    "rollback_succeeded": false,
+    "schema_version": 2,
+    "search_terminal_epoch": 8,
+    "search_terminal_revision": "83719de4cbd8718549f740e59e5cd24f4d722f46957a4ff6932519f09f51401a",
+    "session_attempt": 1,
+    "sha256": "7be4ab6f79668d9fd25d3ab098920b32534c08c07a4a94ca37945df1caa58887",
+    "status": "restored",
+    "stopped_outcome": "budget_exhausted",
+    "stopped_reason": "native_training_time_budget_exhausted",
+    "wall_seconds": 1.1744431592524052
+  },
+  "selected": {
+    "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/1",
+    "input_index": 2,
+    "input_position": 0,
+    "measurement_purpose": "exploration",
+    "model_epoch": 0,
+    "serial": 1,
+    "storage_fingerprint": "27e1a02a5a73ebbbd5e8f227d843bc03eacdb92b5314eb2a8e9dcbd841d77446",
+    "sweep": 0,
+    "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/2"
+  },
+  "search_stop_parameters": [
+    {
+      "length": 63,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 63,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 63,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    }
+  ],
+  "search_stop_groups": [
+    {
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/25",
+      "input_index": 3,
+      "group": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/25/composite/21",
+      "consumed": true,
+      "measured": true,
+      "windows": 6
+    },
+    {
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/26",
+      "input_index": 2,
+      "group": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/26/composite/22",
+      "consumed": false,
+      "measured": false,
+      "windows": 3
+    }
+  ],
+  "accepted": [
+    {
+      "length": 63,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 63,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 63,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    }
+  ],
+  "actual": [
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    }
+  ],
+  "candidates": [
+    {
+      "amplitude_residual": 0,
+      "anchor_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/1/composite/5",
+      "anchor_semantic_proof_id": "13e84595d815717be525b57c6acbe1fecacb1eb0136c0d88744a5f872079119d",
+      "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/1",
+      "full_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 2,
+      "measurement_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/2/composite/6",
+      "measurement_purpose": "exploration",
+      "model_epoch": 0,
+      "model_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+      "parameter_change_cost": 0,
+      "parameters": {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "b50bb4117d49ad3a03d5b6c69ed8002db5fd1dcd5737a157d99fee755fb840a3",
+      "timing_high": -0.012499999999995737,
+      "timing_low": -0.012499999999995737,
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/2",
+      "within_amplitude": true,
+      "within_timing": false,
+      "reference_raw": 0.057678683884599735,
+      "amplitude_percent": 0.0,
+      "current_peak": {
+        "peak": {
+          "amplitude": 0.057678683884599735,
+          "first_sample": 295,
+          "last_sample": 295,
+          "plateau_end": 45.01655,
+          "raw_potential": 0.057678683884599735,
+          "time": 45.01655
+        },
+        "origin": 45.0028,
+        "arrival": 0.013750000000001705,
+        "end": 0.013750000000001705,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 45.0028
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 45.0068
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 45.0153
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 45.0278
+          }
+        ]
+      },
+      "anchor_peak": {
+        "peak": {
+          "amplitude": 0.05766604126102959,
+          "first_sample": 545,
+          "last_sample": 545,
+          "plateau_end": 36.0287,
+          "raw_potential": 0.05766604126102959,
+          "time": 36.0287
+        },
+        "origin": 36.00245,
+        "arrival": 0.026249999999997442,
+        "end": 0.026249999999997442,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 36.00245
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 36.00645
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 36.01495
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 36.02745
+          }
+        ]
+      }
+    },
+    {
+      "amplitude_residual": -0.003470904723131385,
+      "anchor_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/4/composite/7",
+      "anchor_semantic_proof_id": "6ccd66b2de8356116fc44ce9231babe7b9483a7b72a5f8a265cd11ddbf28242b",
+      "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/4",
+      "full_parameters": [
+        {
+          "length": 2,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 2,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 2,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 2,
+      "measurement_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/5/composite/8",
+      "measurement_purpose": "exploration",
+      "model_epoch": 1,
+      "model_revision": "357a30f562ea03ff821d74acf962c21959ef73c753da06f5f5c1de03c7041a1f",
+      "parameter_change_cost": 3,
+      "parameters": {
+        "length": 2,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "eeef8e0285a05e97e130493921eec1c098b4aabe87f2c9e65373c9e5c82d02e5",
+      "timing_high": -0.012299999999996203,
+      "timing_low": -0.012299999999996203,
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/5",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.057678683884599735,
+      "amplitude_percent": -6.017655898799244,
+      "current_peak": {
+        "peak": {
+          "amplitude": 0.05420777916146835,
+          "first_sample": 299,
+          "last_sample": 299,
+          "plateau_end": 63.0175,
+          "raw_potential": 0.05420777916146835,
+          "time": 63.0175
+        },
+        "origin": 63.00355,
+        "arrival": 0.01395000000000124,
+        "end": 0.01395000000000124,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 63.00355
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 63.00755
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 63.01605
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 63.02855
+          }
+        ]
+      },
+      "anchor_peak": {
+        "peak": {
+          "amplitude": 0.05766604126102959,
+          "first_sample": 545,
+          "last_sample": 545,
+          "plateau_end": 54.02945,
+          "raw_potential": 0.05766604126102959,
+          "time": 54.02945
+        },
+        "origin": 54.0032,
+        "arrival": 0.026249999999997442,
+        "end": 0.026249999999997442,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 54.0032
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 54.0072
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 54.0157
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 54.0282
+          }
+        ]
+      }
+    },
+    {
+      "amplitude_residual": -0.006184479961710343,
+      "anchor_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/7/composite/9",
+      "anchor_semantic_proof_id": "e40b6a914858ecdcbcc652928c2c9ba38fccdf57db0fab10e54f2f2b8a325e96",
+      "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/7",
+      "full_parameters": [
+        {
+          "length": 3,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 3,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 3,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 2,
+      "measurement_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/8/composite/10",
+      "measurement_purpose": "exploration",
+      "model_epoch": 2,
+      "model_revision": "74258b0b0fa993813bba0adeda030235bcfa012da2fffdda8ad18c2b263d0aa0",
+      "parameter_change_cost": 6,
+      "parameters": {
+        "length": 3,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "696eafc50568699b0455338a46450bbcb239673544463271ef0e1fb1bae8e0f1",
+      "timing_high": -0.012099999999989564,
+      "timing_low": -0.012099999999989564,
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/8",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.057678683884599735,
+      "amplitude_percent": -10.722297294584429,
+      "current_peak": {
+        "peak": {
+          "amplitude": 0.05149420392288939,
+          "first_sample": 303,
+          "last_sample": 303,
+          "plateau_end": 81.01845,
+          "raw_potential": 0.05149420392288939,
+          "time": 81.01845
+        },
+        "origin": 81.0043,
+        "arrival": 0.014150000000000773,
+        "end": 0.014150000000000773,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 81.0043
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 81.0083
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 81.0168
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 81.0293
+          }
+        ]
+      },
+      "anchor_peak": {
+        "peak": {
+          "amplitude": 0.05766604126102959,
+          "first_sample": 545,
+          "last_sample": 545,
+          "plateau_end": 72.0302,
+          "raw_potential": 0.05766604126102959,
+          "time": 72.0302
+        },
+        "origin": 72.00395,
+        "arrival": 0.026249999999990337,
+        "end": 0.026249999999990337,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 72.00395
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 72.00795
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 72.01645
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 72.02895
+          }
+        ]
+      }
+    },
+    {
+      "amplitude_residual": -0.011940742047746311,
+      "anchor_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/10/composite/11",
+      "anchor_semantic_proof_id": "0f1d705100f12aaecb91c4e11b3451c65364c7820a09ebd1cbbb57009fccb18d",
+      "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/10",
+      "full_parameters": [
+        {
+          "length": 6,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 6,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 6,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 2,
+      "measurement_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/11/composite/12",
+      "measurement_purpose": "exploration",
+      "model_epoch": 3,
+      "model_revision": "957dc18286d65509661b0c9804db9255277a180a5663c15c6a33f27eba96f921",
+      "parameter_change_cost": 15,
+      "parameters": {
+        "length": 6,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "61288440dac1682e1c8f3b363fa09bf456471b7fa9246ae5203ebc90a36b985c",
+      "timing_high": -0.011449999999996407,
+      "timing_low": -0.011449999999996407,
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/11",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.057678683884599735,
+      "amplitude_percent": -20.702174951905413,
+      "current_peak": {
+        "peak": {
+          "amplitude": 0.045737941836853424,
+          "first_sample": 316,
+          "last_sample": 316,
+          "plateau_end": 99.01985,
+          "raw_potential": 0.045737941836853424,
+          "time": 99.01985
+        },
+        "origin": 99.00505,
+        "arrival": 0.01480000000000814,
+        "end": 0.01480000000000814,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 99.00505
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 99.00905
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 99.01755
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 99.03005
+          }
+        ]
+      },
+      "anchor_peak": {
+        "peak": {
+          "amplitude": 0.05766604126102959,
+          "first_sample": 545,
+          "last_sample": 545,
+          "plateau_end": 90.03095,
+          "raw_potential": 0.05766604126102959,
+          "time": 90.03095
+        },
+        "origin": 90.0047,
+        "arrival": 0.026250000000004547,
+        "end": 0.026250000000004547,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 90.0047
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 90.0087
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 90.0172
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 90.0297
+          }
+        ]
+      }
+    },
+    {
+      "amplitude_residual": -0.01876556438861976,
+      "anchor_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/13/composite/13",
+      "anchor_semantic_proof_id": "08c49eedfcaa73144e55d43bc7a20b492656452965ec3bdffede4d18116e1419",
+      "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/13",
+      "full_parameters": [
+        {
+          "length": 12,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 12,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 12,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 2,
+      "measurement_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/14/composite/14",
+      "measurement_purpose": "exploration",
+      "model_epoch": 4,
+      "model_revision": "080e59b85315eaac7fa52227408a485b401cac020a5df6d46b5fe92a27fd8149",
+      "parameter_change_cost": 33,
+      "parameters": {
+        "length": 12,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "0c6ec11edffc64e2cc669e25bc77988f1f1c4a740bae72b677a7f340928970cf",
+      "timing_high": -0.010199999999997544,
+      "timing_low": -0.010199999999997544,
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/14",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.057678683884599735,
+      "amplitude_percent": -32.53466120372102,
+      "current_peak": {
+        "peak": {
+          "amplitude": 0.038913119495979975,
+          "first_sample": 341,
+          "last_sample": 341,
+          "plateau_end": 117.02185,
+          "raw_potential": 0.038913119495979975,
+          "time": 117.02185
+        },
+        "origin": 117.0058,
+        "arrival": 0.016050000000007003,
+        "end": 0.016050000000007003,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 117.0058
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 117.0098
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 117.0183
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 117.0308
+          }
+        ]
+      },
+      "anchor_peak": {
+        "peak": {
+          "amplitude": 0.05766604126102959,
+          "first_sample": 545,
+          "last_sample": 545,
+          "plateau_end": 108.0317,
+          "raw_potential": 0.05766604126102959,
+          "time": 108.0317
+        },
+        "origin": 108.00545,
+        "arrival": 0.026250000000004547,
+        "end": 0.026250000000004547,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 108.00545
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 108.00945
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 108.01795
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 108.03045
+          }
+        ]
+      }
+    },
+    {
+      "amplitude_residual": -0.026002634387268575,
+      "anchor_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/16/composite/15",
+      "anchor_semantic_proof_id": "581dcc7b374726247dd9e9bfb0986680200621e385a2097868b8d0f4a82a5e6a",
+      "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/16",
+      "full_parameters": [
+        {
+          "length": 24,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 24,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 24,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 2,
+      "measurement_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/17/composite/16",
+      "measurement_purpose": "exploration",
+      "model_epoch": 5,
+      "model_revision": "42fdf296f328407dce8b817c7a3414323a7fb99e414a658806bbac08669576de",
+      "parameter_change_cost": 69,
+      "parameters": {
+        "length": 24,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "e1edf0121cff5da52e6006b92fd5609d573fe379dc1b99e17b332358c7714e00",
+      "timing_high": -0.007750000000001478,
+      "timing_low": -0.007750000000001478,
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/17",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.057678683884599735,
+      "amplitude_percent": -45.08187884330576,
+      "current_peak": {
+        "peak": {
+          "amplitude": 0.03167604949733116,
+          "first_sample": 390,
+          "last_sample": 390,
+          "plateau_end": 135.02505,
+          "raw_potential": 0.03167604949733116,
+          "time": 135.02505
+        },
+        "origin": 135.00655,
+        "arrival": 0.01849999999998886,
+        "end": 0.01849999999998886,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 135.00655
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 135.01055
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 135.01905
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 135.03155
+          }
+        ]
+      },
+      "anchor_peak": {
+        "peak": {
+          "amplitude": 0.05766604126102959,
+          "first_sample": 545,
+          "last_sample": 545,
+          "plateau_end": 126.03245,
+          "raw_potential": 0.05766604126102959,
+          "time": 126.03245
+        },
+        "origin": 126.0062,
+        "arrival": 0.026249999999990337,
+        "end": 0.026249999999990337,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 126.0062
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 126.0102
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 126.0187
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 126.0312
+          }
+        ]
+      }
+    },
+    {
+      "amplitude_residual": -0.032907518520641665,
+      "anchor_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/19/composite/17",
+      "anchor_semantic_proof_id": "52bcb1f289783f373b41acdd015abd1d3096cb77ebd80e3b58d9c924164d5d99",
+      "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/19",
+      "full_parameters": [
+        {
+          "length": 48,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 48,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 48,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 2,
+      "measurement_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/20/composite/18",
+      "measurement_purpose": "exploration",
+      "model_epoch": 6,
+      "model_revision": "908225bf677746fbc6eae5e7a5f06c5ab32738f5f795cf78dec071c8dc2dbd25",
+      "parameter_change_cost": 141,
+      "parameters": {
+        "length": 48,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "d42caf5015d880a3f93e477c6134246ad5df32d9bf316cc54405ba7bfaf5c9ab",
+      "timing_high": -0.002899999999982583,
+      "timing_low": -0.002899999999982583,
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/20",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.057678683884599735,
+      "amplitude_percent": -57.053171647399544,
+      "current_peak": {
+        "peak": {
+          "amplitude": 0.02477116536395807,
+          "first_sample": 487,
+          "last_sample": 487,
+          "plateau_end": 153.03065,
+          "raw_potential": 0.02477116536395807,
+          "time": 153.03065
+        },
+        "origin": 153.0073,
+        "arrival": 0.023350000000021964,
+        "end": 0.023350000000021964,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 153.0073
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 153.0113
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 153.0198
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 153.0323
+          }
+        ]
+      },
+      "anchor_peak": {
+        "peak": {
+          "amplitude": 0.05766604126102959,
+          "first_sample": 545,
+          "last_sample": 545,
+          "plateau_end": 144.0332,
+          "raw_potential": 0.05766604126102959,
+          "time": 144.0332
+        },
+        "origin": 144.00695,
+        "arrival": 0.026250000000004547,
+        "end": 0.026250000000004547,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 144.00695
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 144.01095
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 144.01945
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 144.03195
+          }
+        ]
+      }
+    },
+    {
+      "amplitude_residual": -0.035242273271751334,
+      "anchor_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/22/composite/19",
+      "anchor_semantic_proof_id": "90bddc4863e238cfd86e26c7b424a3d6ed53d162abdfb6aa092497a2143c95ee",
+      "anchor_trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/22",
+      "full_parameters": [
+        {
+          "length": 62,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 62,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 62,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 2,
+      "measurement_group_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/23/composite/20",
+      "measurement_purpose": "exploration",
+      "model_epoch": 7,
+      "model_revision": "9f99b515fe837d51fa7ae6ae5df77c1c2c3c9ca661e704f65f5876aba85d12f0",
+      "parameter_change_cost": 183,
+      "parameters": {
+        "length": 62,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "b953f4e820801e28a8984586e8e64c966ed276a8bd58a7175f6d8d995fc50d88",
+      "timing_high": -0.00010000000000331966,
+      "timing_low": -0.00010000000000331966,
+      "trial_id": "short20k-search-branch-f1-20261212-a1/short20k-ref-branch-ns-c25pf-d25/session/1/search/23",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.057678683884599735,
+      "amplitude_percent": -61.101035769578395,
+      "current_peak": {
+        "peak": {
+          "amplitude": 0.0224364106128484,
+          "first_sample": 543,
+          "last_sample": 543,
+          "plateau_end": 171.0342,
+          "raw_potential": 0.0224364106128484,
+          "time": 171.0342
+        },
+        "origin": 171.00805,
+        "arrival": 0.026150000000001228,
+        "end": 0.026150000000001228,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 171.00805
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 171.01205
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 171.02055
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 171.03305
+          }
+        ]
+      },
+      "anchor_peak": {
+        "peak": {
+          "amplitude": 0.05766604126102959,
+          "first_sample": 545,
+          "last_sample": 545,
+          "plateau_end": 162.03395,
+          "raw_potential": 0.05766604126102959,
+          "time": 162.03395
+        },
+        "origin": 162.0077,
+        "arrival": 0.026250000000004547,
+        "end": 0.026250000000004547,
+        "stimuli": [
+          {
+            "frame_index": 20,
+            "id": "pulse0",
+            "time": 162.0077
+          },
+          {
+            "frame_index": 100,
+            "id": "pulse1",
+            "time": 162.0117
+          },
+          {
+            "frame_index": 270,
+            "id": "pulse2",
+            "time": 162.0202
+          },
+          {
+            "frame_index": 520,
+            "id": "pulse3",
+            "time": 162.0327
+          }
+        ]
+      }
+    }
+  ],
+  "rejections": [],
+  "controller_replayed": false,
+  "new_model_windows": 0
+}

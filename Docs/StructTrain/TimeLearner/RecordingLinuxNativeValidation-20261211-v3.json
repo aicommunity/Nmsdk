@@ -1,0 +1,118 @@
+{
+  "kind": "nmsdk_recording_linux_native_validation",
+  "schema_version": 1,
+  "job_id": "Recording-LinuxNative-20261211-f3",
+  "source_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "testsRun": 33,
+  "test_ids": [
+    "NativeRecordingController.ChangesAndResetUseActualClockWithoutDuplicateTickEvents",
+    "NativeRecordingDocuments.JobEnvelopeAndSnapshotsShareExactModelObjects",
+    "NativeRecordingCapture.PreTextDigestPreservesAllBinary64BitsAndTrialOrder",
+    "NativeRecordingCapture.RecognitionVectorAndStreamDigestPreserveRawBitsAndHistories",
+    "NativeRecordingStatistic.SharedDoubleIntShapeResetAndFailureBoundary",
+    "NativeRecordingStatistic.StandaloneSessionsCloseAfterReset",
+    "NativeRecordingDiagnostics.QuotasPreserveRequiredGraphRecordingAndRejectMissingAddress",
+    "NativeRecordingProofs.CompactMatrixRejectsMissingChangedAndWritableSources",
+    "NativeRecordingPostTune.VectorAndBoundReaderHaveSameGapAndRejectBadCounts",
+    "NativeRecordingCalibration.VectorAndBoundReaderHaveSameAssessments",
+    "NativeRecordingLifecycle.DeferredRevisionReferenceCanQueueAndCancelBeforePrepare",
+    "NativeTrainingService.ExactAutoCompletionResetWarmRestartAndRetarget",
+    "NativeTrainingService.ClassicExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.BranchExternalStopPreservesCensoredEvidence",
+    "NativeTrainingService.ModelTimeBudgetCannotManufactureConvergence",
+    "NativeTrainingService.DeclaredPatternHashMustMatchTheActualNativeDataset",
+    "NativeTrainingService.ClassicObserverDetectsTinyExternalPhysicsChange",
+    "NativeTrainingService.BranchObserverDetectsTinyExternalPhysicsChange",
+    "NativePostTuneOwnerPolicy.ClassicN0_2000",
+    "NativePostTuneOwnerPolicy.BranchN0_2000",
+    "NativePostTuneOwnerPolicy.ClassicN1_2000",
+    "NativePostTuneOwnerPolicy.BranchN1_2000",
+    "NativePostTuneOwnerPolicy.EquivalentCertificateCannotHideChangedReferenceProvenance",
+    "NativeWallSchedule.ClassicObservationSinkChange",
+    "NativeWallSchedule.BranchObservationSinkChange",
+    "NativeTrainingTermination.ClassicN0SweepBudgetBoundary",
+    "NativeTrainingTermination.ClassicN1SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN0SweepBudgetBoundary",
+    "NativeTrainingTermination.BranchN1SweepBudgetBoundary",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/0",
+    "SingleRate/NativeArchive.FactoredTransportPreservesNativeGraphAndRejectsBadObjects/1",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/0",
+    "SingleRate/NativeArchive.PackedTransportPreservesNativeGraphAndWaveform/1"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "all_processes_closed": true,
+  "main_leases": [
+    {
+      "job_id": "Recording-LinuxNative-20261211-f3",
+      "state": "released"
+    }
+  ],
+  "runtime_fingerprint": "c3046fb370339d2753ed83239e9ccee299046fdcf82ac5d3ed892af2f1a7c02b",
+  "native_runtime_source_closure": {
+    "root": {
+      "head": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "head": "c16b5a3d05a6ea8c2b8fc2cbbf76c2d02ebb1116",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "03a8821200006dc2c2a98766c9897f3b00d154be",
+      "head": "03a8821200006dc2c2a98766c9897f3b00d154be",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "head": "4d488d4334dc76ffddd384060c0c5cd617a5b957",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+      "head": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+      "status": ""
+    }
+  },
+  "evidence_files": {
+    "native.xml": {
+      "bytes": 8650,
+      "sha256": "057b55f1b492069e469f0e1960d98d9506bbec9ce063319c1b74860393415fa8"
+    },
+    "inventory.json": {
+      "bytes": 176,
+      "sha256": "96308ba020cd29626f3acf7986874db4192afe589982e0dd4f02feb478d67d02"
+    },
+    "process-result.json": {
+      "bytes": 1823,
+      "sha256": "d47c24181291c3258d252d2944249ce2af231993ca42895d0cffcdb1d4537abc"
+    },
+    "runtime.json": {
+      "bytes": 13330,
+      "sha256": "ebd502d1a477e6690bd03ce409bf515c7c4243ca357caaa39970484ae46fa1c3"
+    },
+    "terminal.json": {
+      "bytes": 152,
+      "sha256": "8b931873fc60514bf089065ba69451b57d15bacf5ee3ddbdbdcb12764c83b401"
+    }
+  },
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

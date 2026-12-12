@@ -99,6 +99,14 @@ def audit_learned_state(package: dict[str, Any], summary: dict[str, Any],
 
 
 def load_case(package_path: Path) -> tuple[dict, dict, dict, dict]:
+    from .artifact_context import artifact_scope
+    with artifact_scope(package_path):
+        return _load_case_in_scope(package_path)
+
+
+def _load_case_in_scope(package_path):
+    from .native_evidence import iter_probe_packets
+    from .trace_io import probe_trace_path
     require(package_path.name.endswith("_learned_state.json"), "unexpected_package_filename")
     stem = package_path.name.removesuffix("_learned_state.json")
     package = load(package_path)
@@ -110,11 +118,10 @@ def load_case(package_path: Path) -> tuple[dict, dict, dict, dict]:
         return package, load(summary_path) if summary_path.exists() else None, {}, {}
     summary = load(package_path.with_name(stem + "_learned_summary.json"))
     packets, traces = {}, {}
-    for path in sorted(package_path.parent.glob(stem + "_state_trial_*.json")):
-        packet = load(path)
+    for path,packet in iter_probe_packets(package_path.parent,stem + "_state_trial_"):
         trial = packet["requested_specification"]["trial_id"]
         require(trial not in packets, "duplicate_primary_trial")
-        packets[trial], traces[trial] = packet, path.with_suffix(".csv")
+        packets[trial], traces[trial] = packet, probe_trace_path(path)
     return load(package_path), summary, packets, traces
 
 

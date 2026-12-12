@@ -1,0 +1,32 @@
+{
+  "job_id": "Recording-JumpCapture-20261211-a1",
+  "source_commit": "c67660530c214c26a46163673f9e72c5e09000df",
+  "unit": "recording-jump-capture-20261211-a1.service",
+  "files": {
+    "driver.py": {
+      "bytes": 5024,
+      "sha256": "838d8649157e87ac8c2162a86e5e81069034747dd192d1cb3169f06429ffee5c"
+    },
+    "reservations.py": {
+      "bytes": 38241,
+      "sha256": "480b1602d24e1cb5106064f64144ed482df02e5982343bcbb78a0ef92cd6fdf3"
+    },
+    "run-tests.py": {
+      "bytes": 2680,
+      "sha256": "770a5bd2773f452d1e5e2fa68e52a1f4ebeb6168fdd474a7d5ba73b55ff577ba"
+    },
+    "helper.zip": {
+      "bytes": 3511289,
+      "sha256": "bdc3a5c76456287b2751d562baeac2371d9697e638fe0341fcba07d2f3f799b5"
+    },
+    "root.pack": {
+      "bytes": 5629237,
+      "sha256": "646aee838ab520b332dc4909c3c92a28dff5de3a73979214cd273d6f7d8d95ca"
+    },
+    "source.json": {
+      "bytes": 569025,
+      "sha256": "f4faae6a6ce0397f38359d08c01131c1a5fe561475087111eb5ae2b525a8cd8a"
+    }
+  },
+  "scope": "Actual held-process capture race: old runner must fail, fixed runner must measure before ack. Python158 plus3 actual cgroup cases, positive161. Main3GiB covers parent2GiB plus bounded128MiB native fixture groups; singleCPU31/nice19, no quota claim."
+}

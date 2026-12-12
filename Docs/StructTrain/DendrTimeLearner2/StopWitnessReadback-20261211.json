@@ -1,0 +1,58 @@
+{
+  "all_result_sidecars_replicated": true,
+  "independent_assignment_recalculation_complete": false,
+  "kind": "dendr_timelearner2_three_closed_stop_witness_readback",
+  "prior_failure_cause": "Intermediate raw-trial filename assumed; corrected reader enumerates root CSV artifacts in original execution manifest",
+  "prior_failure_retained": true,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "terminal": {
+    "cases": [
+      {
+        "all_closed_packet_counts_match": true,
+        "all_raw_frames_finite_monotonic": true,
+        "archive_records": [
+          1
+        ],
+        "frames": 18006,
+        "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b512_b-f2000-compact-20261211-a1",
+        "trials": 6
+      },
+      {
+        "all_closed_packet_counts_match": true,
+        "all_raw_frames_finite_monotonic": true,
+        "archive_records": [
+          1
+        ],
+        "frames": 18006,
+        "job_id": "train-dtl2_branch_span50_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-m40",
+        "trials": 6
+      },
+      {
+        "all_closed_packet_counts_match": true,
+        "all_raw_frames_finite_monotonic": true,
+        "archive_records": [
+          20
+        ],
+        "frames": 360120,
+        "job_id": "train-dtl2_branch_span100_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-m40",
+        "trials": 120
+      }
+    ],
+    "execution": "completed",
+    "native_model_calls": 0,
+    "new_scientific_presentations": 0,
+    "scope": "Full restore and raw-frame inventory with first/last logical record; assignment features not independently recomputed; original Native ownership not reattested on Elder",
+    "source_unchanged": true,
+    "validity": "valid"
+  },
+  "terminal_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 1221,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/07/0721d19bf526a4e8805eebe23bb10cd40d05b8a0eb056aba9126ef3794b80e6a",
+    "schema_version": 3,
+    "sha256": "0721d19bf526a4e8805eebe23bb10cd40d05b8a0eb056aba9126ef3794b80e6a",
+    "study_id": "dendr-timelearner2"
+  }
+}

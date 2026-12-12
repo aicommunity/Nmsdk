@@ -10,13 +10,28 @@ import re
 import shutil
 
 from .model_identity import canonical_model_sha256
-from .native_evidence import audit_probe, load, require
+from .native_evidence import audit_probe, iter_probe_packets, load, require
+from .artifact_context import artifact_scope, open_artifact
+from .trace_io import probe_trace_path
 from .n1_protocol_robustness import _inventory, _write
 from .probe_diagnostics import audit_recorded_wave_diagnostics, read_partial_probe
 
 
 def select_failure_boundary(native):
     """Select from an audited run by actual sequence and physical input."""
+    with artifact_scope(native):
+        return _select_failure_boundary(Path(native))
+
+
+def _artifact_sha256(path):
+    digest = hashlib.sha256()
+    with open_artifact(path) as data:
+        for block in iter(lambda: data.read(1048576), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _select_failure_boundary(native):
     native = Path(native)
     execution = load(native/'execution.json')
     require(execution['training_outcome'] == 'invalid_observation' and
@@ -26,10 +41,9 @@ def select_failure_boundary(native):
     require(summary['outcome'] == 'invalid_observation' and summary['certificate'] is None,
             'stock_failure_summary_has_certificate_or_other_outcome')
     packets = []
-    for path in native.glob('train_stopped_trial_*.json'):
+    for path, packet in iter_probe_packets(native, 'train_stopped_trial_'):
         match = re.fullmatch(r'train_stopped_trial_(\d+)\.json', path.name)
         require(match is not None and not path.is_symlink(), 'stock_failure_invalid_probe_filename')
-        packet = load(path)
         observation = packet.get('observation')
         require(type(observation) is dict and type(packet.get('prepared')) is dict,
                 'stock_failure_unobserved_probe_requires_separate_diagnostic')
@@ -54,8 +68,8 @@ def select_failure_boundary(native):
     selected.append(('terminal-invalid', last, terminal))
     records = []
     for role, path, packet in selected:
-        trace = path.with_suffix('.csv')
-        require(not trace.is_symlink() and trace.is_file(), 'stock_failure_trace_missing_or_symlink')
+        trace = probe_trace_path(path)
+        require(not trace.is_symlink(), 'stock_failure_trace_missing_or_symlink')
         audit = audit_probe(packet, trace)
         require(audit['valid_observation'] is (role == 'last-valid-same-input'),
                 'stock_failure_selected_packet_audit_changed')
@@ -76,8 +90,8 @@ def select_failure_boundary(native):
             'burst_assignments': observation['burst_assignments'],
             'base_model_revision': packet['prepared']['base_model_revision'],
             'effective_model_revision': spec['effective_model_revision'],
-            'packet_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-            'trace_sha256': hashlib.sha256(trace.read_bytes()).hexdigest(), 'audit': audit,
+            'packet_sha256': _artifact_sha256(path),
+            'trace_sha256': _artifact_sha256(trace), 'audit': audit,
             'invalid_probe_diagnostics': diagnostic})
     require(len(summary['rejections']) >= 1 and
             summary['rejections'][-1]['trial_id'] == records[-1]['trial_id'],
@@ -104,13 +118,21 @@ def render_failure_report(directory, output):
     reports, links, pairs = [], [], 0
     for row, selection in prepared:
         name = row['name'];native = directory/'runs'/name/'native'
-        sources = output/'primary'/name;sources.mkdir(parents=True)
+        sources = output/'primary'/name
+        recorded = (native/'recording-envelope.json').is_file()
+        if recorded:
+            from .recording_audit import copy_recorded_source
+            sources.parent.mkdir(parents=True, exist_ok=True)
+            copy_recorded_source(native/'train_stopped_state.json', sources)
+        else:
+            sources.mkdir(parents=True)
         trials = []
         for selected in selection['probes']:
-            for kind in ('packet', 'trace'):
-                path = native/selected[kind]
-                require(not path.is_symlink() and path.is_file(), 'stock_failure_source_missing_or_symlink')
-                shutil.copyfile(path, sources/path.name)
+            if not recorded:
+                for kind in ('packet', 'trace'):
+                    path = native/selected[kind]
+                    require(not path.is_symlink() and path.is_file(), 'stock_failure_source_missing_or_symlink')
+                    shutil.copyfile(path, sources/path.name)
             trials.append({'trial_id': selected['trial_id'], 'packet': selected['packet'], 'trace': selected['trace']})
         spec = {'kind': 'timelearner_probe_report_spec', 'schema_version': 2,
                 'observation_policy': 'complete_or_partial', 'trials': trials}

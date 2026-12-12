@@ -1,0 +1,1271 @@
+{
+  "Data4_references": {
+    "bundle.json": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 28584,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a3/a3feeb24559e249fa2cc472f5bf24dc9f59c2934129971db8e90e6804e462306",
+      "schema_version": 1,
+      "sha256": "a3feeb24559e249fa2cc472f5bf24dc9f59c2934129971db8e90e6804e462306"
+    },
+    "primary.tar.xz": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 74000,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/94/948f83b0256cf6b1ee8815dd72a5cf5e6775fda570b46494c4663738a9763bf0",
+      "schema_version": 1,
+      "sha256": "948f83b0256cf6b1ee8815dd72a5cf5e6775fda570b46494c4663738a9763bf0"
+    },
+    "result.json": {
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "bytes": 938,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/eb/ebaaf26fc362b054597aa1e3426271ddea52c31658807ae2d06ff31711df2332",
+      "schema_version": 1,
+      "sha256": "ebaaf26fc362b054597aa1e3426271ddea52c31658807ae2d06ff31711df2332"
+    }
+  },
+  "all_main_and_volume_leases_released": true,
+  "all_native_groups_and_outer_groups_closed": true,
+  "all_pairs_revalidated_after_Data4_restore": true,
+  "all_profiles_within_5_percent": true,
+  "category_accounting_scope": "Whole-job bytes; models means initial/final state documents plus model-object/snapshot frames; job/config carriers are metadata/inputs; diagnostic component state disabled",
+  "detail_policy": "Full per-pair hashes, frames/accounting and original native metrics are in the verified Data4 bundle, not duplicated in Git; Git retains compact per-profile medians and observed maximum RSS.",
+  "execution": "completed",
+  "full_R1_R4_acceptance": false,
+  "kind": "nmsdk_recording_final_performance_matrix",
+  "limitations": [
+    "Kernel IO counters are not measured network traffic",
+    "Native CPU/IO includes import/export but excludes late process teardown; whole-job wall includes closure and audit",
+    "Whole-job file/byte counts are per-attempt technical output; 100-trial native subtree scaling is measured separately",
+    "a8 local and a9 first SMB use Python36d5; a10 uses capture-ready fix c676; a11 uses opened-handle verifier5ea2; native SDK4 C++ source unchanged",
+    "No scientific conclusions beyond equality of the existing validators",
+    "Model category means initial/final state documents plus model objects/snapshot frames; metadata includes input/config carriers. Component diagnostics disabled. File lengths are measured, not filesystem allocation blocks."
+  ],
+  "native_jobs": 160,
+  "pairs": 80,
+  "profiles": 16,
+  "restored_metadata_files": 146,
+  "rows": [
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143274,
+          "model_snapshots_and_objects": 144583,
+          "trace": 838392
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 141723,
+          "model_snapshots_and_objects": 146962,
+          "trace": 368164
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-local-Branch-N0-f2000-20261211-a8",
+      "median_new_over_legacy": 1.0312552753397466,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 11.023219618014991,
+          "native_capture": {
+            "cpu_system_seconds": 0.25,
+            "cpu_user_seconds": 6.45,
+            "kernel_io": {
+              "rchar": 5097853,
+              "read_bytes": 0,
+              "wchar": 1002838,
+              "write_bytes": 1032192
+            },
+            "peak_rss_bytes": 63594496,
+            "peak_rss_max_bytes": 63856640
+          },
+          "native_probe_wall_seconds": 6.42782428,
+          "physical_job_bytes": 1126249,
+          "physical_job_files": 39,
+          "physical_native_bytes": 1002424,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1814.4426667607013
+        },
+        "nmrec": {
+          "job_wall_seconds": 11.367753382306546,
+          "native_capture": {
+            "cpu_system_seconds": 0.27,
+            "cpu_user_seconds": 6.64,
+            "kernel_io": {
+              "rchar": 5279073,
+              "read_bytes": 0,
+              "wchar": 3163811,
+              "write_bytes": 3252224
+            },
+            "peak_rss_bytes": 67764224,
+            "peak_rss_max_bytes": 67764224
+          },
+          "native_probe_wall_seconds": 6.586470668,
+          "physical_job_bytes": 657491,
+          "physical_job_files": 40,
+          "physical_native_bytes": 533142,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1759.4505552109142
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Branch-N0-f2000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 20001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "local",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143333,
+          "model_snapshots_and_objects": 144639,
+          "trace": 8427769
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 142192,
+          "model_snapshots_and_objects": 147021,
+          "trace": 4412596
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-local-Branch-N0-f20000-20261211-a8",
+      "median_new_over_legacy": 1.0249043974873386,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 69.91208884306252,
+          "native_capture": {
+            "cpu_system_seconds": 2.03,
+            "cpu_user_seconds": 52.21,
+            "kernel_io": {
+              "rchar": 12687263,
+              "read_bytes": 0,
+              "wchar": 8592311,
+              "write_bytes": 8630272
+            },
+            "peak_rss_bytes": 81788928,
+            "peak_rss_max_bytes": 82051072
+          },
+          "native_probe_wall_seconds": 63.768984161,
+          "physical_job_bytes": 8715741,
+          "physical_job_files": 39,
+          "physical_native_bytes": 8591897,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 2860.7498833135837
+        },
+        "nmrec": {
+          "job_wall_seconds": 71.65320729278028,
+          "native_capture": {
+            "cpu_system_seconds": 2.05,
+            "cpu_user_seconds": 52.98,
+            "kernel_io": {
+              "rchar": 13368848,
+              "read_bytes": 0,
+              "wchar": 7208772,
+              "write_bytes": 7299072
+            },
+            "peak_rss_bytes": 84979712,
+            "peak_rss_max_bytes": 85368832
+          },
+          "native_probe_wall_seconds": 64.405818578,
+          "physical_job_bytes": 4702451,
+          "physical_job_files": 40,
+          "physical_native_bytes": 4578078,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 2791.235836559014
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Branch-N0-f20000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 200001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "local",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143413,
+          "model_snapshots_and_objects": 144583,
+          "trace": 838392
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 141819,
+          "model_snapshots_and_objects": 146995,
+          "trace": 368164
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-local-Branch-N1-f2000-20261211-a8",
+      "median_new_over_legacy": 1.0228021194871637,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 11.04023937927559,
+          "native_capture": {
+            "cpu_system_seconds": 0.27,
+            "cpu_user_seconds": 6.43,
+            "kernel_io": {
+              "rchar": 5097919,
+              "read_bytes": 0,
+              "wchar": 1002942,
+              "write_bytes": 1032192
+            },
+            "peak_rss_bytes": 63594496,
+            "peak_rss_max_bytes": 63598592
+          },
+          "native_probe_wall_seconds": 6.299093026,
+          "physical_job_bytes": 1126388,
+          "physical_job_files": 39,
+          "physical_native_bytes": 1002528,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1811.6455008706862
+        },
+        "nmrec": {
+          "job_wall_seconds": 11.291980236768723,
+          "native_capture": {
+            "cpu_system_seconds": 0.27,
+            "cpu_user_seconds": 6.59,
+            "kernel_io": {
+              "rchar": 5279286,
+              "read_bytes": 0,
+              "wchar": 3163953,
+              "write_bytes": 3252224
+            },
+            "peak_rss_bytes": 67764224,
+            "peak_rss_max_bytes": 67895296
+          },
+          "native_probe_wall_seconds": 6.47569912,
+          "physical_job_bytes": 657620,
+          "physical_job_files": 40,
+          "physical_native_bytes": 533235,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1771.2570851721064
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Branch-N1-f2000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 20001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "local",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143473,
+          "model_snapshots_and_objects": 144639,
+          "trace": 8427769
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 142294,
+          "model_snapshots_and_objects": 147059,
+          "trace": 4412596
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-local-Branch-N1-f20000-20261211-a8",
+      "median_new_over_legacy": 1.0396960438850877,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 69.9228508239612,
+          "native_capture": {
+            "cpu_system_seconds": 2.08,
+            "cpu_user_seconds": 52.0,
+            "kernel_io": {
+              "rchar": 12687329,
+              "read_bytes": 0,
+              "wchar": 8592415,
+              "write_bytes": 8630272
+            },
+            "peak_rss_bytes": 81793024,
+            "peak_rss_max_bytes": 81920000
+          },
+          "native_probe_wall_seconds": 63.695725843,
+          "physical_job_bytes": 8715881,
+          "physical_job_files": 39,
+          "physical_native_bytes": 8592001,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 2860.309578960467
+        },
+        "nmrec": {
+          "job_wall_seconds": 72.69851137883961,
+          "native_capture": {
+            "cpu_system_seconds": 2.1,
+            "cpu_user_seconds": 53.68,
+            "kernel_io": {
+              "rchar": 13369080,
+              "read_bytes": 0,
+              "wchar": 7208925,
+              "write_bytes": 7303168
+            },
+            "peak_rss_bytes": 85110784,
+            "peak_rss_max_bytes": 85110784
+          },
+          "native_probe_wall_seconds": 65.227677906,
+          "physical_job_bytes": 4702591,
+          "physical_job_files": 40,
+          "physical_native_bytes": 4578182,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 2751.101724184883
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Branch-N1-f20000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 200001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "local",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143546,
+          "model_snapshots_and_objects": 444019,
+          "trace": 2214714
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 141863,
+          "model_snapshots_and_objects": 446399,
+          "trace": 387485
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-local-Classic-N0-f2000-20261211-a8",
+      "median_new_over_legacy": 1.0428092962158793,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 18.352291902992874,
+          "native_capture": {
+            "cpu_system_seconds": 0.44,
+            "cpu_user_seconds": 12.19,
+            "kernel_io": {
+              "rchar": 6474274,
+              "read_bytes": 0,
+              "wchar": 2678803,
+              "write_bytes": 2711552
+            },
+            "peak_rss_bytes": 65671168,
+            "peak_rss_max_bytes": 65802240
+          },
+          "native_probe_wall_seconds": 13.509554701,
+          "physical_job_bytes": 2802279,
+          "physical_job_files": 39,
+          "physical_native_bytes": 2678389,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1089.8366321613628
+        },
+        "nmrec": {
+          "job_wall_seconds": 19.13794060330838,
+          "native_capture": {
+            "cpu_system_seconds": 0.49,
+            "cpu_user_seconds": 12.57,
+            "kernel_io": {
+              "rchar": 5317862,
+              "read_bytes": 0,
+              "wchar": 3482705,
+              "write_bytes": 3571712
+            },
+            "peak_rss_bytes": 69693440,
+            "peak_rss_max_bytes": 69713920
+          },
+          "native_probe_wall_seconds": 14.091072756,
+          "physical_job_bytes": 976389,
+          "physical_job_files": 40,
+          "physical_native_bytes": 851975,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1045.0967747565494
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Classic-N0-f2000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 20001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "local",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143609,
+          "model_snapshots_and_objects": 444195,
+          "trace": 22191541
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 142377,
+          "model_snapshots_and_objects": 446572,
+          "trace": 4583803
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-local-Classic-N0-f20000-20261211-a8",
+      "median_new_over_legacy": 0.9804140794982333,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 146.533650114201,
+          "native_capture": {
+            "cpu_system_seconds": 3.98,
+            "cpu_user_seconds": 111.22,
+            "kernel_io": {
+              "rchar": 26451134,
+              "read_bytes": 0,
+              "wchar": 22655846,
+              "write_bytes": 22704128
+            },
+            "peak_rss_bytes": 86413312,
+            "peak_rss_max_bytes": 86675456
+          },
+          "native_probe_wall_seconds": 139.59880362,
+          "physical_job_bytes": 22779345,
+          "physical_job_files": 39,
+          "physical_native_bytes": 22655432,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1364.8810347939138
+        },
+        "nmrec": {
+          "job_wall_seconds": 143.66365369223058,
+          "native_capture": {
+            "cpu_system_seconds": 3.63,
+            "cpu_user_seconds": 109.62,
+            "kernel_io": {
+              "rchar": 13711491,
+              "read_bytes": 0,
+              "wchar": 7679711,
+              "write_bytes": 7790592
+            },
+            "peak_rss_bytes": 90222592,
+            "peak_rss_max_bytes": 90357760
+          },
+          "native_probe_wall_seconds": 136.094742973,
+          "physical_job_bytes": 5173394,
+          "physical_job_files": 40,
+          "physical_native_bytes": 5048956,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1392.1475255561886
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Classic-N0-f20000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 200001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "local",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143687,
+          "model_snapshots_and_objects": 444019,
+          "trace": 2214714
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 141958,
+          "model_snapshots_and_objects": 446429,
+          "trace": 387485
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-local-Classic-N1-f2000-20261211-a8",
+      "median_new_over_legacy": 1.0264201210667638,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 17.85275201126933,
+          "native_capture": {
+            "cpu_system_seconds": 0.43,
+            "cpu_user_seconds": 11.87,
+            "kernel_io": {
+              "rchar": 6474336,
+              "read_bytes": 0,
+              "wchar": 2678907,
+              "write_bytes": 2711552
+            },
+            "peak_rss_bytes": 65536000,
+            "peak_rss_max_bytes": 65798144
+          },
+          "native_probe_wall_seconds": 13.071648327,
+          "physical_job_bytes": 2802420,
+          "physical_job_files": 39,
+          "physical_native_bytes": 2678493,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1120.3314753587913
+        },
+        "nmrec": {
+          "job_wall_seconds": 18.32442388078198,
+          "native_capture": {
+            "cpu_system_seconds": 0.42,
+            "cpu_user_seconds": 12.19,
+            "kernel_io": {
+              "rchar": 5318065,
+              "read_bytes": 0,
+              "wchar": 3482843,
+              "write_bytes": 3571712
+            },
+            "peak_rss_bytes": 69689344,
+            "peak_rss_max_bytes": 69775360
+          },
+          "native_probe_wall_seconds": 13.457546803,
+          "physical_job_bytes": 976514,
+          "physical_job_files": 40,
+          "physical_native_bytes": 852064,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1091.4940698886778
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Classic-N1-f2000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 20001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "local",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143750,
+          "model_snapshots_and_objects": 444195,
+          "trace": 22191541
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 142487,
+          "model_snapshots_and_objects": 446611,
+          "trace": 4583803
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-local-Classic-N1-f20000-20261211-a8",
+      "median_new_over_legacy": 0.9981480585141086,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 140.02416558703408,
+          "native_capture": {
+            "cpu_system_seconds": 3.59,
+            "cpu_user_seconds": 107.8,
+            "kernel_io": {
+              "rchar": 26451200,
+              "read_bytes": 0,
+              "wchar": 22655950,
+              "write_bytes": 22704128
+            },
+            "peak_rss_bytes": 86405120,
+            "peak_rss_max_bytes": 86667264
+          },
+          "native_probe_wall_seconds": 133.234422034,
+          "physical_job_bytes": 22779486,
+          "physical_job_files": 39,
+          "physical_native_bytes": 22655536,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1428.3320251295227
+        },
+        "nmrec": {
+          "job_wall_seconds": 139.76484902575612,
+          "native_capture": {
+            "cpu_system_seconds": 3.52,
+            "cpu_user_seconds": 107.34,
+            "kernel_io": {
+              "rchar": 13711744,
+              "read_bytes": 0,
+              "wchar": 7679874,
+              "write_bytes": 7786496
+            },
+            "peak_rss_bytes": 89968640,
+            "peak_rss_max_bytes": 90226688
+          },
+          "native_probe_wall_seconds": 132.232766663,
+          "physical_job_bytes": 5173543,
+          "physical_job_files": 40,
+          "physical_native_bytes": 5049070,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1430.9821202836447
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Classic-N1-f20000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 200001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "local",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143145,
+          "model_snapshots_and_objects": 144583,
+          "trace": 838392
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 141590,
+          "model_snapshots_and_objects": 146962,
+          "trace": 368164
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-SMB-Branch-N0-f2000-20261211-a9",
+      "median_new_over_legacy": 1.0385353863883184,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 11.277207197155803,
+          "native_capture": {
+            "cpu_system_seconds": 0.3,
+            "cpu_user_seconds": 6.44,
+            "kernel_io": {
+              "rchar": 5097916,
+              "read_bytes": 0,
+              "wchar": 1002838,
+              "write_bytes": 1028096
+            },
+            "peak_rss_bytes": 63705088,
+            "peak_rss_max_bytes": 63836160
+          },
+          "native_probe_wall_seconds": 6.503725306,
+          "physical_job_bytes": 1126120,
+          "physical_job_files": 38,
+          "physical_native_bytes": 1002424,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1773.5774159620303
+        },
+        "nmrec": {
+          "job_wall_seconds": 11.711778733879328,
+          "native_capture": {
+            "cpu_system_seconds": 0.34,
+            "cpu_user_seconds": 6.59,
+            "kernel_io": {
+              "rchar": 5279137,
+              "read_bytes": 0,
+              "wchar": 3163811,
+              "write_bytes": 3227648
+            },
+            "peak_rss_bytes": 67764224,
+            "peak_rss_max_bytes": 68026368
+          },
+          "native_probe_wall_seconds": 6.594127218,
+          "physical_job_bytes": 657358,
+          "physical_job_files": 39,
+          "physical_native_bytes": 533142,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1707.7679193291085
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Branch-N0-f2000",
+      "python_controller_source": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+      "raw_samples_per_job": 20001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "SMB",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143212,
+          "model_snapshots_and_objects": 144639,
+          "trace": 8427769
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 142064,
+          "model_snapshots_and_objects": 147021,
+          "trace": 4412596
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-SMB-Branch-N0-f20000-20261211-a10",
+      "median_new_over_legacy": 1.0267619685140057,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 71.57634775293991,
+          "native_capture": {
+            "cpu_system_seconds": 2.44,
+            "cpu_user_seconds": 52.48,
+            "kernel_io": {
+              "rchar": 12687334,
+              "read_bytes": 0,
+              "wchar": 8592311,
+              "write_bytes": 8630272
+            },
+            "peak_rss_bytes": 81776640,
+            "peak_rss_max_bytes": 81907712
+          },
+          "native_probe_wall_seconds": 65.176595724,
+          "physical_job_bytes": 8715620,
+          "physical_job_files": 38,
+          "physical_native_bytes": 8591897,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 2794.2330990447217
+        },
+        "nmrec": {
+          "job_wall_seconds": 73.49187171785161,
+          "native_capture": {
+            "cpu_system_seconds": 2.47,
+            "cpu_user_seconds": 53.44,
+            "kernel_io": {
+              "rchar": 13368913,
+              "read_bytes": 0,
+              "wchar": 7208772,
+              "write_bytes": 7299072
+            },
+            "peak_rss_bytes": 85102592,
+            "peak_rss_max_bytes": 85233664
+          },
+          "native_probe_wall_seconds": 65.974969662,
+          "physical_job_bytes": 4702323,
+          "physical_job_files": 39,
+          "physical_native_bytes": 4578078,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 2721.402997706188
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Branch-N0-f20000",
+      "python_controller_source": "c67660530c214c26a46163673f9e72c5e09000df",
+      "raw_samples_per_job": 200001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "SMB",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143291,
+          "model_snapshots_and_objects": 144583,
+          "trace": 838392
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 141692,
+          "model_snapshots_and_objects": 146995,
+          "trace": 368164
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-SMB-Branch-N1-f2000-20261211-a10",
+      "median_new_over_legacy": 1.0352703841665285,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 11.406525469850749,
+          "native_capture": {
+            "cpu_system_seconds": 0.32,
+            "cpu_user_seconds": 6.51,
+            "kernel_io": {
+              "rchar": 5097986,
+              "read_bytes": 0,
+              "wchar": 1002942,
+              "write_bytes": 1028096
+            },
+            "peak_rss_bytes": 63713280,
+            "peak_rss_max_bytes": 63717376
+          },
+          "native_probe_wall_seconds": 6.544491905,
+          "physical_job_bytes": 1126266,
+          "physical_job_files": 38,
+          "physical_native_bytes": 1002528,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1753.4699810968561
+        },
+        "nmrec": {
+          "job_wall_seconds": 11.808838005177677,
+          "native_capture": {
+            "cpu_system_seconds": 0.36,
+            "cpu_user_seconds": 6.62,
+            "kernel_io": {
+              "rchar": 5279357,
+              "read_bytes": 0,
+              "wchar": 3163954,
+              "write_bytes": 3227648
+            },
+            "peak_rss_bytes": 67764224,
+            "peak_rss_max_bytes": 67764224
+          },
+          "native_probe_wall_seconds": 6.706819561,
+          "physical_job_bytes": 657493,
+          "physical_job_files": 39,
+          "physical_native_bytes": 533236,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1693.7314231282032
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Branch-N1-f2000",
+      "python_controller_source": "c67660530c214c26a46163673f9e72c5e09000df",
+      "raw_samples_per_job": 20001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "SMB",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143351,
+          "model_snapshots_and_objects": 144639,
+          "trace": 8427769
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 142166,
+          "model_snapshots_and_objects": 147059,
+          "trace": 4412596
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-SMB-Branch-N1-f20000-20261211-a10",
+      "median_new_over_legacy": 1.0235861274404312,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 72.84638956701383,
+          "native_capture": {
+            "cpu_system_seconds": 2.47,
+            "cpu_user_seconds": 53.05,
+            "kernel_io": {
+              "rchar": 12687395,
+              "read_bytes": 0,
+              "wchar": 8592415,
+              "write_bytes": 8630272
+            },
+            "peak_rss_bytes": 81788928,
+            "peak_rss_max_bytes": 81920000
+          },
+          "native_probe_wall_seconds": 66.197595121,
+          "physical_job_bytes": 8715759,
+          "physical_job_files": 38,
+          "physical_native_bytes": 8592001,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 2745.516987029431
+        },
+        "nmrec": {
+          "job_wall_seconds": 74.56455379491672,
+          "native_capture": {
+            "cpu_system_seconds": 2.54,
+            "cpu_user_seconds": 53.95,
+            "kernel_io": {
+              "rchar": 13369151,
+              "read_bytes": 0,
+              "wchar": 7208925,
+              "write_bytes": 7303168
+            },
+            "peak_rss_bytes": 85241856,
+            "peak_rss_max_bytes": 85368832
+          },
+          "native_probe_wall_seconds": 66.824770655,
+          "physical_job_bytes": 4702463,
+          "physical_job_files": 39,
+          "physical_native_bytes": 4578182,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 2682.253025346135
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Branch-N1-f20000",
+      "python_controller_source": "c67660530c214c26a46163673f9e72c5e09000df",
+      "raw_samples_per_job": 200001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "SMB",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143426,
+          "model_snapshots_and_objects": 444019,
+          "trace": 2214714
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 141735,
+          "model_snapshots_and_objects": 446399,
+          "trace": 387485
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-SMB-Classic-N0-f2000-20261211-a10",
+      "median_new_over_legacy": 1.0057371055081434,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 19.001637369859964,
+          "native_capture": {
+            "cpu_system_seconds": 0.53,
+            "cpu_user_seconds": 12.24,
+            "kernel_io": {
+              "rchar": 6474336,
+              "read_bytes": 0,
+              "wchar": 2678803,
+              "write_bytes": 2707456
+            },
+            "peak_rss_bytes": 65531904,
+            "peak_rss_max_bytes": 65794048
+          },
+          "native_probe_wall_seconds": 13.928178983,
+          "physical_job_bytes": 2802159,
+          "physical_job_files": 38,
+          "physical_native_bytes": 2678389,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1052.593500796158
+        },
+        "nmrec": {
+          "job_wall_seconds": 19.11065176827833,
+          "native_capture": {
+            "cpu_system_seconds": 0.54,
+            "cpu_user_seconds": 12.43,
+            "kernel_io": {
+              "rchar": 5317933,
+              "read_bytes": 0,
+              "wchar": 3482705,
+              "write_bytes": 3547136
+            },
+            "peak_rss_bytes": 69718016,
+            "peak_rss_max_bytes": 69754880
+          },
+          "native_probe_wall_seconds": 13.900125641,
+          "physical_job_bytes": 976261,
+          "physical_job_files": 39,
+          "physical_native_bytes": 851975,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1046.5891086561242
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Classic-N0-f2000",
+      "python_controller_source": "c67660530c214c26a46163673f9e72c5e09000df",
+      "raw_samples_per_job": 20001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "SMB",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143488,
+          "model_snapshots_and_objects": 444195,
+          "trace": 22191541
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 142248,
+          "model_snapshots_and_objects": 446572,
+          "trace": 4583803
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-SMB-Classic-N0-f20000-20261211-a10",
+      "median_new_over_legacy": 1.0122911934895864,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 145.75924213416874,
+          "native_capture": {
+            "cpu_system_seconds": 4.53,
+            "cpu_user_seconds": 109.67,
+            "kernel_io": {
+              "rchar": 26451196,
+              "read_bytes": 0,
+              "wchar": 22655846,
+              "write_bytes": 22704128
+            },
+            "peak_rss_bytes": 86679552,
+            "peak_rss_max_bytes": 86937600
+          },
+          "native_probe_wall_seconds": 138.449263917,
+          "physical_job_bytes": 22779224,
+          "physical_job_files": 38,
+          "physical_native_bytes": 22655432,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1372.1325459136424
+        },
+        "nmrec": {
+          "job_wall_seconds": 147.55079718213528,
+          "native_capture": {
+            "cpu_system_seconds": 4.5,
+            "cpu_user_seconds": 111.53,
+            "kernel_io": {
+              "rchar": 13711552,
+              "read_bytes": 0,
+              "wchar": 7679711,
+              "write_bytes": 7782400
+            },
+            "peak_rss_bytes": 90103808,
+            "peak_rss_max_bytes": 90238976
+          },
+          "native_probe_wall_seconds": 139.76682977,
+          "physical_job_bytes": 5173265,
+          "physical_job_files": 39,
+          "physical_native_bytes": 5048956,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1355.4721751392551
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Classic-N0-f20000",
+      "python_controller_source": "c67660530c214c26a46163673f9e72c5e09000df",
+      "raw_samples_per_job": 200001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "SMB",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143628,
+          "model_snapshots_and_objects": 444195,
+          "trace": 22191541
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 142360,
+          "model_snapshots_and_objects": 446611,
+          "trace": 4583803
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-SMB-Classic-N1-f20000-20261211-a10",
+      "median_new_over_legacy": 1.0119596318002426,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 141.28839425602928,
+          "native_capture": {
+            "cpu_system_seconds": 4.19,
+            "cpu_user_seconds": 107.07,
+            "kernel_io": {
+              "rchar": 26451261,
+              "read_bytes": 0,
+              "wchar": 22655950,
+              "write_bytes": 22700032
+            },
+            "peak_rss_bytes": 86552576,
+            "peak_rss_max_bytes": 86814720
+          },
+          "native_probe_wall_seconds": 134.253910863,
+          "physical_job_bytes": 22779364,
+          "physical_job_files": 38,
+          "physical_native_bytes": 22655536,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1415.5515111706725
+        },
+        "nmrec": {
+          "job_wall_seconds": 142.9781514289789,
+          "native_capture": {
+            "cpu_system_seconds": 4.09,
+            "cpu_user_seconds": 108.42,
+            "kernel_io": {
+              "rchar": 13711805,
+              "read_bytes": 0,
+              "wchar": 7679874,
+              "write_bytes": 7790592
+            },
+            "peak_rss_bytes": 89980928,
+            "peak_rss_max_bytes": 90112000
+          },
+          "native_probe_wall_seconds": 134.924939496,
+          "physical_job_bytes": 5173416,
+          "physical_job_files": 39,
+          "physical_native_bytes": 5049070,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1398.8221137363487
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Classic-N1-f20000",
+      "python_controller_source": "c67660530c214c26a46163673f9e72c5e09000df",
+      "raw_samples_per_job": 200001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "SMB",
+      "within_5_percent": true
+    },
+    {
+      "alternating_order": true,
+      "category_median_bytes": {
+        "legacy": {
+          "component_state": 0,
+          "events": 0,
+          "messages": 0,
+          "metadata_and_inputs": 143564,
+          "model_snapshots_and_objects": 444019,
+          "trace": 2214714
+        },
+        "nmrec": {
+          "component_state": 0,
+          "events": 642,
+          "messages": 0,
+          "metadata_and_inputs": 141829,
+          "model_snapshots_and_objects": 446429,
+          "trace": 387485
+        }
+      },
+      "identical_pre_text_digests_and_physics": true,
+      "job_id": "Recording-Perf-SMB-Classic-N1-f2000-20261211-a11",
+      "median_new_over_legacy": 1.041589342870923,
+      "metrics": {
+        "legacy": {
+          "job_wall_seconds": 18.601023422088474,
+          "native_capture": {
+            "cpu_system_seconds": 0.52,
+            "cpu_user_seconds": 12.12,
+            "kernel_io": {
+              "rchar": 6474401,
+              "read_bytes": 0,
+              "wchar": 2678907,
+              "write_bytes": 2707456
+            },
+            "peak_rss_bytes": 65806336,
+            "peak_rss_max_bytes": 66068480
+          },
+          "native_probe_wall_seconds": 13.622632257,
+          "physical_job_bytes": 2802297,
+          "physical_job_files": 38,
+          "physical_native_bytes": 2678493,
+          "physical_native_files": 9,
+          "samples_per_full_job_second": 1075.2634167563635
+        },
+        "nmrec": {
+          "job_wall_seconds": 19.37462776293978,
+          "native_capture": {
+            "cpu_system_seconds": 0.53,
+            "cpu_user_seconds": 12.58,
+            "kernel_io": {
+              "rchar": 5318131,
+              "read_bytes": 0,
+              "wchar": 3482843,
+              "write_bytes": 3571712
+            },
+            "peak_rss_bytes": 69689344,
+            "peak_rss_max_bytes": 69926912
+          },
+          "native_probe_wall_seconds": 14.215947092,
+          "physical_job_bytes": 976385,
+          "physical_job_files": 39,
+          "physical_native_bytes": 852064,
+          "physical_native_files": 10,
+          "samples_per_full_job_second": 1032.3295107768913
+        }
+      },
+      "native_jobs": 10,
+      "pairs": 5,
+      "profile": "Classic-N1-f2000",
+      "python_controller_source": "5ea2e461698748718435e66be463e1d0e8107fe6",
+      "raw_samples_per_job": 20001,
+      "runtime_fingerprint": "9c5a109941e95b2e407ca449133372ed053a64a89d077ce9047b5bf265c0e8a5",
+      "storage": "SMB",
+      "within_5_percent": true
+    }
+  ],
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "scope": "Five alternating pairs per fixed technical 10-model-second workload; complete Python job wall time, native process CPU/RSS/IO before capture acknowledgement",
+  "source_qualification": "Native SDK/encoding/physics unchanged; row-specific Python controller versions retained. Capture-ready and initial-reader-identity fixes qualified separately, without treating earlier rows as a rerun on the final Git SHA."
+}

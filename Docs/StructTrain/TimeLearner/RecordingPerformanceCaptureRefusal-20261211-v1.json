@@ -1,0 +1,19 @@
+{
+  "kind": "recording_performance_capture_refusal",
+  "schema_version": 1,
+  "job_id": "Recording-Perf-SMB-Branch-N0-f20000-20261211-a9",
+  "execution": "failed",
+  "reason": "performance_metrics_incomplete:None",
+  "complete_pairs": 4,
+  "observed_native_jobs": 9,
+  "missing_performance_runs": [
+    "pair-5-legacy"
+  ],
+  "all_native_and_outer_groups_closed": true,
+  "main_and_volume_leases_released": true,
+  "scope": "Physical results are retained. Profile is not accepted: all five pairs require actual performance capture. No metrics reconstructed from EOF or neighbouring runs.",
+  "fix_commit": "1c2c0082d2",
+  "regression": "RecordingCaptureReadyRaceValidation-20261211-v1.json",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

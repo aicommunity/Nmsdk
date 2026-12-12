@@ -41,7 +41,7 @@ def run(controls,mode):
     try:
         if mode=='dry':
             main=Reservations.open_existing(host/'resource-reservations.sqlite3')
-            lease=main.reserve('dtl2-'+q['job_id']+'-tests',[dict(path=str(output),access='write')],
+            lease=module.reserve_with_wait(main,'dtl2-'+q['job_id']+'-tests',[dict(path=str(output),access='write')],
                 ttl_seconds=600,demands=dict(slots=1,memory_bytes=1024**3,disk_bytes=64*1024**2))
             try:
                 temp=output/'temporary';temp.mkdir();tempfile.tempdir=str(temp)
@@ -49,6 +49,11 @@ def run(controls,mode):
                 tests=importlib.util.module_from_spec(testspec);testspec.loader.exec_module(tests)
                 result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(tests))
                 require(result.wasSuccessful() and result.testsRun==5 and not result.skipped,'gallery_retirement_contracts_not_passed')
+                if 'admission-tests.py' in q['files']:
+                    testspec=importlib.util.spec_from_file_location('gallery_admission_contracts',controls/'admission-tests.py')
+                    tests=importlib.util.module_from_spec(testspec);testspec.loader.exec_module(tests)
+                    result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(tests))
+                    require(result.wasSuccessful() and result.testsRun==4 and not result.skipped,'gallery_admission_contracts_not_passed')
             finally:main.release(lease['token'],note='Five actual Linux retirement contracts closed, including symbolic links')
             outcome=module.retire(primary,replica,base,host,q['source_job'],q['publication_job'],dry_run=True)
         else:
@@ -56,15 +61,18 @@ def run(controls,mode):
             require(dry['execution']=='completed' and dry['validity']=='valid' and dry['source_unchanged'] and
                 dry['outcome']['state']=='verified_no_deletion' and dry['contracts_passed']==5,
                 'gallery_retirement_closed_dry_run_required')
+            if 'admission-tests.py' in q['files']:
+                require(dry.get('admission_contracts_passed')==4,'gallery_retirement_closed_admission_contracts_required')
             outcome=module.retire(primary,replica,base,host,q['source_job'],q['publication_job'],dry_run=False,
                 expected_proof=dry['outcome']['proof'])
         require(source_closure(sdk)==before,'gallery_retirement_SDK_changed')
         end=dict(kind='dendr_timelearner2_gallery_retirement_qualification',mode=mode,execution='completed',validity='valid',
-            source_unchanged=True,source_closure=before,outcome=outcome,contracts_passed=5,native_model_calls=0)
+            source_unchanged=True,source_closure=before,outcome=outcome,contracts_passed=5,
+            admission_contracts_passed=4 if 'admission-tests.py' in q['files'] else 0,native_model_calls=0)
         write_json_record(output/'terminal.json',end,output_root=output)
         # Metadata retention has its own existing quantity reservation.
         volume=Reservations.open_existing(host/'resource-reservations-disk2tb.sqlite3')
-        disk=volume.reserve('dtl2-'+q['job_id']+'-'+mode+'-retain',
+        disk=module.reserve_with_wait(volume,'dtl2-'+q['job_id']+'-'+mode+'-retain',
             [dict(path=str(primary.root/'objects'),access='write'),dict(path=str(published),access='write')],
             ttl_seconds=600,demands=dict(disk_bytes=64*1024**2))
         try:write_json_record(published/(mode+'.json.archive.json'),store(output/'terminal.json',primary),output_root=published)

@@ -1,0 +1,26 @@
+{
+  "kind": "nmsdk_streaming_probe_parity",
+  "schema_version": 1,
+  "source_archive_sha256": "e0be9f70fbb55949007510f7a2c5503217386ae706452a032bee0734ee3221c8",
+  "legacy_code_git": "a350824eaccd0bf387dad5c5fafea85cb48bb913",
+  "legacy_code_sha256": "86e149b53ac25a56f5487858937d58da73efe7a7555f8847b59419db4e06b06b",
+  "native_cases_previously_recorded": 18,
+  "trials": 88,
+  "valid_trials": 82,
+  "censored_or_invalid": 6,
+  "mutations": 328,
+  "verdict_differences": [],
+  "failure_reason_differences": 0,
+  "scientific_verdict": null,
+  "new_native_tests_executed": false,
+  "code": [
+    {
+      "path": "native_evidence.py",
+      "sha256": "9dac60c59068af1180e8d1aba02e530f5e87797e9c78365c73382e68342ba1b3"
+    },
+    {
+      "path": "streaming_probe.py",
+      "sha256": "0e9b1cea4ca5d1a47ff7623fd53b75821297de746eccd914ab4eb7b48919a592"
+    }
+  ]
+}

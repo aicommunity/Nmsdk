@@ -1,0 +1,76 @@
+{
+  "Main_released": true,
+  "cause": "M40 system package upgrade changed build compiler and three C++ runtime libraries",
+  "dependent_controllers_closed": true,
+  "evidence": {
+    "closed-qualification": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 209770,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a3/a3ffbf7f64151747ae802e6cf412e6b402521ae5478ab5c9a20d38bb9352b9f3",
+      "schema_version": 3,
+      "sha256": "a3ffbf7f64151747ae802e6cf412e6b402521ae5478ab5c9a20d38bb9352b9f3",
+      "study_id": "dendr-timelearner2"
+    },
+    "closure-query": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2657,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/6e/6e6398adbe48ceb1b0557536f3b92e0d61107c16658b1ffe50057c728c573d52",
+      "schema_version": 3,
+      "sha256": "6e6398adbe48ceb1b0557536f3b92e0d61107c16658b1ffe50057c728c573d52",
+      "study_id": "dendr-timelearner2"
+    },
+    "inspection": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 13290,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/f1/f10ccfe63200311af322e286d9b618e0f69b76455b372dfbffa7dc9670fd46cb",
+      "schema_version": 3,
+      "sha256": "f10ccfe63200311af322e286d9b618e0f69b76455b372dfbffa7dc9670fd46cb",
+      "study_id": "dendr-timelearner2"
+    },
+    "inspection-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 3801,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/99/99645d24dd03e05fcf912b350636c2e46861ab020b2759ab3363ab207333d1e7",
+      "schema_version": 3,
+      "sha256": "99645d24dd03e05fcf912b350636c2e46861ab020b2759ab3363ab207333d1e7",
+      "study_id": "dendr-timelearner2"
+    },
+    "recovered-files": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 3984,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/d3/d3deda1890984b1c0a9c5f550bd2bf32dba51618433a247fdfaf8bf43738f438",
+      "schema_version": 3,
+      "sha256": "d3deda1890984b1c0a9c5f550bd2bf32dba51618433a247fdfaf8bf43738f438",
+      "study_id": "dendr-timelearner2"
+    },
+    "retention-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 7353,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/17/17dd178f7508587ddd14e454155b3d28a0f045efb04edf62bdffe9a8bbc786c8",
+      "schema_version": 3,
+      "sha256": "17dd178f7508587ddd14e454155b3d28a0f045efb04edf62bdffe9a8bbc786c8",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "exact_historical_bytes": 4154680,
+  "exact_historical_files_recovered": 4,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_runtime_environment_drift",
+  "legacy_archive_modified": false,
+  "native_tests_closed_passed": 47,
+  "new_runtime_admitted": false,
+  "next_case_Native_started": true,
+  "next_case_test_completion_proven": false,
+  "private_runtime_restored": false,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "scientific_existing_runtimes_changed": false,
+  "system_files_modified": false,
+  "technical_retry_slots_consumed": 0
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "nmsdk_packed_model_cross_language",
+  "schema_version": 1,
+  "cpp_to_python": true,
+  "python_to_cpp": true,
+  "cpp_objects": 2,
+  "python_objects": 3,
+  "cpp_native_job_physical_files_at_close": 5,
+  "cpp_container_sha256": "eefe06101b1fe3e0b2e1155155da707f1eebf983b7e2f77cefc3d9c3f44184d9",
+  "python_container_sha256": "1a63ad84661b6077f13b106066e43fabacf0c66f79268a307661bad2c2671fa3",
+  "negative_cases": [
+    {
+      "field": "offset",
+      "cpp_reason": "artifact_member_position_changed"
+    },
+    {
+      "field": "member",
+      "cpp_reason": "artifact_member_position_changed"
+    },
+    {
+      "field": "sha256",
+      "cpp_reason": "model_transport_artifact"
+    },
+    {
+      "field": "container",
+      "cpp_reason": "model_transport_artifact"
+    }
+  ],
+  "native_execution": false,
+  "scientific_verdict": null
+}

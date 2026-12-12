@@ -189,7 +189,9 @@ def audit_live_training(directory, job, execution, names):
                 "live_job_optional_phase_controls_changed")
         require(all(report[k] == plan[k] for k in ("trials", "thresholds", "maximum_calibration_candidates")) and
                 report["confirmation_specification"] == plan["confirmation"], "live_job_phase_design_changed")
-        transaction = audit_posttune_transaction(report, source)
+        from .recording_proofs import job_proof_source
+        with job_proof_source(directory) as proof_source:
+            transaction = audit_posttune_transaction(report, source, proof_source=proof_source)
         require(live["reason"] == report["status"], "live_job_phase_terminal_changed")
     else:
         require(live["post_tune_execution"] == {} and

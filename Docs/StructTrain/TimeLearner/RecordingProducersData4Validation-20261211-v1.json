@@ -1,0 +1,129 @@
+{
+  "kind": "recording_producers_published_restore",
+  "schema_version": 1,
+  "execution": "completed",
+  "Data4_publication_completed": true,
+  "source_job": "Recording-Producers-20261211-a4",
+  "restored_files": 483,
+  "portable_runs": 8,
+  "all_original_bytes_verified": true,
+  "all_eight_audits_equal": true,
+  "packaged_run_inclusion_equal": true,
+  "restored_portable_bytes": 123445611,
+  "no_new_native_calculation": true,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "job_id": "Recording-ProducersData4-20261211-a1",
+  "all_processes_closed": true,
+  "main_and_volume_leases_released": true,
+  "archive_references": {
+    "primary.tar.xz": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/2b/2bc8bafc74c348f7c53939d53bb70f650b0e12be6b7bc65a38d34a557ddc6398",
+      "sha256": "2bc8bafc74c348f7c53939d53bb70f650b0e12be6b7bc65a38d34a557ddc6398",
+      "bytes": 1978420
+    },
+    "bundle.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/d0/d063d517c36ff90322b0948dbd821141569b3aaba11e0c454b641427fdf4cb29",
+      "sha256": "d063d517c36ff90322b0948dbd821141569b3aaba11e0c454b641427fdf4cb29",
+      "bytes": 98428
+    },
+    "result.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/05/05c3d575eee972d904dc3fb1d6f4fc09c35396446e81c18fbeab34e279962ef3",
+      "sha256": "05c3d575eee972d904dc3fb1d6f4fc09c35396446e81c18fbeab34e279962ef3",
+      "bytes": 929
+    }
+  },
+  "portable_storage_metrics": [
+    {
+      "model": "Branch",
+      "mode": "PostTune",
+      "format": "legacy",
+      "portable_files": 70,
+      "portable_bytes": 43361314
+    },
+    {
+      "model": "Branch",
+      "mode": "PostTune",
+      "format": "nmrec",
+      "portable_files": 73,
+      "portable_bytes": 6534563
+    },
+    {
+      "model": "Branch",
+      "mode": "Train",
+      "format": "legacy",
+      "portable_files": 53,
+      "portable_bytes": 6856362
+    },
+    {
+      "model": "Branch",
+      "mode": "Train",
+      "format": "nmrec",
+      "portable_files": 40,
+      "portable_bytes": 2244450
+    },
+    {
+      "model": "Classic",
+      "mode": "PostTune",
+      "format": "legacy",
+      "portable_files": 74,
+      "portable_bytes": 47037602
+    },
+    {
+      "model": "Classic",
+      "mode": "PostTune",
+      "format": "nmrec",
+      "portable_files": 77,
+      "portable_bytes": 7477455
+    },
+    {
+      "model": "Classic",
+      "mode": "Train",
+      "format": "legacy",
+      "portable_files": 53,
+      "portable_bytes": 7492110
+    },
+    {
+      "model": "Classic",
+      "mode": "Train",
+      "format": "nmrec",
+      "portable_files": 40,
+      "portable_bytes": 2441755
+    }
+  ],
+  "evidence_files": {
+    "validation.json": {
+      "bytes": 496,
+      "sha256": "5b526e5f005c306f25e4c49a9f57624facb996bd637b6ec8a730d105d2dbc64a"
+    },
+    "terminal.json": {
+      "bytes": 133,
+      "sha256": "d8ff66280f75f8a0579253ce3a73f98c7341db4dc6fff0fb404960ac0e2da3d0"
+    },
+    "restore.json": {
+      "bytes": 697,
+      "sha256": "762080110d46e248ca92c63dfe510ae591eb7c86974c8614e42578f50384625a"
+    },
+    "Data4-references.json": {
+      "bytes": 1107,
+      "sha256": "c8b9e22d54712742fec46fc4849827804d24f3a6e3e3607f6448d8383c2b45a3"
+    },
+    "storage-metrics.json": {
+      "bytes": 1081,
+      "sha256": "005657270d8a750191320541ba38a001d365d5ef3ff7a48aff2f69f68f835a6b"
+    },
+    "readback.json": {
+      "bytes": 1779,
+      "sha256": "8b4a86c4c677230ee26449d9dd9105717390cc4ec7997956a2b1dc029222eecb"
+    }
+  }
+}

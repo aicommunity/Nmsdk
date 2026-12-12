@@ -1,0 +1,59 @@
+{
+  "all_first_groups_complete_and_unconsumed": true,
+  "candidate_statuses": {
+    "no_necessary_input": 21,
+    "unique_necessary": 13,
+    "unknown": 35
+  },
+  "cases": 59,
+  "criterion_changed": false,
+  "evidence": {
+    "preparation": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 5813,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/36/36580c464533cdfa1fa1d976e4848e30e1eebc49046289083aeff8eeca021a9c",
+      "schema_version": 3,
+      "sha256": "36580c464533cdfa1fa1d976e4848e30e1eebc49046289083aeff8eeca021a9c",
+      "study_id": "dendr-timelearner2"
+    },
+    "query": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2581,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/2f/2ffa6ec37ca31596831b975741457fa12e89c56baa52237f661171655ae53abd",
+      "schema_version": 3,
+      "sha256": "2ffa6ec37ca31596831b975741457fa12e89c56baa52237f661171655ae53abd",
+      "study_id": "dendr-timelearner2"
+    },
+    "readback": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 128946,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/88/88bfeffbfd42e435233b8c03bf58c668134ff84504e2d46b4337ba2f9271684b",
+      "schema_version": 3,
+      "sha256": "88bfeffbfd42e435233b8c03bf58c668134ff84504e2d46b4337ba2f9271684b",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "geometry_reasons": {
+    "highest_window_basin_peak_has_ambiguous_necessity": 56,
+    "no_unique_assigned_basin_peak_in_declared_window": 3
+  },
+  "geometry_validity": {
+    "ambiguous": 56,
+    "missing": 3
+  },
+  "goal_complete": false,
+  "groups_with_eligible_assigned_peak": 0,
+  "groups_with_unique_peak_for_other_input": 7,
+  "kind": "dendr_timelearner2_incremental_2k_reference_decisions",
+  "new_Native_model_calls": 0,
+  "new_scientific_presentations": 0,
+  "rejection_reasons": {
+    "composite_train_assignment_ambiguous;omission_group_closed": 56,
+    "composite_train_assignment_missing;omission_group_closed": 3
+  },
+  "schema_version": 1,
+  "source_DATA_decoders_executed": 0
+}

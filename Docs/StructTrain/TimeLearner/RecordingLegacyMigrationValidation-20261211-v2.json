@@ -1,0 +1,222 @@
+{
+  "kind": "nmsdk_recording_legacy_corpus_published_restore_validation",
+  "schema_version": 1,
+  "execution": "completed",
+  "publication_job": "Recording-MigrationData4-20261211-a1",
+  "windows_reanalysis_job": "Recording-MigrationData4Plots-20261211-a2",
+  "detail_job": "Recording-MigrationData4Detail-20261211-a1",
+  "archive_references": {
+    "primary.tar.xz": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/1e/1ef2729207f571d8f061babbf7189bf187ae69ed734016165b2cd923bbfe96df",
+      "sha256": "1ef2729207f571d8f061babbf7189bf187ae69ed734016165b2cd923bbfe96df",
+      "bytes": 923896
+    },
+    "bundle.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/1a/1a7db351e113f1579efe617cb8f1cd7989d991c817ac5318214f9190e5d3443e",
+      "sha256": "1a7db351e113f1579efe617cb8f1cd7989d991c817ac5318214f9190e5d3443e",
+      "bytes": 62531
+    },
+    "result.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 1,
+      "archive_root": "/media/user/Data/Nmsdk-StructTrainExpArchive",
+      "object": "objects/sha256/76/76cdf680093aaedc542f603a1efe6bebc2e68159540f5d5996b142341d232bdf",
+      "sha256": "76cdf680093aaedc542f603a1efe6bebc2e68159540f5d5996b142341d232bdf",
+      "bytes": 846
+    }
+  },
+  "conversions": 14,
+  "samples": 3854,
+  "original_files": 206,
+  "original_bytes": 83108692,
+  "original_bytes_preserved": true,
+  "all_scientific_audits_equal": true,
+  "model_audits": {
+    "Classic": {
+      "schema_version": 1,
+      "calibration_evidence_consistent": true,
+      "calibrated": true,
+      "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416",
+      "threshold": 0.004778170524504632,
+      "source_audit": {
+        "schema_version": 1,
+        "source_recognition_sha256": "018142189844b2a6ab30018bb0fa0640134abb97bfc81342ed76148f4eed9996",
+        "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416",
+        "threshold": 0.004778170524504632,
+        "threshold_derivation_verified": true,
+        "source_training_and_conversion_checked": true,
+        "source_audit": {
+          "auditor_version": 3,
+          "conversion_math_verified": true,
+          "source_audit": {
+            "auditor_version": 5,
+            "certificate_consistent": true,
+            "primary_trials": 18,
+            "embedded_trials": 4,
+            "exact": true,
+            "model_revision": "d364c5ac4cf967c6ead7067cfd7f3c8538187847af4a978f08ef615f016125c8",
+            "n0_candidate_repeats": 1,
+            "search_history_retained": true,
+            "native_import_verified": false,
+            "package_digest_verified": true,
+            "capacitance_state": null,
+            "evaluation_verdict": null
+          },
+          "other_physics_preserved": true,
+          "storage_images": {
+            "comparison": "validated-semantic-storage-images-v1",
+            "definitions": 36,
+            "storage_images_sha256": "f1ba2a0efc499c39882ea6ced7f96db907bc09052a7437ff2d5f52b496f6b1f9",
+            "xml_documents_byte_equal": true,
+            "native_xml_reconstruction_verified": false
+          },
+          "native_import_verified": false,
+          "evaluation_verdict": null
+        },
+        "native_import_verified": false,
+        "calibrated": false,
+        "evaluation_verdict": null
+      },
+      "native_execution_verified": false,
+      "native_import_verified": false,
+      "grid_selection_verified": false,
+      "statistical_independence_verified": false,
+      "evaluation_verdict": null
+    },
+    "Branch": {
+      "schema_version": 1,
+      "calibration_evidence_consistent": true,
+      "calibrated": true,
+      "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573",
+      "threshold": 0.009585770684824468,
+      "source_audit": {
+        "schema_version": 1,
+        "source_recognition_sha256": "8c65a217f8b7711d89ab419bb83b4b658cef382d2439f25c65f779d7ab356a57",
+        "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573",
+        "threshold": 0.009585770684824468,
+        "threshold_derivation_verified": true,
+        "source_training_and_conversion_checked": true,
+        "source_audit": {
+          "auditor_version": 3,
+          "conversion_math_verified": true,
+          "source_audit": {
+            "auditor_version": 5,
+            "certificate_consistent": true,
+            "primary_trials": 16,
+            "embedded_trials": 4,
+            "exact": true,
+            "model_revision": "290cf01786c324d4493737d4d79b4eb8dc9068ba0b86952941e84f9a8d469d5b",
+            "n0_candidate_repeats": 1,
+            "search_history_retained": true,
+            "native_import_verified": false,
+            "package_digest_verified": true,
+            "capacitance_state": null,
+            "evaluation_verdict": null
+          },
+          "other_physics_preserved": true,
+          "storage_images": {
+            "comparison": "validated-semantic-storage-images-v1",
+            "definitions": 36,
+            "storage_images_sha256": "7055321c97665a2ab772c6b42a51afa3a301ce6d23bc7cf3fd66d00933d54d16",
+            "xml_documents_byte_equal": true,
+            "native_xml_reconstruction_verified": false
+          },
+          "native_import_verified": false,
+          "evaluation_verdict": null
+        },
+        "native_import_verified": false,
+        "calibrated": false,
+        "evaluation_verdict": null
+      },
+      "native_execution_verified": false,
+      "native_import_verified": false,
+      "grid_selection_verified": false,
+      "statistical_independence_verified": false,
+      "evaluation_verdict": null
+    }
+  },
+  "all_processes_closed": true,
+  "stderr_bytes": 0,
+  "visual_review": {
+    "images": [
+      {
+        "path": "C:\\nmrec-windows\\mig-data4-a2\\Branch-recognition-0.png",
+        "bytes": 74670,
+        "sha256": "1f9d3a79192ad27bfd94bfc8edc8c6c2ca079234e3e01b35555bebea191de4ee"
+      },
+      {
+        "path": "C:\\nmrec-windows\\mig-data4-a2\\Branch-recognition-1.png",
+        "bytes": 73565,
+        "sha256": "d0a48c5cf8d4092c83123aff938d89862c90069368e681b63b05e11ac83b9e38"
+      },
+      {
+        "path": "C:\\nmrec-windows\\mig-data4-a2\\Classic-recognition-0.png",
+        "bytes": 93975,
+        "sha256": "15cc67eb661938645e35691753252cb16f016bab843058abdc04a50f553715f4"
+      },
+      {
+        "path": "C:\\nmrec-windows\\mig-data4-a2\\Classic-recognition-1.png",
+        "bytes": 92358,
+        "sha256": "a2bcb8d2c3b585dc53a5a0d3fb8f9e45903d9651830a5840602dfb3fe2684069"
+      },
+      {
+        "path": "C:\\nmrec-windows\\mig-data4-detail-a1\\Branch-target-LT-detail.png",
+        "bytes": 85598,
+        "sha256": "5a1aa1db6bde831186152d1724d1a9a0ae7435118093d799fac6f83733d40ced"
+      },
+      {
+        "path": "C:\\nmrec-windows\\mig-data4-detail-a1\\Classic-target-LT-detail.png",
+        "bytes": 86439,
+        "sha256": "7d3a79635adacc1519f2694555ffe2df9f41c4d1aa8f42a7571954d0c9c3ea81"
+      }
+    ],
+    "all_six_images_viewed": true,
+    "findings": "Actual input, Soma1/Soma2, LT potential and threshold shown; target crosses threshold at recorded spike, foil stays below; full reset range retained and positive target range separately plotted; SI units unverified"
+  },
+  "earlier_attempt": {
+    "job_id": "Recording-MigrationData4Plots-20261211-a1",
+    "execution": "failed",
+    "reason": "strict empty-stderr gate rejected Matplotlib cold font-cache progress message; outputs retained; fresh a2 clean"
+  },
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\mig-data4-a2\\result.json",
+      "bytes": 39803,
+      "sha256": "917ce932cab0515f5394c0228005e05d289515cc049368a54fa0add8bae95906"
+    },
+    {
+      "path": "C:\\nmrec-windows\\mig-data4-a2\\terminal.json",
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    },
+    {
+      "path": "C:\\nmrec-windows\\mig-data4-a2\\process-result.json",
+      "bytes": 697,
+      "sha256": "945fec7301f7753b106cae7cfeb0a1410f1331dfa93ea51071045c98941f7aaa"
+    },
+    {
+      "path": "C:\\nmrec-windows\\mig-data4-detail-a1\\result.json",
+      "bytes": 2106,
+      "sha256": "626b012d91a2c730974ece04d43842b482837a67f930172e8fb3839660699245"
+    },
+    {
+      "path": "C:\\nmrec-windows\\mig-data4-detail-a1\\terminal.json",
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    },
+    {
+      "path": "C:\\nmrec-windows\\mig-data4-detail-a1\\process-result.json",
+      "bytes": 697,
+      "sha256": "332bdf7bb0cd1cb840cc7f9267b693bb00c30c08537ea7cbbfdcf029dae61420"
+    }
+  ],
+  "native_execution": false,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

@@ -1,0 +1,19 @@
+{
+  "job_id": "Recording-PythonSnapshot-20261211-a1",
+  "helper": "/home/user/Nmsdk-experiments/operators/recording-c4cee333-20261210-a1",
+  "helper_commit": "c4cee3334d8b94584146fc65088562cbd56c371a",
+  "source_commit": "c67660530c214c26a46163673f9e72c5e09000df",
+  "target": "/home/user/Nmsdk-experiments/operators/recording-c6766053-20261211-a1",
+  "controls": {
+    "driver.py": "23d7ff3a483dc670ec251352acf048301edda776336a0bad49b43d4d5b0fadda",
+    "source.json": "f4faae6a6ce0397f38359d08c01131c1a5fe561475087111eb5ae2b525a8cd8a",
+    "root.pack": "646aee838ab520b332dc4909c3c92a28dff5de3a73979214cd273d6f7d8d95ca"
+  },
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  }
+}

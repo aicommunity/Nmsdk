@@ -1,0 +1,48 @@
+{
+  "job_id": "Recording-HistoricalData4-20261211-a1",
+  "source": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxSDK-20261211-f4/source",
+  "source_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "input_root": "/home/user/Nmsdk-experiments/controls/Recording-HistoricalData4-20261211-a1/input",
+  "maximum_new_bytes": 1073741824,
+  "maximum_archive_bytes": 67108864,
+  "input_hashes": {
+    "captured/bundle/primary.tar.xz": {
+      "bytes": 27704340,
+      "sha256": "289d5183aec4eadd66161f4b88676543a80e344b9478d0a74bf92628553051dd"
+    },
+    "captured/bundle/bundle.json": {
+      "bytes": 671121,
+      "sha256": "e5f3e476a1c815f3240e3a0ed4c6ab239a3bca7d0bb650d15f9fdf372db5d28d"
+    },
+    "captured/result.json": {
+      "bytes": 866,
+      "sha256": "7dea8248cc169b1a5fb3ef97d6a878691bc08d3ab2234901d5814db724e980db"
+    },
+    "validation.json": {
+      "bytes": 653759,
+      "sha256": "bbae28bedb02f94210440477cc89fad68bdd14d51a47ed2ea682fe124c47a45b"
+    },
+    "terminal.json": {
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    },
+    "process-result.json": {
+      "bytes": 696,
+      "sha256": "fd43e73f72cbd37c30aa42800302b2a8de2461cbb7fffe3f24d525dcb30bae0b"
+    },
+    "corpus-manifest.json": {
+      "bytes": 265844,
+      "sha256": "a51e80703522249bdea47037fd1f5f83689e2b894da09aeb626722aae35d3525"
+    }
+  },
+  "expected_conversions": 600,
+  "expected_samples": 2160600,
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  },
+  "driver_sha256": "accc39a97d8aa143c73889919ee41b3c01ef3bb76c9e6fae7ce3bbbd62e0624f"
+}

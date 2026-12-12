@@ -1,0 +1,38 @@
+{
+  "testsRun": 12,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "source_commit": "7e6929ade6ef8c65255c3040b4257432da90af6d",
+  "corpus_sha256": "6d0820f92c13bf4e91f5b86b7e26da5957dfba991730fca3c64a31858bc71c1c",
+  "restored_members": 1370,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "kind": "recording_stock_failure_consumer_validation",
+  "schema_version": 1,
+  "job_id": "Recording-StockConsumer-20261211-a3",
+  "all_processes_closed": true,
+  "scope": "Four actual stock failure conditions: legacy, standalone converted nmrec, logical packets/trace refs in one container; aggregate summary retained physically as runtime does. Report rendering and complete source-package audit are separate gates.",
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\stock-consumer-a3\\validation.json",
+      "bytes": 323,
+      "sha256": "3fb07b1036057b402152fece0f35bb6c33eeffe04459daf53b6653ad4a8f25f9"
+    },
+    {
+      "path": "C:\\nmrec-windows\\stock-consumer-a3\\tests.log",
+      "bytes": 2895,
+      "sha256": "728e47db60b06375636b375a04e9be683af6e9769965c13f225bc719a72ff5c7"
+    },
+    {
+      "path": "C:\\nmrec-windows\\stock-consumer-a3\\process-result.json",
+      "bytes": 696,
+      "sha256": "abbf95a49c8695f83371acbbaa86c3bdd352e2712a6cad1938550916568e4ea1"
+    },
+    {
+      "path": "C:\\nmrec-windows\\stock-consumer-a3\\terminal.json",
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    }
+  ]
+}

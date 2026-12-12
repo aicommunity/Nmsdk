@@ -1,0 +1,24 @@
+{
+  "job_id": "Recording-SnapshotObjectContract-20261210-f1",
+  "actor": "/home/user/Nmsdk-experiments/operators/recording-c4cee333-20261210-a1",
+  "actor_commit": "c4cee3334d8b94584146fc65088562cbd56c371a",
+  "controls": {
+    "driver.py": "c846e50bc11d67786147b2147ea676d5360ad19a9c472324af3c2594cd13d5a8",
+    "rdk.json": "82aebc500764d4056ba464d1614a62b3f7e2d3922b265be88c1a991b6ca3aea7",
+    "rdk.pack": "ce731f6b047d0a474e443fe2928c720fdd17ce2e99de9acb20f38e3090847ff4"
+  },
+  "tools": {
+    "/usr/bin/cmake": "fd22547781b64bb2db04370970b93db1f3fada1e41e60873b015ee0747009fc0",
+    "/usr/bin/make": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db",
+    "/usr/bin/ctest": "5907669b8851c24b629db2cba4be3968285734c53bbeb204ad67d7cfaf14a901",
+    "/usr/bin/g++": "4abceae4f8baab11e448e4aaa741dfd8671f67069241fd36d50fa40183f16dbe"
+  },
+  "scope": "one model-store contract with snapshot part ordering, explicit closure, identity/limit rejection, disk map and streamed member checks; no physics",
+  "scheduling": {
+    "cpu_affinity": [
+      3
+    ],
+    "nice": 10,
+    "require_cpu_quota": false
+  }
+}

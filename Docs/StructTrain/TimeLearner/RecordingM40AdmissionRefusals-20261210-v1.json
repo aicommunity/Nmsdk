@@ -1,0 +1,97 @@
+{
+  "kind": "nmsdk_recording_admission_refusals",
+  "schema_version": 1,
+  "worker": "M40",
+  "attempts": [
+    {
+      "job_id": "Recording-Actor-bootstrap-20261210-a3",
+      "closure": {
+        "execution": "unknown",
+        "all_processes_closed": true,
+        "reason": "kernel_cgroup_observed",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "78cd60d5056a47bc580a208876f06144639c006fc016d1f347391f231ef92158",
+          "unit": "timelearner-4661cabc-b092-44ff-bb24-02be90dd4599.service",
+          "invocation_id": "a6a785b353044a678b6f421ecea1dd45",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-4661cabc-b092-44ff-bb24-02be90dd4599.service",
+          "initial_main_pid": 410078,
+          "initial_start_ticks": "597684334",
+          "sha256": "019c7a3de5b5b3b30117558c8155f0d12bbad4a003e7835c39e7fcb40f25ea7c"
+        },
+        "state": {
+          "Type": "exec",
+          "Restart": "no",
+          "RemainAfterExit": "yes",
+          "MainPID": "0",
+          "Result": "exit-code",
+          "ExecMainCode": "1",
+          "ExecMainStatus": "1",
+          "ControlGroup": "",
+          "MemoryMax": "1073741824",
+          "TasksMax": "64",
+          "KillMode": "control-group",
+          "Description": "TimeLearner contained attempt 4661cabc-b092-44ff-bb24-02be90dd4599",
+          "LoadState": "loaded",
+          "ActiveState": "failed",
+          "SubState": "failed",
+          "InvocationID": "a6a785b353044a678b6f421ecea1dd45"
+        },
+        "memory_max": 1073741824,
+        "tasks_max": 64,
+        "scientific_verdict": null
+      },
+      "leases": [],
+      "stderr": "Traceback (most recent call last):\n  File \"/media/user/Data/TimeLearnerRefactor/controls/Recording-Actor-bootstrap-20261210-a3/driver.py\", line 16, in <module>\n    lease=r.reserve('Recording-Actor-bootstrap-20261210-a3',[dict(path=str(control),access='read'),dict(path=str(actor),access='read'),dict(path=str(target),access='write'),dict(path=str(out),access='write')],ttl_seconds=300,demands=dict(slots=1,memory_bytes=512*1024**2,disk_bytes=64*1024**2))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 400, in reserve\n    _require(all(used[key]+demands[key] <= self.capacity[key] for key in used),\n  File \"/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_capacity_exhausted\n",
+      "source_created": false
+    },
+    {
+      "job_id": "Recording-SDK-20261210-a7",
+      "closure": {
+        "execution": "unknown",
+        "all_processes_closed": true,
+        "reason": "kernel_cgroup_observed",
+        "binding": {
+          "kind": "timelearner_contained_binding",
+          "schema_version": 1,
+          "request_sha256": "31b520d9aa2fa514011ab23732c4bd9a0403c0e1d77e43866070e95a33445a08",
+          "unit": "timelearner-2cbf3671-a519-4f70-bd08-5bba01b262a6.service",
+          "invocation_id": "597104fcc45e4795b7c9a0b9f3fb5367",
+          "control_group": "/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-2cbf3671-a519-4f70-bd08-5bba01b262a6.service",
+          "initial_main_pid": 417216,
+          "initial_start_ticks": "597697901",
+          "sha256": "30ca1b5bb400e7a347c9578ebc0b42492664def70ba3e87822d8dfec0b0ab305"
+        },
+        "state": {
+          "Type": "exec",
+          "Restart": "no",
+          "RemainAfterExit": "yes",
+          "MainPID": "0",
+          "Result": "exit-code",
+          "ExecMainCode": "1",
+          "ExecMainStatus": "1",
+          "ControlGroup": "",
+          "MemoryMax": "4294967296",
+          "TasksMax": "128",
+          "KillMode": "control-group",
+          "Description": "TimeLearner contained attempt 2cbf3671-a519-4f70-bd08-5bba01b262a6",
+          "LoadState": "loaded",
+          "ActiveState": "failed",
+          "SubState": "failed",
+          "InvocationID": "597104fcc45e4795b7c9a0b9f3fb5367"
+        },
+        "memory_max": 4294967296,
+        "tasks_max": 128,
+        "scientific_verdict": null
+      },
+      "leases": [],
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2/Scripts/StructTrain/TimeLearner/recording_sdk_build.py\", line 154, in <module>\n    main()\n  File \"/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2/Scripts/StructTrain/TimeLearner/recording_sdk_build.py\", line 150, in main\n    build(parser.parse_args(argv).request)\n  File \"/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2/Scripts/StructTrain/TimeLearner/recording_sdk_build.py\", line 103, in build\n    lease=registry.reserve(identity,[dict(path=str(p),access=a) for p,a in\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 400, in reserve\n    _require(all(used[key]+demands[key] <= self.capacity[key] for key in used),\n  File \"/media/user/Data/TimeLearnerRefactor/operators/recording-a350824e-20261207-a2/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_capacity_exhausted\n",
+      "source_created": false
+    }
+  ],
+  "accepted": false,
+  "other_research_reservations_unchanged": true,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

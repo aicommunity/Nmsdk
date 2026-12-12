@@ -1,0 +1,16 @@
+{
+  "kind": "recording_SMB_preflight_refusal",
+  "schema_version": 1,
+  "job_id": "Recording-Perf-SMB-Branch-N0-f2000-20261211-a8",
+  "execution": "failed",
+  "native_jobs": 0,
+  "all_processes_closed": true,
+  "main_leases_created": 0,
+  "volume_leases_created": 0,
+  "reason": "Mountinfo contains autofs layer and effective CIFS layer for the same mount point. Guard incorrectly required exactly one row before actual filesystem device selection.",
+  "storage_unchanged": true,
+  "corrective_attempt": "Eight SMB-a9 profiles in fresh job directories. Guard selects mountinfo st_dev matching actual archive directory and requires cifs plus exact //10.245.1.17/disk4tb source.",
+  "stderr_sha256": "9ec7ea664681e2afb8ae6a95b643849aaed31c1d692c84ffea9e1af88d289ce3",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

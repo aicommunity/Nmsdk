@@ -40,7 +40,7 @@ def _counts(rows):
 
 
 def _score_recognition(spec, observations, package, *, calibration_probe, diagnostic=False, partial_diagnostic=False,
-                       physical_data=False, physical_archive=False):
+                       physical_data=False, physical_archive=False, proof_source=None):
     try:
         require(type(package) is dict, "unsupported_evaluation_model_package")
         physical_only = physical_data or physical_archive
@@ -54,7 +54,7 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
         calibrated_audit = None
         if calibrated:
             from .calibrated_evidence import audit_calibrated_state
-            calibrated_audit = audit_calibrated_state(package)
+            calibrated_audit = audit_calibrated_state(package, proof_source=proof_source)
         physical_package = package["source_candidate"] if calibrated else package
         context = physical_package["source_recognition"] if candidate or calibrated or diagnostic_candidate else package
         extra = {"data_only", "source_boundary"} if physical_only else {"diagnostic_only", "source_stopped_sha256", "training_outcome"} if diagnostic else set()
@@ -198,9 +198,9 @@ def _score_recognition(spec, observations, package, *, calibration_probe, diagno
         raise EvidenceError("malformed_recognition_evaluation:" + str(error)) from error
 
 
-def score_recognition_evaluation(spec, observations, package):
+def score_recognition_evaluation(spec, observations, package, *, proof_source=None):
     """Frozen evaluation; unconfirmed threshold candidates are rejected."""
-    return _score_recognition(spec, observations, package, calibration_probe=False)
+    return _score_recognition(spec, observations, package, calibration_probe=False, proof_source=proof_source)
 
 
 def score_physical_model_data_evaluation(spec, observations, package):
@@ -245,15 +245,23 @@ def score_threshold_candidate(spec, observations, package):
     return _score_recognition(spec, observations, package, calibration_probe=True)
 
 
-def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_data=False):
+def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_data=False, proof_source=None):
+    from .artifact_context import artifact_scope
+    with artifact_scope(path):
+        return _load_evaluation_in_scope(path,diagnostic=diagnostic,missing=missing,physical_data=physical_data,proof_source=proof_source)
+
+
+def _load_evaluation_in_scope(path,*,diagnostic=False,missing=None,physical_data=False,proof_source=None):
     spec = load(path)
     extra = {"data_only", "source_boundary"} if physical_data else {"diagnostic_only", "source_stopped_sha256", "training_outcome"} if diagnostic else set()
     kind = "timelearner_physical_model_data_evaluation_spec" if physical_data else "timelearner_diagnostic_recognition_evaluation_spec" if diagnostic else "timelearner_recognition_evaluation_spec"
     require(not (diagnostic and physical_data) and set(spec) == SPEC_FIELDS | extra and spec.get("kind") == kind
             and type(spec.get("schema_version")) is int and spec["schema_version"] == 1
             and type(spec.get("trials")) is list, "unknown_evaluation_spec")
-    root = path.resolve(strict=True).parent
+    from .artifact_context import _logical_path
+    root = _logical_path(path).parent
     observations = []
+    verified_recordings = {}
     for trial in spec.get("trials", []):
         require(type(trial) is dict, "invalid_evaluation_trial")
         relative = trial.get("observation")
@@ -261,15 +269,18 @@ def _load_evaluation(path: Path, *, diagnostic=False, missing=None, physical_dat
                 and not Path(relative).is_absolute() and ".." not in Path(relative).parts, "invalid_evaluation_artifact_path")
         actual = (root/relative).resolve()
         require(actual.is_relative_to(root), "evaluation_artifact_outside_root")
-        if diagnostic and missing is not None and not actual.exists():
+        from .artifact_context import artifact_exists
+        if diagnostic and missing is not None and not artifact_exists(actual):
             missing.append(trial["trial_id"])
             continue
-        observations.append(load(actual))
+        from .recording_observations import load_recorded_observation
+        observations.append(load_recorded_observation(actual, verified=verified_recordings,
+                            proof_source=proof_source, request_duration=trial.get('duration')))
     return spec, observations
 
 
-def load_evaluation(path: Path):
-    return _load_evaluation(path)
+def load_evaluation(path: Path, *, proof_source=None):
+    return _load_evaluation(path, proof_source=proof_source)
 
 
 def load_physical_model_data_evaluation(path: Path):

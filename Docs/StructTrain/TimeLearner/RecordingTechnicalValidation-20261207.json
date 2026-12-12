@@ -1,0 +1,140 @@
+{
+  "kind": "nmsdk_recording_technical_validation",
+  "schema_version": 1,
+  "python": {
+    "test_ids": [
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_addressed_diagnostics_require_both_budgets",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_envelope_preserves_signed_job_and_is_independent",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_invalid_budgets_types_unknown_fields_and_disabled_required_data",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_runtime_cannot_silently_fall_back",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_tampering_is_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_binary64_bits_integer_extremes_and_unicode_roundtrip",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_compressed_chunk_and_bound",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_each_truncated_prefix_is_incomplete",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_every_single_byte_corruption_is_detected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_sequence_and_index_and_terminal",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_short_write_and_flush_failure_poison_writer",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_untrusted_size_rejected_before_payload_read",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_int32_values_are_not_cast_through_double",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_many_chunks_and_reset_keep_actual_times_and_counts",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_matrix_shape_is_metadata_and_large_rows_remain_tiled",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_open_observation_cannot_close_run",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_physical_footer_does_not_manufacture_semantic_completeness",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_semantically_corrupt_prefix_remains_explicitly_incomplete",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_truncated_diagnostic_is_not_a_complete_run",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_wide_sample_is_tiled_without_missing_or_repeating_columns",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_hash_nonfinite_ragged_and_clock_errors_preserve_source",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_probe_bit_roundtrip_and_explicit_reference",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_statistic_dry_run_does_not_create_output_or_claim_window",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_observations.RecordedObservationTest.test_packet_tampering_and_path_escape_fail_before_scoring",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_observations.RecordedObservationTest.test_source_corruption_is_rejected_even_when_size_and_mtime_are_preserved",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_observations.RecordedObservationTest.test_streamed_and_inline_observations_have_identical_audits_and_semantic_hash",
+      "Scripts.StructTrain.TimeLearner.tests.test_model_transport.ModelTransportTest.test_missing_corrupt_objects_and_envelope_refused",
+      "Scripts.StructTrain.TimeLearner.tests.test_model_transport.ModelTransportTest.test_paths_overlaps_and_declared_expansion_budgets",
+      "Scripts.StructTrain.TimeLearner.tests.test_model_transport.ModelTransportTest.test_roundtrip_exact_objects_and_common_loader",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_recognition_conversion.RecognitionConversionTest.test_explicit_schemas_roundtrip_every_numeric_bit_and_history",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_recognition_conversion.RecognitionConversionTest.test_invalid_source_and_ambiguous_tokens_create_no_output",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_export.RecordingExportTest.test_bad_container_or_missing_trial_never_publishes_final_csv",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_export.RecordingExportTest.test_explicit_trial_and_wide_rows_roundtrip_through_text",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_audit.RecordingAuditTest.test_exact_recording_scope_and_status_are_checked",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_audit.RecordingAuditTest.test_extra_missing_and_changed_artifacts_are_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_audit.RecordingAuditTest.test_snapshot_retains_the_exact_checked_namespace"
+    ],
+    "testsRun": 36,
+    "skipped": [],
+    "failures": [],
+    "errors": []
+  },
+  "cpp": {
+    "test_ids": [
+      {
+        "id": "recording_model_store",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_contract",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_file_exclusivity",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_faults",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_semantic_session",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_tiled_matrix",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_recognition_reader",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      }
+    ],
+    "testsRun": 7,
+    "junit_sha256": "3cb77e42d3c692eb50b6f786b7a2432d01ec41ac2bff7958de109df00bf27785"
+  },
+  "passed": true,
+  "native_regression_acceptance": false,
+  "scientific_verdict": null,
+  "code": [
+    {
+      "path": "recording_audit.py",
+      "sha256": "9772ca91f1a7fa2340e71aa80d25c26d9ddea3fd535120a9e36fae29d5c90ca3"
+    },
+    {
+      "path": "recording_convert.py",
+      "sha256": "164681d853e9c30734068579b2af4fcaf87a9cd83c751110234b1555188ad99a"
+    },
+    {
+      "path": "recording_export.py",
+      "sha256": "93a1809f2d05fb72e6ae09eb04cc20d4d10837daf52a69c2525406800fe5d281"
+    },
+    {
+      "path": "recording_observations.py",
+      "sha256": "cba1af768dd49e94f527a4a9be332d05bb29549de77b0cdd99f8d2124528faf2"
+    },
+    {
+      "path": "recording_policy.py",
+      "sha256": "397c1b214e3d41209bc3f74acbb608d72109f30c304ecc6a00b82a1df3f5b566"
+    },
+    {
+      "path": "recording_recognition_convert.py",
+      "sha256": "aa51822a5868ea2f342dd4cb1f0d51f6c5ddc2ca48094104c7aa141c000fd0df"
+    },
+    {
+      "path": "recording_sdk_build.py",
+      "sha256": "ed7d2e66a481b1e610eea49a7127e32f9bc0fde73f2eed39d527640993c336dc"
+    },
+    {
+      "path": "recording_validation.py",
+      "sha256": "4f1ba25af521fdeb3c33b8ae5b33e1f12036179146f4d6ff9f6663ad1c9b9384"
+    }
+  ]
+}

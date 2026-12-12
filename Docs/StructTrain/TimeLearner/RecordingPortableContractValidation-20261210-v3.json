@@ -1,0 +1,105 @@
+{
+  "kind": "recording_portable_contract_validation",
+  "schema_version": 1,
+  "job_id": "Recording-PortableContract-20261210-e7",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "cdf58b09e0d8b752c5e0cfd70003ba703a000b52"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "6e1ba1944654adfd8b2fd1d88bc3dcc3a585ae6a"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "77f3c0b7c2784a487818275a5bc87537063aeb4e"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    }
+  ],
+  "source_scope": "explicit selected role projections; not a full SDK closure",
+  "testsRun": 13,
+  "failures": 0,
+  "skipped": 0,
+  "test_ids": [
+    "recording_model_store",
+    "recording_contract",
+    "recording_file_exclusivity",
+    "recording_faults",
+    "recording_addressed_diagnostics",
+    "recording_artifacts",
+    "recording_semantic_reader",
+    "recording_interleaved_streams",
+    "recording_model_revisions",
+    "recording_semantic_session",
+    "recording_tiled_matrix",
+    "recording_recognition_reader",
+    "recording_compact_matrix"
+  ],
+  "syntax_translation_units": [
+    "[  7%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/App/NeuroModelerConsole/TimeLearnerTrainingJob.cpp.o",
+    "[ 15%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/App/NeuroModelerConsole/TimeLearnerProbeJob.cpp.o",
+    "[ 23%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/App/NeuroModelerConsole/TimeLearnerTransportJob.cpp.o",
+    "[ 30%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/App/NeuroModelerConsole/TimeLearnerCalibrationJob.cpp.o",
+    "[ 38%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.cpp.o",
+    "[ 46%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionObservationValidation.cpp.o",
+    "[ 53%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibratedState.cpp.o",
+    "[ 61%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionState.cpp.o",
+    "[ 69%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp.o",
+    "[ 76%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp.o",
+    "[ 84%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationAssessment.cpp.o",
+    "[ 92%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp.o",
+    "[100%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e7/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationProposal.cpp.o"
+  ],
+  "syntax_status": "passed",
+  "all_processes_closed": true,
+  "reservation": "released",
+  "scope": "thirteen recording contracts incl production compact matrix codec, disk record map, raw context; thirteen syntax units; no full SDK or physics verdict",
+  "native_full_sdk_executed": false,
+  "native_compact_package_roundtrip_executed": false,
+  "full_R1_R4_acceptance": false,
+  "evidence": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e7-readback\\binary.json",
+      "bytes": 3454,
+      "sha256": "6de8ba0695c9f5e0f222a7e3faad093cb6950423f1b155d04ce0440424f5def8"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e7-readback\\closure-and-reservation.json",
+      "bytes": 3051,
+      "sha256": "889e7fcc4e1ee2c4e91e99384fe3963349278f33d83b796a711ced78f977acc0"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e7-readback\\contract-checkpoint.json",
+      "bytes": 253,
+      "sha256": "673723f6797c176545bf5803b46041ad6592be38155ecb637f147f71494c0412"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e7-readback\\ctest.xml",
+      "bytes": 2641,
+      "sha256": "4aeef4fbadd1108c1a06045b658c1ec6cc52082f167b518b9579c4b1694a1be7"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e7-readback\\syntax-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e7-readback\\syntax-stdout.log",
+      "bytes": 2887,
+      "sha256": "de84a6972bb63e44600d8560bc7349aa5f2d97c6b26f204bd48b216d3aa149ac"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e7-readback\\terminal.json",
+      "bytes": 147,
+      "sha256": "059700da24c22268a41e716a0f443e1f43dbefbb80941e87d09ff10f20799f27"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "job_id": "Recording-PortableContract-20261210-e3",
+  "actor": "/home/user/timelearner-refactor/operators/recording-a49bb951-20261210-a1",
+  "actor_commit": "a49bb951608740d8dcd9102d85a1b337f62a239b",
+  "controls": {
+    "driver.py": "29d9e8138d385386f613ff8eafa848499b614f2d2342e78f1dd164315dd38cc3",
+    "sources.json": "2020307241d3efe4d371ca9e04dee52f998072c0dee0f07cc3d10e3b76c7e654",
+    "Libraries-Nmsdk-PulseLib.pack": "3eb6467b6ea349f3331ff4b9279d32dc7afca839560743e60433013a85708d0d",
+    "Rdk.pack": "1730b06d914d171df5cdc5889760d29ddb6558dddbbfa187c37465394625442e",
+    "root.pack": "8817707e2049059992caa885945f2e1473791beb41682ab3bd6952d1cf95fb2b"
+  },
+  "tools": {
+    "/usr/bin/cmake": "fd22547781b64bb2db04370970b93db1f3fada1e41e60873b015ee0747009fc0",
+    "/usr/bin/make": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db",
+    "/usr/bin/ctest": "5907669b8851c24b629db2cba4be3968285734c53bbeb204ad67d7cfaf14a901",
+    "/usr/bin/x86_64-linux-gnu-g++-11": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+  },
+  "scope": "recording_recognition_reader golden and reader contract; console/Pulse syntax only, not full SDK",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "cdf58b09e0d8b752c5e0cfd70003ba703a000b52"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "eb17d3232f7eae1755d74063dae459b1d96240e7"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "b41d7b16c0c6c95f8a573fd5992df621290da46a"
+    }
+  ]
+}

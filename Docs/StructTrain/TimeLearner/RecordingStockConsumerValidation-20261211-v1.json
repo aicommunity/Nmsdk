@@ -1,0 +1,38 @@
+{
+  "testsRun": 11,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "source_commit": "e191cd675c35dcd0d9894acd38ffb55c8e16c61c",
+  "corpus_sha256": "6d0820f92c13bf4e91f5b86b7e26da5957dfba991730fca3c64a31858bc71c1c",
+  "restored_members": 1370,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "kind": "recording_stock_failure_consumer_validation",
+  "schema_version": 1,
+  "job_id": "Recording-StockConsumer-20261211-a1",
+  "all_processes_closed": true,
+  "scope": "Four actual stock failure conditions: legacy and explicitly converted standalone nmrec traces; no full recorded package/report claim",
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\stock-consumer-a1\\validation.json",
+      "bytes": 323,
+      "sha256": "cb0a10bf488f2100f80c45e15525b34af677ccbb50c3e2e994b1b1e92c868a57"
+    },
+    {
+      "path": "C:\\nmrec-windows\\stock-consumer-a1\\tests.log",
+      "bytes": 2655,
+      "sha256": "b197b36e82f2f7bc6f1461abba4633f7a0223cb34e5478b6ec7e2a7257e1a668"
+    },
+    {
+      "path": "C:\\nmrec-windows\\stock-consumer-a1\\process-result.json",
+      "bytes": 696,
+      "sha256": "a4767b9a1ef1a36fc94a8bcc7fe52e34fcaff675f1b0bfefede591194e614a83"
+    },
+    {
+      "path": "C:\\nmrec-windows\\stock-consumer-a1\\terminal.json",
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    }
+  ]
+}

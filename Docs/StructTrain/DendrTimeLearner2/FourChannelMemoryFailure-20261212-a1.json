@@ -1,0 +1,44 @@
+{
+  "Main_reservation_released": true,
+  "exact_external_peak_available": false,
+  "failed_execution_wall_seconds": 148.15502991806716,
+  "goal_complete": false,
+  "kernel_result": "oom-kill",
+  "kind": "dendr_timelearner2_four_channel_passive_OOM_closed",
+  "last_engineering_stage": {
+    "bytes": 4063471180,
+    "channels": 4,
+    "frames": 42241408,
+    "memory": {
+      "VmHWM:": 12534829056,
+      "VmRSS:": 12519378944
+    },
+    "scientific_train_calls": 0,
+    "seconds": 139.774940283,
+    "stage": "primary_and_base64",
+    "trials": 1408,
+    "valid_training_archive": false
+  },
+  "maximum_payload_exists": false,
+  "native_memory_limit_bytes": 12884901888,
+  "new_runtime_admitted": false,
+  "owned_group_closed": true,
+  "readback_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 66237,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/0f/0fb2dbdb5324866c98d9db8af70778f29b49eaaff18381dd1b84cff941485d86",
+    "schema_version": 3,
+    "sha256": "0fb2dbdb5324866c98d9db8af70778f29b49eaaff18381dd1b84cff941485d86",
+    "study_id": "dendr-timelearner2"
+  },
+  "remaining": "Reduce retained primary/base64/serialized archive payload overlap; qualify full maximum state export and production cold import before scientific repeats.",
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "technical_Train_retry_slots_consumed": 0,
+  "trials2048_completed": false,
+  "trials256_completed": true,
+  "trials256_native_peak_bytes": 4148748288,
+  "trials256_payload_bytes": 986537800,
+  "valid_training_archive": false
+}

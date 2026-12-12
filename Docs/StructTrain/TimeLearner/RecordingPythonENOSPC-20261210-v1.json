@@ -1,0 +1,60 @@
+{
+  "kind": "recording_python_enospc_validation",
+  "schema_version": 1,
+  "job_id": "Recording-ENOSPC-20261210-a1",
+  "scope": "Python TraceSessionWriter only; native C++ ENOSPC remains a separate gate",
+  "result": {
+    "kind": "nmsdk_recording_actual_ENOSPC",
+    "schema_version": 1,
+    "execution": "completed",
+    "writer": "Python TraceSessionWriter only; native C++ ENOSPC remains a separate gate",
+    "isolated_mount_namespace": "mnt:[4026532943]",
+    "isolated_user_namespace": "user:[4026532942]",
+    "parent_mount_namespace": "mnt:[4026531841]",
+    "parent_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/timelearner-00bc358d-45ff-45e6-ba4c-49a452207469.service\n",
+    "mount": [
+      "1930 784 0:97 / /home/user/Nmsdk-experiments/readbacks/Recording-ENOSPC-20261210-a1/tmpfs rw,nosuid,nodev,noexec,relatime",
+      "tmpfs nmrec-owned-enospc rw,size=16384k,mode=700,uid=1000,gid=1000,inode64"
+    ],
+    "tmpfs_capacity_bytes": 16777216,
+    "free_before_writer_failure": 126976,
+    "free_after_writer_failure": 0,
+    "actual_os_errno": 28,
+    "writer_error": {
+      "type": "OSError",
+      "reason": "short_recording_write",
+      "errno": null
+    },
+    "generated_rows_before_failure": 5957,
+    "diagnostic_status": {
+      "kind": "recording_status",
+      "physical_complete": false,
+      "lifecycle_closed": false,
+      "error": "truncated_recording",
+      "samples": 2,
+      "observations": 1,
+      "scientific_verdict": null
+    },
+    "strict_reader_error": "truncated_recording",
+    "closed_observations_recovered": 1,
+    "partial_bytes": 131072,
+    "partial_sha256": "cf10e5459828c4acbc3fdbed1c3df66c9a99bafcb55d2914a1ba088c3386fe03",
+    "no_neural_models_calculated": true,
+    "scientific_verdict": null,
+    "full_R1_R4_acceptance": false
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\enospc-a1-readback\\result.json",
+      "bytes": 1520,
+      "sha256": "faf443923173066f22f2f62261e6d69516d08c790fcab85589051bd3615cdf5b"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\enospc-a1-readback\\closure-and-reservation.json",
+      "bytes": 2980,
+      "sha256": "9c627f616b14228e99ce9c9be151a8dc90370fc766be216f9d4c3e164d5599bf"
+    }
+  ],
+  "all_processes_closed": true,
+  "full_R1_R4_acceptance": false
+}

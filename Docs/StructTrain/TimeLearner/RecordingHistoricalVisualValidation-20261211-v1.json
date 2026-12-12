@@ -1,0 +1,59 @@
+{
+  "kind": "recording_historical_published_visual_validation",
+  "schema_version": 1,
+  "job_id": "Recording-HistoricalData4Plots-20261211-a2",
+  "execution": "completed",
+  "all_processes_closed": true,
+  "restored_original_members": 1370,
+  "published_conversions": 600,
+  "published_samples": 2160600,
+  "reviewed_images": 6,
+  "visual_acceptance_complete": true,
+  "observations": [
+    "Actual input pulses align with recorded responses in all four overview plots.",
+    "All four Classic Soma channels are shown; Branch contains one recorded Soma channel.",
+    "Training100 detail plots show smooth responses over actual 100 timestamps without invented LT or threshold channels.",
+    "Four selected probes retain complete=true, valid=false; plotting does not alter scientific status."
+  ],
+  "evidence_files": {
+    "validation.json": {
+      "bytes": 2434,
+      "sha256": "b764b12d43e21ed816a89d1d77e72dfd54d4b13acd861ea638b92014b2a1f15e"
+    },
+    "terminal.json": {
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    },
+    "process-result.json": {
+      "bytes": 697,
+      "sha256": "927eacc6d12e2596e454601cf1fc09322dcf8e17cb2673a54100df984a056218"
+    },
+    "plots/Classic-threshold-low-overview.png": {
+      "bytes": 141357,
+      "sha256": "510ace6954bdd6df092873cd49f6c10b512bc4e6fc216cf2523be17c7c60e051"
+    },
+    "plots/Classic-threshold-training100-overview.png": {
+      "bytes": 164646,
+      "sha256": "aa9392a2d7df1db02591ccd6115ad3c6d3a9803a4f6e340902ce0655a1eab87e"
+    },
+    "plots/Classic-threshold-training100-actual-100-samples.png": {
+      "bytes": 113281,
+      "sha256": "a5bf2794e667b31b663b341b569d363f0b7b288ec8dac3dde7801d29b4d2f450"
+    },
+    "plots/Branch-threshold-low-overview.png": {
+      "bytes": 109375,
+      "sha256": "7361b12401924d5dca6419e281af90215aa9a392f8467e7f4b2467c7e43502d3"
+    },
+    "plots/Branch-threshold-training100-overview.png": {
+      "bytes": 128414,
+      "sha256": "35d155b5b2a77ff56faebfb91af2b7b767eea7b19412f08189d04e3ef756c0e3"
+    },
+    "plots/Branch-threshold-training100-actual-100-samples.png": {
+      "bytes": 129601,
+      "sha256": "edc0cdcbb01c175dbae4797fb75ca3b630dc584066e06a75fe1e28e32bc6cb78"
+    }
+  },
+  "superseded_attempt": "Recording-HistoricalData4Plots-20261211-a1",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

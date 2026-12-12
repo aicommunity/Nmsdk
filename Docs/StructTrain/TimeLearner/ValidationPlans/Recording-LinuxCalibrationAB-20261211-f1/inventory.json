@@ -1,0 +1,42 @@
+{
+  "kind": "recording_calibration_ab_inputs",
+  "schema_version": 1,
+  "inputs": [
+    {
+      "model": "Classic",
+      "format": "legacy",
+      "path": "Classic-legacy.json",
+      "bytes": 1980614,
+      "sha256": "47757e7479beeb13352a567130a32f0a4e9411aca0722ade9cc5e5e2ddf98ad7",
+      "physical_job_sha256": "4ec343317424170811f2604ebdb72a4c22dccec94117b17581285999e2af3b69"
+    },
+    {
+      "model": "Classic",
+      "format": "nmrec",
+      "path": "Classic-nmrec.json",
+      "bytes": 1980633,
+      "sha256": "c6ec7dfc30dc9093bac22f3f827629152e7829922d516c4eee6b0be135776f79",
+      "physical_job_sha256": "4ec343317424170811f2604ebdb72a4c22dccec94117b17581285999e2af3b69"
+    },
+    {
+      "model": "Branch",
+      "format": "legacy",
+      "path": "Branch-legacy.json",
+      "bytes": 1844707,
+      "sha256": "5e10c685e4ff805c13e63feefdd202b408ef2db472e2035b50bbfdffaa0043e9",
+      "physical_job_sha256": "ea792f2b33cc5de88c9bcbe1f8d36641db6784d808d4204676ff95753aaaf182"
+    },
+    {
+      "model": "Branch",
+      "format": "nmrec",
+      "path": "Branch-nmrec.json",
+      "bytes": 1844726,
+      "sha256": "ce65505b35704aa36ac44f99723f58e60456409fbad29e2642051cfceb71ef13",
+      "physical_job_sha256": "ea792f2b33cc5de88c9bcbe1f8d36641db6784d808d4204676ff95753aaaf182"
+    }
+  ],
+  "source_fixture_job": "Recording-LinuxNativeCalibration-20261211-f1",
+  "independent_partition_verified": false,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

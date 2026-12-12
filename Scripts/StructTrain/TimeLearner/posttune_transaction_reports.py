@@ -5,7 +5,7 @@ import hashlib
 import html
 import json
 
-from .calibration_transaction_reports import _spec, render_calibration_transaction
+from .calibration_transaction_reports import _spec, render_calibration_transaction_data
 from .learned_evidence import load_case
 from .native_evidence import load, require
 from .plotting import plotting_runtime
@@ -18,37 +18,44 @@ def _write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
 
 
-def render_posttune_transaction(source: Path, source_solo: Path, output: Path):
+def render_posttune_transaction(source: Path, source_solo: Path, output: Path, *, proof_source=None):
     plotting_runtime()
-    return render_posttune_transaction_data(load(source), load_case(source_solo), output)
+    from .recording_proofs import job_proof_source, combine_sources
+    with job_proof_source(source) as own:
+        return render_posttune_transaction_data(load(source), load_case(source_solo), output,
+                                               proof_source=combine_sources(proof_source, own))
 
 
-def render_posttune_transaction_data(report, source_case, output: Path):
+def render_posttune_transaction_data(report, source_case, output: Path, *, proof_source=None):
     """Same production audit/renderer for an explicit re-exported source case.
 
     The supplied summary/packets/CSVs still undergo the complete source audit;
     this entry point does not create or overwrite historical source files.
     """
     runtime = plotting_runtime()
-    audit = audit_posttune_transaction(report, source_case)
+    audit = audit_posttune_transaction(report, source_case, proof_source=proof_source)
+    source_schema = report.get('source_report_schema', report['schema_version'])
+    from .recording_calibration import decode_calibration_matrix
     criterion = report["confirmation_specification"]["criterion"]
     jobs = []
     # Validate every complete matrix before creating even a partial report tree.
     # Active/cancelled matrices remain in the lossless transaction; they cannot
     # supply a complete-response picture or a synthetic missing foil.
     for index, row in enumerate(report["candidates"]):
-        model = report["weight_measurement_candidates"][index] if report["schema_version"] == 3 else row["candidate"]
-        row = {**row, "candidate": model, "role": "weight_measurement"}
+        model = report["weight_measurement_candidates"][index] if source_schema == 3 else row["candidate"]
+        row = {**row, "candidate": model, "role": "weight_measurement",
+               "matrix": decode_calibration_matrix(row['matrix'], proof_source=proof_source)}
         spec = _spec(row["matrix"], model, criterion)
         scorer = score_threshold_candidate if model["kind"] == "timelearner_recognition_threshold_candidate" else score_recognition_evaluation
-        scored = scorer(spec, row["matrix"]["observations"], model)
+        scored = (scorer(spec, row["matrix"]["observations"], model) if scorer is score_threshold_candidate else
+                  scorer(spec, row["matrix"]["observations"], model, proof_source=proof_source))
         require(scored["validity"] == "valid", "invalid_posttune_plot_matrix")
         jobs.append((f"weights-{index:04d}", row, spec))
-    if report["schema_version"] == 3 and report.get("finalization") == "keep_fixed_threshold" and report["final_threshold_responses_observed"]:
-        row = {"candidate": report["selected_package"], "matrix": report["final_model_matrix"],
+    if source_schema == 3 and report.get("finalization") == "keep_fixed_threshold" and report["final_threshold_responses_observed"]:
+        row = {"candidate": report["selected_package"], "matrix": decode_calibration_matrix(report["final_model_matrix"], proof_source=proof_source),
                "measured_gap": None, "role": "final_model_responses"}
         spec = _spec(row["matrix"], row["candidate"], criterion)
-        scored = score_recognition_evaluation(spec, row["matrix"]["observations"], row["candidate"])
+        scored = score_recognition_evaluation(spec, row["matrix"]["observations"], row["candidate"], proof_source=proof_source)
         require(scored["validity"] == "valid", "invalid_posttune_final_model_plot_matrix")
         jobs.append(("final-model", row, spec))
     output.mkdir(parents=True, exist_ok=False)
@@ -67,7 +74,7 @@ def render_posttune_transaction_data(report, source_case, output: Path):
                 observations[q["trial_id"]], ensure_ascii=False, allow_nan=False).encode("utf-8"), mtime=0))
         _write(inputs/"evaluation.json", spec)
         result = render_evaluation(inputs/"evaluation.json", inputs/"model.json", output/name,
-            calibration_probe=row["candidate"]["kind"] == "timelearner_recognition_threshold_candidate")
+            calibration_probe=row["candidate"]["kind"] == "timelearner_recognition_threshold_candidate", proof_source=proof_source)
         item = {"name": name, "model_revision": row["candidate"]["model_revision"],
                 "measured_gap": row["measured_gap"], "role": row["role"], "report": name+"/index.html", "result": result}
         matrices.append(item)
@@ -77,7 +84,7 @@ def render_posttune_transaction_data(report, source_case, output: Path):
     child = None
     if report["calibration"]:
         _write(primary/"calibration.json", report["calibration"])
-        child = render_calibration_transaction(primary/"calibration.json", output/"calibration")
+        child = render_calibration_transaction_data(report["calibration"], output/"calibration", proof_source=proof_source)
         links.append('<li><a href="calibration/index.html">Actual threshold grid and fresh confirmation</a></li>')
     weights = [item for item in matrices if item["role"] == "weight_measurement"]
     final = [item for item in matrices if item["role"] == "final_model_responses"]
@@ -108,7 +115,7 @@ def render_posttune_transaction_data(report, source_case, output: Path):
     _write(output/"manifest.json", manifest)
     note = '<p>No completed weight matrix is available.</p>' if not matrices else ''
     probe_note = ('Weight probes use the explicitly declared measurement threshold; fresh final-model responses '
-                  'are shown separately at the preserved final threshold. ' if report["schema_version"] == 3 else
+                  'are shown separately at the preserved final threshold. ' if source_schema == 3 else
                   'Weight probes use the inherited threshold. ')
     (output/"index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8">'
         '<title>TimeLearner measured PostTune</title><style>body{font:18px sans-serif;margin:2em}</style>'

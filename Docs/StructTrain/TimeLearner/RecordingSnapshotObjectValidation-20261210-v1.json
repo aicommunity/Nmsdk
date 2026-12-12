@@ -1,0 +1,120 @@
+{
+  "kind": "nmsdk_recording_snapshot_object_validation",
+  "schema_version": 1,
+  "job_id": "Recording-SnapshotObjectContract-20261210-w11",
+  "source_Rdk": "90b9ffb69ef975897b08e021b84e4f7efc44bc3c",
+  "testsRun": 1,
+  "skipped": [],
+  "test_ids": [
+    "recording_model_store"
+  ],
+  "passed": true,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "stages": {
+    "configure": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 10.436579999979585,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-4852e53d-d1aa-4a85-85f8-acd5c0e8dc04"
+    },
+    "build": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 32.70679080003174,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-f9b20e82-2114-4012-8cb7-1074eb502f27"
+    },
+    "test": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 3.8235676999902353,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-713f4302-441a-4ba6-962a-c8d833e4a94d"
+    }
+  },
+  "tool_child_policy": "snapshot-only contract, close only identity/SHA-pinned owned VCTIP after tool exit, strict backend closure unchanged; no full SDK; wait <=30s for all remaining owned children before wrapper exit",
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\snapshot-object-w11\\readback\\ctest.xml",
+      "bytes": 379,
+      "sha256": "cacf0e9024779eb2380c12bdff21b043ba855c0b779bbda48255e6e0bc25619e"
+    },
+    {
+      "path": "C:\\nmrec-windows\\snapshot-object-w11\\readback\\binary.json",
+      "bytes": 199,
+      "sha256": "ea250caf079326227988a6224f00328a54a8fbfe89589f3801a7f9fd9b0879cc"
+    },
+    {
+      "path": "C:\\nmrec-windows\\snapshot-object-w11\\readback\\compiler-profile.json",
+      "bytes": 82,
+      "sha256": "92bd6c91922a1d6b74cff4bf0fc40a7f81d6c2f38d21c60d04ed5ca47dca5209"
+    },
+    {
+      "path": "C:\\nmrec-windows\\snapshot-object-w11\\readback\\terminal.json",
+      "bytes": 180,
+      "sha256": "8fb61dc039d3cdbd17eb745b3a0fb5aec52ff406791ccb15926f1fc6732e5f2f"
+    },
+    {
+      "path": "C:\\nmrec-windows\\snapshot-object-w11\\readback\\configure-result.json",
+      "bytes": 697,
+      "sha256": "9c7320f32a1dfeb69f1099e67938c9851106aca09c83ebb470b26b40f238fca6"
+    },
+    {
+      "path": "C:\\nmrec-windows\\snapshot-object-w11\\readback\\build-result.json",
+      "bytes": 696,
+      "sha256": "6e25c6c17e01387688d6d42beb20e2d37242fa7dc19347e95f1b2224bf7bacbd"
+    },
+    {
+      "path": "C:\\nmrec-windows\\snapshot-object-w11\\readback\\test-result.json",
+      "bytes": 697,
+      "sha256": "1971232fa7bcc57719b684548df28ff2054ad3d0809b9ba00b0d2f44bf4e3e78"
+    }
+  ],
+  "controls": {
+    "driver.py": "ee09a17a96f2952677332457a07c4ea0050a492749998f5fe10fae02bf52535a",
+    "stage.py": "d153cc4730b28d06360320c22132ad6df9cfd165e3c914b6be23679af3aa923e",
+    "rdk.json": "11455832c3eb68873086d299f7c1a6fc846061278ca6b1c3af10b5c7a019e3c4",
+    "rdk.pack": "4932336019659465327265894f373343d5531970ce46d3dab530e2cb4f40948a"
+  }
+}
