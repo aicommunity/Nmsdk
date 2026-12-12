@@ -50,3 +50,38 @@ C246579728384B/E1664324943872B. Собственный Job6GiB/16processes/7200s
 
 Статус этой записи: исходник/протокол подготовлены; компиляция и новый
 runtime ещё не приняты. Исходные17опытов и queuedTest200 не меняются.
+
+## Закрытая сборка755
+
+Actual755 sourceRootd9fef1707e19f8fab3fb82259882d7b508fdad51,
+Bind43593ef6d07e0f8b6eeec854b92078ef912e002. Stage/AST/ValidateOnly и
+единственная регистрация AX755-CompileDetachedLeaf пройдены. Worker12460,
+creation134415404082704961 → exit134415405371145177,
+JobLocal\AxoneWorker-29374b59-af97-45d4-858a-1f46b1dd6e58,
+code0/valid/allclosed за128.913463с; enclosing worker не завершал потомков.
+
+Компиляция одного conduction.obj и линковка успешны; перечислен только
+новый ожидаемый ID, без тела теста. OBJ6812194B SHA256
+9361db6d5dcd2d104fac1a04a71ba8f673a5b88c6b292eb7ba62da0459d55c97;
+EXE34641408B SHA256
+e308a13a8b88c3c116149dbefc59a53b81ca68d8a677a8fbbb4502c8562d666f.
+Сохранены648sources, полныеcompiler headers,96старыхOBJ и runtime assets;
+исходники/SDK/DLL не изменены. Это ещё не научный результатD4.
+
+После завершённой компиляции/линковки собственный idle vctip13780,
+creation134415404797317772, был закрыт квалифицированным helper с кодом9002:
+тот же retained process handle, childless, в том же Job, после повторной
+проверки артефактов. Compiler/scientific process и основной worker не
+завершались; чужие процессы не затрагивались. Этот факт учтён отдельно;
+естественное завершение всех auxiliary не заявляется. Console закрылся
+сам. Полные lifecycle/identity/exit-times сохранены.
+
+29technical files+inventory+attributes — .15E Reviews/p8-closed755-metadata-01
+и Docs/StructTrain/AxoneTimeLearner/Attempts/p8-closed755 обоихGit.
+
+Подготовлен независимый756audit: exact actual755/source/compile/link
+records черезGit, реконструкция аргументов компилятора, все648sources,
+все97OBJ, полный независимыйheader origin audit, неизменность DLL,
+закрытие Job и отдельно учтённый idle auxiliary. Runtime manifest имеет
+scientific_runtime_admitted=false; ни научноеD4, ни pure decoder этим
+аудитом не запускаются. Actual756 ещё требует исполнения.
