@@ -23,15 +23,28 @@ def profile():
 
 
 def validate(value):
-    require(type(value) is dict and value == profile() and
+    require(type(value) is dict and value in (profile(), short_profile()) and
         all(type(value[k]) is int for k in (
             'schema_version', 'total_seconds', 'search_seconds',
             'startup_terminal_export_seconds', 'training_process_seconds',
             'postrestore_process_seconds', 'postrestore_internal_seconds',
             'postrestore_startup_export_seconds')) and
-        value['automatic_retry'] is False and value['scientific_limits_increased'] is False,
+        value['automatic_retry'] is False and value['scientific_limits_increased'] is False and
+        ('archive_close_seconds' not in value or type(value['archive_close_seconds']) is int),
         'training_phase_budget_unknown_or_changed_profile')
     return value
+
+
+def short_profile():
+    """Accepted 2-hour ceiling, including the final archive-closing reserve."""
+    return dict(kind='dendr_timelearner2_training_phase_budget', schema_version=1,
+        profile_id='short20k-search1h-export20m-final30m-archive10m-v1',
+        total_seconds=7200, search_seconds=3600,
+        startup_terminal_export_seconds=1200,
+        training_process_seconds=4800, postrestore_process_seconds=1800,
+        postrestore_internal_seconds=1500, postrestore_startup_export_seconds=300,
+        archive_close_seconds=600,
+        automatic_retry=False, scientific_limits_increased=False)
 
 
 def _signed_input(job, kind):
@@ -90,7 +103,7 @@ def postrestore_admission(policy, start, now, *, references_complete):
     if not references_complete:
         return dict(status='not_run_original_references_incomplete',
             admitted=False, maximum_wall_seconds=None, remaining_seconds=remaining)
-    if remaining < policy['postrestore_process_seconds']:
+    if remaining < policy['postrestore_process_seconds']+policy.get('archive_close_seconds', 0):
         return dict(status='not_run_insufficient_reserved_final_wall_budget',
             admitted=False, maximum_wall_seconds=None, remaining_seconds=remaining)
     return dict(status='admitted', admitted=True,

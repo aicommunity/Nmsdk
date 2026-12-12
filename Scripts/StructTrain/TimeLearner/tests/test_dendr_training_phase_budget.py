@@ -97,5 +97,28 @@ class TrainingPhaseBudgetTests(unittest.TestCase):
             with self.subTest(start=start,now=now):
                 with self.assertRaises(EvidenceError):budget.postrestore_admission(self.policy,start,now,references_complete=True)
 
+    def test_short_cycle_never_spends_archive_reserve_on_final_measurements(self):
+        policy=budget.short_profile()
+        self.assertEqual(budget.validate(policy),policy)
+        self.assertEqual(policy['training_process_seconds']+policy['postrestore_process_seconds']+
+            policy['archive_close_seconds'],7200)
+        self.assertTrue(budget.postrestore_admission(policy,100,4900,references_complete=True)['admitted'])
+        result=budget.postrestore_admission(policy,100,4900.001,references_complete=True)
+        self.assertFalse(result['admitted'])
+        self.assertEqual(result['status'],'not_run_insufficient_reserved_final_wall_budget')
+
+    def test_short_cycle_early_exit_cannot_expand_final_or_use_absent_references(self):
+        policy=budget.short_profile()
+        self.assertEqual(budget.postrestore_admission(policy,100,101,references_complete=True)['maximum_wall_seconds'],1800)
+        self.assertFalse(budget.postrestore_admission(policy,100,101,references_complete=False)['admitted'])
+        self.assertEqual(budget.training_process_timeout(policy,100,400),4500)
+
+    def test_short_policy_cannot_be_rebalanced_or_return_archiving_time_to_search(self):
+        policy=budget.short_profile()
+        for key in ('search_seconds','training_process_seconds','archive_close_seconds','postrestore_internal_seconds'):
+            with self.subTest(key=key),self.assertRaises(EvidenceError):
+                budget.validate(dict(policy,**{key:policy[key]+1}))
+        with self.assertRaises(EvidenceError):budget.validate(dict(policy,archive_close_seconds=600.))
+
 
 if __name__ == '__main__':unittest.main()

@@ -131,6 +131,20 @@ class ContainedRunnerTest(unittest.TestCase):
         self.assertEqual(kernel['memory.max'], str(128*1024**2))
         self.assertEqual(kernel['pids.max'], '32')
 
+    def test_resource_measurement_and_explicit_scheduling_work_together(self):
+        output=self.root/'attempt';self.outputs.append(output)
+        scheduling=dict(cpu_affinity=[min(os.sched_getaffinity(0))],nice=0,require_cpu_quota=False)
+        result=execute(self.manifest(),['.7'],self.root,output,8,
+            memory_bytes=128*1024**2,tasks=32,resource_usage=True,scheduling=scheduling)
+        self.assertEqual(result['execution'],'completed',result)
+        self.assertEqual(result['returncode'],0)
+        self.assertTrue(result['all_processes_closed'])
+        request=json.loads((output/'contained/request.json').read_bytes())
+        self.assertEqual(request['scheduling'],scheduling)
+        usage=contained_process.resource_usage(output/'contained')
+        self.assertTrue(usage['observer_kept_cgroup_alive'])
+        self.assertGreater(int(usage['kernel_values']['memory.peak']),0)
+
     def test_nonzero_exit_preserves_actual_output_and_status(self):
         result = self.run_process(self.manifest('console.e05b', '/bin/sh'),
                                   ['-c', 'printf stdout_actual; printf stderr_actual >&2; exit 7'])
