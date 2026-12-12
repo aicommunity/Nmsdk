@@ -1,0 +1,114 @@
+{
+  "kind": "axone_scientific_report_format_candidate",
+  "schema_version": 1,
+  "status": "unrendered_not_accepted",
+  "source_profile": {
+    "workspace_path": "Docs/StructTrain/TimeLearner/AlgorithmDescriptions/gost-next-edition-profile.json",
+    "root_commit": "72a182a29922a8a9bdcc636607309e9ba4015521",
+    "bytes": 6690,
+    "sha256": "eb529606ad8b6f806eb248133d4bdc8d54877e6de581fee55662cda85b6a2292"
+  },
+  "applies_to": [
+    "bounded_axone_timelearner_report"
+  ],
+  "standards": [
+    {
+      "designation": "ГОСТ 7.32-2017",
+      "role": "research_report_structure_and_presentation",
+      "catalog_status_on_checked_date": "active",
+      "catalog": "https://protect.gost.ru/gost/details/7d280e43-7036-4a69-8e6e-d15867028343",
+      "official_imprint_text_copy": "https://iriran.ru/sites/default/files/gost_7.32-2017.pdf",
+      "catalog_corrections": [
+        "ИУС 2-2019",
+        "ИУС 3-2020",
+        "ИУС 1-2022"
+      ],
+      "full_correction_text_review_complete": true
+    },
+    {
+      "designation": "ГОСТ Р 7.0.100-2018",
+      "role": "bibliographic_description_only_not_citation_rules",
+      "catalog_status_on_checked_date": "active",
+      "catalog": "https://protect.gost.ru/gost/details/389dfd5a-535a-458a-81c3-14b729b1cee1",
+      "catalog_corrections": [
+        "ИУС 3-2020"
+      ],
+      "full_text_review_complete": false,
+      "full_correction_text_review_complete": true
+    }
+  ],
+  "standards_catalog_status_is_historical": true,
+  "current_standards_reverified": false,
+  "page": {
+    "width_mm": 210,
+    "height_mm": 297,
+    "margins_mm": {
+      "left": 30,
+      "right": 15,
+      "top": 20,
+      "bottom": 20
+    },
+    "clause": "7.32-2017:6.1.1"
+  },
+  "body": {
+    "font": "Times New Roman",
+    "project_font_size_pt": 14,
+    "standard_minimum_font_size_pt": 12,
+    "line_spacing": 1.5,
+    "first_line_indent_mm": 12.5,
+    "color": "000000",
+    "clause": "7.32-2017:6.1.1"
+  },
+  "headings": {
+    "main_sections_start_new_page": true,
+    "numbered_headings_bold_initial_capital_no_terminal_dot": true,
+    "structural_headings_centered_uppercase": true,
+    "clauses": [
+      "7.32-2017:6.2",
+      "7.32-2017:6.4"
+    ]
+  },
+  "page_numbers": {
+    "position": "bottom_center",
+    "format": "arabic_digits_only",
+    "title_counted_but_number_hidden": true,
+    "clause": "7.32-2017:6.3"
+  },
+  "figures": {
+    "caption": "Рисунок {number} — {title}",
+    "caption_alignment": "center_below_explanatory_text",
+    "first_mention_cross_reference_required": true,
+    "clause": "7.32-2017:6.5"
+  },
+  "tables": {
+    "caption": "Таблица {number} — {title}",
+    "caption_alignment": "left_above_table_without_indent",
+    "continued_table_caption_required": true,
+    "clause": "7.32-2017:6.6"
+  },
+  "equations": {
+    "editable_format": "OMML",
+    "alignment": "center",
+    "number": "right_parenthesized_arabic",
+    "symbols_explained_immediately_below": true,
+    "clause": "7.32-2017:6.8"
+  },
+  "release_gates": {
+    "source_content_reviewed": false,
+    "applicable_standards_and_corrections_reviewed_for_this_release": false,
+    "administrative_cover_verified_or_parent_report_scope_declared": false,
+    "server_builder_qualified": false,
+    "server_renderer_qualified": false,
+    "DOCX_structural_review_complete": false,
+    "every_page_visually_reviewed": false,
+    "graphs_readable_at_page_scale": false,
+    "scientific_release_published": false
+  },
+  "legacy_Classic_Branch_acceptance_inherited": false,
+  "legacy_installed_LibreOffice_authorization_inherited": false,
+  "compute_nodes": [
+    "10.245.1.15",
+    "10.245.1.8"
+  ],
+  "scientific_publication_root": "E:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-AxoneTimeLearner"
+}
