@@ -1,0 +1,49 @@
+{
+  "kind": "timelearner_native_test_gate_result",
+  "schema_version": 2,
+  "execution": "completed",
+  "validity": "valid",
+  "assertion_status": "passed",
+  "reason": "complete_declared_test_inventory",
+  "inventory": {
+    "expected": 1,
+    "observed": 1,
+    "failed_test_ids": [],
+    "assertion_status": "passed",
+    "sha256": "178106f77556eaaeda032d876e65a59f37992ffb6a969496283931d76f354ecc"
+  },
+  "scientific_verdict": null,
+  "data_inputs": {
+    "descriptor": {
+      "kind": "timelearner_collector_required_files",
+      "schema_version": 1,
+      "roles": {
+        "input0": {
+          "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-frozen-01\\inputs",
+          "relative_path": "runtime-case.json",
+          "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-frozen-01\\inputs\\runtime-case.json",
+          "staged_name": "P8_private_train_cal_case",
+          "bytes": 39974,
+          "sha256": "7ed84e86ae1b144dec43648490b199eb42bd60afaa26d2405fbe0b86c34a7ea9",
+          "maximum_bytes": 67108864
+        },
+        "input1": {
+          "root": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-frozen-01\\inputs",
+          "relative_path": "receiver-reference.json",
+          "source_path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-frozen-01\\inputs\\receiver-reference.json",
+          "staged_name": "P8_receiver_reference",
+          "bytes": 1074213,
+          "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+          "maximum_bytes": 67108864
+        }
+      },
+      "kernel_closure_attested": false,
+      "test_success_attested": false,
+      "scientific_verdict": null
+    },
+    "source_bytes_unchanged": true,
+    "staged_bytes_unchanged": true,
+    "native_execution_attested": false,
+    "scientific_verdict": null
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "Cal_dense_scalars": 22950765,
+  "archive_graph": {
+    "all_final_physical_nodes_match": true,
+    "class_images": 39,
+    "complete": true,
+    "full_typed_graph_nodes": 178,
+    "native_XML_roundtrip_attested": false,
+    "source_is_last_declared_Cal_packet": true,
+    "source_matches_declared_packet": true
+  },
+  "artifact_bytes": {
+    "complete": true,
+    "files": 118,
+    "raw_bytes": 283598371,
+    "semantic_window_audits_not_attested": true,
+    "stored_bytes": 13915950
+  },
+  "calibration": {
+    "complete": true,
+    "final_receiver_fingerprints": {
+      "R01": {
+        "model_sha256": "8000dbb1ae9cb3d33931ee9f9ae806a27a98d453264d1e7c5157175a7a16ce80",
+        "threshold": 0.0410327157830747
+      }
+    },
+    "full_P8_accepted": false,
+    "full_native_samples": 1530051,
+    "independent_Test_performed": false,
+    "models_executed": false,
+    "only_declared_threshold_parameter_changed": true,
+    "peak_features_retained_instead_of_full_window_history": true,
+    "receivers": 1,
+    "recipient_outcomes": [
+      {
+        "candidate_projection_read": true,
+        "characterization_proposal_independently_recomputed": true,
+        "confirmation_projection_read": true,
+        "proposal_sha256": "17cf2128ccc79c03dde93cf16c87293a53be200fd07d8b10a314d186a7a21f7e",
+        "receiver_id": "R01",
+        "state": "Confirmed",
+        "threshold": 0.0410327157830747
+      }
+    ],
+    "tree_sha256": "76dc462fec8c309c11056c50ed65549bc30978b83c1b26444ec889a33310e20f",
+    "windows": 51
+  },
+  "case_id": "p8s_span50_r01_same_o7_hetero_teacher_frozen_seq",
+  "closed_native_provenance_attested_by_reader": false,
+  "complete": true,
+  "export": {
+    "archive_sha256": "dc28477b63e356aa3ef055e664e249b083d0bd2799391fa0fb159901d00a9f8d",
+    "artifact_export_integrity_complete": true,
+    "calibration_report_sha256": "b538001275796f352f71ef3506502806f3867d4a04289e29de286c84ee70622a",
+    "case_id": "p8s_span50_r01_same_o7_hetero_teacher_frozen_seq",
+    "complete": true,
+    "export_manifest_sha256": "a4b8bea85066701b796ff8ed6d7efaa00eaa2b3f1ee96333bca2dfb048fe2276",
+    "freeze_sha256": "21adcf6f121bb202ae7bf1ed46bb456f0b3eb116f15b01843f73ea8686e78ff5",
+    "full_P8_accepted": false,
+    "independent_Test_performed": false,
+    "native_XML_to_model_roundtrip_attested": false,
+    "native_cold_import_performed": false,
+    "recipient_states": [
+      "Confirmed"
+    ],
+    "whole_TrainCal_semantics_accepted": false
+  },
+  "fresh_joint": {
+    "complete": true,
+    "readings": [
+      {
+        "all_recipients_read": true,
+        "ordinal": 0,
+        "scalars": 450015
+      }
+    ],
+    "windows": 1
+  },
+  "full_P8_accepted": false,
+  "independent_Test_performed": false,
+  "models_executed": false,
+  "native_cold_import_performed": false,
+  "store": {
+    "actual_store_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-local596-n8-span50-r01-hetero-teacher-frozen-01\\native-gate\\native\\P8ScientificCalStore",
+    "bytes": 8106484,
+    "closed_transport_and_origin_binding_attested_by_this_function": false,
+    "complete": true,
+    "explicit_relocation": true,
+    "files": 205,
+    "original_report_rewritten": false,
+    "original_report_root": "C:/Projects/nmsdk-axone-control/p8-peer601-minipc-01/cases/p8-local596-n8-span50-r01-hetero-teacher-frozen-01/native-gate/native/P8ScientificCalStore"
+  },
+  "training": {
+    "complete": true,
+    "dense_scalars": 450015,
+    "independent_Test_performed": false,
+    "native_cleanup_reports_checked": true,
+    "native_dynamic_lifetime_or_clock_attestations_independently_replayed": false,
+    "normalization_changes_allowed": false,
+    "receiver_outcomes": [
+      {
+        "all_actual_local_windows_feedback_batches_and_journal_read": true,
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "batch_readings": 0,
+        "complete": true,
+        "complete_physical_windows": 0,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "derived_actor_projections_retained": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "feedback_windows": 1,
+        "final_certificate": null,
+        "full_P8_accepted": false,
+        "journalled_presentations": 0,
+        "learning_presentations": 0,
+        "measured_local_events": 0,
+        "original_missing_terminal_journals": 0,
+        "paired_scalars": 660022,
+        "receiver_id": "R01",
+        "state": "InvalidObservation",
+        "typed_auxiliary": {
+          "auxiliary_dynamic_lifetimes_independently_replayed": false,
+          "complete": true,
+          "every_tick_FIFO_and_origin_still_requires_paired_data": true,
+          "native_identity_checks_are_native_attestations": true,
+          "teacher_normalized_image_checked": true,
+          "teacher_runtime_state_independently_present_in_static_image": false,
+          "typed_routes": 4
+        },
+        "valid_observations": 0,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 1
+      }
+    ],
+    "retained_physics_after_cleanup_still_requires_fresh_joint_and_archive": true,
+    "terminal_packet_counts": [
+      [
+        5,
+        5,
+        5,
+        5
+      ]
+    ],
+    "windows": 1
+  },
+  "whole_TrainCal_data_semantics_read": true
+}
