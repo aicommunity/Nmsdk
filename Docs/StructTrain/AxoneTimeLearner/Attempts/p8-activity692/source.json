@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388
+    },
+    {
+      "name": "readback-activity20-692.py",
+      "sha256": "f0a5128db55f09d47247767f59b219e1403d040e11438b549761bdbf53423479",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer692/readback-activity20-692.py",
+      "bytes": 5988
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882
+    },
+    {
+      "name": "p8_activity_semantics.py",
+      "sha256": "642d85efae461d4141a3531c9efd57def03c653e0b5cc93b786ece5046630286",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_semantics.py",
+      "bytes": 5642
+    },
+    {
+      "name": "p8_activity_case_execution.py",
+      "sha256": "21d07ff10c55585b0e40ee10ba9472803d35d36e2b19bdfcf93af3ef6a8c19ab",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_case_execution.py",
+      "bytes": 11102
+    }
+  ],
+  "entry_record": {
+    "sha256": "f0a5128db55f09d47247767f59b219e1403d040e11438b549761bdbf53423479",
+    "path": "C:\\Projects\\nmsdk-axone-control\\readback-activity20-692.py",
+    "bytes": 5988
+  },
+  "bin_commit": "ca354756e9902821cefeac374de83d7cb33840ff",
+  "kind": "axone_P8_peer692_source",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 57285,
+      "sha256": "5e64e0f56eda5007750eee4aeab6ced12d67195d528f385ea82231a8ce5ed305",
+      "finite_named_files": 6,
+      "descendant_trees": 5,
+      "objects": 13,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 113491,
+      "sha256": "cdec43057b6d5db94d9af6b7ff520f4e5adac442aebdcc77f2b677a4bf4dea22",
+      "finite_named_files": 115,
+      "descendant_trees": 35,
+      "objects": 132,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/readback-activity20-692.json",
+  "root_commit": "a40eba7c4ab2c46be66c93ede1408a5324411f4c",
+  "schema_version": 1
+}

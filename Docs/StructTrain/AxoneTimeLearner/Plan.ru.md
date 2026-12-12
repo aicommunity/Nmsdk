@@ -1,3 +1,7 @@
+## Обновление692: опубликованные activity-допуски проверены на сервере
+
+Независимый readback692 подтвердил69 исходных metadata files, все20 точных runtime-конфигов Git,20 действительных tickets и отсутствие claims;3искажения admission отвергнуты. Билеты/модели не создавались. Следующее: production wrapper и закрытый archive contract/publisher до первогоactivity Native. Два R2Native681 продолжаются; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
+
 ## Обновление691: центральные допуски activity20 подготовлены
 
 На.15 приняты20 фактических activity runtime-конфигов и20 билетов по8GiB; исходные научные данные565/physical keys сохранены, claims не потреблялись, Native не исполнялся. Исправлен только глобальный учёт диска: все прежние allocations сохранены, невыделенные квоты не объявляются занятым OS-диском. Закрытый отказ690 сохранён. Конфиги публикуются в Bin/Configs с точными bytes. Для запуска ещё нужны production wrapper, Git readback, archive contract/publisher и свободные слоты; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
