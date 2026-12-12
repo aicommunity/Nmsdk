@@ -1,0 +1,336 @@
+{
+  "Native_executed": false,
+  "actual_metadata_faults_rejected": [
+    "p8s_span50_r01_same_o7_uniform_activity_plastic_seq:execution_node",
+    "p8s_span50_r01_same_o7_uniform_activity_plastic_seq:span_ms",
+    "p8s_span50_r01_same_o7_uniform_activity_plastic_seq:first_claim_consumed",
+    "p8s_span50_r01_same_o7_uniform_activity_frozen_seq:execution_node",
+    "p8s_span50_r01_same_o7_uniform_activity_frozen_seq:span_ms",
+    "p8s_span50_r01_same_o7_uniform_activity_frozen_seq:first_claim_consumed"
+  ],
+  "cases": [
+    {
+      "actual_active_admission": {
+        "kind": "axone_main_disk_admission",
+        "native_worker_lock_still_required": true,
+        "quantities": {
+          "capacity_bytes": 171798691840,
+          "committed_bytes": 0,
+          "reserved_bytes": 171798691840
+        },
+        "schema_version": 1,
+        "ticket": {
+          "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-plastic-01",
+          "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+          "created_utc_unix": 1797035693.4916625,
+          "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+          "kind": "axone_main_disk_reservation",
+          "owner_nonce": "dece76bd505742f4a32cf517333c31bf",
+          "owner_pid_at_reservation": 9916,
+          "pool_id": "4e019ed5-1239-4bf6-8a10-80a75cd722e2",
+          "purpose": "native",
+          "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+          "reserved_bytes": 8589934592,
+          "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+          "schema_version": 1,
+          "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+          "token": "31d8d9a1-25bf-4b67-b79f-ddb5a6711fb3",
+          "volume_serial": "CC129017"
+        },
+        "ticket_record": {
+          "bytes": 788,
+          "sha256": "751f63781e252199b43549dbf07512e9eccefd94786fd37662f3a6b7dcda1aa0"
+        }
+      },
+      "admission": {
+        "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-plastic-01",
+        "automatic_retry_allowed": false,
+        "candidate": {
+          "bytes": 38623,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-cohort565-inputs-01\\generated\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P8\\longwall-runtime-candidates-v1\\p8s_span50_r01_same_o7_uniform_activity_plastic_seq.json",
+          "sha256": "a4df29245fc50f2ed87cd4267c78c6a1b8dad24c934840b17281bbd757204116"
+        },
+        "capacity_ticket": {
+          "bytes": 788,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\p8-activity691-n8-span50-r01-uniform-activity-plastic-01.json",
+          "sha256": "751f63781e252199b43549dbf07512e9eccefd94786fd37662f3a6b7dcda1aa0"
+        },
+        "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+        "central_capacity_admission": {
+          "kind": "axone_main_disk_admission",
+          "native_worker_lock_still_required": true,
+          "quantities": {
+            "capacity_bytes": 171798691840,
+            "committed_bytes": 0,
+            "reserved_bytes": 171798691840
+          },
+          "schema_version": 1,
+          "ticket": {
+            "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-plastic-01",
+            "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+            "created_utc_unix": 1797035693.4916625,
+            "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+            "kind": "axone_main_disk_reservation",
+            "owner_nonce": "dece76bd505742f4a32cf517333c31bf",
+            "owner_pid_at_reservation": 9916,
+            "pool_id": "4e019ed5-1239-4bf6-8a10-80a75cd722e2",
+            "purpose": "native",
+            "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+            "reserved_bytes": 8589934592,
+            "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+            "schema_version": 1,
+            "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+            "token": "31d8d9a1-25bf-4b67-b79f-ddb5a6711fb3",
+            "volume_serial": "CC129017"
+          },
+          "ticket_record": {
+            "bytes": 788,
+            "sha256": "751f63781e252199b43549dbf07512e9eccefd94786fd37662f3a6b7dcda1aa0"
+          }
+        },
+        "complete": true,
+        "exact_config_Git_publication_and_live_resources_still_required": true,
+        "execution_node": "MINIPC",
+        "first_claim": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8PrivateTrainCal\\47f6ac7eaaf7b31c8642b667b08440fd967c343df22319b64e99d97694a7ff58\\first-native-claim.json",
+        "first_claim_consumed": false,
+        "generated_config_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span50_r01_same_o7_uniform_activity_plastic_seq-691.json",
+        "independent_Test_admitted": false,
+        "initial": "uniform",
+        "method": "activity_plastic",
+        "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+        "native_limits": {
+          "maximum_processes": 16,
+          "maximum_wall_seconds": 108000,
+          "memory_bytes": 6442450944
+        },
+        "outer_limits": {
+          "maximum_processes": 32,
+          "maximum_wall_seconds": 118800,
+          "memory_bytes": 8589934592
+        },
+        "physical_execution_sha256": "47f6ac7eaaf7b31c8642b667b08440fd967c343df22319b64e99d97694a7ff58",
+        "producer_bin": "634f752d13df154010cf4b1b066e9a3899a8491d",
+        "producer_root": "987919bb380526387f58ff8bd4096e4c905bc461",
+        "receiver_reference": {
+          "bytes": 1074213,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+          "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+        },
+        "runtime_case": {
+          "bytes": 40014,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer691-aqua3060-01\\p8s_span50_r01_same_o7_uniform_activity_plastic_seq\\runtime-case.json",
+          "sha256": "6f2c1d22d76bf2732c31429d196d09816b2953531fad489243dc1c38ec19c56c"
+        },
+        "scientific_dispatch_admitted": false,
+        "scientific_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+        "source": {
+          "bytes": 32865,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-cohort565-inputs-01\\generated\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P8\\private-scientific-source-v1\\p8s_span50_r01_same_o7_uniform_activity_plastic_seq.json",
+          "sha256": "ab7b69a692c28a9a85083a564f46e8a0a137f535f3b09a6713df7c785328d6bd"
+        },
+        "span_ms": 50
+      },
+      "allocation_state": "reserved",
+      "configuration_record": {
+        "bytes": 40014,
+        "sha256": "6f2c1d22d76bf2732c31429d196d09816b2953531fad489243dc1c38ec19c56c"
+      },
+      "configuration_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span50_r01_same_o7_uniform_activity_plastic_seq-691.json",
+      "exact_admission_record": {
+        "bytes": 4382,
+        "sha256": "d30eba71f3e023bb24a6a754880b5e7b50f79d9415234248d7342b4b7dc011f1",
+        "workspace_path": "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity691/cases/p8s_span50_r01_same_o7_uniform_activity_plastic_seq/admission.json"
+      },
+      "permanent_claim_absent": true,
+      "queue_row": {
+        "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+        "initial": "uniform",
+        "method": "activity_plastic",
+        "pair_id": "span50_uniform_activity",
+        "source": {
+          "bytes": 32865,
+          "sha256": "ab7b69a692c28a9a85083a564f46e8a0a137f535f3b09a6713df7c785328d6bd",
+          "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/private-scientific-source-v1/p8s_span50_r01_same_o7_uniform_activity_plastic_seq.json"
+        },
+        "span_ms": 50
+      },
+      "source_record": {
+        "bytes": 32865,
+        "sha256": "ab7b69a692c28a9a85083a564f46e8a0a137f535f3b09a6713df7c785328d6bd",
+        "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/private-scientific-source-v1/p8s_span50_r01_same_o7_uniform_activity_plastic_seq.json"
+      }
+    },
+    {
+      "actual_active_admission": {
+        "kind": "axone_main_disk_admission",
+        "native_worker_lock_still_required": true,
+        "quantities": {
+          "capacity_bytes": 171798691840,
+          "committed_bytes": 0,
+          "reserved_bytes": 171798691840
+        },
+        "schema_version": 1,
+        "ticket": {
+          "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+          "case_id": "p8s_span50_r01_same_o7_uniform_activity_frozen_seq",
+          "created_utc_unix": 1797035693.5184152,
+          "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+          "kind": "axone_main_disk_reservation",
+          "owner_nonce": "44b4de8e3e6347daab3a656892530cd4",
+          "owner_pid_at_reservation": 9916,
+          "pool_id": "4e019ed5-1239-4bf6-8a10-80a75cd722e2",
+          "purpose": "native",
+          "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+          "reserved_bytes": 8589934592,
+          "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+          "schema_version": 1,
+          "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+          "token": "35f622f6-3c0a-4a75-85fc-4e8806e9f1c8",
+          "volume_serial": "CC129017"
+        },
+        "ticket_record": {
+          "bytes": 786,
+          "sha256": "13aa52e62187b0ade2f935eedc6e93669823bb2556c909973456ef50294687f2"
+        }
+      },
+      "admission": {
+        "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+        "automatic_retry_allowed": false,
+        "candidate": {
+          "bytes": 38616,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-cohort565-inputs-01\\generated\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P8\\longwall-runtime-candidates-v1\\p8s_span50_r01_same_o7_uniform_activity_frozen_seq.json",
+          "sha256": "d9659fb91485ae88d5d15c25aab40de51b35c39593d55e82fd810f382ab866ae"
+        },
+        "capacity_ticket": {
+          "bytes": 786,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\p8-activity691-n8-span50-r01-uniform-activity-frozen-01.json",
+          "sha256": "13aa52e62187b0ade2f935eedc6e93669823bb2556c909973456ef50294687f2"
+        },
+        "case_id": "p8s_span50_r01_same_o7_uniform_activity_frozen_seq",
+        "central_capacity_admission": {
+          "kind": "axone_main_disk_admission",
+          "native_worker_lock_still_required": true,
+          "quantities": {
+            "capacity_bytes": 171798691840,
+            "committed_bytes": 0,
+            "reserved_bytes": 171798691840
+          },
+          "schema_version": 1,
+          "ticket": {
+            "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+            "case_id": "p8s_span50_r01_same_o7_uniform_activity_frozen_seq",
+            "created_utc_unix": 1797035693.5184152,
+            "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+            "kind": "axone_main_disk_reservation",
+            "owner_nonce": "44b4de8e3e6347daab3a656892530cd4",
+            "owner_pid_at_reservation": 9916,
+            "pool_id": "4e019ed5-1239-4bf6-8a10-80a75cd722e2",
+            "purpose": "native",
+            "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+            "reserved_bytes": 8589934592,
+            "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+            "schema_version": 1,
+            "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+            "token": "35f622f6-3c0a-4a75-85fc-4e8806e9f1c8",
+            "volume_serial": "CC129017"
+          },
+          "ticket_record": {
+            "bytes": 786,
+            "sha256": "13aa52e62187b0ade2f935eedc6e93669823bb2556c909973456ef50294687f2"
+          }
+        },
+        "complete": true,
+        "exact_config_Git_publication_and_live_resources_still_required": true,
+        "execution_node": "MINIPC",
+        "first_claim": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8PrivateTrainCal\\52ae99d1571a13703ffea10db4e22e3296ef4a954dfcae81554fa4a925a37137\\first-native-claim.json",
+        "first_claim_consumed": false,
+        "generated_config_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span50_r01_same_o7_uniform_activity_frozen_seq-691.json",
+        "independent_Test_admitted": false,
+        "initial": "uniform",
+        "method": "activity_frozen",
+        "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+        "native_limits": {
+          "maximum_processes": 16,
+          "maximum_wall_seconds": 108000,
+          "memory_bytes": 6442450944
+        },
+        "outer_limits": {
+          "maximum_processes": 32,
+          "maximum_wall_seconds": 118800,
+          "memory_bytes": 8589934592
+        },
+        "physical_execution_sha256": "52ae99d1571a13703ffea10db4e22e3296ef4a954dfcae81554fa4a925a37137",
+        "producer_bin": "634f752d13df154010cf4b1b066e9a3899a8491d",
+        "producer_root": "987919bb380526387f58ff8bd4096e4c905bc461",
+        "receiver_reference": {
+          "bytes": 1074213,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+          "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+        },
+        "runtime_case": {
+          "bytes": 40003,
+          "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer691-aqua3060-01\\p8s_span50_r01_same_o7_uniform_activity_frozen_seq\\runtime-case.json",
+          "sha256": "c8fd55778c6651b95d0bc8f92b13c04f21dadacc1a4644cd9542403e69c929db"
+        },
+        "scientific_dispatch_admitted": false,
+        "scientific_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+        "source": {
+          "bytes": 32859,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-cohort565-inputs-01\\generated\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P8\\private-scientific-source-v1\\p8s_span50_r01_same_o7_uniform_activity_frozen_seq.json",
+          "sha256": "e548db7ffc41283bc4b57b6cd3261230677e42fbc4ea7d8b8c79c95be8b0ca43"
+        },
+        "span_ms": 50
+      },
+      "allocation_state": "reserved",
+      "configuration_record": {
+        "bytes": 40003,
+        "sha256": "c8fd55778c6651b95d0bc8f92b13c04f21dadacc1a4644cd9542403e69c929db"
+      },
+      "configuration_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span50_r01_same_o7_uniform_activity_frozen_seq-691.json",
+      "exact_admission_record": {
+        "bytes": 4372,
+        "sha256": "a0de855832570df94e0e471f1c9ff2a5fc4acc6672b7be03b3a9fb24fbc03258",
+        "workspace_path": "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity691/cases/p8s_span50_r01_same_o7_uniform_activity_frozen_seq/admission.json"
+      },
+      "permanent_claim_absent": true,
+      "queue_row": {
+        "case_id": "p8s_span50_r01_same_o7_uniform_activity_frozen_seq",
+        "initial": "uniform",
+        "method": "activity_frozen",
+        "pair_id": "span50_uniform_activity",
+        "source": {
+          "bytes": 32859,
+          "sha256": "e548db7ffc41283bc4b57b6cd3261230677e42fbc4ea7d8b8c79c95be8b0ca43",
+          "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/private-scientific-source-v1/p8s_span50_r01_same_o7_uniform_activity_frozen_seq.json"
+        },
+        "span_ms": 50
+      },
+      "source_record": {
+        "bytes": 32859,
+        "sha256": "e548db7ffc41283bc4b57b6cd3261230677e42fbc4ea7d8b8c79c95be8b0ca43",
+        "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/private-scientific-source-v1/p8s_span50_r01_same_o7_uniform_activity_frozen_seq.json"
+      }
+    }
+  ],
+  "central_disk_identity": {
+    "bytes": 417,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\archive.root.json",
+    "sha256": "0a116b89ea17f8a716f306960a3f6eb8f2945cb3a4a5281dca43c5caa731f7b4"
+  },
+  "central_registry": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+  "claims_changed": false,
+  "complete": true,
+  "execution_node": "MINIPC",
+  "existing_executor_is_server15_specific": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "new_reservations_created": false,
+  "pair_physics_and_inputs_identical": true,
+  "peer_execution_adapter_still_required": true,
+  "peer_local_runtime_Y_mapping_and_resources_still_required": true,
+  "producer_bin": "ecbb9aa5f383043c5491c1d2d9b7bde484be7753",
+  "producer_root": "6d15f8bae3c07ddec06a823537ffb058c5c8b402",
+  "receiver_reference_unchanged": true,
+  "scientific_dispatch_admitted": false
+}
