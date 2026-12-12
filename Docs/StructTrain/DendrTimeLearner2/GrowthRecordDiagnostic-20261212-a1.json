@@ -1,0 +1,45 @@
+{
+  "archive_run": "growth-record-diagnostic-20261212-a1",
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_growth_record_diagnostic",
+  "launch": {
+    "handle": {
+      "ActiveState": "active",
+      "InvocationID": "2fb1d1c361d2407586f211dbdcbd9ad9",
+      "MainPID": "3629541"
+    },
+    "launch": "Running as unit: dendr-timelearner2-growth-record-diagnostic-20261212-a1.service; invocation ID: 2fb1d1c361d2407586f211dbdcbd9ad9\n",
+    "unit": "dendr-timelearner2-growth-record-diagnostic-20261212-a1.service"
+  },
+  "new_runtime_admitted": false,
+  "request": {
+    "Main_memory_bytes": 17179869184,
+    "Native_memory_bytes": 12884901888,
+    "Pulse_commit": "53a58bfc73bc47da82ce20b690c35840c9d3dbfb",
+    "automatic_retry": false,
+    "build_job": "compressed-primary-sdk-20261212-a5",
+    "build_request_sha256": "3fdcd2e4014584085b5969e3f63e1fbcb600b82d1d96408d2c5ca8940f8e8c7e",
+    "dependencies": [
+      "compressed-primary-build-queue-20261212-a5",
+      "compressed-primary-sdk-20261212-a5"
+    ],
+    "dependency_wait_seconds": 18000,
+    "diagnostic_source": "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+    "diagnostic_source_sha256": "eee00a13061f99f903dd9c35bea77b55d9ea9438bf4fa4a03a3d76816002d2b2",
+    "job_id": "growth-record-diagnostic-20261212-a1",
+    "kind": "dendr_timelearner2_growth_record_diagnostic",
+    "local_output_bytes": 25769803776,
+    "new_runtime_admitted": false,
+    "per_case_wall_seconds": 3600,
+    "root_commit": "ac9c3de679a6f061d314f5078ee0ecea2f607c39",
+    "schema_version": 1,
+    "scientific_Train_calls": 0,
+    "technical_retry_slots_consumed": 0,
+    "test_ids": [
+      "NativeCompositePackage/ClassicStoppedActualEditIsNotInitialTemplate",
+      "NativeCompositePackage/BranchStoppedActualEditIsNotInitialTemplate"
+    ],
+    "worker_sha256": "06f823959288ad68faf922ec9a414e2a0040c77bc771ab23339a3dcf3e5cf976"
+  },
+  "schema_version": 1
+}
