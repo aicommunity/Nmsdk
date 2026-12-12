@@ -54,3 +54,22 @@ worker6340/Job, неизменённый producer734, успешные OBJ/link/
 Это controlled auxiliary termination, не natural exit. Worker734 и научные
 процессы не завершаются; исходное отрицательное закрытие ещё обязательно.
 Новых компиляций/моделей/claims нет. До серверной проверки736 — исходник.
+
+## Фактическое закрытие и независимая проверка735
+
+734 завершился process_error1/valid/all_processes_closed, без завершения
+потомков. Worker creation134415263840627108, exit134415274216947723,
+wall1037.6609838s. Причина — ровно отказ compiler_completion_declared_TU_roster.
+Lifecycle подтверждает operation_completed=true, собственный vctip8412
+завершился естественно, processes_terminated_by_this_helper=false.
+Процедура736 прошла Stage/AST/ValidateOnly, но НЕ зарегистрирована и
+НЕ запускалась: необходимость отпала после естественного закрытия.
+
+32 исходных технических файла/923967B сохранены в
+E:/Nmsdk-AxoneTimeLearner-Data/Reviews/p8-conduction734-closed-metadata-01,
+перенесены с проверкой SHA в Attempts/p8-closed734 обоих репозиториев.
+Новый735 проверяет готовые source/header/OBJ/link/runtime независимо,
+принимая только точный отрицательный исход734 и natural auxiliary closure.
+Его положительный результат не изменит complete=false первоначального734.
+Повторные compiler/Native/model запрещены; numerical equivalence и
+научное исполнение D1 ещё не приняты. До серверной проверки735 — исходник.
