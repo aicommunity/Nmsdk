@@ -1,0 +1,73 @@
+{
+  "assertions_passed": false,
+  "compiled": {
+    "bytes": 5255,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery824-01\\compiled.json",
+    "sha256": "8bd5e712439cab8d08b4e019779fb771dcc4b81e197738651958a951e3761423"
+  },
+  "compiler_helper_retired": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\gate824.py\", line 188, in worker\n    need(closed['all_processes_closed'] and not closed['descendants_terminated'] and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         closed['cooperative_capture']=='completed' and closed['validity']==gate['validity']=='valid' and\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         guard.first_stop is None,'closed_capture')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer824-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_closed_capture\n",
+  "finished": true,
+  "fixture_tree": {
+    "bytes": 87772,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-inputs823-01\\fixtures823.tree",
+    "sha256": "0e5718a2d94a9ead09b42a9006075fb115187a27d5af2e45081b3bb35cd58cc2"
+  },
+  "gate": {
+    "assertion_status": "not_assessed",
+    "execution": "timeout",
+    "inventory": null,
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "windows_native_gate_closure_or_capture_missing",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "incomplete_test_observation"
+  },
+  "gate_invoked": true,
+  "independent_Test_executed": false,
+  "original_descendants_terminated": true,
+  "process": {
+    "bytes": 1141,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery824-01\\checks\\native-gate\\process\\result.json",
+    "sha256": "ed3b5aa9abb1aee96087fb8a89e5ba44d54871450f27a0f0569de6b98a4de021"
+  },
+  "producer_bin": "e4c5572559ba5d005d815d509314e20135e94d62",
+  "producer_root": "b041e380e58a0872921d8e46cb3763368d5630b4",
+  "qualification_stage": 821,
+  "registration_namespace": "1ac2cfb82f4e1f5897ee9b776c564c64781f896c647fcde5c48b1ff7165cd25e",
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 12341,
+    "filesystem_samples": 1133,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 20,
+      "free_bytes": 1656513708032,
+      "log_bytes": 4130,
+      "total_bytes": 62493
+    },
+    "limits": {
+      "guard_poll_seconds": 1,
+      "maximum_log_bytes": 16777216,
+      "maximum_memory_bytes": 6442450944,
+      "maximum_primary_bytes": 134217728,
+      "maximum_wall_seconds": 1200,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 62493,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 17700,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "runtime": {
+    "bytes": 14312,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery824-01\\runtime.json",
+    "sha256": "e74fb830b130a5c49421678f1537ef370bdd71324ad1f9e04424de510e5a3b59"
+  },
+  "scientific_admission": false,
+  "scientific_training_performed": false
+}
