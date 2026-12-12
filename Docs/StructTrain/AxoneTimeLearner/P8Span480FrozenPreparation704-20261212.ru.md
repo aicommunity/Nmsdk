@@ -115,3 +115,29 @@ startup наблюдения loaded-runtime provenance и полный резу�
 заявляются. Fresh kernel Job binding, отдельный closed archive publisher,
 seal/quantity и полный независимый266-window reader ещё необходимы.
 Наличие исполняющегося Native не считается научной приёмкой Test.
+
+## Фактическая привязка708 принята
+
+Metadata-only708 Root70c35bc1f4423bb88eb32aa2d60ca5bc8849d459 /
+Bina4a5d7b6699a2caf2e076004bbf167942067e42a завершился natural0/valid/
+allclosed/noforce8.662423299858347с. Worker
+creation134415161201006343→exit134415161286767379,
+Job6c8813cb-3e23-4cda-b2e8-b35df3dc827b. Научные процессы не запускались
+и не останавливались; новых claims/reservations нет.
+
+Оба original707 actors подтверждены живыми по текущим kernel PID/FT,
+открытым named Jobs и фактическим лимитам8GiB/32 owner и6GiB/16 Native.
+Все11actual source files сверены с Git и обеими retained source copies,
+16immutable startup records сверены с независимым Git snapshot. Проверены
+единственный original claim, staged/original inputs и исходные references.
+Семь claim faults отвергнуты: physical key, producer, node, Train, Cal,
+retry и data_inputs. Loaded-runtime provenance и научный результат не
+заявляются до закрытия/полного capture и независимого чтения.
+
+Binding25791B/SHA42b0dfc00d71c0db9e49fdd2ff5951f13bfa49aec74fcce6daaa6c36c910e897
+опубликован точными bytes в Bin/Configs/.../P8/frozen480-execution-bindings-v1/
+actual707.json. Raw Attempts/p8-binding708 сохранены в Root/Bin и
+.15E Reviews/p8-binding708-accepted-metadata-01. Следующее: отдельный контракт
+закрытого standalone707 архива, publisher с проверкой исходного закрытия,
+seal/quantity того же705ticket и full266-window reader по frozen контексту.
+Прежние frozen616/619 архивные контракты не переопределяются и не ослабляются.

@@ -1,3 +1,7 @@
+## Обновление708: actual frozen480 binding опубликован
+
+На.15 metadata-only708 natural0/valid/allclosed/noforce подтвердил original707owner14672 иNative8272 поkernel identity/named Jobs/actual limits,11actual source files и16Git-pinned startup records;7claim faults rejected. Binding25791B/42b0dfc00d71c0db9e49fdd2ff5951f13bfa49aec74fcce6daaa6c36c910e897 в Bin/Configs/P8/frozen480-execution-bindings-v1/actual707.json;raw Attempts/p8-binding708. НовыйNative/claim/reserve не создавался. Следующее: отдельный standalone707 closed archive contract/publisher/seal/quantity/full266reader; прежние616/619 не меняются. ТекущийTest480 ещё выполняется, научного результата нет. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление706/707: frozen480 Test реально начат после квалификации
 
 Actual706 на.15 natural0/valid/allclosed/noforce принял full original480 archive/seal/runtime/admission,10semantic faults и5resource controls.707 использует точные qualified source bytes, зарегистрирован один раз: owner14672/FT134415157859463237 иNative8272/FT134415158206841301 живы; sourceRootb43baaef28baed536bd40d9fb7aa764a72a7832e. Original705ticket иphysicalb80e8011...claim использованы один раз, TrainCal не повторяются, порог прежний.17startup metadata files сохранены в Attempts/p8-evaluation707-startup. Следующее: actual kernel binding, closed publisher/seal/quantity и full266-window independent reader; законченного Test480 пока нет. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
