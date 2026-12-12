@@ -1,0 +1,62 @@
+{
+  "full_value_audit_per_measurement_required": true,
+  "gates_jobs": [
+    "compressed-primary-581-batch1-20261212-a4",
+    "compressed-primary-581-batch2-20261212-a4",
+    "compressed-primary-581-batch3-20261212-a4"
+  ],
+  "goal_complete": false,
+  "job_id": "compressed-primary-probe-20261212-a5",
+  "kind": "dendr_timelearner2_compressed_primary_four_loads",
+  "launch": {
+    "handle": {
+      "ActiveState": "active",
+      "InvocationID": "98e749d02b3b475ab02b6858ad5cec96",
+      "MainPID": "3655565"
+    },
+    "launch": "Running as unit: dendr-timelearner2-compressed-primary-probe-20261212-a5.service; invocation ID: 98e749d02b3b475ab02b6858ad5cec96\n",
+    "scientific_Train_calls": 0,
+    "unit": "dendr-timelearner2-compressed-primary-probe-20261212-a5.service",
+    "waits_for_exact_build_and_581_tests": true
+  },
+  "maximum_valid_state_export_qualified": false,
+  "measurements": [
+    {
+      "channels": 1,
+      "frames_per_trial": 30001,
+      "trials": 256
+    },
+    {
+      "channels": 1,
+      "frames_per_trial": 30001,
+      "trials": 2048
+    },
+    {
+      "channels": 4,
+      "frames_per_trial": 30001,
+      "trials": 256
+    },
+    {
+      "channels": 4,
+      "frames_per_trial": 30001,
+      "trials": 2048
+    }
+  ],
+  "new_runtime_admitted": false,
+  "production_cold_import_qualified": false,
+  "request_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 47106,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/e4/e4fe91715dd11764f5ce9254539fee8c77bf211914d1a91820531dcfefa05b7e",
+    "schema_version": 3,
+    "sha256": "e4fe91715dd11764f5ce9254539fee8c77bf211914d1a91820531dcfefa05b7e",
+    "study_id": "dendr-timelearner2"
+  },
+  "required_Native_tests": 581,
+  "required_Python_tests": 18,
+  "required_fixture_tests": 10,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "technical_retry_slots_consumed": 0
+}
