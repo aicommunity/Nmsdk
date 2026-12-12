@@ -73,3 +73,22 @@ E:/Nmsdk-AxoneTimeLearner-Data/Reviews/p8-conduction734-closed-metadata-01,
 Его положительный результат не изменит complete=false первоначального734.
 Повторные compiler/Native/model запрещены; numerical equivalence и
 научное исполнение D1 ещё не приняты. До серверной проверки735 — исходник.
+
+## Принятая проверка735
+
+Независимый735 завершился natural0/valid/all_processes_closed/noforce,
+worker12712, creation134415276511886921, exit134415277124533601,
+wall61.324614s. Подтверждены648sources/1411consumed headers/97objects
+(96retained+1new, в том числе2fixed661 units). Повторной компиляции и
+Native не было. Runtime fingerprint:
+71a8af7238a159f68182411e7298bf3488c0090aa31feea1bbd43c67949a1c43.
+Manifest17834B/70e0a39ae5c0f821c47b3cb8ef2bb9ef4f33dd72edce4f4a5b8aa54cceabae6e,
+protected-inputs659284B/c8acde29829d4d883a921e1abf0f4bda03036a3699efc5ebc2e31ee121681418.
+19технических файлов929170B сохранены отдельно на.15E и в raw735.
+original734_complete=false и numerical_equivalence_attested=false сохранены.
+
+Следующий737 — отдельная копия20неизменных runtime assets с квалифицированным
+backend fd6950fa, явной исходной compiled fixture686 и одним pure-decoder
+smoke. Guard180s/512MiB/4processes, заявленный Native wall3600s, outer2GiB16/1800s.
+Нейронная модель/Train/Cal/Test/научныеclaims не допускаются. После737 нужны
+независимое чтение фактических loaded modules и отдельный допуск D1.
