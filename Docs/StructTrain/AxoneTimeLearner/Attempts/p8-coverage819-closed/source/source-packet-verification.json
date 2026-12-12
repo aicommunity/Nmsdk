@@ -1,0 +1,44 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "30e01403178f6dc635463b1012bd95cf5366625c",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer819/coverage819.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_window_coverage.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_train_points.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_sealed_window_diagnostic.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_independent_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_case_archive.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py"
+      ],
+      "verified_selected_objects": 17,
+      "blobs": 10,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "ea04c7fe2e69aed0c4eb9c53340418f10f593fb0",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/coverage819.json"
+      ],
+      "verified_selected_objects": 9,
+      "blobs": 1,
+      "trees": 6,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
