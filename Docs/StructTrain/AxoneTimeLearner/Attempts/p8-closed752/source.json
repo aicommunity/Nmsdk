@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "axone_P8_peer752_source",
+  "root_commit": "92ae42d77f7dc675d45e6cdb900ed1a8c5f18b06",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 66959,
+      "sha256": "834490242cebb270953e84e30834066eb1d5993b73610df3018fd7755dbc6603",
+      "finite_named_files": 6,
+      "descendant_trees": 6,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 54758,
+      "sha256": "eb5f3a041f44f5823b5a626988426b072398c8330ae213ea39553d723a142882",
+      "finite_named_files": 5,
+      "descendant_trees": 11,
+      "objects": 18,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\analyze-fp-timing752.py",
+    "sha256": "dc6102f16208965cb2a3c991fc2678f2d19095fde4ee0fc7f2469d2c35f2f129",
+    "bytes": 17096
+  },
+  "bin_commit": "cc3e05b36c330815eea53a37f70c8b6d81612c5d",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/analyze-fp-timing752.json",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "analyze-fp-timing752.py",
+      "bytes": 17096,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer752/analyze-fp-timing752.py",
+      "sha256": "dc6102f16208965cb2a3c991fc2678f2d19095fde4ee0fc7f2469d2c35f2f129"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "name": "p8_saved_fp_features.py",
+      "bytes": 6460,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_saved_fp_features.py",
+      "sha256": "330367afafa92120d3a666a5d57e0fddb1f6a7c6420f031af32885127f71c1eb"
+    },
+    {
+      "name": "read-whole-frozen-evaluation527.py",
+      "bytes": 18693,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading527/read-whole-frozen-evaluation527.py",
+      "sha256": "130823628809de4ce2a11c21194fb48d60df0fc50429527b6680b575580d60d2"
+    }
+  ]
+}
