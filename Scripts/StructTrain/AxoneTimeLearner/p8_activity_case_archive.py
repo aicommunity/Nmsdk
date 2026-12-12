@@ -29,28 +29,32 @@ def actor(identity):
     return dict(pid=identity['pid'],creation_filetime=identity['creation_filetime'],job=identity['job_name'])
 
 
-def bindings(path,*,trusted_record=None):
+def bindings(path,*,trusted_record=None,execution_node='AQUA3060'):
+    need(execution_node in ('AQUA3060','MINIPC'),'explicit_supported_execution_node')
     if trusted_record is None:
         policy=read(Path(__file__).parent/'protocol.json')
         trusted_record=policy['activity_binding_record']
     need(record(path)==trusted_record,'consumer_pinned_execution_binding')
     value=read(path)
     need(value['kind']=='axone_P8_activity_execution_bindings' and value['schema_version']==1 and
-        value['execution_node']=='AQUA3060' and 1<=len(value['cases'])<=20 and
+        value['execution_node']==execution_node and 1<=len(value['cases'])<=20 and
         value['scientific_completion_attested'] is False,'actual_started_activity_cases_only')
     need(len({r['attempt_id'] for r in value['cases']})==len(value['cases']),'unique_actual_attempts')
     for row in value['cases']:
         need(row['admission']['attempt_id']==row['attempt_id'] and row['admission']['case_id']==row['case_id'] and
              row['admission']['method'] in ('activity_plastic','activity_frozen') and
-             row['admission']['execution_node']=='AQUA3060','bound_actual_activity_admission')
+             row['admission']['execution_node']==execution_node,'bound_actual_activity_admission')
         need(row['owner_identity']['pid']!=row['native_identity']['pid'] and
              row['owner_identity']['creation_filetime']!=row['native_identity']['creation_filetime'],
              'distinct_observed_owner_and_native')
     return value
 
 
-def immutable_scope(primary,expected,*,diagnostic_probe=False):
+def immutable_scope(primary,expected,*,diagnostic_probe=False,execution_node='AQUA3060'):
+    need(execution_node in ('AQUA3060','MINIPC') and (not diagnostic_probe or execution_node=='AQUA3060'),
+         'explicit_science_node_and_original_probe_only')
     primary=Path(primary);origin=Path(expected['origin_primary']);a=expected['admission']
+    need(a['execution_node']==execution_node,'admission_execution_node')
     for name,value in expected['frozen_records'].items():
         need(record(member(primary,name))==value,'frozen_actual_startup_'+name)
     first=read(primary/'first-native-claim.json');spec=read(primary/'gate-specification.json')
@@ -59,7 +63,7 @@ def immutable_scope(primary,expected,*,diagnostic_probe=False):
     need(first['kind']==claim_kind and first['schema_version']==2 and
          first['case_id']==a['case_id'] and first['attempt_id']==a['attempt_id'] and
          first['physical_execution_sha256']==a['physical_execution_sha256'] and
-         first['runtime_fingerprint']==FP and first['execution_node']=='AQUA3060' and
+         first['runtime_fingerprint']==FP and first['execution_node']==execution_node and
          first['automatic_native_retry_allowed'] is first['independent_Test_available_to_training'] is False,
          'one_actual_activity_first_claim')
     need(first['original_coordinator']['identity']==expected['owner_identity'] and
@@ -92,9 +96,9 @@ def immutable_scope(primary,expected,*,diagnostic_probe=False):
     return first,spec
 
 
-def terminal(primary):
+def terminal(primary,*,execution_node='AQUA3060'):
     primary=Path(primary).resolve(strict=True)
-    binding=bindings(primary/'activity-binding.json')
+    binding=bindings(primary/'activity-binding.json',execution_node=execution_node)
     diagnostic_probe=binding.get('profile')=='archive_probe'
     if diagnostic_probe:
         policy=read(Path(__file__).parent/'protocol.json')
@@ -103,11 +107,12 @@ def terminal(primary):
     else:need(binding.get('profile','activity_TrainCal')=='activity_TrainCal','supported_scientific_archive_profile')
     rows=[r for r in binding['cases'] if r['attempt_id']==primary.name]
     need(len(rows)==1,'one_consumer_bound_actual_attempt');expected=rows[0]
-    first,spec=immutable_scope(primary,expected,diagnostic_probe=diagnostic_probe)
+    first,spec=immutable_scope(primary,expected,diagnostic_probe=diagnostic_probe,execution_node=execution_node)
     owner=closed_actor(primary/'owned-job',actor(expected['owner_identity']),OWNER)
     native=closed_actor(primary/'native-gate/process',actor(expected['native_identity']),NATIVE)
     need(read(primary/'owner.json')==owner['result'],'original_complete_owner_closure')
     result=read(primary/'result.json');wrapper=read(primary/'wrapper-result.json');gate=read(primary/'native-gate/result.json')
+    need(result.get('execution_node','AQUA3060')==execution_node,'actual_result_execution_node')
     result_kind='axone_P8_activity_archive_probe' if diagnostic_probe else 'axone_P8_activity_case'
     need(result['kind']==result_kind and result['schema_version']==1 and result['finished'] is True and
          result['first_claim_consumed'] is (not diagnostic_probe) and
@@ -166,7 +171,7 @@ def terminal(primary):
               captured and gate['validity']=='valid' and gate['assertion_status']=='passed')
     return dict(role='native',process_closure='bound_windows_job_closed',complete=result['complete'],
         execution_scope='P8_activity_archive_probe' if diagnostic_probe else 'P8_activity_TrainCal',
-        execution_node='AQUA3060',models_executed=not diagnostic_probe,Native_executed=True,
+        execution_node=execution_node,models_executed=not diagnostic_probe,Native_executed=True,
         validity=gate['validity'],assertion_status=gate['assertion_status'],actual_runtime_capture_complete=captured,
         full_numeric_TrainCal_reading_eligible=eligible and not diagnostic_probe,
         diagnostic_probe_capture_verified=eligible if diagnostic_probe else False,

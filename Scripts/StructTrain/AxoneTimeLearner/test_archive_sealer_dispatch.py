@@ -34,6 +34,21 @@ class NativeArchiveDispatch(unittest.TestCase):
     def test_standalone_frozen480_keeps_its_own_contract(self):
         self.route('axone_P8_frozen480_Evaluation_case','p8_frozen480_archive.py')
 
+    def test_explicit_MINIPC_activity_uses_peer_contract(self):
+        self.route('axone_P8_activity_case','p8_activity_peer_archive.py',execution_node='MINIPC')
+
+    def test_default_AQUA_activity_and_probe_keep_original_contract(self):
+        self.route('axone_P8_activity_case','p8_activity_case_archive.py')
+        self.route('axone_P8_activity_archive_probe','p8_activity_case_archive.py')
+
+    def test_unknown_activity_node_refused_before_contract_loading(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            for kind,node,reason in [('axone_P8_activity_case','undeclared','unsupported_activity_execution_node'),
+                                     ('axone_P8_activity_archive_probe','MINIPC','unsupported_activity_probe_node')]:
+                (root/'result.json').write_text(json.dumps(dict(kind=kind,execution_node=node)),encoding='utf-8')
+                with self.assertRaisesRegex(ValueError,reason):sealer.terminal(root,'native')
+
     def test_original_local_cohort_document_loaded_before_dispatch(self):
         self.route('axone_P8_local_cohort_case','p8_cohort_case_archive.py')
 

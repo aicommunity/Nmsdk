@@ -109,6 +109,15 @@ def terminal(attempt, role):
             spec=importlib.util.spec_from_file_location('standalone_frozen480_archive',Path(__file__).with_name('p8_frozen480_archive.py'))
             contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
             return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_activity_case' and document.get('execution_node','AQUA3060') not in ('AQUA3060','MINIPC'):
+            raise ValueError('unsupported_activity_execution_node')
+        if document.get('kind') == 'axone_P8_activity_archive_probe' and document.get('execution_node','AQUA3060') != 'AQUA3060':
+            raise ValueError('unsupported_activity_probe_node')
+        if document.get('kind') == 'axone_P8_activity_case' and document.get('execution_node') == 'MINIPC':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('MINIPC_activity_P8_archive',Path(__file__).with_name('p8_activity_peer_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
         if document.get('kind') in ('axone_P8_activity_case','axone_P8_activity_archive_probe'):
             import importlib.util
             spec=importlib.util.spec_from_file_location('activity_P8_case_archive',Path(__file__).with_name('p8_activity_case_archive.py'))
