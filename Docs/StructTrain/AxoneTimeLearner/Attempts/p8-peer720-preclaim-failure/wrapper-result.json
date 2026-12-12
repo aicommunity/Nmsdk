@@ -1,0 +1,8 @@
+{
+  "Native_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer720-source-01\\p8_activity_peer_production.py\", line 60, in worker\n    manifest=peer.runtime(ctx,support,root)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer720-source-01\\p8_local_cohort_dispatch.py\", line 194, in runtime\n    fixture=load('P8_cohort_fixture580_'+str(os.getpid()),ctx.own/'prepare-minipc-runtime580.py')\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer720-source-01\\p8_local_cohort_dispatch.py\", line 43, in load\n    sys.modules[name]=module;spec.loader.exec_module(module);return module\n                             ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1160, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1218, in get_data\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Projects\\\\nmsdk-axone-control\\\\p8-peer720-source-01\\\\prepare-minipc-runtime580.py'\n",
+  "finished": true,
+  "first_claim_consumed": false,
+  "new_reservations_created": false
+}
