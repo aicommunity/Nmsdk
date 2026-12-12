@@ -47,7 +47,7 @@ def validate_case(row,source_raw,configuration_raw,admission,*,node):
 
 
 def execute(ctx,support,*,row,source_raw,configuration_raw,admission,pool,runtime_manifest,
-            receiver_reference,monitor,qualification):
+            receiver_reference,monitor,qualification=None,qualification_only=False):
     """Execute after exact-source qualification and live resource preflight.
 
     This function never reserves a ticket. It verifies the already published
@@ -60,14 +60,22 @@ def execute(ctx,support,*,row,source_raw,configuration_raw,admission,pool,runtim
     directory=ctx.out
     try:
         own,policy=ctx.declaration()
-        need(policy['Native_allowed'] is True and policy['automatic_retry_allowed'] is False and
-             policy['limits']==OWNER,'separate_explicit_production_role')
-        proof=support.read(qualification['proof']['path']);closed=support.read(qualification['owner']['path'])
-        need(support.record(qualification['proof']['path'])=={k:qualification['proof'][k] for k in ('bytes','sha256')} and
-             support.record(qualification['owner']['path'])=={k:qualification['owner'][k] for k in ('bytes','sha256')} and
-             support.natural(closed) and proof['complete'] is True and proof['Native_executed'] is False and
-             proof['activity_executor_source_record']==support.record(Path(__file__)),
-             'actual_closed_qualification_for_exact_executor')
+        need(type(qualification_only) is bool,'explicit_execution_role')
+        if qualification_only:
+            need(policy['kind']=='axone_P8_activity_real_preclaim_qualification' and
+                 policy['Native_allowed'] is policy['first_claim_consumption_allowed'] is False and
+                 policy['limits']==dict(memory_bytes=GIB,maximum_processes=16,maximum_wall_seconds=600),
+                 'qualification_must_stop_before_claim_and_native')
+        else:
+            need(policy['Native_allowed'] is True and policy['automatic_retry_allowed'] is False and
+                 policy['limits']==OWNER,'separate_explicit_production_role')
+            proof=support.read(qualification['proof']['path']);closed=support.read(qualification['owner']['path'])
+            need(support.record(qualification['proof']['path'])=={k:qualification['proof'][k] for k in ('bytes','sha256')} and
+                 support.record(qualification['owner']['path'])=={k:qualification['owner'][k] for k in ('bytes','sha256')} and
+                 support.natural(closed) and proof['complete'] is True and proof['Native_executed'] is False and
+                 proof['actual_preclaim_controlplane_qualified'] is True and
+                 proof['activity_executor_source_record']==support.record(Path(__file__)),
+                 'actual_closed_qualification_for_exact_executor')
         value=validate_case(row,source_raw,configuration_raw,admission,node=ctx.node)
         need(directory.name==admission['attempt_id'],'case_specific_primary_directory')
         ticket=admission['central_capacity_admission']['ticket']
@@ -105,7 +113,18 @@ def execute(ctx,support,*,row,source_raw,configuration_raw,admission,pool,runtim
         need(supported_specification(specification),'supported_single_body_gate')
         support.save(directory/'gate-specification.json',specification)
         ownership=support.load('activity_actual_owner',ctx.own/'p8_private_claim_ownership.py')
-        owner=ownership.current_owner(ctx.job,ctx.entry,OWNER)
+        owner=ownership.current_owner(ctx.job,ctx.entry,policy['limits'])
+        if qualification_only:
+            # Deliberately stop at the permanent-claim boundary. Everything
+            # above used the real ticket, runtime and current owned Job.
+            need(not claim.parent.exists(),'qualification_created_no_claim')
+            state.update(complete=True,finished=True,actual_preclaim_controlplane_qualified=True,
+                original_coordinator=owner,qualification_owner_limits=policy['limits'],
+                production_owner_limits_still_required=OWNER,permanent_claim_created=False,
+                native_gate_execution_qualified=False,resource_report=monitor.report(),
+                activity_executor_source_record=support.record(Path(__file__)))
+            support.save(directory/'result.json',state)
+            return 0
         first=dict(kind='axone_P8_activity_TrainCal_first_physical_claim',schema_version=2,
             case_id=row['case_id'],attempt_id=admission['attempt_id'],execution_node=ctx.node,
             producer_root=own['root_commit'],producer_bin=own['bin_commit'],original_coordinator=owner,
