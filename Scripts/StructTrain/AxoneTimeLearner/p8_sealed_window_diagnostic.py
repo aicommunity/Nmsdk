@@ -106,9 +106,9 @@ class SealedWindows:
         neuron,=observed['receivers']
         if phase=='Train':
             same_events(observed['source_events'],entry['source_events'])
-            need(len(entry['terminal_events'])==4,'train_terminals')
-            for actual,reported in zip(neuron['terminal_events'],entry['terminal_events']):
-                same_events(actual,reported)
+            from p8_scientific_parent_reading import training_terminal_prefix
+            prefix=training_terminal_prefix(neuron['terminal_events'],entry['terminal_events'],
+                observed['source_events'],packet_preserved=entry['packet_preserved'],reasons=entry['reasons'])
         if local:
             ref=traces['feedback']
             reader=FramedArtifactReader(self.frame(folder,ref,base+'-feedback.csv.qcf'),ref)
@@ -122,7 +122,7 @@ class SealedWindows:
                 count+=1
             need(count==30001 and reader.verification(),'full_feedback')
         return dict(phase=phase,ordinal=index,sample_id=trial['sample_id'],source_ticks=trial['source_ticks'],
-                    terminal_counts=[len(v) for v in neuron['terminal_events']],output_events=len(neuron['neuron_events']),
+                    train_prefix=prefix if phase=='Train' else None,terminal_counts=[len(v) for v in neuron['terminal_events']],output_events=len(neuron['neuron_events']),
                     terminal_ticks=[[q['onset_tick'] for q in events] for events in neuron['terminal_events']],
                     output_ticks=[q['onset_tick'] for q in neuron['neuron_events']],dense_scalars=observed['scalars'],
                     feedback_scalars=210007 if local else None,classification_evaluated=False,
