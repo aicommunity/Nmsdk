@@ -6,12 +6,13 @@ C=Path(__file__).parent;q=json.loads((C/'request.json').read_bytes());J=q['job_i
 B=Path('/home/user/dendr-timelearner2');H=Path('/home/user/timelearner-refactor');M=Path('/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Work');S=M/'sdk/short20k-sdk-20261212-a1';P=Path('/mnt/disk2tb/Nmsdk-DendrTimeLearner-2-Data');R=Path('/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Data');O=B/'readbacks'/J
 assert C==B/'controls'/J and not O.exists() and hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==q['worker_sha256'];O.mkdir()
 sys.path.insert(0,str(S))
-from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations
+from Scripts.StructTrain.TimeLearner.resource_reservations import Reservations,ReservationError
 from Scripts.StructTrain.TimeLearner.study_archive import ArchiveContext,replicate
 from Scripts.StructTrain.TimeLearner.dendr_closed_publication import publish_closed_tree
 primary=ArchiveContext(P,'dendr-timelearner2',q['archive_id'],q['primary_storage_id'],'primary');replica=ArchiveContext(R,'dendr-timelearner2',q['archive_id'],q['replica_storage_id'],'replica');primary.checked();replica.checked()
 main=Reservations.open_existing(H/'resource-reservations.sqlite3');volume=Reservations.open_existing(H/'resource-reservations-disk2tb.sqlite3')
-proofs=P/'runs'/J;proofs.mkdir();closures=M/'readbacks'/q['queue_id']/'closures'
+proof_namespace=q.get('proof_namespace',J);assert proof_namespace in (J,J.replace('-a3','-a2'))
+proofs=P/'runs'/proof_namespace;proofs.mkdir(exist_ok=proof_namespace!=J);assert not any(proofs.iterdir());closures=M/'readbacks'/q['queue_id']/'closures'
 def read(p):
  assert p.stat().st_size<2*1024**2;return json.loads(p.read_bytes())
 def write(p,v):
@@ -21,6 +22,15 @@ def progress(stage,**extra):
 out=[]
 def archive_timeout(signum,frame):raise TimeoutError('original_bounded_archive_handoff_expired')
 signal.signal(signal.SIGALRM,archive_timeout)
+def reserve_bounded(registry,*args,**kwargs):
+ while time.monotonic()<deadline:
+  try:return registry.reserve(*args,**kwargs)
+  except ReservationError as error:
+   if str(error) not in ('reservation_capacity_exhausted','reservation_resource_conflict'):raise
+  except sqlite3.OperationalError as error:
+   if 'locked' not in str(error):raise
+  progress('waiting_for_bounded_archive_reservation',request_id=ident);time.sleep(2)
+ raise TimeoutError('original_archive_admission_reserve_expired')
 def release(registry,lease):
  limit=time.monotonic()+120
  while True:
@@ -47,8 +57,9 @@ for ident in q['request_ids']:
   roots={job:M/'readbacks'/job for job in closure['source_jobs']};assert all(p.is_dir() for p in roots.values())
   target.mkdir();materialized=B/'archive-restores'/J/ident;materialized.parent.mkdir(parents=True,exist_ok=True);package_copy=materialized.with_name(materialized.name+'-package');published=P/'runs'/(J+'-'+ident)
   resources=[(C,'read'),(S,'read'),(target,'write'),(materialized,'write'),(package_copy,'write')]+[(p,'read') for p in roots.values()]
-  lease=main.reserve('dtl2-'+J+'-'+ident,[dict(path=str(p),access=a) for p,a in resources],ttl_seconds=7200,demands=dict(memory_bytes=4*G,disk_bytes=32*G,slots=1))
-  disk=volume.reserve('dtl2-'+J+'-'+ident,[dict(path=str(p),access='write') for p in (P/'objects',published)],ttl_seconds=7200,demands=dict(disk_bytes=8*G));write(target/'reservations.json',dict(main=lease,primary=disk));write(target/'source-closures.json',closure)
+  signal.setitimer(signal.ITIMER_REAL,max(.1,deadline-time.monotonic()))
+  lease=reserve_bounded(main,'dtl2-'+J+'-'+ident,[dict(path=str(p),access=a) for p,a in resources],ttl_seconds=7200,demands=dict(memory_bytes=4*G,disk_bytes=32*G,slots=1))
+  disk=reserve_bounded(volume,'dtl2-'+J+'-'+ident,[dict(path=str(p),access='write') for p in (P/'objects',published)],ttl_seconds=7200,demands=dict(disk_bytes=8*G));write(target/'reservations.json',dict(main=lease,primary=disk));write(target/'source-closures.json',closure)
   def beat():
    while not stop.wait(5):
     try:
