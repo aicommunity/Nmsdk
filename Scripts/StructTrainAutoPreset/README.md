@@ -38,3 +38,11 @@ node Scripts/StructTrainAutoPreset/workbook.mjs
 - timing включает прогрев и пять отдельных запусков. Время wall охватывает весь процесс. Поле seconds обозначает лимит модели. Чистое процессорное время алгоритма из wall не выводится.
 - trace.py включает EnableDebug при нулевой маске системных сообщений и извлекает данные через журнал. summary.py сохраняет последние пять измерений и число начал итераций. Уведомление о пропуске записи Interface.xml проверять отдельно от фактического сохранения Model_00.xml и Parameters_00.xml.
 
+
+## Описания в NeuroModeler
+
+Откройте project.ini из копии каталога опыта и вызовите окно описания проекта. В Bin/Configs/StructTrainAutoPreset проекты epoch-51-61 и iris-mean включают собственный input_data.txt. В первом проверяется переход от образца № 51 к № 61, во втором — распознавание после обучения среднему паттерну. Проекты learner-* и trainer-* начинают обучение с нуля.
+
+Поле ProjectDescriptionFileName указывает на README.md в UTF-8. В четырёх исходных архивах StructTrainClassic сохранён Description.rtf с текстом Windows-1251, как его читает эта версия NeuroModeler. Контрольные суммы исходных файлов должны оставаться неизменными.
+
+После подготовки конфигураций из корня репозитория запустите `python Scripts/StructTrainAutoPreset/descriptions.py --write`, затем `python Scripts/StructTrainAutoPreset/test_descriptions.py`. Генератор заменяет описания по шаблонам, манифестам и данным measurements.json и traces.json. Правки к общим шаблонам вносите в descriptions.py. Проверка сверяет описания, ссылки в проектах, архивы и входные файлы двух опытов с распознаванием.

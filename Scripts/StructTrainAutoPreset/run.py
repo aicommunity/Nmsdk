@@ -24,7 +24,7 @@ def prepare():
   for kind in ['learner','trainer']:
    folder=cfg/(kind+'-'+key);folder.mkdir(parents=True,exist_ok=True)
    for f in (prepared/kind).glob('*.*'):
-    if f.is_file():shutil.copyfile(f,folder/f.name)
+    if f.is_file() and f.name.lower() not in ("readme.md","description.rtf"):shutil.copyfile(f,folder/f.name)
    patch(folder/'Parameters_00.xml',{'InputPattern':matrix(key)})
  (cfg/'input_data.txt').write_text('\n'.join(matrix(str(i)).replace('\n',' ') for i in range(1,151)),encoding='ascii')
 def get(s,k):
