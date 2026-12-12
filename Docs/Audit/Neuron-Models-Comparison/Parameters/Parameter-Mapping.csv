@@ -3,7 +3,7 @@ Ns,1,1,NM (делитель),NumSomaMembraneParts,структура опыта
 Nd,0,1,связи,NumDendriteMembranePartsVec,структура опыта
 Nsyn,1,1,активные связи,NumExcitatorySynapses,структура опыта
 Mode,0,код,состояние реле,порог и вид канала,режим опыта
-ModelVariant,0,код,начальное состояние фильтра,выбор зоны,историческая гипотеза
+ModelVariant,0,код,инициализация фильтра и N01 v0.1,выбор зоны и NPulseChannelV01,0 и 1 линейная цепочка. 2 ветвление N01
 Gain,1,1,Gain,1/Rs относительно номинала,0.3 только для рис. 5 CSNM
 UseAveragePotential,1,флаг,1/NM,UseAveragePotential,настройка серии
 SecretionTC,0.001,s,SecretionTC,SecretionTC,таблица и маска
@@ -40,3 +40,4 @@ Substeps,1,1,FixedStep,один шаг среды,управление опыт�
 MaskInhibitionCoefficients,[],1,ksi (LinkData),InhibitionCoeff каждого синапса,N05. Положительные значения по отдельным входам
 DendriteCapacity,0,F,"ACm, ECm дендрита",Capacity дендритного участка,N03. Нулевое значение наследует MembraneCapacity
 SynapseSites,[],индексы,топология,связи с сегментами,"индексы от 1, минус для торможения"
+ZeroInitialChannels,0,флаг,"CSNM Compartment, два интегратора",NPulseChannelZeroStart,"Нулевой старт обоих вкладов по данным SLX, только для сегментных моделей"

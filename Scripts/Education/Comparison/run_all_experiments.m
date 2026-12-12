@@ -1,38 +1,88 @@
-function run_all_experiments(source, dest)
+function run_all_experiments(source, dest, selectModel, selectMode, selectRates)
 % Run on a machine with MATLAB + Simulink. Never save a modified source model.
 here = fileparts(mfilename('fullpath'));
 sdk = fileparts(fileparts(fileparts(here)));
 audit = fullfile(sdk,'Docs','Audit','Neuron-Models-Comparison');
-if nargin<1, source=fullfile(sdk,'.lab','mat'); end
-if nargin<2, dest=fullfile(sdk,'.lab',['simulink-' datestr(now,'yyyymmdd-HHMMSS')]); end
+if nargin==0
+    % Complete reproducible campaign. Keep every solver series in its own
+    % folder, reloading the library before each group of schemes.
+    base=fullfile(sdk,'.lab',['simulink-' datestr(now,'yyyymmdd-HHMMSS')]);
+    assert(~isfolder(base)); mkdir(base);
+    run_all_experiments([],fullfile(base,'baseline1'),'^(N01 |N02 |N03 |N05 |NP01 |N08 |N2021 )','^A$',0);
+    run_all_experiments([],fullfile(base,'primary1'),'Neuroinfo(21|25)Msk','^A$',0);
+    run_all_experiments([],fullfile(base,'fixed1'),'Neuroinfo21Msk','^A_fixed$',[2000 4000 8000]);
+    run_all_experiments([],fullfile(base,'paper2'),'Neuroinfo21Msk','^B_matrix$',[0 2000 4000 8000 16000 32000]);
+    run_all_experiments([],fullfile(base,'legacy1'),'N02 .*/MultiSizeCells.mdl|N03 |MN_Renshow_system','^B_D[0-3]$|^B_T(150|600)$|^B_20_open$|^B_50$|^B_50_open$',0);
+    export_runs(fullfile(base,'baseline1'),fullfile(base,'primary1'),fullfile(base,'fixed1'),fullfile(base,'paper2'),fullfile(base,'legacy1'));
+    return
+end
+if isempty(source), source=fullfile(sdk,'.lab','NeuroMatlab'); end
+if nargin<3, selectModel='.*'; end
+if nargin<4, selectMode='.*'; end
+if nargin<5, selectRates=[]; end
+if nargin<2 || isempty(dest), dest=fullfile(sdk,'.lab',['simulink-' datestr(now,'yyyymmdd-HHMMSS')]); end
 assert(~isfolder(dest),'Output folder already exists');
 assert(license('test','Simulink') && isfile(fullfile(source,'NeuroModelerLibrary.mdl')));
 assert(isempty(find_system('SearchDepth',0,'Type','block_diagram')), ...
     'Use a fresh MATLAB batch session to avoid modifying loaded models.');
+[ok,srcInfo]=fileattrib(source); assert(ok); source=srcInfo.Name;
 mkdir(dest);
+[ok,dstInfo]=fileattrib(dest); assert(ok); dest=dstInfo.Name;
 oldPath=path; oldDir=pwd;
 cleanup=onCleanup(@() restore_session(oldDir,oldPath));
 cd(dest);
-copyfile(fullfile(source,'NeuroModelerLibrary.mdl'),dest);
-addpath(dest);
+% Keep directory layout and all adjacent dependencies from the complete clone.
+snapshot=fullfile(dest,'NeuroMatlab');
+mkdir(snapshot);
+items=dir(source);
+for j=1:numel(items)
+    label=items(j).name;
+    if any(strcmp(label,{'.','..','.git'})), continue; end
+    copyfile(fullfile(source,label),fullfile(snapshot,label));
+end
+addpath(snapshot);
+library=fullfile(snapshot,'NeuroModelerLibrary.mdl');
+load_system(library);
+assert(bdIsLoaded('NeuroModelerLibrary'));
+fprintf('LIBRARY %s\n',get_param('NeuroModelerLibrary','FileName'));
 versionInfo=ver; save('environment.mat','versionInfo');
 files=readtable(fullfile(audit,'MATLAB','Sources.csv'),'TextType','string');
 spec=jsondecode(fileread(fullfile(audit,'Experiments','experiments.json')));
 failed=0;
 for i=1:height(files)
     rel=char(files.model(i));
-    if strcmp(rel,'NeuroModelerLibrary.mdl'), continue; end
-    folder=fullfile(dest,sprintf('%03d',i)); mkdir(folder);
+    if strcmp(rel,'NeuroModelerLibrary.mdl') || isempty(regexp(rel,selectModel,'once')), continue; end
+    derived=strcmp(selectMode,'^B_matrix$') && contains(rel,'Neuroinfo21Msk');
+    if strcmp(selectMode,'^B_matrix$') && ~derived, continue; end
+    folder=fullfile(dest,sprintf('%03d',i+100*derived)); mkdir(folder);
     fid=fopen(fullfile(folder,'source.txt'),'w');fprintf(fid,'%s\n%s\n',rel,char(files.sha256(i)));fclose(fid);
-    copyfile(fullfile(source,rel),folder);
-    [~,name,ext]=fileparts(rel);
+    [subpath,name,~]=fileparts(rel);
+    loaded=name;
     try
+        cd(fullfile(snapshot,subpath));
+        if ~bdIsLoaded('NeuroModelerLibrary'), load_system(library); end
+        fprintf('MODEL %d %s\n',i,rel);
+        load_system(fullfile(snapshot,rel));
         cd(folder);
-        load_system(fullfile(folder,[name ext]));
         blocks=find_system(name,'LookUnderMasks','none','FollowLinks','off','Type','Block');
+        edits=cell(0,3);
+        if derived
+            [name,blocks,edits]=paper2022(loaded);
+        end
         [ports,portMap]=instrument(blocks);
         assert(~isempty(ports),'No available signals');
         writetable(portMap,'ports.csv');
+        if ~derived && contains(rel,'Neuroinfo21Msk')
+            % find_system skips a few masked compartments. Include these
+            % direct children when applying treatments, retaining port IDs.
+            for n=1:2
+                for d=0:3
+                    unit=sprintf('%s/CSNM%dx%d',name,n,d);
+                    inside=find_system(unit,'SearchDepth',1,'LookUnderMasks','all','FollowLinks','off','Type','Block');
+                    blocks=unique([blocks(:);inside(:)],'stable');
+                end
+            end
+        end
         original.Solver=get_param(name,'Solver');
         original.StartTime=get_param(name,'StartTime');
         original.StopTime=get_param(name,'StopTime');
@@ -41,9 +91,11 @@ for i=1:height(files)
         original.Masks=maskValues(blocks);
         save('original.mat','original');
         modes={'A'};
-        if contains(rel,'Neuroinfo21Msk')
+        if derived
+            modes={'B_matrix'};
+        elseif contains(rel,'Neuroinfo21Msk')
             modes={'A','A_fixed','B_ksi','B_average','B_ksi_average','B_subthreshold','B_gain'};
-        elseif strcmp(name,'MultiSizeCells')
+        elseif strcmp(name,'MultiSizeCells') && startsWith(rel,'N02 ')
             modes={'A','A_fixed','B_D3','B_D2','B_D1','B_D0'};
         elseif strcmp(name,'PulseNeuronMembraneCapacityTest')
             modes={'A','A_fixed','B_T150','B_T600'};
@@ -51,10 +103,14 @@ for i=1:height(files)
             modes={'A','A_fixed','B_20_open','B_50','B_50_open'};
         end
         for mode=modes
+            if isempty(regexp(mode{1},selectMode,'once')), continue; end
             hz=0;
             if ~strcmp(mode{1},'A')
                 ix=find(strcmp({spec.batches.group},'Fig5'),1);
                 hz=reshape(spec.batches(ix).frequency_hz,1,[]);
+                if derived && ~isempty(selectRates)
+                    hz=hz(ismember(hz,selectRates));
+                end
                 if strcmp(name,'PulseNeuronMembraneCapacityTest')
                     hz=[2000 4000];
                 elseif strcmp(name,'MN_Renshow_system')
@@ -62,15 +118,18 @@ for i=1:height(files)
                     if startsWith(mode{1},'B_50'), hz=[hz 16000 32000]; end
                 end
             end
+            if startsWith(mode{1},'B_'), hz=[0 hz]; end
             for rate=hz
+                if ~isempty(selectRates) && ~ismember(rate,selectRates), continue; end
                 for repetition=1:spec.repeat
+                    fprintf('SIM %s %s %d #%d\n',name,mode{1},rate,repetition);
                     sub=fullfile(folder,sprintf('%s_%d_%d',mode{1},rate,repetition));mkdir(sub);
                     in=Simulink.SimulationInput(name);
                     in=in.setModelParameter('SignalLogging','on','SignalLoggingName','logsout','ReturnWorkspaceOutputs','on');
                     if rate>0
                         in=in.setModelParameter('SolverType','Fixed-step','Solver','ode4','FixedStep',sprintf('%.17g',1/rate));
                     end
-                    changes=cell(0,3);
+                    changes=edits;
                     for j=1:numel(blocks)
                         b=blocks{j};
                         ref=get_param(b,'ReferenceBlock');
@@ -103,7 +162,7 @@ for i=1:height(files)
                         end
                     end
                     if strcmp(mode{1},'B_subthreshold')
-                        % Existing 1- and 2-segment groups only. No synthetic Ns=3/4.
+                        % Original subsystems only. B_matrix constructs Ns=3,4 separately.
                         for j=1:numel(blocks)
                             b=blocks{j};
                             if endsWith(get_param(b,'ReferenceBlock'),'CSNM LTZone') && ...
@@ -117,9 +176,10 @@ for i=1:height(files)
                             {'MultiSizeCells','PulseNeuronMembraneCapacityTest','MN_Renshow_system'}))
                         [in,changes]=legacyTreatment(in,name,blocks,mode{1});
                     end
+                    if strcmp(mode{1},'B_subthreshold'),assert(size(changes,1)==8);end
                     if startsWith(mode{1},'B_'), assert(~isempty(changes),'No original masks matched the requested treatment.'); end
-                    in=in.setPostSimFcn(@(result) capture(result,blocks,name));
-                    result=sim(in);
+                    result=runOne(in,blocks,name,changes,derived);
+                    fprintf('EXPORTED %d signals\n',result.logsout.numElements);
                     save(fullfile(sub,'run.mat'),'result','changes','rate','mode','repetition','-v7.3');
                     logs=result.logsout;
                     assert(logs.numElements>0,'Missing signal log');
@@ -136,12 +196,41 @@ for i=1:height(files)
         end
     catch err
         failed=failed+1;
+        fprintf('FAILED %s %s\n',rel,err.message);
         fid=fopen(fullfile(folder,'FAILED.txt'),'w');fprintf(fid,'%s',getReport(err,'extended','hyperlinks','off'));fclose(fid);
     end
     if bdIsLoaded(name), close_system(name,0); end
+    if bdIsLoaded(loaded), close_system(loaded,0); end
+    if derived && bdIsLoaded('Paper2022'), close_system('Paper2022',0); end
     cd(dest);
 end
 assert(failed==0,'%d models failed. Inspect FAILED.txt.',failed);
+end
+function result=runOne(in,blocks,name,changes,derived)
+% R2023b restores SimulationInput changes before the post-simulation
+% callback. Make the intended overrides explicit on the disposable model
+% too, and check the recorded mask expressions before restoring them.
+if ~derived && ~isempty(changes)
+    previous=changes;
+    for i=1:size(changes,1)
+        previous{i,3}=get_param(changes{i,1},changes{i,2});
+    end
+    restore=onCleanup(@() restoreValues(previous));
+    restoreValues(changes);
+    blocks=unique([blocks(:);changes(:,1)],'stable');
+end
+in=in.setPostSimFcn(@(result) capture(result,blocks,name));
+result=sim(in);
+if ~derived
+    for i=1:size(changes,1)
+        assert(strcmp(get_param(changes{i,1},changes{i,2}),changes{i,3}));
+    end
+end
+end
+function restoreValues(changes)
+for i=1:size(changes,1)
+    set_param(changes{i,1},changes{i,2},changes{i,3});
+end
 end
 function [in,changes]=legacyTreatment(in,name,blocks,mode)
 changes=cell(0,3);
@@ -195,7 +284,7 @@ for j=1:numel(blocks)
         if get_param(p,'Line')==-1, continue; end
         key=sprintf('b%05dp%03d',j,k);
         set_param(p,'DataLogging','on','DataLoggingNameMode','Custom','DataLoggingName',key);
-        ports(end+1)=p;rows(end+1,:)={key,b,k}; %#ok<AGROW>
+        ports(end+1)=p;rows(end+1,:)={key,regexprep(b,'[\r\n]+',' '),k}; %#ok<AGROW>
     end
 end
 map=cell2table(rows,'VariableNames',{'key','block','port'});
@@ -211,8 +300,12 @@ for j=1:numel(blocks)
     end
 end
 end
-function result=capture(~,blocks,name)
+function result=capture(simout,blocks,name)
+% In R2023b the return of setPostSimFcn replaces the simulation output.
+% Retain the time series, task metadata and effective masks together.
 result=struct();
+result.logsout=simout.logsout;
+result.metadata=simout.SimulationMetadata;
 result.solverSettings=struct('Solver',get_param(name,'Solver'),'FixedStep',get_param(name,'FixedStep'),'RelTol',get_param(name,'RelTol'));
 result.effectiveMasks=maskValues(blocks);
 end

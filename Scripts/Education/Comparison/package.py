@@ -23,21 +23,37 @@ with zipfile.ZipFile(base/'Source.zip','x',zipfile.ZIP_DEFLATED) as z:
                 z.write(path,path.as_posix())
     z.writestr('Revisions.csv','folder,sha\n'+''.join(f'{a},{b}\n' for a,b in refs))
 with zipfile.ZipFile(base/'NeuroMatlab-inputs.zip','x',zipfile.ZIP_DEFLATED) as z:
-    m=Path('.lab/mat')
+    m=Path('.lab/NeuroMatlab')
+    assert git(m,'rev-parse','--is-shallow-repository')=='false'
+    assert not git(m,'status','--porcelain')
     assert git(m,'rev-parse','HEAD')=='38938b6858dd26b4492f1f8e1c2b08bcbcd611a0'
     for r in csv.DictReader((audit/'Neuron-Models-Comparison/MATLAB/Sources.csv').open(encoding='utf-8-sig')):
         f=m/r['model']
         assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
-        z.write(f,f.relative_to(m).as_posix())
-    for f in m.rglob('*'):
-        if f.is_file() and f.name.lower() in {'readme.ru.txt','readme.md','contacts.txt','license','license.txt'}:z.write(f,f.relative_to(m).as_posix())
+    for name in git(m,'-c','core.quotepath=false','ls-files','-z').split(chr(0)):
+        if name:z.write(m/name,name)
+    z.writestr('REVISION.txt',git(m,'rev-parse','HEAD')+'\n')
+if len(sys.argv)>2:
+    # Preserve the actual Simulink output, metadata and warnings for both
+    # runs. Exclude preferences, caches and copies of the input repository.
+    with zipfile.ZipFile(base/'Simulink-runs.zip','x',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+        for folder in map(Path,sys.argv[2:]):
+            assert folder.is_dir() and not list(folder.glob('*/FAILED.txt'))
+            for pattern in ['environment.mat','versions.csv','*/source.txt','*/original.mat',
+                            '*/ports.csv','*/Paper2022.slx','*/*/run.mat','*/*/*.csv','*/*/solver.mat']:
+                for path in sorted(folder.glob(pattern)):
+                    # Earlier pilot of N05 was re-run with in-memory masks
+                    # recorded. The selected series are in baseline1 and legacy1.
+                    if folder.name=='primary1' and path.relative_to(folder).parts[0]=='016':continue
+                    z.write(path,path.relative_to(folder.parent).as_posix())
+            z.write(folder.with_suffix('.log'),folder.name+'.log')
 for f in base.glob('*.zip'):
     with zipfile.ZipFile(f) as z:assert z.testzip() is None
 a=base/'SHA256SUMS.txt'
 files=[p for p in base.rglob('*') if p.is_file()]
 with a.open('x',encoding='utf8') as out:
     for f in sorted(files):
-        h=hashlib.sha256(f.read_bytes()).hexdigest()
+        with f.open('rb') as raw:h=hashlib.file_digest(raw,'sha256').hexdigest()
         out.write(h+'  '+f.relative_to(base).as_posix()+'\n')
         original=audit/f.relative_to(base)
         if original.is_file():assert hashlib.sha256(original.read_bytes()).hexdigest()==h

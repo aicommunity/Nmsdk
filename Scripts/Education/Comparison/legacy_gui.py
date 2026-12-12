@@ -3,10 +3,20 @@ import os,sys,shutil,csv,json
 from pathlib import Path
 from native import setp,read,save,deepcopy,execute
 from campaign import root,exe,table
-import historical,legacy_networks
+import historical,legacy_networks,n01
 
 def configure(d,key):
-    if key=='N02Size':
+    if key=='N01Branch':
+        b=json.loads(n01.spec.read_text())['batches'][0]
+        b['group']=key
+        # A single stimulus in the one-second GUI window. Keep the
+        # first 400 ms identical to the comparison with SimpleNeuronTest.
+        b['cases'][0]['stimulus']['frequency']=.05
+        n01.prepare(d,b,8000)
+        duration=1.
+        panels=[('Small1','Threshold input'),('Small1','Discharges')]
+        positions={'PGenerator':(3,14),'NSmall1':(23,5),'Small1':(23,23)}
+    elif key=='N02Size':
         b=json.loads(historical.spec.read_text())['batches'][-1]
         b['group']=key
         b['cases']=[b['cases'][0],b['cases'][3]]
@@ -62,6 +72,11 @@ def configure(d,key):
             if s.tag.startswith('serie_'):g.remove(s)
         g.find('SeriesCount').text='2'
         tracks=[('N'+uid+'.LTZone','Output',-14852024),(uid,'Signal',-2857687)]
+        if key=='N01Branch' and g is first:
+            tracks=[('N'+uid+'.LTZone','OutputPotential',-14852024),(uid,'GeneratorTrace',-2857687)]
+            g.find('AxisYName').text='U, a.u.'
+            g.find('AxisYmin').text='-25'
+            g.find('AxisYmax').text='12'
         if key=='N03Capacity':
             tracks=[('N'+uid+'.Dendrite1_1.ExcChannel','Output',-14852024),(uid,'Channels',-2857687)]
             g.find('AxisYName').text='U, a.u.'
@@ -83,6 +98,8 @@ def selected(file):
             'FeedbackResistance','FeedbackGain','FeedbackCoefficient','FeedbackResistance','SynapseResistance',
             'Capacity','TimeConstant','UseSpikeStabilizer','Delay','PatternDuration','PatternFrequency','UsePatternOutput',
             'Ns','Nd','Nsyn','UseLTZIntegtation','UseGeneratorInertia','GeneratorTimeConstant']
+    if file.parent.name=='N01Branch':
+        fields+=['ModelVariant','StructureBuildMode','Frequency','PositiveRestPotential','NegativeRestPotential']
     result={}
     for e in model.iter():
         if e.tag in fields and e.text and e.text.strip():
@@ -121,5 +138,8 @@ def capture(base,key):
 if __name__=='__main__':
     base=Path(sys.argv[1]).resolve()
     rows=[]
+    if sys.argv[2:]==['N01Branch']:
+        table('Results/N01/SaveCycles','project stage settings_checked available status',capture(base,'N01Branch'))
+        sys.exit(0)
     for key in ['N02Size','N05Return','N03Capacity']:rows.extend(capture(base,key))
     table('Results/Legacy-Networks/SaveCycles','project stage settings_checked available status',rows)

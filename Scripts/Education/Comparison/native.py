@@ -85,6 +85,10 @@ def assemble(folder, group, hz, cases, series='C4',bio2=False, detail=False, ref
                         setp(ch,Resistance=r,FBResistance=opts.get('FeedbackResistance',1e7),RestingResistance=r,
                              Capacity=(opts.get('DendriteCapacity') if not soma else 0) or opts.get('MembraneCapacity',1e-9),
                              UseAverageSynapsis=False)
+                if opts.get('ZeroInitialChannels') and not iaf:
+                    if series=='C5-grid':raise ValueError('Grid channels use InitialContribution instead')
+                    ch.set('Class','NPulseChannelZeroStart')
+                    setp(part,**{channel+'ClassName':'NPulseChannelZeroStart'})
                 if series=='C5-grid':
                     kind='NPulseChannelIaFGrid' if iaf else 'NPulseChannelGrid'
                     ch.set('Class',kind)
