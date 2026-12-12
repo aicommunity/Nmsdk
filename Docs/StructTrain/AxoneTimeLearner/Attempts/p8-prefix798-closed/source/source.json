@@ -1,0 +1,68 @@
+{
+  "entry_record": {
+    "bytes": 4920,
+    "path": "C:\\Projects\\nmsdk-axone-control\\prefix-798.py",
+    "sha256": "9779d7112d29446ecf579605ef83c5fe1c12792e6222467dfc66661cfe5ac006"
+  },
+  "kind": "axone_P8_peer798_source",
+  "files": [
+    {
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 4920,
+      "sha256": "9779d7112d29446ecf579605ef83c5fe1c12792e6222467dfc66661cfe5ac006",
+      "name": "prefix-798.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer798/prefix-798.py"
+    },
+    {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "bytes": 22963,
+      "sha256": "5418dbdb745dcc501933da95d7e10e286e02580419bafb205d60ced7ee43c91d",
+      "name": "treecheck-797.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer797/treecheck-797.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 62729,
+      "sha256": "ae17d2d5a30fdcace260c191e693fcdba2b0b323095284641af3c3260e3dd5e9",
+      "finite_named_files": 5,
+      "descendant_trees": 6,
+      "objects": 13,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 26713,
+      "sha256": "bf48608d0a65d8bc0b28dc78f05405284c1c8bf3f5514e748f4c6f87dae5baf5",
+      "finite_named_files": 3,
+      "descendant_trees": 11,
+      "objects": 16,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "schema_version": 1,
+  "root_commit": "09250f60ccb9b8d577a0f2c192d229fcda85d5d3",
+  "bin_commit": "25b5af4fbc3c7fb69de40d1ef78409ae0373df73",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/prefix-798.json"
+}
