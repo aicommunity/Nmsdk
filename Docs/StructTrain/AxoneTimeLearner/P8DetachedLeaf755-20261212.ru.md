@@ -273,3 +273,28 @@ Pointer1253B SHA1ca187b932464d13ebc404b3c3e81455ea261e8e79e3c7917478748689c753f0
 без повторного quantitycommit; затем формирует научный выпуск с полными
 таблицами событий и растровой диаграммой A/B из принятого762. Новых моделей
 и scientific claims нет. Публикация только в выделенную подпапкуOneDrive.
+
+## Независимый архивный аудит764 и научный выпуск приняты
+
+Actual764 Roote1405a07eacf83dd22f03fa0969f9b49f387218c,
+Bine209fa74f8fe973dc07bcd8111f7d2fa8145b497;
+creation134415449885440289 → exit134415450034138486,
+JobLocal\AxoneWorker-5f7baf1f-88df-4429-8e64-dde7c03853c1,
+natural0/valid/allclosed/noforce14.946976с. Повторно проверены все архивные
+байты52972507B, actual763source и original759ledger черезSQLmode=ro;
+новогоquantitycommit/резерва/models/Native нет.
+
+Научный выпуск сформирован на.15, 17members328739B. Manifest2717B SHA
+9490ccfe28b8f9852f823ac6058b0aae7d2a683cdf496f5e9af0edf9571005a6.
+Публикация с полным byte/SHA readback — E:\OneDrive\Science\AI\AIMI\
+Doktorat-AxoneTimeLearner\2026-12-12-P8-detached-leaf-D4\Report.ru.md.
+PNG просмотрен: обе панели, подписи всех точек, числа и различие4→5
+читаемы; таблицы/векторныеSVG/PDF включены. Локально только транспорт/
+хэширование/просмотр, scientific processing выполнен на.15.
+
+56technical raw members78362B+inventory+attributes для763/764 и отдельно
+закрытых727/728 — Attempts/p8-closed763764-activity728 обоихGit. Исходные
+трассы, архив и бинарники остаются на.15 внеGit. КонечныйD4 принят как
+ограниченный диагностический результат, не как доказательство механизма
+или научная приёмка всех аксонных методов. Непроверенные747/748варианты
+и неудавшаяся749подготовка SDK не являются частью этого runtime.
