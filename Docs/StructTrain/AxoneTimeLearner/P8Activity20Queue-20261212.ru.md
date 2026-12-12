@@ -12,3 +12,12 @@
 Actual686 прошёл на.15: Root73780379d048ce71b8193e67f894af2b9b60ef39 / Bin72c1b7532d129af5af5bf3ee081737d55b7df1fd; FT134415078868427203→134415078898504468/Jobf95148a0-2183-4eda-b9d8-830e7677e760,natural0/valid/allclosed/noforce3.040939s. Raw Attempts/p8-activity686 в Root/Bin, полные технические receipts .15E Reviews/p8-activity686-closed-01.
 
 Это только контракт исходных activity-конфигов. Исполнитель, admission, полный reader и научный запуск20 ещё требуются. Код не исполнял модель и не создавал claims/tickets. Два R2Native681 продолжаются с исходнымиFT; publisher683/reader684 живы. Общая цель открыта.
+## Сохранение научных параметров и адаптер полного reader: 687
+
+Существующий численный LocalTrainStream поддерживает receiver_activity и проверяет feedback по фактическому выходу получателя на каждом такте; события учителя в этом режиме отсутствуют. Создавать второй численный декодер не требуется. Добавлен read_activity_parent: перед полным чтением проверяет фактический конфиг против исходного условия и сохраняет оригинальный абсолютный путь CalStore без переписывания архива. Проверка запечатанного capture/runtime/ownership остаётся обязательной ответственностью вызывающего архивного слоя.
+
+validate_runtime_science фиксирует все scientific fields: id/factors/schedule/topology/training_binding/Cal/source_evaluation_record. Сравнение canonical JSON bytes сохраняет различие +0.0/-0.0 и float/int, которое терялось бы при обычном равенстве Python. На.15 проверены20 минимальных проекций runtime-role без создания реальных tickets и7искажений: teacher, одинULP ISI, binary64bits, signedzero, numeric type, Test access, schedule. Пять прежних семантических controls также прошли. Научные параметры/источники не менялись.
+
+Actual687: Root91a68c342fd4f1e6c6bd77944011e74ed1ea6e81 / Binb3ad83b94fbe9d4de58f103fbd76ddc58f81fd1e, FT134415080940135719→134415080985071477/Jobda6114dc-51e5-4f0e-a01b-026cc364d7fc,natural0/valid/allclosed/noforce4.531916s. Raw Attempts/p8-activity687. При сигнале main был зафиксирован дочерний15800, закрывшийся без принудительного завершения; итог all_processes_closed=true.
+
+Проверка science contract не выдаёт runtime/resource authority. Полный numerical adapter на фактическом новом activity-архиве ещё не квалифицирован; соответствующий флагfalse сохранён. Admission, activity-specific executor, полный архив и первоеactualread ещё нужны. Native/claims/reservations не создавались. R2Native681 и683/684 продолжаются с исходнымиFT; полная цель открыта.
