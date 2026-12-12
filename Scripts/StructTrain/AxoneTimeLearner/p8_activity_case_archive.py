@@ -9,6 +9,7 @@ from p8_peer_closed_transport import read,record,closed_actor
 GIB=1024**3
 FP='c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c'
 ID='AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration'
+PROBE_ID='AxoneArborEvaluationDecoder.PreservesM4BitsAndPrimaryProjection'
 OWNER=dict(memory_bytes=8*GIB,maximum_processes=32,maximum_wall_seconds=118800)
 NATIVE=dict(memory_bytes=6*GIB,maximum_processes=16,maximum_wall_seconds=108000)
 
@@ -48,12 +49,14 @@ def bindings(path,*,trusted_record=None):
     return value
 
 
-def immutable_scope(primary,expected):
+def immutable_scope(primary,expected,*,diagnostic_probe=False):
     primary=Path(primary);origin=Path(expected['origin_primary']);a=expected['admission']
     for name,value in expected['frozen_records'].items():
         need(record(member(primary,name))==value,'frozen_actual_startup_'+name)
     first=read(primary/'first-native-claim.json');spec=read(primary/'gate-specification.json')
-    need(first['kind']=='axone_P8_activity_TrainCal_first_physical_claim' and first['schema_version']==2 and
+    native_id=PROBE_ID if diagnostic_probe else ID
+    claim_kind='axone_P8_activity_archive_probe_claim' if diagnostic_probe else 'axone_P8_activity_TrainCal_first_physical_claim'
+    need(first['kind']==claim_kind and first['schema_version']==2 and
          first['case_id']==a['case_id'] and first['attempt_id']==a['attempt_id'] and
          first['physical_execution_sha256']==a['physical_execution_sha256'] and
          first['runtime_fingerprint']==FP and first['execution_node']=='AQUA3060' and
@@ -70,7 +73,7 @@ def immutable_scope(primary,expected):
          Path(launch['primary'])==origin and launch['configuration_workspace_path']==a['generated_config_workspace_path'] and
          launch['configuration_record']==a['runtime_case'],'same_declared_configuration_and_origin')
     need(spec['kind']=='timelearner_native_test_gate' and spec['schema_version']==8 and
-         spec['expected_test_ids']==[ID] and spec['maximum_wall_seconds']==108000 and
+         spec['expected_test_ids']==[native_id] and spec['maximum_wall_seconds']==108000 and
          spec['process_limits']==dict(memory_bytes=6*GIB,maximum_processes=16) and
          spec['cooperative_runtime_capture'] is True and spec['artifact_directories']=={} and
          first['data_inputs']==spec['data_inputs'] and len(spec['data_inputs'])==2,'exact_two_input_native_gate')
@@ -85,21 +88,30 @@ def immutable_scope(primary,expected):
     need(value['training_binding']['method']==a['method'] and t['teacher_enabled'] is False and
          t['local_feedback_enabled'] is True and t['plasticity_enabled'] is (a['method']=='activity_plastic') and
          value['independent_Test_available_to_training'] is False,'activity_mode_without_teacher_or_Test')
+    need(value['runtime_execution_allowed'] is (not diagnostic_probe),'explicit_science_or_nonexecuting_probe_input')
     return first,spec
 
 
 def terminal(primary):
     primary=Path(primary).resolve(strict=True)
     binding=bindings(primary/'activity-binding.json')
+    diagnostic_probe=binding.get('profile')=='archive_probe'
+    if diagnostic_probe:
+        policy=read(Path(__file__).parent/'protocol.json')
+        need(policy['kind']=='axone_P8_activity_archive_probe_reader' and policy['models_allowed'] is
+             policy['scientific_dispatch_admitted'] is False,'probe_cannot_be_consumed_as_scientific_archive')
+    else:need(binding.get('profile','activity_TrainCal')=='activity_TrainCal','supported_scientific_archive_profile')
     rows=[r for r in binding['cases'] if r['attempt_id']==primary.name]
     need(len(rows)==1,'one_consumer_bound_actual_attempt');expected=rows[0]
-    first,spec=immutable_scope(primary,expected)
+    first,spec=immutable_scope(primary,expected,diagnostic_probe=diagnostic_probe)
     owner=closed_actor(primary/'owned-job',actor(expected['owner_identity']),OWNER)
     native=closed_actor(primary/'native-gate/process',actor(expected['native_identity']),NATIVE)
     need(read(primary/'owner.json')==owner['result'],'original_complete_owner_closure')
     result=read(primary/'result.json');wrapper=read(primary/'wrapper-result.json');gate=read(primary/'native-gate/result.json')
-    need(result['kind']=='axone_P8_activity_case' and result['schema_version']==1 and result['finished'] is True and
-         result['first_claim_consumed'] is True and result['independent_Test_executed'] is result['full_P8_accepted'] is False and
+    result_kind='axone_P8_activity_archive_probe' if diagnostic_probe else 'axone_P8_activity_case'
+    need(result['kind']==result_kind and result['schema_version']==1 and result['finished'] is True and
+         result['first_claim_consumed'] is (not diagnostic_probe) and
+         result['independent_Test_executed'] is result['full_P8_accepted'] is False and
          result['native_process']==native['result'] and result['gate']==gate,'original_closed_activity_result')
     need(wrapper['finished'] is True and wrapper['actual_dispatch_performed'] is True and
          wrapper['case_id']==expected['case_id'] and wrapper['attempt_id']==expected['attempt_id'] and
@@ -116,7 +128,8 @@ def terminal(primary):
          digest_json(runtime['runtime_identity'])==FP and native['request']['runtime']==runtime and
          native['identity']['runtime_fingerprint']==FP,'actual_same_runtime')
     origin=Path(expected['origin_primary'])
-    need(native['request']['arguments']==['--gtest_filter='+ID,
+    native_id=PROBE_ID if diagnostic_probe else ID
+    need(native['request']['arguments']==['--gtest_filter='+native_id,
          '--gtest_output=xml:'+str(origin/'native-gate/native.xml'),
          '--timelearner-capture-directory',str(origin/'native-gate/process')],
          'one_original_native_body_and_capture_directory')
@@ -126,7 +139,7 @@ def terminal(primary):
         need(record(primary/'retained-runtime'/Path(row['path']).name)==dict(bytes=row['size'],sha256=row['sha256']),
              'retained_runtime_asset')
     from Scripts.StructTrain.TimeLearner.native_gate import audit_junit
-    need(audit_junit(primary/'native-gate/native.xml',[ID],full_names=True)==gate['inventory'],'one_exact_test_inventory')
+    need(audit_junit(primary/'native-gate/native.xml',[native_id],full_names=True)==gate['inventory'],'one_exact_test_inventory')
     captured=(native['result']['cooperative_capture']=='completed' and
               native['result']['runtime_provenance']=='loaded_files_captured')
     if captured:
@@ -141,7 +154,8 @@ def terminal(primary):
         need(runtime['executable'] in boundary and all(row in mappings for row in boundary),
              'actual_cooperative_boundary_is_preserved_in_observed_modules')
         private={Path(row['path']).name.casefold():row for row in
-                 [runtime['executable'],*runtime['resolved_libraries']]}
+                 [runtime['executable'],*runtime['resolved_libraries'],
+                  *[r for r in runtime['runtime_auxiliary_files'].values() if Path(r['path']).suffix.lower()=='.dll']]}
         private_directory=Path(runtime['executable']['path']).parent
         for row in mappings:
             name=Path(row['path']).name.casefold()
@@ -151,7 +165,10 @@ def terminal(primary):
     eligible=(result['complete'] is True and wrapper['complete'] is True and owner['natural_success'] is True and
               captured and gate['validity']=='valid' and gate['assertion_status']=='passed')
     return dict(role='native',process_closure='bound_windows_job_closed',complete=result['complete'],
-        execution_scope='P8_activity_TrainCal',execution_node='AQUA3060',models_executed=True,
+        execution_scope='P8_activity_archive_probe' if diagnostic_probe else 'P8_activity_TrainCal',
+        execution_node='AQUA3060',models_executed=not diagnostic_probe,Native_executed=True,
         validity=gate['validity'],assertion_status=gate['assertion_status'],actual_runtime_capture_complete=captured,
-        full_numeric_TrainCal_reading_eligible=eligible,scientific_reading_complete=False,full_P8_accepted=False,
+        full_numeric_TrainCal_reading_eligible=eligible and not diagnostic_probe,
+        diagnostic_probe_capture_verified=eligible if diagnostic_probe else False,
+        scientific_reading_complete=False,full_P8_accepted=False,
         automatic_native_retry_allowed=False,scientific_verdict=None)
