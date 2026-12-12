@@ -37,4 +37,6 @@ IaFRestCurrent,0,A,смещение,нулевой вход,контрольно
 IntegrationMethod,0,код,Solver,Эйлер,управление опытом
 LocateEvents,1,флаг,переходы через ноль,проверка в конце такта,управление опытом
 Substeps,1,1,FixedStep,один шаг среды,управление опытом
+MaskInhibitionCoefficients,[],1,ksi (LinkData),InhibitionCoeff каждого синапса,N05. Положительные значения по отдельным входам
+DendriteCapacity,0,F,"ACm, ECm дендрита",Capacity дендритного участка,N03. Нулевое значение наследует MembraneCapacity
 SynapseSites,[],индексы,топология,связи с сегментами,"индексы от 1, минус для торможения"

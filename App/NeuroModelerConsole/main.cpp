@@ -292,6 +292,8 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   const int count=qEnvironmentVariableIntValue("NMSDK_EDUCATION_STEPS");
   if(cliConfigPath.isEmpty() || count<1 || count>10000000) return 14;
   MEnv_Reset(0,0);
+  if(const char *file=std::getenv("NMSDK_EDUCATION_TRACE"))
+   return education::trace(file,count);
   for(int i=0;i<count;++i) MEnv_Calculate(0,0);
   return 0;
  }

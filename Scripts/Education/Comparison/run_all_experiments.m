@@ -43,12 +43,24 @@ for i=1:height(files)
         modes={'A'};
         if contains(rel,'Neuroinfo21Msk')
             modes={'A','A_fixed','B_ksi','B_average','B_ksi_average','B_subthreshold','B_gain'};
+        elseif strcmp(name,'MultiSizeCells')
+            modes={'A','A_fixed','B_D3','B_D2','B_D1','B_D0'};
+        elseif strcmp(name,'PulseNeuronMembraneCapacityTest')
+            modes={'A','A_fixed','B_T150','B_T600'};
+        elseif strcmp(name,'MN_Renshow_system')
+            modes={'A','A_fixed','B_20_open','B_50','B_50_open'};
         end
         for mode=modes
             hz=0;
             if ~strcmp(mode{1},'A')
                 ix=find(strcmp({spec.batches.group},'Fig5'),1);
                 hz=reshape(spec.batches(ix).frequency_hz,1,[]);
+                if strcmp(name,'PulseNeuronMembraneCapacityTest')
+                    hz=[2000 4000];
+                elseif strcmp(name,'MN_Renshow_system')
+                    hz=[4000 8000];
+                    if startsWith(mode{1},'B_50'), hz=[hz 16000 32000]; end
+                end
             end
             for rate=hz
                 for repetition=1:spec.repeat
@@ -101,6 +113,10 @@ for i=1:height(files)
                             end
                         end
                     end
+                    if startsWith(mode{1},'B_') && any(strcmp(name, ...
+                            {'MultiSizeCells','PulseNeuronMembraneCapacityTest','MN_Renshow_system'}))
+                        [in,changes]=legacyTreatment(in,name,blocks,mode{1});
+                    end
                     if startsWith(mode{1},'B_'), assert(~isempty(changes),'No original masks matched the requested treatment.'); end
                     in=in.setPostSimFcn(@(result) capture(result,blocks,name));
                     result=sim(in);
@@ -127,6 +143,49 @@ for i=1:height(files)
 end
 assert(failed==0,'%d models failed. Inspect FAILED.txt.',failed);
 end
+function [in,changes]=legacyTreatment(in,name,blocks,mode)
+changes=cell(0,3);
+for i=1:numel(blocks)
+    b=blocks{i};
+    if ~strcmp(get_param(b,'Parent'),name), continue; end
+    label=regexprep(get_param(b,'Name'),'\s+',' ');
+    if startsWith(label,'Two-output Pulse Generator')
+        if strcmp(name,'MultiSizeCells')
+            % Keep exactly one stimulation at 0.5 s. Place other windows
+            % outside the 2 s recording, without changing any cell masks.
+            generator=1+double(endsWith(label,'2'));
+            selected=4-str2double(mode(end));
+            for port=1:2
+                t=3;
+                if 2*(generator-1)+port==selected, t=.5; end
+                changes(end+1,:)={b,sprintf('OOn%d',port),num2str(t)}; %#ok<AGROW>
+                changes(end+1,:)={b,sprintf('OOff%d',port),num2str(t+.1)}; %#ok<AGROW>
+            end
+        elseif strcmp(name,'PulseNeuronMembraneCapacityTest')
+            changes(end+1,:)={b,'P1',mode(4:end)}; %#ok<AGROW>
+        elseif strcmp(name,'MN_Renshow_system') && startsWith(mode,'B_50')
+            changes(end+1,:)={b,'P1','20'}; %#ok<AGROW>
+        end
+    end
+    if strcmp(name,'MN_Renshow_system') && endsWith(mode,'_open') && ...
+            any(strcmp(label,{'Size3 Cell','Size3 Cell1'}))
+        % On the two loop synapses the selected Gain is 4*ksi/gamma.
+        % A zero gain silences the return while keeping the observed cell.
+        syn=[b '/Synapse3'];
+        assert(strcmp(get_param(syn,'UseKsi'),'on'),'Unexpected feedback mask');
+        changes(end+1,:)={syn,'ksi','0'}; %#ok<AGROW>
+    end
+end
+expected=1;
+if strcmp(name,'MultiSizeCells'), expected=8; end
+if strcmp(mode,'B_20_open'), expected=2; end
+if strcmp(mode,'B_50_open'), expected=3; end
+assert(size(changes,1)==expected,'Incomplete treatment for %s / %s',name,mode);
+for i=1:size(changes,1)
+    in=in.setBlockParameter(changes{i,1},changes{i,2},changes{i,3});
+end
+end
+
 function [ports,map]=instrument(blocks)
 ports=[]; rows=cell(0,3);
 for j=1:numel(blocks)

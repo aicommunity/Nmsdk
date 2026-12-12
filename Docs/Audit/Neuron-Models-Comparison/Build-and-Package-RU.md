@@ -8,7 +8,7 @@
 |---|---|
 | Rdk | Вещественные и целые значения XML, точность матриц, обработка ошибки в массиве, инвалидация кэша, остановка расчёта, регрессионные проверки |
 | Nmsdk-PulseLib | Article2022, NArticleNeuron, прототипы 2015 и 2022, независимые каналы на общей сетке, инициализация дочерних звеньев, постоянные времени и вход генератора |
-| Bin | Три проекта в Configs/SpikeSamples/NM-Neurons/ModelComparison, русские описания шести компонентов. Спорные старые конфигурации сохранены |
+| Bin | Шесть проектов в Configs/SpikeSamples/NM-Neurons/ModelComparison, русские описания свойств компонентов. Спорные старые конфигурации сохранены |
 | Nmsdk | Отдельно включаемая диагностика NeuroModelerConsole, сценарии в Scripts/Education/Comparison, протоколы и результаты |
 
 ## Сборка
@@ -58,3 +58,40 @@ python "$s/catalog.py"
 В [памятке MATLAB](MATLAB/README-RU.md) описан запуск на копии исходников NeuroMatlab. Для статической проверки используются sources.py с путём к распакованному дереву и simulink.py без параметров. После получения результатов прямого запуска каталог передаётся simulink.py явно. Полученные данные хранятся отдельно.
 
 Сценарий package.py принимает путь к ещё не существующему каталогу. Он сверяет имена веток, фиксирует идентификаторы репозиториев, проверяет контрольные суммы входных схем, целостность ZIP и совпадение копий отчётов с оригиналами. Контрольный файл SHA256SUMS.txt относится к переданным файлам. Старый раздел CSNM-2022 сохранён в прежнем виде и содержит прежнее представление величин. Для текущих расчётов используется исключительно шкала, заданная в новом отчёте.
+
+## Повторение серии N02, N03, N05
+
+Из корня SDK при доступных Python, NumPy, lxml и psutil выполните следующие команды последовательно. Абсолютные пути к двум собранным консольным программам предварительно задаются в переменных среды NM_PRODUCTION и NM_RESEARCH. Рядом с исследовательской консолью должна находиться соответствующая графическая программа. Каталоги рабочих копий должны быть новыми.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:QT_QPA_PLATFORM='offscreen'
+$sc='Scripts/Education/Comparison'
+python "$sc/historical.py" design
+python "$sc/legacy_networks.py" design
+python "$sc/legacy_topology.py" .lab/mat
+$env:NM_CONSOLE=$env:NM_PRODUCTION
+python "$sc/replay_legacy.py" .lab/check-old
+$env:NM_CAPTURE='production'
+python "$sc/historical.py" run .lab/size-stock
+$env:NM_CONSOLE=$env:NM_RESEARCH
+$env:NM_CAPTURE='buffered'
+python "$sc/historical.py" run .lab/size-observer
+python "$sc/historical.py" report .lab/size-observer .lab/size-stock
+python "$sc/legacy_networks.py" .lab/networks
+python "$sc/legacy_results.py"
+python "$sc/legacy_gui.py" .lab/gui-legacy
+```
+
+Первая программа собрана с NMSDK_EDUCATION_TEST=OFF. Вторая собрана с NMSDK_EDUCATION_TEST=ON. Дополнительно к пошаговому расчёту исследовательская консоль поддерживает NMSDK_EDUCATION_TRACE. При выборе этого способа buffered.py переводит стандартный регистратор в ручной режим на частной копии и записывает соответствующие выходы в один файл после каждой итерации. Основная программа не включает этот код. В контрольных проектах для пяти размеров тела все численные сигналы за два повтора при 2 кГц совпали с обычной консолью. Время штатного регистратора соответствует началу интервала. Время отдельного наблюдателя относится к концу. Проверяется равенство соседних абсолютных меток, а также всех относительных времён и значений на том же номере шага.
+
+Набор ArticleReference.cpp содержит 22 проверки. Для геометрии диаграмм используется link_path_test.cpp. Пример для среды Visual Studio с путём к Qt 5.15.2 в QTDIR приведён ниже.
+
+```powershell
+cl /nologo /EHsc /MD /std:c++20 /utf-8 /O2 "/I$env:QTDIR/include" "/I$env:QTDIR/include/QtCore" "/I$env:QTDIR/include/QtGui" /Fo.lab/links.obj /Fe.lab/links.exe Scripts/Education/Comparison/link_path_test.cpp /link "/LIBPATH:$env:QTDIR/lib" Qt5Core.lib Qt5Gui.lib
+$env:PATH="$env:QTDIR/bin;$env:PATH"
+.lab/links.exe
+```
+
+Восемь проверок охватывают обратные направления, разное расположение блоков и сохранение исходной кривой для временной и прямой линий. Обновлённая отрисовка входит в Rdk. PulseLib содержит раздельные параметры N03 и N05 и переключатель отсечения проводимости. Bin содержит соответствующие описания и интерактивные проекты. Версия установщика не формировалась.

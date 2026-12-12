@@ -83,7 +83,8 @@ def assemble(folder, group, hz, cases, series='C4',bio2=False, detail=False, ref
                     else:
                         r=opts.get('MembraneResistance',1e7)
                         setp(ch,Resistance=r,FBResistance=opts.get('FeedbackResistance',1e7),RestingResistance=r,
-                             Capacity=opts.get('MembraneCapacity',1e-9),UseAverageSynapsis=False)
+                             Capacity=(opts.get('DendriteCapacity') if not soma else 0) or opts.get('MembraneCapacity',1e-9),
+                             UseAverageSynapsis=False)
                 if series=='C5-grid':
                     kind='NPulseChannelIaFGrid' if iaf else 'NPulseChannelGrid'
                     ch.set('Class',kind)
@@ -111,6 +112,7 @@ def assemble(folder, group, hz, cases, series='C4',bio2=False, detail=False, ref
                              UsePresynapticInhibition=opts.get('UsePresynapticInhibition',False),
                              InhibitionCoeff=opts.get('InhibitionCoeff',1.),SecretionTC=opts.get('SecretionTC',.001),
                              DissociationTC=opts.get('DissociationTC',.005))
+                    if c.get('clipped'):setp(syn,UseClippedInhibition=True)
                     dest=path+'.'+syn.tag
                     link(dest,'Output',path+'.'+channel,'SynapticInputs')
                     if j==0 and sign=='Exc':

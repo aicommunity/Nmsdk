@@ -47,6 +47,47 @@ inline void snapshot(std::ostream &o, UContainer &item, const std::string &key,
     }
 }
 
+// Isolated sequential runs only. Read the selected output properties after
+// each calculation. The stock matrix recorder is in manual mode throughout.
+inline int trace(const char *file,int count) {
+    std::ofstream out(file);
+    if(!out) return 15;
+    out<<std::setprecision(17)<<"tick\tclock";
+    std::vector<UCItem> sources;
+    {
+        auto model=GetModelLock(0);
+        for(int i=0;i<model->GetNumComponents();++i) {
+            auto child=model->GetComponentByIndex(i);
+            if(!child || child->GetName()!="Recorder") continue;
+            auto *recorder=dynamic_cast<UConnector*>(&*child);
+            if(!recorder) return 16;
+            recorder->GetCItem("InputMatrixData",sources);
+        }
+        if(sources.empty()) return 16;
+        for(auto &src:sources) {
+            if(!src.Item || !src.Item->FindProperty(src.Name)) return 17;
+            std::string name;
+            src.Item->GetFullName(name);
+            out<<'\t'<<name.substr(name.find('.')+1)<<'.'<<src.Name;
+        }
+    }
+    out<<'\n';
+    for(int tick=0;tick<count;++tick) {
+        MEnv_Calculate(0,0);
+        auto model=GetModelLock(0);
+        out<<tick<<'\t'<<model->GetTime().GetDoubleTime();
+        for(auto &src:sources) {
+            std::string text;
+            src.Item->GetPropertyValue(src.Name,text);
+            for(char &c:text) if(c=='\r'||c=='\n'||c=='\t') c=' ';
+            out<<'\t'<<text;
+        }
+        out<<'\n';
+    }
+    out.flush();
+    return out.good()?0:18;
+}
+
 inline int probe(const char *file,int hz) {
     if(hz<1 || hz>32000) return 11;
     std::ofstream out(file);
