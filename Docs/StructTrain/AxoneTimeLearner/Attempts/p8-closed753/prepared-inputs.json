@@ -1,0 +1,69 @@
+{
+  "every_saved_input_value_bit_exactly_verified": true,
+  "expected_leaf_trace": {
+    "bytes": 1550109,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf-replay753-preparation-01\\A-expected-leaf.csv",
+    "sha256": "c10e9d858f01cad804485260ae103e9bca9a6e4fec3c55b7ba438024733b40e0"
+  },
+  "frequency_hz": 20000,
+  "initial_profile_and_A_trace_equivalence_required_before_B_interpretation": true,
+  "inputs": [
+    {
+      "condition": "A_recorded_first_leaf_input",
+      "decoded_binary64_sha256": "7266d7c5a8e6c47415a33f4cd95c3b50fdb005806545ba5ab917ef3c98b00735",
+      "record": {
+        "bytes": 678944,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf-replay753-preparation-01\\A-leaf-input.binary64.csv",
+        "sha256": "47fad1faa92e3e9623452f988182cf59bf61625fa1fb26eacc08fb19cc78b13e"
+      }
+    },
+    {
+      "condition": "B_recorded_generator_output",
+      "decoded_binary64_sha256": "2f2edaf5b6eeca40d07abc22dd76a5b3a6f23c2bd30ea13d92a7bad2fd08c22a",
+      "record": {
+        "bytes": 678944,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf-replay753-preparation-01\\B-generator-input.binary64.csv",
+        "sha256": "7de1166609f947e015fc3d1f6160026c27c44a12ec07253dee792dd18219f137"
+      }
+    }
+  ],
+  "kind": "axone_D4_two_saved_stream_preparation",
+  "models_executed": false,
+  "original_743_verification": {
+    "bytes": 1135,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer743-aqua3060-01\\verification.json",
+    "sha256": "f82fd500c58179c29cd0aa37a57cd9817669e858492161c7473839d4c7fafe7f"
+  },
+  "original_case": {
+    "bytes": 39967,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf-replay753-preparation-01\\original-case.json",
+    "sha256": "eb356128206986431c4c6df307692882b093a82725bb92fe85f507c97da727f1"
+  },
+  "original_initial_fingerprints": {
+    "bytes": 444,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf-replay753-preparation-01\\original-initial-fingerprints.json",
+    "sha256": "3354fd01bbad63d70d36c2c555fd4da976a0b2f07026b000ac0edbdda08e875f"
+  },
+  "samples": 30001,
+  "schema_version": 1,
+  "scientific_runtime_admitted": false,
+  "source_frame_verification": {
+    "frame_count": 69,
+    "raw_bytes": 4476234,
+    "stored_bytes": 287052,
+    "verified": true
+  },
+  "source_intermediate_reference": {
+    "encoding": "qt-qcompress-frames-v1",
+    "frame_count": 69,
+    "frame_raw_limit": 65536,
+    "path": "intermediate0.csv.qcf",
+    "raw_bytes": 4476234,
+    "raw_sha256": "7fb4051e52d8722b09d1df2343817bdbf29ae48f45066a6b6426a757efdd09b8",
+    "stored_bytes": 287052,
+    "stored_sha256": "7ac4a8963ff231931cdef072f66560404a978b7d79a2c4add3276857426efddb"
+  },
+  "source_packet_reconstructed_from_events": false,
+  "source_primary": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01",
+  "whole_D1_execution_accepted": false
+}

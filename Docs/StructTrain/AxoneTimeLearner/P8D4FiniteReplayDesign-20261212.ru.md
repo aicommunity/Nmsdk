@@ -75,3 +75,26 @@ B. Та же копия ветви после такого же сброса, н
 
 Статус: выбран и обоснован конечный контраст. Входы ещё не извлечены,
 диагностический TU не реализован, сборка/Native не запускались.
+
+## Подготовка753 завершена
+
+На.15 sourceRoot e44d18dc5c5e8b770851c6ebf3fe768374286665,
+Bin5f850accd90199bd9288763d41439d8aa76d3367. Зарегистрирован один
+AX753-PrepareLeafReplay, worker creation134415389962626834 →
+exit134415390094728402, JobLocal\AxoneWorker-ed520ba8-5712-49d2-9078-bfbb999433bd,
+natural0/valid/allclosed/noforce13.255098с. Моделей/Native/compiler/claims0.
+
+Полностью перечитаны21site в исходном740окне; результат совпал с743.
+По всем30001такту binary64Input Segment1 совпал с Output общегоStem.
+Извлечены два полных потока по30001значению и полная ожидаемая трасса
+Leaf1. Каждый из60002записанных входных скаляров повторно декодирован
+и побитово сопоставлен со вторым полным проходом исходного QCF. Никакой
+реконструкции по событиям нет. Первичный каталог и19reader modules неизменны.
+
+Вывод: .15E Reviews/p8-leaf-replay753-preparation-01.
+prepared-inputs.json2906B SHA256
+d27430b99b7ed3baf29ee56793eaa31380f63117edba4802717626ff39b6a7f2.
+Его exact copy публикуется в Bin/Configs/P8/conduction-diagnostics-v1;
+сами большие потоки и ожидаемые трассы остаются на.15E. Raw12files+
+inventory+attributes — Attempts/p8-closed753 обоихGit. Runtime/scientific
+admission=false; этот результат не является запускомD4 или успешнойD1.
