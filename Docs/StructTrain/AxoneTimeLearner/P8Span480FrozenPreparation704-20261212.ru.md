@@ -65,3 +65,28 @@ Reviews/p8-admission705-accepted-metadata-01. После нового Git readba
 полной проверки исходного archive contract и фактических host/Job ресурсов
 нужен отдельный однократный runner; scientific_dispatch_admitted=false
 остаётся действительным до этой проверки. Новый480Test ещё не запускался.
+
+## Runtime/parent qualification706 принята
+
+На.15 actual706 Root32c831e8a754eeafa4c5face7c54fb46e98c07ec /
+Bin98b26e3701210dbb3d9fc9df54d22bc7d6c6710f завершился natural0/valid/
+allclosed/noforce14.221307200146839с. Worker2056,
+creation134415156236414769→exit134415156378356657,
+Jobe9c91410-1106-4af6-97ce-e8684fd78b55. Проверены exact Git admission705,
+его исходный ticket, пять frozen inputs, c1runtime/SDK, полный исходный
+480archive contract и запечатанный inventory/pointer. На host было
+23616102400B доступной RAM и1666658570240B свободного E:.
+
+Десять semantic faults отвергнуты (case/span/node/ID/windows/imports/
+Train/Cal/retry/claim); пять resource boundary controls пройдены. Фактический
+qualified owner подтверждён kernel PID/FT/Job и лимитами2GiB/16. Native,
+claims и новые резервы не создавались. Raw Attempts/p8-qualification706.
+
+Квалифицированное общее ядро p8_span480_evaluation.py включает однократный
+исполнитель:8GiB/32/170400s owner,6GiB/16/159600s Native,6GiB primary,
+64MiB logs,64GiB disk floor,12GiB start/2GiB run available RAM. Его точные
+байты и вспомогательные модули должны совпасть при отдельном707. Все Job/
+primary файлы научного случая размещаются на E:; C: хранит source/control.
+Сначала проверяются ресурсы и исходный архив, затем создаётся постоянный
+claim; после потребления automatic retry запрещён. На момент этой записи
+production707 только подготовлен, научный Test ещё не начат.
