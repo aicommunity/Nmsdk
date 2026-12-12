@@ -80,7 +80,7 @@ def traces(raw,b,hz):
             data['dendrite_au']=sum(raw['N'+uid+'.Dendrite1_1.'+s+'Channel.Output'][:,0] for s in ['Exc','Inh'])
         yield uid,data
 
-def run(base):
+def run(base,protocol=protocol,out=out,prepare=prepare,traces=traces):
     out.mkdir(exist_ok=True,parents=True)
     records=[];sha=digest(exe)
     for b in json.loads(protocol.read_text())['batches']:
@@ -92,7 +92,11 @@ def run(base):
                 info=dict(batch=b,sha256=sha)
                 if marker.exists():
                     prev=json.loads(marker.read_text())
-                    assert prev['batch']==b and prev['sha256']==sha
+                    # An appended frequency must not invalidate prior repeats.
+                    # The folder fixes the actual rate. All case settings must match.
+                    saved=prev['batch']
+                    assert hz in saved['hz'] and saved['hz']==b['hz'][:len(saved['hz'])]
+                    assert dict(saved,hz=b['hz'])==b and prev['sha256']==sha
                     info=prev
                 else:
                     if d.exists():raise RuntimeError(d)
@@ -109,7 +113,7 @@ def run(base):
                 if trial==1:first=info
                 else:assert first==info
                 print(name,hz,trial,flush=True)
-            table('Results/Inertia/Repeat','group cell Hz trial numeric_sha256 console_sha256',records)
+            table((out.relative_to(root)/'Repeat').as_posix(),'group cell Hz trial numeric_sha256 console_sha256',records)
 
 def checksum(data):
     h=hashlib.sha256()

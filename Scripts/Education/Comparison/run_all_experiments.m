@@ -1,4 +1,4 @@
-function run_all_experiments(source, dest, selectModel, selectMode, selectRates)
+function run_all_experiments(source, dest, selectModel, selectMode, selectRates, historical)
 % Run on a machine with MATLAB + Simulink. Never save a modified source model.
 here = fileparts(mfilename('fullpath'));
 sdk = fileparts(fileparts(fileparts(here)));
@@ -15,6 +15,22 @@ if nargin==0
     run_all_experiments([],fullfile(base,'legacy1'),'N02 .*/MultiSizeCells.mdl|N03 |MN_Renshow_system','^B_D[0-3]$|^B_T(150|600)$|^B_20_open$|^B_50$|^B_50_open$',0);
     run_all_experiments([],fullfile(base,'n02tol'),'N02 .*/(FFCharacteristic|LongDendriteCells)','^A_tol$',0);
     run_all_experiments([],fullfile(base,'n03tol'),'N03 ','_tol$',0);
+    run_all_experiments([],fullfile(base,'n05tol'),'MN_Renshow_system','_tol$',0);
+    earlier=fullfile(sdk,'.lab','NeuroMatlab2015');
+    if isfolder(earlier)
+        run_all_experiments(earlier,fullfile(base,'ceur2015'),'MultiSizeCells|MN_Renshow_system', ...
+            '^A$|^B_D[0-3]$|^B_50(_open)?(_tol)?$|^B_T35(_open)?_tol$',0,true);
+        export_runs(fullfile(base,'ceur2015'));
+    end
+    run_all_experiments([],fullfile(base,'n05fine'),'MN_Renshow_system','_fine$',0);
+    if isfolder(earlier)
+        run_all_experiments(earlier,fullfile(base,'oldlong'),'MN_Renshow_system','^B_(50|T35)_long$',0,true);
+        export_runs(fullfile(base,'oldlong'));
+    end
+    run_all_experiments([],fullfile(base,'newlong'),'MN_Renshow_system','_long$',0);
+    export_runs(fullfile(base,'newlong'));
+    export_runs(fullfile(base,'n05fine'));
+    export_runs(fullfile(base,'n05tol'));
     export_runs(fullfile(base,'n03tol'));
     export_runs(fullfile(base,'n02tol'));
     export_runs(fullfile(base,'baseline1'),fullfile(base,'primary1'),fullfile(base,'fixed1'),fullfile(base,'paper2'),fullfile(base,'legacy1'));
@@ -24,6 +40,7 @@ if isempty(source), source=fullfile(sdk,'.lab','NeuroMatlab'); end
 if nargin<3, selectModel='.*'; end
 if nargin<4, selectMode='.*'; end
 if nargin<5, selectRates=[]; end
+if nargin<6, historical=false; end
 if nargin<2 || isempty(dest), dest=fullfile(sdk,'.lab',['simulink-' datestr(now,'yyyymmdd-HHMMSS')]); end
 assert(~isfolder(dest),'Output folder already exists');
 assert(license('test','Simulink') && isfile(fullfile(source,'NeuroModelerLibrary.mdl')));
@@ -50,7 +67,12 @@ load_system(library);
 assert(bdIsLoaded('NeuroModelerLibrary'));
 fprintf('LIBRARY %s\n',get_param('NeuroModelerLibrary','FileName'));
 versionInfo=ver; save('environment.mat','versionInfo');
-files=readtable(fullfile(audit,'MATLAB','Sources.csv'),'TextType','string');
+if historical
+    files=readtable(fullfile(audit,'MATLAB','Sources2015.csv'),'TextType','string');
+    files=files(files.series_id>0,:);
+else
+    files=readtable(fullfile(audit,'MATLAB','Sources.csv'),'TextType','string');
+end
 spec=jsondecode(fileread(fullfile(audit,'Experiments','experiments.json')));
 failed=0;
 for i=1:height(files)
@@ -58,14 +80,16 @@ for i=1:height(files)
     if strcmp(rel,'NeuroModelerLibrary.mdl') || isempty(regexp(rel,selectModel,'once')), continue; end
     derived=strcmp(selectMode,'^B_matrix$') && contains(rel,'Neuroinfo21Msk');
     if strcmp(selectMode,'^B_matrix$') && ~derived, continue; end
-    folder=fullfile(dest,sprintf('%03d',i+100*derived)); mkdir(folder);
+    seriesID=i+100*derived;
+    if historical, seriesID=files.series_id(i); end
+    folder=fullfile(dest,sprintf('%03d',seriesID)); mkdir(folder);
     fid=fopen(fullfile(folder,'source.txt'),'w');fprintf(fid,'%s\n%s\n',rel,char(files.sha256(i)));fclose(fid);
     [subpath,name,~]=fileparts(rel);
     loaded=name;
     try
         cd(fullfile(snapshot,subpath));
         if ~bdIsLoaded('NeuroModelerLibrary'), load_system(library); end
-        fprintf('MODEL %d %s\n',i,rel);
+        fprintf('MODEL %d %s\n',seriesID,rel);
         load_system(fullfile(snapshot,rel));
         cd(folder);
         blocks=find_system(name,'LookUnderMasks','none','FollowLinks','off','Type','Block');
@@ -106,12 +130,18 @@ for i=1:height(files)
         elseif strcmp(name,'PulseNeuronMembraneCapacityTest')
             modes={'A','A_fixed','B_T150','B_T600','A_tol','B_T150_tol','B_T600_tol'};
         elseif strcmp(name,'MN_Renshow_system')
-            modes={'A','A_fixed','B_20_open','B_50','B_50_open'};
+            modes={'A','A_fixed','B_20_open','B_50','B_50_open', ...
+                   'A_tol','B_20_open_tol','B_50_tol','B_50_open_tol', ...
+                   'B_T35_tol','B_T35_open_tol','B_50_fine','B_50_open_fine', ...
+                   'B_50_long','B_50_open_long','B_T35_long','B_T35_open_long'};
         end
         for mode=modes
             if isempty(regexp(mode{1},selectMode,'once')), continue; end
             hz=0;
-            if ~strcmp(mode{1},'A') && ~endsWith(mode{1},'_tol')
+            fine=endsWith(mode{1},'_fine');
+            extended=endsWith(mode{1},'_long');
+            controlled=fine || extended || endsWith(mode{1},'_tol');
+            if ~strcmp(mode{1},'A') && ~controlled
                 ix=find(strcmp({spec.batches.group},'Fig5'),1);
                 hz=reshape(spec.batches(ix).frequency_hz,1,[]);
                 if derived && ~isempty(selectRates)
@@ -124,7 +154,7 @@ for i=1:height(files)
                     if startsWith(mode{1},'B_50'), hz=[hz 16000 32000]; end
                 end
             end
-            if startsWith(mode{1},'B_') && ~endsWith(mode{1},'_tol'), hz=[0 hz]; end
+            if startsWith(mode{1},'B_') && ~controlled, hz=[0 hz]; end
             for rate=hz
                 if ~isempty(selectRates) && ~ismember(rate,selectRates), continue; end
                 for repetition=1:spec.repeat
@@ -180,12 +210,19 @@ for i=1:height(files)
                     end
                     if startsWith(mode{1},'B_') && any(strcmp(name, ...
                             {'MultiSizeCells','PulseNeuronMembraneCapacityTest','MN_Renshow_system'}))
-                        [in,changes]=legacyTreatment(in,name,blocks,erase(mode{1},'_tol'));
+                        [in,changes]=legacyTreatment(in,name,blocks,regexprep(mode{1},'_(tol|fine|long)$',''));
                     end
                     if strcmp(mode{1},'B_subthreshold'),assert(size(changes,1)==8);end
                     if startsWith(mode{1},'B_'), assert(~isempty(changes),'No original masks matched the requested treatment.'); end
-                    if endsWith(mode{1},'_tol')
-                        result=toleranceControl(in,blocks,name,changes);
+                    if extended
+                        generator=[name '/Two-output' newline 'Pulse Generator'];
+                        assert(strcmp(get_param(generator,'OOff1'),'1'));
+                        changes(end+1,:)={generator,'OOff1','14.5'}; %#ok<AGROW>
+                        in=in.setBlockParameter(generator,'OOff1','14.5');
+                        in=in.setModelParameter('StopTime','14.5');
+                    end
+                    if controlled
+                        result=toleranceControl(in,blocks,name,changes,fine);
                     else
                         result=runOne(in,blocks,name,changes,derived);
                     end
@@ -216,12 +253,17 @@ for i=1:height(files)
 end
 assert(failed==0,'%d models failed. Inspect FAILED.txt.',failed);
 end
-function result=toleranceControl(in,blocks,name,changes)
-% Change one solver setting on the private copy and restore it between runs.
+function result=toleranceControl(in,blocks,name,changes,fine)
+% The fine control changes only MaxStep relative to its paired tolerance control.
 assert(strcmp(get_param(name,'Solver'),'ode45'));
 before=get_param(name,'RelTol');
 restore=onCleanup(@() set_param(name,'RelTol',before));
 set_param(name,'RelTol','1e-7');
+if fine
+    step=get_param(name,'MaxStep');
+    restoreStep=onCleanup(@() set_param(name,'MaxStep',step));
+    set_param(name,'MaxStep','0.00003125');
+end
 result=runOne(in,blocks,name,changes,false);
 assert(str2double(result.solverSettings.RelTol)==1e-7);
 end
@@ -273,6 +315,9 @@ for i=1:numel(blocks)
             changes(end+1,:)={b,'P1',mode(4:end)}; %#ok<AGROW>
         elseif strcmp(name,'MN_Renshow_system') && startsWith(mode,'B_50')
             changes(end+1,:)={b,'P1','20'}; %#ok<AGROW>
+        elseif strcmp(name,'MN_Renshow_system') && startsWith(mode,'B_T35')
+            % Separate 35 ms grid-reading hypothesis for CEUR 2015 Fig. 10.
+            changes(end+1,:)={b,'P1','35'}; %#ok<AGROW>
         end
     end
     if strcmp(name,'MN_Renshow_system') && endsWith(mode,'_open') && ...
@@ -287,7 +332,7 @@ end
 expected=1;
 if strcmp(name,'MultiSizeCells'), expected=8; end
 if strcmp(mode,'B_20_open'), expected=2; end
-if strcmp(mode,'B_50_open'), expected=3; end
+if any(strcmp(mode,{'B_50_open','B_T35_open'})), expected=3; end
 assert(size(changes,1)==expected,'Incomplete treatment for %s / %s',name,mode);
 for i=1:size(changes,1)
     in=in.setBlockParameter(changes{i,1},changes{i,2},changes{i,3});

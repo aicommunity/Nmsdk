@@ -33,6 +33,17 @@ with zipfile.ZipFile(base/'NeuroMatlab-inputs.zip','x',zipfile.ZIP_DEFLATED) as 
     for name in git(m,'-c','core.quotepath=false','ls-files','-z').split(chr(0)):
         if name:z.write(m/name,name)
     z.writestr('REVISION.txt',git(m,'rev-parse','HEAD')+'\n')
+if (audit/'Neuron-Models-Comparison/MATLAB/Direct/CEUR-Repeat.csv').is_file():
+    with zipfile.ZipFile(base/'NeuroMatlab-2015-inputs.zip','x',zipfile.ZIP_DEFLATED) as z:
+        with (audit/'Neuron-Models-Comparison/MATLAB/Sources2015.csv').open(encoding='utf-8-sig') as file:
+            files=list(csv.DictReader(file))
+        assert len(files)==33
+        for r in files:
+            assert r['revision']=='857280b819dad25cea10af94accf8a49fbe2fa2c'
+            f=Path('.lab/NeuroMatlab2015')/r['model']
+            assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
+            z.write(f,r['model'])
+        z.writestr('REVISION.txt',files[0]['revision']+'\n')
 if len(sys.argv)>2:
     # Preserve the actual Simulink output, metadata and warnings for both
     # runs. Exclude preferences, caches and copies of the input repository.

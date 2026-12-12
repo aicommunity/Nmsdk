@@ -88,6 +88,31 @@ inline int trace(const char *file,int count) {
     return out.good()?0:18;
 }
 
+// Observe public parameters of the registered prototype without changing it.
+// Construct, build and reset only a separate instance of the selected class.
+inline void parameters(std::ostream &out,UContainer &item,const std::string &key,
+                       const char *stage,int depth=0) {
+    auto field=[&](const std::string &name,std::string value) {
+        for(char &c:value) if(c=='\r'||c=='\n'||c=='\t') c=' ';
+        out<<stage<<'\t'<<key<<'\t'<<typeid(item).name()<<'\t'<<name<<'\t'<<value<<'\n';
+    };
+    field("children",std::to_string(item.GetNumComponents()));
+    field("ready",item.IsReady()?"1":"0");
+    for(const auto &pair:item.GetPropertiesList()) {
+        auto type=pair.second.GetPropertyType();
+        bool parameter=(type & ptParameter) && (pair.second.GetPropertyGroup() & pgPublic);
+        if(!parameter && pair.first!="TimeStep") continue;
+        std::string text;
+        item.GetPropertyValue(pair.first,text);
+        field(pair.first,text);
+    }
+    for(int i=0;i<item.GetNumComponents();++i) {
+        auto child=item.GetComponentByIndex(i);
+        if(child && depth<32)
+            parameters(out,*child,key+"."+child->GetName(),stage,depth+1);
+    }
+}
+
 inline int probe(const char *file,int hz) {
     if(hz<1 || hz>32000) return 11;
     std::ofstream out(file);
@@ -96,6 +121,31 @@ inline int probe(const char *file,int hz) {
     {
         auto model=GetModelLock(0);
         auto storage=model->GetStorage();
+        if(const char *selected=std::getenv("NMSDK_EDUCATION_CLASS")) {
+            std::vector<std::string> names;
+            storage->GetClassNameList(names);
+            if(std::string(selected)=="list") {
+                for(const auto &name:names) out<<"registered\t"<<name<<"\t\t\t\n";
+                return 0;
+            }
+            if(!storage->CheckClass(selected)) return 19;
+            auto factory=dynamic_pointer_cast<UVirtualMethodFactory>(storage->GetComponentFactory(selected));
+            if(factory) {
+                auto source=factory->GetComponent();
+                if(source) parameters(out,*source,selected,"prototype");
+            }
+            auto object=storage->TakeObject(selected);
+            auto container=dynamic_pointer_cast<UContainer>(object);
+            if(!container) { if(object) storage->ReturnObject(object); return 20; }
+            parameters(out,*container,selected,"TakeObject");
+            bool built=container->Build();
+            parameters(out,*container,selected,"Build");
+            bool reset=built && container->Reset();
+            if(built) parameters(out,*container,selected,"Reset");
+            storage->ReturnObject(object);
+            out.flush();
+            return !out.good()?13:!built?21:!reset?22:0;
+        }
         for(auto name:{"NPulseNeuronIaF","NSPNeuronBio","NSPNeuronBio2","NPNeuron","NSPNeuron",
             "NPNeuron1x4","NPNeuron4x1","NPNeuron4x4","NSPNeuronGen","NSPNeuronGenPreinh",
             "NNewSynSPNeuron","NNewSynLPNeuron","NPulseNeuronCable","NPulseNeuronCableMulti",

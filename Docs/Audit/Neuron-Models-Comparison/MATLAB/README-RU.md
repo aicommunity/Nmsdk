@@ -13,6 +13,8 @@ git -C .lab/NeuroMatlab status --short
 git -C .lab/NeuroMatlab rev-parse --is-shallow-repository
 $repo = (Resolve-Path .lab/NeuroMatlab).Path
 if ((git -C $repo rev-parse HEAD) -ne '38938b6858dd26b4492f1f8e1c2b08bcbcd611a0') { throw 'Check NeuroMatlab revision' }
+python Scripts/Education/Comparison/snapshot2015.py .lab/NeuroMatlab2015
+if ($LASTEXITCODE) { throw 'Check historical NeuroMatlab snapshot' }
 $dir = New-Item -ItemType Directory -Path (Join-Path $PWD ('.lab/mw-' + (Get-Date -Format yyyyMMdd-HHmmss)))
 $env:MATLAB_PREFDIR = (New-Item -ItemType Directory -Path (Join-Path $dir 'preferences')).FullName
 $env:TEMP = (New-Item -ItemType Directory -Path (Join-Path $dir 'temp')).FullName
@@ -32,6 +34,10 @@ $sc = (Resolve-Path Scripts/Education/Comparison).Path
 | fixed1 | Неизменённая структура Neuroinfo21Msk при фиксированном шаге 0,5, 0,25 и 0,125 мс |
 | paper2 | [Сборка исследовательской схемы](../../../../Scripts/Education/Comparison/paper2022.m) из блоков исходной схемы. Сохранены маски звеньев, кроме явно перечисленных изменений. Исходный решатель и пять фиксированных шагов от 0,5 до 0,03125 мс |
 | legacy1 | Раздельное возбуждение на четырёх расстояниях N02, интервалы 150 и 600 мс в N03, три варианта возвратного торможения N05 |
+| ceur2015 | Отдельная версия 857280b от 3 ноября 2015 года, её библиотека, исходные и изменённые MultiSizeCells и MN_Renshow_system. Идентификаторы 211 и 216 |
+| oldlong и newlong | Продление воздействия и расчёта до 14,5 с в двух версиях N05 при периодах 20 и 35 мс. Первая пара в версии 2015 года уже разомкнута |
+| n05fine | Контроль при 50 Гц с RelTol = 10⁻⁷ и MaxStep = 0,00003125 с. В обоих вариантах возврата |
+| n05tol | MN_Renshow_system, первый выход генератора. Периоды 50, 20 и 35 мс с включённым и отключённым возвратом при RelTol = 10⁻⁷ |
 | n03tol | Три интервала 150, 300 и 600 мс при RelTol = 10⁻⁷. Во всех трёх случаях сверяются маски с парным опытом при 10⁻³ |
 | n02tol | Четыре исходные схемы частотных характеристик и дендритов N02. Повторный расчёт с единственным изменением RelTol до 10⁻⁷ |
 
@@ -41,7 +47,7 @@ $sc = (Resolve-Path Scripts/Education/Comparison).Path
 
 ## Обработка
 
-Выполните из корня Nmsdk в среде Python с NumPy, lxml и psutil. Переменная NM_CONSOLE задаёт полный путь к диагностической версии NeuroModelerConsole. Основные серии C++ из [протокола сборки](../Build-and-Package-RU.md) уже включены в исследовательское дерево.
+Выполните из корня Nmsdk в среде Python с NumPy, lxml, psutil и PyMuPDF. Для ceur_windows.py требуется [исходный PDF работы 2015 года](https://ceur-ws.org/Vol-1452/paper1.pdf) по пути `.lab/paper2015.pdf`. Скрипт проверяет контрольную сумму перед обработкой. Переменная NM_CONSOLE задаёт полный путь к диагностической версии NeuroModelerConsole. Основные серии C++ из [протокола сборки](../Build-and-Package-RU.md) уже включены в исследовательское дерево.
 
 ```powershell
 $sc = 'Scripts/Education/Comparison'
@@ -64,7 +70,21 @@ python "$sc/inertia_results.py" $run
 python "$sc/inertia_filter.py" .lab/repeat-inertia
 python "$sc/inertia_figure.py"
 python "$sc/inertia_regression.py" .lab/repeat-instantaneous
+python "$sc/recurrent.py" .lab/repeat-recurrent
+python "$sc/recurrent_results.py" $run
+python "$sc/recurrent2015.py" .lab/repeat-recurrent2015
+python "$sc/recurrent2015_results.py" "$run/ceur2015"
+python "$sc/ceur_windows.py" .lab/paper2015.pdf
+python "$sc/recurrent_diagnostics.py"
+python "$sc/ceur_figure.py"
+python "$sc/recurrent_long.py" $run
 python "$sc/legacy_gui.py" .lab/repeat-n02-gui N02Tree N02Rate
 ```
 
-Повторные эксперименты C++ требуют новых каталогов. Скрипты анализа обновляют таблицы исследования. Сохраните исходные результаты перед воспроизведением в отдельной копии. Для сопоставления по времени используются измеренные фронты. Для N03 выход 3 каждой ячейки содержит потенциал первого участка. У N05 отсутствие суффикса у пары клеток означает ξ = 2 на обратной связи, суффикс 1 означает ξ = 1. [Численные результаты и ограничения](Direct/README-RU.md).
+Повторные эксперименты C++ требуют новых каталогов. Скрипты анализа обновляют таблицы исследования. Сохраните исходные результаты перед воспроизведением в отдельной копии. Для сопоставления по времени используются измеренные фронты. Для N03 выход 3 каждой ячейки содержит потенциал первого участка. У поздней N05 с замкнутыми связями отсутствие суффикса у пары клеток означает ξ = 2 на обратной связи, суффикс 1 означает ξ = 1. В версии 2015 года у первой пары возврат отсутствует. [Численные результаты и ограничения](Direct/README-RU.md).
+
+После перехода на штатную консоль (NMSDK_EDUCATION_TEST=OFF) задайте её путь в NM_CONSOLE и проверьте попарные изменения XML и три цикла сохранения.
+
+```powershell
+python "$sc/recurrent_xml.py" .lab/repeat-recurrent .lab/repeat-recurrent2015 .lab/repeat-recurrent-save
+```

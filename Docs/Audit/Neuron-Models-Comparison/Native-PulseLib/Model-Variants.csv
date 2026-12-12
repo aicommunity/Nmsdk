@@ -1,79 +1,108 @@
 ﻿registration,class,named_soma,dendrite_parts,exc_synapses,inh_synapses,generator,exc_channel,exc_synapse,evidence,children
-NAfferentNeuron,,,,,,,,,registration only,
+NAfferentNeuron,NAfferentNeuron,0,0,0,0,,,,Build,
 NArticleNeuron,NArticleNeuron,0,0,0,0,,,,Build,
 NArticleNeuron2015,NArticleNeuron,0,0,0,0,,,,Build,
 NArticleNeuron2022Table,NArticleNeuron,0,0,0,0,,,,Build,
-NCNeuron,,,,,,,,,registration only,
-NCNeuronNegCGenerator,,,,,,,,,registration only,
-NCNeuronPosCGenerator,,,,,,,,,registration only,
-NCSynNeuronMembrane,,,,,,,,,registration only,
-NContinuesSAfferentNeuron,,,,,,,,,registration only,
-NContinuesSimpleAfferentNeuron,,,,,,,,,registration only,
-NContinuesSynLPNeuron,,,,,,,,,registration only,
-NContinuesSynSPNeuron,,,,,,,,,registration only,
-NGenBioNeuron,,,,,,,,,registration only,
+NArticleNeuronN01,NArticleNeuron,0,0,0,0,,,,Build,
+NCNeuron,NPulseNeuron,1,0,1,1,NContinuesLTZone,NContinuesSynChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NCNeuronNegCGenerator,,,,,,,,,registry only,
+NCNeuronPosCGenerator,,,,,,,,,registry only,
+NCSynNeuronMembrane,,,,,,,,,registry only,
+NContinuesSAfferentNeuron,NAfferentNeuron,0,0,1,1,NContinuesLTZone,,,Build,LTZone NegGenerator PMembrane Receptor
+NContinuesSimpleAfferentNeuron,NAfferentNeuron,0,0,0,0,NContinuesSimpleLTZone,,,Build,Receptor LTZone
+NContinuesSynLPNeuron,NPulseNeuron,3,0,3,3,NContinuesLTZone,NContinuesSynChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTZone PosGenerator NegGenerator
+NContinuesSynMotoneuron,NPulseNeuron,3,0,3,3,NContinuesLTZone,NContinuesSynChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTZone PosGenerator NegGenerator
+NContinuesSynRenshowCell,NPulseNeuron,1,0,1,1,NContinuesLTZone,NContinuesSynChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NContinuesSynSPNeuron,NPulseNeuron,1,0,1,1,NContinuesLTZone,NContinuesSynChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NCounterNeuron,NCounterNeuron,1,0,1,1,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,LTZone PosGenerator NegGenerator Soma1
+NGenBioNeuron,,,,,,,,,source only,
 NIntegrateAndFireNeuron,NIntegrateAndFireNeuron,0,0,0,0,,,,Build,
-NLPHebbNeuron,,,,,,,,,registration only,
-NLPLifeHebbNeuron,,,,,,,,,registration only,
-NLPLifeNeuron,,,,,,,,,registration only,
-NLPNeuron,,,,,,,,,registration only,
-NNeuron,,,,,,,,,registration only,
-NNeuronFreqGroup,,,,,,,,,registration only,
-NNeuronFreqGroupLayer,,,,,,,,,registration only,
-NNeuronLearner,,,,,,,,,registration only,
-NNeuronLife,,,,,,,,,registration only,
-NNeuronTimeLearner,,,,,,,,,registration only,
-NNeuronTrainer,,,,,,,,,registration only,
-NNeuronsLayer,,,,,,,,,registration only,
-NNeuronsLayerIaF,,,,,,,,,registration only,
-NNewLPHebbNeuron,,,,,,,,,registration only,
-NNewLPNeuron,,,,,,,,,registration only,
-NNewSPHebbNeuron,,,,,,,,,registration only,
-NNewSPLifeNeuron,,,,,,,,,registration only,
-NNewSPNeuron,,,,,,,,,registration only,
+NLPHebbNeuron,NPulseNeuron,3,0,3,3,NPulseLTZone,NPulseChannel,NPulseHebbSynapse,Build,Soma1 Soma2 Soma3 LTZone PosGenerator NegGenerator
+NLPLifeHebbNeuron,,,,,,,,,source only,
+NLPLifeNeuron,,,,,,,,,source only,
+NLPNeuron,NPulseNeuron,3,0,3,3,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTZone PosGenerator NegGenerator
+NMotoneuron,NPulseNeuron,3,0,3,3,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTZone PosGenerator NegGenerator
+NNeuron,NNeuron,0,0,0,0,,,,Build,
+NNeuronFreqGroup,,,,,,,,,registry only,
+NNeuronFreqGroupLayer,,,,,,,,,registry only,
+NNeuronLearner,,,,,,,,,registry only,
+NNeuronLife,,,,,,,,,source only,
+NNeuronTimeLearner,,,,,,,,,registry only,
+NNeuronTrainer,,,,,,,,,registry only,
+NNeuronsLayer,,,,,,,,,registry only,
+NNeuronsLayerIaF,,,,,,,,,registry only,
+NNewLPHebbNeuron,NPulseNeuron,3,0,4,4,NPulseLTZone,NPulseChannel,NPulseHebbSynapse,Build,Soma1 Soma2 Soma3 LTMembrane LTZone PosGenerator NegGenerator
+NNewLPNeuron,NPulseNeuron,3,0,4,4,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTMembrane LTZone PosGenerator NegGenerator
+NNewMotoneuron,NPulseNeuron,3,0,4,4,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTMembrane LTZone PosGenerator NegGenerator
+NNewRenshowCell,NPulseNeuron,1,0,2,2,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator
+NNewSPHebbNeuron,NPulseNeuron,1,0,2,2,NPulseLTZone,NPulseChannel,NPulseHebbSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator
+NNewSPLifeNeuron,,,,,,,,,source only,
+NNewSPNeuron,NPulseNeuron,1,0,2,2,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator
 NNewSynLPNeuron,NPulseNeuron,3,0,4,4,NPulseLTZone,NPulseSynChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTMembrane LTZone PosGenerator NegGenerator
+NNewSynMotoneuron,NPulseNeuron,3,0,4,4,NPulseLTZone,NPulseSynChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTMembrane LTZone PosGenerator NegGenerator
+NNewSynRenshowCell,NPulseNeuron,1,0,2,2,NPulseLTZone,NPulseSynChannel,NPulseSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator
 NNewSynSPNeuron,NPulseNeuron,1,0,2,2,NPulseLTZone,NPulseSynChannel,NPulseSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator
-NNewSynTCNNeuron,,,,,,,,,registration only,
-NPHebbNeuron,,,,,,,,,registration only,
-NPLTZoneNeuronMembrane,,,,,,,,,registration only,
-NPLTZoneSynNeuronMembrane,,,,,,,,,registration only,
-NPLifeNeuron,,,,,,,,,registration only,
+NNewSynTCNNeuron,,,,,,,,,source only,
+NPHebbNeuron,NPulseNeuron,1,0,2,2,NPulseLTZone,NPulseChannel,NPulseHebbSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator
+NPLTZoneNeuronMembrane,,,,,,,,,registry only,
+NPLTZoneSynNeuronMembrane,,,,,,,,,registry only,
+NPLifeNeuron,,,,,,,,,source only,
 NPNeuron,NPulseNeuron,1,0,2,2,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator
 NPNeuron1x4,NPulseNeuron,1,0,1,1,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
 NPNeuron4x1,NPulseNeuron,1,0,9,9,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator LTZone2 PNeuronPosCGenerator PNeuronNegCGenerator PMembrane PMembrane2 PMembrane3 PMembrane4 PMembrane5 PMembrane6 PMembrane7
 NPNeuron4x4,NPulseNeuron,4,0,4,4,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 Soma4 LTZone PosGenerator NegGenerator
-NPNeuronChannel,,,,,,,,,registration only,
-NPNeuronHebbLifeMembrane,,,,,,,,,registration only,
-NPNeuronHebbMembrane,,,,,,,,,registration only,
-NPNeuronMembrane,,,,,,,,,registration only,
-NPNeuronNegCGenerator,,,,,,,,,registration only,
-NPNeuronNegCGeneratorBio,,,,,,,,,registration only,
-NPNeuronPosCGenerator,,,,,,,,,registration only,
-NPNeuronPosCGeneratorBio,,,,,,,,,registration only,
-NPNeuronPosCGeneratorCable,,,,,,,,,registration only,
-NPNewNeuronMembrane,,,,,,,,,registration only,
-NPSynNeuronMembrane,,,,,,,,,registration only,
-NPulseChannelGrid,,,,,,,,,registration only,
-NPulseChannelIaFGrid,,,,,,,,,registration only,
-NPulseLTZoneIaFGrid,,,,,,,,,registration only,
+NPNeuronChannel,,,,,,,,,registry only,
+NPNeuronHebbLifeMembrane,,,,,,,,,source only,
+NPNeuronHebbMembrane,,,,,,,,,registry only,
+NPNeuronMembrane,,,,,,,,,registry only,
+NPNeuronNegCGenerator,,,,,,,,,registry only,
+NPNeuronNegCGeneratorBio,,,,,,,,,registry only,
+NPNeuronPosCGenerator,,,,,,,,,registry only,
+NPNeuronPosCGeneratorBio,,,,,,,,,registry only,
+NPNeuronPosCGeneratorCable,,,,,,,,,registry only,
+NPNewNeuronMembrane,,,,,,,,,registry only,
+NPSynNeuronMembrane,,,,,,,,,registry only,
+NPulseChannelGrid,,,,,,,,,registry only,
+NPulseChannelIaFGrid,,,,,,,,,registry only,
+NPulseChannelMidpoint,,,,,,,,,registry only,
+NPulseLTZoneIaFGrid,,,,,,,,,registry only,
+NPulseLTZoneMidpoint,,,,,,,,,registry only,
 NPulseNeuronCable,NPulseNeuron,1,0,1,0,NPulseLTZoneThreshold,NPulseChannelCable,NPulseSynapse,Build,Soma1 LTZone NegGenerator
 NPulseNeuronCableMulti,NPulseNeuron,1,0,1,0,NPulseLTZoneThreshold,NPulseChannelCable,NPulseSynapse,Build,Soma1 LTZone NegGenerator
 NPulseNeuronIaF,NPulseNeuron,1,0,1,0,NPulseLTZoneThreshold,NPulseChannelIaF,NPulseSynapse,Build,Soma1 LTZone
-NPulseNeuronIaFStdp,,,,,,,,,registration only,
-NPulseNeuronIzhikevich,,,,,,,,,registration only,
-NSAfferentNeuron,,,,,,,,,registration only,
-NSPDendriteLifeHebbNeuron,,,,,,,,,registration only,
-NSPHebbNeuron,,,,,,,,,registration only,
-NSPLifeHebbNeuron,,,,,,,,,registration only,
-NSPLifeNeuron,,,,,,,,,registration only,
-NSPMinNeuron,,,,,,,,,registration only,
+NPulseNeuronIaFStdp,NPulseNeuron,1,0,1,0,NPulseLTZoneThreshold,NPulseChannelIaF,NPulseSynapse,Build,Soma1 LTZone
+NPulseNeuronIzhikevich,NPulseNeuron,1,0,1,0,NPulseLTZoneThreshold,NPulseChannelIzhikevich,NPulseSynapseStdp,Build,Soma1 LTZone
+NPulseRestSource,,,,,,,,,registry only,
+NPulseSynapseMidpoint,,,,,,,,,registry only,
+NRenshowCell,NPulseNeuron,1,0,1,1,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSAfferentNeuron,NAfferentNeuron,0,0,1,1,NPulseLTZone,,,Build,LTZone NegGenerator PMembrane Receptor
+NSPDendriteLifeHebbNeuron,,,,,,,,,source only,
+NSPHebbNeuron,NPulseNeuron,1,0,1,1,NPulseLTZone,NPulseChannel,NPulseHebbSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPLifeHebbNeuron,,,,,,,,,source only,
+NSPLifeNeuron,,,,,,,,,source only,
+NSPMinNeuron,,,,,,,,,source only,
 NSPNeuron,NPulseNeuron,1,0,1,1,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
 NSPNeuronBio,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
 NSPNeuronBio2,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
 NSPNeuronGen,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
 NSPNeuronGenPreinh,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
-NSimpleAfferentNeuron,,,,,,,,,registration only,
-NSynLPNeuron,,,,,,,,,registration only,
-NSynSPNeuron,,,,,,,,,registration only,
-NSynTCNNeuron,,,,,,,,,registration only,
-NArticleNeuronN01,NArticleNeuron,0,0,0,0,,,,registration and N01 traces,
+NSPNeuronGenPreinh0_5,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh10_0,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh1_8,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh2_0,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh2_1,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh2_2,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh2_4,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh2_5,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh2_6,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh2_7,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh3_0,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh4_0,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh5_0,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSPNeuronGenPreinh6_0,NPulseNeuron,1,0,1,1,NPulseLTZoneThreshold,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSimpleAfferentNeuron,NAfferentNeuron,0,0,0,0,NPulseSimpleLTZone,,,Build,Receptor LTZone
+NSynLPNeuron,NPulseNeuron,3,0,3,3,NPulseLTZone,NPulseSynChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTZone PosGenerator NegGenerator
+NSynMotoneuron,NPulseNeuron,3,0,3,3,NPulseLTZone,NPulseSynChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 LTZone PosGenerator NegGenerator
+NSynRenshowCell,NPulseNeuron,1,0,1,1,NPulseLTZone,NPulseSynChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSynSPNeuron,NPulseNeuron,1,0,1,1,NPulseLTZone,NPulseSynChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NSynTCNNeuron,,,,,,,,,source only,
