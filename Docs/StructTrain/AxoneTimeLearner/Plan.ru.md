@@ -1,3 +1,7 @@
+## Обновление705: допуск отдельного output480 создан, Native ещё не запускался
+
+Metadata-only705 на.15 natural0/valid/allclosed/noforce создал один8GiB ticket для frozen480 Evaluation, сохранил прежние allocations/порог/inputs. Exact admission10120B опубликован в Bin/Configs/P8/actual-frozen-evaluation-v1; physicalb80e8011c93a9c3e8a2e3e0709b31c2d69cb1368eb1eb13540fd23749b9a369f, claim ещё не потреблён. Raw Attempts/p8-admission705. Нужны Git readback, original archive/runtime/resource qualification и отдельный однократный runner; scientific_dispatch_admitted=false. Подробности P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление704: принят frozen480 packet без нового исполнения модели
 
 На.15 metadata-only704 natural0/valid/allclosed/noforce проверил фактический reader645 и619files/89963285B, сохранил порог0.05032171885131835. Все прежние611packets50/100/200 побитово совпали;7negative controls rejected. Новый54097B480packet на266окон/2fresh imports опубликован в Bin/Configs/P8/postcal-evaluation-preparation-v1/span480-phase704.jsonl. Native/TrainCalTest/claims/reservations0. Следующее: отдельный output admission, runtime/parent archive/resource qualification и однократная frozen Evaluation; пока научный запуск480Test не допущен. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.

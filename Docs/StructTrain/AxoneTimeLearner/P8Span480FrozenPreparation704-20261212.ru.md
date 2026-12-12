@@ -36,3 +36,32 @@ output ticket с глобальным учётом диска, публикац�
 Native frozen Evaluation. После старта — exact binding, полный архив и
 независимое чтение всех266окон. Рабочие старые процессы/источники не меняются.
 ПолнаяP8/P7/цель остаются открытыми.
+
+## Закрыт допуск места705
+
+На .15 metadata-only705 завершился natural0/valid/allclosed/noforce за
+11.943764100084081 с. Producer Root2ef7b9d60d932130f7e7cd758a91bcc905842857,
+Bin4b6a26007f605e98692e8ce4536f32446c084ba4,
+creation134415152422045790→exit134415152541154473,
+Job07d9c04f-d38c-453d-ae35-ad9b0337bc89.
+
+Создан ровно один8GiB output ticket в p8-frozen-evaluation705-capacity-v1
+для p8-evaluation705-n15-span480-r01-seq-01. Учтены все прежние reserved+
+committed861625232561B; требуется938934643889B свободного места с новым
+резервом и64GiB headroom. Проверка прошла; прежние allocations/capabilities
+не менялись, невыделенные квоты не трактуются как OS reservation.
+
+Physical key b80e8011c93a9c3e8a2e3e0709b31c2d69cb1368eb1eb13540fd23749b9a369f
+получен по тому же правилу идентичности post-Cal Evaluation, что и у прежних
+оценок: исходные Train/Cal physical key, export fingerprints, точная запись
+исходной evaluation и неизменная политика трёх фаз. Claim не потреблён.
+Пять frozen input records и c1runtime проверены; Train/Cal/Native не исполнялись.
+
+Admission10120B/SHA7ee91e818e706501cd93c92acf57884c8d486bf224ed4237939b885f6cf68250
+публикуется точной копией в Bin/Configs/.../P8/actual-frozen-evaluation-v1/
+p8eval_span480_r01_same_o7_uniform_managed_seq-705.json. Raw metadata и
+исходный ticket сохранены в Root/Bin Attempts/p8-admission705 и серверном
+Reviews/p8-admission705-accepted-metadata-01. После нового Git readback,
+полной проверки исходного archive contract и фактических host/Job ресурсов
+нужен отдельный однократный runner; scientific_dispatch_admitted=false
+остаётся действительным до этой проверки. Новый480Test ещё не запускался.

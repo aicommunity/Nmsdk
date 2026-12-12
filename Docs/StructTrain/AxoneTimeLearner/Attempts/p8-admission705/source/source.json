@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_peer705_source",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/admit-span480-evaluation705.json",
+  "entry_record": {
+    "bytes": 9722,
+    "path": "C:\\Projects\\nmsdk-axone-control\\admit-span480-evaluation705.py",
+    "sha256": "5eec222f1a092c16d24dfdfd6f3c9dd7546dfa95c8a2be8405a6c71aa514d09e"
+  },
+  "schema_version": 1,
+  "files": [
+    {
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 9722,
+      "sha256": "5eec222f1a092c16d24dfdfd6f3c9dd7546dfa95c8a2be8405a6c71aa514d09e",
+      "name": "admit-span480-evaluation705.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer705/admit-span480-evaluation705.py"
+    },
+    {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "bin_commit": "4b6a26007f605e98692e8ce4536f32446c084ba4",
+  "root_commit": "2ef7b9d60d932130f7e7cd758a91bcc905842857",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 53360,
+      "sha256": "ab9aeebda4707be434ecfe2fe88c305764ec4dba93b330b7148cc7724c8f27e7",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 31463,
+      "sha256": "50f7b369414532d01b4d20836522c255f935b4901fc18d1dd7f8003fcc0cf36e",
+      "finite_named_files": 4,
+      "descendant_trees": 12,
+      "objects": 18,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ]
+}
