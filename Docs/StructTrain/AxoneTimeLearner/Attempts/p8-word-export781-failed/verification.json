@@ -1,0 +1,15 @@
+{
+  "complete": false,
+  "documents_opened": true,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\export-word781.py\", line 90, in worker\n    run=subprocess.run([str(helper),'-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',\n        str(OWN/'render-owned781.ps1'),str(process.pid),str(identity['creation_filetime']),str(hwnd),str(folder)],\n        timeout=105,capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 557, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 1223, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 1666, in _communicate\n    raise TimeoutExpired(self.args, orig_timeout)\nsubprocess.TimeoutExpired: Command '['C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\\\Projects\\\\nmsdk-axone-control\\\\p8-peer781-source-01\\\\render-owned781.ps1', '17156', '134415540272613161', '186975900', 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\p8-word781-sample-01']' timed out after 105 seconds\n",
+  "finished": true,
+  "models_executed": false,
+  "own_probe_force_closed": true,
+  "renderer_qualified": false,
+  "sample_docx": {
+    "bytes": 1650,
+    "sha256": "9bb8d0c146a084c39b88a3c5418fe0a3dc048717c2831085133c23823340c210"
+  },
+  "word_assigned_before_resume": true,
+  "word_job_all_processes_closed": true
+}
