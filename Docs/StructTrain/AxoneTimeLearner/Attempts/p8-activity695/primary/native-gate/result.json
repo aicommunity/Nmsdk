@@ -1,0 +1,49 @@
+{
+  "kind": "timelearner_native_test_gate_result",
+  "schema_version": 2,
+  "execution": "completed",
+  "validity": "valid",
+  "assertion_status": "passed",
+  "reason": "complete_declared_test_inventory",
+  "inventory": {
+    "expected": 1,
+    "observed": 1,
+    "failed_test_ids": [],
+    "assertion_status": "passed",
+    "sha256": "782df602b35d755080e1fa1798e0e58b9abeef8d8888ed9a1f04b209e00b466a"
+  },
+  "scientific_verdict": null,
+  "data_inputs": {
+    "descriptor": {
+      "kind": "timelearner_collector_required_files",
+      "schema_version": 1,
+      "roles": {
+        "input0": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity-archive-probe695-01\\inputs",
+          "relative_path": "runtime-case.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity-archive-probe695-01\\inputs\\runtime-case.json",
+          "staged_name": "P8_private_train_cal_case",
+          "bytes": 32840,
+          "sha256": "c66890a55f9dbb56a5045c64b369ee2559f3e32c349d1c8664119fab4c95ad6b",
+          "maximum_bytes": 67108864
+        },
+        "input1": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity-archive-probe695-01\\inputs",
+          "relative_path": "receiver-reference.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity-archive-probe695-01\\inputs\\receiver-reference.json",
+          "staged_name": "P8_receiver_reference",
+          "bytes": 1074213,
+          "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+          "maximum_bytes": 67108864
+        }
+      },
+      "kernel_closure_attested": false,
+      "test_success_attested": false,
+      "scientific_verdict": null
+    },
+    "source_bytes_unchanged": true,
+    "staged_bytes_unchanged": true,
+    "native_execution_attested": false,
+    "scientific_verdict": null
+  }
+}

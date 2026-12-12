@@ -1,3 +1,7 @@
+## Обновление695: реальный технический archive-probe закрыт
+
+Один pure-decoder Native на.15 завершился успешно с фактическими8GiB/32 owner и6GiB/16 Native Jobs, cooperative capture/44observed modules. Нейрон, обучение и научные claims не запускались. Добавлен отдельный диагностический профиль, не допускающий научного повышения; точная binding опубликована в Bin/Configs. Следующее: независимый полный terminal/capture/seal/quantity review695, затем publisher/reader и первыйactivity Native. Все20activity ещё не начинались; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
+
 ## Обновление693/694: wrapper проверен без запуска модели
 
 Inspect первой activity-пары на.15 пройден; написаны отдельная production обёртка и контракт закрытого activity-архива. Проверены7отказов binding schema и импорт sealer. Полный terminal/capture/publication/quantity/reader путь ещё требует квалификации; activity_archive_contract_qualified=false, productionNativeнеразрешён. Двадцать activity-условий не начинались. Старые процессы .8 подтверждены живыми с исходнымиFT; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
