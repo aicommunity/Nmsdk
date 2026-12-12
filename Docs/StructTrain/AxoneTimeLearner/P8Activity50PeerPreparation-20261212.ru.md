@@ -139,3 +139,7 @@ archive contract поддерживает только AQUA3060), его metadat
 qualification и bounded production wrapper для этой пары. До этого
 scientific_dispatch_admitted=false; новые50Native не запускаются.
 Полная activity20 остаётся2running/18notstarted; полнаяP8/P7/цель открыты.
+
+## Обновление717: MINIPC activity archive metadata qualification принята
+
+Actual717 Root f4c4d7facfc1ff4469e4568990a029f34b943464 / Bin ef6e5c943d99afa96fdbef1cb5795a0902f6e978 завершён code0/all_processes_closed/no descendants terminated. Два реальных RPC exchange716 прочитаны;10wire faults и6profile faults отвергнуты,8sealer dispatch tests пройдены. Статус существующего закрытого AQUA diagnostic archive695 побитово по JSON-значениям сохранён; numeric eligibility остаётся false. Native/models/claims/new reservations не создавались. Raw13 файлов плюс inventory/attributes сохранены в Attempts/p8-peer717-qualified Root/Bin, первичный snapshot — .15E Reviews/p8-peer717-qualified-01. Это НЕ квалификация полного закрытого научного MINIPC archive: terminal capture/publication/quantity/full reader остаются обязательными. Следующее: production wrappers original activity50 pair, fresh dispatch-role RPC before first claim; сохранить три RPC-документа в конечном архиве. Activity20 по-прежнему2running/18notstarted; fullP8/P7/цель открыты.
