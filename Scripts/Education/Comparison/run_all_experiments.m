@@ -13,6 +13,8 @@ if nargin==0
     run_all_experiments([],fullfile(base,'fixed1'),'Neuroinfo21Msk','^A_fixed$',[2000 4000 8000]);
     run_all_experiments([],fullfile(base,'paper2'),'Neuroinfo21Msk','^B_matrix$',[0 2000 4000 8000 16000 32000]);
     run_all_experiments([],fullfile(base,'legacy1'),'N02 .*/MultiSizeCells.mdl|N03 |MN_Renshow_system','^B_D[0-3]$|^B_T(150|600)$|^B_20_open$|^B_50$|^B_50_open$',0);
+    run_all_experiments([],fullfile(base,'n02tol'),'N02 .*/(FFCharacteristic|LongDendriteCells)','^A_tol$',0);
+    export_runs(fullfile(base,'n02tol'));
     export_runs(fullfile(base,'baseline1'),fullfile(base,'primary1'),fullfile(base,'fixed1'),fullfile(base,'paper2'),fullfile(base,'legacy1'));
     return
 end
@@ -95,6 +97,8 @@ for i=1:height(files)
             modes={'B_matrix'};
         elseif contains(rel,'Neuroinfo21Msk')
             modes={'A','A_fixed','B_ksi','B_average','B_ksi_average','B_subthreshold','B_gain'};
+        elseif startsWith(rel,'N02 ') && (startsWith(name,'FFCharacteristic') || startsWith(name,'LongDendriteCells'))
+            modes={'A','A_tol'};
         elseif strcmp(name,'MultiSizeCells') && startsWith(rel,'N02 ')
             modes={'A','A_fixed','B_D3','B_D2','B_D1','B_D0'};
         elseif strcmp(name,'PulseNeuronMembraneCapacityTest')
@@ -105,7 +109,7 @@ for i=1:height(files)
         for mode=modes
             if isempty(regexp(mode{1},selectMode,'once')), continue; end
             hz=0;
-            if ~strcmp(mode{1},'A')
+            if ~any(strcmp(mode{1},{'A','A_tol'}))
                 ix=find(strcmp({spec.batches.group},'Fig5'),1);
                 hz=reshape(spec.batches(ix).frequency_hz,1,[]);
                 if derived && ~isempty(selectRates)
@@ -178,7 +182,11 @@ for i=1:height(files)
                     end
                     if strcmp(mode{1},'B_subthreshold'),assert(size(changes,1)==8);end
                     if startsWith(mode{1},'B_'), assert(~isempty(changes),'No original masks matched the requested treatment.'); end
-                    result=runOne(in,blocks,name,changes,derived);
+                    if strcmp(mode{1},'A_tol')
+                        result=toleranceControl(in,blocks,name);
+                    else
+                        result=runOne(in,blocks,name,changes,derived);
+                    end
                     fprintf('EXPORTED %d signals\n',result.logsout.numElements);
                     save(fullfile(sub,'run.mat'),'result','changes','rate','mode','repetition','-v7.3');
                     logs=result.logsout;
@@ -205,6 +213,15 @@ for i=1:height(files)
     cd(dest);
 end
 assert(failed==0,'%d models failed. Inspect FAILED.txt.',failed);
+end
+function result=toleranceControl(in,blocks,name)
+% Change one solver setting on the private copy and restore it between runs.
+assert(strcmp(get_param(name,'Solver'),'ode45'));
+before=get_param(name,'RelTol');
+restore=onCleanup(@() set_param(name,'RelTol',before));
+set_param(name,'RelTol','1e-7');
+result=runOne(in,blocks,name,{},false);
+assert(str2double(result.solverSettings.RelTol)==1e-7);
 end
 function result=runOne(in,blocks,name,changes,derived)
 % R2023b restores SimulationInput changes before the post-simulation

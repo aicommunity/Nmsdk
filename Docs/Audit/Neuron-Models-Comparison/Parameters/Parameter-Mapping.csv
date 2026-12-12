@@ -3,7 +3,7 @@ Ns,1,1,NM (делитель),NumSomaMembraneParts,структура опыта
 Nd,0,1,связи,NumDendriteMembranePartsVec,структура опыта
 Nsyn,1,1,активные связи,NumExcitatorySynapses,структура опыта
 Mode,0,код,состояние реле,порог и вид канала,режим опыта
-ModelVariant,0,код,инициализация фильтра и N01 v0.1,выбор зоны и NPulseChannelV01,0 и 1 линейная цепочка. 2 ветвление N01
+ModelVariant,0,код,инициализация фильтра и связи N01 и N02,выбор зоны и связей между каналами,0 и 1 линейная цепочка. 2 ветвление N01 с нелинейным каналом. 3 ветвление N02
 Gain,1,1,Gain,1/Rs относительно номинала,0.3 только для рис. 5 CSNM
 UseAveragePotential,1,флаг,1/NM,UseAveragePotential,настройка серии
 SecretionTC,0.001,s,SecretionTC,SecretionTC,таблица и маска

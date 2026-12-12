@@ -46,7 +46,8 @@ if len(sys.argv)>2:
                     # recorded. The selected series are in baseline1 and legacy1.
                     if folder.name=='primary1' and path.relative_to(folder).parts[0]=='016':continue
                     z.write(path,path.relative_to(folder.parent).as_posix())
-            z.write(folder.with_suffix('.log'),folder.name+'.log')
+            log=folder.with_suffix('.log')
+            if log.is_file():z.write(log,folder.name+'.log')
 for f in base.glob('*.zip'):
     with zipfile.ZipFile(f) as z:assert z.testzip() is None
 a=base/'SHA256SUMS.txt'
