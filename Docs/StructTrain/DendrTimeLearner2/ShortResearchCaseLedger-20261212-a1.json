@@ -1,7 +1,7 @@
 {
   "kind": "dendr_timelearner2_short20k_proposed_case_ledger",
   "schema_version": 1,
-  "status": "proposed_not_executing",
+  "status": "accepted_execution_started",
   "old_goal_status": "paused",
   "maximum_campaign_wall_seconds": 172800,
   "stop_new_operations_after_seconds": 144000,
@@ -681,5 +681,6 @@
       "conditional_on": "model_frozen_before_Test_and_valid_Cal_threshold",
       "maximum_physical_windows": 266
     }
-  ]
+  ],
+  "execution_protocol": "ShortResearchExecution-20261212-a1.json"
 }
