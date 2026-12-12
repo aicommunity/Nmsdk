@@ -1,3 +1,7 @@
+## Обновление704: принят frozen480 packet без нового исполнения модели
+
+На.15 metadata-only704 natural0/valid/allclosed/noforce проверил фактический reader645 и619files/89963285B, сохранил порог0.05032171885131835. Все прежние611packets50/100/200 побитово совпали;7negative controls rejected. Новый54097B480packet на266окон/2fresh imports опубликован в Bin/Configs/P8/postcal-evaluation-preparation-v1/span480-phase704.jsonl. Native/TrainCalTest/claims/reservations0. Следующее: отдельный output admission, runtime/parent archive/resource qualification и однократная frozen Evaluation; пока научный запуск480Test не допущен. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление645/703: принят полный TrainCal480 и опубликован разбор FP25
 
 Исходный480мс Native589 на .8 и publisher590 закрылись natural0; reader645 принял все14Train/51Cal окна: Exact/3delay edits, Confirmed/threshold0.05032171885131835, полный seal/quantity/typed graph. Отдельный frozen Test/cold ещё требуется, повторного Train/Cal нет. Разбор703 четырёх сохранённых Evaluation525/527 окон завершился natural0; события и потенциал опубликованы PNG/SVG/PDF/CSV в OneDrive/2026-12-12-P8-span25-FP-analysis с проверкой11manifest files. Причина2FP не установлена. Technical raw сохранены в Root/Bin Attempts/p8-span480589-native-closed, p8-span480645 и p8-span25-fp703. Подробности P8Span480NativeClosed-20261212.ru.md и P8Span25FPDescriptive703-20261212.ru.md. ПолнаяP8/P7/цель открыты.

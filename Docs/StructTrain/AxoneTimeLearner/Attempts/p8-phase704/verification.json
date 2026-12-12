@@ -1,0 +1,126 @@
+{
+  "Cal_reexecuted": false,
+  "Native_executed": false,
+  "Train_reexecuted": false,
+  "complete": true,
+  "finished": true,
+  "first_claim_consumed": false,
+  "full_P8_accepted": false,
+  "independent_Test_executed": false,
+  "legacy_regression": [
+    {
+      "exact_original611_packet": true,
+      "packet_bytes": 54714,
+      "span_ms": 50
+    },
+    {
+      "exact_original611_packet": true,
+      "packet_bytes": 55603,
+      "span_ms": 100
+    },
+    {
+      "exact_original611_packet": true,
+      "packet_bytes": 55784,
+      "span_ms": 200
+    }
+  ],
+  "models_executed": false,
+  "negative_controls_rejected": [
+    "models_executed",
+    "native_cold_import_performed",
+    "threshold_selected_by_this_reader",
+    "producer_root",
+    "quantity_settled",
+    "reader_proof",
+    "reader_owner"
+  ],
+  "new_reservations_created": false,
+  "prepared": {
+    "Train_reexecuted": false,
+    "accepted_Cal_outcomes": [
+      {
+        "candidate_projection_read": true,
+        "characterization_proposal_independently_recomputed": true,
+        "confirmation_projection_read": true,
+        "proposal_sha256": "81d69247fa7fb59afc35fcd3b588be9451144cd4c11df77272e067f6d68dbc1e",
+        "receiver_id": "R01",
+        "state": "Confirmed",
+        "threshold": 0.05032171885131835
+      }
+    ],
+    "archive_contract_revalidation_still_required": true,
+    "case_id": "p8s_span480_r01_same_o7_uniform_managed_seq",
+    "entire_pinned_inventory_bytes": 89963285,
+    "entire_pinned_inventory_files": 619,
+    "expected_fresh_imports": 2,
+    "expected_windows": 266,
+    "frozen_inputs": {
+      "evaluation-freeze.json": {
+        "bytes": 1075,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal583-n14-span480-r01-seq-01\\native-gate\\native\\P8ScientificTrainCal\\evaluation-freeze.json",
+        "sha256": "a35eddba35c3d31aecc33aa7feaa1845a177da5a008ce118156b56ba9f900a03"
+      },
+      "export-manifest.json": {
+        "bytes": 1706,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal583-n14-span480-r01-seq-01\\native-gate\\native\\P8ScientificTrainCal\\export-manifest.json",
+        "sha256": "ef59a44dffa749f55a7b9e49349a9eede28d7b1f1e43efb059a573f70c50336f"
+      },
+      "frozen-archive.json.zlib": {
+        "bytes": 85287,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal583-n14-span480-r01-seq-01\\native-gate\\native\\P8ScientificTrainCal\\frozen-archive.json.zlib",
+        "sha256": "bec7918df96f1d721957c58b35f32f44649e917bc094a8c402a6f9b05add0bed"
+      },
+      "frozen-calibration-report.json.zlib": {
+        "bytes": 22933,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal583-n14-span480-r01-seq-01\\native-gate\\native\\P8ScientificTrainCal\\frozen-calibration-report.json.zlib",
+        "sha256": "a977ca94b790e61b643a91d18195f9145f3fcece25b7088391e28a261c01c874"
+      }
+    },
+    "full_P8_accepted": false,
+    "new_claims_created": false,
+    "new_reservations_created": false,
+    "original_primary": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal583-n14-span480-r01-seq-01",
+    "packet": {
+      "bytes": 54097,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-span480-phase704-preparation-01\\evaluation-phase-packet.jsonl",
+      "sha256": "a34f679eca2f7d4c30d19916fb95b130f1aba775ec6e267089717623992387d5"
+    },
+    "phase_requests": 3,
+    "pointer": {
+      "bytes": 1401,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal583-n14-span480-r01-seq-01\\pointer.archive.json",
+      "sha256": "e744610aaccf20d0fa505e711398ca33710fa706e364568e2e721009c7a29c95"
+    },
+    "reader_execution_contract": "actual_Git_pinned645_model_free_source_and_terminal_semantics",
+    "reader_proof": {
+      "bytes": 3443,
+      "sha256": "92ac29a3402c149ef76f8b527d38a0cade942780ccaca206d9aa224bc23366a3"
+    },
+    "runtime_admission_attested": false,
+    "scientific_evaluation_executed": false,
+    "scope": {
+      "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "attempt_relative": "NativeChecks/p8-traincal583-n14-span480-r01-seq-01",
+      "case_id": "p8s_span480_r01_same_o7_uniform_managed_seq",
+      "pointer_relative": "Seals/p8-traincal583-n14-span480-r01-seq-01/pointer.archive.json",
+      "reader_bin": "e8983a4cfb223cefcd8dff4aced57f590f42558e",
+      "reader_owner": {
+        "bytes": 839,
+        "sha256": "a5b9aa276e67cb53221f39dfd2ee57bb792cc3adcf4e2144f103ad0141855d82"
+      },
+      "reader_owner_relative": "Reviews/p8-span480645-accepted-metadata-01/owner.json",
+      "reader_proof": {
+        "bytes": 3443,
+        "sha256": "92ac29a3402c149ef76f8b527d38a0cade942780ccaca206d9aa224bc23366a3"
+      },
+      "reader_root": "5c749eb511ed75542c4e070a4b4ef0bb9f3afdb8",
+      "review_relative": "Reviews/p8-whole-span480-TrainCal645-reading-01",
+      "span_ms": 480,
+      "volume_serial": "CC129017"
+    },
+    "span_ms": 480
+  },
+  "producer_bin": "d4541ad4e4a8c0dc434f3c81b630774516ee7613",
+  "producer_root": "c2d45e5c9ada6b0711b5fbb5f08e7aac04114ea6",
+  "scientific_dispatch_admitted": false
+}
