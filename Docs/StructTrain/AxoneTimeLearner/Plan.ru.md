@@ -1,3 +1,7 @@
+## Обновление693/694: wrapper проверен без запуска модели
+
+Inspect первой activity-пары на.15 пройден; написаны отдельная production обёртка и контракт закрытого activity-архива. Проверены7отказов binding schema и импорт sealer. Полный terminal/capture/publication/quantity/reader путь ещё требует квалификации; activity_archive_contract_qualified=false, productionNativeнеразрешён. Двадцать activity-условий не начинались. Старые процессы .8 подтверждены живыми с исходнымиFT; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
+
 ## Обновление692: опубликованные activity-допуски проверены на сервере
 
 Независимый readback692 подтвердил69 исходных metadata files, все20 точных runtime-конфигов Git,20 действительных tickets и отсутствие claims;3искажения admission отвергнуты. Билеты/модели не создавались. Следующее: production wrapper и закрытый archive contract/publisher до первогоactivity Native. Два R2Native681 продолжаются; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
