@@ -177,3 +177,22 @@ files37404B сохранены отдельно и как Attempts/p8-conduction
 axone_P8_passive_conduction_D1_case не повышает diagnostic до fullTrain.
 Эти новые reader/archive исходники ещё не квалифицированы исполнением;
 они не меняют действующие Own740, runtime или исходный739/741ticket.
+
+## Исходник полного читателя742
+
+742 удерживает handle именно worker7748 и ждёт исходного owner receipt,
+не создавая моделей. После полного закрытия копирует все primary/controller
+файлы,5исходников740 и20runtime assets, проверяет новый архивный контракт
+и9искажений реальных metadata, seal/verify и учёт того же741ticket.
+Неизменяемые19reader modules607 загружаются до научных импортов.
+
+Далее читаются оба полных train0:450015dense scalars и210007feedback
+scalars сравниваются по binary64 без epsilon. Отдельная1ULP-подмена ровно
+одного значения в памяти читателя проверяет чувствительность, не меняя
+первичку. Сопоставляются исходный case, события, initial fingerprints и
+намеренная остановка после reference без learning/edit journal. Каждый
+intermediate scalar читается с проверкой tick/time/source против common
+trace. Все события сохраняются, count-changing sites — описательный
+результат, causal_localization_attested остаётся false. При несовпадении
+с baseline промежуточные трассы не объявляются объяснением исходного отказа.
+До серверной проверки742 — исходник; вся P8/P7/цель остаются открытыми.
