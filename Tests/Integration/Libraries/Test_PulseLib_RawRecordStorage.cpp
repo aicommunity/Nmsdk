@@ -125,6 +125,7 @@ TEST(NativeCompositePrimaryBlob,TransportComparisonRequiresOriginalDigestAndPlai
     const auto sha=QString::fromLatin1(QCryptographicHash::hash(raw,QCryptographicHash::Sha256).toHex());
     const auto archive=[&](QJsonObject blob) {
         QJsonObject value{{"kind","timelearner_composite_measurement_archive"},{"schema_version",2},
+            {"source_origin",QString(64,QLatin1Char('a'))},{"owner_family_binding",QString(64,QLatin1Char('b'))},
             {"primary_blobs",QJsonObject{{sha,blob}}},{"retained_record_metadata","exact"}};
         value["artifact_document_sha256"]=NmsdkTools::CanonicalModelDataSha256(value);return value;
     };
@@ -137,4 +138,24 @@ TEST(NativeCompositePrimaryBlob,TransportComparisonRequiresOriginalDigestAndPlai
     EXPECT_THROW(NmsdkTests::CompositePrimaryComparisonView(mutated),std::invalid_argument);
     mutated.remove("artifact_document_sha256");mutated["artifact_document_sha256"]=NmsdkTools::CanonicalModelDataSha256(mutated);
     EXPECT_NE(NmsdkTests::CompositePrimaryComparisonView(compressed),NmsdkTests::CompositePrimaryComparisonView(mutated));
+    const auto ledger=[&](const QJsonObject& input) {
+        QJsonObject value{{"kind","timelearner_candidate_window_recovery_ledger"},{"schema_version",1},
+            {"source_origin",input["source_origin"]},{"owner_family_binding",input["owner_family_binding"]},
+            {"measurement_archive_document_id",input["artifact_document_sha256"]},{"producer_log_intact",true},
+            {"independent_delivery_completeness_verified",false},{"deliveries",QJsonArray{QJsonObject{{"retained_evidence","original"}}}}};
+        value["sha256"]=NmsdkTools::CanonicalModelDataSha256(value);return value;
+    };
+    const auto plainLedger=ledger(legacy),compressedLedger=ledger(compressed);
+    EXPECT_NE(plainLedger,compressedLedger);
+    EXPECT_EQ(NmsdkTests::RecoveryLedgerComparisonView(plainLedger,legacy),
+        NmsdkTests::RecoveryLedgerComparisonView(compressedLedger,compressed));
+    EXPECT_THROW(NmsdkTests::RecoveryLedgerComparisonView(plainLedger,compressed),std::invalid_argument);
+    auto changed=compressedLedger;changed["deliveries"]=QJsonArray{QJsonObject{{"retained_evidence","changed"}}};
+    EXPECT_THROW(NmsdkTests::RecoveryLedgerComparisonView(changed,compressed),std::invalid_argument);
+    changed.remove("sha256");changed["sha256"]=NmsdkTools::CanonicalModelDataSha256(changed);
+    EXPECT_NE(NmsdkTests::RecoveryLedgerComparisonView(compressedLedger,compressed),
+        NmsdkTests::RecoveryLedgerComparisonView(changed,compressed));
+    changed=compressedLedger;changed["source_origin"]=QString(64,QLatin1Char('c'));changed.remove("sha256");
+    changed["sha256"]=NmsdkTools::CanonicalModelDataSha256(changed);
+    EXPECT_THROW(NmsdkTests::RecoveryLedgerComparisonView(changed,compressed),std::invalid_argument);
 }

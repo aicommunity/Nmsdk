@@ -57,10 +57,31 @@ inline QJsonObject CompositePrimaryComparisonView(QJsonObject archive)
     archive["primary_blobs"]=checked;return archive;
 }
 
-// Controller state, certificates, references, dataset snapshots and provenance
-// remain exact. Physical storage images use the contract above; lossless CSV
-// transports use verified plaintext identity. Original package/archive integrity
-// digests are checked before either test-only projection.
+// The ledger binds an artifact document, so a lossless change of primary
+// transport also changes its own digest and the physical metadata's reference
+// to it. Verify all original bindings before comparing the same deliveries.
+// This view omits the ledger signature and is never a portable ledger/proof.
+inline QJsonObject RecoveryLedgerComparisonView(QJsonObject ledger,const QJsonObject& archive)
+{
+    const auto checkedArchive=CompositePrimaryComparisonView(archive);
+    const auto digest=ledger.take("sha256");
+    if(!digest.isString() || digest.toString()!=NmsdkTools::CanonicalModelDataSha256(ledger) ||
+       ledger.size()!=8 || ledger["kind"]!=QJsonValue("timelearner_candidate_window_recovery_ledger") ||
+       ledger["schema_version"]!=QJsonValue(1) || ledger["producer_log_intact"]!=QJsonValue(true) ||
+       ledger["independent_delivery_completeness_verified"]!=QJsonValue(false) || !ledger["deliveries"].isArray() ||
+       !ledger["source_origin"].isString() || !ledger["owner_family_binding"].isString() ||
+       ledger["source_origin"]!=archive["source_origin"] ||
+       ledger["owner_family_binding"]!=archive["owner_family_binding"] ||
+       ledger["measurement_archive_document_id"]!=archive["artifact_document_sha256"])
+        throw std::invalid_argument("recovery_ledger_comparison_digest_or_archive_binding");
+    ledger["measurement_archive_document_id"]=NmsdkTools::CanonicalModelDataSha256(checkedArchive);
+    return ledger;
+}
+
+// Controller state, certificates, references, dataset snapshots and delivery
+// evidence remain exact. Only checked identities derived from the lossless
+// primary transport are projected along with the physical storage images.
+// Original package/archive/ledger digests and their joins are checked first.
 inline QJsonObject LearnedStateComparisonView(QJsonObject package)
 {
     const auto digest = package.take("sha256");
@@ -71,7 +92,17 @@ inline QJsonObject LearnedStateComparisonView(QJsonObject package)
        package["dynamic_checkpoint"] != QJsonValue(false) || !package["neuron"].isObject() ||
        (version == 7 && !package["recovery_ledger"].isObject()))
         throw std::invalid_argument("learned_state_comparison_schema");
-    package["neuron"] = PhysicalArchiveComparisonView(package["neuron"].toObject());
+    auto neuron=PhysicalArchiveComparisonView(package["neuron"].toObject());
+    if(version==7) {
+        const auto originalLedger=package["recovery_ledger"].toObject();
+        const auto ledger=RecoveryLedgerComparisonView(originalLedger,package["measurement_archive"].toObject());
+        auto metadata=neuron["metadata"].toObject();
+        if(metadata["recovery_ledger_sha256"]!=originalLedger["sha256"])
+            throw std::invalid_argument("learned_state_comparison_metadata_ledger_binding");
+        metadata["recovery_ledger_sha256"]=NmsdkTools::CanonicalModelDataSha256(ledger);
+        neuron["metadata"]=metadata;package["recovery_ledger"]=ledger;
+    }
+    package["neuron"] = neuron;
     package["measurement_archive"] = CompositePrimaryComparisonView(package["measurement_archive"].toObject());
     return package;
 }

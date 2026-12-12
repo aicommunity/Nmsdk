@@ -5153,7 +5153,10 @@ template<class Owner> void RecordedRecoveryRoundtrip() {
         start=Wall();exported=f.owner->ExportNativeLearnedState(implementation);exportSeconds=Wall()-start;
         EXPECT_EQ(NmsdkTests::LearnedStateComparisonView(exported),NmsdkTests::LearnedStateComparisonView(source));
         start=Wall();summary=EncodeNativeTrainingState(service,f.Revision(),f.owner->ReadNativeParameters());summarySeconds=Wall()-start;
-        EXPECT_EQ(summary["schema_version"],QJsonValue(8));EXPECT_EQ(summary["recovery_ledger"],source["recovery_ledger"]);
+        EXPECT_EQ(summary["schema_version"],QJsonValue(8));
+        EXPECT_EQ(summary["recovery_ledger"],exported["recovery_ledger"]);
+        EXPECT_EQ(NmsdkTests::RecoveryLedgerComparisonView(summary["recovery_ledger"].toObject(),exported["measurement_archive"].toObject()),
+            NmsdkTests::RecoveryLedgerComparisonView(source["recovery_ledger"].toObject(),source["measurement_archive"].toObject()));
         EXPECT_EQ(summary["search_history_retained"],QJsonValue(false));EXPECT_EQ(summary["contains_controller_checkpoint"],QJsonValue(false));
         before=RecoveryBoundaryResponse(f);EXPECT_EQ(f.Revision(),source["model_revision"].toString().toStdString());
     }
