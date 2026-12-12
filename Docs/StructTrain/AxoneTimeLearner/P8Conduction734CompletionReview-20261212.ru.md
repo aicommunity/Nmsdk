@@ -92,3 +92,15 @@ backend fd6950fa, явной исходной compiled fixture686 и одним 
 smoke. Guard180s/512MiB/4processes, заявленный Native wall3600s, outer2GiB16/1800s.
 Нейронная модель/Train/Cal/Test/научныеclaims не допускаются. После737 нужны
 независимое чтение фактических loaded modules и отдельный допуск D1.
+
+## Закрытый pure-decoder737
+
+737 завершился natural0/valid/allclosed/noforce за112.5163s; worker18020,
+creation134415278965474998, exit134415280089917742. Единственный decoder
+Native11836 также natural0, creation134415279541639974,
+exit134415279557641312, captured45loaded modules. Нейронная модель не
+исполнялась. Runtime817c45f293d1627be17c6b7eeacaa7da3c3c43e88dd55f93ca7332e6bd4e6e7e,
+manifest21045B/bd8dd88038e1e6892acf50e88234796a2ccf8a42c9adcb70fee085e2ced7b2a1.
+34raw files108677B сохранены отдельно и опубликованы как p8-closed737.
+Следующий738 независимо читает эти фактические исполнения, kernel budgets,
+assets, mappings, source closures и provenance. Допуск D1 ещё не выдан.
