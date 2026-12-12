@@ -104,3 +104,22 @@ manifest21045B/bd8dd88038e1e6892acf50e88234796a2ccf8a42c9adcb70fee085e2ced7b2a1.
 34raw files108677B сохранены отдельно и опубликованы как p8-closed737.
 Следующий738 независимо читает эти фактические исполнения, kernel budgets,
 assets, mappings, source closures и provenance. Допуск D1 ещё не выдан.
+
+## Принятие738 и исходник допуска739
+
+738 завершился natural0/valid/allclosed/noforce за35.8022s: worker18040,
+creation134415282146937616, exit134415282504260911. Независимо подтверждены
+20assets/45loaded modules/2797protected inputs, исходная compiled fixture
+и SDK fd6950fa; numerical_equivalence=false. Raw16files36040B сохранены
+как Attempts/p8-admission738, с runtime817c45f2...; новых Native не было.
+
+739 готовит новый диагностический D1 admission/1GiB quantity ticket,
+но не потребляет claim и не запускает модель. Оригинальные50мс teacher
+plastic case39985B/09bfa6ae... и receiver1074213B/577c04fa... сохраняются
+точно; добавляется только отдельный diagnostic-control input.
+Выходы diagnostic-inputs/control должны быть опубликованы в Bin/Configs
+до модели. Первая реальная D1 попытка получает собственную физическую
+identity и namespace P8ConductionPassiveDiagnostics, не исходный600/601claim.
+Полный original archive проверяется до и после admission. Дальше нужны
+проверка сгенерированного допуска, однократное окно740 и полный независимый
+450015scalar bitcomparison перед локализацией дополнительных событий.
