@@ -67,6 +67,7 @@ for label,rev in [('base','f0d6078d0a'),('parallel','d27ba4c565'),('current','29
     text+=body(thr,k)+'\n'
  text+=body(ctl,'void UEngineControl::PauseChannel(')+'\n'+main
  d=lab/label
+ d.mkdir(parents=True,exist_ok=True)
  (d/'pause.cpp').write_text(text,encoding='utf8')
  if 'build' in sys.argv:sp.run(['cl','/nologo','/EHsc','/utf-8','/std:c++20','pause.cpp'],cwd=d,check=True)
  if 'run' in sys.argv:print(label,sp.check_output([d/'pause.exe']).decode().strip())
