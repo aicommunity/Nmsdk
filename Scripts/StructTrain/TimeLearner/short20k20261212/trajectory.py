@@ -79,11 +79,28 @@ def extract():
                          current_peak=peak_record(measured),anchor_peak=peak_record(anchor)))
     assert audit['summary_consistent'] and audit['candidates_recomputed']==len(rows)
     event = terminal['terminal_event'] or {}
+    assert history['trained_inputs']==summary['actual_parameters']
+    assert history['model_revision']==summary['actual_model_revision']
+    assert history['model_epoch']==summary['model_epoch']
+    if event:
+        assert history['trained_inputs']==event['search_terminal_parameters']
+        assert history['model_revision']==event['search_terminal_revision']
+    at_stop = []
+    for record in archive['records']:
+        logical = record['logical_request']
+        if record['purpose']!='search' or logical['model_epoch']!=history['model_epoch']:
+            continue
+        assert logical['base_model_revision']==history['model_revision']
+        at_stop.append(dict(trial_id=logical['trial_id'],input_index=logical['input_index'],
+                            group=record['group_id'],consumed=record['consumed'],
+                            measured=record['measurement'] is not None, windows=len(record['raw_trials'])))
+
     def scalars(obj):
         return {k:v for k,v in obj.items() if isinstance(v,(str,float,int,bool))}
     return dict(job=job,root=str(root),source=item,package_sha256=package['sha256'],tolerances=tol,
                 initial_revision=result['initial_model_revision'],actual_revision=package['model_revision'],
                 transcript_revision=history['model_revision'],terminal=scalars(event),selected=scalars(event.get('selected') or {}),
+                search_stop_parameters=history['trained_inputs'],search_stop_groups=at_stop,
                 accepted=summary['accepted_parameters'],actual=terminal['parameters'],candidates=rows,
                 rejections=summary['rejections'],controller_replayed=False,new_model_windows=0)
 
