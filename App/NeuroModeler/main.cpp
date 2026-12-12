@@ -31,6 +31,9 @@
 #include "../../../Rdk/GUI/Qt/UGuiModelSnapshot.h"
 #include "../../../Rdk/GUI/Qt/Plot/WatchDebug.h"
 
+#ifdef NMSDK_EDUCATION_TEST
+#include "../../Scripts/Education/Capture.h"
+#endif
 QProgressDialog* d(NULL);
 std::atomic<bool> g_cancelRequested(false);
 
@@ -465,5 +468,8 @@ int main(int argc, char *argv[])
     d->hide();
     delete d;
     d=NULL;
+#ifdef NMSDK_EDUCATION_TEST
+    EducationTest::capture(AppCore.application, w);
+#endif
     return a.exec();
 }
