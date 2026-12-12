@@ -10,7 +10,11 @@ W=Path(__file__).parent;R=W.parent.parent/'nmsdk';source=R/'Docs/StructTrain/Den
 doc=Document();section=doc.sections[0];section.page_width=Mm(210);section.page_height=Mm(297);section.left_margin=Mm(30);section.right_margin=Mm(15);section.top_margin=section.bottom_margin=Mm(20);section.different_first_page_header_footer=True
 for name in ('Normal','Title','Heading 1','Heading 2','Caption','Footer'):
  style=doc.styles[name];style.font.name='Times New Roman';style.font.size=Pt(14);style.font.color.rgb=RGBColor(0,0,0)
- for attr in ('ascii','hAnsi','eastAsia','cs'):style.element.get_or_add_rPr().get_or_add_rFonts().set(qn('w:'+attr),'Times New Roman')
+ fonts=style.element.get_or_add_rPr().get_or_add_rFonts()
+ for attr in ('asciiTheme','hAnsiTheme','eastAsiaTheme','cstheme'):
+  if qn('w:'+attr) in fonts.attrib:del fonts.attrib[qn('w:'+attr)]
+ for attr in ('ascii','hAnsi','eastAsia','cs'):fonts.set(qn('w:'+attr),'Times New Roman')
+ for border in style.element.xpath('./w:pPr/w:pBdr'):border.getparent().remove(border)
  style.paragraph_format.line_spacing=1.5;style.paragraph_format.space_after=Pt(0)
 normal=doc.styles['Normal'].paragraph_format;normal.first_line_indent=Mm(12.5);normal.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
 doc.styles['Heading 1'].paragraph_format.page_break_before=True;doc.styles['Heading 1'].paragraph_format.first_line_indent=Mm(0);doc.styles['Heading 1'].paragraph_format.keep_with_next=True
@@ -35,7 +39,7 @@ while i<len(lines):
   for index,values in enumerate(rows):
    cells=table.add_row().cells
    for col,(cell,value) in enumerate(zip(cells,values)):
-    cell.width=Mm(widths[col]);cell.text=value
+    cell.width=Mm(widths[col]);cell.text='—' if value=='не определено' else value
     for p in cell.paragraphs:
      p.paragraph_format.first_line_indent=Mm(0);p.paragraph_format.line_spacing=1.0;p.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.LEFT
      for run in p.runs:run.font.size=Pt(12);run.bold=index==0
@@ -44,6 +48,7 @@ while i<len(lines):
  paragraph=[line];i+=1
  while i<len(lines) and lines[i].strip() and not lines[i].startswith(('## ','|')) and not re.match(r'^\d+\. ',lines[i]):paragraph.append(lines[i].strip());i+=1
  text=' '.join(paragraph);p=doc.add_paragraph(text)
+ if re.match(r'^\d+\. ',text):p.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.LEFT
  if text.startswith('Таблица '):p.paragraph_format.first_line_indent=Mm(0);p.paragraph_format.keep_with_next=True
 doc.core_properties.title='Дендритное обучение: короткое исследование';doc.core_properties.subject='Рабочая редакция; не окончательный отчёт';doc.core_properties.author=''
 target=out/'DendrTimeLearner2-ShortResearch-working-20261212.docx';doc.save(target)
