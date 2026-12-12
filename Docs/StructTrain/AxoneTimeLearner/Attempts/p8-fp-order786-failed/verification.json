@@ -1,0 +1,10 @@
+{
+  "Native_executed": false,
+  "causal_mechanism_established": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\fp-ranks786.py\", line 24, in worker\n    support.need((controller/name).read_bytes()==ctx.blob(ctx.receiver/'Bin',own['bin_commit'],RAW+name),'exact_closed752_'+name)\n                                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer786-source-01\\p8_peer_control_support.py\", line 76, in blob\n    def blob(self,repo,commit,path):return self.command('-C',str(repo),'show',commit+':'+path)\n                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer786-source-01\\p8_peer_control_support.py\", line 74, in command\n    need(done.returncode==0,'actual_git_read_or_private_import');return done.stdout\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer786-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_actual_git_read_or_private_import\n",
+  "finished": true,
+  "models_executed": false,
+  "original752_outputs_modified": false,
+  "threshold_changed": false
+}
