@@ -1,0 +1,57 @@
+{
+  "all_compact_outputs_verified_on_both_storages": true,
+  "all_completed_postrestore_audits_equal_to_originals": true,
+  "all_independent_training_audits_equal_to_originals": true,
+  "cases": 59,
+  "controls_clean": true,
+  "evidence": {
+    "query-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 4148,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/53/535a17604e361e114ea105329760c6ad874bc3405a89f27169c830763b9e40d0",
+      "schema_version": 3,
+      "sha256": "535a17604e361e114ea105329760c6ad874bc3405a89f27169c830763b9e40d0",
+      "study_id": "dendr-timelearner2"
+    },
+    "readback": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 118015,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/eb/eb9da7f569e2f9aae07c5e57ca8927fef46da3cf542482c01524b406e2b725bc",
+      "schema_version": 3,
+      "sha256": "eb9da7f569e2f9aae07c5e57ca8927fef46da3cf542482c01524b406e2b725bc",
+      "study_id": "dendr-timelearner2"
+    },
+    "retainer-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 13593,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/41/4136e807825d7de682ca75d291d2b5dccfaf092cb1a8802ada4547a936eae88e",
+      "schema_version": 3,
+      "sha256": "4136e807825d7de682ca75d291d2b5dccfaf092cb1a8802ada4547a936eae88e",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "final_windows": 0,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_incremental_2k_independent_audit_batch_result",
+  "lease_states": {
+    "main": "released",
+    "primary": "released"
+  },
+  "native_training_outcomes": {
+    "invalid_observation": 59
+  },
+  "new_Native_model_calls": 0,
+  "new_scientific_presentations": 0,
+  "original_Native_ownership_freshly_reattested": false,
+  "postrestore_cases": 0,
+  "remaining_large_or_20k_sources": 33,
+  "schema_version": 1,
+  "source_expanded_bytes": 1044592270,
+  "source_unchanged": true,
+  "study_converged_cases": 0,
+  "training_frames": 1062354,
+  "training_windows": 354
+}
