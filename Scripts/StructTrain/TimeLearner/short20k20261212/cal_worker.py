@@ -8,6 +8,7 @@ try:
  e.begin();started=time.monotonic();origin=time.time();assert time.time()+7200<e.q['technical_deadline_unix']
  assert e.q['Main_memory_bytes']==12*G and e.q['Native_memory_bytes']==8*G
  e.deadline=min(e.deadline,started+6600)
+ write(e.o/'case-start.json',dict(started_unix=origin,whole_case_deadline_unix=origin+7200,maximum_windows=51,archive_reserve_seconds=600))
  from Scripts.StructTrain.TimeLearner.native_evidence import load
  from Scripts.StructTrain.TimeLearner.runtime import file_record,source_closure
  from Scripts.StructTrain.TimeLearner.native_cli import inspect_native_cli
@@ -22,7 +23,7 @@ try:
  source_execution=load(source_native/'execution.json');assert source['model_revision']==previous['actual_model_revision'] and source['source_boundary']['sha256']==previous['source_state_sha256'] and source_execution['physical_roundtrip_verified']
  before_source=file_record(source_native/'model.json');corpus=read(e.c/'corpus.json');assert source['configuration']['model']['frequency_hz']==corpus['frequency_hz']==20000
  assert hashlib.sha256((e.c/'source-archive-verified.json').read_bytes()).hexdigest()==e.q['files']['source-archive-verified.json']
- archived=read(e.c/'source-archive-verified.json');assert archived['source_job']==e.q['source_Train_job'] and archived['replica_verified'] and archived['source_namespace_unchanged']
+ archived=read(e.c/'source-archive-verified.json');assert archived['source_job']==e.q['source_Train_job'] and archived['replica_verified'] and archived['source_namespace_unchanged'] and archived['archive_within_original_case_budget']
  cli=inspect_native_cli(e.manifest,['physical-model-export','physical-model-evaluate'],require_file_source=True);write(e.o/'cli.json',cli)
  write(e.o/'recording-policy.json',dict(format='existing_legacy_physical_file_source',reason='Checked file-source composition with generic recording envelope is not supported; retain complete unchanged physical job and every sample',skip=False,average=False))
  def native(label,job,operation):

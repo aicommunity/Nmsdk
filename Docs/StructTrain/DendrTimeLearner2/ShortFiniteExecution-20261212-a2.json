@@ -1,0 +1,406 @@
+{
+  "Cal_window_limit": 51,
+  "Native_calls_by_supervisors": 0,
+  "Test_window_limit": 266,
+  "Train_window_limit": 512,
+  "actors": [
+    {
+      "job": "short20k-search-queue-20261212-a2",
+      "launch": {
+        "Native_calls": 0,
+        "handle": {
+          "ActiveState": "active",
+          "InvocationID": "5d39e41293474f58ae07e0620396b0a0",
+          "MainPID": "1699052"
+        },
+        "job": "short20k-search-queue-20261212-a2"
+      },
+      "request": {
+        "allowed_cases": [
+          "short20k-search-classic-f-20261212-a1",
+          "short20k-search-classic-f1-20261212-a1",
+          "short20k-search-classic-f5-20261212-a1",
+          "short20k-search-branch-f-20261212-a1",
+          "short20k-search-branch-f1-20261212-a1",
+          "short20k-search-branch-f5-20261212-a1"
+        ],
+        "archive_bridge_id": "short20k-search-archive-bridge-20261212-a2",
+        "automatic_retry": false,
+        "job_id": "short20k-search-queue-20261212-a2",
+        "kind": "dendr_timelearner2_short20k_finite_management_queue",
+        "maximum_scientific_Train_cases": 6,
+        "reference_controllers": [
+          "short20k-reference-screen-b1-20261212-a4",
+          "short20k-reference-screen-b2-20261212-a4"
+        ],
+        "schema_version": 1,
+        "stop_new_operations_unix": 1797207771,
+        "worker_sha256": "f77834547c629c006770ec73aec6ee238c5d0732e96574897912f08c4d67fe46"
+      },
+      "request_sha256": "bc67f2d23eea88cf0ed76306cb8c695fcc85efa909d8ab8be00911e5504fb942"
+    },
+    {
+      "job": "short20k-search-archive-bridge-20261212-a2",
+      "launch": {
+        "Native_calls": 0,
+        "handle": {
+          "ActiveState": "active",
+          "InvocationID": "42deef41773945b7bea78c8ff29b6dc9",
+          "MainPID": "2574048"
+        },
+        "job": "short20k-search-archive-bridge-20261212-a2"
+      },
+      "request": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "automatic_retry": false,
+        "job_id": "short20k-search-archive-bridge-20261212-a2",
+        "kind": "dendr_timelearner2_short20k_finite_management_queue",
+        "maximum_scientific_Train_cases": 6,
+        "primary_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+        "queue_id": "short20k-search-queue-20261212-a2",
+        "replica_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+        "request_ids": [
+          "reference-tail",
+          "short20k-search-classic-f-20261212-a1",
+          "short20k-search-classic-f1-20261212-a1",
+          "short20k-search-classic-f5-20261212-a1",
+          "short20k-search-branch-f-20261212-a1",
+          "short20k-search-branch-f1-20261212-a1",
+          "short20k-search-branch-f5-20261212-a1"
+        ],
+        "schema_version": 1,
+        "source_jobs": {
+          "reference-tail": [
+            "short20k-reference-screen-b1-20261212-a4",
+            "short20k-reference-screen-b2-20261212-a4"
+          ],
+          "short20k-search-branch-f-20261212-a1": [
+            "short20k-search-branch-f-20261212-a1"
+          ],
+          "short20k-search-branch-f1-20261212-a1": [
+            "short20k-search-branch-f1-20261212-a1"
+          ],
+          "short20k-search-branch-f5-20261212-a1": [
+            "short20k-search-branch-f5-20261212-a1"
+          ],
+          "short20k-search-classic-f-20261212-a1": [
+            "short20k-search-classic-f-20261212-a1"
+          ],
+          "short20k-search-classic-f1-20261212-a1": [
+            "short20k-search-classic-f1-20261212-a1"
+          ],
+          "short20k-search-classic-f5-20261212-a1": [
+            "short20k-search-classic-f5-20261212-a1"
+          ]
+        },
+        "stop_new_operations_unix": 1797207771,
+        "worker_sha256": "11476687529f8fae18b1d72915d6166fed289e89eb3dd96d551c24acbfb9ef74"
+      },
+      "request_sha256": "0dd1848827f6fa77e6f347288f10e9892e484f04aeccce63be70c43e12e46db8"
+    },
+    {
+      "job": "short20k-evaluation-queue-20261212-a2",
+      "launch": {
+        "Native_calls": 0,
+        "handle": {
+          "ActiveState": "active",
+          "InvocationID": "68db37eadd60462eb2af2edca088b143",
+          "MainPID": "1699354"
+        },
+        "job": "short20k-evaluation-queue-20261212-a2"
+      },
+      "request": {
+        "Cal_pairs": [
+          [
+            "short20k-search-classic-f-20261212-a1",
+            "short20k-cal-classic-f-20261212-a1"
+          ],
+          [
+            "short20k-search-classic-f1-20261212-a1",
+            "short20k-cal-classic-f1-20261212-a1"
+          ],
+          [
+            "short20k-search-classic-f5-20261212-a1",
+            "short20k-cal-classic-f5-20261212-a1"
+          ],
+          [
+            "short20k-search-branch-f-20261212-a1",
+            "short20k-cal-branch-f-20261212-a1"
+          ],
+          [
+            "short20k-search-branch-f1-20261212-a1",
+            "short20k-cal-branch-f1-20261212-a1"
+          ],
+          [
+            "short20k-search-branch-f5-20261212-a1",
+            "short20k-cal-branch-f5-20261212-a1"
+          ]
+        ],
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "automatic_retry": false,
+        "evaluation_archive_bridge": "short20k-evaluation-archive-bridge-20261212-a2",
+        "files": {
+          "cal-worker.py": "6134c174835efbbcbd1224d276df5d514c5cd03059143c0a32ae706472f7c5f3",
+          "common.py": "1184894e735e5b28502e127a234f5975793b8ed4be852d72f5d69cf7c34435ca",
+          "test-worker.py": "f9cc15f2ca5ed6dec4aabe94e9a2f30bd3e81ac25fc1d6b527549fae7e48004f",
+          "worker.py": "8f70e3fe58e865078fccbaadfe99ad2bef09a7fe5fed9b0408c75c50ecaa39b5"
+        },
+        "job_id": "short20k-evaluation-queue-20261212-a2",
+        "kind": "dendr_timelearner2_short20k_finite_evaluation_management_queue",
+        "maximum_Cal_cases": 6,
+        "maximum_Test_cases": 4,
+        "possible_Test_jobs": [
+          "short20k-test-classic-f-20261212-a1",
+          "short20k-test-classic-f1-20261212-a1",
+          "short20k-test-classic-f5-20261212-a1",
+          "short20k-test-branch-f-20261212-a1",
+          "short20k-test-branch-f1-20261212-a1",
+          "short20k-test-branch-f5-20261212-a1"
+        ],
+        "primary_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+        "replica_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+        "schema_version": 1,
+        "search_archive_bridge": "short20k-search-archive-bridge-20261212-a2",
+        "stop_new_operations_unix": 1797207771,
+        "worker_sha256": "8f70e3fe58e865078fccbaadfe99ad2bef09a7fe5fed9b0408c75c50ecaa39b5"
+      },
+      "request_sha256": "410f9a24b0a2d62e61c70d39a8de6e5b5e40002b6bf8e301e6044954fe8dd863"
+    },
+    {
+      "job": "short20k-evaluation-archive-bridge-20261212-a2",
+      "launch": {
+        "Native_calls": 0,
+        "handle": {
+          "ActiveState": "active",
+          "InvocationID": "6496a43eadf54737b841f2fef702bc7d",
+          "MainPID": "2574134"
+        },
+        "job": "short20k-evaluation-archive-bridge-20261212-a2"
+      },
+      "request": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "automatic_retry": false,
+        "files": {
+          "worker.py": "11476687529f8fae18b1d72915d6166fed289e89eb3dd96d551c24acbfb9ef74"
+        },
+        "job_id": "short20k-evaluation-archive-bridge-20261212-a2",
+        "kind": "dendr_timelearner2_short20k_finite_evaluation_management_queue",
+        "primary_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+        "queue_id": "short20k-evaluation-queue-20261212-a2",
+        "replica_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+        "request_ids": [
+          "short20k-cal-classic-f-20261212-a1",
+          "short20k-cal-classic-f1-20261212-a1",
+          "short20k-cal-classic-f5-20261212-a1",
+          "short20k-cal-branch-f-20261212-a1",
+          "short20k-cal-branch-f1-20261212-a1",
+          "short20k-cal-branch-f5-20261212-a1",
+          "short20k-test-classic-f-20261212-a1",
+          "short20k-test-classic-f1-20261212-a1",
+          "short20k-test-classic-f5-20261212-a1",
+          "short20k-test-branch-f-20261212-a1",
+          "short20k-test-branch-f1-20261212-a1",
+          "short20k-test-branch-f5-20261212-a1"
+        ],
+        "schema_version": 1,
+        "source_jobs": {
+          "short20k-cal-branch-f-20261212-a1": [
+            "short20k-cal-branch-f-20261212-a1"
+          ],
+          "short20k-cal-branch-f1-20261212-a1": [
+            "short20k-cal-branch-f1-20261212-a1"
+          ],
+          "short20k-cal-branch-f5-20261212-a1": [
+            "short20k-cal-branch-f5-20261212-a1"
+          ],
+          "short20k-cal-classic-f-20261212-a1": [
+            "short20k-cal-classic-f-20261212-a1"
+          ],
+          "short20k-cal-classic-f1-20261212-a1": [
+            "short20k-cal-classic-f1-20261212-a1"
+          ],
+          "short20k-cal-classic-f5-20261212-a1": [
+            "short20k-cal-classic-f5-20261212-a1"
+          ],
+          "short20k-test-branch-f-20261212-a1": [
+            "short20k-test-branch-f-20261212-a1"
+          ],
+          "short20k-test-branch-f1-20261212-a1": [
+            "short20k-test-branch-f1-20261212-a1"
+          ],
+          "short20k-test-branch-f5-20261212-a1": [
+            "short20k-test-branch-f5-20261212-a1"
+          ],
+          "short20k-test-classic-f-20261212-a1": [
+            "short20k-test-classic-f-20261212-a1"
+          ],
+          "short20k-test-classic-f1-20261212-a1": [
+            "short20k-test-classic-f1-20261212-a1"
+          ],
+          "short20k-test-classic-f5-20261212-a1": [
+            "short20k-test-classic-f5-20261212-a1"
+          ]
+        },
+        "stop_new_operations_unix": 1797207771,
+        "worker_sha256": "11476687529f8fae18b1d72915d6166fed289e89eb3dd96d551c24acbfb9ef74"
+      },
+      "request_sha256": "1216be2c26f06ca329f80abe65e63f591007d00b68994235635723cd2696a42c"
+    }
+  ],
+  "automatic_scientific_retry": false,
+  "historical_archive_administrative_closure": {
+    "capacity_changed": false,
+    "leases": [
+      {
+        "Native_calls": 0,
+        "administrator": {
+          "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+          "executable": "/usr/bin/python3.10",
+          "pid": 2573609,
+          "start_ticks": "664663006",
+          "uid": 1000
+        },
+        "handle": {
+          "ActiveState": "failed",
+          "ControlGroup": "",
+          "ExecMainPID": "2567330",
+          "InvocationID": "b02e61106ee14e47acabe099fdf660b7",
+          "MainPID": "0"
+        },
+        "job_id": "dtl2-short20k-historical-source-publication-20261212-a1",
+        "kind": "dendr_timelearner2_exact_closed_archive_administrative_release",
+        "old_state": "held",
+        "owner": {
+          "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+          "executable": "/usr/bin/python3.10",
+          "pid": 2567330,
+          "start_ticks": "664609549",
+          "uid": 1000
+        },
+        "pinned_archive_worker_sha256": "f324f803b4d3c896809b76f033446c463ca23b589ec3d76e19634b7f03c6c3c2",
+        "reason": "Archive E/Data4 verification finished; release failed on SQLite lock after terminal. Exact owner and all its process scope are closed. No scientific action repeated.",
+        "recorded_unix": 1797076859.306769,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "token": "a8f447ad-268d-4779-a13a-838449b510c8"
+      },
+      {
+        "Native_calls": 0,
+        "administrator": {
+          "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+          "executable": "/usr/bin/python3.10",
+          "pid": 2573609,
+          "start_ticks": "664663006",
+          "uid": 1000
+        },
+        "handle": {
+          "ActiveState": "failed",
+          "ControlGroup": "",
+          "ExecMainPID": "2567330",
+          "InvocationID": "b02e61106ee14e47acabe099fdf660b7",
+          "MainPID": "0"
+        },
+        "job_id": "dtl2-short20k-historical-source-publication-20261212-a1",
+        "kind": "dendr_timelearner2_exact_closed_archive_administrative_release",
+        "old_state": "held",
+        "owner": {
+          "boot_id": "648c6850-88c5-4e0d-8cd4-2129df4100e5",
+          "executable": "/usr/bin/python3.10",
+          "pid": 2567330,
+          "start_ticks": "664609549",
+          "uid": 1000
+        },
+        "pinned_archive_worker_sha256": "f324f803b4d3c896809b76f033446c463ca23b589ec3d76e19634b7f03c6c3c2",
+        "reason": "Archive E/Data4 verification finished; release failed on SQLite lock after terminal. Exact owner and all its process scope are closed. No scientific action repeated.",
+        "recorded_unix": 1797076859.3159704,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "token": "880445b2-cd99-4c73-8135-5bd04f8c7716"
+      }
+    ],
+    "other_leases_changed": false,
+    "source_files_changed": 0
+  },
+  "kind": "dendr_timelearner2_short20k_finite_queues",
+  "maximum_Cal_cases": 6,
+  "maximum_Test_cases": 4,
+  "maximum_Train_cases": 6,
+  "maximum_new_scientific_windows": 5146,
+  "new_runtime_builds": 0,
+  "old_repeat_slots_consumed": 0,
+  "recorded_unix": 1797077145.9103775,
+  "schema_version": 1,
+  "scientific_DATA_decoders_by_supervisors": 0,
+  "selection_watch": {
+    "Native_calls": 0,
+    "pid": 15792,
+    "role": "finite metadata selection"
+  },
+  "selection_watch_source_sha256": "4a65cf47a6198502e118ad29ec3d7bb488488466a38eb40ccbd94851dddb1140",
+  "superseded_unstarted_owners": {
+    "reason": "Correct canonical M40 replica path and strengthen archive lease closing before any science child",
+    "recorded_unix": 1797076775.6317813,
+    "units": [
+      {
+        "after": {
+          "ActiveState": "inactive",
+          "InvocationID": "",
+          "MainPID": "0"
+        },
+        "before": {
+          "ActiveState": "active",
+          "InvocationID": "9532822734ba4c0fa729d21caa5eeb82",
+          "MainPID": "1664670"
+        },
+        "job": "short20k-search-queue-20261212-a1",
+        "scientific_children_launched": 0,
+        "source_files_changed": 0
+      },
+      {
+        "after": {
+          "ActiveState": "failed",
+          "InvocationID": "09c1fdf474064d8a951bdaeba48ea8b3",
+          "MainPID": "0"
+        },
+        "before": {
+          "ActiveState": "failed",
+          "InvocationID": "09c1fdf474064d8a951bdaeba48ea8b3",
+          "MainPID": "0"
+        },
+        "job": "short20k-evaluation-queue-20261212-a1",
+        "scientific_children_launched": 0,
+        "source_files_changed": 0
+      },
+      {
+        "after": {
+          "ActiveState": "inactive",
+          "InvocationID": "",
+          "MainPID": "0"
+        },
+        "before": {
+          "ActiveState": "active",
+          "InvocationID": "3fac006ade914ce9a3274df2f560bb42",
+          "MainPID": "2566300"
+        },
+        "job": "short20k-search-archive-bridge-20261212-a1",
+        "scientific_children_launched": 0,
+        "source_files_changed": 0
+      },
+      {
+        "after": {
+          "ActiveState": "inactive",
+          "InvocationID": "",
+          "MainPID": "0"
+        },
+        "before": {
+          "ActiveState": "active",
+          "InvocationID": "f8d2ec7b0ea84c4497bcf7bb15839fb8",
+          "MainPID": "2571200"
+        },
+        "job": "short20k-evaluation-archive-bridge-20261212-a1",
+        "scientific_children_launched": 0,
+        "source_files_changed": 0
+      }
+    ]
+  }
+}

@@ -8,7 +8,7 @@ from Scripts.StructTrain.TimeLearner.dendr_case_replication import copy_exact,re
 from Scripts.StructTrain.TimeLearner.generated_metadata import write_json_record
 from Scripts.StructTrain.TimeLearner.external_archive import store
 ctx=contexts(json.loads((H/'management/matrix-manager-20261211-a11/storage.json').read_bytes()));P=ctx['primary'].checked();start=json.loads((W/'start.json').read_bytes())
-queue='short20k-search-queue-20261212-a1';bridge='short20k-search-archive-bridge-20261212-a1';refs=[f'short20k-reference-screen-b{b}-20261212-a4' for b in (1,2)];cases=[f'short20k-search-{method}-{variant}-20261212-a1' for method in ('classic','branch') for variant in ('f','f1','f5')]
+queue='short20k-search-queue-20261212-a2';bridge='short20k-search-archive-bridge-20261212-a2';refs=[f'short20k-reference-screen-b{b}-20261212-a4' for b in (1,2)];cases=[f'short20k-search-{method}-{variant}-20261212-a1' for method in ('classic','branch') for variant in ('f','f1','f5')]
 requests=[('reference-tail',refs)]+[(j,[j]) for j in cases]
 for job,source,extra in [(queue,'search-queue-worker.py',dict(reference_controllers=refs,allowed_cases=cases,archive_bridge_id=bridge)),(bridge,'search-archive-bridge.py',dict(queue_id=queue,request_ids=[i for i,_ in requests],source_jobs=dict(requests),archive_id='5cbbc5fc-e234-404b-939b-62ee332464f2',primary_storage_id='96685a22-e756-46c2-aa94-0072ba026f60',replica_storage_id='bdce05f4-ffe2-467a-a71d-0748dc269d40'))]:
  C=W/job

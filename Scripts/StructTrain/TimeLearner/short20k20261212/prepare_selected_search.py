@@ -34,7 +34,14 @@ for method in ('classic','branch'):
   chosen=dict(kind='dendr_timelearner2_short20k_selected_reference_condition',schema_version=1,case_id=row['id'],topology=method,normalization=row['normalization'],capacitance_pf=row['capacitance_pf'],duration_ms=row['duration_ms'],frequency_hz=20000,initial_state='canonical',initial_model_revision=result['model_revision'],reference_complete=True,selection_closed_without_Test=True,preceding_ineligible_conditions=preceding,reference_controller=controller,source_result_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),source_audit_sha256=hashlib.sha256(audit_path.read_bytes()).hexdigest(),selection_uses_Train_or_Cal_or_Test=False)
   break
  if chosen is None:
-  status.append(dict(topology=method,status='pending_higher_priority_condition' if pending else 'no_four_reference_condition',pending=pending));continue
+  state=dict(topology=method,status='pending_higher_priority_condition' if pending else 'no_four_reference_condition',pending=pending)
+  if pending is None and method=='branch':
+   decision=dict(state,closed_reference_conditions=preceding,selection_uses_Train_or_Cal_or_Test=False)
+   for context in ctx.values():
+    folder=context.checked()/'runs/short20k-study-control-20261212-a1';folder.mkdir(parents=True,exist_ok=True);target=folder/'branch-search-decision.json'
+    if target.exists():assert json.loads(target.read_bytes())==decision
+    else:write_json_record(target,decision,output_root=folder)
+  status.append(state);continue
  selected=W/('selected-'+method+'.json')
  if selected.exists():assert json.loads(selected.read_bytes())==chosen
  else:write_json_record(selected,chosen,output_root=W)

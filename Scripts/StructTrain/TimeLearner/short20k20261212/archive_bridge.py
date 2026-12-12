@@ -1,5 +1,5 @@
 """Finite Elder archive bridge for closed M40 sources; no scientific decoder."""
-import sys,os,time,json,hashlib,threading,traceback,shutil,signal
+import sys,os,time,json,hashlib,threading,traceback,shutil,signal,sqlite3
 from pathlib import Path
 sys.dont_write_bytecode=True
 C=Path(__file__).parent;q=json.loads((C/'request.json').read_bytes());J=q['job_id'];G=1024**3
@@ -21,8 +21,15 @@ def progress(stage,**extra):
 out=[]
 def archive_timeout(signum,frame):raise TimeoutError('original_bounded_archive_handoff_expired')
 signal.signal(signal.SIGALRM,archive_timeout)
+def release(registry,lease):
+ limit=time.monotonic()+120
+ while True:
+  try:registry.release(lease['token'],note='Finite closed source archive bridge; no scientific repeat');return
+  except sqlite3.OperationalError as error:
+   if 'locked' not in str(error) or time.monotonic()>=limit:raise
+   time.sleep(2)
 for ident in q['request_ids']:
- lease=disk=thread=None;stop=threading.Event();errors=[];target=O/ident
+ lease=disk=thread=None;stop=threading.Event();errors=[];closure={};target=O/ident
  try:
   while not (closures/(ident+'.json')).exists():
    assert time.time()<q['stop_new_operations_unix']+7200;progress('waiting_for_closed_source',request_id=ident);time.sleep(10)
@@ -55,14 +62,22 @@ for ident in q['request_ids']:
    replicate(reference,primary,replica);sidecar=R/'runs'/published.name/(name+'.archive.json');sidecar.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(published/(name+'.archive.json'),sidecar);assert sidecar.read_bytes()==(published/(name+'.archive.json')).read_bytes()
   within_budget=not errors and time.monotonic()<deadline
   v=dict(request_id=ident,source_jobs=closure['source_jobs'],replica_verified=True,archive_within_original_case_budget=within_budget,source_files_deleted=0,source_namespace_unchanged=True,Native_calls=0,scientific_windows_repeated=0,scientific_DATA_decoders=0,publication=publication,recorded_unix=time.time(),case_deadline_unix=case_deadline)
-  write(target/'terminal.json',v);write(proofs/(ident+'.json'),v);out.append(v)
+  write(target/'terminal.json',v)
  except BaseException as error:
-  v=dict(request_id=ident,source_jobs=q['source_jobs'][ident],replica_verified=False,error=repr(error),traceback=traceback.format_exc(),automatic_retry=False,Native_calls=0);write(O/(ident+'-failure.json'),v);write(proofs/(ident+'.json'),v);out.append(v)
+  v=dict(request_id=ident,source_jobs=q['source_jobs'][ident],replica_verified=False,error=repr(error),traceback=traceback.format_exc(),automatic_retry=False,Native_calls=0);write(O/(ident+'-failure.json'),v)
  finally:
   signal.setitimer(signal.ITIMER_REAL,0)
   stop.set()
-  if thread:thread.join(timeout=7)
-  if disk:volume.release(disk['token'],note='Finite closed source archive bridge; no scientific repeat')
-  if lease:main.release(lease['token'],note='Finite closed source archive bridge; no scientific repeat')
+  if thread:thread.join(timeout=35)
+  closing_errors=[]
+  for registry,claim in ((volume,disk),(main,lease)):
+   if claim:
+    try:release(registry,claim)
+    except BaseException as error:closing_errors.append(repr(error))
+  if not closure.get('skipped'):
+   v['resource_closure_verified']=not closing_errors and not (thread and thread.is_alive())
+   if closing_errors:v['resource_closure_errors']=closing_errors;v['replica_verified']=False
+   if v.get('archive_within_original_case_budget'):v['archive_within_original_case_budget']=time.monotonic()<deadline and v['resource_closure_verified']
+   write(proofs/(ident+'.json'),v);out.append(v)
 write(O/'terminal.json',dict(execution='completed',validity='valid' if all(v.get('replica_verified') or v.get('skipped') for v in out) else 'technical_incomplete',requests=out,Native_calls=0,scientific_DATA_decoders=0))
 progress('closed_finite_archive_bridge')
