@@ -11,3 +11,4 @@
 Возбудимость,N02,"Simple Cell, Size3 Cell","NSPNeuronGenPreinh, NPNeuron","Ns, Nd, ξ, инерция",6,Возможны дополнительные каналы
 Временная суммация,N03,Simple Cell MembraneCap,NPulseChannel.Capacity,C=10⁻⁹ либо 10⁻⁸ Ф в опыте,2,В масках встречается 10⁻⁷ Ф. Изменять отдельно
 Кабельное распространение,контроль,Другой класс моделей,"NPulseNeuronCable, NPulseNeuronCableMulti",Нет кабельного уравнения,4,Сегмент и кабель не эквивалентны
+Самостоятельная активность,N02,Pacemaker Cells и LTZone,NPulseLTZoneMidpoint с дополнительными связями на дендрит,"DendriteFeedbackDepth от 0 до Nd, SomaResistance и AdditionalSomaNegativeOffset",5,"Входы LTZone определяют сумму по телу. Перезаряд может распространяться на дендрит. Нулевые входы проверены на протяжении 0.5 с."

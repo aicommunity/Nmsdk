@@ -41,3 +41,6 @@ MaskInhibitionCoefficients,[],1,ksi (LinkData),InhibitionCoeff каждого с
 DendriteCapacity,0,F,"ACm, ECm дендрита",Capacity дендритного участка,N03. Нулевое значение наследует MembraneCapacity
 SynapseSites,[],индексы,топология,связи с сегментами,"индексы от 1, минус для торможения"
 ZeroInitialChannels,0,флаг,"CSNM Compartment, два интегратора",NPulseChannelZeroStart,"Нулевой старт обоих вкладов по данным SLX, только для сегментных моделей"
+DendriteFeedbackDepth,0,1,LTZone → Simple Membrane вход 3,InputFeedbackSignal,N02. Глубина от тела вдоль дендрита
+SomaResistance,0,Ohm,ARm и ERm тела,Resistance и RestingResistance,N02. Ноль наследует MembraneResistance
+AdditionalSomaNegativeOffset,0,1,C5 и следующие отрицательные источники относительно C3,NPulseRestSource на дополнительных участках,N02. Прибавляется к NegativeRestPotential

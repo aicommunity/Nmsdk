@@ -29,6 +29,27 @@ def configure(d,key):
         panels=[('Spaced','Вход генератора после фильтрации'),('Spaced','Потенциал тела до фильтрации')]
         positions={f'Pulse{500+50*j}':(3,3+8*j) for j in range(4)}
         positions.update(MuxSpaced=(19,24),NSpaced=(33,6),Spaced=(33,24))
+    elif key in ['N02Six','N02Long']:
+        import oscillation as osc
+        b=json.loads(osc.protocol.read_text())['batches'][0]
+        b['group']=key
+        label=key[3:]
+        b['cases']=[c for c in b['cases'] if c['id'].startswith(label)]
+        osc.prepare(d,b,32000)
+        duration=1.
+        panels=[(label+'A','Первый нейрон пары'),(label+'B','Второй нейрон пары')]
+        positions={'PGenerator':(3,14),'N'+label+'A':(21,4),'N'+label+'B':(43,4),
+            'Mux'+label+'A':(14,24),label+'A':(25,24),'Mux'+label+'B':(44,24),label+'B':(55,24)}
+        if label=='Long':positions.update(CopyLongA=(4,36),CopyLongB=(34,15))
+    elif key=='N02Pace':
+        import pacemaker as pace
+        depth,size=json.loads(pace.protocol.read_text())['batches']
+        depth['group']=key
+        depth['cases']=[depth['cases'][-1],size['cases'][2]]
+        pace.prepare(d,depth,8000,additive=True)
+        duration=1.
+        panels=[('P14','Обратная связь по всему дендриту'),('P4','Четыре участка тела')]
+        positions={'PGenerator':(4,12),'NP14':(28,3),'P14':(28,12),'NP4':(28,31),'P4':(28,21),'RestP4':(4,31)}
     elif key=='N02Rate':
         import n02_frequency as freq
         b=next(q for q in json.loads(freq.description.read_text())['batches'] if q['group']=='FF20')
@@ -73,8 +94,8 @@ def configure(d,key):
                     if item.text==src:item.text=name
         for uid,(x,y) in positions.items():
             obj=comp.find(uid)
-            if uid=='MuxSpaced':
-                obj.find('Parameters').append(deepcopy(comp.find('Pulse500/Parameters/Coord')))
+            if uid=='MuxSpaced' or (key in ['N02Six','N02Long'] and uid.startswith(('Mux','Copy'))):
+                obj.find('Parameters').append(deepcopy(comp.find(('Pulse500' if uid=='MuxSpaced' else 'PGenerator')+'/Parameters/Coord')))
             setp(obj,Coord=f'{x} {y} {0 if obj.get("Class")=="NPGenerator" or uid=="PGenerator" else 1}')
         links=tree.find('Model/Links')
         if links is not None:
@@ -98,7 +119,7 @@ def configure(d,key):
         plot.find('AxisYmin').text='-0.1'
         plot.find('AxisYmax').text='1.1'
         plot.find('AxisYName').text='Level'
-        if key in ['N02Tree','N02Rate']:
+        if key in ['N02Tree','N02Rate','N02Pace','N02Six','N02Long']:
             plot.find('AxisXName').text='Время, с'
             plot.find('AxisYName').text='Уровень'
             if plot is inputplot:plot.find('ChartTitle').text='Входные импульсы'
@@ -132,6 +153,12 @@ def configure(d,key):
             g.find('AxisYName').text='U, у.е.'
             g.find('AxisYmin').text='-0.002'
             g.find('AxisYmax').text='0.025'
+        if key=='N02Pace':
+            inputplot.find('ChartTitle').text='Внешнее воздействие отключено на всём интервале опыта'
+            tracks=[('N'+uid+'.LTZone','OutputPotential',-14852024),(uid,'GeneratorTrace',-2857687)]
+            g.find('AxisYName').text='U, у.е.'
+            g.find('AxisYmin').text='-0.016'
+            g.find('AxisYmax').text='0.002'
         if key=='N03Capacity':
             tracks=[('N'+uid+'.Dendrite1_1.ExcChannel','Output',-14852024),(uid,'Channels',-2857687)]
             g.find('AxisYName').text='U, a.u.'
@@ -144,7 +171,7 @@ def configure(d,key):
                 s.find(k).text=str(v)
             g.append(s)
     save(d/'Interface.xml',ui)
-    if key in ['N02Tree','N02Rate']:
+    if key in ['N02Tree','N02Rate','N02Pace','N02Six','N02Long']:
         # The Qt watch editor reads UTF-8, independently of Model_00.xml.
         p=d/'Interface.xml'
         p.write_bytes(p.read_bytes().decode('cp1251').encode('utf-8'))
@@ -157,9 +184,11 @@ def selected(file):
             'FeedbackResistance','FeedbackGain','FeedbackCoefficient','FeedbackResistance','SynapseResistance',
             'Capacity','TimeConstant','UseSpikeStabilizer','Delay','PatternDuration','PatternFrequency','UsePatternOutput',
             'Ns','Nd','Nsyn','UseLTZIntegtation','UseGeneratorInertia','GeneratorTimeConstant']
-    if file.parent.name=='CSNMMethods':
+    if file.parent.name=='N02Pace':
+        fields+=['SomaResistance','AdditionalSomaNegativeOffset','DendriteFeedbackDepth','UseAveragePotential']
+    if file.parent.name in ['CSNMMethods','N02Pace','N02Six','N02Long']:
         fields+=['UpstreamSegment','Amplitude','Resistance','SecretionTC','DissociationTC','ZeroInitialChannels']
-    if file.parent.name in ['N01Branch','N02Tree','N02Rate','CSNMMethods']:
+    if file.parent.name in ['N01Branch','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long']:
         fields+=['ModelVariant','StructureBuildMode','Frequency','PositiveRestPotential','NegativeRestPotential']
     result={}
     for e in model.iter():
@@ -183,8 +212,8 @@ def capture(base,key):
                       for e in model.find('Links') for v in e.findall('Connector'))
     edges=wiring()
     def compare(stage):
-        if key in ('N02Tree','N02Rate','CSNMMethods'):assert wiring()==edges,(key,stage,'links')
-        if key=='CSNMMethods':
+        if key in ('N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long'):assert wiring()==edges,(key,stage,'links')
+        if key in ['CSNMMethods','N02Pace','N02Six','N02Long']:
             tree=read(d/'Model_00.xml')
             old=read(dest/'Model_00.xml')
             def types(doc):
@@ -204,7 +233,7 @@ def capture(base,key):
         execute(exe,d,['-s','-t',stop,'-S','-x'],d/f'cycle{i}.log')
         compare('console'+str(i))
     env=dict(os.environ,QT_QPA_PLATFORM='offscreen',QT_QPA_FONTDIR=str(exe.parent/'lib/fonts'),NMSDK_EDUCATION_CAPTURE=str(d))
-    gui=exe.with_name('NeuroModeler.exe')
+    gui=Path(os.environ.get('NM_CAPTURE_GUI',exe.with_name('NeuroModeler.exe')))
     execute(gui,d,[],d/'save.log',dict(env,NMSDK_EDUCATION_SAVE_COPY='1'))
     compare('gui')
     execute(gui,d,['-s','-t',str(duration)],d/'reopen.log',env)
@@ -220,6 +249,13 @@ if __name__=='__main__':
     if sys.argv[2:]==['N02Tree','N02Rate']:
         for key in sys.argv[2:]:rows.extend(capture(base,key))
         table('Results/N02-dendrites/SaveCycles','project stage settings_checked available status',rows)
+        sys.exit(0)
+    if sys.argv[2:]==['N02Six','N02Long']:
+        for key in sys.argv[2:]:rows.extend(capture(base,key))
+        table('Results/Oscillation/SaveCycles','project stage settings_checked available status',rows)
+        sys.exit(0)
+    if sys.argv[2:]==['N02Pace']:
+        table('Results/Pacemaker/SaveCycles','project stage settings_checked available status',capture(base,'N02Pace'))
         sys.exit(0)
     if sys.argv[2:]==['N01Branch']:
         table('Results/N01/SaveCycles','project stage settings_checked available status',capture(base,'N01Branch'))

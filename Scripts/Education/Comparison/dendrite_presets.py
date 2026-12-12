@@ -90,9 +90,9 @@ def check(base):
         assert pairs['vector']==pairs['explicit']
     table('Native-PulseLib/Dendrite-SaveCycles','registration profile cycle soma length dendrite_segments links before_span_au response_span_au potential_sha256',records)
 
-def verify(base):
+def verify_registry():
     from collections import Counter
-    import subprocess,io,gzip
+    import subprocess,io
     source='8f2ff859df17d35e8190a3dfd9feef1c37b7ce84'
     paths=['Parameters/Factory-Lifecycle','Native-PulseLib/Component-Tree','Native-PulseLib/Model-Variants']
     evidence=[]
@@ -103,9 +103,16 @@ def verify(base):
         with path.open(encoding='utf-8-sig') as file:now=Counter(map(tuple,csv.reader(file)))
         assert not prior-now,name
         assert all(any(text.startswith(('NPNeuron1x4Dendrites','NPNeuron4x4Dendrites')) for text in row)
+                   or (name=='Parameters/Factory-Lifecycle' and row[1].startswith('NArticleNeuron')
+                       and row[3] in {'SomaResistance','DendriteFeedbackDepth','AdditionalSomaNegativeOffset'} and float(row[4])==0.)
                    for row in now-prior)
         evidence.append([name,source,sum(prior.values())-1,sum(now.values())-1,sum((now-prior).values()),sum((prior-now).values())])
     table('Native-PulseLib/Dendrite-Regression','table original_commit previous current added removed_or_changed',evidence)
+    return evidence
+
+def verify(base):
+    import gzip
+    evidence=verify_registry()
     for n in (1,4):
         for variant in ['legacy','vector','explicit']:
             d=base/f'{n}-{variant}'
