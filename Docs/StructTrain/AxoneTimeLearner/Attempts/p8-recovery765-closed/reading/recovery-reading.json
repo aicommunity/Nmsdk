@@ -1,0 +1,1112 @@
+{
+  "all_180006_outputs_bit_equal": true,
+  "causal_intervention_performed": false,
+  "compared_segment_output_scalars": 180006,
+  "complete": true,
+  "conditions": [
+    {
+      "ULP_control_changed_scalars": 1,
+      "all_segment_outputs_bit_equal": true,
+      "complete": true,
+      "condition": "A",
+      "dense_scalars_read": 450015,
+      "framed_verification": {
+        "frame_count": 24,
+        "raw_bytes": 1550109,
+        "stored_bytes": 196192,
+        "verified": true
+      },
+      "full_derived_trace": {
+        "bytes": 5315736,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf765-recovery-reading-01\\A-reconstructed.csv",
+        "sha256": "a50b7e21199875a2d1b14dd3caff87e5e80a553cf8447a27998e2458414d603f"
+      },
+      "samples": 30001,
+      "segments": [
+        {
+          "ULP_control_detected": true,
+          "actual_input_events": [
+            {
+              "end_tick": 52,
+              "onset_tick": 28,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 886,
+              "onset_tick": 862,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 970,
+              "onset_tick": 948,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1059,
+              "onset_tick": 1032,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "actual_output_events": [
+            {
+              "end_tick": 59,
+              "onset_tick": 35,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 893,
+              "onset_tick": 869,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 976,
+              "onset_tick": 955,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1062,
+              "onset_tick": 1039,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1139,
+              "onset_tick": 1119,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "all_outputs_bit_equal": true,
+          "conditional_output_differences": 0,
+          "first_differences": [],
+          "onsets": [
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": null,
+              "membrane_sum": 0.20440669636718745,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640001296,
+              "reconstructed_potential": 0.025531368936084146,
+              "threshold": 0.02,
+              "tick": 35,
+              "time_ms": 1.75
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 52,
+              "membrane_sum": 0.20440669636718722,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640170074,
+              "reconstructed_potential": 0.025531368936247058,
+              "threshold": 0.02,
+              "tick": 869,
+              "time_ms": 43.45
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 886,
+              "membrane_sum": 0.22913920893304374,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.013864679732883644,
+              "reconstructed_potential": 0.02133948977455587,
+              "threshold": 0.02,
+              "tick": 955,
+              "time_ms": 47.75
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 970,
+              "membrane_sum": 0.2283708230307443,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.016936733989592088,
+              "reconstructed_potential": 0.024278195414632095,
+              "threshold": 0.02,
+              "tick": 1039,
+              "time_ms": 51.95
+            },
+            {
+              "input": 0.0,
+              "last_input_end_before_onset": 1059,
+              "membrane_sum": 0.04193955603285471,
+              "onset_after_whole_input_packet": true,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019605763201047975,
+              "reconstructed_potential": 0.020381242118819042,
+              "threshold": 0.02,
+              "tick": 1119,
+              "time_ms": 55.95
+            }
+          ],
+          "output_differences": 0,
+          "output_scalars_compared": 30001,
+          "reconstructed_output_events": [
+            {
+              "end_tick": 59,
+              "onset_tick": 35,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 893,
+              "onset_tick": 869,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 976,
+              "onset_tick": 955,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1062,
+              "onset_tick": 1039,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1139,
+              "onset_tick": 1119,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "reconstructed_potential_binary64_sha256": "35b50d3b10323fda2b56116765e62b5fbedb5d2ea1d51727e23a5fdd57bc857d",
+          "reconstructed_potential_range": {
+            "maximum": 0.025531368936247058,
+            "minimum": -0.4908695355165299
+          },
+          "recorded_membrane_sum_range": {
+            "maximum": 0.2609721007614241,
+            "minimum": -3.9395950988809165
+          },
+          "samples": 30001,
+          "segment": "Leaf1.Segment1",
+          "wrong_initial_potential_output_differences": 66
+        },
+        {
+          "ULP_control_detected": null,
+          "actual_input_events": [
+            {
+              "end_tick": 159,
+              "onset_tick": 135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 993,
+              "onset_tick": 969,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1076,
+              "onset_tick": 1055,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1162,
+              "onset_tick": 1139,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1219,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "actual_output_events": [
+            {
+              "end_tick": 166,
+              "onset_tick": 142,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1000,
+              "onset_tick": 976,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1083,
+              "onset_tick": 1062,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1171,
+              "onset_tick": 1147,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1248,
+              "onset_tick": 1228,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "all_outputs_bit_equal": true,
+          "conditional_output_differences": 0,
+          "first_differences": [],
+          "onsets": [
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": null,
+              "membrane_sum": 0.20440669636718745,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640001296,
+              "reconstructed_potential": 0.025531368936084146,
+              "threshold": 0.02,
+              "tick": 142,
+              "time_ms": 7.1000000000000005
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 159,
+              "membrane_sum": 0.20440669636718722,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640170074,
+              "reconstructed_potential": 0.025531368936247058,
+              "threshold": 0.02,
+              "tick": 976,
+              "time_ms": 48.800000000000004
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 993,
+              "membrane_sum": 0.22913920893304374,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.013864679732883644,
+              "reconstructed_potential": 0.02133948977455587,
+              "threshold": 0.02,
+              "tick": 1062,
+              "time_ms": 53.1
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1076,
+              "membrane_sum": 0.25858237337607093,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.01794754162579135,
+              "reconstructed_potential": 0.026302917728231612,
+              "threshold": 0.02,
+              "tick": 1147,
+              "time_ms": 57.35
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1162,
+              "membrane_sum": 0.29877548602487125,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.010303150086168167,
+              "reconstructed_potential": 0.020319550639595355,
+              "threshold": 0.02,
+              "tick": 1228,
+              "time_ms": 61.400000000000006
+            }
+          ],
+          "output_differences": 0,
+          "output_scalars_compared": 30001,
+          "reconstructed_output_events": [
+            {
+              "end_tick": 166,
+              "onset_tick": 142,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1000,
+              "onset_tick": 976,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1083,
+              "onset_tick": 1062,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1171,
+              "onset_tick": 1147,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1248,
+              "onset_tick": 1228,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "reconstructed_potential_binary64_sha256": "c28d762ef3bf0b0071fd51c7d38b0553fc2b52a80f210a5e04d4845d06bf7cc7",
+          "reconstructed_potential_range": {
+            "maximum": 0.026302917728231612,
+            "minimum": -0.39273429946031124
+          },
+          "recorded_membrane_sum_range": {
+            "maximum": 0.32954399147268576,
+            "minimum": -3.504601958942914
+          },
+          "samples": 30001,
+          "segment": "Leaf1.Segment2",
+          "wrong_initial_potential_output_differences": 67
+        },
+        {
+          "ULP_control_detected": null,
+          "actual_input_events": [
+            {
+              "end_tick": 206,
+              "onset_tick": 182,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1040,
+              "onset_tick": 1016,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1123,
+              "onset_tick": 1102,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1211,
+              "onset_tick": 1187,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1288,
+              "onset_tick": 1268,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "actual_output_events": [
+            {
+              "end_tick": 213,
+              "onset_tick": 189,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1047,
+              "onset_tick": 1023,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1130,
+              "onset_tick": 1109,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1220,
+              "onset_tick": 1195,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1299,
+              "onset_tick": 1277,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "all_outputs_bit_equal": true,
+          "conditional_output_differences": 0,
+          "first_differences": [],
+          "onsets": [
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": null,
+              "membrane_sum": 0.20440669636718745,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640001296,
+              "reconstructed_potential": 0.025531368936084146,
+              "threshold": 0.02,
+              "tick": 189,
+              "time_ms": 9.45
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 206,
+              "membrane_sum": 0.20440669636718722,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640170074,
+              "reconstructed_potential": 0.025531368936247058,
+              "threshold": 0.02,
+              "tick": 1023,
+              "time_ms": 51.15
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1040,
+              "membrane_sum": 0.22913920893304374,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.013864679732883644,
+              "reconstructed_potential": 0.02133948977455587,
+              "threshold": 0.02,
+              "tick": 1109,
+              "time_ms": 55.45
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1123,
+              "membrane_sum": 0.25752749907877825,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.018943747373622442,
+              "reconstructed_potential": 0.02722790541894035,
+              "threshold": 0.02,
+              "tick": 1195,
+              "time_ms": 59.75
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1211,
+              "membrane_sum": 0.29936944209404504,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.012098959529626075,
+              "reconstructed_potential": 0.022073629063112846,
+              "threshold": 0.02,
+              "tick": 1277,
+              "time_ms": 63.85
+            }
+          ],
+          "output_differences": 0,
+          "output_scalars_compared": 30001,
+          "reconstructed_output_events": [
+            {
+              "end_tick": 213,
+              "onset_tick": 189,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1047,
+              "onset_tick": 1023,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1130,
+              "onset_tick": 1109,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1220,
+              "onset_tick": 1195,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1299,
+              "onset_tick": 1277,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "reconstructed_potential_binary64_sha256": "e22688735e377608a818a01994089aa945852456de8c9ff893a485b4de960f84",
+          "reconstructed_potential_range": {
+            "maximum": 0.02722790541894035,
+            "minimum": -0.40359689241479546
+          },
+          "recorded_membrane_sum_range": {
+            "maximum": 0.3301082518737921,
+            "minimum": -3.5588827171343524
+          },
+          "samples": 30001,
+          "segment": "Leaf1.Segment3",
+          "wrong_initial_potential_output_differences": 67
+        }
+      ]
+    },
+    {
+      "ULP_control_changed_scalars": 1,
+      "all_segment_outputs_bit_equal": true,
+      "complete": true,
+      "condition": "B",
+      "dense_scalars_read": 450015,
+      "framed_verification": {
+        "frame_count": 24,
+        "raw_bytes": 1548502,
+        "stored_bytes": 200836,
+        "verified": true
+      },
+      "full_derived_trace": {
+        "bytes": 5370026,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf765-recovery-reading-01\\B-reconstructed.csv",
+        "sha256": "88b914decda9f6b968caf075a698dfda76f4702d9ef7db84df12c96b8cc254eb"
+      },
+      "samples": 30001,
+      "segments": [
+        {
+          "ULP_control_detected": true,
+          "actual_input_events": [
+            {
+              "end_tick": 41,
+              "onset_tick": 21,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 875,
+              "onset_tick": 855,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 958,
+              "onset_tick": 938,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1041,
+              "onset_tick": 1021,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "actual_output_events": [
+            {
+              "end_tick": 52,
+              "onset_tick": 28,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 886,
+              "onset_tick": 862,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 970,
+              "onset_tick": 948,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1059,
+              "onset_tick": 1032,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "all_outputs_bit_equal": true,
+          "conditional_output_differences": 0,
+          "first_differences": [],
+          "onsets": [
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": null,
+              "membrane_sum": 0.20440669636718745,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640001296,
+              "reconstructed_potential": 0.025531368936084146,
+              "threshold": 0.02,
+              "tick": 28,
+              "time_ms": 1.4
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 41,
+              "membrane_sum": 0.20440669636718722,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.01909700464004272,
+              "reconstructed_potential": 0.02553136893612413,
+              "threshold": 0.02,
+              "tick": 862,
+              "time_ms": 43.1
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 875,
+              "membrane_sum": 0.3206778844090856,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.012163019075992711,
+              "reconstructed_potential": 0.022875340788947325,
+              "threshold": 0.02,
+              "tick": 948,
+              "time_ms": 47.4
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 958,
+              "membrane_sum": 0.3514533709274905,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019092176025023205,
+              "reconstructed_potential": 0.030632495292469985,
+              "threshold": 0.02,
+              "tick": 1032,
+              "time_ms": 51.6
+            }
+          ],
+          "output_differences": 0,
+          "output_scalars_compared": 30001,
+          "reconstructed_output_events": [
+            {
+              "end_tick": 52,
+              "onset_tick": 28,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 886,
+              "onset_tick": 862,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 970,
+              "onset_tick": 948,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1059,
+              "onset_tick": 1032,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "reconstructed_potential_binary64_sha256": "cb0a455113ceb48c5dc9acecec3aec8a2dc54a184dda89aaee8e8d0d5e9e531f",
+          "reconstructed_potential_range": {
+            "maximum": 0.030632495292469985,
+            "minimum": -0.43279510369214985
+          },
+          "recorded_membrane_sum_range": {
+            "maximum": 0.38113265561371623,
+            "minimum": -3.6978843331911855
+          },
+          "samples": 30001,
+          "segment": "Leaf1.Segment1",
+          "wrong_initial_potential_output_differences": 65
+        },
+        {
+          "ULP_control_detected": null,
+          "actual_input_events": [
+            {
+              "end_tick": 152,
+              "onset_tick": 128,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 986,
+              "onset_tick": 962,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1070,
+              "onset_tick": 1048,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1159,
+              "onset_tick": 1132,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "actual_output_events": [
+            {
+              "end_tick": 159,
+              "onset_tick": 135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 993,
+              "onset_tick": 969,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1076,
+              "onset_tick": 1055,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1162,
+              "onset_tick": 1139,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1219,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "all_outputs_bit_equal": true,
+          "conditional_output_differences": 0,
+          "first_differences": [],
+          "onsets": [
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": null,
+              "membrane_sum": 0.20440669636718745,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640001296,
+              "reconstructed_potential": 0.025531368936084146,
+              "threshold": 0.02,
+              "tick": 135,
+              "time_ms": 6.75
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 152,
+              "membrane_sum": 0.20440669636718722,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640170074,
+              "reconstructed_potential": 0.025531368936247058,
+              "threshold": 0.02,
+              "tick": 969,
+              "time_ms": 48.45
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 986,
+              "membrane_sum": 0.22913920893304374,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.013864679732883644,
+              "reconstructed_potential": 0.02133948977455587,
+              "threshold": 0.02,
+              "tick": 1055,
+              "time_ms": 52.75
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1070,
+              "membrane_sum": 0.2283708230307443,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.016936733989592088,
+              "reconstructed_potential": 0.024278195414632095,
+              "threshold": 0.02,
+              "tick": 1139,
+              "time_ms": 56.95
+            },
+            {
+              "input": 0.0,
+              "last_input_end_before_onset": 1159,
+              "membrane_sum": 0.04193955603285471,
+              "onset_after_whole_input_packet": true,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019605763201047975,
+              "reconstructed_potential": 0.020381242118819042,
+              "threshold": 0.02,
+              "tick": 1219,
+              "time_ms": 60.949999999999996
+            }
+          ],
+          "output_differences": 0,
+          "output_scalars_compared": 30001,
+          "reconstructed_output_events": [
+            {
+              "end_tick": 159,
+              "onset_tick": 135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 993,
+              "onset_tick": 969,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1076,
+              "onset_tick": 1055,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1162,
+              "onset_tick": 1139,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1219,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "reconstructed_potential_binary64_sha256": "3069f6e0daaa447a4e2d8af46beed6009e79eee32a5082e4ec0785c88cf101a0",
+          "reconstructed_potential_range": {
+            "maximum": 0.025531368936247058,
+            "minimum": -0.4908695355165299
+          },
+          "recorded_membrane_sum_range": {
+            "maximum": 0.2609721007614241,
+            "minimum": -3.9395950988809165
+          },
+          "samples": 30001,
+          "segment": "Leaf1.Segment2",
+          "wrong_initial_potential_output_differences": 67
+        },
+        {
+          "ULP_control_detected": null,
+          "actual_input_events": [
+            {
+              "end_tick": 199,
+              "onset_tick": 175,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1033,
+              "onset_tick": 1009,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1116,
+              "onset_tick": 1095,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1202,
+              "onset_tick": 1179,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1279,
+              "onset_tick": 1259,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "actual_output_events": [
+            {
+              "end_tick": 206,
+              "onset_tick": 182,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1040,
+              "onset_tick": 1016,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1123,
+              "onset_tick": 1102,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1211,
+              "onset_tick": 1187,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1288,
+              "onset_tick": 1268,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "all_outputs_bit_equal": true,
+          "conditional_output_differences": 0,
+          "first_differences": [],
+          "onsets": [
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": null,
+              "membrane_sum": 0.20440669636718745,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640001296,
+              "reconstructed_potential": 0.025531368936084146,
+              "threshold": 0.02,
+              "tick": 182,
+              "time_ms": 9.1
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 199,
+              "membrane_sum": 0.20440669636718722,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.019097004640170074,
+              "reconstructed_potential": 0.025531368936247058,
+              "threshold": 0.02,
+              "tick": 1016,
+              "time_ms": 50.8
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1033,
+              "membrane_sum": 0.22913920893304374,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.013864679732883644,
+              "reconstructed_potential": 0.02133948977455587,
+              "threshold": 0.02,
+              "tick": 1102,
+              "time_ms": 55.1
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1116,
+              "membrane_sum": 0.25858237337607093,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.01794754162579135,
+              "reconstructed_potential": 0.026302917728231612,
+              "threshold": 0.02,
+              "tick": 1187,
+              "time_ms": 59.35
+            },
+            {
+              "input": 1.0,
+              "last_input_end_before_onset": 1202,
+              "membrane_sum": 0.29877548602487125,
+              "onset_after_whole_input_packet": false,
+              "previous_actual_output": 0.0,
+              "previous_reconstructed_output": 0.0,
+              "previous_reconstructed_potential": 0.010303150086168167,
+              "reconstructed_potential": 0.020319550639595355,
+              "threshold": 0.02,
+              "tick": 1268,
+              "time_ms": 63.4
+            }
+          ],
+          "output_differences": 0,
+          "output_scalars_compared": 30001,
+          "reconstructed_output_events": [
+            {
+              "end_tick": 206,
+              "onset_tick": 182,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1040,
+              "onset_tick": 1016,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1123,
+              "onset_tick": 1102,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1211,
+              "onset_tick": 1187,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1288,
+              "onset_tick": 1268,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "reconstructed_potential_binary64_sha256": "393e931e86603645bdf267011d2f988f9a4ed9d0bc2cb6f6ae3f649729337e12",
+          "reconstructed_potential_range": {
+            "maximum": 0.026302917728231612,
+            "minimum": -0.39273429946031124
+          },
+          "recorded_membrane_sum_range": {
+            "maximum": 0.32954399147268576,
+            "minimum": -3.504601958942914
+          },
+          "samples": 30001,
+          "segment": "Leaf1.Segment3",
+          "wrong_initial_potential_output_differences": 67
+        }
+      ]
+    }
+  ],
+  "dense_scalars_read": 900030,
+  "events_discarded": false,
+  "measured_LT_potential_available": false,
+  "models_executed": false,
+  "parameter_tuning_performed": false,
+  "potential_units": "arbitrary_model_units",
+  "reconstructed_LT_potential_is_derived": true
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "sha256": "5a93b2d6455346cbeef4d4ae2b8b58da03dc802207e3f39313a7e5d24107eba0",
+      "bytes": 7163,
+      "name": "refine-recovery-zoom767.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer767/refine-recovery-zoom767.py"
+    },
+    {
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "bytes": 6800,
+      "name": "p8_peer_closed_transport.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py"
+    }
+  ],
+  "entry_record": {
+    "sha256": "5a93b2d6455346cbeef4d4ae2b8b58da03dc802207e3f39313a7e5d24107eba0",
+    "path": "C:\\Projects\\nmsdk-axone-control\\refine-recovery-zoom767.py",
+    "bytes": 7163
+  },
+  "bin_commit": "1e19a780793780077c9a0fa4204b293aeed7e1de",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/refine-recovery-zoom767.json",
+  "kind": "axone_P8_peer767_source",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 57551,
+      "sha256": "b1c2dcf1958cf0704e4e72c1b41ec7e566200b6b123bf7a5cf44198f89131e47",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 9626,
+      "sha256": "514e9bc40aa0bce2fe8336619438b8927038b3ef03e8fbca5836b2b9e87b6fbf",
+      "finite_named_files": 1,
+      "descendant_trees": 6,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "f37093f39ab69fa56c50e4abc611a1b9549df2cf"
+}

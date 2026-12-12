@@ -1,0 +1,23 @@
+{
+  "kind": "axone_P8_saved_D4_LT_recovery765",
+  "node": "AQUA3060",
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "new_reservations_allowed": false,
+  "parameter_tuning_allowed": false,
+  "maximum_output_bytes": 67108864,
+  "archive_pointer": {"bytes":1253,"sha256":"1ca187b932464d13ebc404b3c3e81455ea261e8e79e3c7917478748689c753f0"},
+  "compiled_pulse_basis": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+  "source_code_records": [
+    {"repository":"Libraries/Nmsdk-PulseLib","revision":"a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4","name":"Core/NPulseMembraneCommon.cpp","record":{"bytes":6816,"sha256":"0f0e8aecf7523040e8338f1afd06ae477fa4b81366541bd76abb9ba42ea9aa46"}},
+    {"repository":"Libraries/Nmsdk-PulseLib","revision":"a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4","name":"Core/NPulseLTZoneCommon.cpp","record":{"bytes":8340,"sha256":"34bef36f4022bc3858d310d3855c99ea081f9582557d8ffe7c69d5299ea7f1da"}},
+    {"repository":"Libraries/Nmsdk-PulseLib","revision":"a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4","name":"Core/NPulseLTZone.cpp","record":{"bytes":18658,"sha256":"58c0767c755eb86eedee8219c78c478a106ced9ea4d411f51872733e97b5706e"}},
+    {"repository":"Libraries/Nmsdk-PulseLib","revision":"a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4","name":"Core/NPulseChannelCommon.cpp","record":{"bytes":5856,"sha256":"4c65ab06880f1047e87865cd3797e78f966f4af02df13022c1f5410b76f950f0"}},
+    {"repository":"Rdk","revision":"d59225a760d62de3ebb5843a0355e8130d6d0dc0","name":"Core/Engine/UContainer.cpp","record":{"bytes":112988,"sha256":"329efb41b42d18533dc4c1d6ef4b05fa89491500b86658bbc99028ef30a84cf8"}}
+  ],
+  "context_proof": {"bytes":3208,"sha256":"97166bac457b83f423651873fc130fb73c0f2297f5fe1f4c85cb9a48105bf219"},
+  "context_owner": {"bytes":832,"sha256":"034f7b263e1b5e8925afb2d67791623e0a038faea96dd435cab5c2d4c163c9d3"},
+  "limits": {"memory_bytes":2147483648,"maximum_processes":16,"maximum_wall_seconds":1800}
+}
