@@ -1,0 +1,47 @@
+{
+  "kind": "axone_interim790",
+  "node": "AQUA3060",
+  "Native_allowed": false,
+  "models_allowed": false,
+  "new_claims_allowed": false,
+  "new_tickets_allowed": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 600
+  },
+  "programs": {
+    "soffice.exe": {
+      "sha256": "8f7e3b49eedc04b0ae3b537456dad9ea8b1cef66c9a26140260e3c021ebcb3b3",
+      "bytes": 355256
+    },
+    "soffice.bin": {
+      "sha256": "a65a1c6edd943ca0c1c61b7e0d8f20ee0b1b0d9dc4e9426ef373d1f356ac6ae0",
+      "bytes": 2730936
+    },
+    "soffice.com": {
+      "sha256": "c1850d4f62b8f173230e8439ba964f08da8f4d6758e3daae8e1a93355d0149f7",
+      "bytes": 355256
+    }
+  },
+  "threshold_change_allowed": false,
+  "destination": "E:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-AxoneTimeLearner\\2026-12-12-P8-interim790",
+  "sources": {
+    "p8-fp-order787-scientific-01": {
+      "bytes": 1050,
+      "sha256": "951c0ce7c1ffab124455ecf8e606ebfc2ac717e6017cd3f9c4bddf96d8f5accd"
+    },
+    "p6-summary788-01": {
+      "bytes": 1191,
+      "sha256": "fb95707424fe0828c6a568bac1ab995dd3f15cde5c15e0f668604e0d5bfc041a"
+    },
+    "p8-timing789-01": {
+      "bytes": 1465,
+      "sha256": "90f1f37a537e73d50e768ab626d24fe881e8b4b231661ac92403057ba0c3db80"
+    },
+    "p8-leaf767-recovery-scientific-zoom-01": {
+      "bytes": 3152,
+      "sha256": "ae51c498ef6d50cb7cae1356a858cbb5287f70c9113c240dcec71a2b58d13492"
+    }
+  }
+}
