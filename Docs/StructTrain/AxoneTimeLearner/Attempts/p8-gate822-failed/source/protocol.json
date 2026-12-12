@@ -1,0 +1,45 @@
+{
+  "kind": "axone_P8_recovery_gate822",
+  "node": "AQUA3060",
+  "limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 3600
+  },
+  "Native_allowed": true,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "new_tickets_allowed": false,
+  "scientific_TrainCal_allowed": false,
+  "automatic_retry_allowed": false,
+  "scope": "AxoneLifecycle",
+  "count": 24,
+  "namespace": "9a962f2c64ec4a2a5f34debbfde1c674d0b18f134dc0b859b21efaea3c626b5d",
+  "build_files": [
+    "8ac5283a416648e4d39ced8a7f1656a96105c4173a2209016316dfb2e9ccec49",
+    "f28fe6be066d194b08a18b504089b36ffe182c37d5f0810decb5c008f445c7e5",
+    "93d1d0fb3f239800325babf67f56f3a13e8a52e0013685ebdb17eb2d79634d23"
+  ],
+  "manifest_sha256": "5ca306962f402e7e959243a054835e871cd90f7e2e276dbc6b07b15918b871c5",
+  "runner_sha256": {
+    "TimeLearner/runtime.py": "3f08542d3a6384bf3878f15b98ed2d120597d992aca34fea7eac19644e9a95b5",
+    "TimeLearner/windows_process.py": "27bc6dfa1772a1b5fc9a162b873719d687644f183e258ce6b6c3f0fabecc3137",
+    "TimeLearner/native_gate.py": "f8826ae5153f1001d211395f09ac663172ea86e3511e540787eb21cfad5df54d",
+    "TimeLearner/process_runner.py": "417f553d0f3a10a4128aeb96c99692e4a44a89b48c7e3758b995089c1d9eea31",
+    "AxoneTimeLearner/main_execution_budget.py": "204a26897f5860ccdc7e26dc8c0938d9c0c7b0337658604738d32a389dcf2325"
+  },
+  "required_new_tests": [
+    "RecoveryIsColdExplicitAndDefaultRestoresTheStockLink",
+    "RecoverySurvivesNativeTreeSnapshotAndChangesIdentity",
+    "RecoveryAndStockMatchTheFiveTrainTargets"
+  ],
+  "native_limits": {
+    "maximum_wall_seconds": 1200,
+    "maximum_memory_bytes": 6442450944,
+    "maximum_primary_bytes": 134217728,
+    "maximum_log_bytes": 16777216,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1
+  },
+  "linked_exe": "448067b4f950ffb41ebe3f66afdb1ff158c010c0a3a5d403e0e7743c886a1cee"
+}

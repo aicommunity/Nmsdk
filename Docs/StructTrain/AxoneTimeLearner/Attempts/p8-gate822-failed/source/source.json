@@ -1,0 +1,62 @@
+{
+  "root_commit": "73d333127648defb43506f912575417d801ce26a",
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\gate822.py",
+    "bytes": 13675,
+    "sha256": "0f915a3bb4ec5677ce83aba8feccaf8c6ce7287e2d4ab4706e6f2e5f6d7a149a"
+  },
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "gate822.py",
+      "bytes": 13675,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer822/gate822.py",
+      "sha256": "0f915a3bb4ec5677ce83aba8feccaf8c6ce7287e2d4ab4706e6f2e5f6d7a149a"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "kind": "axone_P8_peer822_source",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/gate822.json",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 57882,
+      "sha256": "535425a247c8d85563c23a38dc86ff631d941dd5244d6620548ce0ddaef594d2",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 35234,
+      "sha256": "536f4bced719fdeaa1b3a7977a4786d573ead5e701b783fcc72535107b689738",
+      "finite_named_files": 9,
+      "descendant_trees": 14,
+      "objects": 25,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "schema_version": 1,
+  "bin_commit": "31429e3dfc3ba3b896885027c2c448b79f1410e1"
+}
