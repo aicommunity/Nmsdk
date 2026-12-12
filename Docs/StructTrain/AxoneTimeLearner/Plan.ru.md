@@ -1,3 +1,7 @@
+## Обновление696: полный технический архивный путь проверен
+
+На.15 принят independent695review: реальные закрытыеJobs/capture/20assets/44modules,8actual-data faults rejected, стандартные seal+verify75files/46474118B и учёт того же probe ticket. Дополнительный read-only ledger check совпал с pointer. Это pure-decoder controlplane, models_executed=false и научных результатов0. Следующее: publisher/reader wiring и production protocol первойactivity-пары;20научныхactivity ещё не начинались. R2Native681/683/684 живы с исходнымиFT; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
+
 ## Обновление695: реальный технический archive-probe закрыт
 
 Один pure-decoder Native на.15 завершился успешно с фактическими8GiB/32 owner и6GiB/16 Native Jobs, cooperative capture/44observed modules. Нейрон, обучение и научные claims не запускались. Добавлен отдельный диагностический профиль, не допускающий научного повышения; точная binding опубликована в Bin/Configs. Следующее: независимый полный terminal/capture/seal/quantity review695, затем publisher/reader и первыйactivity Native. Все20activity ещё не начинались; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.
