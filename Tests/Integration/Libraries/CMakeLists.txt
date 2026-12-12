@@ -185,6 +185,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_AxoneNativeProbe.cpp
     Test_PulseLib_AxoneP8ScientificTrainCal.cpp
     Test_PulseLib_AxoneP8ScientificEvaluation.cpp
+    Test_PulseLib_AxoneP8LeafReplay.cpp
     Test_PulseLib_AxoneManagedTraining.cpp
     Test_PulseLib_AxoneLocalTraining.cpp
     Test_PulseLib_AxoneManagedPilot.cpp
@@ -303,7 +304,7 @@ set_target_properties(Test_PulseLib_StorageComponents PROPERTIES
 # output and frozen input references. Keep their cases in the executable for
 # those gates, without starting hours of experiments through generic CTest.
 add_test(NAME PulseLib_StorageComponents COMMAND Test_PulseLib_StorageComponents
-    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P3Passive/PassiveDendriticTransfer.*:PassiveTransferFeatureCheck.*:RecognitionSomaLayoutCheck.*:P5LocalM4/AxoneLocalM4Study.*:P5AllSpansLocalM4/AxoneLocalM4Study.*:P6LocalM4/AxoneLocalM4Evaluation.*:P6AllSpansLocalM4/AxoneLocalM4Evaluation.*:P4Main/AxoneMainStudy.*:P6Main/AxoneMainEvaluation.*:P4Dendritic/MainDendriticStudy.*:AxoneP8ScientificTrainCal.*:AxoneP8ScientificEvaluation.*)
+    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P3Passive/PassiveDendriticTransfer.*:PassiveTransferFeatureCheck.*:RecognitionSomaLayoutCheck.*:P5LocalM4/AxoneLocalM4Study.*:P5AllSpansLocalM4/AxoneLocalM4Study.*:P6LocalM4/AxoneLocalM4Evaluation.*:P6AllSpansLocalM4/AxoneLocalM4Evaluation.*:P4Main/AxoneMainStudy.*:P6Main/AxoneMainEvaluation.*:P4Dendritic/MainDendriticStudy.*:AxoneP8ScientificTrainCal.*:AxoneP8ScientificEvaluation.*:AxoneP8LeafReplay.*)
 set_tests_properties(PulseLib_StorageComponents PROPERTIES WORKING_DIRECTORY "${DEPLOY_ROOT}")
 
 add_executable(PulseLibIntervalTuner
