@@ -1,0 +1,53 @@
+{
+  "kind": "axone_P8_pairs818",
+  "node": "AQUA3060",
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 900
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "new_claims_allowed": false,
+  "new_tickets_allowed": false,
+  "partial_classification_allowed": false,
+  "indices": [
+    0,
+    4,
+    34,
+    64,
+    94,
+    124
+  ],
+  "context_proof": "97166bac457b83f423651873fc130fb73c0f2297f5fe1f4c85cb9a48105bf219",
+  "context_owner": "034f7b263e1b5e8925afb2d67791623e0a038faea96dd435cab5c2d4c163c9d3",
+  "scope": "fixed_train_diagnostics_only",
+  "closed": [
+    [
+      "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+      "1744e926e35528ea491693373bf832d0b410cdbbc08284b4a7d0a12212d14f1a"
+    ],
+    [
+      "p8-activity691-n8-span50-r01-uniform-activity-plastic-01",
+      "cbadbeb03e5f608d07681a7c199fffb0ee1e12b47cb6d2800ad21b5b3fdf87d1"
+    ]
+  ],
+  "prototypes": [
+    "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_hetero_teacher_frozen.json",
+    "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_hetero_teacher_plastic.json"
+  ],
+  "actual": [
+    "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span50_r01_same_o7_hetero_teacher_frozen_seq-596.json",
+    "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span50_r01_same_o7_hetero_teacher_plastic_seq-596.json"
+  ],
+  "teacher": [
+    [
+      "p8-local596-n8-span50-r01-hetero-teacher-frozen-01",
+      "1d88e5514a85ad6b7cfdaeca95c18816f2b8f3d417cd0a491c3a127f6376a5bb"
+    ],
+    [
+      "p8-local596-n8-span50-r01-hetero-teacher-plastic-01",
+      "57d4bc5b9003265e3c916287720e263cf5112faa9f5c2e0735b7730d45b87a28"
+    ]
+  ]
+}
