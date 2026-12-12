@@ -52,7 +52,13 @@ def read_source(declaration):
     require(sum(r['bytes'] for r in members.values()) <= 4*1024**3,
             'archived_evaluation_expanded_byte_limit')
     for field, name in (('bundle', 'bundle.json'), ('primary', 'primary.tar.xz')):
-        reference = validate_reference(catalog['objects'][name])
+        objects = catalog.get('objects')
+        require(type(objects) is dict or (objects is None and
+                all(type(catalog.get(k)) is dict for k in ('bundle', 'primary'))),
+                'archived_evaluation_catalog_object_inventory')
+        reference = validate_reference(objects[name] if objects is not None else catalog[field])
+        require(objects is None or field not in catalog or catalog[field] == objects[name],
+                'archived_evaluation_catalog_conflicting_binding')
         binding = declaration[field]
         require((binding['size'], binding['sha256']) ==
                 (reference['bytes'], reference['sha256']), 'archived_evaluation_catalog_binding')

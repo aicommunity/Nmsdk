@@ -58,9 +58,9 @@ def audit(directory, job, execution, identity):
         if packet['requested_specification']['schema_version'] == 4:
             from .single_pulse_evidence import read_single_pulse
             _, spec, _, samples, _, _ = read_single_pulse(packet, trace)
-        elif observation is not None and observation['valid']:
-            with trace.open(newline='', encoding='utf-8') as stream:
-                values = list(csv.reader(stream))[1:]
+        elif observation is not None and (observation['valid'] or job['schema_version'] in (6, 7)):
+            from .trace_io import probe_rows
+            values = list(probe_rows(trace, packet))[1:]
             samples = [{'time': number(float(r[0])),
                         'soma': [number(float(v)) for v in r[2:]]} for r in values]
             spec = observation['specification']

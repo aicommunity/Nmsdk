@@ -4,6 +4,12 @@ from .native_evidence import count, number, require
 
 
 def audit_idle_composite_controller(summary, source):
+    actual_epoch = source['model_epoch']
+    if source['schema_version'] == 8:
+        historical = source['historical_state']
+        require(all(source[key] == historical[key] for key in ('configuration', 'protocol', 'session_attempt')),
+                'probe_idle_terminal_history_changed')
+        source = historical
     fields = {'kind', 'schema_version', 'state', 'certificate', 'reference_probes', 'search_present',
         'session_attempt', 'model_epoch', 'protocol_sha256', 'source_binding_sha256',
         'initial_configuration_sha256', 'record_signatures_sha256', 'recovery_deliveries_sha256',
@@ -21,7 +27,7 @@ def audit_idle_composite_controller(summary, source):
         semantic_proof_id=(r['measurement'] or {}).get('semantic_proof_id', '')) for r in records]
     deliveries = source.get('recovery_ledger', {}).get('deliveries', [])
     require(count(summary['session_attempt']) == count(source['session_attempt']) and
-            count(summary['model_epoch']) == count(source['model_epoch']) and
+            count(summary['model_epoch']) == count(actual_epoch) and
             summary['protocol_sha256'] == sha(source['protocol']) and
             summary['source_binding_sha256'] == sha(archive['source_binding']) and
             summary['initial_configuration_sha256'] == sha(source['configuration']) and

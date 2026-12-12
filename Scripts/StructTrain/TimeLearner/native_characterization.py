@@ -429,7 +429,8 @@ def _audit_execution_in_scope(directory):
                     source_import['training_started'] is False, 'characterization_source_import_changed')
         control = load(directory/'controller-before.json');_digest(control)
         summary = control['summary']
-        composite_controller = not profiled and source['schema_version'] in (5, 6, 7)
+        composite_source = source.get('historical_state', source) if source['schema_version'] == 8 else source
+        composite_controller = not profiled and composite_source.get('schema_version') in (5, 6, 7)
         expected_history = [] if profiled or composite_controller else source['observed_packets']
         require(control == load(directory/'controller-after.json') and control['kind'] == 'native_probe_controller_snapshot' and
                 type(control['schema_version']) is int and control['schema_version'] == (2 if composite_controller else 1) and
@@ -549,7 +550,8 @@ def _audit_execution_in_scope(directory):
         require(requested['stimulus_subset'] == {'purpose':'stimulus_subset_characterization',
                 'source_training_pattern_hash':sha(source),'physical_input_count':n,
                 'source_ordinals':job['presentation']['source_ordinals']}, 'subset_requested_source_changed')
-        with trace.open(newline='', encoding='utf-8') as stream:rows = list(csv.reader(stream))
+        from .trace_io import probe_rows
+        rows = list(probe_rows(trace, packet))
         channels = 1 if job['model']['branch'] else n
         require(rows and rows[0] == ['time','stimulus']+['soma'+str(c) for c in range(channels)], 'unknown_console_subset_trace')
         # Explicit header adapter; every data row and actual timestamp is unchanged.
