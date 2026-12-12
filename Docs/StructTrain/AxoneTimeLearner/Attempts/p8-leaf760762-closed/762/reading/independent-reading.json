@@ -1,0 +1,776 @@
+{
+  "B_executed": true,
+  "baseline_A_equivalent": true,
+  "causal_mechanism_established": false,
+  "complete": true,
+  "conditions": [
+    {
+      "baseline_comparison_performed": true,
+      "begin": 0.0,
+      "binary64_sha256": "7f293de32423da323a45ed98c95f77ae0dd376208f292853e86f959a4572e81e",
+      "complete": true,
+      "condition": "A",
+      "delivered_input_binary64_sha256": "7266d7c5a8e6c47415a33f4cd95c3b50fdb005806545ba5ab917ef3c98b00735",
+      "differing_binary64_scalars": 0,
+      "end": 1.5,
+      "events_discarded": false,
+      "explicit_in_memory_fault": false,
+      "first_differences": [],
+      "framed_verification": {
+        "frame_count": 24,
+        "raw_bytes": 1550109,
+        "stored_bytes": 196192,
+        "verified": true
+      },
+      "original_binary64_sha256": "7f293de32423da323a45ed98c95f77ae0dd376208f292853e86f959a4572e81e",
+      "potential_units": "arbitrary_model_units",
+      "samples": 30001,
+      "scalars": 450015,
+      "sites": [
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 52,
+              "onset_tick": 28,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 886,
+              "onset_tick": 862,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 970,
+              "onset_tick": 948,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1059,
+              "onset_tick": 1032,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 4,
+          "output_events": [
+            {
+              "end_tick": 59,
+              "onset_tick": 35,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 893,
+              "onset_tick": 869,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 976,
+              "onset_tick": 955,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1062,
+              "onset_tick": 1039,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1139,
+              "onset_tick": 1119,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 5,
+          "path": "Leaf1.Segment1",
+          "pulse_count_changed": true,
+          "soma_sum_potential_range": {
+            "maximum": 0.2609721007614241,
+            "minimum": -3.9395950988809165
+          }
+        },
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 59,
+              "onset_tick": 35,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 893,
+              "onset_tick": 869,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 976,
+              "onset_tick": 955,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1062,
+              "onset_tick": 1039,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1139,
+              "onset_tick": 1119,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 5,
+          "output_events": [
+            {
+              "end_tick": 159,
+              "onset_tick": 135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 993,
+              "onset_tick": 969,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1076,
+              "onset_tick": 1055,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1162,
+              "onset_tick": 1139,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1219,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 5,
+          "path": "Leaf1.Delay1",
+          "pulse_count_changed": false,
+          "soma_sum_potential_range": null
+        },
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 159,
+              "onset_tick": 135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 993,
+              "onset_tick": 969,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1076,
+              "onset_tick": 1055,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1162,
+              "onset_tick": 1139,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1219,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 5,
+          "output_events": [
+            {
+              "end_tick": 166,
+              "onset_tick": 142,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1000,
+              "onset_tick": 976,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1083,
+              "onset_tick": 1062,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1171,
+              "onset_tick": 1147,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1248,
+              "onset_tick": 1228,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 5,
+          "path": "Leaf1.Segment2",
+          "pulse_count_changed": false,
+          "soma_sum_potential_range": {
+            "maximum": 0.32954399147268576,
+            "minimum": -3.504601958942914
+          }
+        },
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 166,
+              "onset_tick": 142,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1000,
+              "onset_tick": 976,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1083,
+              "onset_tick": 1062,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1171,
+              "onset_tick": 1147,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1248,
+              "onset_tick": 1228,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 5,
+          "output_events": [
+            {
+              "end_tick": 206,
+              "onset_tick": 182,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1040,
+              "onset_tick": 1016,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1123,
+              "onset_tick": 1102,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1211,
+              "onset_tick": 1187,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1288,
+              "onset_tick": 1268,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 5,
+          "path": "Leaf1.Delay2",
+          "pulse_count_changed": false,
+          "soma_sum_potential_range": null
+        },
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 206,
+              "onset_tick": 182,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1040,
+              "onset_tick": 1016,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1123,
+              "onset_tick": 1102,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1211,
+              "onset_tick": 1187,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1288,
+              "onset_tick": 1268,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 5,
+          "output_events": [
+            {
+              "end_tick": 213,
+              "onset_tick": 189,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1047,
+              "onset_tick": 1023,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1130,
+              "onset_tick": 1109,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1220,
+              "onset_tick": 1195,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1299,
+              "onset_tick": 1277,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 5,
+          "path": "Leaf1.Segment3",
+          "pulse_count_changed": false,
+          "soma_sum_potential_range": {
+            "maximum": 0.3301082518737921,
+            "minimum": -3.5588827171343524
+          }
+        }
+      ]
+    },
+    {
+      "baseline_comparison_performed": false,
+      "begin": 0.0,
+      "binary64_sha256": "b4736896820ee1939e5efd6daaf9edf5d147772ade18f64eba09a4e239f98a38",
+      "complete": true,
+      "condition": "B",
+      "delivered_input_binary64_sha256": "2f2edaf5b6eeca40d07abc22dd76a5b3a6f23c2bd30ea13d92a7bad2fd08c22a",
+      "differing_binary64_scalars": 0,
+      "end": 1.5,
+      "events_discarded": false,
+      "explicit_in_memory_fault": false,
+      "first_differences": [],
+      "framed_verification": {
+        "frame_count": 24,
+        "raw_bytes": 1548502,
+        "stored_bytes": 200836,
+        "verified": true
+      },
+      "original_binary64_sha256": null,
+      "potential_units": "arbitrary_model_units",
+      "samples": 30001,
+      "scalars": 450015,
+      "sites": [
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 41,
+              "onset_tick": 21,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 875,
+              "onset_tick": 855,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 958,
+              "onset_tick": 938,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1041,
+              "onset_tick": 1021,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 4,
+          "output_events": [
+            {
+              "end_tick": 52,
+              "onset_tick": 28,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 886,
+              "onset_tick": 862,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 970,
+              "onset_tick": 948,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1059,
+              "onset_tick": 1032,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 4,
+          "path": "Leaf1.Segment1",
+          "pulse_count_changed": false,
+          "soma_sum_potential_range": {
+            "maximum": 0.38113265561371623,
+            "minimum": -3.6978843331911855
+          }
+        },
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 52,
+              "onset_tick": 28,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 886,
+              "onset_tick": 862,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 970,
+              "onset_tick": 948,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1059,
+              "onset_tick": 1032,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 4,
+          "output_events": [
+            {
+              "end_tick": 152,
+              "onset_tick": 128,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 986,
+              "onset_tick": 962,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1070,
+              "onset_tick": 1048,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1159,
+              "onset_tick": 1132,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 4,
+          "path": "Leaf1.Delay1",
+          "pulse_count_changed": false,
+          "soma_sum_potential_range": null
+        },
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 152,
+              "onset_tick": 128,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 986,
+              "onset_tick": 962,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1070,
+              "onset_tick": 1048,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1159,
+              "onset_tick": 1132,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 4,
+          "output_events": [
+            {
+              "end_tick": 159,
+              "onset_tick": 135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 993,
+              "onset_tick": 969,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1076,
+              "onset_tick": 1055,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1162,
+              "onset_tick": 1139,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1219,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 5,
+          "path": "Leaf1.Segment2",
+          "pulse_count_changed": true,
+          "soma_sum_potential_range": {
+            "maximum": 0.2609721007614241,
+            "minimum": -3.9395950988809165
+          }
+        },
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 159,
+              "onset_tick": 135,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 993,
+              "onset_tick": 969,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1076,
+              "onset_tick": 1055,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1162,
+              "onset_tick": 1139,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1239,
+              "onset_tick": 1219,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 5,
+          "output_events": [
+            {
+              "end_tick": 199,
+              "onset_tick": 175,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1033,
+              "onset_tick": 1009,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1116,
+              "onset_tick": 1095,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1202,
+              "onset_tick": 1179,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1279,
+              "onset_tick": 1259,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 5,
+          "path": "Leaf1.Delay2",
+          "pulse_count_changed": false,
+          "soma_sum_potential_range": null
+        },
+        {
+          "any_right_censored": false,
+          "input_events": [
+            {
+              "end_tick": 199,
+              "onset_tick": 175,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1033,
+              "onset_tick": 1009,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1116,
+              "onset_tick": 1095,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1202,
+              "onset_tick": 1179,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1279,
+              "onset_tick": 1259,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "input_pulse_count": 5,
+          "output_events": [
+            {
+              "end_tick": 206,
+              "onset_tick": 182,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1040,
+              "onset_tick": 1016,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1123,
+              "onset_tick": 1102,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1211,
+              "onset_tick": 1187,
+              "peak": 1.0,
+              "right_censored": false
+            },
+            {
+              "end_tick": 1288,
+              "onset_tick": 1268,
+              "peak": 1.0,
+              "right_censored": false
+            }
+          ],
+          "output_pulse_count": 5,
+          "path": "Leaf1.Segment3",
+          "pulse_count_changed": false,
+          "soma_sum_potential_range": {
+            "maximum": 0.32954399147268576,
+            "minimum": -3.504601958942914
+          }
+        }
+      ]
+    }
+  ],
+  "events_discarded": false,
+  "full_input_waveforms_compared": true,
+  "model_executed_by_reader": false,
+  "potential_units": "arbitrary_model_units",
+  "pulse_definition": "contiguous_samples_strictly_above_0.5_model_units",
+  "receiver_calculated": false,
+  "single_ULP_fault": {
+    "additional_differing_scalars": 1,
+    "coordinate": [
+      0,
+      3
+    ],
+    "detected": true,
+    "primary_modified": false
+  },
+  "waveform_difference_is_not_a_single_parameter_intervention": true
+}
