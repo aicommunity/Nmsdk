@@ -34,10 +34,12 @@ while i<len(lines):
    cells=[s.strip() for s in lines[i].strip().strip('|').split('|')]
    if not all(re.fullmatch(r':?-+:?',c) for c in cells):rows.append(cells)
    i+=1
-  table=doc.add_table(rows=0,cols=len(rows[0]));table.autofit=False;widths=[35,23,27,22,58]
+  table=doc.add_table(rows=0,cols=len(rows[0]));table.autofit=False;widths={5:[35,23,27,22,58],3:[38,46,81]}[len(rows[0])]
+  if any(len(row)!=len(widths) for row in rows):raise ValueError('inconsistent table columns')
   for column,width in zip(table.columns,widths):column.width=Mm(width)
   for index,values in enumerate(rows):
-   cells=table.add_row().cells
+   row=table.add_row();cells=row.cells
+   row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
    for col,(cell,value) in enumerate(zip(cells,values)):
     cell.width=Mm(widths[col]);cell.text='—' if value=='не определено' else value
     for p in cell.paragraphs:
