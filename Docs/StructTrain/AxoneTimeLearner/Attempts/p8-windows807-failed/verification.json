@@ -1,0 +1,10 @@
+{
+  "classification_evaluated": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\windows807.py\", line 36, in worker\n    train=tr.window('Train',0,dict(end_tick=cfg['end_tick'],source_ticks=row['expected_source_ticks'],\n                                  sample_id=row['id']),local=True)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer807-source-01\\p8_sealed_window_diagnostic.py\", line 109, in window\n    need(len(entry['terminal_events'])==4,'train_terminals')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer807-source-01\\p8_sealed_window_diagnostic.py\", line 13, in need\n    if not ok:raise ValueError('closed_window_'+reason)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: closed_window_train_terminals\n",
+  "finished": true,
+  "models_executed": false,
+  "negative_controls": [],
+  "observations": [],
+  "partial_run_accepted": false
+}
