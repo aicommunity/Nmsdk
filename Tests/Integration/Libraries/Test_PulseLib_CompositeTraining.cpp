@@ -1518,7 +1518,23 @@ template<class Owner> const QJsonObject& ActualEditedStoppedPackage() {
         NativeCompositeFixture<Owner> f(2000,false,64,false,true);ConfigurePortableCold(f,false,true);f.owner->IsNeedToTrain=true;
         bool edited=false;for(std::size_t tick=0;tick<60000 && f.owner->NativeTrainingController().State()!=NativeTrainingState::Finished;++tick) {
             f.model->Calculate();f.environment->IncreaseModelTimeByStep();
-            if(f.owner->ReadNativeParameters().front().length==3){edited=true;f.owner->IsNeedToTrain=false;break;}
+            if(f.owner->ReadNativeParameters().front().length==3){
+                edited=true;const auto& service=f.owner->NativeTrainingController();
+                std::map<std::string,std::pair<std::string,std::string>> historical;
+                for(const auto& record:service.CompositeMeasurements()) {
+                    historical.emplace(record.groupId,std::make_pair(record.liveAttemptBinding,record.semanticProofId));
+                    if(!record.semanticProofId.empty())EXPECT_EQ(CompositeTrainingSemanticProofId(service.Plan().protocol,record),record.semanticProofId);
+                }
+                f.owner->IsNeedToTrain=false;
+                EXPECT_EQ(service.CompositeMeasurements().size(),historical.size());
+                for(const auto& record:service.CompositeMeasurements()) {
+                    const auto previous=historical.find(record.groupId);Require(previous!=historical.end(),"stop_replaced_historical_group");
+                    EXPECT_EQ(record.liveAttemptBinding,previous->second.first)<<record.groupId;
+                    EXPECT_EQ(record.semanticProofId,previous->second.second)<<record.groupId;
+                    if(!record.semanticProofId.empty())EXPECT_EQ(CompositeTrainingSemanticProofId(service.Plan().protocol,record),record.semanticProofId);
+                }
+                break;
+            }
         }
         if(!edited) {
             SavePortableObject("package5-growth-diagnostic","initial-configuration.json",f.owner->NativeTrainingController().CompositeInitialConfiguration());
