@@ -1,3 +1,7 @@
+## Обновление706/707: frozen480 Test реально начат после квалификации
+
+Actual706 на.15 natural0/valid/allclosed/noforce принял full original480 archive/seal/runtime/admission,10semantic faults и5resource controls.707 использует точные qualified source bytes, зарегистрирован один раз: owner14672/FT134415157859463237 иNative8272/FT134415158206841301 живы; sourceRootb43baaef28baed536bd40d9fb7aa764a72a7832e. Original705ticket иphysicalb80e8011...claim использованы один раз, TrainCal не повторяются, порог прежний.17startup metadata files сохранены в Attempts/p8-evaluation707-startup. Следующее: actual kernel binding, closed publisher/seal/quantity и full266-window independent reader; законченного Test480 пока нет. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление705: допуск отдельного output480 создан, Native ещё не запускался
 
 Metadata-only705 на.15 natural0/valid/allclosed/noforce создал один8GiB ticket для frozen480 Evaluation, сохранил прежние allocations/порог/inputs. Exact admission10120B опубликован в Bin/Configs/P8/actual-frozen-evaluation-v1; physicalb80e8011c93a9c3e8a2e3e0709b31c2d69cb1368eb1eb13540fd23749b9a369f, claim ещё не потреблён. Raw Attempts/p8-admission705. Нужны Git readback, original archive/runtime/resource qualification и отдельный однократный runner; scientific_dispatch_admitted=false. Подробности P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.

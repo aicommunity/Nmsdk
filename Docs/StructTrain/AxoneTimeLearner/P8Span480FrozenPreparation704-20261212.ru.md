@@ -90,3 +90,28 @@ primary файлы научного случая размещаются на E:;
 Сначала проверяются ресурсы и исходный архив, затем создаётся постоянный
 claim; после потребления automatic retry запрещён. На момент этой записи
 production707 только подготовлен, научный Test ещё не начат.
+
+## Исходный frozen480 Evaluation707 начат
+
+707 зарегистрирован один раз после серверного parser/ValidateOnly и exact
+finite source packet. Actual Rootb43baaef28baed536bd40d9fb7aa764a72a7832e /
+Bin83b702d31... (полный SHA в source.json). Совпадение всех critical sources
+с actual706 проверено самим исполнителем до постоянного claim/Native.
+
+Primary .15E Cohorts/p8-frozen-evaluation705-aqua3060-01/
+p8-evaluation705-n15-span480-r01-seq-01; owner14672,
+creation134415157859463237/Jobdff96d09-19fd-4de3-bd23-c870b2fe34aa;
+Native8272, creation134415158206841301/Jobaa758da9-d858-4ff5-8a82-2f0bffb7489a.
+Оба подтверждены живыми по текущему PID/creation и растущему CPU.
+Исходный705ticket использован; claimb80e8011... потреблён один раз.
+Train/Cal не повторяются, порог0.05032171885131835 заморожен.
+
+Сохранены17compact metadata files+inventory/attributes в Root/Bin
+Attempts/p8-evaluation707-startup; серверный snapshot
+.15E Reviews/p8-evaluation707-startup-01. Actual source descriptors/protocol,
+оба Job request/identity/initial limits, original claim, inputs admission,
+runtime и parent archive preflight сохранены без изменения. На момент
+startup наблюдения loaded-runtime provenance и полный результат не
+заявляются. Fresh kernel Job binding, отдельный closed archive publisher,
+seal/quantity и полный независимый266-window reader ещё необходимы.
+Наличие исполняющегося Native не считается научной приёмкой Test.
