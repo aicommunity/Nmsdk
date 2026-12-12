@@ -1,0 +1,112 @@
+{
+    "threshold":  0.054520671118012246,
+    "cold_spike_onsets_equal":  true,
+    "dense_scalars":  119703990,
+    "cold_native_waveform_equal":  true,
+    "windows":  266,
+    "span_ms":  25,
+    "potential_units":  "arbitrary_model_units",
+    "historical_readout":  {
+                               "FN":  0,
+                               "FP":  0,
+                               "TN":  7,
+                               "TP":  1,
+                               "accuracy":  1.0,
+                               "calibration_confirmed_is_separate":  true,
+                               "correct":  8,
+                               "criterion_assessed":  true,
+                               "criterion_satisfied":  true,
+                               "foils":  7,
+                               "sensitivity":  1.0,
+                               "specificity":  1.0,
+                               "target_trials_with_outside_spikes":  0,
+                               "targets":  1,
+                               "windows":  8
+                           },
+    "complete":  true,
+    "new_Native_or_training_executed":  false,
+    "kind":  "axone_P8_span25_R1_frozen_evaluation_scientific_result",
+    "frequency_hz":  20000,
+    "receiver_id":  "R01",
+    "false_positive_rows":  [
+                                {
+                                    "calibration_state":  "Confirmed",
+                                    "classification":  "FP",
+                                    "label":  "foil",
+                                    "native_observation_sha256":  "33f8c6103555ba0e51356da2db08bcabc06cd137768cbfb781083a682f89074c",
+                                    "native_spike_onset_ticks":  [
+                                                                     694
+                                                                 ],
+                                    "native_waveform_sha256":  "c967a6aa2d69211f13874cbb4251313144b3ba10ddb4cfdeb167114fe6a5a5c4",
+                                    "ordinal":  19,
+                                    "phase":  "IndependentTest",
+                                    "receiver_id":  "R01",
+                                    "response":  {
+                                                     "criterion_met":  false,
+                                                     "early":  0,
+                                                     "inside":  1,
+                                                     "late":  0,
+                                                     "target":  false
+                                                 },
+                                    "sample_id":  "mainv1_span25_test_foil_018",
+                                    "target_outside":  false,
+                                    "terminal_packet_counts":  [
+                                                                   5,
+                                                                   5,
+                                                                   5,
+                                                                   5
+                                                               ],
+                                    "threshold":  0.054520671118012246
+                                },
+                                {
+                                    "calibration_state":  "Confirmed",
+                                    "classification":  "FP",
+                                    "label":  "foil",
+                                    "native_observation_sha256":  "41d789ad2442fd0747b0e7e650dfe674fea432a045310fd224895345e53c6d4c",
+                                    "native_spike_onset_ticks":  [
+                                                                     691
+                                                                 ],
+                                    "native_waveform_sha256":  "8a0f8cbf01ac7f63fa7a45e043a3aeb2896a82209b170ea8870b1f912f250189",
+                                    "ordinal":  59,
+                                    "phase":  "IndependentTest",
+                                    "receiver_id":  "R01",
+                                    "response":  {
+                                                     "criterion_met":  false,
+                                                     "early":  0,
+                                                     "inside":  1,
+                                                     "late":  0,
+                                                     "target":  false
+                                                 },
+                                    "sample_id":  "mainv1_span25_test_foil_058",
+                                    "target_outside":  false,
+                                    "terminal_packet_counts":  [
+                                                                   4,
+                                                                   4,
+                                                                   4,
+                                                                   4
+                                                               ],
+                                    "threshold":  0.054520671118012246
+                                }
+                            ],
+    "primary_Test":  {
+                         "FN":  0,
+                         "FP":  2,
+                         "TN":  254,
+                         "TP":  1,
+                         "accuracy":  0.9922178988326849,
+                         "calibration_confirmed_is_separate":  true,
+                         "correct":  255,
+                         "criterion_assessed":  true,
+                         "criterion_satisfied":  false,
+                         "foils":  256,
+                         "sensitivity":  1.0,
+                         "specificity":  0.9921875,
+                         "target_trials_with_outside_spikes":  0,
+                         "targets":  1,
+                         "windows":  257
+                     },
+    "target_sample_id":  "matrix_7",
+    "schema_version":  1,
+    "calibration_state":  "Confirmed",
+    "scientific_program_complete":  false
+}

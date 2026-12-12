@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_reading527_source",
+  "schema_version": 1,
+  "root_commit": "421ae74b56e8fd92e195190ba6714b73be6fafcf",
+  "bin_commit": "81c37201179c8bafe710c09f1a1585257c1984cf",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-whole-evaluation-reading527-v1.json",
+  "files": [
+    {
+      "name": "p8_scientific_evaluation_reading.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_evaluation_reading.py",
+      "bytes": 16804,
+      "sha256": "15e873bbfbcd0836e26e139d074b938b19eafd535ebc5c3578bb0cd461b7efd8"
+    },
+    {
+      "name": "read-whole-frozen-evaluation527.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading527/read-whole-frozen-evaluation527.py",
+      "bytes": 18693,
+      "sha256": "130823628809de4ce2a11c21194fb48d60df0fc50429527b6680b575580d60d2"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 50696,
+      "sha256": "4fb233cb2eb8e7f492fc2d9c5dc387aaf2c3876ef83de000c100cdc01b88a4ca",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22195,
+      "sha256": "b3af684d8ef236597c25599fb6cbeceb5fb8c00e4a189d0368136c2eb89a7746",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "130823628809de4ce2a11c21194fb48d60df0fc50429527b6680b575580d60d2",
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-whole-frozen-evaluation527.py",
+    "bytes": 18693
+  }
+}

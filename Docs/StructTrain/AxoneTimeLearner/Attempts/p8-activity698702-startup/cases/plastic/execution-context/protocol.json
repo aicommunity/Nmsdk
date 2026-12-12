@@ -1,0 +1,40 @@
+{
+  "archive_qualification": {
+    "proof": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer696-aqua3060-01\\verification.json",
+      "bytes": 2011,
+      "sha256": "425cdf490776b3be4cfdcaf47eb9ad7f920221afe4a360aed418d80607fd45bc"
+    },
+    "owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer696-aqua3060-01\\owner.json",
+      "bytes": 809,
+      "sha256": "329b6fc4ab4fc0d16d597515fbcf069a52e02f51ac03b892a81719a80df4a029"
+    }
+  },
+  "case_ids": [
+    "p8s_span25_r01_same_o7_uniform_activity_plastic_seq"
+  ],
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "guard_poll_seconds": 1.0,
+    "minimum_free_bytes": 68719476736
+  },
+  "native_limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000,
+    "memory_bytes": 6442450944
+  },
+  "node": "AQUA3060",
+  "new_tickets_allowed": false,
+  "kind": "axone_P8_activity_first_pair_wrapper",
+  "schema_version": 1,
+  "automatic_retry_allowed": false,
+  "limits": {
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800,
+    "memory_bytes": 8589934592
+  },
+  "mode": "dispatch",
+  "Native_allowed": true
+}

@@ -1,3 +1,7 @@
+## Обновление702/527: activity-пара работает; полный Test25мс принят с2FP
+
+Два первых научных activity25/R1/uniform пластичный/замороженный случая698/699 реально работают на.15; их original claims потреблены один раз, binding700 опубликован. Publisher701 и fullreader702 прошли preflight и ждут исходные закрытия/архивы;25frozen reader modules проверены. Отдельно закончился прежний525Evaluation:527 принял все266окон/119703990значений. Test TP1/FP2/FN0/TN254,Historical8 без ошибок,cold совпал; strictTestcriterion не выполнен. Научный отчёт и таблицы помещены в OneDrive/2026-12-12-P8-span25-R1-evaluation. ПолнаяP8/P7/цель открыты. Подробности: P8Activity20Queue-20261212.ru.md иP8Span25FrozenEvaluationAccepted-20261212.ru.md.
+
 ## Обновление696: полный технический архивный путь проверен
 
 На.15 принят independent695review: реальные закрытыеJobs/capture/20assets/44modules,8actual-data faults rejected, стандартные seal+verify75files/46474118B и учёт того же probe ticket. Дополнительный read-only ledger check совпал с pointer. Это pure-decoder controlplane, models_executed=false и научных результатов0. Следующее: publisher/reader wiring и production protocol первойactivity-пары;20научныхactivity ещё не начинались. R2Native681/683/684 живы с исходнымиFT; fullP8/P7/цель открыты. См.P8Activity20Queue-20261212.ru.md.

@@ -1,0 +1,47 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "4f1f05d885ca32d23b106ef3d34b90d583686146",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer701/publish-closed-activity701.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_case_archive.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_publication.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py"
+      ],
+      "verified_selected_objects": 16,
+      "blobs": 9,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "da12de0813c2e04e4501eb1662934a2b2371b787",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/publish-closed-activity701.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/activity-execution-bindings-v1/actual698699.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity700/bindings.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity700/verification.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity700/owner.json"
+      ],
+      "verified_selected_objects": 18,
+      "blobs": 5,
+      "trees": 12,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}
