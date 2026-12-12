@@ -66,7 +66,17 @@ def extract():
         assert (low,high,amp)==(c['timing_low'],c['timing_high'],c['amplitude_residual'])
         assert c['within_amplitude']==(abs(amp)<=tol['amplitude_absolute']+tol['amplitude_relative']*abs(target))
         assert c['within_timing']==(max(abs(low),abs(high))<=tol['sync'])
-        rows.append(dict(c,reference_raw=target,amplitude_percent=100*amp/target))
+        def peak_record(record):
+            m = record['measurement']
+            peak = m['actual_peak']
+            origin = m['actual_origin_time']
+            assert peak['time']-origin == m['arrival']
+            assert peak['plateau_end']-origin == m['plateau_end']
+            assert peak == record['selection']['geometry']['measured_maximum']
+            return dict(peak=peak, origin=origin, arrival=m['arrival'], end=m['plateau_end'],
+                        stimuli=record['raw_trials'][0]['actual_stimuli'])
+        rows.append(dict(c,reference_raw=target,amplitude_percent=100*amp/target,
+                         current_peak=peak_record(measured),anchor_peak=peak_record(anchor)))
     assert audit['summary_consistent'] and audit['candidates_recomputed']==len(rows)
     event = terminal['terminal_event'] or {}
     def scalars(obj):
