@@ -1,0 +1,1622 @@
+{
+  "classification_evaluated": false,
+  "complete": true,
+  "errors": [],
+  "finished": true,
+  "models_executed": false,
+  "pairs": [
+    {
+      "contrast_status": "diagnostic_only",
+      "contrasts": [
+        {
+          "delay_delta_ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "frozen": "read",
+          "index": 0,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": 0,
+          "spread_ticks": [
+            608,
+            608
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "frozen": "read",
+          "index": 4,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": 0,
+          "spread_ticks": [
+            608,
+            608
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            -40,
+            -79,
+            -159,
+            0
+          ],
+          "frozen": "read",
+          "index": 34,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -73,
+          "spread_ticks": [
+            608,
+            535
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            -40,
+            -80,
+            -160,
+            0
+          ],
+          "frozen": "read",
+          "index": 64,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -73,
+          "spread_ticks": [
+            608,
+            535
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            -40,
+            -80,
+            -160,
+            0
+          ],
+          "frozen": "read",
+          "index": 94,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -73,
+          "spread_ticks": [
+            608,
+            535
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            -40,
+            -80,
+            -160,
+            0
+          ],
+          "frozen": "read",
+          "index": 124,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -73,
+          "spread_ticks": [
+            608,
+            535
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        }
+      ],
+      "full_diagnostic": {
+        "bytes": 37184,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-pairs829-01\\span25.json",
+        "sha256": "d689d6bc5eb5456d667db540f6c2edf35adedc05d6eb51c9652e5002bd6efbce"
+      },
+      "readers": [
+        {
+          "bytes": 1894,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-cohort630-reading-01\\p8-local596-n15-span25-r01-hetero-teacher-frozen-01\\case-reader-result.json",
+          "sha256": "c95617b0af1ad606093bee04d22a957b3f626c06d0379428c76ca17eaea57342"
+        },
+        {
+          "bytes": 1897,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-cohort630-reading-01\\p8-local596-n15-span25-r01-hetero-teacher-plastic-01\\case-reader-result.json",
+          "sha256": "513363d8bfef05fd28086e22f15429240d9a405ecda0cc2c7bc5d622e5002be9"
+        }
+      ],
+      "runs": [
+        {
+          "actors": {
+            "native": {
+              "creation_filetime": "134414674328242032",
+              "descendants_terminated": false,
+              "execution": "timeout",
+              "exit_filetime": "134415754273328162",
+              "job": "Local\\TimeLearner-87295350-e81b-4d94-8800-4c081a1570d6",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 15648,
+              "returncode": 1460,
+              "validity": "provenance_missing",
+              "wall_seconds": 108014.12770120008
+            },
+            "owner": {
+              "creation_filetime": "134414674071545804",
+              "descendants_terminated": false,
+              "execution": "process_error",
+              "exit_filetime": "134415754416871647",
+              "job": "Local\\AxoneWorker-5a7783cc-b7e9-4b26-909a-be728f8bc841",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 13236,
+              "returncode": 1,
+              "validity": "valid",
+              "wall_seconds": 108032.67368509993
+            }
+          },
+          "attempt": "p8-local596-n15-span25-r01-hetero-teacher-frozen-01",
+          "coverage": {
+            "Cal": {
+              "absent": 34,
+              "byte_verified": 16,
+              "errors": [],
+              "incomplete": 1,
+              "maximum": 51,
+              "ranges_inclusive": [
+                [
+                  0,
+                  15,
+                  "byte_verified"
+                ],
+                [
+                  16,
+                  16,
+                  "incomplete"
+                ],
+                [
+                  17,
+                  50,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 82769355
+            },
+            "Joint": {
+              "absent": 0,
+              "byte_verified": 1,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 1,
+              "ranges_inclusive": [
+                [
+                  0,
+                  0,
+                  "byte_verified"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 5198681
+            },
+            "Train": {
+              "absent": 0,
+              "byte_verified": 128,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 128,
+              "ranges_inclusive": [
+                [
+                  0,
+                  127,
+                  "byte_verified"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 789078016
+            }
+          }
+        },
+        {
+          "actors": {
+            "native": {
+              "creation_filetime": "134414674328243631",
+              "descendants_terminated": false,
+              "execution": "timeout",
+              "exit_filetime": "134415754274409265",
+              "job": "Local\\TimeLearner-7e4b300f-c016-46bc-8a97-74fb7453941e",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 13964,
+              "returncode": 1460,
+              "validity": "provenance_missing",
+              "wall_seconds": 108014.03381459997
+            },
+            "owner": {
+              "creation_filetime": "134414674070976675",
+              "descendants_terminated": false,
+              "execution": "process_error",
+              "exit_filetime": "134415754416196788",
+              "job": "Local\\AxoneWorker-f931c8d7-d48e-4f1f-90bc-b5d84f554e2d",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 13424,
+              "returncode": 1,
+              "validity": "valid",
+              "wall_seconds": 108032.70019769995
+            }
+          },
+          "attempt": "p8-local596-n15-span25-r01-hetero-teacher-plastic-01",
+          "coverage": {
+            "Cal": {
+              "absent": 34,
+              "byte_verified": 16,
+              "errors": [],
+              "incomplete": 1,
+              "maximum": 51,
+              "ranges_inclusive": [
+                [
+                  0,
+                  15,
+                  "byte_verified"
+                ],
+                [
+                  16,
+                  16,
+                  "incomplete"
+                ],
+                [
+                  17,
+                  50,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 82878275
+            },
+            "Joint": {
+              "absent": 0,
+              "byte_verified": 1,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 1,
+              "ranges_inclusive": [
+                [
+                  0,
+                  0,
+                  "byte_verified"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 5205379
+            },
+            "Train": {
+              "absent": 0,
+              "byte_verified": 128,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 128,
+              "ranges_inclusive": [
+                [
+                  0,
+                  127,
+                  "byte_verified"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 789895440
+            }
+          }
+        }
+      ],
+      "span": 25
+    },
+    {
+      "contrast_status": "diagnostic_only",
+      "contrasts": [
+        {
+          "delay_delta_ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "frozen": "read",
+          "index": 0,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": 0,
+          "spread_ticks": [
+            1950,
+            1950
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "frozen": "read",
+          "index": 4,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": 0,
+          "spread_ticks": [
+            1950,
+            1950
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            60,
+            21,
+            -60,
+            0
+          ],
+          "frozen": "read",
+          "index": 34,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -73,
+          "spread_ticks": [
+            1950,
+            1877
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            60,
+            21,
+            -60,
+            0
+          ],
+          "frozen": "read",
+          "index": 64,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -73,
+          "spread_ticks": [
+            1950,
+            1877
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            61,
+            20,
+            -60,
+            0
+          ],
+          "frozen": "read",
+          "index": 94,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -74,
+          "spread_ticks": [
+            1950,
+            1876
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "frozen": "absent",
+          "index": 124,
+          "matched": false,
+          "plastic": "absent"
+        }
+      ],
+      "full_diagnostic": {
+        "bytes": 32741,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-pairs829-01\\span100.json",
+        "sha256": "308972d27cf26e5648216e122514272e185dc8e14eaab01e65789bff2acf1577"
+      },
+      "readers": [
+        {
+          "bytes": 1895,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-cohort630-reading-01\\p8-local596-n8-span100-r01-hetero-teacher-frozen-01\\case-reader-result.json",
+          "sha256": "52328fe5401f7cb67e447a37537a09df53f5b2d21fd11837a2204c87eec21f8e"
+        },
+        {
+          "bytes": 1898,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-cohort630-reading-01\\p8-local596-n8-span100-r01-hetero-teacher-plastic-01\\case-reader-result.json",
+          "sha256": "2e71b9065926c6222bc22d0b120278f5c78b2ddfbb5a355975ba3ef43a818b98"
+        }
+      ],
+      "runs": [
+        {
+          "actors": {
+            "native": {
+              "creation_filetime": "134414674302405331",
+              "descendants_terminated": false,
+              "execution": "timeout",
+              "exit_filetime": "134415754277046286",
+              "job": "Local\\TimeLearner-8dfa9ea2-15d6-493d-81c4-ca9fa809b6b2",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 14916,
+              "returncode": 1460,
+              "validity": "provenance_missing",
+              "wall_seconds": 108009.98242200003
+            },
+            "owner": {
+              "creation_filetime": "134414674088433900",
+              "descendants_terminated": false,
+              "execution": "process_error",
+              "exit_filetime": "134415754379186807",
+              "job": "Local\\AxoneWorker-0bc174e7-180a-47be-99a7-c75eef61c946",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 4008,
+              "returncode": 1,
+              "validity": "valid",
+              "wall_seconds": 108026.34140510001
+            }
+          },
+          "attempt": "p8-local596-n8-span100-r01-hetero-teacher-frozen-01",
+          "coverage": {
+            "Cal": {
+              "absent": 51,
+              "byte_verified": 0,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 51,
+              "ranges_inclusive": [
+                [
+                  0,
+                  50,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 0
+            },
+            "Joint": {
+              "absent": 1,
+              "byte_verified": 0,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 1,
+              "ranges_inclusive": [
+                [
+                  0,
+                  0,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 0
+            },
+            "Train": {
+              "absent": 15,
+              "byte_verified": 112,
+              "errors": [],
+              "incomplete": 1,
+              "maximum": 128,
+              "ranges_inclusive": [
+                [
+                  0,
+                  111,
+                  "byte_verified"
+                ],
+                [
+                  112,
+                  112,
+                  "incomplete"
+                ],
+                [
+                  113,
+                  127,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 689866688
+            }
+          }
+        },
+        {
+          "actors": {
+            "native": {
+              "creation_filetime": "134414674303075853",
+              "descendants_terminated": false,
+              "execution": "timeout",
+              "exit_filetime": "134415754279701340",
+              "job": "Local\\TimeLearner-8fa85ba1-f95a-40cf-beea-610447736715",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 11372,
+              "returncode": 1460,
+              "validity": "provenance_missing",
+              "wall_seconds": 108009.69558589999
+            },
+            "owner": {
+              "creation_filetime": "134414674088298445",
+              "descendants_terminated": false,
+              "execution": "process_error",
+              "exit_filetime": "134415754378919567",
+              "job": "Local\\AxoneWorker-d0eda917-a195-492d-97db-aaa1770ea40f",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 12560,
+              "returncode": 1,
+              "validity": "valid",
+              "wall_seconds": 108026.34782950001
+            }
+          },
+          "attempt": "p8-local596-n8-span100-r01-hetero-teacher-plastic-01",
+          "coverage": {
+            "Cal": {
+              "absent": 51,
+              "byte_verified": 0,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 51,
+              "ranges_inclusive": [
+                [
+                  0,
+                  50,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 0
+            },
+            "Joint": {
+              "absent": 1,
+              "byte_verified": 0,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 1,
+              "ranges_inclusive": [
+                [
+                  0,
+                  0,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 0
+            },
+            "Train": {
+              "absent": 15,
+              "byte_verified": 112,
+              "errors": [],
+              "incomplete": 1,
+              "maximum": 128,
+              "ranges_inclusive": [
+                [
+                  0,
+                  111,
+                  "byte_verified"
+                ],
+                [
+                  112,
+                  112,
+                  "incomplete"
+                ],
+                [
+                  113,
+                  127,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 689896748
+            }
+          }
+        }
+      ],
+      "span": 100
+    },
+    {
+      "contrast_status": "diagnostic_only",
+      "contrasts": [
+        {
+          "delay_delta_ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "frozen": "read",
+          "index": 0,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": 0,
+          "spread_ticks": [
+            3940,
+            3940
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "frozen": "read",
+          "index": 4,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": 0,
+          "spread_ticks": [
+            3940,
+            3940
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            187,
+            147,
+            67,
+            0
+          ],
+          "frozen": "read",
+          "index": 34,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -187,
+          "spread_ticks": [
+            3940,
+            3753
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            187,
+            147,
+            67,
+            0
+          ],
+          "frozen": "read",
+          "index": 64,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -187,
+          "spread_ticks": [
+            3940,
+            3753
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            187,
+            147,
+            67,
+            0
+          ],
+          "frozen": "read",
+          "index": 94,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -187,
+          "spread_ticks": [
+            3940,
+            3753
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            188,
+            148,
+            67,
+            0
+          ],
+          "frozen": "read",
+          "index": 124,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -188,
+          "spread_ticks": [
+            3940,
+            3752
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        }
+      ],
+      "full_diagnostic": {
+        "bytes": 37433,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-pairs829-01\\span200.json",
+        "sha256": "92ef62ebcc4bcbe59404c5b4290a9af217c34631bbd9547662d7166eccfd116e"
+      },
+      "readers": [
+        {
+          "bytes": 1897,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-cohort630-reading-01\\p8-local596-n15-span200-r01-hetero-teacher-frozen-01\\case-reader-result.json",
+          "sha256": "0e6490a3f34d435631102711eeaa6038103f657a921922b26791b38a985e253e"
+        },
+        {
+          "bytes": 1900,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-cohort630-reading-01\\p8-local596-n15-span200-r01-hetero-teacher-plastic-01\\case-reader-result.json",
+          "sha256": "7db7ab8fde889ee3ba2c1a270770fe3963639c9ab95ba56c53a70190a4361d15"
+        }
+      ],
+      "runs": [
+        {
+          "actors": {
+            "native": {
+              "creation_filetime": "134414674328262337",
+              "descendants_terminated": false,
+              "execution": "timeout",
+              "exit_filetime": "134415754273354095",
+              "job": "Local\\TimeLearner-64c03431-008a-4d9a-bca2-08969268d9c9",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 18072,
+              "returncode": 1460,
+              "validity": "provenance_missing",
+              "wall_seconds": 108014.0461267
+            },
+            "owner": {
+              "creation_filetime": "134414674072294178",
+              "descendants_terminated": false,
+              "execution": "process_error",
+              "exit_filetime": "134415754416196664",
+              "job": "Local\\AxoneWorker-91eb5227-eaef-43c4-a1e7-5419480d43ad",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 13392,
+              "returncode": 1,
+              "validity": "valid",
+              "wall_seconds": 108032.6491874
+            }
+          },
+          "attempt": "p8-local596-n15-span200-r01-hetero-teacher-frozen-01",
+          "coverage": {
+            "Cal": {
+              "absent": 34,
+              "byte_verified": 16,
+              "errors": [],
+              "incomplete": 1,
+              "maximum": 51,
+              "ranges_inclusive": [
+                [
+                  0,
+                  15,
+                  "byte_verified"
+                ],
+                [
+                  16,
+                  16,
+                  "incomplete"
+                ],
+                [
+                  17,
+                  50,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 82604823
+            },
+            "Joint": {
+              "absent": 0,
+              "byte_verified": 1,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 1,
+              "ranges_inclusive": [
+                [
+                  0,
+                  0,
+                  "byte_verified"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 5187655
+            },
+            "Train": {
+              "absent": 0,
+              "byte_verified": 128,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 128,
+              "ranges_inclusive": [
+                [
+                  0,
+                  127,
+                  "byte_verified"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 787666688
+            }
+          }
+        },
+        {
+          "actors": {
+            "native": {
+              "creation_filetime": "134414674328316154",
+              "descendants_terminated": false,
+              "execution": "timeout",
+              "exit_filetime": "134415754273354133",
+              "job": "Local\\TimeLearner-eea0fc63-49ed-4d3b-a3d7-b3ab4da62fb1",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 10064,
+              "returncode": 1460,
+              "validity": "provenance_missing",
+              "wall_seconds": 108013.94105209992
+            },
+            "owner": {
+              "creation_filetime": "134414674071838525",
+              "descendants_terminated": false,
+              "execution": "process_error",
+              "exit_filetime": "134415754415465719",
+              "job": "Local\\AxoneWorker-de06e23a-9439-41c2-a81c-a28c1dc70238",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 18124,
+              "returncode": 1,
+              "validity": "valid",
+              "wall_seconds": 108032.66021400015
+            }
+          },
+          "attempt": "p8-local596-n15-span200-r01-hetero-teacher-plastic-01",
+          "coverage": {
+            "Cal": {
+              "absent": 35,
+              "byte_verified": 15,
+              "errors": [],
+              "incomplete": 1,
+              "maximum": 51,
+              "ranges_inclusive": [
+                [
+                  0,
+                  14,
+                  "byte_verified"
+                ],
+                [
+                  15,
+                  15,
+                  "incomplete"
+                ],
+                [
+                  16,
+                  50,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 77316092
+            },
+            "Joint": {
+              "absent": 0,
+              "byte_verified": 1,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 1,
+              "ranges_inclusive": [
+                [
+                  0,
+                  0,
+                  "byte_verified"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 5180016
+            },
+            "Train": {
+              "absent": 0,
+              "byte_verified": 128,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 128,
+              "ranges_inclusive": [
+                [
+                  0,
+                  127,
+                  "byte_verified"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 786760406
+            }
+          }
+        }
+      ],
+      "span": 200
+    },
+    {
+      "contrast_status": "diagnostic_only",
+      "contrasts": [
+        {
+          "delay_delta_ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "frozen": "read",
+          "index": 0,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": 0,
+          "spread_ticks": [
+            9540,
+            9540
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "frozen": "read",
+          "index": 4,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": 0,
+          "spread_ticks": [
+            9540,
+            9540
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            127,
+            94,
+            38,
+            0
+          ],
+          "frozen": "read",
+          "index": 34,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -127,
+          "spread_ticks": [
+            9540,
+            9413
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            162,
+            125,
+            60,
+            0
+          ],
+          "frozen": "read",
+          "index": 64,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -162,
+          "spread_ticks": [
+            9540,
+            9378
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "delay_delta_ticks": [
+            182,
+            145,
+            76,
+            0
+          ],
+          "frozen": "read",
+          "index": 94,
+          "matched": true,
+          "output_counts": [
+            0,
+            0
+          ],
+          "plastic": "read",
+          "spread_delta_ticks": -182,
+          "spread_ticks": [
+            9540,
+            9358
+          ],
+          "terminal_counts": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "frozen": "absent",
+          "index": 124,
+          "matched": false,
+          "plastic": "absent"
+        }
+      ],
+      "full_diagnostic": {
+        "bytes": 32772,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-pairs829-01\\span480.json",
+        "sha256": "e9d5befc0a284a602baf05db14a9032ac2d215709e9f55353a634c28e5af48dd"
+      },
+      "readers": [
+        {
+          "bytes": 1895,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-cohort630-reading-01\\p8-local596-n8-span480-r01-hetero-teacher-frozen-01\\case-reader-result.json",
+          "sha256": "befe13bceb642403cf0f04abf48305938a1397aaf0c960cc785dcd97b8867eb8"
+        },
+        {
+          "bytes": 1898,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-cohort630-reading-01\\p8-local596-n8-span480-r01-hetero-teacher-plastic-01\\case-reader-result.json",
+          "sha256": "e33e04d2251b0efe174bef4a06dcf1f57d0f41ed0797bac8f9439afd2b5b4abf"
+        }
+      ],
+      "runs": [
+        {
+          "actors": {
+            "native": {
+              "creation_filetime": "134414674298646982",
+              "descendants_terminated": false,
+              "execution": "timeout",
+              "exit_filetime": "134415754274429761",
+              "job": "Local\\TimeLearner-1042272d-1c4f-452f-811b-cbafc022c0e0",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 7092,
+              "returncode": 1460,
+              "validity": "provenance_missing",
+              "wall_seconds": 108010.2655751
+            },
+            "owner": {
+              "creation_filetime": "134414674088726174",
+              "descendants_terminated": false,
+              "execution": "process_error",
+              "exit_filetime": "134415754379046109",
+              "job": "Local\\AxoneWorker-5f4e6cf1-4eaa-4a34-95de-96aa7be3e911",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 2784,
+              "returncode": 1,
+              "validity": "valid",
+              "wall_seconds": 108026.3257058
+            }
+          },
+          "attempt": "p8-local596-n8-span480-r01-hetero-teacher-frozen-01",
+          "coverage": {
+            "Cal": {
+              "absent": 51,
+              "byte_verified": 0,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 51,
+              "ranges_inclusive": [
+                [
+                  0,
+                  50,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 0
+            },
+            "Joint": {
+              "absent": 1,
+              "byte_verified": 0,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 1,
+              "ranges_inclusive": [
+                [
+                  0,
+                  0,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 0
+            },
+            "Train": {
+              "absent": 14,
+              "byte_verified": 113,
+              "errors": [],
+              "incomplete": 1,
+              "maximum": 128,
+              "ranges_inclusive": [
+                [
+                  0,
+                  112,
+                  "byte_verified"
+                ],
+                [
+                  113,
+                  113,
+                  "incomplete"
+                ],
+                [
+                  114,
+                  127,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 693645528
+            }
+          }
+        },
+        {
+          "actors": {
+            "native": {
+              "creation_filetime": "134414674303883220",
+              "descendants_terminated": false,
+              "execution": "timeout",
+              "exit_filetime": "134415754278571135",
+              "job": "Local\\TimeLearner-ab0fa9cf-28f0-48f0-a0c0-24a47b71e81c",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 10164,
+              "returncode": 1460,
+              "validity": "provenance_missing",
+              "wall_seconds": 108009.79219289997
+            },
+            "owner": {
+              "creation_filetime": "134414674088572561",
+              "descendants_terminated": false,
+              "execution": "process_error",
+              "exit_filetime": "134415754379045584",
+              "job": "Local\\AxoneWorker-9246480a-6b5e-40c4-a386-fd213718f623",
+              "natural": false,
+              "peak_within_budget": true,
+              "pid": 7184,
+              "returncode": 1,
+              "validity": "valid",
+              "wall_seconds": 108026.33502690002
+            }
+          },
+          "attempt": "p8-local596-n8-span480-r01-hetero-teacher-plastic-01",
+          "coverage": {
+            "Cal": {
+              "absent": 51,
+              "byte_verified": 0,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 51,
+              "ranges_inclusive": [
+                [
+                  0,
+                  50,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 0
+            },
+            "Joint": {
+              "absent": 1,
+              "byte_verified": 0,
+              "errors": [],
+              "incomplete": 0,
+              "maximum": 1,
+              "ranges_inclusive": [
+                [
+                  0,
+                  0,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 0
+            },
+            "Train": {
+              "absent": 14,
+              "byte_verified": 113,
+              "errors": [],
+              "incomplete": 1,
+              "maximum": 128,
+              "ranges_inclusive": [
+                [
+                  0,
+                  112,
+                  "byte_verified"
+                ],
+                [
+                  113,
+                  113,
+                  "incomplete"
+                ],
+                [
+                  114,
+                  127,
+                  "absent"
+                ]
+              ],
+              "rejected": 0,
+              "verified_raw_bytes": 693019074
+            }
+          }
+        }
+      ],
+      "span": 480
+    }
+  ],
+  "partial_run_accepted": false,
+  "producer_bin": "0000112cc35e0f2ddf464f36049650a3d0ede9a9",
+  "producer_root": "3f041e7d18f7c08bc83394fdc52359e2197865fd"
+}

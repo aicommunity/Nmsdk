@@ -1,0 +1,157 @@
+{
+  "classification_evaluated": false,
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "negative_controls": [
+    -1,
+    1,
+    3,
+    33,
+    125,
+    127,
+    128,
+    false
+  ],
+  "observations": [
+    {
+      "delay_grid_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "delay_seconds": [
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "diagonal": null,
+      "index": 0,
+      "observed": {
+        "classification_evaluated": false,
+        "dense_scalars": 450015,
+        "feedback_scalars": 210007,
+        "learning_convergence_assessed": false,
+        "ordinal": 0,
+        "output_events": 0,
+        "output_ticks": [],
+        "phase": "Train",
+        "sample_id": "matrix_7",
+        "source_ticks": [
+          21,
+          855,
+          938,
+          1021
+        ],
+        "terminal_counts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "terminal_ticks": [
+          [
+            129,
+            963,
+            1049,
+            1135,
+            1217
+          ],
+          [
+            129,
+            963,
+            1049,
+            1135,
+            1217
+          ],
+          [
+            129,
+            963,
+            1049,
+            1135,
+            1217
+          ],
+          [
+            129,
+            963,
+            1049,
+            1135,
+            1217
+          ]
+        ],
+        "train_prefix": {
+          "actual_terminal_packet_counts": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "all_four_reconstructed_from_dense": true,
+          "complete": true,
+          "packet_preserved": false,
+          "physical_terminal_channels": 4,
+          "serialized_native_terminal_channels": 1,
+          "unserialized_native_event_lists_invented": false
+        },
+        "whole_run_accepted": false
+      },
+      "purpose": "CapturingReferences",
+      "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+      "source_sha256": "da35f35ff43724ef2cc7912bc505bbfba943a914345cbd530f2f214c6932f633",
+      "spread_ticks": null,
+      "state": "read",
+      "tree_sha256": "799dd230c4d3744c8e0bb8e6f806cf182e47bbaf141d2a592d05c10d8d835959"
+    },
+    {
+      "index": 4,
+      "present": [
+        false,
+        false,
+        false
+      ],
+      "state": "absent"
+    },
+    {
+      "index": 34,
+      "present": [
+        false,
+        false,
+        false
+      ],
+      "state": "absent"
+    },
+    {
+      "index": 64,
+      "present": [
+        false,
+        false,
+        false
+      ],
+      "state": "absent"
+    },
+    {
+      "index": 94,
+      "present": [
+        false,
+        false,
+        false
+      ],
+      "state": "absent"
+    },
+    {
+      "index": 124,
+      "present": [
+        false,
+        false,
+        false
+      ],
+      "state": "absent"
+    }
+  ],
+  "partial_run_accepted": false,
+  "producer_bin": "e78e0cf03e4c5725f81cb4803f45605d7fe5a7a8",
+  "producer_root": "c6f14194f7f881ddc40d574c44ea91df8e58d4a6",
+  "selected_files": 4
+}

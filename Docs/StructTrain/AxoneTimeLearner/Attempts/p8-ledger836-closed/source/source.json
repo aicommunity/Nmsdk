@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "entry_record": {
+    "sha256": "bee744662939743541390e7a563b719a78745b42466a4bf7326c3d8532f8c864",
+    "bytes": 14471,
+    "path": "C:\\Projects\\nmsdk-axone-control\\ledger836.py"
+  },
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "sha256": "bee744662939743541390e7a563b719a78745b42466a4bf7326c3d8532f8c864",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer836/ledger836.py",
+      "bytes": 14471,
+      "name": "ledger836.py"
+    },
+    {
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "bin_commit": "e6e1cf64c9478fce126fe35c685d1153a35abddb",
+  "kind": "axone_P8_peer836_source",
+  "root_commit": "2b3173da5a1094889a296ff8e70118ac08dbf38a",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/ledger836.json",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 59259,
+      "sha256": "01b4a36fca68c0a0f64ceac14740a0c901ff39f372111ce2dd8dca69fb1afcf2",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 31846,
+      "sha256": "7dd87ce5a57f2ad12c24e446652c181114fdc9d83365d9be6b91056169e45138",
+      "finite_named_files": 3,
+      "descendant_trees": 11,
+      "objects": 16,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ]
+}

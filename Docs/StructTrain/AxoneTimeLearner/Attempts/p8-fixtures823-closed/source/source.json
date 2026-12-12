@@ -1,0 +1,62 @@
+{
+  "entry_record": {
+    "sha256": "49662cf37af0b91d3e2a1264f585c34adfcd190a3148d09538507566e5986664",
+    "path": "C:\\Projects\\nmsdk-axone-control\\fixtures823.py",
+    "bytes": 5466
+  },
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388
+    },
+    {
+      "name": "fixtures823.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer823/fixtures823.py",
+      "sha256": "49662cf37af0b91d3e2a1264f585c34adfcd190a3148d09538507566e5986664",
+      "bytes": 5466
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882
+    }
+  ],
+  "schema_version": 1,
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 55310,
+      "sha256": "9da36cc6f10a464bfdbe346758c11330dcfc22ec7ef7b214b050d23c5ea10151",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 29785,
+      "sha256": "c2cc1f8f2b16b1e3048a3e1db109f7bb9fac281f6dcd5ec7af7f69c29773a661",
+      "finite_named_files": 5,
+      "descendant_trees": 12,
+      "objects": 19,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "63d4ebfb832ab8161d05f35c4c3af0724d814aa7",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/fixtures823.json",
+  "kind": "axone_P8_peer823_source",
+  "bin_commit": "b43a1bf83a18084aa43096782dd290e4625de1b0"
+}

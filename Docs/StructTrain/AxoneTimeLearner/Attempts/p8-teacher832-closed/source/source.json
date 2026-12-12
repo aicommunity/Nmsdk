@@ -1,0 +1,62 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/teacher832.json",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "name": "teacher832.py",
+      "sha256": "ac2fe514177b69a8a43420c584f318d637bef88968ee79f3a2f466fa1496a42d",
+      "bytes": 17625,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer832/teacher832.py"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "entry_record": {
+    "sha256": "ac2fe514177b69a8a43420c584f318d637bef88968ee79f3a2f466fa1496a42d",
+    "path": "C:\\Projects\\nmsdk-axone-control\\teacher832.py",
+    "bytes": 17625
+  },
+  "root_commit": "81bc9c724b7257c3df97b60e5e0abc634cff3899",
+  "schema_version": 1,
+  "bin_commit": "fd191602ded14b137b7dbeee08115a5f55a3b681",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 60425,
+      "sha256": "e6cf41d38397a9c80e5b89d193a119c71d1d48a013da07a9fd96fb4013077acb",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 34765,
+      "sha256": "a4443241e9309f41a11b6ffa9b4d1ba0127c3bd58071ecbb3fd20484d691b5b1",
+      "finite_named_files": 7,
+      "descendant_trees": 14,
+      "objects": 23,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "kind": "axone_P8_peer832_source"
+}

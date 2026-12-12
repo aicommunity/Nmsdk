@@ -1,0 +1,224 @@
+{
+  "classification_evaluated": false,
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "negative_controls": [
+    [
+      "Train",
+      true
+    ],
+    [
+      "Train",
+      false
+    ],
+    [
+      "Joint",
+      false
+    ],
+    [
+      "Cal",
+      false
+    ],
+    [
+      "IndependentTest",
+      false
+    ]
+  ],
+  "observations": [
+    {
+      "attempt": "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+      "classification_evaluated": false,
+      "numeric_semantics_read": false,
+      "phases": {
+        "Cal": {
+          "absent": 34,
+          "byte_verified": 17,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 51,
+          "ranges_inclusive": [
+            [
+              0,
+              16,
+              "byte_verified"
+            ],
+            [
+              17,
+              50,
+              "absent"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 88070693
+        },
+        "Joint": {
+          "absent": 0,
+          "byte_verified": 1,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 1,
+          "ranges_inclusive": [
+            [
+              0,
+              0,
+              "byte_verified"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 5204107
+        },
+        "Train": {
+          "absent": 127,
+          "byte_verified": 1,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 128,
+          "ranges_inclusive": [
+            [
+              0,
+              0,
+              "byte_verified"
+            ],
+            [
+              1,
+              127,
+              "absent"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 6170098
+        }
+      },
+      "selected_files": 40,
+      "whole_run_accepted": false
+    },
+    {
+      "attempt": "p8-local596-n8-span50-r01-hetero-teacher-frozen-01",
+      "classification_evaluated": false,
+      "numeric_semantics_read": false,
+      "phases": {
+        "Cal": {
+          "absent": 0,
+          "byte_verified": 51,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 51,
+          "ranges_inclusive": [
+            [
+              0,
+              50,
+              "byte_verified"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 265978562
+        },
+        "Joint": {
+          "absent": 0,
+          "byte_verified": 1,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 1,
+          "ranges_inclusive": [
+            [
+              0,
+              0,
+              "byte_verified"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 5195905
+        },
+        "Train": {
+          "absent": 127,
+          "byte_verified": 1,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 128,
+          "ranges_inclusive": [
+            [
+              0,
+              0,
+              "byte_verified"
+            ],
+            [
+              1,
+              127,
+              "absent"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 6161896
+        }
+      },
+      "selected_files": 108,
+      "whole_run_accepted": false
+    },
+    {
+      "attempt": "p8-evaluation525-span25-r01-seq-01",
+      "classification_evaluated": false,
+      "numeric_semantics_read": false,
+      "phases": {
+        "ColdTargetReplay": {
+          "absent": 0,
+          "byte_verified": 1,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 1,
+          "ranges_inclusive": [
+            [
+              0,
+              0,
+              "byte_verified"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 5361473
+        },
+        "HistoricalReadout": {
+          "absent": 0,
+          "byte_verified": 8,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 8,
+          "ranges_inclusive": [
+            [
+              0,
+              7,
+              "byte_verified"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 41868561
+        },
+        "IndependentTest": {
+          "absent": 0,
+          "byte_verified": 257,
+          "errors": [],
+          "incomplete": 0,
+          "maximum": 257,
+          "ranges_inclusive": [
+            [
+              0,
+              256,
+              "byte_verified"
+            ]
+          ],
+          "rejected": 0,
+          "verified_raw_bytes": 1332648860
+        }
+      },
+      "selected_files": 533,
+      "whole_run_accepted": false
+    }
+  ],
+  "partial_run_accepted": false,
+  "producer_bin": "ea04c7fe2e69aed0c4eb9c53340418f10f593fb0",
+  "producer_root": "30e01403178f6dc635463b1012bd95cf5366625c",
+  "selected_files": [
+    40,
+    108,
+    533
+  ]
+}

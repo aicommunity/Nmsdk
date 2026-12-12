@@ -9,6 +9,9 @@
 #include "TimeLearner/ModelArchive.h"
 #include "TimeLearner/AxoneConductionObservation.h"
 #include "NPulseGenerator.h"
+#include "NDatasetMatrix.h"
+#include "NPulseChannel.h"
+#include "NPulseLTZone.h"
 #include "NPulseMembrane.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "../Support/ConsoleLikeInit.h"
@@ -556,6 +559,194 @@ std::string TreeTopology(const std::string& carrier = "NAxoneChain",
     return QJsonDocument(QJsonObject{{"schema_version", 1}, {"sections", sections},
                                     {"ports", ports}, {"output_port", "main"}})
         .toJson(QJsonDocument::Compact).toStdString();
+}
+
+TEST_F(AxoneLifecycle, RecoveryIsColdExplicitAndDefaultRestoresTheStockLink)
+{
+    model->SetGlobalTimeStep(20000);
+    auto segment=Take<NAxoneSegment>("NAxoneSegment");
+    segment->UnInit();
+    Rebuild(segment);
+    ASSERT_TRUE(segment->Inertial);
+    EXPECT_EQ(segment->Inertial->GetCompClassName(),"NAperiodicLink");
+    segment->Inertial->Bias=-.95;
+    segment->Inertial->Tau=.0015;
+    for(double tau : {0.,-.001,.00001,.002,std::numeric_limits<double>::infinity(),
+                      std::numeric_limits<double>::quiet_NaN()})
+        EXPECT_FALSE(segment->ConfigureLocalRecovery(tau));
+    ASSERT_EQ(segment->Inertial->GetCompClassName(),"NAperiodicLink");
+    ASSERT_TRUE(segment->ConfigureLocalRecovery(.0003));
+    Rebuild(segment);
+    Init();
+    auto link=dynamic_pointer_cast<NAxoneRecoveryLink>(segment->Inertial);
+    ASSERT_TRUE(link);
+    EXPECT_EQ(segment->GetComponentByIndex(0).Get(),link.Get());
+    EXPECT_DOUBLE_EQ(link->Tau.GetData(),.0015);
+    EXPECT_DOUBLE_EQ(link->Bias.GetData(),-.95);
+    EXPECT_DOUBLE_EQ(Scalar(link->Output.GetData()),-.95);
+    EXPECT_ANY_THROW(link->RecoveryTau.SetData(0.));
+    EXPECT_ANY_THROW(link->RecoveryTau.SetData(std::numeric_limits<double>::quiet_NaN()));
+    EXPECT_FALSE(segment->ConfigureLocalRecovery(.00025));
+    EXPECT_DOUBLE_EQ(link->RecoveryTau.GetData(),.0003);
+    link=0;
+    segment->UnInit();
+    ASSERT_TRUE(segment->Default());
+    Rebuild(segment);
+    ASSERT_TRUE(segment->Inertial);
+    EXPECT_EQ(segment->Inertial->GetCompClassName(),"NAperiodicLink");
+    EXPECT_EQ(segment->GetComponentByIndex(0).Get(),segment->Inertial.Get());
+}
+
+TEST_F(AxoneLifecycle, RecoverySurvivesNativeTreeSnapshotAndChangesIdentity)
+{
+    model->SetGlobalTimeStep(20000);
+    auto source=Take<NPulseGenerator>("NPGenerator","Source");
+    source->Frequency=10.;source->PulseLength=.001;source->Amplitude=1.;source->Delay=.01;
+    source->FrequencyDeviation=0.;source->AvgInterval=1.;
+    auto tree=Take<NAxoneTreeChain>("NAxoneTreeChain");
+    tree->Topology=TreeTopology("NAxoneChainAndDelay");
+    ASSERT_TRUE(model->CreateLink("Source","Output","Axon","Input"));
+    Rebuild(tree);
+    auto segment=tree->GetComponentL<NAxoneSegment>("Root.Segment1",true);
+    ASSERT_TRUE(segment);
+    segment->UnInit();
+    ASSERT_TRUE(segment->ConfigureLocalRecovery(.0003));
+    Rebuild(segment);
+    Init();
+    const NmsdkTools::ModelBoundarySources ports{{&source->Output,"source"}};
+    const auto identity=NmsdkTools::IdentifyModel(tree,ports);
+    ASSERT_TRUE(identity["valid"].toBool());
+    auto link=dynamic_pointer_cast<NAxoneRecoveryLink>(segment->Inertial);
+    ASSERT_TRUE(link);
+    link->RecoveryTau=.0004;
+    EXPECT_NE(NmsdkTools::IdentifyModel(tree,ports),identity);
+    link->RecoveryTau=.0003;
+    ASSERT_EQ(NmsdkTools::IdentifyModel(tree,ports),identity);
+    const auto snapshot=NmsdkTools::ExportAxoneTreeSnapshot(tree,ports);
+    auto copy=dynamic_pointer_cast<NAxoneTreeChain>(
+        NmsdkTools::ImportAxoneTreeSnapshot(snapshot,storage,environment,ports));
+    ASSERT_TRUE(copy);
+    copy->Name="Recovered";
+    UEPtr<UContainer> base=copy;
+    ASSERT_NE(model->AddComponent(base),ForbiddenId);
+    model->Reset();
+    RequireInitialized(copy);
+    auto restored=copy->GetComponentL<NAxoneRecoveryLink>("Root.Segment1.Inertial",true);
+    ASSERT_TRUE(restored);
+    EXPECT_DOUBLE_EQ(restored->RecoveryTau.GetData(),.0003);
+    ASSERT_EQ(NmsdkTools::IdentifyModel(copy,ports),identity);
+    const auto marker=model->OperationFailureSequence();
+    for(unsigned tick=0;tick<=1600;++tick){
+        model->Calculate();
+        Require(!model->HasOperationFailureSince(marker),"recovery_snapshot_calculate");
+        ASSERT_EQ(Scalar(link->Output.GetData()),Scalar(restored->Output.GetData()));
+        ASSERT_EQ(Scalar(tree->Output.GetData()),Scalar(copy->Output.GetData()));
+        environment->IncreaseModelTimeByStep();
+    }
+}
+
+struct RecoveryWindow {
+    int span;
+    std::vector<double> isi;
+    std::vector<unsigned> source,stock,local;
+};
+
+// Alternating onset and first-zero ticks from verified train0 and contrast 797.
+const RecoveryWindow recoveryWindows[]={
+    {25,{.000520833,.0208333,.00208333,.00208333},
+        {11,31,428,448,469,489,511,531},{119,143,536,560,607,633,674,701},{119,143,536,560,624,649,700,722}},
+    {50,{.00104167,.0416667,.00416667,.00416667},
+        {21,41,855,875,938,958,1021,1041},{129,153,963,987,1049,1070,1135,1160,1217,1239},{129,153,963,987,1068,1092,1161,1184}},
+    {100,{.00208333,.0833333,.00833333,.00833333},
+        {42,62,1709,1729,1875,1895,2042,2062},{150,174,1817,1841,1980,2001,2147,2168},{150,174,1817,1841,1983,2004,2150,2172}},
+    {200,{.00416667,.166667,.0166667,.0166667},
+        {84,104,3417,3437,3751,3771,4084,4104},{192,216,3525,3549,3859,3883,4192,4216},{192,216,3525,3549,3859,3883,4192,4216}},
+    {480,{.01,.4,.04,.04},
+        {200,220,8200,8220,9000,9020,9800,9820},{308,332,8308,8332,9108,9132,9908,9932},{308,332,8308,8332,9108,9132,9908,9932}}
+};
+
+TEST_F(AxoneLifecycle, RecoveryAndStockMatchTheFiveTrainTargets)
+{
+    model->SetGlobalTimeStep(20000);
+    auto data=Take<NDatasetMatrix>("NDatasetMatrix","DatasetMatrix");
+    data->PulseGeneratorClassName="NPulseGeneratorTransit";
+    data->NumSamples=1;data->NumFeatures=1;data->MaxSpikesPerFeature=4;
+    data->AdvanceSampleAfterBurst=false;data->Iteration=0;data->StateGeneration=2;
+    data->Delay=2.;data->LoopSamples=false;
+    const auto packet=[&](const RecoveryWindow& target){
+        MDMatrix<double> matrix;matrix.Assign(4,1,0.);
+        for(int i=0;i<4;++i)matrix(i,0)=target.isi[i];
+        data->MatrixData=matrix;Rebuild(data);
+    };
+    packet(recoveryWindows[0]);
+    auto source=data->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
+    ASSERT_TRUE(source);
+    source->Amplitude=1.;source->PulseLength=.001;source->FrequencyDeviation=0.;
+    source->UseTransitSignal=false;source->UsePatternOutput=false;
+    QJsonArray sections{QJsonObject{{"id","Stem"},{"parent",""},{"attach_segment",0},
+        {"carrier","NAxoneChain"},{"segments",1}}};
+    QJsonObject ports;
+    for(int i=1;i<=4;++i){
+        const auto leaf=QString("Leaf%1").arg(i);
+        sections.append(QJsonObject{{"id",leaf},{"parent","Stem"},{"attach_segment",1},
+            {"carrier","NAxoneChainAndDelay"},{"segments",3},{"internode_delay_s",.002}});
+        ports[QString("p%1").arg(i)]=leaf;
+    }
+    const auto topo=QJsonDocument(QJsonObject{{"schema_version",1},{"sections",sections},
+        {"ports",ports},{"output_port","p4"}}).toJson(QJsonDocument::Compact).toStdString();
+    std::vector<UEPtr<NAxoneCommon>> ends;
+    for(bool local : {false,true}){
+        const std::string name=local?"Recovery":"Stock";
+        auto tree=Take<NAxoneTreeChain>("NAxoneTreeChain",name);
+        tree->Topology=topo;Rebuild(tree);
+        ASSERT_TRUE(model->CreateLink("DatasetMatrix.Generator1","Output",name,"Input"));
+        for(int path=0;path<=4;++path){
+            const std::string section=path?"Leaf"+std::to_string(path):"Stem";
+            for(int i=1;i<=(path?3:1);++i){
+                auto seg=tree->GetComponentL<NAxoneSegment>(section+".Segment"+std::to_string(i),true);
+                ASSERT_TRUE(seg);
+                seg->UnInit();
+                seg->LTZoneClassName="NPLTZone";
+                if(local){ASSERT_TRUE(seg->ConfigureLocalRecovery(.00025));}
+                Rebuild(seg);
+                ASSERT_EQ(seg->Inertial->GetCompClassName(),local?"NAxoneRecoveryLink":"NAperiodicLink");
+                auto zone=dynamic_pointer_cast<NPulseLTZone>(seg->LTZone);
+                ASSERT_TRUE(zone);
+                zone->Threshold=.02;zone->ThresholdOff=0.;zone->PulseAmplitude=1.;
+                zone->TimeConstant=.00144;zone->UseSpikeStabilizer=true;zone->UseLTZIntegtation=true;
+                auto a=dynamic_cast<NPulseChannel*>(seg->Soma->GetPosChannel(0));
+                auto b=dynamic_cast<NPulseChannel*>(seg->Soma->GetNegChannel(0));
+                ASSERT_TRUE(a&&b);a->Capacity=2.5e-11;b->Capacity=2.5e-11;
+            }
+            if(path){
+                auto end=tree->GetPortComponent("p"+std::to_string(path));
+                ASSERT_TRUE(end);ends.push_back(end);
+            }
+        }
+    }
+    const auto marker=model->OperationFailureSequence();
+    for(const auto& target : recoveryWindows){
+        SCOPED_TRACE(target.span);
+        environment->GetTime().SetTime(ULongTime(0));
+        packet(target);
+        Init();
+        ASSERT_EQ(data->GetComponentL<NPulseGeneratorTransit>("Generator1",true),source);
+        std::vector<std::vector<unsigned>> observed(9);
+        auto edge=[&](unsigned index,unsigned tick,double x){
+            Require(x==0. || x==1.,"recovery_binary_waveform");
+            if(x!=double(observed[index].size()%2))observed[index].push_back(tick);
+        };
+        for(unsigned tick=0;tick<=30000;++tick){
+            model->Calculate();
+            Require(!model->HasOperationFailureSince(marker),"recovery_five_train_calculate");
+            edge(0,tick,Scalar(source->Output.GetData()));
+            for(unsigned k=0;k<ends.size();++k)edge(k+1,tick,Scalar(ends[k]->Output.GetData()));
+            environment->IncreaseModelTimeByStep();
+        }
+        EXPECT_EQ(observed[0],target.source);
+        for(unsigned k=0;k<ends.size();++k)
+            EXPECT_EQ(observed[k+1],k<4?target.stock:target.local)<<"terminal "<<k;
+    }
 }
 
 TEST(AxoneTreeTopology, SortsParentsBeforeChildrenAndKeepsStablePortNames)

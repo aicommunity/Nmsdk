@@ -1,0 +1,42 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "63d4ebfb832ab8161d05f35c4c3af0724d814aa7",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer823/fixtures823.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+      ],
+      "verified_selected_objects": 11,
+      "blobs": 4,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "b43a1bf83a18084aa43096782dd290e4625de1b0",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/fixtures823.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-gate822-failed/verification.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-gate822-failed/owner.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-source810-closed/verification.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-source810-closed/owner.json"
+      ],
+      "verified_selected_objects": 19,
+      "blobs": 5,
+      "trees": 12,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

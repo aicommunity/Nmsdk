@@ -1,0 +1,73 @@
+{
+  "kind": "axone_P8_pairs831",
+  "node": "AQUA3060",
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 5400
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "new_claims_allowed": false,
+  "new_tickets_allowed": false,
+  "partial_classification_allowed": false,
+  "indices": [
+    4,
+    34,
+    64,
+    94
+  ],
+  "context_proof": "97166bac457b83f423651873fc130fb73c0f2297f5fe1f4c85cb9a48105bf219",
+  "context_owner": "034f7b263e1b5e8925afb2d67791623e0a038faea96dd435cab5c2d4c163c9d3",
+  "scope": "fixed_train_diagnostics_only",
+  "archives": [
+    [
+      [
+        "p8-local596-n15-span25-r01-hetero-teacher-frozen-01",
+        "6af3960d35a56a5225f4e4c3b6dc97445d2b27065eecfce80218d0519db5cc83",
+        "c95617b0af1ad606093bee04d22a957b3f626c06d0379428c76ca17eaea57342"
+      ],
+      [
+        "p8-local596-n15-span25-r01-hetero-teacher-plastic-01",
+        "1cca5fd318445c3da2848a12964c11b246149188a654740cba4fac1f315c1d9d",
+        "513363d8bfef05fd28086e22f15429240d9a405ecda0cc2c7bc5d622e5002be9"
+      ]
+    ],
+    [
+      [
+        "p8-local596-n8-span100-r01-hetero-teacher-frozen-01",
+        "acc2efee8d30d72e966bec6d92f43445b0014dc4d8beb84679b040e1d14b090c",
+        "52328fe5401f7cb67e447a37537a09df53f5b2d21fd11837a2204c87eec21f8e"
+      ],
+      [
+        "p8-local596-n8-span100-r01-hetero-teacher-plastic-01",
+        "a7a00d92ea54bb887f9f3ea7ceabcaaad51f7fb9d00f8ef37926fab8c8e661e0",
+        "2e71b9065926c6222bc22d0b120278f5c78b2ddfbb5a355975ba3ef43a818b98"
+      ]
+    ],
+    [
+      [
+        "p8-local596-n15-span200-r01-hetero-teacher-frozen-01",
+        "49eb6463bdaf99fb2814ad6585872135ac5527886b96eaef51fa2059b6f94451",
+        "0e6490a3f34d435631102711eeaa6038103f657a921922b26791b38a985e253e"
+      ],
+      [
+        "p8-local596-n15-span200-r01-hetero-teacher-plastic-01",
+        "22808b8cf1bd8140300ec1b9b70ae6b87bcd47b019adcaf133230fb7ec3668dd",
+        "7db7ab8fde889ee3ba2c1a270770fe3963639c9ab95ba56c53a70190a4361d15"
+      ]
+    ],
+    [
+      [
+        "p8-local596-n8-span480-r01-hetero-teacher-frozen-01",
+        "4c7ae8d119939bdad57d8fcb62be6b46df1a867bd095c891d77273a9b6822a49",
+        "befe13bceb642403cf0f04abf48305938a1397aaf0c960cc785dcd97b8867eb8"
+      ],
+      [
+        "p8-local596-n8-span480-r01-hetero-teacher-plastic-01",
+        "43b96b5486ab40c6857a018a6ede790e08941d47ee0fb9c3364ae85f99a070b2",
+        "e33e04d2251b0efe174bef4a06dcf1f57d0f41ed0797bac8f9439afd2b5b4abf"
+      ]
+    ]
+  ]
+}
