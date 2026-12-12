@@ -1,3 +1,7 @@
+## Обновление710: publisher480 работает и ждёт original707 closure
+
+Actual710sourceRoot1b21035fa9f2c6049be556152152f9e6165830d8, worker4864/FT134415169759560564/Job8e0f7b73-a139-4dfa-b3a0-e324d7024288 на.15 подтверждён живым. Preflight принял qualified709contract, actual697whole-copy helper, exact708binding и ownkernel limits2GiB16/187200s. Полное original closure/copy/capture/publication/seal/quantity ещё впереди; Native/claims/reserves не создаются. Raw Attempts/p8-publisher710-startup. Следующее: full266reader по exact frozen context с проверкой actual710source и naturalclosure, без TrainCal/Test повторов. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление709: standalone480 archive metadata/dispatch квалифицированы
 
 На.15 actual709 natural0/valid/allclosed/noforce принял immutable708 binding/startup/source/claim,12metadata faults rejected,5sealer dispatch methods passed; original707actors14672/8272 подтверждены kernel-live. Новыйp8_frozen480_archive.py переиспользует неизменённый capture audit, прежние616/619ownership/routes сохранены. Raw Attempts/p8-archive709. Whole closed terminal/capture/publication/seal/quantity ещё не исполнялись и не считаются принятыми. Следующее: отдельный publisher с полным immutable copy/retained runtime/origin audit, затем full266reader. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.

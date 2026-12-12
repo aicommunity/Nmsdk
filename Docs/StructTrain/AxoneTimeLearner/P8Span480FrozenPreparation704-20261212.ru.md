@@ -173,3 +173,36 @@ full terminal capture/publication/seal/quantity path ещё не исполня�
 retained20runtime/origin-module audit, кандидат terminal и durable publication,
 стандартный seal/verify/settlement исходного705ticket. Затем отдельный
 frozen full266 reader. Никакая metadata квалификация не заменяет эти шаги.
+
+## Publisher710 запущен и ждёт исходного закрытия
+
+Actual source Root1b21035fa9f2c6049be556152152f9e6165830d8 /
+Binb28619eb5... (полныйSHA в source.json);12файлов Own, оба finite packs
+проверены, серверные parser/ValidateOnly приняты, регистрация однократная.
+Worker4864/creation134415169759560564,
+Job8e0f7b73-a139-4dfa-b3a0-e324d7024288,2GiB/16/187200с;
+ожидание точного original707 owner closure ограничено172800с.
+
+Preflight принял actual closed709/Git metadata, точные archive/capture bytes,
+actual697 generic whole-copy qualification и неизменённый helper8580B/
+ae8bd611e03883c65d14a14d56a8d609230ea7d4c5152b1511c48ad5238d6401,
+binding708/source/claim и фактический собственный kernel PID/FT/Job/limits.
+Открытый handle исходного owner удерживается во время ожидания; исчезновение
+наблюдения или timeout не дают права на повтор модели. Процесс4864
+подтверждён живым после preflight. full_closed_path_exercised=false.
+
+После закрытия publisher сверит C707 owner с original E owned-job result,
+скопирует весь неизменный primary в NativeChecks, сохранит20runtime assets,
+проверит origin module bytes и запишет свой отдельный source/Job context.
+Перед last-written durable marker проверяется candidate terminal; затем
+стандартные seal/verify и settlement того же705ticket. Неполный capture
+остаётся отрицательным техническим статусом, без численной приёмки.
+Собственные metadata publisher не приравниваются к результату модели.
+
+Восемь компактных startup records+inventory/attributes сохранены в Root/Bin
+Attempts/p8-publisher710-startup и .15E Reviews/p8-publisher710-startup-01.
+Они закрепляют actual publisher source descriptor/protocol и request/identity
+для будущего независимого reader. Следующее: full266 reader с exact frozen
+context, original store root строкой и scope.reader_owner_relative645;
+он должен отдельно дождаться natural710 closure и publication/seal/quantity.
+Test480 ещё выполняется; numerical acceptance и полнаяP8/P7/цель открыты.
