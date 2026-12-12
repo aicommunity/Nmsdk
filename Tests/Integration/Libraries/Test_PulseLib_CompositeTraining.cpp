@@ -1422,7 +1422,12 @@ namespace {
 constexpr const char* CompositePackageImplementation="native-composite-package-fixture-v1";
 template<class Owner> void ConfigurePortableCold(NativeCompositeFixture<Owner>& f,bool c0=false,bool growth=false) {
     auto c=CompositeCold(f);c.recordCapacitanceHistory=c0;c.capacitanceMaximumRelativeChange=c0?.2:0.;
-    if(growth){c.search.bounds.front().maximumLength=3;c.search.tolerances.sync=.02;c.search.maximumSweeps=2;}
+    if(growth){
+        c.search.bounds.front().maximumLength=3;c.search.tolerances.sync=.02;c.search.maximumSweeps=2;
+        // The ordinary fixture admits only the initial length2 candidate.
+        // A real owned edit to length3 requires a second declared candidate.
+        c.search.maximumCandidatesPerInput=2;
+    }
     f.attempt.reset();
     f.owner->Default();f.owner->SetGlobalTimeStep(2000);f.owner->EnablePostTrainTuning=false;
     f.owner->AutoCalibrateFixedLTZThreshold=false;f.owner->IsNeedToTrain=false;f.owner->CalculateMode=1;
@@ -1482,6 +1487,11 @@ template<class Owner> const QJsonObject& ActualEditedStoppedPackage() {
         bool edited=false;for(std::size_t tick=0;tick<60000 && f.owner->NativeTrainingController().State()!=NativeTrainingState::Finished;++tick) {
             f.model->Calculate();f.environment->IncreaseModelTimeByStep();
             if(f.owner->ReadNativeParameters().front().length==3){edited=true;f.owner->IsNeedToTrain=false;break;}
+        }
+        if(!edited) {
+            SavePortableObject("package5-growth-diagnostic","initial-configuration.json",f.owner->NativeTrainingController().CompositeInitialConfiguration());
+            SavePortableObject("package5-growth-diagnostic","training-state.json",EncodeNativeTrainingState(
+                f.owner->NativeTrainingController(),f.Revision(),f.owner->ReadNativeParameters()));
         }
         Require(edited,"owned_search_did_not_reach_declared_growth_control");
         Require(f.owner->NativeTrainingController().State()==NativeTrainingState::Finished,"edited_package_not_stopped");
