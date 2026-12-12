@@ -158,3 +158,22 @@ outer4GiB32/5400s, primary512MiB/log64MiB, один новый D1 claim. Исп�
 допускаются. Закрытое исполнение, архив, учёт того же билета и полный
 независимый bitcomparison450015scalars ещё обязательны. До Stage и реального
 исполнения740 — только опубликованный исходник.
+
+## Реальный запуск740
+
+После Stage/AST/ValidateOnly740 зарегистрирован один раз, source Root
+3dcd8cc0613aa16e397292505e6414c902afe50d / Bin
+b68bb78daa3c1e8e79f3b118f29a62596361862f. Worker7748/creation134415289060772133,
+Job Local\AxoneWorker-6eaa81a7-0e37-41b2-ab5a-0ca038da3da5; Native18332/
+creation134415289553898288, Job Local\TimeLearner-42fcbc8f-35c9-4476-92ed-279ed4a57ddd.
+Оба подтверждены живыми по process handles/StartTime; CPU Native растёт.
+Original D1 claim потреблён впервые. Промежуточный QCF уже записывается;
+читать незакрытый научный trace как результат нельзя. 13startup metadata
+files37404B сохранены отдельно и как Attempts/p8-conduction740-startup.
+
+Подготовлены исходники полного binary64 сравнения dense/feedback и reader
+каждого intermediate scalar, полного учёта pulses без удаления событий,
+правого цензурирования и мембранных диапазонов. Отдельный archive kind
+axone_P8_passive_conduction_D1_case не повышает diagnostic до fullTrain.
+Эти новые reader/archive исходники ещё не квалифицированы исполнением;
+они не меняют действующие Own740, runtime или исходный739/741ticket.
