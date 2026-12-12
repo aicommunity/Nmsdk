@@ -1,3 +1,7 @@
+## Обновление645/703: принят полный TrainCal480 и опубликован разбор FP25
+
+Исходный480мс Native589 на .8 и publisher590 закрылись natural0; reader645 принял все14Train/51Cal окна: Exact/3delay edits, Confirmed/threshold0.05032171885131835, полный seal/quantity/typed graph. Отдельный frozen Test/cold ещё требуется, повторного Train/Cal нет. Разбор703 четырёх сохранённых Evaluation525/527 окон завершился natural0; события и потенциал опубликованы PNG/SVG/PDF/CSV в OneDrive/2026-12-12-P8-span25-FP-analysis с проверкой11manifest files. Причина2FP не установлена. Technical raw сохранены в Root/Bin Attempts/p8-span480589-native-closed, p8-span480645 и p8-span25-fp703. Подробности P8Span480NativeClosed-20261212.ru.md и P8Span25FPDescriptive703-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление702/527: activity-пара работает; полный Test25мс принят с2FP
 
 Два первых научных activity25/R1/uniform пластичный/замороженный случая698/699 реально работают на.15; их original claims потреблены один раз, binding700 опубликован. Publisher701 и fullreader702 прошли preflight и ждут исходные закрытия/архивы;25frozen reader modules проверены. Отдельно закончился прежний525Evaluation:527 принял все266окон/119703990значений. Test TP1/FP2/FN0/TN254,Historical8 без ошибок,cold совпал; strictTestcriterion не выполнен. Научный отчёт и таблицы помещены в OneDrive/2026-12-12-P8-span25-R1-evaluation. ПолнаяP8/P7/цель открыты. Подробности: P8Activity20Queue-20261212.ru.md иP8Span25FrozenEvaluationAccepted-20261212.ru.md.
