@@ -184,6 +184,8 @@ def worker():
             support.need(ctx.command('-C',str(repo),'rev-parse','HEAD').decode().strip()==item['revision'],'actual_qualified_SDK_revision')
             raw=ctx.blob(repo,item['revision'],item['name'])
             support.need(dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())==item['record'],'same_source_code_as_compiled_basis')
+            if item['name']=='Core/NPulseChannelCommon.cpp':
+                support.need(b'Output.Assign(1,1,0.0);' in raw,'factory_scalar_channel_output')
             sources.append(item)
         protected=D/'Reviews/p8-detached-leaf756-runtime-admission-01/protected-inputs.json'
         support.need(protected.read_bytes()==ctx.blob(ctx.receiver/'Bin',own['bin_commit'],RAW+'p8-admission756/protected-inputs.json'),

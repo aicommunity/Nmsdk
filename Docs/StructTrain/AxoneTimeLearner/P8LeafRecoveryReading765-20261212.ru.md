@@ -95,8 +95,9 @@ compiled-library basis e9d93b800014f5de3201ed1738d5c33a896848c8.
 побитово; полный отрицательный исход также сохраняется.
 
 Профиль до расчётов обязан подтвердить scalar/frequency/active flags,
-состав/порядок каналов, divisor1 и начальные условия. Gitblobs трёхPulseCPP
+состав/порядок каналов, divisor1 и начальные условия. Gitblobs четырёхPulseCPP
 проверяются по заранее опубликованным SHA из compiled-library basis;
+включают NPulseChannelCommon.cpp со scalar Output.Assign(1,1,0.0);
 UContainer.cpp — по recorded Rdkd592. Compiled constructor header берётся
 из защищённых755/756build inputs и сравнивается с опубликованным исходником.
 Наличие динамического NPulseLTZone при создании P8ScientificNode проверяется
