@@ -1,0 +1,96 @@
+{
+  "kind": "axone_P8_saved_Train_treecheck797",
+  "node": "AQUA3060",
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "new_reservations_allowed": false,
+  "parameter_tuning_allowed": false,
+  "maximum_output_bytes": 67108864,
+  "archive_pointer": {
+    "bytes": 1253,
+    "sha256": "1ca187b932464d13ebc404b3c3e81455ea261e8e79e3c7917478748689c753f0"
+  },
+  "compiled_pulse_basis": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+  "source_code_records": [
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "revision": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "name": "Core/NPulseMembraneCommon.cpp",
+      "record": {
+        "bytes": 6816,
+        "sha256": "0f0e8aecf7523040e8338f1afd06ae477fa4b81366541bd76abb9ba42ea9aa46"
+      }
+    },
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "revision": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "name": "Core/NPulseLTZoneCommon.cpp",
+      "record": {
+        "bytes": 8340,
+        "sha256": "34bef36f4022bc3858d310d3855c99ea081f9582557d8ffe7c69d5299ea7f1da"
+      }
+    },
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "revision": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "name": "Core/NPulseLTZone.cpp",
+      "record": {
+        "bytes": 18658,
+        "sha256": "58c0767c755eb86eedee8219c78c478a106ced9ea4d411f51872733e97b5706e"
+      }
+    },
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "revision": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "name": "Core/NPulseChannelCommon.cpp",
+      "record": {
+        "bytes": 5856,
+        "sha256": "4c65ab06880f1047e87865cd3797e78f966f4af02df13022c1f5410b76f950f0"
+      }
+    },
+    {
+      "repository": "Rdk",
+      "revision": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "name": "Core/Engine/UContainer.cpp",
+      "record": {
+        "bytes": 112988,
+        "sha256": "329efb41b42d18533dc4c1d6ef4b05fa89491500b86658bbc99028ef30a84cf8"
+      }
+    }
+  ],
+  "context_proof": {
+    "bytes": 3208,
+    "sha256": "97166bac457b83f423651873fc130fb73c0f2297f5fe1f4c85cb9a48105bf219"
+  },
+  "context_owner": {
+    "bytes": 832,
+    "sha256": "034f7b263e1b5e8925afb2d67791623e0a038faea96dd435cab5c2d4c163c9d3"
+  },
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "channel_blobs": {
+    "Core/NPulseMembrane.cpp": "506c1752dd7e7c3ae753c7fbfd8a95688a401f5f",
+    "Core/NPulseSynapse.cpp": "028b8d4fbc92c3716a6393c631f789543b5e04d6",
+    "Core/NPulseChannel.cpp": "646c389b4e2aca0a584cff8f06c6aae5fd1393e6",
+    "Core/NPulseSynapseCommon.cpp": "12a7f67429f09b19de770183a8072fddb0c064f0",
+    "Core/NAperiodicLink.cpp": "1def866e08e0887d22dd3a0eb5c38c40c17cf79b",
+    "Core/NAxoneSegment.cpp": "eb36065175e82e8e53aa349d58b013ab7ebd174f",
+    "Core/NAxoneDelay.cpp": "11916504494da140b2fd79da2c2dc365c9b7b4a0"
+  },
+  "accelerated_when": "x_zero_and_local_feedback_positive",
+  "filter_denominators": [
+    20,
+    5
+  ],
+  "scope": "all_13_segments_train_only",
+  "manifest770": {
+    "bytes": 1157,
+    "sha256": "0233d35c43b4abea994ce029f7bdcd870d6b62597cbaa9ed5abeacda0d224fce"
+  },
+  "initial_tree": "799dd230c4d3744c8e0bb8e6f806cf182e47bbaf141d2a592d05c10d8d835959"
+}
