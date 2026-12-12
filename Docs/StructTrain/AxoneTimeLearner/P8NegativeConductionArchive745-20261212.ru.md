@@ -25,3 +25,13 @@ Attempts/p8-negative-archive745 обоихGit; тяжёлые файлы в Git 
 D2–D4 по сохранённой постановке. Перезапуск740 для исправления cleanup не
 назначен. ОстальнаяP8 продолжается. Перед P7 обязателен полный аудит и
 промежуточный отчёт, затем обсуждение решения; автоматический переход запрещён.
+## Независимая проверка746 принята
+
+746 natural0/valid/allclosed/noforce за7.83702s, worker3616,
+creation134415343132619147, exit134415343210692018. Повторно проверены все
+original/archive members, exact745sources, seal/verify и отрицательный status.
+SQLite открыт mode=ro; original741allocation committed, actual47319883B,
+closure_record равен exact pointer. Повторного quantity commit не было.
+Ledger386B/9cdade104ecc248075c47ef5a79ac0400645551223e561e5b1761a514eda1279.
+17technical files14705B сохранены отдельно и как p8-negative-independent746
+в обоихGit. Первичка не изменена, D1whole/cleanup остаются непринятыми.
