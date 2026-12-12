@@ -241,4 +241,33 @@ TEST_F(AxoneLocalPhysicalCheck, NormalizedTeacherFrequencyStillRequiresActualOne
     EXPECT_EQ(trainer->State.GetData(),"InvalidObservation");EXPECT_EQ(report["reason"].toString(),QString("axone_local_teacher_one_shot_control_changed"));
     EXPECT_FALSE(trainer->IsTrained());Save("changed-teacher-one-shot.json",QJsonDocument(report).toJson());
 }
+TEST_F(AxoneLocalPhysicalCheck, ZeroTeacherRequiresExplicitReferenceDiagnostic){
+    Prepare();configuration.teacherAmplitude=0.;
+    auto teacher=feedback.teacherDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(teacher);teacher->Amplitude=0.;
+    EXPECT_THROW(trainer->BeginLocalTraining("unadmitted_zero_teacher",feedback,configuration),std::invalid_argument);
+    EXPECT_FALSE(trainer->IsTrained());
+}
+TEST_F(AxoneLocalPhysicalCheck, DiagnosticZeroTeacherCapturesOneWindowWithoutUpdatesOrCertificate){
+    Prepare();configuration.diagnosticReferenceOnly=true;configuration.teacherAmplitude=0.;
+    auto teacher=feedback.teacherDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(teacher);teacher->Amplitude=0.;
+    const auto before=DelayTicks();trainer->BeginLocalTraining("diagnostic_zero_teacher",feedback,configuration);
+    const auto request=trainer->NextLocalPresentation();ASSERT_TRUE(request);EXPECT_EQ(request->purpose,"CapturingReferences");EXPECT_EQ(request->inputIndex,0u);
+    model->Reset();trainer->BeginLocalPresentation();
+    for(unsigned tick=0;tick<=EndTick;++tick){model->Calculate();environment->IncreaseModelTimeByStep();}
+    const auto result=trainer->FinishLocalPresentation();EXPECT_TRUE(result.captureComplete);
+    EXPECT_EQ(samples,EndTick+1);EXPECT_DOUBLE_EQ(maximumFeedbackOrigin,0.);EXPECT_EQ(DelayTicks(),before);
+    EXPECT_FALSE(trainer->NextLocalPresentation());EXPECT_FALSE(trainer->IsTrained());
+    const auto report=trainer->LocalTrainingReport();EXPECT_EQ(report["state"].toString(),QString("DiagnosticReferenceOnly"));
+    EXPECT_EQ(report["learning_presentations"].toInt(),0);EXPECT_TRUE(report["edit_journal"].toArray().isEmpty());
+    EXPECT_FALSE(report["training_complete"].toBool());EXPECT_FALSE(report.contains("final_certificate"));
+    EXPECT_TRUE(report["diagnostic_reference_only"].toBool());EXPECT_DOUBLE_EQ(report["declared_teacher_amplitude"].toDouble(),0.);
+    Save("diagnostic-reference.json",QJsonDocument(report).toJson());
+}
+TEST_F(AxoneLocalPhysicalCheck, DiagnosticTeacherAmplitudeTamperingIsRejected){
+    Prepare();configuration.diagnosticReferenceOnly=true;configuration.teacherAmplitude=0.;
+    auto teacher=feedback.teacherDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);ASSERT_TRUE(teacher);teacher->Amplitude=0.;
+    trainer->BeginLocalTraining("changed_diagnostic_teacher",feedback,configuration);ASSERT_TRUE(trainer->NextLocalPresentation());
+    model->Reset();teacher->Amplitude=1.;EXPECT_THROW(trainer->BeginLocalPresentation(),std::invalid_argument);
+    EXPECT_FALSE(trainer->IsTrained());
+}
 }
