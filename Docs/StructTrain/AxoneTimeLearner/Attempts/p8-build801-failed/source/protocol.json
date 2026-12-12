@@ -1,0 +1,48 @@
+{
+  "kind": "axone_P8_recovery_build801",
+  "node": "AQUA3060",
+  "Native_allowed": false,
+  "compiler_allowed": true,
+  "new_tickets_allowed": false,
+  "new_claims_allowed": false,
+  "limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 14400
+  },
+  "target": "Test_PulseLib_StorageComponents",
+  "cache_sha256": "754f2aca1deabb2a907a84a7da9ff155c83268f5a82e0c39f6d489da3a0e0ec9",
+  "namespace": "d642a5577f54c4cd796e62d48d9d9f69ba579afbbc1d2bc452193ab438790649",
+  "flags": {
+    "BUILD_SHARED_LIBS": "OFF",
+    "BUILD_TESTING": "ON",
+    "NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS": "OFF",
+    "NMSDK_ENABLE_INTERACTIVE_GUI_TESTS": "OFF",
+    "NMSDK_FORCE_QT_FROM_VCPKG": "OFF",
+    "NMSDK_MOTIONCONTROLLIB_BUILD_CORE_ONLY": "OFF",
+    "NMSDK_PULSELIB_BUILD_CORE_ONLY": "OFF",
+    "NMSDK_TEST_CLASSIC_INPUT_ROUND_ROBIN": "OFF",
+    "RDK_BUILD_LEGACY_ENGINE_UNIT_TESTS": "OFF",
+    "RDK_LLM_BUILD_EMBEDDED": "OFF",
+    "RDK_UNICODE_RUN": "ON",
+    "RDK_USE_LLM": "ON",
+    "RDK_USE_CUDA": "OFF",
+    "RDK_USE_DARKNET": "OFF",
+    "RDK_USE_MATLAB": "OFF",
+    "RDK_USE_ODESOLVER": "OFF",
+    "RDK_USE_OPENCV": "OFF",
+    "RDK_USE_PYTHON": "OFF",
+    "RDK_USE_SQL": "OFF",
+    "RDK_USE_TENSORFLOW": "OFF",
+    "CMAKE_BUILD_TYPE": "Release",
+    "VCPKG_TARGET_TRIPLET": "x64-windows",
+    "VCPKG_HOST_TRIPLET": "x64-windows",
+    "VCPKG_MANIFEST_FEATURES": "llm;tests",
+    "VCPKG_MANIFEST_MODE": "ON"
+  },
+  "overrides": {
+    "NMSDK_BUILD_PARALLEL_JOBS": "2",
+    "VCPKG_MANIFEST_INSTALL": "OFF",
+    "CMAKE_AUTOGEN_PARALLEL": "2"
+  }
+}
