@@ -31,6 +31,9 @@ class NativeArchiveDispatch(unittest.TestCase):
     def test_frozen_Evaluation_document_loaded_before_dispatch(self):
         self.route('axone_P8_frozen_Evaluation_case','p8_frozen_evaluation_archive.py')
 
+    def test_standalone_frozen480_keeps_its_own_contract(self):
+        self.route('axone_P8_frozen480_Evaluation_case','p8_frozen480_archive.py')
+
     def test_original_local_cohort_document_loaded_before_dispatch(self):
         self.route('axone_P8_local_cohort_case','p8_cohort_case_archive.py')
 
