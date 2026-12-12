@@ -109,3 +109,29 @@ protected-inputs661446B/d8590bce4047bc19ee96c7f880a8fa1a778046b094f3be3d1186fde3
 декларированном Native3600s. Scientific dispatch=false. После фактического
 закрытия — независимый758runtime readback, затем отдельныйD4admission.
 Это ещё не вычислениеA/B и не доказательство их численной эквивалентности.
+
+## Runtime757 и закрытый pure decoder
+
+Actual757 sourceRootfa649ba9541ca4e2dd74821c7b3c71372853a873,
+Bince0839c6af84d9c5318ad6841f26127382a5f294. Worker2564,
+creation134415413162690020 → exit134415414333217586,
+JobLocal\AxoneWorker-b58ffe8b-f47d-4c5c-9807-47b1a97e58b8,
+natural0/valid/allclosed/noforce117.159688с. Те же20assets скопированы
+побитово; executingSDKfd и compiledFixture686 сохраняются отдельными
+фактическими SDK, INI/DLL не заменялись и не пересобирались.
+
+Pure decoder16224, creation134415413766103335 → exit134415413782480148,
+JobLocal\TimeLearner-db7b620f-d7a7-4873-8eee-7a51eea379a6,
+natural0/allclosed/noforce30.135967с, assertion passed1/1, capture completed,
+45observed modules, guard stop=null. Это только decoder, модели/claims0.
+
+Новый runtime f8c4f4fe6e8282d3f559d265365db768829338afce4506e9a3362ccba7fde1ca;
+manifest21098B SHA256
+b60ba7f34d9e808de8402f335af98d8972eecb3169b73d4a1c42ca230f1d3d62.
+23raw files+inventory+attributes — Attempts/p8-closed757 обоихGit,
+полный результат .15E Reviews/p8-detached-leaf757-runtime-candidate-01.
+
+Подготовленный758 проверяет actual757 closure/Job/kernel limits/JUnit,
+все20assets,45actual mapped modules, executingSDK/compiledFixture и все
+protected source/header/object inputs756. До его приёмки и отдельного
+case/resource admission научноеD4 не допущено. НикакихA/Bещё не считалось.
