@@ -1,0 +1,1054 @@
+{
+  "kind": "recording_legacy_corpus_migration_validation_receipt",
+  "schema_version": 1,
+  "job_id": "Recording-LegacyMigration-20261211-a3",
+  "scope": "Actual legacy Classic/Branch schema2 recognition and native probe CSV conversion, local R0 restore and scientific audit equality; Data4 phase pending",
+  "result": {
+    "kind": "nmsdk_recording_legacy_corpus_migration_validation",
+    "schema_version": 1,
+    "execution": "completed",
+    "conversions": [
+      {
+        "model": "Classic",
+        "type": "recognition",
+        "trial": "0",
+        "source_name": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_0.json",
+        "target": "Classic-recognition-0",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "6688956039be1289fea16b2f304d4fbc09f291b2a09ba1bd6195377466d0c541",
+          "source_bytes": 52156,
+          "samples": 141,
+          "channels": 2,
+          "decoded_binary64_sha256": "98b03810cc2a342e81069d04b0925797d6e935fbeec37484222f0e83c4465629",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "f889f956fa4b863cc7c22a97403e61ee5cbd4515f83ae9f7b4456511034484e7",
+          "container_bytes": 8218,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_0"
+          }
+        }
+      },
+      {
+        "model": "Classic",
+        "type": "recognition",
+        "trial": "1",
+        "source_name": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_1.json",
+        "target": "Classic-recognition-1",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "a61f4da7de0f975bffc90fe407ba2ce6030fe808e3969e0555be500c7fc57dc7",
+          "source_bytes": 203868,
+          "samples": 561,
+          "channels": 2,
+          "decoded_binary64_sha256": "afae226de94e2a50ae13a7c6078bd413546ad29a6e703ca2a4f8a4ddc5d2c086",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "7cc4bcb96c5c4e86c51070fd102e3aaea3ed69a560047d5f99dd73b6f519035b",
+          "container_bytes": 18951,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_1"
+          }
+        }
+      },
+      {
+        "model": "Classic",
+        "type": "recognition",
+        "trial": "2",
+        "source_name": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_2.json",
+        "target": "Classic-recognition-2",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "e1e7b5606c38718224347e2e78b81eeaf372e17b12514edc4a7316822b03ed0c",
+          "source_bytes": 53410,
+          "samples": 141,
+          "channels": 2,
+          "decoded_binary64_sha256": "5a3d2a2ee3832f944762a9d4944c216a189242faad8033b2fc776d14b7592e4e",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "3983913a5899fa0451f6a6bfb05993cd35a6e8c84d278c1fb9cf5720a71b1f9a",
+          "container_bytes": 8710,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_2"
+          }
+        }
+      },
+      {
+        "model": "Classic",
+        "type": "recognition",
+        "trial": "3",
+        "source_name": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_3.json",
+        "target": "Classic-recognition-3",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "513c199fa08e092a8061a995308702b03c424352304096da53cbc62798d5397e",
+          "source_bytes": 217449,
+          "samples": 561,
+          "channels": 2,
+          "decoded_binary64_sha256": "16bd5db3bce53a7760d86bf8d7394e6e3cc570e1f85ac961bd2da792d453ba76",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "4f9aa08f1b5dec38e621f80d9136a309c5fb516d3ddfb0f59db3de3927cd790e",
+          "container_bytes": 19968,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_3"
+          }
+        }
+      },
+      {
+        "model": "Classic",
+        "type": "recognition",
+        "trial": "cancelled",
+        "source_name": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_cancelled.json",
+        "target": "Classic-recognition-cancelled",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "30e4a46086559e7c92e05181821f88c15f5c26309856a80b5cbe72ed1682ab27",
+          "source_bytes": 1706,
+          "samples": 1,
+          "channels": 2,
+          "decoded_binary64_sha256": "cc9062ff9acb435ca0384fb46a6fb70692e15942b4d9784e38f92541c8b83a30",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "959f50d323c8dae383d80865eac47bd7583129552dad200ca47aecbf7ebe77c8",
+          "container_bytes": 2281,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_4"
+          }
+        }
+      },
+      {
+        "model": "Classic",
+        "type": "recognition",
+        "trial": "gap",
+        "source_name": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_gap.json",
+        "target": "Classic-recognition-gap",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "c22e944d516932a1f0a9067350646b2ca2c500593f853d9b6caccbdf33b3eb40",
+          "source_bytes": 1709,
+          "samples": 1,
+          "channels": 2,
+          "decoded_binary64_sha256": "0eeef955b274d8fd0b9b55ba010ec6774a98fddcc398cb13c043e7c73a1929eb",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "c0f4dd4da943557f3fdae7da9bb74a5296e30406092fd920dd2b654e22edaec1",
+          "container_bytes": 2277,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_5"
+          }
+        }
+      },
+      {
+        "model": "Classic",
+        "type": "probe",
+        "source_name": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_1.csv",
+        "packet_name": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_1.json",
+        "target": "Classic-probe",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "native-probe-csv",
+          "source_sha256": "1ec4a04718a69bfe80016c2dbbcff935d76aeff220b7a51a0bd722d1eecebdc9",
+          "source_bytes": 32122,
+          "packet_sha256": "9f12878d2c6eaffef63daa6255b346615d0e7025bfb43d1bc8270365acefc65f",
+          "samples": 521,
+          "channels": 3,
+          "decoded_numeric_sha256": "c68249b318d1872cf5ecf8e94192bc7117f98f55d0a31cb249669404118e8b51",
+          "value_type": "float64",
+          "dimensions": null,
+          "units": null,
+          "decoded_binary64_sha256": "c68249b318d1872cf5ecf8e94192bc7117f98f55d0a31cb249669404118e8b51",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "27262be6f75f9fb13e25ed2c3d0181847898cc73a8d3ae4f64e210b45c01f1b1",
+          "container_bytes": 10496
+        }
+      },
+      {
+        "model": "Branch",
+        "type": "recognition",
+        "trial": "0",
+        "source_name": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_0.json",
+        "target": "Branch-recognition-0",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "f669928ce2d5db1fe1f17918fe6eab78a0ab20a3f073e8608c7a45eeedd059d3",
+          "source_bytes": 47311,
+          "samples": 141,
+          "channels": 1,
+          "decoded_binary64_sha256": "22afdfe7973278b5a74afa9d306acab49d6e57081decc8771dddef618fcfd853",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "7ac4ef1e9042f1eaf1b6ea7a663d6183860be7c334aaad435716ec392fc489fc",
+          "container_bytes": 7352,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_0"
+          }
+        }
+      },
+      {
+        "model": "Branch",
+        "type": "recognition",
+        "trial": "1",
+        "source_name": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_1.json",
+        "target": "Branch-recognition-1",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "7ac8353457310bd27112732e8f24cfcc6d00e05b8e823df9dbfe0cf091f740df",
+          "source_bytes": 182772,
+          "samples": 561,
+          "channels": 1,
+          "decoded_binary64_sha256": "5f4dec59111d5c0a166d5f78fde415ae396e99dca8f0dd516ec8a0584a8c397a",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "7dc0546c4c5152cc4fb414522827f876c9d709f797d00fa73373ebf5e5facf9c",
+          "container_bytes": 15382,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_1"
+          }
+        }
+      },
+      {
+        "model": "Branch",
+        "type": "recognition",
+        "trial": "2",
+        "source_name": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_2.json",
+        "target": "Branch-recognition-2",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "bb98b044a70a421ea614ff927a203df843d22958b0fe8a28232bb8a5fd5879fd",
+          "source_bytes": 48149,
+          "samples": 141,
+          "channels": 1,
+          "decoded_binary64_sha256": "682f3a5a047a59c5583887cb45aacc4f4cc7c91bf3ffcc611d45ec0fde8a1d07",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "232194a6bb127aee3c0af3c0eadd2e5b0c14383d177af993c0be4fb679edf3ac",
+          "container_bytes": 7695,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_2"
+          }
+        }
+      },
+      {
+        "model": "Branch",
+        "type": "recognition",
+        "trial": "3",
+        "source_name": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_3.json",
+        "target": "Branch-recognition-3",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "e77706c8b9d7f5f44df97823e490766e56487d811c44601188d27cedd94b8e0e",
+          "source_bytes": 196598,
+          "samples": 561,
+          "channels": 1,
+          "decoded_binary64_sha256": "2cf7caa171fac9ac18d98b5b45ae222ba3ad0105c986390242b153f3fe4737e6",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "572212060cb410c9ac3bdf63fe6e686e764bb10199c05767dd7f983b31e52cdc",
+          "container_bytes": 16217,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_3"
+          }
+        }
+      },
+      {
+        "model": "Branch",
+        "type": "recognition",
+        "trial": "cancelled",
+        "source_name": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_cancelled.json",
+        "target": "Branch-recognition-cancelled",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "179f8b61b08777d5694d7935ab80a42e7efbb13a51d3bf03a5eb211f67d8fbf4",
+          "source_bytes": 1700,
+          "samples": 1,
+          "channels": 1,
+          "decoded_binary64_sha256": "12ca4637c6da8b3bcac857731ae985bc863bf7a0db25a0a9207ec0c31bfb7a5c",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "9a937fa74218b59912c7c05895761490aa0c78419f4a30617946f6385642432e",
+          "container_bytes": 2285,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_4"
+          }
+        }
+      },
+      {
+        "model": "Branch",
+        "type": "recognition",
+        "trial": "gap",
+        "source_name": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen_trial_gap.json",
+        "target": "Branch-recognition-gap",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "recognition-observation-2",
+          "source_sha256": "bed6aaa3d295ae63d4fb1ca5c877f23887c0a4f415ec2f32f8d0baeee1458f41",
+          "source_bytes": 1692,
+          "samples": 1,
+          "channels": 1,
+          "decoded_binary64_sha256": "27baad6cf77bcacf1a96664bfb4fbee28916100ab25641dff650fb857adbad7a",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "e1d99b4af37e74b99d5cdab1787d0aefab412f8a8634ef7ad59fb4d6bf8f5fa9",
+          "container_bytes": 2271,
+          "mapping_ids": {
+            "stream": 1,
+            "trial": 1,
+            "trial_id": "trial_5"
+          }
+        }
+      },
+      {
+        "model": "Branch",
+        "type": "probe",
+        "source_name": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_1.csv",
+        "packet_name": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_state_trial_1.json",
+        "target": "Branch-probe",
+        "receipt": {
+          "kind": "nmsdk_recording_conversion",
+          "schema_version": 1,
+          "layout": "native-probe-csv",
+          "source_sha256": "75f1187ef62bbedcdf505fe9b7121a3e349f6a93ca5761e587f087b44c51f064",
+          "source_bytes": 21964,
+          "packet_sha256": "9763fa5caa41506ed65cff9a0b2154ea4775918bf5844f68581d6ae3dac0cef8",
+          "samples": 521,
+          "channels": 2,
+          "decoded_numeric_sha256": "23c8b871003130da2abc4a83cbd66e56f18c646fa483ece34cd6fbc8cca0e191",
+          "value_type": "float64",
+          "dimensions": null,
+          "units": null,
+          "decoded_binary64_sha256": "23c8b871003130da2abc4a83cbd66e56f18c646fa483ece34cd6fbc8cca0e191",
+          "dry_run": false,
+          "scientific_verdict": null,
+          "original_bytes_retained": true,
+          "container_sha256": "ba9341cf408191b10c115a9e13a94ad0a8a144765eff74f45531d8568bf02ce7",
+          "container_bytes": 9193
+        }
+      }
+    ],
+    "original_files": 206,
+    "original_bytes": 83108692,
+    "original_bytes_preserved": true,
+    "local_R0_bundle": {
+      "kind": "timelearner_consolidated_regular_tree",
+      "schema_version": 1,
+      "source_roots": {
+        "original": "C:\\nmrec-windows\\calibration-fixtures-f1\\native",
+        "converted": "C:\\nmrec-windows\\mig-a3\\converted"
+      },
+      "bundle": "bundle/bundle.json",
+      "verification": {
+        "kind": "timelearner_primary_tree_stream_verification",
+        "schema_version": 1,
+        "files": 272,
+        "unique_content_files": 268,
+        "expanded_bytes": 83278365,
+        "unique_content_bytes": 83277117,
+        "archive_bytes": 923896,
+        "all_original_bytes_verified": true,
+        "scientific_validity_inferred": false
+      },
+      "source_files_deleted": 0,
+      "source_namespace_unchanged": true,
+      "source_expanded_bytes": 83278365,
+      "filesystem_links": {},
+      "link_policy": "explicit-internal-file-aliases-with-original-link-records-v1",
+      "scientific_verdict": null
+    },
+    "local_restore": {
+      "kind": "timelearner_native_bundle_restoration",
+      "schema_version": 1,
+      "archive_sha256": "1ef2729207f571d8f061babbf7189bf187ae69ed734016165b2cd923bbfe96df",
+      "archive_members_verified": 272,
+      "retained_regular_files": 272,
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "omitted_redundant_aliases": [],
+      "source_archive_modified": false,
+      "native_execution_attested": false,
+      "scientific_verdict": null,
+      "filesystem_links_restored": 0,
+      "original_absolute_link_targets_translated": 0,
+      "original_link_records_preserved": false,
+      "external_objects_materialized": 0,
+      "external_materialized_bytes": 0,
+      "directory_links_restored": 0,
+      "directory_links_not_restored": 0
+    },
+    "model_audits": {
+      "Classic": {
+        "schema_version": 1,
+        "calibration_evidence_consistent": true,
+        "calibrated": true,
+        "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416",
+        "threshold": 0.004778170524504632,
+        "source_audit": {
+          "schema_version": 1,
+          "source_recognition_sha256": "018142189844b2a6ab30018bb0fa0640134abb97bfc81342ed76148f4eed9996",
+          "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416",
+          "threshold": 0.004778170524504632,
+          "threshold_derivation_verified": true,
+          "source_training_and_conversion_checked": true,
+          "source_audit": {
+            "auditor_version": 3,
+            "conversion_math_verified": true,
+            "source_audit": {
+              "auditor_version": 5,
+              "certificate_consistent": true,
+              "primary_trials": 18,
+              "embedded_trials": 4,
+              "exact": true,
+              "model_revision": "d364c5ac4cf967c6ead7067cfd7f3c8538187847af4a978f08ef615f016125c8",
+              "n0_candidate_repeats": 1,
+              "search_history_retained": true,
+              "native_import_verified": false,
+              "package_digest_verified": true,
+              "capacitance_state": null,
+              "evaluation_verdict": null
+            },
+            "other_physics_preserved": true,
+            "storage_images": {
+              "comparison": "validated-semantic-storage-images-v1",
+              "definitions": 36,
+              "storage_images_sha256": "f1ba2a0efc499c39882ea6ced7f96db907bc09052a7437ff2d5f52b496f6b1f9",
+              "xml_documents_byte_equal": true,
+              "native_xml_reconstruction_verified": false
+            },
+            "native_import_verified": false,
+            "evaluation_verdict": null
+          },
+          "native_import_verified": false,
+          "calibrated": false,
+          "evaluation_verdict": null
+        },
+        "native_execution_verified": false,
+        "native_import_verified": false,
+        "grid_selection_verified": false,
+        "statistical_independence_verified": false,
+        "evaluation_verdict": null
+      },
+      "Branch": {
+        "schema_version": 1,
+        "calibration_evidence_consistent": true,
+        "calibrated": true,
+        "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573",
+        "threshold": 0.009585770684824468,
+        "source_audit": {
+          "schema_version": 1,
+          "source_recognition_sha256": "8c65a217f8b7711d89ab419bb83b4b658cef382d2439f25c65f779d7ab356a57",
+          "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573",
+          "threshold": 0.009585770684824468,
+          "threshold_derivation_verified": true,
+          "source_training_and_conversion_checked": true,
+          "source_audit": {
+            "auditor_version": 3,
+            "conversion_math_verified": true,
+            "source_audit": {
+              "auditor_version": 5,
+              "certificate_consistent": true,
+              "primary_trials": 16,
+              "embedded_trials": 4,
+              "exact": true,
+              "model_revision": "290cf01786c324d4493737d4d79b4eb8dc9068ba0b86952941e84f9a8d469d5b",
+              "n0_candidate_repeats": 1,
+              "search_history_retained": true,
+              "native_import_verified": false,
+              "package_digest_verified": true,
+              "capacitance_state": null,
+              "evaluation_verdict": null
+            },
+            "other_physics_preserved": true,
+            "storage_images": {
+              "comparison": "validated-semantic-storage-images-v1",
+              "definitions": 36,
+              "storage_images_sha256": "7055321c97665a2ab772c6b42a51afa3a301ce6d23bc7cf3fd66d00933d54d16",
+              "xml_documents_byte_equal": true,
+              "native_xml_reconstruction_verified": false
+            },
+            "native_import_verified": false,
+            "evaluation_verdict": null
+          },
+          "native_import_verified": false,
+          "calibrated": false,
+          "evaluation_verdict": null
+        },
+        "native_execution_verified": false,
+        "native_import_verified": false,
+        "grid_selection_verified": false,
+        "statistical_independence_verified": false,
+        "evaluation_verdict": null
+      }
+    },
+    "audits": [
+      {
+        "model": "Classic",
+        "trial": "0",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": true,
+            "complete": true,
+            "run_id": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_0",
+            "sample_id": "training_target",
+            "label": "target",
+            "samples": 141,
+            "spike_count": 1,
+            "reason": "window_closed",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 141,
+            "calibrated_model_sha256": "588a71de3113ac2cd1eda4a994d9d87f60b164e0603d2589310b14db133908d6",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": true,
+        "valid": true,
+        "reason": "window_closed"
+      },
+      {
+        "model": "Classic",
+        "trial": "1",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": true,
+            "complete": true,
+            "run_id": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_1",
+            "sample_id": "foil_dispersed",
+            "label": "foil",
+            "samples": 561,
+            "spike_count": 0,
+            "reason": "window_closed",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 561,
+            "calibrated_model_sha256": "588a71de3113ac2cd1eda4a994d9d87f60b164e0603d2589310b14db133908d6",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": true,
+        "valid": true,
+        "reason": "window_closed"
+      },
+      {
+        "model": "Classic",
+        "trial": "2",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": true,
+            "complete": true,
+            "run_id": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_2",
+            "sample_id": "training_target",
+            "label": "target",
+            "samples": 141,
+            "spike_count": 1,
+            "reason": "window_closed",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 141,
+            "calibrated_model_sha256": "588a71de3113ac2cd1eda4a994d9d87f60b164e0603d2589310b14db133908d6",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": true,
+        "valid": true,
+        "reason": "window_closed"
+      },
+      {
+        "model": "Classic",
+        "trial": "3",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": true,
+            "complete": true,
+            "run_id": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_3",
+            "sample_id": "foil_dispersed",
+            "label": "foil",
+            "samples": 561,
+            "spike_count": 0,
+            "reason": "window_closed",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 561,
+            "calibrated_model_sha256": "588a71de3113ac2cd1eda4a994d9d87f60b164e0603d2589310b14db133908d6",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": true,
+        "valid": true,
+        "reason": "window_closed"
+      },
+      {
+        "model": "Classic",
+        "trial": "cancelled",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": false,
+            "complete": false,
+            "run_id": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_4",
+            "sample_id": "training_target",
+            "label": "target",
+            "samples": 1,
+            "spike_count": 0,
+            "reason": "explicit_cancel",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 1,
+            "calibrated_model_sha256": "588a71de3113ac2cd1eda4a994d9d87f60b164e0603d2589310b14db133908d6",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": false,
+        "valid": false,
+        "reason": "explicit_cancel"
+      },
+      {
+        "model": "Classic",
+        "trial": "gap",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": false,
+            "complete": false,
+            "run_id": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_5",
+            "sample_id": "training_target",
+            "label": "target",
+            "samples": 1,
+            "spike_count": 0,
+            "reason": "recognition_sample_gap",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 1,
+            "calibrated_model_sha256": "588a71de3113ac2cd1eda4a994d9d87f60b164e0603d2589310b14db133908d6",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": false,
+        "valid": false,
+        "reason": "recognition_sample_gap"
+      },
+      {
+        "model": "Classic",
+        "type": "probe",
+        "samples": 521,
+        "same_scientific_audit": true,
+        "audit": {
+          "valid_observation": true,
+          "trace_checked": true,
+          "trial_id": "Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed/automatic/session/1/capture/1/1",
+          "sample_count": 521,
+          "native_status": "completed",
+          "evaluation_verdict": null
+        }
+      },
+      {
+        "model": "Branch",
+        "trial": "0",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": true,
+            "complete": true,
+            "run_id": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_0",
+            "sample_id": "training_target",
+            "label": "target",
+            "samples": 141,
+            "spike_count": 1,
+            "reason": "window_closed",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 141,
+            "calibrated_model_sha256": "0260a90d69214938d3a05e210671daf1070de589980529645b6364111817e717",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": true,
+        "valid": true,
+        "reason": "window_closed"
+      },
+      {
+        "model": "Branch",
+        "trial": "1",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": true,
+            "complete": true,
+            "run_id": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_1",
+            "sample_id": "foil_dispersed",
+            "label": "foil",
+            "samples": 561,
+            "spike_count": 0,
+            "reason": "window_closed",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 561,
+            "calibrated_model_sha256": "0260a90d69214938d3a05e210671daf1070de589980529645b6364111817e717",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": true,
+        "valid": true,
+        "reason": "window_closed"
+      },
+      {
+        "model": "Branch",
+        "trial": "2",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": true,
+            "complete": true,
+            "run_id": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_2",
+            "sample_id": "training_target",
+            "label": "target",
+            "samples": 141,
+            "spike_count": 1,
+            "reason": "window_closed",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 141,
+            "calibrated_model_sha256": "0260a90d69214938d3a05e210671daf1070de589980529645b6364111817e717",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": true,
+        "valid": true,
+        "reason": "window_closed"
+      },
+      {
+        "model": "Branch",
+        "trial": "3",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": true,
+            "complete": true,
+            "run_id": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_3",
+            "sample_id": "foil_dispersed",
+            "label": "foil",
+            "samples": 561,
+            "spike_count": 0,
+            "reason": "window_closed",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 561,
+            "calibrated_model_sha256": "0260a90d69214938d3a05e210671daf1070de589980529645b6364111817e717",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": true,
+        "valid": true,
+        "reason": "window_closed"
+      },
+      {
+        "model": "Branch",
+        "trial": "cancelled",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": false,
+            "complete": false,
+            "run_id": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_4",
+            "sample_id": "training_target",
+            "label": "target",
+            "samples": 1,
+            "spike_count": 0,
+            "reason": "explicit_cancel",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 1,
+            "calibrated_model_sha256": "0260a90d69214938d3a05e210671daf1070de589980529645b6364111817e717",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": false,
+        "valid": false,
+        "reason": "explicit_cancel"
+      },
+      {
+        "model": "Branch",
+        "trial": "gap",
+        "type": "recognition",
+        "same_scientific_audit": true,
+        "audit": {
+          "result": {
+            "schema_version": 1,
+            "auditor_version": 2,
+            "valid_observation": false,
+            "complete": false,
+            "run_id": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_calibrated_frozen",
+            "trial_id": "trial_5",
+            "sample_id": "training_target",
+            "label": "target",
+            "samples": 1,
+            "spike_count": 0,
+            "reason": "recognition_sample_gap",
+            "evaluation_verdict": null,
+            "threshold_potential_source": {
+              "class": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_LTZone",
+              "path": "$.LTZone.Potential",
+              "sample_phase": "native_after_children",
+              "units": "model_units_SI_unverified"
+            },
+            "threshold_potential_samples": 1,
+            "calibrated_model_sha256": "0260a90d69214938d3a05e210671daf1070de589980529645b6364111817e717",
+            "calibration_evidence_checked": true
+          }
+        },
+        "complete": false,
+        "valid": false,
+        "reason": "recognition_sample_gap"
+      },
+      {
+        "model": "Branch",
+        "type": "probe",
+        "samples": 521,
+        "same_scientific_audit": true,
+        "audit": {
+          "valid_observation": true,
+          "trace_checked": true,
+          "trial_id": "Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed/automatic/session/1/capture/1/1",
+          "sample_count": 521,
+          "native_status": "completed",
+          "evaluation_verdict": null
+        }
+      }
+    ],
+    "images": [
+      {
+        "path": "C:\\nmrec-windows\\mig-a3\\Classic-recognition-0.png",
+        "sha256": "15cc67eb661938645e35691753252cb16f016bab843058abdc04a50f553715f4",
+        "size": 93975
+      },
+      {
+        "path": "C:\\nmrec-windows\\mig-a3\\Classic-recognition-1.png",
+        "sha256": "a2bcb8d2c3b585dc53a5a0d3fb8f9e45903d9651830a5840602dfb3fe2684069",
+        "size": 92358
+      },
+      {
+        "path": "C:\\nmrec-windows\\mig-a3\\Branch-recognition-0.png",
+        "sha256": "1f9d3a79192ad27bfd94bfc8edc8c6c2ca079234e3e01b35555bebea191de4ee",
+        "size": 74670
+      },
+      {
+        "path": "C:\\nmrec-windows\\mig-a3\\Branch-recognition-1.png",
+        "sha256": "d0a48c5cf8d4092c83123aff938d89862c90069368e681b63b05e11ac83b9e38",
+        "size": 73565
+      }
+    ],
+    "plotting_runtime": {
+      "python": "3.13.7",
+      "python_executable": "C:\\Users\\Bakhshiev\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "matplotlib": "3.10.6",
+      "pillow": "11.3.0"
+    },
+    "Data4_publication_completed": false,
+    "visual_review_completed": false,
+    "historical_unknown_dialects_remain_R0": true,
+    "native_execution": false,
+    "full_R1_R4_acceptance": false,
+    "scientific_verdict": null
+  },
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\mig-a3\\result.json",
+      "bytes": 39520,
+      "sha256": "c4b9c1fb70d2d16707daa04821592f6a7a8c6cf88940e7b19604e74e4fe62e0a"
+    },
+    {
+      "path": "C:\\nmrec-windows\\mig-a3\\terminal.json",
+      "bytes": 128,
+      "sha256": "d2ddffb787ea67725437e7a5b724c31eee42fbe5312b2423201b1691f4599908"
+    },
+    {
+      "path": "C:\\nmrec-windows\\mig-a3\\process-result.json",
+      "bytes": 697,
+      "sha256": "83b35a247a603d45d546568586ed366e5011c1f90b97066bb6b767176acdd056"
+    },
+    {
+      "path": "C:\\nmrec-windows\\mig-a3\\process\\stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "job_id": "Recording-LegacyMigration-20261211-a1",
+      "execution": "process_error",
+      "reason": "Linux st_blocks budget helper used on Windows",
+      "all_processes_closed": true
+    },
+    {
+      "job_id": "Recording-LegacyMigration-20261211-a2",
+      "execution": "completed",
+      "accepted": false,
+      "reason": "Numeric/local restore checks passed; retained index cleanup emitted WinError32 at interpreter shutdown",
+      "fixed_in": "f022e1e0c864d67b4eb8191f117bdd9fad73d111"
+    }
+  ],
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

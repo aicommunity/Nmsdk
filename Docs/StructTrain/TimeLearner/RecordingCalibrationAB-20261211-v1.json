@@ -1,0 +1,106 @@
+{
+  "kind": "recording_calibration_ab_validation",
+  "schema_version": 1,
+  "result": {
+    "execution": "completed",
+    "pairs": 2,
+    "runs": [
+      {
+        "model": "Classic",
+        "format": "legacy",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxCalibrationAB-20261211-f1/Classic-legacy/run-manifest.json",
+          "sha256": "a39035989d98d655d4dfa2aeb931421a694611407d3a77f81eb8214085d903eb",
+          "size": 76925
+        },
+        "capture": {
+          "captured_before_text_export": true,
+          "encoding": "recognition-trials-counted-utf8-binary64-le-v1",
+          "kind": "nmsdk_recognition_capture_digest",
+          "samples": 1404,
+          "schema_version": 1,
+          "sha256": "67fda77513b50cc554473ee68c53bcd270f76c68f4830b852dc8a7cd2a2200c8",
+          "sha256_samples": "3cad73a8791968d81830db6e8669f4c22c3bc34b74438f86f8822c0c1098bdda",
+          "trials": 4
+        },
+        "calibration_status": "calibrated",
+        "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416"
+      },
+      {
+        "model": "Classic",
+        "format": "nmrec",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxCalibrationAB-20261211-f1/Classic-nmrec/run-manifest.json",
+          "sha256": "2bee9743c8ec7a3adf600ee9902652d30139a82c20110d3a760799006920483e",
+          "size": 77743
+        },
+        "capture": {
+          "captured_before_text_export": true,
+          "encoding": "recognition-trials-counted-utf8-binary64-le-v1",
+          "kind": "nmsdk_recognition_capture_digest",
+          "samples": 1404,
+          "schema_version": 1,
+          "sha256": "67fda77513b50cc554473ee68c53bcd270f76c68f4830b852dc8a7cd2a2200c8",
+          "sha256_samples": "3cad73a8791968d81830db6e8669f4c22c3bc34b74438f86f8822c0c1098bdda",
+          "trials": 4
+        },
+        "calibration_status": "calibrated",
+        "model_revision": "65520ce549adb3b570150f5c0ea89e2f0f88a9e725ab0d3372b3635edaa66416"
+      },
+      {
+        "model": "Branch",
+        "format": "legacy",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxCalibrationAB-20261211-f1/Branch-legacy/run-manifest.json",
+          "sha256": "0fdd5586f09d8afdb4c721e3b7d52bb5af776078e0e44171f0d65f821db6bb1a",
+          "size": 75872
+        },
+        "capture": {
+          "captured_before_text_export": true,
+          "encoding": "recognition-trials-counted-utf8-binary64-le-v1",
+          "kind": "nmsdk_recognition_capture_digest",
+          "samples": 1404,
+          "schema_version": 1,
+          "sha256": "c9cd3f109b49801e21507e8e478dfa5ec6198eb90093fad5cabab12377b02c0a",
+          "sha256_samples": "ece72f781ab1b0e89254c543275caf533cb5e0db6dedd0ca64b756cca4bcd501",
+          "trials": 4
+        },
+        "calibration_status": "calibrated",
+        "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573"
+      },
+      {
+        "model": "Branch",
+        "format": "nmrec",
+        "run_manifest": {
+          "path": "/home/user/Nmsdk-experiments/readbacks/Recording-LinuxCalibrationAB-20261211-f1/Branch-nmrec/run-manifest.json",
+          "sha256": "ce9c6cf94369f33cc4e0b6c3088433ff6463b6930f57a622158550b0531a383f",
+          "size": 76690
+        },
+        "capture": {
+          "captured_before_text_export": true,
+          "encoding": "recognition-trials-counted-utf8-binary64-le-v1",
+          "kind": "nmsdk_recognition_capture_digest",
+          "samples": 1404,
+          "schema_version": 1,
+          "sha256": "c9cd3f109b49801e21507e8e478dfa5ec6198eb90093fad5cabab12377b02c0a",
+          "sha256_samples": "ece72f781ab1b0e89254c543275caf533cb5e0db6dedd0ca64b756cca4bcd501",
+          "trials": 4
+        },
+        "calibration_status": "calibrated",
+        "model_revision": "4844f0819a3189688d299b3261e8ccb4cb1e22d882d78b0162cc503c00008573"
+      }
+    ],
+    "pre_text_digest_equal": true,
+    "scope": "one functional calibration pair per model; not five-pair performance acceptance",
+    "full_R1_R4_acceptance": false,
+    "scientific_verdict": null
+  },
+  "evidence": {
+    "path": "C:\\nmrec-windows\\calibration-ab-result-f1.json",
+    "bytes": 3924,
+    "sha256": "ea05333968b7848fc26e0fec7e03f13b161d4e0402fa25523ac42f5401e507ae"
+  },
+  "performance_acceptance": false,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

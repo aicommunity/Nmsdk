@@ -1,0 +1,29 @@
+{
+  "job_id": "Recording-JumpCross-20261211-a1",
+  "source_commit": "7e6929ade6ef8c65255c3040b4257432da90af6d",
+  "unit": "recording-jump-cross-20261211-a1.service",
+  "files": {
+    "driver.py": {
+      "bytes": 4543,
+      "sha256": "d432850000df848abc205823135f8a5c41803272cb71b9c7c1e0b8cacfd38633"
+    },
+    "reservations.py": {
+      "bytes": 38241,
+      "sha256": "480b1602d24e1cb5106064f64144ed482df02e5982343bcbb78a0ef92cd6fdf3"
+    },
+    "run-tests.py": {
+      "bytes": 4023,
+      "sha256": "77024c9d41f72624e65f4cc744c8610b4b4bcd27b116ecd080437b15f786307f"
+    },
+    "recording_recognition_reader": {
+      "bytes": 818128,
+      "sha256": "921a7e91b8b3b6df886438ce17860bb55fcd3092b451faffede012abcd50a376"
+    },
+    "binary-source.json": {
+      "bytes": 232,
+      "sha256": "2bf565965e3ffeb7f958451ea324984e611d64e4a8c3b3c7200f5249884b278a"
+    }
+  },
+  "scope": "Actual bidirectional C++/Python nmrec codec qualification on Jump12. SingleCPU/nice19, RLIMIT_CPU120s, 2GiB/32tasks/wall1800. No native scientific calculation or CPU quota claim.",
+  "source_root": "/home/user/timelearner-refactor/readbacks/Recording-JumpPython-20261211-a2/source"
+}

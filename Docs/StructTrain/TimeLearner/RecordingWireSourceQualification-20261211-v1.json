@@ -1,0 +1,37 @@
+{
+  "kind": "recording_wire_source_qualification",
+  "schema_version": 1,
+  "new_tests_executed": 0,
+  "prior_executed_job": "Recording-PortableContract-20261211-f9",
+  "prior_cpp_tests": 13,
+  "prior_cpp_test_ids": [
+    "recording_model_store",
+    "recording_contract",
+    "recording_file_exclusivity",
+    "recording_faults",
+    "recording_addressed_diagnostics",
+    "recording_artifacts",
+    "recording_semantic_reader",
+    "recording_interleaved_streams",
+    "recording_model_revisions",
+    "recording_semantic_session",
+    "recording_tiled_matrix",
+    "recording_recognition_reader",
+    "recording_compact_matrix"
+  ],
+  "prior_technical_validation_sha256": "c74952f59cac80a5b219bd7ae6a5e73ad2993613cd359af8faca25b71fc98e14",
+  "current_full_cpp_source_commit": "36d5ec2a849e1f8970ad9c5af1faf36504aa24ae",
+  "current_rdk_commit": "82e296a345fe856b3cdbacbd697512762d4df0e8",
+  "unchanged_cpp_source_files": 63,
+  "unchanged_recording_wire_and_contract_files": 20,
+  "unchanged_recording_wire_inventory_sha256": "bde8f272b98866bd99c4fbd3bfc8744ddc417839baae4390503e3e8494917018",
+  "changed_nonwire_files": [
+    "App/NeuroModelerConsole/TimeLearnerCalibrationJob.cpp",
+    "App/NeuroModelerConsole/TimeLearnerTransportJob.cpp",
+    "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativePostTuneTransaction.h",
+    "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeThresholdCalibrationTransaction.h"
+  ],
+  "scope": "Content qualification of the previously executed 13 C++ contracts against frozen SDK-a12 source. All recorded Rdk wire/contract files are byte-identical. Does not claim re-execution or qualification of the four changed producers/transactions; actual native and producer jobs cover those separately.",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

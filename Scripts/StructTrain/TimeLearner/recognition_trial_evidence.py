@@ -36,7 +36,7 @@ class _TrialModel:
     calibrated_sha256: str | None = None
 
 
-def _prepare_trial_model(package, *, diagnostic=False, physical_data=False, physical_archive=False):
+def _prepare_trial_model(package, *, diagnostic=False, physical_data=False, physical_archive=False, proof_source=None):
     try:
         require(type(package) is dict, "unsupported_trial_model_package")
         if physical_archive:
@@ -59,7 +59,7 @@ def _prepare_trial_model(package, *, diagnostic=False, physical_data=False, phys
                     "diagnostic_trial_requires_stopped_source")
         if not diagnostic and package.get("kind") == "timelearner_calibrated_recognition_state":
             from .calibrated_evidence import audit_calibrated_state
-            audit_calibrated_state(package)
+            audit_calibrated_state(package, proof_source=proof_source)
             # The proof audit establishes exact equality of candidate/final
             # physical graph and serialized model; only provenance differs.
             result = _prepare_trial_model(package["source_candidate"])
@@ -123,7 +123,8 @@ def _audit_recognition_observation(observation, model):
         begin, end, closed = (number(o[k]) for k in ("begin", "end", "closed_at"))
         frequency = number(o["frequency_hz"])
         budget = count(o["maximum_samples"])
-        require(budget >= 2 and type(o["samples"]) is list and len(o["samples"]) <= budget, "invalid_recognition_budget")
+        from .recording_observations import RecordedFrames
+        require(budget >= 2 and type(o["samples"]) in (list, RecordedFrames) and len(o["samples"]) <= budget, "invalid_recognition_budget")
         channels = 1 if model.branch else len(o["pattern_isi"])
         if o["armed"]:
             require(frequency > 0 and frequency == number(model.frequency_hz) and end > begin,
@@ -204,12 +205,12 @@ def _audit_recognition_observation(observation, model):
         raise EvidenceError("malformed_recognition_trial:" + str(error)) from error
 
 
-def _audit_recognition_trial(observation, package, *, diagnostic=False):
-    return _audit_recognition_observation(observation, _prepare_trial_model(package, diagnostic=diagnostic))
+def _audit_recognition_trial(observation, package, *, diagnostic=False, proof_source=None):
+    return _audit_recognition_observation(observation, _prepare_trial_model(package, diagnostic=diagnostic, proof_source=proof_source))
 
 
 @contextmanager
-def _recognition_trial_batch(package, *, diagnostic=False, physical_data=False, physical_archive=False):
+def _recognition_trial_batch(package, *, diagnostic=False, physical_data=False, physical_archive=False, proof_source=None):
     """One call, one audited model; standalone auditing never trusts this scope.
 
     Physical scalars are copied into an immutable projection, so a caller cannot
@@ -217,21 +218,21 @@ def _recognition_trial_batch(package, *, diagnostic=False, physical_data=False, 
     digest guard refuses publication if the bound package has changed. There is
     no cross-call cache, user-controlled bypass flag or retained proof token.
     """
-    model = _prepare_trial_model(package, diagnostic=diagnostic, physical_data=physical_data, physical_archive=physical_archive)
+    model = _prepare_trial_model(package, diagnostic=diagnostic, physical_data=physical_data, physical_archive=physical_archive, proof_source=proof_source)
     expected = package["sha256"]
     yield lambda observation: _audit_recognition_observation(observation, model)
     require(package.get("sha256") == expected and expected == canonical_model_sha256(
         {k: v for k, v in package.items() if k != "sha256"}), "recognition_model_changed_during_batch")
 
 
-def audit_recognition_trial(observation, package):
-    return _audit_recognition_trial(observation, package)
+def audit_recognition_trial(observation, package, *, proof_source=None):
+    return _audit_recognition_trial(observation, package, proof_source=proof_source)
 
 
-def audit_recognition_trial_set(observations, expected, package):
+def audit_recognition_trial_set(observations, expected, package, *, proof_source=None):
     """Expected keys are (run_id, trial_id); metadata comes from the job spec."""
     result = {}
-    with _recognition_trial_batch(package) as audit:
+    with _recognition_trial_batch(package, proof_source=proof_source) as audit:
         for observation in observations:
             item = audit(observation)
             key = (item["run_id"], item["trial_id"])

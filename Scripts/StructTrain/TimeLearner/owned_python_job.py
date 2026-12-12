@@ -27,7 +27,8 @@ from .resource_reservations import Reservations
 from .runtime import file_record, resolved_libraries, runtime_content_identity, digest_json
 
 SOURCE = Path(__file__).resolve().parents[3]
-_BASES = {Path('/home/user/timelearner-refactor'), Path('/media/user/Data/TimeLearnerRefactor')}
+_BASES = {Path('/home/user/timelearner-refactor'), Path('/media/user/Data/TimeLearnerRefactor'),
+          Path('/home/user/Nmsdk-experiments')}
 _VALIDATION_KINDS = ('python-validation', 'python-controller-validation')
 
 

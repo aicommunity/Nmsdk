@@ -45,6 +45,43 @@ class PrepareNativeMatrixTest(unittest.TestCase):
             original = spec["templates"][name.split("-inputs")[0]]
             self.assertEqual(job["configuration"]["search"]["tolerances"], original["configuration"]["search"]["tolerances"])
 
+    def test_recorded_matrix_keeps_every_physical_job_and_uses_new_default(self):
+        from ..recording_prepare import write_recorded_matrix
+        specification=self.specification();old=prepare_matrix(specification)
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);source=root/'specification.json'
+            raw=json.dumps(specification).encode();source.write_bytes(raw)
+            manifest=write_recorded_matrix(source,root/'recorded')
+            self.assertEqual(manifest['kind'],'timelearner_recorded_prepared_matrix')
+            self.assertEqual(manifest['recording']['format'],'nmrec-v1')
+            self.assertFalse(manifest['runtime_checked']);self.assertFalse(manifest['training_started'])
+            self.assertEqual(set(manifest['required_runtime_capabilities']),{'recording-envelope-v1','nmrec-v1'})
+            self.assertEqual(set(manifest['job_sha256']),set(old))
+            for key,physical in old.items():
+                envelope=load(root/'recorded/jobs'/(key+'.json'))
+                self.assertEqual(envelope['job'],physical)
+                self.assertEqual(manifest['physical_job_sha256'][key],physical['sha256'])
+                self.assertEqual(manifest['job_sha256'][key],envelope['sha256'])
+            self.assertEqual(source.read_bytes(),raw)
+            self.assertFalse(list((root/'recorded').rglob('*.nmrec')))
+            with self.assertRaises(FileExistsError):write_recorded_matrix(source,root/'recorded')
+
+    def test_recorded_matrix_legacy_is_a_distinct_attempt_with_same_jobs(self):
+        from ..recording_prepare import write_recorded_matrix
+        from ..recording_policy import legacy_policy
+        specification=self.specification()
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);source=root/'specification.json';source.write_text(json.dumps(specification))
+            new=write_recorded_matrix(source,root/'new')
+            legacy=write_recorded_matrix(source,root/'legacy',legacy_policy())
+            self.assertEqual(new['physical_job_sha256'],legacy['physical_job_sha256'])
+            self.assertEqual(legacy['recording']['format'],'legacy')
+            self.assertNotEqual(new['job_sha256'],legacy['job_sha256'])
+            bad=legacy_policy();bad['mandatory_trace']=False
+            with self.assertRaisesRegex(ValueError,'required_recording_disabled'):
+                write_recorded_matrix(source,root/'invalid',bad)
+            self.assertFalse((root/'invalid').exists())
+
     def test_declares_complete_windows_and_sample_budget(self):
         specification = self.specification()
         for name, job in prepare_matrix(specification).items():
@@ -88,7 +125,7 @@ class PrepareNativeMatrixTest(unittest.TestCase):
             environment = dict(os.environ)
             root = str(Path(__file__).resolve().parents[4])
             environment["PYTHONPATH"] = root + (os.pathsep+environment["PYTHONPATH"] if environment.get("PYTHONPATH") else "")
-            result = subprocess.run([sys.executable, "-m", "Scripts.StructTrain.TimeLearner", "prepare", str(spec),
+            result = subprocess.run([sys.executable, "-B", "-m", "Scripts.StructTrain.TimeLearner", "prepare", str(spec),
                                      "--output", str(output)], capture_output=True, text=True,
                                     cwd=temporary, env=environment)
             self.assertEqual(result.returncode, 0, result.stderr)

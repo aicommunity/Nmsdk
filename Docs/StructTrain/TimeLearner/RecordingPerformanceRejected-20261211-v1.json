@@ -1,0 +1,55 @@
+{
+  "kind": "nmsdk_recording_performance_rejected_profile",
+  "schema_version": 1,
+  "execution": "completed",
+  "profile": "Classic-N0-f2000",
+  "storage": "local",
+  "pairs": 5,
+  "native_jobs": 10,
+  "alternating_order": true,
+  "identical_pre_text_digests_and_physics": true,
+  "median_full_job_seconds": {
+    "legacy": 18.308583229780197,
+    "nmrec": 21.393207531888038
+  },
+  "median_new_over_legacy": 1.1684796831843594,
+  "within_5_percent": false,
+  "full_matrix_complete": false,
+  "monitor_errors": [],
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "acceptance": "rejected_performance_threshold",
+  "job_id": "Recording-Perf-local-Classic-N0-f2000-20261211-a3",
+  "python_source_commit": "f022e1e0c864d67b4eb8191f117bdd9fad73d111",
+  "native_source_commit": "e04bf2517676bcff0c43dc44084bf47327ba1a5a",
+  "evidence_files": {
+    "pair-1.json": {
+      "bytes": 28030,
+      "sha256": "c01c13fdc99021e0220165d55272b6a089787e8e0e179c32817c8b8f9c61e590"
+    },
+    "pair-2.json": {
+      "bytes": 28029,
+      "sha256": "e56eba5a66729b34caa7e7f8bca06edf5dabfc9d0742aa66add043db75e99c04"
+    },
+    "pair-3.json": {
+      "bytes": 28031,
+      "sha256": "daa6968eee6d9d97fdfe67758a8952069014037e64fd5c5f0e457d0a47583da4"
+    },
+    "pair-4.json": {
+      "bytes": 28031,
+      "sha256": "8708a21c57fe5b9c48809f26fe90d1875adb51aa80f013ffa2146d0b91354438"
+    },
+    "pair-5.json": {
+      "bytes": 28030,
+      "sha256": "e0ed2372bb81f3698eb44e48f6b70795728b0bed2340887fd22c629e379b2dd7"
+    },
+    "reservation.json": {
+      "bytes": 2004,
+      "sha256": "0910f90a27213f32a1825a1f0d668812a9a1b50f2c8ef28a0f5ef894c4b60c56"
+    },
+    "terminal.json": {
+      "bytes": 577,
+      "sha256": "cf2e757689b70c88a7ede2010ae93fba033987e3a7c53ffa31101383f708e667"
+    }
+  }
+}

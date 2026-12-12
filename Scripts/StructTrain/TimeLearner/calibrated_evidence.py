@@ -35,8 +35,9 @@ def _text(value):
     return value
 
 
-def audit_native_calibration_matrix(matrix, assessment, criterion, candidate, source_case, *, require_success=True):
-    require(type(matrix) is dict and set(matrix) == {"requests", "observations"}, "unknown_calibration_proof_matrix")
+def audit_native_calibration_matrix(matrix, assessment, criterion, candidate, source_case, *, require_success=True, proof_source=None):
+    from .recording_calibration import decode_calibration_matrix
+    matrix = decode_calibration_matrix(matrix, proof_source=proof_source)
     requests, observations = matrix["requests"], matrix["observations"]
     require(type(requests) is list and 2 <= len(requests) <= 10000 and type(observations) is list
             and len(requests) == len(observations), "incomplete_calibration_proof_matrix")
@@ -73,11 +74,11 @@ def audit_native_calibration_matrix(matrix, assessment, criterion, candidate, so
     return run_id
 
 
-def audit_calibrated_state(package, source_case=None):
+def audit_calibrated_state(package, source_case=None, *, proof_source=None):
     try:
         require(type(package) is dict and set(package) == FIELDS
                 and package["kind"] == "timelearner_calibrated_recognition_state"
-                and type(package["schema_version"]) is int and package["schema_version"] == 1
+                and type(package["schema_version"]) is int and package["schema_version"] in (1, 2)
                 and package["state_kind"] == "recognition" and package["dynamic_checkpoint"] is False
                 and package["recognition_certificate"] is None, "unsupported_calibrated_state_claim")
         _digest(package)
@@ -85,13 +86,17 @@ def audit_calibrated_state(package, source_case=None):
         source_audit = audit_threshold_candidate(candidate, source_case)
         require(type(proof) is dict and set(proof) == PROOF_FIELDS
                 and proof["kind"] == "native_selected_threshold_confirmation"
-                and type(proof["schema_version"]) is int and proof["schema_version"] == 1
-                and proof["algorithm"] == "selected-candidate-fresh-confirmation-v1"
+                and type(proof["schema_version"]) is int and proof["schema_version"] == package["schema_version"]
+                and proof["algorithm"] == "selected-candidate-fresh-confirmation-v"+str(package["schema_version"])
                 and proof["calibrated"] is True and proof["grid_selection_verified"] is False
                 and proof["execution_attested"] is False and proof["statistical_independence_verified"] is False
                 and proof["evaluation_verdict"] is None and proof["candidate_sha256"] == candidate["sha256"]
                 and proof["model_revision"] == candidate["model_revision"], "unsupported_calibration_proof_claim")
         _digest(proof)
+        for matrix in (proof["search"], proof["confirmation"]):
+            require(type(matrix) is dict and
+                    (matrix.get("kind") == "native_calibration_matrix") is (package["schema_version"] == 2),
+                    "calibration_proof_matrix_schema_changed")
         specification = proof["specification"]
         require(type(specification) is dict and set(specification) ==
                 {"protocol", "data_partition_id", "attempt_id", "clock_id", "criterion"}
@@ -101,10 +106,12 @@ def audit_calibrated_state(package, source_case=None):
         criterion = specification["criterion"]
         require(type(criterion) is dict and set(criterion) ==
                 {"anchor", "begin_offset", "end_offset", "reject_target_outside_window"}, "unknown_confirmation_criterion")
-        search_id = audit_native_calibration_matrix(proof["search"], proof["search_assessment"], criterion, candidate, source_case)
-        confirmation_id = audit_native_calibration_matrix(proof["confirmation"], proof["confirmation_assessment"], criterion, candidate, source_case)
+        from .recording_calibration import decode_calibration_matrix
+        search = decode_calibration_matrix(proof["search"], proof_source=proof_source)
+        confirmation = decode_calibration_matrix(proof["confirmation"], proof_source=proof_source)
+        search_id = audit_native_calibration_matrix(search, proof["search_assessment"], criterion, candidate, source_case)
+        confirmation_id = audit_native_calibration_matrix(confirmation, proof["confirmation_assessment"], criterion, candidate, source_case)
         require(search_id != confirmation_id, "native_confirmation_requires_fresh_run")
-        search, confirmation = proof["search"], proof["confirmation"]
         semantic = lambda rows: [{k: v for k, v in row.items() if k not in {"run_id", "trial_id"}} for row in rows]
         require(semantic(search["requests"]) == semantic(confirmation["requests"]), "native_confirmation_design_changed")
         require(after(min(number(o["begin"]) for o in confirmation["observations"]),
@@ -113,7 +120,7 @@ def audit_calibrated_state(package, source_case=None):
         expected_archive["metadata"]["calibration"].update(status="calibrated", protocol=specification["protocol"],
                                                          confirmation_sha256=proof["sha256"])
         _signed(expected_archive)
-        expected = {"kind": "timelearner_calibrated_recognition_state", "schema_version": 1,
+        expected = {"kind": "timelearner_calibrated_recognition_state", "schema_version": package["schema_version"],
                     "dynamic_checkpoint": False, "state_kind": "recognition", "implementation_id": candidate["implementation_id"],
                     "source_candidate": candidate, "calibration_proof": proof, "threshold": candidate["threshold"],
                     "model_revision": candidate["model_revision"], "recognition_certificate": None,

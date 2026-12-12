@@ -113,11 +113,14 @@ def _request(directory):
     request = _read(directory/'request.json')
     require(set(request) == {'kind', 'schema_version', 'attempt_id', 'unit', 'boot_id', 'uid', 'controller',
             'executable', 'arguments', 'working_directory', 'runtime_fingerprint', 'memory_bytes', 'tasks',
-            'maximum_wall_seconds', 'environment', 'sha256'} and
-            request.get('kind') == 'timelearner_contained_request' and type(request.get('schema_version')) is int and request['schema_version'] == 1 and
+            'maximum_wall_seconds', 'environment', 'sha256'} | ({'scheduling'} if request.get('schema_version')==2 else set()) and
+            request.get('kind') == 'timelearner_contained_request' and type(request.get('schema_version')) is int and request['schema_version'] in (1,2) and
             request['unit'] == 'timelearner-'+str(uuid.UUID(request['attempt_id']))+'.service', 'contained_request_schema')
     require(request['boot_id'] == Path('/proc/sys/kernel/random/boot_id').read_text().strip() and
             request['uid'] == os.getuid(), 'contained_worker_epoch_changed')
+    if request['schema_version']==2:
+        from .contained_scheduling import validate
+        validate(request['scheduling'])
     return directory, request
 
 
@@ -203,7 +206,7 @@ class _ManagedLaunch:
 
 
 def start(manifest, arguments, working_directory, output, *, memory_bytes, tasks, maximum_wall_seconds,
-          environment=None, managed_reservation=None, resource_usage=False):
+          environment=None, managed_reservation=None, resource_usage=False, scheduling=None):
     """Optional schema3 lease context registers and binds before native exec.
 
     An ambiguous submitted launch stays reserved for explicit recovery. Existing
@@ -216,16 +219,20 @@ def start(manifest, arguments, working_directory, output, *, memory_bytes, tasks
     try:
         return _start(manifest, arguments, working_directory, output, memory_bytes=memory_bytes,
                       tasks=tasks, maximum_wall_seconds=maximum_wall_seconds,
-                      environment=environment, managed_launch=launch, resource_usage=resource_usage)
+                      environment=environment, managed_launch=launch, resource_usage=resource_usage, scheduling=scheduling)
     finally:
         if launch is not None:
             launch.abort_unsubmitted()
 
 
 def _start(manifest, arguments, working_directory, output, *, memory_bytes, tasks, maximum_wall_seconds,
-           environment=None, managed_launch=None, resource_usage=False):
+           environment=None, managed_launch=None, resource_usage=False, scheduling=None):
     require(sys.platform == 'linux', 'contained_linux_required')
     validate_limits(memory_bytes, tasks, maximum_wall_seconds)
+    if scheduling is not None:
+        from .contained_scheduling import validate
+        scheduling=validate(scheduling)
+        require(set(scheduling['cpu_affinity'])<=os.sched_getaffinity(0),'contained_scheduling_cpu_not_available')
     require(type(arguments) is list and all(type(a) is str and '\0' not in a for a in arguments), 'contained_arguments_invalid')
     environment = {} if environment is None else environment
     require(type(environment) is dict and all(type(k) is str and type(v) is str and '\0' not in v and
@@ -246,20 +253,22 @@ def _start(manifest, arguments, working_directory, output, *, memory_bytes, task
     loader = manifest['loader_environment']
     require(type(loader) is dict and set(loader) <= {'LD_LIBRARY_PATH', 'QT_PLUGIN_PATH', 'QT_QPA_PLATFORM'} and
             all(type(v) is str and '\0' not in v for v in loader.values()), 'contained_loader_environment_invalid')
-    request = _signed({'kind': 'timelearner_contained_request', 'schema_version': 1,
+    request = _signed({'kind': 'timelearner_contained_request', 'schema_version': 1 if scheduling is None else 2,
         'attempt_id': attempt, 'unit': unit, 'boot_id': Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
         'uid': os.getuid(), 'controller': {'pid': os.getpid(), 'start_ticks': _start_identity(os.getpid())},
         'executable': str(executable), 'arguments': arguments, 'working_directory': str(cwd),
         'runtime_fingerprint': manifest['runtime_fingerprint'], 'memory_bytes': memory_bytes, 'tasks': tasks,
         'maximum_wall_seconds': maximum_wall_seconds,
-        'environment': {**loader, **environment}})
+        'environment': {**loader, **environment},**({} if scheduling is None else {'scheduling':scheduling})})
     _write(output/'request.json', request);_write(output/'runtime.json', manifest)
     launcher = _HELPER
     if resource_usage:
         (output/'resource-usage-helper.py').write_text(_RESOURCE_HELPER, encoding='utf-8')
         launcher = launcher.replace('os.execve(', _RESOURCE_LAUNCH+'os.execve(')
     (output/'launcher.py').write_text(launcher, encoding='utf-8')
+    from .contained_scheduling import properties
     command = ['systemd-run', '--user', '--quiet', '--unit='+unit,
+        *(() if scheduling is None else properties(scheduling)),
         '--property=Description=TimeLearner contained attempt '+attempt, '--property=Type=exec',
         '--property=RemainAfterExit=yes', '--property=KillMode=control-group', '--property=Restart=no',
         '--property=TimeoutStopSec=1s', '--property=MemorySwapMax=0', '--property=MemoryMax='+str(memory_bytes),
@@ -288,6 +297,9 @@ def _start(manifest, arguments, working_directory, output, *, memory_bytes, task
         'pids.max': (group/'pids.max').read_text().strip(), 'cgroup.events': (group/'cgroup.events').read_text(),
         'initial_members': [int(p) for p in (group/'cgroup.procs').read_text().split()], 'systemd': state['state']})
     verify_runtime(manifest)
+    if scheduling is not None:
+        from .contained_scheduling import capture
+        _write(output/'scheduling-readback.json',capture(scheduling,binding,group))
     if managed_launch is not None:
         managed_launch.bind()
     (output/'start.ack').write_text('binding committed\n')

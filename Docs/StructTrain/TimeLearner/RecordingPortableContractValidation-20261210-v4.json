@@ -1,0 +1,303 @@
+{
+  "kind": "recording_portable_contract_validation",
+  "schema_version": 1,
+  "job_id": "Recording-PortableContract-20261210-e8",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "28eca9cbc7e8ca20c27e4926ac0e9728d6f188af"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "852e338b55525d425a551e794d4ddc56d75d075a"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "77f3c0b7c2784a487818275a5bc87537063aeb4e"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    }
+  ],
+  "source_scope": "explicit selected role projections; not a full SDK closure",
+  "python": {
+    "test_ids": [
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_archive_inventory.RecordedArchiveInventoryTest.test_contained_legacy_calibration_and_posttune_schema_two_remain_archivable",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_archive_inventory.RecordedArchiveInventoryTest.test_legacy_and_failed_attempts_preserve_bytes_without_inventing_counters",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_archive_inventory.RecordedArchiveInventoryTest.test_recorded_pipeline_calibration_posttune_and_diagnostic_inclusion",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_archive_inventory.RecordedArchiveInventoryTest.test_rehashed_missing_inputs_or_terminal_files_do_not_pass",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_archive_inventory.RecordedArchiveInventoryTest.test_rehashed_policy_identity_counter_and_member_binding_changes_refuse",
+      "Scripts.StructTrain.TimeLearner.tests.test_contained_scheduling.ContainedSchedulingTest.test_affinity_only_is_explicit_and_never_accepts_a_missing_required_quota",
+      "Scripts.StructTrain.TimeLearner.tests.test_contained_scheduling.ContainedSchedulingTest.test_explicit_scheduling_policy_is_an_independent_typed_copy",
+      "Scripts.StructTrain.TimeLearner.tests.test_contained_scheduling.ContainedSchedulingTest.test_legacy_dispatch_has_no_implicit_scheduler_and_new_dispatch_forwards_it",
+      "Scripts.StructTrain.TimeLearner.tests.test_contained_scheduling.ContainedSchedulingTest.test_malformed_or_privilege_raising_scheduling_is_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_contained_scheduling.ContainedSchedulingTest.test_unit_properties_bound_aggregate_CPU_and_do_not_use_a_shell",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_diagnostics.DiagnosticRecordingAuditTest.test_actual_wire_numeric_samples_bind_policy_and_status",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_diagnostics.DiagnosticRecordingAuditTest.test_missing_status_and_rehashed_false_counter_do_not_receive_acceptance",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_diagnostics.DiagnosticRecordingAuditTest.test_source_address_cannot_escape_or_silently_enable_disabled_diagnostics",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_diagnostics.DiagnosticRecordingAuditTest.test_validly_rehashed_wire_cannot_exceed_byte_or_model_time_budget",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_addressed_diagnostics_require_both_budgets",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_envelope_preserves_signed_job_and_is_independent",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_explicit_legacy_rollback_has_distinct_attempt_and_capability",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_invalid_budgets_types_unknown_fields_and_disabled_required_data",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_preparer_can_create_explicit_legacy_without_overwriting_a_job",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_runtime_cannot_silently_fall_back",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingPolicyTest.test_tampering_is_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_binary64_bits_integer_extremes_and_unicode_roundtrip",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_compressed_chunk_and_bound",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_each_truncated_prefix_is_incomplete",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_every_single_byte_corruption_is_detected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_sequence_and_index_and_terminal",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_short_write_and_flush_failure_poison_writer",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_foundation.RecordingWireTest.test_untrusted_size_rejected_before_payload_read",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_int32_values_are_not_cast_through_double",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_many_chunks_and_reset_keep_actual_times_and_counts",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_matrix_shape_is_metadata_and_large_rows_remain_tiled",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_open_observation_cannot_close_run",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_physical_footer_does_not_manufacture_semantic_completeness",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_semantically_corrupt_prefix_remains_explicitly_incomplete",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_truncated_diagnostic_is_not_a_complete_run",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_session.RecordingSessionTest.test_wide_sample_is_tiled_without_missing_or_repeating_columns",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_hash_nonfinite_ragged_and_clock_errors_preserve_source",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_integer_corruption_units_and_shape_refuse_before_output",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_integer_matrix_keeps_shape_type_extremes_and_timestamp_bits",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_probe_ambiguous_json_and_boolean_counters_refuse_before_output",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_probe_bit_roundtrip_and_explicit_reference",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_statistic_dry_run_does_not_create_output_or_claim_window",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_conversion.RecordingConversionTest.test_unprepared_empty_probe_keeps_declared_header_without_baseline_or_context",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_observations.RecordedObservationTest.test_logical_packet_restores_the_same_streamed_observation",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_observations.RecordedObservationTest.test_packet_tampering_and_path_escape_fail_before_scoring",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_observations.RecordedObservationTest.test_source_corruption_is_rejected_even_when_size_and_mtime_are_preserved",
+      "Scripts.StructTrain.TimeLearner.tests.test_recorded_observations.RecordedObservationTest.test_streamed_and_inline_observations_have_identical_audits_and_semantic_hash",
+      "Scripts.StructTrain.TimeLearner.tests.test_model_transport.ModelTransportTest.test_existing_exact_object_can_use_another_deflate_representation",
+      "Scripts.StructTrain.TimeLearner.tests.test_model_transport.ModelTransportTest.test_missing_corrupt_objects_and_envelope_refused",
+      "Scripts.StructTrain.TimeLearner.tests.test_model_transport.ModelTransportTest.test_paths_overlaps_and_declared_expansion_budgets",
+      "Scripts.StructTrain.TimeLearner.tests.test_model_transport.ModelTransportTest.test_roundtrip_exact_objects_and_common_loader",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_recognition_conversion.RecognitionConversionTest.test_explicit_schemas_roundtrip_every_numeric_bit_and_history",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_recognition_conversion.RecognitionConversionTest.test_invalid_source_and_ambiguous_tokens_create_no_output",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_export.RecordingExportTest.test_bad_container_or_missing_trial_never_publishes_final_csv",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_export.RecordingExportTest.test_explicit_trial_and_wide_rows_roundtrip_through_text",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_audit.RecordingAuditTest.test_exact_recording_scope_and_status_are_checked",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_audit.RecordingAuditTest.test_extra_missing_and_changed_artifacts_are_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_audit.RecordingAuditTest.test_logical_members_are_audited_and_snapshot_copies_container_once",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_audit.RecordingAuditTest.test_member_binding_and_file_collision_are_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_audit.RecordingAuditTest.test_snapshot_retains_the_exact_checked_namespace",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_index.RecordingIndexTest.test_large_verification_table_uses_visible_disk_files",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_index.RecordingIndexTest.test_model_revisions_are_stable_disk_ordinals_and_rehashed_mismatch_fails",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_index.RecordingIndexTest.test_packet_closures_can_arrive_out_of_trial_order",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_index.RecordingIndexTest.test_unsealed_wrong_sequence_and_truncated_indexes_refuse_reads",
+      "Scripts.StructTrain.TimeLearner.tests.test_streaming_probe.StreamingProbeTest.test_isolated_window_tracks_first_maximum_and_interior_candidates",
+      "Scripts.StructTrain.TimeLearner.tests.test_streaming_probe.StreamingProbeTest.test_plateaus_match_original_definition_across_every_possible_chunk_boundary",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_run.RecordingRunTest.test_calibration_and_posttune_share_the_explicit_envelope_contract",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_run.RecordingRunTest.test_explicit_legacy_preflight_and_summary_keep_legacy_validation",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_run.RecordingRunTest.test_preflight_refuses_missing_capability_unsupported_mode_and_diagnostics",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_run.RecordingRunTest.test_recording_failure_stays_separate_and_forbids_positive_publication",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_run.RecordingRunTest.test_verified_summary_binds_policy_container_and_counters",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_histories.RecordingHistoriesTest.test_append_prefix_rewrite_signed_zero_and_empty_reset_across_chunks",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_histories.RecordingHistoriesTest.test_dropped_repeated_reordered_segments_and_incomplete_close_are_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_members.RecordingMembersTest.test_exact_bytes_empty_unicode_wide_members_and_positions",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_members.RecordingMembersTest.test_semantic_damage_is_detected_even_with_valid_frame_hashes",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_members.RecordingMembersTest.test_short_extra_or_changed_source_poison_writer",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_members.RecordingMembersTest.test_unsafe_duplicate_paths_and_truncation_cannot_pass",
+      "Scripts.StructTrain.TimeLearner.tests.test_artifact_ref.ArtifactRefTest.test_bad_binding_budget_or_container_never_publishes_final_file",
+      "Scripts.StructTrain.TimeLearner.tests.test_artifact_ref.ArtifactRefTest.test_cached_member_detects_rehashed_frame_with_preserved_file_stat",
+      "Scripts.StructTrain.TimeLearner.tests.test_artifact_ref.ArtifactRefTest.test_member_and_file_have_one_interface_and_exact_materialization",
+      "Scripts.StructTrain.TimeLearner.tests.test_artifact_context.ArtifactContextTest.test_composite_primary_mirror_uses_exact_member_bytes",
+      "Scripts.StructTrain.TimeLearner.tests.test_artifact_context.ArtifactContextTest.test_existing_json_reader_and_globs_use_one_scoped_disk_index",
+      "Scripts.StructTrain.TimeLearner.tests.test_artifact_context.ArtifactContextTest.test_rehashed_manifest_cannot_change_member_binding",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_materialize.RecordingMaterializeTest.test_budget_existing_output_and_corrupt_source_refuse_before_output",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_materialize.RecordingMaterializeTest.test_explicit_member_tree_and_full_transport_copy_keep_exact_bytes",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_probe_index.RecordingProbeIndexTest.test_duplicate_external_trial_ids_are_not_guessed",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_probe_index.RecordingProbeIndexTest.test_one_verification_pass_serves_many_virtual_probe_packets",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_probe_index.RecordingProbeIndexTest.test_rehashed_sample_with_preserved_stat_is_rejected_by_pinned_frame",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_readouts.RecordingReadoutsTest.test_clock_mask_binding_and_closure_are_not_guessed",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_readouts.RecordingReadoutsTest.test_exact_readouts_unavailable_and_censored_status_share_one_index",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_readouts.RecordingReadoutsTest.test_missing_readouts_are_unavailable_not_an_empty_success",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_probe_primary.RecordingProbePrimaryTest.test_direct_container_is_copied_with_its_format_and_full_integrity",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_probe_primary.RecordingProbePrimaryTest.test_existing_csv_member_streams_through_common_reader_and_exact_report_copy",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_probe_primary.RecordingProbePrimaryTest.test_legacy_bytes_remain_exact_and_changed_source_never_publishes",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_probe_primary.RecordingProbePrimaryTest.test_virtual_reference_becomes_portable_binary_without_csv",
+      "Scripts.StructTrain.TimeLearner.tests.test_packed_model_transport.PackedModelTransportTest.test_exact_shared_objects_are_members_with_fixed_physical_file_count",
+      "Scripts.StructTrain.TimeLearner.tests.test_packed_model_transport.PackedModelTransportTest.test_job_envelope_and_model_restore_through_common_loader",
+      "Scripts.StructTrain.TimeLearner.tests.test_packed_model_transport.PackedModelTransportTest.test_missing_and_changed_positions_or_raw_object_hash_refuse",
+      "Scripts.StructTrain.TimeLearner.tests.test_packed_model_transport.PackedModelTransportTest.test_rehashed_bad_lifecycle_and_truncated_container_do_not_import",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_storage_stats.RecordingStorageStatsTest.test_all_physical_bytes_are_accounted_across_model_parts",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_storage_stats.RecordingStorageStatsTest.test_damaged_or_unclosed_bytes_never_receive_an_accounting_receipt",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_performance.RecordingPerformanceTest.test_exact_kernel_units_and_identity_with_parentheses_in_comm",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_performance.RecordingPerformanceTest.test_missing_io_and_negative_required_counters_are_rejected",
+      "Scripts.StructTrain.TimeLearner.tests.test_recording_performance.RecordingPerformanceTest.test_missing_units_or_identity_never_become_zero_metrics"
+    ],
+    "testsRun": 104,
+    "skipped": [],
+    "failures": [],
+    "errors": []
+  },
+  "cpp": {
+    "profile": "portable13",
+    "test_ids": [
+      {
+        "id": "recording_model_store",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_contract",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_file_exclusivity",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_faults",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_addressed_diagnostics",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_artifacts",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_semantic_reader",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_interleaved_streams",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_model_revisions",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_semantic_session",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_tiled_matrix",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_recognition_reader",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      },
+      {
+        "id": "recording_compact_matrix",
+        "status": "run",
+        "failures": [],
+        "errors": [],
+        "skipped": []
+      }
+    ],
+    "testsRun": 13,
+    "junit_sha256": "1a66a705d8d99d82d854ddcae8e80bef266fa8242f164d19c206fcda348d6572"
+  },
+  "syntax_translation_units": [
+    "[  7%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/App/NeuroModelerConsole/TimeLearnerTrainingJob.cpp.o",
+    "[ 15%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/App/NeuroModelerConsole/TimeLearnerProbeJob.cpp.o",
+    "[ 23%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/App/NeuroModelerConsole/TimeLearnerTransportJob.cpp.o",
+    "[ 30%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/App/NeuroModelerConsole/TimeLearnerCalibrationJob.cpp.o",
+    "[ 38%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.cpp.o",
+    "[ 46%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionObservationValidation.cpp.o",
+    "[ 53%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibratedState.cpp.o",
+    "[ 61%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionState.cpp.o",
+    "[ 69%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp.o",
+    "[ 76%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp.o",
+    "[ 84%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationAssessment.cpp.o",
+    "[ 92%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp.o",
+    "[100%] Building CXX object CMakeFiles/recording_console_syntax.dir/home/user/timelearner-refactor/readbacks/Recording-PortableContract-20261210-e8/source/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationProposal.cpp.o"
+  ],
+  "syntax_status": "passed",
+  "all_processes_closed": true,
+  "reservation": "released",
+  "scope": "104 Python tests, 13 C++ contracts and 13 syntax units on a frozen source; does not cover subsequent session proof implementation",
+  "native_full_sdk_executed": false,
+  "native_compact_package_roundtrip_executed": false,
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "evidence": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e8-readback\\binary.json",
+      "bytes": 3454,
+      "sha256": "d86e87ab167f2ed584f96fba3ede3fd72b10a8290679a3d3c47054f1c2f4bd2c"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e8-readback\\closure-and-reservation.json",
+      "bytes": 3051,
+      "sha256": "f1ce8c10ffa5a6ca0f7c9e27c7c20daab6de4dbf5949d64654f264a7f654a21f"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e8-readback\\contract-checkpoint.json",
+      "bytes": 253,
+      "sha256": "5f288c4fb2cc97932f43d91dfb2e77dbecfd355c3c0901101aaab04246152315"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e8-readback\\ctest.xml",
+      "bytes": 2640,
+      "sha256": "1a66a705d8d99d82d854ddcae8e80bef266fa8242f164d19c206fcda348d6572"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e8-readback\\syntax-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e8-readback\\syntax-stdout.log",
+      "bytes": 2887,
+      "sha256": "5c2314fa8fb74a57710aa9dc035119ec8079569923edb1f23b9f59ad1011304e"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e8-readback\\technical-validation.json",
+      "bytes": 32109,
+      "sha256": "cc333f15f3b52baa7d672e41e86e10449c5fea5da72354c318129dd5107d2509"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\portable-contract-e8-readback\\terminal.json",
+      "bytes": 147,
+      "sha256": "059700da24c22268a41e716a0f443e1f43dbefbb80941e87d09ff10f20799f27"
+    }
+  ]
+}

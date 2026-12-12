@@ -1,0 +1,71 @@
+{
+  "records": [
+    {
+      "name": "Classic-Train-legacy.json",
+      "model": "Classic",
+      "mode": "Train",
+      "format": "legacy",
+      "job_sha256": "bc58b1278dbddb8ac57046480a31da9d6fb7843bde3f882f69b4377eea3b19cb",
+      "source_path": null
+    },
+    {
+      "name": "Classic-Train-nmrec.json",
+      "model": "Classic",
+      "mode": "Train",
+      "format": "nmrec",
+      "job_sha256": "bc58b1278dbddb8ac57046480a31da9d6fb7843bde3f882f69b4377eea3b19cb",
+      "source_path": null
+    },
+    {
+      "name": "Classic-PostTune-legacy.json",
+      "model": "Classic",
+      "mode": "PostTune",
+      "format": "legacy",
+      "job_sha256": "a34a2db86273fab533fd5389e23d3544f3b41ca989cadfc3f194c1e86111a7f7",
+      "source_path": "C:\\nmrec-windows\\calibration-fixtures-f1\\native\\Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_learned_state.json"
+    },
+    {
+      "name": "Classic-PostTune-nmrec.json",
+      "model": "Classic",
+      "mode": "PostTune",
+      "format": "nmrec",
+      "job_sha256": "a34a2db86273fab533fd5389e23d3544f3b41ca989cadfc3f194c1e86111a7f7",
+      "source_path": "C:\\nmrec-windows\\calibration-fixtures-f1\\native\\Classic_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_learned_state.json"
+    },
+    {
+      "name": "Branch-Train-legacy.json",
+      "model": "Branch",
+      "mode": "Train",
+      "format": "legacy",
+      "job_sha256": "161c3f5996bb86a20bcf5312ab1d82cfe428f967394d86c57c3cf5bd2fe08329",
+      "source_path": null
+    },
+    {
+      "name": "Branch-Train-nmrec.json",
+      "model": "Branch",
+      "mode": "Train",
+      "format": "nmrec",
+      "job_sha256": "161c3f5996bb86a20bcf5312ab1d82cfe428f967394d86c57c3cf5bd2fe08329",
+      "source_path": null
+    },
+    {
+      "name": "Branch-PostTune-legacy.json",
+      "model": "Branch",
+      "mode": "PostTune",
+      "format": "legacy",
+      "job_sha256": "a5435d975aa3d2fcc40df12f610221f7fc4327a2ea14f9296adf5cdd51f27c70",
+      "source_path": "C:\\nmrec-windows\\calibration-fixtures-f1\\native\\Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_learned_state.json"
+    },
+    {
+      "name": "Branch-PostTune-nmrec.json",
+      "model": "Branch",
+      "mode": "PostTune",
+      "format": "nmrec",
+      "job_sha256": "a5435d975aa3d2fcc40df12f610221f7fc4327a2ea14f9296adf5cdd51f27c70",
+      "source_path": "C:\\nmrec-windows\\calibration-fixtures-f1\\native\\Branch_2000_N1_learned_boundary_configured_recognition_11_production_calibration_seed_learned_state.json"
+    }
+  ],
+  "scope": "Declared matched technical jobs; no native execution yet; Train uses fixed model-time/candidate budgets; original profiles/windows/tolerances unchanged between formats",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

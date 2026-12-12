@@ -1,5 +1,8 @@
 #include "TimeLearnerTransportJob.h"
 #include "TimeLearnerJobSupport.h"
+#include "TimeLearnerRecognitionRecording.h"
+#include "TimeLearnerRecognitionCapture.h"
+#include "TimeLearnerRecordingProofContext.h"
 #include "NNeuronTimeLearner.h"
 #include "NNeuronTimeLearnerBranch.h"
 #include "TimeLearner/NativeCalibratedState.h"
@@ -20,6 +23,9 @@ using namespace NmsdkWorker;
 void Header(const QJsonObject& d,const char* kind,int version=1)
 {Require(d["kind"]==QJsonValue(kind) && Number(d["schema_version"])==double(version),"unsupported_transport_job");Require(Signed(d)==d,"job_digest_mismatch");}
 struct EvaluationJob {
+    std::optional<RDK::Recording::RecordingPolicy> recording;
+    QJsonObject recordingEnvelope;
+    NativeRecordingInputSpec recordingInput;
     QJsonObject document,source,criterion;
     std::string implementation,ownerClass,runId,coverage;
     std::vector<NativeRecognitionTrialRequest> trials;
@@ -28,7 +34,9 @@ struct EvaluationJob {
 };
 EvaluationJob ReadEvaluation(const QString& path,bool diagnostic=false,bool physicalData=false)
 {
-    EvaluationJob j;j.diagnostic=diagnostic;j.physicalData=physicalData;j.document=ReadDocument(path);const auto& d=j.document;
+    EvaluationJob j;j.diagnostic=diagnostic;j.physicalData=physicalData;
+    j.document=ReadRecordingDocument(path,j.recording,j.recordingEnvelope,&j.recordingInput);const auto& d=j.document;
+    Require(!j.recordingInput.present || (!diagnostic && !physicalData),"unused_recording_proof_context");
     const bool thresholdCandidate=diagnostic && d["schema_version"]==QJsonValue(2);
     if(physicalData)Keys(d,{"kind","schema_version","owner_class","implementation_id","source_model_data","maximum_model_ticks",
         "run_id","coverage_policy","criterion","trials","sha256"});
@@ -83,37 +91,55 @@ EvaluationJob ReadEvaluation(const QString& path,bool diagnostic=false,bool phys
 }
 template<class Owner> int Evaluate(const EvaluationJob& job,const QString& output)
 {
+    std::shared_ptr<RecordingProofContext> proofContext;
+    if(job.recordingInput.present)proofContext=std::make_shared<RecordingProofContext>(job.recordingInput);
     return WithFreshOwner<Owner>(job.ownerClass,job.frequency,"EvaluationOwner",[&](auto,auto environment,auto model,auto owner) {
         const auto base=job.diagnostic?ConvertNativeStoppedToDiagnosticRecognition(job.source,job.conversion,owner->GetStorage(),environment,job.implementation):job.source;
         const auto frozen=job.diagnosticThreshold?CreateNativeDiagnosticThresholdCandidate(base,*job.diagnosticThreshold,
             owner->GetStorage(),environment,job.implementation):base;
         const auto imported=job.physicalData?owner->ImportNativePhysicalModelData(frozen,job.implementation):
                             job.diagnostic?owner->ImportNativeDiagnosticRecognitionState(frozen,job.implementation):
-                                           owner->ImportNativeRecognitionState(frozen,job.implementation);
+                                           owner->ImportNativeRecognitionState(frozen,job.implementation,proofContext.get());
         if(imported.status!=NativeModelBuildStatus::Adopted)throw std::invalid_argument(imported.reason);
         owner->Build();owner->Init();model->Init();model->Reset();
         const auto currentModel=[&] {return job.physicalData?owner->ExportNativePhysicalModelData(job.implementation):
             owner->ExportNativeRecognitionState(job.implementation);};
         Require(currentModel()==frozen,"evaluation_initial_model_changed");
         Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts,design;
-        artifacts.append(Write(output,"job.json",job.document));artifacts.append(Write(output,"model.json",frozen));
+        auto recording=BeginJobRecording(output,job.recording,job.recordingEnvelope,artifacts,job.document);
+        WriteRecordingInputProvenance(output,job.recordingInput,artifacts);
+        RecordingGraphBinding recordingComponents(model,recording);
+        artifacts.append(recording?recording->WriteModel("model.json",frozen):Write(output,"model.json",frozen));
         const double begin=environment->GetTime().GetDoubleTime();std::size_t ticks=0,index=0;std::string execution="completed";
+        std::unique_ptr<RecognitionSampleDigest> capture;
+        if(job.recording)capture=std::make_unique<RecognitionSampleDigest>();
         for(const auto& request:job.trials)
         {
             Require(currentModel()==frozen,"evaluation_frozen_model_changed");
-            owner->QueueNativeRecognitionTrial(request);std::optional<NativeRecognitionTrialObservation> result;
+            auto nativeRequest=request;
+            if(recording)nativeRequest.recording=RecordRecognitionTrial(request,job.ownerClass=="NNeuronTimeLearnerBranch"?1:std::size_t(request.pattern.GetRows()),recording,
+                [source=owner.Get()]{return ReadLTRecordingSource(source);});
+            owner->QueueNativeRecognitionTrial(std::move(nativeRequest));std::optional<NativeRecognitionTrialObservation> result;
             while(!result)
             {
+                if(recording)recording->Check();
                 if(QFileInfo::exists(QDir(output).filePath("cancel.request")) || ticks==job.maximumTicks)
                 {
                     execution=ticks==job.maximumTicks?"model_tick_budget_exhausted":"cancelled";
                     owner->CancelNativeRecognitionTrial(execution);result=owner->TakeNativeRecognitionTrialResult();break;
                 }
-                model->Calculate();environment->IncreaseModelTimeByStep();++ticks;result=owner->TakeNativeRecognitionTrialResult();
+                model->Calculate();environment->IncreaseModelTimeByStep();++ticks;
+                if(recording)recording->Check();
+                result=owner->TakeNativeRecognitionTrialResult();
             }
             Require(bool(result),"evaluation_result_missing");
+            if(capture) {
+                if(recording){recording->Boundary([&]{capture->Add(*result);});recording->Check();}
+                else capture->Add(*result);
+            }
             const QString filename="trial-"+QString::number(qulonglong(index))+".json";
-            artifacts.append(Write(output,filename,NativeRecognitionTrialJson(*result)));
+            artifacts.append(recording?recording->WriteMember(filename,NativeRecognitionTrialJson(*result),
+                result->valid?"valid":result->complete?"invalid":"censored"):Write(output,filename,NativeRecognitionTrialJson(*result)));
             auto trial=EncodeNativeCalibrationRequest(request);
             for(const auto& key:{"run_id","pattern_isi","maximum_samples","record_threshold_potential"})trial.remove(key);
             trial["presentation_index"]=double(index++);trial["observation"]=filename;design.append(trial);
@@ -128,13 +154,15 @@ template<class Owner> int Evaluate(const EvaluationJob& job,const QString& outpu
             for(const auto& key:{"run_id","pattern_isi","maximum_samples","record_threshold_potential"})trial.remove(key);
             trial["presentation_index"]=double(i);trial["observation"]="trial-"+QString::number(qulonglong(i))+".json";design.append(trial);
         }
+        if(capture)artifacts.append(Write(output,"recognition-capture.json",capture->Document()));
         QJsonObject evaluation{{"kind",job.physicalData?"timelearner_physical_model_data_evaluation_spec":job.diagnostic?"timelearner_diagnostic_recognition_evaluation_spec":"timelearner_recognition_evaluation_spec"},{"schema_version",1},
             {"run_id",QString::fromStdString(job.runId)},{"model_revision",frozen["model_revision"]},
             {"coverage_policy",QString::fromStdString(job.coverage)},{"criterion",job.criterion},{"trials",design}};
         if(job.diagnostic){evaluation["diagnostic_only"]=true;evaluation["source_stopped_sha256"]=job.source["sha256"];evaluation["training_outcome"]=job.source["training_outcome"];}
         if(job.physicalData){evaluation["data_only"]=true;evaluation["source_boundary"]=job.source["source_boundary"];}
         artifacts.append(Write(output,"evaluation.json",evaluation));
-        artifacts.append(Write(output,"model-after.json",currentModel()));
+        artifacts.append(recording?recording->WriteModel("model-after.json",currentModel()):Write(output,"model-after.json",currentModel()));
+        if(recording)for(const auto& record:recording->Close(QString::fromStdString(execution)))artifacts.append(record);
         QJsonObject executionRecord{{"kind",job.physicalData?"timelearner_native_physical_model_evaluation_execution":job.diagnostic?"timelearner_native_diagnostic_evaluation_execution":"timelearner_native_evaluation_execution"},{"schema_version",1},
             {"execution",QString::fromStdString(execution)},{"job_sha256",job.document["sha256"]},{"run_id",QString::fromStdString(job.runId)},
             {"model_sha256",frozen["sha256"]},{"model_revision",frozen["model_revision"]},
@@ -172,9 +200,11 @@ int RunTimeLearnerPhysicalModelExportJob(const QString& input,const QString& out
 {
     try
     {
-        const auto document=ReadDocument(input);
+        NativeRecordingInputSpec recordingInput;
+        const auto document=ReadNativeJobDocument(input,&recordingInput);
         if(document["kind"]==QJsonValue("timelearner_native_physical_threshold_candidate_job"))
         {
+            Require(!recordingInput.present,"unused_recording_proof_context");
             Keys(document,{"kind","schema_version","implementation_id","source_model_data","threshold","sha256"});
             Header(document,"timelearner_native_physical_threshold_candidate_job");
             const auto source=Object(document["source_model_data"]);
@@ -203,6 +233,7 @@ int RunTimeLearnerPhysicalModelExportJob(const QString& input,const QString& out
         }
         if(document["kind"]==QJsonValue("timelearner_native_physical_model_conversion_job"))
         {
+            Require(!recordingInput.present,"unused_recording_proof_context");
             Keys(document,{"kind","schema_version","implementation_id","source_model_data","conversion_spec","reference_amplitudes","sha256"});
             Header(document,"timelearner_native_physical_model_conversion_job");
             const auto source=Object(document["source_model_data"]);
@@ -237,12 +268,15 @@ int RunTimeLearnerPhysicalModelExportJob(const QString& input,const QString& out
         Header(document,"timelearner_native_physical_model_export_job");
         const auto source=Object(document["source_state"]);const auto implementation=Text(document["implementation_id"]);
         const auto frequency=NativePhysicalModelSourceFrequency(source);
+        std::shared_ptr<RecordingProofContext> proofContext;
+        if(recordingInput.present)proofContext=std::make_shared<RecordingProofContext>(recordingInput);
         return WithFreshModel(frequency,[&](auto storage,auto environment,auto) {
-            const auto model=ExportNativePhysicalModelData(source,storage,environment,implementation);
+            const auto model=ExportNativePhysicalModelData(source,storage,environment,implementation,proofContext.get());
             const auto imported=PrepareNativePhysicalModelData(model,storage,environment,implementation);
             Require(imported->modelRevision==Text(source["model_revision"]),"physical_model_export_roundtrip_changed_model");
             Require(QDir().mkdir(output),"job_output_exists_or_parent_missing");QJsonArray artifacts;
             artifacts.append(Write(output,"model.json",model));
+            WriteRecordingInputProvenance(output,recordingInput,artifacts);
             // The owned runner retains the input/envelope and source file.
             // Do not duplicate their entire training history inside job.json.
             const QJsonObject projection{{"kind","timelearner_physical_model_export_input_projection"},{"schema_version",1},

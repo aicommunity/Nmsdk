@@ -1,5 +1,6 @@
 #pragma once
 #include "TimeLearnerJobSupport.h"
+#include "TimeLearnerRecording.h"
 #include "TimeLearner/NativeCompositeTrainingEvidence.h"
 #include "TimeLearner/NativeCompositePrimaryBlob.h"
 #include "TimeLearner/CandidateWindowRecoveryLedger.h"
@@ -24,12 +25,13 @@ public:
 private:
     NativeCompositePublication(QJsonObject package,QJsonValue descriptor,std::size_t count)
         :package_(std::move(package)),descriptor_(std::move(descriptor)),recoveryDeliveries_(count){}
-    friend NativeCompositePublication PublishCheckedNativeCompositeArchive(const QString&,const QJsonObject&,QJsonArray&);
+    friend NativeCompositePublication PublishCheckedNativeCompositeArchive(const QString&,const QJsonObject&,QJsonArray&,const std::shared_ptr<NativeJobRecording>&);
     QJsonObject package_;
     QJsonValue descriptor_;
     std::size_t recoveryDeliveries_=0;
 };
-inline NativeCompositePublication PublishCheckedNativeCompositeArchive(const QString& output,const QJsonObject& package,QJsonArray& artifacts) {
+inline NativeCompositePublication PublishCheckedNativeCompositeArchive(const QString& output,const QJsonObject& package,QJsonArray& artifacts,
+    const std::shared_ptr<NativeJobRecording>& recording={}) {
     const auto schema=package.value("schema_version");
     if(schema==QJsonValue(8)) {
         // The actual restored model and its measured source are distinct.
@@ -48,7 +50,7 @@ inline NativeCompositePublication PublishCheckedNativeCompositeArchive(const QSt
         for(const auto* key:{"kind","state_kind","implementation_id","controller_version","calculate_mode",
             "structure_build_mode","configuration","protocol","session_attempt","training_outcome","certificate"})
             Require(package.value(key)==history.value(key),"terminal_publication_historical_metadata");
-        const auto published=PublishCheckedNativeCompositeArchive(output,history,artifacts);
+        const auto published=PublishCheckedNativeCompositeArchive(output,history,artifacts,recording);
         const auto descriptor=published.Descriptor();
         const auto deliveries=published.RecoveryDeliveries(history,descriptor);
         return NativeCompositePublication(package,descriptor,deliveries);
@@ -71,21 +73,25 @@ inline NativeCompositePublication PublishCheckedNativeCompositeArchive(const QSt
             "recovery_publication_physical_archive_binding");
     }
     const auto blobs=Object(archive["primary_blobs"]);const auto records=Array(archive["records"]);
-    Require(QDir().mkpath(QDir(output).filePath("composite-measurements")),"training_composite_directory_failed");
+    if(!recording)Require(QDir().mkpath(QDir(output).filePath("composite-measurements")),"training_composite_directory_failed");
     for(int i=0;i<records.size();++i) {
         const auto record=Object(records[i]);
-        artifacts.append(Write(output,QString("composite-measurements/group-%1.json").arg(i+1,6,10,QLatin1Char('0')),record));
+        const auto name=QString("composite-measurements/group-%1.json").arg(i+1,6,10,QLatin1Char('0'));
+        artifacts.append(recording?recording->WriteMember(name,record):Write(output,name,record));
         for(const auto& value:Array(record["raw_trials"])) {
             const auto ref=Object(Object(value)["primary_ref"]);const auto path=QString::fromStdString(Text(ref["relative_path"]));
-            const auto slash=path.lastIndexOf('/');Require(slash>0 && QDir().mkpath(QDir(output).filePath(path.left(slash))),"training_composite_primary_directory_failed");
+            const auto slash=path.lastIndexOf('/');Require(slash>0,"training_composite_primary_directory_failed");
+            if(!recording)Require(QDir().mkpath(QDir(output).filePath(path.left(slash))),"training_composite_primary_directory_failed");
             const auto blob=Object(blobs[QString::fromStdString(Text(ref["sha256"]))]);
             const auto bytes=NMSDK::TimeLearner::DecodeNativeCompositePrimaryBlob(blob,
                 std::size_t(Number(ref["bytes"])));
-            const auto actual=WriteBytes(output,path,bytes);Require(actual["bytes"]==ref["bytes"] && actual["sha256"]==ref["sha256"],"training_composite_primary_writeback_changed");
+            const auto actual=recording?recording->WriteMember(path,bytes):WriteBytes(output,path,bytes);
+            Require(actual["bytes"]==ref["bytes"] && actual["sha256"]==ref["sha256"],"training_composite_primary_writeback_changed");
             artifacts.append(actual);
         }
     }
-    const auto index=Write(output,"composite-measurements/index.json",archive);artifacts.append(index);return NativeCompositePublication(package,index,recoveryDeliveries);
+    const auto index=recording?recording->WriteMember("composite-measurements/index.json",archive):Write(output,"composite-measurements/index.json",archive);
+    artifacts.append(index);return NativeCompositePublication(package,index,recoveryDeliveries);
 }
 inline QJsonValue PublishNativeCompositeArchive(const QString& output,const QJsonObject& package,QJsonArray& artifacts) {
     return PublishCheckedNativeCompositeArchive(output,package,artifacts).Descriptor();

@@ -1,0 +1,67 @@
+{
+  "kind": "recording_many_observation_validation",
+  "schema_version": 1,
+  "job_id": "Recording-ManyObservations-20261211-a2",
+  "native_jobs": 4,
+  "trials": 400,
+  "rows": [
+    {
+      "model": "Classic",
+      "trials_per_job": 100,
+      "samples_per_job": 35100,
+      "legacy_native_files": 108,
+      "new_native_files": 11,
+      "file_count_reduction_percent": 89.81481481481481,
+      "legacy_native_bytes": 35123736,
+      "new_native_bytes": 2679106,
+      "native_byte_reduction_percent": 92.37237747146261,
+      "peak_rss_bytes": {
+        "legacy": 84217856,
+        "nmrec": 74240000
+      }
+    },
+    {
+      "model": "Branch",
+      "trials_per_job": 100,
+      "samples_per_job": 35100,
+      "legacy_native_files": 108,
+      "new_native_files": 11,
+      "file_count_reduction_percent": 89.81481481481481,
+      "legacy_native_bytes": 32317439,
+      "new_native_bytes": 2467852,
+      "native_byte_reduction_percent": 92.36371421633997,
+      "peak_rss_bytes": {
+        "legacy": 80306176,
+        "nmrec": 73875456
+      }
+    }
+  ],
+  "all_pre_text_digests_and_physics_equal": true,
+  "portable_audits": 4,
+  "all_processes_closed": true,
+  "scope": "Native output subtree only;100technical repeats/job of two fixed original source trials; not a new independent scientific Test and not the five-pair performance matrix",
+  "evidence": [
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\many-observations-a2-readback\\ab-result.json",
+      "bytes": 19754,
+      "sha256": "0580aabe90179d0c3333f94a76d70729cd51c88ea264298dc8ad65487f14a206"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\many-observations-a2-readback\\portable-audits.json",
+      "bytes": 2427,
+      "sha256": "7a0d016f82437ac47715c9779c8d1f9560510d165131815d8d04a7729ab0c37a"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\many-observations-a2-readback\\terminal.json",
+      "bytes": 134,
+      "sha256": "1028c73381339c7a124310e70a67ad639a12c4316462ac64b366b60c7b683690"
+    },
+    {
+      "path": "C:\\Users\\Bakhshiev\\.codex\\worktrees\\nm-recording\\nmsdk-git\\.structtrain-cache\\recording-20261210-a1\\many-observations-a2-readback\\readback.json",
+      "bytes": 605,
+      "sha256": "27bc11840916feb46155ca2e0df1dc97641ab8cf18dbb6c1512aa4fe453063e6"
+    }
+  ],
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null
+}

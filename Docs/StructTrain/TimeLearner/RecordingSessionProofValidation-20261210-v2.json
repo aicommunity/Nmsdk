@@ -1,0 +1,205 @@
+{
+  "kind": "recording_session_proof_contract_validation",
+  "schema_version": 1,
+  "job_id": "Recording-SessionContract-20261210-w7",
+  "source_roles": [
+    {
+      "relative": "root",
+      "commit": "78af5246817e8a6906fe7087223cd2364b3d3d7b"
+    },
+    {
+      "relative": "Rdk",
+      "commit": "f8be1146e79500cd1e854af2217e09bf37fff861"
+    },
+    {
+      "relative": "Libraries/Nmsdk-PulseLib",
+      "commit": "adb701f33e332f76b9061e24c7d51fc5d2c46033"
+    },
+    {
+      "relative": "Libraries/Rdk-BasicLib",
+      "commit": "4d488d4334dc76ffddd384060c0c5cd617a5b957"
+    },
+    {
+      "relative": "Libraries/Rdk-CvBasicLib",
+      "commit": "c471297811367abd348c6258bdaeaf8e1a40c7bd"
+    }
+  ],
+  "cpp": {
+    "testsRun": 12,
+    "failures": 0,
+    "skipped": [],
+    "test_ids": [
+      "recording_model_store",
+      "recording_contract",
+      "recording_file_exclusivity",
+      "recording_faults",
+      "recording_addressed_diagnostics",
+      "recording_artifacts",
+      "recording_semantic_reader",
+      "recording_interleaved_streams",
+      "recording_model_revisions",
+      "recording_semantic_session",
+      "recording_tiled_matrix",
+      "recording_recognition_reader"
+    ]
+  },
+  "cpp_to_python": {
+    "kind": "recording_cpp_python_session_proof_roundtrip",
+    "schema_version": 1,
+    "passed": true,
+    "testsRun": 1,
+    "skipped": [],
+    "samples": 1,
+    "signed_zero_checked": true,
+    "lt_segments_checked": true,
+    "content_id": "0a65dac0a87440086b395b92b79d36bd8ee3c332f52e14fa63e69f0207edeb37",
+    "scientific_verdict": null,
+    "native_physics_executed": false
+  },
+  "passed": true,
+  "all_processes_closed": true,
+  "stages": {
+    "configure": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 13.35513100004755,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-e6c7766e-a5da-4116-8217-f5a0e6d7aa16"
+    },
+    "build": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 126.4115618999931,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-104ac01e-3566-47ce-9416-5aa689cab66c"
+    },
+    "test": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 14.434947100002319,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-7e4a7f77-d583-42cd-9a93-9d5b111303c6"
+    },
+    "fixture": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 2.340047100035008,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-b28d1840-d613-405a-8ebc-07a88765582f"
+    },
+    "interop": {
+      "kind": "timelearner_windows_process_result",
+      "schema_version": 1,
+      "execution": "completed",
+      "validity": "valid",
+      "reason": "exit_zero",
+      "returncode": 0,
+      "scientific_verdict": null,
+      "thread_limit_enforced": false,
+      "memory_limit_semantics": "job_committed_virtual_memory",
+      "wall_budget_scope": "whole_attempt_including_preparation",
+      "descendants_at_main_exit": [],
+      "all_processes_closed": true,
+      "cooperative_capture": "not_requested",
+      "runtime_provenance": "loaded_files_captured",
+      "observed_module_files": 33,
+      "wall_seconds": 2.719153699988965,
+      "child_resumed": true,
+      "job_name": "Local\\TimeLearner-f03bba4c-3902-407e-a015-412f195081c0"
+    }
+  },
+  "scope": "selected frozen C++ contracts and synthetic native writer/Python proof-source roundtrip; no physical simulation or full SDK",
+  "tool_child_cleanup": "Only owned identity/SHA-pinned VCTIP is closed after command; strict backend closure gate unchanged",
+  "full_R1_R4_acceptance": false,
+  "scientific_verdict": null,
+  "evidence": [
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w7\\readback\\ctest.xml",
+      "bytes": 2491,
+      "sha256": "d324aa666b6582791d2ced6f57004e6c2120d9dd4cccad6e7bc0ec56905fca02"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w7\\readback\\binary.json",
+      "bytes": 722,
+      "sha256": "6f670b8a53fee1115298f0805fce05a73c220cd535d3ba3b0b25553490a33acd"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w7\\readback\\cross-language.json",
+      "bytes": 375,
+      "sha256": "4d5e2590e5b54927a1bfb82c833502955f16eb1bc09d0bd5842711c3d3d341ce"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w7\\readback\\terminal.json",
+      "bytes": 237,
+      "sha256": "1f587dcc5c5f3059ff7654a7f55f58e0da78b254f66979b69ce5a6b511b542a7"
+    },
+    {
+      "path": "C:\\nmrec-windows\\session-contract-w7\\readback\\fixture\\stdout.log",
+      "bytes": 1455,
+      "sha256": "6ecc964ef0b61154c172e25d6b72b683e0b25cda6d3995b8ec3b90a81dde5316"
+    }
+  ],
+  "controls": {
+    "Basic.pack": "cb73826762f1ce0fc1a41251a6983be8a712926a2881e37127b8c0756b06b28d",
+    "driver.py": "b5b46d9551a9e1959b148c75104079657d796e7dbf4461219dacd47332b1f32a",
+    "Libraries-Nmsdk-PulseLib.pack": "7dec2e91acedb835f0de47212928ce806db0d6d6b6d021fc7f03f1b42b946781",
+    "Rdk.pack": "852173d0da6973dbf2291166d135c1606525b9390734ad47461964c87d7cc491",
+    "root.pack": "9f6afe70a6f0189e4495827da9a2c5a9331fffbb85a59066fd5dcb6908ed8c63",
+    "sdk-Rdk-CvBasicLib-deploy.pack": "103b2e81e812ba3e08cbd3982291c732743c18b62ce8eeecf9ce4c2ee74d6ac0",
+    "sources.json": "c5873f67449c2a04fd325f737a45ee0936aa0fba05831381d5049cf00b526d3c",
+    "stage.py": "d153cc4730b28d06360320c22132ad6df9cfd165e3c914b6be23679af3aa923e",
+    "run_interop.py": "218d84b7ad5c2b1c7a8a46b8f7a5dd86f8aa3b46a7f753dc30ac99299ba72a93"
+  }
+}

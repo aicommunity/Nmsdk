@@ -1,0 +1,57 @@
+{
+  "job_id": "Recording-SnapshotObjectContract-20261210-w8",
+  "root": "C:/nmrec-windows/snapshot-object-w8",
+  "helper_source": "C:/nmrec-windows/sdk-a6/source",
+  "helper_commit": "a49bb951608740d8dcd9102d85a1b337f62a239b",
+  "tools": {
+    "cmake": {
+      "path": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "sha256": "83e75e09bdb0cdfeb29a13b29efeabcdb25cff7f71fc92306f8c0e717f73ad54",
+      "size": 10187040
+    },
+    "compiler": {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+      "size": 677736
+    },
+    "ctest": {
+      "path": "C:\\Program Files\\CMake\\bin\\ctest.exe",
+      "sha256": "4e4c339c2123ff5690aec4840d7868681e23c850bb7bf94b88c60f3ac8ec3e07",
+      "size": 11124000
+    },
+    "python": {
+      "path": "C:\\Users\\Bakhshiev\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "sha256": "d932e5e2f324d57f392e8fd063dcf6d0185be8a664c57c6d24e7762ed02c28ca",
+      "size": 105816
+    }
+  },
+  "qt_prefix": "C:/Qt/5.15.2/msvc2019_64",
+  "zlib_include": "E:/vcpkg/installed/x64-windows/include",
+  "zlib_library": "E:/vcpkg/installed/x64-windows/lib/zlib.lib",
+  "loader_path": "C:/Qt/5.15.2/msvc2019_64/bin;E:/vcpkg/installed/x64-windows/bin",
+  "dependencies": [
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+      "size": 6023664
+    },
+    {
+      "path": "E:\\vcpkg\\installed\\x64-windows\\bin\\zlib1.dll",
+      "sha256": "62b7df59b78c625cbb37b52268ea9dccd110ab0019941103761a921d50e4c01c",
+      "size": 89600
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\vctip.exe",
+      "size": 335288,
+      "sha256": "c344a9dba77c62d271abb0a982486cfc9ae26b1f96dda6f5ec02703ff55526e6"
+    }
+  ],
+  "controls": {
+    "driver.py": "ee09a17a96f2952677332457a07c4ea0050a492749998f5fe10fae02bf52535a",
+    "stage.py": "53f6cbff8ae44859e4ece36521b23de1a1a892a9577d4c4db411dc174bdcc446",
+    "rdk.json": "82aebc500764d4056ba464d1614a62b3f7e2d3922b265be88c1a991b6ca3aea7",
+    "rdk.pack": "ce731f6b047d0a474e443fe2928c720fdd17ce2e99de9acb20f38e3090847ff4"
+  },
+  "msbuild_environment_source": "https://github.com/dotnet/msbuild/blob/main/documentation/wiki/MSBuild-Environment-Variables.md",
+  "scope": "snapshot-only contract, close only identity/SHA-pinned owned VCTIP after tool exit, strict backend closure unchanged; no full SDK; wait <=30s for all remaining owned children before wrapper exit"
+}

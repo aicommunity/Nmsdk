@@ -1,0 +1,88 @@
+{
+  "kind": "timelearner_native_probe_job",
+  "schema_version": 1,
+  "owner_class": "NNeuronTimeLearner",
+  "implementation_id": "stock-observation-domain-cold8-N4-N0-control-v1",
+  "profile_archives": [],
+  "maximum_model_ticks": 200020,
+  "model": {
+    "schema_version": 2,
+    "branch": false,
+    "frequency_hz": 20000,
+    "neuron_class": "NSPNeuronGen",
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "neuron_structure_mode": 2,
+    "normalization": "N0",
+    "inputs": [
+      {
+        "attachment": 1,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "attachment": 1,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "attachment": 1,
+        "synapses": 1,
+        "resistance": 86000000.0
+      },
+      {
+        "attachment": 1,
+        "synapses": 1,
+        "resistance": 86000000.0
+      }
+    ],
+    "initial_isi": [
+      0.01,
+      0.08,
+      0.16,
+      0.24
+    ],
+    "allocated_cable_lengths": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "maximum_cable_length": 100,
+    "preserve_allocated_cable": false,
+    "maximum_resistance_ratio": 1000.0,
+    "configured_minimum_resistance": 0.0,
+    "inhibition": [],
+    "scale_inhibition_with_input": true,
+    "allow_muted_input_baseline": false,
+    "initial_threshold": 100.0
+  },
+  "stimulus_profile": {
+    "generator_class": "NPulseGeneratorTransit",
+    "amplitude": 1.0,
+    "pulse_length": 0.001,
+    "frequency_hz": 20000,
+    "frequency_deviation": 0.0,
+    "use_transit_signal": false,
+    "use_pattern_output": false
+  },
+  "probe": {
+    "run_id": "Classic-stock-cold8-N0",
+    "sample_id": "phasea-target",
+    "protocol_revision": "stock-observation-domain-cold8-N4-N0-control-v1",
+    "duration": 10.0,
+    "maximum_sample_gap": 5e-05,
+    "minimum_amplitude": 1e-06,
+    "maximum_samples": 200002,
+    "record_spikes": false,
+    "peak_selection": "isolated_window",
+    "input_index": 0,
+    "trial_id": "recording-ab/Classic-N0/f20000",
+    "window": {
+      "begin": 0.009,
+      "end": 0.05
+    }
+  },
+  "maximum_wall_seconds": 600,
+  "sha256": "71af5bd08dfe95067eaa94167303d379cbec49e66d47491e4c9ee7e175ecd6f2"
+}
