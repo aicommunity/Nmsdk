@@ -1,0 +1,31 @@
+{
+  "complete": false,
+  "conversion": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "convert E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-lo784-01\\sample\\Sample.docx -> E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-lo784-01\\sample\\Sample.pdf using filter : writer_pdf_Export\n"
+  },
+  "entries": 8924,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\export-word784.py\", line 63, in worker\n    run('render',[r'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe','-NoProfile','-NonInteractive',\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  '-ExecutionPolicy','Bypass','-File',OWN/'render-owned784.ps1',out])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\export-word784.py\", line 56, in run\n    s.need(r.returncode==0,key)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer784-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_render\n",
+  "finished": true,
+  "models_executed": false,
+  "one_equation_fraction_table": true,
+  "pdf": {
+    "bytes": 44211,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-lo784-01\\sample\\Sample.pdf",
+    "sha256": "7c3fd467e5a4aa2a385595b984ee14bfdee7fcab0d301d0b702e896c08b8bd05"
+  },
+  "producer_bin": "5acc4ce26916351f84027267206edbcd9738c58d",
+  "producer_root": "59b600a1b2c83b14d136ebbf2d462f40515e9cd8",
+  "render": {
+    "exit": 1,
+    "stderr": "\ufffd\ufffd \u3920\ufffd\ufffd\ufffd\ufffd \ufffd\ufffd\ufffd\ufffd \ufffd\ufffd\u0963\ufffd\u39ea\ufffd \ufffd\ufffd\ufffd \"AsTask\" \ufffd \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u28a0 \ufffd\ufffd\u3b25\ufffd\u2ba2: \"1\".\r\nC:\\Projects\\nmsdk-axone-control\\p8-peer784-source-01\\render-owned784.ps1:22 \ufffd\ufffd\ufffd\ufffd:1\r\n+ [System.WindowsRuntimeSystemExtensions]::AsTask($action).GetAwaiter() ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : MethodCountCouldNotFindBest\r\n \r\n",
+    "stdout": ""
+  },
+  "source": {
+    "bytes": 1650,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-word783-sample-01\\Sample.docx",
+    "sha256": "12d3630e4caa383fca798b0a0ad3cef817d17f4dc666b65c1f7bec1d45abab61"
+  },
+  "visual_review_pending": true
+}
