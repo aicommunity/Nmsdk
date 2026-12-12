@@ -94,6 +94,47 @@ def check_final(report, result, sync):
     return scores
 
 
+def training_groups(independent, execution):
+    """Report retained attempts, including an unconsumed partial final group."""
+    audit = independent['training_audit']
+    source = audit['source_audit']
+    composite = source['composite_measurements']
+    counts = execution['native_execution_counts']
+    groups = composite['groups']
+    require(audit['package_digest_verified'] and source['package_digest_verified']
+            and audit['model_revision']==execution['model_revision']
+            and audit['training_outcome']==execution['training_outcome']==independent['training_outcome'],
+            'training identity')
+    require(len(groups)==source['logical_groups']==len({g['group_id'] for g in groups})
+            and sum(g['native_probes'] for g in groups)==source['native_probes']==counts['native_trials']
+            and sum(g['sampled_frames'] for g in groups)==source['sampled_frames']==counts['sampled_frames'],
+            'physical trial and frame totals')
+    sequence = []
+    for g in groups:
+        require(g['sampled_frames']==g['retained_frames'] and 0<=g['native_probes']<=6
+                and 0<=g['input_index']<4, 'incomplete recording inventory')
+        if g['consumed']:
+            require(g['native_probes']==6 and g['geometry_recomputed'] and g['measured']
+                    and g['native_closure_recomputed'] and g['geometry_validity']=='valid',
+                    'consumed invalid group')
+        sequence.append(dict(stage=g['purpose'], path=g['input_index']+1, consumed=g['consumed'],
+                             measured=g['measured'], windows=g['native_probes'], frames=g['sampled_frames'],
+                             geometry=g.get('geometry_validity'), evidence=g.get('validity')))
+    stages = {}
+    for stage in sorted({g['stage'] for g in sequence}):
+        section = [g for g in sequence if g['stage']==stage]
+        stages[stage] = dict(windows=sum(g['windows'] for g in section),
+                             consumed_paths=[g['path'] for g in section if g['consumed']],
+                             unconsumed_windows=sum(g['windows'] for g in section if not g['consumed']))
+    return dict(training_windows=counts['native_trials'], samples=counts['sampled_frames'],
+                source_initial_revision=composite['source']['initial_model_revision'],
+                source_revision=audit['model_revision'], restored_epoch=audit['model_epoch'],
+                transcript_epoch=audit['transcript_model_epoch'], transcript_revision=source['model_revision'],
+                restored_matches_initial=audit['model_revision']==composite['source']['initial_model_revision'],
+                stages=stages, sequence=sequence,
+                candidates_recomputed=source.get('summary',{}).get('candidates_recomputed'))
+
+
 def search_row(base, primary, topology, variant):
     job = f'short20k-search-{topology}-{variant.lower()}-20261212-a1'
     parent = base/'readbacks'/'short20k-search-queue-20261212-a2'
@@ -144,6 +185,10 @@ def search_row(base, primary, topology, variant):
     require(result['Train_CLI_calls'] == 1 and not result['automatic_retry'] and 0 <= count <= 450
             and fresh in (0, 60) and count + fresh == result['total_physical_windows'] <= 512,
             'window budget')
+    detail = training_groups(read(root/'case/independent-training.json'), read(root/'case/train-native/execution.json'))
+    require(detail['training_windows']==count and detail['source_initial_revision']==result['initial_model_revision']
+            and detail['source_revision']==result['actual_model_revision'], 'training source mismatch')
+    row['training_detail'] = detail
     start = result['case_started_unix']
     deadline = start + 7200
     require(c['case_started_unix'] == start and deadline == result['whole_case_deadline_unix']
