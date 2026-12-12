@@ -1,0 +1,61 @@
+{
+  "Native_calls": 0,
+  "actual_process": {
+    "Id": 5440,
+    "Path": "C:\\Users\\User\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe",
+    "StartTime": "/Date(1797058065487)/"
+  },
+  "backend_Main_memory_bytes": 4294967296,
+  "backend_local_disk_bytes": 25769803776,
+  "backend_maximum_concurrent_publications": 1,
+  "backend_primary_disk_bytes": 2147483648,
+  "batches": [
+    {
+      "batch_index": 2,
+      "count": 200,
+      "declaration_job": "qualification-batch2-source-declaration-20261212-a1",
+      "publication_job": "qualification-batch2-source-publication-20261212-a1",
+      "result_job": "qualification-batch2-source-result-20261212-a1",
+      "source_job": "compressed-primary-581-batch2-20261212-a5",
+      "source_request_sha256": "34eaca32ffc23da90861314ad1492d83eaea2f8178fcd6d80929d612fe1c720b"
+    },
+    {
+      "batch_index": 3,
+      "count": 181,
+      "declaration_job": "qualification-batch3-source-declaration-20261212-a1",
+      "publication_job": "qualification-batch3-source-publication-20261212-a1",
+      "result_job": "qualification-batch3-source-result-20261212-a1",
+      "source_job": "compressed-primary-581-batch3-20261212-a6",
+      "source_request_sha256": "e6906a96e94cbc7fcb1fa1e92d99bdbf797910d8a5ed7d7fce6ac3124ad70332"
+    }
+  ],
+  "complete581_qualified": false,
+  "evidence": {
+    "live-proof": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2062,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/10/1039f6fc22ff8ccaa7a966cb7d0e73d3c98c3060302b3dfebc4044bcfa5e75ad",
+      "schema_version": 3,
+      "sha256": "1039f6fc22ff8ccaa7a966cb7d0e73d3c98c3060302b3dfebc4044bcfa5e75ad",
+      "study_id": "dendr-timelearner2"
+    },
+    "protocol": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 6607,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/cb/cba2f1c132c4870595bfb4ebda2d2214cce955bfed404a188227c59a9a3038a4",
+      "schema_version": 3,
+      "sha256": "cba2f1c132c4870595bfb4ebda2d2214cce955bfed404a188227c59a9a3038a4",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "frozen_support_files_verified": 1291,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_qualification_tail_archive_queue",
+  "maximum_queue_seconds": 200000,
+  "new_runtime_admitted": false,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "technical_retry_slots_consumed": 0
+}
