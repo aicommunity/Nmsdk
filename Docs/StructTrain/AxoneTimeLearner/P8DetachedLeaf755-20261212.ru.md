@@ -257,3 +257,19 @@ producer/Train/claim/B. Затем стандартный sealer проверя�
 байты и только исходный759ticket переводится в committed фактического
 объёма; ledger читается обратно read-only. Нового runtime, модели,
 резерва, claim и повторов нет. Job2GiB/16/1800s, максимум1GiB архива.
+
+## Архив763 закрыт и учтён
+
+Actual763 Rootabc03662818ace4a9c9b1c12966c592dff18a847,
+Bine2d0d4d0d94df0404f6c4cb03c0399b9ea910643.
+Creation134415447536272288 → exit134415447670410529,
+JobLocal\AxoneWorker-a7acb8b1-bc77-4436-b0fd-ae51df3be2c2,
+natural0/valid/allclosed/noforce13.470805с. Шесть реальных fault controls
+отклонены; полный архив52972507B запечатан, тот же759ticket committed,
+ledger прочитан обратно. Native/models/claims/newreservations0.
+Pointer1253B SHA1ca187b932464d13ebc404b3c3e81455ea261e8e79e3c7917478748689c753f0.
+
+764 независимо проверяет весь архив и тот же ledger вread-only режиме,
+без повторного quantitycommit; затем формирует научный выпуск с полными
+таблицами событий и растровой диаграммой A/B из принятого762. Новых моделей
+и scientific claims нет. Публикация только в выделенную подпапкуOneDrive.
