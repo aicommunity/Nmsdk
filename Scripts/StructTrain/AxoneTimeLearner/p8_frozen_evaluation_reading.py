@@ -20,7 +20,8 @@ def need(condition,reason):
     if not condition:raise ValueError('p8_frozen_reading_'+reason)
 
 
-def read_case(primary,output,*,evaluation_reader,input_bytes):
+def read_case(primary,output,*,evaluation_reader,input_bytes,archive_contract=contract):
+    contract=archive_contract
     import p8_native_evaluation_request as request
     primary=Path(primary).resolve(strict=True);output=Path(output).resolve(strict=True)
     need(output.is_dir() and not output.is_relative_to(primary) and not primary.is_relative_to(output),'separate_private_output')
@@ -66,7 +67,8 @@ def read_case(primary,output,*,evaluation_reader,input_bytes):
 
 
 def read_published_cases(*,data_root,output,binding_path,sealer,pool,evaluation_reader,input_bytes,
-                         maximum_wait_seconds,poll_seconds=2.):
+                         maximum_wait_seconds,poll_seconds=2.,archive_contract=contract):
+    contract=archive_contract
     need(0<maximum_wait_seconds<=604800 and .25<=poll_seconds<=10,'bounded_wait')
     data_root=Path(data_root).resolve(strict=True);output=Path(output).resolve(strict=True)
     need(output.is_dir() and not output.is_relative_to(data_root/'NativeChecks'),'outputs_outside_primary_archives')
@@ -83,7 +85,7 @@ def read_published_cases(*,data_root,output,binding_path,sealer,pool,evaluation_
             value=dict(complete=False,case_id=expected['case_id'],models_executed=False,full_P8_accepted=False)
             try:
                 value['accounting']=seal_and_account(primary,data_root=data_root,sealer=sealer,pool=pool,archive_contract=contract)
-                value['reading']=read_case(primary,directory,evaluation_reader=evaluation_reader,input_bytes=input_bytes)
+                value['reading']=read_case(primary,directory,evaluation_reader=evaluation_reader,input_bytes=input_bytes,archive_contract=contract)
                 value['complete']=True;finished.append(attempt)
             except Exception:value['error']=traceback.format_exc();failed.append(attempt)
             save(directory/'case-reader-result.json',value);del pending[attempt]
