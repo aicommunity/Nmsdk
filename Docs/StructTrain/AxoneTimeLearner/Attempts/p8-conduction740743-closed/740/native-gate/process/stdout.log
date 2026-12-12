@@ -1,0 +1,18 @@
+Note: Google Test filter = AxoneP8ConductionPassive.CapturesFirstReferenceWithPassiveIntermediateSites
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AxoneP8ConductionPassive
+[ RUN      ] AxoneP8ConductionPassive.CapturesFirstReferenceWithPassiveIntermediateSites
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-conduction734-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ConductionPassive.cpp(140): error: Failed
+invalid_axone_arbor_source: explicit quiescent Reset required
+
+[  FAILED  ] AxoneP8ConductionPassive.CapturesFirstReferenceWithPassiveIntermediateSites (957993 ms)
+[----------] 1 test from AxoneP8ConductionPassive (957993 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (957993 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] AxoneP8ConductionPassive.CapturesFirstReferenceWithPassiveIntermediateSites
+
+ 1 FAILED TEST

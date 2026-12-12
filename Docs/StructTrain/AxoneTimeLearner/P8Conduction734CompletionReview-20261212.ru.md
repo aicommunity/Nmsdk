@@ -213,3 +213,20 @@ feedback и intermediate значения с19qualified607modules. Отказ cl
 claims/reservations и не объявляет archive seal/quantity settlement.
 Далее необходимы сохранение raw закрытия740/743, явный контракт отрицательного
 архива и публикация научных материалов при пригодности измерений.
+## Принятое независимое чтение743
+
+743 завершился natural0/valid/allclosed/noforce за14.7658s, worker7156,
+creation134415333867144968, exit134415334014540536. Полные450015dense и
+210007feedback scalars совпали с original50мс окном по binary64; initial
+fingerprints и измеренные события/диапазоны совпали. Контроль1ULP обнаружен.
+Прочитаны21intermediate sites, count-changing sites: Leaf1.Segment1,
+Leaf2.Segment1, Leaf3.Segment1, Leaf4.Segment1. Causal interpretation ещё
+не установлена; whole_D1_execution_accepted=false и cleanup_accepted=false.
+Comparison2599B/3d53a38faa4d1adeda0148c0d17118e285fa770f58699424be508b0cb19b00ef,
+intermediate-reading36432B/12bba8a96c1317f3f6733ade7f5c654d57dc448fac8d27a808395ca5cd1cdfec.
+35technical files73256B сохранены в .15E Reviews/p8-conduction740743-closed-metadata-01
+и Attempts/p8-conduction740743-closed обоихGit. Подробные intermediate events
+и primaryQCF в Git не копируются. Следующее: строгий отрицательный archive
+contract/учёт original741ticket, научная публикация в OneDrive и D2–D4
+контрасты после анализа сохранённых промежуточных сигналов. Ни один новый
+Native ради исправления оформления или cleanup не назначен. P8/P7/цель открыты.
