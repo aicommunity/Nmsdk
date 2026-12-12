@@ -1,0 +1,254 @@
+{
+  "classification_evaluated": false,
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "negative_controls": [
+    "short_positive",
+    "premature_stop",
+    "truncated",
+    "trailing",
+    "untrusted_pointer",
+    "changed_stimulus"
+  ],
+  "observations": [
+    {
+      "classification_evaluated": false,
+      "dense_scalars": 450015,
+      "feedback_scalars": 210007,
+      "learning_convergence_assessed": false,
+      "ordinal": 0,
+      "output_events": 0,
+      "output_ticks": [],
+      "phase": "Train",
+      "sample_id": "matrix_7",
+      "source_ticks": [
+        21,
+        855,
+        938,
+        1021
+      ],
+      "terminal_counts": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "terminal_ticks": [
+        [
+          129,
+          963,
+          1049,
+          1135,
+          1217
+        ],
+        [
+          129,
+          963,
+          1049,
+          1135,
+          1217
+        ],
+        [
+          129,
+          963,
+          1049,
+          1135,
+          1217
+        ],
+        [
+          129,
+          963,
+          1049,
+          1135,
+          1217
+        ]
+      ],
+      "train_prefix": {
+        "actual_terminal_packet_counts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "all_four_reconstructed_from_dense": true,
+        "complete": true,
+        "packet_preserved": false,
+        "physical_terminal_channels": 4,
+        "serialized_native_terminal_channels": 1,
+        "unserialized_native_event_lists_invented": false
+      },
+      "whole_run_accepted": false
+    },
+    {
+      "classification_evaluated": false,
+      "dense_scalars": 450015,
+      "feedback_scalars": null,
+      "learning_convergence_assessed": false,
+      "ordinal": 0,
+      "output_events": 1,
+      "output_ticks": [
+        694
+      ],
+      "phase": "IndependentTest",
+      "sample_id": "matrix_7",
+      "source_ticks": [
+        11,
+        428,
+        469,
+        511
+      ],
+      "terminal_counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "terminal_ticks": [
+        [
+          673,
+          1090,
+          1161,
+          1228
+        ],
+        [
+          256,
+          673,
+          744,
+          811
+        ],
+        [
+          186,
+          603,
+          674,
+          741
+        ],
+        [
+          119,
+          536,
+          607,
+          674
+        ]
+      ],
+      "train_prefix": null,
+      "whole_run_accepted": false
+    },
+    {
+      "classification_evaluated": false,
+      "dense_scalars": 450015,
+      "feedback_scalars": null,
+      "learning_convergence_assessed": false,
+      "ordinal": 19,
+      "output_events": 1,
+      "output_ticks": [
+        694
+      ],
+      "phase": "IndependentTest",
+      "sample_id": "mainv1_span25_test_foil_018",
+      "source_ticks": [
+        11,
+        335,
+        409,
+        511
+      ],
+      "terminal_counts": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "terminal_ticks": [
+        [
+          673,
+          997,
+          1079,
+          1161,
+          1225
+        ],
+        [
+          256,
+          580,
+          662,
+          744,
+          808
+        ],
+        [
+          186,
+          510,
+          592,
+          674,
+          738
+        ],
+        [
+          119,
+          443,
+          525,
+          607,
+          671
+        ]
+      ],
+      "train_prefix": null,
+      "whole_run_accepted": false
+    },
+    {
+      "classification_evaluated": false,
+      "dense_scalars": 450015,
+      "feedback_scalars": null,
+      "learning_convergence_assessed": false,
+      "ordinal": 59,
+      "output_events": 1,
+      "output_ticks": [
+        691
+      ],
+      "phase": "IndependentTest",
+      "sample_id": "mainv1_span25_test_foil_058",
+      "source_ticks": [
+        11,
+        415,
+        468,
+        511
+      ],
+      "terminal_counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "terminal_ticks": [
+        [
+          673,
+          1077,
+          1152,
+          1220
+        ],
+        [
+          256,
+          660,
+          735,
+          803
+        ],
+        [
+          186,
+          590,
+          665,
+          733
+        ],
+        [
+          119,
+          523,
+          598,
+          666
+        ]
+      ],
+      "train_prefix": null,
+      "whole_run_accepted": false
+    }
+  ],
+  "partial_run_accepted": false,
+  "producer_bin": "1a0e8c929954f3558734be792cecc3f5451bef58",
+  "producer_root": "3e2856aa9077159a63a88bd67ade3becad8fb840",
+  "selected_files": [
+    4,
+    7
+  ]
+}
