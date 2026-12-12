@@ -141,3 +141,35 @@ actual707.json. Raw Attempts/p8-binding708 сохранены в Root/Bin и
 закрытого standalone707 архива, publisher с проверкой исходного закрытия,
 seal/quantity того же705ticket и full266-window reader по frozen контексту.
 Прежние frozen616/619 архивные контракты не переопределяются и не ослабляются.
+
+## Контракт standalone707 и metadata qualification709
+
+Добавлен p8_frozen480_archive.py: exact708 binding, original standalone
+owner/claim/source/schema, frozen16startup records, отдельный publisher
+context и весь inventory; scientific acceptance не выводится из публикации.
+Проверка positive capture переиспользует неизменённую функцию capture
+прежнего p8_frozen_evaluation_archive.py. Старые очередные616/619 сохраняют
+собственную ownership schema и прежний dispatch. Новая ветвь sealer относится
+только к kind axone_P8_frozen480_Evaluation_case, без изменений frozen SDK,
+активного707 Own или его execution-context.
+
+Actual709 на.15 Root48fba10fb883c0a3da6cabab3ebed6647ad4f81a /
+Bin0f5234d686a95f008c185187a4bfe91b199bdd2f: natural0/valid/allclosed/noforce,
+5.159751900006086с, creation134415165835530304→exit134415165886724827,
+Jobf65d4660-1427-4942-9152-07f4da0199c2. Повторно проверены actual708
+Git binding, все исходные startup/source/claim bytes и текущие named Jobs
+14672/8272 с исходнымиFT. Двенадцать actual-metadata mutations отвергнуты;
+все5dispatch test methods прошли, включая новый и прежние архивные маршруты.
+
+Контракт9596B/SHA0a9a00052cd56f73af9596401109eab8b1434c1cb8e74817415b1c0f4739c245;
+неизменённый capture module17028B/SHAad163f9bbc08613af23f280e7177199bac77662c5976b5bcbc2fb174144942c1.
+Raw metadata и настоящий test stderr сохранены в Root/Bin Attempts/p8-archive709,
+.15E Reviews/p8-archive709-qualified-metadata-01. Это qualification только
+реальных metadata и dispatch: whole_closed_archive_qualified=false;
+full terminal capture/publication/seal/quantity path ещё не исполнялся на
+будущем закрытом707. Native, модели, claims и билеты не создавались.
+
+Следующее: publisher после точного707 owner closure, полная immutable copy,
+retained20runtime/origin-module audit, кандидат terminal и durable publication,
+стандартный seal/verify/settlement исходного705ticket. Затем отдельный
+frozen full266 reader. Никакая metadata квалификация не заменяет эти шаги.

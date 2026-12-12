@@ -1,3 +1,7 @@
+## Обновление709: standalone480 archive metadata/dispatch квалифицированы
+
+На.15 actual709 natural0/valid/allclosed/noforce принял immutable708 binding/startup/source/claim,12metadata faults rejected,5sealer dispatch methods passed; original707actors14672/8272 подтверждены kernel-live. Новыйp8_frozen480_archive.py переиспользует неизменённый capture audit, прежние616/619ownership/routes сохранены. Raw Attempts/p8-archive709. Whole closed terminal/capture/publication/seal/quantity ещё не исполнялись и не считаются принятыми. Следующее: отдельный publisher с полным immutable copy/retained runtime/origin audit, затем full266reader. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление708: actual frozen480 binding опубликован
 
 На.15 metadata-only708 natural0/valid/allclosed/noforce подтвердил original707owner14672 иNative8272 поkernel identity/named Jobs/actual limits,11actual source files и16Git-pinned startup records;7claim faults rejected. Binding25791B/42b0dfc00d71c0db9e49fdd2ff5951f13bfa49aec74fcce6daaa6c36c910e897 в Bin/Configs/P8/frozen480-execution-bindings-v1/actual707.json;raw Attempts/p8-binding708. НовыйNative/claim/reserve не создавался. Следующее: отдельный standalone707 closed archive contract/publisher/seal/quantity/full266reader; прежние616/619 не меняются. ТекущийTest480 ещё выполняется, научного результата нет. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
