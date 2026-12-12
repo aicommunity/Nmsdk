@@ -138,10 +138,22 @@ inline int probe(const char *file,int hz) {
             auto container=dynamic_pointer_cast<UContainer>(object);
             if(!container) { if(object) storage->ReturnObject(object); return 20; }
             parameters(out,*container,selected,"TakeObject");
+            if(std::getenv("NMSDK_EDUCATION_LENGTH3")) {
+                std::string count;
+                container->GetPropertyValue("NumSomaMembraneParts",count);
+                if(count!="1" && count!="4") return 23;
+                container->SetPropertyValue("NumDendriteMembranePartsVec",count=="1"?"3":"3 3 3 3");
+            }
             bool built=container->Build();
             parameters(out,*container,selected,"Build");
             bool reset=built && container->Reset();
             if(built) parameters(out,*container,selected,"Reset");
+            if(const char *dest=std::getenv("NMSDK_EDUCATION_EXPORT")) {
+                auto cell=dynamic_pointer_cast<UNet>(object);
+                USerStorageXML xml;
+                if(!reset || !cell || !xml.Create("Save") ||
+                   !cell->SaveComponent(&xml,true,ptPubParameter) || !xml.SaveToFile(dest)) return 24;
+            }
             storage->ReturnObject(object);
             out.flush();
             return !out.good()?13:!built?21:!reset?22:0;

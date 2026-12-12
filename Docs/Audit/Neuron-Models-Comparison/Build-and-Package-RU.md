@@ -113,3 +113,24 @@ Source.zip содержит исходники, изменённые с исхо
 ## Составная модель с уточнением момента переключения
 
 При сборке PulseLib регистрируются четыре дополнительных класса из NPulseMidpoint.h. Проект CSNMMethods и русские описания классов находятся в Bin. Для [новых серий](Midpoint-RU.md) применяется тот же порядок раздельной сборки с NMSDK_EDUCATION_TEST=ON для экспериментов и OFF для штатных приложений. После расчёта режим OFF восстановлен. Проект прошёл проверку загрузки, расчёта и повторного сохранения с проверкой 31 типа объектов и 81 значения. Состав входных и выходных архивов MATLAB не меняется.
+
+## Классы с явной длиной дендритов
+
+В PulseLib добавлены NPNeuron1x4Dendrites и NPNeuron4x4Dendrites. Для Bin добавлены русские описания обоих классов. Шесть проверочных проектов лежат в [Results/DendritePresets](Results/DendritePresets). Имена legacy, explicit и vector обозначают соответственно прежнюю регистрацию, её экземпляр с явно заданным вектором и новую регистрацию. Сжатые файлы txt.gz содержат исходные отсчёты. В приложении открывается project.ini.
+
+В переменных $diag и $prod укажите полные пути к двум версиям консоли, в $gui — к редактору с включённой диагностикой. Для контрольного сопоставления прежних классов в истории Nmsdk требуется ревизия 8f2ff859df. Сценарий читает три таблицы посредством git show.
+
+```powershell
+$s='Scripts/Education/Comparison'
+$env:NM_CONSOLE=$diag
+python "$s/registry.py" .lab/check-registry
+python "$s/catalog.py"
+python "$s/dendrite_presets.py" .lab/check-dendrites export
+$env:NM_CONSOLE=$prod
+python "$s/dendrite_presets.py" .lab/check-dendrites
+python "$s/replay_legacy.py" .lab/check-old-projects
+$env:NM_CONSOLE=$gui
+python "$s/dendrite_presets.py" .lab/check-dendrite-gui gui
+```
+
+Отдельный режим диагностики экспортирует собранный экземпляр через UNet, штатная консоль выполняет расчёт и сохранение. Установщик не создавался.

@@ -49,8 +49,10 @@ NPLTZoneSynNeuronMembrane,,,,,,,,,registry only,
 NPLifeNeuron,,,,,,,,,source only,
 NPNeuron,NPulseNeuron,1,0,2,2,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator
 NPNeuron1x4,NPulseNeuron,1,0,1,1,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTZone PosGenerator NegGenerator
+NPNeuron1x4Dendrites,NPulseNeuron,1,3,4,4,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Dendrite1_3 Dendrite1_2 Dendrite1_1 Soma1 LTZone PosGenerator NegGenerator
 NPNeuron4x1,NPulseNeuron,1,0,9,9,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 LTMembrane LTZone PosGenerator NegGenerator LTZone2 PNeuronPosCGenerator PNeuronNegCGenerator PMembrane PMembrane2 PMembrane3 PMembrane4 PMembrane5 PMembrane6 PMembrane7
 NPNeuron4x4,NPulseNeuron,4,0,4,4,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Soma1 Soma2 Soma3 Soma4 LTZone PosGenerator NegGenerator
+NPNeuron4x4Dendrites,NPulseNeuron,4,12,16,16,NPulseLTZone,NPulseChannel,NPulseSynapse,Build,Dendrite1_3 Dendrite1_2 Dendrite1_1 Dendrite2_3 Dendrite2_2 Dendrite2_1 Dendrite3_3 Dendrite3_2 Dendrite3_1 Dendrite4_3 Dendrite4_2 Dendrite4_1 Soma1 Soma2 Soma3 Soma4 LTZone PosGenerator NegGenerator
 NPNeuronChannel,,,,,,,,,registry only,
 NPNeuronHebbLifeMembrane,,,,,,,,,source only,
 NPNeuronHebbMembrane,,,,,,,,,registry only,
