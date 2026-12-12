@@ -56,3 +56,35 @@ def validate_queue(queue,raw_source):
     need(len(pairs)==10 and all(set(p)=={'activity_plastic','activity_frozen'} and
          p['activity_plastic']==p['activity_frozen'] for p in pairs.values()),'paired_science_equal_except_plasticity')
     return dict(complete=True,cases=20,pairs=10,Native_executed=False,scientific_dispatch_admitted=False)
+
+
+def validate_runtime_science(row,source_raw,actual):
+    """Check a promoted case without granting runtime/resource authority.
+
+    Runtime admission legitimately adds physical execution keys and tickets.
+    Those fields require the separate capacity/ownership/runtime verifier.
+    All scientific fields, including exact binary64 and labels, stay equal.
+    """
+    source=validate_source(row,source_raw)
+    for field in ('id','factors','schedule','topology','training_binding',
+                  'calibration_declaration','source_evaluation_record'):
+        # Compare canonical JSON bytes: Python numeric equality would accept
+        # an integer in place of a float and would conflate signed zeros.
+        image=lambda value:json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+        need(image(actual[field])==image(source[field]),'runtime_science_unchanged_'+field)
+    need(actual['runtime_execution_allowed'] is True and
+         actual['independent_Test_available_to_training'] is False,'separate_runtime_role_without_Test')
+    return dict(complete=True,case_id=row['case_id'],scientific_fields_preserved=True,
+                runtime_authority_verified=False,resource_authority_verified=False,Native_executed=False)
+
+
+def read_activity_parent(root,row,source_raw,actual,output,*,parent_reader,original_store_root):
+    """Full numerical reader adapter; caller must verify sealed capture first."""
+    validate_runtime_science(row,source_raw,actual)
+    need(type(original_store_root) is str and bool(original_store_root),'explicit_preserved_original_store_root')
+    result=parent_reader.read_parent(root,actual,output,original_store_root=original_store_root)
+    need(result['complete'] is result['whole_TrainCal_data_semantics_read'] is True and
+         result['case_id']==row['case_id'] and result['models_executed'] is
+         result['independent_Test_performed'] is result['full_P8_accepted'] is False,
+         'whole_activity_TrainCal_without_unearned_Test')
+    return result
