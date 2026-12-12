@@ -44,18 +44,26 @@ def child(root, relative):
     return result
 
 
-def prepare(scope, data_root, input_root):
+def prepare(scope, data_root, input_root, *, validate_reader_execution=None):
     """Return exact packet plus non-admitting provenance, retaining negative Cal."""
     data_root=Path(data_root);input_root=Path(input_root)
     review=child(data_root,scope['review_relative'])
     proof=read(checked(review/'verification.json',scope['reader_proof']))
-    owner=read(checked(review/'owner.json',scope['reader_owner']))
+    owner_path=(child(data_root,scope['reader_owner_relative']) if 'reader_owner_relative' in scope
+                else review/'owner.json')
+    owner=read(checked(owner_path,scope['reader_owner']))
     need(owner['execution']=='completed' and owner['validity']=='valid' and owner['returncode']==0 and
         owner['all_processes_closed'] is True and owner['descendants_terminated'] is False,'natural_reader_closure')
     need(proof['producer_root']==scope['reader_root'] and proof['complete'] is proof['finished'] is
         proof['whole_TrainCal_semantics_read'] is proof['quantity_settled'] is True,'accepted_whole_TrainCal')
-    need(proof['models_executed'] is proof['Native_executed'] is proof['TrainCalTest_replayed'] is False,
-        'independent_reader_not_reexecution')
+    if validate_reader_execution is None:
+        need(proof['models_executed'] is proof['Native_executed'] is proof['TrainCalTest_replayed'] is False,
+            'independent_reader_not_reexecution')
+    else:
+        # Alternate reader schemas require an explicit caller-supplied audit
+        # of the pinned execution contract. Never infer absent flags or add
+        # invented fields to an existing scientific receipt.
+        need(validate_reader_execution(proof,scope) is True,'explicit_reader_execution_contract')
     checked(Path(proof['actual_reading']['path']),proof['actual_reading'])
     pointer_path=child(data_root,scope['pointer_relative'])
     need(Path(proof['pointer']['path']).resolve()==pointer_path.resolve(),'bound_pointer_path')
