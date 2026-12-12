@@ -1,0 +1,425 @@
+{
+  "job": "short20k-search-branch-f5-20261212-a1",
+  "sources": {
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-queue-20261212-a2\\closures\\short20k-search-branch-f5-20261212-a1.json": "ba55cd7f862859b74a94d305938d08a79ac59ef2c2e34bd78b96d38d2ea55bf1",
+    "\\\\10.245.1.15\\E\\Nmsdk-DendrTimeLearner-2-Data\\runs\\short20k-search-archive-bridge-20261212-a2\\short20k-search-branch-f5-20261212-a1.json": "ed98c0297c8481f921bb87b060e3db6e7b31142fdea2cfa453aa9e904addfaab",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\terminal.json": "26d97ad41c3890bbc14faf7e951ccfc8da09e767e5851b3ec4379a7bde7288cc",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\result.json": "2cd2e4e082d18b7e1f3bb99fdc7737f59cecc9950d1eeb1fc62cd8900f129f19",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\controls\\short20k-search-branch-f5-20261212-a1\\selected-condition.json": "630b5c50f0fd52466839543f4b67200b4b26291a182b24f47a6be6ae01f05543",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\controls\\short20k-search-branch-f5-20261212-a1\\train-job.json": "cec8033229430ecc24ffcaf0e595ab619ac45b21cdfa97c59478813422f6cbff",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\case\\independent-training.json": "bb66498226da760d5750c5321790219b39a44428657d0acdada402b1f895588f",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\case\\train-native\\execution.json": "de9a2007598798d9e6c9d993cad6ad9b958d0c58fbd2ce99f9db9c5b2a1365e4",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\case\\initial-preflight-process-closed.json": "33231747e4ab57d0a2a79612ba71ac0578251c6e60f0e4d3a5d872792e7aecf2",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\case\\train-process-closed.json": "f71ce35c79b897576aa555b2314ab957a10372ad15f42007e9aa35de9aa4a660",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\case\\cold-import-process-closed.json": "14d0bf333b653abf2ecb5c282606e47f6e75686ea81a6158dd09ec8231cb3bae",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\case\\fresh-final-process-closed.json": "d4b01b82fe5c274339d18cfefc865d7e091a8ed698ec3b5158d991eeee33d0e4",
+    "\\\\10.245.1.17\\disk4tb\\Nmsdk-DendrTimeLearner-2-Work\\readbacks\\short20k-search-branch-f5-20261212-a1\\case\\independent-final.json": "3bc4fdf4b94ca5020477b605f1ab105cbfd08b740288b9c6100c6909721af5f1"
+  },
+  "windows": 190,
+  "budget_charge": 190,
+  "status": "closed",
+  "archive_verified": true,
+  "training_detail": {
+    "training_windows": 130,
+    "samples": 3871818,
+    "source_initial_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+    "source_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+    "restored_epoch": 9,
+    "transcript_epoch": 8,
+    "transcript_revision": "83719de4cbd8718549f740e59e5cd24f4d722f46957a4ff6932519f09f51401a",
+    "restored_matches_initial": true,
+    "stages": {
+      "reference": {
+        "windows": 24,
+        "consumed_paths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "unconsumed_windows": 0
+      },
+      "search": {
+        "windows": 106,
+        "consumed_paths": [
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "unconsumed_windows": 4
+      }
+    },
+    "sequence": [
+      {
+        "stage": "reference",
+        "path": 1,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "reference",
+        "path": 2,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "reference",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "reference",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 4,
+        "consumed": true,
+        "measured": true,
+        "windows": 6,
+        "frames": 180006,
+        "geometry": "valid",
+        "evidence": null
+      },
+      {
+        "stage": "search",
+        "path": 3,
+        "consumed": false,
+        "measured": false,
+        "windows": 4,
+        "frames": 91692,
+        "geometry": null,
+        "evidence": "insufficient_evidence"
+      }
+    ],
+    "candidates_recomputed": 8
+  },
+  "training_windows": 130,
+  "fresh_windows": 60,
+  "outcome": "budget_exhausted",
+  "reason": "native_training_time_budget_exhausted",
+  "final_status": "completed_two_fresh_passes",
+  "condition": "short20k-ref-branch-ns-c25pf-d25",
+  "scores": {
+    "passes": [
+      {
+        "pass_number": 1,
+        "paths": [
+          {
+            "path": 1,
+            "reference": 0.05766583242236101,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -24.99999999999858,
+              -24.99999999999858
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 2,
+            "reference": 0.058961337829749105,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -21.049999999998903,
+              -21.049999999998903
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 3,
+            "reference": 0.057678683884599735,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -12.499999999995737,
+              -12.499999999995737
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 4,
+            "reference": 0.05766604126102959,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              0.0,
+              0.0
+            ],
+            "timing_ok": true
+          }
+        ],
+        "criteria": {
+          "F": false,
+          "F1": false,
+          "F5": false
+        }
+      },
+      {
+        "pass_number": 2,
+        "paths": [
+          {
+            "path": 1,
+            "reference": 0.05766583242236101,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -25.000000000005684,
+              -25.000000000005684
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 2,
+            "reference": 0.058961337829749105,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -21.050000000002456,
+              -21.050000000002456
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 3,
+            "reference": 0.057678683884599735,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              -12.500000000009948,
+              -12.500000000009948
+            ],
+            "timing_ok": false
+          },
+          {
+            "path": 4,
+            "reference": 0.05766604126102959,
+            "amplitude_error": 0.0,
+            "percent": 0.0,
+            "timing_ms": [
+              0.0,
+              0.0
+            ],
+            "timing_ok": true
+          }
+        ],
+        "criteria": {
+          "F": false,
+          "F1": false,
+          "F5": false
+        }
+      }
+    ],
+    "joint": {
+      "F": false,
+      "F1": false,
+      "F5": false
+    },
+    "sync_seconds": 0.0001
+  },
+  "initial_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+  "final_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+  "model_phase_seconds": 4674.413826741278,
+  "native_wall_seconds": {
+    "initial-preflight": 1.9274791246280074,
+    "train": 3965.3383478624746,
+    "cold-import": 151.1037991968915,
+    "fresh-final": 321.20747831556946
+  },
+  "case_start_unix": 1797109846.169491,
+  "archive_recorded_unix": 1797114611.066271
+}
