@@ -1,0 +1,101 @@
+{
+  "Native_calls": 0,
+  "all_original_bytes_verified": true,
+  "archive_bytes": 39761512,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_failed_recorded_case_complete_archive",
+  "new_runtime_admitted": false,
+  "primary_full_restore_verified": true,
+  "publication": {
+    "package_materialized": "/home/user/dendr-timelearner2/readbacks/recorded-case214-publication-20261212-a1/verified-restoration-package",
+    "packing": {
+      "bundle": "bundle/bundle.json",
+      "filesystem_links": {},
+      "kind": "timelearner_consolidated_regular_tree",
+      "link_policy": "explicit-internal-file-aliases-with-original-link-records-v1",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_expanded_bytes": 41895041,
+      "source_files_deleted": 0,
+      "source_namespace_unchanged": true,
+      "source_roots": {
+        "failed_case": "/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Work/readbacks/compressed-primary-gates-20261212-a1/cases/214"
+      },
+      "verification": {
+        "all_original_bytes_verified": true,
+        "archive_bytes": 39761512,
+        "expanded_bytes": 41895041,
+        "files": 36,
+        "kind": "timelearner_primary_tree_stream_verification",
+        "schema_version": 1,
+        "scientific_validity_inferred": false,
+        "unique_content_bytes": 41167444,
+        "unique_content_files": 28
+      }
+    },
+    "references": {
+      "bundle/bundle.json": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 6645,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/31/318b3fc139c4249836041e9ae4004dfd3448764204562168c1e505528177f29c",
+        "schema_version": 3,
+        "sha256": "318b3fc139c4249836041e9ae4004dfd3448764204562168c1e505528177f29c",
+        "study_id": "dendr-timelearner2"
+      },
+      "bundle/primary.tar.xz": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 39761512,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/4c/4c92e6241c419304062d995dfd599da35e732f6e8bb1438a68f38139812f420d",
+        "schema_version": 3,
+        "sha256": "4c92e6241c419304062d995dfd599da35e732f6e8bb1438a68f38139812f420d",
+        "study_id": "dendr-timelearner2"
+      },
+      "result.json": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 841,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/aa/aa25f4650761f735294dd83f10e75d0a69b83b0a1daaf315ffe29d249ab4e513",
+        "schema_version": 3,
+        "sha256": "aa25f4650761f735294dd83f10e75d0a69b83b0a1daaf315ffe29d249ab4e513",
+        "study_id": "dendr-timelearner2"
+      }
+    },
+    "restoration": {
+      "archive_members_verified": 36,
+      "archive_sha256": "4c92e6241c419304062d995dfd599da35e732f6e8bb1438a68f38139812f420d",
+      "compatibility": "retain-regular-glog-aliases-v1",
+      "directory_links_not_restored": 0,
+      "directory_links_restored": 0,
+      "external_materialized_bytes": 0,
+      "external_objects_materialized": 0,
+      "filesystem_links_restored": 0,
+      "kind": "timelearner_native_bundle_restoration",
+      "native_execution_attested": false,
+      "omitted_redundant_aliases": [],
+      "original_absolute_link_targets_translated": 0,
+      "original_link_records_preserved": false,
+      "retained_regular_files": 36,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "source_archive_modified": false
+    },
+    "source_files_deleted": 0
+  },
+  "replica_objects_verified": true,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "source_expanded_bytes": 41895041,
+  "source_files": 36,
+  "source_files_deleted": 0,
+  "terminal_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 3658,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/2f/2f2b9576c053d33970bd2e1dea845a8c931f9a16ab32cb459faaa8a8f88ca2ca",
+    "schema_version": 3,
+    "sha256": "2f2b9576c053d33970bd2e1dea845a8c931f9a16ab32cb459faaa8a8f88ca2ca",
+    "study_id": "dendr-timelearner2"
+  }
+}
