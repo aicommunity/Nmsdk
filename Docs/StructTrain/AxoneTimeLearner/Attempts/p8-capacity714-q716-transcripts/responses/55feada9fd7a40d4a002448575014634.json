@@ -1,0 +1,21 @@
+{
+  "Native_executed": false,
+  "active": false,
+  "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+  "claims_changed": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\serve-activity50-capacity714.py\", line 93, in worker\n    active=check_message(message,rows,pool)\n  File \"C:\\Projects\\nmsdk-axone-control\\serve-activity50-capacity714.py\", line 30, in check_message\n    support.need(message['attempt_id']==a['attempt_id'] and message['physical_execution_sha256']==a['physical_execution_sha256'] and\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        message['ticket_record']=={k:a['capacity_ticket'][k] for k in ('bytes','sha256')} and\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        message['configuration_record']=={k:a['runtime_case'][k] for k in ('bytes','sha256')},'exact_original_case_ticket_and_configuration')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer714-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_exact_original_case_ticket_and_configuration\n",
+  "kind": "axone_activity50_capacity_response",
+  "models_executed": false,
+  "new_reservations_created": false,
+  "producer_root": "b7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb",
+  "request_id": "55feada9fd7a40d4a002448575014634",
+  "request_record": {
+    "bytes": 2032,
+    "sha256": "6867c83a0aa6f43ec5b052aff90e23fbe8dd6eed0b22207ca2e3442d2ad9353d"
+  },
+  "schema_version": 1,
+  "service_ready_record": {
+    "bytes": 2399,
+    "sha256": "bd0a4eed5599d953ce31fac6c1e37829f002883d0aa539832fedece24a003314"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "new_reservations_allowed": false,
+  "primary_limits": {
+    "maximum_log_bytes": 67108864,
+    "guard_poll_seconds": 1.0,
+    "minimum_free_bytes": 68719476736,
+    "maximum_primary_bytes": 6442450944
+  },
+  "schema_version": 1,
+  "capacity_service_root": "b7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb",
+  "kind": "axone_P8_activity_peer_preclaim",
+  "first_claim_consumption_allowed": false,
+  "native_limits": {
+    "maximum_wall_seconds": 108000,
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16
+  },
+  "models_allowed": false,
+  "Native_allowed": false,
+  "limits": {
+    "maximum_wall_seconds": 600,
+    "memory_bytes": 1073741824,
+    "maximum_processes": 16
+  },
+  "automatic_retry_allowed": false,
+  "node": "MINIPC"
+}

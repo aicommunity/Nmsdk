@@ -1,0 +1,43 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "b7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer714/serve-activity50-capacity714.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_capacity_rpc.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_private_claim_ownership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py"
+      ],
+      "verified_selected_objects": 14,
+      "blobs": 7,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "dc3c4f43dca515b7ec32cdb40e8a83e80c1e635b",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/serve-activity50-capacity714.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity50-central712/verification.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity50-central712/owner.json"
+      ],
+      "verified_selected_objects": 16,
+      "blobs": 3,
+      "trees": 11,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

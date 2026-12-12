@@ -1,0 +1,80 @@
+{
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 58036,
+      "sha256": "cfd43e40f1b00ccbef4cd0d371ecea4375119a6cc8ceb23ff7a48feab665f676",
+      "finite_named_files": 7,
+      "descendant_trees": 5,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 24851,
+      "sha256": "88c76d49cfc09afe9468c026c11c586935b660c0b191832256d7fd5b5c18c3bd",
+      "finite_named_files": 3,
+      "descendant_trees": 11,
+      "objects": 16,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/serve-activity50-capacity714.json",
+  "kind": "axone_P8_peer714_source",
+  "schema_version": 1,
+  "bin_commit": "dc3c4f43dca515b7ec32cdb40e8a83e80c1e635b",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388
+    },
+    {
+      "name": "serve-activity50-capacity714.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer714/serve-activity50-capacity714.py",
+      "sha256": "ad68aad8f112e12177d35c425a8c06deea375b8a8b0df6c8a4d37ba266a90279",
+      "bytes": 7649
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882
+    },
+    {
+      "name": "p8_activity_capacity_rpc.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_capacity_rpc.py",
+      "sha256": "40b6dcc0c421226ce6704c2f96601e46c3be2785ea46ba72f7aa5b6e4a52d7a3",
+      "bytes": 3464
+    },
+    {
+      "name": "p8_private_claim_ownership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_private_claim_ownership.py",
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be",
+      "bytes": 3675
+    },
+    {
+      "name": "p8_peer_closed_transport.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "bytes": 6800
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\serve-activity50-capacity714.py",
+    "bytes": 7649,
+    "sha256": "ad68aad8f112e12177d35c425a8c06deea375b8a8b0df6c8a4d37ba266a90279"
+  },
+  "root_commit": "b7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb"
+}

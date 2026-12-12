@@ -70,3 +70,72 @@ reading с сохранением origin paths. Замена ticket, повто�
 остаётся действительным; это подготовка, а не завершённое обучение.
 
 Полная activity20 сейчас2running/18notstarted. ПолнаяP8/P7/цель открыты.
+
+## Fresh central capacity714 и peer adapter
+
+Прямой локальный DiskCapacity на .8 не подменяет central registry .15.
+Добавлен bounded file RPC: каждая qualification/dispatch-заявка получает
+новый nonce и точный SHA request; ответ связывает service Root, original
+case/ticket/configuration и фактическую reserved allocation. Timeout не
+вызывает resend, replacement ticket или повтор модели. Шлюз только читает
+два original691 allocations и проверяет отсутствие permanent claim.
+
+Actual714 Rootb7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb работает на.15:
+worker10348/creation134415187402969097,
+Job03a3660c-5b46-4b6a-b51f-40909e2d56d5,1GiB/16/90000с,
+максимум86400с ожидания/32requests. Preflight прошёл два настоящих central
+positive checks и шесть искажений; ready2399B/SHA
+bd0a4eed5599d953ce31fac6c1e37829f002883d0aa539832fedece24a003314.
+Live PID/FT проверен отдельно. Source/role/Job/startup snapshot сохранён в
+Attempts/p8-capacity714-startup и .15E Reviews/p8-capacity714-startup-01.
+
+Новый p8_activity_peer_execution.py не меняет прежний server15 executor.
+Научный validate_case переиспользуется без изменения. Полный original691
+admission, включая receiver и ticket, повторно сверяется с Git; canonical
+central references отображаются в Y:, scientific configuration bytes не
+переписываются. Native использует местные receiver/config/runtime copies.
+Fresh capacity RPC, actual owner/Job, SDK/runtime, input hashes и ресурсный
+guard проверяются до единственного central permanent claim.
+
+## Исходный startup отказ715 сохранён
+
+715 (Root9c97246a5d188eb95453903ab4deca63275077de) завершился task return1
+до PeerControl/bootstrap/OwnedWorker: guard импортировался до добавления SDK
+в sys.path, ModuleNotFoundError: Scripts. C output и D scratch отсутствовали;
+models/Native/claims/reserves не создавались. Owner receipt не фабрикуется:
+его нет, поскольку OwnedWorker ещё не был создан. Сохранены настоящий
+stderr429B, task-terminal, launcher/entry/source metadata в Root/Bin
+Attempts/p8-peer715-import-failure и .15E Reviews/p8-peer715-import-failure-01.
+Старый scope не редактировался и не перерегистрировался.
+
+## Реальная preclaim qualification716 на .8 принята
+
+Guard import перенесён после SDK namespace initialization в отдельный716.
+Actual Root46d3de45bc3762d6be193f209f05b4b04ea69baf /
+Bin1b3038ba36f55fb908cfb06d61b67670fe21747c, natural0/valid/allclosed/noforce
+42.73467289999826с; creation134415194722269929→exit134415195149381983,
+Jobc48f9b0c-5457-4c1d-b6cb-7d08878921cc. Оба реальных50activity случая
+дошли до границы permanent claim с actual User owner/Job, неизменными
+runtime/receiver/config bytes и supported gate. Оба получили свежие
+reserved replies714; две настоящие bad-ticket RPC отклонены сервером.
+После каждого случая original claim отсутствовал; Native не исполнялся.
+
+Exact peer executor9976B/SHAdc5ebaf598e30b2cc9a77c180cb66904ddb6ff48c21e8d8426c3c46366528a15,
+RPC3464B/SHA40b6dcc0c421226ce6704c2f96601e46c3be2785ea46ba72f7aa5b6e4a52d7a3,
+неизменённый original executor11102B/SHA21d07ff10c55585b0e40ee10ba9472803d35d36e2b19bdfcf93af3ef6a8c19ab.
+Qualification owner1GiB/16/600с не заменяет будущий production8GiB/32/118800с;
+actual Native gate execution ещё не квалифицирован этим metadata опытом.
+
+18compact metadata files716+inventory/attributes сохранены в Root/Bin
+Attempts/p8-peer716-qualified; исходный .8 C/control/p8-peer716-qualified-metadata-01
+скопирован на .15E Reviews/p8-peer716-qualified-metadata-01 с проверкой всех
+18hashes. Две положительные и две отрицательные wire request/response пары
+сохранены отдельно: Attempts/p8-capacity714-q716-transcripts, .15E Reviews/
+p8-capacity714-q716-transcripts-01. Scientific receiver copies остаются на .8D,
+тяжёлые данные в Git не добавлены.
+
+Следующее: отдельный явно MINIPC peer archive profile (нынешний activity
+archive contract поддерживает только AQUA3060), его metadata/dispatch
+qualification и bounded production wrapper для этой пары. До этого
+scientific_dispatch_admitted=false; новые50Native не запускаются.
+Полная activity20 остаётся2running/18notstarted; полнаяP8/P7/цель открыты.
