@@ -1,0 +1,62 @@
+{
+  "root_commit": "83ca1f925adb16eeeb50975d5b1944bd0e7bfd80",
+  "kind": "axone_P8_peer759_source",
+  "bin_commit": "f68e41f6418e2aa577baf9a653284fe07046a568",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/prepare-leaf-admission759.json",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 55564,
+      "sha256": "8b9e4faa68aecb44dbda872fae290f65652f7cf5207de042d78892c25fb5abf3",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 32460,
+      "sha256": "c5a8c9cd57a98f3cfaa06cf8a135b76b97269bc6b8b2be6a0874d54f73bdc30d",
+      "finite_named_files": 7,
+      "descendant_trees": 13,
+      "objects": 22,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "schema_version": 1,
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-leaf-admission759.py",
+    "sha256": "588a99782e5614fcb66dc51d5b7fabdf8e39088bab1717d6af357eca0ad18725",
+    "bytes": 11318
+  },
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388
+    },
+    {
+      "name": "prepare-leaf-admission759.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer759/prepare-leaf-admission759.py",
+      "sha256": "588a99782e5614fcb66dc51d5b7fabdf8e39088bab1717d6af357eca0ad18725",
+      "bytes": 11318
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882
+    }
+  ]
+}

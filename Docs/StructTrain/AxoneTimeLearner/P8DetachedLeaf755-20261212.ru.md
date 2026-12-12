@@ -154,3 +154,25 @@ exit134415419413067653, JobLocal\AxoneWorker-9bebfca3-3c72-4c3d-89c9-695cbe87f52
 реестре. Service IDs сразу lowercase. Claims не потребляются; после этого
 конфиги требуется опубликовать вBin/Configs и проверить перед отдельным760.
 НаучныйD4ещё не запускался, initial/baseline equivalence не заявлена.
+
+## Конечный допуск759 создан
+
+Actual759 sourceRoot83ca1f925adb16eeeb50975d5b1944bd0e7bfd80,
+Binf68e41f6418e2aa577baf9a653284fe07046a568, creation134415427919166010 →
+exit134415428113542090, JobLocal\AxoneWorker-b45ccab7-91db-472d-9f74-bc213a0e47fb,
+natural0/valid/allclosed/noforce19.488005с. Проверены758runtime и все
+753inputs; созданы8input roles и один1GiB ticket. Claim пока отсутствует.
+
+Physical SHA6da9765da02ae81b2507424e951c953fbaa549d0830825074c260586c532406f;
+config7595B/4d5953a94b586e24d2c02609751e1c141304b96f55710f184c36fa151bb6a2d9;
+control791B/0acf9cabe2471b0ba07afa31f77c169bad141b31e07be8a6afff7b9d8430c0b3.
+Ticket781B/c77cb6e2fa5968fc4144bcc76f52cca04e791038e1450413758e06d92d0f1bbb.
+Exact config/control публикуются вBin/Configs/P8/conduction-diagnostics-v1.
+15technical files+inventory+attributes — Attempts/p8-admission759 обоихGit.
+
+760 — отдельный однократный runner: полныйGit readback/физическая identity/
+тот же ticket/ресурсный preflight перед первымclaim. Новый claimnamespace
+P8DetachedLeafDiagnostics; исходные600/601/741не используются повторно.
+RuntimeC1без изменения DLL/INI, Native2GiB16/3600s, outer4GiB32/5400s,
+primary<=512MiB. Подтверждение gate не заменяет независимое чтениеA450015
+скаляров, явный статусB и полный архив/quantity. 760ещё не зарегистрирован.
