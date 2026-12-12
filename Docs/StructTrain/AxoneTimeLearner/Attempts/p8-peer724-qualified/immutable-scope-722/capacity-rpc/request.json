@@ -1,0 +1,52 @@
+{
+  "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-plastic-01",
+  "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+  "configuration_record": {
+    "bytes": 40014,
+    "sha256": "6f2c1d22d76bf2732c31429d196d09816b2953531fad489243dc1c38ec19c56c"
+  },
+  "execution_node": "MINIPC",
+  "kind": "axone_activity50_capacity_request",
+  "physical_execution_sha256": "47f6ac7eaaf7b31c8642b667b08440fd967c343df22319b64e99d97694a7ff58",
+  "request_id": "e09133a6c29442bea0bd350cfb9b57a8",
+  "requester": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134415213632838371",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134415213632838371",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "job_name": "Local\\AxoneWorker-2ecf2749-819c-40a8-a07c-949095f94e34",
+      "pid": 12180,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 261,
+      "path": "D:\\Nmsdk-AxoneTimeLearner-Activity691\\production722\\p8-activity691-n8-span50-r01-uniform-activity-plastic-01\\owned-job\\owned-process.json",
+      "sha256": "a399d51c546a616b6f4a2abc68dc59feb6e9294d3026f6f0b5e606cb0adfb1d8"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 32,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 220037120
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 771,
+      "path": "D:\\Nmsdk-AxoneTimeLearner-Activity691\\production722\\p8-activity691-n8-span50-r01-uniform-activity-plastic-01\\owned-job\\request.json",
+      "sha256": "5f133a0810a5f25a317e048a45260578c9e13dab290be0b12b5df92566bfd331"
+    },
+    "schema_version": 1
+  },
+  "role": "dispatch",
+  "schema_version": 1,
+  "ticket_record": {
+    "bytes": 788,
+    "sha256": "751f63781e252199b43549dbf07512e9eccefd94786fd37662f3a6b7dcda1aa0"
+  }
+}
