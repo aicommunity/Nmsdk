@@ -6,6 +6,9 @@ from campaign import root,exe,table
 import historical,legacy_networks,n01
 
 def configure(d,key):
+    if key=='CSNMMethods':
+        from midpoint_gui import make
+        return make(d)
     if key=='N01Branch':
         b=json.loads(n01.spec.read_text())['batches'][0]
         b['group']=key
@@ -154,7 +157,9 @@ def selected(file):
             'FeedbackResistance','FeedbackGain','FeedbackCoefficient','FeedbackResistance','SynapseResistance',
             'Capacity','TimeConstant','UseSpikeStabilizer','Delay','PatternDuration','PatternFrequency','UsePatternOutput',
             'Ns','Nd','Nsyn','UseLTZIntegtation','UseGeneratorInertia','GeneratorTimeConstant']
-    if file.parent.name in ['N01Branch','N02Tree','N02Rate']:
+    if file.parent.name=='CSNMMethods':
+        fields+=['UpstreamSegment','Amplitude','Resistance','SecretionTC','DissociationTC','ZeroInitialChannels']
+    if file.parent.name in ['N01Branch','N02Tree','N02Rate','CSNMMethods']:
         fields+=['ModelVariant','StructureBuildMode','Frequency','PositiveRestPotential','NegativeRestPotential']
     result={}
     for e in model.iter():
@@ -178,7 +183,13 @@ def capture(base,key):
                       for e in model.find('Links') for v in e.findall('Connector'))
     edges=wiring()
     def compare(stage):
-        if key in ('N02Tree','N02Rate'):assert wiring()==edges,(key,stage,'links')
+        if key in ('N02Tree','N02Rate','CSNMMethods'):assert wiring()==edges,(key,stage,'links')
+        if key=='CSNMMethods':
+            tree=read(d/'Model_00.xml')
+            old=read(dest/'Model_00.xml')
+            def types(doc):
+                return sorted((e.getroottree().getpath(e),e.get('Class')) for e in doc.iter() if e.get('Class'))
+            assert types(tree)==types(old),(stage,'component classes')
         current=selected(d/'Model_00.xml')
         for path,v in src.items():
             if key=='N02Rate' and stage=='console1' and path.endswith('/PGenerator/Parameters/Frequency'):

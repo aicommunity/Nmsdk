@@ -39,13 +39,13 @@ def window(ev):
     return ev[(ev>=-1.e-8)&(ev<=100+1.e-8)]
 def subtract(x,y):
     return x-y if x is not None and y is not None else None
-def process(run,measure,pairs,graphs,trace_group="Traces"):
+def process(run,measure,pairs,graphs,trace_group="Traces",cpp_hz=None):
     derived=run.mode=='B_matrix'
     units=json.loads(spec.read_text())
     cases={(i['group'],c['id']):c for i in units['batches'] for c in i['cases']}
-    hz=run.hz or 32000
+    hz=cpp_hz or run.hz or 32000
     for group,case,name,port,source,variant in mapping(derived):
-        if trace_group=='ZeroStart' and variant!='paper':continue
+        if (trace_group=='ZeroStart' or cpp_hz) and variant!='paper':continue
         c=cases[group,case]
         ts,pulse=run.read(source)
         front=events(ts,pulse)[0]
@@ -89,7 +89,11 @@ def process(run,measure,pairs,graphs,trace_group="Traces"):
         obs=np.interp(clock[cut],t,u)
         for impl,col in [('PulseLib',3),('NArticleNeuron',5)]:
             if col==3:
-                ce=events(clock,data[:,4])
+                if data.shape[1]==10 and case!='IaF' and trace_group in ('Midpoint/S3','Midpoint/S4'):
+                    on=data[:,8]>=0
+                    ce=clock[on]+1000*(data[on,8]-1/hz)
+                else:
+                    ce=events(clock,data[:,4])
             else:
                 fired=data[:,6]>0
                 ce=clock[fired]+1000*(data[fired,7]-1/hz)
