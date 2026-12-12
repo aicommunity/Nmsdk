@@ -1,3 +1,7 @@
+## Обновление712/713: исходная activity50-пара проверена для .8 без Native
+
+Central712 на.15 natural0 подтвердил два original691reserved tickets/claims absent и exact pair physics/inputs,6faults rejected. Actual User713 на.8 natural0 проверил Y read/write, mapped tickets/receiver, c1local runtime/fixture и ресурсы:26.56GB RAM/483.60GB D free. Новых моделей/Native/claims/reserves нет; raw snapshots в Attempts/p8-activity50-central712 и p8-activity50-inspection713, последний консолидирован на.15E. Существующий executor server15-specific: нужен отдельный квалифицированный peer I/O adapter/producer/archive/reader; запуск напрямую запрещён контрактом, scientific_dispatch_admitted=false. Activity20 остаётся2running/18notstarted. См.P8Activity50PeerPreparation-20261212.ru.md. ПолнаяP8/P7/цель открыты.
+
 ## Обновление711: полный frozen480 reader работает и ждёт710
 
 Actual711Root9a12f60d16a9bbb9d06019dd4dccf42cdcdfa818, worker5652/FT134415174546095777/Jobfcb74758-1e34-4848-856a-87a4f931e1ff на.15 подтверждён живым. Preflight загрузил25exact646modules/55qualified tests, current fullEvaluation module и exact710source/Job binding.4GiB16/219600s; после natural710closure — independent original705quantity/seal/archive, exact480inputs/freeze и full266windows/nativeframes/dense/store/cold reading. Native/TrainCalTest/claims/tickets не создаются. Raw Attempts/p8-reader711-startup. Численный результат ещё отсутствует. См.P8Span480FrozenPreparation704-20261212.ru.md. ПолнаяP8/P7/цель открыты.
