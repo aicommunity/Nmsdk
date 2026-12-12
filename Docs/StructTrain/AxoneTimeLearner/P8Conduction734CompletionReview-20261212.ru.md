@@ -138,3 +138,23 @@ creation134415284630381839, exit134415284839412030. Причина — загл�
 после генерации требует побитово прежний diagnostic-control и ту же физическую
 identity. Исходная физиологическая постановка, inputs и first-reference
 окно не меняются. Тело740 пока не запускалось; научные процессы неизменны.
+
+## Принятый741; первое окно740
+
+741 завершился natural0/valid/allclosed/noforce за23.7017s, worker5620,
+creation134415287075579592, exit134415287311853081. Новый1GiB ticket807B/
+0ec8a79f9d9dda61051beed560e02d58bd487254ece811bb38001bd79f82adc3,
+physical identity e87144a88974de52b9f8ccd2d683ece5e587c65d4a780f9bfb20d5d6005d4197.
+18raw files22806B сохранены отдельно и опубликованы как p8-admission741.
+Generated inputs5835B/d6a927ba1b96cd932c93a25c6716e7afa3b1a7037ae6cf246dbc8d50b0c37183
+и control599B/686735a5f4330bdeaf9a8ef780a1657c66b356f39438fcf8361a23c485811251
+копируются без преобразований в Bin/Configs/P8/conduction-diagnostics-v1.
+
+740 перед первым claim повторно читает точные Git-configs и raw741, runtime,
+источники, исходный билет и свободные ресурсы. Один Native2GiB16/3600s,
+outer4GiB32/5400s, primary512MiB/log64MiB, один новый D1 claim. Исполняется
+только CapturingReferences/input0/30001ticks с пассивными reads каждого
+существующего segment/delay. Изменения задержек, Cal/Test и fullTrain не
+допускаются. Закрытое исполнение, архив, учёт того же билета и полный
+независимый bitcomparison450015scalars ещё обязательны. До Stage и реального
+исполнения740 — только опубликованный исходник.
