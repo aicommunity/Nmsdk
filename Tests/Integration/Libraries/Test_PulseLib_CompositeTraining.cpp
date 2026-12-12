@@ -1481,6 +1481,38 @@ template<class Owner,bool C0=false> void PortablePackageRoundtrip(bool warm) {
     SavePortableBoundary(f,NativeCompositeFixture<Owner>::branch?(C0?"package5-branch-C0-warm":"package5-branch-warm"):
         (C0?"package5-classic-C0-warm":"package5-classic-warm"),result);
 }
+template<class Owner> void SaveEditedStoppedDiagnostics(const NativeCompositeFixture<Owner>& f) {
+    const auto& service=f.owner->NativeTrainingController();const auto& p=service.Plan().protocol;QJsonArray records;
+    for(const auto& r:service.CompositeMeasurements()) {
+        QJsonObject diagnostic{{"group_id",QString::fromStdString(r.groupId)},{"purpose",int(r.purpose)},
+            {"group_state",int(r.groupState)},{"consumed",r.consumed},{"raw_trials",double(r.rawTrials.size())},
+            {"packets",double(r.group.packets.size())},{"stored_proof",QString::fromStdString(r.semanticProofId)}};
+        try {
+            NativeDeclaredWindowBasinSpecification spec;spec.groupId=r.groupId;spec.inputId=p.inputs.at(r.logical.inputIndex).id;
+            spec.assignedInput=r.logical.inputIndex;spec.channel=p.routing==ProbeRouting::ClassicBurst?r.logical.inputIndex:0;
+            const auto& window=p.compositeMeasurement->inputWindows.at(r.logical.inputIndex);
+            spec.windowBeginOffset=window.beginOffset;spec.windowEndOffset=window.endOffset;
+            const auto fresh=SelectNativeDeclaredWindowBasinMaximum(spec,p.compositeMeasurement->geometryPolicy,r.group);
+            diagnostic["fresh_selection"]=EncodeNativeCompositeSelection(fresh);
+            diagnostic["stored_selection"]=r.selection?QJsonValue(EncodeNativeCompositeSelection(*r.selection)):QJsonValue(QJsonValue::Null);
+        } catch(const std::exception& e){diagnostic["selection_error"]=e.what();}
+        if(!r.semanticProofId.empty())try {
+            diagnostic["recomputed_proof"]=QString::fromStdString(CompositeTrainingSemanticProofId(p,r));
+        } catch(const std::exception& e){diagnostic["proof_error"]=e.what();}
+        try {
+            MatchedOmissionPrimary primary;std::vector<QString> paths;
+            for(std::size_t i=0;i<r.rawTrials.size();++i) {
+                const auto path=QString("growth-diagnostic/trial-%1.csv").arg(qulonglong(i));
+                paths.push_back(path);primary.emplace(path,EncodeCompositeRawPrimary(r.rawTrials[i]));
+            }
+            (void)EncodeMatchedOmissionEvidence(r.group,paths,primary);diagnostic["native_closure_valid"]=true;
+        } catch(const std::exception& e){diagnostic["native_closure_valid"]=false;diagnostic["native_closure_error"]=e.what();}
+        records.append(diagnostic);
+    }
+    SavePortableObject("package5-growth-diagnostic","stopped-records.json",QJsonObject{
+        {"reason",QString::fromStdString(service.Reason())},{"records",records},
+        {"protocol",EncodeVerificationProtocol(p)},{"actual_first_length",f.owner->ReadNativeParameters().front().length}});
+}
 template<class Owner> const QJsonObject& ActualEditedStoppedPackage() {
     static QJsonObject package;if(package.isEmpty()) {
         NativeCompositeFixture<Owner> f(2000,false,64,false,true);ConfigurePortableCold(f,false,true);f.owner->IsNeedToTrain=true;
@@ -1495,6 +1527,7 @@ template<class Owner> const QJsonObject& ActualEditedStoppedPackage() {
         }
         Require(edited,"owned_search_did_not_reach_declared_growth_control");
         Require(f.owner->NativeTrainingController().State()==NativeTrainingState::Finished,"edited_package_not_stopped");
+        SaveEditedStoppedDiagnostics(f);
         package=f.owner->ExportNativeLearnedState(CompositePackageImplementation);
         SavePortableBoundary(f,NativeCompositeFixture<Owner>::branch?"package5-branch-edited-stopped":"package5-classic-edited-stopped",package);
     }return package;
