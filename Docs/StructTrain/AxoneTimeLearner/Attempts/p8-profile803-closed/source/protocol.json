@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_profile803",
+  "node": "AQUA3060",
+  "Native_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "new_tickets_allowed": false,
+  "limits": {
+    "memory_bytes": 1073741824,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 600
+  },
+  "manifest_sha256": "5ca306962f402e7e959243a054835e871cd90f7e2e276dbc6b07b15918b871c5",
+  "files": [
+    "CMakeCache.txt",
+    "build.ninja",
+    "CMakeFiles/rules.ninja"
+  ],
+  "base": [
+    "754f2aca1deabb2a907a84a7da9ff155c83268f5a82e0c39f6d489da3a0e0ec9",
+    "b07ed794abd32cc1f11b1476689e5076074c99c7ac096ade5c50a008253d8d8b",
+    "feb5b8795e57929bbd9b93d546db22e302e545e2e8fd08c42f061bb259dc5abe"
+  ],
+  "current": [
+    "909c8c0253a78bbf01272ec30db5b7e64d85d2452bbaeefddd984e47fa1494c8",
+    "d5a4a1ef6204c3aced0caeabfa2d61686637c4de84f5f9966b3cdfe99ca9c60b",
+    "1365ecf04ab18b06274dd87299f178ccd63326df590f19fd471ab89a760b6de3"
+  ],
+  "added": [
+    "AxoneArborEvaluationDecoder",
+    "AxoneArborIndependentEvaluation",
+    "AxoneArborObservationStore",
+    "AxoneArborThresholdCalibration",
+    "Test_PulseLib_AxoneP8LeafReplay",
+    "Test_PulseLib_AxoneP8ScientificEvaluation",
+    "Test_PulseLib_AxoneP8ScientificTrainCal"
+  ],
+  "bool_deltas": {
+    "VCPKG_MANIFEST_INSTALL": [
+      "ON",
+      "OFF"
+    ],
+    "VCPKG_PREFER_HOST_TOOLS": [
+      "ON",
+      null
+    ],
+    "VCPKG_USE_HOST_TOOLS": [
+      "OFF",
+      "ON"
+    ],
+    "VCPKG_USE_LEGACY_APPLOCAL": [
+      "OFF",
+      null
+    ]
+  }
+}
