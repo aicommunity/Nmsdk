@@ -128,6 +128,11 @@ def terminal(attempt, role):
             spec=importlib.util.spec_from_file_location('rewired_P8_case_archive',Path(__file__).with_name('p8_rewired_case_archive.py'))
             contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
             return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_passive_conduction_D1_negative_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('negative_D1_conduction_archive',Path(__file__).with_name('p8_conduction_negative_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
         if document.get('kind') == 'axone_P8_passive_conduction_D1_case':
             import importlib.util
             spec=importlib.util.spec_from_file_location('passive_D1_conduction_archive',Path(__file__).with_name('p8_conduction_diagnostic_archive.py'))
