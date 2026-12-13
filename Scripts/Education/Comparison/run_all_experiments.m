@@ -40,6 +40,9 @@ if nargin==0
     export_runs(fullfile(base,'newhalf'));
     run_all_experiments([],fullfile(base,'n05precision'),'MN_Renshow_system','^B_(50(_open)?|T345_open|T350_open)_long$',0,false,'1e-9');
     export_runs(fullfile(base,'n05precision'));
+    run_all_experiments([],fullfile(base,'n05tol11'),'MN_Renshow_system','^B_T350_open_long$',0,false,'1e-11');
+    export_runs(fullfile(base,'n05tol11'));
+    open_mat_edges(fullfile(base,'n05tol11'),fullfile(base,'open35-bits.csv'));
     export_runs(fullfile(base,'newlong'));
     export_runs(fullfile(base,'n05fine'));
     export_runs(fullfile(base,'n05tol'));
@@ -56,7 +59,7 @@ if nargin<4, selectMode='.*'; end
 if nargin<5, selectRates=[]; end
 if nargin<6, historical=false; end
 if nargin<7, relTol='1e-7'; end
-assert(any(strcmp(relTol,{'1e-7','1e-9'})));
+assert(any(strcmp(relTol,{'1e-7','1e-9','1e-11'})));
 if nargin<2 || isempty(dest), dest=fullfile(sdk,'.lab',['simulink-' datestr(now,'yyyymmdd-HHMMSS')]); end
 assert(~isfolder(dest),'Output folder already exists');
 assert(license('test','Simulink') && isfile(fullfile(source,'NeuroModelerLibrary.mdl')));

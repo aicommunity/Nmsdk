@@ -2,8 +2,9 @@
 from nested_arrays import rows,write,Path,sys,Counter,hashlib
 import recheck
 
-def verify(base,cable=False):
-    key='Cable-' if cable else 'Array-'
+def verify(base,cable=False,ini=False):
+    assert not (cable and ini)
+    key='Ini-' if ini else 'Cable-' if cable else 'Array-'
     old=rows('Configuration-Decisions')
     def compare(name,header,values):
         if name=='Configuration-Decisions':
@@ -29,6 +30,9 @@ def verify(base,cable=False):
     if cable:
         assert rows('Cable-Scalar-Delta')==rows('Array-Scalar-Delta')
         assert [r['project'].split('\\')[-1] for r in rows('Cable-Full-Profile') if r['invalid_cable_grids']]==['CableNeuronMulti_Lengths','CableNeuronParametersTest']
+    if ini:
+        for suffix in ['Scalar-Delta','Full-Profile','Nonfinite-Profile']:
+            assert rows('Ini-'+suffix)==rows('Cable-'+suffix),suffix
     print('Console:',hashlib.sha256(recheck.exe.read_bytes()).hexdigest())
 
-if __name__=='__main__':verify(Path(sys.argv[-1]).resolve(),'--cable' in sys.argv)
+if __name__=='__main__':verify(Path(sys.argv[-1]).resolve(),'--cable' in sys.argv,'--ini' in sys.argv)

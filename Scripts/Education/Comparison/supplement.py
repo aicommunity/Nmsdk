@@ -30,15 +30,32 @@ def write(parent,target):
         for f in sources:z.write(f,f.as_posix())
     with zipfile.ZipFile(target/'Source-delta.zip') as z:
         assert all(z.read(f.as_posix())==f.read_bytes() for f in sources)
+    if any(f.name=='Ini-RU.md' for f in changes):
+        # Only the small audited header snapshots and test translation units.
+        local=Path('.lab')
+        inputs=list((local/'ini-history').glob('*/UIniFile.h'))
+        for ext in ['*.cpp','*.h']:
+            inputs.extend(p for p in (local/'vec-audit').glob(ext) if p.stem!='candidate')
+        assert len(inputs)==12
+        with zipfile.ZipFile(target/'History-Cases.zip','x',zipfile.ZIP_DEFLATED) as z:
+            for p in inputs:z.write(p,p.relative_to(local).as_posix())
+        with zipfile.ZipFile(target/'History-Cases.zip') as z:
+            assert all(z.read(p.relative_to(local).as_posix())==p.read_bytes() for p in inputs)
     with zipfile.ZipFile(target/'Reports-delta.zip','x',zipfile.ZIP_DEFLATED) as z:
         for f in changes:z.write(f,f.relative_to('Docs/Audit').as_posix())
     with zipfile.ZipFile(target/'Reports-delta.zip') as z:
         assert all(z.read(f.relative_to('Docs/Audit').as_posix())==f.read_bytes() for f in changes)
-    reading=[p for p in changes if p.name.startswith('Cable-')]
+    reading=[p for p in changes if p.name.startswith(('Cable-','Ini-','Vector-','Build-References','Context-Links'))]
     reading.append(Path('Docs/Audit/Branch-History/Array-Full-Profile.csv'))
+    reading.extend(p for p in changes if p.name in ('Build-and-Package-RU.md','Compatibility.csv','Comparison-Index.csv','Plan-Status-RU.md'))
+    for src in ('Results/N01-Nonlinear/Comparison.csv','Results/N01-Nonlinear/Comparison-Tight.csv',
+                'Results/Inertia/Comparison.csv','Results/Midpoint/Comparison.csv'):
+        reading.append(Path('Docs/Audit/Neuron-Models-Comparison')/src)
     coupled=Path('Docs/Audit/Neuron-Models-Comparison/Results/2015/Frame/Coupled')
     reading.extend(p for p in changes if p.parent==coupled or p.name=='N05-Coupled.svg')
-    reading.extend(p for p in changes if p.name.startswith(('Conductance-','Precision-')))
+    reading.extend(p for p in changes if p.name.startswith(('Conductance-','Precision-','Open35-','Archive-Index')))
+    reading.extend(p for p in changes if p.parent in (coupled/'Open35',coupled.parent/'NativeEdges') or p.name in ('N05-Open35.svg','N05-Precision.svg','N05-NativeReturn.svg'))
+    reading.extend(p for p in changes if p.name.startswith('N05Edges-') and p.suffix=='.png')
     for f in dict.fromkeys(reading):
         dest=target/f.relative_to('Docs/Audit')
         dest.parent.mkdir(exist_ok=True,parents=True)
@@ -93,6 +110,15 @@ def write(parent,target):
                     z.write(f/(hz+'-'+flag+'-2')/key,target_dir+key)
         with zipfile.ZipFile(target/'UNet-precision.zip') as z:assert z.testzip() is None
         lines.append('UNet-precision.zip содержит 12 настроек пар нейронов, исходные проекты второго запуска и проверенные численные массивы первого запуска. Имена каталогов содержат частоту и флаг уточнения проводимости.')
+    if (coupled/'Open35/README-RU.md') in reading:
+        from open_bundle import extend
+        extend(target,Path('Docs/Audit/Neuron-Models-Comparison'))
+        from matlab_archive import index
+        index(parent,target)
+        lines.append('В [указателе сравнений](Neuron-Models-Comparison/Comparison-Index.csv) приведены отдельные итоги по частотам и методам расчёта. Номера строк относятся к таблицам из столбца table относительно каталога Neuron-Models-Comparison. Первая строка содержит заголовки. [Настройки моделей](Neuron-Models-Comparison/Compatibility.csv).')
+        lines.append('В [сопоставлении стандартного потока C++](Branch-History/Vector-RU.md) использованы исходные тесты из параллельной ветки. Для повторения без базы истории распакуйте History-Cases.zip в чистый каталог .lab в копии Nmsdk. Этапы извлечения заголовков ini_history.py --prepare и vector_audit.py при этом пропускаются. В конце теста INI вызовите ini_history.py .lab/ini-history --results-only.')
+        lines.append('Архив UNet-iterations.zip содержит все проходы проверки возврата без задержки. Перед открытием извлечённой копии используйте native_iteration.py --relocate по инструкции в [описании сборки](Neuron-Models-Comparison/Build-and-Package-RU.md). [История чтения INI](Branch-History/Ini-RU.md).')
+        lines.insert(1,'[Опыты при периоде 35 мс](Neuron-Models-Comparison/Results/2015/Frame/Coupled/Open35/README-RU.md) и [новый синапс PulseLib](Neuron-Models-Comparison/Results/2015/Frame/NativeEdges/README-RU.md) дополняют предшествующие измерения. В Simulink-open35.zip включены оба запуска с допуском 10⁻¹¹. В Open35.zip сохранены исходные ряды расчётных клеток, в UNet-edges.zip проекты, сигналы и повторные сохранения.')
     (target/'README-RU.md').write_text('\n\n'.join(lines)+'\n',encoding='utf8')
     manifest=target/'SHA256SUMS.txt'
     with manifest.open('x',encoding='utf8') as stream:

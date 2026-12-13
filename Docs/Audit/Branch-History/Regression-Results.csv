@@ -328,3 +328,20 @@ Rdk,2adf4441ae,Matrix node and direct property update,pass,14/14
 Article,2adf4441ae,Standalone checks,pass,50/50
 Original2022,2adf4441ae,Nine projects,pass,36/36
 ContinuousZone,2adf4441ae,Seven models three cycles,pass,21/21
+PulseLib,3e4d39b1c7,SynapseInterval and independent quadrature,pass,2700 valid and 8 invalid inputs
+PulseLib,3e4d39b1c7,NPulseSynapseEdges repeats,pass,22/22 paired runs including unchanged unconnected mode
+PulseLib,3e4d39b1c7,Switch offsets on both directions,pass,128000 conductances in 8 recordings including 3 reloads per profile
+Bin,2a5d7cadf2,N05Edges project,pass,228 settings and links across 3 saves plus GUI save and reopen
+Rdk,35c7ff9753,Matrix and UProperty with production build,pass,14/14
+Article2022,3e4d39b1c7,Independent kernel,pass,50/50
+Original2022,3e4d39b1c7,Nine retained projects,pass,36/36
+ContinuousZone,3e4d39b1c7,Seven models three cycles,pass,21/21
+Rdk,bad035d3a1,INI four historical stages and additional checks,pass,19/19 final vs 6/8 before and 2/8 parallel and current
+Rdk,f5e8afa965,MVector stream with public Rdk header,pass,12/12 after 7/8 in b34223ef11 and C2039 in two earlier snapshots
+Rdk,f5e8afa965,MDMatrix historical resize tests from a654b81d10,pass,10/10
+Rdk,f5e8afa965,Production build of UProperty and MatrixNodeTextFormat,pass,14/14
+Bin,f5e8afa965,Recheck saved project copies against cable audit,pass,76/76 identical profiles with same five invalid grids in two projects
+Original2022,f5e8afa965,Production console original 2022 projects,pass,36/36
+ContinuousZone,f5e8afa965,Production console seven models in three cycles,pass,21/21
+N05Edges,f5e8afa965,Return level and two switching times after relocation and three saves,pass,16/16 all 31 arrays and text after column ordering
+N05Edges,f5e8afa965,GUI save and reopen,pass,228 settings and three identical screenshots

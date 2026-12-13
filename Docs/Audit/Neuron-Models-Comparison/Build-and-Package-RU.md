@@ -410,3 +410,64 @@ python -c "import sys; sys.path.insert(0,'Scripts/Education/Comparison'); from f
 Для наблюдения параметров укажите в NM_CONSOLE путь к консоли с NMSDK_EDUCATION_TEST=ON. Сначала выполните cut_lifecycle.py с новым каталогом, затем catalog.py. Для проверки связанных проектов передайте cut_unet.py новый каталог и $rec. Сценарий переоткрывает сохранённые копии проектов. Режим обмена фронтами из CoupledCells.cpp действует только в исследовательском расчёте. В редакторе доступны собственное уточнение переходов проводимости каждой клетки и выход моментов переключения.
 
 В дополнении по N05 используются PulseLib 2adf4441ae, Bin 28d997ada6 и Rdk 35c7ff9753. Состав приложений не изменился. При подготовке комплекта следует включить обновлённые классы библиотеки и четыре описания из Bin/ClDesc/PulseLibrary/ru-RU. Для supplement.py архив копий проверенных проектов ожидается в каталоге .lab/cut-unet. Установщик не выпускался.
+
+## N05. Время передачи импульсов и точность записи
+
+Обновлены PulseLib 3e4d39b1c7 и Bin 2a5d7cadf2 на ветках work/nm-education. При упаковке включите NPulseSynapseEdges.xml из ClDesc/PulseLibrary/ru-RU и проект Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Edges. Версия Rdk сохранена. Обычная и исследовательская сборки используют один и тот же алгоритм синапса. В исследовательской сборке дополнительно доступна запись внутренних состояний.
+
+В MATLAB из рабочего каталога .lab/mw с добавленным Scripts/Education/Comparison можно повторить только новый опыт в свежем каталоге n05tol11. Перед ним нужны прежние данные n05precision. В полном пакете run_all_experiments экспорт исходных времён включён автоматически. Для ручного запуска выполните последовательно
+
+~~~matlab
+run_all_experiments([],fullfile(pwd,'n05tol11'),'MN_Renshow_system','^B_T350_open_long$',0,false,'1e-11')
+export_runs(fullfile(pwd,'n05tol11'))
+open_mat_edges(fullfile(pwd,'n05tol11'),fullfile(pwd,'open35-bits.csv'))
+~~~
+
+Из корня Nmsdk в среде x64 Visual Studio с подготовленными зависимостями Python выполните по порядку следующие команды. В .lab/ceur-frame должны быть сохранены исходные массивы recurrent_frame.py. Для трёх последних сценариев переменная NM_CONSOLE задаёт путь к исследовательской консоли, NM_CAPTURE_GUI к соответствующему графическому приложению. Для повторного запуска используйте новые рабочие каталоги.
+
+~~~powershell
+$sc = 'Scripts/Education/Comparison'
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab/SynapseIntervalTest.obj /Fe.lab/SynapseIntervalTest.exe "$sc/SynapseIntervalTest.cpp"
+& .lab/SynapseIntervalTest.exe
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab/OpenResponse.obj /Fe.lab/OpenResponse.exe "$sc/OpenResponse.cpp"
+python "$sc/open_response.py" .lab/mw
+python "$sc/open_response.py" .lab/response35 .lab/OpenResponse.exe
+python "$sc/open_report.py" .lab/response35
+python "$sc/open_figure.py" .lab/response35
+python "$sc/open_decimal.py" .lab/response35/decimal
+python "$sc/open_refined.py" .lab/response35/decimal
+python "$sc/open_mat.py" .lab/response35/decimal .lab/mw/open35-bits.csv
+python "$sc/open_precision_figure.py" .lab/response35/decimal
+python "$sc/native_edges.py" .lab/native-edge-series .lab/ceur-frame
+python "$sc/native_edge_validation.py" .lab/native-edge-validation
+python "$sc/legacy_gui.py" .lab/edges-gui1 N05Edges
+~~~
+
+Для проверки обычной сборки отключите NMSDK_EDUCATION_TEST и пересоберите оба приложения и обе группы тестов Rdk при параллелизме до четырёх. Используйте отдельную копию исполняемых файлов. Повторите replay_legacy.py и continuous_zone.py. Дополнение формируется supplement.py из основного проверенного комплекта и рабочего дерева после фиксации версий. Полные исходные записи MATLAB включены в Simulink-open35.zip. Исходные ряды OpenResponse и вычисления с повышенной точностью находятся в Open35.zip, новые проекты и измерения PulseLib в UNet-edges.zip. Установщик не формируется.
+
+## Воспроизведение возврата без сдвига и проверка чтения INI
+
+Нужны Rdk с исправлением UIniFile (bad035d3a1 или итоговая версия ветки), консоль с включённым наблюдением в NM_CONSOLE и обычная консоль в переменной PowerShell $production. Сначала выполните native_edges.py. Затем последовательно запустите
+
+~~~powershell
+$sc = 'Scripts/Education/Comparison'
+python "$sc/native_iteration.py" .lab/native-iteration .lab/native-edge-series
+python "$sc/native_phase.py" .lab/native-iteration
+python "$sc/native_iteration_reload.py" .lab/native-iteration .lab/iter-reload $production
+~~~
+
+Файлы из UNet-iterations.zip содержат абсолютные имена двух источников. Для переноса укажите каталог извлечённого архива в $runs. Следующая команда создаёт новую рабочую копию и заменяет в ней оба пути.
+
+~~~powershell
+python "$sc/native_iteration.py" --relocate "$runs/Y2015T200K1/32000/repeat" .lab/return-example
+~~~
+
+Для каждого прохода сохранены настройки, обе входные последовательности, массивы состояний и контрольные суммы. Временная шкала задана первыми 32 000 или 8 000 тактами. В секции с отметкой 2 с находится служебная запись, предотвращающая циклический возврат источника к началу таблицы. Рассчитывайте только первую секунду.
+
+В [аудите параметров INI](../Branch-History/Ini-RU.md) описаны изолированные сборки прежнего и нового вариантов индекса секций. [Проверка потоков C++](../Branch-History/Vector-RU.md) охватывает числовые координаты и прямоугольные изменения матриц. Исторические заголовки и файлы тестов хранятся отдельно в History-Cases.zip.
+
+Выполните из корня Nmsdk команду `python Scripts/Education/Comparison/matlab_archive.py "$parent" .lab/mw --generate` после получения расчётов n05precision и n05tol11. В переменной $parent задайте каталог основного комплекта. Программа читает основной архив Simulink-runs.zip и новые файлы обеих серий в .lab/mw. Команда без --generate с каталогом дополнения вместо .lab/mw проверяет упакованные Simulink-precision.zip и Simulink-open35.zip по сохранённому указателю MATLAB/Direct/Archive-Index.csv. Эту проверку выполняет и supplement.py перед составлением SHA256SUMS.txt.
+
+Для расчётов с передачей времени фронта нужны PulseLib 3e4d39b1c7 и проект N05Edges из Bin 2a5d7cadf2. В Rdk f5e8afa965 включены исправление индекса INI из bad035d3a1 и ввод и вывод координат MVector. После отдельных испытаний стандартного потока используйте для штатной сборки параметры CMake `-UCMAKE_PROJECT_INCLUDE -DNMSDK_EDUCATION_TEST=OFF` и не более четырёх потоков. Дополнение содержит исходники и опытные данные. Установщик не создаётся.
+
+После сверки архивов выполните `python Scripts/Education/Comparison/comparison_index.py` из корня Nmsdk. Сценарий использует таблицы результатов N01, N02, N03, N05 и статьи 2022 года и формирует [сводку по отдельным сеткам](Comparison-Index.csv). Для N01 дополнительно сверяются число строк и результаты проверок как по общей выборке, так и при 32 кГц.
