@@ -1,11 +1,11 @@
 """Store verified native schedules, numeric arrays and changes relative to the prior supplement."""
-import zipfile,shutil
+import zipfile,shutil,re
 from native_forced import Path,read_rows,np,sys,digest,checksum,root,target
 from supplement import git
 from native_iteration_reload import ordered_hash
 
 def create(dest,base,prior,mat=Path('.lab/mw')):
-    assert not dest.exists() and dest.parent==base.parent==prior.parent
+    assert not dest.exists() and base.parent==prior.parent
     assert digest(prior/'SHA256SUMS.txt')=='ae0f3df3f791a5caa59d5ad7865c49433513582c7347cf7f654477cac7ee3a4a'
     versions=read_rows(prior/'Versions.csv')
     commit=git('.','rev-parse','HEAD')
@@ -15,7 +15,8 @@ def create(dest,base,prior,mat=Path('.lab/mw')):
         assert git(repo,'rev-parse','HEAD')==expected and git(repo,'branch','--show-current')=='work/nm-education'
         assert not git(repo,'status','--porcelain')
     prev='220c24adaa08514c9f49161dbcd32b2e357927ff'
-    assert git('.','rev-parse','HEAD^')==prev
+    git('.','merge-base','--is-ancestor',prev,commit)
+    assert commit!=prev
     files=list(map(Path,git('.','diff','--name-only','-z',prev,commit).split(chr(0))[:-1]))
     assert files and all(p.is_file() for p in files)
     dest.mkdir()
@@ -87,10 +88,13 @@ def create(dest,base,prior,mat=Path('.lab/mw')):
     local+=f"""
 ## Состав дополнения
 
-Версия Nmsdk {commit}. Для восстановления рабочей копии последовательно извлеките исходники из [основного комплекта](../{base.name}/README-RU.md), [предыдущего дополнения](../{prior.name}/README-RU.md) и текущего Source-delta.zip. Текущий архив содержит изменённые файлы от корня Nmsdk. Версии трёх сабмодулей сохранены с прошлого дополнения. Полные исходные записи Simulink хранятся в Simulink-runs.zip основного комплекта и Simulink-precision.zip предыдущего дополнения.
+Версия Nmsdk {commit}. Для восстановления рабочей копии последовательно извлеките исходники из [основного комплекта](../{base.name}/Neuron-Models-Comparison/README-RU.md), [предыдущего дополнения](../{prior.name}/README-RU.md) и текущего Source-delta.zip. Текущий архив содержит изменённые файлы от корня Nmsdk. Версии трёх сабмодулей сохранены с прошлого дополнения. Полные исходные записи Simulink хранятся в Simulink-runs.zip основного комплекта и Simulink-precision.zip предыдущего дополнения.
 
 В Forced.zip содержатся копии обоих запусков по 26 конфигурациям, 26 наборов численных массивов после проверки равенства повторов и 14 дополнительных записей с регистрацией проводимости. Loop.zip включает все {len(passes)} проходов замкнутой пары, Reopened.zip содержит четыре повторные загрузки. Для переноса используйте native_iteration.py --relocate и новый каталог проекта.
 """
+    for link in re.findall(r'\]\(([^)]+)\)',local):
+        check=base.parent/dest.name if link.startswith('../') else dest
+        assert (check/link).resolve().exists(),link
     (dest/'README-RU.md').write_text(local,encoding='utf-8')
     manifest=dest/'SHA256SUMS.txt'
     with manifest.open('x',encoding='utf8') as f:
