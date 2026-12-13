@@ -6,6 +6,10 @@ import pause
 # Replace time, profiler, model, event and UI services with observable doubles.
 support=r'''
 #include <stdexcept>
+// The synchronous test caller corresponds to an explicit StepChannel.
+// LiveControl exercises Calculate from both real thread identities.
+namespace boost { namespace this_thread { int get_id(){return 0;} } }
+struct Identity {int get_id() const {return 1;}};
 struct Event {
  bool state=true; int sets=0,waits=0;
  void set(){state=true;++sets;}
@@ -50,6 +54,7 @@ void MEnv_FastCalculate(int,double){point(2);++ticks;}
 struct UEngineControl;
 '''
 fields=r'''
+ Identity Thread;
  UEngineControl *EngineControl=nullptr;
  int CalculateMode=0,CalculationTimeSource=0,MinInterstepsInterval=1;
  double RealLastCalculationTime=0,CalculationTime=0,LastCalculationServerTimeStamp=0,ServerTimeStamp=0;

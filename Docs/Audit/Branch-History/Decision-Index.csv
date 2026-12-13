@@ -2366,7 +2366,7 @@ Rdk,47a25279e7758401e7a4e8ff8481f20c48cfb419,Core/Math/MDMatrix.h,1,2,inherited,
 Rdk,47a25279e7758401e7a4e8ff8481f20c48cfb419,Core/Serialize/UXMLStdSerialize.cpp,1,2,inherited,Rdk,,a318c24216defe20,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Rdk,47a25279e7758401e7a4e8ff8481f20c48cfb419,Core/Serialize/UXMLStdSerialize.h,1,2,inherited,Rdk,,c091b5801466aa43,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Rdk,47a25279e7758401e7a4e8ff8481f20c48cfb419,Core/Utilities/USupport.h,1,2,inherited,Rdk,,6c2a3bfa21f1504e,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
-Rdk,4ddc162f4cc10a586b622b7aa07794e520b4084d,Core/Math/MDMatrix.h,1,1,review,Rdk,,a38472d5f97bb03f,Добавлены перегрузки MMatrixSize для конструктора и Assign. Границы переноса при изменении формы требуют отдельной проверки.
+Rdk,4ddc162f4cc10a586b622b7aa07794e520b4084d,Core/Math/MDMatrix.h,1,1,review,Rdk,4ddc162f4c,a38472d5f97bb03f,Перегрузки Assign полагаются на результат Resize. Проверять обе размерности до записи. Сохранять матрицу при отрицательных значениях. См. Shape-RU.md.
 Rdk,4e2c27c4652fe4164ea9fab94a53460e990f4e12,Core/Application/UEngineControlThread.cpp,1,2,inherited,Rdk,,cdf96b5f68b706b1,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Rdk,517a1247ee752d01249b8e0a5148824c2e1da98b,Core/Application/UEngineControl.cpp,1,1,review,Rdk,,6075ebd510adf94b,Совместимость обозначений значений перечисления состояния. Условия переходов сохранены.
 Rdk,561986e9f336ee5914e2d119de90b005e06f3639,Core/Serialize/USerStorageXML.cpp,1,1,alternative,Rdk,561986e9f3,028cbdbf6b4d571a,Централизованный сброс

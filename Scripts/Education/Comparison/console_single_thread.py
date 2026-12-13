@@ -3,7 +3,7 @@ import hashlib, csv, shutil, subprocess, sys, re, psutil
 from native import samples,Path,read,save
 from time import monotonic
 
-def test(d,exe,threaded,calc,hz,limit):
+def prepare(d,threaded,calc,hz):
     d.mkdir(parents=True)
     src=samples/'Article2022/Fig5'
     raw=(src/'project.ini').read_bytes().replace(b'<DebugModeFlag>1',b'<DebugModeFlag>0')
@@ -22,6 +22,9 @@ def test(d,exe,threaded,calc,hz,limit):
             save(d/(name+'_%02d.xml'%i),doc)
     (d/'project.ini').write_bytes(raw.replace(block,b'\r\n'.join(blocks)))
     (d/'Interface.xml').write_bytes((src/'Interface.xml').read_bytes())
+
+def test(d,exe,threaded,calc,hz,limit):
+    prepare(d,threaded,calc,hz)
     args=[str(exe),'-c',str(d/'project.ini'),'-s','-t','0.125','-S','-x']
     start=monotonic()
     with (d/'console.log').open('wb') as f, subprocess.Popen(args,cwd=exe.parent,stdout=f,stderr=subprocess.STDOUT,

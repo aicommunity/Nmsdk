@@ -363,3 +363,13 @@ Combined-Channels,a68a17efe0,Parameter limits and persistence,pass,32 invalid as
 Combined-Channels,a68a17efe0,Repeatability,pass,33 pairs of channel logs and 16 pairs of network traces identical
 Combined-Channels,a68a17efe0,Legacy mode network outputs,pass,52 channels per project for 400 ticks in 2 projects at 0 and 50 Hz
 Combined-Channels,a68a17efe0,Production build,pass,GUI and console compiled. 12 matrix and 2 property tests. All 36 original records unchanged
+DynamicShape,2aeb61184b,InvalidShapePreservesValuesAndReportsFailure,fail,21 failed expectations on three invalid shapes
+DynamicShape,4ddc162f4c,MDMatrix with MMatrixSize and default value,fail,MSVC C2275 at MDMatrix.h line 317
+DynamicShape,5f8a98cd9b,Matrix and vector dimensions,pass,36 of 36 cases including negative and zero dimensions
+DynamicShape,5f8a98cd9b,DynamicVectorShapeAndCoordinates,pass,Three XML cycles and rejection of an invalid final element
+LoggingSinks,5f8a98cd9b,RoutesGlogSeveritiesToRdk,fail,Received levels 0 1 2 instead of 4 3 2
+LoggingSinks,5b8285f777,RoutesGlogSeveritiesToRdk,pass,INFO WARNING ERROR mapped to 4 3 2
+LiveControl,5b8285f777,Pause before worker enters Calculate,fail,One unwanted step in each of three repetitions
+LiveControl,ec9047ebd7,Two-channel project,pass,39 of 39 checks with production Rdk and instrumented callbacks
+LiveControl,ec9047ebd7,Delayed callback,pass,Three real timeouts and three matching project warnings
+Rdk,ec9047ebd7,Release regression,pass,28 tests in six executables including matrix XML and logging
