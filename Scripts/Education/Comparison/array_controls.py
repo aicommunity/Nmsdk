@@ -33,14 +33,14 @@ def project(dest,project,treatment,items):
             assert data
             (dest/f.name).write_bytes(data)
 
-def run(base):
+def run(base,release=False):
     items={k:v for k,v in inventory().items() if all(a['truncated']=='True' for a in v)}
     folders=sorted({Path(p).parent for p in items})
     assert len(folders)==5
     results=[];readings=[];saved=[];issues=[]
     executable=hashlib.sha256(exe.read_bytes()).hexdigest()
     for i,src in enumerate(folders):
-        for treatment in ('original','time','all'):
+        for treatment in (('all',) if release else ('original','time','all')):
             prev=None
             for cycle in range(1,4 if treatment=='all' else 2):
                 key=[src.as_posix(),treatment,cycle]
@@ -77,6 +77,11 @@ def run(base):
                         saved.append([*key,f.name,r['xpath'],r['index'],r['before'],r['after'],val,kind])
                 results.append([*key,executable,*[stats[k] for k in ['nonfinite','source','truncated','other','absent']]])
                 print(i,treatment,cycle,dict(stats),flush=True)
+    if release:
+        assert len(results)==15 and len(saved)==1800 and not issues
+        assert all(r[-1]=='source' for r in saved)
+        write('Array-Release','project treatment cycle console_sha256 nonfinite source truncated other absent',results)
+        return
     write('Array-Run','project treatment cycle console_sha256 nonfinite source truncated other absent',results)
     write('Array-Reload','project treatment cycle file xpath index original truncated saved result',saved)
     write('Array-Voltage','project treatment cycle file xpath saved finite',readings)
@@ -85,5 +90,5 @@ def run(base):
 
 if __name__=='__main__':
     start()
-    try:run(Path(sys.argv[1]).resolve())
+    try:run(Path(sys.argv[1]).resolve(),'--release' in sys.argv)
     finally:close()

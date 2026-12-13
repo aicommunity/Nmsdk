@@ -4,6 +4,8 @@
 #include <sstream>
 #include <iomanip>
 #include <typeinfo>
+#include <limits>
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NPac.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseGeneratorMulti.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannelCommon.h"
@@ -307,11 +309,111 @@ inline int eventHistory(std::ostream &out) {
     return 0;
 }
 
+// Check the actual accumulation component before and after a valid tick.
+inline int pacParameters(std::ostream &out) {
+    class Sample : public NMSDK::NPac {
+    public:
+        using NPac::ABuild;
+        using NPac::ACalculate;
+        using NPac::AReset;
+        using NPac::PreOutput;
+    };
+    out<<"case\tbuild\tstep\tstate_unchanged\toutput_unchanged\tvalid\n";
+    for(const std::string name:{"normal","decay","opposite","rise_zero","fall_zero","negative","zero_amp",
+                               "no_row","no_column","unused_tc","nan","infinite","late_update"}) {
+        Sample obj;
+        if(!obj.Default()) return 71;
+        obj.TimeStep=1000;
+        obj.Inputs->resize(2);
+        obj.Inputs[0].Assign(1,1,1.);
+        obj.Inputs[1].Assign(1,1,0.);
+        if(!obj.ABuild() || !obj.AReset() || !obj.ACalculate()) return 72;
+        const double initial=obj.Output(0,0);
+        const auto state=obj.PreOutput.GetData();
+        if(std::abs(initial-.6)>1.e-12) {
+            out<<"initial="<<initial<<" rate="<<obj.TimeStep.GetData()<<" gain="<<obj.Gain[0][0]
+               <<" input="<<obj.Inputs[0](0,0)<<" state="<<state[0][0]<<" rise="<<obj.SecretionTC[0][0]<<'\n';
+            return 73;
+        }
+        if(name=="rise_zero" || name=="unused_tc") obj.SecretionTC[1][0]=0.;
+        if(name=="fall_zero" || name=="unused_tc") obj.DissociationTC[1][0]=0.;
+        if(name=="unused_tc") obj.TCMode=0;
+        if(name=="decay") obj.Inputs[0](0,0)=0.;
+        if(name=="opposite") {
+            obj.Mode=1;
+            obj.Inputs[1](0,0)=1.;
+            obj.Gain[1][0]=-30.;
+        }
+        if(name=="negative") obj.DissociationTC[1][0]=-.01;
+        if(name=="zero_amp") obj.PulseAmplitude[1][0]=0.;
+        if(name=="no_row") obj.Gain->resize(1);
+        if(name=="no_column") obj.SecretionTC[1].clear();
+        if(name=="infinite") obj.Gain[1][0]=std::numeric_limits<double>::infinity();
+        if(name=="nan") obj.PulseAmplitude[1][0]=std::numeric_limits<double>::quiet_NaN();
+        bool build=obj.ABuild();
+        if(name=="late_update") obj.DissociationTC[1][0]=0.;
+        bool step=obj.ACalculate();
+        bool same=(state==obj.PreOutput.GetData());
+        bool unchanged=(initial==obj.Output(0,0));
+        bool allowed=name=="normal" || name=="unused_tc" || name=="decay" || name=="opposite";
+        const double expected=name=="normal"?1.188:name=="decay"?.5988:name=="opposite"?0.:30.;
+        bool ok=build==(allowed || name=="late_update") && step==allowed && (allowed ?
+            std::abs(obj.Output(0,0)-expected)<1.e-12 : same && unchanged);
+        out<<name<<'\t'<<build<<'\t'<<step<<'\t'<<same<<'\t'<<unchanged<<'\t'<<ok<<'\n';
+        if(!ok) return 74;
+    }
+    return out.good()?0:75;
+}
+
+// Exercise real model reset boundaries with the same graph and no XML reload.
+inline int resetOutputs(std::ostream &out,int hz) {
+    auto record=[&](int run,int tick) {
+        auto model=GetModelLock(0);
+        auto capture=[&](UContainer &node,const std::string &name) {
+            for(const auto key:{"Amplitude","PreOutput","Output","OutputPotential","SumChannelInput"}) {
+                if(!node.FindProperty(key)) continue;
+                std::string data;
+                node.GetPropertyValue(key,data);
+                for(auto &c:data) if(c=='\r' || c=='\n' || c=='\t') c=' ';
+                out<<run<<'\t'<<tick<<'\t'<<name<<'\t'<<key<<'\t'<<data<<'\n';
+            }
+        };
+        for(auto name:{"Sequential","Midpoint"}) {
+            auto neuron=model->GetComponent(name);
+            if(!neuron) return false;
+            const auto prefix=std::string(name)+".";
+            for(auto source:{"NegGenerator","PosGenerator","LTZone"}) {
+                auto src=neuron->GetComponent(source);
+                if(!src) return false;
+                capture(*src,prefix+source);
+            }
+            auto dendrite=neuron->GetComponent("Dendrite1_1");
+            if(!dendrite) return false;
+            for(auto part:{"ExcSynapse1","InhSynapse1","ExcChannel","InhChannel"}) {
+                auto obj=dendrite->GetComponent(part);
+                if(!obj) return false;
+                capture(*obj,prefix+"Dendrite1_1."+part);
+            }
+        }
+        return out.good();
+    };
+    out<<"run\ttick\tcomponent\tkey\tvalue\n";
+    for(int repeat=0;repeat<3;++repeat) {
+        if(MEnv_Reset(0,nullptr)!=RDK_SUCCESS || !record(repeat,0)) return 60;
+        for(int tick=1;tick<=hz/200;++tick) {
+            if(MEnv_Calculate(0,nullptr)!=RDK_SUCCESS || !record(repeat,tick)) return 61;
+        }
+    }
+    return 0;
+}
+
 inline int probe(const char *file,int hz) {
     if(hz<1 || hz>32000) return 11;
     std::ofstream out(file);
     if(!out) return 12;
     out<<std::setprecision(17);
+    if(std::getenv("NMSDK_EDUCATION_PAC")) return pacParameters(out);
+    if(std::getenv("NMSDK_EDUCATION_REST")) return resetOutputs(out,hz);
     if(std::getenv("NMSDK_EDUCATION_EVENTS")) {
         out<<"stage\tcomponent\tclock_s\tlevel\tcount_and_times_s\n";
         return eventHistory(out);

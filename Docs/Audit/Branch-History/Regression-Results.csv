@@ -290,3 +290,19 @@ ConsoleFinish,0dbfb27e07,Once per run and INI exit,pass,20/20
 ConsoleFinish,0e5ebcc000,Once per run and INI exit,fail,1/20
 ConsoleFinish,selected,Once per run and INI exit,pass,20/20
 ConsoleApplication,selected,CLI and INI exit with and without saving,pass,6/6
+ResetOutputs,0d5f11094,Repeat cold run after reset,fail,0/18
+ResetOutputs,9d8bac51ca,Repeat cold run after reset,pass,18/18
+ResetOutputs,9d8bac51ca,Keep previous initial response,fail,9/18
+ResetOutputs,8895a5ace0,Repeat cold run after reset,fail,0/18
+ResetOutputs,Clear,Repeat cold run and preserve first response,pass,18/18
+ResetOutputs,Publish,Keep previous initial response,fail,9/18
+ResetOutputs,d4ef5c4aea,Repeat cold run and preserve first response,pass,18/18
+NPac,intermediate,Unit pulse response after adding only parameter checks,fail,0 instead of 0.6
+NPac,d4ef5c4aea,Response and parameter checks,pass,13/13
+Array,25dcae46a,Three saves in previous production console,pass,1800/1800
+Array,d4ef5c4aea,Three saves in new production console,pass,1800/1800
+FullProfile,d4ef5c4aea,Load and save without nonfinite scalars,pass,76/76 with seven cable grid diagnostics
+Rdk,d4ef5c4aea,Matrix node and direct property update,pass,14/14
+Article,d4ef5c4aea,Standalone checks,pass,50/50
+Original2022,d4ef5c4aea,Nine projects,pass,36/36
+ContinuousZone,d4ef5c4aea,Seven models three cycles,pass,21/21

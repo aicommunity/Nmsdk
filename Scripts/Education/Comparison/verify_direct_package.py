@@ -43,6 +43,24 @@ def check(folder):
         listed.add(p)
     assert listed=={p for p in folder.rglob('*') if p.is_file() and p!=table}
     audit=folder/'Neuron-Models-Comparison/MATLAB/Direct'
+    frames=folder/'N05-UNet'
+    if frames.is_dir():
+        study=audit.parents[1]/'Results/2015/Frame'
+        def ledger(name):
+            with (study/name).open(encoding='utf-8-sig') as file:return list(csv.DictReader(file))
+        entries=ledger('Raw.csv')
+        repeats=ledger('Repeat.csv')
+        assert len(entries)==30 and len(repeats)==60 and len(list(frames.glob('*/*.npz')))==30
+        for row in entries:
+            name,hz=row['group'],row['Hz']
+            archive=frames/name/(hz+'.npz')
+            with archive.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==row['archive_sha256']
+            a,b=[r for r in repeats if (r['group'],r['Hz'])==(name,hz)]
+            assert a['repeat']=='1' and b['repeat']=='2' and all(a[k]==b[k] for k in a if k!='repeat')
+            for xml in ('Model','Parameters'):
+                f=frames/name/hz/(xml+'_00.xml')
+                assert hashlib.sha256(f.read_bytes()).hexdigest()==a[xml.lower()+'_sha256']
+        print('30 paired N05 arrays and XML inputs verified')
     expected={}
     manifests=['Signal-Repeat.csv','N02-Repeat.csv']
     if (audit/'N03-Repeat.csv').is_file():manifests.append('N03-Repeat.csv')
