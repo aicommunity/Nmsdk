@@ -90,7 +90,10 @@ load_system(library);
 assert(bdIsLoaded('NeuroModelerLibrary'));
 fprintf('LIBRARY %s\n',get_param('NeuroModelerLibrary','FileName'));
 versionInfo=ver; save('environment.mat','versionInfo');
-if historical
+if istable(historical)
+    files=historical;
+    historical=true;
+elseif historical
     files=readtable(fullfile(audit,'MATLAB','Sources2015.csv'),'TextType','string');
     files=files(files.series_id>0,:);
 else
@@ -115,6 +118,8 @@ for i=1:height(files)
         fprintf('MODEL %d %s\n',seriesID,rel);
         load_system(fullfile(snapshot,rel));
         cd(folder);
+        multi=strcmp(name,'PulseNeuronMembraneCapacityTest') && any(strcmp(selectMode,{'^MS_tol$','^MS_grid_tol$','^MS_orig$','^MS_loop_tol$'}));
+        if multi, probes=n03_multistate(name,selectMode); end
         blocks=find_system(name,'LookUnderMasks','none','FollowLinks','off','Type','Block');
         edits=cell(0,3);
         if derived
@@ -123,6 +128,7 @@ for i=1:height(files)
         [ports,portMap]=instrument(blocks);
         assert(~isempty(ports),'No available signals');
         writetable(portMap,'ports.csv');
+        if multi, blocks=[blocks(:);probes]; end
         if ~derived && contains(rel,'Neuroinfo21Msk')
             % find_system skips a few masked compartments. Include these
             % direct children when applying treatments, retaining port IDs.
@@ -149,7 +155,12 @@ for i=1:height(files)
         original.Masks=maskValues(blocks);
         save('original.mat','original');
         modes={'A'};
-        if resolutionStudy
+        resetStudy=strcmp(name,'PotentialDependentChannels') && strcmp(selectMode,'^Reset_');
+        if resetStudy
+            modes={'Reset_hold_tol','Reset_once_tol','Reset_twice_tol'};
+        elseif multi
+            modes={selectMode(2:end-1)};
+        elseif resolutionStudy
             % D_e_h uses RelTol = 10^-e, MaxStep = 1 ms / h. Original linked model.
             modes={'D_3_1','D_3_2','D_3_4','D_3_8','D_3_16','D_3_32', ...
                    'D_5_1','D_7_1','D_9_1','D_11_1','D_7_8','D_9_8'};
@@ -181,7 +192,7 @@ for i=1:height(files)
             fine=endsWith(mode{1},'_fine');
             extended=endsWith(mode{1},'_long');
             controlled=resolutionStudy || fine || extended || endsWith(mode{1},'_tol');
-            if ~strcmp(mode{1},'A') && ~controlled && ~ratioStudy
+            if ~any(strcmp(mode{1},{'A','MS_orig'})) && ~controlled && ~ratioStudy
                 ix=find(strcmp({spec.batches.group},'Fig5'),1);
                 hz=reshape(spec.batches(ix).frequency_hz,1,[]);
                 if derived && ~isempty(selectRates)
@@ -206,6 +217,16 @@ for i=1:height(files)
                         in=in.setModelParameter('SolverType','Fixed-step','Solver','ode4','FixedStep',sprintf('%.17g',1/rate));
                     end
                     changes=edits;
+                    if resetStudy
+                        generator=[name '/Two-output' newline 'Pulse Generator'];
+                        assert(strcmp(get_param(generator,'P1'),'200') && strcmp(get_param(generator,'P2'),'200'));
+                        % Two excitations, with zero, one or two inhibitory pulses.
+                        off={'0.25','0.3','0.5'};
+                        idx=find(strcmp(modes,mode{1}));
+                        changes={generator,'OOff1','0.4';generator,'OOff2',off{idx}};
+                        if idx==1, changes{2,3}='1.2'; changes(end+1,:)={generator,'OOn2','1.1'}; end
+                        in=in.setModelParameter('StopTime','0.7');
+                    end
                     if ratioStudy && ~startsWith(mode{1},'C_native')
                         target=dendrites{1+startsWith(mode{1},'C_slow10')};
                         for param={'ACm','ECm'}

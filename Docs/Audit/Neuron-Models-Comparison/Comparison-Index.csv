@@ -101,6 +101,24 @@ N02,Inertia,32000,PulseLib,011-B_D0-0,Simulink-runs.zip,pass_events,Results/Iner
 N02,Inertia,32000,PulseLib,011-B_D1-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,5,5,172 176 180 184 188
 N02,Inertia,32000,PulseLib,011-B_D2-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,5,5,152 156 160 164 168
 N02,Inertia,32000,PulseLib,011-B_D3-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,5,5,132 136 140 144 148
+N02,Multistate,8000,NArticleNeuron,014-Reset_hold_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,3
+N02,Multistate,8000,NArticleNeuron,014-Reset_once_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,9
+N02,Multistate,8000,NArticleNeuron,014-Reset_twice_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,15
+N02,Multistate,8000,PulseLib,014-Reset_hold_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,2
+N02,Multistate,8000,PulseLib,014-Reset_once_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,8
+N02,Multistate,8000,PulseLib,014-Reset_twice_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,14
+N02,Multistate,16000,NArticleNeuron,014-Reset_hold_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,5
+N02,Multistate,16000,NArticleNeuron,014-Reset_once_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,11
+N02,Multistate,16000,NArticleNeuron,014-Reset_twice_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,17
+N02,Multistate,16000,PulseLib,014-Reset_hold_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,4
+N02,Multistate,16000,PulseLib,014-Reset_once_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,10
+N02,Multistate,16000,PulseLib,014-Reset_twice_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,16
+N02,Multistate,32000,NArticleNeuron,014-Reset_hold_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,7
+N02,Multistate,32000,NArticleNeuron,014-Reset_once_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,13
+N02,Multistate,32000,NArticleNeuron,014-Reset_twice_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,19
+N02,Multistate,32000,PulseLib,014-Reset_hold_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,6
+N02,Multistate,32000,PulseLib,014-Reset_once_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,12
+N02,Multistate,32000,PulseLib,014-Reset_twice_tol-0,Simulink-Multistate.zip,passed,Results/Multistate/Comparison.csv,1,1,18
 N03,Inertia,4000,NArticleNeuron,015-A-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,2,1,211 219
 N03,Inertia,4000,NArticleNeuron,015-A_tol-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,2,2,227 235
 N03,Inertia,4000,NArticleNeuron,015-B_T150-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,2,0,243 251
@@ -149,3 +167,195 @@ N03,Inertia,32000,PulseLib,015-B_T150-0,Simulink-runs.zip,pass_events,Results/In
 N03,Inertia,32000,PulseLib,015-B_T150_tol-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,2,2,264 272
 N03,Inertia,32000,PulseLib,015-B_T600-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,2,1,280 288
 N03,Inertia,32000,PulseLib,015-B_T600_tol-0,Simulink-runs.zip,pass_events,Results/Inertia/Comparison.csv,2,2,296 304
+N03,Resolution,4000,NArticleNeuron,015-D_11_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,75 171
+N03,Resolution,4000,NArticleNeuron,015-D_11_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,75 171
+N03,Resolution,4000,NArticleNeuron,015-D_3_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,3 99
+N03,Resolution,4000,NArticleNeuron,015-D_3_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,3 99
+N03,Resolution,4000,NArticleNeuron,015-D_3_16-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,35 131
+N03,Resolution,4000,NArticleNeuron,015-D_3_16-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,35 131
+N03,Resolution,4000,NArticleNeuron,015-D_3_2-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,11 107
+N03,Resolution,4000,NArticleNeuron,015-D_3_2-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,11 107
+N03,Resolution,4000,NArticleNeuron,015-D_3_32-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,43 139
+N03,Resolution,4000,NArticleNeuron,015-D_3_32-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,43 139
+N03,Resolution,4000,NArticleNeuron,015-D_3_4-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,19 115
+N03,Resolution,4000,NArticleNeuron,015-D_3_4-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,19 115
+N03,Resolution,4000,NArticleNeuron,015-D_3_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,27 123
+N03,Resolution,4000,NArticleNeuron,015-D_3_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,27 123
+N03,Resolution,4000,NArticleNeuron,015-D_5_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,51 147
+N03,Resolution,4000,NArticleNeuron,015-D_5_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,51 147
+N03,Resolution,4000,NArticleNeuron,015-D_7_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,59 155
+N03,Resolution,4000,NArticleNeuron,015-D_7_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,59 155
+N03,Resolution,4000,NArticleNeuron,015-D_7_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,83 179
+N03,Resolution,4000,NArticleNeuron,015-D_7_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,83 179
+N03,Resolution,4000,NArticleNeuron,015-D_9_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,67 163
+N03,Resolution,4000,NArticleNeuron,015-D_9_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,67 163
+N03,Resolution,4000,NArticleNeuron,015-D_9_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,91 187
+N03,Resolution,4000,NArticleNeuron,015-D_9_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,91 187
+N03,Resolution,4000,PulseLib,015-D_11_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,74 170
+N03,Resolution,4000,PulseLib,015-D_11_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,74 170
+N03,Resolution,4000,PulseLib,015-D_3_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,2 98
+N03,Resolution,4000,PulseLib,015-D_3_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,2 98
+N03,Resolution,4000,PulseLib,015-D_3_16-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,34 130
+N03,Resolution,4000,PulseLib,015-D_3_16-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,34 130
+N03,Resolution,4000,PulseLib,015-D_3_2-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,10 106
+N03,Resolution,4000,PulseLib,015-D_3_2-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,10 106
+N03,Resolution,4000,PulseLib,015-D_3_32-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,42 138
+N03,Resolution,4000,PulseLib,015-D_3_32-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,42 138
+N03,Resolution,4000,PulseLib,015-D_3_4-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,18 114
+N03,Resolution,4000,PulseLib,015-D_3_4-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,18 114
+N03,Resolution,4000,PulseLib,015-D_3_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,26 122
+N03,Resolution,4000,PulseLib,015-D_3_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,26 122
+N03,Resolution,4000,PulseLib,015-D_5_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,50 146
+N03,Resolution,4000,PulseLib,015-D_5_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,50 146
+N03,Resolution,4000,PulseLib,015-D_7_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,58 154
+N03,Resolution,4000,PulseLib,015-D_7_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,58 154
+N03,Resolution,4000,PulseLib,015-D_7_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,82 178
+N03,Resolution,4000,PulseLib,015-D_7_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,82 178
+N03,Resolution,4000,PulseLib,015-D_9_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,66 162
+N03,Resolution,4000,PulseLib,015-D_9_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,66 162
+N03,Resolution,4000,PulseLib,015-D_9_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,90 186
+N03,Resolution,4000,PulseLib,015-D_9_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,90 186
+N03,Resolution,8000,NArticleNeuron,015-D_11_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,77 173
+N03,Resolution,8000,NArticleNeuron,015-D_11_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,77 173
+N03,Resolution,8000,NArticleNeuron,015-D_3_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,5 101
+N03,Resolution,8000,NArticleNeuron,015-D_3_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,5 101
+N03,Resolution,8000,NArticleNeuron,015-D_3_16-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,37 133
+N03,Resolution,8000,NArticleNeuron,015-D_3_16-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,37 133
+N03,Resolution,8000,NArticleNeuron,015-D_3_2-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,13 109
+N03,Resolution,8000,NArticleNeuron,015-D_3_2-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,13 109
+N03,Resolution,8000,NArticleNeuron,015-D_3_32-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,45 141
+N03,Resolution,8000,NArticleNeuron,015-D_3_32-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,45 141
+N03,Resolution,8000,NArticleNeuron,015-D_3_4-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,21 117
+N03,Resolution,8000,NArticleNeuron,015-D_3_4-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,21 117
+N03,Resolution,8000,NArticleNeuron,015-D_3_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,29 125
+N03,Resolution,8000,NArticleNeuron,015-D_3_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,29 125
+N03,Resolution,8000,NArticleNeuron,015-D_5_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,53 149
+N03,Resolution,8000,NArticleNeuron,015-D_5_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,53 149
+N03,Resolution,8000,NArticleNeuron,015-D_7_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,61 157
+N03,Resolution,8000,NArticleNeuron,015-D_7_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,61 157
+N03,Resolution,8000,NArticleNeuron,015-D_7_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,85 181
+N03,Resolution,8000,NArticleNeuron,015-D_7_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,85 181
+N03,Resolution,8000,NArticleNeuron,015-D_9_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,69 165
+N03,Resolution,8000,NArticleNeuron,015-D_9_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,69 165
+N03,Resolution,8000,NArticleNeuron,015-D_9_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,93 189
+N03,Resolution,8000,NArticleNeuron,015-D_9_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,93 189
+N03,Resolution,8000,PulseLib,015-D_11_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,76 172
+N03,Resolution,8000,PulseLib,015-D_11_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,76 172
+N03,Resolution,8000,PulseLib,015-D_3_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,4 100
+N03,Resolution,8000,PulseLib,015-D_3_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,4 100
+N03,Resolution,8000,PulseLib,015-D_3_16-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,36 132
+N03,Resolution,8000,PulseLib,015-D_3_16-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,36 132
+N03,Resolution,8000,PulseLib,015-D_3_2-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,12 108
+N03,Resolution,8000,PulseLib,015-D_3_2-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,12 108
+N03,Resolution,8000,PulseLib,015-D_3_32-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,44 140
+N03,Resolution,8000,PulseLib,015-D_3_32-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,44 140
+N03,Resolution,8000,PulseLib,015-D_3_4-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,20 116
+N03,Resolution,8000,PulseLib,015-D_3_4-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,20 116
+N03,Resolution,8000,PulseLib,015-D_3_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,28 124
+N03,Resolution,8000,PulseLib,015-D_3_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,28 124
+N03,Resolution,8000,PulseLib,015-D_5_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,52 148
+N03,Resolution,8000,PulseLib,015-D_5_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,52 148
+N03,Resolution,8000,PulseLib,015-D_7_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,60 156
+N03,Resolution,8000,PulseLib,015-D_7_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,60 156
+N03,Resolution,8000,PulseLib,015-D_7_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,84 180
+N03,Resolution,8000,PulseLib,015-D_7_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,84 180
+N03,Resolution,8000,PulseLib,015-D_9_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,68 164
+N03,Resolution,8000,PulseLib,015-D_9_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,68 164
+N03,Resolution,8000,PulseLib,015-D_9_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,92 188
+N03,Resolution,8000,PulseLib,015-D_9_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,92 188
+N03,Resolution,16000,NArticleNeuron,015-D_11_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,79 175
+N03,Resolution,16000,NArticleNeuron,015-D_11_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,79 175
+N03,Resolution,16000,NArticleNeuron,015-D_3_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,7 103
+N03,Resolution,16000,NArticleNeuron,015-D_3_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,7 103
+N03,Resolution,16000,NArticleNeuron,015-D_3_16-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,39 135
+N03,Resolution,16000,NArticleNeuron,015-D_3_16-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,39 135
+N03,Resolution,16000,NArticleNeuron,015-D_3_2-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,15 111
+N03,Resolution,16000,NArticleNeuron,015-D_3_2-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,15 111
+N03,Resolution,16000,NArticleNeuron,015-D_3_32-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,47 143
+N03,Resolution,16000,NArticleNeuron,015-D_3_32-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,47 143
+N03,Resolution,16000,NArticleNeuron,015-D_3_4-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,23 119
+N03,Resolution,16000,NArticleNeuron,015-D_3_4-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,23 119
+N03,Resolution,16000,NArticleNeuron,015-D_3_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,31 127
+N03,Resolution,16000,NArticleNeuron,015-D_3_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,31 127
+N03,Resolution,16000,NArticleNeuron,015-D_5_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,55 151
+N03,Resolution,16000,NArticleNeuron,015-D_5_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,55 151
+N03,Resolution,16000,NArticleNeuron,015-D_7_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,63 159
+N03,Resolution,16000,NArticleNeuron,015-D_7_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,63 159
+N03,Resolution,16000,NArticleNeuron,015-D_7_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,87 183
+N03,Resolution,16000,NArticleNeuron,015-D_7_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,87 183
+N03,Resolution,16000,NArticleNeuron,015-D_9_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,71 167
+N03,Resolution,16000,NArticleNeuron,015-D_9_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,71 167
+N03,Resolution,16000,NArticleNeuron,015-D_9_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,95 191
+N03,Resolution,16000,NArticleNeuron,015-D_9_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,95 191
+N03,Resolution,16000,PulseLib,015-D_11_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,78 174
+N03,Resolution,16000,PulseLib,015-D_11_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,78 174
+N03,Resolution,16000,PulseLib,015-D_3_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,6 102
+N03,Resolution,16000,PulseLib,015-D_3_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,6 102
+N03,Resolution,16000,PulseLib,015-D_3_16-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,38 134
+N03,Resolution,16000,PulseLib,015-D_3_16-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,38 134
+N03,Resolution,16000,PulseLib,015-D_3_2-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,14 110
+N03,Resolution,16000,PulseLib,015-D_3_2-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,14 110
+N03,Resolution,16000,PulseLib,015-D_3_32-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,46 142
+N03,Resolution,16000,PulseLib,015-D_3_32-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,46 142
+N03,Resolution,16000,PulseLib,015-D_3_4-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,22 118
+N03,Resolution,16000,PulseLib,015-D_3_4-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,22 118
+N03,Resolution,16000,PulseLib,015-D_3_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,30 126
+N03,Resolution,16000,PulseLib,015-D_3_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,30 126
+N03,Resolution,16000,PulseLib,015-D_5_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,54 150
+N03,Resolution,16000,PulseLib,015-D_5_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,54 150
+N03,Resolution,16000,PulseLib,015-D_7_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,62 158
+N03,Resolution,16000,PulseLib,015-D_7_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,62 158
+N03,Resolution,16000,PulseLib,015-D_7_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,86 182
+N03,Resolution,16000,PulseLib,015-D_7_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,86 182
+N03,Resolution,16000,PulseLib,015-D_9_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,70 166
+N03,Resolution,16000,PulseLib,015-D_9_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,70 166
+N03,Resolution,16000,PulseLib,015-D_9_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,94 190
+N03,Resolution,16000,PulseLib,015-D_9_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,94 190
+N03,Resolution,32000,NArticleNeuron,015-D_11_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,81 177
+N03,Resolution,32000,NArticleNeuron,015-D_11_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,81 177
+N03,Resolution,32000,NArticleNeuron,015-D_3_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,9 105
+N03,Resolution,32000,NArticleNeuron,015-D_3_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,9 105
+N03,Resolution,32000,NArticleNeuron,015-D_3_16-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,41 137
+N03,Resolution,32000,NArticleNeuron,015-D_3_16-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,41 137
+N03,Resolution,32000,NArticleNeuron,015-D_3_2-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,17 113
+N03,Resolution,32000,NArticleNeuron,015-D_3_2-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,17 113
+N03,Resolution,32000,NArticleNeuron,015-D_3_32-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,49 145
+N03,Resolution,32000,NArticleNeuron,015-D_3_32-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,49 145
+N03,Resolution,32000,NArticleNeuron,015-D_3_4-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,25 121
+N03,Resolution,32000,NArticleNeuron,015-D_3_4-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,25 121
+N03,Resolution,32000,NArticleNeuron,015-D_3_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,33 129
+N03,Resolution,32000,NArticleNeuron,015-D_3_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,33 129
+N03,Resolution,32000,NArticleNeuron,015-D_5_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,57 153
+N03,Resolution,32000,NArticleNeuron,015-D_5_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,57 153
+N03,Resolution,32000,NArticleNeuron,015-D_7_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,65 161
+N03,Resolution,32000,NArticleNeuron,015-D_7_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,65 161
+N03,Resolution,32000,NArticleNeuron,015-D_7_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,89 185
+N03,Resolution,32000,NArticleNeuron,015-D_7_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,89 185
+N03,Resolution,32000,NArticleNeuron,015-D_9_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,73 169
+N03,Resolution,32000,NArticleNeuron,015-D_9_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,73 169
+N03,Resolution,32000,NArticleNeuron,015-D_9_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,97 193
+N03,Resolution,32000,NArticleNeuron,015-D_9_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,97 193
+N03,Resolution,32000,PulseLib,015-D_11_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,80 176
+N03,Resolution,32000,PulseLib,015-D_11_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,80 176
+N03,Resolution,32000,PulseLib,015-D_3_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,8 104
+N03,Resolution,32000,PulseLib,015-D_3_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,8 104
+N03,Resolution,32000,PulseLib,015-D_3_16-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,40 136
+N03,Resolution,32000,PulseLib,015-D_3_16-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,40 136
+N03,Resolution,32000,PulseLib,015-D_3_2-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,16 112
+N03,Resolution,32000,PulseLib,015-D_3_2-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,16 112
+N03,Resolution,32000,PulseLib,015-D_3_32-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,48 144
+N03,Resolution,32000,PulseLib,015-D_3_32-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,48 144
+N03,Resolution,32000,PulseLib,015-D_3_4-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,24 120
+N03,Resolution,32000,PulseLib,015-D_3_4-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,24 120
+N03,Resolution,32000,PulseLib,015-D_3_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,0,32 128
+N03,Resolution,32000,PulseLib,015-D_3_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,1,32 128
+N03,Resolution,32000,PulseLib,015-D_5_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,1,56 152
+N03,Resolution,32000,PulseLib,015-D_5_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,56 152
+N03,Resolution,32000,PulseLib,015-D_7_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,64 160
+N03,Resolution,32000,PulseLib,015-D_7_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,64 160
+N03,Resolution,32000,PulseLib,015-D_7_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,88 184
+N03,Resolution,32000,PulseLib,015-D_7_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,88 184
+N03,Resolution,32000,PulseLib,015-D_9_1-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,72 168
+N03,Resolution,32000,PulseLib,015-D_9_1-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,72 168
+N03,Resolution,32000,PulseLib,015-D_9_8-0,Simulink-resolution.zip,all_events,Results/N03-Source/Resolution/Comparison.csv,2,2,96 192
+N03,Resolution,32000,PulseLib,015-D_9_8-0,Simulink-resolution.zip,standard,Results/N03-Source/Resolution/Comparison.csv,2,2,96 192

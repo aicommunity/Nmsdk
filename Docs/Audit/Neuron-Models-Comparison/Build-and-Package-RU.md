@@ -665,3 +665,20 @@ python "$sc/matlab_archive.py" $reset $open35 .lab/resolution-archive
 ~~~
 
 $reset обозначает каталог комплекта N03-N05-Reset, $open35 обозначает N05-Open35. В данном исследовании после уточнения исходного MaxStep рабочая директория называлась n03resolution2. В архиве сохранены относительные пути от n03resolution. После фиксации версий используйте `python "$sc/resolution_package.py" $dest $previous .lab/resolution-archive`. Укажите новый каталог рядом с комплектом Combined-Channels. Сборка установщика не требуется.
+
+## Multistate и исторические версии N05
+
+Для [опытов с удержанием состояния](Results/Multistate/README-RU.md) нужна диагностическая консоль, поддерживающая ModelVariant = 4. Исследование выполнено сборкой ChannelFinalNeuroModelerConsole. В каталоге Scripts/Education/Comparison находятся сценарии multistate_batch.m, multistate.py, multistate_results.py и multistate_figure.py. Порядок запуска и параметры указаны в описании опытов.
+
+Для [N05](Results/2015/Evolution/README-RU.md) подготовить полную копию NeuroMatlab в .lab/NeuroMatlab и выполнить из корня Nmsdk следующие команды. В коде MATLAB переменная base обозначает абсолютный путь к новому каталогу результатов. Для совместной упаковки в нём нужны также результаты multistate_batch(base), выполненного первым. В MATLAB добавить в путь текущего сеанса каталог Scripts/Education/Comparison.
+
+```text
+python Scripts/Education/Comparison/n05_history.py
+matlab -batch "n05_history(fullfile(base,'n05history1'),1:4)"
+matlab -batch "n05_history(fullfile(base,'n05history2'),5:33)"
+python Scripts/Education/Comparison/n05_history_results.py <base>/n05history1 <base>/n05history2
+python Scripts/Education/Comparison/switch_history_package.py raw <base> <new-archive-folder>
+python Scripts/Education/Comparison/comparison_index.py
+```
+
+В командах с ключом -batch заменить base на абсолютный путь в одинарных кавычках и вызвать addpath для каталога сценариев в том же сеансе. После фиксации исходников и результатов из чистых рабочих деревьев выполнить `python Scripts/Education/Comparison/switch_history_package.py package <new-destination> <prior-N05-Cycles> <new-archive-folder>`. Два архива содержат результаты повторов, включая run.mat. Исходные схемы восстанавливаются по версиям Git. Установщик не формируется.

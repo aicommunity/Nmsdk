@@ -10,6 +10,10 @@ def read(path):
 
 def build():
     archive={r['series']:r['archive'] for r in read('MATLAB/Direct/Archive-Index.csv')}
+    assert len(archive)==113
+    supplement={r['series']:r['archive'] for r in read('MATLAB/Direct/Archive-Supplement.csv')}
+    assert len(supplement)==73 and archive.keys().isdisjoint(supplement)
+    archive.update(supplement)
     groups=defaultdict(list)
     def add(source,row,paper,variant,hz,impl,series,metric,passed):
         assert series in archive and passed in ('True','False')
@@ -37,11 +41,20 @@ def build():
             passed=r['pass_events'] if metric=='pass_events' else str(
                 int(r['count1'])==int(r['count2'])==int(r['paired_0p25ms']))
             add(path,i,'2015',r['group'],r['Hz'],impl,series[r['group'],r['Hz']],metric,passed)
+    path='Results/Multistate/Comparison.csv'
+    for i,r in enumerate(read(path),2):
+        add(path,i,'N02','Multistate',r['Hz'],r['implementation'],'014-'+r['mode']+'-0','passed',r['passed'])
+    path='Results/N03-Source/Resolution/Comparison.csv'
+    resolution=read(path)
+    assert len(resolution)==192
+    for i,r in enumerate(resolution,2):
+        for metric in ('standard','all_events'):
+            add(path,i,'N03','Resolution',r['Hz'],r['method'],'015-'+r['mode']+'-0',metric,r[metric])
     rows=[]
     for key,items in sorted(groups.items()):
         rows.append([*key,len(items),sum(p for _,p in items),' '.join(str(i) for i,_ in items)])
-    assert sum(r[-3] for r in rows)==48*2+304+360+2*28
-    assert len(archive)==101 and len(rows)==150 and len({r[4] for r in rows})==23
+    assert sum(r[-3] for r in rows)==48*2+304+360+2*28+18+2*len(resolution)
+    assert len(archive)==186 and len(rows)==150+18+len(resolution) and len({r[4] for r in rows})==38
     for src,all_count,subset_count in [('Comparison',40,18),('Comparison-Tight',48,22)]:
         records=[r for r in rows if r[7]=='Results/N01-Nonlinear/'+src+'.csv']
         for hz,n,passed in [(None,48,all_count),(32000,22,subset_count)]:
