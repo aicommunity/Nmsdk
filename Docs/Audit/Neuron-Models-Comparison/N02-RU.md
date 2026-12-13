@@ -153,3 +153,7 @@ python Scripts/Education/Comparison/n02_body_results.py .lab/n02-body
 matlab -singleCompThread -batch "addpath(fullfile(pwd,'Scripts/Education/Comparison'));for e=[9 11], n02_body(fullfile(pwd,'.lab/NeuroMatlab'),fullfile(pwd,sprintf('.lab/n02-body-e%d',e)),e);end"
 python Scripts/Education/Comparison/n02_body_tolerance.py .lab/n02-body-e
 ```
+
+## Учебный проект N02Rate
+
+В [справке проекта](../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N02Rate/README.md) приведены числа разрядов до и после окончания пачки. Проект содержит NPLTZone и работает при 8 кГц. [Два контрольных запуска](Results/N02-frequency/Saved/Counts.csv) на копиях проекта с добавленным регистратором дали одинаковые [выходные ряды](Results/N02-frequency/Saved/N02Rate.npz). Для повторения используйте диагностическую консоль, свободный каталог и сценарий `python Scripts/Education/Comparison/n02_rate_saved.py .lab/n02-rate-check`. Для проверки самой справки использована тестовая сборка Qt с модулем platforms/qoffscreen.dll. После трёх сохранений доступны все три ссылки на источники.

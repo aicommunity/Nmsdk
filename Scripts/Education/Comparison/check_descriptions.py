@@ -47,6 +47,13 @@ def report(path, rows):
             ['project', 'title', 'source', 'visible_links', 'sha256_lf', 'gui_saves'], *rows])
 
 
+def check_offscreen(gui):
+    # The isolated Windows test deployment ships its own Qt plugins.
+    plugin = gui.parent / 'platforms' / 'qoffscreen.dll'
+    if os.name == 'nt' and not plugin.is_file():
+        raise SystemExit(f'Offscreen test GUI requires {plugin}. Application was not started.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('gui', type=Path)
@@ -54,6 +61,7 @@ def main():
     parser.add_argument('--cycles', type=int, default=3)
     args = parser.parse_args()
     gui = args.gui.resolve(strict=True)
+    check_offscreen(gui)
     root = args.output.resolve()
     assert args.cycles > 0 and not root.is_relative_to(samples.resolve())
     root.mkdir(parents=True)
