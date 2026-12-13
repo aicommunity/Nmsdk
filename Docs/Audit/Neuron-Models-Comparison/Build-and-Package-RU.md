@@ -496,3 +496,30 @@ python "$sc/forced_reload.py" .lab/native-forced .lab/forced-reload "$production
 После извлечения проекта из Forced.zip или Loop.zip применяйте `python "$sc/native_iteration.py" --relocate "$source" "$destination"`. Команда переносит в копию два или четыре файла INI и обновляет ссылки в Model_00.xml и Parameters_00.xml. Длительность расчёта ограничена первой секундой.
 
 ReplayCell.cpp без параметров оставляет прежний режим работы. С параметром --cuts включается свойство LocateConductanceCuts самого ядра. Сценарий forced_reference.py запускает обе версии на одинаковом пакете входов дважды. Дополнение с подтверждёнными результатами формируется вызовом `python "$sc/forced_package.py" "$dest" "$parent" "$edges" .lab/return-archive` в чистой версии исследования, включающей изменения после 220c24adaa. Каталог $dest должен быть новым и находиться рядом с двумя исходными комплектами. Сценарий сохраняет изменившиеся исходники и отчёты, архивы записей и перечень контрольных сумм.
+
+### Замкнутая пара N05 и историческая регистрация
+
+Используйте копии NeuroMatlab и выгрузку return-bits.csv из предыдущего раздела. Для расчёта на 64 кГц задайте NM_CONSOLE с наблюдателем, а в $production укажите обычную консоль. Для сравнения с 32 кГц требуются четыре записи из Inputs.csv дополнения Closure. Они включены в Closure.zip с путями относительно .lab. CoupledCells.cpp собирайте из действующей версии с режимом 4.
+
+~~~powershell
+$sc='Scripts/Education/Comparison'
+python "$sc/native_closure.py" .lab/native-closure .lab/return-archive 64000
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab/ClosureCells.obj /Fe.lab/ClosureCells.exe "$sc/CoupledCells.cpp"
+python "$sc/closure_analysis.py" .lab/ClosureCells.exe
+python "$sc/forced_reload.py" --closure .lab/native-closure .lab/closure-reloaded "$production"
+~~~
+
+В [проверке регистраций](../Branch-History/Fast-RU.md) требуется изолированное хранилище истории .lab/history/Nmsdk-PulseLib.git. Сценарий формирует копию только одного файла библиотеки в .lab/fast-cells. В среде сборки проекта выполните следующие команды по очереди. В $auditConsole задайте новое имя файла консоли внутри исследовательской копии Bin/Platform/Win.
+
+~~~powershell
+python "$sc/defaults_study.py"
+$include=(Resolve-Path "$sc/defaults_study.cmake").Path
+cmake -S . -B .lab/b -DNMSDK_EDUCATION_TEST=ON "-DCMAKE_PROJECT_INCLUDE:FILEPATH=$include"
+cmake --build .lab/b -j 2 --target NeuroModelerConsole
+Copy-Item .lab/b/runtime/Release/NeuroModelerConsole.exe -Destination $auditConsole
+cmake -S . -B .lab/b -DNMSDK_EDUCATION_TEST=OFF -UCMAKE_PROJECT_INCLUDE
+cmake --build .lab/b -j 2 --target NeuroModelerConsole NeuroModeler
+python "$sc/defaults_study.py" "$auditConsole" .lab/native-closure/64000/middle/direct
+~~~
+
+Проверены две отдельные регистрации в разных процессах. В обычной сборке отсутствуют TrialDefaults и наблюдатель. Изменены сценарии исследования и отчёты. Состав выпускаемых библиотек в этом дополнении не меняется. Дополнение формируется командой `python "$sc/closure_package.py" "$dest" "$forced" "$edges"` для нового каталога рядом с N05-Forced и N05-Open35. Установщик не создаётся.
