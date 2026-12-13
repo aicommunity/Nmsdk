@@ -10,11 +10,16 @@ struct Edge {
     double offset, value;
 };
 
-void run(const std::string &key) {
+void run(const std::string &key, bool locateCuts) {
     int hz, ticks, size;
     std::cin >> hz >> ticks >> size;
     require(hz>0 && ticks>0 && size>0 && size<1000000);
-    Neuron cell=readCell();
+    Parameters settings;
+    Neuron cell=readCell(&settings);
+    if(locateCuts) {
+        settings.LocateConductanceCuts=true;
+        require(cell.reset(settings));
+    }
     const double dt=1./hz;
     std::vector<Edge> edges(size);
     for(auto &e:edges) {
@@ -48,11 +53,13 @@ void run(const std::string &key) {
 }
 }
 
-int main() {
+int main(int argc,char **argv) {
     try {
+        const bool locateCuts=argc==2 && std::string(argv[1])=="--cuts";
+        require(argc==1 || locateCuts);
         std::string key;
         std::cout << std::setprecision(17);
-        while(std::cin>>key) run(key);
+        while(std::cin>>key) run(key,locateCuts);
         return std::cin.eof()?0:1;
     } catch(const std::exception &e) {
         std::cerr << e.what() << '\n';

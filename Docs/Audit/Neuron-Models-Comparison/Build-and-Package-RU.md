@@ -471,3 +471,28 @@ python "$sc/native_iteration.py" --relocate "$runs/Y2015T200K1/32000/repeat" .la
 Для расчётов с передачей времени фронта нужны PulseLib 3e4d39b1c7 и проект N05Edges из Bin 2a5d7cadf2. В Rdk f5e8afa965 включены исправление индекса INI из bad035d3a1 и ввод и вывод координат MVector. После отдельных испытаний стандартного потока используйте для штатной сборки параметры CMake `-UCMAKE_PROJECT_INCLUDE -DNMSDK_EDUCATION_TEST=OFF` и не более четырёх потоков. Дополнение содержит исходники и опытные данные. Установщик не создаётся.
 
 После сверки архивов выполните `python Scripts/Education/Comparison/comparison_index.py` из корня Nmsdk. Сценарий использует таблицы результатов N01, N02, N03, N05 и статьи 2022 года и формирует [сводку по отдельным сеткам](Comparison-Index.csv). Для N01 дополнительно сверяются число строк и результаты проверок как по общей выборке, так и при 32 кГц.
+
+## Раздельная подача сигналов N05
+
+Для [опытов с записью входов](Results/2015/Frame/NativeEdges/Forced/README-RU.md) используются сохранённые результаты MATLAB трёх серий и две исходные версии NeuroMatlab. Для проверки согласия с прежними данными требуются именно архивные контейнеры run.mat, идентифицируемые по SHA-256. При самостоятельном моделировании в MATLAB вычислительные результаты проверяют отдельно от служебных данных контейнера. В пакетном сценарии run_all_experiments при наличии копии 2015 года включена новая операция return_mat_edges.
+
+Подготовьте полный клон NeuroMatlab в .lab/NeuroMatlab, соответствующий 38938b6. Скрипт snapshot2015.py извлекает версию 857280b из этого клона в .lab/NeuroMatlab2015. При подготовке архивных записей задайте в $parent путь к основному комплекту от d572b25cd5, в $edges путь к дополнению от 220c24adaa. Из второго комплекта извлеките UNet-edges.zip в .lab/native-edge-series и UNet-iterations.zip в .lab/native-iteration. В NM_CONSOLE задайте диагностическую консоль, в $production обычную консоль той же версии. Все команды ниже выполняются последовательно из корня Nmsdk в среде x64 Visual Studio. Каталоги назначения должны быть новыми.
+
+~~~powershell
+$sc = 'Scripts/Education/Comparison'
+python "$sc/forced_sources.py" .lab/return-archive "$parent" "$edges"
+matlab -singleCompThread -batch "addpath(fullfile(pwd,'Scripts','Education','Comparison'));return_mat_edges(fullfile(pwd,'.lab','return-archive'),fullfile(pwd,'.lab','return-archive','return-bits.csv'))"
+python "$sc/native_forced.py" .lab/native-forced .lab/return-archive .lab/native-iteration
+python "$sc/forced_conductance.py" .lab/forced-g .lab/return-archive .lab/native-forced
+python "$sc/forced_loop.py" .lab/forced-loop .lab/return-archive .lab/native-edge-series
+python "$sc/forced_report.py" .lab/native-forced .lab/return-archive
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab\ReplayForced.obj /Fe.lab\ReplayForced.exe "$sc/ReplayCell.cpp"
+python "$sc/forced_reference.py" .lab/forced-reference .lab/return-archive .lab/native-forced .lab/ReplayForced.exe
+python "$sc/forced_reload.py" .lab/native-forced .lab/forced-reload "$production"
+~~~
+
+В этой поставке расчёт проводился с каталогом .lab/mw. В команде MATLAB можно заменить имя программы полным путём к matlab.exe версии R2023b. Функция return_mat_edges сначала открывает библиотеку из соответствующей исследовательской копии. При чтении готовых контейнеров модели заново не рассчитываются. Сравнение двух новых выгрузок проводится по всем столбцам файла return-bits.csv. При отсутствии MATLAB для повторной подачи можно взять уже подготовленный return-bits.csv из дополнения. При этом операция чтения run.mat в MATLAB пропускается.
+
+После извлечения проекта из Forced.zip или Loop.zip применяйте `python "$sc/native_iteration.py" --relocate "$source" "$destination"`. Команда переносит в копию два или четыре файла INI и обновляет ссылки в Model_00.xml и Parameters_00.xml. Длительность расчёта ограничена первой секундой.
+
+ReplayCell.cpp без параметров оставляет прежний режим работы. С параметром --cuts включается свойство LocateConductanceCuts самого ядра. Сценарий forced_reference.py запускает обе версии на одинаковом пакете входов дважды. Дополнение с подтверждёнными результатами формируется вызовом `python "$sc/forced_package.py" "$dest" "$parent" "$edges" .lab/return-archive` в чистой версии исследования непосредственно после 220c24adaa. Каталог $dest должен быть новым и находиться рядом с двумя исходными комплектами. Сценарий сохраняет изменившиеся исходники и отчёты, архивы записей и перечень контрольных сумм.

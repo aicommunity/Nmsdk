@@ -43,6 +43,9 @@ if nargin==0
     run_all_experiments([],fullfile(base,'n05tol11'),'MN_Renshow_system','^B_T350_open_long$',0,false,'1e-11');
     export_runs(fullfile(base,'n05tol11'));
     open_mat_edges(fullfile(base,'n05tol11'),fullfile(base,'open35-bits.csv'));
+    if isfolder(earlier)
+        return_mat_edges(base,fullfile(base,'return-bits.csv'));
+    end
     export_runs(fullfile(base,'newlong'));
     export_runs(fullfile(base,'n05fine'));
     export_runs(fullfile(base,'n05tol'));

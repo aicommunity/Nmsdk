@@ -4,11 +4,23 @@ No changes to the UNet scheduler. Every pass is a normal console simulation.
 from native_edges import (Path,sys,exe,digest,prepare_case,xml,setp,late,capture,read,checksum,
     table,np,json,assess,cases,cells,stats,write_spikes,folder,directory)
 
-def drive(d,b,hz,wave):
+def drive(d,b,hz,wave,*,forward=None,mean_return=False,mean_forward=False,monitor=False):
     prepare_case(d,b,hz,'both')
     doc=read(d/'Model_00.xml')
     comp=doc.find('Model/Components');links=doc.find('Model/Links')
-    for j,(key,source,values) in enumerate([('ReturnLevel','Output',wave[:,:1]),('ReturnTimes','SwitchOffset',wave[:,1:])]):
+    schedules=[('Return','NRenshaw.LTZone','NMotor','Dendrite1_3','InhSynapse1',wave,mean_return)]
+    if forward is not None:
+        schedules.append(('Forward','NMotor.LTZone','NRenshaw','Soma1','ExcSynapse1',forward,mean_forward))
+    elif mean_forward:
+        setp(comp.find('NRenshaw/Components/Soma1/Components/ExcSynapse1'),UseMeanConductance=True)
+    signals=[]
+    for prefix,upstream,target,branch,synapse,values,mean in schedules:
+        if mean:
+            setp(comp.find(f'{target}/Components/{branch}/Components/{synapse}'),UseMeanConductance=True)
+        dst_name='.'.join([target,branch,synapse])
+        signals.extend([(prefix+'Level','Output',values[:,:1],upstream,dst_name),
+                        (prefix+'Times','SwitchOffset',values[:,1:],upstream,dst_name)])
+    for j,(key,source,values,upstream,dst_name) in enumerate(signals):
         ini=d/(key+'.ini')
         # The file source advances its clock before reading. Use the middle
         # of each tick as the trigger, with a sentinel outside the experiment.
@@ -24,18 +36,23 @@ def drive(d,b,hz,wave):
         setp(item,FileName=ini.resolve().as_posix(),Activity=True)
         params.find('FileName').set('Type','s')
         comp.insert(j,item)
-        old,=[e for e in links if e.find('Item').text=='NRenshaw.LTZone' and e.find('Item').get('Name')==source]
-        dst,=[e for e in old.findall('Connector') if e.text=='NMotor.Dendrite1_3.InhSynapse1']
+        old,=[e for e in links if e.find('Item').text==upstream and e.find('Item').get('Name')==source]
+        dst,=[e for e in old.findall('Connector') if e.text==dst_name]
         old.remove(dst)
         link=xml.SubElement(links,'elem',Type=old.get('Type','ULink'))
         xml.SubElement(link,'Item',Type='ULinkSide',Name='Output',Index='-1').text=key
         link.append(dst)
         xml.SubElement(link,'Connector',Type='ULinkSide',Name='InputMatrixData',Index='-1').text='Recorder'
+    if monitor:
+        port,=[e for e in links if e.find('Item').text=='NRenshaw.Soma1.ExcSynapse1'
+               and e.find('Item').get('Name')=='Output']
+        xml.SubElement(port,'Connector',Type='ULinkSide',Name='InputMatrixData',Index='-1').text='Recorder'
     comp.set('Size',str(len(comp)))
     links.set('Size',str(len(links)))
     late.midpoint.store_pair(doc,d)
     data=capture(exe,d,hz,in_memory=True)
-    for k,v in [('ReturnLevel.Output',wave[:,:1]),('ReturnTimes.Output',wave[:,1:])]:
+    for key,_,v,_,_ in signals:
+        k=key+'.Output'
         assert np.array_equal(data[k],v),(k,data[k][:3],np.max(abs(data[k]-v)))
     return data
 
@@ -103,11 +120,13 @@ def relocate(src,dest):
     from native import save
     import shutil
     dest.mkdir(parents=True,exist_ok=False)
-    for name in ['ReturnLevel.ini','ReturnTimes.ini','Interface.xml','project.ini']:
+    sources=['ReturnLevel','ReturnTimes']
+    if (src/'ForwardLevel.ini').is_file():sources+=['ForwardLevel','ForwardTimes']
+    for name in [k+'.ini' for k in sources]+['Interface.xml','project.ini']:
         shutil.copyfile(src/name,dest/name)
     for name in ['Model_00.xml','Parameters_00.xml']:
         doc=read(src/name)
-        for uid in ['ReturnLevel','ReturnTimes']:
+        for uid in sources:
             field=doc.find('Model/Components/'+uid+'/Parameters/FileName')
             assert Path(field.text).name==uid+'.ini'
             field.text=(dest/(uid+'.ini')).resolve().as_posix()
