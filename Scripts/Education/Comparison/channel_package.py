@@ -32,6 +32,8 @@ def bundle(dest,prior):
     with zipfile.ZipFile(dest/'Source-delta.zip') as z:
         assert all(z.read(p.as_posix())==p.read_bytes() for p in changes)
     for p in out.glob('Channels-*'):shutil.copyfile(p,dest/p.name)
+    report=dest/'Channels-RU.md'
+    report.write_text(report.read_text(encoding='utf8').replace('](Timing-RU.md)',f'](../{prior.name}/Timing-RU.md)'),encoding='utf8')
     gui=dest/'CombinedChannels'
     gui.mkdir()
     for name in ('Model_00.xml','Parameters_00.xml','Interface.xml','project.ini'):
