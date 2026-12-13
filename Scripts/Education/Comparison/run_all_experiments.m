@@ -118,8 +118,15 @@ for i=1:height(files)
         fprintf('MODEL %d %s\n',seriesID,rel);
         load_system(fullfile(snapshot,rel));
         cd(folder);
+        gridStudy=strcmp(name,'PulseNeuronMembraneCapacityTest') && startsWith(selectMode,'^Grid_');
+        afferent=gridStudy || (strcmp(name,'PulseNeuronMembraneCapacityTest') && any(strcmp(selectMode,{'^Aff_','^Aff_.*_fine$'})));
         multi=strcmp(name,'PulseNeuronMembraneCapacityTest') && any(strcmp(selectMode,{'^MS_tol$','^MS_grid_tol$','^MS_orig$','^MS_loop_tol$'}));
-        if multi, probes=n03_multistate(name,selectMode); end
+        if multi || afferent, probes=n03_multistate(name,selectMode); end
+        if afferent, n03_afferent(name); end
+        if gridStudy
+            gridMode=selectMode(2:end-1);
+            neu12_grid(name,gridMode,jsondecode(fileread(fullfile(audit,'Experiments','NEU12.json'))));
+        end
         blocks=find_system(name,'LookUnderMasks','none','FollowLinks','off','Type','Block');
         edits=cell(0,3);
         if derived
@@ -128,7 +135,7 @@ for i=1:height(files)
         [ports,portMap]=instrument(blocks);
         assert(~isempty(ports),'No available signals');
         writetable(portMap,'ports.csv');
-        if multi, blocks=[blocks(:);probes]; end
+        if multi || afferent, blocks=[blocks(:);probes]; end
         if ~derived && contains(rel,'Neuroinfo21Msk')
             % find_system skips a few masked compartments. Include these
             % direct children when applying treatments, retaining port IDs.
@@ -156,7 +163,12 @@ for i=1:height(files)
         save('original.mat','original');
         modes={'A'};
         resetStudy=strcmp(name,'PotentialDependentChannels') && strcmp(selectMode,'^Reset_');
-        if resetStudy
+        if gridStudy
+            modes={gridMode};
+        elseif afferent
+            modes={'Aff_000_tol','Aff_025_tol','Aff_050_tol','Aff_100_tol'};
+            if endsWith(selectMode,'_fine$'), modes={'Aff_025_fine','Aff_050_fine','Aff_100_fine'}; end
+        elseif resetStudy
             modes={'Reset_hold_tol','Reset_once_tol','Reset_twice_tol'};
         elseif multi
             modes={selectMode(2:end-1)};
@@ -217,6 +229,12 @@ for i=1:height(files)
                         in=in.setModelParameter('SolverType','Fixed-step','Solver','ode4','FixedStep',sprintf('%.17g',1/rate));
                     end
                     changes=edits;
+                    if afferent
+                        u=sscanf(regexprep(mode{1},'^Grid_','Aff_'),'Aff_%d')/1000;
+                        level=sprintf('%.3f',u);
+                        changes={[name '/StartError'],'After',level;[name '/EndError'],'After',level};
+                        in=in.setModelParameter('StopTime','3.2');
+                    end
                     if resetStudy
                         generator=[name '/Two-output' newline 'Pulse Generator'];
                         assert(strcmp(get_param(generator,'P1'),'200') && strcmp(get_param(generator,'P2'),'200'));

@@ -682,3 +682,42 @@ python Scripts/Education/Comparison/comparison_index.py
 ```
 
 В командах с ключом -batch заменить base на абсолютный путь в одинарных кавычках и вызвать addpath для каталога сценариев в том же сеансе. После фиксации исходников и результатов из чистых рабочих деревьев выполнить `python Scripts/Education/Comparison/switch_history_package.py package <new-destination> <prior-N05-Cycles> <new-archive-folder>`. Два архива содержат результаты повторов, включая run.mat. Исходные схемы восстанавливаются по версиям Git. Установщик не формируется.
+
+## NEU-12 и проверка частичного XML
+
+Исходники находятся в Scripts/Education/Comparison. В двух диагностических сборках использованы PulseLib a68a17efe0 и Rdk f5e8afa965 либо ec79b73944. Для выбора консоли используется NM_CONSOLE. Сборка с NMSDK_EDUCATION_TEST=ON предназначена для записи трасс. Затем восстановлена конфигурация OFF и собраны NeuroModeler и NeuroModelerConsole. В установщик изменения не упаковывались.
+
+В отдельном сеансе MATLAB с каталогом сценариев в пути задайте абсолютный путь base для новых результатов. В .lab/NeuroMatlab должен находиться полный клон 38938b6. Загрузку библиотеки до схемы выполняет run_all_experiments. Сначала выполните два вызова.
+
+```matlab
+d=fullfile(base,'aff1');
+run_all_experiments([],d,'N03 ','^Aff_',0,false,'1e-9');
+export_runs(d);
+d=fullfile(base,'aff2');
+run_all_experiments([],d,'N03 ','^Aff_.*_fine$',0,false,'1e-9');
+export_runs(d);
+```
+
+Команды Python выполняются из корня Nmsdk. Ниже sc обозначает Scripts/Education/Comparison. Используйте отдельные каталоги каждого запуска. Для воспроизведения старой сборки до исправления выполняются первые три команды, затем с исправленной консолью следующие три. Путь base указывает на тот же каталог, что и в MATLAB.
+
+```text
+python sc/neu12_replay.py <base> <before>
+python sc/neu12_start.py <before1> --missing --before
+python sc/neu12_start.py <before2> --present --before
+python sc/neu12_replay.py <base> <after> --corrected
+python sc/neu12_start.py <after1> --missing
+python sc/neu12_start.py <after2> --present
+python sc/neu12_results.py <base>
+```
+
+Для дополнительной проверки исходной конфигурации и общего параметра нейрона вызвать neu12_start.py до исправления без ключей и с ключом --global-off. В neu12_legacy.py аргументами служат новый рабочий каталог и пути обеих консолей. Эта выборочная проверка использует сохранённые в .lab проекты предыдущих серий. В neu12_sources.py путь к авторскому DOC необязателен. Для чтения встроенных чертежей нужен olefile. В neu12_history.py передать путь к изолированному репозиторию Rdk из исторического аудита.
+
+После формирования NEU12.json вызовите в MATLAB `neu12_batch(fullfile(base,'affgrid1'))`. Затем выполните команды обработки.
+
+```text
+python sc/neu12_compare_grid.py <base>/affgrid1
+python sc/neu12_archive.py <base> <base>/affgrid1 <новый каталог>/Simulink-NEU12.zip
+python sc/comparison_index.py
+```
+
+Архив результатов исходной серии после фиксации изменений упакован сценарием neu12_package.py с тремя аргументами. Это новый каталог в research, предыдущий комплект Multistate-N05-History и исходный Simulink-NEU12.zip. Контрольные суммы MAT зависят от сеанса. Для нового расчёта проверять численные ряды по отдельности.
