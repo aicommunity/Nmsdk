@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <typeinfo>
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseGeneratorMulti.h"
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannelCommon.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseSynapse.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseLTZone.h"
@@ -50,9 +51,42 @@ inline void snapshot(std::ostream &o, UContainer &item, const std::string &key,
     }
 }
 
+inline bool checkOrder(const char *file) {
+    using namespace NMSDK;
+    std::ofstream out(file);
+    auto model=GetModelLock(0);
+    auto storage=model->GetStorage();
+    out<<"neuron\tstage\tmode\tchildren\tmembranes\n";
+    for(int i=0;i<model->GetNumComponents();++i) {
+        auto src=model->GetComponentByIndex(i);
+        auto neuron=dynamic_pointer_cast<NPulseNeuron>(src);
+        if(!neuron) continue;
+        auto record=[&](NPulseNeuron &n,const char *stage) {
+            out<<src->GetName()<<'\t'<<stage<<'\t'<<n.StructureBuildMode.GetData()<<'\t';
+            for(int j=0;j<n.GetNumComponents();++j)
+                out<<(j?" ":"")<<n.GetComponentByIndex(j)->GetName();
+            out<<'\t';
+            for(size_t j=0;j<n.GetNumMembranes();++j) {
+                auto p=n.GetMembrane(j);
+                out<<(j?" ":"")<<(p?p->GetName():"?");
+            }
+            out<<'\n';
+        };
+        record(*neuron,"Reset");
+        auto object=storage->TakeObject(src->GetClass(),static_pointer_cast<UComponent>(src));
+        auto copy=dynamic_pointer_cast<NPulseNeuron>(object);
+        if(!copy || !copy->Build()) return false;
+        record(*copy,"CopyBuild");
+        storage->ReturnObject(object);
+    }
+    return out.flush().good();
+}
+
 // Isolated sequential runs only. Read the selected output properties after
 // each calculation. The stock matrix recorder is in manual mode throughout.
 inline int trace(const char *file,int count) {
+    if(const char *dest=std::getenv("NMSDK_EDUCATION_ORDER"))
+        if(!checkOrder(dest)) return 52;
     std::ofstream out(file);
     if(!out) return 15;
     out<<std::setprecision(17)<<"tick\tclock";

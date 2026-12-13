@@ -274,3 +274,14 @@ PulseEvents,f974a152,Complete lists of pulse times,fail,"889/1410 samples in thr
 PulseEvents,1de63d05,Complete lists of pulse times,fail,"1073/1410 samples in three cases, same output levels"
 PulseEvents,eec3ad82,Complete lists of pulse times,fail,"696/1410 samples in three cases, same output levels"
 PulseEvents,92e54cbb,Complete lists of pulse times,pass,"1410/1410 samples in three cases, same output levels"
+ComponentMoves,f0d6078d0a,Relative and absolute destinations,fail,4527/5506
+ComponentMoves,2cfda44d73,Relative and absolute destinations,pass,5506/5506
+ComponentMoves,62a2738226,Relative and absolute destinations,fail,4527/5506
+ComponentMoves,35c7ff9753,Relative and absolute destinations,pass,5506/5506
+NeuronOrder,0d5f11094,order index soma,fail,9/15 6/15 6/15
+NeuronOrder,5423fc3207,order index soma,fail,15/15 12/15 6/15
+NeuronOrder,a81073c4af,order index soma,fail,15/15 15/15 6/15
+NeuronOrder,92e54cbb47,order index soma,fail,9/15 6/15 6/15
+NeuronOrder,b5783c3e74,order index soma,pass,15/15 15/15 15/15
+OrderReplay,b5783c3e74,Repeated deterministic outputs and unchanged reference,pass,72/72 pairs
+OrderGUI,b5783c3e74,Three saves and GUI reopen,pass,15/15 stages

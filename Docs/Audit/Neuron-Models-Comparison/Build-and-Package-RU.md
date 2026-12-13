@@ -248,3 +248,34 @@ python "$s/pulse_events.py" .lab/repeat-events report
 cmake -S . -B .lab/repeat-build -DNMSDK_EDUCATION_TEST=OFF
 cmake --build .lab/repeat-build -j 4 --target NeuroModelerConsole NeuroModeler
 ```
+
+## Порядок расчёта
+
+Методы перемещения Rdk проверяются в окружении разработчика Visual Studio командой `python Scripts/Education/Comparison/component_moves.py`. Для сравнения версий потребуются локальные архивы `.lab/history/Rdk.git` и `.lab/history/Nmsdk-PulseLib.git` с указанными в отчёте ревизиями. Варианты Base, Keep, Index и Start собираются с подстановкой исходного файла в отдельной сборке. Идентификатор Final обозначает сборку из текущих исходников без подстановки. Переменная `$researchGui` указывает на графическую программу из этой же диагностической сборки, `$profiles` сопоставляет профилям пути к отдельным копиям собранных консолей с библиотеками.
+
+```powershell
+$s = 'Scripts/Education/Comparison'
+python "$s/neuron_order.py" prepare
+foreach ($key in 'Base','Keep','Index','Start') {
+    $env:ORDER_PROFILE = $key
+    cmake -S . -B .lab/repeat-build -DNMSDK_EDUCATION_TEST=ON "-DCMAKE_PROJECT_INCLUDE=$((Resolve-Path "$s/order.cmake").Path.Replace('\','/'))"
+    cmake --build .lab/repeat-build -j 4 --target NeuroModelerConsole
+    Copy-Item .lab/repeat-build/runtime/Release/NeuroModelerConsole.exe $profiles[$key]
+    $env:NM_CONSOLE = $profiles[$key]
+    python "$s/neuron_order.py" .lab/repeat-order $key
+}
+cmake -S . -B .lab/repeat-build -U CMAKE_PROJECT_INCLUDE -DNMSDK_EDUCATION_TEST=ON
+cmake --build .lab/repeat-build -j 4 --target NeuroModelerConsole NeuroModeler
+Copy-Item .lab/repeat-build/runtime/Release/NeuroModelerConsole.exe $research
+Copy-Item .lab/repeat-build/runtime/Release/NeuroModeler.exe $researchGui
+$env:NM_CONSOLE = $research
+$env:NM_CAPTURE_GUI = $researchGui
+python "$s/neuron_order.py" .lab/repeat-order Final
+python "$s/neuron_order.py" .lab/repeat-order report
+python "$s/order_replay.py" .lab/repeat-order-models .lab/mw
+python "$s/order_replay.py" report .lab/mw
+python "$s/order_gui.py" .lab/repeat-order-gui
+python "$s/order_projects.py" scan
+```
+
+Данные Simulink читаются из `baseline1` и `n02special` внутри `.lab/mw`. Папку `.lab/neuronOrder` сценарий prepare создаёт один раз. Для повторного исследования используйте чистую рабочую копию. Сборку для обычного применения выполняйте с `NMSDK_EDUCATION_TEST=OFF` и без `CMAKE_PROJECT_INCLUDE`. Установщик в этих шагах не создаётся.
