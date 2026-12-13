@@ -304,7 +304,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
  }
 #endif
  // Apply calc-time before starting channels so --calc-time / --exit-after-calc work.
- auto configureAutomation = [&AppCore, cliSaveProject, cliExitAfterCalc]()
+ auto configureAutomation = [&AppCore, cliSaveProject]()
  {
   if(AppCore.calcTimeIntervalSec > 0.0 && AppCore.application.GetProjectOpenFlag())
   {
@@ -325,9 +325,9 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
                << "(MaxCalcTime stays 0 / IsCalcFinished never becomes true).";
    }
    QTimer* monitor = new QTimer(QCoreApplication::instance());
-   QObject::connect(monitor, &QTimer::timeout, [&, cliSaveProject, cliExitAfterCalc]()
+   QObject::connect(monitor, &QTimer::timeout, monitor, [&AppCore, cliSaveProject, monitor]()
    {
-    if(!AppCore.application.GetProjectOpenFlag())
+    if(!monitor->isActive() || !AppCore.application.GetProjectOpenFlag())
      return;
     const auto& cfg = AppCore.application.GetProjectConfig();
     const int channel_count = std::max(1, cfg.NumChannels);
@@ -337,6 +337,9 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
      if(env && !env->IsCalcFinished())
       return;
     }
+    // This command applies to one run. Stop before saving, even if a nested
+    // event loop processes another timeout while the project is written.
+    monitor->stop();
     if(cliSaveProject)
     {
      if(!AppCore.application.SaveProject())
@@ -347,7 +350,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
      }
      qInfo() << "Project saved.";
     }
-    if(cliExitAfterCalc)
+    if(AppCore.exitAfterCalcFlag)
      QCoreApplication::quit();
    });
    monitor->start(500);
