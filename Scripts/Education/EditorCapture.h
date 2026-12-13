@@ -1,6 +1,9 @@
 #pragma once
 #include "UComponentsListWidgetModern.h"
 #include <QHelpEvent>
+#include <QDialogButtonBox>
+#include <QPlainTextEdit>
+#include <QTimer>
 #include <QToolTip>
 #include <QTextDocument>
 #include <QFile>
@@ -15,6 +18,72 @@ inline bool grabTip(const QDir& out, const QString& name)
         if(w->isVisible() && w->windowType()==Qt::ToolTip)
             return w->grab().save(out.filePath(name+".png"));
     return false;
+}
+
+// Invoke the same modal dialog as the inspector's Edit command.
+inline int matrixCheck(UComponentsListWidgetModern* panel, QTabWidget* tabs, QWidget* parameters,
+                       const QDir& out, QFile& log, bool unified)
+{
+    panel->setPropertyListPresentation(unified ? PropertyListPresentation::UnifiedGrouped :
+                                                PropertyListPresentation::Tabbed);
+    if(!unified) tabs->setCurrentWidget(parameters);
+    panel->componentSelectedFromScheme("MatrixSource");
+    if(!unified) tabs->setCurrentWidget(parameters);
+    panel->reloadPropertys(true);
+    auto *tree=tabs->currentWidget()->findChild<QTreeWidget*>();
+    if(!tree) return 50;
+    auto read=[&]() -> QString {
+        auto items=tree->findItems("DoubleMatrix",Qt::MatchExactly|Qt::MatchRecursive,0);
+        if(items.size()!=1) return {};
+        tree->setCurrentItem(items.first(),1);
+        tree->scrollToItem(items.first(),QAbstractItemView::PositionAtCenter);
+        return items.first()->data(1,Qt::UserRole).toString();
+    };
+    const QString initial=read();
+    if(initial.count('\n')!=1) {
+        log.write(tree->objectName().toUtf8()+"\n");
+        for(QTreeWidgetItemIterator it(tree); *it; ++it)
+            log.write((*it)->text(0).toUtf8()+"="+(*it)->data(1,Qt::UserRole).toString().toUtf8()+"\n");
+        return 51;
+    }
+    const QString good=qEnvironmentVariable("NMSDK_EDUCATION_MATRIX_VALUE");
+    if(good.isEmpty()) return 52;
+    const QStringList edits={"1 2\n3 4","8 9\n10 error","8 9\n10","8 9\n10 1e9999",good};
+    for(int i=0;i<edits.size();++i) {
+        const QString before=read();
+        if(before!=initial) return 53;
+        QTimer timer;
+        timer.setSingleShot(true);
+        bool visited=false;
+        QObject::connect(&timer,&QTimer::timeout,&timer,[&]() {
+            auto *dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+            if(!dialog) return;
+            auto *edit=dialog->findChild<QPlainTextEdit*>();
+            auto *box=dialog->findChild<QDialogButtonBox*>();
+            if(!edit || !box || edit->toPlainText()!=before) { dialog->reject(); return; }
+            auto *button=box->button(i==0 ? QDialogButtonBox::Cancel : QDialogButtonBox::Ok);
+            if(!button) { dialog->reject(); return; }
+            edit->setPlainText(edits.at(i));
+            if(!dialog->grab().save(out.filePath(QString("matrix-%1.png").arg(i)))) {
+                dialog->reject(); return;
+            }
+            visited=true;
+            button->click();
+        });
+        timer.start(80);
+        panel->propertyEditValue();
+        if(!visited) return 54;
+        if(i>0 && i<4) {
+            if(!QToolTip::text().contains("DoubleMatrix") ||
+               !grabTip(out,QString("rejected-%1").arg(i))) return 55;
+        }
+        panel->reloadPropertys(true);
+        const QString after=read();
+        log.write((QString::number(i)+"\t"+before.simplified()+"\t"+after.simplified()+"\n").toUtf8());
+        log.flush();
+        if(after.count('\n')!=1 || (i<4 && after!=initial)) return 56;
+    }
+    return 0;
 }
 
 // Exercise the real delegates with a disposable Fig5 copy under the offscreen plugin.
@@ -35,6 +104,8 @@ inline int editorCheck(const QString& path)
     auto *tabs=panel->findChild<QTabWidget*>("tabWidgetComponentInfo");
     auto *parameters=panel->findChild<QWidget*>("tabParameters");
     if(!tabs || !parameters) return 23;
+    if(qEnvironmentVariableIsSet("NMSDK_EDUCATION_MATRIX_VALUE"))
+        return matrixCheck(panel,tabs,parameters,out,log,qEnvironmentVariableIsSet("NMSDK_EDUCATION_UNIFIED"));
     for(bool unified:{false,true}) {
         const QString mode=unified?"unified":"tabbed";
         panel->setPropertyListPresentation(unified?PropertyListPresentation::UnifiedGrouped:

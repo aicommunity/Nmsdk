@@ -29,7 +29,12 @@ void capture(Application &application, QWidget &window) {
             return;
         }
         if (qEnvironmentVariableIsSet("NMSDK_EDUCATION_EDITOR")) {
-            QTimer::singleShot(400, &window, [path]() { QApplication::exit(editorCheck(path)); });
+            QTimer::singleShot(400, &window, [path, &application, save]() {
+                int rc=editorCheck(path);
+                if(!rc && save && qEnvironmentVariableIsSet("NMSDK_EDUCATION_MATRIX_VALUE")
+                   && !application.SaveProject()) rc=57;
+                QApplication::exit(rc);
+            });
             return;
         }
         if (qEnvironmentVariableIsSet("NMSDK_EDUCATION_DESCRIPTION")) {
