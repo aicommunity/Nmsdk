@@ -578,3 +578,35 @@ python "$sc/profile_long_chart.py"
 ~~~
 
 В каталоге reload сохраняются четыре расчёта перенесённого проекта. Для повторного проведения этой части задайте новый каталог. Сценарий формирования графика сверяет полную запись с ранее сохранённой таблицей Kernel-Spikes.csv.gz. Для нового дополнения используйте команду `python "$sc/profile_full_package.py" "$dest" "$profile" .lab/profile-long .lab/return-archive`. Переменная $profile задаёт путь к исходному комплекту N05-Profile от 13 декабря. [Отчёт](Results/2015/Frame/NativeEdges/Profile/Full/README-RU.md) относится к исследовательским сценариям. Изменений поставляемых компонентов, библиотеки MATLAB и выпуска установщика в этой серии нет.
+
+## Проверка изменения SecretionTC и DissociationTC
+
+Сборки выполняются в копии рабочего дерева, одно испытание за раз. Для [сопоставления](../Branch-History/Timing-RU.md) кроме действующей версии нужны объекты истории PulseLib в .lab/history/Nmsdk-PulseLib.git и срез Reset-History.csv. Сценарий synapse_timing.py без параметров формирует четыре копии NPulseSynapse.cpp с заменой тел двух установщиков и AReset, а также копию Current. Продуктовая версия Final берётся из сабмодуля. Вместо извлечения исходников можно использовать подготовленные файлы из архива опыта с проверкой SHA-256 по Timing-Sources.csv.
+
+В уже настроенном каталоге сборки выполните команды для каждого из вариантов Base, Decay, Both, Parallel и Current. Параметр TIMING_CASE меняется до конфигурирования. Каждый исполняемый файл копируется под своим именем в изолированное окружение с полным набором библиотек и настроек.
+
+~~~powershell
+$sc='Scripts/Education/Comparison'
+python "$sc/synapse_timing.py"
+$env:TIMING_CASE='Base'
+cmake -S . -B .lab/b -DNMSDK_EDUCATION_TEST=ON "-DCMAKE_PROJECT_INCLUDE:FILEPATH=$((Resolve-Path $sc).Path)/synapse_timing.cmake"
+cmake --build .lab/b -j 3 --target NeuroModelerConsole
+python "$sc/synapse_timing.py" $env:TIMING_CASE "$observer" .lab/timing-study/runs
+~~~
+
+Для Final отключите подстановку. В переменной $observer укажите путь к новой копии собранной программы наблюдения. При воспроизведении результатов архива в свежей рабочей копии каталог запусков должен быть новым.
+
+~~~powershell
+cmake -S . -B .lab/b -DNMSDK_EDUCATION_TEST=ON -UCMAKE_PROJECT_INCLUDE
+cmake --build .lab/b -j 2 --target NeuroModelerConsole NeuroModeler
+$env:NM_CONSOLE=$observer
+python "$sc/synapse_timing.py" Final "$observer" .lab/timing-study/runs
+python "$sc/timing_results.py" .lab/timing-study/runs
+python "$sc/timing_regression.py" .lab/timing-study/compat .lab/profile-long
+cmake -S . -B .lab/b -DNMSDK_EDUCATION_TEST=OFF -UCMAKE_PROJECT_INCLUDE
+cmake --build .lab/b -j 2 --target Test_UProperty_DirectUpdateVisibility Test_MatrixNodeTextFormat NeuroModelerConsole NeuroModeler
+$env:NM_CONSOLE=$production
+python "$sc/replay_legacy.py" .lab/timing-study/old
+~~~
+
+В архиве с длинными рядами N05 подкаталоги из Series.zip размещаются в .lab/profile-long. Для анализа истории временных коэффициентов используется изолированное хранилище истории, описанное выше. При упаковке дополнения вызовите `python "$sc/timing_package.py" "$dest" "$full"`, где $full указывает на комплект N05-FullProfile и $dest задаёт новый каталог рядом с ним. В рабочей версии PulseLib изменён только NPulseSynapse.cpp. Диагностическая вставка доступна лишь при включённой опции NMSDK_EDUCATION_TEST. Установщик не формировался.

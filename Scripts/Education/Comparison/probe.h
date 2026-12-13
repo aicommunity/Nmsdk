@@ -445,6 +445,8 @@ inline int resetOutputs(std::ostream &out,int hz) {
     return 0;
 }
 
+#include "synapse_timing.inc"
+
 inline int probe(const char *file,int hz) {
     if(hz<1 || hz>32000) return 11;
     std::ofstream out(file);
@@ -452,6 +454,7 @@ inline int probe(const char *file,int hz) {
     out<<std::setprecision(17);
     if(std::getenv("NMSDK_EDUCATION_CABLE")) return cableOrder(out);
     if(std::getenv("NMSDK_EDUCATION_PAC")) return pacParameters(out);
+    if(auto mode=std::getenv("NMSDK_EDUCATION_TIMING")) return synapseTiming(out,mode);
     if(std::getenv("NMSDK_EDUCATION_REST")) return resetOutputs(out,hz);
     if(std::getenv("NMSDK_EDUCATION_EVENTS")) {
         out<<"stage\tcomponent\tclock_s\tlevel\tcount_and_times_s\n";

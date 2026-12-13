@@ -352,3 +352,9 @@ N05-Profile,e4c98958e,Three saves and GUI save and reopen,pass,231 settings and 
 N05-Profile,59fff22a97,Native direct and fixed point after three saves,pass,29 and 31 arrays identical across four reads
 N05-Profile,59fff22a97,Previous edge schedules after registration,pass,29 arrays unchanged per schedule for two direct runs
 N05-Profile,59fff22a97,Onsets and offsets vs Simulink and paired reference at 16 and 32 kHz,pass,40 motor and 124 Renshaw spikes within 0.25 ms in the first second with same-tick feedback
+Synapse-Timing,820a912298,Frequency change and native reset,pass,4 of 4 cycles at 2-20-8-2 kHz
+Synapse-Timing,820a912298,Live SecretionTC and DissociationTC,pass,4 of 4 cycles without losing transmitter state
+Synapse-Timing,820a912298,Invalid time constants,pass,All 8 assignments rejected without changing values or readiness
+Synapse-Timing,820a912298,Repeatability of six variants,pass,18 byte identical pairs
+Synapse-Timing,820a912298,N05 and 2022 regression,pass,72 unchanged S4 traces and 31 arrays for each of three 14.5 s N05 observations
+Synapse-Timing,820a912298,Release build,pass,GUI and console compiled. 12 matrix and 2 property tests. All 36 original records unchanged

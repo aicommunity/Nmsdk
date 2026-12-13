@@ -112,6 +112,11 @@ def review():
             elif repo!='Nmsdk' or path.startswith('App/NeuroModeler/') and ref in memo:
                 kind='review'
                 reason=memo[ref]
+                if path=='Core/NPulseSynapse.cpp':
+                    if ref=='f50c5341b9':
+                        reason='Пересчёт VDissociationTC при изменении свойства без сброса. Для SecretionTC в этой версии ещё выполняется повторная сборка. См. Timing-Results.csv.'
+                    if ref=='6f8342a5d7':
+                        reason='Пересчёт VSecretionTC сохраняет концентрацию. Применён вместе с обновлением обоих коэффициентов при Reset и проверкой значений. См. Timing-RU.md.'
             elif path.startswith('App/NeuroModeler/'):
                 assert zero in (x['old_blob'],x['new_blob'])
                 kind='snapshot'

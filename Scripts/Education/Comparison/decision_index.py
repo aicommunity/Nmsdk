@@ -21,9 +21,11 @@ def alternatives():
             assert kind=='commit' and sha.startswith(key)
             owners[key]=(repo,sha)
             ps=git(db,'show','-s','--format=%P',sha).split()
-            assert ps
-            for i,parent in enumerate(ps,1):
-                data=git(db,'diff-tree','--no-commit-id','--no-renames','--name-status','-r','-z',parent,sha).split('\0')
+            # For an initial import compare with the empty tree. Index
+            # zero and an empty parent distinguish it from a normal edit.
+            for i,parent in (enumerate(ps,1) if ps else [(0,'')]):
+                revision=[parent,sha] if parent else ['--root',sha]
+                data=git(db,'diff-tree','--no-commit-id','--no-renames','--name-status','-r','-z',*revision).split('\0')
                 assert data.pop()=='' and len(data)%2==0
                 counts=Counter()
                 for change,path in zip(data[::2],data[1::2]):
@@ -67,6 +69,8 @@ def join():
         else:
             assert alt and not assessment[key]['assessment'].startswith(('context:','merge:'))
             scope,reason='alternative',alt['decision']
+        if path=='Core/NPulseSynapse.cpp' and sha.startswith('5adbd00115'):
+            reason='Пересчитывать обе постоянные при Reset и обновлять коэффициент при изменении свойства без пересборки. См. Timing-RU.md.'
         # The fix may apply to another path of this commit. Do not equate
         # a companion change with an independent alternative fix.
         rows.append([repo,sha,path,len(items),len(ps),scope,family,alt['commit'] if alt else '',
