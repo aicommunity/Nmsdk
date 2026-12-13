@@ -735,3 +735,5 @@ python sc/comparison_index.py
 [Сценарии расчёта и результаты](Results/NEU12/Bin2012/Historical/README-RU.md) содержат список архивных ревизий и порядок запуска.
 
 Для [опыта IaFMidpoint](Results/Midpoint/Sampling/README-RU.md) используйте PulseLib 68858d4a70 и Bin 3e470986e. Включите в комплект каталог ModelComparison/IaFMidpoint со всеми пятью файлами и описания классов NPulseChannelIaFGrid и NPulseLTZoneIaFGrid. У прежних проектов без UseMidpointCurrent сохраняется расчёт по току предыдущего такта. В обычной сборке с NMSDK_EDUCATION_TEST=OFF проверены четыре ряда по 3200 отсчётов. Установщик не выпускался.
+
+[Дробная часть модельного времени](Results/Midpoint/Sampling/Pair/Clock/README-RU.md) в Rdk f78abae3af включается параметром канала FractionalModelTime. Обе программы пересобраны. Проверены прежние ряды и абсолютные времена двух разрядов при пяти частотах.
