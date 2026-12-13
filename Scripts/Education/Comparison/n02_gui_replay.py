@@ -27,9 +27,11 @@ for project,gui,archive,prefix in [('N02Size',sys.argv[2],'SizeSaved/Signals.npz
         baseline={k.removeprefix(prefix):f[k] for k in f if k.startswith(prefix)}
     assert len(baseline)==5
     keys=[key.rsplit('.',1) for key in baseline]
-    for cycle in range(1,4):
-        source=Path(gui)/str(cycle)/project
-        report=verify(src,source)
+    clocks=None
+    sha=hashlib.sha256((src/'README.md').read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+    for cycle in range(4):
+        source=Path(gui)/str(cycle)/project if cycle else src
+        if cycle: assert verify(src,source)[-1]==sha
         for label,a,b in zip(['links','classes','coordinates','plots'],original,signature(source)):
             assert a==b,(project,cycle,label,a[:1],b[:1])
         d=base/project/str(cycle)
@@ -38,10 +40,13 @@ for project,gui,archive,prefix in [('N02Size',sys.argv[2],'SizeSaved/Signals.npz
             shutil.copyfile(source/name,d/name)
         instrument(d,template,keys)
         raw=capture(exe,d,len(baseline['PGenerator.Output']),in_memory=True)
+        if cycle==0: clocks=raw['clock'].copy()
+        assert np.array_equal(raw['clock'],clocks),(project,cycle,'clock')
+        clock_hash=hashlib.sha256(clocks.tobytes()).hexdigest()
         for k,x in baseline.items():
             v=raw[k][:,0]
             assert np.array_equal(v,x),(project,cycle,k)
-            rows.append([project,cycle,len(original[0]),len(original[1]),report[-1],k,len(v),
-                         hashlib.sha256(v.tobytes()).hexdigest()])
+            rows.append([project,cycle,len(original[0]),len(original[1]),sha,k,len(v),
+                         hashlib.sha256(v.tobytes()).hexdigest(),clock_hash])
         print(project,cycle,flush=True)
-table(folder+'GUI-Replay','project cycle links nodes description_sha256 signal samples numeric_sha256',rows)
+table(folder+'GUI-Replay','project cycle links nodes description_sha256 signal samples numeric_sha256 clock_sha256',rows)
