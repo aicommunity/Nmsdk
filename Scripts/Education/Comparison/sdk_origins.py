@@ -2,12 +2,20 @@
 from collections import defaultdict,Counter
 from functools import lru_cache
 from pathlib import Path
-import csv,subprocess
+import csv,subprocess,sys
 b=Path('Docs/Audit/Branch-History')
-git=['git','-C','.lab/history/Nmsdk.git']
+counts={'Nmsdk':3186,'Nmsdk-Bin':134,'Nmsdk-PulseLib':140,'Rdk':132}
+if len(sys.argv)==1:
+    for name in counts:
+        subprocess.run([sys.executable,__file__,name],check=True)
+    sys.exit()
+repo=sys.argv[1]
+assert repo in counts
+prefix='Nmsdk' if repo=='Nmsdk' else repo+'-AllParents'
+git=['git','-C',f'.lab/history/{repo}.git']
 with (b/'Parent-Comparison.csv').open(encoding='utf-8-sig') as f:
-    rows=[r for r in csv.DictReader(f) if r['repository']=='Nmsdk']
-assert len(rows)==3186
+    rows=[r for r in csv.DictReader(f) if r['repository']==repo]
+assert len(rows)==counts[repo]
 graph={}
 for line in subprocess.check_output(git+['log','--all','--format=%H %T %P']).decode().splitlines():
     sha,tree,*parents=line.split()
@@ -82,6 +90,6 @@ with subprocess.Popen(git+['cat-file','--batch'],stdin=subprocess.PIPE,stdout=su
 def write(name,header,rows):
     with (b/(name+'.csv')).open('w',encoding='utf8',newline='') as f:
         csv.writer(f,lineterminator='\n').writerows([header.split(),*rows])
-write('Nmsdk-Origins','commit path parent index result before after identical matching_parents count sources',result)
-write('Nmsdk-Source-Files','source path object parents',sorted(sources))
+write(prefix+'-Origins','commit path parent index result before after identical matching_parents count sources',result)
+write(prefix+'-Source-Files','source path object parents',sorted(sources))
 print(len(sources),len(set(x[0] for x in sources)),Counter(x[9] for x in result),at.cache_info())
