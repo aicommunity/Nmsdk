@@ -47,9 +47,32 @@ for key in ('d27ba4c565','c7f296cd06'):
           'repeat all stalled',12,lambda r: r['self_waits']==r['self_warnings']=='0' and
           r['external_waits']==r['last_sample']=='1' and r['external_warnings']==r['stalled'] and
           int(r['samples_at_return'])==1-int(r['stalled']) and int(r['other_running'])==1-int(r['all']))
-for key in '561986e9f3 2732a08a83 1ae99fef95 1baf0a7956 cb6fe50da9 8ebf64dd39 da4f2b9ef6 26129caa57 99c58b01bb'.split():
+for key in '561986e9f3 2732a08a83 1ae99fef95 1baf0a7956 cb6fe50da9 8ebf64dd39 da4f2b9ef6'.split():
     check(key,'XML-Alternatives','revision',f'f0d6078d0a {key} 29a574885d f78abae3af49',
-          'suite test',14,passed,'related' if key in ('26129caa57','99c58b01bb') else 'common')
+          'suite test',14,passed)
+
+def typed_read(row):
+    import re
+    n=int(row['text']) if re.fullmatch(r'-?[0-9]+',row['text']) else 17
+    return (row['roundtrip']=='pass' and
+            int(row['read_int'])==(n if -2**31<=n<2**31 else 17) and
+            int(row['read_unsigned'])==(n if 0<=n<2**32 else 17))
+
+for key in ('26129caa57','99c58b01bb'):
+    check(key,'Portable-Compare','revision',f'f0d6078d0a {key} 29a574885d f78abae3af49',
+          'scenario',76,typed_read,'related')
+    records={r['scenario']:r for r in read('Portable-Compare') if r['revision']==key}
+    for name in ('scalar_Type','scalar_elemType','scalar_elemVecType','unknown'):
+        assert records[name]['nominal']=='1'
+    for name in ('scalar_Label','value','kind','extent','wrong_sign','unknown_other'):
+        assert records[name]['nominal']=='0'
+    for name in ('matrix','vector','array'):
+        assert records[name]['nominal']==str(int(key=='26129caa57'))
+    if key=='26129caa57':
+        assert records['wrong_path']['contract']==records['wrong_sign']['contract']=='0'
+        assert records['i_long long_32_2147483648']['contract']=='0'
+        assert records['i_int_32_2147483648']['contract']=='1'
+        assert records['j_unsigned int_32_4294967296']['contract']=='1'
 for key,variant in [('5adbd00115','Parallel'),('6f8342a5d7','Both')]:
     check(key,'Timing-Results','mode',f'Base {variant} Current Final','case cycle Hz ticks',8,passed)
 check('460e2f3ce9','Calculation-Completion','version','base stepping scope selected','case',13,passed)
