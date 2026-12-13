@@ -79,6 +79,23 @@ def discrete(hz,u,stage,rest=True):
     return np.array(result)
 
 
+def filter_drive(x,hz,method):
+    z=before=0.
+    r=1/(.005*hz)
+    a=-np.expm1(-r)
+    result=[]
+    for after in x:
+        if method=='linear':
+            z=z+(before-z)*a+(after-before)*(1-a/r)
+        elif method=='hold':
+            z+=(after-z)*a
+        else:
+            z+=(after-z)*r
+        result.append(z)
+        before=after
+    return np.array(result)
+
+
 for hz in rates:
     folder=base/str(hz)
     n=hz*2//5
@@ -110,17 +127,42 @@ for hz in rates:
     if hz==8000:
         prior=np.loadtxt(out.parent/'Trace.csv.gz',delimiter=',',skiprows=1)
         assert np.array_equal(prior[:,5:9],np.column_stack((v,native,ref[:,0],gen)))
-    if hz==8000 and (base/'midpoint').exists():
+    target=base/('midpoint' if hz==8000 else f'midpoint-{hz}')
+    def measured(folder):
         def probe(name):
-            paths=[base/'midpoint'/str(i)/'StatisticLog'/(name+'.txt') for i in (1,2)]
+            paths=[folder/str(i)/'StatisticLog'/(name+'.txt') for i in (1,2)]
             assert paths[0].read_bytes()==paths[1].read_bytes()
-            return np.loadtxt(paths[0])[:,2]
-        channels=[probe('.'.join(item)) for item in extra[1:]]
-        pair=np.column_stack((sum(channels)/2,probe('NSlow.LTZone.OutputPotential')))
-        assert np.max(abs(pair-discrete(hz,u,3,False)))<1e-13
-        data['PulseLibMidSynapse']=pair
+            for i,p in enumerate(paths,1):
+                hashes.append([hz,folder.name+'-'+str(i),name,hashlib.sha256(p.read_bytes()).hexdigest()])
+            arr=np.loadtxt(paths[0])
+            assert len(arr)==n and np.array_equal(arr[:,0],np.arange(n))
+            assert np.max(abs(arr[:,1]+1/hz-t))<1e-12
+            return arr[:,2:]
+        assert np.array_equal(probe('PGenerator.Output')[:,0],u)
+        assert np.array_equal(probe('Slow.Output'),ref)
+        assert np.array_equal(probe('Slow.GeneratorTrace')[:,0],gen)
+        assert not probe('NSlow.LTZone.Output').any()
+        channels=[probe('.'.join(item))[:,0] for item in extra[1:]]
+        return np.column_stack((sum(channels)/2,probe('NSlow.LTZone.OutputPotential')[:,0]))
+    pair=measured(target)
+    assert np.max(abs(pair-discrete(hz,u,3,False)))<1e-13
+    data['PulseLibMidSynapse']=pair
+    x=pair[:,0]
+    assert np.max(abs(filter_drive(x,hz,'euler')-pair[:,1]))<1e-13
+    held=filter_drive(x,hz,'hold')
+    linear=filter_drive(x,hz,'linear')
+    data['PythonHold']=np.column_stack((x,held))
+    data['PythonLinear']=np.column_stack((x,linear))
+    actual=measured(base/('linear' if hz==8000 else f'linear-{hz}'))
+    assert np.array_equal(actual[:,0],x) and np.max(abs(actual[:,1]-linear))<1e-13
+    data['PulseLibMidSynapseLT']=actual
+    if hz==8000:
         with (out/'Midpoint.csv.gz').open('wb') as f,gzip.GzipFile(fileobj=f,mode='wb',mtime=0) as stream:
             np.savetxt(stream,np.column_stack((t,pair)),header='end_s,body,generator',comments='',delimiter=',')
+    with (out/f'Filter-{hz}.csv.gz').open('wb') as f,gzip.GzipFile(fileobj=f,mode='wb',mtime=0) as stream:
+        values=np.column_stack((t,pair,held,linear,actual[:,1]))
+        header='end_s,body,generator,python_hold,python_linear,native_linear'
+        np.savetxt(stream,values,header=header,comments='',delimiter=',')
     for name,pair in data.items():
         for signal,x,y in zip(('body','generator'),pair.T,(body,relay)):
             err=x-y
