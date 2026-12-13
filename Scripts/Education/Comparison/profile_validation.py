@@ -52,7 +52,7 @@ def direct(base,prod):
 
 def compare(base):
     data={};summary=[];grid=[]
-    for sub in sorted(target.iterdir()):
+    for sub in sorted(target.glob('*-*')):
         if not sub.is_dir() or not (sub/'Runs.csv').is_file():continue
         hz,mode=sub.name.split('-',1)
         hz=int(hz)

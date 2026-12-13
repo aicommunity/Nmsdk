@@ -9,16 +9,23 @@ import hashlib,subprocess
 lab=Path('.lab')
 rates=(32000,64000)
 modes=('middle-direct','middle-loop','mean-direct','mean-loop')
-def reference(exe,dest,grids=rates,output=report):
+def reference(exe,dest,grids=rates,output=report,stop=1.):
+    assert stop in (1.,14.5)
     dest.mkdir(exist_ok=True,parents=True)
     tasks=[]
+    identifiers={}
     for hz in grids:
         b=settings(hz)
-        ticks=[v for t in range(15*hz//100,hz,hz//50) for v in (t,t+hz//1000)]
-        assert len(ticks)==86
+        count=round(hz*stop)
+        ticks=[v for t in range(15*hz//100,count,hz//50) for v in (t,t+hz//1000)]
+        assert len(ticks)==(86 if stop==1. else 1436)
         props=[int(x) if type(x)==bool else x for k in cells for x in spec(b,k)]
         for alg,mode in [('RK4',2),('cuts',4)]:
-            tasks.append(' '.join(map(str,[alg+str(hz),hz,hz,len(ticks),mode,*props,*ticks]))+'\n')
+            # Keep the original request bytes, including the digit in RK4.
+            key=alg+str(hz)
+            assert key not in identifiers
+            identifiers[key]=(hz,alg)
+            tasks.append(' '.join(map(str,[key,hz,count,len(ticks),mode,*props,*ticks]))+'\n')
     payload=''.join(tasks).encode('ascii')
     raw=subprocess.check_output([str(exe)],input=payload)
     assert raw==subprocess.check_output([str(exe)],input=payload)
@@ -29,14 +36,15 @@ def reference(exe,dest,grids=rates,output=report):
     records={};summary=[]
     for row in raw.decode('ascii').splitlines():
         task,k,lev,t=row.split()
-        mode=task.rstrip("0123456789");hz=int(task[len(mode):])
+        hz,mode=identifiers[task]
         if k=='summary':
             summary.append([hz,mode,lev,t,digest(exe),hashlib.sha256(payload).hexdigest(),hashlib.sha256(raw).hexdigest()])
             continue
         ev=records.setdefault((hz,mode,cells[int(k)]),[])
-        assert int(lev)==1-len(ev)%2 and .15<float(t)<1.
+        assert int(lev)==1-len(ev)%2 and .15<float(t)<stop
         ev.append(float(t))
-    assert len(summary)==2*len(grids) and len(records)==4*len(grids)
+    assert len(summary)==len(identifiers) and {(r[0],r[1]) for r in summary}==set(identifiers.values())
+    assert set(records)=={(hz,alg,k) for hz,alg in identifiers.values() for k in cells}
     table(output+'/Reference','Hz mode iterated_ticks max_rounds program_sha256 input_sha256 repeated_sha256',summary)
     return {k:np.array(v) for k,v in records.items()}
 

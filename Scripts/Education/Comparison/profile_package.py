@@ -28,7 +28,7 @@ def create(dest,prior,base):
         for p in files:z.write(p,p.as_posix())
     with zipfile.ZipFile(dest/'Source-delta.zip') as z:
         assert all(z.read(p.as_posix())==p.read_bytes() for p in files)
-    shutil.copytree(target,dest/'Profile')
+    shutil.copytree(target,dest/'Profile',ignore=shutil.ignore_patterns('Full'))
     for p in files:
         if p.name.startswith('N05Profile-'):shutil.copyfile(p,dest/p.name)
     def add(z,p):
@@ -45,7 +45,7 @@ def create(dest,prior,base):
             f=base/'paired'/r['file']
             with np.load(f) as q:assert checksum(q)==r['arrays_sha256']
             add(z,f)
-        for file in sorted(target.glob('*/Runs.csv')):
+        for file in sorted(target.glob('*-*/Runs.csv')):
             for row in read_rows(file):
                 d=base/row['Hz']/row['mode']/row['step']
                 with np.load(d/'states.npz') as data:assert checksum(data)==row['arrays_sha256']
@@ -70,6 +70,7 @@ def create(dest,prior,base):
     for p in dest.glob('*.zip'):
         with zipfile.ZipFile(p) as z:assert z.testzip() is None
     local=(dest/'Profile/README-RU.md').read_text(encoding='utf8')
+    local=local.replace('[отдельном опыте на 14,5 с](Full/README-RU.md)','отдельном опыте на 14,5 с')
     local=local.replace('../../../../../Screenshots/','../').replace('../../../../../Figures/','../')
     local=local.replace('../Closure/Channels/README-RU.md','../../'+prior.name+'/README-RU.md')
     (dest/'Profile/README-RU.md').write_text(local,encoding='utf8')

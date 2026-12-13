@@ -15,7 +15,8 @@ series={k:v['archive_key'] for k,v in specification['series'].items()}
 assert root/specification['parent']==protocol and specification['repeat']==2
 assert [specification[k] for k in ('start_s','stop_s_exclusive','period_s','pulse_s','match_s')]==[.15,1.,.02,.001,.00025]
 
-def mat(base):
+def mat(base,stop=1.):
+    assert 0<stop<=14.5
     records=defaultdict(list)
     for r in read_rows(base/'return-bits.csv'):
         value=float(r['time_s'])
@@ -42,7 +43,7 @@ def mat(base):
         assert np.max(abs(stim[::2]-np.arange(.15,14.5,.02)))<1e-10
         assert np.max(abs(stim[1::2]-stim[::2]-.001))<1e-10
         suffix='1' if name.endswith('K1') else ''
-        yield batch,name,{k:cut(signals[p+suffix],0,1.) for k,p in zip(cells,['Size3 Cell','Simple Cell'])}
+        yield batch,name,{k:cut(signals[p+suffix],0,stop) for k,p in zip(cells,['Size3 Cell','Simple Cell'])}
 
 def make_signal(times,hz):
     ticks=(times*hz).astype(int)

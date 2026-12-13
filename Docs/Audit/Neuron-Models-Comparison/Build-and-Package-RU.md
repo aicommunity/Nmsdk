@@ -563,3 +563,18 @@ python "$sc/profile_validation.py" .lab/profile-final "$production"
 Метки forced обозначают подачу обратного сигнала из MATLAB. В режиме loop оба сигнала рассчитываются средствами PulseLib. Повторить расчёт с начала можно в новом каталоге. При продолжении в том же каталоге проверяются контрольные суммы массивов, записей, двух конфигураций и программы. Для повторной загрузки расчёта с файловыми источниками применяется native_iteration.py --relocate.
 
 Архив результатов формируется командой `python "$sc/profile_package.py" "$dest" "$channels" .lab/profile-final` из чистого дерева. Каталог $dest должен быть новым и находиться рядом с дополнением N05-Channels, путь к которому передаётся в $channels. В отчёт включены [разбор модели и пределы проверки](Results/2015/Frame/NativeEdges/Profile/README-RU.md).
+
+## N05. Проверка 14,5 с на трёх сетках
+
+Используются те же сборки, что для первой секунды, и две записи MATLAB на каждую точность. Предварительно нужен результат native_profile.py в .lab/profile-final и проверенный экспорт return-bits.csv вместе с исходными записями в .lab/return-archive. В консоли разработчика Visual Studio из корня исследовательской копии выполните команды последовательно. Для ProfileSeed используется обычная точность операций MSVC. При другом округлении программа проверки остановится при несовпадении хотя бы одного смещения.
+
+~~~powershell
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /fp:precise /Fo.lab\ProfileSeed.obj /Fe.lab\ProfileSeed.exe "$sc/ProfileSeed.cpp"
+$env:NM_CONSOLE=$observer
+python "$sc/profile_full.py" .lab/profile-long .lab/ProfileSeed.exe .lab/profile-final
+python "$sc/profile_full.py" --reload .lab/profile-long .lab/profile-long/reload "$production"
+python "$sc/profile_long_results.py" .lab/profile-long .lab/return-archive .lab/KernelCells.exe
+python "$sc/profile_long_chart.py"
+~~~
+
+В каталоге reload сохраняются четыре расчёта перенесённого проекта. Для повторного проведения этой части задайте новый каталог. Сценарий формирования графика сверяет полную запись с ранее сохранённой таблицей Kernel-Spikes.csv.gz. Для нового дополнения используйте команду `python "$sc/profile_full_package.py" "$dest" "$profile" .lab/profile-long .lab/return-archive`. Переменная $profile задаёт путь к исходному комплекту N05-Profile от 13 декабря. [Отчёт](Results/2015/Frame/NativeEdges/Profile/Full/README-RU.md) относится к исследовательским сценариям. Изменений поставляемых компонентов, библиотеки MATLAB и выпуска установщика в этой серии нет.

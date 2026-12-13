@@ -4,7 +4,9 @@ No changes to the UNet scheduler. Every pass is a normal console simulation.
 from native_edges import (Path,sys,exe,digest,prepare_case,xml,setp,late,capture,read,checksum,
     table,np,json,assess,cases,cells,stats,write_spikes,folder,directory)
 
-def drive(d,b,hz,wave,*,forward=None,mean_return=False,mean_forward=False,monitor=False,configure=None):
+def drive(d,b,hz,wave,*,forward=None,mean_return=False,mean_forward=False,monitor=False,configure=None,steps=None):
+    if steps is None:steps=hz
+    assert len(wave)==steps and (forward is None or len(forward)==steps)
     prepare_case(d,b,hz,'both')
     doc=read(d/'Model_00.xml')
     comp=doc.find('Model/Components');links=doc.find('Model/Links')
@@ -29,7 +31,7 @@ def drive(d,b,hz,wave,*,forward=None,mean_return=False,mean_forward=False,monito
             if i and np.array_equal(v,values[i-1]):continue
             val=','.join(format(s,'.17g') for s in v)
             lines.append(f'[{(i+.5)/hz:.17g}]\nValue={{{val}}}\n')
-        lines.append('[2]\nValue={'+','.join('0' for _ in v)+'}\n')
+        lines.append(f'[{steps//hz+1}]\nValue={{'+','.join('0' for _ in v)+'}\n')
         ini.write_text(''.join(lines),encoding='ascii')
         item=xml.Element(key,Class='NFileGenerator')
         params=xml.SubElement(item,'Parameters')
@@ -51,7 +53,7 @@ def drive(d,b,hz,wave,*,forward=None,mean_return=False,mean_forward=False,monito
     comp.set('Size',str(len(comp)))
     links.set('Size',str(len(links)))
     late.midpoint.store_pair(doc,d)
-    data=capture(exe,d,hz,in_memory=True)
+    data=capture(exe,d,steps,in_memory=True)
     for key,_,v,_,_ in signals:
         k=key+'.Output'
         assert np.array_equal(data[k],v),(k,data[k][:3],np.max(abs(data[k]-v)))
