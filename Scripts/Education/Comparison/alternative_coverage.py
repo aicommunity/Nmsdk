@@ -105,15 +105,11 @@ check('746ea9ffe5','Membrane-Children','version',standard,'side target operation
 
 check('e2757148a6','Membrane-Wiring','version',standard,'role state count',144,lambda r:r['pass']=='True')
 
-for keys,report in [
-    ('b0a31b889c','Alternative-Fixes.csv'),
+for key in ('aaa8b9e159','5423fc3207','a81073c4af'):
+    check(key,'Order-History','revision',f'0d5f11094 {key} 50e3814 407c2d6b57',
+          'disabled mode ns nd lt order replaced iteration',1728,passed)
 
-
-
-    ('aaa8b9e159 5423fc3207 a81073c4af','../Neuron-Models-Comparison/Results/Order/README-RU.md'),
-]:
-    for key in keys.split():
-        register(key,'review',report)
+register('b0a31b889c','review','Alternative-Fixes.csv')
 
 assert len(index)==len(decisions)==44
 assert set(index)=={r['commit'] for r in decisions}=={r['commit'] for r in sources}
