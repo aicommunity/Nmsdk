@@ -2,7 +2,7 @@
 #include "../Support/ConsoleLikeInit.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseSynapse.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannel.h"
-#include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseMembraneCommon.h"
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseMembrane.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 
 namespace {
@@ -67,6 +67,48 @@ TEST(PulseParameterLifecycle, StoredBioChannelsRetainSpecializedParameters) {
         }
     }
 }
+struct WiringProbe final : NPulseMembrane {
+    int builds=0;
+    void dropChannelIndex() { Channels.clear(); }
+    bool ABuild() override { ++builds; return NPulseMembrane::ABuild(); }
+};
+
+TEST(PulseParameterLifecycle, WiringRepairsIndexWithoutReplacingExistingChildren) {
+    const auto& env=NmsdkTests::InitEngineForPulseLibTests();
+    UEPtr<WiringProbe> part(new WiringProbe);
+    part->SetStorage(env.storage);
+    part->SetEnvironment(env.environment);
+    part->Default();
+    part->Activity=true;
+    part->SetGlobalTimeStep(8000);
+    ASSERT_TRUE(part->BuildForWiring());
+    ASSERT_EQ(2u,part->GetNumChannels());
+    auto exc=part->GetComponentL<NPulseChannel>("ExcChannel",true);
+    auto inh=part->GetComponentL<NPulseChannel>("InhChannel",true);
+    ASSERT_TRUE(exc);
+    ASSERT_TRUE(inh);
+    exc->Capacity=2.5e-10;
+    auto first=part->GetComponent("ExcSynapse1",true);
+    ASSERT_TRUE(first);
+    for(int count : {1,3,2,1}) {
+        part->NumExcitatorySynapses=count;
+        ASSERT_TRUE(part->BuildForWiring());
+        EXPECT_EQ(count,part->GetNumExcitatorySynapses());
+        const int before=part->builds;
+        part->dropChannelIndex();
+        ASSERT_TRUE(part->IsReady());
+        ASSERT_TRUE(part->BuildForWiring());
+        ASSERT_TRUE(part->BuildForWiring());
+        EXPECT_EQ(before+1,part->builds);
+        EXPECT_EQ(count,part->NumExcitatorySynapses.GetData());
+        EXPECT_EQ(first.Get(),part->GetComponent("ExcSynapse1",true).Get());
+        EXPECT_DOUBLE_EQ(2.5e-10,exc->Capacity.GetData());
+        ASSERT_EQ(2u,part->GetNumChannels());
+        for(auto channel:{exc.Get(),inh.Get()})
+            EXPECT_EQ(1,int(channel==part->GetChannel(0))+int(channel==part->GetChannel(1)));
+    }
+}
+
 struct StepProbe final : UNet {
     std::string calls;
     void changeStructure() { Ready=false; }

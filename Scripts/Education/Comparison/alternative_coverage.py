@@ -103,9 +103,11 @@ check('272cb92390','Static-Restore','version',standard,'cls node reverse initial
 
 check('746ea9ffe5','Membrane-Children','version',standard,'side target operation child_state owner_state',120,passed)
 
+check('e2757148a6','Membrane-Wiring','version',standard,'role state count',144,lambda r:r['pass']=='True')
+
 for keys,report in [
     ('b0a31b889c','Alternative-Fixes.csv'),
-    ('e2757148a6','Membrane-RU.md'),
+
 
 
     ('aaa8b9e159 5423fc3207 a81073c4af','../Neuron-Models-Comparison/Results/Order/README-RU.md'),
