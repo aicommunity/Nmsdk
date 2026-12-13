@@ -7,8 +7,8 @@
 | Часть | Изменение |
 |---|---|
 | Rdk | Вещественные и целые значения XML, точность матриц, обработка ошибки в массиве, инвалидация кэша, чтение свойств встроенных компонентов, остановка расчёта, регрессионные проверки |
-| Nmsdk-PulseLib | Article2022, NArticleNeuron, прототипы 2015 и 2022, независимые каналы на общей сетке, инициализация дочерних звеньев, постоянные времени и вход генератора, выходные матрицы непрерывных моделей |
-| Bin | Шестнадцать проектов в Configs/SpikeSamples/NM-Neurons/ModelComparison, русские описания свойств компонентов. Спорные старые конфигурации сохранены |
+| Nmsdk-PulseLib | Article2022, NArticleNeuron, прототипы 2015 и 2022, независимые каналы на общей сетке, нелинейный режим N01, инициализация дочерних звеньев, постоянные времени и вход генератора, выходные матрицы непрерывных моделей |
+| Bin | Семнадцать проектов в Configs/SpikeSamples/NM-Neurons/ModelComparison, русские описания свойств компонентов. Спорные старые конфигурации сохранены |
 | Nmsdk | Отдельно включаемая диагностика NeuroModelerConsole, сценарии в Scripts/Education/Comparison, протоколы и результаты |
 
 ## Сборка
@@ -279,3 +279,21 @@ python "$s/order_projects.py" scan
 ```
 
 Данные Simulink читаются из `baseline1` и `n02special` внутри `.lab/mw`. Папку `.lab/neuronOrder` сценарий prepare создаёт один раз. Для повторного исследования используйте чистую рабочую копию. Сборку для обычного применения выполняйте с `NMSDK_EDUCATION_TEST=OFF` и без `CMAKE_PROJECT_INCLUDE`. Установщик в этих шагах не создаётся.
+
+## Нелинейный механизм N01
+
+В обычной сборке оставьте NMSDK_EDUCATION_TEST выключенным. Для записи внутренних рядов и снимков нужна отдельная сборка с этой опцией. В PowerShell укажите NM_CONSOLE и NM_CAPTURE_GUI для диагностической сборки, путь к Scripts/Education/Comparison положите в $s. В каталоге .lab/mw должны находиться baseline1 и n01tol из пакетного запуска MATLAB. Оба используют библиотеку NeuroModelerLibrary.mdl из полного клона, загруженную до схем. Компилятор cl вызывается из консоли разработчика, из корня Nmsdk.
+
+~~~powershell
+cl /nologo /std:c++17 /EHsc /O2 /utf-8 "$s/V01ResponseTest.cpp" /Fo.lab/v01-test.obj /Fe.lab/v01-test.exe
+& .lab/v01-test.exe
+python "$s/n01_nonlinear.py" design
+python "$s/n01_nonlinear.py" raw .lab/repeat-v01-raw
+python "$s/n01_nonlinear.py" .lab/repeat-v01
+python "$s/n01_nonlinear.py" input
+python "$s/n01_nonlinear.py" report .lab/mw/baseline1
+python "$s/n01_nonlinear.py" tight .lab/mw
+python "$s/legacy_gui.py" .lab/repeat-v01-gui N01Nonlinear
+~~~
+
+В архив прямых запусков включите также .lab/mw/n01tol. Контрольный режим raw при повторном выполнении пишет все ряды. В комплекте сохранены отдельно только четыре отличающихся ряда, проверка остальных использует суммы Repeat.csv.

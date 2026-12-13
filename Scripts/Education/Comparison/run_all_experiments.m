@@ -13,6 +13,8 @@ if nargin==0
     run_all_experiments([],fullfile(base,'fixed1'),'Neuroinfo21Msk','^A_fixed$',[2000 4000 8000]);
     run_all_experiments([],fullfile(base,'paper2'),'Neuroinfo21Msk','^B_matrix$',[0 2000 4000 8000 16000 32000]);
     run_all_experiments([],fullfile(base,'legacy1'),'N02 .*/MultiSizeCells.mdl|N03 |MN_Renshow_system','^B_D[0-3]$|^B_T(150|600)$|^B_20_open$|^B_50$|^B_50_open$',0);
+    run_all_experiments([],fullfile(base,'n01tol'),'N01 .*/(NeuronSizeActivity|PresynapticInhibition|SimpleNeuronTest)','^A_tol$',0);
+    export_runs(fullfile(base,'n01tol'));
     run_all_experiments([],fullfile(base,'n02tol'),'N02 .*/(FFCharacteristic|LongDendriteCells)','^A_tol$',0);
     run_all_experiments([],fullfile(base,'n02special'),'N02 .*/(ChemicalVersusElectricSynapse|OscillationSystem|PacemakerCells|PotentialDependentChannels)','^A_tol$',0);
     export_runs(fullfile(base,'n02special'));
@@ -125,6 +127,8 @@ for i=1:height(files)
             modes={'B_matrix'};
         elseif contains(rel,'Neuroinfo21Msk')
             modes={'A','A_fixed','B_ksi','B_average','B_ksi_average','B_subthreshold','B_gain'};
+        elseif startsWith(rel,'N01 ') && any(strcmp(name,{'NeuronSizeActivity','PresynapticInhibition','SimpleNeuronTest'}))
+            modes={'A','A_tol'};
         elseif startsWith(rel,'N02 ') && (startsWith(name,'FFCharacteristic') || startsWith(name,'LongDendriteCells') ...
                 || any(strcmp(name,{'ChemicalVersusElectricSynapse','OscillationSystem','PacemakerCells','PotentialDependentChannels'})))
             modes={'A','A_tol'};

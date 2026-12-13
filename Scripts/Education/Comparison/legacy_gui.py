@@ -9,15 +9,21 @@ def configure(d,key):
     if key=='CSNMMethods':
         from midpoint_gui import make
         return make(d)
-    if key=='N01Branch':
+    if key in ['N01Branch','N01Nonlinear']:
         b=json.loads(n01.spec.read_text())['batches'][0]
         b['group']=key
         # A single stimulus in the one-second GUI window. Keep the
         # first 400 ms identical to the comparison with SimpleNeuronTest.
         b['cases'][0]['stimulus']['frequency']=.05
-        n01.prepare(d,b,8000)
-        duration=1.
-        panels=[('Small1','Threshold input'),('Small1','Discharges')]
+        if key=='N01Nonlinear':
+            import n01_nonlinear
+            n01_nonlinear.prepare(d,b,8000)
+            duration=1.
+            panels=[('Small1','Потенциал на входе реле'),('Small1','Выходные импульсы')]
+        else:
+            n01.prepare(d,b,8000)
+            duration=1.
+            panels=[('Small1','Threshold input'),('Small1','Discharges')]
         positions={'PGenerator':(3,14),'NSmall1':(23,5),'Small1':(23,23)}
     elif key=='N02Tree':
         import n02_dendrites as dend
@@ -154,7 +160,7 @@ def configure(d,key):
         plot.find('AxisYmin').text='-0.1'
         plot.find('AxisYmax').text='1.1'
         plot.find('AxisYName').text='Level'
-        if key in ['N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
+        if key in ['N01Nonlinear','N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
             plot.find('AxisXName').text='Время, с'
             plot.find('AxisYName').text='Уровень'
             if plot is inputplot:plot.find('ChartTitle').text='Входные импульсы'
@@ -186,9 +192,9 @@ def configure(d,key):
             if s.tag.startswith('serie_'):g.remove(s)
         g.find('SeriesCount').text='2'
         tracks=[('N'+uid+'.LTZone','Output',-14852024),(uid,'Signal',-2857687)]
-        if key=='N01Branch' and g is first:
+        if key in ['N01Branch','N01Nonlinear'] and g is first:
             tracks=[('N'+uid+'.LTZone','OutputPotential',-14852024),(uid,'GeneratorTrace',-2857687)]
-            g.find('AxisYName').text='U, a.u.'
+            g.find('AxisYName').text='U, у.е.' if key=='N01Nonlinear' else 'U, a.u.'
             g.find('AxisYmin').text='-25'
             g.find('AxisYmax').text='12'
         if key=='N02Tree':
@@ -220,11 +226,13 @@ def configure(d,key):
                 s.find(k).text=str(v)
             g.append(s)
     save(d/'Interface.xml',ui)
-    if key in ['N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
+    if key in ['N01Nonlinear','N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
         # The Qt watch editor reads UTF-8, independently of Model_00.xml.
         p=d/'Interface.xml'
         p.write_bytes(p.read_bytes().decode('cp1251').encode('utf-8'))
-    return duration
+    # The GUI rounds its capture time up to a whole second. Keep the
+    # initial discharge in the first one-second window.
+    return .4 if key=='N01Nonlinear' else duration
 
 def selected(file):
     model=read(file).find('Model')
@@ -235,9 +243,9 @@ def selected(file):
             'Ns','Nd','Nsyn','UseLTZIntegtation','UseGeneratorInertia','GeneratorTimeConstant']
     if file.parent.name=='N02Pace':
         fields+=['SomaResistance','AdditionalSomaNegativeOffset','DendriteFeedbackDepth','UseAveragePotential']
-    if file.parent.name in ['CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
+    if file.parent.name in ['N01Nonlinear','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
         fields+=['UpstreamSegment','Amplitude','Resistance','SecretionTC','DissociationTC','ZeroInitialChannels']
-    if file.parent.name in ['N01Branch','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
+    if file.parent.name in ['N01Nonlinear','N01Branch','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
         fields+=['ModelVariant','StructureBuildMode','Frequency','PositiveRestPotential','NegativeRestPotential']
     result={}
     for e in model.iter():
@@ -261,8 +269,8 @@ def capture(base,key):
                       for e in model.find('Links') for v in e.findall('Connector'))
     edges=wiring()
     def compare(stage):
-        if key in ('N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs'):assert wiring()==edges,(key,stage,'links')
-        if key in ['CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
+        if key in ('N01Nonlinear','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs'):assert wiring()==edges,(key,stage,'links')
+        if key in ['N01Nonlinear','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs']:
             tree=read(d/'Model_00.xml')
             old=read(dest/'Model_00.xml')
             def types(doc):
@@ -311,6 +319,9 @@ if __name__=='__main__':
         sys.exit(0)
     if sys.argv[2:]==['N02Pace']:
         table('Results/Pacemaker/SaveCycles','project stage settings_checked available status',capture(base,'N02Pace'))
+        sys.exit(0)
+    if sys.argv[2:]==['N01Nonlinear']:
+        table('Results/N01-Nonlinear/SaveCycles','project stage settings_checked available status',capture(base,'N01Nonlinear'))
         sys.exit(0)
     if sys.argv[2:]==['N01Branch']:
         table('Results/N01/SaveCycles','project stage settings_checked available status',capture(base,'N01Branch'))
