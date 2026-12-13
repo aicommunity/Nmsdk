@@ -1,6 +1,7 @@
 // Data adapter for the unedited calculation bodies from PulseLib 8a8a5208.
 // Deliberately limited to the four cells of NeuronTimeConstnantsTest.
 #include <cassert>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <list>
@@ -126,6 +127,37 @@ int main(int argc,char** argv){
         return 0;
     }
     if(argc!=6)return 2;
+    if(string(argv[1])=="n03"){
+        int hz=stoi(argv[2]);
+        if(hz<4000||hz>2048000||hz%1000)return 3;
+        NPulseLTZone zone;
+        Section lt,body;
+        Node pulse;
+        NConstGenerator minus,plus;
+        minus.out()=-1;plus.out()=1;
+        zone.TimeStep=hz;
+        for(auto* section:{&lt,&body})
+            for(auto& c:section->ch)c.TimeStep=hz;
+        zone.AReset();lt.init(1e-7,false);lt.m->FeedbackGain=stod(argv[4]);
+        lt.m->connect(&zone);
+        body.init(stod(argv[3]),false);
+        for(int i=0;i<2;++i){
+            zone.connect(&lt.ch[i]);
+            lt.ch[i].connect(&body.ch[i]);
+        }
+        body.ch[0].connect(&minus);body.ch[1].connect(&plus);
+        body.ch[0].connect(&pulse);
+        ofstream f(argv[5],ios::binary);
+        for(int k=0;k<10*hz;++k){
+            pulse.out()=k>=5*hz && k<7*hz && (k-5*hz)%(3*hz/10)<hz/1000;
+            zone.ACalculate();lt.step();body.step();
+            double row[]={zone.out(),zone.PrePotential.v,body.ch[0].out()+body.ch[1].out()};
+            f.write(reinterpret_cast<const char*>(row),sizeof(row));
+            ++zone.tick;
+        }
+        f.close();
+        return f?0:5;
+    }
     int count=stoi(argv[1]),port=stoi(argv[4]);
     double cap=stod(argv[2]);
     bool signedStart=stoi(argv[3])!=0,early=stoi(argv[5])!=0;

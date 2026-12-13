@@ -1,0 +1,126 @@
+{
+  "group": "N03T300",
+  "source": "015",
+  "stop_s": 10.0,
+  "hz": [
+    4000,
+    8000,
+    16000,
+    32000
+  ],
+  "repeat": 2,
+  "interval_s": 0.3,
+  "active_s": 2.0,
+  "cases": [
+    {
+      "id": "Mixed",
+      "Ns": 1,
+      "Nd": 1,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1,
+      "properties": {
+        "ModelVariant": 1,
+        "UseGeneratorInertia": true,
+        "GeneratorTimeConstant": 0.005,
+        "PositiveRestPotential": 1.0,
+        "NegativeRestPotential": -1.0,
+        "ThresholdOn": 1e-05,
+        "ThresholdOff": 0.0,
+        "FeedbackResistance": 100000000.0,
+        "FeedbackCoefficient": 1.7,
+        "SynapseResistance": 100000000.0,
+        "MembraneResistance": 10000000.0,
+        "MembraneCapacity": 1e-07,
+        "SecretionTC": 0.001,
+        "DissociationTC": 0.01,
+        "UseAveragePotential": true,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 2.0,
+        "DendriteCapacity": 1e-09,
+        "ZeroInitialChannels": true
+      },
+      "stimulus": {
+        "start": 5.0,
+        "width": 0.001,
+        "frequency": 3.3333333333333335
+      },
+      "clipped": true,
+      "cell": "Simple Cell MembraneCap"
+    },
+    {
+      "id": "Slow",
+      "Ns": 1,
+      "Nd": 1,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1,
+      "properties": {
+        "ModelVariant": 1,
+        "UseGeneratorInertia": true,
+        "GeneratorTimeConstant": 0.005,
+        "PositiveRestPotential": 1.0,
+        "NegativeRestPotential": -1.0,
+        "ThresholdOn": 1e-05,
+        "ThresholdOff": 0.0,
+        "FeedbackResistance": 100000000.0,
+        "FeedbackCoefficient": 1.7,
+        "SynapseResistance": 100000000.0,
+        "MembraneResistance": 10000000.0,
+        "MembraneCapacity": 1e-07,
+        "SecretionTC": 0.001,
+        "DissociationTC": 0.01,
+        "UseAveragePotential": true,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 2.0,
+        "DendriteCapacity": 1e-07,
+        "ZeroInitialChannels": true
+      },
+      "stimulus": {
+        "start": 5.0,
+        "width": 0.001,
+        "frequency": 3.3333333333333335
+      },
+      "clipped": true,
+      "cell": "Simple Cell MembraneCap[2]"
+    }
+  ],
+  "kind": "capacity",
+  "mode": "A",
+  "port": 1,
+  "source_bin": "faa0e68efd5",
+  "control": "LTMembrane.FeedbackGain",
+  "feedback": [
+    2.0,
+    1.7
+  ],
+  "console_Hz": [
+    4000,
+    8000,
+    16000,
+    32000
+  ],
+  "adapter_Hz": [
+    4000,
+    8000,
+    16000,
+    32000,
+    64000,
+    128000,
+    256000,
+    512000
+  ],
+  "reference": "015-D_9_8-0",
+  "cases_source": "N03T300 comparison components only",
+  "historical_cells": {
+    "SPNeuron": "NSynSPNeuron",
+    "SPNeuron2": "NNewSynSPNeuron"
+  },
+  "historical_settings": {
+    "UseSpikeStabilizer": false,
+    "ZeroInitialPotential": true,
+    "SynapticInputMode": 1,
+    "RestingResistance": 10000000.0
+  },
+  "potential_units": "dimensionless"
+}
