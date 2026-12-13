@@ -56,12 +56,12 @@
 
 ## [2015](https://ceur-ws.org/Vol-1452/paper1.pdf)
 
-Опыты с мотонейроном и клеткой Реншоу иллюстрируют отдельные механизмы рисунков 8–10. [Границы воспроизведения](../CEUR-2015-RU.md).
+Опыты с мотонейроном и клеткой Реншоу иллюстрируют отдельные механизмы рисунков 8–10. [Границы воспроизведения](../CEUR-2015-RU.md). [Серии N05Edges и N05Return при 8 кГц](N05-Projects-RU.md).
 
 Проект | Инструкция | Гц | Штатный и эталонный компоненты | Серия Simulink
 ---|---|---:|---|---
-[N05Edges](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Edges/project.ini) | [Передача возбуждения к клетке Реншоу](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Edges/README.md) | 8000 | NMotor и Motor, NRenshaw и Renshaw | —
+[N05Edges](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Edges/project.ini) | [Передача возбуждения к клетке Реншоу](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Edges/README.md) | 8000 | NMotor и Motor, NRenshaw и Renshaw | Y2021T350K0
 [N05Profile](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Profile/project.ini) | [Возвратное торможение и изменение проводимости синапса](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Profile/README.md) | 8000 | NMotor и Motor, NRenshaw и Renshaw | Y2021T200K2
-[N05Return](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Return/project.ini) | [Мотонейрон и клетка Реншоу. Возвратное торможение](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Return/README.md) | 8000 | NMotor и Motor, NRenshaw и Renshaw | —
+[N05Return](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Return/project.ini) | [Мотонейрон и клетка Реншоу. Возвратное торможение](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Return/README.md) | 8000 | NMotor и Motor, NRenshaw и Renshaw | N05F50K1
 
 Перечень и указатель формируются из корня Nmsdk командой `python Scripts/Education/Comparison/project_atlas.py`. Требуется lxml.
