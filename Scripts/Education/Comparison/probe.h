@@ -5,6 +5,8 @@
 #include <iomanip>
 #include <typeinfo>
 #include <limits>
+#include <algorithm>
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannelCable.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPac.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseGeneratorMulti.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
@@ -309,6 +311,42 @@ inline int eventHistory(std::ostream &out) {
     return 0;
 }
 
+inline int cableOrder(std::ostream &out) {
+    class Sample : public NMSDK::NPulseChannelCable {
+    public:
+        using NPulseChannelCable::ABuild;
+        using NPulseChannelCable::TauM;
+    };
+    out<<"mode\torder\tD_m\tresistance\ttau_s\tdt_s\tmatch\n";
+    for(bool mode:{false,true}) {
+        std::string order="0123";
+        do {
+            Sample x;
+            if(!x.Default()) return 81;
+            x.TimeStep=2000;
+            x.CalcMode=!mode;
+            if(!x.ABuild()) return 82;
+            constexpr double diameter=2.e-5,rm=1.e7,cm=2.5e-10;
+            const double resistance=rm/(std::acos(-1.)*diameter);
+            for(char code:order) {
+                switch(code) {
+                    case '0': x.CalcMode=mode; break;
+                    case '1': if(mode) x.D=diameter; else x.CableMembraneResistance=resistance; break;
+                    case '2': x.Rm=rm; break;
+                    case '3': x.Cm=cm; break;
+                }
+            }
+            const bool built=x.ABuild();
+            auto close=[](double a,double b) { return std::abs(a-b)<=1.e-13*std::abs(b); };
+            bool match=built && close(x.D.GetData(),diameter) && close(x.CableMembraneResistance.GetData(),resistance) &&
+                       close(x.TauM.GetData(),resistance*cm);
+            out<<mode<<'\t'<<order<<'\t'<<x.D.GetData()<<'\t'<<x.CableMembraneResistance.GetData()
+               <<'\t'<<x.TauM.GetData()<<'\t'<<x.dt.GetData()<<'\t'<<match<<'\n';
+        } while(std::next_permutation(order.begin(),order.end()));
+    }
+    return out.good()?0:84;
+}
+
 // Check the actual accumulation component before and after a valid tick.
 inline int pacParameters(std::ostream &out) {
     class Sample : public NMSDK::NPac {
@@ -412,6 +450,7 @@ inline int probe(const char *file,int hz) {
     std::ofstream out(file);
     if(!out) return 12;
     out<<std::setprecision(17);
+    if(std::getenv("NMSDK_EDUCATION_CABLE")) return cableOrder(out);
     if(std::getenv("NMSDK_EDUCATION_PAC")) return pacParameters(out);
     if(std::getenv("NMSDK_EDUCATION_REST")) return resetOutputs(out,hz);
     if(std::getenv("NMSDK_EDUCATION_EVENTS")) {
