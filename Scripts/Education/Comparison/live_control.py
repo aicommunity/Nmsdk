@@ -2,7 +2,7 @@
 from console_single_thread import prepare,Path,shutil,csv,subprocess,psutil,sys,hashlib
 import os
 
-def run(base,exe,baseline=False):
+def run(base,exe,baseline=False,fractional=False):
     audit=Path('Docs/Audit/Branch-History')
     base.mkdir(parents=True)
     dst=base/'Bin/Platform/Win'
@@ -15,7 +15,13 @@ def run(base,exe,baseline=False):
     for mode in [0,1]:
         for repeat in range(1,4):
             project=base/f'project-{mode}-{repeat}'
-            prepare(project,mode,1,[2000,4000])
+            prepare(project,mode,1,[16000,32000] if fractional else [2000,4000])
+            if fractional:
+                ini=project/'project.ini'
+                raw=ini.read_bytes()
+                tag=b'<MaxCalculationModelTime>'
+                assert raw.count(tag)==2
+                ini.write_bytes(raw.replace(tag,b'<FractionalModelTime>1</FractionalModelTime>'+tag))
             log=project/'console.log'
             with log.open('wb') as stream,subprocess.Popen([dst/'LiveControl.exe','-c',project/'project.ini'],
                     cwd=dst,stdout=stream,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW) as p:
@@ -32,9 +38,9 @@ def run(base,exe,baseline=False):
             assert code==(21 if baseline and mode else 0),log
             with (dst/'live.csv').open() as f:
                 results=list(csv.DictReader(f))
-            assert len(results)==(5 if mode==0 else 8)
+            assert len(results)==(5 if mode==0 else (10 if fractional else 8))
             assert [r['case'] for r in results]==(['single_step']*3+['both_finished','reset_one_step']
-                if not mode else ['one_finished','user_pause','resume','reset_restart','pause_before_step','manual_after_pause','pause_all','delayed_callback'])
+                if not mode else ['one_finished','user_pause','resume']+(['fractional_pause','fractional_resume'] if fractional else [])+['reset_restart','pause_before_step','manual_after_pause','pause_all','delayed_callback'])
             for r in results:
                 assert r['mode']==str(mode)
                 if baseline and r['case'] in ('pause_before_step','manual_after_pause'):
@@ -43,7 +49,7 @@ def run(base,exe,baseline=False):
                 assert int(r['timeouts1'])==0 and int(r['timeouts0'])==int(r['case']=='delayed_callback')
                 rows.append([repeat,*r.values()])
             (dst/'live.csv').rename(project/'live.csv')
-    with (audit/('Live-Before.csv' if baseline else 'Live-Control.csv')).open('w',encoding='utf-8-sig',newline='') as f:
+    with (audit/('Live-Clock.csv' if fractional else 'Live-Before.csv' if baseline else 'Live-Control.csv')).open('w',encoding='utf-8-sig',newline='') as f:
         csv.writer(f,lineterminator='\n').writerows([['run',*results[0].keys()],*rows])
 
 def mirror(base,corrected):
@@ -73,5 +79,10 @@ def compare(before,selected):
         csv.writer(f,lineterminator='\n').writerows([['version','mode','run','checks','project_warning','project_fatal'],*rows])
 
 if __name__=='__main__':
+    if sys.argv[3:]==['--fractional']:
+        base=Path(sys.argv[1]).resolve()
+        run(base,Path(sys.argv[2]).resolve(),fractional=True)
+        mirror(base,True)
+        sys.exit(0)
     run(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve())
     if len(sys.argv)>3:compare(Path(sys.argv[3]),Path(sys.argv[1]))
