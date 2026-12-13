@@ -377,3 +377,8 @@ AsymRm,780ffc7fee + 109c415d70,9 registrations x 4 variants x 4 phases x 19 prop
 AsymRm,109c415d70,NPulseChannel constant G across 113 grids,pass,567899 samples vs explicit Euler within 1.76e-14. Continuous response errors in Asym-Response.csv
 XML-History,c70ba5bf2b,28 cases across 16 source sets,pass,448 outcomes in XML-Results.csv. Selected 28 of 28. Previous ec9047ebd7 passed 22.
 Rdk,c70ba5bf2b,Release regression,pass,37 tests in six executables. See XML-Release.csv
+PauseOverlap,f0d6078d0a,external wait after natural pause,difference,12 cases. 12 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+PauseOverlap,c7f296cd06,external wait after natural pause,difference,12 cases. 12 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+PauseOverlap,d27ba4c565,external wait after natural pause,pass,12 cases. 0 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+PauseOverlap,29a574885d,external wait after natural pause,pass,12 cases. 0 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+PauseOverlap,f78abae3af49,external wait after natural pause,pass,12 cases. 0 self warnings. 6 expected external warnings. See Pause-Overlap.csv
