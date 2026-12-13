@@ -1,11 +1,15 @@
-function n02_body(src,dest)
+function n02_body(src,dest,e)
+models=["FFCharacteristic","FFCharacteristicBySize"];
+if nargin<3, e=7; else, models=models(1); end
 if ~isfolder(dest), mkdir(dest); end
+previous=pwd;
+restore=onCleanup(@() cd(previous));
 cd(dest);
 Simulink.fileGenControl('set','CacheFolder',dest,'CodeGenFolder',dest);
 addpath(src);
 load_system(fullfile(src,'NeuroModelerLibrary.mdl'));
 folder=fullfile(src,'N02 Typical neuron model activity tests');
-for name=["FFCharacteristic","FFCharacteristicBySize"]
+for name=models
     mdl=char(name);
     load_system(fullfile(folder,[mdl '.mdl']));
     blocks=find_system(mdl,'SearchDepth',1,'RegExp','on','BlockType','SubSystem','Name','^Frequency\s+counter[0-9]*$');
@@ -28,7 +32,7 @@ for name=["FFCharacteristic","FFCharacteristicBySize"]
     assert(numel(ids)==8);
     for trial=1:2
         in=Simulink.SimulationInput(mdl);
-        in=in.setModelParameter('SignalLogging','on','SignalLoggingName','logsout','ReturnWorkspaceOutputs','on','RelTol','1e-7');
+        in=in.setModelParameter('SignalLogging','on','SignalLoggingName','logsout','ReturnWorkspaceOutputs','on','RelTol',sprintf('1e-%d',e));
         out=sim(in);
         for j=1:numel(ids)
             for k=[1 3]
