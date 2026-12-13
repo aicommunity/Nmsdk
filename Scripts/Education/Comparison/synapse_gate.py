@@ -12,7 +12,7 @@ keys = [('PGenerator','Output'), (synapse,'Output'), ('Reference','Conductance')
         ('Reference','Transmitter'), ('Sequential.LTZone','OutputPotential')]
 
 
-def run(folder, k, clip, template, hz=8000, immediate=False, fractional=False, delay=None):
+def run(folder, k, clip, template, hz=8000, immediate=False, fractional=False, delay=None, period_ms=None):
     shutil.copytree(source,folder)
     ini = folder/'project.ini'
     ini.write_bytes(ini.read_bytes().replace(b'TimeStep>8000<', f'TimeStep>{hz}<'.encode()))
@@ -25,6 +25,9 @@ def run(folder, k, clip, template, hz=8000, immediate=False, fractional=False, d
         path = folder/name
         tree = read(path)
         graph = tree.find('Model/Components')
+        if period_ms is not None:
+            assert immediate and period_ms in (2,5,10,20)
+            setp(graph.find('PGenerator'), Frequency=1000./period_ms)
         if delay is not None:
             assert not immediate
             setp(graph.find('PGenerator'), Delay=delay)
@@ -38,7 +41,10 @@ def run(folder, k, clip, template, hz=8000, immediate=False, fractional=False, d
              LocateConductanceCuts=False, EnableSpikeGeneration=False)
         save(path,tree)
     instrument(folder,template,keys)
-    raw = capture(exe,folder,hz//25 if immediate else hz,in_memory=True)
+    ticks = hz//25 if immediate else hz
+    if period_ms is not None:
+        ticks = 2*hz*period_ms//1000
+    raw = capture(exe,folder,ticks,in_memory=True)
     return np.column_stack([raw[obj+'.'+prop][:,0] for obj,prop in keys])
 
 
