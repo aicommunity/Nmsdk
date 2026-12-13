@@ -129,3 +129,5 @@ python "$sc/midpoint_gui.py" .lab/repeat-mid-gui
 ```powershell
 python Scripts/Education/Comparison/clock_matrix.py .lab/repeat-matrix-clock .lab/clock-bin/Bin/Platform/Win/NeuroModelerConsole.exe
 ```
+
+[Проверка формы потенциала по всем отсчётам](Results/Midpoint/Dense/README-RU.md) охватывает 36 конфигураций и отдельно рассматривает скачок потенциала при сбросе IaF.
