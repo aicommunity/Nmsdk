@@ -1,5 +1,7 @@
 #pragma once
 #include <fstream>
+#include <memory>
+#include <sstream>
 #include <iomanip>
 #include <typeinfo>
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannelCommon.h"
@@ -113,11 +115,79 @@ inline void parameters(std::ostream &out,UContainer &item,const std::string &key
     }
 }
 
+// Compare with new objects of the exact implementation types. These are
+// independent controls, not callbacks in UploadClass or a reset of a prototype.
+inline bool defaults(std::ostream &out,UContainer &sample,const std::string &key,int depth=0) {
+    std::unique_ptr<UContainer> fresh(sample.New());
+    if(!fresh || typeid(*fresh)!=typeid(sample) || depth>32) return false;
+    parameters(out,*fresh,key,"constructor",32);
+    fresh->SetName(sample.GetName());
+    if(!fresh->Default()) return false;
+    parameters(out,*fresh,key,"Default",32);
+    for(int i=0;i<sample.GetNumComponents();++i) {
+        auto child=sample.GetComponentByIndex(i);
+        if(!child || !defaults(out,*child,key+"."+child->GetName(),depth+1)) return false;
+    }
+    return out.good();
+}
+
+inline int lifecycle(std::ostream &out,const std::string &dir,const std::string &key) {
+    auto record=[&](const std::string &stage) {
+        auto model=GetModelLock(0);
+        for(int i=0;i<model->GetNumComponents();++i) {
+            auto child=model->GetComponentByIndex(i);
+            if(!child || child->GetName()!="Cell") continue;
+            parameters(out,*child,key,stage.c_str());
+            out<<stage<<"\tModel\tclock\ttime_s\t"<<model->GetTime().GetDoubleTime()<<'\n';
+            out.flush();
+            return out.good();
+        }
+        return false;
+    };
+    if(!record("opened")) return 30;
+    auto read=[&](const char *name) {
+        std::ifstream input(dir+"/"+name,std::ios::binary);
+        std::ostringstream data;
+        data<<input.rdbuf();
+        return data.str();
+    };
+    std::string xml=read("Model_00.xml"),params=read("Parameters_00.xml");
+    for(int i=0;i<=3;++i) {
+        const std::string prefix=i?"cycle"+std::to_string(i)+"_":"";
+        if(xml.empty() || MModel_LoadComponent(0,"",xml.c_str())!=RDK_SUCCESS ||
+           !record(prefix+"ModelXML")) return 31;
+        if(params.empty() || MModel_LoadComponentParameters(0,"",params.c_str())!=RDK_SUCCESS ||
+           !record(prefix+"Parameters")) return 32;
+        if(!GetModelLock(0)->Build() || !record(prefix+"Build")) return 33;
+        if(MEnv_Reset(0,nullptr)!=RDK_SUCCESS || !record(prefix+"Reset")) return 34;
+        if(MEnv_Calculate(0,nullptr)!=RDK_SUCCESS || !record(prefix+"FirstStep")) return 35;
+        if(i==3) break;
+        const char *saved=MModel_SaveComponent(0,"",ptPubParameter);
+        if(!saved) return 36;
+        xml=saved;
+        Engine_FreeBufString(saved);
+        if(xml.empty()) return 36;
+        saved=MModel_SaveComponentParameters(0,"",ptPubParameter);
+        if(!saved) return 37;
+        params=saved;
+        Engine_FreeBufString(saved);
+        if(params.empty()) return 37;
+        std::ofstream m(dir+"/"+prefix+"saved.xml",std::ios::binary);
+        std::ofstream p(dir+"/"+prefix+"parameters.xml",std::ios::binary);
+        if(!(m<<xml).flush() || !(p<<params).flush()) return 38;
+    }
+    return 0;
+}
+
 inline int probe(const char *file,int hz) {
     if(hz<1 || hz>32000) return 11;
     std::ofstream out(file);
     if(!out) return 12;
     out<<std::setprecision(17)<<"stage\tcomponent\tclass\tproperty\tvalue\n";
+    if(const char *dir=std::getenv("NMSDK_EDUCATION_LIFECYCLE")) {
+        const char *key=std::getenv("NMSDK_EDUCATION_CLASS");
+        return key?lifecycle(out,dir,key):29;
+    }
     {
         auto model=GetModelLock(0);
         auto storage=model->GetStorage();
@@ -132,6 +202,7 @@ inline int probe(const char *file,int hz) {
             auto factory=dynamic_pointer_cast<UVirtualMethodFactory>(storage->GetComponentFactory(selected));
             if(factory) {
                 auto source=factory->GetComponent();
+                if(source && std::getenv("NMSDK_EDUCATION_DEFAULTS") && !defaults(out,*source,selected)) return 25;
                 if(source) parameters(out,*source,selected,"prototype");
             }
             auto object=storage->TakeObject(selected);

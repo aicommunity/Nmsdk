@@ -263,3 +263,9 @@ Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8_renamed,exited,
 Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_13,exited,
 Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_21,exited,
 Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_4,exited,
+EmbeddedXML,7d8d551f80,Static generator interval before Parameters,fail,5 s after loading saved 1 s in 3/3 cycles
+EmbeddedXML,62a2738226,Static generator interval before Parameters,pass,1 s in 3/3 cycles
+ContinuousZone,f686e408aa,NCNeuron first step,fail,process exit 3 in NContinuesLTZone::ACalculate2
+ContinuousZone,eec3ad8249,Pulse input to 7 zones,pass,"21/21 traces, 280 samples each"
+Lifecycle,62a2738226+eec3ad8249,"Properties after Model XML, Parameters, Build and Reset",pass,"201/201 reloads, 24/24 control overrides"
+Bin,62a2738226+eec3ad8249,Repeat of full-profile load and save,pass,"76 exits 0, 21770 unchanged decisions, 7 existing cable grid diagnostics"

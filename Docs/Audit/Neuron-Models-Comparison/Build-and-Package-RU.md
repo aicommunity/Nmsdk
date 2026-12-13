@@ -6,9 +6,9 @@
 
 | Часть | Изменение |
 |---|---|
-| Rdk | Вещественные и целые значения XML, точность матриц, обработка ошибки в массиве, инвалидация кэша, остановка расчёта, регрессионные проверки |
-| Nmsdk-PulseLib | Article2022, NArticleNeuron, прототипы 2015 и 2022, независимые каналы на общей сетке, инициализация дочерних звеньев, постоянные времени и вход генератора |
-| Bin | Семь проектов в Configs/SpikeSamples/NM-Neurons/ModelComparison, русские описания свойств компонентов. Спорные старые конфигурации сохранены |
+| Rdk | Вещественные и целые значения XML, точность матриц, обработка ошибки в массиве, инвалидация кэша, чтение свойств встроенных компонентов, остановка расчёта, регрессионные проверки |
+| Nmsdk-PulseLib | Article2022, NArticleNeuron, прототипы 2015 и 2022, независимые каналы на общей сетке, инициализация дочерних звеньев, постоянные времени и вход генератора, выходные матрицы непрерывных моделей |
+| Bin | Шестнадцать проектов в Configs/SpikeSamples/NM-Neurons/ModelComparison, русские описания свойств компонентов. Спорные старые конфигурации сохранены |
 | Nmsdk | Отдельно включаемая диагностика NeuroModelerConsole, сценарии в Scripts/Education/Comparison, протоколы и результаты |
 
 ## Сборка
@@ -194,3 +194,19 @@ python "$s/legacy_gui.py" .lab/coupling-ui-repeat N02Multi N02Electric N02Inputs
 ```
 
 Сборка исследовательского пакета производится по приведённым выше правилам. Файлы установщика в него не включаются.
+
+## Проверка параметров зарегистрированных классов
+
+Укажите путь к диагностической консоли, собранной с `NMSDK_EDUCATION_TEST=ON`, в переменной `$research`, а путь к обычной консоли с отключённой диагностикой в `$prod`. Для каждой сборки используйте отдельную копию полного окружения выполнения. Команды запускаются последовательно из корня Nmsdk. Результаты пишутся в новые каталоги, таблицы формируются в `Parameters` и `Native-PulseLib`. Для сравнения нужна существующая таблица `Factory-Lifecycle.csv`.
+
+```powershell
+$s = 'Scripts/Education/Comparison'
+$env:NM_CONSOLE = $research
+python "$s/registry_lifecycle.py" .lab/repeat-lifecycle
+python "$s/lifecycle_controls.py" .lab/repeat-lifecycle .lab/repeat-overrides
+$env:NM_CONSOLE = $prod
+python "$s/continuous_zone.py" .lab/repeat-lifecycle .lab/repeat-zones
+python "$s/replay_legacy.py" .lab/repeat-2022-lifecycle
+```
+
+В [описании проверки](Parameters/Lifecycle-RU.md) указаны условия сопоставления и источник различий в первом отсчёте.
