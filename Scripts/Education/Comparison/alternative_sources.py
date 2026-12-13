@@ -11,6 +11,7 @@ repos = {
     'Nmsdk': ('.', '939a35b4ad', '9c0829a721', '2e8d6f056792'),
 }
 specific = {
+    'c7d2b19b26': ('Nmsdk', ['App/NeuroModelerConsole/main.cpp']),
     '4d93d8df09': ('Rdk', ['GUI/Qt/UComponentsListWidgetModern.cpp']),
     'd9b6d1529a': ('Nmsdk-PulseLib', ['Core/NPulseGeneratorMulti.cpp']),
     '9d8bac51ca': ('Nmsdk-PulseLib', ['Core/NConstGenerator.cpp', 'Core/NPulseSynapseCommon.cpp']),
@@ -66,6 +67,8 @@ for item in read('Alternative-Fixes.csv'):
         pairs = [(r['old_path'], r['candidate']) for r in read('Bin-Blob-Review.csv')
                  if r['commit'] == sha]
         assert set(files) == {p for p, q in pairs}
+    if key=='c7d2b19b26':
+        pins[-1]='8ba5bbb04658'
     current = versions(work, pins, [q for p, q in pairs])
     for path, target in pairs:
         alt = old[sha + ':' + path]
@@ -81,7 +84,7 @@ for item in read('Alternative-Fixes.csv'):
             rows.append([key, item['issue'], repo, sha, date, parent, path, target, int(indexed), prev, alt,
                          *states, int(bool(alt) and alt == states[-1])])
         assert changed, (repo, key, path)
-assert len({r[0] for r in rows}) == 45
+assert len({r[0] for r in rows}) == 46
 with (docs / 'Alternative-Sources.csv').open('w', encoding='utf-8-sig', newline='') as f:
     writer = csv.writer(f, lineterminator='\n')
     writer.writerow('commit issue repository sha time parent path reviewed_path indexed parent_blob alternative_blob '

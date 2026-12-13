@@ -152,7 +152,9 @@ check('b0a31b889c','Numeric-Tags','revision','f0d6078d0a 1812624ff7 29a574885d f
 check('4d93d8df09','Editor-Results','version','f0d6078d0a 4d93d8df09 29a574885d selected',
       'suite test',9,passed)
 
-assert len(index)==len(decisions)==45
+check('c7d2b19b26','Console-Duration-Four','version',standard,'case',17,passed)
+
+assert len(index)==len(decisions)==46
 assert set(index)=={r['commit'] for r in decisions}=={r['commit'] for r in sources}
 def save(name,header,rows):
     with (base/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
