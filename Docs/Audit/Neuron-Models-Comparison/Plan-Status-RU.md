@@ -53,3 +53,20 @@
 Для этапов 2 и 6 [прослежено происхождение файлов](../Branch-History/Nmsdk-Origins-RU.md) по всем 3592 сравнениям четырёх репозиториев. Проверены также 80 совпадений с родителями в PulseLib и Rdk. В [наборе из 11 тестов](../Branch-History/Lifecycle-Regression.csv) три новые проверки охватывают изменение частоты, получение двух вариантов нейрона из хранилища и порядок повторной сборки. Исторические версии этих тестов сопоставлены по коду.
 
 Для этапов 12–14 [сопоставлены внутренние потенциалы тела в частотных схемах N02](N02-RU.md). При 64 кГц и RelTol = 10⁻⁷ согласованы времена разрядов в 16 опытах и форма потенциала в 15. Для оставшегося опыта [Large 2-1 при 50 Гц](Results/N02-frequency/Grid64/Body/Tolerance/Comparison.csv) форма потенциала согласована при 256 кГц и RelTol = 10⁻⁹ и 10⁻¹¹.
+
+## Проверка встроенных описаний после сохранения
+
+Для всех [29 проектов](Project-Descriptions.csv) проведено по три последовательных цикла открытия и сохранения в изолированной тестовой сборке NeuroModeler с модулем Qt offscreen. Каждый следующий запуск читает файлы предыдущего сохранения. В [87 проверках](Description-Cycles.csv) подтверждены неизменность файла README.md, заголовок, порядок адресов ссылок в приложении и совпадение выгруженного текста между циклами. Доступность внешних сайтов в этой проверке не измерялась.
+
+Для каждой копии с исходной схемой сопоставлены пути и классы компонентов, координаты, связи с именами и индексами портов и упорядоченные подписи кривых. За один проход по комплекту проверены 870 записей с атрибутом Class, 870 записей координат, 869 связей, 155 подписей и 56 ссылок. Снимки справки после третьего открытия приведены для [N02Size](Screenshots/N02Size-Description.png) и [N02Rate](Screenshots/N02Rate-Description.png).
+
+Для этих двух проектов после каждого сохранения выполнен [контрольный расчёт](Results/N02-frequency/GUI-Replay.csv). Сравнение с первоначальной схемой охватывает пять сигналов каждого проекта. Совпали все 204 000 значений. На остальные проекты результат этой численной проверки не распространяется.
+
+Для повторения доступны [запуск GUI](../../../Scripts/Education/Comparison/check_descriptions.py), [сверка копий](../../../Scripts/Education/Comparison/description_cycles.py) и [повтор расчётов](../../../Scripts/Education/Comparison/n02_gui_replay.py). Требуются сборка с NMSDK_EDUCATION_TEST, Qt Widgets без WebEngine и диагностическая консоль. В окружении исследования из корня проекта можно собрать все копии в один новый каталог.
+
+```powershell
+python Scripts/Education/Comparison/check_descriptions.py .lab/docview/Bin/Platform/Win/NeuroModeler.exe .lab/gui-recheck
+python Scripts/Education/Comparison/description_cycles.py .lab/gui-recheck
+$env:NM_CONSOLE=(Resolve-Path .lab/diagnostics/Bin/Platform/Win/ProfileChecked2NeuroModelerConsole.exe).Path
+python Scripts/Education/Comparison/n02_gui_replay.py .lab/gui-replay .lab/gui-recheck .lab/gui-recheck
+```
