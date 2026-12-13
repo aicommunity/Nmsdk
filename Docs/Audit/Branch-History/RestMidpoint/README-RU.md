@@ -41,3 +41,5 @@ python Scripts/Education/Comparison/ion_resistance.py run .lab/rest-mid1 $env:NM
 python Scripts/Education/Comparison/ion_resistance.py compare .lab/rest-mid1 --rest
 python Scripts/Education/Comparison/rest_feedback.py .lab/rest-mid1 $env:NM_CONSOLE
 ~~~
+
+В [последующем опыте с независимой обратной связью в Simulink](Control/README-RU.md) проверены 40 моментов переключения на пяти шагах.
