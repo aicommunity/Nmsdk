@@ -359,6 +359,10 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
 
  configureAutomation();
 
+ // The console uses the base controller, without the GUI's calculation timer.
+ // Schedule one pass at a time so nested Qt events cannot re-enter a step.
+ QTimer singleThreadStep;
+ singleThreadStep.setSingleShot(true);
  if(wantStartCalc)
  {
   if(!AppCore.application.GetProjectOpenFlag())
@@ -367,6 +371,37 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
    return 1;
   }
   AppCore.application.StartChannel(-1);
+  if(AppCore.engineControl.GetThreadMode()==0 && (AppCore.exitAfterCalcFlag || cliSaveProject))
+  {
+   QObject::connect(&singleThreadStep, &QTimer::timeout, &a, [&AppCore, &singleThreadStep]()
+   {
+    if(!AppCore.application.GetProjectOpenFlag() || AppCore.engineControl.GetThreadMode()!=0)
+     return;
+    try
+    {
+     const int count=std::max(1, AppCore.application.GetProjectConfig().NumChannels);
+     std::vector<int> active;
+     for(int i=0;i<count;++i)
+     {
+      auto env=RDK::GetEnvironmentLock(i);
+      if(env && !env->IsCalcFinished())
+       active.push_back(i);
+     }
+     if(active.empty()) return;
+     if(static_cast<int>(active.size())==count)
+      AppCore.application.StepChannel(-1);
+     else
+      for(int i:active) AppCore.application.StepChannel(i);
+     singleThreadStep.start(1);
+    }
+    catch(...)
+    {
+     qCritical() << "Single-thread calculation failed.";
+     QCoreApplication::exit(1);
+    }
+   });
+   singleThreadStep.start(0);
+  }
  }
 
 if(cliGenerateClDesc)
