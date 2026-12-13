@@ -1,0 +1,62 @@
+{
+  "entry_record": {
+    "bytes": 16798,
+    "path": "C:\\Projects\\nmsdk-axone-control\\pairs852.py",
+    "sha256": "e910e7fa84536fea79028de7bc33bae71790f3d0e7fec227b59df7a25f1d0f48"
+  },
+  "root_commit": "816bc4c7f73400f50125d7f7e9be6cbdcd1e6a1d",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "pairs852.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer852/pairs852.py",
+      "bytes": 16798,
+      "sha256": "e910e7fa84536fea79028de7bc33bae71790f3d0e7fec227b59df7a25f1d0f48"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "schema_version": 1,
+  "kind": "axone_P8_peer852_source",
+  "bin_commit": "5a520ceec24566b9779d94db000fe649f221af85",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 60292,
+      "sha256": "e5ae700e488bbf6275fe223b668bc127542e0db293a0475ec0402e7adf7dc5d1",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 12143,
+      "sha256": "25b3ee90222b18c8cd6bf6e8ad418a61305fce12536e9e76ae1f6925a71f68ed",
+      "finite_named_files": 1,
+      "descendant_trees": 6,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/pairs852.json"
+}
