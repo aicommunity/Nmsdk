@@ -10,6 +10,8 @@ from slow_probe import attach,extra
 base=Path(sys.argv[2]).resolve()
 out=Path('Docs/Audit/Branch-History')
 classes=['NPulseChannelZeroStart','NPulseChannelMidpoint']
+extended='--rest' in sys.argv
+if extended:classes.append('NPulseChannelRestMidpoint')
 cases=[(cls,r) for cls in classes for r in (5,10,20)]
 if sys.argv[1]=='run':
     exe=Path(sys.argv[3]).resolve(strict=True)
@@ -38,6 +40,18 @@ if sys.argv[1]=='run':
                         c.find('Parameters/RestingResistance').text=str(r*1000000)
                         assert float(c.findtext('Parameters/Resistance'))==1e7
                 save(p,tree)
+            if extended and cls==classes[2] and rep==2:
+                for cycle in range(3):
+                    execute(exe,d,['-s','-t','0.001','-S','-x'],d/f'save{cycle}.log')
+                    for name in ('Model_00.xml','Parameters_00.xml'):
+                        tree=read(d/name)
+                        parts=tree.find('Model/Components/NSlow/Components')
+                        for part in ('Soma1','Soma2'):
+                            for kind in ('Exc','Inh'):
+                                channel=parts.find(part+'/Components/'+kind+'Channel')
+                                if name=='Model_00.xml':assert channel.get('Class')==cls
+                                assert float(channel.findtext('Parameters/RestingResistance'))==r*1e6
+                    (d/'StatisticLog').rename(d/f'initial{cycle}')
             execute(exe,d,['-s','-t','0.2','-x'],d/'console.log')
             print(cls,r,rep,flush=True)
     sys.exit()
@@ -59,8 +73,9 @@ def response(u,cls,r):
             if cls==classes[0]:
                 resistance=r*1e6 if old*target<1 else 1e7
                 return old+(target-old*(1+g*resistance))/((1e-8/(g+1/resistance))*8000)
-            factor=1+g*1e7
-            return old+(old-target/factor)*np.expm1(-factor*(g+1e-7)/(8000*1e-8))
+            resistance=r*1e6 if extended and cls==classes[2] and old*target<1 else 1e7
+            factor=1+g*resistance
+            return old+(old-target/factor)*np.expm1(-factor*(g+1/resistance)/(8000*1e-8))
         x=step(x,-1,g)
         y=step(y,1,0.)
         series.append([x,y,-y,y])
@@ -94,12 +109,22 @@ for cls,r in cases:
 for r in (5,20):
     assert np.array_equal(data[classes[1],r],data[classes[1],10])
     assert not np.array_equal(data[classes[0],r],data[classes[0],10])
+if extended:
+    prior=np.loadtxt(out/'Ion-Traces.csv.gz',delimiter=',',skiprows=1)
+    assert np.array_equal(prior[:,2:],np.column_stack(list(data.values())[:6]))
+    assert np.array_equal(data[classes[2],10],data[classes[1],10])
+    for r in (5,10,20):
+        assert abs(data[classes[2],r][799,0]-(np.exp(-10./r)-1))<1e-13
+    out=out/'RestMidpoint'
+    out.mkdir(exist_ok=True)
 table('Resistance','channel resting_MOhm first_exc pre_input_exc peak_body peak_generator replay_max sha256_f64le',rows)
 import gzip
 with (out/'Ion-Traces.csv.gz').open('wb') as f,gzip.GzipFile(fileobj=f,mode='wb',mtime=0) as stream:
     names=[f'{cls}_{r}_{x}' for cls,r in cases for x in ('exc1','inh1','exc2','inh2','body','generator','reference')]
     np.savetxt(stream,np.column_stack(((np.arange(1600)+1)/8000,u,*data.values())),delimiter=',',
                header='end_s,input,'+','.join(names),comments='')
+if extended:sys.exit()
+
 def git(repo,*args):
     return subprocess.check_output(['git','--no-optional-locks','--no-lazy-fetch','-C',str(repo),*args])
 

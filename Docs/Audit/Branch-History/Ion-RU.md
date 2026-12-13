@@ -45,3 +45,5 @@ RestingResistance, МОм | Канал до импульса, ZeroStart | Кан
 python Scripts/Education/Comparison/ion_resistance.py run .lab/channel-resistance1 $env:NM_CONSOLE
 python Scripts/Education/Comparison/ion_resistance.py compare .lab/channel-resistance1
 ~~~
+
+Для сохранения зависимости от направления восстановления реализован [отдельный вариант NPulseChannelRestMidpoint](RestMidpoint/README-RU.md).
