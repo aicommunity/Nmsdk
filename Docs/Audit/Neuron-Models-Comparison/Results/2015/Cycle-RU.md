@@ -137,3 +137,5 @@ python Scripts/Education/Comparison/motor_three.py run .lab/xi-unet2
 matlab -batch "addpath(fullfile(pwd,'Scripts/Education/Comparison'));motor_three_sim(fullfile(pwd,'.lab/NeuroMatlab'),fullfile(pwd,'.lab/xi-sim1'))"
 python Scripts/Education/Comparison/motor_three.py compare .lab/xi-unet2 .lab/xi-sim1
 ~~~
+
+В [продолжении опыта](Motor-Timing-RU.md) проверено влияние моментов переключения на разряды клетки Реншоу и на ответ мотонейрона при возвратном торможении.
