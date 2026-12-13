@@ -385,3 +385,7 @@ PauseOverlap,f78abae3af49,external wait after natural pause,pass,12 cases. 0 sel
 EditorProperty,49f0026148,matrix input,pass,9 tests using the selected XML and property headers. See Editor-Results.csv
 EditorProperty,49f0026148,XML and PulseLib,pass,28 and 13 tests twice. See Editor-Regression.csv
 EditorProperty,49f0026148,Release console,pass,"29 projects, 155 signals, 1615534 rows. See Editor-Replay.csv"
+ActiveInputs,122ce29,SeparateActiveInputsBySynapseType,fail,19 failed assertions including 15 stale activity fields after Reset
+ActiveInputs,9ce31fe,Test_PulseLib_StorageComponents,pass,14 tests passed twice including SeparateActiveInputsBySynapseType
+ActiveInputs,9ce31fe,Pulse input polarity,pass,20 profiles x 3 rates x 3 stimuli with two identical runs. See Pack-Counters.csv
+ActiveInputs,9ce31fe,Release console,pass,"29 projects, 155 signals, 1615534 rows. See Pack-Replay.csv"

@@ -115,7 +115,9 @@ for key,table in [('b34223ef11','Vector-Four'),('4ddc162f4c','Shape-Sources')]:
 for key in ('95b0a2a353','70227d8989','e037c56f18'):
     pairs={(r['old_path'],r['candidate']) for r in read('Bin-Blob-Review') if r['commit'].startswith(key)}
     assert pairs and pairs=={(s['path'],s['reviewed_path']) for s in sources if s['commit']==key}
-    register(key,'config','Bin-Blob-Review.csv')
+    check(key,'Bin-Stages','stage','before alternative first_fix current','source candidate kind properties',
+          {'95b0a2a353':101,'70227d8989':2,'e037c56f18':56}[key],passed,kind='config',
+          include=lambda r:r['commit']==key and r['action']=='restore')
 
 check('7350f11a6c','Synapse-Instances','version','75dfada3ec 7350f11a6c 50e3814 cdbd9a2322',
       'enabled k order cell',120,lambda r:r['cache_ok']=='True',
@@ -129,16 +131,13 @@ check('8802d5de','Zone-Setters','version','0d5f11094 8802d5de 50e3814 cdbd9a2322
 check('52a5132633','Ini-Rename','revision','f0d6078d0a 52a5132633 29a574885d f78abae3af49',
       'section indent gap later replacement',48,passed)
 
-check('780ffc7fee','Asym-Channel-Replay','revision','0d5f11094 780ffc7fee 50e3814 cdbd9a2322',
-      'model mode side hz gate feedback',864,passed,kind='related')
+for key,family,count in [('f50c5341b9','Fast',128),('780ffc7fee','Asym',432)]:
+    check(key,'Pack-Checks','version','parent parallel current selected',
+          'profile phase property',count,passed,include=lambda r:r['family']==family)
 
 check('8c04814f74','Preinh-Registration','version','02c89326bd 8c04814f74 current selected',
       'phase property',16,lambda r:float(r['value'])==(2.5e-10 if r['property'].endswith('.Capacity') else .002),
       include=lambda r:r['phase']!='first' and r['property'].endswith(('.Capacity','.DissociationTC')))
-
-for key in ('f50c5341b9',):
-    check(key,'Fast-Response','revision',f'0d5f11094 {key} 50e3814 cdbd9a2322',
-          'model mode side hz variant',288,passed,kind='related')
 
 check('272cb92390','Static-Restore','version',standard,'cls node reverse initial cycle',144,passed)
 

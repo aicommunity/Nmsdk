@@ -16,13 +16,13 @@
   };
   UEPtr<NPulseNeuron> cell;
   if(mode==0){
-   UEPtr<TrialNeuron> n;
+   UEPtr<TrialNeuron> replayCell;
    // BEFORE
-   cell=n;
+   cell=replayCell;
   }else if(mode==1){
-   UEPtr<TrialNeuron> n;
+   UEPtr<TrialNeuron> replayCell;
    // AFTER
-   cell=n;
+   cell=replayCell;
   }else{
    cell=dynamic_pointer_cast<NPulseNeuron>(storage->TakeObject("NSPNeuronGenPreinh2_5"));
    if(!cell || !cell->Build())throw 10;
@@ -49,7 +49,10 @@
   record(cell,"taken");
   if(!cell->Build())throw 13;
   record(cell,"instance");
-  cell->Reset();
+  cell->Init();
+  if(!cell->IsInit() || !cell->Reset())throw 14;
+  for(int child=0;child<cell->GetNumComponents();++child)
+   if(!cell->GetComponentByIndex(child)->IsInit())throw 15;
   record(cell,"reset");
  }
  std::fclose(dest);

@@ -753,3 +753,7 @@ python sc/comparison_index.py
 ### 14.12.2026. Сопоставление прототипов Bio
 
 Для [контрольных серий Bio2](Results/Bio2/README-RU.md) использовалась отдельная консоль с NMSDK_EDUCATION_TEST=ON из 75c5dd9c25, SHA-256 `11209ddd27aa1f9ab3362eb586877289efe066a66358ef01d8c3388e7b634b13`. Изменения затрагивают исследовательские сценарии. После опытов обе цели NeuroModeler и NeuroModelerConsole повторно собраны с NMSDK_EDUCATION_TEST=OFF.
+
+## Дополнение для PulseLib 9ce31fe
+
+В [проверке входов мембраны](../Branch-History/Packs-RU.md) исправлены счётчики NPulseSynapse и очистка матриц NPulseNeuronCommon. Для штатных приложений следует пересобрать PulseLib и оба исполняемых файла. Дополнительные классы PackTrial и TrialFastPreinh применяются только в исследовательской сборке. Включать их в комплект приложения не требуется. В проверенных проектах изменения XML не понадобились.

@@ -196,4 +196,46 @@ TEST(PulseParameterLifecycle, RebuildOnlyAfterStructureChangeAndResetBeforeNextS
     }
     model->DelComponent("StepProbe",false);
 }
+TEST(PulseParameterLifecycle, SeparateActiveInputsBySynapseType) {
+    auto storage=NmsdkTests::InitEngineForPulseLibTests().storage;
+    auto neuron=dynamic_pointer_cast<NPulseNeuron>(storage->TakeObject("NSPNeuronGen"));
+    ASSERT_TRUE(neuron);
+    neuron->SetGlobalTimeStep(8000);
+    neuron->SetEnvironment(NmsdkTests::InitEngineForPulseLibTests().environment);
+    neuron->Init();
+    ASSERT_TRUE(neuron->IsInit());
+    ASSERT_TRUE(neuron->Build());
+    auto soma=neuron->GetComponentL<NPulseMembrane>("Soma1",true);
+    ASSERT_TRUE(soma);
+    auto exc=soma->GetComponentL<NPulseSynapse>("ExcSynapse1",true);
+    auto inh=soma->GetComponentL<NPulseSynapse>("InhSynapse1",true);
+    ASSERT_TRUE(exc);
+    ASSERT_TRUE(inh);
+    ASSERT_EQ(-1.,exc->Type.GetData());
+    ASSERT_EQ(1.,inh->Type.GetData());
+    for(int mask : {0,1,2,3,2}) {
+        SCOPED_TRACE(mask);
+        neuron->ActivePosInputs(0,0)=3.;
+        neuron->ActiveNegInputs(0,0)=2.;
+        neuron->ActiveOutputs(0,0)=1.;
+        ASSERT_TRUE(neuron->Reset());
+        EXPECT_DOUBLE_EQ(0.,neuron->ActivePosInputs(0,0));
+        EXPECT_DOUBLE_EQ(0.,neuron->ActiveNegInputs(0,0));
+        EXPECT_DOUBLE_EQ(0.,neuron->ActiveOutputs(0,0));
+        for(auto syn : {exc,inh}) {
+            syn->UsePulseSignal=true;
+            syn->TypicalPulseDuration=.001;
+            syn->Activity=true;
+            syn->SetGlobalTimeStep(8000);
+            ASSERT_TRUE(syn->Build());
+            ASSERT_TRUE(syn->Reset());
+            ASSERT_FALSE(syn->Input.IsConnected());
+            (*syn->Input)(0,0)=double((mask & (syn==exc ? 1 : 2))!=0);
+            syn->Calculate();
+        }
+        EXPECT_DOUBLE_EQ(double((mask&1)!=0),neuron->NumActivePosInputs.GetData());
+        EXPECT_DOUBLE_EQ(double((mask&2)!=0),neuron->NumActiveNegInputs.GetData());
+    }
+    storage->ReturnObject(neuron);
+}
 } // namespace

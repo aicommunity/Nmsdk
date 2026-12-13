@@ -41,7 +41,7 @@ def generate():
     for label,fragment in [('BEFORE',parent),('AFTER',fixed)]:
         fragment=re.sub(r'//[^\n]*','',fragment).replace('NPulseNeuron','TrialNeuron').replace('"NPNeuron"','"TrialDefaults"')
         fragment=fragment.replace('n->UseElementDefaults=true;', 'record(n,"first");\n  n->UseElementDefaults=true;')
-        body=body.replace('// '+label,fragment)
+        body=body.replace('// '+label,re.sub(r'\bn\b','replayCell',fragment))
     src=source.read_bytes()
     marker=b'UploadClass(preinh_neu_names[pi], n);'
     assert marker in src
@@ -63,12 +63,12 @@ def observe(exe,template):
     raw.parent.mkdir(exist_ok=True,parents=True)
     runs=[]
     for i in [1,2]:
-        registry=base.resolve()/f'registry{i}.tsv'
+        registry=base.resolve()/f'registry-init{i}.tsv'
         env=dict(os.environ,NMSDK_EDUCATION_PROBE=str(registry),NMSDK_EDUCATION_HZ='8000',
                  NMSDK_EDUCATION_CLASS='list')
-        target=base/f'events{i}.csv'
+        target=base/f'events-init{i}.csv'
         if raw.exists() or target.exists():raise FileExistsError(raw)
-        execute(exe,folder,[],base/f'console{i}.log',env)
+        execute(exe,folder,[],base/f'console-init{i}.log',env)
         raw.rename(target)
         assert registry.read_bytes().count(b'TrialFastPreinh')==4
         runs.append([i,*[hashlib.sha256(p.read_bytes()).hexdigest() for p in (exe,base/'NPulseLibrary.cpp',target)]])

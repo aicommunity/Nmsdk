@@ -19,9 +19,9 @@ f974a15291,История событий,common,../Neuron-Models-Comparison/Resu
 d9b6d1529a,Размерность генератора Multi,common,Event-Factorial.csv,Base Generator Current Final,1410,696,1055,696,1410
 1de63d057c,Очистка истории низкопороговой зоны,common,Event-Factorial.csv,Base Zone Current Final,1410,696,907,696,1410
 5834f28125,Типовая длительность,common,Duration-History.csv,base parallel current selected,256,256,216,256,256
-95b0a2a353,Конфигурации после пересохранения,config,Bin-Blob-Review.csv,,,,,,
-70227d8989,Конфигурации,config,Bin-Blob-Review.csv,,,,,,
-e037c56f18,Конфигурации,config,Bin-Blob-Review.csv,,,,,,
+95b0a2a353,Конфигурации после пересохранения,config,Bin-Stages.csv,before alternative first_fix current,101,0,0,94,101
+70227d8989,Конфигурации,config,Bin-Stages.csv,before alternative first_fix current,2,0,0,2,2
+e037c56f18,Конфигурации,config,Bin-Stages.csv,before alternative first_fix current,56,0,0,56,56
 460e2f3ce9,Завершение такта при исключении,common,Calculation-Completion.csv,base stepping scope selected,13,1,13,5,13
 c7f296cd06,Внешняя пауза,common,Pause-Overlap.csv,f0d6078d0a c7f296cd06 29a574885d f78abae3af49,12,0,0,12,12
 272cb92390,Статические компоненты UNet,common,Static-Restore.csv,base parallel current selected,144,72,72,72,144
@@ -36,11 +36,11 @@ a81073c4af,Индекс мембран,common,Order-History.csv,0d5f11094 a81073
 c346ff7505,Поиск секций INI,common,Ini-Tests.csv,before parallel current final,8,6,2,2,8
 52a5132633,Имя при переименовании в INI,common,Ini-Rename.csv,f0d6078d0a 52a5132633 29a574885d f78abae3af49,48,0,0,0,48
 b34223ef11,Стандартный ввод и вывод координат MVector,compile,Vector-Four.csv,before alternative first_fix reviewed,,,,,
-f50c5341b9,Передача параметров kFast,related,Fast-Response.csv,0d5f11094 f50c5341b9 50e3814 cdbd9a2322,288,288,288,288,288
+f50c5341b9,Передача параметров kFast,common,Pack-Checks.csv,parent parallel current selected,128,32,32,32,128
 8c04814f74,Применение настроек после Build,common,Preinh-Registration.csv,02c89326bd 8c04814f74 current selected,16,0,16,0,16
 6f8342a5d7,Потеря накопленной концентрации при смене постоянных времени,common,Timing-Results.csv,Base Both Current Final,8,2,3,4,8
 4ddc162f4c,Отказ от некорректной формы MDMatrix,compile,Shape-Sources.csv,base parallel current selected,,,,,
-780ffc7fee,Настройки асимметричных каналов AsymRm,related,Asym-Channel-Replay.csv,0d5f11094 780ffc7fee 50e3814 cdbd9a2322,864,864,864,864,864
+780ffc7fee,Настройки асимметричных каналов AsymRm,common,Pack-Checks.csv,parent parallel current selected,432,412,432,172,432
 7350f11a6c,Порядок установки InhibitionCoeff,common,Synapse-Instances.csv,75dfada3ec 7350f11a6c 50e3814 cdbd9a2322,120,88,120,120,120
 c4ab1d2beb,Подмена параметров на каждом такте,common,Synapse-Instances.csv,871097806f c4ab1d2beb 50e3814 cdbd9a2322,960,960,240,960,960
 4d93d8df09,Точность матрицы при редактировании в Qt,common,Editor-Results.csv,f0d6078d0a 4d93d8df09 29a574885d selected,9,2,3,6,9
