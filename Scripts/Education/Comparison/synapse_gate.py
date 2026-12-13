@@ -12,14 +12,22 @@ keys = [('PGenerator','Output'), (synapse,'Output'), ('Reference','Conductance')
         ('Reference','Transmitter'), ('Sequential.LTZone','OutputPotential')]
 
 
-def run(folder, k, clip, template, hz=8000, immediate=False):
+def run(folder, k, clip, template, hz=8000, immediate=False, fractional=False, delay=None):
     shutil.copytree(source,folder)
     ini = folder/'project.ini'
     ini.write_bytes(ini.read_bytes().replace(b'TimeStep>8000<', f'TimeStep>{hz}<'.encode()))
+    if fractional:
+        tag = b'<MaxCalculationModelTime>'
+        raw = ini.read_bytes()
+        assert raw.count(tag)==1 and b'<FractionalModelTime>' not in raw
+        ini.write_bytes(raw.replace(tag,b'<FractionalModelTime>1</FractionalModelTime>'+tag))
     for name in ('Model_00.xml','Parameters_00.xml'):
         path = folder/name
         tree = read(path)
         graph = tree.find('Model/Components')
+        if delay is not None:
+            assert not immediate
+            setp(graph.find('PGenerator'), Delay=delay)
         if immediate:
             setp(graph.find('PGenerator'), Delay=0.)
         node = graph.find(synapse.replace('.', '/Components/'))
