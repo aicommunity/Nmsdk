@@ -1,4 +1,4 @@
-// Initial guess for a single N05 experiment. No input from MATLAB or
+// Initial guess for a pair of N05 experiments. No input from MATLAB or
 // Article2022. Accept this guess only after exact replay through UNet.
 #include "../../../Libraries/Nmsdk-PulseLib/Core/PulseProfile.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/SynapseInterval.h"
@@ -17,13 +17,13 @@ using NMSDK::PulseProfile;
 struct Synapse {
     double rho=0.;
     bool prior=false;
-    PulseProfile curve(double hz,Edge e,bool timed) {
+    PulseProfile curve(double hz,Edge e,bool timed,double xi) {
         PulseProfile result;
-        if(!result.calculate(1./hz,.001,.01,timed?2.:.2,1./1.e8,rho,
+        if(!result.calculate(1./hz,.001,.01,xi,1./1.e8,rho,
                              timed?prior:e.level,e.rise,e.fall)) throw std::runtime_error("profile");
         if(timed) {
             NMSDK::SynapseInterval s;
-            if(!s.calculate(1./hz,.001,.01,2.,prior,e.level,e.rise,e.fall,rho))
+            if(!s.calculate(1./hz,.001,.01,xi,prior,e.level,e.rise,e.fall,rho))
                 throw std::runtime_error("edges");
             rho=s.rho;
         } else {
@@ -66,6 +66,7 @@ struct Cell {
     Synapse syn[2];
     double dendrite[3][2]{},body[6]{},z=0.;
     bool high=false;
+    double inputXi=.2,returnXi=2.;
     Edge step(double hz,bool motor,bool stimulus,Edge other) {
         const int n=motor?6:2;
         const double gain=motor?1.:1.7;
@@ -76,7 +77,7 @@ struct Cell {
             c[i]={body[i],hz,{sign,sign,sign}};
             c[i].fb=high?gain:0.;
             if(motor && i<2) {
-                curves[i]=syn[i].curve(hz,i?other:Edge{stimulus},i!=0);
+                curves[i]=syn[i].curve(hz,i?other:Edge{stimulus},i!=0,i?returnXi:inputXi);
                 for(int j=0;j<3;++j) {
                     Channel d{dendrite[j][i],hz,c[i].input,j?nullptr:&curves[i],j!=0};
                     c[i].input={d.start,d.at(.5),d.at(1.)};
@@ -84,7 +85,7 @@ struct Cell {
                 }
                 c[i].cascade=true;
             } else if(!motor && !i) {
-                curves[i]=syn[i].curve(hz,other,true);
+                curves[i]=syn[i].curve(hz,other,true,2.);
                 c[i].profile=&curves[i];
             }
         }
@@ -131,11 +132,12 @@ struct Cell {
 };
 }
 int main(int argc,char **argv) {
-    if(argc!=3)return 1;
+    if(argc!=3 && !(argc==4 && std::string(argv[3])=="--motor-xi"))return 1;
     const int hz=std::stoi(argv[1]),steps=std::stoi(argv[2]);
     if((hz!=8000 && hz!=16000 && hz!=32000) || steps<=0 || steps>29*hz/2)return 2;
     std::cout<<std::setprecision(17);
     Cell m,r;
+    if(argc==4) { m.inputXi=.4; m.returnXi=.2; }
     for(int tick=0;tick<steps;++tick) {
         const int k=tick-15*hz/100;
         const bool active=k>=0 && k%(hz/50)<hz/1000;
