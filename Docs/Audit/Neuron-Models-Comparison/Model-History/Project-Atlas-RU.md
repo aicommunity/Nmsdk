@@ -2,7 +2,7 @@
 
 Выберите тему и откройте файл project.ini в каталоге проекта. Команда **Project Description** открывает инструкцию. Частота в таблице определяет шаг моделирования. Потенциал выражен в условных безразмерных единицах.
 
-В правой колонке приведены родственные серии из [сопоставления с Simulink](Matched-Cases.csv). Совпадение темы не гарантирует совпадения воздействий, параметров и метода. Для проверки конкретного расчёта сопоставьте поля group, case и Hz с [перечнем компонентов](Project-Atlas.csv) и сверьте протокол. Прочерк означает, что прямую привязку к серии здесь не проводили.
+В правой колонке приведены родственные серии из [сопоставления с Simulink](Matched-Cases.csv). Совпадение темы не гарантирует совпадения воздействий, параметров и метода. Для проверки конкретного расчёта сопоставьте поля group, case и Hz с [перечнем компонентов](Project-Atlas.csv) и сверьте протокол. SlowControl — отдельная контрольная схема Simulink, построенная для SlowComparison. В поле related_model указан сценарий её создания.
 
 В перечне Ns, Nd, Nsyn, Mode, Gain и ModelVariant относятся к эталонному компоненту. Пустое поле означает отсутствие явной записи в Model_00.xml. В столбце native_classes приведён состав штатного нейрона по сохранённой схеме до Build().
 
@@ -47,12 +47,12 @@
 
 ## [N03](https://icmconfs.krasn.ru/ru/confs/neu-12/proceedings/)
 
-Ссылка ведёт на страницу сборника. См. [разбор авторского текста](../Results/N03-Source/README-RU.md).
+Для SlowComparison см. [сопоставление потенциалов тела и низкопороговой зоны](../Results/SlowComparison/README-RU.md). Ссылка в заголовке ведёт на страницу сборника. См. [разбор авторского текста](../Results/N03-Source/README-RU.md).
 
 Проект | Инструкция | Гц | Штатный и эталонный компоненты | Серия Simulink
 ---|---|---:|---|---
 [N03Capacity](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N03Capacity/project.ini) | [Рисунок 4. Временная суммация в дендрите](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N03Capacity/README.md) | 4000 | NMixed и Mixed, NSlow и Slow | N03T300
-[SlowComparison](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/SlowComparison/project.ini) | [Временная суммация при медленном восстановлении потенциала](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/SlowComparison/README.md) | 8000 | NSlow и Slow | —
+[SlowComparison](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/SlowComparison/project.ini) | [Временная суммация при медленном восстановлении потенциала](../../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/SlowComparison/README.md) | 8000 | NSlow и Slow | SlowControl
 
 ## [2015](https://ceur-ws.org/Vol-1452/paper1.pdf)
 

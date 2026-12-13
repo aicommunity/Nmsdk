@@ -13,7 +13,7 @@ root = Path('Docs/Audit/Neuron-Models-Comparison')
 out = root / 'Model-History'
 # Related protocols only. Never transfer their pass/fail flags to a GUI project.
 related = dict(CSNMMethods='Fig8_S1', IaFComparison='Fig5', IaFMidpoint='Fig5',
-               SingleComparison='Fig6_S1', SlowComparison='',
+               SingleComparison='Fig6_S1', SlowComparison='SlowControl',
                N01Branch='SimpleNeuronTest', N01Nonlinear='SimpleNeuronTest',
                N02Inputs='Electric', N02Electric='Electric', N02Long='Pairs',
                N02Six='Pairs', N02Multi='Reset_once', N02Rate='FF20',
@@ -96,14 +96,14 @@ def generate():
     rows = []
     lines = ['# От публикации к конфигурации NeuroModeler', '',
              'Выберите тему и откройте файл project.ini в каталоге проекта. Команда **Project Description** открывает инструкцию. Частота в таблице определяет шаг моделирования. Потенциал выражен в условных безразмерных единицах.', '',
-             'В правой колонке приведены родственные серии из [сопоставления с Simulink](Matched-Cases.csv). Совпадение темы не гарантирует совпадения воздействий, параметров и метода. Для проверки конкретного расчёта сопоставьте поля group, case и Hz с [перечнем компонентов](Project-Atlas.csv) и сверьте протокол. Прочерк означает, что прямую привязку к серии здесь не проводили.', '',
+             'В правой колонке приведены родственные серии из [сопоставления с Simulink](Matched-Cases.csv). Совпадение темы не гарантирует совпадения воздействий, параметров и метода. Для проверки конкретного расчёта сопоставьте поля group, case и Hz с [перечнем компонентов](Project-Atlas.csv) и сверьте протокол. SlowControl — отдельная контрольная схема Simulink, построенная для SlowComparison. В поле related_model указан сценарий её создания.', '',
              'В перечне Ns, Nd, Nsyn, Mode, Gain и ModelVariant относятся к эталонному компоненту. Пустое поле означает отсутствие явной записи в Model_00.xml. В столбце native_classes приведён состав штатного нейрона по сохранённой схеме до Build().', '']
     for label, code in [('2022', 'andjournal'), ('N01', 'neuromodeler.ru'),
                         ('N02', 'radiotec'), ('N03', 'icmconfs'), ('2015', 'ceur-ws')]:
         section = [r for r in docs if code in r['source']]
         lines += [f"## [{label}]({section[0]['source']})", '']
         if label == 'N03':
-            lines += ['Ссылка ведёт на страницу сборника. См. [разбор авторского текста](../Results/N03-Source/README-RU.md).', '']
+            lines += ['Для SlowComparison см. [сопоставление потенциалов тела и низкопороговой зоны](../Results/SlowComparison/README-RU.md). Ссылка в заголовке ведёт на страницу сборника. См. [разбор авторского текста](../Results/N03-Source/README-RU.md).', '']
         if label == '2015':
             lines += ['Опыты с мотонейроном и клеткой Реншоу иллюстрируют отдельные механизмы рисунков 8–10. [Границы воспроизведения](../CEUR-2015-RU.md). [Серии N05Edges и N05Return при 8 кГц](N05-Projects-RU.md).', '']
         lines += ['Проект | Инструкция | Гц | Штатный и эталонный компоненты | Серия Simulink',
@@ -123,6 +123,9 @@ def generate():
                 group = (key if key in groups else ('PaceDepth' if name == 'P14' else 'PaceSize')
                          if key == 'N02Pace' else extra[key][0] if key in extra else related[key])
                 paths = {r['source_model'] for r in cases if r['group'] == group}
+                if key=='SlowComparison':
+                    paths={'Scripts/Education/Comparison/slow_control.m'}
+                    assert Path(next(iter(paths))).is_file()
                 if key in extra:
                     paths = {extra[key][1]}
                 if group:
