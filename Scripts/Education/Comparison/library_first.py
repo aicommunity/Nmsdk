@@ -16,6 +16,7 @@ def audit(folder):
         archived={p:digest(arc.read(p)) for p in arc.namelist() if not p.endswith('/')}
     rows=[];verified=set()
     extra=['oldhalf','newhalf'] if (folder/'oldhalf').exists() else []
+    if (folder/'n03ratio').exists():extra.append('n03ratio')
     groups=batches+extra
     # The two long calculations were logged by one MATLAB batch.
     for title in groups:
@@ -56,14 +57,14 @@ def audit(folder):
                 rows.append([actual,log.name,loaded,opened,line,revision if hist else current,len(originals),
                              originals[lib.name],model,originals[model],calculated,mid,mode,hz,rep,digest(data.read_bytes())])
     selected={p for n in groups for p in (folder/n).glob('*/*/run.mat') if not(n=='primary1' and p.parents[1].name=='016')}
-    assert selected==verified and len(verified)==(180 if extra else 168),(len(verified),selected^verified)
+    assert selected==verified and len(verified)==168+6*len(extra)+6*int('n03ratio' in extra),(len(verified),selected^verified)
     table('MATLAB/Direct/Library-First','batch log library_line model_line sim_line revision checked_files library_sha256 source model_sha256 simulated id mode Hz repeat mat_sha256',rows)
     print(len(verified),'runs in',len(set(r[0] for r in rows)),'snapshots, checked',len(files),len(archived),'sources')
 
 def separate(folder,log):
     # The default MATLAB entry point runs all groups in one batch. Retain
     # the complete original transcript and make per-group copies for the zip.
-    groups=batches+['oldhalf','newhalf']
+    groups=batches+['oldhalf','newhalf','n03ratio']
     sections={}
     active=None
     for line in log.read_bytes().splitlines(keepends=True):

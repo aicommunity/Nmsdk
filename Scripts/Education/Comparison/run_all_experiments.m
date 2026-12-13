@@ -42,6 +42,8 @@ if nargin==0
     export_runs(fullfile(base,'n05fine'));
     export_runs(fullfile(base,'n05tol'));
     export_runs(fullfile(base,'n03tol'));
+    run_all_experiments([],fullfile(base,'n03ratio'),'N03 ','^C_',0);
+    export_runs(fullfile(base,'n03ratio'));
     export_runs(fullfile(base,'n02tol'));
     export_runs(fullfile(base,'baseline1'),fullfile(base,'primary1'),fullfile(base,'fixed1'),fullfile(base,'paper2'),fullfile(base,'legacy1'));
     return
@@ -121,6 +123,12 @@ for i=1:height(files)
                 end
             end
         end
+        ratioStudy=strcmp(name,'PulseNeuronMembraneCapacityTest') && strcmp(selectMode,'^C_');
+        if ratioStudy
+            % Keep the original port indices. Deactivate only the outer
+            % links on the disposable model, never edit the library.
+            [blocks,dendrites]=capacityMasks(blocks);
+        end
         original.Solver=get_param(name,'Solver');
         original.StartTime=get_param(name,'StartTime');
         original.StopTime=get_param(name,'StopTime');
@@ -129,7 +137,9 @@ for i=1:height(files)
         original.Masks=maskValues(blocks);
         save('original.mat','original');
         modes={'A'};
-        if derived
+        if ratioStudy
+            modes={'C_native','C_native_tol','C_slow10','C_slow10_tol','C_fast10','C_fast10_tol'};
+        elseif derived
             modes={'B_matrix'};
         elseif contains(rel,'Neuroinfo21Msk')
             modes={'A','A_fixed','B_ksi','B_average','B_ksi_average','B_subthreshold','B_gain'};
@@ -155,7 +165,7 @@ for i=1:height(files)
             fine=endsWith(mode{1},'_fine');
             extended=endsWith(mode{1},'_long');
             controlled=fine || extended || endsWith(mode{1},'_tol');
-            if ~strcmp(mode{1},'A') && ~controlled
+            if ~strcmp(mode{1},'A') && ~controlled && ~ratioStudy
                 ix=find(strcmp({spec.batches.group},'Fig5'),1);
                 hz=reshape(spec.batches(ix).frequency_hz,1,[]);
                 if derived && ~isempty(selectRates)
@@ -180,6 +190,13 @@ for i=1:height(files)
                         in=in.setModelParameter('SolverType','Fixed-step','Solver','ode4','FixedStep',sprintf('%.17g',1/rate));
                     end
                     changes=edits;
+                    if ratioStudy && ~startsWith(mode{1},'C_native')
+                        target=dendrites{1+startsWith(mode{1},'C_slow10')};
+                        for param={'ACm','ECm'}
+                            changes(end+1,:)={target,param{1},'1e-8'}; %#ok<AGROW>
+                            in=in.setBlockParameter(target,param{1},'1e-8');
+                        end
+                    end
                     for j=1:numel(blocks)
                         b=blocks{j};
                         ref=get_param(b,'ReferenceBlock');
@@ -377,6 +394,36 @@ for j=1:numel(blocks)
     end
 end
 map=cell2table(rows,'VariableNames',{'key','block','port'});
+end
+function [blocks,dendrites]=capacityMasks(blocks)
+dendrites=cell(2,1);
+for i=1:numel(blocks)
+    b=blocks{i};
+    label=regexprep(get_param(b,'Name'),'\s+',' ');
+    j=find(strcmp(label,{'Simple Cell MembraneCap','Simple Cell MembraneCap[2]'}));
+    if isempty(j), continue; end
+    assert(strcmp(get_param(b,'LinkStatus'),'resolved'));
+    set_param(b,'LinkStatus','inactive');
+    inner=find_system(b,'SearchDepth',1,'LookUnderMasks','all','FollowLinks','off','Type','Block');
+    for k=1:numel(inner)
+        m=inner{k};
+        membrane=regexprep(get_param(m,'Name'),'\s+',' ');
+        if ~any(strcmp(membrane,{'Simple Membrane','Simple Membrane1'})), continue; end
+        c=1e-7;
+        if strcmp(membrane,'Simple Membrane')
+            dendrites{j}=m;
+            if j==1, c=1e-9; end
+        end
+        for param={'ACm','ECm'}
+            assert(str2double(get_param(m,param{1}))==c);
+        end
+        for param={'ARm','ERm'}
+            assert(str2double(get_param(m,param{1}))==1e7);
+        end
+        blocks{end+1,1}=m; %#ok<AGROW>
+    end
+end
+assert(all(~cellfun(@isempty,dendrites)));
 end
 function masks=maskValues(blocks)
 masks=cell(0,4);

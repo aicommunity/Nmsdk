@@ -337,3 +337,17 @@ python "$s/library_first.py" $run
 ~~~
 
 В список каталогов для package.py после n01tol добавьте oldhalf и newhalf. Для объединённого журнала предварительно выполните разделение по группам согласно инструкции MATLAB.
+
+## Рисунок 4 рукописи 2012 года
+
+В список групп package.py после newhalf добавьте n03ratio. Каталог создаётся полным сценарием MATLAB. Для дополнительного расчёта C++ требуется диагностическая сборка с NPulseGeneratorGrid. Для обработки используйте включённые таблицы координат рисунка, прежние массивы Inertia и полные результаты MATLAB в $run. Сценарий n03_source.py нужен только для повторного чтения авторских исходников, он использует Pillow и olefile 0.47.
+
+~~~powershell
+$env:NM_CONSOLE = $research
+python "$s/n03_ratio.py" .lab/repeat-n03ratio
+python "$s/n03_ratio.py" report "$run/n03ratio"
+python "$s/n03_figure.py"
+python "$s/library_first.py" $run
+~~~
+
+Загруженные файлы и 10 388 сигналов 192 запусков проверяются verify_direct_package.py.
