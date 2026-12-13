@@ -1,4 +1,7 @@
-function synapse_gate(src,dest)
+function synapse_gate(src,dest,hz)
+if nargin<3, hz=8000; end
+assert(ismember(hz,[2000 4000 8000 16000 32000 64000]))
+step=sprintf('%.17g',1/hz);
 assert(~isfolder(dest))
 mkdir(dest)
 old=pwd;
@@ -11,10 +14,10 @@ load_system('simulink')
 m='GateComparison';
 new_system(m)
 cleanup=onCleanup(@()close_system(m,0));
-set_param(m,'Solver','ode1','FixedStep','0.000125','StopTime','1',...
+set_param(m,'Solver','ode1','FixedStep',step,'StopTime','1',...
     'ReturnWorkspaceOutputs','on','SaveOutput','off');
 add_block('simulink/Sources/Pulse Generator',[m '/Input'],'PulseType','Sample based',...
-    'SampleTime','0.000125','Period','16000','PulseWidth','8','PhaseDelay','7680');
+    'SampleTime',step,'Period',num2str(2*hz),'PulseWidth',num2str(hz/1000),'PhaseDelay',num2str(0.96*hz));
 labels={'Input','K15','K20','K30'};
 coeff=[1.5 2 3];
 for j=1:4
@@ -52,5 +55,5 @@ for j=2:4
         get_param(b,'Rs'),get_param(b,'Weight'),get_param(b,'U0'),get_param(b,'SecretionTC'),get_param(b,'DecompositionTC'));
 end
 fclose(fid);
-disp(data(7681:7690,:))
+disp(data(round(.96*hz)+(1:10),:))
 end
