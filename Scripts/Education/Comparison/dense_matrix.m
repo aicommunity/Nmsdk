@@ -1,4 +1,5 @@
-function dense_matrix(src,dest)
+function dense_matrix(src,dest,withRelay)
+if nargin<3, withRelay=false; end
 assert(~isfolder(dest));
 mkdir(dest);
 previous=pwd;
@@ -14,19 +15,21 @@ for j=1:numel(blocks)
     b=blocks{j};
     label=regexprep(b,'[\r\n]+',' ');
     if ismember(string(label),["Paper2022/Stimulus","Paper2022/Distal","Paper2022/IaF"])
-        k=1;
+        firstPort=1;
     elseif strcmp(label,'Paper2022/Zone1') || ~isempty(regexp(label,'^Paper2022/Fig[678]_[^/]+/CSNM LTZone$','once'))
-        k=2;
+        firstPort=2;
     else
         continue
     end
     ph=get_param(b,'PortHandles');
-    key=sprintf('b%05dp%03d',j,k);
-    set_param(ph.Outport(k),'DataLogging','on','DataLoggingNameMode','Custom','DataLoggingName',key);
-    rows(end+1,:)={key,label,k};
+    for k=firstPort:(firstPort+double(withRelay && firstPort==2))
+        key=sprintf('b%05dp%03d',j,k);
+        set_param(ph.Outport(k),'DataLogging','on','DataLoggingNameMode','Custom','DataLoggingName',key);
+        rows(end+1,:)={key,label,k};
+    end
 end
 writetable(cell2table(rows,'VariableNames',{'key','block','port'}),'ports.csv');
-assert(size(rows,1)==38);
+assert(size(rows,1)==38+35*double(withRelay));
 assert(str2double(get_param(name,'RelTol'))==1e-3);
 for trial=1:2
     in=Simulink.SimulationInput(name);

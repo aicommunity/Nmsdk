@@ -62,7 +62,10 @@ def process(run,measure,pairs,graphs,trace_group="Traces",cpp_hz=None):
         elif any(q['block'].partition('/')[2].strip()==zone and int(q['port'])==3 for q in run.ports):
             tev,feedback=run.read(zone,3)
             ev=(events(tev,feedback)-front)*1000
-        elif group.startswith('Fig7'):
+        elif derived and variant=='paper' and group.startswith(('Fig6','Fig7')):
+            # paper2022.m sets the threshold to 10 for these subthreshold sweeps.
+            if not np.all(u < 10):
+                raise ValueError(f'Cannot infer disabled relay for {name}')
             point='disabled'
             ev=np.empty(0)
         else:
