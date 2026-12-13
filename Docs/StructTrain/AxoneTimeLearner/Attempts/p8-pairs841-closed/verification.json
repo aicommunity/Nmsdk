@@ -1,0 +1,471 @@
+{
+  "automatic_retry": false,
+  "classification_evaluated": false,
+  "complete": true,
+  "contrast_status": "diagnostic_only",
+  "contrasts": [
+    {
+      "delay_delta_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "frozen": "read",
+      "index": 0,
+      "matched": true,
+      "output_counts": [
+        0,
+        0
+      ],
+      "plastic": "read",
+      "spread_delta_ticks": 0,
+      "spread_ticks": [
+        555,
+        555
+      ],
+      "terminal_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "delay_delta_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "frozen": "read",
+      "index": 4,
+      "matched": true,
+      "output_counts": [
+        0,
+        0
+      ],
+      "plastic": "read",
+      "spread_delta_ticks": 0,
+      "spread_ticks": [
+        555,
+        555
+      ],
+      "terminal_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "delay_delta_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "frozen": "read",
+      "index": 34,
+      "matched": true,
+      "output_counts": [
+        0,
+        0
+      ],
+      "plastic": "read",
+      "spread_delta_ticks": 0,
+      "spread_ticks": [
+        555,
+        555
+      ],
+      "terminal_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "delay_delta_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "frozen": "read",
+      "index": 64,
+      "matched": true,
+      "output_counts": [
+        0,
+        0
+      ],
+      "plastic": "read",
+      "spread_delta_ticks": 0,
+      "spread_ticks": [
+        555,
+        555
+      ],
+      "terminal_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "delay_delta_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "frozen": "read",
+      "index": 94,
+      "matched": true,
+      "output_counts": [
+        0,
+        0
+      ],
+      "plastic": "read",
+      "spread_delta_ticks": 0,
+      "spread_ticks": [
+        555,
+        555
+      ],
+      "terminal_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "delay_delta_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "frozen": "read",
+      "index": 124,
+      "matched": true,
+      "output_counts": [
+        0,
+        0
+      ],
+      "plastic": "read",
+      "spread_delta_ticks": 0,
+      "spread_ticks": [
+        555,
+        555
+      ],
+      "terminal_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ]
+    }
+  ],
+  "convergence_assessed": false,
+  "declaration": {
+    "attempts": [
+      "p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+      "p8-activity691-n15-span25-r01-uniform-activity-plastic-01"
+    ],
+    "feedback": "activity",
+    "initial": "uniform",
+    "isi_binary64_be": [
+      "3f41111059d0920f",
+      "3f95555318abc870",
+      "3f61110f46efd38d",
+      "3f61110f46efd38d"
+    ],
+    "matched_managed": "p8-scientific495-span25-r01-seq-01",
+    "prototype_ticks": [
+      11,
+      94,
+      261,
+      511
+    ],
+    "source_ticks": [
+      11,
+      428,
+      469,
+      511
+    ],
+    "span_ms": 25
+  },
+  "finished": true,
+  "full_diagnostic": {
+    "bytes": 36362,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-pair841-01\\diagnostic.json",
+    "sha256": "f6ca6c4b11ef261dc406989c913366a5f2beea9159b5372d73c3675ce480dbf9"
+  },
+  "models_executed": false,
+  "negative_controls": [],
+  "partial_run_accepted": false,
+  "producer_bin": "3d4923ab5ef354946b8a45288c8b3d25f3254ec5",
+  "producer_root": "af1123f095e46af4428734cf5d013602695eeec4",
+  "runs": [
+    {
+      "actors": {
+        "native": {
+          "creation_filetime": "134415123325694246",
+          "descendants_terminated": false,
+          "execution": "timeout",
+          "exit_filetime": "134416203273954999",
+          "job": "Local\\TimeLearner-12cfa556-386f-4896-b5e1-19c61ef84b64",
+          "natural": false,
+          "peak_within_budget": true,
+          "pid": 3364,
+          "returncode": 1460,
+          "validity": "provenance_missing",
+          "wall_seconds": 108005.52560499986
+        },
+        "owner": {
+          "creation_filetime": "134415122856671446",
+          "descendants_terminated": false,
+          "execution": "process_error",
+          "exit_filetime": "134416203331503046",
+          "job": "Local\\AxoneWorker-138926ab-ad37-448c-b1f9-5012ea64895b",
+          "natural": false,
+          "peak_within_budget": true,
+          "pid": 5452,
+          "returncode": 1,
+          "validity": "valid",
+          "wall_seconds": 108045.30341699999
+        }
+      },
+      "attempt": "p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+      "automatic_retry": false,
+      "coverage": {
+        "attempt": "p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+        "classification_evaluated": false,
+        "numeric_semantics_read": false,
+        "phases": {
+          "Cal": {
+            "absent": 35,
+            "byte_verified": 15,
+            "errors": [],
+            "incomplete": 1,
+            "maximum": 51,
+            "ranges_inclusive": [
+              [
+                0,
+                14,
+                "byte_verified"
+              ],
+              [
+                15,
+                15,
+                "incomplete"
+              ],
+              [
+                16,
+                50,
+                "absent"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 77710601
+          },
+          "Joint": {
+            "absent": 0,
+            "byte_verified": 1,
+            "errors": [],
+            "incomplete": 0,
+            "maximum": 1,
+            "ranges_inclusive": [
+              [
+                0,
+                0,
+                "byte_verified"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 5206819
+          },
+          "Train": {
+            "absent": 0,
+            "byte_verified": 128,
+            "errors": [],
+            "incomplete": 0,
+            "maximum": 128,
+            "ranges_inclusive": [
+              [
+                0,
+                127,
+                "byte_verified"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 790119680
+          }
+        },
+        "selected_files": 433,
+        "whole_run_accepted": false
+      },
+      "execution_node": "AQUA3060",
+      "process_closure_verified": true,
+      "producer_complete": false,
+      "scientific_acceptance": false
+    },
+    {
+      "actors": {
+        "native": {
+          "creation_filetime": "134415123227247443",
+          "descendants_terminated": false,
+          "execution": "timeout",
+          "exit_filetime": "134416203155046336",
+          "job": "Local\\TimeLearner-e3be7572-e5b4-49d6-8035-05a4c496e1cc",
+          "natural": false,
+          "peak_within_budget": true,
+          "pid": 16864,
+          "returncode": 1460,
+          "validity": "provenance_missing",
+          "wall_seconds": 108006.0558931001
+        },
+        "owner": {
+          "creation_filetime": "134415122758676859",
+          "descendants_terminated": false,
+          "execution": "process_error",
+          "exit_filetime": "134416203217565041",
+          "job": "Local\\AxoneWorker-7ff183f7-f5cc-4690-ab96-e440dd37a652",
+          "natural": false,
+          "peak_within_budget": true,
+          "pid": 2636,
+          "returncode": 1,
+          "validity": "valid",
+          "wall_seconds": 108043.68628820009
+        }
+      },
+      "attempt": "p8-activity691-n15-span25-r01-uniform-activity-plastic-01",
+      "automatic_retry": false,
+      "coverage": {
+        "attempt": "p8-activity691-n15-span25-r01-uniform-activity-plastic-01",
+        "classification_evaluated": false,
+        "numeric_semantics_read": false,
+        "phases": {
+          "Cal": {
+            "absent": 35,
+            "byte_verified": 15,
+            "errors": [],
+            "incomplete": 1,
+            "maximum": 51,
+            "ranges_inclusive": [
+              [
+                0,
+                14,
+                "byte_verified"
+              ],
+              [
+                15,
+                15,
+                "incomplete"
+              ],
+              [
+                16,
+                50,
+                "absent"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 77710601
+          },
+          "Joint": {
+            "absent": 0,
+            "byte_verified": 1,
+            "errors": [],
+            "incomplete": 0,
+            "maximum": 1,
+            "ranges_inclusive": [
+              [
+                0,
+                0,
+                "byte_verified"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 5206819
+          },
+          "Train": {
+            "absent": 0,
+            "byte_verified": 128,
+            "errors": [],
+            "incomplete": 0,
+            "maximum": 128,
+            "ranges_inclusive": [
+              [
+                0,
+                127,
+                "byte_verified"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 790119680
+          }
+        },
+        "selected_files": 433,
+        "whole_run_accepted": false
+      },
+      "execution_node": "AQUA3060",
+      "process_closure_verified": true,
+      "producer_complete": false,
+      "scientific_acceptance": false
+    }
+  ],
+  "selected_files": [
+    434,
+    434
+  ],
+  "whole_pair_accepted": false
+}
