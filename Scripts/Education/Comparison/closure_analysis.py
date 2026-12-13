@@ -9,10 +9,10 @@ import hashlib,subprocess
 lab=Path('.lab')
 rates=(32000,64000)
 modes=('middle-direct','middle-loop','mean-direct','mean-loop')
-def reference(exe,dest):
+def reference(exe,dest,grids=rates,output=report):
     dest.mkdir(exist_ok=True,parents=True)
     tasks=[]
-    for hz in rates:
+    for hz in grids:
         b=settings(hz)
         ticks=[v for t in range(15*hz//100,hz,hz//50) for v in (t,t+hz//1000)]
         assert len(ticks)==86
@@ -29,15 +29,15 @@ def reference(exe,dest):
     records={};summary=[]
     for row in raw.decode('ascii').splitlines():
         task,k,lev,t=row.split()
-        hz=int(task[-5:]);mode=task[:-5]
+        mode=task.rstrip("0123456789");hz=int(task[len(mode):])
         if k=='summary':
             summary.append([hz,mode,lev,t,digest(exe),hashlib.sha256(payload).hexdigest(),hashlib.sha256(raw).hexdigest()])
             continue
         ev=records.setdefault((hz,mode,cells[int(k)]),[])
         assert int(lev)==1-len(ev)%2 and .15<float(t)<1.
         ev.append(float(t))
-    assert len(summary)==4 and len(records)==8
-    table(report+'/Reference','Hz mode iterated_ticks max_rounds program_sha256 input_sha256 repeated_sha256',summary)
+    assert len(summary)==2*len(grids) and len(records)==4*len(grids)
+    table(output+'/Reference','Hz mode iterated_ticks max_rounds program_sha256 input_sha256 repeated_sha256',summary)
     return {k:np.array(v) for k,v in records.items()}
 
 def source(hz,mode):

@@ -525,3 +525,41 @@ python "$sc/defaults_study.py" "$auditConsole" .lab/native-closure/64000/middle/
 Проверены две отдельные регистрации в разных процессах. В обычной сборке отсутствуют TrialDefaults и наблюдатель. Изменены сценарии исследования и отчёты. Состав выпускаемых библиотек в этом дополнении не меняется. Дополнение формируется командой `python "$sc/closure_package.py" "$dest" "$forced" "$edges"` для нового каталога рядом с N05-Forced и N05-Open35. Установщик не создаётся.
 
 Для раздельной проверки каналов извлеките массивы из Closure.zip в .lab, сохраняя относительные пути. Два раза запустите `python "$sc/closure_channels.py" .lab/closure-channels1`, во второй раз укажите новый каталог .lab/closure-channels2. Модуль использует NumPy и таблицы сравнения первого комплекта Closure. Для воспроизводимости задайте OPENBLAS_NUM_THREADS и OMP_NUM_THREADS равными 1. Контрольные суммы массивов вычисляет функция checksum из recurrent_frame. В каталоге Channels помещены сводные таблицы и журнал переключений.
+
+### Составная модель с переменной проводимостью внутри шага
+
+Включите PulseLib 59fff22a97 и Bin e4c98958e на ветках work/nm-education. Версия Rdk f5e8afa965 не менялась. В PulseLib добавлены заголовки PulseProfile.h и NPulseProfile.h, регистрация в NPulseLibrary.cpp и возможность уточнять вход генератора в производном классе NPulseLTZoneMidpoint. При упаковке требуются описания четырёх классов NPulseSynapseProfile, NPulseChannelProfile, NPulseChannelCascade и NPulseLTZoneProfile из ClDesc/PulseLibrary/ru-RU, а также четыре файла каталога Configs/SpikeSamples/NM-Neurons/ModelComparison/N05Profile. В каталог поставки не включаются исследовательские исполняемые файлы, проходы обратной связи, наблюдатель и служебные копии библиотек. Установщик не создавался.
+
+В среде сборки Visual Studio с настроенными зависимостями сначала соберите исследовательские версии. В $observer и $gui задайте свободные имена файлов в отдельной исследовательской копии Bin/Platform/Win, а в $production задайте свободное имя в отдельной копии с обычной сборкой. На машине исследования применялись Release и Ninja. Команды рассчитаны на выполнение из корня Nmsdk.
+
+~~~powershell
+$sc='Scripts/Education/Comparison'
+cmake -S . -B .lab/b -UCMAKE_PROJECT_INCLUDE -DNMSDK_EDUCATION_TEST=ON
+cmake --build .lab/b -j 2 --target NeuroModelerConsole NeuroModeler
+Copy-Item .lab/b/runtime/Release/NeuroModelerConsole.exe -Destination $observer
+Copy-Item .lab/b/runtime/Release/NeuroModeler.exe -Destination $gui
+cmake -S . -B .lab/b -UCMAKE_PROJECT_INCLUDE -DNMSDK_EDUCATION_TEST=OFF
+cmake --build .lab/b -j 2 --target NeuroModelerConsole NeuroModeler
+Copy-Item .lab/b/runtime/Release/NeuroModelerConsole.exe -Destination $production
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab/PulseProfileTest.obj /Fe.lab/PulseProfileTest.exe "$sc/PulseProfileTest.cpp"
+.lab/PulseProfileTest.exe
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab/KernelCells.obj /Fe.lab/KernelCells.exe "$sc/CoupledCells.cpp"
+~~~
+
+В каталоге .lab/return-archive используются результаты MATLAB и точные времена из опыта с заданным возвратом. В .lab/native-edge-series требуется начальное приближение Y2021T200K2/32000-both-1/signals.npz и для проверки прежнего варианта также 32000-mean-1/signals.npz. Обе записи включены в дополнение Closure64. Сборка исходных рядов MATLAB требует полной копии NeuroMatlab и открытия библиотеки перед схемой. При повторном численном сравнении используются уже сохранённые записи двух запусков.
+
+~~~powershell
+$env:NM_CONSOLE=$observer
+$env:NM_CAPTURE_GUI=$gui
+$env:QT_QPA_PLATFORM='offscreen'
+$env:OMP_NUM_THREADS='1'
+$env:OPENBLAS_NUM_THREADS='1'
+python "$sc/legacy_gui.py" .lab/profile-gui2 N05Profile
+python "$sc/native_profile.py" .lab/profile-final .lab/return-archive 32000-full-forced 32000-curve-forced 32000-filter-forced 8000-full-loop 16000-full-loop 32000-full-loop
+python "$sc/profile_pairs.py" .lab/profile-final .lab/return-archive .lab/KernelCells.exe
+python "$sc/profile_validation.py" .lab/profile-final "$production"
+~~~
+
+Метки forced обозначают подачу обратного сигнала из MATLAB. В режиме loop оба сигнала рассчитываются средствами PulseLib. Повторить расчёт с начала можно в новом каталоге. При продолжении в том же каталоге проверяются контрольные суммы массивов, записей, двух конфигураций и программы. Для повторной загрузки расчёта с файловыми источниками применяется native_iteration.py --relocate.
+
+Архив результатов формируется командой `python "$sc/profile_package.py" "$dest" "$channels" .lab/profile-final` из чистого дерева. Каталог $dest должен быть новым и находиться рядом с дополнением N05-Channels, путь к которому передаётся в $channels. В отчёт включены [разбор модели и пределы проверки](Results/2015/Frame/NativeEdges/Profile/README-RU.md).

@@ -4,7 +4,7 @@ No changes to the UNet scheduler. Every pass is a normal console simulation.
 from native_edges import (Path,sys,exe,digest,prepare_case,xml,setp,late,capture,read,checksum,
     table,np,json,assess,cases,cells,stats,write_spikes,folder,directory)
 
-def drive(d,b,hz,wave,*,forward=None,mean_return=False,mean_forward=False,monitor=False):
+def drive(d,b,hz,wave,*,forward=None,mean_return=False,mean_forward=False,monitor=False,configure=None):
     prepare_case(d,b,hz,'both')
     doc=read(d/'Model_00.xml')
     comp=doc.find('Model/Components');links=doc.find('Model/Links')
@@ -47,6 +47,7 @@ def drive(d,b,hz,wave,*,forward=None,mean_return=False,mean_forward=False,monito
         port,=[e for e in links if e.find('Item').text=='NRenshaw.Soma1.ExcSynapse1'
                and e.find('Item').get('Name')=='Output']
         xml.SubElement(port,'Connector',Type='ULinkSide',Name='InputMatrixData',Index='-1').text='Recorder'
+    if configure is not None:configure(comp)
     comp.set('Size',str(len(comp)))
     links.set('Size',str(len(links)))
     late.midpoint.store_pair(doc,d)

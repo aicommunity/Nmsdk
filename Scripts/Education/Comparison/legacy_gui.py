@@ -9,13 +9,13 @@ def configure(d,key):
     if key=='CSNMMethods':
         from midpoint_gui import make
         return make(d)
-    if key=='N05Edges':
+    if key in ('N05Edges','N05Profile'):
         from native_edges import prepare_case,protocol
         b=next(v for v in json.loads(protocol.read_text(encoding='utf-8'))['batches']
-               if v['group']=='Y2021T350K0' and v['hz']==[8000])
+               if v['group']==('Y2021T200K2' if key=='N05Profile' else 'Y2021T350K0') and v['hz']==[8000])
         b['group']=key
         duration=b['stop_s']=1.
-        prepare_case(d,b,8000,'forward')
+        prepare_case(d,b,8000,'mean' if key=='N05Profile' else 'forward')
         panels=[('Motor','Мотонейрон'),('Renshaw','Клетка Реншоу')]
         positions={'PGenerator':(3,14),'NMotor':(19,5),'Motor':(19,23),'NRenshaw':(38,5),'Renshaw':(38,23)}
     elif key in ['N01Branch','N01Nonlinear']:
@@ -118,6 +118,9 @@ def configure(d,key):
     for fn in ['Model_00.xml','Parameters_00.xml']:
         tree=read(d/fn)
         comp=tree.find('Model/Components')
+        if key=='N05Profile':
+            from native_profile import configure as configure_profile
+            configure_profile(comp,'full')
         comp.remove(comp.find('Recorder'))
         if key=='N02Inputs':
             # Separate constant sources keep the two independent pairs apart.
@@ -169,7 +172,7 @@ def configure(d,key):
         plot.find('AxisYmin').text='-0.1'
         plot.find('AxisYmax').text='1.1'
         plot.find('AxisYName').text='Level'
-        if key in ['N01Nonlinear','N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges']:
+        if key in ['N01Nonlinear','N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges','N05Profile']:
             plot.find('AxisXName').text='Время, с'
             plot.find('AxisYName').text='Уровень'
             if plot is inputplot:plot.find('ChartTitle').text='Входные импульсы'
@@ -235,7 +238,7 @@ def configure(d,key):
                 s.find(k).text=str(v)
             g.append(s)
     save(d/'Interface.xml',ui)
-    if key in ['N01Nonlinear','N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges']:
+    if key in ['N01Nonlinear','N02Tree','N02Rate','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges','N05Profile']:
         # The Qt watch editor reads UTF-8, independently of Model_00.xml.
         p=d/'Interface.xml'
         p.write_bytes(p.read_bytes().decode('cp1251').encode('utf-8'))
@@ -250,13 +253,13 @@ def selected(file):
             'FeedbackResistance','FeedbackGain','FeedbackCoefficient','FeedbackResistance','SynapseResistance',
             'Capacity','TimeConstant','UseSpikeStabilizer','Delay','PatternDuration','PatternFrequency','UsePatternOutput',
             'Ns','Nd','Nsyn','UseLTZIntegtation','UseGeneratorInertia','GeneratorTimeConstant']
-    if file.parent.name=='N05Edges':
+    if file.parent.name in ('N05Edges','N05Profile'):
         fields+=['UseMeanConductance','Weight','UseAveragePotential']
     if file.parent.name=='N02Pace':
         fields+=['SomaResistance','AdditionalSomaNegativeOffset','DendriteFeedbackDepth','UseAveragePotential']
-    if file.parent.name in ['N01Nonlinear','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges']:
+    if file.parent.name in ['N01Nonlinear','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges','N05Profile']:
         fields+=['UpstreamSegment','Amplitude','Resistance','SecretionTC','DissociationTC','ZeroInitialChannels']
-    if file.parent.name in ['N01Nonlinear','N01Branch','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges']:
+    if file.parent.name in ['N01Nonlinear','N01Branch','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges','N05Profile']:
         fields+=['ModelVariant','StructureBuildMode','Frequency','PositiveRestPotential','NegativeRestPotential']
     result={}
     for e in model.iter():
@@ -280,8 +283,8 @@ def capture(base,key):
                       for e in model.find('Links') for v in e.findall('Connector'))
     edges=wiring()
     def compare(stage):
-        if key in ('N01Nonlinear','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges'):assert wiring()==edges,(key,stage,'links')
-        if key in ['N01Nonlinear','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges']:
+        if key in ('N01Nonlinear','N02Tree','N02Rate','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges','N05Profile'):assert wiring()==edges,(key,stage,'links')
+        if key in ['N01Nonlinear','CSNMMethods','N02Pace','N02Six','N02Long','N02Multi','N02Electric','N02Inputs','N05Edges','N05Profile']:
             tree=read(d/'Model_00.xml')
             old=read(dest/'Model_00.xml')
             def types(doc):
@@ -308,6 +311,9 @@ def capture(base,key):
     compare('reopen')
     for name in ['scheme1.png','watch.png','window.png']:
         assert (d/name).stat().st_size>10000
+    if key=='N05Profile':
+        for log in d.glob('*.log'):
+            assert not any(line.startswith(b'E') for line in log.read_bytes().splitlines()),log
     print(key,len(src),flush=True)
     return rows
 
@@ -317,6 +323,9 @@ if __name__=='__main__':
     if sys.argv[2:]==['N02Tree','N02Rate']:
         for key in sys.argv[2:]:rows.extend(capture(base,key))
         table('Results/N02-dendrites/SaveCycles','project stage settings_checked available status',rows)
+        sys.exit(0)
+    if sys.argv[2:]==['N05Profile']:
+        table('Results/2015/Frame/NativeEdges/Profile/GUI','project stage settings_checked available status',capture(base,'N05Profile'))
         sys.exit(0)
     if sys.argv[2:]==['N05Edges']:
         table('Results/2015/Frame/NativeEdges/GUI','project stage settings_checked available status',capture(base,'N05Edges'))
