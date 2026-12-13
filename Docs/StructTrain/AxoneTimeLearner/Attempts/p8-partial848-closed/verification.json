@@ -1,0 +1,287 @@
+{
+  "automatic_retry": false,
+  "cases": [
+    {
+      "actors": {
+        "native": {
+          "closed": true,
+          "creation_filetime": "134414738354300601",
+          "execution": "timeout",
+          "exit": 1460,
+          "pid": 6568,
+          "wall_seconds": 159604.42371769994
+        },
+        "owner": {
+          "closed": true,
+          "creation_filetime": "134414738179047347",
+          "execution": "process_error",
+          "exit": 1,
+          "pid": 17836,
+          "wall_seconds": 159617.6029707999
+        }
+      },
+      "attempt": "p8-evaluation613-n15-span50-r01-seq-01",
+      "coverage": {
+        "attempt": "p8-evaluation613-n15-span50-r01-seq-01",
+        "classification_evaluated": false,
+        "numeric_semantics_read": false,
+        "phases": {
+          "ColdTargetReplay": {
+            "absent": 1,
+            "byte_verified": 0,
+            "errors": [],
+            "incomplete": 0,
+            "maximum": 1,
+            "ranges_inclusive": [
+              [
+                0,
+                0,
+                "absent"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 0
+          },
+          "HistoricalReadout": {
+            "absent": 8,
+            "byte_verified": 0,
+            "errors": [],
+            "incomplete": 0,
+            "maximum": 8,
+            "ranges_inclusive": [
+              [
+                0,
+                7,
+                "absent"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 0
+          },
+          "IndependentTest": {
+            "absent": 10,
+            "byte_verified": 246,
+            "errors": [],
+            "incomplete": 1,
+            "maximum": 257,
+            "ranges_inclusive": [
+              [
+                0,
+                245,
+                "byte_verified"
+              ],
+              [
+                246,
+                246,
+                "incomplete"
+              ],
+              [
+                247,
+                256,
+                "absent"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 1278712350
+          }
+        },
+        "selected_files": 497,
+        "whole_run_accepted": false
+      },
+      "detail": {
+        "bytes": 225206,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-partial848-01\\p8-evaluation613-n15-span50-r01-seq-01.json",
+        "sha256": "f5ac589f5b70517c606e4b10659e11512e4172a0e36204b42432a5bf55e78e1b"
+      },
+      "diagnostics": {
+        "ColdTargetReplay": {
+          "output_multiplicity": {},
+          "terminal_counts": []
+        },
+        "HistoricalReadout": {
+          "output_multiplicity": {},
+          "terminal_counts": []
+        },
+        "IndependentTest": {
+          "output_multiplicity": {
+            "0": 246
+          },
+          "terminal_counts": [
+            {
+              "counts": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "windows": 204
+            },
+            {
+              "counts": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "windows": 40
+            },
+            {
+              "counts": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "windows": 2
+            }
+          ]
+        }
+      },
+      "quantity_settled": true,
+      "selected_files": 497,
+      "whole_case_accepted": false
+    },
+    {
+      "actors": {
+        "native": {
+          "closed": true,
+          "creation_filetime": "134414743608013617",
+          "execution": "timeout",
+          "exit": 1460,
+          "pid": 14732,
+          "wall_seconds": 159606.2501771
+        },
+        "owner": {
+          "closed": true,
+          "creation_filetime": "134414743436714855",
+          "execution": "process_error",
+          "exit": 1,
+          "pid": 5904,
+          "wall_seconds": 159619.4254369
+        }
+      },
+      "attempt": "p8-evaluation613-n8-span100-r01-seq-01",
+      "coverage": {
+        "attempt": "p8-evaluation613-n8-span100-r01-seq-01",
+        "classification_evaluated": false,
+        "numeric_semantics_read": false,
+        "phases": {
+          "ColdTargetReplay": {
+            "absent": 1,
+            "byte_verified": 0,
+            "errors": [],
+            "incomplete": 0,
+            "maximum": 1,
+            "ranges_inclusive": [
+              [
+                0,
+                0,
+                "absent"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 0
+          },
+          "HistoricalReadout": {
+            "absent": 7,
+            "byte_verified": 0,
+            "errors": [],
+            "incomplete": 1,
+            "maximum": 8,
+            "ranges_inclusive": [
+              [
+                0,
+                0,
+                "incomplete"
+              ],
+              [
+                1,
+                7,
+                "absent"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 0
+          },
+          "IndependentTest": {
+            "absent": 0,
+            "byte_verified": 257,
+            "errors": [],
+            "incomplete": 0,
+            "maximum": 257,
+            "ranges_inclusive": [
+              [
+                0,
+                256,
+                "byte_verified"
+              ]
+            ],
+            "rejected": 0,
+            "verified_raw_bytes": 1321578490
+          }
+        },
+        "selected_files": 519,
+        "whole_run_accepted": false
+      },
+      "detail": {
+        "bytes": 236745,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-partial848-01\\p8-evaluation613-n8-span100-r01-seq-01.json",
+        "sha256": "715de137e2f0da350aa1f57bcd738dbd159041d45de8fae1a2dccc757c32512d"
+      },
+      "diagnostics": {
+        "ColdTargetReplay": {
+          "output_multiplicity": {},
+          "terminal_counts": []
+        },
+        "HistoricalReadout": {
+          "output_multiplicity": {},
+          "terminal_counts": []
+        },
+        "IndependentTest": {
+          "output_multiplicity": {
+            "0": 256,
+            "1": 1
+          },
+          "terminal_counts": [
+            {
+              "counts": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "windows": 225
+            },
+            {
+              "counts": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "windows": 29
+            },
+            {
+              "counts": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "windows": 3
+            }
+          ]
+        }
+      },
+      "quantity_settled": true,
+      "selected_files": 519,
+      "whole_case_accepted": false
+    }
+  ],
+  "classification_evaluated": false,
+  "complete": true,
+  "errors": {},
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false
+}
