@@ -4,6 +4,7 @@
 #include <sstream>
 #include <iomanip>
 #include <typeinfo>
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseGeneratorMulti.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannelCommon.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseSynapse.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseLTZone.h"
@@ -179,11 +180,109 @@ inline int lifecycle(std::ostream &out,const std::string &dir,const std::string 
     return 0;
 }
 
+// Read event counts independently of the pulse level. A real time zero
+// must be distinguishable from an empty matrix during initialization.
+inline int eventHistory(std::ostream &out) {
+    using namespace NMSDK;
+    std::ofstream details;
+    if(const char *file=std::getenv("NMSDK_EDUCATION_ZONE")) {
+        details.open(file);
+        if(!details) return 45;
+        details<<"stage\tkey\tvalue\n";
+    }
+    auto collect=[&](const std::string &stage) {
+        auto model=GetModelLock(0);
+        auto series=[&](auto &src) {
+            const auto &events=src.OutputPulseTimes.GetData();
+            out<<stage<<'\t'<<src.GetName()<<'\t'<<model->GetTime().GetDoubleTime()<<'\t'
+               <<src.Output(0,0)<<'\t'<<events.GetCols();
+            for(int j=0;j<events.GetCols();++j) out<<' '<<events(0,j);
+            out<<'\n';
+        };
+        int n=0;
+        for(int i=0;i<model->GetNumComponents();++i) {
+            auto child=model->GetComponentByIndex(i);
+            if(auto *multi=dynamic_cast<NPulseGeneratorMulti*>(&*child)) {
+                if(multi->Delays.GetCols()!=2) return false;
+                series(*multi);
+            }
+            else if(auto *single=dynamic_cast<NPulseGenerator*>(&*child)) series(*single);
+            else if(auto *zone=dynamic_cast<NPulseLTZoneCommon*>(&*child)) {
+                series(*zone);
+                if(details.is_open() && zone->GetName()=="Relay") {
+                    for(auto name:{"TimeStep","Threshold","PulseLength","PulseFlag","PulseCounter",
+                                   "PrePotential","OutputPotential","AvgInterval"}) {
+                        std::string text;
+                        zone->GetPropertyValue(name,text);
+                        details<<stage<<'\t'<<name<<'\t'<<text<<'\n';
+                    }
+                }
+            }
+            else return false;
+            ++n;
+        }
+        out.flush();
+        return out.good() && n==5;
+    };
+    if(!collect("opened")) return 41;
+    for(int rep=0;rep<2;++rep) {
+        auto p=std::to_string(rep)+"_";
+        if(MEnv_Reset(0,nullptr)!=RDK_SUCCESS || !collect(p+"reset")) return 42;
+        for(int i=0;i<45;++i) {
+            if(MEnv_Calculate(0,nullptr)!=RDK_SUCCESS || !collect(p+std::to_string(i))) return 43;
+        }
+    }
+    {
+        auto model=GetModelLock(0);
+        for(int i=0;i<model->GetNumComponents();++i) {
+            auto child=model->GetComponentByIndex(i);
+            if(auto *multi=dynamic_cast<NPulseGeneratorMulti*>(&*child)) multi->Frequency=0;
+            if(auto *single=dynamic_cast<NPulseGenerator*>(&*child)) single->Frequency=0;
+        }
+    }
+    if(MEnv_Calculate(0,nullptr)!=RDK_SUCCESS || !collect("disabled")) return 44;
+    if(const char *file=std::getenv("NMSDK_EDUCATION_RESIZE")) {
+        std::ofstream sizes(file);
+        sizes<<"operation\tcount\tdelays\tready_after_change\tevents_at_zero\n";
+        for(int count:{3,1,2}) {
+            {
+                auto model=GetModelLock(0);
+                auto multi=dynamic_pointer_cast<NPulseGeneratorMulti>(model->GetComponent("Multi"));
+                if(!multi) return 46;
+                multi->Frequency=100.;
+                if(count==1) multi->PulseCount=count;
+                else {
+                    MDMatrix<double> delays;
+                    delays.Assign(1,count,0.);
+                    multi->Delays=delays;
+                }
+                sizes<<(count==1?"PulseCount":"Delays")<<'\t'<<multi->PulseCount.GetData()
+                     <<'\t'<<multi->Delays.GetCols()<<'\t'<<multi->IsReady()<<'\t';
+                if(multi->IsReady() || multi->PulseCount.GetData()!=count ||
+                   multi->Delays.GetCols()!=count || !multi->Build()) return 47;
+            }
+            if(MEnv_Reset(0,nullptr)!=RDK_SUCCESS || MEnv_Calculate(0,nullptr)!=RDK_SUCCESS) return 48;
+            auto model=GetModelLock(0);
+            auto multi=dynamic_pointer_cast<NPulseGeneratorMulti>(model->GetComponent("Multi"));
+            if(!multi || multi->OutputPulseTimes.GetCols()!=count) return 49;
+            sizes<<multi->OutputPulseTimes.GetCols()<<'\n';
+            for(int i=0;i<count;++i) if(multi->OutputPulseTimes(0,i)!=0.) return 50;
+        }
+        if(!sizes.flush()) return 51;
+    }
+    return 0;
+}
+
 inline int probe(const char *file,int hz) {
     if(hz<1 || hz>32000) return 11;
     std::ofstream out(file);
     if(!out) return 12;
-    out<<std::setprecision(17)<<"stage\tcomponent\tclass\tproperty\tvalue\n";
+    out<<std::setprecision(17);
+    if(std::getenv("NMSDK_EDUCATION_EVENTS")) {
+        out<<"stage\tcomponent\tclock_s\tlevel\tcount_and_times_s\n";
+        return eventHistory(out);
+    }
+    out<<"stage\tcomponent\tclass\tproperty\tvalue\n";
     if(const char *dir=std::getenv("NMSDK_EDUCATION_LIFECYCLE")) {
         const char *key=std::getenv("NMSDK_EDUCATION_CLASS");
         return key?lifecycle(out,dir,key):29;

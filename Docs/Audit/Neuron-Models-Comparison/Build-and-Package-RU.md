@@ -210,3 +210,41 @@ python "$s/replay_legacy.py" .lab/repeat-2022-lifecycle
 ```
 
 В [описании проверки](Parameters/Lifecycle-RU.md) указаны условия сопоставления и источник различий в первом отсчёте.
+
+## Перепроверка времён импульсов
+
+Для [опыта с пятью версиями](Results/PulseEvents/README-RU.md) использовались четыре файла реализации `NPulseGenerator.cpp`, `NPulseGeneratorMulti.cpp`, `NPulseLTZone.cpp`, `NPulseLTZoneCommon.cpp` в одном окружении Rdk и Nmsdk. Исходники исторических версий извлекаются из изолированного хранилища Git. Для Current нужен коммит `eec3ad82` из подмодуля. В итоговой версии дополнительно используется общий заголовок `NPulseEventHistory.h`.
+
+Команды ниже рассчитаны на подготовленную сборку с полным набором библиотек. Для каждого варианта копируйте собранную консоль в отдельную папку соответствующего профиля с зависимостями. Переменная `$research` должна указывать на эту копию. При первом запуске каталог `.lab/eventStudy` должен отсутствовать. Параметр CMake для исторических файлов применяется только в исследовательской сборке.
+
+```powershell
+$s = 'Scripts/Education/Comparison'
+python "$s/pulse_events.py" .lab/history/Nmsdk-PulseLib.git prepare
+$load = (Resolve-Path "$s/events.cmake").Path
+```
+
+Для каждого из вариантов Base, Partial, Parallel и Current нужно последовательно задать имя, собрать консоль и выполнить три опыта. В примере указана первая версия.
+
+```powershell
+$env:EVENTS_PROFILE = 'Base'
+cmake -S . -B .lab/repeat-build -DNMSDK_EDUCATION_TEST=ON "-DCMAKE_PROJECT_INCLUDE:FILEPATH=$load"
+cmake --build .lab/repeat-build -j 4 --target NeuroModelerConsole
+$env:NM_CONSOLE = $research
+foreach ($suffix in '', 'Short', 'IzhShort') {
+    python "$s/pulse_events.py" .lab/repeat-events "$env:EVENTS_PROFILE$suffix"
+}
+```
+
+Для Final следует убрать подстановку исходников и собрать обычные компоненты с диагностикой. После повторения трёх опытов `report` проверяет сырые данные и создаёт таблицы. Для штатной сборки отключите диагностику.
+
+```powershell
+cmake -S . -B .lab/repeat-build -U CMAKE_PROJECT_INCLUDE -DNMSDK_EDUCATION_TEST=ON
+cmake --build .lab/repeat-build -j 4 --target NeuroModelerConsole
+$env:NM_CONSOLE = $research
+foreach ($suffix in '', 'Short', 'IzhShort') {
+    python "$s/pulse_events.py" .lab/repeat-events "Final$suffix"
+}
+python "$s/pulse_events.py" .lab/repeat-events report
+cmake -S . -B .lab/repeat-build -DNMSDK_EDUCATION_TEST=OFF
+cmake --build .lab/repeat-build -j 4 --target NeuroModelerConsole NeuroModeler
+```
