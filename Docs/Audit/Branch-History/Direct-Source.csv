@@ -97,7 +97,7 @@ Nmsdk-PulseLib,Core/NPulseLibrary.cpp,70b8581d397c12542f211027c8952aac537516c8,2
 Nmsdk-PulseLib,Core/NPulseLibrary.cpp,71ca792bd0900f22253f7f46a2a55f9d68b91683,1,,prototype-context,,,Отдельные классы аксонов. Время передачи аксона не включено в измерение дендритной задержки.
 Nmsdk-PulseLib,Core/NPulseLibrary.cpp,780ffc7feec4c3561ec049598c896fdde56c8320,1,,prototype-context,780ffc7fee,Asym-Channel-Replay.csv,"Регистрация с торможением 2,5 и неравными сопротивлениями. Отличается от статьи при той же ёмкости."
 Nmsdk-PulseLib,Core/NPulseLibrary.cpp,7baca5e4edeca9e34f3ad3e91ff74d13523e3069,1,,prototype-context,,,Переход к shared_ptr. Массовое изменение типов владельцев не является независимым режимом расчёта.
-Nmsdk-PulseLib,Core/NPulseLibrary.cpp,8c04814f741e3bd90c02c68247963640cc7cf909,1,,prototype-context,8c04814f74,Fast-Response.csv,В NPulseLibrary вызов Build заменён ApplyElementDefaults. Проверять только вместе с режимом UseElementDefaults той ветки.
+Nmsdk-PulseLib,Core/NPulseLibrary.cpp,8c04814f741e3bd90c02c68247963640cc7cf909,1,,prototype-context,8c04814f74,Preinh-Registration.csv,В NPulseLibrary вызов Build заменён ApplyElementDefaults. Проверять только вместе с режимом UseElementDefaults той ветки.
 Nmsdk-PulseLib,Core/NPulseLibrary.cpp,9502ea5efc79394ef3d385b02b34dd20994d1432,2,1,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Nmsdk-PulseLib,Core/NPulseLibrary.cpp,aea1297aa4253beaad3d159fe893990e5fbdb863,2,1,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Nmsdk-PulseLib,Core/NPulseLibrary.cpp,c16a4420762781a40300b3338b4642c113548614,1,,prototype-context,,,Регистрация варианта с торможением и ускоренными звеньями. Не заменять прототип Bio.
@@ -110,7 +110,7 @@ Nmsdk-PulseLib,Core/NPulseLibrary.cpp,f50c5341b9e54f727657eb29a93835ee4adc9bac,1
 Nmsdk-PulseLib,Core/NPulseLibrary.cpp,f5e2cc81084034b182b7cdaf0468c5f448ad77e8,1,,prototype-context,,,Уточнение пространства имён и типов объектов хранилища. Оценивать совместно с версией Rdk.
 Rdk,Core/Math/MUXMLSerialize.h,0a1c1d05a1b12de20feabf54a25712e210865791,2,2,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Rdk,Tests/Unit/Engine/UProperty/Test_MatrixNodeTextFormat.cpp,0a1c1d05a1b12de20feabf54a25712e210865791,2,2,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
-Rdk,Core/Math/MUXMLSerialize.h,1ae99fef95006343e20f564e6c76de9a3155a529,1,,tested-alternative,1ae99fef95,XML-Alternatives.csv,Сохранить max_digits10 и проверять размер
+Rdk,Core/Math/MUXMLSerialize.h,1ae99fef95006343e20f564e6c76de9a3155a529,1,,tested-alternative,1ae99fef95,XML-Alternatives.csv,Сохранить max_digits10 также для MMatrix и обоих векторов
 Rdk,Core/Serialize/USerStorageXML.cpp,26129caa576a6b727ee2d76718e9fe9b2674e811,1,,tested-alternative,26129caa57,Portable-Compare.csv,Не переносить сравнитель
 Rdk,Core/Math/MUXMLSerialize.h,2732a08a833596b2283c17330f33b8b692664612,1,,tested-alternative,2732a08a83,XML-Alternatives.csv,Сохранить формат и строгий разбор
 Rdk,Tests/Unit/Engine/UProperty/Test_MatrixNodeTextFormat.cpp,2732a08a833596b2283c17330f33b8b692664612,1,,tested-alternative,2732a08a83,XML-Alternatives.csv,Сохранить формат и строгий разбор
@@ -125,8 +125,8 @@ Rdk,Core/Utilities/USupport.h,47a25279e7758401e7a4e8ff8481f20c48cfb419,2,1,ident
 Rdk,Core/Application/UEngineControlThread.cpp,4e2c27c4652fe4164ea9fab94a53460e990f4e12,2,2,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Rdk,Core/Serialize/USerStorageXML.cpp,561986e9f336ee5914e2d119de90b005e06f3639,1,,tested-alternative,561986e9f3,XML-Alternatives.csv,Централизованный сброс
 Rdk,Core/Application/UEngineControlThread.cpp,80d590f046a92ccd0c6b42238166cc4f9f8693bc,2,2,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
-Rdk,Core/Serialize/USerStorageXML.cpp,8ebf64dd39571cb6f95f23cfc2b55f30972c591c,1,,tested-alternative,8ebf64dd39,XML-Alternatives.csv,Снять BOM до разбора и вернуть результат Load
-Rdk,Tests/Unit/Engine/UProperty/Test_MatrixNodeTextFormat.cpp,8ebf64dd39571cb6f95f23cfc2b55f30972c591c,1,,tested-alternative,8ebf64dd39,XML-Alternatives.csv,Снять BOM до разбора и вернуть результат Load
+Rdk,Core/Serialize/USerStorageXML.cpp,8ebf64dd39571cb6f95f23cfc2b55f30972c591c,1,,tested-alternative,8ebf64dd39,XML-Alternatives.csv,Снять BOM при загрузке документа и фрагмента. Проверять результат до очистки дочерних узлов
+Rdk,Tests/Unit/Engine/UProperty/Test_MatrixNodeTextFormat.cpp,8ebf64dd39571cb6f95f23cfc2b55f30972c591c,1,,tested-alternative,8ebf64dd39,XML-Alternatives.csv,Снять BOM при загрузке документа и фрагмента. Проверять результат до очистки дочерних узлов
 Rdk,Core/Application/UEngineControlThread.cpp,95645677a5e121f2e6c438044d143bb4c2c86960,2,2,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Rdk,Core/Math/MUXMLSerialize.h,95645677a5e121f2e6c438044d143bb4c2c86960,2,2,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.
 Rdk,Core/Serialize/USerStorageXML.cpp,95645677a5e121f2e6c438044d143bb4c2c86960,2,2,identical-parent,,,Содержимое совпадает с указанным родителем. Самостоятельной редакции файла при слиянии нет.

@@ -132,7 +132,11 @@ check('52a5132633','Ini-Rename','revision','f0d6078d0a 52a5132633 29a574885d f78
 check('780ffc7fee','Asym-Channel-Replay','revision','0d5f11094 780ffc7fee 50e3814 cdbd9a2322',
       'model mode side hz gate feedback',864,passed,kind='related')
 
-for key in ('f50c5341b9','8c04814f74'):
+check('8c04814f74','Preinh-Registration','version','02c89326bd 8c04814f74 current selected',
+      'phase property',16,lambda r:float(r['value'])==(2.5e-10 if r['property'].endswith('.Capacity') else .002),
+      include=lambda r:r['phase']!='first' and r['property'].endswith(('.Capacity','.DissociationTC')))
+
+for key in ('f50c5341b9',):
     check(key,'Fast-Response','revision',f'0d5f11094 {key} 50e3814 cdbd9a2322',
           'model mode side hz variant',288,passed,kind='related')
 
