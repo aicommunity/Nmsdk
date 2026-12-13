@@ -52,3 +52,34 @@ NPulseChannel читает сохранённое значение Feedback ме
 python Scripts/Education/Comparison/single_recharge.py .lab/activation .lab/recharge
 python Scripts/Education/Comparison/single_feedback.py
 ```
+
+## Контроль порядка передачи обратной связи непосредственно в C++
+
+В [парном опыте](Recharge/Direct/Results.csv) для PulseLib cdbd9a2322 проверены две сборки одной консоли. В Stored канал читает сохранённое значение Feedback мембраны. В Direct тот же канал суммирует текущие элементы InputFeedbackSignal и умножает сумму на FeedbackGain. Остальные операции, включая явный метод Эйлера, правила выбора сопротивления, начальные состояния и пороги, одинаковы. Исследовательская замена исходного файла выполнена в каталоге сборки через [сценарий CMake](../../../../../../Scripts/Education/Comparison/feedback_test.cmake). Исходники штатного канала сохранены.
+
+| Частота | S0 Stored | S0 Direct | S1 Stored | S1 Direct | S2 обе сборки |
+|---|---:|---:|---:|---:|---:|
+| 8 кГц | 2 | 4 | 2 | 4 | 4 |
+| 16 кГц | 3 | 4 | 3 | 4 | 4 |
+| 32 кГц | 3 | 4 | 3 | 4 | 4 |
+| 64 кГц | 4 | 4 | 4 | 4 | 4 |
+
+При 8 кГц в S0 обе сборки включают генератор на такте 805. В Stored выключение происходит на такте 807 при потенциале −0,10295, а на следующем такте потенциал падает до −0,15518. В Direct выключение происходит на такте 806 при −0,10733. Уже на следующем такте потенциал восстанавливается до −0,10130. Таким образом, в этой конфигурации для восстановления числа разрядов достаточно убрать дополнительное запаздывание. Совпадение формы потенциала из этого не следует.
+
+Каждая комбинация рассчитана дважды. Во всех 48 запусках проверены повторяемость и совпадение входа и выходов NArticleNeuron с предыдущей серией. В S2 канал имеет собственный метод расчёта. На всех четырёх сетках полные ряды S2 совпали в обеих сборках. В S1 обе сборки также сопоставлены с независимым расчётом Python на каждом такте. Скрипт проверяет точное совпадение уровня и расхождение потенциала менее 10⁻¹². В Direct сохранены исходные матрицы NPZ, в Stored проверено совпадение с файлами предыдущей серии в Recharge.
+
+### Повторение
+
+После single_recharge.py в подготовленном окружении сборки с Qt используйте отдельный каталог сборки и отдельную папку с зависимостями диагностической консоли. Ниже переменная $build указывает на настроенную сборку Release, $runtime на папку зависимостей. Запускайте команды из корня проекта.
+
+```powershell
+cmake -S . -B $build -DNMSDK_EDUCATION_TEST=ON "-DCMAKE_PROJECT_INCLUDE=$PWD/Scripts/Education/Comparison/feedback_test.cmake"
+cmake --build $build -j 4 --target NeuroModelerConsole
+Copy-Item "$build/runtime/Release/NeuroModelerConsole.exe" "$runtime/DirectTestConsole.exe"
+cmake -S . -B $build -DNMSDK_EDUCATION_TEST=ON -UCMAKE_PROJECT_INCLUDE
+cmake --build $build -j 4 --target NeuroModelerConsole
+Copy-Item "$build/runtime/Release/NeuroModelerConsole.exe" "$runtime/StoredTestConsole.exe"
+python Scripts/Education/Comparison/feedback_test.py .lab/recharge .lab/feedback-pairs $runtime
+```
+
+После эксперимента обычные NeuroModeler и NeuroModelerConsole собраны с отключённой диагностикой без подключения исследовательской замены. Прежний режим оставлен для совместимости. Для сопоставления с непрерывной моделью доступен явно выбираемый NPulseChannelMidpoint.
