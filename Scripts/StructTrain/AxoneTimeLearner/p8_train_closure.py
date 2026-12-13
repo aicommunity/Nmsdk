@@ -25,9 +25,20 @@ def closed_run(a,mode,node,activity_pin=None):
     a.raw('inputs/runtime-case.json')
     need(a.used['inputs/runtime-case.json']=={k:record[k] for k in ('bytes','sha256')},'original_configuration')
     doc=read_json(a.raw('result.json'))
+    identity=doc
+    if mode=='activity' and node=='AQUA3060':
+        identity=read_json(a.raw('first-native-claim.json'))
+        wrapper=read_json(a.raw('wrapper-result.json'))
+        need(wrapper['attempt_id']==a.root.name and wrapper['case_id']==admission['case_id'] and
+             wrapper['actual_dispatch_performed'] is True and wrapper['finished'] is True and
+             all(wrapper['result_record'][k]==a.used['result.json'][k] for k in ('bytes','sha256')) and
+             read_json(a.raw('accepted-admission.json'))==admission and
+             identity['kind']=='axone_P8_activity_TrainCal_first_physical_claim' and
+             all(doc.get(k,identity[k])==identity[k] for k in ('case_id','attempt_id','physical_execution_sha256')),
+             'actual_activity_claim_and_wrapper')
     need(doc['kind']==kind and doc['finished'] is True and doc['first_claim_consumed'] is True and
-         doc['attempt_id']==a.root.name==admission['attempt_id'] and doc['case_id']==admission['case_id'] and
-         doc['physical_execution_sha256']==admission['physical_execution_sha256'] and
+         identity['attempt_id']==a.root.name==admission['attempt_id'] and identity['case_id']==admission['case_id'] and
+         identity['physical_execution_sha256']==admission['physical_execution_sha256'] and
          doc['independent_Test_executed'] is doc['full_P8_accepted'] is False,'closed_scope')
     out={}
     for role,folder,limits in [('owner','owned-job',cohort.OWNER_LIMITS),('native','native-gate/process',cohort.NATIVE_LIMITS)]:
