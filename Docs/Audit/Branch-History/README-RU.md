@@ -376,3 +376,7 @@ python -X utf8 Scripts/Education/Comparison/controls.py
 Результат Both совпал с [прежним протоколом Parallel](../Neuron-Models-Comparison/Results/PulseEvents/Traces.csv) во всех 1410 проверках меток. Оттуда же для общего указателя взяты Base, Current и Final. В Final совпали все 1410 записей. Результат 1073 из 1410 показывает, что одних двух исторических правок недостаточно. В частности, [срок хранения одиночной метки](../Neuron-Models-Comparison/Results/PulseEvents/README-RU.md) проверяется отдельно. Новые испытания охватывают публикацию событий при двух ветвях. Изменение числа ветвей проверено отдельной [серией Resize](../Neuron-Models-Comparison/Results/PulseEvents/Resize.csv).
 
 Для повторения требуется настроенное дерево Ninja .lab/b с собранной NeuroModelerConsole и отдельный каталог тестовой среды .lab/diagnostics/Bin/Platform/Win. В командной строке MSVC x64 выполнить из корня `python Scripts/Education/Comparison/event_factorial.py .lab/events-repeat build`, затем ту же команду с run вместо build и `python Scripts/Education/Comparison/alternative_coverage.py`. Имя нового каталога служит префиксом временных программ. [Стенд](../../../Scripts/Education/Comparison/event_factorial.py) не заменяет штатные исполняемые файлы.
+
+### 14.12.2026. Сопоставление одноимённых файлов
+
+[Проверены 1 003 перехода Nmsdk](Secondary-RU.md). В 24 случаях вызов PauseChannel входит в комментарий, в одном выполняется из внешней консоли после завершения канала.
