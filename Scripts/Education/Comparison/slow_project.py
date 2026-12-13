@@ -6,33 +6,15 @@ from projects import samples
 exe=Path(sys.argv[1]).resolve()
 base=Path(sys.argv[2]).resolve()
 import csv, gzip, hashlib
-from copy import deepcopy
-from projects import read
 import numpy as np
 out=Path('Docs/Audit/Neuron-Models-Comparison/Results/SlowComparison')
-extra=[('Slow','GeneratorTrace')]+[('NSlow.Soma'+str(i)+'.'+channel+'Channel','Output')
-                                 for i in [1,2] for channel in ['Exc','Inh']]
+from slow_probe import extra,attach
 if sys.argv[3]=='cpp':
     for rep in range(1,5):
         d=base/str(rep)
         shutil.copytree(samples/'ModelComparison/SlowComparison',d)
         if rep>2:
-            p=d/'Model_00.xml'
-            tree=read(p)
-            links=tree.find('Model/Links')
-            src=next(x for x in links if len(x)==2 and x.findtext('Connector')=='Recorder')
-            for name,signal in extra:
-                x=deepcopy(src)
-                x.find('Item').text=name
-                x.find('Item').set('Name',signal)
-                orig=next((v for v in links if v.findtext('Item')==name and v.find('Item').get('Name')==signal),None)
-                if orig is None:
-                    links.append(x)
-                else:
-                    orig.append(x.find('Connector'))
-            links.set('Size',str(len(links)))
-            from lxml import etree
-            p.write_bytes(etree.tostring(tree,encoding='windows-1251',xml_declaration=False))
+            attach(d)
         execute(exe,d,['-s','-t','0.4','-x'],d/'console.log')
     sys.exit()
 
