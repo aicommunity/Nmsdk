@@ -2,6 +2,36 @@
 import csv,hashlib,sys,zipfile
 from pathlib import Path
 
+def library_first(folder,audit,outputs):
+    ledger=audit/'Library-First.csv'
+    if not ledger.is_file():return
+    with ledger.open(encoding='utf-8-sig') as file:transactions=list(csv.DictReader(file))
+    copies={}
+    for name in ['NeuroMatlab-inputs.zip','NeuroMatlab-2015-inputs.zip']:
+        with zipfile.ZipFile(folder/name) as f:
+            rev=f.read('REVISION.txt').decode().strip()
+            copies[rev]={key:hashlib.sha256(f.read(key)).hexdigest() for key in f.namelist() if key!='REVISION.txt'}
+    logs={};seen=set()
+    for r in transactions:
+        label=r['log']
+        if label not in logs:logs[label]=outputs.read(label).decode('utf-8',errors='replace').splitlines()
+        log=logs[label]
+        i,j,k=[int(r[key])-1 for key in ('library_line','model_line','sim_line')]
+        assert 0<=i<j<k<len(log)
+        assert log[i].startswith('LIBRARY ') and log[i].replace('\\','/').endswith('/'+r['batch']+'/NeuroMatlab/NeuroModelerLibrary.mdl')
+        assert log[j].startswith('MODEL ') and log[j].split(' ',2)[2]==r['source']
+        assert log[k]=='SIM {simulated} {mode} {Hz} #{repeat}'.format(**r)
+        assert not any(line.startswith('LIBRARY ') for line in log[i+1:k])
+        assert not any(line.startswith('MODEL ') for line in log[j+1:k])
+        origin=copies[r['revision']]
+        assert len(origin)==int(r['checked_files']) and origin['NeuroModelerLibrary.mdl']==r['library_sha256']
+        assert origin[r['source']]==r['model_sha256']
+        key='{batch}/'.format(**r)+r['id'].zfill(3)+'/{mode}_{Hz}_{repeat}/run.mat'.format(**r)
+        assert key not in seen and hashlib.sha256(outputs.read(key)).hexdigest()==r['mat_sha256']
+        seen.add(key)
+    assert seen=={f for f in outputs.namelist() if f.endswith('/run.mat')}
+    print(len(seen),'library loads linked to simulations')
+
 def check(folder):
     table=folder/'SHA256SUMS.txt'
     listed=set()
@@ -42,6 +72,7 @@ def check(folder):
     expected_runs={(series,rep) for series,rep,_ in expected}
     runs=set()
     with zipfile.ZipFile(folder/'Simulink-runs.zip') as archive:
+        library_first(folder,audit,archive)
         for entry in archive.namelist():
             parts=Path(entry).parts
             if len(parts)!=4:continue
