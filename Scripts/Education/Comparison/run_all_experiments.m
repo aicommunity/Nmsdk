@@ -1,4 +1,4 @@
-function run_all_experiments(source, dest, selectModel, selectMode, selectRates, historical)
+function run_all_experiments(source, dest, selectModel, selectMode, selectRates, historical, relTol)
 % Run on a machine with MATLAB + Simulink. Never save a modified source model.
 here = fileparts(mfilename('fullpath'));
 sdk = fileparts(fileparts(fileparts(here)));
@@ -38,6 +38,8 @@ if nargin==0
     end
     run_all_experiments([],fullfile(base,'newhalf'),'MN_Renshow_system','^B_T(345|350)(_open)?_long$',0);
     export_runs(fullfile(base,'newhalf'));
+    run_all_experiments([],fullfile(base,'n05precision'),'MN_Renshow_system','^B_(50(_open)?|T345_open|T350_open)_long$',0,false,'1e-9');
+    export_runs(fullfile(base,'n05precision'));
     export_runs(fullfile(base,'newlong'));
     export_runs(fullfile(base,'n05fine'));
     export_runs(fullfile(base,'n05tol'));
@@ -53,6 +55,8 @@ if nargin<3, selectModel='.*'; end
 if nargin<4, selectMode='.*'; end
 if nargin<5, selectRates=[]; end
 if nargin<6, historical=false; end
+if nargin<7, relTol='1e-7'; end
+assert(any(strcmp(relTol,{'1e-7','1e-9'})));
 if nargin<2 || isempty(dest), dest=fullfile(sdk,'.lab',['simulink-' datestr(now,'yyyymmdd-HHMMSS')]); end
 assert(~isfolder(dest),'Output folder already exists');
 assert(license('test','Simulink') && isfile(fullfile(source,'NeuroModelerLibrary.mdl')));
@@ -253,7 +257,7 @@ for i=1:height(files)
                         in=in.setModelParameter('StopTime','14.5');
                     end
                     if controlled
-                        result=toleranceControl(in,blocks,name,changes,fine);
+                        result=toleranceControl(in,blocks,name,changes,fine,relTol);
                     else
                         result=runOne(in,blocks,name,changes,derived);
                     end
@@ -284,19 +288,19 @@ for i=1:height(files)
 end
 assert(failed==0,'%d models failed. Inspect FAILED.txt.',failed);
 end
-function result=toleranceControl(in,blocks,name,changes,fine)
+function result=toleranceControl(in,blocks,name,changes,fine,relTol)
 % The fine control changes only MaxStep relative to its paired tolerance control.
 assert(strcmp(get_param(name,'Solver'),'ode45'));
 before=get_param(name,'RelTol');
 restore=onCleanup(@() set_param(name,'RelTol',before));
-set_param(name,'RelTol','1e-7');
+set_param(name,'RelTol',relTol);
 if fine
     step=get_param(name,'MaxStep');
     restoreStep=onCleanup(@() set_param(name,'MaxStep',step));
     set_param(name,'MaxStep','0.00003125');
 end
 result=runOne(in,blocks,name,changes,false);
-assert(str2double(result.solverSettings.RelTol)==1e-7);
+assert(str2double(result.solverSettings.RelTol)==str2double(relTol));
 end
 function result=runOne(in,blocks,name,changes,derived)
 % R2023b restores SimulationInput changes before the post-simulation

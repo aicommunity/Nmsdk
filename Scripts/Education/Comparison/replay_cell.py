@@ -37,7 +37,7 @@ def parameters(key,settings,hz,n,times):
     for row in sorted(times):lines.append(' '.join(map(str,row)))
     return '\n'.join(lines)+'\n'
 
-def replay(base,exe):
+def replay(base,exe,verify=False):
     plans=json.loads(protocol.read_text(encoding='utf-8'))['batches']
     records=[];history=[];checks=[];raw_events=[]
     baseline=read_rows(out/'Inputs.csv')
@@ -78,6 +78,7 @@ def replay(base,exe):
         payload=''.join(requests.values()).encode('ascii')
         response=subprocess.check_output([str(exe)],input=payload)
         checks.append([name,hz,build,hashlib.sha256(payload).hexdigest(),hashlib.sha256(response).hexdigest()])
+        if verify:continue
         outputs={}
         for line in response.decode('ascii').splitlines():
             key,numbers=line.split(' ',1)
@@ -98,6 +99,14 @@ def replay(base,exe):
                     metrics=assess(sim[uid][0],response,lo,hi)
                     records.append([name,hz,uid,mode,window,*metrics])
         print(name,hz,flush=True)
+    if verify:
+        prior=read_rows(out/'Replay-Source.csv')
+        assert len(checks)==len(prior)==30
+        for (name,hz,_,a,b),r in zip(checks,prior):
+            assert [name,str(hz),a,b]==[r[k] for k in ('group','Hz','request_sha256','reply_sha256')]
+        table(label+'/Coupled/Replay-Check','group Hz exe_sha256 request_sha256 reply_sha256',checks)
+        print(len(checks),'unchanged single-cell requests and responses')
+        return
     table(label+'/Replay-Control','group Hz cell count max_difference_s',history)
     table(label+'/Replay-Source','group Hz exe_sha256 request_sha256 reply_sha256',checks)
     table(label+'/Replay','group Hz cell mode window count1 count2 first1_ms first2_ms delta_first_ms frequency1_Hz frequency2_Hz error_pct paired_0p25ms max_indexed_ms rms_indexed_ms first_bad_index bad1_ms bad2_ms pass_events',records)
@@ -106,4 +115,6 @@ def replay(base,exe):
         for row in raw_events:writer.write((','.join(map(str,row))+'\n').encode())
     print(len(checks),'batches,',len(history),'UNet controls,',len(records),'measurements')
 
-if __name__=='__main__':replay(Path(sys.argv[1]),Path(sys.argv[2]).resolve())
+if __name__=='__main__':
+    if sys.argv[3:] not in ([],['--verify']):raise SystemExit('replay_cell.py <data> <exe> [--verify]')
+    replay(Path(sys.argv[1]),Path(sys.argv[2]).resolve(),bool(sys.argv[3:]))

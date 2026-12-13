@@ -92,6 +92,15 @@ def compare(base,sha):
     with (root/'Parameters/Factory-Lifecycle.csv').open(encoding='utf-8-sig',newline='') as f:
         for stage,component,kind,field,value in list(csv.reader(f))[1:]:
             old[component.partition('.')[0],stage][component,field]=(kind,value)
+    extra=root/'Parameters/Conductance-Lifecycle.csv'
+    if extra.exists():
+        with extra.open(encoding='utf-8-sig',newline='') as f:
+            for r in csv.DictReader(f):
+                key=r['component'],r['stage']
+                if r['profile']!='factory' or key not in old:continue
+                pair=r['component'],r['property']
+                value=r['class'],r['value']
+                assert old[key].setdefault(pair,value)==value
     summary=[];deltas=[];counts=[];values=io.StringIO()
     out=csv.writer(values,lineterminator='\n')
     out.writerow(['stage','component','class','property','value'])

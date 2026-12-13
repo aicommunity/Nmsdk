@@ -44,3 +44,4 @@ ZeroInitialChannels,0,флаг,"CSNM Compartment, два интегратора"
 DendriteFeedbackDepth,0,1,LTZone → Simple Membrane вход 3,InputFeedbackSignal,N02. Глубина от тела вдоль дендрита
 SomaResistance,0,Ohm,ARm и ERm тела,Resistance и RestingResistance,N02. Ноль наследует MembraneResistance
 AdditionalSomaNegativeOffset,0,1,C5 и следующие отрицательные источники относительно C3,NPulseRestSource на дополнительных участках,N02. Прибавляется к NegativeRestPotential
+LocateConductanceCuts,0,флаг,граница насыщения проводимости,UseClippedInhibition задаёт закон без уточнения времени,N05. Выделение момента перехода при ξ > 1 для РК4

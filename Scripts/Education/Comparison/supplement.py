@@ -36,7 +36,10 @@ def write(parent,target):
         assert all(z.read(f.relative_to('Docs/Audit').as_posix())==f.read_bytes() for f in changes)
     reading=[p for p in changes if p.name.startswith('Cable-')]
     reading.append(Path('Docs/Audit/Branch-History/Array-Full-Profile.csv'))
-    for f in reading:
+    coupled=Path('Docs/Audit/Neuron-Models-Comparison/Results/2015/Frame/Coupled')
+    reading.extend(p for p in changes if p.parent==coupled or p.name=='N05-Coupled.svg')
+    reading.extend(p for p in changes if p.name.startswith(('Conductance-','Precision-')))
+    for f in dict.fromkeys(reading):
         dest=target/f.relative_to('Docs/Audit')
         dest.parent.mkdir(exist_ok=True,parents=True)
         dest.write_bytes(f.read_bytes())
@@ -51,6 +54,45 @@ def write(parent,target):
            'В этом дополнении приведены [проверка сборки кабельной модели](Branch-History/Cable-RU.md), таблицы и изменённые после основной проверки файлы. Архив Reports-delta.zip включает также обновлённые сводные документы. Для просмотра их вместе с прежними данными распакуйте архив в отдельную копию основного комплекта. Контрольные суммы исходного комплекта относятся к исходным версиям файлов.',
            'Архив Source-delta.zip содержит изменившиеся исходники с путями от корня Nmsdk. Полные версии каждого репозитория указаны в [Versions.csv](Versions.csv).',
            'SHA-256 основного списка файлов — '+sha(parent/'SHA256SUMS.txt')+'.']
+    if (coupled/'README-RU.md') in reading:
+        lines.insert(2,'[Две связанные клетки N05](Neuron-Models-Comparison/Results/2015/Frame/Coupled/README-RU.md) рассчитаны с учётом времени обоих фронтов. Здесь же повторены материалы дополнения по кабельным каналам. Для сборки достаточно основного комплекта и этого дополнения.')
+    if (coupled/'Precision.csv') in reading:
+        base=Path('.lab/mw/n05precision')
+        signed=Path('Docs/Audit/Neuron-Models-Comparison/MATLAB/Direct/Precision-Repeat.csv')
+        with signed.open(encoding='utf-8-sig') as file:
+            entries=list(csv.DictReader(file))
+        assert len(entries)==24 and len(list(base.glob('*/*/run.mat')))==8
+        for r in entries:
+            model,mode=r['series'].removesuffix('-0-tol9').split('-',1)
+            for i in [1,2]:
+                path=base/model/(mode+'_0_'+str(i))/(r['signal']+'.csv')
+                assert sha(path)==r['first_sha256']==r['second_sha256']
+        with zipfile.ZipFile(target/'Simulink-precision.zip','x',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+            for pattern in ['environment.mat','versions.csv','*/source.txt','*/original.mat',
+                            '*/ports.csv','*/*/run.mat','*/*/*.csv','*/*/solver.mat']:
+                for p in sorted(base.glob(pattern)):z.write(p,p.relative_to(base.parent).as_posix())
+            z.write(base.with_suffix('.log'),'n05precision.log')
+        with zipfile.ZipFile(target/'Simulink-precision.zip') as z:assert z.testzip() is None
+        lines.append('Исходные файлы восьми дополнительных запусков MATLAB при RelTol = 10⁻⁹ хранятся в Simulink-precision.zip. Полные численные данные отдельных портов также входят в Reports-delta.zip.')
+    if (coupled/'UNet.csv') in reading:
+        with (coupled/'UNet.csv').open(encoding='utf-8-sig') as file:
+            runs=list(csv.DictReader(file))
+        ref={(r['group'],r['Hz'],r['cuts']):r['data_sha256'] for r in runs}
+        assert len(ref)==12 and len(runs)==48
+        assert all(ref[r['group'],r['Hz'],r['cuts']]==r['data_sha256'] for r in runs)
+        from inertia import checksum
+        import numpy as np
+        with zipfile.ZipFile(target/'UNet-precision.zip','x',zipfile.ZIP_DEFLATED) as z:
+            for (name,hz,flag),expected in ref.items():
+                f=Path('.lab/cut-unet')/name
+                src=f/(hz+'-'+flag+'-1')/'signals.npz'
+                with np.load(src) as data:assert checksum(data)==expected
+                target_dir=name+'/'+hz+'-'+flag+'/'
+                z.write(src,target_dir+src.name)
+                for key in ['Model_00.xml','Parameters_00.xml','Interface.xml','project.ini']:
+                    z.write(f/(hz+'-'+flag+'-2')/key,target_dir+key)
+        with zipfile.ZipFile(target/'UNet-precision.zip') as z:assert z.testzip() is None
+        lines.append('UNet-precision.zip содержит 12 настроек пар нейронов, исходные проекты второго запуска и проверенные численные массивы первого запуска. Имена каталогов содержат частоту и флаг уточнения проводимости.')
     (target/'README-RU.md').write_text('\n\n'.join(lines)+'\n',encoding='utf8')
     manifest=target/'SHA256SUMS.txt'
     with manifest.open('x',encoding='utf8') as stream:

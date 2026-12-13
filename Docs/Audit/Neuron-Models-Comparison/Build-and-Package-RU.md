@@ -378,3 +378,35 @@ python "$s/frame_figure.py"
 ## Уточнение для кабельной модели
 
 В дополнении используется PulseLib 4d7e6ead2d. [Отдельная проверка каналов](../Branch-History/Cable-RU.md) не требует новой сборки MATLAB. Для создания дополнительного комплекта вызовите supplement.py с путями к основному каталогу версии d572b25cd5 и новому соседнему каталогу. Процедура проверяет исходную версию, перечисляет новые идентификаторы, сохраняет изменившиеся исходники и отчёты и сверяет контрольные суммы. Для сборки объединённого комплекта из текущей версии используйте прежний полный сценарий package.py с 17 группами и параметром --frame.
+
+## Проверка фронтов и проводимости N05
+
+Исходный набор включает два запуска каждого из 30 вариантов UNet и длительные записи Simulink с RelTol = 10⁻⁷. Расширенный запуск run_all_experiments дополнительно формирует каталог n05precision. Для повторения только этого опыта в новом процессе MATLAB выполните две команды. Переменная base должна содержать абсолютный путь к каталогу исследования с newlong и newhalf.
+
+~~~matlab
+run_all_experiments([],fullfile(base,'n05precision'),'MN_Renshow_system','^B_(50(_open)?|T345_open|T350_open)_long$',0,false,'1e-9')
+export_runs(fullfile(base,'n05precision'))
+~~~
+
+Сценарий копирует полный клон NeuroMatlab 38938b6 в новый каталог. Сначала загружается NeuroModelerLibrary.mdl, затем MN_Renshow_system.mdl. Метаданные сохраняются при каждом запуске. Для полного комплекта package.py передайте дополнительно путь к n05precision. При создании дополнения supplement.py ожидает этот каталог в .lab/mw.
+
+В среде Visual Studio x64 из корня Nmsdk выполните следующие команды последовательно. Здесь $s обозначает Scripts/Education/Comparison, $rec содержит каталог двух запусков UNet с архивами npz, $mw содержит путь к данным MATLAB. Предыдущие результаты измерений сохраняйте в отдельных каталогах. Для каждой повторной серии выбирайте свободный путь.
+
+~~~powershell
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab\ConductanceCutsTest.obj /Fe.lab\ConductanceCutsTest.exe "$s/ConductanceCutsTest.cpp"
+.lab\ConductanceCutsTest.exe
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab\CoupledCells.obj /Fe.lab\CoupledCells.exe "$s/CoupledCells.cpp"
+python "$s/replay_cell.py" $rec .lab/ReplayCell.exe --verify
+python "$s/coupled_cells.py" .lab/n05-pairs .lab/CoupledCells.exe
+python "$s/coupled_cells.py" .lab/n05-pairs
+python "$s/coupled_refine.py" .lab/n05-fine .lab/CoupledCells.exe
+python "$s/coupled_cells.py" --verify .lab/CoupledCells.exe
+python "$s/coupled_refine.py" .lab/n05-cut .lab/CoupledCells.exe --cut
+python "$s/cut_kernel.py" .lab/CoupledCells.exe
+python "$s/n05_precision.py" $mw
+python -c "import sys; sys.path.insert(0,'Scripts/Education/Comparison'); from frame_figure import chart; chart(True)"
+~~~
+
+Для наблюдения параметров укажите в NM_CONSOLE путь к консоли с NMSDK_EDUCATION_TEST=ON. Сначала выполните cut_lifecycle.py с новым каталогом, затем catalog.py. Для проверки связанных проектов передайте cut_unet.py новый каталог и $rec. Сценарий переоткрывает сохранённые копии проектов. Режим обмена фронтами из CoupledCells.cpp действует только в исследовательском расчёте. В редакторе доступны собственное уточнение переходов проводимости каждой клетки и выход моментов переключения.
+
+В дополнении по N05 используются PulseLib 2adf4441ae, Bin 28d997ada6 и Rdk 35c7ff9753. Состав приложений не изменился. При подготовке комплекта следует включить обновлённые классы библиотеки и четыре описания из Bin/ClDesc/PulseLibrary/ru-RU. Для supplement.py архив копий проверенных проектов ожидается в каталоге .lab/cut-unet. Установщик не выпускался.

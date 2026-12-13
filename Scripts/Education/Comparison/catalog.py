@@ -29,6 +29,13 @@ def build():
     for r in rows('Parameters/Factory-Lifecycle.csv'):
         if r['component']=='NArticleNeuron' and r['property'] in baseline:
             actual[r['stage']][r['property']]=r['value']
+    # Keep the original 67-registration campaign intact. New reference
+    # options have a separate, repeated four-prototype lifecycle record.
+    for r in rows('Parameters/Conductance-Lifecycle.csv'):
+        if r['profile']=='factory' and r['component']=='NArticleNeuron' and r['stage'] in steps:
+            stage=actual[r['stage']]
+            old=stage.setdefault(r['property'],r['value'])
+            assert old==r['value']
     for stage,values in actual.items():
         assert values.keys()==names,(stage,names-values.keys())
         for name,value in values.items():

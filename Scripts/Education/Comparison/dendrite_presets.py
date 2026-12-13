@@ -104,7 +104,7 @@ def verify_registry():
         assert not prior-now,name
         assert all(any(text.startswith(('NPNeuron1x4Dendrites','NPNeuron4x4Dendrites')) for text in row)
                    or (name=='Parameters/Factory-Lifecycle' and row[1].startswith('NArticleNeuron')
-                       and row[3] in {'SomaResistance','DendriteFeedbackDepth','AdditionalSomaNegativeOffset'} and float(row[4])==0.)
+                       and row[3] in {'SomaResistance','DendriteFeedbackDepth','AdditionalSomaNegativeOffset','LocateConductanceCuts'} and float(row[4])==0.)
                    for row in now-prior)
         evidence.append([name,source,sum(prior.values())-1,sum(now.values())-1,sum((now-prior).values()),sum((prior-now).values())])
     table('Native-PulseLib/Dendrite-Regression','table original_commit previous current added removed_or_changed',evidence)
