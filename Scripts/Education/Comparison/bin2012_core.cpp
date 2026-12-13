@@ -126,8 +126,13 @@ int main(int argc,char** argv){
         for(;g.tick<4000;++g.tick){g.ACalculate();cout<<g.out()<<'\n';}
         return 0;
     }
-    if(argc!=6)return 2;
-    if(string(argv[1])=="n03"){
+    const bool n03=argc>=2 && string(argv[1])=="n03";
+    if(argc!=6 && !(n03 && argc==7))return 2;
+    if(n03){
+        // Diagnostic controls only. Bit 0 delivers the current dendrite,
+        // bit 1 delivers the current feedback to the LT channels.
+        const int order=argc==7?stoi(argv[6]):0;
+        if(order<0 || order>3)return 3;
         int hz=stoi(argv[2]);
         if(hz<4000||hz>2048000||hz%1000)return 3;
         NPulseLTZone zone;
@@ -150,7 +155,10 @@ int main(int argc,char** argv){
         ofstream f(argv[5],ios::binary);
         for(int k=0;k<10*hz;++k){
             pulse.out()=k>=5*hz && k<7*hz && (k-5*hz)%(3*hz/10)<hz/1000;
-            zone.ACalculate();lt.step();body.step();
+            zone.ACalculate();
+            if(order&1)body.step();
+            lt.step((order&2)!=0);
+            if(!(order&1))body.step();
             double row[]={zone.out(),zone.PrePotential.v,body.ch[0].out()+body.ch[1].out()};
             f.write(reinterpret_cast<const char*>(row),sizeof(row));
             ++zone.tick;
