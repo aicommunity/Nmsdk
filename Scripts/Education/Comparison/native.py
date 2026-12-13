@@ -198,7 +198,9 @@ def assemble(folder, group, hz, cases, series='C4',bio2=False, detail=False, ref
         for f in ('Model_00.xml','Parameters_00.xml'):
             doc=read(folder/f)
             items=doc.find('Model/Components')
-            for n,pos in [('PGenerator','5 12 0'),('N'+name,'23 4 1'),(name,'23 20 1'),('Recorder','42 12 2')]:
+            positions=[('PGenerator','5 12 0'),('N'+name,'23 4 1'),('Recorder','42 12 2')]
+            if reference:positions.append((name,'23 20 1'))
+            for n,pos in positions:
                 setp(items.find(n),Coord=pos)
             save(folder/f,doc)
     save(folder/'Interface.xml',ui)
