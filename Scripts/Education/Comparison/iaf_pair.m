@@ -1,4 +1,6 @@
-function iaf_pair(snapshot,dest)
+function iaf_pair(snapshot,dest,maxStep)
+if nargin<3, maxStep=0.001; end
+validateattributes(maxStep,{'double'},{'scalar','positive','finite'});
 % Run in a new MATLAB batch session on an isolated copy.
 assert(~isfolder(dest)); mkdir(dest);
 cd(dest); addpath(snapshot);
@@ -7,7 +9,7 @@ assert(bdIsLoaded('NeuroModelerLibrary'));
 load_system(fullfile(snapshot,'Experiments','Neuroinfo21Msk','Experiment_for_article.slx'));
 name=paper2022('Experiment_for_article');
 set_param([name '/Stimulus'],'Period','200');
-set_param(name,'StopTime','0.4','Solver','ode45','MaxStep','0.001');
+set_param(name,'StopTime','0.4','Solver','ode45','MaxStep',sprintf('%.17g',maxStep));
 for b={'Stimulus','IaF'}
     key=b{1};
     add_block('simulink/Sinks/To Workspace',[name '/Record' key], ...
