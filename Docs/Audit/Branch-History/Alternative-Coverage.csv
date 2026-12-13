@@ -1,0 +1,45 @@
+﻿commit,issue,kind,evidence,variants,common_cases,base_pass,alternative_pass,current_pass,selected_pass
+1699d365b9,Смена формы MDMatrix,common,Resize-Control.csv,base parallel current selected,1,0,1,0,1
+d27ba4c565,Самоожидание,common,Pause-Overlap.csv,f0d6078d0a d27ba4c565 29a574885d f78abae3af49,12,0,12,12,12
+561986e9f3,Кэш текста и атрибутов,common,XML-Alternatives.csv,f0d6078d0a 561986e9f3 29a574885d f78abae3af49,14,6,10,11,14
+2732a08a83,Потеря мантиссы,common,XML-Alternatives.csv,f0d6078d0a 2732a08a83 29a574885d f78abae3af49,14,6,10,11,14
+1ae99fef95,Точность MDMatrix,common,XML-Alternatives.csv,f0d6078d0a 1ae99fef95 29a574885d f78abae3af49,14,6,9,11,14
+1baf0a7956,Локаль,common,XML-Alternatives.csv,f0d6078d0a 1baf0a7956 29a574885d f78abae3af49,14,6,3,11,14
+cb6fe50da9,Целые числа,common,XML-Alternatives.csv,f0d6078d0a cb6fe50da9 29a574885d f78abae3af49,14,6,10,11,14
+8ebf64dd39,XML,common,XML-Alternatives.csv,f0d6078d0a 8ebf64dd39 29a574885d f78abae3af49,14,6,7,11,14
+da4f2b9ef6,Границы строк матрицы,common,XML-Alternatives.csv,f0d6078d0a da4f2b9ef6 29a574885d f78abae3af49,14,6,6,11,14
+26129caa57,Сравнение типов,related,XML-Alternatives.csv,f0d6078d0a 26129caa57 29a574885d f78abae3af49,14,6,10,11,14
+99c58b01bb,Межплатформенные имена,related,XML-Alternatives.csv,f0d6078d0a 99c58b01bb 29a574885d f78abae3af49,14,6,10,11,14
+b0a31b889c,Числовые теги Rdk,review,Alternative-Fixes.csv,,,,,,
+5adbd00115,Устаревший коэффициент синапса,common,Timing-Results.csv,Base Parallel Current Final,8,2,8,4,8
+746ea9ffe5,Новые дочерние элементы,review,Membrane-RU.md,,,,,,
+e2757148a6,Готовность мембраны,review,Membrane-RU.md,,,,,,
+8802d5de,Время генератора,review,Zone-RU.md,,,,,,
+f974a15291,История событий,common,../Neuron-Models-Comparison/Results/PulseEvents/Traces.csv,Base Partial Current Final,1410,696,889,696,1410
+d9b6d1529a,Размерность генератора Multi,combined,../Neuron-Models-Comparison/Results/PulseEvents/Traces.csv,Base Parallel Current Final,1410,696,1073,696,1410
+1de63d057c,Очистка истории низкопороговой зоны,combined,../Neuron-Models-Comparison/Results/PulseEvents/Traces.csv,Base Parallel Current Final,1410,696,1073,696,1410
+5834f28125,Типовая длительность,review,Alternative-Fixes.csv,,,,,,
+95b0a2a353,Конфигурации после пересохранения,config,Bin-Blob-Review.csv,,,,,,
+70227d8989,Конфигурации,config,Bin-Blob-Review.csv,,,,,,
+e037c56f18,Конфигурации,config,Bin-Blob-Review.csv,,,,,,
+460e2f3ce9,Завершение такта при исключении,common,Calculation-Completion.csv,base stepping scope selected,13,1,13,5,13
+c7f296cd06,Внешняя пауза,common,Pause-Overlap.csv,f0d6078d0a c7f296cd06 29a574885d f78abae3af49,12,0,0,12,12
+272cb92390,Статические компоненты UNet,review,../Neuron-Models-Comparison/Parameters/Lifecycle-RU.md,,,,,,
+3b0b124e,Выход непрерывной низкопороговой зоны,review,Zone-RU.md,,,,,,
+2cfda44d73,Перемещение дочернего блока,common,Component-Moves.csv,base parallel current selected,12,2,12,2,12
+aaa8b9e159,Порядок расчёта,review,../Neuron-Models-Comparison/Results/Order/README-RU.md,,,,,,
+5423fc3207,Ручная схема,review,../Neuron-Models-Comparison/Results/Order/README-RU.md,,,,,,
+a81073c4af,Индекс мембран,review,../Neuron-Models-Comparison/Results/Order/README-RU.md,,,,,,
+0dbfb27e07,Повторное сохранение и выход после расчёта,common,Console-Finish.csv,base parallel current selected,20,1,20,1,20
+3bae74719e,Промежуточное сохранение,review,Alternative-Fixes.csv,,,,,,
+9d8bac51ca,Выходы источника и синапса при сбросе,common,Reset-Outputs.csv,Base Parallel Current Final,18,0,9,0,18
+c346ff7505,Поиск секций INI,common,Ini-Tests.csv,before parallel current final,8,6,2,2,8
+52a5132633,Имя при переименовании в INI,review,Ini-RU.md,,,,,,
+b34223ef11,Стандартный ввод и вывод координат MVector,compile,Vector-Four.csv,before alternative first_fix reviewed,,,,,
+f50c5341b9,Передача параметров kFast,review,Fast-RU.md,,,,,,
+8c04814f74,Применение настроек после Build,review,Fast-RU.md,,,,,,
+6f8342a5d7,Потеря накопленной концентрации при смене постоянных времени,common,Timing-Results.csv,Base Both Current Final,8,2,3,4,8
+4ddc162f4c,Отказ от некорректной формы MDMatrix,compile,Shape-Sources.csv,base parallel current selected,,,,,
+780ffc7fee,Настройки асимметричных каналов AsymRm,review,Asym-RU.md,,,,,,
+7350f11a6c,Порядок установки InhibitionCoeff,review,Synapse-RU.md,,,,,,
+c4ab1d2beb,Подмена параметров на каждом такте,review,Synapse-RU.md,,,,,,

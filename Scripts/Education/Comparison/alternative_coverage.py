@@ -1,0 +1,102 @@
+"""Compare scenario keys across four recorded source variants, per decision."""
+import csv
+from collections import Counter
+from pathlib import Path
+
+base = Path('Docs/Audit/Branch-History')
+def read(name):
+    with (base/(name+'.csv')).open(encoding='utf-8-sig') as f:
+        return list(csv.DictReader(f))
+
+sources=read('Alternative-Sources')
+decisions=read('Alternative-Fixes')
+index={}
+cases=[]
+def register(key, kind, evidence, labels='', count='', scores=''):
+    assert key not in index and (base/evidence).is_file(),key
+    index[key]=[kind,evidence,labels,count,*list(scores or ['']*4)]
+
+def check(key, name, field, labels, fields, expect, predicate, kind='common'):
+    groups=[]
+    for label in labels.split():
+        entries={}
+        for row in read(name):
+            if row[field]!=label:
+                continue
+            case=tuple(row[f] for f in fields.split())
+            assert case not in entries,(name,label,case)
+            entries[case]=int(predicate(row))
+        groups.append(entries)
+    shared=set.intersection(*(set(g) for g in groups))
+    assert len(groups)==4 and len(shared)==expect,(name,len(shared))
+    assert all(len(g)==expect for g in groups[:3])
+    scores=[sum(g[c] for c in shared) for g in groups]
+    assert scores[-1]==expect,(key,scores)
+    for c in sorted(shared):
+        cases.append([key,name,'/'.join(c),*[g[c] for g in groups]])
+    register(key,kind,name+'.csv',labels,expect,scores)
+
+
+def passed(r):
+    return r.get('result',r.get('pass')) in ('True','pass')
+
+standard='base parallel current selected'
+check('1699d365b9','Resize-Control','version',standard,'scenario',1,passed)
+for key in ('d27ba4c565','c7f296cd06'):
+    check(key,'Pause-Overlap','revision',f'f0d6078d0a {key} 29a574885d f78abae3af49',
+          'repeat all stalled',12,lambda r: r['self_waits']==r['self_warnings']=='0' and
+          r['external_waits']==r['last_sample']=='1' and r['external_warnings']==r['stalled'] and
+          int(r['samples_at_return'])==1-int(r['stalled']) and int(r['other_running'])==1-int(r['all']))
+for key in '561986e9f3 2732a08a83 1ae99fef95 1baf0a7956 cb6fe50da9 8ebf64dd39 da4f2b9ef6 26129caa57 99c58b01bb'.split():
+    check(key,'XML-Alternatives','revision',f'f0d6078d0a {key} 29a574885d f78abae3af49',
+          'suite test',14,passed,'related' if key in ('26129caa57','99c58b01bb') else 'common')
+for key,variant in [('5adbd00115','Parallel'),('6f8342a5d7','Both')]:
+    check(key,'Timing-Results','mode',f'Base {variant} Current Final','case cycle Hz ticks',8,passed)
+check('460e2f3ce9','Calculation-Completion','version','base stepping scope selected','case',13,passed)
+check('2cfda44d73','Component-Moves','version',standard,'method size cases',12,lambda r:r['cases']==r['passed'])
+check('0dbfb27e07','Console-Finish','version',standard,'save exit_cli exit_ini save_failure nested expected_code',20,passed)
+check('9d8bac51ca','Reset-Outputs','version','Base Parallel Current Final','case Hz neuron observations',18,
+      lambda r:r['first_vs_second']==r['second_vs_third']==r['cold_vs_current']=='0')
+check('c346ff7505','Ini-Tests','version','before parallel current final','test_id test',8,passed)
+pulse='../Neuron-Models-Comparison/Results/PulseEvents/Traces'
+for r in read(pulse):
+    assert (r['times_s']==r['expected_s'])==(r['equal']=='True')
+for key,variant in [('f974a15291','Partial'),('1de63d057c','Parallel')]:
+    check(key,pulse,'variant',f'Base {variant} Current Final','test stage signal end_s expected_s',
+          1410,lambda r:r['times_s']==r['expected_s'],'common' if variant=='Partial' else 'combined')
+register('d9b6d1529a','combined',pulse+'.csv','Base Parallel Current Final',1410,index['1de63d057c'][4:])
+for key,table in [('b34223ef11','Vector-Four'),('4ddc162f4c','Shape-Sources')]:
+    names=('before alternative first_fix reviewed' if table=='Vector-Four' else standard)
+    result={r.get('state',r.get('variant')):r.get('compiler_exit',r.get('compilation_exit')) for r in read(table)}
+    assert result['alternative' if table=='Vector-Four' else 'parallel']!='0'
+    assert result[names.split()[-1]]=='0'
+    register(key,'compile',table+'.csv',names)
+
+for key in ('95b0a2a353','70227d8989','e037c56f18'):
+    pairs={(r['old_path'],r['candidate']) for r in read('Bin-Blob-Review') if r['commit'].startswith(key)}
+    assert pairs and pairs=={(s['path'],s['reviewed_path']) for s in sources if s['commit']==key}
+    register(key,'config','Bin-Blob-Review.csv')
+
+for keys,report in [
+    ('b0a31b889c 5834f28125 3bae74719e','Alternative-Fixes.csv'),
+    ('746ea9ffe5 e2757148a6','Membrane-RU.md'),
+    ('8802d5de 3b0b124e','Zone-RU.md'),
+    ('272cb92390','../Neuron-Models-Comparison/Parameters/Lifecycle-RU.md'),
+    ('aaa8b9e159 5423fc3207 a81073c4af','../Neuron-Models-Comparison/Results/Order/README-RU.md'),
+    ('52a5132633','Ini-RU.md'),('f50c5341b9 8c04814f74','Fast-RU.md'),
+    ('780ffc7fee','Asym-RU.md'),('7350f11a6c c4ab1d2beb','Synapse-RU.md')]:
+    for key in keys.split():
+        register(key,'review',report)
+
+assert len(index)==len(decisions)==44
+assert set(index)=={r['commit'] for r in decisions}=={r['commit'] for r in sources}
+def save(name,header,rows):
+    with (base/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.writer(f,lineterminator='\n')
+        w.writerow(header.split())
+        w.writerows(rows)
+
+save('Alternative-Coverage','commit issue kind evidence variants common_cases base_pass alternative_pass current_pass selected_pass',
+     [[r['commit'],r['issue'],*index[r['commit']]] for r in decisions])
+save('Alternative-Cases','commit protocol scenario base_pass alternative_pass current_pass selected_pass',cases)
+print(Counter(v[0] for v in index.values()),len(cases))
