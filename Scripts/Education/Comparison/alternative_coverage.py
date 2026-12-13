@@ -54,6 +54,7 @@ for key,variant in [('5adbd00115','Parallel'),('6f8342a5d7','Both')]:
     check(key,'Timing-Results','mode',f'Base {variant} Current Final','case cycle Hz ticks',8,passed)
 check('460e2f3ce9','Calculation-Completion','version','base stepping scope selected','case',13,passed)
 check('2cfda44d73','Component-Moves','version',standard,'method size cases',12,lambda r:r['cases']==r['passed'])
+check('3bae74719e','Console-Interval','version',standard,'save exit_cli exit_ini save_failure nested interval',40,passed)
 check('0dbfb27e07','Console-Finish','version',standard,'save exit_cli exit_ini save_failure nested expected_code',20,passed)
 check('9d8bac51ca','Reset-Outputs','version','Base Parallel Current Final','case Hz neuron observations',18,
       lambda r:r['first_vs_second']==r['second_vs_third']==r['cold_vs_current']=='0')
@@ -90,7 +91,7 @@ check('52a5132633','Ini-Rename','revision','f0d6078d0a 52a5132633 29a574885d f78
       'section indent gap later replacement',48,passed)
 
 for keys,report in [
-    ('b0a31b889c 5834f28125 3bae74719e','Alternative-Fixes.csv'),
+    ('b0a31b889c 5834f28125','Alternative-Fixes.csv'),
     ('746ea9ffe5 e2757148a6','Membrane-RU.md'),
     ('3b0b124e','Zone-RU.md'),
     ('272cb92390','../Neuron-Models-Comparison/Parameters/Lifecycle-RU.md'),
