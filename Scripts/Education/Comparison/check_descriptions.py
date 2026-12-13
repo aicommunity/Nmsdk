@@ -24,6 +24,12 @@ def projects():
 
 
 def verify(project, folder):
+    if project.name == 'IaFMidpoint':
+        import xml.etree.ElementTree as ET
+        for file in ('Model_00.xml', 'Parameters_00.xml'):
+            node = ET.fromstring((folder/file).read_bytes().decode('cp1251'))
+            key = 'Model/Components/NIaF/Components/Soma1/Components/ExcChannel/Parameters/UseMidpointCurrent'
+            assert node.findtext(key) == '1', (folder, file, key)
     data = (project / 'README.md').read_bytes()
     source = data.decode('utf-8')
     title = source.splitlines()[0].removeprefix('# ')
@@ -59,6 +65,7 @@ def main():
     parser.add_argument('gui', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--cycles', type=int, default=3)
+    parser.add_argument('--project', choices=[p.name for p in projects()])
     args = parser.parse_args()
     gui = args.gui.resolve(strict=True)
     check_offscreen(gui)
@@ -67,6 +74,8 @@ def main():
     root.mkdir(parents=True)
     rows = []
     for project in projects():
+        if args.project and project.name != args.project:
+            continue
         previous = project
         for i in range(args.cycles):
             folder = root / str(i + 1) / project.name
