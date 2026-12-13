@@ -112,3 +112,23 @@ $env:NM_CONSOLE=(Resolve-Path .lab/diagnostics/Bin/Platform/Win/ProfileChecked2N
 python Scripts/Education/Comparison/n02_grid64.py .lab/n02-grid64
 python Scripts/Education/Comparison/n02_grid64_results.py
 ```
+
+## Внутренние потенциалы в частотных опытах
+
+В [исходных схемах N02](https://github.com/aicommunity/NeuroMatlab/tree/38938b6858dd26b4492f1f8e1c2b08bcbcd611a0/N02%20Typical%20neuron%20model%20activity%20tests) выход Potential передаёт сумму вкладов участков тела. Для сравнения со средним потенциалом NArticleNeuron при UseAveragePotential эту величину делим на Ns. В PulseLib складываем выходы ExcChannel и InhChannel всех участков тела и также делим на Ns. Потенциал безразмерный. Исходная сумма сохранена в файлах Simulink, вклады каналов C++ записаны попарно в порядке нумерации участков.
+
+При RelTol = 10⁻⁷ каждый опыт Simulink повторён дважды. Выгрузки совпали, времена фронтов проверены по предыдущей серии. В обоих повторах C++ на каждой сетке все ранее наблюдавшиеся выходы совпали с сохранёнными рядами. При сравнении значения C++ линейно интерполированы на фактические моменты регистрации Simulink с учётом нулевого начального состояния. Среднеквадратическое расхождение рассчитано по отсчётам без весов по времени.
+
+При 64 кГц в [15 опытах из 16](Results/N02-frequency/Grid64/Body/Comparison.csv) расхождение среднего потенциала во всех трёх парах на этих отсчётах не превышает 0,0005. Это дополнительный критерий для всей кривой. Разности максимумов и минимумов укладываются в этот предел во всех 16 опытах. Внутренний потенциал генератора сопоставлен только между двумя реализациями C++.
+
+При воздействии с частотой 50 Гц на L2P4 в момент 761,686 мс разность средних потенциалов PulseLib и Simulink достигает 0,000927. В [дополнительных опытах](Results/N02-frequency/Grid64/Body/Fine/Comparison.csv) при 128 кГц она достигает 0,002041, при 256 кГц составляет 0,000700 в максимуме. На последней сетке обе реализации C++ между собой расходятся максимум на 0,00000930 по всем тактам. Для выяснения вклада допуска Simulink необходимо повторно измерить Potential при более строгом допуске. По одним временам разрядов причину установить нельзя.
+
+Команды повторения в окружении исследования приведены ниже. Для новых запусков используйте свободные каталоги в .lab.
+
+```powershell
+matlab -singleCompThread -batch "addpath(fullfile(pwd,'Scripts/Education/Comparison'));n02_body(fullfile(pwd,'.lab/NeuroMatlab'),fullfile(pwd,'.lab/n02-body'))"
+$env:NM_CONSOLE=(Resolve-Path .lab/diagnostics/Bin/Platform/Win/ProfileChecked2NeuroModelerConsole.exe).Path
+python Scripts/Education/Comparison/n02_body.py .lab/n02-body-cpp
+python Scripts/Education/Comparison/n02_body.py .lab/n02-body-cpp-fine fine
+python Scripts/Education/Comparison/n02_body_results.py .lab/n02-body
+```
