@@ -16,12 +16,12 @@ def register(key, kind, evidence, labels='', count='', scores=''):
     assert key not in index and (base/evidence).is_file(),key
     index[key]=[kind,evidence,labels,count,*list(scores or ['']*4)]
 
-def check(key, name, field, labels, fields, expect, predicate, kind='common'):
+def check(key, name, field, labels, fields, expect, predicate, kind='common', include=None):
     groups=[]
     for label in labels.split():
         entries={}
         for row in read(name):
-            if row[field]!=label:
+            if row[field]!=label or (include is not None and not include(row)):
                 continue
             case=tuple(row[f] for f in fields.split())
             assert case not in entries,(name,label,case)
@@ -77,6 +77,12 @@ for key in ('95b0a2a353','70227d8989','e037c56f18'):
     assert pairs and pairs=={(s['path'],s['reviewed_path']) for s in sources if s['commit']==key}
     register(key,'config','Bin-Blob-Review.csv')
 
+check('7350f11a6c','Synapse-Instances','version','75dfada3ec 7350f11a6c 50e3814 cdbd9a2322',
+      'enabled k order cell',120,lambda r:r['cache_ok']=='True',
+      include=lambda r:r['profile']=='default' and r['step']=='0')
+check('c4ab1d2beb','Synapse-Instances','version','871097806f c4ab1d2beb 50e3814 cdbd9a2322',
+      'profile enabled k order cell step',960,lambda r:r['properties_ok']=='True')
+
 for keys,report in [
     ('b0a31b889c 5834f28125 3bae74719e','Alternative-Fixes.csv'),
     ('746ea9ffe5 e2757148a6','Membrane-RU.md'),
@@ -84,7 +90,7 @@ for keys,report in [
     ('272cb92390','../Neuron-Models-Comparison/Parameters/Lifecycle-RU.md'),
     ('aaa8b9e159 5423fc3207 a81073c4af','../Neuron-Models-Comparison/Results/Order/README-RU.md'),
     ('52a5132633','Ini-RU.md'),('f50c5341b9 8c04814f74','Fast-RU.md'),
-    ('780ffc7fee','Asym-RU.md'),('7350f11a6c c4ab1d2beb','Synapse-RU.md')]:
+    ('780ffc7fee','Asym-RU.md')]:
     for key in keys.split():
         register(key,'review',report)
 
