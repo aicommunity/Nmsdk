@@ -16,11 +16,11 @@ def register(key, kind, evidence, labels='', count='', scores=''):
     assert key not in index and (base/evidence).is_file(),key
     index[key]=[kind,evidence,labels,count,*list(scores or ['']*4)]
 
-def check(key, name, field, labels, fields, expect, predicate, kind='common', include=None):
+def check(key, name, field, labels, fields, expect, predicate, kind='common', include=None, records=None):
     groups=[]
     for label in labels.split():
         entries={}
-        for row in read(name):
+        for row in (read(name) if records is None else records):
             if row[field]!=label or (include is not None and not include(row)):
                 continue
             case=tuple(row[f] for f in fields.split())
@@ -85,12 +85,26 @@ check('9d8bac51ca','Reset-Outputs','version','Base Parallel Current Final','case
       lambda r:r['first_vs_second']==r['second_vs_third']==r['cold_vs_current']=='0')
 check('c346ff7505','Ini-Tests','version','before parallel current final','test_id test',8,passed)
 pulse='../Neuron-Models-Comparison/Results/PulseEvents/Traces'
-for r in read(pulse):
+historical=read(pulse)
+isolated=read('Event-Factorial')
+by_case={}
+for r in historical+isolated:
     assert (r['times_s']==r['expected_s'])==(r['equal']=='True')
-for key,variant in [('f974a15291','Partial'),('1de63d057c','Parallel')]:
-    check(key,pulse,'variant',f'Base {variant} Current Final','test stage signal end_s expected_s',
-          1410,lambda r:r['times_s']==r['expected_s'],'common' if variant=='Partial' else 'combined')
-register('d9b6d1529a','combined',pulse+'.csv','Base Parallel Current Final',1410,index['1de63d057c'][4:])
+    k=tuple(r[t] for t in ('test','stage','signal','end_s','expected_s'))
+    group=by_case.setdefault(k,{})
+    assert r['variant'] not in group
+    group[r['variant']]=r
+assert len(by_case)==1410
+for k,g in by_case.items():
+    assert len({r['level'] for r in g.values()})==1
+    assert g['Both']['times_s']==g['Parallel']['times_s']
+    multi=k[2]=='Multi'
+    assert g['Neither']['times_s']==g['Zone' if multi else 'Generator']['times_s']
+    assert g['Both']['times_s']==g['Generator' if multi else 'Zone']['times_s']
+for key,variant in [('f974a15291','Partial'),('d9b6d1529a','Generator'),('1de63d057c','Zone')]:
+    check(key,pulse if variant=='Partial' else 'Event-Factorial','variant',
+          f'Base {variant} Current Final','test stage signal end_s expected_s',
+          1410,lambda r:r['times_s']==r['expected_s'],records=historical+isolated)
 for key,table in [('b34223ef11','Vector-Four'),('4ddc162f4c','Shape-Sources')]:
     names=('before alternative first_fix reviewed' if table=='Vector-Four' else standard)
     result={r.get('state',r.get('variant')):r.get('compiler_exit',r.get('compilation_exit')) for r in read(table)}
