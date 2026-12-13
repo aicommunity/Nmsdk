@@ -79,3 +79,5 @@ python "$s/coarse_gui.py" .lab/repeat-iaf-gui
 ```powershell
 python "$s/coarse_release.py" .lab/repeat-iaf-release .lab/iaf-runtime/Bin .lab/repeat-iaf-gui
 ```
+
+[Два разряда в отдельной серии Simulink](Pair/README-RU.md) сопоставлены с обеими реализациями C++ на пяти частотах. При 16 и 32 кГц для сравнения нужно различать время интегрирования и показание часов среды.
