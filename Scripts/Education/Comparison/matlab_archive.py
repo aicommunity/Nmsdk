@@ -4,23 +4,27 @@ from pathlib import Path
 import hashlib,sys,csv,re,zipfile
 from campaign import table,root
 
-def index(parent,extra,generate=False):
+def index(parent,extra,generate=False,resolution=None):
     direct=root/'MATLAB/Direct'
     expected=defaultdict(dict)
     for p in sorted(direct.glob('*-Repeat.csv')):
+        if resolution is None and p.name=='Resolution-Repeat.csv':continue
         with p.open(encoding='utf-8-sig',newline='') as f:
             for r in csv.DictReader(f):
                 k=r['series'];v=r['signal']
                 assert v not in expected[k] and r['first_sha256']==r['second_sha256']
                 expected[k][v]=(p.name,int(r['bytes']),r['first_sha256'])
-    assert len(expected)==101 and sum(map(len,expected.values()))==5224
+    counts=(101,5224) if resolution is None else (113,5344)
+    assert (len(expected),sum(map(len,expected.values())))==counts
     summaries=[];seen=set()
-    for part,batch in [('runs',''),('precision','n05precision'),('open35','n05tol11')]:
-        path=(parent if not batch else extra)/('Simulink-'+part+'.zip')
-        local=generate and bool(batch)
+    groups=[('runs','',parent),('precision','n05precision',extra),('open35','n05tol11',extra)]
+    if resolution is not None:groups.append(('resolution','n03resolution',resolution))
+    for part,batch,folder in groups:
+        path=folder/('Simulink-'+part+'.zip')
+        local=generate and bool(batch) and resolution is None
         if local:
-            files=[p.relative_to(extra).as_posix() for p in (extra/batch).glob('*/*/*') if p.is_file()]
-            def reader(name):return (extra/name).open('rb')
+            files=[p.relative_to(folder).as_posix() for p in (folder/batch).glob('*/*/*') if p.is_file()]
+            def reader(name):return (folder/name).open('rb')
         else:
             archive=zipfile.ZipFile(path)
             files=archive.namelist()
@@ -48,7 +52,7 @@ def index(parent,extra,generate=False):
                     hashes.append(digest(file))
                     for signal,(csv_file,n,sha) in expected[k].items():
                         name=file[:-7]+signal+'.csv'
-                        actual=(extra/name).stat().st_size if local else archive.getinfo(name).file_size
+                        actual=(folder/name).stat().st_size if local else archive.getinfo(name).file_size
                         assert actual==n and digest(name)==sha,(name,k,rep)
                         size+=n
                 summaries.append([k,path.name,csv_file,len(expected[k]),size,runs[k,'1'],hashes[0],runs[k,'2'],hashes[1]])
@@ -59,8 +63,18 @@ def index(parent,extra,generate=False):
             if not local:archive.close()
     assert seen==set(expected)
     if generate:
+        if resolution is None:
+            current=direct/'Archive-Index.csv'
+            if current.exists():
+                with current.open(encoding='utf-8-sig',newline='') as f:
+                    summaries.extend(r for r in csv.reader(f) if r[1]=='Simulink-resolution.zip')
         table('MATLAB/Direct/Archive-Index','series archive ledger pairs csv_bytes_total run1 run1_sha256 run2 run2_sha256',summaries)
     else:
         with (direct/'Archive-Index.csv').open(encoding='utf-8-sig',newline='') as f:
-            assert list(csv.reader(f))[1:]==[list(map(str,row)) for row in summaries]
-if __name__=='__main__':index(Path(sys.argv[1]),Path(sys.argv[2]),'--generate' in sys.argv)
+            rows=list(csv.reader(f))[1:]
+            if resolution is None:rows=[r for r in rows if r[1]!='Simulink-resolution.zip']
+            assert rows==[list(map(str,row)) for row in summaries]
+if __name__=='__main__':
+    args=[v for v in sys.argv[1:] if v!='--generate']
+    assert len(args) in (2,3)
+    index(Path(args[0]),Path(args[1]),'--generate' in sys.argv,Path(args[2]) if len(args)==3 else None)

@@ -651,3 +651,17 @@ python "$sc/replay_legacy.py" "$lab/old"
 В скриптах сетей $tools соответствует .lab/diagnostics/Bin/Platform/Win. Для channel_history.py нужно хранилище PulseLib из исследования истории и таблица Reset-Coverage.csv. Дополнение формируется командой `python "$sc/channel_package.py" "$dest" "$prior"` из чистых рабочих деревьев после фиксации версий. В $prior указывается комплект Synapse-Timing, в $dest новый каталог рядом. Журналы двух наборов тестов сохраняются в $lab под именами целей с расширением .log.
 
 Для демонстрации сохраните графическую программу диагностической сборки в $tools/ChannelFinalNeuroModeler.exe до перехода к обычной сборке. Для channel_gui.py обычная консоль находится в .lab/production/Bin/Platform/Win/ChannelFinalNeuroModelerConsole.exe. До создания комплекта выполните `python "$sc/channel_gui.py" "$lab/gui1"`. В нём сохраняется исследовательская копия проекта. [Схема](Screenshots/Channels-scheme1.png), [окно](Screenshots/Channels-window.png) и [графики](Screenshots/Channels-watch.png) получены после сохранения и повторной загрузки.
+
+## N03. Ограничение шага и допуск решателя
+
+В отдельном сеансе MATLAB R2023b добавьте Scripts/Education/Comparison к пути сеанса и выполните `n03_resolution(fullfile(pwd,'n03resolution'))` из .lab/mw с выводом в n03resolution.log. Требуется новый каталог результатов. При вызове run_all_experiments без аргументов серия включена автоматически. Для сравнения рядом нужны директории baseline1 и n03tol первоначальной кампании. Возьмите исходную библиотеку и схемы из полного клона NeuroMatlab 38938b6. Библиотека загружается первой. В N03 не меняются соединения и значения масок. Функции анализа используют ряды N03T300 из каталога Results/Inertia.
+
+~~~powershell
+python "$sc/n03_resolution.py" .lab/mw/n03resolution
+python "$sc/resolution_plot.py"
+python "$sc/resolution_archive.py" .lab/mw/n03resolution .lab/resolution-archive
+python "$sc/matlab_archive.py" $reset $open35 .lab/resolution-archive --generate
+python "$sc/matlab_archive.py" $reset $open35 .lab/resolution-archive
+~~~
+
+$reset обозначает каталог комплекта N03-N05-Reset, $open35 обозначает N05-Open35. В данном исследовании после уточнения исходного MaxStep рабочая директория называлась n03resolution2. В архиве сохранены относительные пути от n03resolution. После фиксации версий используйте `python "$sc/resolution_package.py" $dest $previous .lab/resolution-archive`. Укажите новый каталог рядом с комплектом Combined-Channels. Сборка установщика не требуется.

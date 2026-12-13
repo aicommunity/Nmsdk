@@ -96,7 +96,7 @@
 
 NArticleNeuron предоставляет 46 редактируемых свойств UNet. Три именованных набора настроек доступны в редакторе. Девять старых проектов проверены отдельно. В Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison находятся 17 проектов сравнения, включая N01Branch, N02Size, N03Capacity и N05Return. [Настройка эталона](Reference-Neuron/README-RU.md). [Снимки](Screenshots/). [Сборка и повторение](Build-and-Package-RU.md).
 
-Сначала загрузите NeuroModelerLibrary.mdl из полного клона NeuroMatlab. Затем открывайте схемы из этой копии. В [101 серии MATLAB](MATLAB/Direct/Archive-Index.csv) сверены 5224 пары выходных рядов. Серия A сохраняет авторские настройки. Серия B воспроизводит условия опытов и выделяет действие отдельных факторов. [Порядок запуска](MATLAB/README-RU.md). [Журнал](Journal-RU.md).
+Сначала загрузите NeuroModelerLibrary.mdl из полного клона NeuroMatlab. Затем открывайте схемы из этой копии. В [113 сериях MATLAB](MATLAB/Direct/Archive-Index.csv) сверены 5 344 пары выходных рядов. Для [N03](Results/N03-Source/Resolution/README-RU.md) отделено влияние относительного допуска от ограничения шага. Серия A сохраняет авторские настройки. Серия B воспроизводит условия опытов и выделяет действие отдельных факторов. [Порядок запуска](MATLAB/README-RU.md). [Журнал](Journal-RU.md).
 
 ## Изменение кабельных компонентов
 

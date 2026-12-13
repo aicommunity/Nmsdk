@@ -52,6 +52,7 @@ if nargin==0
     export_runs(fullfile(base,'n03tol'));
     run_all_experiments([],fullfile(base,'n03ratio'),'N03 ','^C_',0);
     export_runs(fullfile(base,'n03ratio'));
+    n03_resolution(fullfile(base,'n03resolution'));
     export_runs(fullfile(base,'n02tol'));
     export_runs(fullfile(base,'baseline1'),fullfile(base,'primary1'),fullfile(base,'fixed1'),fullfile(base,'paper2'),fullfile(base,'legacy1'));
     return
@@ -133,6 +134,7 @@ for i=1:height(files)
                 end
             end
         end
+        resolutionStudy=strcmp(name,'PulseNeuronMembraneCapacityTest') && strcmp(selectMode,'^D_');
         ratioStudy=strcmp(name,'PulseNeuronMembraneCapacityTest') && strcmp(selectMode,'^C_');
         if ratioStudy
             % Keep the original port indices. Deactivate only the outer
@@ -147,7 +149,11 @@ for i=1:height(files)
         original.Masks=maskValues(blocks);
         save('original.mat','original');
         modes={'A'};
-        if ratioStudy
+        if resolutionStudy
+            % D_e_h uses RelTol = 10^-e, MaxStep = 1 ms / h. Original linked model.
+            modes={'D_3_1','D_3_2','D_3_4','D_3_8','D_3_16','D_3_32', ...
+                   'D_5_1','D_7_1','D_9_1','D_11_1','D_7_8','D_9_8'};
+        elseif ratioStudy
             modes={'C_native','C_native_tol','C_slow10','C_slow10_tol','C_fast10','C_fast10_tol'};
         elseif derived
             modes={'B_matrix'};
@@ -174,7 +180,7 @@ for i=1:height(files)
             hz=0;
             fine=endsWith(mode{1},'_fine');
             extended=endsWith(mode{1},'_long');
-            controlled=fine || extended || endsWith(mode{1},'_tol');
+            controlled=resolutionStudy || fine || extended || endsWith(mode{1},'_tol');
             if ~strcmp(mode{1},'A') && ~controlled && ~ratioStudy
                 ix=find(strcmp({spec.batches.group},'Fig5'),1);
                 hz=reshape(spec.batches(ix).frequency_hz,1,[]);
@@ -262,7 +268,11 @@ for i=1:height(files)
                         in=in.setBlockParameter(generator,'OOff1','14.5');
                         in=in.setModelParameter('StopTime','14.5');
                     end
-                    if controlled
+                    if resolutionStudy
+                        pair=sscanf(mode{1},'D_%d_%d');
+                        assert(isempty(changes) && numel(pair)==2);
+                        result=resolutionControl(in,blocks,name,changes,pair);
+                    elseif controlled
                         result=toleranceControl(in,blocks,name,changes,fine,relTol);
                     else
                         result=runOne(in,blocks,name,changes,derived);
@@ -293,6 +303,15 @@ for i=1:height(files)
     cd(dest);
 end
 assert(failed==0,'%d models failed. Inspect FAILED.txt.',failed);
+end
+function result=resolutionControl(in,blocks,name,changes,pair)
+assert(strcmp(get_param(name,'Solver'),'ode45'));
+before=get_param(name,'MaxStep');
+% The MDL stores auto. Its original run reports MaxStepSize=0.001.
+assert(strcmp(before,'auto') && str2double(get_param(name,'RelTol'))==.001);
+restoreStep=onCleanup(@() set_param(name,'MaxStep',before));
+set_param(name,'MaxStep',sprintf('%.17g',.001/pair(2)));
+result=toleranceControl(in,blocks,name,changes,false,sprintf('1e-%d',pair(1)));
 end
 function result=toleranceControl(in,blocks,name,changes,fine,relTol)
 % The fine control changes only MaxStep relative to its paired tolerance control.
