@@ -1,0 +1,50 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "data_inputs": [
+    {
+      "bytes": 1706,
+      "name": "P8_export_manifest",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-frozen-evaluation613-aqua3060-01\\p8-evaluation613-n15-span200-r01-seq-01\\inputs\\P8_export_manifest",
+      "sha256": "0fce53c67a7860477f8a6133a91d762b5287fc1e3f0ec4ec9690cdebf82ba622"
+    },
+    {
+      "bytes": 1075,
+      "name": "P8_external_freeze",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-frozen-evaluation613-aqua3060-01\\p8-evaluation613-n15-span200-r01-seq-01\\inputs\\P8_external_freeze",
+      "sha256": "e21129dc4379567d6f44b279ae573bbfa3c5210dfeecd6e9df81a435205f3d2a"
+    },
+    {
+      "bytes": 85310,
+      "name": "P8_frozen_archive",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-frozen-evaluation613-aqua3060-01\\p8-evaluation613-n15-span200-r01-seq-01\\inputs\\P8_frozen_archive",
+      "sha256": "3d901120b24842b44c67396e6e0780d935f89e3cfadba75ce0c2ec85fc2132a3"
+    },
+    {
+      "bytes": 22984,
+      "name": "P8_calibration_report",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-frozen-evaluation613-aqua3060-01\\p8-evaluation613-n15-span200-r01-seq-01\\inputs\\P8_calibration_report",
+      "sha256": "9358a4fd665298324bfc31599781bf44283dfbc238adc99440998dca2b2074a3"
+    },
+    {
+      "bytes": 55784,
+      "name": "P8_evaluation_phase_packet",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-frozen-evaluation613-aqua3060-01\\p8-evaluation613-n15-span200-r01-seq-01\\inputs\\P8_evaluation_phase_packet",
+      "sha256": "04cfa30246ecb28bae1840ad6f679ada1883fd47dc16811b016b840c2b1f4def"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneP8ScientificEvaluation.ImportsFrozenModelAndCapturesDeclaredPhases"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 159600,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 6442450944
+  },
+  "runtime_manifest": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-frozen-evaluation613-aqua3060-01\\p8-evaluation613-n15-span200-r01-seq-01\\runtime.json",
+  "schema_version": 8,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+  "worker_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Cohorts\\p8-frozen-evaluation613-aqua3060-01\\p8-evaluation613-n15-span200-r01-seq-01\\native-worker.lock"
+}
