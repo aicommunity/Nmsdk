@@ -157,3 +157,16 @@ python Scripts/Education/Comparison/n02_body_tolerance.py .lab/n02-body-e
 ## Учебный проект N02Rate
 
 В [справке проекта](../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N02Rate/README.md) приведены числа разрядов до и после окончания пачки. Проект содержит NPLTZone и работает при 8 кГц. [Два контрольных запуска](Results/N02-frequency/Saved/Counts.csv) на копиях проекта с добавленным регистратором дали одинаковые [выходные ряды](Results/N02-frequency/Saved/N02Rate.npz). Для повторения используйте диагностическую консоль, свободный каталог и сценарий `python Scripts/Education/Comparison/n02_rate_saved.py .lab/n02-rate-check`. Для проверки самой справки использована тестовая сборка Qt с модулем platforms/qoffscreen.dll. После трёх сохранений доступны все три ссылки на источники.
+
+## Контроль коэффициента обратной связи в N02Size
+
+В [сохранённой схеме](../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N02Size/README.md) для одного участка тела задан коэффициент 1,7, для четырёх участков 0,9. Для разделения факторов [сценарий](../../../Scripts/Education/Comparison/n02_size_saved.py) создаёт копии и выравнивает FeedbackGain на всех 11 участках двух составных нейронов и FeedbackCoefficient обоих эталонных нейронов. Каждая из трёх схем рассчитана дважды при 8 кГц. Проверены [исходные ряды](Results/N02-frequency/SizeSaved/Signals.npz) обоих повторов и неизменность ответа клетки, параметры которой сохранены.
+
+В [таблице](Results/N02-frequency/SizeSaved/Responses.csv) отсчёт 4000 соответствует началу воздействия. При обоих фиксированных коэффициентах увеличение числа участков тела с одного до четырёх увеличивает задержку первого разряда с 15 до 20,5 мс. При уменьшении коэффициента с 1,7 до 0,9 у клетки с одним участком тела обе реализации дают на один импульс больше. Для четырёх участков в PulseLib число разрядов увеличивается с трёх до четырёх, у NArticleNeuron остаётся равным четырём. Учтены фронты наблюдаемого уровня на дискретной сетке. Этот опыт не устанавливает исходные условия рис. 7 публикации 2015 года.
+
+Для повторения требуется диагностическая консоль и свободный каталог.
+
+```powershell
+$env:NM_CONSOLE=(Resolve-Path .lab/diagnostics/Bin/Platform/Win/ProfileChecked2NeuroModelerConsole.exe).Path
+python Scripts/Education/Comparison/n02_size_saved.py .lab/n02-size-check1
+```
