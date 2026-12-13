@@ -92,6 +92,9 @@ check('8802d5de','Zone-Setters','version','0d5f11094 8802d5de 50e3814 cdbd9a2322
 check('52a5132633','Ini-Rename','revision','f0d6078d0a 52a5132633 29a574885d f78abae3af49',
       'section indent gap later replacement',48,passed)
 
+check('780ffc7fee','Asym-Channel-Replay','revision','0d5f11094 780ffc7fee 50e3814 cdbd9a2322',
+      'model mode side hz gate feedback',864,passed,kind='related')
+
 for keys,report in [
     ('b0a31b889c','Alternative-Fixes.csv'),
     ('746ea9ffe5 e2757148a6','Membrane-RU.md'),
@@ -99,7 +102,7 @@ for keys,report in [
     ('272cb92390','../Neuron-Models-Comparison/Parameters/Lifecycle-RU.md'),
     ('aaa8b9e159 5423fc3207 a81073c4af','../Neuron-Models-Comparison/Results/Order/README-RU.md'),
     ('f50c5341b9 8c04814f74','Fast-RU.md'),
-    ('780ffc7fee','Asym-RU.md')]:
+]:
     for key in keys.split():
         register(key,'review',report)
 
