@@ -101,9 +101,11 @@ for key in ('f50c5341b9','8c04814f74'):
 
 check('272cb92390','Static-Restore','version',standard,'cls node reverse initial cycle',144,passed)
 
+check('746ea9ffe5','Membrane-Children','version',standard,'side target operation child_state owner_state',120,passed)
+
 for keys,report in [
     ('b0a31b889c','Alternative-Fixes.csv'),
-    ('746ea9ffe5 e2757148a6','Membrane-RU.md'),
+    ('e2757148a6','Membrane-RU.md'),
 
 
     ('aaa8b9e159 5423fc3207 a81073c4af','../Neuron-Models-Comparison/Results/Order/README-RU.md'),
