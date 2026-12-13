@@ -5,6 +5,8 @@ if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR AND NOT DEFINED events_sch
  set(events_scheduled ON)
  function(use_history_sources)
   set(t Nmsdk-PulseLib.core)
+  # Archived generator sources predate the optional integration clock.
+  target_compile_definitions(${t} PRIVATE NMSDK_HISTORICAL_PULSE_GENERATOR)
   foreach(f NPulseGenerator NPulseGeneratorMulti NPulseLTZoneCommon NPulseLTZone)
    set_source_files_properties("${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/Core/${f}.cpp" TARGET_DIRECTORY ${t} PROPERTIES HEADER_FILE_ONLY TRUE)
    target_sources(${t} PRIVATE "${CMAKE_SOURCE_DIR}/.lab/eventStudy/$ENV{EVENTS_PROFILE}/src/${f}.cpp")

@@ -312,3 +312,28 @@ python "$s/order_effects.py" summary
 ~~~
 
 Архивные результаты должны оставаться в исходных каталогах Bin. Временные копии для расчёта создаются без SelectivityLog. Сценарий сравнения читает заново полученные журналы.
+
+## Опорное время входного генератора N01
+
+Сценарий clock_events.py читает сохранённые результаты Final, FinalShort и FinalIzhShort предыдущей проверки pulse_events.py. Для сравнения версий подготовьте их консолью до добавления NPulseGeneratorGrid. Каталоги с новыми результатами должны отсутствовать перед первым запуском. Переменные $release и $trace содержат полные пути к обычной и диагностической версиям консоли, собранным с новым классом.
+
+~~~powershell
+$env:NM_CONSOLE = $trace
+python "$s/clock_events.py" .lab/repeat-grid-events .lab/repeat-events
+$env:NM_CONSOLE = $release
+python "$s/generator_grid.py" cycles .lab/repeat-grid-saves
+$env:NM_CONSOLE = $trace
+python "$s/generator_grid.py" .lab/repeat-grid
+python "$s/n01_figure.py"
+~~~
+
+## Калибровка рисунка 10
+
+Сценарий source_scale.py принимает каталог исходных авторских материалов с подкаталогом Eng. Для повторной обработки расчётов достаточно включённых в комплект таблиц Source-Positions.csv и Source-Scale.csv. Авторские документы в комплект не входят. Новые группы oldhalf и newhalf входят в [полный сценарий MATLAB](MATLAB/README-RU.md). После экспорта передайте каталог с результатами вместо $run.
+
+~~~powershell
+python "$s/recurrent_long.py" $run --calibrated
+python "$s/library_first.py" $run
+~~~
+
+В список каталогов для package.py после n01tol добавьте oldhalf и newhalf. Для объединённого журнала предварительно выполните разделение по группам согласно инструкции MATLAB.

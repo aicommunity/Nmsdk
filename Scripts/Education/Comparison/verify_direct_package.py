@@ -60,6 +60,7 @@ def check(folder):
     if (audit/'Long-Repeat.csv').is_file():manifests.append('Long-Repeat.csv')
     if (audit/'Special-Repeat.csv').is_file():manifests.append('Special-Repeat.csv')
     if (audit/'N01-Repeat.csv').is_file():manifests.append('N01-Repeat.csv')
+    if (audit/'Scale-Repeat.csv').is_file():manifests.append('Scale-Repeat.csv')
     for name in manifests:
         with (audit/name).open(encoding='utf-8-sig') as file:
             for r in csv.DictReader(file):
@@ -86,7 +87,7 @@ def check(folder):
                 key=(series,rep,Path(name).stem)
                 assert hashlib.sha256(archive.read(entry)).hexdigest()==expected.pop(key),entry
     assert not expected and runs==expected_runs,(len(expected),runs^expected_runs)
-    expected_counts={2:(96,9630),3:(102,9690),4:(118,9786),5:(142,9984),6:(154,10060),7:(162,10158),8:(168,10192)}[len(manifests)]
+    expected_counts={2:(96,9630),3:(102,9690),4:(118,9786),5:(142,9984),6:(154,10060),7:(162,10158),8:(168,10192),9:(180,10268)}[len(manifests)]
     assert (len(runs),count)==expected_counts,(len(runs),count)
     print(len(listed),'hashed files,',len(runs),'MAT files,',count,'signals verified')
 

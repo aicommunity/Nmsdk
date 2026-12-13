@@ -15,19 +15,21 @@ def audit(folder):
     with zipfile.ZipFile(io.BytesIO(git('archive','--format=zip',revision))) as arc:
         archived={p:digest(arc.read(p)) for p in arc.namelist() if not p.endswith('/')}
     rows=[];verified=set()
+    extra=['oldhalf','newhalf'] if (folder/'oldhalf').exists() else []
+    groups=batches+extra
     # The two long calculations were logged by one MATLAB batch.
-    for title in batches:
-        if title=='newlong' and not (folder/'newlong.log').is_file():continue
+    for title in groups:
         log=folder/(title+'.log')
+        if title in ('newlong','newhalf') and not log.is_file():continue
         actual=None
         for line,record in enumerate(log.read_text(encoding='utf-8',errors='replace').splitlines(),1):
             if record.startswith('LIBRARY '):
                 lib=Path(record[8:]).resolve()
                 actual=lib.parents[1].name
-                assert actual==title or (title,actual)==('oldlong','newlong')
+                assert actual==title or (title,actual) in [('oldlong','newlong'),('oldhalf','newhalf')]
                 clone=folder/actual/'NeuroMatlab'
                 assert lib==clone/'NeuroModelerLibrary.mdl'
-                hist=actual in ('ceur2015','oldlong')
+                hist=actual in ('ceur2015','oldlong','oldhalf')
                 originals=archived if hist else files
                 for path,sha in originals.items():
                     assert digest((clone/path).read_bytes())==sha,(actual,path)
@@ -53,24 +55,25 @@ def audit(folder):
                 verified.add(data)
                 rows.append([actual,log.name,loaded,opened,line,revision if hist else current,len(originals),
                              originals[lib.name],model,originals[model],calculated,mid,mode,hz,rep,digest(data.read_bytes())])
-    selected={p for n in batches for p in (folder/n).glob('*/*/run.mat') if not(n=='primary1' and p.parents[1].name=='016')}
-    assert selected==verified and len(verified)==168,(len(verified),selected^verified)
+    selected={p for n in groups for p in (folder/n).glob('*/*/run.mat') if not(n=='primary1' and p.parents[1].name=='016')}
+    assert selected==verified and len(verified)==(180 if extra else 168),(len(verified),selected^verified)
     table('MATLAB/Direct/Library-First','batch log library_line model_line sim_line revision checked_files library_sha256 source model_sha256 simulated id mode Hz repeat mat_sha256',rows)
     print(len(verified),'runs in',len(set(r[0] for r in rows)),'snapshots, checked',len(files),len(archived),'sources')
 
 def separate(folder,log):
     # The default MATLAB entry point runs all groups in one batch. Retain
     # the complete original transcript and make per-group copies for the zip.
+    groups=batches+['oldhalf','newhalf']
     sections={}
     active=None
     for line in log.read_bytes().splitlines(keepends=True):
         if line.startswith(b'LIBRARY '):
             lib=Path(line[8:].decode('utf-8').strip()).resolve()
             active=lib.parents[1].name
-            assert active in batches and lib.parents[2]==folder and active not in sections
+            assert active in groups and lib.parents[2]==folder and active not in sections
             sections[active]=bytearray()
         if active:sections[active].extend(line)
-    assert set(sections)==set(batches)
+    assert set(sections)==set(groups)
     for title,raw in sections.items():
         dest=folder/(title+'.log')
         if dest.exists():assert dest.read_bytes()==raw

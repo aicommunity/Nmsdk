@@ -31,7 +31,13 @@ if nargin==0
         run_all_experiments(earlier,fullfile(base,'oldlong'),'MN_Renshow_system','^B_(50|T35)_long$',0,true);
         export_runs(fullfile(base,'oldlong'));
     end
-    run_all_experiments([],fullfile(base,'newlong'),'MN_Renshow_system','_long$',0);
+    run_all_experiments([],fullfile(base,'newlong'),'MN_Renshow_system','^B_(50|T35)(_open)?_long$',0);
+    if isfolder(earlier)
+        run_all_experiments(earlier,fullfile(base,'oldhalf'),'MN_Renshow_system','^B_T(345|350)_long$',0,true);
+        export_runs(fullfile(base,'oldhalf'));
+    end
+    run_all_experiments([],fullfile(base,'newhalf'),'MN_Renshow_system','^B_T(345|350)(_open)?_long$',0);
+    export_runs(fullfile(base,'newhalf'));
     export_runs(fullfile(base,'newlong'));
     export_runs(fullfile(base,'n05fine'));
     export_runs(fullfile(base,'n05tol'));
@@ -140,7 +146,8 @@ for i=1:height(files)
             modes={'A','A_fixed','B_20_open','B_50','B_50_open', ...
                    'A_tol','B_20_open_tol','B_50_tol','B_50_open_tol', ...
                    'B_T35_tol','B_T35_open_tol','B_50_fine','B_50_open_fine', ...
-                   'B_50_long','B_50_open_long','B_T35_long','B_T35_open_long'};
+                   'B_50_long','B_50_open_long','B_T35_long','B_T35_open_long', ...
+                   'B_T345_long','B_T345_open_long','B_T350_long','B_T350_open_long'};
         end
         for mode=modes
             if isempty(regexp(mode{1},selectMode,'once')), continue; end
@@ -322,6 +329,16 @@ for i=1:numel(blocks)
             changes(end+1,:)={b,'P1',mode(4:end)}; %#ok<AGROW>
         elseif strcmp(name,'MN_Renshow_system') && startsWith(mode,'B_50')
             changes(end+1,:)={b,'P1','20'}; %#ok<AGROW>
+        elseif strcmp(name,'MN_Renshow_system') && any(startsWith(mode,{'B_T345','B_T350'}))
+            % The source generator counts whole samples. Halve its sampling
+            % interval and keep width and the second period fixed in seconds.
+            % T350 is the same 35 ms input as T35 on this finer grid.
+            assert(str2double(get_param(b,'ST'))==0.001 && str2double(get_param(b,'PW'))==1);
+            samples=69+startsWith(mode,'B_T350');
+            changes(end+1,:)={b,'P1',num2str(samples)}; %#ok<AGROW>
+            changes(end+1,:)={b,'P2',num2str(2*str2double(get_param(b,'P2')))}; %#ok<AGROW>
+            changes(end+1,:)={b,'PW','2'}; %#ok<AGROW>
+            changes(end+1,:)={b,'ST','0.0005'}; %#ok<AGROW>
         elseif strcmp(name,'MN_Renshow_system') && startsWith(mode,'B_T35')
             % Separate 35 ms grid-reading hypothesis for CEUR 2015 Fig. 10.
             changes(end+1,:)={b,'P1','35'}; %#ok<AGROW>
@@ -340,6 +357,7 @@ expected=1;
 if strcmp(name,'MultiSizeCells'), expected=8; end
 if strcmp(mode,'B_20_open'), expected=2; end
 if any(strcmp(mode,{'B_50_open','B_T35_open'})), expected=3; end
+if any(startsWith(mode,{'B_T345','B_T350'})), expected=4+2*endsWith(mode,'_open'); end
 assert(size(changes,1)==expected,'Incomplete treatment for %s / %s',name,mode);
 for i=1:size(changes,1)
     in=in.setBlockParameter(changes{i,1},changes{i,2},changes{i,3});
