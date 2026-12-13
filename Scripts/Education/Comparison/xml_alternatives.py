@@ -42,6 +42,9 @@ for rev in versions:
     if not d.exists():
         for part in ('Core','Deploy/Include','ThirdParty'):
             shutil.copytree(sdk/'Rdk'/part,d/part,ignore=shutil.ignore_patterns('*.obj','*.exe','*.dll','*.pdb','*.lib'))
+    # Freeze the property consumer from the original experiment alongside the XML headers.
+    consumer = 'Core/Engine/UProperty.h'
+    (d/consumer).write_bytes(show('Rdk','f78abae3af49',consumer))
     digest = hashlib.sha256(source.encode())
     extra = ['Core/Serialize/UPortableXmlType.'+ext for ext in ('h','cpp')] if rev=='26129caa57' else []
     for name in files + extra:

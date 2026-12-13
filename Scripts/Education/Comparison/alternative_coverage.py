@@ -149,7 +149,10 @@ for key in ('aaa8b9e159','5423fc3207','a81073c4af'):
 check('b0a31b889c','Numeric-Tags','revision','f0d6078d0a 1812624ff7 29a574885d f78abae3af49',
       'file stage',30,passed)
 
-assert len(index)==len(decisions)==44
+check('4d93d8df09','Editor-Results','version','f0d6078d0a 4d93d8df09 29a574885d selected',
+      'suite test',9,passed)
+
+assert len(index)==len(decisions)==45
 assert set(index)=={r['commit'] for r in decisions}=={r['commit'] for r in sources}
 def save(name,header,rows):
     with (base/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:

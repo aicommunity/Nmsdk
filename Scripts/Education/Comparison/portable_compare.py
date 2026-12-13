@@ -119,6 +119,9 @@ for rev in versions:
     compare=nominal if rev in versions[3:] else ''
     source=stub.replace('CALLS',calls).replace('COMPARE',compare+(contract if structured else ''))
     if structured:source+='\n#include "Core/Serialize/UPortableXmlType.cpp"\n'
+    # Freeze the property consumer from the original experiment alongside the XML headers.
+    consumer = 'Core/Engine/UProperty.h'
+    (d/consumer).write_bytes(show('Rdk','f78abae3af49',consumer))
     digest = hashlib.sha256(source.encode())
 
     for name in files+(['Core/Serialize/UPortableXmlType.'+e for e in ['h','cpp']] if structured else []):
