@@ -733,3 +733,5 @@ python sc/comparison_index.py
 В PulseLib 109c415d70 изменены NPulseSynChannel и NPulseGenerator. Новые публичные параметры ZeroInitialPotential и UseLegacyPulsePause выключены по умолчанию. Из-за изменения состава классов пересобрать зависящие от них библиотеки, NeuroModeler и NeuroModelerConsole с ограничением -j 4. Включить в рабочий комплект девять обновлённых описаний из Bin d4d1ebc975. Проверочную программу bin2012_core в состав NeuroModeler не включать. Установщик не выпускался.
 
 [Сценарии расчёта и результаты](Results/NEU12/Bin2012/Historical/README-RU.md) содержат список архивных ревизий и порядок запуска.
+
+Для [опыта IaFMidpoint](Results/Midpoint/Sampling/README-RU.md) используйте PulseLib 68858d4a70 и Bin 3e470986e. Включите в комплект каталог ModelComparison/IaFMidpoint со всеми пятью файлами и описания классов NPulseChannelIaFGrid и NPulseLTZoneIaFGrid. У прежних проектов без UseMidpointCurrent сохраняется расчёт по току предыдущего такта. В обычной сборке с NMSDK_EDUCATION_TEST=OFF проверены четыре ряда по 3200 отсчётов. Установщик не выпускался.
