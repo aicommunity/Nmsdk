@@ -727,3 +727,9 @@ python sc/comparison_index.py
 Изменён App/NeuroModelerConsole/main.cpp. Пересобрать NeuroModelerConsole в Release с NMSDK_EDUCATION_TEST=OFF и ограничением -j 4. Для проверки собраны также NeuroModeler и Test_MatrixNodeTextFormat. Положить консоль под отдельным именем в изолированную копию Bin/Platform/Win с зависимостями. Библиотеки и форматы проектов в этом дополнении не изменены. Установщик не формировался.
 
 [Проверка двух режимов консоли](../Branch-History/Console-Single-Thread-RU.md) и [повторение опыта 2012 года](Results/NEU12/Bin2012/Replay/README-RU.md) содержат команды запуска. В комплект Bin2012-Replay входят исходные TSV в отдельном архиве, исходники изменений и контрольные таблицы.
+
+## Вычислительные методы PulseLib 2012 года
+
+В PulseLib 109c415d70 изменены NPulseSynChannel и NPulseGenerator. Новые публичные параметры ZeroInitialPotential и UseLegacyPulsePause выключены по умолчанию. Из-за изменения состава классов пересобрать зависящие от них библиотеки, NeuroModeler и NeuroModelerConsole с ограничением -j 4. Включить в рабочий комплект девять обновлённых описаний из Bin d4d1ebc975. Проверочную программу bin2012_core в состав NeuroModeler не включать. Установщик не выпускался.
+
+[Сценарии расчёта и результаты](Results/NEU12/Bin2012/Historical/README-RU.md) содержат список архивных ревизий и порядок запуска.
