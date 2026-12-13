@@ -92,3 +92,5 @@ python Scripts/Education/Comparison/n02_gui_replay.py .lab/gui-replay .lab/gui-r
 python Scripts/Education/Comparison/article_gui_replay.py .lab/gui-recheck .lab/article-qt-replay
 python Scripts/Education/Comparison/comparison_gui_replay.py .lab/comparison-replay .lab/gui-recheck
 ```
+
+Для пяти постоянных рядов проведены [16 контрольных расчётов с переключениями](Results/GUI-Replay/Activation/README-RU.md). После трёх сохранений воспроизведены все переходы. Для SingleComparison отдельно проверена зависимость первого разряда от начального состояния каналов.
