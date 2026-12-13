@@ -7,6 +7,7 @@ set(PULSELIB_TEST_OUTPUT_DIR "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
 add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_StorageComponents.cpp
     Test_PulseLib_NeuronGrowth.cpp
+    Test_PulseLib_ParameterLifecycle.cpp
     Test_PulseLib_Main.cpp
 )
 
