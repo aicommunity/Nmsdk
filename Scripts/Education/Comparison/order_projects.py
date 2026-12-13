@@ -81,8 +81,11 @@ def report(base):
             rec=[name.as_posix(),key,(d/'sha').read_text(),sum(a==b for a,b in zip(src,data))]
             rec.extend(sum(int(t['match']) for t in items) for items in (src,data))
             rec.extend(max(abs(float(a[k])-float(b[k])) for a,b in zip(src,data)) for k in fields[:4])
+            times=[abs(float(a['neuron_t_rel'])-float(b['neuron_t_rel'])) for a,b in zip(src,data)
+                   if a['neuron_fired']==b['neuron_fired']=='1']
+            rec.extend([len(times),max(times,default=None)])
             records.append(rec)
-    table(target+'Selectivity','project version console_sha256 identical_rows original_matches run_matches max_fired_delta max_time_field_delta_s max_match_delta max_peak_delta_au',records)
+    table(target+'Selectivity','project version console_sha256 identical_rows original_matches run_matches max_fired_delta max_time_field_delta_s max_match_delta max_peak_delta_au paired_firings paired_max_dt_s',records)
     table(target+'Trials','project version trial '+' '.join(fields)+' identical',steps)
     print(Counter((r[1],r[3]) for r in records))
 

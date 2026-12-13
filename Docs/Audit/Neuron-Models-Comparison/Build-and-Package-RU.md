@@ -297,3 +297,18 @@ python "$s/legacy_gui.py" .lab/repeat-v01-gui N01Nonlinear
 ~~~
 
 В архив прямых запусков включите также .lab/mw/n01tol. Контрольный режим raw при повторном выполнении пишет все ряды. В комплекте сохранены отдельно только четыре отличающихся ряда, проверка остальных использует суммы Repeat.csv.
+
+## Парная проверка StructTrain
+
+В переменных $before и $after укажите полные пути к обычным сборкам консоли до и после корректировки порядка. Сборки должны использовать закреплённые версии подмодулей, приведённые в [описании проверки](Results/Order/README-RU.md). В $diagnostic укажите каталог со сборками OrderStartConsole.exe, OrderIndexConsole.exe и OrderFinalConsole.exe. Старые программы, как и результаты других экспериментов, не перезаписываются. Команды запускаются последовательно.
+
+~~~powershell
+python "$s/order_projects.py" .lab/repeat-selectivity $after Final
+python "$s/order_projects.py" report .lab/repeat-selectivity
+python "$s/order_controls.py" probe $diagnostic .lab/repeat-probes
+python "$s/order_controls.py" compare $before .lab/repeat-paired .lab/repeat-selectivity/Final
+python "$s/order_effects.py" .lab/repeat-probes
+python "$s/order_effects.py" summary
+~~~
+
+Архивные результаты должны оставаться в исходных каталогах Bin. Временные копии для расчёта создаются без SelectivityLog. Сценарий сравнения читает заново полученные журналы.
