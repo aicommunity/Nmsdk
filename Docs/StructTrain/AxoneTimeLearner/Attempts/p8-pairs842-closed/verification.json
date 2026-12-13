@@ -1,0 +1,178 @@
+{
+  "calibration_read": false,
+  "cases": [
+    {
+      "attempt": "p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+      "delay_grids": [
+        [
+          40,
+          40,
+          40,
+          40
+        ]
+      ],
+      "detail": {
+        "bytes": 42995,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-all842-01\\p8-activity691-n15-span25-r01-uniform-activity-frozen-01.json",
+        "sha256": "af6de4a939d348cdd3d3b2be5df445b0d848a7f39cf55cb47cc0f50ceb194585"
+      },
+      "joint": {
+        "complete": true,
+        "readings": [
+          {
+            "all_recipients_read": true,
+            "ordinal": 0,
+            "scalars": 450015
+          }
+        ],
+        "windows": 1
+      },
+      "joint_output_spikes": 0,
+      "nonzero_windows": 0,
+      "origin_events": 0,
+      "output_spikes": 0,
+      "selected_files": 407,
+      "terminal_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "train": {
+        "all_actual_local_windows_feedback_batches_and_journal_read": true,
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "batch_readings": 120,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "derived_actor_projections_retained": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "feedback_windows": 128,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "measured_local_events": 1920,
+        "original_missing_terminal_journals": 0,
+        "paired_scalars": 84482816,
+        "receiver_id": "R01",
+        "state": "OutsideTolerance",
+        "typed_auxiliary": {
+          "auxiliary_dynamic_lifetimes_independently_replayed": false,
+          "complete": true,
+          "every_tick_FIFO_and_origin_still_requires_paired_data": true,
+          "native_identity_checks_are_native_attestations": true,
+          "teacher_normalized_image_checked": false,
+          "teacher_runtime_state_independently_present_in_static_image": false,
+          "typed_routes": 4
+        },
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      }
+    },
+    {
+      "attempt": "p8-activity691-n15-span25-r01-uniform-activity-plastic-01",
+      "delay_grids": [
+        [
+          40,
+          40,
+          40,
+          40
+        ]
+      ],
+      "detail": {
+        "bytes": 42995,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-all842-01\\p8-activity691-n15-span25-r01-uniform-activity-plastic-01.json",
+        "sha256": "af6de4a939d348cdd3d3b2be5df445b0d848a7f39cf55cb47cc0f50ceb194585"
+      },
+      "joint": {
+        "complete": true,
+        "readings": [
+          {
+            "all_recipients_read": true,
+            "ordinal": 0,
+            "scalars": 450015
+          }
+        ],
+        "windows": 1
+      },
+      "joint_output_spikes": 0,
+      "nonzero_windows": 0,
+      "origin_events": 0,
+      "output_spikes": 0,
+      "selected_files": 407,
+      "terminal_counts": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "train": {
+        "all_actual_local_windows_feedback_batches_and_journal_read": true,
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "batch_readings": 120,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "derived_actor_projections_retained": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "feedback_windows": 128,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "measured_local_events": 1920,
+        "original_missing_terminal_journals": 0,
+        "paired_scalars": 84482816,
+        "receiver_id": "R01",
+        "state": "OutsideTolerance",
+        "typed_auxiliary": {
+          "auxiliary_dynamic_lifetimes_independently_replayed": false,
+          "complete": true,
+          "every_tick_FIFO_and_origin_still_requires_paired_data": true,
+          "native_identity_checks_are_native_attestations": true,
+          "teacher_normalized_image_checked": false,
+          "teacher_runtime_state_independently_present_in_static_image": false,
+          "typed_routes": 4
+        },
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      }
+    }
+  ],
+  "classification_evaluated": false,
+  "complete": true,
+  "finished": true,
+  "full_TrainCal_accepted": false,
+  "models_executed": false,
+  "negative_controls": [],
+  "observations": [],
+  "partial_run_accepted": false,
+  "post_hoc": true,
+  "producer_bin": "3b2f32d41d761e0f99d3a61f8febc8fb6c6e6c2f",
+  "producer_root": "02fd81722f5102ec0a67566619d779ec6a53d62e"
+}

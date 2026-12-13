@@ -154,7 +154,21 @@ def terminal(primary,*,execution_node='AQUA3060',peer_wrapper=False):
         need(record(primary/'retained-runtime'/Path(row['path']).name)==dict(bytes=row['size'],sha256=row['sha256']),
              'retained_runtime_asset')
     from Scripts.StructTrain.TimeLearner.native_gate import audit_junit
-    need(audit_junit(primary/'native-gate/native.xml',[native_id],full_names=True)==gate['inventory'],'one_exact_test_inventory')
+    xml=primary/'native-gate/native.xml'
+    if xml.exists():
+        need(audit_junit(xml,[native_id],full_names=True)==gate['inventory'],'one_exact_test_inventory')
+    else:
+        # Only the two pinned 698/699 timeouts. Never infer a passed test from partial data.
+        p=native['result']
+        need(not diagnostic_probe and execution_node=='AQUA3060' and
+             record(primary/'activity-binding.json')['sha256']=='190b73ea1c281c034233c881d1edcaddcf1bccb5db5da442ceb6a170a8b5a582'
+             and result['Native_executed'] is True and result['complete'] is wrapper['complete'] is False
+             and gate['execution']==p['execution']=='timeout' and p['returncode']==1460
+             and p['validity']=='provenance_missing' and p['runtime_provenance']=='not_captured'
+             and p['cooperative_capture']=='not_ready' and gate['validity']=='incomplete_test_observation'
+             and gate['assertion_status']=='not_assessed' and gate['inventory'] is gate['scientific_verdict'] is None
+             and owner['result']['returncode']==1 and owner['result']['execution']=='process_error'
+             and not native['natural_success'] and not owner['natural_success'],'exact_closed_partial_timeout_only')
     captured=(native['result']['cooperative_capture']=='completed' and
               native['result']['runtime_provenance']=='loaded_files_captured')
     if captured:

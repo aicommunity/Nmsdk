@@ -87,8 +87,19 @@ def _numeric_journal(report,captures,paths,target,boundary,candidate_revisions):
                 r['measured_raw_potential']==measured[0] and r['amplitude_residual']==amplitude and r['amplitude_tolerance']==tolerance and
                 close(r['timing_low'],low) and close(r['timing_high'],high) and r['within_amplitude'] is wa and r['within_timing'] is wt,
                 'certificate_recomputed_from_primary_trace')
-        need(certificate['exact'] is exact and report['training_complete'] is exact and (report['state']=='Exact') is exact,'exact_verdict_from_measured_residuals')
-    return dict(complete=True,state=report['state'],exact=report['training_complete'],presentations=n,valid_observations=valid,delay_edits=edits,
+        current=certificate['model_revision']==report['current_model_revision']
+        # The physical ledger and boundary(n,...) independently prove every adoption.
+        if not current:
+            need(any(t['actual']==n and t['before_revision']==certificate['model_revision']
+                     and t['certificate_rewritten'] is False for t in report['peer_transitions']),
+                 'stale_only_after_verified_terminal_adoption')
+        need(certificate['exact'] is exact and (report['state']=='Exact') is exact and
+             report['training_complete'] is (exact and current),'exact_measurement_and_current_certificate')
+    else:
+        exact=current=None
+        need(report['training_complete'] is False,'invalid_cannot_be_trained')
+    return dict(complete=True,state=report['state'],exact=report['training_complete'],
+        measured_exact=exact,certificate_current=current,presentations=n,valid_observations=valid,delay_edits=edits,
         search_order_reimplemented=False,all_measured_delay_changes_and_terminal_residuals_checked=True)
 
 
@@ -117,7 +128,7 @@ def read_managed_interleaved_journal(stream,coordinator,rid,*,final_tree_sha256)
             need(value['before_revision']==current,'foreign_revision_chain_starts_after_own_transaction')
             current=value['after_revision']
         need(current==after,'all_and_only_verified_foreign_revision_changes')
-    value=_numeric_journal(report,captures,ordered_paths(stream.ids,rid),target,boundary,candidates)
+    value=_numeric_journal(report,captures,stream.training_paths(rid) if getattr(stream,'r2_ports',False) else ordered_paths(stream.ids,rid),target,boundary,candidates)
     need(used==set(range(1,len(captures)+1)) and set(adoptions)<=used,'all_actual_adoptions_consumed')
     own=next(r for r in ledger['receivers'] if r['receiver_id']==rid)
     need(value['delay_edits']==own['own_delay_edits'],'numeric_journal_edits_match_complete_physical_timeline')

@@ -27,7 +27,7 @@ def read_parent(root,condition,output,*,original_store_root=None):
     for row in receipt['receivers']:
         numeric=row['numeric_journal']
         outcomes.append(dict(receiver_id=row['receiver_id'],**{k:numeric[k] for k in
-            ('complete','state','exact','presentations','valid_observations','delay_edits','search_order_reimplemented')},
+            ('complete','state','exact','measured_exact','certificate_current','presentations','valid_observations','delay_edits','search_order_reimplemented')},
             peer_adoptions_read=numeric['peer_adoptions_read'],serialized_private_receipts_read=row['receipts']))
     training=dict(complete=True,windows=len(train.sequence),dense_scalars=train.scalars,receiver_outcomes=outcomes,
         terminal_packet_counts=train.terminal_packets,schedule=physical['schedule'],
