@@ -117,7 +117,7 @@ def read_managed_interleaved_journal(stream,coordinator,rid,*,final_tree_sha256)
             need(value['before_revision']==current,'foreign_revision_chain_starts_after_own_transaction')
             current=value['after_revision']
         need(current==after,'all_and_only_verified_foreign_revision_changes')
-    value=_numeric_journal(report,captures,ordered_paths(stream.ids,rid),target,boundary,candidates)
+    value=_numeric_journal(report,captures,stream.training_paths(rid) if getattr(stream,'r2_ports',False) else ordered_paths(stream.ids,rid),target,boundary,candidates)
     need(used==set(range(1,len(captures)+1)) and set(adoptions)<=used,'all_actual_adoptions_consumed')
     own=next(r for r in ledger['receivers'] if r['receiver_id']==rid)
     need(value['delay_edits']==own['own_delay_edits'],'numeric_journal_edits_match_complete_physical_timeline')

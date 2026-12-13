@@ -40,6 +40,23 @@ def ordered_paths(ids,rid):
         bank='Dendrite'+str(i)+'_1',soma='Soma'+str(i)) for i in range(1,5)]
 
 
+def r2_arbor_identity(receiver,expected_hash):
+    """Compare the Train descriptor to the arbor namespace, leaving native bytes intact."""
+    identity(receiver,4)
+    image=copy.deepcopy(receiver)
+    ports=image['model']['stimulus_ports']
+    bindings=[x for x in image['model']['bindings'] if x['kind']=='stimulus_port']
+    need(len(ports)==len(bindings)==4,'r2_boundary_count')
+    for i,(port,binding) in enumerate(zip(ports,bindings),1):
+        train='axon_R02_p'+str(i)
+        need(port==dict(id=train,type='matrix_binary64') and binding==dict(kind='stimulus_port',
+             source=train,slot='0',target=f'$.Dendrite{i}_1.ExcSynapse1:Input'),'r2_ordered_bank_binding')
+        port['id']=binding['source']='axon_p'+str(i)
+    image['sha256']=digest(image['model'])
+    need(identity(image,4)==expected_hash,'r2_same_receiver_under_declared_rename')
+    return image
+
+
 class TreeHistory:
     """Permit only owned first-three private Delay1 values between windows."""
     def __init__(self,condition):
@@ -199,6 +216,18 @@ class PhysicalTrainStream:
         need(capture_metadata_profile in ('current_P8_full_native_events_v1','legacy_P5_dense_events_only_v1'),
             'explicit_physical_capture_metadata_profile')
         self.capture_profile=capture_metadata_profile
+        self.r2_ports=condition.get('native_attempt_id') in (
+            'p8-traincal679-n15-span25-r02-managed-roundrobin-01',
+            'p8-traincal679-n15-span25-r02-managed-seq-01')
+        self.original_receivers={}
+        if self.r2_ports:
+            need(self.ids==['R01','R02'] and condition['training_binding']['method']=='managed','r2_fixed_pair')
+
+    def training_paths(self,rid):
+        paths=ordered_paths(self.ids,rid)
+        if self.r2_ports and rid=='R02':
+            for p in paths:p['id']='axon_'+p['port']
+        return paths
 
     def consume(self,root,value):
         rid=value['receiver_id'];need(rid in self.ids and value['capture_complete'] is True,'complete_training_capture')
@@ -207,14 +236,18 @@ class PhysicalTrainStream:
             need(native_fields<=set(value),'current_native_source_terminal_and_reason_tables_required')
         else:need(not native_fields.intersection(value) and value['packet_preserved'] is True,
             'explicit_legacy_capture_without_native_event_tables_only_for_preserved_packet')
-        ordinal=len(self.sequence);paths=ordered_paths(self.ids,rid);target=self.targets[self.ids.index(rid)]
+        ordinal=len(self.sequence);paths=self.training_paths(rid);target=self.targets[self.ids.index(rid)]
         self.sequence.append(rid)
         if self.schedule_profile=='current_complete_sessions_v1':
             need(self.sequence==sorted(self.sequence,key=self.ids.index),'complete_receiver_session_order')
         delays=self.tree.observe(value['tree_model_identity'],rid)
         if ordinal==0:need(self.tree.sha==self.initial['tree_sha256'],'initial_tree_fingerprint')
         receiver=value['receiver_model_identity'];rs=identity(receiver,4);expected=self.initial['recipients'][self.ids.index(rid)]
-        need(rs==expected['model_sha256'] and threshold(receiver)[0]==expected['threshold'],'fixed_receiving_bank_and_receiver_physics')
+        if self.r2_ports and rid=='R02':
+            self.original_receivers.setdefault(rid,receiver)
+            need(receiver==self.original_receivers[rid],'r2_original_image_constant')
+            receiver=r2_arbor_identity(receiver,expected['model_sha256'])
+        need(receiver['sha256']==expected['model_sha256'] and threshold(receiver)[0]==expected['threshold'],'fixed_receiving_bank_and_receiver_physics')
         if rid not in self.first_receiver:self.first_receiver[rid]=receiver
         need(receiver==self.first_receiver[rid],'same_full_static_receiver_image')
         combined=value['identity'];need(combined['tree_sha256']==self.tree.sha and combined['receiver_sha256']==rs and
@@ -272,7 +305,7 @@ class ManagedTrainStream(PhysicalTrainStream):
             for c,p in zip(captures,row['presentations']):
                 need(p==dict(trial_id=c['trial'][1],purpose=c['purpose'],capture_complete=True,packet_preserved=c['packet_preserved'],
                     observation_valid=c['valid']),'coordinator_journal_matches_every_actual_probe')
-            result=journal_reading(row['training_at_closed_session'],captures,ordered_paths(self.ids,rid),target)
+            result=journal_reading(row['training_at_closed_session'],captures,self.training_paths(rid),target)
             results.append(dict(receiver_id=rid,**result))
         return dict(complete=True,windows=len(self.sequence),dense_scalars=self.scalars,receiver_outcomes=results,
             terminal_packet_counts=self.terminal_packets,normalization_changes_allowed=False,independent_Test_performed=False)
@@ -287,6 +320,11 @@ def fresh_joint(study,training):
         # owner; report/journal reading already forbids an unobserved final edit.
         need(value['tree_before']==training.tree.latest and value['tree_after']==value['tree_before'],'fresh_joint_same_final_tree')
         if bindings is None:bindings=value['bindings']
+        if getattr(training,'r2_ports',False):
+            second=bindings['receivers'][1]
+            need(second['id']=='R02' and second['receiver']=='Receiver_R02' and second['paths']==[
+                dict(id='axon_p'+str(i),port='R02_p'+str(i),membrane='Dendrite'+str(i)+'_1',
+                     soma='Soma'+str(i),source_endpoint='section_output') for i in range(1,5)],'r2_joint_binding')
         need(value['bindings']==bindings and digest(bindings)==training.initial['bindings_sha256'],'whole_original_bindings')
         checked=read_window(study.root,value['traces'],training.ids,target['original_row']['expected_source_ticks'])
         same_events(checked['source_events'],value['source_events'])
