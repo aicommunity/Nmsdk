@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\synthesis854.py\", line 65, in worker\n    v['structure']=compose(OUT,images,*(s.read(copy(n,'Results.json')) for n in (a,b,c)),rows)\n                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer854-source-01\\report_text854.py\", line 131, in compose\n    for x in rows['managed']:\n             ~~~~^^^^^^^^^^^\nTypeError: list indices must be integers or slices, not str\n",
+  "final_report": false,
+  "finished": true,
+  "models_executed": false
+}

@@ -1,0 +1,80 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/synthesis854.json",
+  "bin_commit": "193039dba91a82279b30d1d66ea1f976e85b0d08",
+  "files": [
+    {
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 6242,
+      "name": "synthesis854.py",
+      "sha256": "9540dfb5f3405fcc49dcc2df7293e659d182a3c40258acf25fe0117f989e0a8d",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer854/synthesis854.py"
+    },
+    {
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "bytes": 2235,
+      "name": "pages854.ps1",
+      "sha256": "fb2b78a30d1f02b140783f3d65b8bb94ff609f7496e428fa829c6c810823e409",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer854/pages854.ps1"
+    },
+    {
+      "bytes": 6272,
+      "name": "report_layout790.py",
+      "sha256": "95088b10cf73c43974369c9ca226f79627b2c285e59a3a0eec6f6885bd79542f",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer790/report_layout790.py"
+    },
+    {
+      "bytes": 40792,
+      "name": "report_text854.py",
+      "sha256": "a18a8c729739373ed1938e0e4ab9f54408c70dce6129781fa8893ec862a75f56",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer854/report_text854.py"
+    }
+  ],
+  "kind": "axone_P8_peer854_source",
+  "root_commit": "1f6aa5612a81dad8f06df7dd826c932971935bf9",
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\synthesis854.py",
+    "bytes": 6242,
+    "sha256": "9540dfb5f3405fcc49dcc2df7293e659d182a3c40258acf25fe0117f989e0a8d"
+  },
+  "schema_version": 1,
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 71802,
+      "sha256": "6bc8e7e076529af8ca9f138c2b3d355da5c02615e1976c849eaa78cc0b4c5e82",
+      "finite_named_files": 7,
+      "descendant_trees": 6,
+      "objects": 15,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 13380,
+      "sha256": "53152a502fb668d1bd717a24ef86e1dac7adcfe72aecd54b9d0d4373076b445e",
+      "finite_named_files": 1,
+      "descendant_trees": 6,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ]
+}
