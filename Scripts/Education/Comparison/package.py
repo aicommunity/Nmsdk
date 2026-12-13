@@ -44,6 +44,33 @@ if (audit/'Neuron-Models-Comparison/MATLAB/Direct/CEUR-Repeat.csv').is_file():
             assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
             z.write(f,r['model'])
         z.writestr('REVISION.txt',files[0]['revision']+'\n')
+if '--frame' in sys.argv:
+    marker=sys.argv.index('--frame')
+    folder=Path(sys.argv[marker+1])
+    del sys.argv[marker:marker+2]
+    frame=audit/'Neuron-Models-Comparison/Results/2015/Frame'
+    with (frame/'Raw.csv').open(encoding='utf-8-sig') as file:entries=list(csv.DictReader(file))
+    with (frame/'Repeat.csv').open(encoding='utf-8-sig') as file:replicas=list(csv.DictReader(file))
+    assert len(entries)==30 and len(replicas)==60
+    # Keep one binary copy of each twice-verified numerical array set.
+    # Include the XML actually sent to both implementations and the time grid.
+    target=base/'N05-UNet'
+    for row in entries:
+        name=row['group']
+        hz=row['Hz']
+        src=folder/name/(hz+'.npz')
+        dst=target/name/hz
+        dst.mkdir(parents=True,exist_ok=False)
+        shutil.copyfile(src,dst.parent/src.name)
+        assert hashlib.sha256((dst.parent/src.name).read_bytes()).hexdigest()==row['archive_sha256']
+        a,b=[r for r in replicas if r['group']==name and r['Hz']==hz]
+        assert a['repeat']=='1' and b['repeat']=='2' and all(a[k]==b[k] for k in a if k!='repeat')
+        for f in ('project.ini','Model_00.xml','Parameters_00.xml','Interface.xml'):
+            buf=(folder/name/(hz+'-1')/f).read_bytes()
+            assert buf==(folder/name/(hz+'-2')/f).read_bytes()
+            if f.endswith('_00.xml'):
+                assert hashlib.sha256(buf).hexdigest()==a['model_sha256' if f.startswith('Model') else 'parameters_sha256']
+            (dst/f).write_bytes(buf)
 if len(sys.argv)>2:
     # Preserve the actual Simulink output, metadata and warnings for both
     # runs. Exclude preferences, caches and copies of the input repository.

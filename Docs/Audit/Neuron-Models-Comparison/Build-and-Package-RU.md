@@ -351,3 +351,20 @@ python "$s/library_first.py" $run
 ~~~
 
 Загруженные файлы и 10 388 сигналов 192 запусков проверяются verify_direct_package.py.
+
+## Длительные записи N05
+
+Для расчёта потребуются свободное место под несжатые файлы регистрации и рабочая копия PulseLib. Порядок запуска из корня Nmsdk приведён для x64 Native Tools Command Prompt с доступным cl и PowerShell. Каталог опытов должен быть новым. При наличии подтверждённых повторов recurrent_frame.py сверяет их с настройками и использует повторно. Для повторения прежних контрольных сумм нужен тот же диагностический исполняемый файл. В C++ расчётах этой серии использована PulseLib 8895a5ace0. Сигналы Simulink считываются из проверенных каталогов Direct.
+
+~~~powershell
+$env:NM_CONSOLE = $research
+$rec = ".lab/repeat-frame"
+python "$s/recurrent_frame.py" $rec
+python "$s/frame_results.py" $rec
+python "$s/frame_states.py" $rec
+cl /nologo /EHsc /std:c++20 /utf-8 /O2 /Fo.lab\ReplayCell.obj /Fe.lab\ReplayCell.exe "$s/ReplayCell.cpp"
+python "$s/replay_cell.py" $rec .lab/ReplayCell.exe
+python "$s/frame_figure.py"
+~~~
+
+В конец списка аргументов package.py передайте `--frame $rec`. В N05-UNet сохраняется один набор численных массивов на два совпавших повтора для каждого из 30 вариантов и четыре файла реально загруженного проекта. Частота в имени файла указана в герцах. Массив tick содержит индекс такта от нуля, время начала такта равно tick / Hz, время конца (tick + 1) / Hz. Ключи соответствуют именам узлов и свойств в UNet. Архив signal-файлов MATLAB проверяется независимо.
