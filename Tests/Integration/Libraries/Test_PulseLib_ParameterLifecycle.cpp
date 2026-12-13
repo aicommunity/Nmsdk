@@ -5,9 +5,54 @@
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseMembrane.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NArticleNeuron.h"
+
 namespace {
 using namespace RDK;
 using namespace NMSDK;
+
+TEST(PulseParameterLifecycle, InvalidReferenceClearsStateAndRecovers) {
+    const auto& env=NmsdkTests::InitEngineForPulseLibTests();
+    NArticleNeuron neuron;
+    neuron.SetStorage(env.storage);
+    neuron.SetEnvironment(env.environment);
+    neuron.Default();
+    neuron.Activity=true;
+    neuron.Nd=1;
+    neuron.SetGlobalTimeStep(8000);
+    neuron.Init();
+    ASSERT_TRUE(neuron.Build());
+    ASSERT_TRUE(neuron.Reset());
+    ASSERT_TRUE(neuron.ConfigurationValid.GetData());
+    ASSERT_GT(neuron.MembraneTau.GetData(),0.);
+    ASSERT_GT(neuron.DendriteTau.GetData(),0.);
+    for(int cycle=0;cycle<2;++cycle) {
+        neuron.Transmitter(0,0)=.7;
+        neuron.Conductance(0,0)=.6;
+        neuron.EventCount=2;
+        neuron.GeneratorPotential=.1;
+        neuron.Ns=0;
+        EXPECT_FALSE(neuron.ConfigurationValid.GetData());
+        EXPECT_FALSE(neuron.Build());
+        EXPECT_FALSE(neuron.Build());
+        EXPECT_FALSE(neuron.Reset());
+        EXPECT_FALSE(neuron.ConfigurationValid.GetData());
+        EXPECT_DOUBLE_EQ(-1.,neuron.Output(0,2));
+        EXPECT_DOUBLE_EQ(0.,neuron.Transmitter(0,0));
+        EXPECT_DOUBLE_EQ(0.,neuron.Conductance(0,0));
+        EXPECT_DOUBLE_EQ(0.,neuron.Channels(0,0));
+        EXPECT_DOUBLE_EQ(0.,neuron.MembraneTau.GetData());
+        EXPECT_DOUBLE_EQ(0.,neuron.DendriteTau.GetData());
+        EXPECT_DOUBLE_EQ(0.,neuron.GeneratorPotential.GetData());
+        EXPECT_EQ(0,neuron.EventCount.GetData());
+        neuron.Ns=2;
+        ASSERT_TRUE(neuron.Build());
+        ASSERT_TRUE(neuron.Reset());
+        EXPECT_TRUE(neuron.ConfigurationValid.GetData());
+        EXPECT_EQ(6,neuron.Channels->GetCols());
+        EXPECT_DOUBLE_EQ(.01,neuron.MembraneTau.GetData());
+    }
+}
 
 struct Coefficients final : NPulseSynapse {
     double release() const { return VSecretionTC; }

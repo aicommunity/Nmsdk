@@ -30,9 +30,9 @@ OutputAmplitude,1,1,выход реле,PulseAmplitude,контрольное у
 EnableSpikeGeneration,1,флаг,T=10 при блокировке,Threshold=2 в подпороговом опыте,Mode 1 принудительно блокирует реле
 IaFTauM,0.01,s,tau_m,TauM,таблица и маска
 IaFCm,250e-12,F,Cm,Cm,таблица и маска
-IaFRestPotential,-0.07,V,E_L,EL,таблица и маска
-IaFResetPotential,-0.1,V,V_reset,VReset,маска
-IaFThreshold,-0.055,V,V_th,"Threshold, SpikeThreshold",маска
+IaFRestPotential,-0.07,1,E_L,EL,таблица и маска
+IaFResetPotential,-0.1,1,V_reset,VReset,маска
+IaFThreshold,-0.055,1,V_th,"Threshold, SpikeThreshold",маска
 IaFRestCurrent,0,A,смещение,нулевой вход,контрольное условие
 IntegrationMethod,0,код,Solver,Эйлер,управление опытом
 LocateEvents,1,флаг,переходы через ноль,проверка в конце такта,управление опытом
