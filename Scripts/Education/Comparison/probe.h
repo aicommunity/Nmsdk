@@ -12,6 +12,7 @@
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannelCommon.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseSynapse.h"
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseSynChannel.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseLTZone.h"
 
 namespace education {
@@ -446,6 +447,7 @@ inline int resetOutputs(std::ostream &out,int hz) {
 }
 
 #include "synapse_timing.inc"
+#include "channel_timing.inc"
 
 inline int probe(const char *file,int hz) {
     if(hz<1 || hz>32000) return 11;
@@ -454,6 +456,7 @@ inline int probe(const char *file,int hz) {
     out<<std::setprecision(17);
     if(std::getenv("NMSDK_EDUCATION_CABLE")) return cableOrder(out);
     if(std::getenv("NMSDK_EDUCATION_PAC")) return pacParameters(out);
+    if(auto mode=std::getenv("NMSDK_EDUCATION_SYNCHANNEL")) return channelTiming(out,mode);
     if(auto mode=std::getenv("NMSDK_EDUCATION_TIMING")) return synapseTiming(out,mode);
     if(std::getenv("NMSDK_EDUCATION_REST")) return resetOutputs(out,hz);
     if(std::getenv("NMSDK_EDUCATION_EVENTS")) {

@@ -610,3 +610,44 @@ python "$sc/replay_legacy.py" .lab/timing-study/old
 ~~~
 
 В архиве с длинными рядами N05 подкаталоги из Series.zip размещаются в .lab/profile-long. Для анализа истории временных коэффициентов используется изолированное хранилище истории, описанное выше. При упаковке дополнения вызовите `python "$sc/timing_package.py" "$dest" "$full"`, где $full указывает на комплект N05-FullProfile и $dest задаёт новый каталог рядом с ним. В рабочей версии PulseLib изменён только NPulseSynapse.cpp. Диагностическая вставка доступна лишь при включённой опции NMSDK_EDUCATION_TEST. Установщик не формировался.
+
+## Совмещённые каналы PulseLib
+
+См. [разбор вариантов](../Branch-History/Channels-RU.md). В PulseLib a68a17efe0 изменены Core/NPulseSynChannel.h и .cpp. Нужна полная пересборка потребителей заголовка. В Bin 97f3397a5d изменены девять описаний ClDesc/PulseLibrary/ru-RU. Для рабочих программ диагностическая опция отключена. В корневом репозитории сохраняются исходники экспериментов, отчёт и версии модулей. Установщик не создаётся.
+
+Для воспроизведения нужны две изолированные копии исходников с одинаковым набором инструментов. Для Current, Source, Reset, Parallel используйте в первой копии дерево PulseLib 820a912298 из git archive вместе с его заголовками, остальное из текущего исследования. Для Final во второй копии используйте опубликованные версии. Не смешивайте объекты от разных заголовков. Скрипт channel_study.py читает базовый файл из локального Git PulseLib второй копии. Скопируйте четыре сгенерированных каталога .lab/channel-study в первую копию. Подготовьте пустые каталоги под результаты. В командах ниже $sc задаёт Scripts/Education/Comparison. В $tools сохраните копии собранных консолей с указанными именами рядом с зависимостями в частном каталоге Bin/Platform/Win.
+
+~~~powershell
+# Вторая копия
+python "$sc/channel_study.py"
+# Первая копия после переноса сгенерированных исходников
+foreach ($case in 'Current','Source','Reset','Parallel') {
+  $env:CHANNEL_CASE=$case
+  cmake -S . -B .lab/b -DNMSDK_EDUCATION_TEST=ON "-DCMAKE_PROJECT_INCLUDE=$pwd/$sc/channel_study.cmake"
+  cmake --build .lab/b -j 3 --target NeuroModelerConsole
+  Copy-Item .lab/b/runtime/Release/NeuroModelerConsole.exe "$tools/Channel${case}NeuroModelerConsole.exe"
+}
+# Вторая копия
+cmake -S . -B .lab/b -DNMSDK_EDUCATION_TEST=ON -UCMAKE_PROJECT_INCLUDE
+cmake --build .lab/b -j 2 --target NeuroModelerConsole NeuroModeler
+Copy-Item .lab/b/runtime/Release/NeuroModelerConsole.exe "$tools/ChannelFinalNeuroModelerConsole.exe"
+cmake -S . -B .lab/b -DNMSDK_EDUCATION_TEST=OFF -UCMAKE_PROJECT_INCLUDE
+cmake --build .lab/b -j 2 --target Test_UProperty_DirectUpdateVisibility Test_MatrixNodeTextFormat NeuroModelerConsole NeuroModeler
+# $production указывает на копию обычной консоли с зависимостями
+$lab='.lab/channel-study'
+foreach ($case in 'Current','Source','Reset','Parallel','Final') {
+  python "$sc/channel_timing.py" $case "$tools/Channel${case}NeuroModelerConsole.exe" "$lab/runs"
+}
+python "$sc/channel_reload.py" "$tools/ChannelFinalNeuroModelerConsole.exe" $production "$lab/reload"
+python "$sc/channel_history.py"
+python "$sc/channel_results.py"
+python "$sc/channel_projects.py" "$lab/networks" 400
+python "$sc/channel_projects.py" "$lab/stimulus" 400 --stimulus
+python "$sc/channel_order.py"
+$env:NM_CONSOLE=$production
+python "$sc/replay_legacy.py" "$lab/old"
+~~~
+
+В скриптах сетей $tools соответствует .lab/diagnostics/Bin/Platform/Win. Для channel_history.py нужно хранилище PulseLib из исследования истории и таблица Reset-Coverage.csv. Дополнение формируется командой `python "$sc/channel_package.py" "$dest" "$prior"` из чистых рабочих деревьев после фиксации версий. В $prior указывается комплект Synapse-Timing, в $dest новый каталог рядом. Журналы двух наборов тестов сохраняются в $lab под именами целей с расширением .log.
+
+Для демонстрации сохраните графическую программу диагностической сборки в $tools/ChannelFinalNeuroModeler.exe до перехода к обычной сборке. Для channel_gui.py обычная консоль находится в .lab/production/Bin/Platform/Win/ChannelFinalNeuroModelerConsole.exe. До создания комплекта выполните `python "$sc/channel_gui.py" "$lab/gui1"`. В нём сохраняется исследовательская копия проекта. [Схема](Screenshots/Channels-scheme1.png), [окно](Screenshots/Channels-window.png) и [графики](Screenshots/Channels-watch.png) получены после сохранения и повторной загрузки.
