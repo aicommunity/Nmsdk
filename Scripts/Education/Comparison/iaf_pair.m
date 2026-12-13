@@ -1,4 +1,6 @@
-function iaf_pair(snapshot,dest,maxStep)
+function iaf_pair(snapshot,dest,maxStep,skipFirst)
+if nargin<4, skipFirst=false; end
+validateattributes(skipFirst,{'logical'},{'scalar'});
 if nargin<3, maxStep=0.001; end
 validateattributes(maxStep,{'double'},{'scalar','positive','finite'});
 % Run in a new MATLAB batch session on an isolated copy.
@@ -9,8 +11,15 @@ assert(bdIsLoaded('NeuroModelerLibrary'));
 load_system(fullfile(snapshot,'Experiments','Neuroinfo21Msk','Experiment_for_article.slx'));
 name=paper2022('Experiment_for_article');
 set_param([name '/Stimulus'],'Period','200');
+signals={'Stimulus','IaF'};
+if nargin>=4
+    signals{end+1}='Synapse';
+end
+if skipFirst
+    set_param([name '/Stimulus'],'PhaseDelay','300');
+end
 set_param(name,'StopTime','0.4','Solver','ode45','MaxStep',sprintf('%.17g',maxStep));
-for b={'Stimulus','IaF'}
+for b=signals
     key=b{1};
     add_block('simulink/Sinks/To Workspace',[name '/Record' key], ...
         'VariableName',['record' key],'SaveFormat','Timeseries','MaxDataPoints','inf');
@@ -27,7 +36,7 @@ end
 fclose(fid);
 for j=1:2
     result=sim(name,'ReturnWorkspaceOutputs','on');
-    for b={'Stimulus','IaF'}
+    for b=signals
         key=b{1};
         ts=result.get(['record' key]);
         a=[ts.Time(:),ts.Data(:)];
