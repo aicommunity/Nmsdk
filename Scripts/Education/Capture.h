@@ -1,6 +1,7 @@
 #pragma once
 // Test-only adapter for isolated copies of projects. Never part of a default build.
 #include "UModernDiagramWidget.h"
+#include "EditorCapture.h"
 #include <QTabWidget>
 #include <QTextBrowser>
 #include <QTextBlock>
@@ -25,6 +26,10 @@ void capture(Application &application, QWidget &window) {
         RDK::UIVisualControllerStorage::UpdateInterface(true);
         if (save && !application.SaveProject()) {
             QApplication::exit(12);
+            return;
+        }
+        if (qEnvironmentVariableIsSet("NMSDK_EDUCATION_EDITOR")) {
+            QTimer::singleShot(400, &window, [path]() { QApplication::exit(editorCheck(path)); });
             return;
         }
         if (qEnvironmentVariableIsSet("NMSDK_EDUCATION_DESCRIPTION")) {
