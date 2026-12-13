@@ -109,7 +109,8 @@ for key in ('aaa8b9e159','5423fc3207','a81073c4af'):
     check(key,'Order-History','revision',f'0d5f11094 {key} 50e3814 407c2d6b57',
           'disabled mode ns nd lt order replaced iteration',1728,passed)
 
-register('b0a31b889c','review','Alternative-Fixes.csv')
+check('b0a31b889c','Numeric-Tags','revision','f0d6078d0a 1812624ff7 29a574885d f78abae3af49',
+      'file stage',30,passed)
 
 assert len(index)==len(decisions)==44
 assert set(index)=={r['commit'] for r in decisions}=={r['commit'] for r in sources}
