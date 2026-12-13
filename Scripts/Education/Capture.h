@@ -2,6 +2,9 @@
 // Test-only adapter for isolated copies of projects. Never part of a default build.
 #include "UModernDiagramWidget.h"
 #include <QTabWidget>
+#include <QTextBrowser>
+#include <QTextBlock>
+#include <QFile>
 
 namespace EducationTest {
 template<typename Application>
@@ -22,6 +25,32 @@ void capture(Application &application, QWidget &window) {
         RDK::UIVisualControllerStorage::UpdateInterface(true);
         if (save && !application.SaveProject()) {
             QApplication::exit(12);
+            return;
+        }
+        if (qEnvironmentVariableIsSet("NMSDK_EDUCATION_DESCRIPTION")) {
+            for (auto *widget : QApplication::allWidgets()) {
+                if (widget->metaObject()->indexOfSlot("actionProjectDescription()") < 0) continue;
+                if (QMetaObject::invokeMethod(widget, "actionProjectDescription", Qt::DirectConnection)) break;
+            }
+            QTimer::singleShot(400, &window, [path]() {
+                QDir out(path);
+                for (auto *widget : QApplication::allWidgets()) {
+                    if (widget->accessibleName() != "UProjectDescriptionWindow" || !widget->isVisible()) continue;
+                    auto *view = widget->findChild<QTextBrowser*>();
+                    if (!view || !view->isVisible()) continue;
+                    QFile file(out.filePath("description.txt"));
+                    if (!file.open(QIODevice::WriteOnly)) break;
+                    file.write(view->toPlainText().toUtf8());
+                    for (auto b = view->document()->begin(); b.isValid(); b = b.next())
+                        for (auto f = b.begin(); !f.atEnd(); ++f) {
+                            const auto href = f.fragment().charFormat().anchorHref();
+                            if (!href.isEmpty()) file.write("\n" + href.toUtf8());
+                        }
+                    QApplication::exit(widget->grab().save(out.filePath("description.png")) ? 0 : 14);
+                    return;
+                }
+                QApplication::exit(15);
+            });
             return;
         }
         for (auto *diagram : window.findChildren<UModernDiagramWidget*>())
