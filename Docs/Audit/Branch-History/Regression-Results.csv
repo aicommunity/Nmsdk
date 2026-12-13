@@ -373,3 +373,5 @@ LiveControl,5b8285f777,Pause before worker enters Calculate,fail,One unwanted st
 LiveControl,ec9047ebd7,Two-channel project,pass,39 of 39 checks with production Rdk and instrumented callbacks
 LiveControl,ec9047ebd7,Delayed callback,pass,Three real timeouts and three matching project warnings
 Rdk,ec9047ebd7,Release regression,pass,28 tests in six executables including matrix XML and logging
+AsymRm,780ffc7fee + 109c415d70,9 registrations x 4 variants x 4 phases x 19 properties,pass,2736 records repeated twice. See Asym-Instances.csv
+AsymRm,109c415d70,NPulseChannel constant G across 113 grids,pass,567899 samples vs explicit Euler within 1.76e-14. Continuous response errors in Asym-Response.csv
