@@ -55,7 +55,7 @@ def report(before,after,old_order,new_order,parallel):
         if tag=='final':assert all(r['match']=='1' for r in observed)
         for r in observed:order.append([tag,*r.values(),(d/'verified').read_text()])
     assert [r[1:-1] for r in order if r[0]=='prior']==[r[1:-1] for r in order if r[0]=='parallel']
-    write('Cable-Inputs','project node mode independent Rm Ri Cm length dx field first_prior last_prior first_final grids_prior grids_final errors_prior errors_final status',indices)
+    write('Cable-Inputs','project node mode independent Rm Ri Cm dx length field first_prior last_prior first_final grids_prior grids_final errors_prior errors_final status',indices)
     write('Cable-Grid','project version sequence node valid Hz mode diameter resistance Ri Rm Cm length dx dt space_ratio time_ratio exe_sha256',calls)
     write('Cable-Setters','project version sequence node setter argument previous_mode previous_diameter previous_resistance previous_Rm',prop)
     write('Cable-Saves','project file identical_bytes sha256',files)
