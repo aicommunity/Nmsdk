@@ -1,0 +1,69 @@
+﻿version,revision,case,token,code,value,pass,harness_sha256
+base,939a35b4ad,dot,0.01,0,0.01,True,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,comma,"0,01",0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,exponent,1e-2,0,0.01,True,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,positive,"+1,0e-2",0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,space, 0.01 ,0,0.01,True,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,negative,-1,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,zero,0,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,empty,,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,unit,0.01s,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,nan,nan,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,inf,inf,0,inf,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,overflow,1e999,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,underflow,1e-999,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,mix,"0,0.1",0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,two,1 2,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,sign,++1,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+base,939a35b4ad,incomplete,0.01e,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+parallel,c7d2b19b26,dot,0.01,0,0.01,True,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,comma,"0,01",0,0,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,exponent,1e-2,0,0.01,True,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,positive,"+1,0e-2",0,1,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,space, 0.01 ,0,0.01,True,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,negative,-1,0,-1,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,zero,0,0,0,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,empty,,9000004,,True,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,unit,0.01s,0,0.01,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,nan,nan,0,nan,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,inf,inf,0,inf,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,overflow,1e999,9000004,,True,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,underflow,1e-999,9000004,,True,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,mix,"0,0.1",0,0,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,two,1 2,0,1,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,sign,++1,9000004,,True,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+parallel,c7d2b19b26,incomplete,0.01e,0,0.01,False,9421fde8547585c55e9c20abfad6b0d3a18aca9b63ed46e034ba7333418f02ca
+current,ce6b28feb2,dot,0.01,0,0.01,True,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,comma,"0,01",0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,exponent,1e-2,0,0.01,True,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,positive,"+1,0e-2",0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,space, 0.01 ,0,0.01,True,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,negative,-1,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,zero,0,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,empty,,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,unit,0.01s,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,nan,nan,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,inf,inf,0,inf,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,overflow,1e999,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,underflow,1e-999,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,mix,"0,0.1",0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,two,1 2,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,sign,++1,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+current,ce6b28feb2,incomplete,0.01e,0,0,False,cb2f2052f4911897912a49be6c7d058f41cd2b6e392fd3c5928d0c37b47766a4
+selected,working,dot,0.01,0,0.01,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,comma,"0,01",0,0.01,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,exponent,1e-2,0,0.01,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,positive,"+1,0e-2",0,0.01,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,space, 0.01 ,0,0.01,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,negative,-1,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,zero,0,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,empty,,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,unit,0.01s,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,nan,nan,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,inf,inf,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,overflow,1e999,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,underflow,1e-999,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,mix,"0,0.1",2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,two,1 2,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,sign,++1,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d
+selected,working,incomplete,0.01e,2,,True,6fe0ddb403dc538aa4311fcfb7874cc2b9f3ffee1eb85a74ac9d0ed073af0e7d

@@ -38,7 +38,7 @@ def prepare(project, controls, folder):
         save(folder/name, tree)
 
 
-def run(exe, base):
+def run(exe, base, report='Editor-Replay'):
     require(not base.exists(), base)
     binary = hashlib.sha256(exe.read_bytes()).hexdigest()
     controls = defaultdict(list)
@@ -63,7 +63,7 @@ def run(exe, base):
         print(project, len(group), flush=True)
     require(len(controls)==29 and len(results)==155 and sum(r[2] for r in results)==1615534, 'coverage')
     require(binary == hashlib.sha256(exe.read_bytes()).hexdigest(), exe)
-    write('Editor-Replay', 'project signal samples columns shared_sha256 console_sha256', results)
+    write(report, 'project signal samples columns shared_sha256 console_sha256', results)
 
 
 if __name__ == '__main__':

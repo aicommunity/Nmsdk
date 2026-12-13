@@ -18,6 +18,7 @@
 #include "ClDescGenerator.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 #include "../../../Rdk/Core/Application/UAppCore.h"
+#include "../../../Rdk/Core/Utilities/USupport.h"
 // Use base RDK classes without Qt dependencies for console build
 #include "../../../Rdk/Core/Application/UEngineControl.h"
 #include "../../../Rdk/Core/Application/UServerTransportTcp.h"
@@ -57,7 +58,7 @@ int main(int argc, char* argv[])
  const QCommandLineOption startCalcOption(QStringList() << "s" << "start-calc",
                                           "Start calculations immediately after launch.");
  const QCommandLineOption calcTimeOption(QStringList() << "t" << "calc-time",
-                                         "Calculation time interval in seconds.",
+                                         "Positive calculation time in seconds (decimal point or comma).",
                                          "seconds");
 const QCommandLineOption exitAfterOption(QStringList() << "x" << "exit-after-calc",
                                          "Exit application after calculations finish.");
@@ -118,7 +119,10 @@ parser.addOption(checkConfigOption);
   for(int i=1; i<original.size(); ++i)
   {
    const QString token = original[i];
-   if(token == "--config" || token == "-c" ||
+   // Qt has already consumed the value in these single-token forms.
+  if(token.startsWith("--calc-time=") || (token.startsWith("-t") && token.size() > 2))
+   continue;
+  if(token == "--config" || token == "-c" ||
       token == "--start-calc" || token == "-s" ||
       token == "--calc-time" || token == "-t" ||
       token == "--exit-after-calc" || token == "-x" ||
@@ -155,10 +159,12 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
  double cliCalcTimeSec = 0.0;
  if(parser.isSet(calcTimeOption))
  {
-  bool ok=false;
-  const double parsed = parser.value(calcTimeOption).toDouble(&ok);
-  if(ok && parsed > 0.0)
-   cliCalcTimeSec = parsed;
+  if(!RDK::ParseXmlNumber(parser.value(calcTimeOption).toStdString(), cliCalcTimeSec) ||
+     cliCalcTimeSec <= 0.0)
+  {
+   std::cerr << "Invalid --calc-time: expected a finite positive interval in seconds." << std::endl;
+   return 2;
+  }
  }
 
  RDK::UAppCore<RDK::UApplication, RDK::UEngineControl, RDK::UProject, RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal, RDK::URpcDecoderCommon, RDK::UServerTransportTcp, RDK::UProjectDeployer> AppCore;
