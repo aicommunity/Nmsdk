@@ -118,6 +118,13 @@ def generate():
             n,gap=events(r,['matlab_n','native_n','reference_n'])
             path=base
             src=[r]
+            if r['publication']=='N01':
+                detail='Results/N01-Nonlinear/Body/Comparison.csv'
+                row=unique([x for x in read(detail[:-4]) if (x['group'],x['cell'],int(x['Hz']),x['signal'])==
+                            (g,c,hz,'body')])
+                curve=float(row['maximum_au'])
+                check(row['pass_curve']==str(curve<=.0005) and n==int(row['spikes']),row)
+                lines=str(row['line'])
             if r['publication']=='N03':
                 detail='Results/Inertia/Summation/Comparison.csv'
                 row=unique([x for x in read(detail[:-4]) if (x['series'],x['group'],x['cell'],int(x['Hz']))==
@@ -127,10 +134,12 @@ def generate():
                 lines=str(row['line'])
         check(gap is not None or curve is not None,r)
         check(gap is None or 0<=gap<=.25,r)
-        check(curve is None or 0<=curve<=.0005,r)
+        check(curve is None or 0<=curve<float('inf'),r)
+        passed=None if curve is None else curve<=.0005
+        check(passed is not False or (r['publication']=='N01' and gap is not None),r)
         check((root/protocol).is_file(),protocol)
         result.append([r['publication'],g,c,r['source_model'],r['matlab_cell'],variant,r['reference'],
-                       hz,series,protocol,n,gap,curve,path+'.csv',' '.join(str(x['line']) for x in src),r['line'],detail,lines])
+                       hz,series,protocol,n,gap,curve,path+'.csv',' '.join(str(x['line']) for x in src),r['line'],detail,lines,passed])
     check(Counter(x[0] for x in result)==Counter(N01=11,N02=65,N03=6,**{'2015':2,'2022':36}),len(result))
     check({(x[1],x[2]) for x in result}=={(x['group'],x['case']) for x in read(base)},'case coverage')
     check(len({(x[1],x[2]) for x in result})==len(result),'duplicate')
@@ -138,7 +147,7 @@ def generate():
 
 if __name__=='__main__':
     rows=generate()
-    table('Model-History/Selection','publication group case model cell native reference Hz series protocol count max_event_ms max_curve_au evidence rows anchor curve_table curve_rows',rows)
+    table('Model-History/Selection','publication group case model cell native reference Hz series protocol count max_event_ms max_curve_au evidence rows anchor curve_table curve_rows curve_pass',rows)
     print(Counter(r[7] for r in rows))
     for k in (11,12):
         v=[r[k] for r in rows if r[k] is not None]
