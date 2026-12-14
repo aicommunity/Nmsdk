@@ -105,20 +105,60 @@ def copies(source, dest):
             shutil.copyfile(p, dest / p.name)
     return dest
 
+def bind_inputs(src, dest, create):
+    """Relocate archived NFileGenerator inputs only. Keep the saved model intact."""
+    import re
+    from xml.sax.saxutils import escape
+    files = sorted(p.name for p in src.glob('*.ini') if p.name != 'project.ini')
+    if not files:
+        return files
+    allowed = {'ReturnLevel.ini', 'ReturnTimes.ini', 'LongLevel.ini',
+               'LongTimes.ini', 'SixLevel.ini', 'SixTimes.ini'}
+    assert set(files) <= allowed
+    for name in files:
+        assert sha(src/name) == sha(dest/name)
+    for xml in ('Model_00.xml', 'Parameters_00.xml'):
+        raw = (src/xml).read_bytes()
+        for name in files:
+            pattern = rb'(<FileName\b[^>]*>)[^<]*[/\\]' + re.escape(name.encode()) + rb'(</FileName>)'
+            path = escape((dest/name).as_posix()).encode('cp1251')
+            raw, count = re.subn(pattern, lambda m: m[1]+path+m[2], raw)
+            assert count == 1, (src, xml, name)
+        if create:
+            (dest/xml).write_bytes(raw)
+        assert raw == (dest/xml).read_bytes()
+    return files
+
+def check_inputs(before, after, files):
+    if not files:
+        return
+    with before.open('rb') as prior, after.open('rb') as current:
+        header = prior.readline()
+        assert header == current.readline()
+        names = {Path(f).stem+'.Output' for f in files}
+        n = len(names)
+        assert set(header.decode().strip().split('\t')[-n:]) == names
+        for i, (x, y) in enumerate(zip(prior, current, strict=True)):
+            assert x.rsplit(b'\t',n)[-n:] == y.rsplit(b'\t',n)[-n:], (before, i)
+
 def series(exe, src, dest):
-    """Replay the recorded XML and all input waveforms without XML rewriting."""
+    """Replay the recorded XML using private copies of the input waveforms."""
     old = src / 'trace.tsv'
     with old.open('rb') as f:
         n = sum(block.count(b'\n') for block in iter(lambda: f.read(1024**2), b'')) - 1
     assert n > 0
     trace = dest / 'trace.tsv'
     log = dest / 'console.log'
-    if not (dest / 'manifest.json').exists():
+    create = not (dest / 'manifest.json').exists()
+    if create:
         copies(src, dest)
+    files = bind_inputs(src, dest, create)
+    if create:
         execute(exe, dest, [], log, dict(os.environ, NMSDK_EDUCATION_STEPS=str(n),
                                         NMSDK_EDUCATION_TRACE=str(trace)))
         (dest / 'manifest.json').write_text(json.dumps([sha(exe), sha(trace)]))
     assert json.loads((dest / 'manifest.json').read_bytes()) == [sha(exe), sha(trace)]
+    check_inputs(old, trace, files)
     return trace, n
 
 def verify_trial(src, group, hz, archived):
