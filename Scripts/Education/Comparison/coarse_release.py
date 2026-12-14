@@ -3,6 +3,7 @@ from coarse_gui import inspect,samples,execute,Path,shutil,digest,out,table,pref
 import json
 
 if __name__=='__main__':
+    if len(sys.argv)==5:prefix=sys.argv[4]
     base=Path(sys.argv[1]).resolve()
     base.mkdir()
     for k in ('ClDesc','RTlibs','Styles','Platform/Win'):

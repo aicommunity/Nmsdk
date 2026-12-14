@@ -78,6 +78,39 @@ class TestTable2022(unittest.TestCase):
         for r in resets:
             self.assertLess(float(r['reconstruction_au']),1e-12)
 
+    def test_continuous_reset(self):
+        from table2022_reset import folder,rates
+        logs=rows(folder/'Runs.csv')
+        self.assertEqual(len(logs),14)
+        for hz in rates:
+            with np.load(folder/f'{hz}.npz') as raw:
+                data=dict(raw)
+            records=[r for r in logs if int(r['Hz'])==hz]
+            self.assertEqual([r['trial'] for r in records],['1','2'])
+            self.assertEqual({r['sha256'] for r in records},{digest(data)})
+            for tag,count in [('C2',1),('C3',3)]:
+                prefix='M'+tag+'_IaF.'
+                state=data[prefix+'Soma1.ExcChannel.ResetEvents']
+                self.assertEqual(state.shape,(hz//5,4))
+                self.assertTrue(np.array_equal(state[:,3],data[prefix+'LTZone.OutputPotential'][:,0]))
+                self.assertEqual(sum(state[:,2]),count)
+                times=state[state[:,2]>0,0]
+                self.assertTrue(np.all((times>=0)&(times<=1/hz)))
+        records=rows(folder/'Pairs.csv')
+        self.assertEqual(len(records),84)
+        for r in records:
+            if r['left'] in ['MATLAB','Article'] and r['right']=='Continuous':
+                if r['profile']=='C3' and r['Hz']=='2000':
+                    self.assertEqual(r['waveform_pass'],'False')
+                else:
+                    self.assertEqual(r['waveform_pass'], 'True')
+                    self.assertEqual(r['response_pass'], 'True')
+        self.assertEqual(len(rows(folder/'Legacy.csv')),36)
+        self.assertEqual(len(rows(folder/'Reload.csv')),24)
+        release=rows(folder/'Release-Signals.csv')
+        self.assertEqual(len(release),4)
+        self.assertTrue(all(float(r['max_difference'])==0 for r in release))
+
     def test_reload(self):
         records=rows(dest/'Reload.csv')
         self.assertEqual(len(records),2220)
