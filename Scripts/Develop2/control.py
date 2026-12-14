@@ -72,7 +72,9 @@ def main(work, ordinary, control):
         interval = b'<ProjectAutoSaveModelTimeInterval>1</ProjectAutoSaveModelTimeInterval>'
         assert ini.read_bytes().count(tag)==1
         ini.write_bytes(ini.read_bytes().replace(tag,interval+tag))
-        execute(ordinary,folder,['-s','-t','1.1','-x']+(['-S'] if save else []),folder/'console.log')
+        # End at exactly tick 2000. A longer run could legitimately save at
+        # two different instants (the first interval and the final tick).
+        execute(ordinary,folder,['-s','-t','0.9999','-x']+(['-S'] if save else []),folder/'console.log')
         assert interval in ini.read_bytes()
         messages = (folder/'console.log').read_bytes()
         assert b'auto-save failed' not in messages and b'save-project failed' not in messages
