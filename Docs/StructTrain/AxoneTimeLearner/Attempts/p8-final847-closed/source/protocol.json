@@ -1,0 +1,32 @@
+{
+  "kind": "axone_P8_full_frozen_Evaluation_reader200",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "limits": {
+    "memory_bytes": 4294967296,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 216000
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "new_claims_allowed": false,
+  "new_tickets_allowed": false,
+  "maximum_wait_seconds": 172800,
+  "binding_workspace": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/frozen-evaluation-bindings-v1/evaluation616-span200.json",
+  "selected_frozen_binding": {
+    "kind": "axone_P8_single_started_frozen_binding_authority",
+    "schema_version": 1,
+    "span_ms": 200,
+    "admission_record": {
+      "bytes": 8814,
+      "sha256": "a74c946f2bda7cc599a9aca9e4537b4bce5d521bfc497ee46b0c0a11e0b5d1b4"
+    },
+    "binding_record": {
+      "bytes": 22944,
+      "sha256": "3e701f542115903b38609406b3c1d010a20b85f0dcce530e65e297cd5b216073"
+    }
+  },
+  "allowed_publication_roots": [
+    "147d9eeed7407cdd5ddfee285ca0aa594ab89639"
+  ]
+}
