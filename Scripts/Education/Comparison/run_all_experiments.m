@@ -20,6 +20,8 @@ if nargin==0
     run_all_experiments([],fullfile(base,'n02tol'),'N02 .*/(FFCharacteristic|LongDendriteCells)','^A_tol$',0);
     run_all_experiments([],fullfile(base,'n02special'),'N02 .*/(ChemicalVersusElectricSynapse|OscillationSystem|PacemakerCells|PotentialDependentChannels)','^A_tol$',0);
     export_runs(fullfile(base,'n02special'));
+    run_all_experiments([],fullfile(base,'linked9'),'N02 .*/(ChemicalVersusElectricSynapse|OscillationSystem).mdl','^A_tol$',0,false,'1e-9');
+    export_runs(fullfile(base,'linked9'));
     run_all_experiments([],fullfile(base,'n03tol'),'N03 ','_tol$',0);
     run_all_experiments([],fullfile(base,'n05tol'),'MN_Renshow_system','_tol$',0);
     earlier=fullfile(sdk,'.lab','NeuroMatlab2015');

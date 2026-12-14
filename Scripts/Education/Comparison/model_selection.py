@@ -82,6 +82,21 @@ def generate():
             n,gap,curve,src,variant=table_case(match(path),match(paper+'/Measurements'),c=='IaF')
             series='C2'
             protocol='Experiments/Table2022.json'
+        elif g in ('Electric','Pairs'):
+            paired=g=='Pairs'
+            hz=128000 if paired else 64000
+            folder='Results/LinkedCurves/Grid/'
+            protocol=folder+('Edges.json' if paired else 'Electric.json')
+            path=folder+('Edges' if paired else 'Comparison')
+            row=unique([x for x in read(path) if (x['group'],x['cell'],int(x['Hz']),x['e'])==(g,c,hz,'7')])
+            n,gap=int(row['count']),float(row['event_ms'])
+            curve=max(float(row[k]) for k in ('MP','MA','PA'))
+            check(row['pass_curve']==row['pass_time']=='True' and float(row['frequency_pct'])<=1 and
+                  curve==float(row['maximum_au']) and n==int(r['matlab_n']),row)
+            if paired:
+                variant='NSPNeuronBio + NPulseSynapseEdges + NPulseLTZoneProfile'
+                r=dict(r,reference='N02PairTiming cuts (Article2022)')
+            src=[row]
         elif g in ('PaceDepth','PaceSize','Y2021T200K2'):
             path='Results/BodySeries/Comparison'
             if g=='Y2021T200K2':

@@ -9,8 +9,8 @@ class SelectionTest(unittest.TestCase):
                          [list(r.values())[:-1] for r in actual])
         self.assertEqual(sum(r[11] is not None for r in rows),82)
         self.assertEqual(sum(r[12] is not None for r in rows),120)
-        self.assertEqual(sum(r[-1] is True for r in rows),104)
-        self.assertEqual(sum(r[11] is not None and r[-1] for r in rows),66)
+        self.assertEqual(sum(r[-1] is True for r in rows),109)
+        self.assertEqual(sum(r[11] is not None and r[-1] for r in rows),71)
         pace=[r for r in rows if r[1].startswith('Pace')]
         self.assertEqual(len(pace),9)
         self.assertTrue(all(r[7]==32000 and r[8]=='013-A_tol-0' and r[-1] for r in pace))
@@ -18,10 +18,14 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual({r[2]:r[10] for r in pair},{'Motor':734,'Renshaw':2208})
         self.assertTrue(all(r[7]==32000 and r[8]=='016-B_50_long-0-tol9' and r[-1] for r in pair))
         failed=[r for r in rows if r[-1] is False]
-        self.assertEqual(len(failed),16)
+        self.assertEqual(len(failed),11)
         self.assertTrue(all(r[12]>.0005 and r[11]<=.25 for r in failed))
         self.assertEqual(sum(r[0]=='N01' for r in failed),11)
-        self.assertEqual({r[2] for r in failed if r[0]=='N02'},{'Receiver','SixA','SixB','LongA','LongB'})
+        for group,hz in [('Electric',64000),('Pairs',128000)]:
+            linked=[r for r in rows if r[1]==group]
+            self.assertEqual(len(linked),4)
+            self.assertTrue(all(r[7]==hz and r[-1] and r[11]<=.25 for r in linked))
+            self.assertTrue(all(('Article2022' in r[6])==(group=='Pairs') for r in linked))
         size=[r for r in rows if r[1].startswith('SizeD')]
         self.assertEqual(len(size),20)
         self.assertEqual(sum(r[10] for r in size),93)
