@@ -8,7 +8,12 @@ if(NOT _git_executable OR NOT EXISTS "${_git_executable}")
   find_program(_git_executable NAMES git git.exe)
 endif()
 
-if(_git_executable)
+if(DEFINED ENV{NMSDK_RELEASE_VERSION})
+  set(_version "$ENV{NMSDK_RELEASE_VERSION}")
+  if(NOT _version MATCHES "^[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+$")
+    message(FATAL_ERROR "Invalid NMSDK_RELEASE_VERSION")
+  endif()
+elseif(_git_executable)
   execute_process(
     COMMAND "${_git_executable}" describe --tags --always
     WORKING_DIRECTORY "${SOURCE_DIR}"

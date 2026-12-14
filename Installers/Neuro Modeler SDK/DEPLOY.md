@@ -31,3 +31,24 @@
 Для presets win-vs2019-*-localqt dependencies vcpkg (curl, boost, glog и т.д.) are built с **triplet x64-windows-v142** (tool VS2019, v142), так what все DLL в `Bin\Platform\Win` use one и тот же CRT (v142), как и Qt из C:\Qt.
 
 ---
+
+## NeuroModeler 1.2.3.0 x64
+
+Для выпуска использован комплект Release MSVC 14.52 с Qt и зависимостями из исследовательской сборки. Сборка выполняется при NMSDK_EDUCATION_TEST=OFF и NMSDK_RELEASE_VERSION=1.2.3.0 в окружении процесса. После создания тега явное указание версии не нужно.
+
+В PowerShell из каталога установщика укажите в $runtime каталог Release после развёртывания Qt, в $crt каталог Microsoft.VC145.CRT x64, в $stage полный путь к новому каталогу.
+
+```powershell
+python stage_release.py $runtime $crt $stage
+if ($LASTEXITCODE) { throw 'Staging failed' }
+$check = (Resolve-Path verify_release.py).Path
+Push-Location $stage
+try {
+    $proc = Start-Process 'C:\Program Files (x86)\Actual Installer\actinst.exe' -ArgumentList "/S `"$stage\release.aip`"" -WindowStyle Hidden -Wait -PassThru
+    if ($proc.ExitCode) { throw 'Build failed' }
+    python $check
+    if ($LASTEXITCODE) { throw 'Verification failed' }
+} finally { Pop-Location }
+```
+
+Actual Installer Free 5.6 требует SourceFolder. Для этой версии используйте созданный release.aip. Исходный проект формата 6.5 служит шаблоном. Проверка рассчитана на собственную сборку 5.6 с архивами MSZIP. Она сверяет распакованные файлы с InstallSourcesQt. В поставке 109 проектов из NM-Neurons, MC0-RCN и MC-Muscles. Справка открывается из Bin/Help/ru/index.html. Перед обновлением сохраните копию пользовательских проектов, поскольку установщик заменяет одноимённые файлы.
