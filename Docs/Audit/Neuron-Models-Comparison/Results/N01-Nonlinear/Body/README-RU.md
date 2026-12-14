@@ -63,3 +63,7 @@ python Scripts/Education/Comparison/n01_body_fine.py .lab/n01-new-cpp
 matlab -singleCompThread -wait -batch "addpath(fullfile(pwd,'Scripts/Education/Comparison')); n01_body(fullfile(pwd,'.lab/NeuroMatlab'),fullfile(pwd,'.lab/n01-new9'),9)"
 python Scripts/Education/Comparison/n01_body_study.py .lab/n01-new9
 ```
+
+## Разделение влияния регистрации и расчёта
+
+В [контроле на вложенных сетках](Sampling/README-RU.md) при неизменном расчёте на 256 кГц уменьшена частота записи. Установлено, в каких опытах разность на общих отсчётах превышает потерю при регистрации вершины.
