@@ -214,3 +214,5 @@ python Scripts/Education/Comparison/comparison_gui_replay.py .lab/comparison-rep
 [Длительность импульсов CSNM в опытах 2022 года](Results/Table2022/Widths/README-RU.md) проверена на двух сетках в 36 запусках C++. На каждой сетке в каждом варианте расчёта учтено 102 импульса отклика и отдельно 36 до воздействия. Для IaF зарегистрированы моменты сброса.
 
 [Сверка 18 этапов исследования](Completion-Review-RU.md) и [реестр проверок с ограничениями](Completion-Evidence.csv). По трём индексам MATLAB проверены контрольные суммы 404 записей MAT и 6537 пар сигналов в семи архивах.
+
+Для IaF, Bio и Bio2 сопоставлены все шесть серий на двух протоколах входа. Прежние ряды C0 этих трёх семейств подтверждены по полным прототипам. [Методика и ограничения](Results/ProjectControls/Factory/README-RU.md) · [Указатель 1740 измерений](Results/ProjectControls/Factory/Coverage.csv).
