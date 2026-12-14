@@ -396,3 +396,7 @@ CableClock,98bf041,Historical outputs,pass,267 traces of 60 samples in 22 projec
 CableClock,98bf041,Reload,pass,48 checks of saved layers and identical traces after three cycles in four projects. See ../Neuron-Models-Comparison/Results/Cable/Reload.csv
 CableClock,98bf041,Release console,pass,"29 projects, 155 signals, 1615534 identical rows. See Cable-Replay.csv"
 CableClock,98bf041,Short ticks,pass,24 runs for six active channels with dt longer than the tick. See ../Neuron-Models-Comparison/Results/Cable/ShortTick/Deviations.csv
+SimpleLTZone,d3db50d,MaxFrequency,fail,"Five of eight constant inputs exceed the specified rate limit. See ../Neuron-Models-Comparison/Parameters/Elements/Limit/Comparison.csv"
+SimpleLTZone,32b8aca,MaxFrequency,pass,"Eight inputs with two identical runs. Verified rate and output pulses."
+SimpleLTZone,32b8aca,Bin copies,pass,"88 isolated zones from nine projects at three inputs. 76 active and 12 disabled. See ../Neuron-Models-Comparison/Parameters/Elements/Limit/fixed-sources.csv"
+SimpleLTZone,32b8aca,Release console,pass,"29 projects, 155 signals, 1615534 identical rows. See Limit-Replay.csv"
