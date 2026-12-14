@@ -52,6 +52,24 @@ def compare_profiles(r):
         output.append(dict(row,measurements=measures,resistance=resistance))
     return output
 
+def project_settings(r):
+    group=r['group']
+    project='Article2022/'+group
+    helpfile=Path('Bin/Configs/SpikeSamples/NM-Neurons')/project/'README.md'
+    description=helpfile.read_text(encoding='utf-8')
+    doc=unique([x for x in source('Project-Descriptions.csv') if x['project']==project])
+    import hashlib
+    check(hashlib.sha256(description.encode()).hexdigest()==doc['sha256_lf'],project)
+    records=[x for x in source('Results/Table2022/Projects/Replay.csv')
+             if x['group']==group and x['case']==r['case']]
+    check(len(records)==8 and all(x['project_sha256']==x['experiment_sha256'] for x in records),r)
+    for hz in ['8000','64000']:
+        for profile in ['C2','C3']:
+            pair=[x for x in records if x['Hz']==hz and x['profile']==profile]
+            check([x['trial'] for x in pair]==['1','2'] and len({x['project_sha256'] for x in pair})==1,r)
+    text=description.split('## Дополнительный опыт. ')[1].split('## Источник')[0].strip()
+    return dict(name=project,title=doc['title'],instructions=text)
+
 def build():
     publications={r['id']:r for r in read('Publications/Publications')}
     anchors=read(base)
@@ -97,7 +115,7 @@ def build():
         if r['group']=='Pairs':note+=' Передаются моменты переключения внутри шага.'
         if r['group'] in ('ModGen','ModGenSyn'):note+=' Подпороговый режим. Фронты и ширина входа проверены на сетке 64 кГц.'
         if variant==4:note+=' Активность многосостоянийного сегмента может сохраняться до тормозного импульса.'
-        extra={'profiles':compare_profiles(r)} if r['publication']=='2022' else {}
+        extra={'profiles':compare_profiles(r),'project':project_settings(r)} if r['publication']=='2022' else {}
         results.append(dict(r,**extra,component=native,inputs=a['Nsyn'],sites=sites,case_spec=c,
                      conditions={k:v for k,v in b.items() if k not in ('cases','hz','frequency_hz','native')},
                      note=note))

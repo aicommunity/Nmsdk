@@ -21,6 +21,8 @@ try{
    if(document.documentElement.scrollWidth>innerWidth||!box.innerText.includes(btn.textContent.split(' · ')[0])) throw Error(btn.innerText);
    if(!box.querySelector('.study'))continue;
    panels++;
+   if(!box.querySelector('details').innerText.includes('ZeroInitialChannels')||
+      !box.querySelector('details').innerText.includes('Article2022/'))throw Error(btn.innerText);
    for(const option of box.querySelectorAll('.choices button')){
     option.click();profiles++;
     const rows=box.querySelectorAll('tbody tr');

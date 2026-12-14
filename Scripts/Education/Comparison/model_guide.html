@@ -102,7 +102,14 @@ function show(r){
  field("Параметры","Mode = "+c.Mode+", Gain = "+num(c.Gain)+(c.properties.ModelVariant==null?"":", ModelVariant = "+c.properties.ModelVariant));
  field("Число импульсов",r.count===""?"Без оценки":r.count);
  if(Number(r.inputs)!==c.Nsyn)add(box,"p","В шаблоне Nsyn = "+c.Nsyn+". В эталоне учтены все подключённые входы.");
- if(r.profiles)profiles(box,r);
+ if(r.profiles){
+  profiles(box,r);
+  const help=add(box,"details");
+  add(help,"summary","Как повторить в NeuroModeler при 8 кГц");
+  add(help,"p","В каталоге Bin/Configs/SpikeSamples/NM-Neurons откройте "+r.project.name+"/project.ini и выберите «Описание проекта». В исходной конфигурации работает эталонная модель NArticleNeuron.");
+  for(const [i,t] of r.project.instructions.split("\n\n").entries())add(help,i===0?"h3":"p",t);
+  link(help,"Проверка выходных рядов проектов","../Results/Table2022/Projects/Replay.csv");
+ }
  const more=add(box,"details");add(more,"summary","Параметры шаблона и условия опыта");
  add(more,"pre",JSON.stringify({case:r.case_spec,Hz:Number(r.Hz),conditions:r.conditions},null,2));
  add(box,"h3","Источники и проверка");link(box,p.reference,p.source);
