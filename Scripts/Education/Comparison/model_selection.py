@@ -118,6 +118,13 @@ def generate():
             n,gap=events(r,['matlab_n','native_n','reference_n'])
             path=base
             src=[r]
+            if r['publication']=='N03':
+                detail='Results/Inertia/Summation/Comparison.csv'
+                row=unique([x for x in read(detail[:-4]) if (x['series'],x['group'],x['cell'],int(x['Hz']))==
+                            (series,g,c,hz)])
+                curve=max(float(row[k]) for k in ('MP','MA','PA'))
+                check(row['pass']=='True' and curve==float(row['maximum_au']),row)
+                lines=str(row['line'])
         check(gap is not None or curve is not None,r)
         check(gap is None or 0<=gap<=.25,r)
         check(curve is None or 0<=curve<=.0005,r)
