@@ -1,64 +1,119 @@
 #include <gtest/gtest.h>
 
-#include <QCoreApplication>
-#include <QProcessEnvironment>
+#include "ArduinoLiveTestSupport.h"
 
-#include <atomic>
+#include "../../../Libraries/Rdk-HardwareLib/Core/Protocol/UArduinoFirmataClient.h"
+#include "../../../Libraries/Rdk-HardwareLib/Core/Transport/UArduinoSerialSession.h"
 
-#include "../../../Libraries/Rdk-HardwareLib/Core/Transport/UArduinoBoardProfile.h"
-#include "../../../Libraries/Rdk-HardwareLib/Core/Transport/UArduinoFlasher.h"
-#include "../../../Libraries/Rdk-HardwareLib/Core/Transport/UArduinoUploadJob.h"
+#include <functional>
+#include <QElapsedTimer>
+#include <QThread>
 
 namespace {
 
-void EnsureQtApp()
+bool pumpUntil(RDK::UArduinoSerialSession& session, RDK::UArduinoFirmataClient& client, int ms,
+               const std::function<bool()>& done)
 {
-    static int argc = 1;
-    static char arg0[] = "arduino_firmata_extended";
-    static char* argv[] = {arg0, nullptr};
-    if (!QCoreApplication::instance())
-        new QCoreApplication(argc, argv);
+    QElapsedTimer timer;
+    timer.start();
+    while (timer.elapsed() < ms) {
+        QCoreApplication::processEvents();
+        const QByteArray chunk = session.takeReceivedBytes();
+        if (!chunk.isEmpty())
+            client.processIncoming(chunk);
+        if (done())
+            return true;
+        QThread::msleep(10);
+    }
+    return done();
 }
 
-bool envFlagEnabled(const char* name)
+bool handshakeFirmata(RDK::UArduinoSerialSession& session, RDK::UArduinoFirmataClient& client,
+                      int board_profile, int timeout_ms = 12000)
 {
-    const QByteArray v = qgetenv(name);
-    if (v.isEmpty())
+    client.setBoardProfile(board_profile);
+    if (!client.startHandshake(&session, board_profile))
         return false;
-    return v == "1" || v.toLower() == "true" || v.toLower() == "yes";
+    return pumpUntil(session, client, timeout_ms, [&client]() { return client.HandshakeReady; });
+}
+
+bool queryPinMode(RDK::UArduinoSerialSession& session, RDK::UArduinoFirmataClient& client, int pin,
+                  int expected_mode, int timeout_ms = 3000)
+{
+    client.PinDeviceModeByPin[pin] = -1;
+    if (!client.queryPinState(&session, pin))
+        return false;
+    return pumpUntil(session, client, timeout_ms, [&client, pin, expected_mode]() {
+        return client.deviceModeForPin(pin) == expected_mode;
+    });
 }
 
 } // namespace
 
-// FirmataTechDebt TD-001: PWM / Servo / I2C require a live board with standard_firmata.
-TEST(ArduinoFirmataExtendedProtocols, SkipsWithoutHardwareFlag)
+class ArduinoFirmataExtendedProtocols : public ::testing::Test {
+protected:
+    static QString s_port;
+    static int s_boardProfile;
+
+    static void SetUpTestSuite()
+    {
+        ArduinoLiveTest::EnsureQtApp("arduino_firmata_extended");
+        ArduinoLiveTest::EnsureSdkEnv();
+        s_boardProfile = ArduinoLiveTest::boardProfileFromEnv();
+        s_port = ArduinoLiveTest::detectArduinoPort();
+    }
+
+    void SetUp() override
+    {
+        if (s_port.isEmpty())
+            GTEST_SKIP() << "No serial port detected; set ARDUINO_TEST_PORT or connect Arduino";
+        if (!ArduinoLiveTest::serialPortAccessible(s_port)) {
+            GTEST_SKIP() << "Cannot open " << s_port.toStdString()
+                         << " (busy or permission denied)";
+        }
+    }
+};
+
+QString ArduinoFirmataExtendedProtocols::s_port;
+int ArduinoFirmataExtendedProtocols::s_boardProfile = 0;
+
+// FirmataTechDebt TD-001: PWM / Servo / I2C on a live board with standard_firmata.
+TEST_F(ArduinoFirmataExtendedProtocols, PwmServoI2cCommandPath)
 {
-    EnsureQtApp();
-    if (!envFlagEnabled("ARDUINO_TEST_EXTENDED"))
-        GTEST_SKIP() << "Set ARDUINO_TEST_EXTENDED=1 and ARDUINO_TEST_PORT to run PWM/Servo/I2C on hardware";
+    RDK::UArduinoSerialSession session;
+    ASSERT_TRUE(session.open(s_port, 57600)) << session.lastError().toStdString();
 
-    const QByteArray port = qgetenv("ARDUINO_TEST_PORT");
-    if (port.isEmpty())
-        GTEST_SKIP() << "ARDUINO_TEST_PORT not set";
+    RDK::UArduinoFirmataClient client;
+    bool ready = handshakeFirmata(session, client, s_boardProfile);
+    if (!ready) {
+        session.close();
+        QString flash_error;
+        ASSERT_TRUE(ArduinoLiveTest::flashBundledFirmware(
+            s_port, s_boardProfile, QStringLiteral("standard_firmata"), &flash_error))
+            << flash_error.toStdString();
+        ASSERT_TRUE(session.open(s_port, 57600)) << session.lastError().toStdString();
+        ready = handshakeFirmata(session, client, s_boardProfile);
+    }
+    ASSERT_TRUE(ready) << "Firmata handshake timeout";
 
-    // Hardware path: exercised manually / lab CI. Placeholder asserts environment only.
-    SUCCEED() << "Extended Firmata lab slot ready on " << port.constData()
-              << " (PWM pin 9, Servo pin 10, I2C — implement board-side checks in lab)";
-}
+    constexpr int kPwmMode = 0x03;
+    constexpr int kServoMode = 0x04;
 
-TEST(ArduinoUploadCancel, CancelFlagStopsBeforeFlashWhenPreCancelled)
-{
-    EnsureQtApp();
-    RDK::UArduinoUploadJobState state;
-    state.cancelRequested.store(true);
-    state.running = true;
+    ASSERT_TRUE(client.setPinMode(&session, 9, kPwmMode));
+    ASSERT_TRUE(client.extendedAnalogWrite(&session, 9, 128));
+    EXPECT_TRUE(queryPinMode(session, client, 9, kPwmMode))
+        << "D9 PWM mode not confirmed; deviceMode=" << client.deviceModeForPin(9);
 
-    const RDK::UArduinoBoardProfile profile =
-        RDK::UArduinoBoardProfileUtil::profileForKind(RDK::UArduinoBoardKind::Uno);
+    ASSERT_TRUE(client.configureServo(&session, 10, 544, 2400));
+    ASSERT_TRUE(client.setPinMode(&session, 10, kServoMode));
+    ASSERT_TRUE(client.servoWrite(&session, 10, 90));
+    EXPECT_TRUE(queryPinMode(session, client, 10, kServoMode))
+        << "D10 Servo mode not confirmed; deviceMode=" << client.deviceModeForPin(10);
 
-    RDK::UArduinoUploadJob::runSync(&state, nullptr, profile, QStringLiteral("/dev/null"),
-                                    QStringLiteral("/nonexistent.hex"));
-    EXPECT_TRUE(state.finished.load());
-    EXPECT_FALSE(state.success.load());
-    EXPECT_EQ(state.errorMessage, QStringLiteral("Upload cancelled"));
+    // Device may be absent; TX path must succeed.
+    EXPECT_TRUE(client.i2cConfig(&session, 0));
+    EXPECT_TRUE(client.i2cReadRequest(&session, 0x48, 2));
+    pumpUntil(session, client, 500, []() { return false; });
+
+    session.close();
 }

@@ -41,13 +41,13 @@
       ]
     },
     "qt": {
-      "description": "Enable Qt GUI via vcpkg (Qt6: qtbase, qttools, qtserialport, qtcharts, qtwebengine)",
+      "description": "Qt 6 desktop GUI; WebEngine is a separate opt-in feature",
       "dependencies": [
         "qtbase",
-        "qttools",
         "qtserialport",
         "qtcharts",
-        "qtwebengine"
+        "qtsvg",
+        "qt5compat"
       ]
     },
     "python": {
@@ -70,8 +70,14 @@
         "nlohmann-json"
       ]
     },
+    "webengine": {
+      "description": "Optional Chromium renderer (large source build)",
+      "dependencies": [
+        "qtwebengine"
+      ]
+    },
     "tests": {
-      "description": "Native unit and integration test dependencies",
+      "description": "Unit and integration tests",
       "dependencies": [
         "gtest"
       ]

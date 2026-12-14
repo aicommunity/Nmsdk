@@ -38,8 +38,10 @@ inline QJsonObject PhysicalArchiveComparisonView(QJsonObject archive)
 // view is deliberately not a valid archive and must never be imported/persisted.
 inline QJsonObject CompositePrimaryComparisonView(QJsonObject archive)
 {
-    const auto digest=archive.take("artifact_document_sha256");
-    if(!digest.isString() || digest.toString()!=NmsdkTools::CanonicalModelDataSha256(archive) ||
+    const auto digest=archive.value("artifact_document_sha256");
+    archive.remove("artifact_document_sha256");
+    const auto computed=NmsdkTools::CanonicalModelDataSha256(archive);
+    if(!digest.isString() || digest.toString()!=computed ||
        archive["kind"]!=QJsonValue("timelearner_composite_measurement_archive") ||
        (archive["schema_version"]!=QJsonValue(1) && archive["schema_version"]!=QJsonValue(2)) ||
        !archive["primary_blobs"].isObject())
@@ -64,8 +66,10 @@ inline QJsonObject CompositePrimaryComparisonView(QJsonObject archive)
 inline QJsonObject RecoveryLedgerComparisonView(QJsonObject ledger,const QJsonObject& archive)
 {
     const auto checkedArchive=CompositePrimaryComparisonView(archive);
-    const auto digest=ledger.take("sha256");
-    if(!digest.isString() || digest.toString()!=NmsdkTools::CanonicalModelDataSha256(ledger) ||
+    const auto digest=ledger.value("sha256");
+    ledger.remove("sha256");
+    const auto computed=NmsdkTools::CanonicalModelDataSha256(ledger);
+    if(!digest.isString() || digest.toString()!=computed ||
        ledger.size()!=8 || ledger["kind"]!=QJsonValue("timelearner_candidate_window_recovery_ledger") ||
        ledger["schema_version"]!=QJsonValue(1) || ledger["producer_log_intact"]!=QJsonValue(true) ||
        ledger["independent_delivery_completeness_verified"]!=QJsonValue(false) || !ledger["deliveries"].isArray() ||

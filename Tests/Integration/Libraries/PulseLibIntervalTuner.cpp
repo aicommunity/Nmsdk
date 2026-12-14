@@ -4,12 +4,11 @@
 #include "../Support/ConsoleLikeInit.h"
 
 #include <filesystem>
-#include <fstream>
+#include "IntervalScale.h"
 #include <iostream>
-#include <sstream>
 #include <string>
 #include <vector>
-#include <cstdio>
+#include <stdexcept>
 
 using namespace RDK;
 
@@ -20,7 +19,6 @@ struct TunerContext
     UEPtr<UStorage>     storage;
     UEPtr<UEnvironment> environment;
     UEPtr<UContainer>   model;
-    bool                modelInitialized{};
 };
 
 bool InitContext(TunerContext& ctx)
@@ -34,7 +32,6 @@ bool InitContext(TunerContext& ctx)
         const auto& core = NmsdkTests::InitEngineForPulseLibTests();
         ctx.storage      = core.storage;
         ctx.environment  = core.environment;
-        ctx.modelInitialized = false;
 
         stage = "check-classes";
         if (!ctx.storage || !ctx.environment)
@@ -124,19 +121,6 @@ UEPtr<UContainer> CreateAndAttachComponent(TunerContext&      ctx,
     return comp;
 }
 
-void EnsureModelInitialized(TunerContext& ctx)
-{
-    if (!ctx.model)
-        return;
-
-    if (!ctx.modelInitialized)
-    {
-        ctx.model->Default();
-        ctx.model->Build();
-        ctx.modelInitialized = true;
-    }
-}
-
 struct LearnerMetrics
 {
     double firstAvgLength{};
@@ -156,20 +140,19 @@ LearnerMetrics MeasureLearner(TunerContext& ctx,
 
     UEPtr<UContainer> cont = CreateAndAttachComponent(ctx, className, instanceName);
     if (!cont)
-        return metrics;
+        throw std::runtime_error("Cannot initialize " + instanceName);
 
     UEPtr<NMSDK::NNeuronLearner> learner = dynamic_pointer_cast<NMSDK::NNeuronLearner>(cont);
     if (!learner)
     {
         std::cerr << "[IntervalTuner] Failed to cast to NNeuronLearner\n";
         ctx.model->DelComponent(instanceName, /*canfree=*/true);
-        return metrics;
+        throw std::runtime_error("Cannot initialize " + instanceName);
     }
 
     constexpr int numInputDendrite = 4;
 
     learner->StructureBuildMode = 1;
-    learner->NumInputDendrite   = numInputDendrite;
     learner->MaxDendriteLength  = 100;
     learner->IsNeedToTrain      = true;
     learner->CalculateMode      = 0;
@@ -196,13 +179,21 @@ LearnerMetrics MeasureLearner(TunerContext& ctx,
     for (int i = 0; i < numInputDendrite; ++i)
         pattern(i, 0) = baseTimes[i] * timeScale;
 
+    // Resistance and length setters inspect the currently built dendrites.
+    learner->NumInputDendrite   = numInputDendrite;
     learner->InputPattern = pattern;
 
     learner->Build();
 
-    EnsureModelInitialized(ctx);
+    ctx.model->Build();
 
     ctx.model->Reset();
+
+    if (learner->NumInputDendrite.GetData() != numInputDendrite)
+        throw std::runtime_error("Unexpected dendrite count for " + instanceName);
+    for (int i = 0; i < numInputDendrite; ++i)
+        if (learner->InputPattern.GetData()(i, 0) != pattern(i, 0))
+            throw std::runtime_error("InputPattern changed during setup for " + instanceName);
 
     constexpr int steps = 50;
 
@@ -214,12 +205,12 @@ LearnerMetrics MeasureLearner(TunerContext& ctx,
         if (!ctx.model->Calculate())
         {
             std::cerr << "[IntervalTuner] model->Calculate() failed for NNeuronLearner\n";
-            break;
+            throw std::runtime_error("Incomplete measurement for " + instanceName);
         }
 
         const std::vector<int>& lengths = learner->DendriteLength;
         if (static_cast<int>(lengths.size()) != numInputDendrite)
-            break;
+            throw std::runtime_error("Incomplete measurement for " + instanceName);
 
         lengthHistory.push_back(lengths);
     }
@@ -282,20 +273,19 @@ TrainerMetrics MeasureTrainer(TunerContext& ctx,
 
     UEPtr<UContainer> cont = CreateAndAttachComponent(ctx, className, instanceName);
     if (!cont)
-        return metrics;
+        throw std::runtime_error("Cannot initialize " + instanceName);
 
     UEPtr<NMSDK::NNeuronTrainer> trainer = dynamic_pointer_cast<NMSDK::NNeuronTrainer>(cont);
     if (!trainer)
     {
         std::cerr << "[IntervalTuner] Failed to cast to NNeuronTrainer\n";
         ctx.model->DelComponent(instanceName, /*canfree=*/true);
-        return metrics;
+        throw std::runtime_error("Cannot initialize " + instanceName);
     }
 
     constexpr int numInputDendrite = 5;
 
     trainer->StructureBuildMode = 1;
-    trainer->NumInputDendrite   = numInputDendrite;
     trainer->MaxDendriteLength  = 100;
     trainer->IsNeedToTrain      = true;
     trainer->CalculateMode      = 6;
@@ -319,21 +309,29 @@ TrainerMetrics MeasureTrainer(TunerContext& ctx,
     for (int i = 0; i < numInputDendrite; ++i)
         pattern(i, 0) = baseTimes[i] * timeScale;
 
+    // Resistance and length setters inspect the currently built dendrites.
+    trainer->NumInputDendrite   = numInputDendrite;
     trainer->InputPattern = pattern;
 
     trainer->Build();
 
-    EnsureModelInitialized(ctx);
+    ctx.model->Build();
 
     UEPtr<UNet> net = dynamic_pointer_cast<UNet>(ctx.model);
     if (!net)
     {
         std::cerr << "[IntervalTuner] Model is not UNet-derived\n";
         ctx.model->DelComponent(instanceName, /*canfree=*/true);
-        return metrics;
+        throw std::runtime_error("Cannot initialize " + instanceName);
     }
 
     ctx.model->Reset();
+
+    if (trainer->NumInputDendrite.GetData() != numInputDendrite)
+        throw std::runtime_error("Unexpected dendrite count for " + instanceName);
+    for (int i = 0; i < numInputDendrite; ++i)
+        if (trainer->InputPattern.GetData()(i, 0) != pattern(i, 0))
+            throw std::runtime_error("InputPattern changed during setup for " + instanceName);
 
     constexpr int steps = 50;
 
@@ -345,14 +343,14 @@ TrainerMetrics MeasureTrainer(TunerContext& ctx,
         if (!ctx.model->Calculate())
         {
             std::cerr << "[IntervalTuner] model->Calculate() failed for NNeuronTrainer\n";
-            break;
+            throw std::runtime_error("Incomplete measurement for " + instanceName);
         }
 
         UEPtr<NMSDK::NPulseNeuron> neuron =
             net->GetComponentL<NMSDK::NPulseNeuron>(instanceName + ".Neuron", /*no_throw=*/true);
 
         if (!neuron)
-            break;
+            throw std::runtime_error("Incomplete measurement for " + instanceName);
 
         int numParts = 0;
         if (neuron->StructureBuildMode != 2)
@@ -388,42 +386,6 @@ TrainerMetrics MeasureTrainer(TunerContext& ctx,
     return metrics;
 }
 
-std::string ScaleValueInRow(const std::string& row, double scale)
-{
-    std::string result = row;
-
-    size_t first = row.find_first_not_of(" \t");
-    if (first == std::string::npos)
-        return result;
-
-    size_t last = first;
-    while (last < row.size() &&
-           !std::isspace(static_cast<unsigned char>(row[last])))
-    {
-        ++last;
-    }
-
-    std::string valueStr = row.substr(first, last - first);
-    try
-    {
-        double value   = std::stod(valueStr);
-        double scaled  = value * scale;
-
-        std::ostringstream oss;
-        oss.setf(std::ios::fixed);
-        oss.precision(12);
-        oss << scaled;
-
-        result = row.substr(0, first) + oss.str() + row.substr(last);
-    }
-    catch (...)
-    {
-        // Если парсинг не удался, оставляем строку как есть.
-    }
-
-    return result;
-}
-
 bool ApplyScaleToConfig(double scale)
 {
     namespace fs = std::filesystem;
@@ -433,89 +395,11 @@ bool ApplyScaleToConfig(double scale)
     fs::path cfgPath = baseDir.parent_path().parent_path()
         / "Configs" / "Bakhshiev" / "TestTrain" / "Parameters_00.xml";
 
-    std::ifstream in(cfgPath);
-    if (!in.is_open())
+    if (!IntervalTuner::scaleFile(QString::fromStdWString(cfgPath.wstring()), scale))
     {
-        std::cerr << "[IntervalTuner] Failed to open config file: " << cfgPath << "\n";
+        std::cerr << "[IntervalTuner] Cannot scale both interval matrices in " << cfgPath << "\n";
         return false;
     }
-
-    std::ostringstream out;
-
-    bool insideLearner  = false;
-    bool insideTrainer  = false;
-
-    std::string line;
-    while (std::getline(in, line))
-    {
-        if (line.find("<NeuronLearner Class=\"NNeuronLearner\">") != std::string::npos)
-        {
-            insideLearner = true;
-        }
-        else if (line.find("</NeuronLearner>") != std::string::npos)
-        {
-            insideLearner = false;
-        }
-
-        if (line.find("<NeuronTrainer Class=\"NNeuronTrainer\">") != std::string::npos)
-        {
-            insideTrainer = true;
-        }
-        else if (line.find("</NeuronTrainer>") != std::string::npos)
-        {
-            insideTrainer = false;
-        }
-
-        if (insideLearner &&
-            line.find("<InputPattern Type=\"MDMatrix") != std::string::npos)
-        {
-            out << line << "\n";
-
-            // В TestTrain у NeuronLearner Rows="4".
-            const int rows = 4;
-            for (int i = 0; i < rows; ++i)
-            {
-                if (!std::getline(in, line))
-                    break;
-
-                out << ScaleValueInRow(line, scale) << "\n";
-            }
-
-            continue;
-        }
-
-        if (insideTrainer &&
-            line.find("<InputPattern Type=\"MDMatrix") != std::string::npos)
-        {
-            out << line << "\n";
-
-            // В TestTrain у NeuronTrainer Rows="5".
-            const int rows = 5;
-            for (int i = 0; i < rows; ++i)
-            {
-                if (!std::getline(in, line))
-                    break;
-
-                out << ScaleValueInRow(line, scale) << "\n";
-            }
-
-            continue;
-        }
-
-        out << line << "\n";
-    }
-
-    in.close();
-
-    std::ofstream outFile(cfgPath, std::ios::trunc);
-    if (!outFile.is_open())
-    {
-        std::cerr << "[IntervalTuner] Failed to open config for writing: " << cfgPath << "\n";
-        return false;
-    }
-
-    outFile << out.str();
-    outFile.close();
 
     std::cout << "[IntervalTuner] Updated Parameters_00.xml with scale = " << scale << "\n";
     return true;
@@ -523,17 +407,10 @@ bool ApplyScaleToConfig(double scale)
 
 } // namespace
 
-int main(int argc, char** argv)
+int main(int argc, char** argv) try
 {
     (void)argc;
     (void)argv;
-
-    // Для тюнера подавляем вывод на stderr (туда пишет glog),
-    // чтобы не засорять консоль сообщениями "COULD NOT CREATE A LOGGINGFILE".
-#if defined(_WIN32)
-    FILE* dummy = nullptr;
-    freopen_s(&dummy, "NUL", "w", stderr);
-#endif
 
     std::cout << "[IntervalTuner] Started PulseLibIntervalTuner" << std::endl;
 
@@ -544,6 +421,8 @@ int main(int argc, char** argv)
         return 1;
     }
 
+    // Default propagates to existing children, so run it before attaching them.
+    ctx.model->Default();
     const double timeScales[]    = {0.5, 0.75, 1.0, 1.25, 1.5, 2.0};
     const double synapseScales[] = {0.5, 1.0, 1.5};
     const double ltzScales[]     = {0.5, 1.0, 1.5};
@@ -583,7 +462,9 @@ int main(int argc, char** argv)
                           << ", osc=" << trainerMetrics.partsOscillations << ")"
                           << " totalScore=" << totalScore << "\n";
 
-                if (totalScore > bestScore)
+                // Only the time scale is written. Keep the original intervals on a tie.
+                if (totalScore > bestScore ||
+                    (totalScore == bestScore && tscale == 1.0 && bestTimeScale != 1.0))
                 {
                     bestScore     = totalScore;
                     bestTimeScale = tscale;
@@ -601,9 +482,23 @@ int main(int argc, char** argv)
 
     // В конфиг автоматически записываем только масштаб времени (InputPattern),
     // а найденные множители для синапсов и порогов остаются в логе для анализа.
+    if (bestTimeScale == 1.0)
+    {
+        std::cout << "[IntervalTuner] Original intervals retained.\n";
+        return 0;
+    }
     if (!ApplyScaleToConfig(bestTimeScale))
         return 2;
 
     return 0;
 }
-
+catch (const RDK::UException& e)
+{
+    std::cerr << "[IntervalTuner] Rdk: " << e.what() << std::endl;
+    return 3;
+}
+catch (const std::exception& e)
+{
+    std::cerr << "[IntervalTuner] " << e.what() << std::endl;
+    return 3;
+}

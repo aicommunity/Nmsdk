@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 project(NeuroModelerConsole LANGUAGES CXX)
 
 add_executable(NeuroModelerConsole)
+nmsdk_add_build_version(NeuroModelerConsole)
 
 # Set DLL runtime library for compatibility with vcpkg
 if(MSVC)
@@ -51,34 +52,15 @@ target_link_libraries(NeuroModelerConsole PRIVATE
   Nmsdk::Qt::Concurrent
 )
 
-find_package(CURL QUIET)
-if(CURL_FOUND)
-  target_link_libraries(NeuroModelerConsole PRIVATE CURL::libcurl)
-endif()
-
-# Boost libraries (required by rdk.static.qt)
-# Use MODULE mode on all platforms (FindBoost.cmake correctly determines library names)
-find_package(Boost QUIET COMPONENTS program_options thread filesystem system chrono atomic)
-if(Boost_FOUND)
-  # Use modern targets if available, otherwise fall back to variables
-  if(TARGET Boost::program_options)
-    target_link_libraries(NeuroModelerConsole PRIVATE
-      Boost::program_options
-      Boost::thread
-      Boost::filesystem
-      Boost::system
-      Boost::chrono
-      Boost::atomic
-    )
-  else()
-    # Fallback to the legacy approach if targets are not available
-    target_link_libraries(NeuroModelerConsole PRIVATE ${Boost_LIBRARIES})
-    target_include_directories(NeuroModelerConsole PRIVATE ${Boost_INCLUDE_DIRS})
-  endif()
-endif()
-
 # Deploy non-Qt DLLs from vcpkg to Bin/Platform/Win (Qt is from C:\Qt)
 include(${CMAKE_SOURCE_DIR}/cmake/DeployVcpkgDlls.cmake)
 deploy_vcpkg_dlls(NeuroModelerConsole)
 
 
+option(NMSDK_CONTROL_TEST "Build a two-channel step and pause test instead of the console" OFF)
+if(NMSDK_CONTROL_TEST)
+  set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_CONTROL_TEST)
+endif()
+if(NMSDK_EDUCATION_TEST)
+  set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_EDUCATION_TEST)
+endif()

@@ -1336,7 +1336,7 @@
       },
       "BoardProfile": {
         "header": "Board profile",
-        "description": "0=Uno, 1=Mega 2560."
+        "description": "0=Uno, 1=Mega 2560. CH340-клоны: задавайте вручную (AU-10)."
       },
       "ConnectOnBuild": {
         "header": "Connect on build",
@@ -1345,6 +1345,58 @@
       "LastError": {
         "header": "Last error",
         "description": "State: текст последней ошибки порта/upload."
+      },
+      "CancelUpload": {
+        "header": "Cancel upload",
+        "description": "Edge: отменить async upload (kill avrdude)."
+      },
+      "ConnectionState": {
+        "header": "Connection state",
+        "description": "State: 0=Disconnected, 1=Opening, 2=Connected, 3=Error."
+      },
+      "UploadProgress": {
+        "header": "Upload progress",
+        "description": "State: 0..100 прогресс прошивки."
+      },
+      "UploadLastResult": {
+        "header": "Upload last result",
+        "description": "State: `ok` / `uploading` / текст ошибки."
+      },
+      "LastActivityMs": {
+        "header": "Last activity ms",
+        "description": "State: время последней активности (ms)."
+      },
+      "MissedHeartbeats": {
+        "header": "Missed heartbeats",
+        "description": "State: пропуски heartbeat."
+      },
+      "RequestHealthCheck": {
+        "header": "Request health check",
+        "description": "State/pulse: запрос health check."
+      },
+      "AutoReconnect": {
+        "header": "Auto reconnect",
+        "description": "Автопереподключение при обрыве."
+      },
+      "HeartbeatEnabled": {
+        "header": "Heartbeat enabled",
+        "description": "Включить heartbeat."
+      },
+      "HeartbeatIntervalMs": {
+        "header": "Heartbeat interval ms",
+        "description": "Интервал heartbeat."
+      },
+      "HeartbeatTimeoutMs": {
+        "header": "Heartbeat timeout ms",
+        "description": "Таймаут heartbeat."
+      },
+      "FirmwarePath": {
+        "header": "Firmware path",
+        "description": "Путь к HEX (пусто = bundled id)."
+      },
+      "ShowDebug": {
+        "header": "Show debug",
+        "description": "Отладочный вывод serial session."
       }
     },
     "ArduinoSensorSketch": {
@@ -1625,6 +1677,114 @@
       "UseLinkedAnalogSamples": {
         "header": "Use linked samples",
         "description": "Читать `AnalogSamples` Firmata."
+      }
+    },
+    "ArduinoDeviceIO": {
+      "ApplyConfig": {
+        "header": "Apply config",
+        "description": "Edge: pin mode / report для модуля."
+      },
+      "WriteOutput": {
+        "header": "Write output",
+        "description": "Edge: запись актуатора."
+      },
+      "ReadInput": {
+        "header": "Read input",
+        "description": "Edge: one-shot чтение датчика."
+      },
+      "LinkedFirmataName": {
+        "header": "Linked Firmata",
+        "description": "Имя узла `ArduinoFirmata`."
+      },
+      "ModuleId": {
+        "header": "Module id",
+        "description": "Id модуля Hardware Catalog."
+      },
+      "DeviceId": {
+        "header": "Device id",
+        "description": "Id устройства из Hardware Setup."
+      },
+      "Port": {
+        "header": "Port",
+        "description": "Метка пина (D2, A0) или пусто для channel."
+      },
+      "Channel": {
+        "header": "Channel",
+        "description": "Канал мотор-щита A/B."
+      },
+      "Role": {
+        "header": "Role",
+        "description": "0=sensor, 1=actuator, 2=auto."
+      },
+      "BoardProfile": {
+        "header": "Board profile",
+        "description": "0=Uno, 1=Mega."
+      },
+      "HardwareSetupPath": {
+        "header": "Hardware setup path",
+        "description": "Путь к setup JSON (опционально)."
+      },
+      "ValueIn": {
+        "header": "Value in",
+        "description": "Вход актуатора (0..1 или raw)."
+      },
+      "InputMode": {
+        "header": "Input mode",
+        "description": "0=normalized, 1=raw."
+      },
+      "Continuous": {
+        "header": "Continuous",
+        "description": "Непрерывный опрос samples."
+      },
+      "Value": {
+        "header": "Value",
+        "description": "Выход (нормализованный)."
+      },
+      "ValueRaw": {
+        "header": "Value raw",
+        "description": "Выход raw (ADC/digital/pwm)."
+      },
+      "IsOnline": {
+        "header": "Is online",
+        "description": "Firmata ready + pin resolved."
+      },
+      "LastError": {
+        "header": "Last error",
+        "description": "Ошибка resolve/unsupported."
+      }
+    },
+    "ArduinoCustomFirmware": {
+      "SendCommand": {
+        "header": "Send command",
+        "description": "Edge: отправить Command."
+      },
+      "ClearFrameLog": {
+        "header": "Clear frame log",
+        "description": "Edge: очистить FrameLog."
+      },
+      "HostPluginId": {
+        "header": "Host plugin id",
+        "description": "Override catalog hostPlugin."
+      },
+      "FrameLog": {
+        "header": "Frame log",
+        "description": "Ring buffer RX/frames."
+      },
+      "NamedValuesJson": {
+        "header": "Named values JSON",
+        "description": "Bag publishNamedFloat."
+      },
+      "PluginBound": {
+        "header": "Plugin bound",
+        "description": "Найден protocol plugin."
+      },
+      "Command": {
+        "header": "Command",
+        "description": "Текстовая команда."
+      },
+      "BundledFirmwareId": {
+        "header": "Bundled firmware",
+        "description": "Id прошивки каталога."
       }
     }
   },

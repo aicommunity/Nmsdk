@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 message(STATUS "Libraries integration tests directory created")
 
-set(PULSELIB_TEST_OUTPUT_DIR "${DEPLOY_ROOT}")
+set(PULSELIB_TEST_OUTPUT_DIR "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
 
 set(NMSDK_TRAINING_ALGORITHM_SOURCE_ROOT "${CMAKE_SOURCE_DIR}")
 set(NMSDK_TRAINING_ALGORITHM_RUNTIME "${PULSELIB_TEST_OUTPUT_DIR}")
@@ -26,7 +26,7 @@ set_target_properties(Test_Rdk_RuntimeDescriptions PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${PULSELIB_TEST_OUTPUT_DIR}"
     RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${PULSELIB_TEST_OUTPUT_DIR}")
 add_test(NAME Rdk_RuntimeDescriptions COMMAND Test_Rdk_RuntimeDescriptions)
-set_tests_properties(Rdk_RuntimeDescriptions PROPERTIES WORKING_DIRECTORY "${DEPLOY_ROOT}")
+set_tests_properties(Rdk_RuntimeDescriptions PROPERTIES WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
 
 # Diagnostic domain hypotheses are distinct from accepted training evidence.
 add_executable(Test_PulseLib_ResponseDomains
@@ -41,7 +41,7 @@ set_target_properties(Test_PulseLib_ResponseDomains PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${PULSELIB_TEST_OUTPUT_DIR}"
     RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${PULSELIB_TEST_OUTPUT_DIR}")
 add_test(NAME PulseLib_ResponseDomains COMMAND Test_PulseLib_ResponseDomains)
-set_tests_properties(PulseLib_ResponseDomains PROPERTIES WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner;diagnostic")
+set_tests_properties(PulseLib_ResponseDomains PROPERTIES WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" LABELS "unit;timelearner;diagnostic")
 
 # The matched-omission operational selector compiles its actual production
 # implementation. This pure target does not replace native runner acceptance.
@@ -59,7 +59,7 @@ set_target_properties(Test_PulseLib_MatchedOmissionAssignment PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${PULSELIB_TEST_OUTPUT_DIR}")
 add_test(NAME PulseLib_MatchedOmissionAssignment COMMAND Test_PulseLib_MatchedOmissionAssignment)
 set_tests_properties(PulseLib_MatchedOmissionAssignment PROPERTIES
-    WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner")
+    WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" LABELS "unit;timelearner")
 
 # Geometry-only opt-in diagnostic. Context/native/Train gates remain separate.
 add_executable(Test_PulseLib_DeclaredWindowBasinAssignment
@@ -75,7 +75,7 @@ set_target_properties(Test_PulseLib_DeclaredWindowBasinAssignment PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${PULSELIB_TEST_OUTPUT_DIR}")
 add_test(NAME PulseLib_DeclaredWindowBasinAssignment COMMAND Test_PulseLib_DeclaredWindowBasinAssignment)
 set_tests_properties(PulseLib_DeclaredWindowBasinAssignment PROPERTIES
-    WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner;diagnostic")
+    WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" LABELS "unit;timelearner;diagnostic")
 
 # Pure candidate-window arithmetic. No native/storage admission is provided.
 add_executable(Test_PulseLib_CandidateWindowPolicy
@@ -91,7 +91,7 @@ set_target_properties(Test_PulseLib_CandidateWindowPolicy PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${PULSELIB_TEST_OUTPUT_DIR}")
 add_test(NAME PulseLib_CandidateWindowPolicy COMMAND Test_PulseLib_CandidateWindowPolicy)
 set_tests_properties(PulseLib_CandidateWindowPolicy PROPERTIES
-    WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner;arithmetic")
+    WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" LABELS "unit;timelearner;arithmetic")
 
 # Fast observer/clock checks compile the actual production implementation.
 # Keep the same cases in the full storage target: this unit executable does
@@ -113,7 +113,7 @@ set_target_properties(Test_PulseLib_ProbeAlgorithms PROPERTIES
 )
 add_test(NAME PulseLib_ProbeAlgorithms COMMAND Test_PulseLib_ProbeAlgorithms)
 set_tests_properties(PulseLib_ProbeAlgorithms PROPERTIES
-    WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner")
+    WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" LABELS "unit;timelearner")
 
 # Exercise certificate validation against the production implementations.
 # Physical storage/scheduler checks remain in StorageComponents below.
@@ -137,7 +137,7 @@ set_target_properties(Test_PulseLib_VerificationAlgorithms PROPERTIES
 )
 add_test(NAME PulseLib_VerificationAlgorithms COMMAND Test_PulseLib_VerificationAlgorithms)
 set_tests_properties(PulseLib_VerificationAlgorithms PROPERTIES
-    WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner")
+    WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" LABELS "unit;timelearner")
 
 # Presentation planning is distinct from a native response or training result.
 add_executable(Test_PulseLib_StimulusSubset
@@ -160,7 +160,7 @@ set_target_properties(Test_PulseLib_StimulusSubset PROPERTIES
 )
 add_test(NAME PulseLib_StimulusSubset COMMAND Test_PulseLib_StimulusSubset)
 set_tests_properties(PulseLib_StimulusSubset PROPERTIES
-    WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner")
+    WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" LABELS "unit;timelearner")
 
 add_executable(Test_PulseLib_StorageComponents
     ${CMAKE_SOURCE_DIR}/Rdk/Tests/Unit/Engine/UComponent/Test_UComponent_Lifecycle.cpp
@@ -263,6 +263,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_FinalizationBoundary.cpp
     Test_PulseLib_SoloThresholdTrace.cpp
     Test_PulseLib_ConfigDialect.cpp
+    Test_PulseLib_ParameterLifecycle.cpp
     Test_PulseLib_Main.cpp
 )
 
@@ -316,7 +317,12 @@ set_target_properties(Test_PulseLib_StorageComponents PROPERTIES
 # those gates, without starting hours of experiments through generic CTest.
 add_test(NAME PulseLib_StorageComponents COMMAND Test_PulseLib_StorageComponents
     --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P3Passive/PassiveDendriticTransfer.*:PassiveTransferFeatureCheck.*:RecognitionSomaLayoutCheck.*:P5LocalM4/AxoneLocalM4Study.*:P5AllSpansLocalM4/AxoneLocalM4Study.*:P6LocalM4/AxoneLocalM4Evaluation.*:P6AllSpansLocalM4/AxoneLocalM4Evaluation.*:P4Main/AxoneMainStudy.*:P6Main/AxoneMainEvaluation.*:P4Dendritic/MainDendriticStudy.*:AxoneP8ScientificTrainCal.*:AxoneP8ScientificEvaluation.*:AxoneP8LeafReplay.*)
-set_tests_properties(PulseLib_StorageComponents PROPERTIES WORKING_DIRECTORY "${DEPLOY_ROOT}")
+set_tests_properties(PulseLib_StorageComponents PROPERTIES WORKING_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+
+add_executable(Test_IntervalScale Test_IntervalScale.cpp)
+target_link_libraries(Test_IntervalScale PRIVATE rdk.static.qt)
+add_test(NAME PulseLib_IntervalScale COMMAND Test_IntervalScale
+    "${CMAKE_SOURCE_DIR}/Bin/Configs/Bakhshiev/TestTrain/Parameters_00.xml")
 
 add_executable(PulseLibIntervalTuner
     PulseLibIntervalTuner.cpp
