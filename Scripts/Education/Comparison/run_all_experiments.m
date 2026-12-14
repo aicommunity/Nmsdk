@@ -68,6 +68,7 @@ if nargin==0
     run_all_experiments([],fullfile(base,'n02fine1'),'N02 .*/LongDendriteCells','^A_fine$',0);
     export_runs(fullfile(base,'n02fine1'));
     export_runs(fullfile(base,'baseline1'),fullfile(base,'primary1'),fullfile(base,'fixed1'),fullfile(base,'paper2'),fullfile(base,'legacy1'));
+    run_body_experiments(fullfile(base,'body'));
     return
 end
 if isempty(source), source=fullfile(sdk,'.lab','NeuroMatlab'); end

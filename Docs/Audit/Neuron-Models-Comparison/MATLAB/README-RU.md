@@ -20,7 +20,7 @@ $env:MATLAB_PREFDIR = (New-Item -ItemType Directory -Path (Join-Path $dir 'prefe
 $env:TEMP = (New-Item -ItemType Directory -Path (Join-Path $dir 'temp')).FullName
 $env:TMP = $env:TEMP
 $sc = (Resolve-Path Scripts/Education/Comparison).Path
-& 'C:/Program Files/MATLAB/R2023b/bin/matlab.exe' -wait -singleCompThread -sd $dir.FullName -logfile (Join-Path $dir.FullName 'combined.log') -batch "addpath('$sc'); run_all_experiments"
+& 'C:/Program Files/MATLAB/R2023b/bin/matlab.exe' -wait -singleCompThread -sd (New-Item -ItemType Directory (Join-Path $dir 'session')).FullName -logfile (Join-Path $dir.FullName 'combined.log') -batch "addpath('$sc'); run_all_experiments"
 ```
 
 В каталоге сценариев эквивалентная команда — `matlab -batch "run_all_experiments"`. Сценарий рассчитан на новую сессию. Для каждой группы сохраняется отдельная копия дерева со всеми соседними файлами. Каталог Git исключён. В журнале должна появиться строка LIBRARY с полным путём к библиотеке до первой строки MODEL. Для каждой схемы проверяется состояние библиотеки в памяти. Сценарий вызывает load_system, поэтому видимые окна редактора в пакетном режиме не требуются. Копии исходных моделей закрываются без сохранения изменений. Производная модель Paper2022.slx записывается отдельно.
@@ -105,3 +105,32 @@ python "$sc/library_first.py" $run
 ~~~
 
 Для текущего комплекта использованы отдельные журналы. В журналах oldlong.log и oldhalf.log последовательно записаны две версии схемы. Сценарий отделяет их по строке загрузки соответствующей библиотеки. Пробные запуски N05 из primary1 исключены так же, как при упаковке. При проверке готового комплекта verify_direct_package.py сверяет журнал с таблицей, исходными моделями, библиотеками и контрольными суммами файлов run.mat.
+
+## Дополнительная регистрация потенциала тела и режимов синапса
+
+В конце пакетного расчёта без аргументов `run_all_experiments` вызывает [run_body_experiments](../../../../Scripts/Education/Comparison/run_body_experiments.m) и сохраняет результаты в подкаталоге `body`. Для самостоятельного повторения этой части достаточно чистого клона NeuroMatlab указанной выше ревизии и новой сессии MATLAB. При подготовленных `$dir`, `$sc` и переменных окружения из первого раздела выполните из корня Nmsdk следующие команды.
+
+```powershell
+$out = Join-Path $dir.FullName 'body'
+$log = Join-Path $dir.FullName 'body.log'
+$report = Join-Path $dir.FullName 'Body-Replay.csv'
+$session = New-Item -ItemType Directory (Join-Path $dir 'body-session')
+& matlab -wait -singleCompThread -sd $session.FullName -batch "addpath('$sc'); run_body_experiments('$out')" *> $log
+if ($LASTEXITCODE) { throw 'MATLAB' }
+python "$sc/verify_body_experiments.py" $out $report $log
+if ($LASTEXITCODE) { throw 'Body replay' }
+```
+
+При полном запуске передайте [сценарию сверки](../../../../Scripts/Education/Comparison/verify_body_experiments.py) каталог `body`, новое имя отчёта и журнал `combined.log`. Скрипт проверяет копии исходных моделей и библиотеки, наличие обоих повторов каждого сигнала и соответствие сохранённому ряду. Для режима 2022 года он также проверяет порты, маски синапсов, настройки расчёта и фактический решатель по журналу.
+
+| Семейство | Условия | Пар рядов |
+|---|---|---:|
+| [N01](../Results/N01-Nonlinear/Body/README-RU.md) | Три исходные схемы. Относительные допуски 10⁻⁷ и 10⁻⁹. Регистрируются воздействие, вход низкопороговой зоны и выходы нейрона | 110 |
+| [N02](../N02-RU.md) | FFCharacteristic при 10⁻⁷, 10⁻⁹ и 10⁻¹¹. FFCharacteristicBySize при 10⁻⁷. Регистрируются выходные импульсы и сумма потенциалов участков тела | 64 |
+| [2022](../Results/Table2022/README-RU.md) | Одна производная схема с выключенным и включённым пресинаптическим торможением. Максимальный шаг 0,03125 мс | 152 |
+
+В [протоколе](Body-Replay.csv) одна строка соответствует паре повторов. Для N01 и 2022 года сопоставлено содержимое CSV после распаковки архива. Для N02 с массивами NPZ сопоставлены все моменты регистрации и значения сигнала до усреднения по телу. Потенциал безразмерный. Повторяемость расчёта MATLAB проверяется отдельно от согласия с реализациями C++.
+
+Для точной сверки требуется версия MATLAB R2023b с тем же обновлением и версией Simulink, что в [таблице решателя](../Results/Table2022/MATLAB/solver.csv). Сценарий сравнивает содержимое CSV побайтно и проверяет сообщения журнала на английском языке. Изменение формата вывода или версии требует отдельной численной проверки.
+
+В журнале присутствуют предупреждения о свободных портах, нулевых задержках, увеличении буферов и отключённых библиотечных связях. В производной схеме Paper2022 Simulink указывает также на разрывы в алгебраической петле сброса интегратора. Эти особенности следует учитывать при переносе на другой решатель. Повторный запуск в тех же условиях проверяет воспроизводимость конкретного решения.
