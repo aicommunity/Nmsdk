@@ -1,0 +1,1111 @@
+{
+  "publication": "CEUR 1452 paper 1, figures 6 and 7",
+  "source": "NeuroMatlab 38938b6858dd26b4492f1f8e1c2b08bcbcd611a0, N02/MultiSizeCells.mdl, NeuroModelerLibrary.mdl",
+  "design": "Isolate one input site per run. D is the number of segments from that site to the soma. Fixed holds FB at 1.7.",
+  "origin": "Mask values except experimental site isolation, rest initialization, integration settings, constant FB control and inherited UseKsi on for L6 (mask line 19527).",
+  "initial": "opposite contributions at rest, filter and transmitter zero",
+  "units": {
+    "potential": "dimensionless",
+    "time": "s",
+    "electrical_parameters": "SI"
+  },
+  "signals": [
+    "input",
+    "mean soma potential",
+    "native filter",
+    "output levels",
+    "event offset"
+  ],
+  "rule": "Count positive edges for PulseLib, localized events for NArticleNeuron, from actual input through end. Report intervals separately.",
+  "figure7b_counts": [
+    7,
+    5,
+    4,
+    3,
+    2
+  ],
+  "figure7a_hz": [
+    106,
+    75.8,
+    60.6,
+    45.5,
+    30.3
+  ],
+  "figure6_x": [
+    272,
+    315,
+    356,
+    395,
+    434,
+    475,
+    523,
+    586
+  ],
+  "figure6_stimulus_x": 201,
+  "figure6_ms_per_px": 0.5610098176718092,
+  "batches": [
+    {
+      "group": "SizeD3",
+      "cases": [
+        {
+          "id": "L1",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L2",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.2,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L3",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L4",
+          "Ns": 4,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.9,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L6",
+          "Ns": 6,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        }
+      ],
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.8,
+      "repeat": 2
+    },
+    {
+      "group": "SizeD3Fixed",
+      "cases": [
+        {
+          "id": "L1",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L2",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L3",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L4",
+          "Ns": 4,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L6",
+          "Ns": 6,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        }
+      ],
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.8,
+      "repeat": 2
+    },
+    {
+      "group": "SizeD2",
+      "cases": [
+        {
+          "id": "L1",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L2",
+          "Ns": 2,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.2,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L3",
+          "Ns": 3,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L4",
+          "Ns": 4,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.9,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L6",
+          "Ns": 6,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        }
+      ],
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.8,
+      "repeat": 2
+    },
+    {
+      "group": "SizeD1",
+      "cases": [
+        {
+          "id": "L1",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L2",
+          "Ns": 2,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.2,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L3",
+          "Ns": 3,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L4",
+          "Ns": 4,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.9,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L6",
+          "Ns": 6,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        }
+      ],
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.8,
+      "repeat": 2
+    },
+    {
+      "group": "SizeD0",
+      "cases": [
+        {
+          "id": "L1",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L2",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.2,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L3",
+          "Ns": 3,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L4",
+          "Ns": 4,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.9,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        },
+        {
+          "id": "L6",
+          "Ns": 6,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          }
+        }
+      ],
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.8,
+      "repeat": 2
+    },
+    {
+      "group": "SizeD3Clip",
+      "cases": [
+        {
+          "id": "L1",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          },
+          "clipped": true
+        },
+        {
+          "id": "L2",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.2,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          },
+          "clipped": true
+        },
+        {
+          "id": "L3",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          },
+          "clipped": true
+        },
+        {
+          "id": "L4",
+          "Ns": 4,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.9,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          },
+          "clipped": true
+        },
+        {
+          "id": "L6",
+          "Ns": 6,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "start": 0.5,
+            "width": 0.001,
+            "frequency": 1,
+            "amplitude": 1
+          },
+          "clipped": true
+        }
+      ],
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.8,
+      "repeat": 2
+    }
+  ]
+}

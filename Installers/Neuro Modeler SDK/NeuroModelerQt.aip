@@ -3,7 +3,7 @@ Version=6.5
 Edition=1
 GUID={4E882EBA-970C-E877-051C-CA30D9346389}
 AppName=Neuro Modeler
-AppVersion=1.2.2.1
+AppVersion=1.2.3.0
 AppDescription=
 CompanyName=
 WebSite=https://www.neuromodeler.ru
@@ -28,7 +28,7 @@ Windows Server 2008 R2=0
 Windows Server 2012=0
 Windows Server 2012 R2=0
 Windows Server 2016=0
-x64=0
+x64=1
 Admin=1
 Internet=0
 CloseApp=0
@@ -138,8 +138,4 @@ Russian=
 [Shortcuts]
 0=<ProgramGroup>*?Uninstall <AppName>*?<InstallDir>\Uninstall.exe*?*?*?<InstallDir>*?*?0*?Normal
 1=<ProgramGroup>*?NeuroModeler*?<InstallDir>\Bin\Platform\Win\NeuroModeler.exe*?Neuro Modeler*?*?<InstallDir>\Bin\Platform\Win*?*?0*?Normal
-2=<ProgramGroup>*?Application GUI Description*?<InstallDir>\Docs\RDK.GuiDescription.Bcb.Ru.doc*?*?*?<InstallDir>\Docs*?*?0*?Normal
-3=<ProgramGroup>*?Application Runtime Configuration Description*?<InstallDir>\Docs\RDK.RuntimeConfigurationDescription.Ru.doc*?*?*?<InstallDir>\Docs*?*?0*?Normal
-4=<ProgramGroup>*?Neuron Model Description*?<InstallDir>\Docs\NMSDK.NeuronModel.Ru.doc*?*?*?<InstallDir>\Docs*?*?0*?Normal
-5=<ProgramGroup>*?Configuration Samples Description*?<InstallDir>\Docs\NMSDK.NeuronModel.ConfigurationSamples.Ru.doc*?*?*?<InstallDir>\Docs*?*?0*?Normal
-
+2=<ProgramGroup>*?NeuroModeler Help*?<InstallDir>\Bin\Help\ru\index.html*?*?*?<InstallDir>\Bin\Help*?*?0*?Normal

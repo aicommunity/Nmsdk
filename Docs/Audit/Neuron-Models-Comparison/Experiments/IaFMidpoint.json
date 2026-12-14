@@ -1,0 +1,18 @@
+{
+  "publication": "https://andjournal.sgu.ru/ru/node/6012",
+  "figure": 5,
+  "base": "ZeroStart.json",
+  "group": "Fig5",
+  "case": "IaF",
+  "matlab": "101-B_matrix-0",
+  "rates_hz": [32000, 16000, 8000, 4000, 2000],
+  "repeats": 2,
+  "stop_s": 0.2,
+  "stimulus": {"start_s": 0.1, "width_s": 0.001, "amplitude": 1},
+  "article_parameters": {"Ns": 1, "Nd": 0, "Nsyn": 1, "SecretionTC": 0.001, "DissociationTC": 0.005, "SynapseResistance": 20000000, "IaFCm": 2.5e-10, "IaFTauM": 0.01, "IaFThreshold": -0.055, "IaFRestPotential": -0.07, "IaFResetPotential": -0.1},
+  "source": "2022 table and IaF branch of figure 5. Use the existing S4 stimulus and traces for the baseline. Voltage-like quantities are dimensionless.",
+  "native": {"cell": "NPulseNeuronIaF", "synapse": "NPulseSynapseMidpoint", "channel": "NPulseChannelIaFGrid", "detector": "NPulseLTZoneIaFGrid", "UseMidpointCurrent": true, "initial": -0.1},
+  "controls": ["sequential", "mid_m", "legacy", "lagged"],
+  "measure": {"first_from_input_ms": [0,100], "peak_from_input_ms": [5,100], "max_time_error_ms": 0.25, "max_peak_error_au": 0.0005, "expected_spikes": 1},
+  "gui": {"name": "IaFMidpoint", "frequency_hz": 8000, "stimulus_hz": 5, "stop_s": 0.4, "expected_spikes": 2}
+}

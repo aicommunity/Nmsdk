@@ -1,0 +1,26 @@
+{
+  "publication": "https://andjournal.sgu.ru/ru/node/6012",
+  "figure": 5,
+  "purpose": "Factory and project controls under the same drive as the archived C4 pair",
+  "frequency_hz": [2000, 4000, 8000],
+  "repeat": 2,
+  "duration_s": 0.4,
+  "stimulus": {"delay_s": 0.1, "frequency_hz": 5, "width_s": 0.001, "amplitude": 1},
+  "source": "Fig5 in experiments.json. Time measured from the recorded leading edge. Dimensionless potential at interval end.",
+  "controls": {
+    "C0": "Registered classes, one segment, one driven excitatory synapse. No explicit numeric overrides except drawing coordinates.",
+    "C1": "All original cell parameters and incoming links from both project files. External pulse delay changed to 0.1 s for all cases.",
+    "C4": "native.assemble with the archived Fig5 physical parameters, one driven synapse, original numerical method.",
+    "Single": "C1 with input restricted to the first excitatory synapse, retaining the remaining synapses.",
+    "Level": "Single with level input instead of pulse interpretation.",
+    "Resistance": "Single with the first synaptic resistance set to 20 Mohm divided by Fig5 gain.",
+    "Capacity": "Single with the membrane capacity of the Fig5 reference.",
+    "Feedback": "Single with feedback resistance of the Fig5 reference.",
+    "Threshold": "Single with threshold of the Fig5 reference."
+  },
+  "families": [
+    {"name":"IaF", "project":"LIF-Neuron", "cell":"IaFNeuron", "target":"IaF", "active":1, "factors":["Level","Resistance","Capacity"]},
+    {"name":"Bio", "project":"LIF-Neuron", "cell":"PNeuron2", "target":"CSNM", "active":1, "factors":["Level","Resistance","Feedback"]},
+    {"name":"Bio2", "project":"CableModel/CableNeuronMulti_CSNM_Nd", "cell":"PNeuron", "target":"CSNM", "active":15, "factors":["Level","Resistance","Capacity","Feedback","Threshold"]}
+  ]
+}

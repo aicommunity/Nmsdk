@@ -53,3 +53,10 @@ include(${CMAKE_SOURCE_DIR}/cmake/DeployVcpkgDlls.cmake)
 deploy_vcpkg_dlls(NeuroModelerConsole)
 
 
+option(NMSDK_CONTROL_TEST "Build a two-channel step and pause test instead of the console" OFF)
+if(NMSDK_CONTROL_TEST)
+  set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_CONTROL_TEST)
+endif()
+if(NMSDK_EDUCATION_TEST)
+  set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_EDUCATION_TEST)
+endif()

@@ -1,0 +1,19 @@
+{
+  "base": "ZeroStart.json",
+  "publication": "Bakhshiev and Demcheva 2022, figures 5 to 8, CSNM equation 6",
+  "matlab": "101-B_matrix-0",
+  "units": "Potential is dimensionless. Time in seconds, sampling frequency in Hz.",
+  "inputs": "Use the same stimulus edges, pulse widths, structures and case overrides as the base, including gain 0.3 in Fig5/CSNM. Integer clock gates the stimulus one tenth of a tick before the specified sample.",
+  "method": "Each treatment adds the listed component changes to its predecessor. The IaF and NArticleNeuron models are unchanged.",
+  "stages": [
+    {"number": 0, "source": "Results/ZeroStart/Comparison.csv", "change": "None. Existing sequential PulseLib with NPulseChannelZeroStart"},
+    {"number": 1, "change": "NPulseSynapseMidpoint, analytical transmitter with stage output at dt/2"},
+    {"number": 2, "change": "NPulseChannelMidpoint, exponential update, interpolation of upstream potential, feedback from previous relay level"},
+    {"number": 3, "change": "NPulseLTZoneMidpoint, instantaneous relay, locate transitions and split the soma step"},
+    {"number": 4, "change": "NPulseRestSource, set both boundary contributions at reset"}
+  ],
+  "runs": [[4,32000],[4,2000],[4,4000],[4,8000],[4,16000],[1,32000],[2,32000],[3,32000]],
+  "repeat": 2,
+  "measure": "Same physical window and criteria as ZeroStart, including pre-input counts. Stages 3 and 4 use SwitchOffset for CSNM onset time.",
+  "signals": ["end_s","relative_end_ms","input","native_au","level","reference_au","event","offset_s","native_on_s","native_off_s"]
+}
