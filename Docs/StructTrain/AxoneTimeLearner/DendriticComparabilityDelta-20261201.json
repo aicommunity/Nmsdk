@@ -1,0 +1,65 @@
+{
+  "kind": "axone_dendritic_source_comparability_delta_review",
+  "schema_version": 1,
+  "original_axone_root": "0f7f2bb4e33810430d3fa6b85685240fca847656",
+  "original_dendritic_root": "26980c551bf90c6c1500427bee4e154a30431bc4",
+  "updated_axone_source_root": "ff48800330ff459b52fc69d779924804d6dfdcea",
+  "updated_dendritic_root": "b51642e225a33068e6eefa8fb879da7101a89ffb",
+  "dendritic_branch": "codex/timelearner-owned-json-cifs-20261201",
+  "inspection": "read-only git log, diff and ls-tree; no primary archive re-audit or model execution",
+  "dendritic_delta_commit_count": 5,
+  "dendritic_gitlinks_unchanged": {
+    "Bin": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+    "Libraries/Nmsdk-PulseLib": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+    "Rdk": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+  },
+  "same_historical_input_bytes_and_shared_component_sources_as_original_audit": true,
+  "dendritic_delta_changes": [
+    "Status and remaining-work documents",
+    "Atomic Ns progress output uses progress.pending.json",
+    "An explicit new Classic/Rs search-budget vector declaration and its source tests",
+    "Bounded parallel campaign rules and closed DATA audit coordination"
+  ],
+  "rs_budget_followup_declaration": {
+    "scientific_execution_established_by_this_review": false,
+    "source_semantic_sha256": "120eae17fed0398da94435db48e9994336ca1c86ee8109c37771348a50ef8fd1",
+    "maximum_candidates_per_input": [8, 32],
+    "maximum_probes": [160, 320],
+    "maximum_wall_seconds": [32400, 61200],
+    "maximum_total_primary_bytes": [536870912, 1073741824],
+    "is_single_factor_comparison": false,
+    "preserve_condition_identity_and_actual_consumed_work_in_future_comparison": true
+  },
+  "updated_merge_tree_review": {
+    "command": "git merge-tree --write-tree --name-only --no-messages",
+    "root": {
+      "exit_code": 1,
+      "tree": "00a10cc0089339ce714e1fc204abf0318d2c0ae2",
+      "conflict_paths": ["Bin", "Libraries/Nmsdk-PulseLib"]
+    },
+    "PulseLib": {
+      "axone_commit": "6be2640e4b5d1e47e0045a5e574952d86bd91d89",
+      "dendritic_commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+      "exit_code": 0,
+      "tree": "23796fe6e692b7804289a6d2e11dd6d57d596b16"
+    },
+    "Bin": {
+      "axone_commit": "12f8fd063c6a397ff85f3f3d6cbcc406159c67cd",
+      "dendritic_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+      "exit_code": 0,
+      "tree": "a5d5f2f89cf158ee9f520313b431cfffc36d80f0"
+    },
+    "Rdk": {
+      "axone_commit": "98b92362292e1e2a936d1ab5872ba6a0002597c2",
+      "dendritic_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "dendritic_is_ancestor_of_axone": true
+    },
+    "actual_merge_committed": false,
+    "combined_build_tested": false,
+    "working_tree_or_index_changed_by_merge_tree": false
+  },
+  "existing_comparability_findings_remain": true,
+  "deferred_inter_method_comparison_resumed": false,
+  "new_training_started": false,
+  "models_executed": false
+}

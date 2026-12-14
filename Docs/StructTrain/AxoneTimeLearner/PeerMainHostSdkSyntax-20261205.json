@@ -1,0 +1,99 @@
+{
+    "kind":  "axone_main_peer_fresh_sdk_syntax_readback",
+    "complete":  true,
+    "root_commit":  "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+    "models_executed_by_readback":  false,
+    "fresh_sdk_prepared":  true,
+    "syntax_returncode":  0,
+    "full_build_complete":  false,
+    "phase":  "first_full_single_compiler_build",
+    "original_refused_sdk_preserved":  true,
+    "prepare_owned_job":  {
+                              "kind":  "axone_windows_owned_worker_result",
+                              "schema_version":  1,
+                              "ownership_scope":  "bound_windows_worker_job",
+                              "job_name":  "Local\\AxoneWorker-a83d8a91-f019-48a9-ac59-b98ed0080617",
+                              "all_processes_closed":  true,
+                              "execution":  "completed",
+                              "validity":  "valid",
+                              "returncode":  0,
+                              "child_resumed":  true,
+                              "scientific_verdict":  null,
+                              "loaded_native_files_captured_by_this_wrapper":  false,
+                              "process_times":  {
+                                                    "creation_filetime":  "134409598177176991",
+                                                    "exit_filetime":  "134409598612732526",
+                                                    "kernel_time_100ns":  "156250",
+                                                    "user_time_100ns":  "312500"
+                                                },
+                              "job_pids_after_main_signal":  [
+
+                                                             ],
+                              "descendants_at_main_exit":  [
+
+                                                           ],
+                              "descendants_terminated":  false,
+                              "natural_job_closure_grace_seconds":  0.25,
+                              "reason":  "main_exited",
+                              "wall_seconds":  43.60171049996279
+                          },
+    "source_before":  {
+                          "root":  {
+                                       "head":  "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+                                       "status":  ""
+                                   },
+                          "Bin":  {
+                                      "recorded_gitlink":  "341a9295274abf523b6cb009912b87c7aa151e26",
+                                      "head":  "341a9295274abf523b6cb009912b87c7aa151e26",
+                                      "status":  ""
+                                  },
+                          "Libraries/Nmsdk-MotionControlLib":  {
+                                                                   "recorded_gitlink":  "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                                                                   "head":  "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                                                                   "status":  ""
+                                                               },
+                          "Libraries/Nmsdk-PulseLib":  {
+                                                           "recorded_gitlink":  "e97098bbb2110162163e4407aaa6f45a433c2467",
+                                                           "head":  "e97098bbb2110162163e4407aaa6f45a433c2467",
+                                                           "status":  ""
+                                                       },
+                          "Libraries/Rdk-BasicLib":  {
+                                                         "recorded_gitlink":  "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                                                         "head":  "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                                                         "status":  ""
+                                                     },
+                          "Libraries/Rdk-CvBasicLib":  {
+                                                           "recorded_gitlink":  "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                                                           "head":  "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                                                           "status":  ""
+                                                       },
+                          "Libraries/Rdk-HardwareLib":  {
+                                                            "recorded_gitlink":  "de40b008e990105856726e01230dde19f42a90a9",
+                                                            "head":  "de40b008e990105856726e01230dde19f42a90a9",
+                                                            "status":  ""
+                                                        },
+                          "Rdk":  {
+                                      "recorded_gitlink":  "daaf283632517911c08d8544b871b82e5a751945",
+                                      "head":  "daaf283632517911c08d8544b871b82e5a751945",
+                                      "status":  ""
+                                  }
+                      },
+    "evidence":  [
+                     {
+                         "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\Setup\\prepare-main-peer-host-b80d969b-01\\initialization.json",
+                         "sha256":  "d096504e0c45be8ed88947f4cd1e1cd96aa778acb72b39de7d952af4f93d357a",
+                         "bytes":  28085
+                     },
+                     {
+                         "path":  "C:\\Projects\\nmsdk-axone-control\\main-peer-host-build-223-owner-02\\build-controller\\result.json",
+                         "sha256":  "851bf20b1405b6c289ab70d88424c1fef11c6e9a0ef298b90e6085514898f8df",
+                         "bytes":  5751
+                     },
+                     {
+                         "path":  "C:\\Projects\\nmsdk-axone-control\\main-peer-host-init-readback-223-01\\result.json",
+                         "sha256":  "24303188a1ec885467eaf74e9350ac1c23b9b02363b8f345fe01bd7ab9efaa91",
+                         "bytes":  10881
+                     }
+                 ],
+    "observed_utc":  "2026-12-05T16:00:38.1228332Z"
+}

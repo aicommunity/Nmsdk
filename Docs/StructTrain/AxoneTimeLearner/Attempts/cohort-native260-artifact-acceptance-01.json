@@ -1,0 +1,246 @@
+{
+  "kind": "axone_cohort153_compiled_artifact_admission",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "retained_projection_reused_without_rebuild": true,
+  "admission": {
+    "compiled_root_commit": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+    "metadata_tools": {
+      "root_commit": "081cbe743accd3f8f1716893057fec5860778e9b",
+      "records": [
+        {
+          "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+          "canonical_lf_bytes": 46388,
+          "canonical_lf_sha256": "668cc5c4053e9053ebe86dce3b9d49fafe5a8a86c9971218f26289d357620f36"
+        },
+        {
+          "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/cohort_foundations_contract.py",
+          "canonical_lf_bytes": 11066,
+          "canonical_lf_sha256": "5b8706da0b77c871fb4641e30649a27de636663e68e2797146fe7e45057b1209"
+        }
+      ]
+    },
+    "original_compiled_SDK_not_modified": true,
+    "gate_producer": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\cohort-foundations260-source-qualification-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGate.py",
+      "bytes": 46388,
+      "sha256": "668cc5c4053e9053ebe86dce3b9d49fafe5a8a86c9971218f26289d357620f36"
+    },
+    "contract_helper": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\cohort-foundations260-source-qualification-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\cohort_foundations_contract.py",
+      "bytes": 11066,
+      "sha256": "5b8706da0b77c871fb4641e30649a27de636663e68e2797146fe7e45057b1209"
+    },
+    "scope": "completed_compiled_artifacts_and_separate_metadata_tools_only",
+    "full_P8_accepted": false,
+    "source_closure": {
+      "root": {
+        "head": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+        "head": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+        "head": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    },
+    "build_evidence": [
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\combined-sdk255-build-owner-01\\result.json",
+        "bytes": 7726,
+        "sha256": "3db33a254a01c1f3bbc5aad59e6f94ff0e45193006c1704099ed91df4a509e0d"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\combined-sdk255-build-owner-01\\build-controller\\result.json",
+        "bytes": 3602,
+        "sha256": "9ab9cb513f9a961f68aa1f55f1305faa653d98488c0aee1935b7c493eaf488cc"
+      },
+      {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-axone-admission-1d437b4b-01\\build-result.json",
+        "bytes": 856,
+        "sha256": "149acf6ed6602c02aecdc65650399caf77f37d1f5cfcc7a673024d6006bb8167"
+      }
+    ],
+    "original_build_auxiliary_failure": {
+      "original_owner_remains_negative": true,
+      "observer": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\p7-build255-auxiliary-observer-01\\result.json",
+        "bytes": 44592,
+        "sha256": "285a93236e68dbeb760d0b58cbd171426a0bfb1f864343d3992ba3c5dcc1daad"
+      },
+      "job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-be2ffd64-4d45-44e6-a521-123acb6fdaee",
+        "all_processes_closed": true,
+        "execution": "descendants_remaining",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410062276785627",
+          "exit_filetime": "134410176967499348",
+          "kernel_time_100ns": "3750000",
+          "user_time_100ns": "4375000"
+        },
+        "job_pids_after_main_signal": [
+          12512,
+          7140
+        ],
+        "descendants_at_main_exit": [
+          7140,
+          12512
+        ],
+        "descendants_terminated": true,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "descendants_remaining",
+        "wall_seconds": 11469.408922699979
+      }
+    },
+    "runtime_files": {
+      "boost_atomic-vc143-mt-x64-1_92.dll": {
+        "bytes": 15872,
+        "sha256": "4c99052994f6eab7960be68fbb9edcbd31a811e316864b86e694120025c46349"
+      },
+      "boost_chrono-vc143-mt-x64-1_92.dll": {
+        "bytes": 35840,
+        "sha256": "03cdfe1d3356131375e2ea3c5f48029d6e5d6321a8bfe6b78ca75e2906e113d8"
+      },
+      "boost_container-vc143-mt-x64-1_92.dll": {
+        "bytes": 54784,
+        "sha256": "fe6ad69b6e6f755382dcec8a7a7126b4e27ad29d891c879c84b121a3a5cef8d1"
+      },
+      "boost_date_time-vc143-mt-x64-1_92.dll": {
+        "bytes": 10240,
+        "sha256": "41c5fe9569b24fa6962d53f537cb95e94cea681cfcf2db8c1fb2ef4709a0ce7e"
+      },
+      "boost_filesystem-vc143-mt-x64-1_92.dll": {
+        "bytes": 144896,
+        "sha256": "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325"
+      },
+      "boost_program_options-vc143-mt-x64-1_92.dll": {
+        "bytes": 344576,
+        "sha256": "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528"
+      },
+      "boost_thread-vc143-mt-x64-1_92.dll": {
+        "bytes": 75776,
+        "sha256": "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801"
+      },
+      "gflags.dll": {
+        "bytes": 121344,
+        "sha256": "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792"
+      },
+      "glog.dll": {
+        "bytes": 211456,
+        "sha256": "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac"
+      },
+      "gmock.dll": {
+        "bytes": 515072,
+        "sha256": "e18e5e6c9d330886fd73577dd57c16b0bfeb1ab5f2ec78cb4a6aea5f50f35269"
+      },
+      "gmock_main.dll": {
+        "bytes": 515072,
+        "sha256": "f9a8f6ca3aa69feee8ed39e692756cf116f4f49bc3f0420adc52eaa0c9d9809f"
+      },
+      "gtest.dll": {
+        "bytes": 446976,
+        "sha256": "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394"
+      },
+      "gtest_main.dll": {
+        "bytes": 75776,
+        "sha256": "895ef6578c6af96cc633507342d1f6b2f4bc7054eac3f9ddb39ff6da193a9ad2"
+      },
+      "Lib.CMake/NeuroModelerConsole.exp": {
+        "bytes": 1728526,
+        "sha256": "21a089fc5e71565506109ca3fa86309f1805dd8fcb4b60bc3ad8db7e4698fe27"
+      },
+      "Lib.CMake/Test_PulseLib_StorageComponents.exp": {
+        "bytes": 1752974,
+        "sha256": "9914b8498c244244438288b2399ef0d7aba218893cc7352cf2d8bad151bba84b"
+      },
+      "libcurl.dll": {
+        "bytes": 741888,
+        "sha256": "225f985766e34bf9c7672798678de0f80cddb2291124b185830fafc620a718db"
+      },
+      "NeuroModelerConsole.exe": {
+        "bytes": 13255680,
+        "sha256": "983b4884d74134b72176baad3f82c5bc2b126e242bf1760fb72912b069694b89"
+      },
+      "NeuroModelerConsole.ini": {
+        "bytes": 434,
+        "sha256": "23ecaa8259c7eb723fdbda272c9dc425236b095a97ffe901074bd88a1d874ef2"
+      },
+      "qt.conf": {
+        "bytes": 33,
+        "sha256": "52ed9add5c4def7a30c99bc18714f9f9c560acd10801f495a59cd60b51cdce3b"
+      },
+      "Qt5Core.dll": {
+        "bytes": 6023664,
+        "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+      },
+      "Qt5SerialPort.dll": {
+        "bytes": 75760,
+        "sha256": "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d"
+      },
+      "Test_PulseLib_StorageComponents.exe": {
+        "bytes": 33083904,
+        "sha256": "bd85cab895966ccc9ee4c93fcf3d43f904457c4311ded204e5e1d12963b4874e"
+      },
+      "z.dll": {
+        "bytes": 91136,
+        "sha256": "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb"
+      }
+    },
+    "cache": {
+      "path": "C:\\Projects\\nmsdk-axone-builds\\1d437b4b-axone-admission-release-01\\CMakeCache.txt",
+      "bytes": 43771,
+      "sha256": "0a8ddb6bf5b4e401751e690a0dc6aedc30ead60f94888d69360835adc0dab8d2"
+    }
+  },
+  "runtime_projection": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\1d437b4b-cohort-foundations-projection-01",
+  "static_link_archives_excluded": [
+    "Lib.CMake/NeuroModelerConsole.lib",
+    "Lib.CMake/Nmsdk-MotionControlLib.core.lib",
+    "Lib.CMake/Nmsdk-PulseLib.core.lib",
+    "Lib.CMake/Rdk-BasicLib.qt.lib",
+    "Lib.CMake/Rdk-CvBasicLib.qt.lib",
+    "Lib.CMake/Rdk-HardwareLib.gui.lib",
+    "Lib.CMake/Rdk-HardwareLib.qt.lib",
+    "Lib.CMake/rdk.static.qt.lib",
+    "Lib.CMake/Test_PulseLib_StorageComponents.lib"
+  ]
+}

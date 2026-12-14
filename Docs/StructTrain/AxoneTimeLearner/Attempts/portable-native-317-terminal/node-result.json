@@ -1,0 +1,66 @@
+{
+  "all_four_axonal_sdks_unchanged": true,
+  "bundle_index_record": {
+    "bytes": 725,
+    "sha256": "343f08d1f8e48dc035d0133b9c4d9842339219e2a243580419a8524917c62b76"
+  },
+  "classification_evaluated": false,
+  "compiled_root_commit": "d23db61ea8a51d341b88c1be1fb756560437b141",
+  "complete": true,
+  "execution_node": "RYZEN7-5825U",
+  "execution_scope": "windows_portable_startup17_v1",
+  "expected_cases": 17,
+  "finished": true,
+  "first_native_claim_record": {
+    "bytes": 4415,
+    "sha256": "14a202b09da0e2d3655f4a8ccb321b9ca94bffe880e7c5bb595a060cfd14012f"
+  },
+  "gate": {
+    "assertion_status": "failed",
+    "execution": "process_error",
+    "inventory": {
+      "assertion_status": "failed",
+      "expected": 17,
+      "failed_test_ids": [
+        "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+        "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+        "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+        "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+        "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+        "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+        "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+        "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+        "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+        "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+        "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+        "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+        "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+        "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+        "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+        "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection"
+      ],
+      "observed": 17,
+      "sha256": "cb40d1c084dbdaa9c0d10443bca1347ad9cbcb040ab6c2f4226cf0b8e43f49c4"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "kind": "axone_windows_portable_startup17_native_gate",
+  "models_executed": null,
+  "models_requested": true,
+  "native17_launch_consumed": true,
+  "native_checks_passed": false,
+  "original_recipe_record": {
+    "bytes": 9559,
+    "sha256": "e77bf44204848f04013ffaec05e03baf1343ae44fd9e27027d7c927b366ee276"
+  },
+  "partition": "all",
+  "runtime_fingerprint": "6595e2a9133327bdc818b24adf3dd006980cbbd24b530d64590630bf04ba423e",
+  "schema_version": 1,
+  "scientific_matrix_executed": false,
+  "selected_test_id": null,
+  "source_commit": "d23db61ea8a51d341b88c1be1fb756560437b141"
+}

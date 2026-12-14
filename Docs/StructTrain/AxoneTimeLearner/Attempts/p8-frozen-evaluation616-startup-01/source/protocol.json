@@ -1,0 +1,77 @@
+{
+  "qualification": {
+    "producer_root": "09f1b62602e6342ea56f7152fb1f918a67a40a2e",
+    "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-frozen-evaluation614-qualification-01",
+    "proof": {
+      "bytes": 8972,
+      "sha256": "c02459158a27125e53386dfe74e160aecf6b71ecf1474e707eebaa28c98eae07"
+    },
+    "owner": {
+      "bytes": 811,
+      "sha256": "3ee7712ded15ca2183b51950d7d886fcc24ca8eeab7815b6f4814fdd466998c4"
+    }
+  },
+  "mode": "dispatch",
+  "stage": 616,
+  "node": "AQUA3060",
+  "native_limits": {
+    "maximum_wall_seconds": 159600,
+    "maximum_processes": 16,
+    "memory_bytes": 6442450944
+  },
+  "schema_version": 1,
+  "central_contracts": {
+    "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-frozen-evaluation614-qualification-01",
+    "proof": {
+      "bytes": 8972,
+      "sha256": "c02459158a27125e53386dfe74e160aecf6b71ecf1474e707eebaa28c98eae07"
+    },
+    "owner": {
+      "bytes": 811,
+      "sha256": "3ee7712ded15ca2183b51950d7d886fcc24ca8eeab7815b6f4814fdd466998c4"
+    }
+  },
+  "maximum_parallel": 1,
+  "aggregate_primary_bytes": 12884901888,
+  "case_owner_limits": {
+    "maximum_wall_seconds": 170400,
+    "maximum_processes": 32,
+    "memory_bytes": 8589934592
+  },
+  "spans_ms": [
+    50,
+    200
+  ],
+  "central_admission": {
+    "proof": {
+      "sha256": "f370ca8fbd43d58eff4b266d1d4ccf63860b1692f389acde589c64d034bd5d55",
+      "bytes": 24651
+    },
+    "owner": {
+      "sha256": "0b8de66a00df371ec584fc6c3ce497619f9ed888a67effc088dbbe646a3d7cf3",
+      "bytes": 809
+    },
+    "producer_root": "1ff3ac942af127af9954a1687f62ad4a17e76407"
+  },
+  "Train_allowed": false,
+  "Native_allowed": true,
+  "limits": {
+    "maximum_processes": 64,
+    "memory_bytes": 8589934592,
+    "maximum_wall_seconds": 342600
+  },
+  "minimum_start_available_bytes": 17179869184,
+  "Cal_allowed": false,
+  "kind": "axone_P8_frozen_evaluation_dispatch",
+  "minimum_run_available_bytes": 2147483648,
+  "new_tickets_allowed": false,
+  "old_primary_headroom_bytes": 19327352832,
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "guard_poll_seconds": 1.0,
+    "minimum_free_bytes": 68719476736
+  },
+  "minimum_disk_free_bytes": 68719476736,
+  "automatic_retry_allowed": false
+}

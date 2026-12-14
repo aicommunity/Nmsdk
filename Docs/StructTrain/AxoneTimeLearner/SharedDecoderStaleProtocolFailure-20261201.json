@@ -1,0 +1,13 @@
+{
+  "kind": "axone_server15_native_gate",
+  "schema_version": 1,
+  "source_commit": "039cc70ef5406b62e54f9e1208ce9a4a7dc756f1",
+  "partition": "all",
+  "selected_test_id": null,
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "scientific_verdict": null,
+  "complete": false,
+  "native_checks_passed": false,
+  "error": "declared_event_assignment_source_changed",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-sdks\\039cc70e\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGate.py\", line 219, in run\n    require(len(payload) == record[\"canonical_lf_bytes\"] and\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            hashlib.sha256(payload).hexdigest() == record[\"canonical_lf_sha256\"],\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"declared_event_assignment_source_changed\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\039cc70e\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGate.py\", line 84, in require\n    raise RuntimeError(reason)\nRuntimeError: declared_event_assignment_source_changed\n"
+}

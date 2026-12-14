@@ -1,0 +1,39 @@
+{
+  "kind": "axone_conduction_matrix_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "mode": "entry_point_imports",
+  "root_commit": "f97242d64a5cb3c9d5cd25b1ad28eacc9d8adee0",
+  "models_executed": false,
+  "cpp_compiled": false,
+  "checks": [
+    {
+      "entry": "run_conduction_reader.py",
+      "arguments": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-S",
+        "-B",
+        "C:\\Projects\\nmsdk-axone-control\\conduction-matrix-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\run_conduction_reader.py",
+        "--help"
+      ],
+      "source_sha256": "6750b086c88dad23c83f51a794af18fb846405b9d6c92bc17b1ec3a936c94dde",
+      "returncode": 0,
+      "required_argument_present": "--native-group-pointer"
+    },
+    {
+      "entry": "run_conduction_group_batch.py",
+      "arguments": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-S",
+        "-B",
+        "C:\\Projects\\nmsdk-axone-control\\conduction-matrix-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\run_conduction_group_batch.py",
+        "--help"
+      ],
+      "source_sha256": "08a5c5d0d4e6fe23d8f5db805221a49c50fcc59d8a09f8106f93379b5a8c8077",
+      "returncode": 0,
+      "required_argument_present": "--resume-from"
+    }
+  ]
+}

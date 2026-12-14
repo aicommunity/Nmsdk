@@ -1,0 +1,51 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "e8d5a3b350c8189d1b9002ee0dfdceca0829efd7",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer619/run-frozen-evaluation619.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_frozen_evaluation_dispatch.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_frozen_evaluation_control.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_owned_cohort.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_private_claim_ownership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer580/prepare-minipc-runtime580.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-frozen-evaluation/execute-frozen-evaluation-case.py"
+      ],
+      "verified_selected_objects": 23,
+      "blobs": 14,
+      "trees": 7,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "b09197b067071c29828ffc6653e62df75685a2c7",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-frozen-evaluation619-dispatch-v1.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-frozen-evaluation-v1/p8eval_span50_r01_same_o7_uniform_managed_seq.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-frozen-evaluation-v1/p8eval_span100_r01_same_o7_uniform_managed_seq.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-frozen-evaluation-v1/p8eval_span200_r01_same_o7_uniform_managed_seq.json"
+      ],
+      "verified_selected_objects": 13,
+      "blobs": 4,
+      "trees": 7,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

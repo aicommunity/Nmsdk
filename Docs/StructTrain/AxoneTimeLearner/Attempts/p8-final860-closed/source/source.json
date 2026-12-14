@@ -1,0 +1,80 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/synthesis860.json",
+  "entry_record": {
+    "bytes": 9680,
+    "sha256": "fa1dbfbbb276edabc143f57391add5d23dd5697ae9270700dcf0d55eba6ce4c9",
+    "path": "C:\\Projects\\nmsdk-axone-control\\synthesis860.py"
+  },
+  "root_commit": "7ead3009743772fdcecca426cca416487712d208",
+  "files": [
+    {
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "bytes": 9680,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer860/synthesis860.py",
+      "name": "synthesis860.py",
+      "sha256": "fa1dbfbbb276edabc143f57391add5d23dd5697ae9270700dcf0d55eba6ce4c9"
+    },
+    {
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "name": "p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "bytes": 2235,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer854/pages854.ps1",
+      "name": "pages854.ps1",
+      "sha256": "fb2b78a30d1f02b140783f3d65b8bb94ff609f7496e428fa829c6c810823e409"
+    },
+    {
+      "bytes": 6272,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer790/report_layout790.py",
+      "name": "report_layout790.py",
+      "sha256": "95088b10cf73c43974369c9ca226f79627b2c285e59a3a0eec6f6885bd79542f"
+    },
+    {
+      "bytes": 48242,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer860/report_text860.py",
+      "name": "report_text860.py",
+      "sha256": "01605def94892b08ad4e3447e9187da18de11256cfab3e6fe79fb22da2f528c6"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 74889,
+      "sha256": "5d3156c9a3e236222370a49a5a87eda1ceb80bc883bc46a06a102217a891ad14",
+      "finite_named_files": 7,
+      "descendant_trees": 7,
+      "objects": 16,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 13416,
+      "sha256": "f85ec7d2f3ccaeeabd5bdab312af8669e8d337d1c47e475005210ce10836d366",
+      "finite_named_files": 1,
+      "descendant_trees": 6,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "schema_version": 1,
+  "kind": "axone_P8_peer860_source",
+  "bin_commit": "bcb8bdc2941b14d76717312052e0eeaf4ad0095e"
+}

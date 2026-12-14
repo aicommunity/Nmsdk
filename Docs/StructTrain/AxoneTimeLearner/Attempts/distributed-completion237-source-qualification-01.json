@@ -1,0 +1,32 @@
+{
+  "kind": "axone_distributed_main_completion_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "test_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-da14262c-2d66-4598-a1b8-c67d6679b275",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409823132952153",
+      "exit_filetime": "134409823135671773",
+      "kernel_time_100ns": "781250",
+      "user_time_100ns": "1093750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.3191795999882743
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-distributed-completion237.py\", line 44, in <module>\n    rows.append(c.original_prefix(condition,partial))\n                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\distributed-completion237-source-01\\distributed_main_completion.py\", line 86, in original_prefix\n    need([(r['id'],r['phase'])for r in old]==[(r['id'],r['phase'])for r in partial['derived_window_ledger']]and\n                                                       ~^^^^^^^^^\nKeyError: 'phase'\n"
+}

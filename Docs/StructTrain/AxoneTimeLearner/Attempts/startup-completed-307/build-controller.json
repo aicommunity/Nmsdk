@@ -1,0 +1,82 @@
+{
+  "kind": "axone_startup_sdk306_full_build",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "physical_tests_executed": 0,
+  "full_sdk_compiled": true,
+  "compiled_root": "d23db61ea8a51d341b88c1be1fb756560437b141",
+  "phase": "runtime_artifact_admission_targeted_native_and_science_still_required",
+  "build_root": "C:\\Projects\\nmsdk-axone-builds\\d23db61e-axone-startup-release-01",
+  "runtime_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\d23db61e-axone-startup-release-01",
+  "evidence_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-axone-startup-d23db61e-01",
+  "source_before": {
+    "root": {
+      "head": "d23db61ea8a51d341b88c1be1fb756560437b141",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "512fd6363bc836cc16e9f70622ac94797b93913f",
+      "head": "512fd6363bc836cc16e9f70622ac94797b93913f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "20ba64b25c398c3c7c57d77d3eebcd8b6073463e",
+      "head": "20ba64b25c398c3c7c57d77d3eebcd8b6073463e",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "status": ""
+    }
+  },
+  "build_profile_returncode": 0,
+  "required_linked_inventory": 306,
+  "targeted_native_count": 17,
+  "targeted_native_test_ids": [
+    "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection",
+    "AxoneArborInterleavedTrainingCheck.AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment",
+    "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+    "AxoneArborInterleavedTrainingCheck.DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+    "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+    "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+    "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+    "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+    "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+    "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+    "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+    "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+    "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+    "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+    "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets"
+  ],
+  "physical_bank_conditions": 12,
+  "auxiliaries_at_build_worker_exit": [
+    5392
+  ],
+  "auxiliary_natural_exit_wait_completed": false,
+  "all_six_reference_sources_unchanged": true
+}

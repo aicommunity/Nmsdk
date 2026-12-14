@@ -1,0 +1,48 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "e0ae2e41ca1e459cae1af3a48c240c14a3125381",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/p7_input_control_operations.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p7_input_execution_adapter.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p7_input_execution_scope.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p7_execution_read_view.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/prepare-p7-input460-02.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/run-p7-input460-02.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/aggregate-p7-input460-02.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/read-p7-input460-02.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/controller-p7-input460.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/aggregate-p7-input460-actor.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/reader-p7-input460.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/slot-p7-input460.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/gate-p7-input460.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-input460/case-reader-p7-input460.py"
+      ],
+      "verified_selected_objects": 21,
+      "blobs": 14,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "e566988171b71041d2d8577f98dd854536e84611",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-input-runtime-admission-v2.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

@@ -1,0 +1,267 @@
+{
+  "root": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+  "producer_root": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+  "branch": "work/axone_timelearner/282-shared-m4-full-sdk",
+  "bin": "61873bfec8ad0490a4e1047a2d0461b5213cbd34",
+  "packs": [
+    {
+      "name": "shared-m4-sdk282-root.pack",
+      "bytes": 672543,
+      "sha256": "2f68cec8cb51c3a35678bc8f0744114f0c7b7d70179e613dbb89364d6bc5db3b",
+      "repository_path": ""
+    },
+    {
+      "name": "shared-m4-sdk282-bin.pack",
+      "bytes": 174289,
+      "sha256": "880ca3cbb06f3a2ac93a86d003da2b4ffaed473c0548ceb9b5f08328c9616f93",
+      "repository_path": "Bin"
+    }
+  ],
+  "repositories": [
+    {
+      "repo": "root",
+      "path": "",
+      "head": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa"
+    },
+    {
+      "repo": "bin",
+      "path": "Bin",
+      "head": "61873bfec8ad0490a4e1047a2d0461b5213cbd34"
+    },
+    {
+      "repo": "pulse",
+      "path": "Libraries/Nmsdk-PulseLib",
+      "head": "67de11685dbbdbf6da35a5507b976c165af7474a"
+    },
+    {
+      "repo": "rdk",
+      "path": "Rdk",
+      "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0"
+    }
+  ],
+  "files": [
+    {
+      "name": "prepare-build-shared-m4-282.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-m4-sdk-282/prepare-build-shared-m4-282.py",
+      "bytes": 16199,
+      "sha256": "59de611d57df624aa013fe8be8c3ad1ddd2e2ead260a205205cb3a126c745ce2"
+    },
+    {
+      "name": "observe-shared-m4-282-build.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-m4-sdk-282/observe-shared-m4-282-build.py",
+      "bytes": 6393,
+      "sha256": "3ed906cee5c4e86131251d8b9e110dfe8ccbea8c6c49a5ea0d13baedffd5926f"
+    },
+    {
+      "name": "register-shared-m4-282.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-m4-sdk-282/register-shared-m4-282.ps1",
+      "bytes": 1856,
+      "sha256": "62fadaaf2d8b1fc9abc938a9a7258050a74f190601804a51f7c99d3dfe0f4244"
+    },
+    {
+      "name": "Run-Server15SharedM4Build282.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15SharedM4Build282.py",
+      "bytes": 6954,
+      "sha256": "01b9d41d48d63ed3efb5b522183ae77080603988d7a2d4a6f6c586bd86ed23c6"
+    }
+  ],
+  "missing_checkout_files": [
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/BranchResistanceBudget24-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/BranchResistanceBudget8-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/BranchResistanceRecognition-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ClassicCadenceFirstBatchResults-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ClassicCadenceFirstBatchResults-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ClassicResistanceCap24Recognition-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ClassicResistanceCap24Recognition-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ClassicResistanceNegativeHoldout-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ClassicResistanceRecognition-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ClosedCadencePrimary-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ColdModeMatrix-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/CurrentStatus-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/Disk2TBStorage-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/FrequencyColdMatrix-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/FrequencyColdMatrix-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/FrequencyWindowFailure-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/FrozenCadenceInterimResults-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/FrozenCadenceInterimResults-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/FrozenMatrixBatches-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/FrozenMatrixBatches-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/GitConsolidationVerification-20261128.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/LargePrimaryRecordHash-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ModeMatrixExecution-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ModeMatrixExecution-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/NativeSDKPreparation-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/NativeSDKReuse-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/NativeSDKReuse-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/NativeWindowsParameterizedGate-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/PhysicalExportWorkerRoots-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/PlanRemainingWork-20261123.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ResistanceLocalQuota-20261129.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/ResistanceLocalQuota-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/WindowsNativeInputs-20261128.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Docs/StructTrain/TimeLearner/WindowsSourceProjectionStdin-20261129.ru.md"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Branch-Rs-16-verbatim-primary-fr1020.archive.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Branch-Rs-cap24-16-verbatim-primary-fr1162.archive.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Branch-Rs-cap24-physical-export-fr1193.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Branch-Rs-cap24-physical8-response-preservation-fr1197.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Classic-Rs-new-negative-holdout-fr1165.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Classic-Rs-physical8-response-preservation-fr1137.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Classic-Rs-threshold-fr1003.interim.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Classic-Rs-zero-FP-SameMatrix.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Win14-native18-full-primary-fr1027.archive.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Win8-actual-Classic-physical8-response-preservation-fr1176.evidence.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Win8-native18-full-primary-fr1014.archive.json"
+    },
+    {
+      "repository": "",
+      "path": "Reports/StructTrain/TimeLearner/Progress-20261128/Windows27-independent-readers-fr1160-fr1169.evidence.json"
+    },
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "path": "Docs/Components/NAxoneTreeChain.md"
+    },
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "path": "Docs/TimeLearner/DeclaredEnvelopeWindow-v2.ru.md"
+    }
+  ],
+  "source_namespace_files": 614,
+  "source275_reference": {
+    "bytes": 9086,
+    "sha256": "97539daaeae89d639dcff2b0a1208b51b4668c77723f79e8b67bcb7714b7da1f"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "kind": "axone_server15_build_profile",
+  "schema_version": 1,
+  "date": "2026-11-28",
+  "reference": {
+    "root": "E:/Science-Repo/nmsdk-git",
+    "checkout_commit": "1dc2879785fe4a49fd04bdf4323fe955f6763be2",
+    "branch": "autoPreset",
+    "cache": {
+      "path": "E:\\Science-Repo\\nmsdk-git\\build\\win-vs2022-ninja-release-localqt\\CMakeCache.txt",
+      "bytes": 41634,
+      "sha256": "50082fb48a9b18b37ee95fffd5862327b0c3115257ab989ac24329c45406ec2b"
+    },
+    "cache_values": {
+      "BUILD_SHARED_LIBS": "OFF",
+      "BUILD_TESTING": "ON",
+      "CMAKE_BUILD_TYPE": "Release",
+      "CMAKE_CXX_STANDARD": "20",
+      "CMAKE_MAKE_PROGRAM": "C:/ProgramData/chocolatey/bin/ninja.exe",
+      "CMAKE_PREFIX_PATH": "C:\\Qt\\5.15.2\\msvc2019_64",
+      "CMAKE_TOOLCHAIN_FILE": "E:/Science-Repo/nmsdk-git/cmake/vcpkg_toolchain_from_env.cmake",
+      "NMSDK_DEPENDENCY_PROFILE": "v143-localqt",
+      "NMSDK_QT_PROVIDER": "local",
+      "NMSDK_USE_WEBENGINE": "OFF",
+      "NO_MOTION_CONTROL": "ON",
+      "RDK_LLM_BUILD_EMBEDDED": "OFF",
+      "RDK_UNICODE_RUN": "ON",
+      "RDK_USE_CUDA": "OFF",
+      "RDK_USE_DARKNET": "OFF",
+      "RDK_USE_LLM": "ON",
+      "RDK_USE_MATLAB": "OFF",
+      "RDK_USE_ODESOLVER": "OFF",
+      "RDK_USE_OPENCV": "OFF",
+      "RDK_USE_PYTHON": "OFF",
+      "RDK_USE_SQL": "OFF",
+      "RDK_USE_TENSORFLOW": "OFF",
+      "VCPKG_HOST_TRIPLET": "x64-windows",
+      "VCPKG_INSTALLED_DIR": "E:/Science-Repo/nmsdk-git/.deps/vcpkg/v143-localqt",
+      "VCPKG_MANIFEST_FEATURES": "llm;tests",
+      "VCPKG_TARGET_TRIPLET": "x64-windows",
+      "CMAKE_COMMAND": "C:/Program Files/CMake/bin/cmake.exe",
+      "CMAKE_GENERATOR": "Ninja"
+    },
+    "vcpkg_commit": "5cad485d1ddb649c8fa1022bf0b3908555e6e6ba",
+    "manifest_baseline": "5cad485d1ddb649c8fa1022bf0b3908555e6e6ba",
+    "compiler_version": "19.44.35230.0",
+    "source_modified": false,
+    "python_version": "3.13.7",
+    "global_vcpkg_root": "E:/vcpkg",
+    "global_vcpkg_commit": "cc73782a88db48af17f8bfb8328d4cab3d4c246f",
+    "vcpkg_root": "E:/Science-Repo/nmsdk-git/.deps/vcpkg-tool",
+    "vcpkg_tool_version": "2026-10-29-139f2e53438b1529e178f6295bc563f4e0de734f",
+    "vcpkg_root_evidence": "CMakeCache.txt Z_VCPKG_ROOT_DIR, git rev-parse HEAD and actual vcpkg.exe --version"
+  },
+  "server": {
+    "ssh": "user@10.245.1.15",
+    "computer": "AQUA3060",
+    "clone_root": "C:/Projects/nmsdk-axone-timelearner",
+    "vcpkg_root": "C:/Projects/vcpkg-5cad",
+    "data_root": "E:/Nmsdk-AxoneTimeLearner-Data",
+    "data_share": "\\\\10.245.1.15\\E\\Nmsdk-AxoneTimeLearner-Data",
+    "file_system": "NTFS",
+    "volume_serial": "CC129017",
+    "qt_root": "C:/Qt/5.15.2/msvc2019_64",
+    "cmake": "C:/Qt/Tools/CMake_64/bin/cmake.exe",
+    "cmake_version": "3.29.3",
+    "ninja": "C:/Qt/Tools/Ninja/ninja.exe",
+    "ninja_version": "1.12.0",
+    "vc_tools_version": "14.40.33807",
+    "windows_sdk_version": "10.0.22621.0",
+    "logical_processors": 12,
+    "memory_bytes": 34207805440,
+    "python_planned_version": "3.13.17",
+    "python_installer_sha256": "5da012101ba2e17113a9a1cd901e9ce1441086f2b7ecb5de06ec94163899a190",
+    "python_version": "3.13.17"
+  },
+  "configuration": {
+    "preset": "axone-win-v143-localqt",
+    "native_targets": [
+      "NeuroModelerConsole",
+      "Test_PulseLib_StorageComponents"
+    ],
+    "jobs": 6,
+    "manifest_features": [
+      "llm",
+      "tests"
+    ],
+    "local_qt": true
+  },
+  "acceptance": {
+    "environment_read": true,
+    "clone_prepared": true,
+    "vcpkg_prepared": true,
+    "configure": true,
+    "compilation": true,
+    "native_tests": false,
+    "scientific_execution": false,
+    "event_assignment_checks": true,
+    "factory_diagnostic_checks": true,
+    "engineering_model_execution": true,
+    "native_tests_note": "Full baseline acceptance remains open; separately accepted 10 event-assignment and 9 finite-capture diagnostics."
+  },
+  "constraints": [
+    "Build and native execution only on .15.",
+    "Exact SDK root/submodule versions; no dirty source trees.",
+    "Primary axonal data is on E: .15; do not counterfeit the M40 archive marker.",
+    "No source-code or physical-model migration from the autoPreset reference checkout."
+  ],
+  "attempts": [
+    {
+      "id": "bootstrap-756d94cf-01",
+      "status": "failed_preserved",
+      "step": "install-python313",
+      "error_code": "0x8a15000f",
+      "vcpkg_bootstrap_completed": true,
+      "scientific_execution": false
+    },
+    {
+      "id": "bootstrap-650fb842-01",
+      "status": "completed",
+      "root_commit": "650fb842aaae5fed477f0d2f98ef0a28c573ae92",
+      "python_version": "3.13.17",
+      "source_clean": true,
+      "submodules": 7
+    },
+    {
+      "id": "configure-650fb842-01",
+      "status": "failed_preserved",
+      "stage": "vcpkg_version_resolution",
+      "reason": "Selected global vcpkg root differs from effective reference cache root; outdated version database and promisor fetch error.",
+      "compilation_started": false,
+      "scientific_execution": false
+    },
+    {
+      "id": "bootstrap-c8c431c6-01",
+      "status": "completed",
+      "root_commit": "c8c431c65f1b3056625fe2f563d5441058b1d789",
+      "vcpkg_commit": "5cad485d1ddb649c8fa1022bf0b3908555e6e6ba",
+      "source_clean": true,
+      "submodules": 7
+    },
+    {
+      "id": "configure-c8c431c6-01",
+      "status": "completed",
+      "packages": 67,
+      "scientific_execution": false
+    },
+    {
+      "id": "build-c8c431c6-01",
+      "status": "failed_preserved",
+      "stage": "compile_native_test",
+      "error": "C2664: const UEPtr<NAxoneCommon> cannot implicitly convert to UEPtr<UContainer> in test helper functions.",
+      "scientific_execution": false,
+      "native_tests_executed": false
+    },
+    {
+      "id": "build-922da286-01",
+      "status": "completed",
+      "configure_exit": 0,
+      "build_exit": 0,
+      "deployment_exit": 0
+    },
+    {
+      "id": "native-922da286-02",
+      "status": "timeout_incomplete_preserved",
+      "maximum_wall_seconds": 1800,
+      "wall_seconds": 1802.4365702999985,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "scientific_execution": false
+    },
+    {
+      "id": "event-922da286-01",
+      "status": "passed",
+      "expected_cases": 10,
+      "runtime_provenance": "loaded_files_captured",
+      "scientific_execution": false
+    },
+    {
+      "id": "build-f942f52e-01",
+      "status": "completed",
+      "configure_exit": 0,
+      "build_exit": 0,
+      "deployment_exit": 0
+    },
+    {
+      "id": "factory-f942f52e-01",
+      "status": "passed_capture_contract",
+      "expected_cases": 9,
+      "runtime_provenance": "loaded_files_captured",
+      "full_P1_accepted": false
+    }
+  ]
+}

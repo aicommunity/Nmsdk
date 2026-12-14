@@ -1,0 +1,15 @@
+{
+  "kind": "axone_interleaved195_full_SDK_build_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "compiler_jobs": 1,
+  "root_commit": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+  "old_builds_or_models_repeated": false,
+  "phase": "preparing_exact_new_SDK",
+  "preflight": {
+    "bytes": 3301,
+    "sha256": "d2fa4eecff9d66bc7756a69076eba16e5e521680c7aeafdde0fd0c9f18db582d"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-build-interleaved269.py\", line 127, in main\n    with OwnedWorker(python=sys.executable,entry=Path(__file__),arguments=['--prepare-worker'],output=DATA/'Reviews/interleaved-sdk269-preparation-01',\n         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        memory_bytes=3*1024**3,maximum_processes=96,maximum_wall_seconds=3600)as worker:job=worker.wait()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\ce7def2e\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 39, in __init__\n    need(type(maximum_processes) is int and 1 <= maximum_processes <= 64,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         'owned_worker_process_limit')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\ce7def2e\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 23, in need\n    raise RuntimeError(reason)\nRuntimeError: owned_worker_process_limit\n"
+}

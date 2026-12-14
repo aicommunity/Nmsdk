@@ -163,6 +163,34 @@ set_tests_properties(PulseLib_StimulusSubset PROPERTIES
     WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner")
 
 add_executable(Test_PulseLib_StorageComponents
+    ${CMAKE_SOURCE_DIR}/Rdk/Tests/Unit/Engine/UComponent/Test_UComponent_Lifecycle.cpp
+    Test_PulseLib_AxoneLifecycle.cpp
+    Test_PulseLib_AxoneConductionObservation.cpp
+    Test_PulseLib_AxoneSegmentDiagnostic.cpp
+    Test_PulseLib_AxoneLocalTimingRule.cpp
+    Test_PulseLib_AxoneRegenerationDiagnostic.cpp
+    Test_PulseLib_AxoneHistoricalSourceClock.cpp
+    Test_PulseLib_AxoneCommonInputCorpus.cpp
+    Test_PulseLib_AxoneReceiverKernel.cpp
+    Test_PulseLib_AxoneCanonicalStudy.cpp
+    Test_PulseLib_PassiveDendriticTransfer.cpp
+    Test_PulseLib_RecognitionSomaLayout.cpp
+    Test_PulseLib_AxoneBurstDiagnostic.cpp
+    Test_PulseLib_AxoneManualSynchronization.cpp
+    Test_PulseLib_AxoneTimeLearner.cpp
+    Test_PulseLib_AxoneRecoveryDiagnostic.cpp
+    Test_PulseLib_AxoneIdealReceiver.cpp
+    Test_PulseLib_AxoneMeasuredVerification.cpp
+    Test_PulseLib_AxoneReceiverEdit.cpp
+    Test_PulseLib_AxoneNativeProbe.cpp
+    Test_PulseLib_AxoneP8ScientificTrainCal.cpp
+    Test_PulseLib_AxoneP8ScientificEvaluation.cpp
+    Test_PulseLib_AxoneP8LeafReplay.cpp
+    Test_PulseLib_AxoneManagedTraining.cpp
+    Test_PulseLib_AxoneLocalTraining.cpp
+    Test_PulseLib_AxoneManagedPilot.cpp
+    Test_PulseLib_AxoneNodeStorageProfile.cpp
+    Test_PulseLib_FinalVerification.cpp
     Test_PulseLib_DeclaredWindowBasinAssignment.cpp
     Test_PulseLib_MatchedOmissionEvidence.cpp
     Test_PulseLib_MatchedOmissionAssignment.cpp
@@ -240,6 +268,10 @@ add_executable(Test_PulseLib_StorageComponents
 
 option(NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS
     "Enable explicitly staged recorded-model tests for owned native gates" OFF)
+set_source_files_properties(Test_PulseLib_AxoneCommonInputCorpus.cpp Test_PulseLib_AxoneCanonicalStudy.cpp
+    Test_PulseLib_AxoneNativeProbe.cpp
+    Test_PulseLib_PassiveDendriticTransfer.cpp PROPERTIES
+    COMPILE_DEFINITIONS "NMSDK_AXONE_CORPUS_ROOT=\"${CMAKE_SOURCE_DIR}\"")
 if(NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS)
     target_compile_definitions(Test_PulseLib_StorageComponents PRIVATE NMSDK_RECORDED_MODEL_INPUT_TESTS=1)
 endif()
@@ -279,10 +311,11 @@ set_target_properties(Test_PulseLib_StorageComponents PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL      "${PULSELIB_TEST_OUTPUT_DIR}"
 )
 
-# Recorded-model cases require hash-bound files staged by the owned gate.
-# They are selected separately, including in builds with the opt-in enabled.
+# Owned archive studies require explicit native-gate identities, external
+# output and frozen input references. Keep their cases in the executable for
+# those gates, without starting hours of experiments through generic CTest.
 add_test(NAME PulseLib_StorageComponents COMMAND Test_PulseLib_StorageComponents
-    --gtest_filter=-NativeRecordedRecoveryArchive.*)
+    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P3Passive/PassiveDendriticTransfer.*:PassiveTransferFeatureCheck.*:RecognitionSomaLayoutCheck.*:P5LocalM4/AxoneLocalM4Study.*:P5AllSpansLocalM4/AxoneLocalM4Study.*:P6LocalM4/AxoneLocalM4Evaluation.*:P6AllSpansLocalM4/AxoneLocalM4Evaluation.*:P4Main/AxoneMainStudy.*:P6Main/AxoneMainEvaluation.*:P4Dendritic/MainDendriticStudy.*:AxoneP8ScientificTrainCal.*:AxoneP8ScientificEvaluation.*:AxoneP8LeafReplay.*)
 set_tests_properties(PulseLib_StorageComponents PROPERTIES WORKING_DIRECTORY "${DEPLOY_ROOT}")
 
 add_executable(PulseLibIntervalTuner

@@ -1,0 +1,63 @@
+{
+  "kind": "axone_windows_node_serial_control_preparation",
+  "complete": true,
+  "producer_root_commit": "bd09f593b3f9b177fe7315581e4816224a3c9d58",
+  "compiled_root_commit": "2afbe2145151b9f11f9a93649ec1d3a34cb1ae77",
+  "tests": {
+    "kind": "axone_node_serial_control_source_tests",
+    "complete": true,
+    "tests_run": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "models_executed": false,
+    "producer_root_commit": "bd09f593b3f9b177fe7315581e4816224a3c9d58",
+    "source_records": [
+      {
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-AxoneNodeSerialControl.py",
+        "canonical_lf_bytes": 11773,
+        "canonical_lf_sha256": "5195c1d59200c349f326d7208aa50739e2f5009b0d2ac27c742cc839b15e1767"
+      },
+      {
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/node_serial_control.py",
+        "canonical_lf_bytes": 4285,
+        "canonical_lf_sha256": "980a18127407b98769543c43dc1e4bfe967c12fc89936678277abd1456533f5c"
+      },
+      {
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-AxoneMetadataWorker.py",
+        "canonical_lf_bytes": 10581,
+        "canonical_lf_sha256": "3294aed33747ad03d9f450fc960d8c0e147c6f38f7c327ff204a20f136b22120"
+      },
+      {
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_node_serial_control.py",
+        "canonical_lf_bytes": 4674,
+        "canonical_lf_sha256": "670c0575720d34950ca508e1083c36bbd768913d271106c9290a359b1fb5ea75"
+      },
+      {
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+        "canonical_lf_bytes": 21786,
+        "canonical_lf_sha256": "c64b2ac60eb5a7874ccc7b326ec53c37b792b94dd7de453fad0c392f8f3e9f53"
+      },
+      {
+        "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Launch-AxoneNodeSerialControl.ps1",
+        "canonical_lf_bytes": 852,
+        "canonical_lf_sha256": "eb392a12d9be37df904799dde58f2dc4b6874a4e47ec4b8ab2d75fd7a43a0042"
+      }
+    ]
+  },
+  "generated": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/node-serial-control-v1/n08.json",
+      "bytes": 2926,
+      "sha256": "ba04d23d69724bae3116511ca4f7017c7941d8bb272c66eaaf841608279d08c0"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/node-serial-control-v1/n14.json",
+      "bytes": 2932,
+      "sha256": "592d4a1c1ee52351346c52737b53b2c4a0e6f4f3ab8bb18191e7b7eb039f79a9"
+    }
+  ],
+  "models_executed": false,
+  "primary_claims": 2,
+  "capacity_reserved_bytes": 6442450944
+}

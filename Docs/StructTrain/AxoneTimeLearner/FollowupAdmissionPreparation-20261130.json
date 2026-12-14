@@ -1,0 +1,41 @@
+{
+  "kind": "main_followup_admission_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "native_build_started": false,
+  "source_root_commit": "7a0c19d755e8ee8a768a14d3abf1bfe36ab335d9",
+  "producer_sha256": "ad4d463b8051d8b61163bedc70416f1060401e90a4777f9cd86493aa0f15d9fc",
+  "source_modules": {
+    "Bin": "86aa8a2f111e8b7faedc40d8b0a88cc2bc64c894",
+    "Libraries/Nmsdk-PulseLib": "de75407c10c1539f826969adc98fe5a7cb4e5395",
+    "Rdk": "b2ed591122b420f76d8697d473ac2a23e0c5f519"
+  },
+  "bundle": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-followup-admission-preparation-01\\main-followup-admission-v1.zip",
+    "bytes": 234076,
+    "sha256": "cc9c1b63c1f1e32b0b474f6bc7698da3951b950d987aa3f2b82c0fcd712b02db"
+  },
+  "native_execution_verified": false,
+  "scientific_result": null,
+  "protocols": [
+    {
+      "protocol_id": "P4-main-dendritic-training-admission-v2",
+      "kind": "dendritic_main_training_admission_contract",
+      "cases": 9,
+      "bytes": 680596,
+      "sha256": "bd9de86d3a1fe7069ccc2a57d70ad4158f9a78486232245b66e0c84e0ba99b9f",
+      "source_record_count": 2448,
+      "replay_bytewise_equal": true
+    },
+    {
+      "protocol_id": "P6-main-axone-evaluation-admission-v4",
+      "kind": "axone_main_evaluation_admission_v3_contract",
+      "cases": 9,
+      "bytes": 601296,
+      "sha256": "7ad530cb34f93ee951e5282fb2d259b45c5e441ae35e349fddfcbbabaaec5010",
+      "source_record_count": 2194,
+      "replay_bytewise_equal": true
+    }
+  ]
+}

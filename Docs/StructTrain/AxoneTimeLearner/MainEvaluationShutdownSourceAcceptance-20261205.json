@@ -1,0 +1,38 @@
+{
+  "kind": "axone_main_p6_shutdown_source_acceptance",
+  "schema_version": 1,
+  "root_commit": "00cf5c65d9c5461b82aefa76b5c9d188ce704d83",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "metadata_tests_expected": 7,
+  "owned_worker": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-cfed5dd8-df20-4a61-ac4a-8b92e32c7547",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409217568205418",
+      "exit_filetime": "134409217574867908",
+      "kernel_time_100ns": "625000",
+      "user_time_100ns": "468750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.7550323000177741
+  },
+  "metadata_tests_passed": 7,
+  "matrix_actor_syntax_passed": true,
+  "two_real_python_children_finished_naturally": true,
+  "native_model_executed_by_checks": false
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "axone_P8_Cal_continuation507_codegen",
+  "schema_version": 1,
+  "new_codegen_units": 1,
+  "carried442_objects": 94,
+  "reused_Evaluation489_objects": 1,
+  "materialized_source_files": 647,
+  "test_ids": [
+    "AxoneP8ScientificTrainCal.BuildsSymmetricM4ArborWithoutCalculations",
+    "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+    "AxoneP8ScientificTrainCal.ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain",
+    "AxoneP8ScientificEvaluation.ImportsFrozenModelAndCapturesDeclaredPhases"
+  ],
+  "compiler_allowed": true,
+  "link_allowed": true,
+  "test_bodies_allowed": false,
+  "models_allowed": false,
+  "Train_reexecution_allowed": false,
+  "full_P8_accepted": false,
+  "P7_results_required": false,
+  "maximum_output_bytes": 4294967296,
+  "limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 7200
+  }
+}

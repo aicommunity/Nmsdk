@@ -1,0 +1,38 @@
+{
+  "kind": "axone_main_phase_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "8326721e7bd8c91b9a21ffe5fd4569d9ff08e8f2",
+  "models_executed": false,
+  "scientific_phase_created": false,
+  "runtime_bindings_created": false,
+  "producer_sha256": "a07d631109efce2eb6281b5700df074efa55c709c8efcde85264157abc79a3f8",
+  "parsed_python": 861,
+  "metadata_unit_tests": 10,
+  "actual_declared_cases": 260,
+  "canonical_cases": 60,
+  "heterogeneous_cases": 200,
+  "native_declarations_checked": 10,
+  "contracts": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P4-main-axone-admission-v6.json",
+      "bytes": 616769,
+      "sha256": "7326b062bee1a1fb43eb026f67eebf1e4bb11ac98189274552d5b3eeaa506512"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-observer-control-v2.json",
+      "bytes": 618190,
+      "sha256": "bd98e23a931165d044dd67cb04c8e99b337a9ec07a859dd734174178a8ca8271"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P4-main-phase-dispatch-source-v1.json",
+      "bytes": 654222,
+      "sha256": "273d0a3578c143f9e681a4315166060fd5106b7269071d650df348ccb774f034"
+    }
+  ],
+  "bundle": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-phase-source-01\\main-phase-source-v1.zip",
+    "bytes": 347731,
+    "sha256": "baf6e78975c09992eddc40190dd5f2d3bdaef33e3e532456b8845190ade56f14"
+  }
+}

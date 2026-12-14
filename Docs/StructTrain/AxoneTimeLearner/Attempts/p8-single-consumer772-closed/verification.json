@@ -1,0 +1,59 @@
+{
+  "actual50_fixture_record": {
+    "bytes": 22882,
+    "sha256": "9c41d37208018f585b5ca45738e41f06c1de884960e3fea7b838081e4b2c9e54"
+  },
+  "actual50_subset_preserved": true,
+  "complete": true,
+  "faults_rejected": [
+    "subset_not_implicitly_admitted_by_legacy_pin",
+    "protocol_inside_archive_is_not_consumer_authority",
+    "one_byte_change",
+    "wrong_trusted_sha256",
+    "wrong_trusted_bytes",
+    "actual50_cannot_be_admitted_as200",
+    "wrong_authority_role",
+    "wrong_frozen_admission",
+    "extra_real_case",
+    "extra_real_node",
+    "invented_scientific_acceptance",
+    "models_executed_flag",
+    "new_claim_flag",
+    "new_reservation_flag",
+    "wrong_unstarted_scope",
+    "wrong_source_root",
+    "wrong_source_bin",
+    "wrong_origin",
+    "missing_actual_native_pid",
+    "missing_actual_creation_time",
+    "wrong_actual_job",
+    "unstarted200_without_actual_receipt",
+    "selected_policy_does_not_fall_back_to_old_two_cases",
+    "sealer_dispatch_rejects_unbound_case_after_policy_resolution"
+  ],
+  "finished": true,
+  "models_executed": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "original620_cases_preserved": 2,
+  "producer_bin": "f7457987111d0fd4887f813c63a2eb70ff02abc3",
+  "producer_root": "905a337a8d381309b4b4e1e3b4dbdf103bb7ece9",
+  "production200_binding_admitted": false,
+  "production_archive_published": false,
+  "qualification_does_not_admit_actual200_before_its_start": true,
+  "queued200_identity_created": false,
+  "sealer_policy_dispatch_verified": true,
+  "selected_authority_is_consumer_policy_not_archive_payload": true,
+  "terminal_checks_unchanged_except_explicit_binding_selection": true,
+  "unchanged_critical_functions": [
+    "need",
+    "claim_scope",
+    "frozen_context",
+    "publication_scope",
+    "capture"
+  ],
+  "unchanged_original_binding_record": {
+    "bytes": 45380,
+    "sha256": "ed3ab27960244daed9d4ef0e7c28722a335e2da943dcc3b42c5cd85eefeda98c"
+  }
+}

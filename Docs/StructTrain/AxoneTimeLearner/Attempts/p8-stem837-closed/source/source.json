@@ -1,0 +1,62 @@
+{
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "name": "stem837.py",
+      "sha256": "696218c56b432567ea9976f689aef6f5a08fe3cb6515c1468d7f7a109b88dcfa",
+      "bytes": 8673,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer837/stem837.py"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "schema_version": 1,
+  "kind": "axone_P8_peer837_source",
+  "entry_record": {
+    "sha256": "696218c56b432567ea9976f689aef6f5a08fe3cb6515c1468d7f7a109b88dcfa",
+    "bytes": 8673,
+    "path": "C:\\Projects\\nmsdk-axone-control\\stem837.py"
+  },
+  "bin_commit": "8453528ae9878131ed6ae1d761afe29628ec828b",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 57586,
+      "sha256": "7ddb533e5ec590314c765e5bbf3fdeed601475aab8043f7922d2d14695541af1",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 28406,
+      "sha256": "5dde99395da84a45db6185f7daceee9fb8fc2de0ea99c874a0236cbb9b6cc3d2",
+      "finite_named_files": 3,
+      "descendant_trees": 11,
+      "objects": 16,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "4d67567de594398ddd8e46ac32d217dfbd3b1c3a",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/stem837.json"
+}

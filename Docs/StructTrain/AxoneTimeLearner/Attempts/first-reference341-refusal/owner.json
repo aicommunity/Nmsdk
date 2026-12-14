@@ -1,0 +1,41 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-first-reference341.py\", line 157, in main\n    assert natural(job) and proof['finished'] and proof['complete']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "kind": "axone_first_reference341_source_owner",
+  "models_executed": false,
+  "owned_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [
+      16308
+    ],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\AxoneWorker-0a2f00c1-e31b-43bc-a5ea-919287360991",
+    "job_pids_after_main_signal": [
+      16308
+    ],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134411439593268175",
+      "exit_filetime": "134411441632130754",
+      "kernel_time_100ns": "17812500",
+      "user_time_100ns": "18593750"
+    },
+    "reason": "main_exited",
+    "returncode": 1,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 203.99331599997822
+  },
+  "verification": {
+    "bytes": 740,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\first-reference341-source-01\\verification.json",
+    "sha256": "4dc8be894cc5b7a18014a258650b0531f8c3b42e7322216605cc865566928af5"
+  }
+}

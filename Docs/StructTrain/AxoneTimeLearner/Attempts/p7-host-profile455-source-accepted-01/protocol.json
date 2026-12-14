@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P7_host_resource_profile_qualification",
+  "schema_version": 1,
+  "source_only": true,
+  "runtime_execution_allowed": false,
+  "resource_profile": {
+    "kind": "axone_P7_explicit_host_resource_profile",
+    "schema_version": 1,
+    "profile_id": "P7-host23-group22p5-free2-v1",
+    "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+    "serial_native_cases": 1,
+    "parallel_native_cases": 10,
+    "native_memory_bytes": 1073741824,
+    "slot_memory_bytes": 2147483648,
+    "coordinator_memory_bytes": 536870912,
+    "group_memory_capacity_bytes": 22548578304,
+    "group_reserved_memory_bytes": 22011707392,
+    "minimum_free_memory_bytes": 2147483648,
+    "outer_allowance_bytes": 536870912,
+    "minimum_host_available_bytes": 24696061952,
+    "controller_memory_bytes": 23622320128,
+    "child_memory_bytes": 25769803776,
+    "outer_memory_bytes": 27917287424,
+    "maximum_processes": 64,
+    "minimum_free_disk_bytes": 68719476736,
+    "host_memory_monitor_semantics": "polled_available_physical_not_atomic",
+    "automatic_native_retry_allowed": false,
+    "scientific_P7_admitted": false
+  },
+  "expected_new_tests": 7,
+  "models_executed": false,
+  "compiler_executed": false,
+  "old_source_suites_repeated": false,
+  "automatic_native_retry_allowed": false,
+  "qualification_limits": {
+    "maximum_wall_seconds": 1800,
+    "maximum_processes": 16,
+    "memory_bytes": 1073741824
+  },
+  "required_next_steps": [
+    "bound operational preflight",
+    "close exact waiting453 only after proof of no Native",
+    "real serial plus ten simultaneously running Native",
+    "independent complete control readback",
+    "explicit scientific matrix admission using this resource profile"
+  ],
+  "full_P7_scientific_conditions": 16740,
+  "full_P7_groups": 1674,
+  "scientific_P7_admitted": false
+}

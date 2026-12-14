@@ -1,0 +1,65 @@
+{
+    "kind":  "axone_store_native417_live_launch_receipts",
+    "schema_version":  1,
+    "utc":  "2026-12-09T03:01:08.1624003Z",
+    "files":  [
+                  {
+                      "name":  "main-source.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store-native417-source-01\\source.json",
+                      "bytes":  3751,
+                      "sha256":  "181eca3a4dfa203f8e78665cf1398f43cc262097307cc87085ecb0149d646990"
+                  },
+                  {
+                      "name":  "preflight-registration-source.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store-native417-preflight-registration-01\\source.json",
+                      "bytes":  1339,
+                      "sha256":  "bc3daaf0ccb64491450fdb7b2ffc7404759fcc58673ba0c63a6b227c5c25428a"
+                  },
+                  {
+                      "name":  "actual-job-request.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store-native417-job-01\\request.json",
+                      "bytes":  709,
+                      "sha256":  "c6abeba6fcde866a03b9af897e0608c9b40d2ac3dc7d6284926d08bde748275c"
+                  },
+                  {
+                      "name":  "actual-job-owned-process.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store-native417-job-01\\owned-process.json",
+                      "bytes":  271,
+                      "sha256":  "44af19ab5e592445a05e78568da52a1b7871aaa4c889122be44c1b47f83b1c5f"
+                  },
+                  {
+                      "name":  "actual-job-limits-before-exec.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store-native417-job-01\\limits-before-exec.json",
+                      "bytes":  107,
+                      "sha256":  "5ce4272fa78469649451396fa95cfb036f689595ed23daf83a898ed4de499591"
+                  },
+                  {
+                      "name":  "actual-task-wrapper.ps1",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\AX417-First-Durable-Store5-Native-n15-01.ps1",
+                      "bytes":  668,
+                      "sha256":  "a459bf202efe9cf638e59f9a66f7ce2dd1fd5edec571f00861c39e15e0cf6a7c"
+                  }
+              ],
+    "raw_bytes":  6845,
+    "original_kernel_identities":  [
+                                       {
+                                           "pid":  5688,
+                                           "creation_filetime":  "134412587094814782",
+                                           "private":  20533248,
+                                           "cpu":  2.328125,
+                                           "live":  true
+                                       },
+                                       {
+                                           "pid":  17884,
+                                           "creation_filetime":  "134412587114541147",
+                                           "private":  24395776,
+                                           "cpu":  1.375,
+                                           "live":  true
+                                       }
+                                   ],
+    "actual_job_closed":  false,
+    "native_execution_attested":  false,
+    "claim_exists":  false,
+    "models_executed_by_collector":  false,
+    "old_tasks_repeated":  false
+}

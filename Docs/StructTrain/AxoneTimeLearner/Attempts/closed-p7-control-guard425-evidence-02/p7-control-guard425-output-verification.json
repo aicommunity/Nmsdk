@@ -1,0 +1,16 @@
+{
+  "actual_P7_control_read": false,
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-p7-control-guard425-02.py\", line 111, in worker\n    assert state['source_tests'] == dict(tests_run=policy['expected_tests'],failures=0,errors=0,skipped=0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "models_executed": false,
+  "native_repeated": false,
+  "scientific_P7_admitted": false,
+  "source_tests": {
+    "errors": 8,
+    "failures": 6,
+    "skipped": 0,
+    "tests_run": 22
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "axone_main_resource_stop",
+  "schema_version": 1,
+  "reason": "minimum_available_physical_memory",
+  "pid": 3992,
+  "wall_seconds": 0.0,
+  "observed": {
+    "total_physical_bytes": 34359738368,
+    "available_physical_bytes": 1073741824,
+    "logical_processors": 12,
+    "minimum_available_physical_bytes": 2147483648
+  },
+  "limits": {
+    "maximum_wall_seconds": 108000,
+    "maximum_memory_bytes": 6442450944,
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0
+  },
+  "termination_owner": "existing_windows_job_backend"
+}

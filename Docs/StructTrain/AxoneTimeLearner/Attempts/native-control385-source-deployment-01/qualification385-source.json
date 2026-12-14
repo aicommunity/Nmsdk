@@ -1,0 +1,68 @@
+{
+  "kind": "axone_qualification385_source",
+  "root_commit": "1c567e6f5ca0e740cd3cc1dcb4f56a46e669dcee",
+  "bin_commit": "b69eae399e452fdff5b6491659d9e1bd11754526",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/native-control-385/qualify-native-control385.py",
+  "entry_record": {
+    "bytes": 12696,
+    "sha256": "9c65614678d44174d658d568650ecaf6f5c75f3e8d34cb4a437a32332fd81168"
+  },
+  "files": [
+    {
+      "name": "qualify-native-control385.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/native-control-385/qualify-native-control385.py",
+      "bytes": 12696,
+      "sha256": "9c65614678d44174d658d568650ecaf6f5c75f3e8d34cb4a437a32332fd81168"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "native-control385-root-01.pack",
+      "repository_path": "",
+      "bytes": 353808,
+      "sha256": "53861ae322ec11abaaf5400bcd24ce6452e1fd21c4a9216e95c6276af4065cc0"
+    },
+    {
+      "name": "native-control385-bin-01.pack",
+      "repository_path": "Bin",
+      "bytes": 26375,
+      "sha256": "b199936b80f1fbc9f9af786a98ef3be2ca54256e09c02939e60956dfeae2c013"
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-native-control-source-qualification-v1.json",
+  "policy_record": {
+    "bytes": 1714,
+    "sha256": "29dc5b78da63da42c3983513d7442ed1c08318e3e571af485cf3154aa3a97495"
+  },
+  "models_executed": false,
+  "targets": {
+    "artifact383": {
+      "directory": "C:\\Projects\\nmsdk-axone-control\\native-control385-artifact383-source-01",
+      "entry_name": "admit-arbor-runtime380.py",
+      "descriptor_record": {
+        "bytes": 1963,
+        "sha256": "63fbb7e4e6f55c54a63d2aac02e3d698dfb2a71ccdb57985bc0f95b3f73e3d50"
+      }
+    },
+    "native384": {
+      "directory": "C:\\Projects\\nmsdk-axone-control\\native-control385-native384-source-01",
+      "entry_name": "run-arbor-native384.py",
+      "descriptor_record": {
+        "bytes": 2187,
+        "sha256": "75f85a5035f185981e8d56a12be93da490bc3f2af14d6fccebd4ac0d33587cb7"
+      }
+    }
+  }
+}

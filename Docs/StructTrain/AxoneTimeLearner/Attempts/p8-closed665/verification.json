@@ -1,0 +1,698 @@
+{
+  "Native_executed": true,
+  "complete": true,
+  "diagnostic_cases_closed": 2,
+  "diagnostics": [
+    {
+      "attachment": {
+        "attached": true,
+        "classification_evaluated": false,
+        "clock_advanced": false,
+        "controller_name": "P8Trainer_R01",
+        "controller_version": 2,
+        "delay_authority_acquired": false,
+        "dependencies": {
+          "affected_receivers": [
+            "Neuron"
+          ],
+          "affected_sections": [
+            "Leaf1",
+            "Leaf2",
+            "Leaf3",
+            "Leaf4"
+          ],
+          "changed_objects": [
+            "Axon.Leaf1.Delay1",
+            "Axon.Leaf2.Delay1",
+            "Axon.Leaf3.Delay1",
+            "Axon.Leaf4.Delay1"
+          ],
+          "complete": true,
+          "feed_forward_safe": true,
+          "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+          "has_cycle_between_conservative_groups": false,
+          "has_receiver_feedback_to_axon_or_source": false,
+          "kind": "axone_tree_dependency_audit",
+          "model_calculated": false,
+          "model_edited": false,
+          "model_reset": false,
+          "native_listeners_checked": 312,
+          "property_edges_read": 312,
+          "receivers_discovered": 2,
+          "schema_version": 1,
+          "scope": "conservative native section closure; no permission or training-certificate transfer",
+          "source_roots_discovered": 1
+        },
+        "kind": "axone_arbor_training_controller_attachment",
+        "old_certificates_reused": false,
+        "path_mapping": [
+          {
+            "arbor_path_id": "axon_p1",
+            "delay": "Leaf1.Delay1",
+            "port": "p1",
+            "training_path_id": "axon_p1"
+          },
+          {
+            "arbor_path_id": "axon_p2",
+            "delay": "Leaf2.Delay1",
+            "port": "p2",
+            "training_path_id": "axon_p2"
+          },
+          {
+            "arbor_path_id": "axon_p3",
+            "delay": "Leaf3.Delay1",
+            "port": "p3",
+            "training_path_id": "axon_p3"
+          },
+          {
+            "arbor_path_id": "axon_p4",
+            "delay": "Leaf4.Delay1",
+            "port": "p4",
+            "training_path_id": "axon_p4"
+          }
+        ],
+        "physical_rollback_verified": false,
+        "receiver_id": "R01",
+        "recovery_required": false,
+        "retained_lifetimes_verified": true,
+        "retained_physics_verified": true,
+        "root_reset_performed": false,
+        "schema_version": 1,
+        "shared_parameters_edited": false,
+        "training_performed": false
+      },
+      "attachment_report": {
+        "bytes": 2386,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\seq\\native-gate\\native\\P8AttachmentDiagnostic\\attachment-report.json",
+        "sha256": "2f8c0104fa0780921e1f5472a06223051de6a980a7828e4a013306ce00a76835"
+      },
+      "case_id": "p8s_span25_r02_cyclic_o0_uniform_managed_seq",
+      "closed": {
+        "all_processes_closed": true,
+        "capture_ready_read": {
+          "first_errors": [],
+          "io_refusals": 0,
+          "maximum_retry_seconds": 2.0,
+          "retries_extend_process_wall_budget": false
+        },
+        "child_resumed": true,
+        "cooperative_capture": "completed",
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "execution": "completed",
+        "job_name": "Local\\TimeLearner-8810dfa7-8ed6-4bd5-a4e6-7170001900b3",
+        "job_pids_after_main_signal": [],
+        "kind": "timelearner_windows_process_result",
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "natural_job_closure_grace_seconds": 0.25,
+        "observed_module_files": 45,
+        "process_times": {
+          "creation_filetime": "134414992299447160",
+          "exit_filetime": "134414992350950244",
+          "kernel_time_100ns": "2187500",
+          "user_time_100ns": "45937500"
+        },
+        "reason": "exit_zero",
+        "returncode": 0,
+        "runtime_provenance": "loaded_files_captured",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "validity": "valid",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "wall_seconds": 14.162577900104225
+      },
+      "dependency_report": {
+        "bytes": 3159,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\seq\\native-gate\\native\\P8AttachmentDiagnostic\\dependencies-before-attachment.json",
+        "sha256": "ed8540d143cd2a60668a2da91efa5f742bec8ea6c26a6c0e2cfeaae223e064fb"
+      },
+      "gate": {
+        "assertion_status": "passed",
+        "data_inputs": {
+          "descriptor": {
+            "kernel_closure_attested": false,
+            "kind": "timelearner_collector_required_files",
+            "roles": {
+              "input0": {
+                "bytes": 43039,
+                "maximum_bytes": 67108864,
+                "relative_path": "runtime-case.json",
+                "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\seq\\inputs",
+                "sha256": "891e1369d9ebd9ab1b3b7d034e388f37f380956726ed8bafdf104fa580c3e397",
+                "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\seq\\inputs\\runtime-case.json",
+                "staged_name": "P8_private_train_cal_case"
+              },
+              "input1": {
+                "bytes": 1074213,
+                "maximum_bytes": 67108864,
+                "relative_path": "receiver-reference.json",
+                "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\seq\\inputs",
+                "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+                "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\seq\\inputs\\receiver-reference.json",
+                "staged_name": "P8_receiver_reference"
+              }
+            },
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "test_success_attested": false
+          },
+          "native_execution_attested": false,
+          "scientific_verdict": null,
+          "source_bytes_unchanged": true,
+          "staged_bytes_unchanged": true
+        },
+        "execution": "completed",
+        "inventory": {
+          "assertion_status": "passed",
+          "expected": 1,
+          "failed_test_ids": [],
+          "observed": 1,
+          "sha256": "5b2a24e5601b1c7aad6e36e286bc5a6468942f4090586420635ce9f59bff2808"
+        },
+        "kind": "timelearner_native_test_gate_result",
+        "reason": "complete_declared_test_inventory",
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "label": "seq",
+      "native_dependencies": {
+        "mutation_authority_granted": false,
+        "physical_calculations": 0,
+        "receivers": [
+          {
+            "affected_receiver_count": 1,
+            "complete": true,
+            "feed_forward_safe": true,
+            "native_evidence": {
+              "affected_receivers": [
+                "Neuron"
+              ],
+              "affected_sections": [
+                "Leaf1",
+                "Leaf2",
+                "Leaf3",
+                "Leaf4"
+              ],
+              "changed_objects": [
+                "Axon.Leaf1.Delay1",
+                "Axon.Leaf2.Delay1",
+                "Axon.Leaf3.Delay1",
+                "Axon.Leaf4.Delay1"
+              ],
+              "complete": true,
+              "feed_forward_safe": true,
+              "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+              "has_cycle_between_conservative_groups": false,
+              "has_receiver_feedback_to_axon_or_source": false,
+              "kind": "axone_tree_dependency_audit",
+              "model_calculated": false,
+              "model_edited": false,
+              "model_reset": false,
+              "native_listeners_checked": 312,
+              "property_edges_read": 312,
+              "receivers_discovered": 2,
+              "schema_version": 1,
+              "scope": "conservative native section closure; no permission or training-certificate transfer",
+              "source_roots_discovered": 1
+            },
+            "receiver_id": "R01"
+          },
+          {
+            "affected_receiver_count": 1,
+            "complete": true,
+            "feed_forward_safe": true,
+            "native_evidence": {
+              "affected_receivers": [
+                "Receiver_R02"
+              ],
+              "affected_sections": [
+                "R02_Leaf1",
+                "R02_Leaf2",
+                "R02_Leaf3",
+                "R02_Leaf4"
+              ],
+              "changed_objects": [
+                "Axon.R02_Leaf1.Delay1",
+                "Axon.R02_Leaf2.Delay1",
+                "Axon.R02_Leaf3.Delay1",
+                "Axon.R02_Leaf4.Delay1"
+              ],
+              "complete": true,
+              "feed_forward_safe": true,
+              "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+              "has_cycle_between_conservative_groups": false,
+              "has_receiver_feedback_to_axon_or_source": false,
+              "kind": "axone_tree_dependency_audit",
+              "model_calculated": false,
+              "model_edited": false,
+              "model_reset": false,
+              "native_listeners_checked": 312,
+              "property_edges_read": 312,
+              "receivers_discovered": 2,
+              "schema_version": 1,
+              "scope": "conservative native section closure; no permission or training-certificate transfer",
+              "source_roots_discovered": 1
+            },
+            "receiver_id": "R02"
+          }
+        ]
+      },
+      "resource_report": {
+        "atomic_byte_ceiling_enforced": false,
+        "calls": 83,
+        "filesystem_samples": 6,
+        "first_stop": null,
+        "kind": "axone_main_output_guard_report",
+        "latest": {
+          "files": 36,
+          "free_bytes": 1667989700608,
+          "log_bytes": 658,
+          "total_bytes": 2422763
+        },
+        "limits": {
+          "guard_poll_seconds": 1.0,
+          "maximum_log_bytes": 16777216,
+          "maximum_memory_bytes": 6442450944,
+          "maximum_primary_bytes": 134217728,
+          "maximum_wall_seconds": 600,
+          "minimum_free_bytes": 68719476736
+        },
+        "maximum_observed_bytes": 2422763,
+        "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+        "pid": 16112,
+        "process_termination_performed_by_this_guard": false,
+        "schema_version": 1,
+        "stop_requested": false
+      },
+      "scientific_claim_unchanged": true,
+      "scientific_training_performed": false
+    },
+    {
+      "attachment": {
+        "attached": true,
+        "attachment_rollback_verified": false,
+        "attachments": [
+          {
+            "attached": true,
+            "classification_evaluated": false,
+            "clock_advanced": false,
+            "controller_name": "P8Trainer_R01",
+            "controller_version": 2,
+            "delay_authority_acquired": false,
+            "dependencies": {
+              "affected_receivers": [
+                "Neuron"
+              ],
+              "affected_sections": [
+                "Leaf1",
+                "Leaf2",
+                "Leaf3",
+                "Leaf4"
+              ],
+              "changed_objects": [
+                "Axon.Leaf1.Delay1",
+                "Axon.Leaf2.Delay1",
+                "Axon.Leaf3.Delay1",
+                "Axon.Leaf4.Delay1"
+              ],
+              "complete": true,
+              "feed_forward_safe": true,
+              "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+              "has_cycle_between_conservative_groups": false,
+              "has_receiver_feedback_to_axon_or_source": false,
+              "kind": "axone_tree_dependency_audit",
+              "model_calculated": false,
+              "model_edited": false,
+              "model_reset": false,
+              "native_listeners_checked": 312,
+              "property_edges_read": 312,
+              "receivers_discovered": 2,
+              "schema_version": 1,
+              "scope": "conservative native section closure; no permission or training-certificate transfer",
+              "source_roots_discovered": 1
+            },
+            "kind": "axone_arbor_training_controller_attachment",
+            "old_certificates_reused": false,
+            "path_mapping": [
+              {
+                "arbor_path_id": "axon_p1",
+                "delay": "Leaf1.Delay1",
+                "port": "p1",
+                "training_path_id": "axon_p1"
+              },
+              {
+                "arbor_path_id": "axon_p2",
+                "delay": "Leaf2.Delay1",
+                "port": "p2",
+                "training_path_id": "axon_p2"
+              },
+              {
+                "arbor_path_id": "axon_p3",
+                "delay": "Leaf3.Delay1",
+                "port": "p3",
+                "training_path_id": "axon_p3"
+              },
+              {
+                "arbor_path_id": "axon_p4",
+                "delay": "Leaf4.Delay1",
+                "port": "p4",
+                "training_path_id": "axon_p4"
+              }
+            ],
+            "physical_rollback_verified": false,
+            "receiver_id": "R01",
+            "recovery_required": false,
+            "retained_lifetimes_verified": true,
+            "retained_physics_verified": true,
+            "root_reset_performed": false,
+            "schema_version": 1,
+            "shared_parameters_edited": false,
+            "training_performed": false
+          },
+          {
+            "attached": true,
+            "classification_evaluated": false,
+            "clock_advanced": false,
+            "controller_name": "P8Trainer_R02",
+            "controller_version": 2,
+            "delay_authority_acquired": false,
+            "dependencies": {
+              "affected_receivers": [
+                "Receiver_R02"
+              ],
+              "affected_sections": [
+                "R02_Leaf1",
+                "R02_Leaf2",
+                "R02_Leaf3",
+                "R02_Leaf4"
+              ],
+              "changed_objects": [
+                "Axon.R02_Leaf1.Delay1",
+                "Axon.R02_Leaf2.Delay1",
+                "Axon.R02_Leaf3.Delay1",
+                "Axon.R02_Leaf4.Delay1"
+              ],
+              "complete": true,
+              "feed_forward_safe": true,
+              "full_model_sha256": "7bc5b9f56e261072a765a30854e7399b87bbe8e31515dce2ebe73f4bb49bc329",
+              "has_cycle_between_conservative_groups": false,
+              "has_receiver_feedback_to_axon_or_source": false,
+              "kind": "axone_tree_dependency_audit",
+              "model_calculated": false,
+              "model_edited": false,
+              "model_reset": false,
+              "native_listeners_checked": 312,
+              "property_edges_read": 312,
+              "receivers_discovered": 2,
+              "schema_version": 1,
+              "scope": "conservative native section closure; no permission or training-certificate transfer",
+              "source_roots_discovered": 1
+            },
+            "kind": "axone_arbor_training_controller_attachment",
+            "old_certificates_reused": false,
+            "path_mapping": [
+              {
+                "arbor_path_id": "axon_p1",
+                "delay": "R02_Leaf1.Delay1",
+                "port": "R02_p1",
+                "training_path_id": "axon_R02_p1"
+              },
+              {
+                "arbor_path_id": "axon_p2",
+                "delay": "R02_Leaf2.Delay1",
+                "port": "R02_p2",
+                "training_path_id": "axon_R02_p2"
+              },
+              {
+                "arbor_path_id": "axon_p3",
+                "delay": "R02_Leaf3.Delay1",
+                "port": "R02_p3",
+                "training_path_id": "axon_R02_p3"
+              },
+              {
+                "arbor_path_id": "axon_p4",
+                "delay": "R02_Leaf4.Delay1",
+                "port": "R02_p4",
+                "training_path_id": "axon_R02_p4"
+              }
+            ],
+            "physical_rollback_verified": false,
+            "receiver_id": "R02",
+            "recovery_required": false,
+            "retained_lifetimes_verified": true,
+            "retained_physics_verified": true,
+            "root_reset_performed": false,
+            "schema_version": 1,
+            "shared_parameters_edited": false,
+            "training_performed": false
+          }
+        ],
+        "classifier_accepted": false,
+        "controllers_remaining": 2,
+        "declared_controllers": 2,
+        "declared_feedback_rosters": 0,
+        "delay_authority_acquired_on_attachment": false,
+        "detachments": [],
+        "feedback_admission_current": false,
+        "feedback_attachments": [],
+        "foreign_revision_bypass_permitted": false,
+        "fresh_joint_evaluation_required": true,
+        "helpers_remaining": 0,
+        "interleaved_physical_coordinator_implemented": false,
+        "interleaved_training_performed": false,
+        "kind": "axone_arbor_training_controller_cohort",
+        "partial_probe_result_retained_by_cohort": false,
+        "phase": "Attached",
+        "physical_steps_performed_by_cohort": 0,
+        "private_peer_continuation_implemented": true,
+        "private_reference_barrier_established": false,
+        "private_step_open": false,
+        "reason": "",
+        "recovery_required": false,
+        "run_id": "P8_engineering_attachment_only",
+        "sample_sink_remains_callers_responsibility": true,
+        "schema_version": 1,
+        "sessions": [],
+        "shared_plasticity_performed": false,
+        "verified_private_steps": []
+      },
+      "attachment_report": {
+        "bytes": 7302,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\roundrobin\\native-gate\\native\\P8AttachmentDiagnostic\\attachment-report.json",
+        "sha256": "dc021a13b68a194c0c32e4fc9d44bd79ba1885b79b0a8d487e53f372ae71e174"
+      },
+      "case_id": "p8s_span25_r02_cyclic_o0_uniform_managed_roundrobin",
+      "closed": {
+        "all_processes_closed": true,
+        "capture_ready_read": {
+          "first_errors": [],
+          "io_refusals": 0,
+          "maximum_retry_seconds": 2.0,
+          "retries_extend_process_wall_budget": false
+        },
+        "child_resumed": true,
+        "cooperative_capture": "completed",
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "execution": "completed",
+        "job_name": "Local\\TimeLearner-2a77916f-a7e2-4889-9b82-354bbe51b5c6",
+        "job_pids_after_main_signal": [],
+        "kind": "timelearner_windows_process_result",
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "natural_job_closure_grace_seconds": 0.25,
+        "observed_module_files": 45,
+        "process_times": {
+          "creation_filetime": "134414992529603442",
+          "exit_filetime": "134414992596522951",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "62031250"
+        },
+        "reason": "exit_zero",
+        "returncode": 0,
+        "runtime_provenance": "loaded_files_captured",
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "validity": "valid",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "wall_seconds": 15.646563400048763
+      },
+      "dependency_report": {
+        "bytes": 3159,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\roundrobin\\native-gate\\native\\P8AttachmentDiagnostic\\dependencies-before-attachment.json",
+        "sha256": "ed8540d143cd2a60668a2da91efa5f742bec8ea6c26a6c0e2cfeaae223e064fb"
+      },
+      "gate": {
+        "assertion_status": "passed",
+        "data_inputs": {
+          "descriptor": {
+            "kernel_closure_attested": false,
+            "kind": "timelearner_collector_required_files",
+            "roles": {
+              "input0": {
+                "bytes": 43084,
+                "maximum_bytes": 67108864,
+                "relative_path": "runtime-case.json",
+                "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\roundrobin\\inputs",
+                "sha256": "1c9685c9fbc033df37b672496e69ccbdeea9080e7bbeef5c95ad32d71e3b9ade",
+                "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\roundrobin\\inputs\\runtime-case.json",
+                "staged_name": "P8_private_train_cal_case"
+              },
+              "input1": {
+                "bytes": 1074213,
+                "maximum_bytes": 67108864,
+                "relative_path": "receiver-reference.json",
+                "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\roundrobin\\inputs",
+                "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+                "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-dependency665-engineering-01\\roundrobin\\inputs\\receiver-reference.json",
+                "staged_name": "P8_receiver_reference"
+              }
+            },
+            "schema_version": 1,
+            "scientific_verdict": null,
+            "test_success_attested": false
+          },
+          "native_execution_attested": false,
+          "scientific_verdict": null,
+          "source_bytes_unchanged": true,
+          "staged_bytes_unchanged": true
+        },
+        "execution": "completed",
+        "inventory": {
+          "assertion_status": "passed",
+          "expected": 1,
+          "failed_test_ids": [],
+          "observed": 1,
+          "sha256": "be1e07965dc07db231865e6bc8edd60d886cb4bdcbe0b8ce09b36fda02fb0ebb"
+        },
+        "kind": "timelearner_native_test_gate_result",
+        "reason": "complete_declared_test_inventory",
+        "schema_version": 2,
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "label": "roundrobin",
+      "native_dependencies": {
+        "mutation_authority_granted": false,
+        "physical_calculations": 0,
+        "receivers": [
+          {
+            "affected_receiver_count": 1,
+            "complete": true,
+            "feed_forward_safe": true,
+            "native_evidence": {
+              "affected_receivers": [
+                "Neuron"
+              ],
+              "affected_sections": [
+                "Leaf1",
+                "Leaf2",
+                "Leaf3",
+                "Leaf4"
+              ],
+              "changed_objects": [
+                "Axon.Leaf1.Delay1",
+                "Axon.Leaf2.Delay1",
+                "Axon.Leaf3.Delay1",
+                "Axon.Leaf4.Delay1"
+              ],
+              "complete": true,
+              "feed_forward_safe": true,
+              "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+              "has_cycle_between_conservative_groups": false,
+              "has_receiver_feedback_to_axon_or_source": false,
+              "kind": "axone_tree_dependency_audit",
+              "model_calculated": false,
+              "model_edited": false,
+              "model_reset": false,
+              "native_listeners_checked": 312,
+              "property_edges_read": 312,
+              "receivers_discovered": 2,
+              "schema_version": 1,
+              "scope": "conservative native section closure; no permission or training-certificate transfer",
+              "source_roots_discovered": 1
+            },
+            "receiver_id": "R01"
+          },
+          {
+            "affected_receiver_count": 1,
+            "complete": true,
+            "feed_forward_safe": true,
+            "native_evidence": {
+              "affected_receivers": [
+                "Receiver_R02"
+              ],
+              "affected_sections": [
+                "R02_Leaf1",
+                "R02_Leaf2",
+                "R02_Leaf3",
+                "R02_Leaf4"
+              ],
+              "changed_objects": [
+                "Axon.R02_Leaf1.Delay1",
+                "Axon.R02_Leaf2.Delay1",
+                "Axon.R02_Leaf3.Delay1",
+                "Axon.R02_Leaf4.Delay1"
+              ],
+              "complete": true,
+              "feed_forward_safe": true,
+              "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+              "has_cycle_between_conservative_groups": false,
+              "has_receiver_feedback_to_axon_or_source": false,
+              "kind": "axone_tree_dependency_audit",
+              "model_calculated": false,
+              "model_edited": false,
+              "model_reset": false,
+              "native_listeners_checked": 312,
+              "property_edges_read": 312,
+              "receivers_discovered": 2,
+              "schema_version": 1,
+              "scope": "conservative native section closure; no permission or training-certificate transfer",
+              "source_roots_discovered": 1
+            },
+            "receiver_id": "R02"
+          }
+        ]
+      },
+      "resource_report": {
+        "atomic_byte_ceiling_enforced": false,
+        "calls": 110,
+        "filesystem_samples": 7,
+        "first_stop": null,
+        "kind": "axone_main_output_guard_report",
+        "latest": {
+          "files": 36,
+          "free_bytes": 1667987161088,
+          "log_bytes": 658,
+          "total_bytes": 2429303
+        },
+        "limits": {
+          "guard_poll_seconds": 1.0,
+          "maximum_log_bytes": 16777216,
+          "maximum_memory_bytes": 6442450944,
+          "maximum_primary_bytes": 134217728,
+          "maximum_wall_seconds": 600,
+          "minimum_free_bytes": 68719476736
+        },
+        "maximum_observed_bytes": 2429303,
+        "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+        "pid": 3400,
+        "process_termination_performed_by_this_guard": false,
+        "schema_version": 1,
+        "stop_requested": false
+      },
+      "scientific_claim_unchanged": true,
+      "scientific_training_performed": false
+    }
+  ],
+  "finished": true,
+  "full_P8_accepted": false,
+  "new_scientific_claim_created": false,
+  "producer_bin": "19db1731cef1e49014c1e92c63e9abe0781d7398",
+  "producer_root": "24f776438147b49cc9a4a6d21b69ad6494737583",
+  "runtime_fingerprint": "798bac08bab89d2151e9b133c41da672a5312fcac00e1e0dc9433785f7dc7637",
+  "scientific_TrainCal_executed": false,
+  "scientific_runtime_admitted": false
+}

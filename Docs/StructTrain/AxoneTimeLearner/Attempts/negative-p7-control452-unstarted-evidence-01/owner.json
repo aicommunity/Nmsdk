@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\p7-recovered-control452-control-source-01\\p7_recovered_control_operational_entry.py\", line 298, in main\n    with OwnedWorker(python=sys.executable,entry=Path(entry),arguments=['--worker'],output=job_dir,\n         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        memory_bytes=memory,maximum_processes=processes,maximum_wall_seconds=wall) as owned:\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 39, in __init__\n    need(type(maximum_processes) is int and 1 <= maximum_processes <= 64,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         'owned_worker_process_limit')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 23, in need\n    raise RuntimeError(reason)\nRuntimeError: owned_worker_process_limit\n",
+  "finished": true,
+  "phase": "control",
+  "scientific_P7_admitted": false
+}

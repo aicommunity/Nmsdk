@@ -1,0 +1,52 @@
+{
+  "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+  "case_id": "p8s_span50_r01_same_o7_uniform_activity_frozen_seq",
+  "configuration_record": {
+    "bytes": 40003,
+    "sha256": "c8fd55778c6651b95d0bc8f92b13c04f21dadacc1a4644cd9542403e69c929db"
+  },
+  "execution_node": "MINIPC",
+  "kind": "axone_activity50_capacity_request",
+  "physical_execution_sha256": "52ae99d1571a13703ffea10db4e22e3296ef4a954dfcae81554fa4a925a37137",
+  "request_id": "71d29501125b4a41a40fd4b40cae76ec",
+  "requester": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134415194722269929",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134415194722269929",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "job_name": "Local\\AxoneWorker-c48f9b0c-5457-4c1d-b6cb-7d08878921cc",
+      "pid": 14164,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 261,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer716-minipc-01\\owned-job\\owned-process.json",
+      "sha256": "a794ac9df59c810d932a98feef225dd0d086300310189f3239322c44f2b5e860"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 16,
+      "memory_bytes": 1073741824,
+      "peak_job_memory_bytes": 220712960
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 710,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer716-minipc-01\\owned-job\\request.json",
+      "sha256": "e2bf2556d0793219cba208eac9b6a0f0ffb896b46ba70c5879f911a6f422074b"
+    },
+    "schema_version": 1
+  },
+  "role": "qualification",
+  "schema_version": 1,
+  "ticket_record": {
+    "bytes": 786,
+    "sha256": "13aa52e62187b0ade2f935eedc6e93669823bb2556c909973456ef50294687f2"
+  }
+}

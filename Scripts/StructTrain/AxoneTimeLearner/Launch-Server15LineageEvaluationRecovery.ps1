@@ -1,0 +1,53 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$RootCommit,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$ControllerSha256,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$SealSha256,
+    [Parameter(Mandatory=$true)][string]$PreparationPath
+)
+$ErrorActionPreference='Stop'
+if($env:COMPUTERNAME -ne 'AQUA3060'){throw 'Server .15 required'}
+$control='C:\Projects\nmsdk-axone-control';$output="$control\lineage-evaluation-v4-control-01"
+$producer=Join-Path $PSScriptRoot 'Validate-Server15LineageEvaluationRecovery.ps1'
+$seal="$control\Seal-Server15Attempt-lineage-evaluation-v4-01.py"
+if(Test-Path -LiteralPath $output){throw 'Fresh control owner namespace required'}
+foreach($item in @(@{path=$producer;sha=$ControllerSha256},@{path=$seal;sha=$SealSha256})){
+    if((Get-FileHash -LiteralPath $item.path).Hash -ne $item.sha){throw 'Staged producer differs from declared bytes'}
+}
+$preparation=Get-Content -LiteralPath $PreparationPath -Raw|ConvertFrom-Json
+if($preparation.analysis_complete -ne $true -or $preparation.models_executed -ne $false){throw 'Complete source preparation required'}
+$tokens=$null;$errors=$null
+[Management.Automation.Language.Parser]::ParseFile($producer,[ref]$tokens,[ref]$errors)|Out-Null
+if($errors.Count){throw 'Control producer syntax is invalid'}
+$null=New-Item -ItemType Directory -Path $output
+$header="`$output='$output'`n`$rootCommit='$RootCommit'`n`$producer='$producer'`n`$preparationPath='$PreparationPath'`n`$sealSha='$SealSha256'`n"
+$body=@'
+$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
+try {
+    & $producer -RootCommit $rootCommit -PreparationPath $preparationPath -SealSha256 $sealSha *> "$output\controller.log"
+    if($LASTEXITCODE){throw 'Control producer returned a failure'}
+} catch {
+    $_|Out-String|Add-Content -LiteralPath "$output\controller.log"
+    if(!(Test-Path -LiteralPath "$output\state.json")){
+        @{kind='axone_lineage_evaluation_recovery_controls';schema_version=1;root_commit=$rootCommit;
+          process_id=$PID;finished=$true;complete=$false;error=$_.Exception.Message}|
+            ConvertTo-Json|Set-Content -LiteralPath "$output\state.json" -Encoding UTF8
+    }
+    exit 1
+}
+'@
+$wrapper=$header+$body;$tokens=$null;$errors=$null
+[Management.Automation.Language.Parser]::ParseInput($wrapper,[ref]$tokens,[ref]$errors)|Out-Null
+if($errors.Count){throw 'Control wrapper syntax is invalid'}
+$code=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($wrapper))
+$created=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
+    CommandLine="powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand $code";CurrentDirectory=$control}
+if($created.ReturnValue -ne 0){throw "Control owner creation failed: $($created.ReturnValue)"}
+$process=Get-CimInstance Win32_Process -Filter "ProcessId=$($created.ProcessId)"
+@{kind='axone_lineage_evaluation_control_launch';schema_version=1;root_commit=$RootCommit;
+  process_id=$created.ProcessId;process_creation_utc=$process.CreationDate.ToUniversalTime().ToString('o');wrapper=$wrapper;
+  controller_sha256=$ControllerSha256;seal_sha256=$SealSha256;
+  preparation_path=$PreparationPath;preparation_sha256=(Get-FileHash -LiteralPath $PreparationPath).Hash.ToLowerInvariant();
+  launch_producer_sha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash.ToLowerInvariant()}|
+    ConvertTo-Json -Depth 8|Set-Content -LiteralPath "$output\launch.json" -Encoding UTF8
+@{started=$true;process_id=$created.ProcessId;root_commit=$RootCommit;output=$output}|ConvertTo-Json -Compress

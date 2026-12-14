@@ -1,0 +1,1121 @@
+{
+  "kind": "axone_peer_main_technical_group_closure",
+  "schema_version": 1,
+  "finished": true,
+  "complete": true,
+  "execution_accounted": true,
+  "group_ordinal": 6,
+  "execution_node": "AQUA3060",
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "scientific_producer_root": "2d04f864c50668c291dc60a165a0fe94d2f7835a",
+  "metadata_producer_root": "ccc602620e403b0ee8cc34494298d4d2b6f4946d",
+  "all_owned_native_jobs_closed": true,
+  "all_finalizer_reader_jobs_closed": true,
+  "models_executed": false,
+  "training_repeated": false,
+  "native_retried": false,
+  "original_g00_repeated": false,
+  "native_checks_attested": false,
+  "full_numeric_reading_attested": false,
+  "classification_attested": false,
+  "scientific_matrix_complete": false,
+  "failed_finalizer_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-b526ba1f-f7e9-4a71-bcf5-293d5656fb70",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410284404610164",
+      "exit_filetime": "134410284724801654",
+      "kernel_time_100ns": "143125000",
+      "user_time_100ns": "101406250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 35.114971500006504
+  },
+  "evidence": {
+    "closed_group": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+      "bytes": 13963,
+      "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+    },
+    "failed_finalizer": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-g06-finalizer-01\\result.json",
+      "bytes": 9299,
+      "sha256": "be9c4b719988c94fa2318df46dd15bef70f6f1c9bcc6be73972b33ca8a6558d4"
+    },
+    "failed_finalizer_job": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\peer-main-queue250-g06-finalizer-01-job\\result.json",
+      "bytes": 817,
+      "sha256": "23c22aff6d1b388ce8d41f43fd7cd2c32069b5fdd0de5a2ea6a2fa68d6f5ae15"
+    },
+    "published_index": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-b80d969b-g06-n15-01\\index.json",
+      "bytes": 2671,
+      "sha256": "07a6039f7e6c1812044d110d0d642b7fc94c360e090c0e3172d006d0e20bbbd5"
+    },
+    "publication": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-b80d969b-g06-n15-01\\publication.json",
+      "bytes": 1803,
+      "sha256": "3a76a1cd115ee2dc5faf611139b03793b9b8bbcc49561237bf5dc40c053f5872"
+    },
+    "source_qualification": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\queue-pipeline250-source-qualification-03\\result.json",
+      "bytes": 2911,
+      "sha256": "c0be648334a088d5de9a709cbf01b7d4f985728a84b13b010415f27935d5abb3"
+    },
+    "protocol": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\technical-group271-source-02\\protocol.json",
+      "bytes": 1833,
+      "sha256": "6d188760369a4d6bf3f104adb49b191fc595488c30861356deb5ba9ec7a40122"
+    },
+    "source_manifest": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\technical-group271-source-02\\source.json",
+      "bytes": 2097,
+      "sha256": "ca7c70c5a63dbdbae1fb13d7b2bc6ea1c1155de63b67fce94c9c4381c2510f13"
+    },
+    "frozen_plan": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-queue-v1\\plan.json",
+      "bytes": 16266,
+      "sha256": "7b838bf2b36559636210e347bf5137970916358b18992e138b4e96fc3b60c289"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s05_b2048",
+      "attempt_id": "peer-main-b80d969b-060-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102135152051",
+          "exit_filetime": "134410279247757577",
+          "kernel_time_100ns": "212812500",
+          "user_time_100ns": "146263593750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17732.326728799962,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-e93890f8-f7b8-4b11-a572-6080467a30b5",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-111e6b90-6c48-41b1-bf06-d1c2228a6036",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101552261319",
+          "exit_filetime": "134410279450336103",
+          "kernel_time_100ns": "17402343750",
+          "user_time_100ns": "11445781250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17789.604608200025
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-060-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "d253035975fce79a12a91f4525c460ee098a774602158c09bc5dc07bf10696ec"
+      },
+      "native_manifest_sha256": "8e03940aabc16fd2bd5d3ec0e5e569523ddb64fb390c017ee831004a2a361f08",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-060-01\\result.json",
+        "bytes": 2555,
+        "sha256": "000889e830ac4176124ab99c633f963ef841edaa7414954ad9c6ccb70713c89c"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-060-01\\native-gate\\process\\result.json",
+        "bytes": 1149,
+        "sha256": "f35dd6b6a12bb933b5f01e03c9962a9b0d3415f9b1239a2df36f29e61f0a2ed3"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-060-01.json",
+        "bytes": 755,
+        "sha256": "a0a0ccd35f86accb733e26517e65b94b58e84847bc12542096a1f3eb836aba85"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 303090760,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s06_b2048",
+      "attempt_id": "peer-main-b80d969b-061-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102130709229",
+          "exit_filetime": "134410274356771960",
+          "kernel_time_100ns": "208906250",
+          "user_time_100ns": "143648906250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17264.349917500047,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-bb59cd4f-d9af-41cc-9563-acf59d7b7b9a",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-22095720-0237-4adc-97a5-f52ff89fb3bd",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101552505027",
+          "exit_filetime": "134410275104605673",
+          "kernel_time_100ns": "16623281250",
+          "user_time_100ns": "10518750000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17355.211817299947
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-061-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "3e570643d918ba8576a2eab83eaa30f7d40e9f0f897738f91af5aa8b89cb7b2f"
+      },
+      "native_manifest_sha256": "ffbcd4ed8a790c8e3594a37ff0215c1beade174db3bf1ac263a4448f2d303539",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-061-01\\result.json",
+        "bytes": 2555,
+        "sha256": "929eb9d39cc4cc334b1ef4233654cebe0cd0bc9075ec9b9056e5179048dfa148"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-061-01\\native-gate\\process\\result.json",
+        "bytes": 1149,
+        "sha256": "9ea3adbae9f429a606445f19269275ddaf83209c63993898d381fe4ece9d0900"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-061-01.json",
+        "bytes": 754,
+        "sha256": "6a7afa95a209336ce305129f26b11753749f5891b06ca452ce5de870ceb87cdd"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 293140942,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+      "attempt_id": "peer-main-b80d969b-062-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102135525127",
+          "exit_filetime": "134410281293615657",
+          "kernel_time_100ns": "217812500",
+          "user_time_100ns": "151771406250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17931.550184299937,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-4e96f0db-5c29-4dd5-a221-a26e1617426e",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-a8999da2-d880-4229-90c7-b3176c1faa8f",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101552782585",
+          "exit_filetime": "134410281408558314",
+          "kernel_time_100ns": "17679062500",
+          "user_time_100ns": "11276562500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17985.340072300052
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-062-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "daea51dfddd6713caffb78d65f4bf1f6edbcf8d3fb2efcf6a3b4bcd71e70ec16"
+      },
+      "native_manifest_sha256": "43153031aea5119d67f0719343f61a888c2be223d0bc1c91ec15ef45ac94ab37",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-062-01\\result.json",
+        "bytes": 2555,
+        "sha256": "758429f3e499c61c8d8bdb64c199658c55ac515dacd798b8abc1ce1e43fbb899"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-062-01\\native-gate\\process\\result.json",
+        "bytes": 1149,
+        "sha256": "9c19242faad7df73bc6370d24d9e7b80ce67cdd4d41884d583c04abf406c20b8"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-062-01.json",
+        "bytes": 754,
+        "sha256": "532812edf26adec7d5be60b1ec07def403e788cc9f44a0426d866efde350fa34"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 327721777,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s08_b2048",
+      "attempt_id": "peer-main-b80d969b-063-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102132962160",
+          "exit_filetime": "134410275889815903",
+          "kernel_time_100ns": "198125000",
+          "user_time_100ns": "144362031250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17403.106993600028,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-f33ba0b9-0c2a-4a36-a488-dd9fd61d965c",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-accb751b-32ce-402f-8e86-0efcbce5d162",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101553053037",
+          "exit_filetime": "134410276249064181",
+          "kernel_time_100ns": "16807656250",
+          "user_time_100ns": "10715937500"
+        },
+        "job_pids_after_main_signal": [
+          10820
+        ],
+        "descendants_at_main_exit": [
+          10820
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17469.427277700044
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-063-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "e9d1bc848c3c989224ee283786a3a9758037daa2489b8e051f5507d036f807c8"
+      },
+      "native_manifest_sha256": "13194f71d48b12552293218246f82937f4f0b343c3e62fdd586d4cc5c671500c",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-063-01\\result.json",
+        "bytes": 2555,
+        "sha256": "238d174011504488c332a470be42819ad0f009e35f5cfd6e7437fa479ce41dea"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-063-01\\native-gate\\process\\result.json",
+        "bytes": 1149,
+        "sha256": "7151f4d5d6043279170dce7b9a637db83e51ca3ac837f8aa2d7037d1cfe51b3a"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-063-01.json",
+        "bytes": 754,
+        "sha256": "ad6e10eb130000e4eaf8042e0900bcf0b450f0d6774adff7f40d12736874b2d2"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 291161659,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s09_b2048",
+      "attempt_id": "peer-main-b80d969b-064-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102131983464",
+          "exit_filetime": "134410280451119856",
+          "kernel_time_100ns": "212812500",
+          "user_time_100ns": "150242343750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17847.640139400028,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-a0eced19-bb85-46c2-9e45-5c02942bf2c7",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-cf2cc3a7-abd5-4e56-a5c7-9eb691058bf7",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101553338066",
+          "exit_filetime": "134410280558823704",
+          "kernel_time_100ns": "17688437500",
+          "user_time_100ns": "11568281250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17900.324039000086
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-064-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "00ed98457ef6a943298a4c6726f95903b34a9a2d9e805a31de78dfb09b97e00c"
+      },
+      "native_manifest_sha256": "72d9ab696762c3996dbd9cc9d28852d449b6121f9a2fcea2e0b60d5afbdd1751",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-064-01\\result.json",
+        "bytes": 2555,
+        "sha256": "11c1d8763f809d7f77f9d3813b0de94370f06b468e83a1e4afbcd58f0bc062b8"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-064-01\\native-gate\\process\\result.json",
+        "bytes": 1149,
+        "sha256": "42678d3c970c006a47cfa6fd21145e41025f228a8d0281a88cc898654ff15ff4"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-064-01.json",
+        "bytes": 754,
+        "sha256": "537fe99ca0d32ea04fdaddf92d9036339f07a632227faf5c252bbc6b2e4f8dcb"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 319193062,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_canonical_b128",
+      "attempt_id": "peer-main-b80d969b-065-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102134194606",
+          "exit_filetime": "134410278367586259",
+          "kernel_time_100ns": "211875000",
+          "user_time_100ns": "150220937500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17649.14489149989,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-90da902a-2c58-4583-b351-273a4f6d26e4",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-26570fea-3943-455f-9eb7-5354cf6eaad6",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101553620791",
+          "exit_filetime": "134410278701524842",
+          "kernel_time_100ns": "17328281250",
+          "user_time_100ns": "11062343750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17714.600853499956
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-065-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "312776039541ddae75f7558a9295aaf9986d7eb07d05835587d0ed134c0c9339"
+      },
+      "native_manifest_sha256": "c2f0d6d05ed2e20d30c669c3aa9fad068729c17e2335f800ce9ae2cc4910a7aa",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-065-01\\result.json",
+        "bytes": 2551,
+        "sha256": "95cb15746904530f46bc460243dfc1a5dfb73e99526cc15c6a71456c97f6bcee"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-065-01\\native-gate\\process\\result.json",
+        "bytes": 1148,
+        "sha256": "396f53bf3df0234b0fa428b3aca4eba4687328b9a055f22d8e9b06fc596051a0"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-065-01.json",
+        "bytes": 753,
+        "sha256": "0bef2d3b7a41454fb00964dd304546b2518d9460cd7be0bda3dd9b4be326cdd8"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 314406354,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_canonical_b2048",
+      "attempt_id": "peer-main-b80d969b-066-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102131735859",
+          "exit_filetime": "134410275892708657",
+          "kernel_time_100ns": "204843750",
+          "user_time_100ns": "142805781250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17402.999126299983,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-3fe0d4e5-6670-4a33-a2d6-bcf44346ee92",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-32faa665-66d6-4c42-af2f-271fb5e71202",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101553952602",
+          "exit_filetime": "134410276249383345",
+          "kernel_time_100ns": "16773281250",
+          "user_time_100ns": "11146093750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17469.348435400054
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-066-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "6f439d72d88130c606b4441ee0e20fd0e10c6f0295bdd63237306c93948cf965"
+      },
+      "native_manifest_sha256": "f66246a6255762ab9e6a255d912312b53c5896028f492791d7bce88e7b131967",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-066-01\\result.json",
+        "bytes": 2553,
+        "sha256": "cc8e046485f565ac8caf531ae05e34a33197fb85f59ff4ee422088c8a929107c"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-066-01\\native-gate\\process\\result.json",
+        "bytes": 1149,
+        "sha256": "581248c60eef59501b2f56f80c5c21eaffbd1c75661618372913a970cf3728e6"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-066-01.json",
+        "bytes": 754,
+        "sha256": "b8d42ae237f18ce76978d3b7e39f6bbb8073f156ea38dceba75d6c08ed585cd9"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 290837123,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_canonical_b512",
+      "attempt_id": "peer-main-b80d969b-067-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102130588788",
+          "exit_filetime": "134410280966330285",
+          "kernel_time_100ns": "195312500",
+          "user_time_100ns": "149161250000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17898.719890200067,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-3d48b886-40e9-46de-8fa1-eea4c54115ff",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-fa306dd9-2b76-4c09-90ce-bab51370d9b3",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101554313438",
+          "exit_filetime": "134410281062205162",
+          "kernel_time_100ns": "17608750000",
+          "user_time_100ns": "11097812500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17950.558681200026
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-067-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "0b51aeb4d2ab1c3c80acff217ef9f1306e853d035c414ee5c1739421fa09b8d4"
+      },
+      "native_manifest_sha256": "9620efd080a54f1258247010f02b4841c8f757bc2da1471eb3bcbdc9f90996f8",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-067-01\\result.json",
+        "bytes": 2551,
+        "sha256": "5c7ed1951ddc9788b38dbc94e62e94a78de79584b9235b4b01ed2090fb3f5de9"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-067-01\\native-gate\\process\\result.json",
+        "bytes": 1149,
+        "sha256": "70512149ac92a2ffeec2870d72f683b8a04515ee301efa62c99338a979c0fe59"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-067-01.json",
+        "bytes": 753,
+        "sha256": "f6eee0d7bbb8cebc647c09f3da91b805beb153682eb922d4edd3a03ae09975d6"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 319195586,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_hetero_s00_b2048",
+      "attempt_id": "peer-main-b80d969b-068-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "valid",
+        "reason": "nonzero_exit",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102132924817",
+          "exit_filetime": "134410280021108472",
+          "kernel_time_100ns": "212656250",
+          "user_time_100ns": "150593750000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "cooperative_capture": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "observed_module_files": 55,
+        "wall_seconds": 17808.421023500036,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-6d37bfee-3aeb-40a8-8deb-2f1e37f25c46",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-c86b785f-b4b6-44bc-99fa-0b9527dc2796",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101554699158",
+          "exit_filetime": "134410280193071303",
+          "kernel_time_100ns": "17558750000",
+          "user_time_100ns": "11613750000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17863.62176800007
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-068-01\\pointer.archive.json",
+        "bytes": 1054,
+        "sha256": "08e8582e29271ecba091e9ce1f2d4e3332ce96ef7a785ebdb453599b2b36810b"
+      },
+      "native_manifest_sha256": "295c0f80e21c702aed0009cfb65b86e058a014ee659a2d57f416354d8b645f8a",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-068-01\\result.json",
+        "bytes": 2555,
+        "sha256": "d184f578e71799318f2491856dbd0faff2014181a50ab1b570eb78b7dd2cc41f"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-068-01\\native-gate\\process\\result.json",
+        "bytes": 1149,
+        "sha256": "87e1e58ec413dd904dfb2f6818c80d9477ae5ee52c66a2701d3c0f7fa6e70ff2"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-068-01.json",
+        "bytes": 755,
+        "sha256": "50c760e276019c6307de4a9d0bdc68529e483957b7640f561fe5588b89b2ffe8"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 317475076,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "present_in_original_process_result",
+      "reader_state": "not_started"
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_hetero_s01_b2048",
+      "attempt_id": "peer-main-b80d969b-069-01",
+      "native_checks_passed": false,
+      "native_accounted": true,
+      "transport_audit_complete": false,
+      "reader_complete": false,
+      "inner_job": {
+        "kind": "timelearner_windows_process_result",
+        "schema_version": 1,
+        "execution": "process_error",
+        "validity": "invalid_or_incomplete",
+        "reason": "Command '['git', '-C', 'C:\\\\Projects\\\\nmsdk-axone-sdks\\\\b80d969b', 'status', '--porcelain', '--untracked-files=no']' returned non-zero exit status 3221225477.",
+        "returncode": 1,
+        "scientific_verdict": null,
+        "thread_limit_enforced": false,
+        "memory_limit_semantics": "job_committed_virtual_memory",
+        "wall_budget_scope": "whole_attempt_including_preparation",
+        "process_times": {
+          "creation_filetime": "134410102133974595",
+          "exit_filetime": "134410275818951936",
+          "kernel_time_100ns": "212343750",
+          "user_time_100ns": "144718281250"
+        },
+        "job_pids_after_main_signal": [
+          16432
+        ],
+        "descendants_at_main_exit": [
+          16432
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "all_processes_closed": true,
+        "wall_seconds": 17387.52967650001,
+        "child_resumed": true,
+        "job_name": "Local\\TimeLearner-101b3880-dc50-45cf-8cfd-884978a13b53",
+        "capture_ready_read": {
+          "maximum_retry_seconds": 2.0,
+          "io_refusals": 0,
+          "first_errors": [],
+          "retries_extend_process_wall_budget": false
+        }
+      },
+      "outer_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-d9b191dd-b517-4ee3-a356-65ee5a876e92",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410101555132197",
+          "exit_filetime": "134410275995140429",
+          "kernel_time_100ns": "16896250000",
+          "user_time_100ns": "11225000000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17443.868342900067
+      },
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-069-01\\pointer.archive.json",
+        "bytes": 1038,
+        "sha256": "d37722e648d2ece6ce451b6a93e57fd5520fe08dba23e55165f6f2cabbac5c37"
+      },
+      "native_manifest_sha256": "abe3bea7d9297a00973afd46aa2a25024f8f116a2e0cff893a804ca5342a70d2",
+      "native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-069-01\\result.json",
+        "bytes": 2699,
+        "sha256": "cdfd11183933a755f2021c63b3a85beb31338ab4e9fe918d34894429d4532dd4"
+      },
+      "inner_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\peer-main-b80d969b-069-01\\native-gate\\process\\result.json",
+        "bytes": 1224,
+        "sha256": "66650d75d1ad0f08367243b98a960e96fe07fef94a97c2dd6c105831906807f3"
+      },
+      "outer_job_record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\peer-main-b80d969b-g06-n15-01\\result.json",
+        "bytes": 13963,
+        "sha256": "a844731d00ea2958c12c5dda7d02f07f91ce7f09080960e52644bf8acf683b43"
+      },
+      "capacity_ticket": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-069-01.json",
+        "bytes": 755,
+        "sha256": "79491c4da87585a9bc7b377e3d8319c08b9e6ae3701e5057af2527d936f1086a"
+      },
+      "capacity_settlement": {
+        "state": "committed",
+        "actual_bytes": 300800321,
+        "requested_bytes": 4294967296
+      },
+      "retained_data_completeness": "not_attested_by_this_receipt",
+      "loaded_native_files_capture": "absent_in_original_process_result",
+      "reader_state": "not_started"
+    }
+  ]
+}

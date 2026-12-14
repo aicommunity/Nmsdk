@@ -1,0 +1,95 @@
+{
+    "kind":  "axone_qualified_node14_queue_resumption339",
+    "finished":  true,
+    "complete":  false,
+    "models_executed_by_wrapper":  false,
+    "source_commit":  "cc42779c76916401883877736d4d58e2c40f9c52",
+    "config_bin_commit":  "1d70911274c5b265f24afe3063ac08940b920e7d",
+    "old_claims":  [
+                       {
+                           "name":  "peer-main-b80d969b-g04-n14-01.json",
+                           "record":  {
+                                          "bytes":  483,
+                                          "sha256":  "d76b932e34edc9674d78b7d93a67fe7eeaf4a6c7bae4703fe7c1af7d89953e83"
+                                      },
+                           "closed_record":  {
+                                                 "bytes":  1144,
+                                                 "sha256":  "fe8329b03783d2e11d83958fb9d876f9721e51d05e7606ce90013d66dfeb8da9"
+                                             },
+                           "finished":  true,
+                           "group_exit_observed":  true,
+                           "original_returncode":  0
+                       },
+                       {
+                           "name":  "peer-main-b80d969b-g07-n14-01.json",
+                           "record":  {
+                                          "bytes":  483,
+                                          "sha256":  "049ab49d5a9ae3e88ea7ed16a2c8b80640b7852c43b8f719228ee8a03c0c3b9f"
+                                      },
+                           "closed_record":  {
+                                                 "bytes":  1145,
+                                                 "sha256":  "f75e2cd6511a41605d289d0648b816152149286813110c55a22dd21077788a5b"
+                                             },
+                           "finished":  true,
+                           "group_exit_observed":  true,
+                           "original_returncode":  0
+                       },
+                       {
+                           "name":  "peer-main-b80d969b-g09-n14-01.json",
+                           "record":  {
+                                          "bytes":  483,
+                                          "sha256":  "04f793e56e2a190cb44fbb4cf6d5a7b9692e6efe6fed688720d6fe186ce1b4fc"
+                                      },
+                           "closed_record":  {
+                                                 "bytes":  1146,
+                                                 "sha256":  "e989829c7c4e54516d799e9d1e3f7b5a9133e26684dbd0d95b92222ecb6e6357"
+                                             },
+                           "finished":  true,
+                           "group_exit_observed":  true,
+                           "original_returncode":  1
+                       }
+                   ],
+    "old_manifest":  {
+                         "bytes":  1117,
+                         "sha256":  "bf7b7998692c15e56db4b2dfe2efe50db8280ea4f01f466f8411dbf7504d55c5"
+                     },
+    "old_entry":  {
+                      "bytes":  10081,
+                      "sha256":  "a8e8735e994998bf4e9b2243aacc25c8fb343889c6861af689fb71bf20c16838"
+                  },
+    "recovery_owner":  {
+                           "bytes":  1239,
+                           "sha256":  "c8fd79941700af8ee501130fa80fdb2d3478da254aa2d0b087101e15f353a72c"
+                       },
+    "recovery_proof":  {
+                           "bytes":  7203,
+                           "sha256":  "02ac48b4accd998d035fc47a8e94f54a647aae74c73921593b1da910e34e74a5"
+                       },
+    "central_group":  {
+                          "bytes":  15047,
+                          "sha256":  "3415338aff3aff9ade7008b4cd6aaba25f0b63432bd8fa84f00f32e5b9b864dc"
+                      },
+    "central_recovery":  {
+                             "bytes":  5074,
+                             "sha256":  "4f059dd7cfd47b8622b41abbf1c3cabe50f32189c7160e5bdb6155ef8da4f66c"
+                         },
+    "transport_release":  {
+                              "bytes":  8974,
+                              "sha256":  "bec6ffd2c9efe40fe2c6f102b0bd2a93107811611eb6ff84f257b6e6fadd07fd"
+                          },
+    "preflight_complete":  true,
+    "phase":  "qualified_poller_running",
+    "pid":  16284,
+    "creation_filetime":  "134411423872608734",
+    "arguments":  [
+                      "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+                      "-I",
+                      "-S",
+                      "-B",
+                      "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-source-01\\Run-AxonePeerMainQueueNode.py",
+                      "--output",
+                      "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-node-n14-02"
+                  ],
+    "poller_exitcode":  null,
+    "error":  "System.Management.Automation.RuntimeException: Невозможно вызвать метод для выражения со значением NULL.\r\n   в System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n   в System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n   в System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n   в System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)"
+}

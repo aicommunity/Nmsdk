@@ -1,0 +1,71 @@
+{
+    "observer_only":  true,
+    "kind":  "axone_short_observer357_explicit_close",
+    "client_session33155_closed_exit_code":  1,
+    "reason":  "Read-only status observer deeply serialized Get-Content annotated strings. Explicit close requested after exact identity and decoded command verification. Subsequent independent query confirmed missing.",
+    "utc":  "2026-12-08T00:35:51.1687179Z",
+    "raw_model_data_changed":  false,
+    "model_processes_stopped":  false,
+    "all_ten_model_identities_preserved":  true,
+    "future_log_reads":  "Raw SCP or IO.File.ReadAllText; never nested Get-Content objects",
+    "model_processes":  [
+                            {
+                                "pid":  5776,
+                                "cpu":  13808.0625,
+                                "creation_filetime":  "134411482831788707"
+                            },
+                            {
+                                "pid":  964,
+                                "cpu":  13795.46875,
+                                "creation_filetime":  "134411482832924445"
+                            },
+                            {
+                                "pid":  6036,
+                                "cpu":  13752.015625,
+                                "creation_filetime":  "134411482830309007"
+                            },
+                            {
+                                "pid":  8068,
+                                "cpu":  13810.0625,
+                                "creation_filetime":  "134411482831218875"
+                            },
+                            {
+                                "pid":  15804,
+                                "cpu":  13789.375,
+                                "creation_filetime":  "134411482833723897"
+                            },
+                            {
+                                "pid":  14728,
+                                "cpu":  13778.28125,
+                                "creation_filetime":  "134411482830044492"
+                            },
+                            {
+                                "pid":  9192,
+                                "cpu":  13728.75,
+                                "creation_filetime":  "134411482833729712"
+                            },
+                            {
+                                "pid":  17292,
+                                "cpu":  13795,
+                                "creation_filetime":  "134411482832190187"
+                            },
+                            {
+                                "pid":  13040,
+                                "cpu":  13807.46875,
+                                "creation_filetime":  "134411482830920942"
+                            },
+                            {
+                                "pid":  17548,
+                                "cpu":  13734.6875,
+                                "creation_filetime":  "134411482834798125"
+                            }
+                        ],
+    "observer":  {
+                     "last_known_snapshot_utc":  "2026-12-08T00:34:31.9180086Z",
+                     "last_known_working_set_bytes":  3937918976,
+                     "last_known_cpu_seconds":  243.890625,
+                     "pid":  18052,
+                     "creation_filetime":  "134411634274873226",
+                     "missing_confirmed":  true
+                 }
+}

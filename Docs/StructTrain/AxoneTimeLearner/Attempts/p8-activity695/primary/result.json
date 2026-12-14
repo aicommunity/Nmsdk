@@ -1,0 +1,96 @@
+{
+  "Native_executed": true,
+  "complete": true,
+  "finished": true,
+  "first_claim_consumed": false,
+  "full_P8_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "data_inputs": {
+      "descriptor": {
+        "kernel_closure_attested": false,
+        "kind": "timelearner_collector_required_files",
+        "roles": {
+          "input0": {
+            "bytes": 32840,
+            "maximum_bytes": 67108864,
+            "relative_path": "runtime-case.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity-archive-probe695-01\\inputs",
+            "sha256": "c66890a55f9dbb56a5045c64b369ee2559f3e32c349d1c8664119fab4c95ad6b",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity-archive-probe695-01\\inputs\\runtime-case.json",
+            "staged_name": "P8_private_train_cal_case"
+          },
+          "input1": {
+            "bytes": 1074213,
+            "maximum_bytes": 67108864,
+            "relative_path": "receiver-reference.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity-archive-probe695-01\\inputs",
+            "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity-archive-probe695-01\\inputs\\receiver-reference.json",
+            "staged_name": "P8_receiver_reference"
+          }
+        },
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "test_success_attested": false
+      },
+      "native_execution_attested": false,
+      "scientific_verdict": null,
+      "source_bytes_unchanged": true,
+      "staged_bytes_unchanged": true
+    },
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 1,
+      "failed_test_ids": [],
+      "observed": 1,
+      "sha256": "782df602b35d755080e1fa1798e0e58b9abeef8d8888ed9a1f04b209e00b466a"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "independent_Test_executed": false,
+  "kind": "axone_P8_activity_archive_probe",
+  "models_executed": false,
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-a97d3691-4606-41a8-8953-b6abe3e59fae",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 44,
+    "process_times": {
+      "creation_filetime": "134415108895825562",
+      "exit_filetime": "134415108903758297",
+      "kernel_time_100ns": "1562500",
+      "user_time_100ns": "3906250"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 15.450273899827152
+  },
+  "probe_claim_created": true,
+  "schema_version": 1
+}

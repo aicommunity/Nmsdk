@@ -1,0 +1,58 @@
+{
+  "kind": "axone_p6_post_admission_control_source_acceptance",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "bf2a9aef6cae8748c2dc5335f655f523e4fd9177",
+  "bin_commit": "cd0490e67b421b76a29917b52aaf3a4aaa9070df",
+  "python_tests_passed": 8,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "owned_worker": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-6627626e-2e84-48d4-8f6d-144bf824bb51",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409166264934209",
+      "exit_filetime": "134409166268352215",
+      "kernel_time_100ns": "468750",
+      "user_time_100ns": "1093750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.4277016998967156
+  },
+  "test_log": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p6-post-control-200-tests-01\\stderr.log",
+    "bytes": 1121,
+    "sha256": "b9045ffe6192564d71a398a18bb3a64566e2fd633e887375cc234249ee5cb92e"
+  },
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15P6PostAdmissionControl.py",
+      "canonical_lf_bytes": 8076,
+      "canonical_lf_sha256": "d12a65a2041482138236d04ebf34d95b18ead0d774cf0950f95f57004b37dd0e"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p6_post_admission_control.py",
+      "canonical_lf_bytes": 4210,
+      "canonical_lf_sha256": "df2720e23b4181a75ccfee1189cbeb30f646345f6ec9fc896d8f5580e293dde0"
+    }
+  ],
+  "controller_path": "C:\\Projects\\nmsdk-axone-control\\p6-post-control-200-01\\controller\\result.json",
+  "actual_serial_plus_ten_control_verified": false,
+  "main_p6_executed": false,
+  "models_executed_by_checks": false,
+  "scope": "Start guards only; published waiter requires actual closed full admission and actual 99-window parity"
+}

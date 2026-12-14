@@ -1,0 +1,26 @@
+{
+  "kind": "axone_passive_characterization_integration",
+  "schema_version": 1,
+  "accepted_scope": "Twenty declared M=1 passive-path conditions and FullPhysicalReceiver observation; not the complete paired P3 or P4 training matrix.",
+  "frozen_native_root": "9db86b414e900878efb9d8de376d986e8d8aedd5",
+  "reviewed_child_root": "4457b6bdc3e46153abfdceb3fa391f98bbb4e735",
+  "native_checks": {"expected": 36, "passed": 36, "process_closure": "bound_windows_job_closed", "runtime_provenance": "loaded_files_captured"},
+  "primary_measurements": {"conditions": 20, "samples": 600020, "physical_soma_channels": 4, "eligible_delay_points": 18, "source_impulses": 1, "frequency_hz": 20000, "window_s": 1.5},
+  "checks_outside_primary_conditions": {"channel_layout_rejections": 8, "legacy_regressions": 6, "arithmetic_boundary_controls": 2},
+  "independent_audit": {"complete": true, "rejected_data_mutations": 3, "manifest_sha256": "78f5cf62f3a43cbcaaa2a847b5059ba6c9e246af4ed9df3e7157deb5581630a0"},
+  "native_manifest_sha256": "5f94ec5961b14fa431b4857f382050c96ca885d126daf4be6df872b0b803295b",
+  "figure_manifest_sha256": "347915733da6617d697fcd6546c9dfacf7f3dac0c2cdb78e305c10f8d6b4a8e4",
+  "visual_review": {"accepted_png": 10, "original_resolution_details": 2, "review_sha256": "864914f1704403b753345d4947294c470b6764b5d02316a86ac8fd0eed09a2be"},
+  "published_module_heads": {"Bin": "0094a11be7cc023e678728f1946426fd636f0457", "Libraries/Nmsdk-PulseLib": "c692d14119de6121ce27bc8b20d852e8ddb018ce", "Rdk": "5b1ab4f34ee24aec239aecc702154b8272bfc9b3"},
+  "merge_policy": "Explicit no-fast-forward merges of changed modules before the root; Rdk is unchanged in this stage.",
+  "pulse_tree_unchanged_from_frozen_native": "7a9e626a7e74ce88eb22b18934c8620d06bf3778",
+  "root_test_sources_unchanged_from_frozen_native": true,
+  "limitations": [
+    "Only powers-of-two lengths were measured; no interpolated points are treated as measurements.",
+    "At 1000 pF, lengths 256 and 512 have no complete temporal reference in the declared window; this is not physical impossibility.",
+    "At 25 pF and one synapse, the largest measured extra delay is 102.55 ms; coverage of 200/480 ms is not established.",
+    "This characterization does not establish M=4 training, classification, normalization or time-step convergence.",
+    "Auxiliary analysis process provenance remains separately reported; native process capture does not promote it.",
+    "Source-binding integration and new P5/P6/P8 sources remain unaccepted child work."
+  ]
+}

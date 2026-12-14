@@ -1,0 +1,135 @@
+{
+  "kind": "axone_p6_live_calibration_transition_observation",
+  "schema_version": 1,
+  "observed_utc": "2026-12-02T00:59:49.042689+00:00",
+  "execution_root_commit": "e61b9117958195a44f1b07d0f298c6d9ad79cb84",
+  "artifact_presence_only": true,
+  "payloads_validated": false,
+  "calibration_attested": false,
+  "classification_complete": false,
+  "process_closure_attested": false,
+  "native_processes": [
+    {
+      "ProcessId": 8088,
+      "creation_utc": "2026-12-02T00:26:05.8945440Z"
+    },
+    {
+      "ProcessId": 15760,
+      "creation_utc": "2026-12-02T00:26:06.0222670Z"
+    },
+    {
+      "ProcessId": 14036,
+      "creation_utc": "2026-12-02T00:26:06.2036290Z"
+    },
+    {
+      "ProcessId": 13484,
+      "creation_utc": "2026-12-02T00:26:06.3234950Z"
+    },
+    {
+      "ProcessId": 12220,
+      "creation_utc": "2026-12-02T00:26:06.6342920Z"
+    },
+    {
+      "ProcessId": 14800,
+      "creation_utc": "2026-12-02T00:26:06.7107630Z"
+    },
+    {
+      "ProcessId": 8332,
+      "creation_utc": "2026-12-02T00:26:06.7308600Z"
+    },
+    {
+      "ProcessId": 16772,
+      "creation_utc": "2026-12-02T00:26:06.7616510Z"
+    },
+    {
+      "ProcessId": 3616,
+      "creation_utc": "2026-12-02T00:26:06.7812810Z"
+    },
+    {
+      "ProcessId": 16968,
+      "creation_utc": "2026-12-02T00:26:06.7841100Z"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "span25_hetero_activity_frozen",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-020-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_hetero_activity_frozen",
+      "observed_cal_csv_files": 17,
+      "cal_report_present": true,
+      "pre_test_lock_present": true,
+      "observed_test_csv_files": 9
+    },
+    {
+      "case_id": "span25_hetero_activity_plastic",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-021-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_hetero_activity_plastic",
+      "observed_cal_csv_files": 17,
+      "cal_report_present": true,
+      "pre_test_lock_present": true,
+      "observed_test_csv_files": 8
+    },
+    {
+      "case_id": "span25_hetero_managed",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-022-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_hetero_managed",
+      "observed_cal_csv_files": 25,
+      "cal_report_present": false,
+      "pre_test_lock_present": false,
+      "observed_test_csv_files": 0
+    },
+    {
+      "case_id": "span25_hetero_teacher_frozen",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-023-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_hetero_teacher_frozen",
+      "observed_cal_csv_files": 17,
+      "cal_report_present": true,
+      "pre_test_lock_present": true,
+      "observed_test_csv_files": 8
+    },
+    {
+      "case_id": "span25_hetero_teacher_plastic",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-024-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_hetero_teacher_plastic",
+      "observed_cal_csv_files": 17,
+      "cal_report_present": true,
+      "pre_test_lock_present": true,
+      "observed_test_csv_files": 8
+    },
+    {
+      "case_id": "span25_uniform_activity_frozen",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-025-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_uniform_activity_frozen",
+      "observed_cal_csv_files": 17,
+      "cal_report_present": true,
+      "pre_test_lock_present": true,
+      "observed_test_csv_files": 8
+    },
+    {
+      "case_id": "span25_uniform_activity_plastic",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-026-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_uniform_activity_plastic",
+      "observed_cal_csv_files": 17,
+      "cal_report_present": true,
+      "pre_test_lock_present": true,
+      "observed_test_csv_files": 8
+    },
+    {
+      "case_id": "span25_uniform_managed",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-027-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_uniform_managed",
+      "observed_cal_csv_files": 25,
+      "cal_report_present": false,
+      "pre_test_lock_present": false,
+      "observed_test_csv_files": 0
+    },
+    {
+      "case_id": "span25_uniform_teacher_frozen",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-028-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_uniform_teacher_frozen",
+      "observed_cal_csv_files": 17,
+      "cal_report_present": true,
+      "pre_test_lock_present": true,
+      "observed_test_csv_files": 8
+    },
+    {
+      "case_id": "span25_uniform_teacher_plastic",
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\alme-e61b9117-029-01\\native-gate\\native\\AxoneAllSpansLocalM4Evaluation\\span25_uniform_teacher_plastic",
+      "observed_cal_csv_files": 17,
+      "cal_report_present": true,
+      "pre_test_lock_present": true,
+      "observed_test_csv_files": 8
+    }
+  ]
+}

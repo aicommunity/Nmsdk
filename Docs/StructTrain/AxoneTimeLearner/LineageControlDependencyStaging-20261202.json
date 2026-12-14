@@ -1,0 +1,38 @@
+{
+  "kind": "axone_control_missing_dependency_staging",
+  "schema_version": 1,
+  "created_utc": "2026-12-01T23:35:22.087950+00:00",
+  "control_state_before": {
+    "schema_version": 1,
+    "new_training": false,
+    "phase": "building_sdk",
+    "started_utc": "2026-12-01T23:23:15.2252275Z",
+    "complete": false,
+    "root_commit": "f7fd5c1efa3e217e652997831732f3a4b00bb38c",
+    "finished": false,
+    "declaration_admission_complete": false,
+    "scientific_evaluation_started": false,
+    "kind": "axone_lineage_evaluation_recovery_controls",
+    "actual_ten_worker_control_complete": false,
+    "process_id": 17288,
+    "build_complete": false
+  },
+  "controller_modified": false,
+  "scientific_configuration_modified": false,
+  "models_started": false,
+  "reason": "Two already qualified capsule dependencies were omitted from the operational staging directory. Add identical bytes before the controller reaches capsule preparation.",
+  "files": [
+    {
+      "source": "C:\\Projects\\nmsdk-axone-control\\json-evaluation-v3-auxiliary-01\\runtime_execution_capsule.py",
+      "destination": "C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-v4-next-source-05\\runtime_execution_capsule.py",
+      "bytes": 8110,
+      "sha256": "616fbdda7e3db57d3a40d50d705aa0f0f51beaa4b2c533d2236d96e4f5a48a19"
+    },
+    {
+      "source": "C:\\Projects\\nmsdk-axone-control\\json-evaluation-v3-auxiliary-01\\runtime-capsule-v1.json",
+      "destination": "C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-v4-next-source-05\\runtime-capsule-v1.json",
+      "bytes": 476,
+      "sha256": "11e055ea78084cf4d4bc443b3a38095d56343d71aabf35db711cf434cf7a151a"
+    }
+  ]
+}

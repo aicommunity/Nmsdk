@@ -1,0 +1,10 @@
+{
+  "kind": "axone_peer_actual_portable_msvc_syntax",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "full_SDK_compiled": false,
+  "object_files_emitted": false,
+  "compiler_dll_census_captured": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-peer-compiler264.py\", line 53, in worker\n    env['PATH']=str(compiler.parent)+';'+str(Path(env['SystemRoot'])/'System32')+';'+env['SystemRoot']\n                                                  ~~~^^^^^^^^^^^^^^\nKeyError: 'SystemRoot'\n"
+}

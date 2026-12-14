@@ -1,0 +1,59 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "735510fe42ca194b74aed4d6b44a0700dd375cb2",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer723/run-peer-activity-frozen723.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_peer_execution.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_case_execution.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_semantics.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_capacity_rpc.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_private_claim_ownership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer580/prepare-minipc-runtime580.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_peer_production.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_peer_archive.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_activity_case_archive.py"
+      ],
+      "verified_selected_objects": 25,
+      "blobs": 17,
+      "trees": 6,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "9e6f52fece1dd09a38c1921f237cf306fb458d49",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/run-peer-activity-frozen723.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-peer716-qualified/verification.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-peer716-qualified/owner.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-peer717-qualified/verification.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-peer717-qualified/owner.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/activity20-queue-v1.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-activity691/cases/p8s_span50_r01_same_o7_uniform_activity_frozen_seq/admission.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/private-scientific-source-v1/p8s_span50_r01_same_o7_uniform_activity_frozen_seq.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span50_r01_same_o7_uniform_activity_frozen_seq-691.json"
+      ],
+      "verified_selected_objects": 28,
+      "blobs": 9,
+      "trees": 17,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

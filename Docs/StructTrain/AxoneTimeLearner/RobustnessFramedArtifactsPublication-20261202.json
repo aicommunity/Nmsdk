@@ -1,0 +1,30 @@
+{
+  "kind": "axone_framed_artifact_publication_verification",
+  "schema_version": 1,
+  "root_commit": "021a9e541d161d933d26f92a4c0f6de46e1721c7",
+  "bin_commit": "8eec00fa0eb5bb3316f26e042a5efe6c9f0c0314",
+  "code_unchanged_since_actual_tests": true,
+  "protocol_bytes": 3129,
+  "protocol_sha256": "2d58f75e6fced3a4c4b461bf1f4c265df990019d3994982dc90c83c48ab7fe6c",
+  "all_source_records_match": true,
+  "cpp_checks_previously_passed": 14,
+  "reader_tests_previously_passed": 17,
+  "new_cpp_compilations": 0,
+  "new_models_executed": 0,
+  "transport": [
+    {
+      "bundle": "robustness-framed-publication-root.bundle",
+      "sha256": "aa1001669f5ca107b4f3c0425e1418f3c36fbc6e288eac409e8c2180c374f701",
+      "previous_cached_head": "724bbdd74b1a864dbddaf28a3d046d448c48d6f3",
+      "published_head": "021a9e541d161d933d26f92a4c0f6de46e1721c7",
+      "working_head_unchanged": true
+    },
+    {
+      "bundle": "robustness-framed-publication-bin.bundle",
+      "sha256": "fc71efde21ea61d595f7b69e8fb601775c92dcac3657bd8c3fa605432fd50d89",
+      "previous_cached_head": "63ec86dd0e68f5b90bc7fb1bfce50a2f4153b9c4",
+      "published_head": "8eec00fa0eb5bb3316f26e042a5efe6c9f0c0314",
+      "working_head_unchanged": true
+    }
+  ]
+}

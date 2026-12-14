@@ -1,0 +1,66 @@
+{
+  "actual_native_output": {
+    "bytes": 59040,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-symmetric493-01\\native-gate\\native\\P8ScientificBuild\\study.json",
+    "sha256": "cb61fa8659e2a587600b2c596175b9ad3a714a25e2d9194b114c15a3826deedc"
+  },
+  "complete": true,
+  "controls": [
+    "missing_size",
+    "missing_receiver",
+    "duplicate_private_port",
+    "changed_receiver_physics",
+    "fake_calculation",
+    "wrong_receiver_order"
+  ],
+  "controls_run": 6,
+  "full_P8_accepted": false,
+  "native_replayed": false,
+  "physical_calculations": 0,
+  "reading": {
+    "complete": true,
+    "native_live_graph_assertions_required": true,
+    "private_ports_read": 124,
+    "receivers_read": 31,
+    "scientific_P8_complete": false,
+    "sizes": [
+      {
+        "all_receivers_read": 1,
+        "cold_symmetric": true,
+        "physical_calculations": 0,
+        "private_ports_read": 4,
+        "receiver_count": 1
+      },
+      {
+        "all_receivers_read": 2,
+        "cold_symmetric": true,
+        "physical_calculations": 0,
+        "private_ports_read": 8,
+        "receiver_count": 2
+      },
+      {
+        "all_receivers_read": 4,
+        "cold_symmetric": true,
+        "physical_calculations": 0,
+        "private_ports_read": 16,
+        "receiver_count": 4
+      },
+      {
+        "all_receivers_read": 8,
+        "cold_symmetric": true,
+        "physical_calculations": 0,
+        "private_ports_read": 32,
+        "receiver_count": 8
+      },
+      {
+        "all_receivers_read": 16,
+        "cold_symmetric": true,
+        "physical_calculations": 0,
+        "private_ports_read": 64,
+        "receiver_count": 16
+      }
+    ],
+    "training_observed": false,
+    "waveforms_observed": false
+  }
+}

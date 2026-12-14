@@ -1,0 +1,31 @@
+{
+  "kind": "axone_p5_synthesis_visual_review",
+  "schema_version": 1,
+  "all_three_png_accepted": false,
+  "files": [
+    {
+      "name": "p5_final_errors.png",
+      "bytes": 172273,
+      "sha256": "71425b2b4fa67dec8b83bbd03fbcfde6f223b57f71682b01d965c6b1066eaaee",
+      "passed": false,
+      "reason": "highest 480 ms markers clipped at upper axis"
+    },
+    {
+      "name": "p5_final_delays.png",
+      "bytes": 317644,
+      "sha256": "6c19f069ae34c952fffbb6fc01e6c1cb50deb922d4829ab6e9e809e74779c334",
+      "passed": true,
+      "reason": "readable direct PNG view"
+    },
+    {
+      "name": "p5_local_mechanisms.png",
+      "bytes": 161461,
+      "sha256": "1616f8d66f891633e2c15c8705454a2748c89598394df2e5a1a41bad76047b9e",
+      "passed": true,
+      "reason": "readable direct PNG view"
+    }
+  ],
+  "models_repeated": false,
+  "metadata_recollected": false,
+  "replacement_relative": "Experiments/p5-synthesis-170b267c-01"
+}

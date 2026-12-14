@@ -1,0 +1,32 @@
+{
+  "kind": "axone_P8_peer537_first_target_numerical_control",
+  "schema_version": 1,
+  "node": "RYZEN7-5825U",
+  "actual_configuration": {
+    "bytes": 7405,
+    "sha256": "71e9a97eb06744e96fbcf71f8a8c3a4cbc8158faea1cba046a6c23724cfdf8a8"
+  },
+  "configuration_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/platform-numerical-control-v1/n14-span25-r01-inputs.json",
+  "physical_execution_sha256": "54e78ef785e8a41dee9f0745cef50507c7ec3b7a22a732730553ef94a047668f",
+  "runtime_fingerprint": "cb47f8bd8284d0caa4bdee910d8376e772e2faf8ed5ce9516aad489bd052c439",
+  "native_ID": "AxoneP8PeerNumericalControl.ImportsAcceptedFrozenModelAndCapturesFirstTargetWithoutTraining",
+  "expected_windows": 1,
+  "expected_samples": 30001,
+  "expected_scalars": 450015,
+  "Native_allowed": true,
+  "only_frozen_first_target_model_allowed": true,
+  "compiler_allowed": false,
+  "Train_allowed": false,
+  "Cal_allowed": false,
+  "threshold_selection_allowed": false,
+  "whole_scientific_Test_replay_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "numerical_equivalence_attested": false,
+  "scientific_dispatch_admitted": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 4294967296,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 5400
+  }
+}

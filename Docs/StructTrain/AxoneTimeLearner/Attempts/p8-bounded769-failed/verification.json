@@ -1,0 +1,12 @@
+{
+  "Native_executed": false,
+  "all_original_jobs_complete": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\collect-bounded-audit769.py\", line 191, in worker\n    managed=[managed_row(row,document,track,parent) for row in plan['managed']]\n             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\collect-bounded-audit769.py\", line 53, in managed_row\n    root=D/'NativeChecks'/spec['attempt_id'];study=Study(root/'native-gate/native/P8ScientificTrainCal')\n                                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader607-context-frozen-01\\modules\\p8_scientific_artifact_reading.py\", line 52, in __init__\n    self.root=Path(root);regular(self.root,directory=True)\n                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader607-context-frozen-01\\modules\\durable_arbor_store_reading.py\", line 70, in regular\n    value = path.lstat()\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_abc.py\", line 437, in lstat\n    return self.stat(follow_symlinks=False)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 515, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [WinError 3] \u0421\u0438\u0441\u0442\u0435\u043c\u0435 \u043d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u043f\u0443\u0442\u044c: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\NativeChecks\\\\p8-traincal562-n15-span200-r01-seq-01\\\\native-gate\\\\native\\\\P8ScientificTrainCal'\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "full_goal_complete": false,
+  "models_executed": false,
+  "new_claims_created": false,
+  "new_reservations_created": false
+}

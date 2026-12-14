@@ -1,0 +1,26 @@
+{
+  "kind": "axone_P7_scientific_input128_protocol",
+  "schema_version": 1,
+  "cases": 16740,
+  "groups": 1674,
+  "parents": 310,
+  "batches_per_parent": 54,
+  "maximum_members": 128,
+  "maximum_source_bytes": 33554432,
+  "maximum_bundle_bytes": 67108864,
+  "closed_actual_capacity467_required": true,
+  "closed_actual_control466_required": true,
+  "explicit_all_scientific_paths_required": true,
+  "historical32_and_control64_routes_preserved": true,
+  "missing_scientific_receipt_must_not_fall_back": true,
+  "new_source_tests": 10,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "runtime_execution_allowed": false,
+  "scientific_P7_admitted": false,
+  "limits": {
+    "memory_bytes": 3221225472,
+    "maximum_processes": 4,
+    "maximum_wall_seconds": 1800
+  }
+}

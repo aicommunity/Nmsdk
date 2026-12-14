@@ -1,0 +1,1068 @@
+{
+  "kind": "axone_p4_continuation_bound_publication",
+  "schema_version": 1,
+  "publication_root_commit": "e050760b62cd60c53e6b5825ca2ebc2e5ec919af",
+  "module_commits": {
+    "Bin": "141e2e4d106926247e4d2f9770239f2bf91fc1d5",
+    "Libraries/Nmsdk-PulseLib": "e97098bbb2110162163e4407aaa6f45a433c2467",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "authoring_root_commit": "5c2f63ac1761a8941a3b2f1797ac07023c8ef240",
+  "generated_files_verified": 262,
+  "declared_source_files_verified": 2206,
+  "scientific_conditions_unchanged": 260,
+  "original_train_claims_released": false,
+  "new_primary_train_started": false,
+  "models_executed_by_verifier": false,
+  "bound_control_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-analysis-01\\pointer.archive.json",
+  "file_records": {
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7912,
+      "sha256": "4771fe2920d2a8134b8018b26d7aa3425517461e00b01b9c8487695d1a6be493"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7912,
+      "sha256": "d980e2b331018d35988f2202e0920b1539c90aefe1e21f580223c927df903a83"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7910,
+      "sha256": "b604b35f5e7e3d2e122b3693a043031684387edd14e8c13e3e87d109d4369dbc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7910,
+      "sha256": "48adc4f3e349c93f1dd733c63ab9d003225d78fd921c909bf04375b45a8a0da7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_canonical_b2048.json": {
+      "bytes": 7910,
+      "sha256": "a4cac5ef9c29d147638570194bba9bbf168658d43920b6d45308719fae4230a0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7887,
+      "sha256": "e65e96dbbd5e36065aa410c11dc3b35d47fbda1a9c3bcdcdceb6315f311d7d1c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7885,
+      "sha256": "97aa59fb5da1b2e053b079d4daa7fc76830fcbc3e844e466fb9daf3e51b4bd3b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7910,
+      "sha256": "821b2ab463dfda4a2ad6df5357e37ae2885ae6f79199a06367dec005f9fd37b1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7910,
+      "sha256": "2f7dbd9d13d2bcde8ba7a24df06da0a191e0788373e6656fd4617da4f7a053df"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7888,
+      "sha256": "eab545d9b5e202ce186ae86227f1e5d8516cf26a81cd2bca1ac2543201e3c1e8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7887,
+      "sha256": "f32bd81e6721f3088592d907de5537d9fd8ff1f27e0c5c18b0549ab9e4c6ac35"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7890,
+      "sha256": "149c0363bb38ff984c65d3c05114eaca047cee6bd273857f657697224f6a3bf4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7887,
+      "sha256": "b84f961542a5550e96062133b1d669f7d3064b183f4722330614f875a7e40bbe"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7890,
+      "sha256": "7d0dc47b433754456130a992445315c833ef84ed3c9eafe523694a141c465919"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7909,
+      "sha256": "28ccc8d52ec4d98cf1bbe072935538e4c10b6216284b4817aa05a59320affe7c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7888,
+      "sha256": "59c2307069807e9f23151de3ab30d4c0396c8177d7d6e5a90d138c3615df5568"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7912,
+      "sha256": "5808e8b89fdc0d5aed277980f86704b5ceb66f2c86fe8544d10a0d9b8c961a99"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7890,
+      "sha256": "68987bdef26198142e5c356061e2f2894a8c4db47360fb49e71b8f54468c2cf0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_canonical_b2048.json": {
+      "bytes": 7886,
+      "sha256": "f0765ed3059325823048510ec8ed09d5c5cec9e84415d6f41f430ec1d524b587"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7910,
+      "sha256": "0c9e5e88aff4423f49e2734c8d53360ad6e394f126737024f3f6b7d19d85ac5f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7910,
+      "sha256": "dc4133a05eaa391235e1085e35c6718ad86d763e677109c184604152937a5ceb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7910,
+      "sha256": "c8d210485c4175dc14a85326dee0377c88bb9b7fa0216a78518e6fe7b87cf069"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7909,
+      "sha256": "4d6d05e6b86626303d8d40fd8450385c791b44ff72fc921a7897ec7bcf91eeb2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7885,
+      "sha256": "3d6b77bf398773d6170d36dee7796dd11afd16e71b863578cb1f12d4c6b6727f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P4-main-axone-training-v3.json": {
+      "bytes": 640868,
+      "sha256": "0194ad121c658ddd9e876c04935d4bbab0dd216bd77454c7c83209180b1cbae1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7910,
+      "sha256": "8efe3c2a29162282b3ebb3fea23ba51103a116151d001453fda98630aa75bba3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_canonical_b128.json": {
+      "bytes": 7878,
+      "sha256": "c063c2b245e4c73e17292cada58580293aa95c81a64087d9fa52a656d3256a0d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7885,
+      "sha256": "5e5741dcbb48b1ae5b63b0ffc994da918ad0c188f1c20a70cd1edeaff60b04a6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7890,
+      "sha256": "97788ff2cad3059f47ab254b1fac2028aeaae2e0c822d7d0ecb910ffcd21a333"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7888,
+      "sha256": "80fb6637d4f38683519bab555f923892c8b3eb0720fe751e623e9059626bfc38"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7887,
+      "sha256": "f7762f6fd84a53aba287a583d3bd3a994b0de5ee0842f956762658865b437649"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7888,
+      "sha256": "64fb4f695fe1d17c810d5d5ea1ea838377b0be463031312cf6739c1f0f192046"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7890,
+      "sha256": "11519e666e74d7f2421dd0b5c0e4fb53fc42e012b8fa122c8369b09c44219f54"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7885,
+      "sha256": "a3d037ae28388a8938726917513b90b87e5a5897d36542f17981a9bcb25dcac2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7907,
+      "sha256": "02183a0d48a24fca17020b89b1677d25beb1c9d8142d21cd78a21dd408550a67"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7910,
+      "sha256": "55dfdfdb25d81549b06ce86a117efd91ecfaf2cb55bdc240a2675e6150d8761a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_canonical_b512.json": {
+      "bytes": 7905,
+      "sha256": "c7e3b5bac1bb014d74d905503b408c6eb7b9f9ca475aa66d27191ced8b11aec5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7910,
+      "sha256": "7d04f6114e2f410fa4fb3e5f091b273f76b9a374a412ded6841e39fe1884f3ca"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_canonical_b512.json": {
+      "bytes": 7885,
+      "sha256": "d59b8be2ef1e3c2731db0df3eba9db4001edda41dca71bcd2089c4a13d7a6adc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7890,
+      "sha256": "f0972bf53470f35cc09c10cc4127047d87b7fbf3896a09bfa4621c13c54a8599"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7890,
+      "sha256": "4ffa77df92b62edee541fb2d1767d20c43f09241085b4a9b63ef246a7a0bcfa4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7910,
+      "sha256": "ce2396cc25e1c6d44a73ea9e09255e7541e4b01d5ac4d99e035464997bd0287f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7910,
+      "sha256": "00331aab7a20a3fa973f31568ae6574b596a923514e7610e16276d5d071fdb79"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7890,
+      "sha256": "3f6ff79dd0feaac2e14078ffecb0ab281909ff4418b69656a5e126496473108e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7909,
+      "sha256": "d791ebde53dce08ee9102f68deefbe2fd6ef0c541f531abbae61dc46c929ad3f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_canonical_b128.json": {
+      "bytes": 7883,
+      "sha256": "4a027c5d1a616e04bee322c9970bbdb8b18abe04a2519ed6b2583fe38f8f5da5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7888,
+      "sha256": "a6862dd9456a5c6ed8b751ef8faac337c71f22b3ddec2ce19b872d3c0dee20cf"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7909,
+      "sha256": "44d3284b830b4bdb032054c4ee5054ad119fd81fefe8a236dd7e018be7bbd5ca"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7907,
+      "sha256": "ffb24528e7c714579cdbfa60990c227356dea9fd05692f78e74a591918c20a74"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_canonical_b512.json": {
+      "bytes": 7904,
+      "sha256": "091d540ea5230febed3d629cc7ce0f19c82a2d0d23c48e5c65bb35e8f2db65d2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7910,
+      "sha256": "31c9faa5ead8266d65f9d12bc1b829e13113594c072d9f2025cd06840e20fdc4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_canonical_b512.json": {
+      "bytes": 7907,
+      "sha256": "1161ef3a5a6d68cb24af9f47d02bd82307c7457f7a0696d7499db3d6cef2027f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7907,
+      "sha256": "b93ace67d2fb1f83504737dfe12fed5feb596f49ece6e28bfa10d4159e4a4bc0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7887,
+      "sha256": "3edb3ad000a1791b5f105e56b953c67a6d139690ffea4e680f678e1e7773c99d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7912,
+      "sha256": "2e473ccbd813b9a27e4a805a52669c7a75688fca7725449432a56d9876cc4a64"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7912,
+      "sha256": "0346bff6d6a8e067f07d18deb00b4ef93e28dc7e19889c803091d7f09ebc8d78"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7885,
+      "sha256": "6489eb1a4c908c8bf30163eff75c5d18d1e0817ece2f3c982914e0ebc70bd705"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7888,
+      "sha256": "4d1319a7465ee0248717a85a27b6c3b0dda9b7da81d1fd5d62e3a11bb10afbf8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7910,
+      "sha256": "3881910a013c60830b38263c22d1606637e65492d6aaebb746926b131e9d92a7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7888,
+      "sha256": "e253fe114ac34e9715d7fc75f4da0d39daa632dce97f4e731d32c7135c441137"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7909,
+      "sha256": "db328bf13005a26bfdb5caedecd50b28ee4e357282a05f1002713d6e495732e1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7909,
+      "sha256": "060c24c00048b40a8c67d59ea6bfa75d9f9c01dd19abd59a4113633923e14ee1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_canonical_b2048.json": {
+      "bytes": 7907,
+      "sha256": "66fb724d1288467b95cc87162c0e58ce35c712448b7fbb5ef56de897e68326fa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_canonical_b128.json": {
+      "bytes": 7903,
+      "sha256": "9bfa2e50439702903f5567093663c7297ae2b1c71a5b6991536d1110918d753f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7907,
+      "sha256": "be6d96194dd5e779943376a489fd2b486c8ee4f95c4b5629729678c9f43a6268"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7890,
+      "sha256": "b2eeeca341cb48c141ca1d17c63ed9ea32efc3c061f858d8835184651fa94f2b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7890,
+      "sha256": "db17044c9d61bafbee57302dacb67ea5e78fcc7804e9e00a88b3fc973b7223ce"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7890,
+      "sha256": "28a98481e9841253b1add98bf616fe3a7c047e145f7b652896ec578b48429a73"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7912,
+      "sha256": "256363f87a693efd906530eed47ca3dbdf024b8f9c65e05c4248ddfcd647b023"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7910,
+      "sha256": "5ff16c0a81c513389bd05e3e3d72550ef3b9b9da12bc7a9e725556f56b84228f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7909,
+      "sha256": "7be6015d853dbd87037e5b000a4c0b1933df0b287007f95699709367285291e8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7912,
+      "sha256": "6fe09aac0cd811016690973882df3cde174dca1f831f6bfddba80a0aedc504bb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7890,
+      "sha256": "ad8743012b14289e9aa24d3507d60e4cd849fa72083cd16743e56555bfd22fa2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7909,
+      "sha256": "f4602c22c717bd432746291ad13e13ea4018648128de17034dccf500c77e9b82"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7912,
+      "sha256": "3b19d0d28de4835264e3f0a324a7b1544defb71890a6e0c225e7324e7ae628eb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_canonical_b128.json": {
+      "bytes": 7881,
+      "sha256": "159294bc13447090dce18612e34c530f4f0f9b3834839acabc86a47c837ae81f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7907,
+      "sha256": "32d1c12c335ec43ec5e20cfbb381c7ad94f405752689ef306ea03573ddc9d972"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_canonical_b512.json": {
+      "bytes": 7907,
+      "sha256": "4cd6ad03b1bcf0973a25e8faf14613986eb09b755ea13ef37c376eb2b6b1dae2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7885,
+      "sha256": "c83236199433fe99eed364bd238d118b317eb0092f36fd7fe6577304c6bf36b5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_canonical_b512.json": {
+      "bytes": 7904,
+      "sha256": "7a5d3a4ca25a924b6cb0bf2a916033dc00006b62008159ca973fc76c4536b861"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_canonical_b512.json": {
+      "bytes": 7902,
+      "sha256": "dfdae619e5c9c8530045e20b8f1ee84fedd33c8a4bb5bd3b0d4cc793d2bc8e7e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7888,
+      "sha256": "6ff25dfb30fdc649a8e2c972115f7ee54573599fcef6f4a06ae8dcbbf4483509"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7885,
+      "sha256": "9da188d4721b029c201413e2da4c06f29e9493bae454e7c6c21f81c072ed6f40"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7910,
+      "sha256": "abb872ef4f577d56bb742254e8b312854eda269770a25d8e7bd40fb0e1eed747"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_canonical_b128.json": {
+      "bytes": 7905,
+      "sha256": "d1d2a5e4c9fd0c47fc85f9e00cd8e1a6a4660bac07ce32726e2d85cb0035d580"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7907,
+      "sha256": "13800ce3f3c062aa0a62e478a0f7a16f173ac0f7236cba0019b21d8b43ab44a7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_canonical_b512.json": {
+      "bytes": 7883,
+      "sha256": "760878f346fe882bb3c750eae8b46d1e1fe4e7bc7dbd9176cc859c1bbdfb49b9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7909,
+      "sha256": "7621acb98b35eb838f3ba6edec7c47ea78f147bd00f93a96c92c7ebc87e87a24"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7888,
+      "sha256": "4ad35aaf01d0e9a014a529c018ee8e9d9d9d274d71de2db1049962300da55b8e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7887,
+      "sha256": "276abf26f2451b19c9850c28708bd0f26b59f376bf2f64cb1902ed975e46be51"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7909,
+      "sha256": "c901325677548e52d5793bb2a0a7aef3e121e2bccbe41553abb4fa04d06a4d96"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7888,
+      "sha256": "0e099a48d763d7557f76336aad4e2f30c0c6c6f0b2b937c990dc8031df050c63"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7890,
+      "sha256": "2afc5d2c9f7d736ab58b5295620e89122e35a29021781bbd936a124d80c0e33e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7885,
+      "sha256": "3c37eaf966b7ade764e31d072c3a750a14e24f15ae657418be78fcb9ebf41afd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7912,
+      "sha256": "20312f022da9ba339e00b5409a45eb7c98e68cbf6e70d329631ea0181b47d4f2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7910,
+      "sha256": "db9799fcd3cf9c9087862eb19900da6d2609ff6235a963e12eb8d5eed1c8646f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7912,
+      "sha256": "8043838e4f897f7ec580766530836af631ff2c21819e1c9a3fde481adafd0ecc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_canonical_b2048.json": {
+      "bytes": 7905,
+      "sha256": "cc89184b5f77e1daf3e348d3a14007e51d7cf01a408aff352922035ddbf10148"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_canonical_b512.json": {
+      "bytes": 7907,
+      "sha256": "0b4d028ca413897d3954c432791123f76189e92c1a4c0d6bb579b6699ebd82e3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7888,
+      "sha256": "0a4f772fa9ec52cb7d4d0b3de3b7d6f1b20f673c8d96423bd19b4af43b6127c3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7888,
+      "sha256": "4e132513c308c7242a3a3e82b69e8f1b9408ab2eb7024f5e9748a56a87e9bf15"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7885,
+      "sha256": "edf10340670bfcac9d3582f37f7d74556c7fabcef7ea48adede672f8ed1bf8e1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7909,
+      "sha256": "a8ca2f3bb13c840698d5acf4f054c91780c5b0973b362eaaf72cafad7a5db222"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7887,
+      "sha256": "2728ef5f32b1508ea2be59af10a6299b8760a9fe075dca7e7a3d5fb21c148d51"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7912,
+      "sha256": "5ccdde0459cae1d3d201042f450369995320aa5d9cb77e3be115eab2f635d6c4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7885,
+      "sha256": "a56eb396fa3854d8eaac4e55082af1cafaebc1432c35330ca997925d27388c7a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7909,
+      "sha256": "e554b51f5f7410ddf877d93601dea5eeea144957cb8acd70eb19567f4444e949"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_canonical_b512.json": {
+      "bytes": 7883,
+      "sha256": "6248d0d7bb990a4c189121a24dd348795b62bfa18245838aec6a8a890a246b27"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7887,
+      "sha256": "ef73ca63603218b88d9762d0f108d2575f8f330c94e31c3a4c70b0280a3e387d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_canonical_b2048.json": {
+      "bytes": 7885,
+      "sha256": "60da25d0196c92e3fd5392b6dea57533fa008ac7639b42198c6b817e9a04a594"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7910,
+      "sha256": "8bdecf0e10df7ba06d87e5d70a4aaa8d4fcf3dc2fc9b98fa8fd4cf7e5be7e586"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7890,
+      "sha256": "e797edaaa6da01aa1f35fec4ef7f6c48017769d459acd3512b934ffef4ec8aac"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7912,
+      "sha256": "30a6fa9ee3d5eb72fdefaa5831024ba384ce0fb08e88204cd5adf4e9d667207c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_canonical_b512.json": {
+      "bytes": 7880,
+      "sha256": "4bfb4d75ff51f1cd4ddb5951d4d57fa937a682b1a76e247d992cfba4bd585042"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7890,
+      "sha256": "7c24dd06c641960aa0b1193b4746aaac504e6beca9fcda750e6d98878f7f84cc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7885,
+      "sha256": "5da7a59fef4563cddbe107e14970836f13e036a6bd4f3123fc73a641b68d635c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7888,
+      "sha256": "ed00ac9c6ac6a1a05e70caacdd9f630ecc0e3fea027536de293dc5b7c0b2218d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_canonical_b128.json": {
+      "bytes": 7905,
+      "sha256": "51afc590947bc8fccd7ab9ac7baa07bbcdf7de14d62ce237d32a527004b8a926"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7912,
+      "sha256": "b3a987fda81adb17da99799fad47b7365f77eb9e38728b3300ac2e446e03981c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7910,
+      "sha256": "dff0e46d277607ab94e07a9b26df40810aec43a6f644cd84ed2ff6e03bebff26"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7890,
+      "sha256": "86ade725bbeddbfbf7a29be85b0dbc247d03cc36c33584bf979bb3f8daab6c81"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7909,
+      "sha256": "9bac6bfd82ff589383a1f31cf8925522c2a240afcd850a3b1f56c2899b37c1f7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7888,
+      "sha256": "927cafe5fc3459104b9ae131c234bb6720db628b8142d394102b18946db4a299"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7912,
+      "sha256": "f27517663fa5c39de38c5becc1c737439cdfc177cea9909add2fdaa2a5a442ef"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7912,
+      "sha256": "5891a9f58806538baadf6507e86bea96fddbdbc959b3319c4edc7fb00c9b61b5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7885,
+      "sha256": "2557ec6ffaff2159eedb2fa968f9cc579ac2e17531791957d366e66db8e04369"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7907,
+      "sha256": "5475fa3d6fa727d1cc87a57785fd61cd85582b31d4722718f47bce66b7298f20"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_canonical_b128.json": {
+      "bytes": 7881,
+      "sha256": "e08431529c4a6841b4ce4cc7e28a208e42c1dd03914f3e251909824083965a34"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7888,
+      "sha256": "c0959feb2f000870a264f1743bbc52f9aba6c285cb5fa70fa30037ada92c5ce4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_canonical_b2048.json": {
+      "bytes": 7883,
+      "sha256": "90d8d5aebb39c66be13226237f06e7a5016f3716d64caf37771556632f3bbbda"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_canonical_b512.json": {
+      "bytes": 7880,
+      "sha256": "704b073f63d655ae94d0217a58d2e93fc414054603d56134039169706cd99fac"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_canonical_b512.json": {
+      "bytes": 7905,
+      "sha256": "6fb695a961ab9026761c60ff14932cd163ba52fa6b86fd6bcc8e257439570c42"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7890,
+      "sha256": "fef2176e3ff0ea85cb9b92534c898a582fea97673163ba91dcd3befe70c0746e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_canonical_b128.json": {
+      "bytes": 7900,
+      "sha256": "c2373dc42f69b3b53a752c0e32881150ec854684ace5c8dada8dcbf2f3326895"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7910,
+      "sha256": "2ab7dc4288f59e84c452e220573beb2b6e5fbc5db51e38d800acd7747914c599"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_canonical_b128.json": {
+      "bytes": 7881,
+      "sha256": "651f52e8fe18f0e95c86045f3b46b16f15d30c0fa4c783de48667723bcb3c43a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_canonical_b2048.json": {
+      "bytes": 7907,
+      "sha256": "17fe62a38efb1c5157006bbaa973f8a1d127e19855d9ab8b488651903de18d01"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7912,
+      "sha256": "fe034201965172cc3bc71352b484289fcbbcbf85c5c30b27438a8b00e4c66d27"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_canonical_b2048.json": {
+      "bytes": 7888,
+      "sha256": "006ee73da3070fb9c5dd79cdfa340be1fd9dd8427ac8912e007f8b31e1c1fb25"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7888,
+      "sha256": "f56f5162f624eb5599cf2c2a8f595c2c5fca21c85df8d9acf4ecf120683b3592"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7909,
+      "sha256": "0e6ec331021795cdeee14a1296978fc5814344fd47d6a05665fd055bb4c7ed35"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_canonical_b2048.json": {
+      "bytes": 7883,
+      "sha256": "e68f92d049aee833fbfe520e1512acc8cb8e4174feab3095d4acae85e26b3b37"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_canonical_b128.json": {
+      "bytes": 7905,
+      "sha256": "7a4ba561e9e601b3f8fa0256e985fee0d4d5c9e8b5b56a5e7dbf9455b8af5fa6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7888,
+      "sha256": "3e37eb576b1db16660cee2cac56c18447a7cf482964b027aa6417c89372a0161"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7912,
+      "sha256": "754cdb97070a3fa275fe7daaa232f97786053f7d14bbbe80efb8d41729eba928"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7909,
+      "sha256": "c14d11b6cdd6e32490c2d8cc8015d28250fbd30e5cb3f136c0f31485e3b857af"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7907,
+      "sha256": "5f3bab9ea6eb7142724b749aeae98132fe37b63e2197aa32c76a597bbd74de67"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7885,
+      "sha256": "e45f97f02c1d97225844a7eaa8ce0542cd8ceef321b7df13bcdd092d453c1d78"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_canonical_b512.json": {
+      "bytes": 7905,
+      "sha256": "579abf9d00c5b6e5989ef7d98db56219ffc4e15f35c4fe72df8072f1632e0de1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7885,
+      "sha256": "eaf0388ff8a405a8683a8b98e94c37e2e142eba90d75d0e92f582c6dddb1ce89"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7907,
+      "sha256": "b3376f10805317cbf42cad62c41b9476d0052d22405bd622468971af3c9b8361"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7887,
+      "sha256": "9dcb9c7db7cde913a41d7b65f4ee58533f2ecc1bff71d51c2d0b6d4d02375d0f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7887,
+      "sha256": "cf7f37bc95fbb5875556a65594ceb2ea3325372c43b366dbd4fcef60a055fe7a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_canonical_b512.json": {
+      "bytes": 7902,
+      "sha256": "b7827612ba1bf2f10f593c3b8759c3a36f1b4953ce5672e1f308de3ea63bb07c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7888,
+      "sha256": "b55af7ac88eb0b7e36ebc3ecd87cbd79c81a9e2fe1db38e28019ee32d17007ab"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7887,
+      "sha256": "f7fc37efb8936082a9dfd902fe3f4ab507b4cf0743f31ce0817619d8ba2bf868"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7885,
+      "sha256": "742bba0789f70fb2875d287375f542c3184105bc98cb57ad343dd203e9040d20"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7890,
+      "sha256": "8b19752c1cc816921026234ea89a603e9d3a3c2f54c2436111202e12b757da1f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7910,
+      "sha256": "a9cafd759d38381b6d38c71ecafad62eb61be1eae05672c605010e3f4c22d8a7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_canonical_b2048.json": {
+      "bytes": 7886,
+      "sha256": "c0318931ed56680d1f4bfaafb80276bb56f597ad2d0d4f6810cc7deccbec0ed7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7890,
+      "sha256": "0b61f07bb370c308c6b625d9194af8d277c598e5c5f21fce4333b89043836781"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_canonical_b512.json": {
+      "bytes": 7882,
+      "sha256": "973a46850f23af3454243e085f7d0e3e033092e8848fd87c79fd7b5aaa6889a5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_canonical_b128.json": {
+      "bytes": 7883,
+      "sha256": "8ca0ef60ab881f4203cb1805a4ff14ed4494bbf38008367ac45ed69119b4d2f0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7909,
+      "sha256": "9f4f81435eab4dd21f197141da984980c01edcab817d8d70df60d9bf4736a00b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7909,
+      "sha256": "9627ad514233955469fc84c45ff808631fc1dc6fbfb9e95a7d850a7a816d9638"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7890,
+      "sha256": "12ffd5f1d5f19821bc1f5d1f6c6ad5a3f5c8e2fc14053c20cefc2bc9306b803e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7887,
+      "sha256": "c41dba4e5a6d0aed5906bb2c6b88b6ec6b1f5e3878c8016608c8a44e19d9e659"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7888,
+      "sha256": "34217f0770b2108aacb9faed0718783389903135a5bff673bbea8e5ee199142c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_canonical_b2048.json": {
+      "bytes": 7908,
+      "sha256": "e20a12c0f430503996f4daa382b38e119d01c0f99af4b7807fcc9150b14e38c7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7887,
+      "sha256": "3cae13c11a9656318fc608cfa1fb49ed9eaed0df4b326fb8e2b0c989245b756e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7888,
+      "sha256": "60b1de66c10bb1d3bd6d7fc5b919d2ac617ca4b11b1713c60b3b52dcae4ef0ee"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7907,
+      "sha256": "d553345ba2e7129cb1c03ece725dca6906f592a85a3855af728dbb6c065b369f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_canonical_b2048.json": {
+      "bytes": 7888,
+      "sha256": "a52b8553ccad8442db25f9b10ef31db5651e1266df293ad33666180ac6b11a1c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7910,
+      "sha256": "026353da116dac8571404a0b675f737e5904d966f5e3913d6f402175e6e9b47c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7890,
+      "sha256": "fe63befa4b5005e0d870df2cae7f32a7406d9c926fe64b050463cf326874c7d5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7888,
+      "sha256": "56e2ed4400c63be957c75671922ef9766b00bb2d36aae43a8f6a7464d27653fe"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7910,
+      "sha256": "ef5d920abba9c4b60b001a37403e0b743b283d0084da36cc0411a2c045ec3352"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7907,
+      "sha256": "80ff6f4c05def42c33547ca871f0be92eadd029de34c01fb578af4503d0bcdea"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7907,
+      "sha256": "aaebbb4ea8e7cd18731a98fec2f9e05225bae3dafb8befabf351b5e3e04a3cfb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7890,
+      "sha256": "8bb8f55cf31298c56ecd406540ee5c9644e3c17b01ee053ce749898d0fe97f18"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_canonical_b128.json": {
+      "bytes": 7880,
+      "sha256": "c3f4ba5df681255e4f1ae9828b0c3852b53f8403ac59c3ca8cf9c2071873a738"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_canonical_b2048.json": {
+      "bytes": 7888,
+      "sha256": "6c90c6302a45000879e4d7b2943b345de49093904b0ebf24a422ea6a5fa8301b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_canonical_b2048.json": {
+      "bytes": 7908,
+      "sha256": "83923d01e2692bd5c04d1629a136f455b905730f31286999da4133e77f09f07c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7887,
+      "sha256": "7d70927bbb2aa70b6bfca8bf12db9211dd4bb642e90f1e4e34882509eed75c49"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_canonical_b2048.json": {
+      "bytes": 7905,
+      "sha256": "af2869999b92f0aee1c4e787a28c7678c1d7c012c0580c1d47f9b8ce46fc3412"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_canonical_b512.json": {
+      "bytes": 7885,
+      "sha256": "4fdd74287bffee643c69bfc11c421d2ba9b0d037faec8f93b0fcaed03ea4a479"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7907,
+      "sha256": "45ecf5ecb5248d4f734177dddb8ced7c47b597399b94b1e7329dd23746c63d5a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7888,
+      "sha256": "d8d7e7f3b4704cc8b25999fb74ef5c1f7d6897a64395ff35c1669f98d11f5fbf"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7888,
+      "sha256": "8c3da3f8b2f2af961943fe2a843f495561e8b9539f660c163cb31de654515dfd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s00_b2048.json": {
+      "bytes": 7885,
+      "sha256": "a71303d99dc151cad3f3752f02ab733027bd2b9e37197b213607ffa965a5d165"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_canonical_b128.json": {
+      "bytes": 7902,
+      "sha256": "0281c2d56f55ffec3e1302fcef1a361967e8324f57991a78fa9285ca524f1685"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s09_b2048.json": {
+      "bytes": 7907,
+      "sha256": "bb68dacb3b496ce9779f6659498097ff64855262c9e99aac001ac11eea8a05af"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_canonical_b128.json": {
+      "bytes": 7903,
+      "sha256": "9974eecfeeb160f5fea63fc19a8d91f24b1e876482a4d10cd83aeb967836ca0f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7890,
+      "sha256": "e213d7da9afc59e6eb1870b3685aa5ecebaaa855f01ac460a93ff9e9268b89d9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7907,
+      "sha256": "0405c85857fb1bd7ca790e3c0637f901c56cc1c62ef507886f700dcdcd78db4e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7907,
+      "sha256": "d0c5cb933ecef316f9eae82ef4cd3d4c18f8fd5f2dac125e1d69d4635c04ee08"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_canonical_b2048.json": {
+      "bytes": 7910,
+      "sha256": "204bf74661f65bb5f831657bc3d9dc6a6195c1800e3ea6203b4adf6bf62016e1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7885,
+      "sha256": "7abfe51f1fe678334e4ceaa4e185a119d4681f9dcdde48fc78ad9ee3f7ec46fb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7887,
+      "sha256": "049bbbf080ff3b6c1bed94a6242eab547fa9338756aed9f61ffa99f0a0d7de17"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7910,
+      "sha256": "65cfd18bc53bbb3a9879817279b92bd409984e70ddd482e73426f375930a3ef6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7890,
+      "sha256": "69ecfb60fb07bf9295afffd9ea5d68be89d54a22a1ad8cfa085f30632617a1e1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_canonical_b2048.json": {
+      "bytes": 7910,
+      "sha256": "7351b996b8914a236000eb5447f7a02635b0d28822f156a8244109da0f8ec140"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7890,
+      "sha256": "10f30fd63c2e2e871f0b8fee6ca5ec80a62d284bb1ec1467581ec32215b7a918"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7912,
+      "sha256": "2445ab8de727bac366be70c8d7edf1a56f9d0f4647d57d9b30d74237f8254e8e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_canonical_b2048.json": {
+      "bytes": 7886,
+      "sha256": "3bc1973b416cb1c19528599dd6bec028e668d6eb94782694deb476dfa4a3844b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7912,
+      "sha256": "497d5cabba33c34ac4ff6fd7895096a6a2d583b0c7a32203d42615efb974f040"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_canonical_b512.json": {
+      "bytes": 7882,
+      "sha256": "2249408461628075099302f62e50c55bbc6c310db1283515bbe464d0c9916f28"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_canonical_b128.json": {
+      "bytes": 7880,
+      "sha256": "ca34caeac97d70a516d45b8f9054c10ed4518a4c3454dd16ae28eb0aea95e845"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_canonical_b512.json": {
+      "bytes": 7883,
+      "sha256": "9ca5c0d425052c53b375317ac3fbf6707a8222164ae7a908a068a86dfb3b2347"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7912,
+      "sha256": "a3c4d8a72fb2002e7ec5e9ab63581a4b7f372f8e42fa93a2eafe698964cc9b79"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7887,
+      "sha256": "86c6a2d3386e9c763d557538b6dba8e4ae8077a873378fd807c9a5b3f43e6aed"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_canonical_b128.json": {
+      "bytes": 7878,
+      "sha256": "821e5452bd9a65ab285826c6f3412f0f5aa57866a9117dce428819f8112858c6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7910,
+      "sha256": "4b7ea1fc248b0bcdb9a2e9c39454a93b76e044bf10e0493f36c826db331b3244"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7910,
+      "sha256": "8129e304db8af1f0de431af9c8bb3a1c6aac2b31032757138ec41e9df6d83761"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7890,
+      "sha256": "519c5614b221e33a7b1b13c3719c61dd058069d9a467739a2b08b5d1d20cffbf"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7888,
+      "sha256": "d1f5fa5319611b381e9598451f52e76f5c11b13f07b9e8b394baecadcfd79c0b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s00_b2048.json": {
+      "bytes": 7909,
+      "sha256": "fd62a70e336ddae30a85191ae5dba0905eb3a044ecdeb8a9b7650c774eb8c3bf"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7887,
+      "sha256": "c162e1391083e1edcbf1e65c3004e312babe401374327e33b3ed7b3696cd28fa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7890,
+      "sha256": "89f1066c82fe82eb4cf961d2b3211f9af20b5fa7f43e38e70918defb569355de"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7912,
+      "sha256": "e5bf7cc8e36f0fb93eac8ac2f2a65404380f1f5d7f7fc65b00a78afd25964e87"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7888,
+      "sha256": "321a65d73f21b46fec08e473098640b8bdb61e75f1ca87a7631fa4f7d4c202b7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_hetero_s04_b2048.json": {
+      "bytes": 7887,
+      "sha256": "7b42652ff73851e3dcb724af82895d6fe8826d2ac923f5bc57e662cd739fe8fd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7909,
+      "sha256": "1b1ef7c22ada6eb002b434649b6aa92b581f8be384fd4eb45b18a2599ea9d149"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_rs_canonical_b128.json": {
+      "bytes": 7900,
+      "sha256": "c4933b7d22e576b4df72eaf11b60f8d52c43210ca8fede64737396a13b1f4d6d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7907,
+      "sha256": "7f1b5b97f24c03ef6ac72e43369a1a708ef804e849133e893659469959de602d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_canonical_b128.json": {
+      "bytes": 7883,
+      "sha256": "63e37198a825b71497a8cfdf74344394c4c9d98402930c55ddf7070b265e98e7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7885,
+      "sha256": "603bdcf9b0624688d73bed17bf4bf64fb9667b5709fdc4ab8c361d1d64a1c441"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7907,
+      "sha256": "4cd8c77b9c7724f1c5c80522d74badd05866b23a968e62ca8f3d6521f0dc1b48"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s03_b2048.json": {
+      "bytes": 7885,
+      "sha256": "75f34d4dec013a65daeb60a58266e268ea8c288cf56eea8e7933348d2494d752"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7910,
+      "sha256": "5e6b79ea0ddf40027f1b6e4d58b5b0aeae7f02ee094c1494cfd152ce1ecca5e7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_canonical_b128.json": {
+      "bytes": 7903,
+      "sha256": "3058fc1c1a209e725925a86ebe281ae23a1cfa446fc1fa06cffed969a13c5a47"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7907,
+      "sha256": "bae9fcc648ac3877559862aec131d42c060f19242376200e7bf06a6dfc399533"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7888,
+      "sha256": "bc19b4040a712b68506c84becbd112c1f551124daa01c4f13b3407c96d3fd644"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_canonical_b2048.json": {
+      "bytes": 7908,
+      "sha256": "152c29aee433f694b9bbd3873ff2ac60f085df7fa319620f6b6dcea59802ac22"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7885,
+      "sha256": "886de3466e6341c2b74ee1e2cf40a771ef73326f0fd58a3479fc0bd705f7fd63"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7912,
+      "sha256": "46d2d9ed7b8b3633228b81b27b88890412c70bef4bb343ac25158a62cec629fc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_ns_canonical_b512.json": {
+      "bytes": 7885,
+      "sha256": "2040350c7a5a66e6495e990a01387b199294c052443624ce2e0dd8cbc91bacc0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7912,
+      "sha256": "ad1814e12cb1f929dad37653d7483abad3fb615b6f4ba0f1599915f860a31868"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7912,
+      "sha256": "22608375b470818aadecf0dcc4f82171ed37b3c0b0d2ed31161a22353fd35183"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s04_b2048.json": {
+      "bytes": 7888,
+      "sha256": "192190421f42ff53966e66bb4c717d4e5ea840b36095dcd9476a0ab762952edd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c25pf_ns_canonical_b2048.json": {
+      "bytes": 7885,
+      "sha256": "f2df052c8b88bc083c82d7071c670b3c35fb1d81199ad7eac372005ad11e9f81"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s01_b2048.json": {
+      "bytes": 7890,
+      "sha256": "eb7069b39ca8da4a80fbff790fdef1340a122d3256ae8f563dc4c9de6072c579"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s06_b2048.json": {
+      "bytes": 7912,
+      "sha256": "6c552001acc051bdaff73e58d997dc66e80496cb7d28e00b4d5539664dcff594"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_rs_hetero_s06_b2048.json": {
+      "bytes": 7907,
+      "sha256": "6b49d0780ce60c897fe204f29f37ef916a7bc2fe7c207b0f2a6c023c2cb364c6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7912,
+      "sha256": "76359b3cbffefee833308dca2fc57f23d75270317bcd66878114cad641a76e38"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s02_b2048.json": {
+      "bytes": 7888,
+      "sha256": "109e21eefcfae319319bec3c835b233f9c66584ce2aa3125b8b2051a6b808757"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7912,
+      "sha256": "5ad5ca24776bafd0efa2cb10bca994bb62b8bf65ae9c579034c273e29635ea38"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c1000pf_rs_hetero_s01_b2048.json": {
+      "bytes": 7910,
+      "sha256": "261c46ca468006c37bf4beb5917d7fdb74b872536c8d2bf33b21cdb3f9224a42"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span480_c25pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7890,
+      "sha256": "77c8d8efa0ed2ee0c3d9e09afefd0b95eeee14125f4d501d74541fd1b82c2811"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-index.json": {
+      "bytes": 88430,
+      "sha256": "c9c1f546fa6fff6e4929e1fbdd65b4fc0d7a13e7291e48bc9c8e1307c06f67a0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_rs_hetero_s08_b2048.json": {
+      "bytes": 7888,
+      "sha256": "490824ce304b6c7fa6915cf42a7b4f6c85864c148b38789971405fb9fc13d86f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span25_c1000pf_ns_canonical_b128.json": {
+      "bytes": 7902,
+      "sha256": "5d4969e1a8fe2c7673a97af42feb0e40770c5d785affbf27c42acfef9679d277"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c1000pf_ns_hetero_s02_b2048.json": {
+      "bytes": 7909,
+      "sha256": "d2f853d2ee246a53b9b1f6b081b20a27a6848b254db05591a525087449ddafbc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7887,
+      "sha256": "5137ad0da30680af2aaee9cf56bc4a111d8a3f083c9fa73cf243c2b6866d6898"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c25pf_rs_hetero_s07_b2048.json": {
+      "bytes": 7888,
+      "sha256": "c992e0057ca00882ae1c9708830ba472fa55389a3385d6018896ab2c5249980c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span50_c25pf_ns_hetero_s09_b2048.json": {
+      "bytes": 7887,
+      "sha256": "b01115c6cc53dd1c44bbf912f80cce1a2db7e55ae19581a298213b2a68244013"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_ns_hetero_s08_b2048.json": {
+      "bytes": 7912,
+      "sha256": "f413b84cc140885fabfa1e4ebc5463aaba5cc720cb57ec28046737fcc0ef7a8e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s05_b2048.json": {
+      "bytes": 7912,
+      "sha256": "699e80122d3e0c87ed946a76406d1cbc1c03798a7b00b446fa1fd8c4563722d5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7910,
+      "sha256": "af4e7f290df10a49f134b861781af2a421f25d817d3684c045d7858ccc951c7b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c25pf_ns_hetero_s07_b2048.json": {
+      "bytes": 7890,
+      "sha256": "9db0083ef13a21d984b3122735a68736953553c71c1ef93205b345ffb9f46878"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span200_c1000pf_ns_hetero_s03_b2048.json": {
+      "bytes": 7912,
+      "sha256": "96ca19f6d71465487266a47ed1e16b99ba9862f8ef4cf6fc656dc8dfc97477b9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-axone-training-v3/axone_span100_c1000pf_rs_hetero_s05_b2048.json": {
+      "bytes": 7910,
+      "sha256": "d7b3bc909c737d3529f0d8fb1918b797c81261505c1b190eb8f33631122aa4a9"
+    }
+  }
+}

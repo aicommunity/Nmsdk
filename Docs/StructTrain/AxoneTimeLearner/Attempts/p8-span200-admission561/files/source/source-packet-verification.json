@@ -1,0 +1,40 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "0759968c07876f75ff49c97569fb3482bd42f8a1",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-admission561/prepare-span200-cohost561.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py"
+      ],
+      "verified_selected_objects": 12,
+      "blobs": 5,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "7f1ac05a20cb4692bb219efaf32f37659c18bded",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-span200-cohost561-TrainCal-admission-v1.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/longwall-runtime-candidates-v1/p8s_span200_r01_same_o7_uniform_managed_seq.json"
+      ],
+      "verified_selected_objects": 11,
+      "blobs": 2,
+      "trees": 7,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

@@ -1,0 +1,15 @@
+﻿{
+    "process_creation_utc":  "2026-12-02T00:05:23.7664160Z",
+    "control_launch_sha256":  "d9927e083fed89fd9512892b2bf487f87d5c82c5ad2c5b87837d8b73d9ec23c2",
+    "controller_sha256":  "4bb9c84eb30dc470ce14f4fdf7efd5abbef58abacd93d643b76c8044e043a1a1",
+    "schema_version":  1,
+    "process_id":  4252,
+    "initializer_sha256":  "44ee67300bff97729cf711d96a0bfa191471117f0fdf18027ef753420d8b99fb",
+    "launch_producer_sha256":  "8f818a6ddf482f5fd8eb908edc78e458e555dd1cd51a950dd94a1b1e3bb38a88",
+    "kind":  "axone_lineage_evaluation_matrix_launch",
+    "wrapper":  "$output=\u0027C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-v4-matrix-control-01\u0027\n$rootCommit=\u0027e61b9117958195a44f1b07d0f298c6d9ad79cb84\u0027\n$producer=\u0027C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-v4-next-source-05\\Run-Server15LineageEvaluationMatrix.ps1\u0027\n$controlRoot=\u0027f7fd5c1efa3e217e652997831732f3a4b00bb38c\u0027\n$controlLaunchSha=\u0027d9927e083fed89fd9512892b2bf487f87d5c82c5ad2c5b87837d8b73d9ec23c2\u0027\n$bindingResultSha=\u00278de74d649ee0d7dead875cacba2a853cd24521877a8eb183efc7c61461012d97\u0027\n$sealSha=\u0027fe4f258aa5af4c2b558bdbc6082cb90f522cb3a33c1a1afe87f7f84628e18112\u0027\n$initializerSha=\u002744ee67300bff97729cf711d96a0bfa191471117f0fdf18027ef753420d8b99fb\u0027\n$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\ntry {\n    \u0026 $producer -ExecutionRootCommit $rootCommit -ControlRootCommit $controlRoot -ControlLaunchSha256 $controlLaunchSha -BindingResultSha256 $bindingResultSha -SealSha256 $sealSha -InitializerSha256 $initializerSha *\u003e \"$output\\controller.log\"\n    if($LASTEXITCODE){throw \u0027Control producer returned a failure\u0027}\n} catch {\n    $_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"\n    if(!(Test-Path -LiteralPath \"$output\\state.json\")){\n        @{kind=\u0027axone_lineage_evaluation_recovery_matrix\u0027;schema_version=1;root_commit=$rootCommit;\n          process_id=$PID;finished=$true;complete=$false;error=$_.Exception.Message}|\n            ConvertTo-Json|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\n    }\n    exit 1\n}",
+    "root_commit":  "e61b9117958195a44f1b07d0f298c6d9ad79cb84",
+    "binding_result_sha256":  "8de74d649ee0d7dead875cacba2a853cd24521877a8eb183efc7c61461012d97",
+    "seal_sha256":  "fe4f258aa5af4c2b558bdbc6082cb90f522cb3a33c1a1afe87f7f84628e18112",
+    "control_root_commit":  "f7fd5c1efa3e217e652997831732f3a4b00bb38c"
+}

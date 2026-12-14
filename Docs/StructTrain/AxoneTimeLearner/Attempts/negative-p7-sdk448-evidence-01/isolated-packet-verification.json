@@ -1,0 +1,77 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "5a90c103f6966aa6b33c26f0918789127e6f3340",
+      "scopes": [
+        "Scripts"
+      ],
+      "verified_selected_objects": 2642,
+      "blobs": 2425,
+      "trees": 216,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "06cd6518c17cf53e259c51cba860804caeb057a5",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner"
+      ],
+      "verified_selected_objects": 42432,
+      "blobs": 42432,
+      "trees": 171,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "00c8c1d41c19204bd9faf084f4658bc20c1f23ec",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_build.py",
+        "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_artifacts.py"
+      ],
+      "verified_selected_objects": 7,
+      "blobs": 2,
+      "trees": 3,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "4bd84ca765e4967d3cc3cab9c016a2702af1ff8e",
+      "scopes": [
+        "Tests/Integration"
+      ],
+      "verified_selected_objects": 236,
+      "blobs": 218,
+      "trees": 17,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false,
+  "SDK_metadata_checks": [
+    {
+      "commit": "5a90c103f6966aa6b33c26f0918789127e6f3340",
+      "verified_objects": 6773,
+      "metadata_object_ids_sha256": "8a2e81cb648b76eb0278ee15c1e4f899a2efabf40e1e232308b9756fe506f256",
+      "all_tree_metadata_and_root_files_present": true
+    },
+    {
+      "commit": "06cd6518c17cf53e259c51cba860804caeb057a5",
+      "verified_objects": 3211,
+      "metadata_object_ids_sha256": "7f4424e94f623198db6632afaf22c902108317121733346fd381dcb647e425b5",
+      "all_tree_metadata_and_root_files_present": true
+    }
+  ],
+  "all_SDK_Root_and_Bin_tree_metadata_present": true
+}

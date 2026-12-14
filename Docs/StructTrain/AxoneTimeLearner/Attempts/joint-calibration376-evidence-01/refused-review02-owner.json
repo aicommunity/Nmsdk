@@ -1,0 +1,32 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 178, in main\n    state['owned_job']=job;state['verification']=dict(path=str(OUT/'verification.json'),**rec(OUT/'verification.json'))\n                                                                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 36, in rec\n    with path.open('rb') as f:return dict(bytes=path.stat().st_size,sha256=hashlib.file_digest(f,'sha256').hexdigest())\n         ~~~~~~~~~^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\joint-calibration376-closed-review-02\\\\verification.json'\n",
+  "finished": true,
+  "kind": "axone_joint_calibration_closed_source_review_owner",
+  "models_executed": false,
+  "owned_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "timeout",
+    "job_name": "Local\\AxoneWorker-908127e5-dcc8-4053-9c07-69a075b6207b",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134412032276522133",
+      "exit_filetime": "134412041277289290",
+      "kernel_time_100ns": "155625000",
+      "user_time_100ns": "112968750"
+    },
+    "reason": "timeout",
+    "returncode": 1460,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 900.0878268999513
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "kind": "axone_P8_peer694_source",
+  "root_commit": "ee0755cfcaa9f953aeeb69246a664901e13d38b5",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/qualify-activity-archive-schema694.json",
+  "bin_commit": "c9064760552aac2d431e4dcb30216474213eb87d",
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388
+    },
+    {
+      "sha256": "a1361ea177a0a852daf3dce3bfe4f6592aa2b5e401bc58aa8cdbdccd92b071a1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer694/qualify-activity-archive-schema694.py",
+      "name": "qualify-activity-archive-schema694.py",
+      "bytes": 3925
+    },
+    {
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "name": "p8_peer_control_support.py",
+      "bytes": 6891
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882
+    },
+    {
+      "sha256": "c91c6f85e37e7af44676a21b486733f02b1cf96e4a8d5ed12edcb0a4d3a735d4",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_case_archive.py",
+      "name": "p8_activity_case_archive.py",
+      "bytes": 11090
+    },
+    {
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "name": "p8_peer_closed_transport.py",
+      "bytes": 6800
+    },
+    {
+      "sha256": "df27e828165ab9185800565c5c3b986f5e1da805a56dcf691b5316731ed6a458",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "name": "Seal-Server15Attempt.py",
+      "bytes": 33124
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 63540,
+      "sha256": "f2a729d09763521d0f2347419c4ba8d7cfdcf4893d6e1d782dc26f17eddf752c",
+      "finite_named_files": 7,
+      "descendant_trees": 5,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 7243,
+      "sha256": "5664895e21227ac25fe480407068469064061eedaca2fd2f0249428347cc17f2",
+      "finite_named_files": 1,
+      "descendant_trees": 6,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "a1361ea177a0a852daf3dce3bfe4f6592aa2b5e401bc58aa8cdbdccd92b071a1",
+    "bytes": 3925,
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-activity-archive-schema694.py"
+  },
+  "schema_version": 1
+}

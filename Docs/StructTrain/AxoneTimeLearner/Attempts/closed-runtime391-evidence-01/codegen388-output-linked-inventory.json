@@ -1,0 +1,28 @@
+{
+  "test_bodies_executed": false,
+  "test_ids": [
+    "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+    "AxoneArborInterleavedTrainingCheck.ActiveReceiverFeedbackCausesPhysicalDelayUpdatesWithoutTeacher",
+    "AxoneArborInterleavedTrainingCheck.TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates",
+    "AxoneArborCalibrationProjection.ExcludesOtherRecipientsTargetsForEveryRoster",
+    "AxoneArborCalibrationProjection.RejectsUndeclaredTestRow",
+    "AxoneArborCalibrationProjection.RejectsTargetAsItsOwnFoil",
+    "AxoneArborCalibrationProjection.RejectsDuplicatePhysicalTicks",
+    "AxoneArborCalibrationProjection.RejectsRepeatedPacketUnderAnotherId",
+    "AxoneArborCalibrationProjection.RejectsIncompletePacket",
+    "AxoneArborCalibrationProjection.RejectsReorderedCommonFoils",
+    "AxoneArborCalibrationProjection.RejectsDuplicateRecipient",
+    "AxoneArborCalibrationProjection.RejectsMissingDurableSink",
+    "AxoneArborCalibrationProjection.RejectsMissingOriginalObservationReader",
+    "AxoneArborCalibrationProjection.RejectsIncompleteCharacterizationBudget",
+    "AxoneArborCalibrationProjection.RejectsNonfiniteThresholdBounds",
+    "AxoneArborThresholdCalibrationCheck.OneRecipientUsesTheSamePrimaryCalProjection",
+    "AxoneArborThresholdCalibrationCheck.TwoRecipientsShareOneActualWindow",
+    "AxoneArborThresholdCalibrationCheck.FourRecipientsPreserveEveryPrimaryProjection",
+    "AxoneArborThresholdCalibrationCheck.EightRecipientsKeepSeparateThresholdDecisions",
+    "AxoneArborThresholdCalibrationCheck.SixteenRecipientsRetainOnePrimaryMatrixAtATime",
+    "AxoneArborThresholdCalibrationCheck.MissingWholeRootResetFailsBeforeCalculation",
+    "AxoneArborThresholdCalibrationCheck.StoredObservationMutationCannotSelectAThreshold",
+    "AxoneArborThresholdCalibrationCheck.OmittingAPhysicalRecipientFailsBeforeMutation"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "kind": "axone_external_control_group_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compiler_repeated": false,
+  "previous_12_or_43_tests_repeated": false,
+  "physical_1plus10_qualified": false,
+  "runtime_dispatch_qualified": false,
+  "production_slot_implemented": false,
+  "full_P8_accepted": false,
+  "actual_external_protocol": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\frozen-m4-control293-source-01\\protocol.json",
+    "bytes": 970351,
+    "sha256": "65a0103ec45c5e184fad992d16bf90c5583aa90e586ec0d67a96f118ae9ccb43"
+  },
+  "source_tests": {
+    "tests_run": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "producer_root": "1158a014e5bee58d33068a1e7e67f78f5e93c7b7",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_metadata.py",
+      "bytes": 6464,
+      "sha256": "dffff28229cb63661ebfc88bafd972a4ea222b910b6f60ed1ebc90895b40e337"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_group.py",
+      "bytes": 8339,
+      "sha256": "fbbdacff77abc4f3ec3633eb9b1fb5dbb5a3238b1e07110ab43f8801087f4475"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_group_probe.py",
+      "bytes": 1622,
+      "sha256": "18b300fd84b84e172526d95378a053f81f053a7f18d8f093d3f95becbcaa51ab"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_frozen_m4_control_group.py",
+      "bytes": 8984,
+      "sha256": "528eb0256e13054057e53963ac2b0f5a89e217778de14cf29f40802ebe08ab15"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/external-control-group-296/qualify-external-control-group-296.py",
+      "bytes": 7304,
+      "sha256": "16b3e00a7de53f3f4a7c3724b5620f664a5a1f371c21997477ea8a9de4d9de00"
+    }
+  ],
+  "ast_files": 5,
+  "original_backends": {
+    "native_group_admission.py": {
+      "bytes": 11305,
+      "sha256": "e4322e28616c6221e25d52f300175d86c1fb4cbf55c3123f455779b149cbabed"
+    },
+    "windows_group_reservation.py": {
+      "bytes": 17390,
+      "sha256": "0addf8bcd096c3087e290f215a1ae1134532a82855ef78bf7007f2f7d523b546"
+    },
+    "windows_group_coordinator.py": {
+      "bytes": 7633,
+      "sha256": "24af446ba1a5f773fc081ac53a9a645fca6100c6b445294f07f02ef95d2ae4f9"
+    },
+    "windows_owned_worker.py": {
+      "bytes": 11179,
+      "sha256": "c53b5f9587ed60c173806d46c8c2a459cfcb2472c1bbfd19a255362df5288e4b"
+    }
+  },
+  "all_five_sdks_unchanged": true,
+  "actual_private_fixture_jobs": 12,
+  "private_fixture_groups": [
+    {
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\4c4381b812bd\\registry",
+      "workers": 1,
+      "all_kernel_jobs_closed": true
+    },
+    {
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\748c38b75f4f\\registry",
+      "workers": 1,
+      "all_kernel_jobs_closed": true
+    },
+    {
+      "directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\external-control296-source-01\\job-fixtures\\cdc40f5817cc\\registry",
+      "workers": 10,
+      "all_kernel_jobs_closed": true
+    }
+  ],
+  "source_only_group_preparation_accepted": true,
+  "runtime_qualification_native_still_required": true,
+  "old_native_or_queue_changed": false
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "axone_shared_decoder_protocol_regeneration",
+  "schema_version": 1,
+  "source_commit": "039cc70ef5406b62e54f9e1208ce9a4a7dc756f1",
+  "models_executed": false,
+  "cpp_compiled": false,
+  "generated_files": 53,
+  "unchanged_nonprotocol_files": 51,
+  "changed_records": [
+    "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+    "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+    "Scripts/StructTrain/AxoneTimeLearner/bind_main_axone_training.py",
+    "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py"
+  ],
+  "all_nonrecord_protocol_fields_unchanged": true,
+  "original_protocol_sha256": "8c6ad8ddbcf6ca26b20beadf7ee8337430ab44a1a6f51d636f70472603439ffa",
+  "refreshed_protocol_sha256": "3303272ecd2bcb92b569b78ca64c8ea81edd7e53004d4d673c3622a574eb37e3",
+  "expected_test_ids": [
+    "AxoneAllSpanEvaluationPlan.DeclaresExactlyFiftyCasesAndMatchingFiveCorpora",
+    "AxoneAllSpanEvaluationPlan.SourceDeclarationsCannotBeExecuted",
+    "AxoneAllSpanEvaluationPlan.TrueFlagDoesNotTurnASourceDeclarationIntoARuntimeCondition",
+    "AxoneAllSpanEvaluationPlan.RejectsChangedSpanAndCopiedInputVector",
+    "AxoneAllSpanEvaluationPlan.RejectsUnboundRuntimeProjectionBeforeNetworkConstruction"
+  ]
+}

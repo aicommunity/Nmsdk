@@ -1,0 +1,47 @@
+{
+  "kind": "axone_threshold_calibration_source_queue",
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T08:23:36.5170642Z",
+  "source_commit": "4df231cb856f7de62eca91e1dd766c8bf4140102",
+  "source_branch": "work/axone_timelearner/07-threshold-calibration",
+  "modules": {
+    "PulseLib": "990696ba27c9686fd50317a978b834fa93e1b9be",
+    "Bin": "2383375b74b0b31d7514748a49fb0cf136700ce6",
+    "Rdk": "5b1ab4f34ee24aec239aecc702154b8272bfc9b3"
+  },
+  "protocol_id": "P6-threshold-calibration-v1",
+  "expected_native_gate": "threshold-calibration-full-4df231cb-01",
+  "native_cases": 63,
+  "new_calibration_cases": 5,
+  "regression_cases": 58,
+  "required_native_gate": "learned-readout-full-c0b02ce9-01",
+  "required_analysis_suffixes": ["analysis-01", "archive-regressions-01", "readout-regressions-01", "probe-regressions-01"],
+  "status": "waiting_for_previous_native_and_all_four_independent_analyses",
+  "sdk_created_at_observation": false,
+  "build_created_at_observation": false,
+  "native_compilation_performed": false,
+  "native_calibration_execution_performed": false,
+  "syntax_checks_on_server_passed": true,
+  "execution_controller": {
+    "pid": 16588,
+    "created_utc": "2026-11-29T08:22:39.7055800Z",
+    "file": "Validate-Server15ThresholdCalibration-v1.ps1",
+    "sha256": "779f22f069624a3eeb723920ef603ebb2cf875b64b0bf651f006ce8c610c8e04"
+  },
+  "analysis_controller": {
+    "pid": 16996,
+    "created_utc": "2026-11-29T08:23:00.0557650Z",
+    "file": "Analyze-Server15ThresholdCalibrationWhenSealed-v1.ps1",
+    "sha256": "564d8c782d323a5b8d838eb11960c17f10105ee1d151341dae6710fc2a66ad78"
+  },
+  "producer_file": "Analyze-Server15ThresholdCalibration-v2.py",
+  "producer_sha256": "cb3ed1e6b252e72f27c3a775ff7713c21c1660e44f61a213bd7690203bdd949a",
+  "archive_adapter_file": "Seal-Server15Attempt-threshold-calibration-v25.py",
+  "archive_adapter_sha256": "55269d60ef7c838d495009dd08bb0a71e9ceaf34b26f733c3c68fabc15561e33",
+  "new_analysis_suffixes": ["analysis-01", "learned-regressions-01", "archive-regressions-01", "readout-regressions-01", "probe-regressions-01"],
+  "declared_calibration_windows": 24,
+  "declared_independent_replay_windows": 6,
+  "png_visual_qa_performed": false,
+  "scientific_result": null,
+  "data_root": "E:/Nmsdk-AxoneTimeLearner-Data"
+}

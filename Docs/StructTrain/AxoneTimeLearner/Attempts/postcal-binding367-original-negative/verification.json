@@ -1,0 +1,29 @@
+{
+  "calibration_performed": false,
+  "cold_native_repeated": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-postcal-binding367.py\", line 175, in worker\n    result['auxiliary'] = wait_nonconsole_auxiliaries(timeout_seconds=30)\n                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\postcal-binding367-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\owned_compiler_auxiliaries.py\", line 48, in wait_nonconsole_auxiliaries\n    if time.monotonic()>=deadline:raise RuntimeError('compiler_nonconsole_auxiliary_natural_exit_wait_expired')\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: compiler_nonconsole_auxiliary_natural_exit_wait_expired\n",
+  "finished": true,
+  "full_P7_accepted": false,
+  "global_accounted_catalog_supplied": false,
+  "kind": "axone_retained_postcal_p7_binding_source_qualification",
+  "model_calculate_calls": 0,
+  "models_executed": false,
+  "python_tests": {
+    "declared": 136,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": {
+      "test_retained_postcal_p7_parent": 16,
+      "test_robustness_batch_reader": 33,
+      "test_robustness_native_contract": 24,
+      "test_robustness_parent_binding": 21,
+      "test_robustness_parent_corpus": 12,
+      "test_robustness_primary_claim": 18,
+      "test_robustness_retained_integration": 12
+    },
+    "tests_run": 136
+  },
+  "training_performed": false
+}

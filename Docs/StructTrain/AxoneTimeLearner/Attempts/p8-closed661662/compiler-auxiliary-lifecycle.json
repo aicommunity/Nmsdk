@@ -1,0 +1,30 @@
+{
+  "controlled_auxiliary_termination": false,
+  "entire_job_closure_still_required": true,
+  "kind": "axone_owned_compiler_completion",
+  "observation": {
+    "all_nonconsole_auxiliaries_closed_naturally": true,
+    "console_hosts_deferred_to_enclosing_owned_worker": [
+      {
+        "creation_filetime": "134414981495493058",
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "pid": 4484
+      }
+    ],
+    "entire_job_closure_still_required": true,
+    "identity_query_errors": [],
+    "observed_nonconsole_auxiliary_identities": [
+      {
+        "creation_filetime": "134414981779059526",
+        "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+        "pid": 15668
+      }
+    ],
+    "processes_terminated_by_this_helper": false
+  },
+  "operation_completed": false,
+  "operation_error": {
+    "message": "[Errno 17] File exists: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\p8-attachment661-build-01\\\\git-headers-Rdk.stderr.log'",
+    "type": "FileExistsError"
+  }
+}

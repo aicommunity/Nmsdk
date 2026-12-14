@@ -1,0 +1,112 @@
+{
+  "kind": "axone_P8_native_evaluation_request443_source",
+  "schema_version": 1,
+  "root_commit": "c8666a01d60e6d53c113dbbb5bc85903589edf62",
+  "bin_commit": "63628554db5936b347259e32b4814b0465d102c8",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-request443/qualify-evaluation-request443.py",
+  "entry_record": {
+    "bytes": 9324,
+    "sha256": "102d3393acee38ed85c6d344a1f0bfd4da0c4b4342b8b54c4796d5cd5708423f"
+  },
+  "files": [
+    {
+      "name": "qualify-evaluation-request443.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-request443/qualify-evaluation-request443.py",
+      "bytes": 9324,
+      "sha256": "102d3393acee38ed85c6d344a1f0bfd4da0c4b4342b8b54c4796d5cd5708423f"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "p8_common_input_panels.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_common_input_panels.py",
+      "bytes": 9396,
+      "sha256": "2c6a2bb5a0025a5590f92c1cf866a4781f94da7f70e1991a1b2cd742b5ae8fa9"
+    },
+    {
+      "name": "p8_independent_evaluation.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_independent_evaluation.py",
+      "bytes": 6931,
+      "sha256": "129bd4ce884bcb33a2e883c72921f05514cebb5805df52e8d039e849be274621"
+    },
+    {
+      "name": "p8_native_evaluation_request.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_native_evaluation_request.py",
+      "bytes": 5762,
+      "sha256": "62581eb5d32856dc7aba5d29e4b8908040bff32921676b7172949e66ad0b0e84"
+    },
+    {
+      "name": "test_p8_native_evaluation_request.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_native_evaluation_request.py",
+      "bytes": 8002,
+      "sha256": "a6470dce81cdc6325fc6538587025e566416f9f9b4f0a854f0e4a3fcd45ba3e4"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324",
+      "source_commit": "112ae76f7060d37495817857adb3788f85b68e6f"
+    }
+  ],
+  "packs": [
+    {
+      "name": "current-root.pack",
+      "repository_path": "",
+      "bytes": 5853623,
+      "sha256": "f2ca2c817a2de03243c67bba5a9744f9e32b9bfa73210b151ff973411cb69ee7",
+      "finite_named_files": 2323,
+      "descendant_trees": 204,
+      "objects": 2528,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "retained428-root.pack",
+      "repository_path": "",
+      "bytes": 34653,
+      "sha256": "c4815226b8edb0c068e5f392984893d2f48ad3809b380c6356a932a09c908e78",
+      "finite_named_files": 2,
+      "descendant_trees": 3,
+      "objects": 7,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualified394-root.pack",
+      "repository_path": "",
+      "bytes": 35568,
+      "sha256": "e1a84b88320f8cae77f4d88b056797ed447631e8cb24416fb96a887c223a3192",
+      "finite_named_files": 1,
+      "descendant_trees": 3,
+      "objects": 6,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "current-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 1929715,
+      "sha256": "cf38dfd128ceaa7dcfa667711285f24c66f80e02452d23e31987de9150da2e3e",
+      "finite_named_files": 808,
+      "descendant_trees": 10,
+      "objects": 820,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-native-evaluation-request-bridge-source-v1.json",
+  "policy_record": {
+    "bytes": 1206,
+    "sha256": "efbc4b7c0a3d2470c5b2b1b360d128225d7f993799a8fe69703e994073303f1c"
+  },
+  "packet_verification": {
+    "name": "isolated-packet-verification.json",
+    "sha256": "582e8efad6d6e6718428b67a4b2312890ad140ae58379d8ff4dd5d8f74862a4a",
+    "bytes": 2253
+  }
+}

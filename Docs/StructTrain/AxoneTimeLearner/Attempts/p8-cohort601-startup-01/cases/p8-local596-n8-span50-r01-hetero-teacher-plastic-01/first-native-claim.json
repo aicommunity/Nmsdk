@@ -1,0 +1,115 @@
+{
+  "actual_parent_archive": null,
+  "aggregate_cohort_binding": {
+    "bytes": 5130,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\aggregate-preflight.json",
+    "sha256": "3620009b41b5647451f71539baeaa05ebbe0e515fa034bfb72170a8598406f1c"
+  },
+  "attempt_id": "p8-local596-n8-span50-r01-hetero-teacher-plastic-01",
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 85899345920,
+      "committed_bytes": 0,
+      "reserved_bytes": 85899345920
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-local596-n8-span50-r01-hetero-teacher-plastic-01",
+      "case_id": "p8s_span50_r01_same_o7_hetero_teacher_plastic_seq",
+      "created_utc_unix": 1796992285.1490657,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "a24708e23ae44bc0adbe0747fde4a352",
+      "owner_pid_at_reservation": 9680,
+      "pool_id": "bee760e2-a442-4a7c-a229-1f9b103c0c97",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-local-ten596-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "f8846fc7-a65a-4983-9311-51eb4dbaa4ad",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 782,
+      "sha256": "0fcad15b67217710d8de2d352ea4da589076102c1cc6b58d571859204fee2e68"
+    }
+  },
+  "case_id": "p8s_span50_r01_same_o7_hetero_teacher_plastic_seq",
+  "central597_admission": {
+    "bytes": 4910,
+    "path": "Y:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-ten597-export-01\\raw\\p8s_span50_r01_same_o7_hetero_teacher_plastic_seq\\admission.json",
+    "sha256": "be49dbcb4f2edebb666c6bc9e4df562b299cf131e23aeb37d517b5d0e00284e6"
+  },
+  "data_inputs": [
+    {
+      "bytes": 39985,
+      "name": "P8_private_train_cal_case",
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01\\inputs\\runtime-case.json",
+      "sha256": "09bfa6ae78a2350f90223316af76ec1a884ff3c096dc61a7f033e1b480e3b4c2"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01\\inputs\\receiver-reference.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    }
+  ],
+  "exact_Git_configuration": {
+    "bytes": 39985,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer597-aqua3060-01\\p8s_span50_r01_same_o7_hetero_teacher_plastic_seq\\runtime-case.json",
+    "sha256": "09bfa6ae78a2350f90223316af76ec1a884ff3c096dc61a7f033e1b480e3b4c2"
+  },
+  "execution_node": "MINIPC",
+  "full_P8_accepted": false,
+  "independent_Test_available_to_training": false,
+  "kind": "axone_P8_private_TrainCal_first_physical_claim",
+  "original_coordinator": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134414674087976291",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134414674087976291",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "job_name": "Local\\AxoneWorker-e5263257-8049-4227-9c1a-2455c5adbed3",
+      "pid": 8584,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 260,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01\\owned-job\\owned-process.json",
+      "sha256": "071de507c09122a1019370b700b199494bcf2e82e2c9e29a351dfdaea0ded75b"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 32,
+      "memory_bytes": 8589934592,
+      "peak_job_memory_bytes": 210145280
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 794,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01\\owned-job\\request.json",
+      "sha256": "99fb93ba7067772d8bec64b50561826f79b70a596d6d20b67f8ce40217c792b6"
+    },
+    "schema_version": 1
+  },
+  "original_gate_specification": {
+    "bytes": 1437,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer601-minipc-01\\cases\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01\\gate-specification.json",
+    "sha256": "210a6c3c4b786737a5af1b446f7c987d9d44749458844380abd890e1b11708b6"
+  },
+  "physical_execution_sha256": "a4ae4f6df72057de3f578419d628e908f503597816cd49d6853bf97279a50bc2",
+  "producer_bin": "be2bc6e30fa34df1ad072438cd77e654be642006",
+  "producer_root": "fdadcc1e7a92661f28dd82459098a21ff2bd816b",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "schema_version": 2
+}

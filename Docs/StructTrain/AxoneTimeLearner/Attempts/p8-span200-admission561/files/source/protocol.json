@@ -1,0 +1,58 @@
+{
+  "kind": "axone_P8_span200_cohost561_TrainCal_admission",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "execution_node": "AQUA3060",
+  "case_id": "p8s_span200_r01_same_o7_uniform_managed_seq",
+  "attempt_id": "p8-traincal562-n15-span200-r01-cohost-01",
+  "physical_execution_sha256": "1bdd7498889960dd58f818fe57da3fe773fe9325294d97033df2b9a0209c0ecb",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "scientific_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "execution_SDK_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+  "capacity_realm_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "generated_config_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span200_r01_same_o7_uniform_managed_seq-562-n15-cohost.json",
+  "reserved_bytes": 8589934592,
+  "native_limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000
+  },
+  "outer_limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800
+  },
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "first_physical_claim_consumption_allowed": false,
+  "independent_Test_admitted": false,
+  "Train25_reexecution_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "P7_results_required": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "remaining_four_TrainCal_aggregate_bytes": 34359738368,
+  "cohost_lane": {
+    "minimum_available_before_start_bytes": 12884901888,
+    "other_processes_terminated": false,
+    "existing_scientific_slot_budget_bytes": 8589934592,
+    "native_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-native.lock",
+    "minimum_available_during_run_bytes": 2147483648,
+    "maximum_new_scientific_owners": 1,
+    "original525_locks_or_limits_modified": false,
+    "owner_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\p8-n15-cohost-owner.lock",
+    "new_scientific_slot_budget_bytes": 8589934592
+  },
+  "cohost_helper_checks": 7
+}

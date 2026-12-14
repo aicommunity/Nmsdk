@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_evaluation525_source",
+  "schema_version": 1,
+  "root_commit": "b81a3f9680be278387da34bae8a3e42479b817a8",
+  "bin_commit": "d1787f52ee082c5d0b9f7398898a441feeb1dd99",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-retained-frozen-evaluation525-v1.json",
+  "files": [
+    {
+      "bytes": 2607,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py",
+      "name": "p8_longwall_output_guard.py",
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406"
+    },
+    {
+      "bytes": 20682,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-evaluation525/run-retained-frozen-evaluation525.py",
+      "name": "run-retained-frozen-evaluation525.py",
+      "sha256": "07015690835f102260eeca7fb5683db45a56a2d3fb906e2211771b9f1294778b"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 46785,
+      "sha256": "023d035fe12f7af96eb013b84fd8231611ad2d24fab89c5974043a7b22cfa925",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22311,
+      "sha256": "d0500da4d2dc41c457cbfb4149c3900c001f308b520f2f07bb9ab52989865512",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "07015690835f102260eeca7fb5683db45a56a2d3fb906e2211771b9f1294778b",
+    "bytes": 20682,
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-retained-frozen-evaluation525.py"
+  }
+}

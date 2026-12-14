@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\frozen-control298-source-01\source\Scripts\StructTrain\AxoneTimeLearner\frozen_m4_control_pipeline.py", line 282, in <module>
+    raise SystemExit(execute(args.sequence_owner.resolve(strict=True), args.expected_sequence_root))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\frozen-control298-source-01\source\Scripts\StructTrain\AxoneTimeLearner\frozen_m4_control_pipeline.py", line 190, in execute
+    q, qo = read(qualified_path), read(C / 'frozen-control298-source-owner-01/result.json')
+            ~~~~^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\frozen-control298-source-01\source\Scripts\StructTrain\AxoneTimeLearner\frozen_m4_control_pipeline.py", line 46, in read
+    path = Path(path); need(0 < path.stat().st_size <= 1024**2, 'metadata_size')
+                                ~~~~~~~~~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] Не удается найти указанный файл: 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\frozen-control298-source-01\\verification.json'

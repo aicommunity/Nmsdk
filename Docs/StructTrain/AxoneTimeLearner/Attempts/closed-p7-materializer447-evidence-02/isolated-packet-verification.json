@@ -1,0 +1,49 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "50a3870c5083426c5d93c75a21ee7804a5b81a4b",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner"
+      ],
+      "verified_selected_objects": 2540,
+      "blobs": 2331,
+      "trees": 208,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "112ae76f7060d37495817857adb3788f85b68e6f",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py"
+      ],
+      "verified_selected_objects": 6,
+      "blobs": 1,
+      "trees": 3,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "6400ea780f72cf4864a9760df2b14a49064168fa",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-bounded-source-materialization-v2.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

@@ -1,0 +1,153 @@
+{
+  "kind": "axone_full153_cohort_native_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": null,
+  "root_commit": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+  "controller_root_commit": "081cbe743accd3f8f1716893057fec5860778e9b",
+  "metadata_tools_root": "081cbe743accd3f8f1716893057fec5860778e9b",
+  "previous_prestart_owner": {
+    "bytes": 3502,
+    "sha256": "36d9e877be51a106a7b910086fecfc218a8417fd04c7fabf0b51e04408b196cc"
+  },
+  "previous_prestart_failure": {
+    "bytes": 1381,
+    "sha256": "76ce3cea242f85654a8e48ce5b50b714afb03dbb98be82743f153f97069ff97d"
+  },
+  "training_or_old_native_repeated": false,
+  "full_P8_accepted": false,
+  "phase": "first_real_unsplit153_native",
+  "source_admission": {
+    "compiled_root_commit": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+    "metadata_tools": {
+      "root_commit": "081cbe743accd3f8f1716893057fec5860778e9b",
+      "records": [
+        {
+          "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+          "canonical_lf_bytes": 46388,
+          "canonical_lf_sha256": "668cc5c4053e9053ebe86dce3b9d49fafe5a8a86c9971218f26289d357620f36"
+        },
+        {
+          "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/cohort_foundations_contract.py",
+          "canonical_lf_bytes": 11066,
+          "canonical_lf_sha256": "5b8706da0b77c871fb4641e30649a27de636663e68e2797146fe7e45057b1209"
+        }
+      ]
+    },
+    "original_compiled_SDK_not_modified": true,
+    "gate_producer": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\cohort-foundations260-source-qualification-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\Run-Server15NativeGate.py",
+      "bytes": 46388,
+      "sha256": "668cc5c4053e9053ebe86dce3b9d49fafe5a8a86c9971218f26289d357620f36"
+    },
+    "contract_helper": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\cohort-foundations260-source-qualification-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\cohort_foundations_contract.py",
+      "bytes": 11066,
+      "sha256": "5b8706da0b77c871fb4641e30649a27de636663e68e2797146fe7e45057b1209"
+    }
+  },
+  "artifact_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-b8f9f4eb-a249-4898-a560-9eea60e86991",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410186790428799",
+      "exit_filetime": "134410187467579158",
+      "kernel_time_100ns": "56406250",
+      "user_time_100ns": "50000000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 67.8572532000253
+  },
+  "artifact_admission": {
+    "bytes": 9881,
+    "sha256": "9e000af2b157012b5ec1468a9621c597fca989bb30251c472bba71e14461a41e"
+  },
+  "quantity_capacity_before": {
+    "reserved_bytes": 0,
+    "committed_bytes": 88966707,
+    "capacity_bytes": 103079215104
+  },
+  "quantity_reservation": {
+    "kind": "axone_main_disk_admission",
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "cohort-foundations153-1d437b4b-01",
+      "case_id": "cohort153_full",
+      "created_utc_unix": 1796554545.4747193,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "d152ee648c724cb7afeccfdbbd18d027",
+      "owner_pid_at_reservation": 11852,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "e5f7a29d-0bb1-47f6-bae4-6ba00c093641",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 744,
+      "sha256": "b9020dae746afebf4ceb0dab11318f6c39d0477171495304f245b4c76adbc1cf"
+    },
+    "quantities": {
+      "reserved_bytes": 8589934592,
+      "committed_bytes": 88966707,
+      "capacity_bytes": 103079215104
+    },
+    "native_worker_lock_still_required": true
+  },
+  "native_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-cfb64435-7a09-4af1-9c99-aafbd6a0c022",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410281456561985",
+      "exit_filetime": "134410390590908578",
+      "kernel_time_100ns": "6139375000",
+      "user_time_100ns": "3016875000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 10913.481636099983
+  },
+  "stop_reason": null,
+  "native_pointer": {
+    "bytes": 1098,
+    "sha256": "8fc0f241f8a28bb406f3cb603c53d144e52317b785c4b577782ea290ef29593e"
+  },
+  "quantity_settlement": {
+    "reserved_bytes": 0,
+    "committed_bytes": 2367383846,
+    "capacity_bytes": 103079215104,
+    "exceeded_reservation": false,
+    "over_capacity": false
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-first-cohort153260.py\", line 178, in main\n    assert natural(job)and stop is None and actual['complete']and actual['native_checks_passed']and actual['expected_cases']==153 and actual['selected_test_id']is None\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

@@ -1,0 +1,27 @@
+{
+  "Train_reexecuted": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-retained-cal504.py\", line 272, in main\n    artifact_ready(lifecycle);retained_training(lifecycle,p)\n                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\run-retained-cal504.py\", line 181, in retained_training\n    artifact=load('P8_Cal504_actual_artifacts',base/'p8_scientific_artifact_reading.py')\n  File \"C:\\Projects\\nmsdk-axone-control\\run-retained-cal504.py\", line 77, in load\n    sys.modules[name]=module;spec.loader.exec_module(module);return module\n                             ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-retained499-source-01\\p8_scientific_artifact_reading.py\", line 10, in <module>\n    from Scripts.StructTrain.AxoneTimeLearner.durable_arbor_store_reading import (\n        raw_file,regular,strict_json,unpack,sha,identity)\nModuleNotFoundError: No module named 'Scripts.StructTrain.AxoneTimeLearner.durable_arbor_store_reading'\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "independent_Cal_reading_complete": false,
+  "independent_Test_executed": false,
+  "previous503_not_started": {
+    "Native_created": false,
+    "Train_or_Cal_performed": false,
+    "actual_task_terminal": {
+      "last_run_time": "2026-12-10T13:09:43.0000000Z",
+      "last_task_result": 1,
+      "state": 3
+    },
+    "allocation_rows": 0,
+    "case_worker_created": false,
+    "complete": true,
+    "old_result_unchanged": true,
+    "original_owner": {
+      "bytes": 1233,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-cal503-owner-01\\result.json",
+      "sha256": "8279531d75c054595d1638850fdf65bc8aa678b4a7d95d7217a2666bab2d76a4"
+    }
+  }
+}

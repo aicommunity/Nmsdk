@@ -1,0 +1,91 @@
+{
+  "Native_executed": false,
+  "after": "9a962f2c64ec4a2a5f34debbfde1c674d0b18f134dc0b859b21efaea3c626b5d",
+  "before": "9a962f2c64ec4a2a5f34debbfde1c674d0b18f134dc0b859b21efaea3c626b5d",
+  "cache": {
+    "bytes": 43908,
+    "path": "C:\\Projects\\nmsdk-axone-builds\\p8-local811-01\\CMakeCache.txt",
+    "sha256": "8ac5283a416648e4d39ced8a7f1656a96105c4173a2209016316dfb2e9ccec49"
+  },
+  "commands": [
+    {
+      "label": "configure",
+      "log": {
+        "bytes": 2522,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-build811-01\\configure.log",
+        "sha256": "79f4c899aa95efa1c8b1d65292e5dd678f3603648d83228160772963b5047677"
+      },
+      "returncode": 0
+    },
+    {
+      "label": "compile",
+      "log": {
+        "bytes": 105052,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-build811-01\\compile.log",
+        "sha256": "4a69d2cd16d2388bc1294e5fceb4534282c5746766931d90cc4bbfb4374543b9"
+      },
+      "returncode": 0
+    }
+  ],
+  "complete": false,
+  "controlled_retirement": null,
+  "executable": {
+    "bytes": 34958336,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p8-local811-01\\Test_PulseLib_StorageComponents.exe",
+    "sha256": "448067b4f950ffb41ebe3f66afdb1ff158c010c0a3a5d403e0e7743c886a1cee"
+  },
+  "finished": true,
+  "helper_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\build811.py\", line 166, in worker\n    try:wait_helpers(v)\n        ~~~~~~~~~~~~^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\build811.py\", line 97, in wait_helpers\n    v['controlled_retirement']=fence.fence(item['pid'],item['creation_filetime'],item['executable'],check)\n                               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer811-source-01\\windows_metadata_fence.py\", line 49, in fence\n    documents=check_documents()\n  File \"C:\\Projects\\nmsdk-axone-control\\build811.py\", line 92, in check\n    need(actors()==rows and support.ref(RUN/(P['target']+'.exe'))==v['executable'] and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         all(x['returncode']==0 for x in v['commands']) and len(v['commands'])==2,'stable_build')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer811-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_stable_build\n",
+  "producer_bin": "b7dbd52a04598b98b3a94e637e8f8fb5e314b05a",
+  "producer_root": "5ac8b0b7d98446c6ba5b27919e0284a2f83bbb0a",
+  "ram_before": 23062827008,
+  "ram_build": 23066050560,
+  "remaining": [
+    {
+      "creation_filetime": "134415679865663169",
+      "executable": "C:\\Windows\\System32\\conhost.exe",
+      "pid": 5752,
+      "running": true
+    },
+    {
+      "creation_filetime": "134415680279089386",
+      "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+      "pid": 11920,
+      "running": true
+    },
+    {
+      "creation_filetime": "134415679865516100",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "pid": 15572,
+      "running": true
+    }
+  ],
+  "target": "Test_PulseLib_StorageComponents",
+  "tools": [
+    {
+      "bytes": 12062688,
+      "path": "C:/Qt/Tools/CMake_64/bin/cmake.exe",
+      "sha256": "e008b8099c533b2241e40421ac8052ac055f3725803dd8bdc82e772f2a713083"
+    },
+    {
+      "bytes": 568832,
+      "path": "C:/Qt/Tools/Ninja/ninja.exe",
+      "sha256": "a77182bf229224911de145a4d0e52132d79ed2d0fabc8ecbeb4f288d4c879148"
+    },
+    {
+      "bytes": 851936,
+      "path": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.40.33807/bin/Hostx64/x64/cl.exe",
+      "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+    },
+    {
+      "bytes": 2845656,
+      "path": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.40.33807/bin/Hostx64/x64/link.exe",
+      "sha256": "4bdcaca336081046f48abb3dc78f610d1b967a3529b1fb7a105bdcaee6b01ebc"
+    },
+    {
+      "bytes": 39,
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+      "sha256": "6b516d8fcf543c14b2d861e1f45661e0029230fe0dc48e86ce78522801822209"
+    }
+  ]
+}

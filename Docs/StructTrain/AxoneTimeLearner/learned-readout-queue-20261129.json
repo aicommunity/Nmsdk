@@ -1,0 +1,36 @@
+{
+  "kind": "axone_learned_readout_source_queue",
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T07:11:23.0290703Z",
+  "source_commit": "c0b02ce96de2d53161b7e6eb4dc54ed9f04b1f3f",
+  "source_branch": "work/axone_timelearner/06-learned-readout",
+  "bin_commit": "b6232c04a9052f98b68502910d91d72ada7c7bee",
+  "pulse_commit": "98acdc936c122ef77b8e66cef9945d7bce269a30",
+  "rdk_commit": "5b1ab4f34ee24aec239aecc702154b8272bfc9b3",
+  "protocol": "P6-learned-readout-v2",
+  "declared_native_cases": 58,
+  "status": "queued_after_local_acceptance",
+  "sdk_created_at_observation": false,
+  "build_created_at_observation": false,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "prerequisite_native": "local-training-full-b63e4554-01",
+  "prerequisite_analysis": "local-training-full-b63e4554-01-analysis-02",
+  "validation_controller": {
+    "pid": 2708,
+    "created_utc": "2026-11-29T07:10:19.4160310Z",
+    "file": "Validate-Server15LearnedReadout-v2.ps1",
+    "sha256": "a954027ec4daa07203cf6f50116a1c526bfac3692f864e09df954be9e2b388ff"
+  },
+  "analysis_controller": {
+    "pid": 7336,
+    "created_utc": "2026-11-29T07:10:41.9275360Z",
+    "file": "Analyze-Server15LearnedReadoutWhenSealed-v2.ps1",
+    "sha256": "4e7dfc4e0d023365c35c4b50f7fe4e86fb648aca40a615d5aa9293ddca8eae4d",
+    "separate_analyses": ["training_transition_and_replay", "archive_regressions", "passive_readout_regressions", "training_probe_regressions"]
+  },
+  "running_m4_process_retained": 6680,
+  "data_root": "E:/Nmsdk-AxoneTimeLearner-Data",
+  "file_system": "NTFS",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154"
+}

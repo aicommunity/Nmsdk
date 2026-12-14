@@ -1,0 +1,41 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-packet-readiness324-02.py\", line 141, in main\n    assert natural(job) and proof['finished'] and proof['complete']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "kind": "axone_packet_readiness324_source_owner",
+  "models_executed": false,
+  "owned_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [
+      5824
+    ],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\AxoneWorker-c4352d30-c4bc-43d3-a329-b5fc50802855",
+    "job_pids_after_main_signal": [
+      5824
+    ],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134411222568455395",
+      "exit_filetime": "134411223354950441",
+      "kernel_time_100ns": "14375000",
+      "user_time_100ns": "15781250"
+    },
+    "reason": "main_exited",
+    "returncode": 1,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 78.78682829998434
+  },
+  "verification": {
+    "bytes": 746,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\packet-readiness324-source-02\\verification.json",
+    "sha256": "7a2876788014f0cfcd1e13a333e83381915e8cbae1482c5a295817e77d3cf2d6"
+  }
+}

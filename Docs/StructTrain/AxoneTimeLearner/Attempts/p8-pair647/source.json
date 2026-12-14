@@ -1,0 +1,68 @@
+{
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 56090,
+      "sha256": "1c59560750a278a3b3691ddf8cda1c36555b83ded3554da6d4324a548f7e32cc",
+      "finite_named_files": 5,
+      "descendant_trees": 6,
+      "objects": 13,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 41799,
+      "sha256": "7641fb34d11f94e1dbf0141aa53f32233b773aa5ba0dff155032a32ca43307b3",
+      "finite_named_files": 6,
+      "descendant_trees": 9,
+      "objects": 17,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "bin_commit": "7f8ad950cb16746e8416dc4077c933078f32f51f",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-original-R2-pair647-admission-v1.json",
+  "schema_version": 1,
+  "kind": "axone_P8_peer647_source",
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "sha256": "6ee99ea884601133ada6838120112962707a1d18d9d45c7bfe2e7df1208db53b",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer647/admit-original-R2-pair647.py",
+      "bytes": 11773,
+      "name": "admit-original-R2-pair647.py"
+    },
+    {
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    },
+    {
+      "sha256": "fa4807b74e5549d91ddead72c2c8d4d1ac5844d13e36d9781515e1ec707a5558",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-bind521/prepare-longwall-candidates521.py",
+      "bytes": 10715,
+      "name": "prepare-longwall-candidates521.py"
+    }
+  ],
+  "root_commit": "6ca975b0dcc250216553c1633c20fb4ed451f280",
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\admit-original-R2-pair647.py",
+    "sha256": "6ee99ea884601133ada6838120112962707a1d18d9d45c7bfe2e7df1208db53b",
+    "bytes": 11773
+  }
+}

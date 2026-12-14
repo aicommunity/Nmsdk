@@ -1,0 +1,78 @@
+{
+  "kind": "axone_retained_P7_CPP_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "source_projection_is_not_compiled_SDK": true,
+  "stages": [
+    {
+      "stage": "source-tests",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-cba789b5-15c0-4613-a4d7-b13a9fa6b00f",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409892510986424",
+          "exit_filetime": "134409893324813842",
+          "kernel_time_100ns": "10312500",
+          "user_time_100ns": "453593750"
+        },
+        "job_pids_after_main_signal": [
+          12756
+        ],
+        "descendants_at_main_exit": [
+          12756
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 81.55733560002409
+      },
+      "naturally_closed": true
+    },
+    {
+      "stage": "cpp",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-9b307c97-fd8e-48a1-8b49-6c078d302206",
+        "all_processes_closed": true,
+        "execution": "descendants_remaining",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409893327174563",
+          "exit_filetime": "134409894594499088",
+          "kernel_time_100ns": "1250000",
+          "user_time_100ns": "3750000"
+        },
+        "job_pids_after_main_signal": [
+          5856,
+          12832
+        ],
+        "descendants_at_main_exit": [
+          5856,
+          12832
+        ],
+        "descendants_terminated": true,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "descendants_remaining",
+        "wall_seconds": 127.18625509995036
+      },
+      "naturally_closed": false
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-retained-p7-cpp242.py\", line 39, in <module>\n    assert all(r['naturally_closed']for r in state['stages'])and tests['tests_run']==242 and tests['failures']==tests['errors']==tests['skipped']==0 and tests['actual_incomplete_P6_gate_rejected']is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

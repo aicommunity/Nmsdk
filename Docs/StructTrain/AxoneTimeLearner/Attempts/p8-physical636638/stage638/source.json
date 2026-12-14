@@ -1,0 +1,86 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-interleaved-physical638-qualification-v1.json",
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "sha256": "dcde86ed51c0548a59380072fa398cb3360a94f9fc5b8612e7977cb3465584af",
+      "name": "test-physical638.py",
+      "bytes": 7355,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-physical638/test-physical638.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "sha256": "337f81008f874b326a17c7871eb2b4002c0dd3800a10629ea776f1c7f03afbe6",
+      "name": "p8_scientific_parent_reading.py",
+      "bytes": 43272,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_parent_reading.py"
+    },
+    {
+      "sha256": "1c4a15eea5b27622c8876c2a0c7ca2474dbbc91d027ee583da2a38f121b08d11",
+      "name": "p8_interleaved_training_reading.py",
+      "bytes": 3383,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_interleaved_training_reading.py"
+    },
+    {
+      "sha256": "49503fef33077ba957fb2ed1d84678cd34533830fb96158bc2a42ed1ee53c4b2",
+      "name": "test_p8_interleaved_training_reading.py",
+      "bytes": 2419,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_interleaved_training_reading.py"
+    },
+    {
+      "sha256": "ceb3fa0dd34a0b12980e21ffeaf752fe12e9674237b8d7d6c08e8cb7701d341c",
+      "name": "p8_interleaved_schedule_reading.py",
+      "bytes": 6993,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_interleaved_schedule_reading.py"
+    },
+    {
+      "sha256": "0e2d797d631401959bcf9b22c775f7344d4690f63d0a2776817792951ea4af77",
+      "name": "test_p8_interleaved_schedule_reading.py",
+      "bytes": 7327,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_interleaved_schedule_reading.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 65986,
+      "sha256": "ae8ff61014b53ec80d67e43f75bc5437ad3ebaf13feef85c9ace0dd50a694ade",
+      "finite_named_files": 8,
+      "descendant_trees": 5,
+      "objects": 15,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 25163,
+      "sha256": "ca00956295f32240a8a23a273087c61ec52196be32149b2a6cc23c5291352ac9",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "3001bd473fd5589dcb9f5265fee7c7d47ce81eb2",
+  "bin_commit": "575ffde162b99a42b056322a8ba064eb4061958c",
+  "schema_version": 1,
+  "kind": "axone_P8_peer638_source",
+  "entry_record": {
+    "bytes": 7355,
+    "sha256": "dcde86ed51c0548a59380072fa398cb3360a94f9fc5b8612e7977cb3465584af",
+    "path": "C:\\Projects\\nmsdk-axone-control\\test-physical638.py"
+  }
+}

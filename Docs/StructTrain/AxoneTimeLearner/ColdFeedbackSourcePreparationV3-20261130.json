@@ -1,0 +1,64 @@
+{
+  "kind": "axone_cold_feedback_source_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "native_build_started": false,
+  "root_commit": "d40db259d06bc44aee90d58b9e98d82d11578f7f",
+  "producer_sha256": "8d6fa53b677a6874049c758c388ce85f77415f10837f622416ca564365e01152",
+  "source_modules": {
+    "Bin": "0f15d902ba08450cb522275670d639959f329ea3",
+    "Libraries/Nmsdk-PulseLib": "54c945f9ce2c6463ce03df4520d333d44c055203",
+    "Rdk": "a279d001c1f1cb2bea07edaf00217d5b2687b5dc"
+  },
+  "parsed_sources": {
+    "python": 853,
+    "powershell": 4
+  },
+  "protocols": [
+    {
+      "protocol_id": "P5-local-m4-training-v7",
+      "cases": 12,
+      "bytes": 19611,
+      "sha256": "cbb9ec18685d12c0830a03cd7d836ecf802ab1da8af1798efc3c5b203f3d0b1c",
+      "source_records": 64,
+      "replay_bytewise_equal": true
+    },
+    {
+      "protocol_id": "P4-main-axone-admission-v4",
+      "cases": 9,
+      "bytes": 520945,
+      "sha256": "0b79440ece494f0cc4358d093d6e6ef7fb590a75d2c9432fda56fe9077041be6",
+      "source_records": 1928,
+      "replay_bytewise_equal": true
+    },
+    {
+      "protocol_id": "P6-main-axone-evaluation-admission-v7",
+      "cases": 9,
+      "bytes": 603577,
+      "sha256": "d381da2d72196979807ba02fbe55beb816320acad367872d93c87cbe675f1359",
+      "source_records": 2203,
+      "replay_bytewise_equal": true
+    },
+    {
+      "protocol_id": "P5-local-m4-initialization-v3",
+      "cases": 11,
+      "bytes": 17307,
+      "sha256": "f692bc9884d9a118bed0d45cf454e4cb2859caa82d3e0a4aafea7883fa0c734c",
+      "source_records": 64,
+      "replay_bytewise_equal": true
+    }
+  ],
+  "unique_source_records": 2237,
+  "files": [
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-training-v7.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P4-main-axone-admission-v4.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-main-axone-evaluation-admission-v7.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-initialization-v3.json"
+  ],
+  "bundle": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\cold-feedback-source-04\\cold-feedback-protocols-v1.zip",
+    "bytes": 221434,
+    "sha256": "fa235adb4e1317de9750d00df02e58bbfcb45017ba71fd8daebb310e6a370605"
+  }
+}

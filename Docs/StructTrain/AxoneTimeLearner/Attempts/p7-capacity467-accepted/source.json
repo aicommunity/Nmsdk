@@ -1,0 +1,44 @@
+{
+  "kind": "axone_P7_all_parent_capacity_audit_source",
+  "schema_version": 1,
+  "root_commit": "d75af293b7ce61c71fd5d7600f2987bb1afa0622",
+  "bin_commit": "027f8520ab307182730beca314a8ddc461e2ac5a",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-all-parent-input-capacity-v1.json",
+  "files": [
+    {
+      "sha256": "f7fd1c48820bacf0af360b44f7858d9d7188494278f8553443ddd33470687977",
+      "name": "audit-parent-inputs467.py",
+      "bytes": 15830,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-capacity467/audit-parent-inputs467.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 41491,
+      "sha256": "963e4f2aad91a6630300fdcf95844b272017f5550d7e9899acbaea329f269642",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20210,
+      "sha256": "1205958ef8549d5a418c503fb95d991b9c692f4300640d45eb017ad8bccaef13",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "f7fd1c48820bacf0af360b44f7858d9d7188494278f8553443ddd33470687977",
+    "bytes": 15830,
+    "path": "C:\\Projects\\nmsdk-axone-control\\audit-parent-inputs467.py"
+  }
+}

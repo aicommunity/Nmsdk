@@ -1,0 +1,109 @@
+{
+  "assertions_passed": true,
+  "compiled": {
+    "bytes": 5255,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery828-01\\compiled.json",
+    "sha256": "8bd5e712439cab8d08b4e019779fb771dcc4b81e197738651958a951e3761423"
+  },
+  "compiler_helper_retired": false,
+  "complete": true,
+  "finished": true,
+  "fixture_tree": {
+    "bytes": 87772,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-inputs823-01\\fixtures823.tree",
+    "sha256": "0e5718a2d94a9ead09b42a9006075fb115187a27d5af2e45081b3bb35cd58cc2"
+  },
+  "gate": {
+    "assertion_status": "passed",
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 24,
+      "failed_test_ids": [],
+      "observed": 24,
+      "sha256": "ebbe682120f188f9f8bdc6d7a6357b325fee9da2eb5e43e678977206239511c1"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "gate_invoked": true,
+  "independent_Test_executed": false,
+  "junit": {
+    "bytes": 7650,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery828-01\\checks\\native-gate\\native.xml",
+    "sha256": "ebbe682120f188f9f8bdc6d7a6357b325fee9da2eb5e43e678977206239511c1"
+  },
+  "loaded": {
+    "bytes": 7915,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery828-01\\checks\\native-gate\\process\\loaded-files.json",
+    "sha256": "c469f933ffd32d2441d0f2590a4222625b29bd9bad070eed1af765388c6e1b3c"
+  },
+  "original_descendants_terminated": true,
+  "prior_stdout": {
+    "bytes": 4130,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery824-01\\checks\\native-gate\\process\\stdout.log",
+    "sha256": "06ce3783f17c4135764206217f73e7871ce46def8442771e4f304a5073e48889"
+  },
+  "prior_timeout": {
+    "bytes": 1141,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery824-01\\checks\\native-gate\\process\\result.json",
+    "sha256": "ed3b5aa9abb1aee96087fb8a89e5ba44d54871450f27a0f0569de6b98a4de021"
+  },
+  "process": {
+    "bytes": 1139,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery828-01\\checks\\native-gate\\process\\result.json",
+    "sha256": "27a23d1f0567a252c3486b3f4c7662361305051abdaaadfc9bed9b00727a6d14"
+  },
+  "producer_bin": "64963eb4988ad3715fb4ad18b270fda89d9be766",
+  "producer_root": "b7fbc285026c4234fe1ec8f701f607b62cefa6ed",
+  "qualification_stage": 821,
+  "registration_namespace": "1ac2cfb82f4e1f5897ee9b776c564c64781f896c647fcde5c48b1ff7165cd25e",
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 75072,
+    "filesystem_samples": 4686,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 26,
+      "free_bytes": 1655425622016,
+      "log_bytes": 5803,
+      "total_bytes": 594423
+    },
+    "limits": {
+      "guard_poll_seconds": 1,
+      "maximum_log_bytes": 16777216,
+      "maximum_memory_bytes": 6442450944,
+      "maximum_primary_bytes": 134217728,
+      "maximum_wall_seconds": 14400,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 594423,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 16392,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "runtime": {
+    "bytes": 14312,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-recovery828-01\\runtime.json",
+    "sha256": "ac10c3aae892edf48524f1ba7bab10f0902dd0666a4f0d6d0fe842fb7a103c8e"
+  },
+  "runtime_modules": [
+    "Qt5Core.dll",
+    "Qt5SerialPort.dll",
+    "Test_PulseLib_StorageComponents.exe",
+    "boost_filesystem-vc143-mt-x64-1_92.dll",
+    "boost_program_options-vc143-mt-x64-1_92.dll",
+    "boost_thread-vc143-mt-x64-1_92.dll",
+    "gflags.dll",
+    "glog.dll",
+    "gtest.dll"
+  ],
+  "scientific_admission": false,
+  "scientific_training_performed": false
+}

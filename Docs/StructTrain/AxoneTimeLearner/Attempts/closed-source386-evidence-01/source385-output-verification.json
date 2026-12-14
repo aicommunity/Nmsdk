@@ -1,0 +1,66 @@
+{
+  "actual_attempt_paths_still_absent": true,
+  "ast_repeated": false,
+  "compiler_executed": false,
+  "complete": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "full_main_preflight_still_required": true,
+  "initial_available_physical_bytes": 28183502848,
+  "isolated_source_descriptor_copies": true,
+  "kind": "axone_native_control_source_qualification",
+  "models_executed": false,
+  "native_executed": false,
+  "native_or_artifact_runtime_admitted": false,
+  "physical_windows_checked": 0,
+  "probes": [
+    {
+      "passed": true,
+      "probe": "artifact383_real_source_declaration"
+    },
+    {
+      "passed": true,
+      "probe": "native384_disabled_recipe_refused_before_artifacts"
+    },
+    {
+      "expected_returncode": 1,
+      "note": "Synthetic non-spawning backend; not an actual Job or model result.",
+      "passed": true,
+      "probe": "artifact383_main"
+    },
+    {
+      "expected_returncode": 1,
+      "note": "Synthetic non-spawning backend; not an actual Job or model result.",
+      "passed": true,
+      "probe": "native384_main"
+    },
+    {
+      "expected_returncode": 1,
+      "note": "Synthetic non-spawning backend; not an actual Job or model result.",
+      "passed": true,
+      "probe": "native384_preflight_main"
+    },
+    {
+      "body_invoked": false,
+      "passed": true,
+      "probe": "artifact383_worker_route"
+    },
+    {
+      "body_invoked": false,
+      "passed": true,
+      "probe": "native384_worker_route"
+    },
+    {
+      "body_invoked": false,
+      "passed": true,
+      "probe": "native384_preflight_worker_route"
+    },
+    {
+      "body_invoked": false,
+      "passed": true,
+      "probe": "native384_seal_route"
+    }
+  ],
+  "producer_root": "1c567e6f5ca0e740cd3cc1dcb4f56a46e669dcee",
+  "source_only": true
+}

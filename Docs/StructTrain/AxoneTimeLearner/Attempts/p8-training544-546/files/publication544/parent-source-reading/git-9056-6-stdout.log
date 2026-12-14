@@ -1,0 +1,42 @@
+{
+  "kind": "axone_P8_peer541_first_span50_TrainCal",
+  "schema_version": 1,
+  "node": "RYZEN7-5825U",
+  "case_id": "p8s_span50_r01_same_o7_uniform_managed_seq",
+  "attempt_id": "p8-traincal541-n14-span50-r01-seq-01",
+  "actual_configuration": {
+    "bytes": 39809,
+    "sha256": "7304a3e32e983b3bf4a8783614b9dfa5eceb2319c33340854df0fa07517596c2"
+  },
+  "configuration_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span50_r01_same_o7_uniform_managed_seq-541-n14.json",
+  "physical_execution_sha256": "88446329c280f6cb0e7c41889cef9b824184d49ebcf36f1be1851d7a524b1591",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "source540_root": "edc6865fc142849d2f7989220307ecc368429937",
+  "native_limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000
+  },
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0
+  },
+  "minimum_available_memory_bytes": 10737418240,
+  "maximum_host_wait_seconds": 7200,
+  "Native_allowed": true,
+  "only_declared_first_TrainCal_allowed": true,
+  "compiler_allowed": false,
+  "independent_Test_allowed": false,
+  "Train25_reexecution_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "P7_results_required": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800
+  }
+}

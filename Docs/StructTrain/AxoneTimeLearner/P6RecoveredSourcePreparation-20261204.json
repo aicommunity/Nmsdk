@@ -1,0 +1,91 @@
+{
+  "kind": "axone_main_evaluation_source_preparation",
+  "schema_version": 1,
+  "complete": true,
+  "models_executed": false,
+  "native_build_started": false,
+  "native_cpp_tests_run": false,
+  "source_root_commit": "65a8147e9101a4b90256fea7a9454a9349ef6885",
+  "producer_sha256": "03d75a211386a243445a06e4e21dace06c12c9c49dbdef04a048cd4e10d8afeb",
+  "source_modules": {
+    "Bin": "c8955af2f8038df92701bddc22a3d221ddb7fa51",
+    "Libraries/Nmsdk-PulseLib": "e97098bbb2110162163e4407aaa6f45a433c2467",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "generated_files": 263,
+  "generated_bytes": 1737324,
+  "maximum_file_bytes": 633058,
+  "bitwise_replay": true,
+  "domains": {
+    "ns": 130,
+    "rs": 130
+  },
+  "unbound_conditions_rejected": 260,
+  "synthetic_positive_and_negative_training_domains": 520,
+  "mutation_controls": [
+    {
+      "name": "test_selection",
+      "rejected": true,
+      "reason": "main_eval_scope_or_threshold_policy_changed"
+    },
+    {
+      "name": "fingerprint",
+      "rejected": true,
+      "reason": "main_eval_input_binding_changed"
+    },
+    {
+      "name": "missing_audit",
+      "rejected": true,
+      "reason": "main_eval_independent_training_audit_required"
+    },
+    {
+      "name": "wrong_parent_case",
+      "rejected": true,
+      "reason": "main_eval_independent_training_audit_required"
+    },
+    {
+      "name": "changed_threshold",
+      "rejected": true,
+      "reason": "main_eval_scope_or_threshold_policy_changed"
+    },
+    {
+      "name": "changed_cal_budget",
+      "rejected": true,
+      "reason": "main_eval_scope_or_threshold_policy_changed"
+    },
+    {
+      "name": "unknown_provenance",
+      "rejected": true,
+      "reason": "main_eval_unknown_parent_provenance"
+    },
+    {
+      "name": "missing_calibration_foils",
+      "rejected": true,
+      "reason": "main_eval_scope_or_threshold_policy_changed"
+    },
+    {
+      "name": "missing_independent_test_foils",
+      "rejected": true,
+      "reason": "main_eval_scope_or_threshold_policy_changed"
+    },
+    {
+      "name": "missing_historical_matrix",
+      "rejected": true,
+      "reason": "main_eval_scope_or_threshold_policy_changed"
+    }
+  ],
+  "source_only_scope": "Synthetic in-memory binding tests only; no real parent binding or model execution",
+  "source_protocol_tests": 260,
+  "admission_cpp_tests_declared_not_run": 17,
+  "package": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\p6-recovered-source-181-01\\main-axone-evaluation-source-recovered-v1.zip",
+    "bytes": 524282,
+    "sha256": "4ea888cb11af62915f42dcfcd427e069cf6e1a472d10dcb005e6debc69775c29"
+  },
+  "source_record_count": 1941,
+  "full_preparation": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\p6-recovered-source-181-01\\preparation.json",
+    "bytes": 484504,
+    "sha256": "99dccf6fd147905859861ad37cdd1201758cb55e007a856570f01ea36cabaa4e"
+  }
+}

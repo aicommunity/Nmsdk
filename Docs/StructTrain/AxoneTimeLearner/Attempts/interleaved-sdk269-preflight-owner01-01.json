@@ -1,0 +1,77 @@
+{
+  "kind": "axone_interleaved195_preflight_owner",
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-29215346-a408-4348-911a-a0e7bd2a9d22",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410397325882835",
+      "exit_filetime": "134410397423211552",
+      "kernel_time_100ns": "2500000",
+      "user_time_100ns": "2968750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 9.82205790001899
+  },
+  "verification": {
+    "kind": "axone_interleaved195_SDK_preflight",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "compilers_executed": false,
+    "root_commit": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+    "source_scripts_parsed": 4,
+    "PowerShell_registry_parsed": true,
+    "physical_tests_declared": 195,
+    "prior_physical_tests_retained": 175,
+    "new_physical_tests_declared": 20,
+    "source_files": 610,
+    "declared_CPP_changes": [
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborInterleavedTraining.cpp"
+    ],
+    "pending_patch_requires_real_compilation": true,
+    "actual_preflight_targets": [
+      "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCanonicalStudy.cpp.obj",
+      "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneNativeProbe.cpp.obj",
+      "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/AxoneArborInterleavedTraining.cpp.obj"
+    ],
+    "source_bindings": {
+      "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-sdk-269/prepare-build-interleaved269.py": {
+        "bytes": 14125,
+        "sha256": "8ac67b52b953a19f2029436a01a2b3c7133a19ba7d10868717e47d0650963dda"
+      },
+      "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-sdk-269/observe-interleaved269-build.py": {
+        "bytes": 6366,
+        "sha256": "cc49b7beec5d0a4fd10856f623d1dc54310deb249f87ad84c9c3f3dd2e39b282"
+      },
+      "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-sdk-269/preflight-interleaved269.py": {
+        "bytes": 7864,
+        "sha256": "2234e2c0ad05438f295769d3306a3204a637d8a01b35d53c4065dd633d09fea9"
+      },
+      "Scripts/StructTrain/AxoneTimeLearner/Operations/interleaved-sdk-269/register-interleaved269.ps1": {
+        "bytes": 1864,
+        "sha256": "0eaf5a7d3afd4097fa9f6e78eb926dc3efc5c0418293bac3790c86059f4a9ea5"
+      },
+      "Scripts/StructTrain/AxoneTimeLearner/Run-Server15InterleavedAdmissionBuild269.py": {
+        "bytes": 5344,
+        "sha256": "8b9ef0ff09451058a0b772d73d9c814eb0b69c0c2ba0d257f06bcb38f4bd179c"
+      }
+    },
+    "compiled_reference_unchanged": true
+  }
+}

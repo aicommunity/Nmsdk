@@ -1,0 +1,67 @@
+{
+  "kind": "axone_retained_postcal355_source",
+  "root_commit": "330aa62370da43acf2d2a693e739ad605716b472",
+  "bin_commit": "55be0c1021471ee984a9b267b5c53f83cce7146b",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/retained-recovery-353/audit-retained-postcal355.py",
+  "entry_record": {
+    "bytes": 18296,
+    "sha256": "5154068ea78de76e8865eda8ee5785d2c5090da15a4476322a4bf1f39aa26b2e"
+  },
+  "files": [
+    {
+      "name": "audit-retained-postcal355.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/retained-recovery-353/audit-retained-postcal355.py",
+      "bytes": 18296,
+      "sha256": "5154068ea78de76e8865eda8ee5785d2c5090da15a4476322a4bf1f39aa26b2e"
+    },
+    {
+      "name": "retained_postcal_parent.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/retained_postcal_parent.py",
+      "bytes": 8756,
+      "sha256": "c5f083783aefbe16fcf32a2f3d0ff5067aac402b7cf1f9fc448fc06a975a8591"
+    },
+    {
+      "name": "test_retained_postcal_parent.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_retained_postcal_parent.py",
+      "bytes": 10442,
+      "sha256": "d8f1ea565b928fc3269207282e1967f015ef064f0575cc8333240e87af1bc907"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "protocol_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-g06-retained-postcal-documents-v2.json",
+  "protocol_record": {
+    "bytes": 13335,
+    "sha256": "2d1eb0ca36fd5288a636067c8254cd0e8c4b62719f2d8ca5fd937f6d9eb1ee62"
+  },
+  "dependencies": {
+    "codec": {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15CanonicalStudy.py",
+      "bytes": 27615,
+      "sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150"
+    },
+    "seal": {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Seal-Server15Attempt.py",
+      "bytes": 26337,
+      "sha256": "4a035a2bb11a6c6be6d5aa0ebf1dcc0fea4a76105a0c0ffe0233f67ba0b4b973"
+    }
+  },
+  "packs": [
+    {
+      "name": "355-root02.pack",
+      "bytes": 246375,
+      "sha256": "461dd711873253d2d1a9ee9a39032a2b39560cc1a1acfb34926e81b6724eba93",
+      "repository_path": ""
+    },
+    {
+      "name": "355-bin.pack",
+      "bytes": 17986,
+      "sha256": "312a90d1ab6655d52d28f0c0fa237892d51092e57965fb49fa6e39a7901ae87c",
+      "repository_path": "Bin"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "axone_P8_peer703_source",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/analyze-span25-fp703.json",
+  "root_commit": "f93276a9f26a3807072abdd2e552c637a64cf9e0",
+  "bin_commit": "26b1fc542f20a1fb8e5fcf693f10eea9fbee2339",
+  "files": [
+    {
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 11584,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer703/analyze-span25-fp703.py",
+      "sha256": "165de1805994c473c594a1d3066c5d55d53832bed23a1982267b90ca6df894e2",
+      "name": "analyze-span25-fp703.py"
+    },
+    {
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "name": "p8_peer_control_support.py"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py"
+    },
+    {
+      "bytes": 18693,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading527/read-whole-frozen-evaluation527.py",
+      "sha256": "130823628809de4ce2a11c21194fb48d60df0fc50429527b6680b575580d60d2",
+      "name": "read-whole-frozen-evaluation527.py"
+    },
+    {
+      "bytes": 6800,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "name": "p8_peer_closed_transport.py"
+    }
+  ],
+  "entry_record": {
+    "bytes": 11584,
+    "path": "C:\\Projects\\nmsdk-axone-control\\analyze-span25-fp703.py",
+    "sha256": "165de1805994c473c594a1d3066c5d55d53832bed23a1982267b90ca6df894e2"
+  },
+  "schema_version": 1,
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 63326,
+      "sha256": "1e33832d9ec0201853a63a9c7d85b8d6aff40efdc66c0dc279f756490f6e9367",
+      "finite_named_files": 6,
+      "descendant_trees": 6,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 51707,
+      "sha256": "93d03c964176f7d0998fad1b9a40e8058942580b238d904725dab97bd3dd23c9",
+      "finite_named_files": 5,
+      "descendant_trees": 11,
+      "objects": 18,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ]
+}

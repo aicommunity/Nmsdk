@@ -1,0 +1,35 @@
+flowchart LR
+  subgraph root["Корневая сеть владеет физическими компонентами и тренером"]
+    source["NDatasetMatrix<br/>обычный генератор<br/>одна полная пачка"]
+    subgraph tree["NAxoneTreeChain"]
+      stem["Общий фиксированный ствол"]
+      first["Частная конечная ветвь i<br/>вся пачка; изменяемое междоузлие"]
+      last["Последняя частная ветвь<br/>вся пачка; фиксированная опора"]
+      stem --> first
+      stem --> last
+    end
+    subgraph receiver["NPulseNeuron"]
+      bank["Короткий принимающий участок i<br/>изменяемые Ns либо Rs"]
+      soma["Участок сомы i"]
+      refbank["Последний банк<br/>фиксирован"]
+      refsoma["Последний участок сомы"]
+      decision["Общий вход LT-зоны<br/>фактический выход нейрона"]
+      bank --> soma
+      refbank --> refsoma
+      soma --> decision
+      refsoma --> decision
+    end
+    trainer["NNeuronAxoneTimeLearner<br/>управление без физических детей"]
+    source --> stem
+    first --> bank
+    last --> refbank
+    source -. "наблюдение" .-> trainer
+    first -. "терминальные события" .-> trainer
+    last -. "терминальные события" .-> trainer
+    soma -. "полный временной ряд" .-> trainer
+    refsoma -. "полный временной ряд" .-> trainer
+    decision -. "запись" .-> trainer
+    trainer -. "исключительное изменение между предъявлениями" .-> first
+    trainer -. "проверенная транзакция между предъявлениями" .-> bank
+  end
+  coordinator["Внешний координатор:<br/>Reset и расчёт корневой сети"] --> root

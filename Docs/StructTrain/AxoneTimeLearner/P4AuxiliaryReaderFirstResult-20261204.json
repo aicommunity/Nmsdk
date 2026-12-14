@@ -1,0 +1,47 @@
+{
+  "kind": "axone_main_auxiliary_analysis_receipt",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "model_executed": false,
+  "native_execution_verified": true,
+  "case_id": "axone_span25_c1000pf_rs_canonical_b512",
+  "producer": {
+    "kind": "axone_main_auxiliary_analysis_producer",
+    "schema_version": 1,
+    "root_commit": "d688257fca0318eb3bbd24e89ab970ab6ca73c9d",
+    "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15MainTraining.py",
+    "bytes": 15395,
+    "sha256": "4be6477ee6e3d1d2d393435c04108da6b86f1044fd7a92a2519d4b758b9e3938",
+    "registration_bin_commit": "5be6a28fc713972f427dbdb21b79d4e8279d1315",
+    "registration_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/reader-dependency-registration/e050760b-canonical-v1.json",
+    "registration_bytes": 1152,
+    "registration_sha256": "0a2afb680d5b4312679f4c824a3d54aa91d4521d08a08402f11116130eb44309",
+    "dependency": {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalStudy.py",
+      "bytes": 27615,
+      "sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150",
+      "canonical_lf_bytes": 27615,
+      "canonical_lf_sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150"
+    },
+    "original_native_protocol_modified": false,
+    "original_failure_promoted": false
+  },
+  "input_manifest_sha256": "cfc8ba35ef9a3ad3a3c520d9b4bd3fec0af3448cb40b0c7bc77258b7bfc79347",
+  "analysis_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-e050760b-014-01-analysis-02\\pointer.archive.json",
+    "bytes": 800,
+    "sha256": "25fe1b9324e7110576938f864460db92416076b139631f36cd7fcddfa46c82d3"
+  },
+  "analysis_manifest": {
+    "bytes": 1006,
+    "sha256": "e1646d23c3cd8f982aee876967782090782bce1ffff63ea040e8091b6cf19d42"
+  },
+  "training_state": "InvalidObservation",
+  "original_negative_analysis_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-e050760b-014-01-analysis-01\\pointer.archive.json",
+    "bytes": 801,
+    "sha256": "6dc48fa18b377b63866e4adfbee691af05756043738e441f63e8f745ffc69709"
+  },
+  "native_repeated": false,
+  "scientific_matrix_complete": false
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "timelearner_windows_process_result",
+  "schema_version": 1,
+  "execution": "process_error",
+  "validity": "provenance_missing",
+  "reason": "windows_cooperative_capture_not_ready",
+  "returncode": 3221226505,
+  "scientific_verdict": null,
+  "thread_limit_enforced": false,
+  "memory_limit_semantics": "job_committed_virtual_memory",
+  "wall_budget_scope": "whole_attempt_including_preparation",
+  "process_times": {
+    "creation_filetime": "134414484631346258",
+    "exit_filetime": "134414485036768302",
+    "kernel_time_100ns": "156250",
+    "user_time_100ns": "0"
+  },
+  "job_pids_after_main_signal": [],
+  "descendants_at_main_exit": [],
+  "descendants_terminated": false,
+  "natural_job_closure_grace_seconds": 0.25,
+  "all_processes_closed": true,
+  "cooperative_capture": "not_ready",
+  "runtime_provenance": "not_captured",
+  "wall_seconds": 45.282640600024024,
+  "child_resumed": true,
+  "job_name": "Local\\TimeLearner-562f155b-f242-45bb-b805-a4a3fac5dfa4",
+  "capture_ready_read": {
+    "maximum_retry_seconds": 2.0,
+    "io_refusals": 0,
+    "first_errors": [],
+    "retries_extend_process_wall_budget": false
+  }
+}

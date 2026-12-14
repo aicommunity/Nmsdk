@@ -1,0 +1,846 @@
+{
+  "kind": "axone_peer_main_group_finalizer",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "group_ordinal": 12,
+  "execution_node": "AQUA3060",
+  "all_owned_native_jobs_closed": true,
+  "training_repeated": false,
+  "original_g00_repeated": false,
+  "cases": [
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s00_b2048",
+      "attempt_id": "peer-main-b80d969b-120-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-120-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "24d0446b57796f16124600da6ee80ef1fe1035616507cc57033e9cd74528f252"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 125292249088,
+        "committed_bytes": 30658720060,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s00_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "d808577f391c73e1eaef50dc431c763fdfa5773e1909bfb10e596ab588556ad5"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-96e7d0e4-bc6b-4567-ab92-855fbd589b95",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411481906320164",
+          "exit_filetime": "134411485838649158",
+          "kernel_time_100ns": "133906250",
+          "user_time_100ns": "3161250000"
+        },
+        "job_pids_after_main_signal": [
+          16860
+        ],
+        "descendants_at_main_exit": [
+          16860
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 393.35060869995505
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32936374845,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-120-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "66e8b8bd7c8a24d14a7d5ccc3e010be927efbceec43f774ca8060019d92ccf5f"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s01_b2048",
+      "attempt_id": "peer-main-b80d969b-121-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-121-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "d7355157c6c700171b2cc8dbeb07c0e33048949446bc5979048c3f7dfef00ada"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 120997281792,
+        "committed_bytes": 30935727631,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s01_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "d0765f93af32f89f5c304e66e02e7de1a975842470d2995af93eb9d7cf9e27fb"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-08a585d4-ef26-4b23-8bae-faa3298e65f4",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411485842703018",
+          "exit_filetime": "134411490396539537",
+          "kernel_time_100ns": "193593750",
+          "user_time_100ns": "3487656250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 455.53384960000403
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32936650074,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-121-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "a5438267a5ba9e4bae2c43af80da7eb30b0c75cf2a96e6694f28b62696a7c3a2"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s02_b2048",
+      "attempt_id": "peer-main-b80d969b-122-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-122-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "8dcc30bf45b8b6d7a40e551ea63c86e57e1169c9384b8e017897845e8aebdf31"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 116702314496,
+        "committed_bytes": 31212887172,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s02_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "eb3baea93ea76faa1fabfc1a837d1e67801b40aa30521f7d27474b75ee433e57"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-de010ec8-a337-4353-8f7b-b584478e4c7d",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411490400525795",
+          "exit_filetime": "134411494859041528",
+          "kernel_time_100ns": "192968750",
+          "user_time_100ns": "3510312500"
+        },
+        "job_pids_after_main_signal": [
+          16472
+        ],
+        "descendants_at_main_exit": [
+          16472
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 446.041943200049
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32936925322,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-122-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "53d92645c2050ccfa1566eead0cd9ead7b54e093b4889655d2be44783a2a0c09"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s03_b2048",
+      "attempt_id": "peer-main-b80d969b-123-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-123-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "37f9306e2eeca207efa8a7ca1b712589a02d160e54416c17a653683072f1a177"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 112407347200,
+        "committed_bytes": 31447562397,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s03_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "33270dcffef9221eeb2a9c05586fb0a956d410d18eef7cae5aea0ff8ae50af9a"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-7cad41f5-50de-4c4a-9f7a-1c742e555af7",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411494863167354",
+          "exit_filetime": "134411499631648810",
+          "kernel_time_100ns": "186562500",
+          "user_time_100ns": "3485156250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 476.94176159997005
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32937200532,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-123-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "53e4eeec98c62884a7e3e4dd5ad1f4fb087116be89888fac73d628371dc5cf64"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s04_b2048",
+      "attempt_id": "peer-main-b80d969b-124-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-124-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "40095a413efee70e73e1329a0de2ff7f2d377e349635a6aa4f8e00765d3548ed"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 108112379904,
+        "committed_bytes": 31724567483,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s04_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "20e5cb6126e086c4074a6cfb0393544862b79645753ffd740bb50551eaee0511"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-8d00e47a-03aa-47a4-a5db-814ee49a6dc6",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411499634766387",
+          "exit_filetime": "134411504234501753",
+          "kernel_time_100ns": "194375000",
+          "user_time_100ns": "3462500000"
+        },
+        "job_pids_after_main_signal": [
+          1104
+        ],
+        "descendants_at_main_exit": [
+          1104
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 460.08814629993867
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32937475761,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-124-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "5fa61ae0fcf537a97737ba35d30bf002b75450755bc406ff951b6c6c8444fec8"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s05_b2048",
+      "attempt_id": "peer-main-b80d969b-125-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-125-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "1701057fda753c935357dccca417d93677c985373c1d2601c03a9d0ad177b036"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 103817412608,
+        "committed_bytes": 31967375203,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s05_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "a5047f890ada88fa5fc08966207faaad2f19d6acfd34117dad00ec7602e85303"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-536397c5-dda0-4bac-9193-ff5d34d9881f",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411504237786515",
+          "exit_filetime": "134411508826138195",
+          "kernel_time_100ns": "189375000",
+          "user_time_100ns": "3497812500"
+        },
+        "job_pids_after_main_signal": [
+          13644
+        ],
+        "descendants_at_main_exit": [
+          13644
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 458.94261539995205
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32937750975,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-125-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "879046d140c795166c816fe2a5d3791ee981695bae85932d02ec3350d89bf6d9"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s06_b2048",
+      "attempt_id": "peer-main-b80d969b-126-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-126-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "2108ebd93059f64523392f3735a394a22a7c34f8e5e80703c566e460f5c93480"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 99522445312,
+        "committed_bytes": 32210182904,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s06_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "f2639f1964fa18ccdfe706a063e48f29b66b5e1b79fa7fcdccbcc033dc440866"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-29aec089-bcf3-4124-9a7d-8e0123d53918",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411508830384532",
+          "exit_filetime": "134411513679590567",
+          "kernel_time_100ns": "180000000",
+          "user_time_100ns": "3460468750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 485.0804375000298
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32938026189,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-126-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "f1281c9968f969f90142954737efb76127875caf23a72e12c69738e178e07346"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s07_b2048",
+      "attempt_id": "peer-main-b80d969b-127-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-127-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "ee5918b17eaafce081fe8a62c7d358afc508f6c0d4819c7afbe5d5bdeffeda39"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 95227478016,
+        "committed_bytes": 32444858421,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s07_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "74f10eb0f3471445481fd2d18b17fbb58a3d5b7c8f7625c592ca6bbc6dcae9dd"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-a483b579-d5d6-411b-84f1-693a9b412c53",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411513687710303",
+          "exit_filetime": "134411519912572226",
+          "kernel_time_100ns": "208750000",
+          "user_time_100ns": "3449062500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 622.5614953999175
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32938301399,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-127-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "2e852a63da8cfc5555d6bd9835c3629de582709a151423f6a2c5fbaeea5a7e34"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s08_b2048",
+      "attempt_id": "peer-main-b80d969b-128-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-128-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "990120e8d1f3f433a4c2d93be58fc81157a0e2445a1828013914eb14c216d136"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 90932510720,
+        "committed_bytes": 32693291521,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s08_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "9b56bf0bba28bfaa721a3787b9c3e4d8bbc28c36cd80f5fcd28c167691a86e13"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-aea3b5a6-1f44-4a12-8643-3a61d5e1c2f5",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411519916516954",
+          "exit_filetime": "134411526097920478",
+          "kernel_time_100ns": "200312500",
+          "user_time_100ns": "3478281250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 618.2761125999968
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32938576685,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-128-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "11b927e681810b05ed1ebc7cada5927184e7aad95d3f020da3b1bd3938340c11"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_hetero_s09_b2048",
+      "attempt_id": "peer-main-b80d969b-129-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": true,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-129-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "e940fd390ec748cc21631b88627ae51d580deee01b2bc4498ac525e64bf25849"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 86637543424,
+        "committed_bytes": 32936099597,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\release-axone_span25_c1000pf_rs_hetero_s09_b2048-transport.json",
+        "bytes": 408,
+        "sha256": "23c55383b6688f72f8181a777823fedcd4e88add2403fb61b3a26059a928e669"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-bd4ac9e1-2694-4c4b-97e0-27aefc336016",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134411526103032257",
+          "exit_filetime": "134411531406360439",
+          "kernel_time_100ns": "207187500",
+          "user_time_100ns": "3473437500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 530.4354326999746
+      },
+      "analysis_capacity_commit": {
+        "reserved_bytes": 129587216384,
+        "committed_bytes": 32938851899,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "analysis_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-129-01-analysis-queue250-01/pointer.archive.json",
+        "bytes": 834,
+        "sha256": "43771b1653e806894f7d4dc38600ee1bf23c61f191aecf3583c95d0a41c17364"
+      },
+      "actual_windows": 283,
+      "actual_samples": 8490283,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      }
+    }
+  ],
+  "metadata_producer_root": "f02524043ebde5ddd699bdcb5843dff7d31b5965",
+  "native_transport_release": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue299-g12-finalizer-01\\transport-complete.json",
+    "bytes": 9001,
+    "sha256": "975d4098531eb84c9f0fae2e07d78b02ccb99092aef8ad730f8706ba68cfff40"
+  },
+  "phase": "closed_native_and_reader_outcomes_preserved"
+}

@@ -1,0 +1,21 @@
+{
+  "accounting": {
+    "complete": true,
+    "existing_commit_reused": false,
+    "new_reservations_created": false,
+    "pointer": {
+      "bytes": 1514,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-local596-n8-span480-r01-hetero-teacher-frozen-01\\pointer.archive.json",
+      "sha256": "4c7ae8d119939bdad57d8fcb62be6b46df1a867bd095c891d77273a9b6822a49"
+    },
+    "quantity_settled": true,
+    "scientific_data_semantics_attested": false
+  },
+  "attempt_id": "p8-local596-n8-span480-r01-hetero-teacher-frozen-01",
+  "case_id": "p8s_span480_r01_same_o7_hetero_teacher_frozen_seq",
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer630-source-01\\p8_cohort_independent_reading.py\", line 175, in read_published_cases\n    value['reading']=read_case(primary,directory,parent_reader=parent_reader)\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer630-source-01\\p8_cohort_independent_reading.py\", line 123, in read_case\n    need(status['positive_closed_Native_evidence_complete'] is True,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        'incomplete_capture_is_retained_but_not_scientifically_accepted_or_replayed')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer630-source-01\\p8_cohort_independent_reading.py\", line 22, in need\n    if not value:raise ValueError('p8_cohort_independent_reading_'+reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: p8_cohort_independent_reading_incomplete_capture_is_retained_but_not_scientifically_accepted_or_replayed\n",
+  "full_P8_accepted": false,
+  "independent_Test_still_required": true,
+  "models_executed": false
+}

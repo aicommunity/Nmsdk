@@ -1,0 +1,325 @@
+{
+  "kind": "axone_retained_p6_parent_source_acceptance",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "source_root_commit": "52dd1634c3cf604a744db5e5681374d8eddf7bc2",
+  "actual_parent_count": 2,
+  "python_tests": 17,
+  "python_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-0d26b1cb-97e8-48b6-bf45-6014658a02f1",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409065115580809",
+      "exit_filetime": "134409065232000688",
+      "kernel_time_100ns": "18125000",
+      "user_time_100ns": "17656250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 11.708636999945156
+  },
+  "python_log": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-p6-194-source-tests-04\\stderr.log",
+    "bytes": 122,
+    "sha256": "285f7091aabc87bc08e7d590fe1547c6539ad732fb2fb20f6fee50fdf05bd1d5"
+  },
+  "cpp_metadata_checks": 36,
+  "cpp_metadata": {
+    "kind": "axone_retained_p6_cpp_metadata_runtime",
+    "analysis_complete": true,
+    "returncode": 0,
+    "stdout": "checks=36; actual_metadata_cases=2; neuron_models=0\r\n",
+    "stderr": "",
+    "binary": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-p6-194-cpp-probe-01\\probe.exe",
+      "bytes": 142336,
+      "sha256": "7e1ad8c280d2898c550e4818b717d55fddd97d7a4ae42d5490c3e23ce3edb2dc"
+    },
+    "checks": 36,
+    "actual_metadata_cases": 2,
+    "models_executed": false,
+    "main_p6_executed": false
+  },
+  "cpp_metadata_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-4de131cf-c9a5-48ba-948b-9924e037a722",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409061969803365",
+      "exit_filetime": "134409061972387010",
+      "kernel_time_100ns": "468750",
+      "user_time_100ns": "625000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.3863548000808805
+  },
+  "compiler_wrapper_accepted": false,
+  "compiler_wrapper": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-a17d2f18-30b8-4c43-b215-4b932cdc6226",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409059938776572",
+      "exit_filetime": "134409060035469523",
+      "kernel_time_100ns": "156250",
+      "user_time_100ns": "468750"
+    },
+    "job_pids_after_main_signal": [
+      1624
+    ],
+    "descendants_at_main_exit": [
+      1624
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 10.0175330999773
+  },
+  "declaration": {
+    "kind": "axone_main_evaluation_source_preparation",
+    "schema_version": 1,
+    "complete": true,
+    "models_executed": false,
+    "native_build_started": false,
+    "native_cpp_tests_run": false,
+    "source_root_commit": "52dd1634c3cf604a744db5e5681374d8eddf7bc2",
+    "producer_sha256": "90d46032f8d42f7a4712bdccd69ee06ddcca5a879ddb9b262ea1a8b05202149b",
+    "source_modules": {
+      "Bin": "9faf9e457f0524d346227f53e1a7c7cd3d221e92",
+      "Libraries/Nmsdk-PulseLib": "e97098bbb2110162163e4407aaa6f45a433c2467",
+      "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+    },
+    "generated_files": 263,
+    "generated_bytes": 1742144,
+    "maximum_file_bytes": 635275,
+    "bitwise_replay": true,
+    "domains": {
+      "ns": 130,
+      "rs": 130
+    },
+    "unbound_conditions_rejected": 260,
+    "synthetic_positive_and_negative_training_domains": 520,
+    "mutation_controls": [
+      {
+        "name": "test_selection",
+        "rejected": true,
+        "reason": "main_eval_scope_or_threshold_policy_changed"
+      },
+      {
+        "name": "fingerprint",
+        "rejected": true,
+        "reason": "main_eval_input_binding_changed"
+      },
+      {
+        "name": "missing_audit",
+        "rejected": true,
+        "reason": "main_eval_independent_training_audit_required"
+      },
+      {
+        "name": "wrong_parent_case",
+        "rejected": true,
+        "reason": "main_eval_independent_training_audit_required"
+      },
+      {
+        "name": "changed_threshold",
+        "rejected": true,
+        "reason": "main_eval_scope_or_threshold_policy_changed"
+      },
+      {
+        "name": "changed_cal_budget",
+        "rejected": true,
+        "reason": "main_eval_scope_or_threshold_policy_changed"
+      },
+      {
+        "name": "unknown_provenance",
+        "rejected": true,
+        "reason": "main_eval_unknown_parent_provenance"
+      },
+      {
+        "name": "missing_calibration_foils",
+        "rejected": true,
+        "reason": "main_eval_scope_or_threshold_policy_changed"
+      },
+      {
+        "name": "missing_independent_test_foils",
+        "rejected": true,
+        "reason": "main_eval_scope_or_threshold_policy_changed"
+      },
+      {
+        "name": "missing_historical_matrix",
+        "rejected": true,
+        "reason": "main_eval_scope_or_threshold_policy_changed"
+      }
+    ],
+    "source_only_scope": "Synthetic in-memory binding tests only; no real parent binding or model execution",
+    "source_protocol_tests": 260,
+    "admission_cpp_tests_declared_not_run": 25,
+    "package": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-declarations-02\\main-axone-evaluation-source-recovered-v1.zip",
+      "bytes": 525384,
+      "sha256": "c1152e24b4e1eafac8231e87b665686307523ae5208eb514824d2fe3b9ca9b28"
+    },
+    "source_record_count": 1950,
+    "full_preparation": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-declarations-02\\preparation.json",
+      "bytes": 486537,
+      "sha256": "de36b0f7f9e9ee7ca70bbea71e443bccbf1b4a049e188525baa443518598cc1d"
+    }
+  },
+  "declaration_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-68afa8b8-e338-4a01-b235-650d5d2ee7f0",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409065526979975",
+      "exit_filetime": "134409065822901770",
+      "kernel_time_100ns": "34375000",
+      "user_time_100ns": "59687500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 29.66021930007264
+  },
+  "verified_source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_retained_training_parent.py",
+      "canonical_lf_bytes": 10695,
+      "canonical_lf_sha256": "6cdd10367e1d4cb3e8ec54e5d54eadf0c7d2dc791bbfc24b8ca14d6cafcea99b",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-source-tests-04\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\main_retained_training_parent.py",
+        "bytes": 10695,
+        "sha256": "6cdd10367e1d4cb3e8ec54e5d54eadf0c7d2dc791bbfc24b8ca14d6cafcea99b"
+      }
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_audit.py",
+      "canonical_lf_bytes": 14866,
+      "canonical_lf_sha256": "2b07cc682e6952e4520511fec49c2e25bf90a593f4413ca4cbca7cbe071ca07e",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-source-tests-04\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_audit.py",
+        "bytes": 14866,
+        "sha256": "2b07cc682e6952e4520511fec49c2e25bf90a593f4413ca4cbca7cbe071ca07e"
+      }
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_main_retained_training_parent.py",
+      "canonical_lf_bytes": 6069,
+      "canonical_lf_sha256": "d51009a94bc6e65a015ffaba9d944875d9f5b7591a8a3d54a56a630b6cb019d7",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-source-tests-04\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\test_main_retained_training_parent.py",
+        "bytes": 6069,
+        "sha256": "d51009a94bc6e65a015ffaba9d944875d9f5b7591a8a3d54a56a630b6cb019d7"
+      }
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneMainEvaluationEvidence.h",
+      "canonical_lf_bytes": 893,
+      "canonical_lf_sha256": "a2eede1387cba07d9840f6989c5b2455f538e821909c6755525b76a8cc239d61",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-cpp-probe-01\\source\\AxoneMainEvaluationEvidence.h",
+        "bytes": 893,
+        "sha256": "a2eede1387cba07d9840f6989c5b2455f538e821909c6755525b76a8cc239d61"
+      }
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneMainPlanPrimitives.h",
+      "canonical_lf_bytes": 723,
+      "canonical_lf_sha256": "992873db917cf460fe193ec1b69341dca97fa462c2807003cf8433a81bb03848",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-cpp-probe-01\\source\\AxoneMainPlanPrimitives.h",
+        "bytes": 723,
+        "sha256": "992873db917cf460fe193ec1b69341dca97fa462c2807003cf8433a81bb03848"
+      }
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneMainRecoveredEvaluation.h",
+      "canonical_lf_bytes": 6538,
+      "canonical_lf_sha256": "26e4ff68d720e8fcf2de589136717116b2df45c41f65e6c3c9191a797a44a465",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-cpp-probe-01\\source\\AxoneMainRecoveredEvaluation.h",
+        "bytes": 6538,
+        "sha256": "26e4ff68d720e8fcf2de589136717116b2df45c41f65e6c3c9191a797a44a465"
+      }
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneMainRetainedTrainingParent.h",
+      "canonical_lf_bytes": 5191,
+      "canonical_lf_sha256": "fe9b7a323578ad91b6884677d2f640ea120869a24daa797e272e5c57019f3e41",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-cpp-probe-01\\source\\AxoneMainRetainedTrainingParent.h",
+        "bytes": 5191,
+        "sha256": "fe9b7a323578ad91b6884677d2f640ea120869a24daa797e272e5c57019f3e41"
+      }
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneMainRetainedTrainingParentProbe.cpp",
+      "canonical_lf_bytes": 3289,
+      "canonical_lf_sha256": "cbe7fa4d435a2b8684bc46f86b74047b07c50104491cb9355ad2aa02d827b0f1",
+      "actual_file": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\retained-p6-194-cpp-probe-01\\source\\AxoneMainRetainedTrainingParentProbe.cpp",
+        "bytes": 3289,
+        "sha256": "cbe7fa4d435a2b8684bc46f86b74047b07c50104491cb9355ad2aa02d827b0f1"
+      }
+    }
+  ],
+  "preserved_source_test_failures": [
+    {
+      "attempt": "retained-p6-194-source-tests-01",
+      "reason": "Git lookup used non-Git source export; no tests or models ran"
+    },
+    {
+      "attempt": "retained-p6-194-source-tests-02",
+      "reason": "Original process result omits runtime_provenance key; no tests or models ran"
+    }
+  ],
+  "full_sdk_compiled": false,
+  "cpp_admission_25_executed": false,
+  "new_main_p6_executed": false,
+  "models_executed": false,
+  "original_train_failure_promoted": false,
+  "new_training": false,
+  "original_claims_released": false
+}

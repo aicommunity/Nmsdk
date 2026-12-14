@@ -1,0 +1,563 @@
+{
+  "classification_evaluated": false,
+  "complete": true,
+  "contrasts": [
+    {
+      "delay_delta_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "frozen": "read",
+      "index": 0,
+      "matched": true,
+      "output_counts": [
+        0,
+        0
+      ],
+      "plastic": "read",
+      "spread_delta_ticks": null,
+      "spread_ticks": [
+        null,
+        null
+      ],
+      "terminal_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "frozen": "absent",
+      "index": 4,
+      "matched": false,
+      "plastic": "absent"
+    },
+    {
+      "frozen": "absent",
+      "index": 34,
+      "matched": false,
+      "plastic": "absent"
+    },
+    {
+      "frozen": "absent",
+      "index": 64,
+      "matched": false,
+      "plastic": "absent"
+    },
+    {
+      "frozen": "absent",
+      "index": 94,
+      "matched": false,
+      "plastic": "absent"
+    },
+    {
+      "frozen": "absent",
+      "index": 124,
+      "matched": false,
+      "plastic": "absent"
+    }
+  ],
+  "convergence_assessed": false,
+  "declaration": {
+    "attempts": [
+      "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+      "p8-activity691-n8-span50-r01-uniform-activity-plastic-01"
+    ],
+    "feedback": "activity",
+    "initial": "uniform",
+    "isi_binary64_be": [
+      "3f511114a5538c19",
+      "3fa5555673aa1bc8",
+      "3f711111f621afd3",
+      "3f711111f621afd3"
+    ],
+    "matched_managed": "p8-traincal541-n14-span50-r01-seq-01",
+    "prototype_ticks": [
+      21,
+      188,
+      521,
+      1021
+    ],
+    "source_ticks": [
+      21,
+      855,
+      938,
+      1021
+    ],
+    "span_ms": 50
+  },
+  "declarations": [
+    {
+      "attempts": [
+        "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+        "p8-activity691-n8-span50-r01-uniform-activity-plastic-01"
+      ],
+      "feedback": "activity",
+      "initial": "uniform",
+      "isi_binary64_be": [
+        "3f511114a5538c19",
+        "3fa5555673aa1bc8",
+        "3f711111f621afd3",
+        "3f711111f621afd3"
+      ],
+      "matched_managed": "p8-traincal541-n14-span50-r01-seq-01",
+      "prototype_ticks": [
+        21,
+        188,
+        521,
+        1021
+      ],
+      "source_ticks": [
+        21,
+        855,
+        938,
+        1021
+      ],
+      "span_ms": 50
+    },
+    {
+      "attempts": [
+        "p8-local596-n15-span25-r01-hetero-teacher-frozen-01",
+        "p8-local596-n15-span25-r01-hetero-teacher-plastic-01"
+      ],
+      "feedback": "teacher",
+      "initial": "hetero",
+      "isi_binary64_be": [
+        "3f41111059d0920f",
+        "3f95555318abc870",
+        "3f61110f46efd38d",
+        "3f61110f46efd38d"
+      ],
+      "matched_managed": "p8-scientific495-span25-r01-seq-01",
+      "prototype_ticks": [
+        11,
+        94,
+        261,
+        511
+      ],
+      "source_ticks": [
+        11,
+        428,
+        469,
+        511
+      ],
+      "span_ms": 25
+    },
+    {
+      "attempts": [
+        "p8-local596-n8-span100-r01-hetero-teacher-frozen-01",
+        "p8-local596-n8-span100-r01-hetero-teacher-plastic-01"
+      ],
+      "feedback": "teacher",
+      "initial": "hetero",
+      "isi_binary64_be": [
+        "3f61110f46efd38d",
+        "3fb55554c62af21c",
+        "3f8111109e88c1b0",
+        "3f8111109e88c1b0"
+      ],
+      "matched_managed": "p8-traincal551-n14-span100-r01-seq-01",
+      "prototype_ticks": [
+        42,
+        376,
+        1042,
+        2042
+      ],
+      "source_ticks": [
+        42,
+        1709,
+        1875,
+        2042
+      ],
+      "span_ms": 100
+    },
+    {
+      "attempts": [
+        "p8-local596-n15-span200-r01-hetero-teacher-frozen-01",
+        "p8-local596-n15-span200-r01-hetero-teacher-plastic-01"
+      ],
+      "feedback": "teacher",
+      "initial": "hetero",
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fc5555821294574",
+        "3f9111134dba9df6",
+        "3f9111134dba9df6"
+      ],
+      "matched_managed": "p8-traincal562-n15-span200-r01-cohost-01",
+      "prototype_ticks": [
+        84,
+        750,
+        2084,
+        4084
+      ],
+      "source_ticks": [
+        84,
+        3417,
+        3751,
+        4084
+      ],
+      "span_ms": 200
+    },
+    {
+      "attempts": [
+        "p8-local596-n8-span480-r01-hetero-teacher-frozen-01",
+        "p8-local596-n8-span480-r01-hetero-teacher-plastic-01"
+      ],
+      "feedback": "teacher",
+      "initial": "hetero",
+      "isi_binary64_be": [
+        "3f847ae147ae147b",
+        "3fd999999999999a",
+        "3fa47ae147ae147b",
+        "3fa47ae147ae147b"
+      ],
+      "matched_managed": "p8-traincal583-n14-span480-r01-seq-01",
+      "prototype_ticks": [
+        200,
+        1800,
+        5000,
+        9800
+      ],
+      "source_ticks": [
+        200,
+        8200,
+        9000,
+        9800
+      ],
+      "span_ms": 480
+    },
+    {
+      "attempts": [
+        "p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+        "p8-activity691-n15-span25-r01-uniform-activity-plastic-01"
+      ],
+      "feedback": "activity",
+      "initial": "uniform",
+      "isi_binary64_be": [
+        "3f41111059d0920f",
+        "3f95555318abc870",
+        "3f61110f46efd38d",
+        "3f61110f46efd38d"
+      ],
+      "matched_managed": "p8-scientific495-span25-r01-seq-01",
+      "prototype_ticks": [
+        11,
+        94,
+        261,
+        511
+      ],
+      "source_ticks": [
+        11,
+        428,
+        469,
+        511
+      ],
+      "span_ms": 25
+    }
+  ],
+  "finished": true,
+  "models_executed": false,
+  "negative_controls": [
+    "source_sha256",
+    "receiver_sha256",
+    "tree_sha256",
+    "delay_grid_ticks",
+    "index",
+    "changed_source_tick"
+  ],
+  "observations": [
+    [
+      {
+        "delay_grid_ticks": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "delay_seconds": [
+          0.002,
+          0.002,
+          0.002,
+          0.002
+        ],
+        "diagonal": null,
+        "index": 0,
+        "observed": {
+          "classification_evaluated": false,
+          "dense_scalars": 450015,
+          "feedback_scalars": 210007,
+          "learning_convergence_assessed": false,
+          "ordinal": 0,
+          "output_events": 0,
+          "output_ticks": [],
+          "phase": "Train",
+          "sample_id": "matrix_7",
+          "source_ticks": [
+            21,
+            855,
+            938,
+            1021
+          ],
+          "terminal_counts": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_ticks": [
+            [
+              129,
+              963,
+              1049,
+              1135,
+              1217
+            ],
+            [
+              129,
+              963,
+              1049,
+              1135,
+              1217
+            ],
+            [
+              129,
+              963,
+              1049,
+              1135,
+              1217
+            ],
+            [
+              129,
+              963,
+              1049,
+              1135,
+              1217
+            ]
+          ],
+          "train_prefix": {
+            "actual_terminal_packet_counts": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "all_four_reconstructed_from_dense": true,
+            "complete": true,
+            "packet_preserved": false,
+            "physical_terminal_channels": 4,
+            "serialized_native_terminal_channels": 1,
+            "unserialized_native_event_lists_invented": false
+          },
+          "whole_run_accepted": false
+        },
+        "purpose": "CapturingReferences",
+        "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+        "source_sha256": "da35f35ff43724ef2cc7912bc505bbfba943a914345cbd530f2f214c6932f633",
+        "spread_ticks": null,
+        "state": "read",
+        "tree_sha256": "799dd230c4d3744c8e0bb8e6f806cf182e47bbaf141d2a592d05c10d8d835959"
+      },
+      {
+        "index": 4,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      },
+      {
+        "index": 34,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      },
+      {
+        "index": 64,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      },
+      {
+        "index": 94,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      },
+      {
+        "index": 124,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      }
+    ],
+    [
+      {
+        "delay_grid_ticks": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "delay_seconds": [
+          0.002,
+          0.002,
+          0.002,
+          0.002
+        ],
+        "diagonal": null,
+        "index": 0,
+        "observed": {
+          "classification_evaluated": false,
+          "dense_scalars": 450015,
+          "feedback_scalars": 210007,
+          "learning_convergence_assessed": false,
+          "ordinal": 0,
+          "output_events": 0,
+          "output_ticks": [],
+          "phase": "Train",
+          "sample_id": "matrix_7",
+          "source_ticks": [
+            21,
+            855,
+            938,
+            1021
+          ],
+          "terminal_counts": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_ticks": [
+            [
+              129,
+              963,
+              1049,
+              1135,
+              1217
+            ],
+            [
+              129,
+              963,
+              1049,
+              1135,
+              1217
+            ],
+            [
+              129,
+              963,
+              1049,
+              1135,
+              1217
+            ],
+            [
+              129,
+              963,
+              1049,
+              1135,
+              1217
+            ]
+          ],
+          "train_prefix": {
+            "actual_terminal_packet_counts": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "all_four_reconstructed_from_dense": true,
+            "complete": true,
+            "packet_preserved": false,
+            "physical_terminal_channels": 4,
+            "serialized_native_terminal_channels": 1,
+            "unserialized_native_event_lists_invented": false
+          },
+          "whole_run_accepted": false
+        },
+        "purpose": "CapturingReferences",
+        "receiver_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+        "source_sha256": "da35f35ff43724ef2cc7912bc505bbfba943a914345cbd530f2f214c6932f633",
+        "spread_ticks": null,
+        "state": "read",
+        "tree_sha256": "799dd230c4d3744c8e0bb8e6f806cf182e47bbaf141d2a592d05c10d8d835959"
+      },
+      {
+        "index": 4,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      },
+      {
+        "index": 34,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      },
+      {
+        "index": 64,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      },
+      {
+        "index": 94,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      },
+      {
+        "index": 124,
+        "present": [
+          false,
+          false,
+          false
+        ],
+        "state": "absent"
+      }
+    ]
+  ],
+  "partial_run_accepted": false,
+  "producer_bin": "451cb2defc7e8c89d8f5642bf9161eafd1b8241b",
+  "producer_root": "2153919a611c7a819efa6e5773b107bbeccb3d47",
+  "selected_files": [
+    5,
+    5
+  ]
+}

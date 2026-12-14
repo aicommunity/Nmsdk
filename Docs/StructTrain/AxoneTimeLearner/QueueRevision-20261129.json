@@ -1,0 +1,30 @@
+{
+  "kind": "axone_pre_execution_queue_replacement",
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T05:49:32.3531487Z",
+  "reason": "Source review: construct UEPtr-containing bindings through their const copy constructor; combine readout and archive acceptance before source initialization.",
+  "source_review_only": true,
+  "native_compiler_failure_observed": false,
+  "sdk_099c8727_created": false,
+  "sdk_046177e7_created": false,
+  "stopped_waiters": [
+    {"pid": 6368, "created_utc": "2026-11-29T05:01:31.2025440Z", "controller": "Validate-Server15NativeReadout-v1.ps1"},
+    {"pid": 168, "created_utc": "2026-11-29T05:09:04.8509550Z", "controller": "Analyze-Server15NativeReadoutWhenSealed-v1.ps1"},
+    {"pid": 3516, "created_utc": "2026-11-29T05:36:37.8043910Z", "controller": "Validate-Server15NetworkArchive-v1.ps1"},
+    {"pid": 16488, "created_utc": "2026-11-29T05:46:35.5598650Z", "controller": "Analyze-Server15NetworkArchiveWhenSealed-v1.ps1"}
+  ],
+  "stop_guard": "Exact PowerShell executable, decoded controller path, PID creation time and absent SDK/build directories verified before stopping.",
+  "native_m4_process_unchanged_at_observation": {
+    "pid": 6680,
+    "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\ec479435-release-01\\Test_PulseLib_StorageComponents.exe"
+  },
+  "replacement": {
+    "protocol": "P6-network-archive-v2",
+    "native_cases": 47,
+    "physical_conditions_changed": false,
+    "prerequisite": "uniform-node-profile-full-ec479435-01-analysis-01",
+    "preflight_objects": ["ModelArchive.cpp", "AxoneNativeReadout.cpp", "Test_PulseLib_AxoneNativeProbe.cpp"]
+  },
+  "model_execution_performed_by_replacement": false,
+  "scientific_result": null
+}

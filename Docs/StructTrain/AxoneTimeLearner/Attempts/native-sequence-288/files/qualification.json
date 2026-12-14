@@ -1,0 +1,99 @@
+{
+  "kind": "axone_native_sequence_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "source_tests": {
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime_admissions": {
+    "shared216": {
+      "compiled_root": "3fad74364933325d415c4dc6bfb25d9ec74f8eb8",
+      "expected_count": 216,
+      "runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\3fad7436-shared-foundations-projection-01",
+      "runtime_files": 23,
+      "cache": {
+        "bytes": 43726,
+        "sha256": "3f3efd50225659362b3d1651f14da692d846aef34a2044dd684ea6b814271311"
+      },
+      "gate": {
+        "bytes": 47122,
+        "sha256": "63b58ef193890cf0a3a5d972612a5eb9a688edd8f90c3304a5da6e0c11dfe4f9"
+      },
+      "protocol": {
+        "bytes": 661980,
+        "sha256": "2b920047bb88ae462e6f632d32d06bc01e82c90bb2a943eba991e1e8a215a082"
+      },
+      "models_executed": false
+    },
+    "targeted13": {
+      "compiled_root": "4429c5d86a709e7a4d0b319f7756944dc9347958",
+      "expected_count": 13,
+      "runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\4429c5d8-bank-targeted-projection-01",
+      "runtime_files": 23,
+      "cache": {
+        "bytes": 43696,
+        "sha256": "7f566fa19c72dcb9e4854366cf41c1be6ed5b131f8361205067d3dd6424e61f1"
+      },
+      "gate": {
+        "bytes": 47318,
+        "sha256": "782b432fef8a998eed1520bb5729d0cf233e6b19ce93d5cdc6660d09cb398b64"
+      },
+      "protocol": {
+        "bytes": 13652,
+        "sha256": "0654fef60e873fb52945e69f10bf0029e793855584e19bda978ccec2c6ff40dc"
+      },
+      "models_executed": false
+    }
+  },
+  "producer_root": "35ee1a4c2909782d3baa9004df34222483933b04",
+  "source_records": [
+    {
+      "name": "run-native-sequence-288.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/native-sequence-288/run-native-sequence-288.py",
+      "bytes": 28272,
+      "sha256": "553f9f761fa5df15e1c23b30e316236f1c6b5945ccb81c9905a10e876e39130f"
+    },
+    {
+      "name": "native_sequence_guard.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_sequence_guard.py",
+      "bytes": 3491,
+      "sha256": "0e63e950a8f8b0e337c055ac0bef487ba5440db5ccb01703f87ad6bca2173337"
+    },
+    {
+      "name": "test_native_sequence_guard.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_native_sequence_guard.py",
+      "bytes": 3085,
+      "sha256": "d196bcd897a05659a93f82670f0f9524897ce31db28db3e65852fbfa5b971cea"
+    },
+    {
+      "name": "windows_metadata_fence.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_metadata_fence.py",
+      "bytes": 4504,
+      "sha256": "f987ff9462d9c35c8559a35740c4dbdb263f26548626d34672cedc3801aa5899"
+    },
+    {
+      "name": "register-native-sequence-288.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/native-sequence-288/register-native-sequence-288.ps1",
+      "bytes": 2847,
+      "sha256": "33aed77c3e4e40702c801c066fb26ae5fa00082c9ab6e1a554a7394a442beb28"
+    }
+  ],
+  "existing_fence_unchanged": true,
+  "original_node_proof": {
+    "node": "AQUA3060",
+    "prior_group": "peer-main-b80d969b-g06-n15-01",
+    "original_group_preserved": true,
+    "availability_age_seconds": 65722.04821205139,
+    "central_queue_changed": false,
+    "scientific_condition_changed": false,
+    "scientific_matrix_complete": false
+  },
+  "both_runtime_admissions_verified": true,
+  "original_waiter_and195_live": true,
+  "no_native_outputs": true,
+  "processes_suspended_or_stopped": false
+}

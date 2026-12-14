@@ -1,0 +1,64 @@
+{
+  "kind": "axone_conduction_refresh_source_git_transport",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "scientific_models_executed": false,
+  "live_p6_source_closure_unchanged": true,
+  "source_commit": "4470157f5d1a2965c9a066afb971a58e2f4b3dc3",
+  "bundle_sha256": "4f6feed73695e65be5cbe1f0a82798bca924902f77ebc8bef0d909c78493ad0c",
+  "routes": [
+    {
+      "repository": ".",
+      "logical_origin": "https://github.com/aicommunity/Nmsdk.git",
+      "effective_fetch_origin": "C:/Projects/nmsdk-axone-control/conduction-refresh-source-transport-01/root.git",
+      "published_cached_heads": {
+        "work/axone_timelearner/77-main-group-controller": "696fc1a72bd6e5be97ed305c82c7c4689e32df1d",
+        "work/axone_timelearner/93-local-evaluation-lineage-recovery": "e61b9117958195a44f1b07d0f298c6d9ad79cb84",
+        "work/axone_timelearner/94-local-evaluation-lineage-controller": "b89afe6f9950d27c19e8232457f0f11935f7b54a",
+        "work/axone_timelearner/95-conduction-source-refresh": "4470157f5d1a2965c9a066afb971a58e2f4b3dc3"
+      },
+      "removed_previous_exact_routes": [
+        "url.C:/Projects/nmsdk-axone-control/main-lineage-queue-transport-01/root.git.insteadof"
+      ]
+    },
+    {
+      "repository": "Bin",
+      "logical_origin": "https://github.com/aicommunity/Nmsdk-Bin.git",
+      "effective_fetch_origin": "C:/Projects/nmsdk-axone-control/conduction-refresh-source-transport-01/bin.git",
+      "published_cached_heads": {
+        "work/axone_timelearner/77-main-group-controller": "288e070b803d556b4d05f8df0085ffdbea8bda7b",
+        "work/axone_timelearner/93-local-evaluation-lineage-recovery": "39aedc12f77b338ceef4f861887283990e788ac8",
+        "work/axone_timelearner/95-conduction-source-refresh": "39aedc12f77b338ceef4f861887283990e788ac8"
+      },
+      "removed_previous_exact_routes": [
+        "url.C:/Projects/nmsdk-axone-control/main-lineage-queue-transport-01/bin.git.insteadof"
+      ]
+    },
+    {
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "logical_origin": "https://github.com/aicommunity/Nmsdk-PulseLib.git",
+      "effective_fetch_origin": "C:/Projects/nmsdk-axone-control/conduction-refresh-source-transport-01/pulse.git",
+      "published_cached_heads": {
+        "work/axone_timelearner/77-main-group-controller": "65e4c4ffdf00acade9715c5c6afb4c7d63980ebe",
+        "work/axone_timelearner/93-local-evaluation-lineage-recovery": "579d82af09294db793fcef2242e5ba49b6d41546",
+        "work/axone_timelearner/95-conduction-source-refresh": "579d82af09294db793fcef2242e5ba49b6d41546"
+      },
+      "removed_previous_exact_routes": [
+        "url.C:/Projects/nmsdk-axone-control/main-lineage-queue-transport-01/pulse.git.insteadof"
+      ]
+    },
+    {
+      "repository": "Rdk",
+      "logical_origin": "https://github.com/aicommunity/Rdk.git",
+      "effective_fetch_origin": "C:/Projects/nmsdk-axone-control/conduction-refresh-source-transport-01/rdk.git",
+      "published_cached_heads": {
+        "work/axone_timelearner/77-main-group-controller": "ed148a2a1775739151443713cb2f3ec04cfeb41c",
+        "work/axone_timelearner/93-local-evaluation-lineage-recovery": "daaf283632517911c08d8544b871b82e5a751945",
+        "work/axone_timelearner/95-conduction-source-refresh": "daaf283632517911c08d8544b871b82e5a751945"
+      },
+      "removed_previous_exact_routes": [
+        "url.C:/Projects/nmsdk-axone-control/main-lineage-queue-transport-01/rdk.git.insteadof"
+      ]
+    }
+  ]
+}

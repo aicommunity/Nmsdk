@@ -1,0 +1,61 @@
+{
+  "kind": "axone_growth_source_progress_review",
+  "schema_version": 1,
+  "observed_utc": "2026-12-02T22:32:39.872384+00:00",
+  "generator_root": "21921099f1e7f21f12438e590cbdce8992a6c857",
+  "published_root": "ebe9f03ec09f1b78eb7e2a8bb5337bc83cca8df9",
+  "whole_preparation_accepted": false,
+  "source_job_closed": false,
+  "final_result_present": false,
+  "actual_process": {
+    "ProcessId": 11496,
+    "ParentProcessId": 13872,
+    "CreationDate": "/Date(1796250225410)/",
+    "Name": "python.exe"
+  },
+  "owned_identity": {
+    "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "creation_filetime": "134407238254105498",
+    "pid": 11496,
+    "job_name": "Local\\AxoneWorker-c5d2d2d5-edd2-4a90-984f-b3e3e7b7ad2c",
+    "suspended_until_limits_applied": true
+  },
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "unit_tests_passed": 54,
+  "tests": [
+    {
+      "file": "unit-tests.log",
+      "tests": 16,
+      "bytes": 2552,
+      "sha256": "9f28b797e73e0f6395af818f2f0d69c4d24765c54875dfa7ddb8f6565e7d74ff",
+      "passed": true
+    },
+    {
+      "file": "growth-audit-tests.log",
+      "tests": 16,
+      "bytes": 2738,
+      "sha256": "71de7a6c4b3dd53d3ddc5a38cd266db470c799464a8efea1e1a7e33019551c11",
+      "passed": true
+    },
+    {
+      "file": "growth-lineage-tests.log",
+      "tests": 14,
+      "bytes": 2376,
+      "sha256": "5c2049fbc9f2b338c8ca576efad780d0908ed47b7f3edef3f0b2be2fa55af44e",
+      "passed": true
+    },
+    {
+      "file": "dispatch-tests.log",
+      "tests": 8,
+      "bytes": 1455,
+      "sha256": "1704535ca622472143fa04837324cc889a275f77e2b8a11c3968fbe1cb732924",
+      "passed": true
+    }
+  ],
+  "models_executed": false,
+  "scientific_matrix_complete": false
+}

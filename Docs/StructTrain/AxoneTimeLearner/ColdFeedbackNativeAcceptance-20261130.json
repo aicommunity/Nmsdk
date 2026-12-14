@@ -1,0 +1,66 @@
+{
+    "kind":  "axone_cold_feedback_acceptance_snapshot",
+    "schema_version":  1,
+    "recorded_utc":  "2026-11-30T15:23:57.4293433Z",
+    "root_commit":  "076e0260e18ee2c1fbfcb40d5bd808868ee4ce65",
+    "native":  [
+                   {
+                       "pointer_sha256":  "3ff67e8bee66be1e6a1c19424b38f61a78140592f298490baa4fdf239579642d",
+                       "id":  "cold-feedback-full-076e0260-01",
+                       "runtime_provenance":  "loaded_files_captured",
+                       "closure":  "bound_windows_job_closed",
+                       "cases":  11,
+                       "native_passed":  true,
+                       "manifest_sha256":  "3ce866c38e90fc65915c54e35d3fb951ed7065017290373ad2fcc054e9f80811",
+                       "cooperative_capture":  "completed",
+                       "complete":  true
+                   },
+                   {
+                       "pointer_sha256":  "6990563faf1740587182d624eae41d04e663cc8c93934de07ae5c6bbd15ecb98",
+                       "id":  "main-axone-admission-full-076e0260-01",
+                       "runtime_provenance":  "loaded_files_captured",
+                       "closure":  "bound_windows_job_closed",
+                       "cases":  9,
+                       "native_passed":  true,
+                       "manifest_sha256":  "ba9d51d227354ee780620c5f25858c4fd76995f7bd49896413f33eab42eebcec",
+                       "cooperative_capture":  "completed",
+                       "complete":  true
+                   },
+                   {
+                       "pointer_sha256":  "5a4f5ad46cdf22858c7e1a02f1c1151c01fbf7776d262628b16985859547fe0e",
+                       "id":  "main-evaluation-admission-full-076e0260-01",
+                       "runtime_provenance":  "loaded_files_captured",
+                       "closure":  "bound_windows_job_closed",
+                       "cases":  9,
+                       "native_passed":  true,
+                       "manifest_sha256":  "8d550aa46f41d65d049d672ac3cae92768a93d481c210eab1b7427409a8408cd",
+                       "cooperative_capture":  "completed",
+                       "complete":  true
+                   },
+                   {
+                       "pointer_sha256":  "c51c642c9486bb454453b9dca6a9c919ce9a53e34296c43793e95458427f1f8b",
+                       "id":  "local-m4-smoke-076e0260-01",
+                       "runtime_provenance":  "loaded_files_captured",
+                       "closure":  "bound_windows_job_closed",
+                       "cases":  1,
+                       "native_passed":  true,
+                       "manifest_sha256":  "688a2471bab154982bf51297639f981c43f3dae915ae1b9d386ed1baec444eb9",
+                       "cooperative_capture":  "completed",
+                       "complete":  true
+                   }
+               ],
+    "cold_analysis":  {
+                          "analysis_complete":  true,
+                          "conditions":  11,
+                          "native_cases":  11,
+                          "pointer_sha256":  "aca0900d0906d81b616ea92eec40050c833c1c76bdbe2ff1c4cadea59590fe41"
+                      },
+    "positive_control":  {
+                             "exact":  true,
+                             "presentations":  9,
+                             "state":  "Exact"
+                         },
+    "full_p5_accepted":  false,
+    "all_span_training_executed":  false,
+    "models_executed_by_this_snapshot":  false
+}

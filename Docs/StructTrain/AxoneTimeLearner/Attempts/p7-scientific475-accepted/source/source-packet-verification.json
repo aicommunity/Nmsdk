@@ -1,0 +1,41 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "94d876f665bad811df4a6d3a7a16e0d5916098c1",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/p7_scientific_operations.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p7_scientific_operations.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/qualify-scientific-operations475.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/group-p7-scientific475.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/matrix-p7-scientific475.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/gate-p7-scientific475.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific475/case-reader-p7-scientific475.py"
+      ],
+      "verified_selected_objects": 14,
+      "blobs": 7,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "bf5ba669d79b74a7868baf832e93bf4bb496d319",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-scientific-control-family475-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "axone_dendritic_git_merge_tree_review",
+  "schema_version": 1,
+  "git_version": "git version 2.45.1.windows.1",
+  "axone_root": "0f7f2bb4e33810430d3fa6b85685240fca847656",
+  "dendritic_root": "26980c551bf90c6c1500427bee4e154a30431bc4",
+  "command": "git merge-tree --write-tree --name-only --no-messages",
+  "root": {
+    "tree": "b76dfc01fb96bd06076f569832df82f4bd16bb2d",
+    "exit_code": 1,
+    "conflict_paths": [
+      "Bin",
+      "Libraries/Nmsdk-PulseLib"
+    ]
+  },
+  "PulseLib": {
+    "axone_commit": "033521376ca52bc9e8a358f062db93d024ee9daa",
+    "dendritic_commit": "047241bf241d8e9d1dd1cf708e279c2eb460fe0f",
+    "tree": "23796fe6e692b7804289a6d2e11dd6d57d596b16",
+    "exit_code": 0,
+    "merge_base": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8"
+  },
+  "Bin": {
+    "axone_commit": "4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace",
+    "dendritic_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+    "tree": "de8486cd4012805a032e39cd62f35a295608103d",
+    "exit_code": 0
+  },
+  "Rdk": {
+    "axone_commit": "d231163b77f73d2be2e3c64d4c65800eb489eb71",
+    "dendritic_is_ancestor_of_axone": true,
+    "dendritic_commit": "33e9b664306b49ad93d2fd7886c249f1026407fa"
+  },
+  "working_tree_or_index_changed": false,
+  "actual_merge_committed": false,
+  "combined_build_tested": false
+}

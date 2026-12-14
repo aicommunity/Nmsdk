@@ -1,0 +1,37 @@
+{
+  "Native_executed": false,
+  "actual_configurations_read": 2,
+  "complete": true,
+  "finished": true,
+  "first_claim_consumed": false,
+  "full_P8_accepted": false,
+  "new_tickets_created": false,
+  "producer_bin": "61fde046c23a3f576a8d8ce7ba220d64f55d7744",
+  "producer_root": "6558cdb4d016f92c0849961343a6a2b06f7000fb",
+  "production_dispatch_and_runtime_resource_qualification_still_required": true,
+  "scientific_dispatch_admitted": false,
+  "semantic_faults_rejected": [
+    "native_limits.maximum_wall_seconds",
+    "outer_limits.maximum_wall_seconds",
+    "native_limits.memory_bytes",
+    "central_capacity_admission.ticket.registry_directory",
+    "central_capacity_admission.ticket.reserved_bytes",
+    "physical_execution_sha256",
+    "schedule",
+    "execution_node",
+    "first_claim_consumed",
+    "automatic_retry_allowed",
+    "independent_Test_admitted",
+    "reader646_inventory.sha256",
+    "producer_root",
+    "actual_claim_exists",
+    "configuration_byte_change",
+    "duplicate_schedule",
+    "missing_schedule"
+  ],
+  "validator_record": {
+    "bytes": 6030,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer648-source-01\\p8_original_r2_admission.py",
+    "sha256": "16b5d847344f7c5088e3ccd512a61775da953301e96335dcff36bfb6912d2a14"
+  }
+}

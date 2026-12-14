@@ -1,0 +1,806 @@
+{
+  "accepted548_measurements_reused": true,
+  "actual_checks": 32,
+  "complete": true,
+  "negative_controls": [
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "invented_retained_fraction",
+      "reason": "p8_local_batch_enabled_or_frozen_fractional_state_after",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "fixed_reference_delay_edit",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "invented_result_revision",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "invented_retained_fraction",
+      "reason": "p8_local_batch_enabled_or_frozen_fractional_state_after",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "fixed_reference_delay_edit",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "invented_result_revision",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "invented_retained_fraction",
+      "reason": "p8_local_batch_enabled_or_frozen_fractional_state_after",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "fixed_reference_delay_edit",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "invented_result_revision",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "invented_retained_fraction",
+      "reason": "p8_local_batch_enabled_or_frozen_fractional_state_after",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "fixed_reference_delay_edit",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "invented_result_revision",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "invented_retained_fraction",
+      "reason": "p8_local_batch_enabled_or_frozen_fractional_state_after",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "fixed_reference_delay_edit",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "invented_result_revision",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "invented_retained_fraction",
+      "reason": "p8_local_batch_enabled_or_frozen_fractional_state_after",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "fixed_reference_delay_edit",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "invented_result_revision",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "invented_retained_fraction",
+      "reason": "p8_local_batch_enabled_or_frozen_fractional_state_after",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "fixed_reference_delay_edit",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 1,
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "invented_result_revision",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "invented_retained_fraction",
+      "reason": "p8_local_batch_enabled_or_frozen_fractional_state_after",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "fixed_reference_delay_edit",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    },
+    {
+      "batch": 2,
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "invented_result_revision",
+      "reason": "p8_local_batch_actual_next_physics_revision_epoch_and_fixed_reference",
+      "rejected": true
+    }
+  ],
+  "new_P8_local_Train_attested": false,
+  "original548_proof": {
+    "bytes": 951,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-feedback548-qualification-01\\verification.json",
+    "sha256": "f6cd27ffc623e1160d12987d24e18510df6b39a82a0f1ca0b6581d4c7b89e73b"
+  },
+  "positive_batches": [
+    {
+      "actual_next_feedback_reading": null,
+      "after_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train5.json.zlib",
+        "raw_bytes": 788097,
+        "raw_sha256": "7f750025eb2538c6e9e9a1740e7c53b6361258b7ac3f781d066cf34df1d2adca",
+        "stored_bytes": 22060,
+        "stored_sha256": "88da25c729f5296a365a2aad0dacf055ec293b1c31a4300343011c1bd25a6b0c"
+      },
+      "all_unowned_typed_physics_unchanged": true,
+      "batch": 1,
+      "before_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.json.zlib",
+        "raw_bytes": 788095,
+        "raw_sha256": "82d930ccaaa1a27698efbaef75dd0f69f706dbbdd9125c29d6faedc5b8f0d48f",
+        "stored_bytes": 21966,
+        "stored_sha256": "d32e681a09ad98891663ff6e88da34bb4029377271838bbc9a23c5aa38e29b81"
+      },
+      "case_id": "span50_uniform_teacher_plastic",
+      "first_feedback_reading_reused_from548": true,
+      "reading": {
+        "after_ticks": [
+          104,
+          104,
+          104,
+          40
+        ],
+        "changed": true,
+        "clipped_paths": [],
+        "complete": true,
+        "epoch": 1,
+        "feedback_inputs_attested_by_this_function": false,
+        "fixed_reference_delay_unchanged": true,
+        "full_P8_accepted": false,
+        "latent_ticks": [
+          104.36887409469811,
+          104.36887409469811,
+          104.36887409469811,
+          40.0
+        ],
+        "learning_presentation": 1,
+        "models_executed": false,
+        "only_first_three_private_delays_may_change": true,
+        "plasticity_enabled": true,
+        "typed_images_attested_by_this_function": false,
+        "whole_local_training_semantics_accepted": false
+      },
+      "source_study": {
+        "bytes": 316065,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_plastic\\study.json",
+        "sha256": "527685e19d680ccfe2b6ff79566300be34c2dd19d30a5448226646831451682f"
+      }
+    },
+    {
+      "actual_next_feedback_reading": {
+        "actual_origin_events": [
+          {
+            "end_tick": 1131,
+            "onset_tick": 1111,
+            "peak": 1.0,
+            "right_censored": false
+          }
+        ],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5200005,
+            "stored_bytes": 229005,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144500,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.002719130680139062,
+          0.002719130680139062,
+          0.002719130680139062,
+          0.003218443704734906
+        ],
+        "local_events": 20,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "physical_teacher",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "whole_P8_training_semantics_accepted": false
+      },
+      "after_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train6.json.zlib",
+        "raw_bytes": 788141,
+        "raw_sha256": "a67285845ddb42607208cbaa7bf2da964cdcf782699bc80fdd433bc07a0e9a6c",
+        "stored_bytes": 22081,
+        "stored_sha256": "c03c7d323ccd6889d259f13b4612fcdabfd73a948375d654e13c1c27312f3400"
+      },
+      "all_unowned_typed_physics_unchanged": true,
+      "batch": 2,
+      "before_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train5.json.zlib",
+        "raw_bytes": 788097,
+        "raw_sha256": "7f750025eb2538c6e9e9a1740e7c53b6361258b7ac3f781d066cf34df1d2adca",
+        "stored_bytes": 22060,
+        "stored_sha256": "88da25c729f5296a365a2aad0dacf055ec293b1c31a4300343011c1bd25a6b0c"
+      },
+      "case_id": "span50_uniform_teacher_plastic",
+      "first_feedback_reading_reused_from548": false,
+      "reading": {
+        "after_ticks": [
+          159,
+          159,
+          159,
+          40
+        ],
+        "changed": true,
+        "clipped_paths": [],
+        "complete": true,
+        "epoch": 2,
+        "feedback_inputs_attested_by_this_function": false,
+        "fixed_reference_delay_unchanged": true,
+        "full_P8_accepted": false,
+        "latent_ticks": [
+          158.75148769747935,
+          158.75148769747935,
+          158.75148769747935,
+          40.0
+        ],
+        "learning_presentation": 2,
+        "models_executed": false,
+        "only_first_three_private_delays_may_change": true,
+        "plasticity_enabled": true,
+        "typed_images_attested_by_this_function": false,
+        "whole_local_training_semantics_accepted": false
+      },
+      "source_study": {
+        "bytes": 316065,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_plastic\\study.json",
+        "sha256": "527685e19d680ccfe2b6ff79566300be34c2dd19d30a5448226646831451682f"
+      }
+    },
+    {
+      "actual_next_feedback_reading": null,
+      "after_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train5.json.zlib",
+        "raw_bytes": 788088,
+        "raw_sha256": "79c36ed6ae23df7b1df558bf8bad957d42399c1d0a8b6ea19917e52a16e03233",
+        "stored_bytes": 21957,
+        "stored_sha256": "8644ee517841daf60a77661092ade0f9190269dd8ba07f1f6fb48f3a2c9d7780"
+      },
+      "all_unowned_typed_physics_unchanged": true,
+      "batch": 1,
+      "before_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.json.zlib",
+        "raw_bytes": 788088,
+        "raw_sha256": "8f9a148c735c84c252f9eb2f976a5384f7672e0e48da74f775e34820bfd867be",
+        "stored_bytes": 21956,
+        "stored_sha256": "f68f516ea44bdd405619414b8f08f4932e8e0c53839e6851d3f4c5c4ea2727bd"
+      },
+      "case_id": "span50_uniform_teacher_frozen",
+      "first_feedback_reading_reused_from548": true,
+      "reading": {
+        "after_ticks": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "changed": false,
+        "clipped_paths": [],
+        "complete": true,
+        "epoch": 0,
+        "feedback_inputs_attested_by_this_function": false,
+        "fixed_reference_delay_unchanged": true,
+        "full_P8_accepted": false,
+        "latent_ticks": [
+          40.0,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "learning_presentation": 1,
+        "models_executed": false,
+        "only_first_three_private_delays_may_change": true,
+        "plasticity_enabled": false,
+        "typed_images_attested_by_this_function": false,
+        "whole_local_training_semantics_accepted": false
+      },
+      "source_study": {
+        "bytes": 316061,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_frozen\\study.json",
+        "sha256": "c2bbece454ce85cf9cecaa89aa2482f55aa93d4e16443712cbc3f3f0fc253677"
+      }
+    },
+    {
+      "actual_next_feedback_reading": {
+        "actual_origin_events": [
+          {
+            "end_tick": 1131,
+            "onset_tick": 1111,
+            "peak": 1.0,
+            "right_censored": false
+          }
+        ],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144500,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906
+        ],
+        "local_events": 20,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "physical_teacher",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "whole_P8_training_semantics_accepted": false
+      },
+      "after_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train6.json.zlib",
+        "raw_bytes": 788088,
+        "raw_sha256": "d8fc199737260d4b31805f79374084cadc08233d4ccb1b2b2c30ebef0351ced8",
+        "stored_bytes": 21960,
+        "stored_sha256": "0df53aa75ac111783aef70ef9a6cb6882945bb5538724038399ea63c63e784b6"
+      },
+      "all_unowned_typed_physics_unchanged": true,
+      "batch": 2,
+      "before_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train5.json.zlib",
+        "raw_bytes": 788088,
+        "raw_sha256": "79c36ed6ae23df7b1df558bf8bad957d42399c1d0a8b6ea19917e52a16e03233",
+        "stored_bytes": 21957,
+        "stored_sha256": "8644ee517841daf60a77661092ade0f9190269dd8ba07f1f6fb48f3a2c9d7780"
+      },
+      "case_id": "span50_uniform_teacher_frozen",
+      "first_feedback_reading_reused_from548": false,
+      "reading": {
+        "after_ticks": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "changed": false,
+        "clipped_paths": [],
+        "complete": true,
+        "epoch": 0,
+        "feedback_inputs_attested_by_this_function": false,
+        "fixed_reference_delay_unchanged": true,
+        "full_P8_accepted": false,
+        "latent_ticks": [
+          40.0,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "learning_presentation": 2,
+        "models_executed": false,
+        "only_first_three_private_delays_may_change": true,
+        "plasticity_enabled": false,
+        "typed_images_attested_by_this_function": false,
+        "whole_local_training_semantics_accepted": false
+      },
+      "source_study": {
+        "bytes": 316061,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_frozen\\study.json",
+        "sha256": "c2bbece454ce85cf9cecaa89aa2482f55aa93d4e16443712cbc3f3f0fc253677"
+      }
+    },
+    {
+      "actual_next_feedback_reading": null,
+      "after_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train5.json.zlib",
+        "raw_bytes": 788041,
+        "raw_sha256": "2a3eb370ea9f206f2de901c4c29d54879b9f25a0a7ea222d511b2887916196e1",
+        "stored_bytes": 21948,
+        "stored_sha256": "494843bdd63cb3f5e8103d87130c0345c7784d54aff767a853941d4d2b1ad1af"
+      },
+      "all_unowned_typed_physics_unchanged": true,
+      "batch": 1,
+      "before_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.json.zlib",
+        "raw_bytes": 788041,
+        "raw_sha256": "3dacdbd1c3b849a24d86cd6c24a9ddfcaf8d358094e7a7a74a49a57ad378ca06",
+        "stored_bytes": 21946,
+        "stored_sha256": "5abfc59d85365822a2504bb23e961f5fd175f2ba3d0a17c6fcf1680bffed44fd"
+      },
+      "case_id": "span50_uniform_activity_plastic",
+      "first_feedback_reading_reused_from548": true,
+      "reading": {
+        "after_ticks": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "changed": false,
+        "clipped_paths": [],
+        "complete": true,
+        "epoch": 0,
+        "feedback_inputs_attested_by_this_function": false,
+        "fixed_reference_delay_unchanged": true,
+        "full_P8_accepted": false,
+        "latent_ticks": [
+          40.0,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "learning_presentation": 1,
+        "models_executed": false,
+        "only_first_three_private_delays_may_change": true,
+        "plasticity_enabled": true,
+        "typed_images_attested_by_this_function": false,
+        "whole_local_training_semantics_accepted": false
+      },
+      "source_study": {
+        "bytes": 316063,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_plastic\\study.json",
+        "sha256": "95937bf7af4006749e8346e21a3849854e65913de566dec85246ca4d69ba54d0"
+      }
+    },
+    {
+      "actual_next_feedback_reading": {
+        "actual_origin_events": [],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144475,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_events": 16,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "receiver_activity",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "whole_P8_training_semantics_accepted": false
+      },
+      "after_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train6.json.zlib",
+        "raw_bytes": 788041,
+        "raw_sha256": "8f7ea836bfcaff904fa87a3e92ff427c1bf0a66f2f21ff0efdb95918b1ab7f6f",
+        "stored_bytes": 21949,
+        "stored_sha256": "f506d05b073f993e7d11a9b4e7f5d16611ab64cdc830ec72a292652d854f1b1c"
+      },
+      "all_unowned_typed_physics_unchanged": true,
+      "batch": 2,
+      "before_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train5.json.zlib",
+        "raw_bytes": 788041,
+        "raw_sha256": "2a3eb370ea9f206f2de901c4c29d54879b9f25a0a7ea222d511b2887916196e1",
+        "stored_bytes": 21948,
+        "stored_sha256": "494843bdd63cb3f5e8103d87130c0345c7784d54aff767a853941d4d2b1ad1af"
+      },
+      "case_id": "span50_uniform_activity_plastic",
+      "first_feedback_reading_reused_from548": false,
+      "reading": {
+        "after_ticks": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "changed": false,
+        "clipped_paths": [],
+        "complete": true,
+        "epoch": 0,
+        "feedback_inputs_attested_by_this_function": false,
+        "fixed_reference_delay_unchanged": true,
+        "full_P8_accepted": false,
+        "latent_ticks": [
+          40.0,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "learning_presentation": 2,
+        "models_executed": false,
+        "only_first_three_private_delays_may_change": true,
+        "plasticity_enabled": true,
+        "typed_images_attested_by_this_function": false,
+        "whole_local_training_semantics_accepted": false
+      },
+      "source_study": {
+        "bytes": 316063,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_plastic\\study.json",
+        "sha256": "95937bf7af4006749e8346e21a3849854e65913de566dec85246ca4d69ba54d0"
+      }
+    },
+    {
+      "actual_next_feedback_reading": null,
+      "after_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train5.json.zlib",
+        "raw_bytes": 788037,
+        "raw_sha256": "daacaa653c635fbdc834deefa66f6c31ea7e198a686baf3a1e1246bb46cb4f4b",
+        "stored_bytes": 21949,
+        "stored_sha256": "5f7061c1b1a7ae30d75044f94e6cb043128133e41c46915ec3c48c2b6c4e237c"
+      },
+      "all_unowned_typed_physics_unchanged": true,
+      "batch": 1,
+      "before_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.json.zlib",
+        "raw_bytes": 788037,
+        "raw_sha256": "5b165e2faab4ae76edf149ade5fc7c9c14373e3b6c47b9aba2a562f8a298a505",
+        "stored_bytes": 21947,
+        "stored_sha256": "b002f691869c132f443dba1c0256f3f8a1ca748c0922ed3b50c7aae21ea9b262"
+      },
+      "case_id": "span50_uniform_activity_frozen",
+      "first_feedback_reading_reused_from548": true,
+      "reading": {
+        "after_ticks": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "changed": false,
+        "clipped_paths": [],
+        "complete": true,
+        "epoch": 0,
+        "feedback_inputs_attested_by_this_function": false,
+        "fixed_reference_delay_unchanged": true,
+        "full_P8_accepted": false,
+        "latent_ticks": [
+          40.0,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "learning_presentation": 1,
+        "models_executed": false,
+        "only_first_three_private_delays_may_change": true,
+        "plasticity_enabled": false,
+        "typed_images_attested_by_this_function": false,
+        "whole_local_training_semantics_accepted": false
+      },
+      "source_study": {
+        "bytes": 316062,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_frozen\\study.json",
+        "sha256": "58151f8a0ca70da5f8a6adc420aaa051df8a2d23478f18f99210855a0bcb36b0"
+      }
+    },
+    {
+      "actual_next_feedback_reading": {
+        "actual_origin_events": [],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144475,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_events": 16,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "receiver_activity",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "whole_P8_training_semantics_accepted": false
+      },
+      "after_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train6.json.zlib",
+        "raw_bytes": 788037,
+        "raw_sha256": "dfca6eac2510a6275e53fa52120a42ece59ed5854bf9c40db8f5e91a3080e111",
+        "stored_bytes": 21950,
+        "stored_sha256": "d4f77d48fa523a94f035fb2ddeac04daf7cb7a678e7d455c04222c7e3087df31"
+      },
+      "all_unowned_typed_physics_unchanged": true,
+      "batch": 2,
+      "before_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train5.json.zlib",
+        "raw_bytes": 788037,
+        "raw_sha256": "daacaa653c635fbdc834deefa66f6c31ea7e198a686baf3a1e1246bb46cb4f4b",
+        "stored_bytes": 21949,
+        "stored_sha256": "5f7061c1b1a7ae30d75044f94e6cb043128133e41c46915ec3c48c2b6c4e237c"
+      },
+      "case_id": "span50_uniform_activity_frozen",
+      "first_feedback_reading_reused_from548": false,
+      "reading": {
+        "after_ticks": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "changed": false,
+        "clipped_paths": [],
+        "complete": true,
+        "epoch": 0,
+        "feedback_inputs_attested_by_this_function": false,
+        "fixed_reference_delay_unchanged": true,
+        "full_P8_accepted": false,
+        "latent_ticks": [
+          40.0,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "learning_presentation": 2,
+        "models_executed": false,
+        "only_first_three_private_delays_may_change": true,
+        "plasticity_enabled": false,
+        "typed_images_attested_by_this_function": false,
+        "whole_local_training_semantics_accepted": false
+      },
+      "source_study": {
+        "bytes": 316062,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_frozen\\study.json",
+        "sha256": "58151f8a0ca70da5f8a6adc420aaa051df8a2d23478f18f99210855a0bcb36b0"
+      }
+    }
+  ],
+  "whole_local_training_reader_attested": false
+}

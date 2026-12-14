@@ -1,0 +1,67 @@
+{
+  "kind": "axone_arbor_sequence_retained_compile_failure",
+  "complete": true,
+  "root_commit": "acff4e4800039d55c23d78b4ec59448f867c5920",
+  "cpp_objects_compiled": 2,
+  "test_translation_unit_compiled": false,
+  "native_checks_executed": false,
+  "scientific_models_executed": false,
+  "original_failure_preserved": true,
+  "compiler_errors": [
+    "C:\\Projects\\nmsdk-axone-sdks\\acff4e48\\Tests\\Integration\\Libraries\\../Support/AxoneArborManagedSequenceChecks.inc(23): error C2679: binary '<<': no operator found which takes a right-hand operand of type 'const T' (or there is no acceptable conversion)"
+  ],
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-1f3cb31e-947b-44cd-a959-d0751f8278b7",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409377524708510",
+      "exit_filetime": "134409397984232196",
+      "kernel_time_100ns": "3750000",
+      "user_time_100ns": "4375000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 2045.9944758000784
+  },
+  "following_source_prepared": true,
+  "following_build_started": false,
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-sequence-build-210-owner-01\\result.json",
+      "bytes": 2634,
+      "sha256": "fec8de26cd3e9eae098d19a9c550494d57fb6c1522dff026e999a5abd355b4d4"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-arbor-sequence-acff4e48-01\\build-result.json",
+      "bytes": 1267,
+      "sha256": "9bd057b8be9533fada376b91a2d4c569417ab5732af85708a1c690be857d52cd"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\build-arbor-sequence-acff4e48-01\\result.json",
+      "bytes": 813,
+      "sha256": "a2aeefd95011d88ea7400533ebf61200081e6781d18b291314b92ef88e153de3"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-retention-213-build-owner-01\\result.json",
+      "bytes": 1661,
+      "sha256": "98f7f396622b3067d4d91e5fed70c517b3efc8bb0aad8890c2b82ee2ffdd0eaf"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-arbor-sequence-acff4e48-01\\preflight-3.log",
+      "bytes": 317102,
+      "sha256": "bb04b3144178de87ff7f542dc268b522aa881d105353720499c7c38038ef40c6"
+    }
+  ]
+}

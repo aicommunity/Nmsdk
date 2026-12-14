@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\p8-physical636-tests-01\test-physical636.py", line 90, in <module>
+    if sys.argv[1:]==['--worker']:raise SystemExit(worker())
+                                                   ~~~~~~^^
+  File "C:\Projects\nmsdk-axone-control\p8-physical636-tests-01\test-physical636.py", line 45, in worker
+    before_sdk=source_closure(SDK)
+  File "C:\Projects\nmsdk-axone-sdks\p8-longwall516-01\Scripts\StructTrain\TimeLearner\runtime.py", line 126, in source_closure
+    require_worktree(root, "root")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-sdks\p8-longwall516-01\Scripts\StructTrain\TimeLearner\runtime.py", line 123, in require_worktree
+    actual = Path(git(requested, "rev-parse", "--show-toplevel")).resolve(strict=True)
+                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-sdks\p8-longwall516-01\Scripts\StructTrain\TimeLearner\runtime.py", line 119, in git
+    return subprocess.check_output(["git", "-C", str(directory), *args],
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)).decode("utf-8").strip()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1555, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] Не удается найти указанный файл

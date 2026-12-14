@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_bind514_source",
+  "schema_version": 1,
+  "root_commit": "3cd49d98cf7d94f3bf3239fdbb49931a9afcdd8b",
+  "bin_commit": "1830542942e70c629473424013dbaa04b6b28fa0",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-repaired-runtime514-preparation-v1.json",
+  "files": [
+    {
+      "sha256": "6a97b0c2274f2710e0bfd308558e46db563c42eb46afd92c69fc36cc83ea0738",
+      "name": "prepare-repaired-candidates514.py",
+      "bytes": 15376,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-bind514/prepare-repaired-candidates514.py"
+    },
+    {
+      "sha256": "a84051a9e125d7c76d8c399b06f3b24fc89fcebbba2ca6c4692c3f2590271d6e",
+      "name": "p8_repaired_runtime_binding.py",
+      "bytes": 8837,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_repaired_runtime_binding.py"
+    },
+    {
+      "sha256": "9ddc90f4743bde23950c2e1a2825cc739457b64fc1b17454c413389aff3eb620",
+      "name": "test_p8_repaired_runtime_binding.py",
+      "bytes": 7182,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_repaired_runtime_binding.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 49467,
+      "sha256": "16154cee5e3311ef01165ee3151d2af5b556ad35f9b13d9d0eea3c4cf9b5d50d",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21488,
+      "sha256": "78b2a56802313e4d792683ae0f07686e71a0684ce0f9459ead1488b53633a4dd",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "6a97b0c2274f2710e0bfd308558e46db563c42eb46afd92c69fc36cc83ea0738",
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-repaired-candidates514.py",
+    "bytes": 15376
+  }
+}

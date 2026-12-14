@@ -1,0 +1,31 @@
+test_actual_git_published_tools_are_bound_separately (__main__.CohortContract.test_actual_git_published_tools_are_bound_separately) ... ok
+test_case_substitution_and_removal_are_rejected (__main__.CohortContract.test_case_substitution_and_removal_are_rejected) ... ok
+test_changed_budget_or_compiled_revision_is_rejected (__main__.CohortContract.test_changed_budget_or_compiled_revision_is_rejected) ... ok
+test_exact_real115_plus15_plus23 (__main__.CohortContract.test_exact_real115_plus15_plus23) ... ok
+test_fake_tool_digest_cannot_authorize_the_real_tool (__main__.CohortContract.test_fake_tool_digest_cannot_authorize_the_real_tool) ... ok
+test_gate_selects_the_whole_real_inventory (__main__.CohortContract.test_gate_selects_the_whole_real_inventory) ... ERROR
+test_live_build_is_refused_without_loading_a_native_process (__main__.CohortContract.test_live_build_is_refused_without_loading_a_native_process) ... ok
+test_old115_selection_remains_available (__main__.CohortContract.test_old115_selection_remains_available) ... ok
+test_partial_or_changed_limit_runs_are_rejected_before_native (__main__.CohortContract.test_partial_or_changed_limit_runs_are_rejected_before_native) ... ok
+test_scientific_and_implementation_claims_cannot_be_promoted (__main__.CohortContract.test_scientific_and_implementation_claims_cannot_be_promoted) ... ok
+test_self_consistent_modified_tool_is_not_a_published_capability (__main__.CohortContract.test_self_consistent_modified_tool_is_not_a_published_capability) ... ok
+test_source_record_change_is_rejected (__main__.CohortContract.test_source_record_change_is_rejected) ... ok
+
+======================================================================
+ERROR: test_gate_selects_the_whole_real_inventory (__main__.CohortContract.test_gate_selects_the_whole_real_inventory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\cohort-foundations258-source-qualification-01\source\Scripts\StructTrain\AxoneTimeLearner\Operations\cohort-native-258\check-cohort258-contract.py", line 28, in test_gate_selects_the_whole_real_inventory
+    with self.assertRaises(ValueError):g.declared_tests(bad,'','all')
+                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\cohort-foundations258-source-qualification-01\source\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py", line 168, in declared_tests
+    require(len(tests) == count and len(set(tests)) == count, "observation_inventory_changed")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\cohort-foundations258-source-qualification-01\source\Scripts\StructTrain\AxoneTimeLearner\Run-Server15NativeGate.py", line 109, in require
+    raise RuntimeError(reason)
+RuntimeError: observation_inventory_changed
+
+----------------------------------------------------------------------
+Ran 12 tests in 72.777s
+
+FAILED (errors=1)

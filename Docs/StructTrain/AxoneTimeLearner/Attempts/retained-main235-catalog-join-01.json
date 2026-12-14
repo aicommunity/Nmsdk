@@ -1,0 +1,788 @@
+{
+  "kind": "axone_retained_main_completion_catalog_join",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "full_archive_and_numeric_audits_repeated": false,
+  "full_main_P6_catalog_accepted": false,
+  "original_native_execution_verified": false,
+  "composite_native_execution_verified": false,
+  "original_runtime_uncertainty_preserved": true,
+  "cases": [
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b128",
+      "quantities": {
+        "original_windows": 229,
+        "new_windows": 54,
+        "complete_windows": 283,
+        "original_samples": 6870229,
+        "new_samples": 1620054,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-000-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "47dbd62972e535913caf360a7c6c411469ecfb30414c26c051a8525bddb0a64c",
+          "manifest_sha256": "3855df12a8da5c007a0d9ee849362c892f2755e3afec91d2c5e4533a8ef1913d"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-000-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "8f2172532a3508348e1032d42bb07c347a6de90bd11bb55e0dfcf70b47b53e7c",
+          "manifest_sha256": "0c12d883187a9bd6cdb7ac3b0a92b1427379109c0e05d376f804d7d969f61613"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-000-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "9560182515060b467918ad399b20db9a23f99ed61e881ea493b1055638f87bce",
+          "manifest_sha256": "4ae0a2fa36afc03693b1b91df9c5629b3ee8c182437379f8280dff3af084cd30"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-000-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "54dcc6529f05d53f8a26c2bc6bf95e9f34a8e9909616e6b0767a4980c1d243b2",
+          "manifest_sha256": "5d208857300748bd8eb4d8337b6ce69499a8f97a5cbc09bf9492c3f3230da0a3"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-000-01\\result.json",
+        "bytes": 467178,
+        "sha256": "e756a2cda323beb52eaccfbdbb53cd6331faa3cc17af89caffe6de0b579d94f1"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-000-01-analysis-01\\result.json",
+        "bytes": 51150,
+        "sha256": "60fef08cc71afcc9bf560e87c618901d602af138175f09e6b00300b2038d6904"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b2048",
+      "quantities": {
+        "original_windows": 233,
+        "new_windows": 50,
+        "complete_windows": 283,
+        "original_samples": 6990233,
+        "new_samples": 1500050,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-001-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "87dfebe70ddb6eee4f391acd0a986ba2295158b35633f95643eff76fb102438f",
+          "manifest_sha256": "9505d05514fb75e5cba0f2d7611bdfc52d679a4f681d57db70b63a71ef3b0f6d"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-001-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "c9c0914775bf7f3865faec34a615f9fc920ebac18f14805bd4bad398c6c6ace2",
+          "manifest_sha256": "fd87218ef3af0e2c198d16282d32cfb57e0bd3ad9a5063cd38e7cfdc31f0a9dc"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-001-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "26ba7d5d04e44bed6bffbb5915798f7a5b13461a925b02252ab1f76997b67761",
+          "manifest_sha256": "0424138f1fbbdb07ec496aeedcca694e57a64cfa36a31de1504237d51a3064ba"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-001-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "146f9e50bafdd689fff5d1a50d175cff67e7205d7bcab829e7853583dc04b906",
+          "manifest_sha256": "2b363d847b6b173dcb6579f7aa484da616dfb8a7c9db37f1c99fce33deb65afb"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-001-01\\result.json",
+        "bytes": 474688,
+        "sha256": "f571d955ed2fc66ffc835b695be3eb549215f241249c20663ed47bf95231ed39"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-001-01-analysis-01\\result.json",
+        "bytes": 47515,
+        "sha256": "9b6739fea2c1302900568b1df3be9c6ecb5a8357a5a90b8cfaf34331c5af553f"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b512",
+      "quantities": {
+        "original_windows": 230,
+        "new_windows": 53,
+        "complete_windows": 283,
+        "original_samples": 6900230,
+        "new_samples": 1590053,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-002-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "5441939687ea4db4c53e18fcd9b92f11fc5ab5ba18fe256d9b11a441605e77c6",
+          "manifest_sha256": "63780012952b65da57b124c708646296854d56fdf0d0afd29184c83190280bff"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-002-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "b81caa57bcffb1feef6fe96947f8e6c623c7f9173b061f10f14b9a1311511e96",
+          "manifest_sha256": "e00ff1dcaeaa12d2b9684d734a2ebb40b6754a2a282bd96d1db10cbde583ba74"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-002-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "8e2b1c3622ea056f658bd00debef14bd2d87dc3fc05ae18356c4785a91fc484b",
+          "manifest_sha256": "ec17fbddfe8ed3e4003504dc04a13f0465c1379f39b167b9eedfb89f86133ebf"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-002-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "c2ed758f720d7d425ef1faef41e01ab779233ec400065650754e046f8684dcc3",
+          "manifest_sha256": "4a058083e9d8a5d73537c55114ff46955c058247bd901f9abd9231f93006141f"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-002-01\\result.json",
+        "bytes": 469054,
+        "sha256": "aa626b5e3ac958a91f4717cfa932a21a37d91ec4692d267bfdc0efd29dabe6d3"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-002-01-analysis-01\\result.json",
+        "bytes": 50242,
+        "sha256": "3c6a63f8aff0e6d076d19817333cf776fe377363c94a142e883411c56b65774b"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "quantities": {
+        "original_windows": 230,
+        "new_windows": 53,
+        "complete_windows": 283,
+        "original_samples": 6900230,
+        "new_samples": 1590053,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-003-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "902224082d876c8a37f55590e02bd6f9cc5b61dc84693d1e268fd85ff14833b7",
+          "manifest_sha256": "3dda365654ea85b1ef2db191cce22d77eba9b3d02bc10d7f5941d0d083b35252"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-003-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "d46408bba56f19276ca0a6cb51c435cf9da78acf5920d0937546812698ab54f0",
+          "manifest_sha256": "7837fac6a1ddce368ee90afdf157422fbcb7e43b98edbcc1faec3b2db9c2835d"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-003-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "3d59165c3b26645892a4e4dc59d6483220560aad4852dfef2993911ca73e76e1",
+          "manifest_sha256": "3137a4f912760128ffa07cbaffb159dae3ca1f78367bef8c839bbaeac5cc17b1"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-003-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "fe127ab9a6651331ffa848783052191ffb64eabdcbd388845046177ba024beea",
+          "manifest_sha256": "2e163158f86585650eb9d6f285e07cf874427efa5a0da94b92e5c8094277a83b"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-003-01\\result.json",
+        "bytes": 469056,
+        "sha256": "1e1024847095fa8298730778fd38a4d7211b48f83cb297446cb14d86fe88000e"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-003-01-analysis-01\\result.json",
+        "bytes": 50244,
+        "sha256": "94d189e94cb5da2d02d03b5099e35351e4d352288c07243f5f07320147697d23"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "quantities": {
+        "original_windows": 225,
+        "new_windows": 58,
+        "complete_windows": 283,
+        "original_samples": 6750225,
+        "new_samples": 1740058,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-004-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "3709a621f2f7cc714e553aa96e75c386209a64fb108b4e522dce3fe7ecd21eb6",
+          "manifest_sha256": "9020b40ba04dda153140109adfc26d424271951a0121c5cd99c787c9e0c9cee4"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-004-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "560d94e2695668fc56e9d0f004aa64920fb71da1b38816277d064b0a2c436cce",
+          "manifest_sha256": "eba77039af52c4cd1aec9fb3535fb53a40c3e551dc3beb56c732b3a3a949f6bb"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-004-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "4540e6185b1c843033c7c3115ccdbcdaf012d723a94136c0b40afdbcfb8e5351",
+          "manifest_sha256": "8d51a3b4fb7071730368fd088bdbac6dec37105f116798e2252b76c75fdd683c"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-004-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "ba1fb19949b5739179449ffe3ddd68f46b14c960dd52e7f1ce713487772a9fc8",
+          "manifest_sha256": "9574349cad0dd01d9522c75fbd5b08fe7684a2429509c05cf549620b8b98bb14"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-004-01\\result.json",
+        "bytes": 459670,
+        "sha256": "b25335aa04f6f4941087cb61a6716d4bf7a4daaa9162e106e00892d9b3b8202a"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-004-01-analysis-01\\result.json",
+        "bytes": 54791,
+        "sha256": "1544d2f6eb99a1681c28589d52786da46ab2e64df27182cc55e15cc8fbe09852"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "quantities": {
+        "original_windows": 223,
+        "new_windows": 60,
+        "complete_windows": 283,
+        "original_samples": 6690223,
+        "new_samples": 1800060,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-005-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "0fa9d9c57d941ac5271a94cf6d0a16ea1e70982f3425a5e37785bd7280c30272",
+          "manifest_sha256": "6bbd16aecf0603852c6de7d1ab6ec887127db4069eb9b440bc2d20739ba4c767"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-005-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "15af2b54b5d9fce6dc9ba70b2e61829e7de6433ffd6a8b9ba3d621f94ca97f29",
+          "manifest_sha256": "6169d176716c13666cf5e990cdf677e0dee70b39620ae133f2060065a3f62b42"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-005-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "0c46ee0858892781969ae6b6e16c9245b213ae3c06ee75b9697e977686b71541",
+          "manifest_sha256": "6f9d80c086e455a4ecb366fcd4fe96278a37fbad35ccb06b6e1da2d81506ff95"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-005-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "48a8a9128305dc4d93374683b4ee5798d3228abbceeeb9e7ee2eddf678f9e26e",
+          "manifest_sha256": "3d49458d42d5046b3c412e1293b928a07c36f8fdacb960ce95c3a6636dd28b84"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-005-01\\result.json",
+        "bytes": 455918,
+        "sha256": "e10f45f4cf8cc8bf724ba55fe2080675530caf01c486b257862aa495d4bfe792"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-005-01-analysis-01\\result.json",
+        "bytes": 56607,
+        "sha256": "7994fd19330d5e45f9d0d03c24c93e8f6885401eb4377f6fdcaabc8f67a1c86a"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "quantities": {
+        "original_windows": 229,
+        "new_windows": 54,
+        "complete_windows": 283,
+        "original_samples": 6870229,
+        "new_samples": 1620054,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-006-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "83b0473f5a3886be43145bc95fa8dbbb022e00ef2d48be86977665f610a66821",
+          "manifest_sha256": "16773abb89b4f6009c200515703297217756d75f2c18517beb6d67bbbb478460"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-006-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "00c1a8d835e26afd2b8196293dab97b28ce5907b2e91ec0670e838f12653347c",
+          "manifest_sha256": "0a8f1e77573ecd96f371222bfe38bb3ed7ca2975e870f769e7a036e28299c75b"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-006-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "66f14eee9333237a76f8d26245d7cd0c441fe0dd7ce98263e9b386e9361319f4",
+          "manifest_sha256": "53ba03c43814d5588fec9c12384780df9bc2d4abb6b30500b79976687a57aa21"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-006-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "8d9b763f98ebca43ceaf500ee8e3597065fad371ea475f70f9cd9962153d21b4",
+          "manifest_sha256": "c73e6a3f18ade27e2fdd3677d1d3a1fbe1966e67744096ecbbe105c839efc9b9"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-006-01\\result.json",
+        "bytes": 467181,
+        "sha256": "1d293e989811f5b4495f93908325d0a35c17ff481baba428cd883fb1876d9da0"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-006-01-analysis-01\\result.json",
+        "bytes": 51152,
+        "sha256": "fcd7846b363533309f62c495157ff3b5621ef167a0b16d5fab1904fc9187fdbc"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "quantities": {
+        "original_windows": 228,
+        "new_windows": 55,
+        "complete_windows": 283,
+        "original_samples": 6840228,
+        "new_samples": 1650055,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-007-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "79dbace9d9b930bce319736730cc1f99571693f2eb72a4567eb068c7259c39fc",
+          "manifest_sha256": "e4bfef036749ae99a117c9bfaa0f6e1e9f87a550fdd018a4483fd9223859f1a1"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-007-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "936d72141f0c15812cd4dbc0a5e01429742e965fee33a6e92a3b9fbc44bd771c",
+          "manifest_sha256": "bb0a20b88fe3a2f86bcf389aef20f886a74d5ed40d4415df1e45e307a5d526fa"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-007-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "9386741ed806fc5d31ae3017893cc4171ded67043d318cedf30682b222d659bb",
+          "manifest_sha256": "f3c070d036c0d9f6d0fc280fa14976e3166473702a1579ae4bfd5397955ce8e6"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-007-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "e227dbc465302762d9c7028a5f11c254f79debee02638f5ceb1fa69624ac1e7e",
+          "manifest_sha256": "30623299597290dd499da308754539cb27c75ab7b9955b67f14afa5b1d5bc23c"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-007-01\\result.json",
+        "bytes": 465300,
+        "sha256": "480dff2a92d461f3fa1f9612142452dff79e13b5561cc1131475de546fb163d9"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-007-01-analysis-01\\result.json",
+        "bytes": 52063,
+        "sha256": "0f38278aa6904d31b95ec507d9027443dd4254c0e8339bc8106c9f76ae848671"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "quantities": {
+        "original_windows": 228,
+        "new_windows": 55,
+        "complete_windows": 283,
+        "original_samples": 6840228,
+        "new_samples": 1650055,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-008-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "cc7ebeae0a45885634d799a77bdf78a1114ac51cd5503cd154c3c8c1f0310f62",
+          "manifest_sha256": "472f6bb6c983958fdd46c3a29b6b599bd8baa07c17235248d48422affe13806f"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-008-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "1775d690b98891b5328b557a5c4bca2773c0f918c71d43515e17f0edc45f4425",
+          "manifest_sha256": "df641dc3daf27f930269068cb3eed09d34c5e3bee9854ce37f05f7e239a338f8"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-008-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "d6b7acfdfd7bf202b214dbbfb4f3e62d0ac29ea5d36695bae790fc610e3d2e80",
+          "manifest_sha256": "530a8a6d867858febf2bdd7146d5a110cc91785ca507bf1c62bc552ec0598052"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-008-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "031234168d1c180264526f2a96cd36afc88561adb326ad15fbed8baccb9275ac",
+          "manifest_sha256": "9dcc178263e209964ea5649c63148bfafeb00c2f1e09e1ae94137bec6490009f"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-008-01\\result.json",
+        "bytes": 465302,
+        "sha256": "29dbaaa6c16e7492f8715f34fe13a4a0e9b79c1f2d68b24ab63fcad860187345"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-008-01-analysis-01\\result.json",
+        "bytes": 52063,
+        "sha256": "b123180ee0ee5bdf91c234b93eb5e0103f6452a23786356e8ba5d878c3396e07"
+      }
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "quantities": {
+        "original_windows": 228,
+        "new_windows": 55,
+        "complete_windows": 283,
+        "original_samples": 6840228,
+        "new_samples": 1650055,
+        "complete_samples": 8490283
+      },
+      "new_native_execution_verified": true,
+      "original_native_execution_verified": false,
+      "composite_native_execution_verified": false,
+      "classifier_accepted": false,
+      "diagnostic_evaluation": true,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.007641088494063281,
+        "upper_bound": 0.005271830003964417,
+        "target_minimum_inside": 0.005271830003964417,
+        "target_maximum_outside": 0.002414703833204246,
+        "foil_maximum_full": 0.007641088494063281
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "references": {
+        "original_native_pointer": {
+          "archive_relative": "Seals/ae-0af2f8e0-009-01/pointer.archive.json",
+          "bytes": 1066,
+          "sha256": "a7ea9b2f5ae8e0930f053bf71f0147c0c5e2181535a8be4af269ed36486c00d5",
+          "manifest_sha256": "98e8a6bffc2407a733c9fa939939efdfccdbf5a12b400fd88abbf5e6a76d40a8"
+        },
+        "partial_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-p6-225-009-01/pointer.archive.json",
+          "bytes": 795,
+          "sha256": "2adf88825f8b540eaa4be11f47f0eeb3d9e056d125c37f36fa234154bd0547b7",
+          "manifest_sha256": "a82433679ccd995f5a95e85a91c7e9678c2880f75c9a60f69de511e0cf485fb9"
+        },
+        "tail_native_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-009-01/pointer.archive.json",
+          "bytes": 1452,
+          "sha256": "089848e686ff04c8f10f1d9b6cddd66a24deb2c1299ac10e22d243332b40f488",
+          "manifest_sha256": "7e997f6edf8bbd2217949bcdce104e12cbb08ee8b1807bc85a46d8ef4b20a37c"
+        },
+        "tail_analysis_pointer": {
+          "archive_relative": "Seals/retained-main-63e99adf-009-01-analysis-01/pointer.archive.json",
+          "bytes": 823,
+          "sha256": "2806ad95b26eefeb1f0f4f10741f510cee1b616bdbff6a8f7f991e004d120b1d",
+          "manifest_sha256": "f10271251a2d285d0aa42e720a9c5e92d3ee9dcbd497e7d39c99872bfed6a473"
+        }
+      },
+      "partial_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-009-01\\result.json",
+        "bytes": 465302,
+        "sha256": "696ceef84e65ebf506997a0d2464b429ddd3b31338ed081d8b1957d9ee53fb3d"
+      },
+      "tail_analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-63e99adf-009-01-analysis-01\\result.json",
+        "bytes": 52063,
+        "sha256": "b18fff15b3acd1f0ff27f816d5bbfed8f74145fe738b380d68ce3d81e0227cd8"
+      }
+    }
+  ],
+  "totals": {
+    "original_windows": 2283,
+    "new_windows": 547,
+    "complete_windows": 2830,
+    "original_samples": 68492283,
+    "new_samples": 16410547,
+    "complete_samples": 84902830
+  },
+  "producer_root": "300e1cf6df90177f3782ea183c3d99246da85865",
+  "source_reader_producer": "bb4861e4e007a1b00aa13e10f4d4a5c122181285",
+  "owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-retained-first-owner-01\\result.json",
+    "bytes": 28430,
+    "sha256": "1569b7f6aa09d4a6187094407f59aded037c052308805c9afb82df821f62f98c"
+  }
+}

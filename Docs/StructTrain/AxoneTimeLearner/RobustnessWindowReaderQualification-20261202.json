@@ -1,0 +1,114 @@
+{
+  "kind": "axone_robustness_window_reader_qualification_receipt",
+  "schema_version": 1,
+  "root_commit": "3e54ff0da6f24770a663c1b7a5797a4113b67039",
+  "module_commits": {
+    "Bin": "6121534f2dac85973d2df40446c5c31e59092af4",
+    "Libraries/Nmsdk-PulseLib": "579d82af09294db793fcef2242e5ba49b6d41546",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "analysis_complete": true,
+  "unit_tests_passed": 26,
+  "unit_tests_skipped": 0,
+  "historical_regression": {
+    "unique_historical_windows": 2,
+    "unique_historical_samples": 60002,
+    "reader_passes": 4,
+    "windows": [
+      {
+        "id": "cal0",
+        "source_raw_sha256": "bad5c9c80aadff84a708981c012bb5136408b7a7775ac16f3e22fe5edc209c96",
+        "source_record": {
+          "encoding": "qt-qcompress-zlib-v1",
+          "path": "cal0.csv.zlib",
+          "raw_bytes": 5198123,
+          "raw_sha256": "bad5c9c80aadff84a708981c012bb5136408b7a7775ac16f3e22fe5edc209c96",
+          "stored_bytes": 210066,
+          "stored_sha256": "9d2157d107e184f0257e908246c55e4aa82b8f76f2f303dd141d65df164912b6"
+        },
+        "derived_record": {
+          "path": "trace.csv.qcf",
+          "encoding": "qt-qcompress-frames-v1",
+          "frame_raw_limit": 65536,
+          "frame_count": 80,
+          "raw_bytes": 5198123,
+          "raw_sha256": "bad5c9c80aadff84a708981c012bb5136408b7a7775ac16f3e22fe5edc209c96",
+          "stored_bytes": 219018,
+          "stored_sha256": "c5ae76f909c1be5764c17b1d041ad28448ac2921f98273485755157448ec4d6f"
+        },
+        "clock_origin_tick": 0,
+        "unique_samples": 30001,
+        "source_events": 4,
+        "observations_equal_before_and_after_framing": true,
+        "fixture_lock_is_not_P6_classifier_admission": true
+      },
+      {
+        "id": "cal1",
+        "source_raw_sha256": "d3c90630123735e15e9247e431fc250f8f3558f6d7b33bd80fee94143120f105",
+        "source_record": {
+          "encoding": "qt-qcompress-zlib-v1",
+          "path": "cal1.csv.zlib",
+          "raw_bytes": 5167202,
+          "raw_sha256": "d3c90630123735e15e9247e431fc250f8f3558f6d7b33bd80fee94143120f105",
+          "stored_bytes": 216376,
+          "stored_sha256": "7f40f35626a3beece02faf20e9074519607165bfad40ba0566793355d1080e57"
+        },
+        "derived_record": {
+          "path": "trace.csv.qcf",
+          "encoding": "qt-qcompress-frames-v1",
+          "frame_raw_limit": 65536,
+          "frame_count": 79,
+          "raw_bytes": 5167202,
+          "raw_sha256": "d3c90630123735e15e9247e431fc250f8f3558f6d7b33bd80fee94143120f105",
+          "stored_bytes": 223224,
+          "stored_sha256": "7f76ac0e39e4b1db5a013297729607ad9e1ee77d4f6db243f36bab719649a98c"
+        },
+        "clock_origin_tick": 30001,
+        "unique_samples": 30001,
+        "source_events": 4,
+        "observations_equal_before_and_after_framing": true,
+        "fixture_lock_is_not_P6_classifier_admission": true
+      }
+    ],
+    "historical_Native_checks_passed": false,
+    "failed_native_accepted": false,
+    "classification_evaluated": false,
+    "new_model_calls": 0
+  },
+  "protocol_sha256": "de0a48692f0036e69153076171beebe462f6e5f710766129946a189e36982d40",
+  "models_executed": false,
+  "actual_P7_windows_executed": 0,
+  "actual_parent_bindings_created": 0,
+  "native_process_and_parent_admission_by_this_component": false,
+  "service_jobs": [
+    {
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "all_processes_closed": true,
+      "descendants_terminated": false,
+      "wall_seconds": 15.893436899990775
+    },
+    {
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "all_processes_closed": true,
+      "descendants_terminated": false,
+      "wall_seconds": 7.626020900032017
+    }
+  ],
+  "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\robustness-window-reader-3e54ff0d-source-01\\pointer.archive.json",
+  "pointer_sha256": "ef36aa358a8eaccf440771f664b877314bf2cb1dbe2618e017f69605955a965b",
+  "manifest_sha256": "b39dc1fc38d75dbb6116fd658dd142dd44c03e18596c2325c5fa044a1814ef82",
+  "file_count": 861,
+  "total_bytes": 7483553,
+  "status": {
+    "role": "analysis",
+    "analysis_complete": true,
+    "process_closure": "not_captured_for_auxiliary_analysis_process",
+    "scientific_verdict": null
+  },
+  "readback_verified": true,
+  "observed_utc": "2026-12-02T03:59:49.379545+00:00"
+}

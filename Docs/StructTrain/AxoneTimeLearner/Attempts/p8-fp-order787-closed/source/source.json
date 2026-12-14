@@ -1,0 +1,62 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/fp-ranks787.json",
+  "files": [
+    {
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 13683,
+      "sha256": "d1e864b52d05afc8e97c5a2208a1a196dcf2a34a3081b5557d5e739a0fa5e2e5",
+      "name": "fp-ranks787.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer787/fp-ranks787.py"
+    },
+    {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 57825,
+      "sha256": "ce1f39f3427580d4b87a54133d2cb3edbac8261da7f281945232e775b0c505f0",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 26069,
+      "sha256": "793ede0da60c9d497d9e7046c08a4011211b3e838eaa8dfead6fd41b83e79383",
+      "finite_named_files": 3,
+      "descendant_trees": 11,
+      "objects": 16,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "bin_commit": "24b48ca1fe77d98eb658b6f3f3f6d1fa6378c4b4",
+  "entry_record": {
+    "bytes": 13683,
+    "path": "C:\\Projects\\nmsdk-axone-control\\fp-ranks787.py",
+    "sha256": "d1e864b52d05afc8e97c5a2208a1a196dcf2a34a3081b5557d5e739a0fa5e2e5"
+  },
+  "root_commit": "5fe9096bd95a6ff16dd0d513533f32247937c349",
+  "kind": "axone_P8_peer787_source",
+  "schema_version": 1
+}

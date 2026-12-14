@@ -1,0 +1,44 @@
+test_actual_Ns (test_shared_m4_observation.ArchiveFaults.test_actual_Ns) ... ok
+test_declared_bank_cannot_replace_actual_Rs (test_shared_m4_observation.ArchiveFaults.test_declared_bank_cannot_replace_actual_Rs) ... ok
+test_missing_receiver_is_not_silently_excluded (test_shared_m4_observation.ArchiveFaults.test_missing_receiver_is_not_silently_excluded) ... ok
+test_receiving_Ns_Rs_and_threshold_read_from_archive (test_shared_m4_observation.ArchiveFaults.test_receiving_Ns_Rs_and_threshold_read_from_archive) ... ok
+test_training_attestation_not_imported_from_passive_graph (test_shared_m4_observation.ArchiveFaults.test_training_attestation_not_imported_from_passive_graph) ... ok
+test_changed_native_history (test_shared_m4_observation.ObservationFaults.test_changed_native_history) ... ok
+test_changed_tree_even_with_valid_resigned_identity (test_shared_m4_observation.ObservationFaults.test_changed_tree_even_with_valid_resigned_identity) ... ok
+test_complete_joint_and_native_documents (test_shared_m4_observation.ObservationFaults.test_complete_joint_and_native_documents) ... ok
+test_float_slack_does_not_become_a_sync_tolerance (test_shared_m4_observation.ObservationFaults.test_float_slack_does_not_become_a_sync_tolerance) ... ok
+test_foil_spike_outside_response_window_still_fails (test_shared_m4_observation.ObservationFaults.test_foil_spike_outside_response_window_still_fails) ... ok
+test_forged_event_count (test_shared_m4_observation.ObservationFaults.test_forged_event_count) ... ok
+test_label_not_allowed_to_choose_its_own_target (test_shared_m4_observation.ObservationFaults.test_label_not_allowed_to_choose_its_own_target) ... ok
+test_model_hash_bound_to_tree_and_receiver (test_shared_m4_observation.ObservationFaults.test_model_hash_bound_to_tree_and_receiver) ... ok
+test_numeric_schema_not_boolean (test_shared_m4_observation.ObservationFaults.test_numeric_schema_not_boolean) ... ok
+test_reported_terminal_loss_matches_raw_negative (test_shared_m4_observation.ObservationFaults.test_reported_terminal_loss_matches_raw_negative) ... ok
+test_silent_target_is_a_negative_outcome (test_shared_m4_observation.ObservationFaults.test_silent_target_is_a_negative_outcome) ... ok
+test_target_with_early_spike_and_hit_is_not_correct (test_shared_m4_observation.ObservationFaults.test_target_with_early_spike_and_hit_is_not_correct) ... ok
+test_wrong_threshold_measurement_path (test_shared_m4_observation.ObservationFaults.test_wrong_threshold_measurement_path) ... ok
+test_change_to_baseline_policy (test_shared_m4_observation.ProposalFaults.test_change_to_baseline_policy) ... ok
+test_changed_delay_target_path (test_shared_m4_observation.ProposalFaults.test_changed_delay_target_path) ... ok
+test_extra_non_delay_change_even_with_resigned_identity (test_shared_m4_observation.ProposalFaults.test_extra_non_delay_change_even_with_resigned_identity) ... ok
+test_proposal_and_candidate_readback_disagree (test_shared_m4_observation.ProposalFaults.test_proposal_and_candidate_readback_disagree) ... ok
+test_relative_tick_proposal (test_shared_m4_observation.ProposalFaults.test_relative_tick_proposal) ... ok
+test_uniform_does_not_replace_relative_move (test_shared_m4_observation.ProposalFaults.test_uniform_does_not_replace_relative_move) ... ok
+test_uniform_negative_tick_control (test_shared_m4_observation.ProposalFaults.test_uniform_negative_tick_control) ... ok
+test_actual_packet_not_replaced_by_declared_packet (test_shared_m4_observation.StreamFaults.test_actual_packet_not_replaced_by_declared_packet) ... ok
+test_changed_clock (test_shared_m4_observation.StreamFaults.test_changed_clock) ... ok
+test_csv_and_tsv_ordinals_not_interchangeable (test_shared_m4_observation.StreamFaults.test_csv_and_tsv_ordinals_not_interchangeable) ... ok
+test_duplicate_header (test_shared_m4_observation.StreamFaults.test_duplicate_header) ... ok
+test_extra_sample (test_shared_m4_observation.StreamFaults.test_extra_sample) ... ok
+test_fresh_csv_uses_its_own_zero_based_header (test_shared_m4_observation.StreamFaults.test_fresh_csv_uses_its_own_zero_based_header) ... ok
+test_future_native_spike (test_shared_m4_observation.StreamFaults.test_future_native_spike) ... ok
+test_missing_last_sample_is_not_zero_spikes (test_shared_m4_observation.StreamFaults.test_missing_last_sample_is_not_zero_spikes) ... ok
+test_native_rolling_histories_are_fully_accumulated (test_shared_m4_observation.StreamFaults.test_native_rolling_histories_are_fully_accumulated) ... ok
+test_nonfinite_potential (test_shared_m4_observation.StreamFaults.test_nonfinite_potential) ... ok
+test_repeated_history_timestamp (test_shared_m4_observation.StreamFaults.test_repeated_history_timestamp) ... ok
+test_same_source_history_for_every_receiver (test_shared_m4_observation.StreamFaults.test_same_source_history_for_every_receiver) ... ok
+test_terminal_loss_is_a_retained_physical_outcome (test_shared_m4_observation.StreamFaults.test_terminal_loss_is_a_retained_physical_outcome) ... ok
+test_tick_gap (test_shared_m4_observation.StreamFaults.test_tick_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.046s
+
+OK

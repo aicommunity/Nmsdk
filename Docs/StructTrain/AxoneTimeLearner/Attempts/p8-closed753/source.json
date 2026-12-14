@@ -1,0 +1,86 @@
+{
+  "kind": "axone_P8_peer753_source",
+  "schema_version": 1,
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 69830,
+      "sha256": "dba942c0e0b31fbec36fa1e5d7194ff11527384b7fac549a137d7aa212978eb2",
+      "finite_named_files": 8,
+      "descendant_trees": 5,
+      "objects": 15,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 27931,
+      "sha256": "b6fad6b837e2dce9a9e24a35db9691319cafa071b36ad4bf7135badcb2dece29",
+      "finite_named_files": 5,
+      "descendant_trees": 13,
+      "objects": 20,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "e44d18dc5c5e8b770851c6ebf3fe768374286665",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "prepare-leaf-replay753.py",
+      "bytes": 9000,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer753/prepare-leaf-replay753.py",
+      "sha256": "ac3c1a6fdbb977ffc914da2f8ac2a88cb613a06896a29cbeccf28f3213689e10"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "name": "p8_peer_closed_transport.py",
+      "bytes": 6800,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    {
+      "name": "p8_cohort_independent_reading.py",
+      "bytes": 12124,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_independent_reading.py",
+      "sha256": "0fb1dc3611d1734e95d48ca555d61ccf7fe91ba789fed4f96aa1908fce0912fb"
+    },
+    {
+      "name": "p8_cohort_case_archive.py",
+      "bytes": 18778,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_case_archive.py",
+      "sha256": "1487fab9a698eafe2cf9ef251d19c537393c237b51cf1c510ec990f73e9d28de"
+    },
+    {
+      "name": "p8_conduction_passive_reading.py",
+      "bytes": 8033,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_conduction_passive_reading.py",
+      "sha256": "2c7a1bad45805141957d2c415686bbe0601a8631ea9dbe179a27a1953a30cc9d"
+    }
+  ],
+  "bin_commit": "5f850accd90199bd9288763d41439d8aa76d3367",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/prepare-leaf-replay753.json",
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-leaf-replay753.py",
+    "bytes": 9000,
+    "sha256": "ac3c1a6fdbb977ffc914da2f8ac2a88cb613a06896a29cbeccf28f3213689e10"
+  }
+}

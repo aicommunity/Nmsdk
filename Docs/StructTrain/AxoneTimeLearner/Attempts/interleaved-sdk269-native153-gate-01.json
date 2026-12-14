@@ -1,0 +1,23 @@
+{
+  "kind": "axone_server15_native_gate",
+  "schema_version": 1,
+  "source_commit": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+  "partition": "all",
+  "selected_test_id": null,
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "scientific_verdict": null,
+  "complete": true,
+  "native_checks_passed": false,
+  "expected_cases": 153,
+  "gate": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "timeout",
+    "validity": "incomplete_test_observation",
+    "assertion_status": "not_assessed",
+    "reason": "windows_native_gate_closure_or_capture_missing",
+    "inventory": null,
+    "scientific_verdict": null
+  },
+  "runtime_fingerprint": "73f87d1da8f28e7e5c26913a83d9da9fbc969e714b6afefb54747c9d6a5df1c4"
+}

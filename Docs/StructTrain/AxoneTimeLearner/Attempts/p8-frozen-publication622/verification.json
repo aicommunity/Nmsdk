@@ -1,0 +1,79 @@
+{
+  "Native_executed": false,
+  "archive_published": false,
+  "cases": [
+    {
+      "actual_claim_scope_verified": true,
+      "attempt_id": "p8-evaluation613-n15-span50-r01-seq-01",
+      "claim_faults_rejected": [
+        "TrainCal_kind",
+        "source_root",
+        "owner_PID",
+        "owned_budget",
+        "Train",
+        "Cal",
+        "parent_inputs",
+        "gate_bytes",
+        "aggregate"
+      ],
+      "original_static_files_verified": 12,
+      "scientific_data_read": false,
+      "unpublished_origin_rejected": true
+    }
+  ],
+  "complete": true,
+  "critical_source_records": {
+    "bounded_windows_job_membership.py": {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    "p8_cohort_case_archive.py": {
+      "bytes": 18778,
+      "sha256": "1487fab9a698eafe2cf9ef251d19c537393c237b51cf1c510ec990f73e9d28de"
+    },
+    "p8_cohort_case_publication.py": {
+      "bytes": 10582,
+      "sha256": "8b43ad6afde1a4e5705dd534028477779f2feacfacc9069323c4222ef98464ad"
+    },
+    "p8_frozen_evaluation_archive.py": {
+      "bytes": 17028,
+      "sha256": "ad163f9bbc08613af23f280e7177199bac77662c5976b5bcbc2fb174144942c1"
+    },
+    "p8_frozen_evaluation_publication.py": {
+      "bytes": 1609,
+      "sha256": "abd027293d20763193a79757b34ba7ea6a6081f7c5d072b5ab240be351b6c5f7"
+    },
+    "p8_peer_closed_transport.py": {
+      "bytes": 6800,
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    "p8_peer_control_support.py": {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    "p8_private_claim_ownership.py": {
+      "bytes": 3675,
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be"
+    }
+  },
+  "finished": true,
+  "models_executed": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "original_Git_source_files_verified": 14,
+  "permanent_realm_refusal_controls": [
+    {
+      "archive_created": false,
+      "missing_permanent_claim_rejected": true,
+      "realm": "P8PrivateTrainCal"
+    },
+    {
+      "archive_created": false,
+      "missing_permanent_claim_rejected": true,
+      "realm": "P8PostCalEvaluation"
+    }
+  ],
+  "producer_bin": "52815c225188fe70819b596e99625b12019c9f90",
+  "producer_root": "462be415298a81def70ee1f2abba7ea1610d5951",
+  "whole_archive_path_qualified": false
+}

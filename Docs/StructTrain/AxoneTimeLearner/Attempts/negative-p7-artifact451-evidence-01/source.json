@@ -1,0 +1,89 @@
+{
+  "kind": "axone_retained_full_P7_codegen_recovery_source",
+  "schema_version": 1,
+  "root_commit": "4273b65783ef26ee1ac1de65ea83e5d20747597c",
+  "bin_commit": "89a4dcb449a13dca602695937aaec5b0673e06ba",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-codegen451/admit-retained-codegen451.py",
+  "entry_record": {
+    "sha256": "d70b72a5b290713afe56c352ce267db69557c8992da34b2956256beb4157a0e9",
+    "bytes": 21441
+  },
+  "files": [
+    {
+      "name": "admit-retained-codegen451.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-codegen451/admit-retained-codegen451.py",
+      "bytes": 21441,
+      "sha256": "d70b72a5b290713afe56c352ce267db69557c8992da34b2956256beb4157a0e9"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 31933,
+      "sha256": "fe8268c65c2ce384242331bc546881b3d6b078c86b9664809f091cdda71f4efc"
+    },
+    {
+      "name": "full_bound_p7_artifacts.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_artifacts.py",
+      "bytes": 10193,
+      "sha256": "0e5f1d82519b54d613545aac5aaa3be783ce90c3ccc3a9e465962c44b2d2f5e8"
+    },
+    {
+      "name": "full_bound_p7_codegen_recovery.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_codegen_recovery.py",
+      "bytes": 5369,
+      "sha256": "650c4b5009805927c3e1a5088b92ae8b18d4d4d38ab211bc9d95cdcf8e197b9f"
+    },
+    {
+      "name": "full_bound_p7_repaired_artifacts.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_repaired_artifacts.py",
+      "bytes": 9370,
+      "sha256": "0c50b9a500fd6c8f25cec76f868e9ce8e8660353c1c0373780b7d487302ef6b7"
+    },
+    {
+      "name": "test_full_bound_p7_codegen_recovery.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_full_bound_p7_codegen_recovery.py",
+      "bytes": 4690,
+      "sha256": "5e7fec1bb606f4a644df754f1fb732ec6d1f98501d9d40573585b4f8b903e710"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "qualification-root.pack",
+      "repository_path": "",
+      "bytes": 60854,
+      "sha256": "3b413845411545e8e3b21d69a995d844860293140372e86f9c54cc1e5b52f33a",
+      "finite_named_files": 7,
+      "descendant_trees": 5,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualification-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22870,
+      "sha256": "940fc98de022130bc77c9b2fee541b8ac46fe4a2e73a38a23e2a9ca66f9204b2",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-retained-codegen-artifact-recovery-v1.json",
+  "policy_record": {
+    "sha256": "df4471c0f4096d848f3f4477b4ecf8adaf2884b78ab233032e517bf44bc5d121",
+    "bytes": 11434
+  },
+  "packet_verification": {
+    "bytes": 1582,
+    "name": "isolated-packet-verification.json",
+    "sha256": "1e9d360213e7aa7c4febb16fa74b57f8a50cf004d946c138c3fdf192a7c8e817"
+  }
+}

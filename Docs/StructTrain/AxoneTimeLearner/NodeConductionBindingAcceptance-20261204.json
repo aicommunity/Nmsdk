@@ -1,0 +1,60 @@
+{
+  "preparation": {
+    "kind": "axone_node_conduction_binding_preparation",
+    "schema_version": 1,
+    "producer_root": "8c06ddfea3aff297772266bbd72e8559fee19332",
+    "compiled_root_commit": "2afbe2145151b9f11f9a93649ec1d3a34cb1ae77",
+    "source_tests": 7,
+    "source_test_failures": 0,
+    "source_test_errors": 0,
+    "files": 516,
+    "conditions": 468,
+    "groups": 47,
+    "models_executed": false,
+    "primary_claims_acquired": 0,
+    "runtime_execution_allowed": false,
+    "new_cpp_metadata_executions": 0,
+    "index": {
+      "bytes": 179149,
+      "sha256": "fc3b1f4d93abd4b6f89f0806bac78eb3b2c9cddbd578f5d0cc7b5a9ca04e86fa"
+    },
+    "generator": {
+      "bytes": 9791,
+      "sha256": "ab54c2e1a92800805b795ff04eb89a6673a95e97eb0088f4a1955fc6818fce13"
+    },
+    "auxiliary_archive_adapter": {
+      "bytes": 22041,
+      "sha256": "a331f78df1dbc748bdccadffa5f0ad442ec607905c648c16f84ce2e82fbb04d8"
+    },
+    "sdk_unchanged": true,
+    "source_tests_passed": true
+  },
+  "owned_job": {
+    "job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-ecc3fb03-ae3c-40dd-9ace-35c4841936d6",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134408869009667189",
+        "exit_filetime": "134408869169518195",
+        "kernel_time_100ns": "9218750",
+        "user_time_100ns": "10156250"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 16.420409499900416
+    },
+    "source_export_unchanged": true
+  }
+}

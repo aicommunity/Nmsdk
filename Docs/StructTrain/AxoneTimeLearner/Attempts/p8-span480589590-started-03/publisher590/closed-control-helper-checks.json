@@ -1,0 +1,82 @@
+{
+  "Native_replayed": false,
+  "actual_checks": 10,
+  "complete": true,
+  "models_executed": false,
+  "negative_claim_controls": [
+    {
+      "field": "pid",
+      "reason": "p8_peer_closed_transport_claim_original_kernel_identity_and_named_Job_membership",
+      "rejected": true
+    },
+    {
+      "field": "creation",
+      "reason": "p8_peer_closed_transport_claim_original_kernel_identity_and_named_Job_membership",
+      "rejected": true
+    },
+    {
+      "field": "membership",
+      "reason": "p8_peer_closed_transport_claim_original_kernel_identity_and_named_Job_membership",
+      "rejected": true
+    },
+    {
+      "field": "gate_bytes",
+      "reason": "p8_peer_closed_transport_claim_bound_original_request_identity_and_gate",
+      "rejected": true
+    }
+  ],
+  "negative_controls": [
+    {
+      "field": "pid",
+      "reason": "p8_peer_closed_transport_actual_closed_bound_actor",
+      "rejected": true
+    },
+    {
+      "field": "creation",
+      "reason": "p8_peer_closed_transport_actual_closed_bound_actor",
+      "rejected": true
+    },
+    {
+      "field": "wall",
+      "reason": "p8_peer_closed_transport_exact_request_budget",
+      "rejected": true
+    }
+  ],
+  "original_first_claim": {
+    "bytes": 4876,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer589-minipc-01\\first-native-claim.json",
+    "sha256": "84f18c1651471c18d523dc32a60a9748e2bb574cefcaa2b69624ca1242019ee5"
+  },
+  "positive_actors": [
+    {
+      "closed": {
+        "bytes": 813,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\owned-job\\result.json",
+        "sha256": "d553f0b8f8d7010ea43c42144f4947c63f4bf036fa5bc92344f020eaa8b3aa11"
+      },
+      "identity": {
+        "creation_filetime": "134414569776141774",
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "job_name": "Local\\AxoneWorker-5a947d4c-a4fe-4b2b-abe7-aeeb4c7b49c5",
+        "pid": 5648,
+        "suspended_until_limits_applied": true
+      }
+    },
+    {
+      "closed": {
+        "bytes": 1139,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\native-gate\\process\\result.json",
+        "sha256": "e209d1732f3c0b403930a074a7e9afc2f83d0c05c8c948008df03186ba696648"
+      },
+      "identity": {
+        "creation_filetime": "134414569909131519",
+        "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer584-minipc-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+        "job_name": "Local\\TimeLearner-037a572a-4441-4403-a6ef-fb0e9486a7cf",
+        "pid": 3920,
+        "runtime_fingerprint": "cb47f8bd8284d0caa4bdee910d8376e772e2faf8ed5ce9516aad489bd052c439",
+        "suspended_until_limits_applied": true
+      }
+    }
+  ],
+  "positive_claim_checks": 1
+}

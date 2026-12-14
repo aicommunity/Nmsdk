@@ -1,0 +1,41 @@
+{
+  "root_commit": "30955751eb776d311e0eb47e10a3d396f3a264cc",
+  "pulse_commit": "0f4278a9ff51bb5abd0a9a156aa8254fce7f2957",
+  "bin_commit": "7a63b99ca4e2697505b6890c9ca672468d01afd1",
+  "packs": [
+    {
+      "name": "274-root-02.pack",
+      "bytes": 74802,
+      "sha256": "c891499ddb268e12d592b70f1f7ac52d0d5fe0646bf0cb9c53c585ab0a60d885",
+      "repository_path": ""
+    },
+    {
+      "name": "274-pulse-02.pack",
+      "bytes": 17328,
+      "sha256": "8b240e85258028a52218b3f0e8af4f9fd6aafc05ef30bd9f37f5d72a5d9e3993",
+      "repository_path": "Libraries/Nmsdk-PulseLib"
+    },
+    {
+      "name": "274-bin-02.pack",
+      "bytes": 15676,
+      "sha256": "a706ba23c95af26214f47a962541cf58e11497538dce510af3ea43691503d932",
+      "repository_path": "Bin"
+    }
+  ],
+  "files": [
+    {
+      "sha256": "1b2dd1130280e25d289d87f89d9fe141777275f55cacbf4b21b03a3c69234bab",
+      "bytes": 10056,
+      "name": "qualify-shared-training274-02.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/qualify-shared-training274-02.py"
+    },
+    {
+      "sha256": "e9904ae9b8b87396f019c3b8c06ff2a2c499c5855584808d8f324c440d6e0cc6",
+      "bytes": 7179,
+      "name": "compile-shared-training274-02.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/shared-training-274/compile-shared-training274-02.py"
+    }
+  ],
+  "source_namespace_files": 613,
+  "protocol_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-shared-training-source-v2.json"
+}

@@ -1,0 +1,66 @@
+Note: Google Test filter = AxoneArborEvaluationDesign.KeepsOwnTargetAndCommonFoilsForEveryRoster:AxoneArborEvaluationDesign.ExcludesAnotherRecipientsPositiveFromPrimaryTest:AxoneArborEvaluationDesign.HistoricalReadoutKeepsGlobalOrderAndItsSeparateRole:AxoneArborEvaluationDesign.ColdReplayProjectsOnlyTheReplayedTarget:AxoneArborEvaluationDesign.RejectsMissingExternalExportFingerprint:AxoneArborEvaluationDesign.RejectsUnknownPhase:AxoneArborEvaluationDesign.RejectsRenamedCalibrationFoilByItsActualPacket:AxoneArborEvaluationDesign.RejectsDuplicatePhysicalTicks:AxoneArborEvaluationDesign.RejectsIncompletePacket:AxoneArborEvaluationDesign.RejectsAnUnusedAssignedTarget:AxoneArborEvaluationDesign.RejectsChangedGlobalTestOrder:AxoneArborEvaluationDesign.RejectsMissingDurableStore:AxoneArborEvaluationDesign.RejectsMissingIndependentRequestDeclaration:AxoneArborEvaluationDesign.RejectsMissingDenseTerminalSink:AxoneArborEvaluationDesign.RejectsSeveralColdWindowsUnderOneImport:AxoneArborEvaluationDesign.RejectsPresentationNotFromTheIndependentDesign:AxoneArborEvaluationDesign.RejectsNonfiniteFrozenThreshold:AxoneArborEvaluationDesign.RejectsAnUnfinishedCalibrationAsTerminalEvidence:AxoneArborIndependentEvaluationCheck.TwoRecipientsCaptureFullPacketsWithoutThresholdEdits:AxoneArborIndependentEvaluationCheck.SixteenRecipientsShareOneCalculationPerTick:AxoneArborIndependentEvaluationCheck.RejectsForeignFrozenReceiverBeforeCalculation:AxoneArborIndependentEvaluationCheck.RejectsThresholdMutationBetweenWindows:AxoneArborIndependentEvaluationCheck.RequiresWholeRootResetAfterQueue:AxoneArborIndependentEvaluationCheck.PersistsPartialWindowWithoutAdvancingThePhase:AxoneArborIndependentEvaluationCheck.RejectsSwappedSourcePacketBeforeCapture:AxoneArborIndependentEvaluationCheck.RejectsChangedGeneratorAmplitude:AxoneArborIndependentEvaluationCheck.ColdImportUsesNewBindingsAndTheSameFrozenImages
+[==========] Running 27 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 18 tests from AxoneArborEvaluationDesign
+[ RUN      ] AxoneArborEvaluationDesign.KeepsOwnTargetAndCommonFoilsForEveryRoster
+[       OK ] AxoneArborEvaluationDesign.KeepsOwnTargetAndCommonFoilsForEveryRoster (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.ExcludesAnotherRecipientsPositiveFromPrimaryTest
+[       OK ] AxoneArborEvaluationDesign.ExcludesAnotherRecipientsPositiveFromPrimaryTest (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.HistoricalReadoutKeepsGlobalOrderAndItsSeparateRole
+[       OK ] AxoneArborEvaluationDesign.HistoricalReadoutKeepsGlobalOrderAndItsSeparateRole (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.ColdReplayProjectsOnlyTheReplayedTarget
+[       OK ] AxoneArborEvaluationDesign.ColdReplayProjectsOnlyTheReplayedTarget (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsMissingExternalExportFingerprint
+[       OK ] AxoneArborEvaluationDesign.RejectsMissingExternalExportFingerprint (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsUnknownPhase
+[       OK ] AxoneArborEvaluationDesign.RejectsUnknownPhase (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsRenamedCalibrationFoilByItsActualPacket
+[       OK ] AxoneArborEvaluationDesign.RejectsRenamedCalibrationFoilByItsActualPacket (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsDuplicatePhysicalTicks
+[       OK ] AxoneArborEvaluationDesign.RejectsDuplicatePhysicalTicks (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsIncompletePacket
+[       OK ] AxoneArborEvaluationDesign.RejectsIncompletePacket (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsAnUnusedAssignedTarget
+[       OK ] AxoneArborEvaluationDesign.RejectsAnUnusedAssignedTarget (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsChangedGlobalTestOrder
+[       OK ] AxoneArborEvaluationDesign.RejectsChangedGlobalTestOrder (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsMissingDurableStore
+[       OK ] AxoneArborEvaluationDesign.RejectsMissingDurableStore (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsMissingIndependentRequestDeclaration
+[       OK ] AxoneArborEvaluationDesign.RejectsMissingIndependentRequestDeclaration (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsMissingDenseTerminalSink
+[       OK ] AxoneArborEvaluationDesign.RejectsMissingDenseTerminalSink (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsSeveralColdWindowsUnderOneImport
+[       OK ] AxoneArborEvaluationDesign.RejectsSeveralColdWindowsUnderOneImport (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsPresentationNotFromTheIndependentDesign
+[       OK ] AxoneArborEvaluationDesign.RejectsPresentationNotFromTheIndependentDesign (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsNonfiniteFrozenThreshold
+[       OK ] AxoneArborEvaluationDesign.RejectsNonfiniteFrozenThreshold (0 ms)
+[ RUN      ] AxoneArborEvaluationDesign.RejectsAnUnfinishedCalibrationAsTerminalEvidence
+[       OK ] AxoneArborEvaluationDesign.RejectsAnUnfinishedCalibrationAsTerminalEvidence (0 ms)
+[----------] 18 tests from AxoneArborEvaluationDesign (0 ms total)
+
+[----------] 9 tests from AxoneArborIndependentEvaluationCheck
+[ RUN      ] AxoneArborIndependentEvaluationCheck.TwoRecipientsCaptureFullPacketsWithoutThresholdEdits
+[       OK ] AxoneArborIndependentEvaluationCheck.TwoRecipientsCaptureFullPacketsWithoutThresholdEdits (18135 ms)
+[ RUN      ] AxoneArborIndependentEvaluationCheck.SixteenRecipientsShareOneCalculationPerTick
+[       OK ] AxoneArborIndependentEvaluationCheck.SixteenRecipientsShareOneCalculationPerTick (81092 ms)
+[ RUN      ] AxoneArborIndependentEvaluationCheck.RejectsForeignFrozenReceiverBeforeCalculation
+[       OK ] AxoneArborIndependentEvaluationCheck.RejectsForeignFrozenReceiverBeforeCalculation (205 ms)
+[ RUN      ] AxoneArborIndependentEvaluationCheck.RejectsThresholdMutationBetweenWindows
+[       OK ] AxoneArborIndependentEvaluationCheck.RejectsThresholdMutationBetweenWindows (5524 ms)
+[ RUN      ] AxoneArborIndependentEvaluationCheck.RequiresWholeRootResetAfterQueue
+[       OK ] AxoneArborIndependentEvaluationCheck.RequiresWholeRootResetAfterQueue (350 ms)
+[ RUN      ] AxoneArborIndependentEvaluationCheck.PersistsPartialWindowWithoutAdvancingThePhase
+[       OK ] AxoneArborIndependentEvaluationCheck.PersistsPartialWindowWithoutAdvancingThePhase (673 ms)
+[ RUN      ] AxoneArborIndependentEvaluationCheck.RejectsSwappedSourcePacketBeforeCapture
+[       OK ] AxoneArborIndependentEvaluationCheck.RejectsSwappedSourcePacketBeforeCapture (406 ms)
+[ RUN      ] AxoneArborIndependentEvaluationCheck.RejectsChangedGeneratorAmplitude
+[       OK ] AxoneArborIndependentEvaluationCheck.RejectsChangedGeneratorAmplitude (230 ms)
+[ RUN      ] AxoneArborIndependentEvaluationCheck.ColdImportUsesNewBindingsAndTheSameFrozenImages
+[       OK ] AxoneArborIndependentEvaluationCheck.ColdImportUsesNewBindingsAndTheSameFrozenImages (6961 ms)
+[----------] 9 tests from AxoneArborIndependentEvaluationCheck (113579 ms total)
+
+[----------] Global test environment tear-down
+[==========] 27 tests from 2 test suites ran. (113581 ms total)
+[  PASSED  ] 27 tests.

@@ -1,0 +1,70 @@
+{
+  "actual_parent_archive": null,
+  "attempt_id": "p8-traincal541-n14-span50-r01-seq-01",
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21748417336,
+      "reserved_bytes": 17179869184
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-traincal541-n14-span50-r01-seq-01",
+      "case_id": "p8s_span50_r01_same_o7_uniform_managed_seq",
+      "created_utc_unix": 1796944464.7285516,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "44f9465308fa4badadcde3620a4cf56c",
+      "owner_pid_at_reservation": 6664,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "c7c05818-bcec-49d8-9700-2a4531dfb3d2",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 774,
+      "sha256": "a7bd268d48dad34979d3fdeb29793483ca34c38e768e41a76025c2245eb291a6"
+    }
+  },
+  "case_id": "p8s_span50_r01_same_o7_uniform_managed_seq",
+  "central540_admission": {
+    "bytes": 4456,
+    "path": "Y:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-span50-peer540-admission-01\\peer-admission.json",
+    "sha256": "d9ed218da4549401a08a2dee99e015f8cd4f9ef009ab5eeef9472dc797a0e98c"
+  },
+  "data_inputs": [
+    {
+      "bytes": 39809,
+      "name": "P8_private_train_cal_case",
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\inputs\\runtime-case.json",
+      "sha256": "7304a3e32e983b3bf4a8783614b9dfa5eceb2319c33340854df0fa07517596c2"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\inputs\\receiver-reference.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    }
+  ],
+  "exact_Git_configuration": {
+    "bytes": 39809,
+    "sha256": "7304a3e32e983b3bf4a8783614b9dfa5eceb2319c33340854df0fa07517596c2"
+  },
+  "execution_node": "RYZEN7-5825U",
+  "full_P8_accepted": false,
+  "independent_Test_available_to_training": false,
+  "kind": "axone_P8_private_TrainCal_first_physical_claim",
+  "physical_execution_sha256": "88446329c280f6cb0e7c41889cef9b824184d49ebcf36f1be1851d7a524b1591",
+  "producer_bin": "bb4ca727284137eba8542b97131de988a144ca93",
+  "producer_root": "b0a66e59586232e873ff528879006a0fbfc07d26",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "schema_version": 1
+}

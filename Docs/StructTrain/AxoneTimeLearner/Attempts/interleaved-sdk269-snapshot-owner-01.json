@@ -1,0 +1,44 @@
+{
+  "kind": "axone_interleaved_sdk269_snapshot_owner",
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-ad4e236c-4002-4592-a906-d4256f0b373a",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410411057172386",
+      "exit_filetime": "134410411069430180",
+      "kernel_time_100ns": "1406250",
+      "user_time_100ns": "1250000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 1.3678933000192046
+  },
+  "verification": {
+    "kind": "axone_interleaved_sdk269_compact_snapshot",
+    "complete": true,
+    "finished": true,
+    "models_executed": false,
+    "clone_or_compiler_repeated": false,
+    "observed_utc": "2026-12-06T14:31:46.932171+00:00",
+    "retained_SDK_admitted": true,
+    "source_files": 610,
+    "physical_tests_declared": 195,
+    "full_build_accepted": false,
+    "full_runtime195_accepted": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "axone_robustness_engineering_pipeline_source_qualification",
+  "schema_version": 1,
+  "root_commit": "22d7c9d82ede447eb1cf8b3cee50ac22261df66c",
+  "analysis_complete": false,
+  "models_executed": false,
+  "cpp_compiled": false,
+  "real_P7_native_or_P6_lineage_admitted": false,
+  "producer_sha256": "2a9d81f26898e080d5d1f7c41d7589bdfa69aaa8c56dbc3137f7316448e3e00a",
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15RobustnessFullControl-source-01.py\", line 144, in main\n    need(active, 'P7_source_negative_probe_requires_actual_active_compute')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15RobustnessFullControl-source-01.py\", line 26, in need\n    raise RuntimeError(reason)\nRuntimeError: P7_source_negative_probe_requires_actual_active_compute\n"
+}

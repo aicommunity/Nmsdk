@@ -1,0 +1,16 @@
+{
+  "kind": "axone_P8_saved_FP_timing853",
+  "node": "AQUA3060",
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 3600
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "threshold_change_allowed": false,
+  "new_claims_allowed": false,
+  "maximum_selected_windows": 257,
+  "post_hoc": true,
+  "comparison": "Compare FP19 and FP59 with all TN at equal or smaller minimum quartet span, and separately by peak simultaneous terminal count. No cutoff fitting, threshold change, or new scoring."
+}

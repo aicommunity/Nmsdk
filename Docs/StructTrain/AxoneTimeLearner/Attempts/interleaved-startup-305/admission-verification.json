@@ -1,0 +1,60 @@
+{
+  "kind": "axone_interleaved_startup305_retained_syntax_admission",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compiler_repeated": false,
+  "original_owner_accepted": false,
+  "full_sdk_compiled": false,
+  "native_tests_executed": false,
+  "full_P8_accepted": false,
+  "producer_root": "e47d322c3bb96304c9ec15c037381a6c1f3c9705",
+  "inputs": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\interleaved-startup305-owner-03\\result.json",
+      "bytes": 1663,
+      "sha256": "913f73acecc6afbdce65f0d2f0d5cc496c1b0a0b1e1b04ca3aa964348ecfd8db"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved-startup305-job-03\\result.json",
+      "bytes": 854,
+      "sha256": "e54b00c46b450edeeaaac215e03b99d28d7bf0cef4a15629251f3929ed000d2c"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved-startup305-source-03\\verification.json",
+      "bytes": 53906,
+      "sha256": "24ad639a0a571332dff57c6295d0229f84eeead660fd08f686182c561e569df1"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\interleaved-startup305-observer-owner-01\\result.json",
+      "bytes": 971,
+      "sha256": "b534a5f204f8417ef75da3e73da30d5e0745fb1fbe8b03811a3b291f9a927870"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\interleaved-startup305-observer-01\\verification.json",
+      "bytes": 1859,
+      "sha256": "a2827be9b39ff1bb69b1ff03384c9f54449b892a711168867a561f2bc1837477"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved-startup305-source-03\\AxoneArborInterleavedTraining\\syntax.json",
+      "bytes": 3350,
+      "sha256": "bd2ab495c7246fbc24d7194cfd1edb28e1a9687a732e23b6d921287f0aa9cbb2"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved-startup305-source-03\\Test_PulseLib_AxoneNativeProbe\\syntax.json",
+      "bytes": 4548,
+      "sha256": "f2b3e36acfa9e3eb073719ce7ae4bbe668b714e0aa36a517875c5ea73f9daf77"
+    }
+  ],
+  "actual_zero_return_syntax_units": 2,
+  "retained_interleaved_fixture_count": 22,
+  "new_native_tests": [
+    "DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+    "DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+    "DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+    "AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment"
+  ],
+  "all_five_sdks_unchanged": true,
+  "residual_identities_and_exit_times_captured": true,
+  "scope": "retained_source_and_two_syntax_outputs_not_original_job_acceptance"
+}

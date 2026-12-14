@@ -1,0 +1,103 @@
+{
+  "kind": "timelearner_native_test_gate_result",
+  "schema_version": 2,
+  "execution": "completed",
+  "validity": "valid",
+  "assertion_status": "passed",
+  "reason": "complete_declared_test_inventory",
+  "inventory": {
+    "expected": 1,
+    "observed": 1,
+    "failed_test_ids": [],
+    "assertion_status": "passed",
+    "sha256": "c44ce456a3f2a605d9deb7f000f1a7c3ed7f1535fab1d1684aee1d6a899ad919"
+  },
+  "scientific_verdict": null,
+  "data_inputs": {
+    "descriptor": {
+      "kind": "timelearner_collector_required_files",
+      "schema_version": 1,
+      "roles": {
+        "input0": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs",
+          "relative_path": "diagnostic-control.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs\\diagnostic-control.json",
+          "staged_name": "P8_leaf_replay_control",
+          "bytes": 791,
+          "sha256": "0acf9cabe2471b0ba07afa31f77c169bad141b31e07be8a6afff7b9d8430c0b3",
+          "maximum_bytes": 67108864
+        },
+        "input1": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs",
+          "relative_path": "prepared-inputs.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs\\prepared-inputs.json",
+          "staged_name": "P8_leaf_replay_prepared_inputs",
+          "bytes": 2906,
+          "sha256": "d27430b99b7ed3baf29ee56793eaa31380f63117edba4802717626ff39b6a7f2",
+          "maximum_bytes": 67108864
+        },
+        "input2": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs",
+          "relative_path": "original-case.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs\\original-case.json",
+          "staged_name": "P8_private_train_cal_case",
+          "bytes": 39967,
+          "sha256": "eb356128206986431c4c6df307692882b093a82725bb92fe85f507c97da727f1",
+          "maximum_bytes": 67108864
+        },
+        "input3": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs",
+          "relative_path": "original-initial-fingerprints.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs\\original-initial-fingerprints.json",
+          "staged_name": "P8_original_initial_fingerprints",
+          "bytes": 444,
+          "sha256": "3354fd01bbad63d70d36c2c555fd4da976a0b2f07026b000ac0edbdda08e875f",
+          "maximum_bytes": 67108864
+        },
+        "input4": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs",
+          "relative_path": "receiver-archive.json",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs\\receiver-archive.json",
+          "staged_name": "P8_receiver_reference",
+          "bytes": 1074213,
+          "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+          "maximum_bytes": 67108864
+        },
+        "input5": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs",
+          "relative_path": "A-leaf-input.binary64.csv",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs\\A-leaf-input.binary64.csv",
+          "staged_name": "P8_leaf_input_A",
+          "bytes": 678944,
+          "sha256": "47fad1faa92e3e9623452f988182cf59bf61625fa1fb26eacc08fb19cc78b13e",
+          "maximum_bytes": 67108864
+        },
+        "input6": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs",
+          "relative_path": "B-generator-input.binary64.csv",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs\\B-generator-input.binary64.csv",
+          "staged_name": "P8_generator_input_B",
+          "bytes": 678944,
+          "sha256": "7de1166609f947e015fc3d1f6160026c27c44a12ec07253dee792dd18219f137",
+          "maximum_bytes": 67108864
+        },
+        "input7": {
+          "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs",
+          "relative_path": "A-expected-leaf.csv",
+          "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-leaf760-two-stream-01\\inputs\\A-expected-leaf.csv",
+          "staged_name": "P8_expected_leaf_A",
+          "bytes": 1550109,
+          "sha256": "c10e9d858f01cad804485260ae103e9bca9a6e4fec3c55b7ba438024733b40e0",
+          "maximum_bytes": 67108864
+        }
+      },
+      "kernel_closure_attested": false,
+      "test_success_attested": false,
+      "scientific_verdict": null
+    },
+    "source_bytes_unchanged": true,
+    "staged_bytes_unchanged": true,
+    "native_execution_attested": false,
+    "scientific_verdict": null
+  }
+}

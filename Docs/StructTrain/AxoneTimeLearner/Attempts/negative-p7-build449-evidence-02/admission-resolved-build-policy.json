@@ -1,0 +1,155 @@
+{
+  "base_runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\686dbaf1-axone-packet-ready-release-01",
+  "bound_p7_listing": {
+    "control_plan_record": {
+      "bytes": 1403,
+      "sha256": "a3ab1a755ec8fedd16e4775d72e02d1e27b5cb099c57e88115399ada297cede7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-control-v1/plan.json"
+    },
+    "index_record": {
+      "bytes": 14573,
+      "sha256": "3a6e854337c24f818ba8e394e16dab88b5ce416d2ad0b1f1b4cd0dd0ad5ba474",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/index.json"
+    },
+    "kind": "axone_full_bound_p7_listing",
+    "schema_version": 1
+  },
+  "build": "C:\\Projects\\nmsdk-axone-builds\\686dbaf1-axone-packet-ready-release-01",
+  "calibration_allowed": false,
+  "case_ids": [],
+  "common_corpus": {
+    "attempt": "01",
+    "bin_commit": "fade7f5a20c4a4639faeb7018530a42a3926343a",
+    "compiler_execution_authorized": false,
+    "corpus_scopes": [
+      "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6",
+      "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7"
+    ],
+    "directory": "C:\\Projects\\axp7-fade7f5a20c4-01",
+    "kind": "axone_full_bound_P7_common_corpus",
+    "maximum_source_bytes": 536870912,
+    "minimum_free_source_disk_bytes": 1610612736,
+    "peer_copy_must_preserve_exact_inventory": true,
+    "peer_numeric_admission_still_required": true,
+    "peers": [
+      "10.245.1.15",
+      "10.245.1.14",
+      "10.245.1.8"
+    ],
+    "schema_version": 1,
+    "scientific_P7_admitted": false,
+    "source_code_and_configs_only": true
+  },
+  "compile_profile": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\postcal-import359-native-compile-profile-01.json",
+    "record": {
+      "bytes": 3909,
+      "sha256": "acc9304bf87dc67992e2d362f21afa6a26e9642aff2facd7b231fb12e54cc783"
+    }
+  },
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+  "compiler_auxiliary_wait_seconds": 900,
+  "compiler_environment_record": {
+    "bytes": 5491,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native-extension361-build-04\\compiler-environment.json",
+    "sha256": "42102501fd126c2dd46b8b41c1aa526a87047c94f9621ec77bfa4dc82a8a6f14"
+  },
+  "compiler_lifecycle_qualification": {
+    "owner": {
+      "bytes": 1258,
+      "path": "C:\\Projects\\nmsdk-axone-control\\compiler-lifecycle373-owner-02\\result.json",
+      "sha256": "1f4d289c8df9b38ddea960fcfaa97f683f2600f93ff6a7504605baff3fa17a71"
+    },
+    "proof": {
+      "bytes": 859,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\compiler-lifecycle373-02\\verification.json",
+      "sha256": "3f8c02a03ad3e47457ed218ee675301ac5daeb9e38f8350e51994942339236dc"
+    },
+    "source_records": {
+      "native_test_extension.py": {
+        "bytes": 28418,
+        "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+      },
+      "owned_compiler_auxiliaries.py": {
+        "bytes": 6159,
+        "sha256": "fd7bf273c1c4c5c2dc731607fb268a4d14846eed7aec11dd98e05987dc77c704"
+      }
+    }
+  },
+  "corpus_scopes": [
+    "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6",
+    "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7"
+  ],
+  "frozen_test_source": {
+    "accepted_inventory": {
+      "bytes": 42046,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native-extension373-build-01\\extension-source-files.json",
+      "sha256": "dfebe1c51ac1551249d7067e9cb9bfb570718a5028b9d5ef3019cf81a9aaf65d"
+    },
+    "accepted_owner": {
+      "bytes": 1274,
+      "path": "C:\\Projects\\nmsdk-axone-control\\native-extension373-owner-01\\result.json",
+      "sha256": "d1fae078e3cdabf11be45fc450bf08afc1314e3e6be44ec02e082e054aaafd12"
+    },
+    "accepted_proof": {
+      "bytes": 2466,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native-extension373-build-01\\verification.json",
+      "sha256": "0e0eac048b1fc5ec97510a4d608abcf11206cfe3f6e8baf65d06dd5b77f3630b"
+    },
+    "bin_commit": "3bfa7aeb3730caff3182da8e6e8e0367a54fbad9",
+    "kind": "axone_closed_cpp_test_scope",
+    "root_commit": "4bd84ca765e4967d3cc3cab9c016a2702af1ff8e",
+    "schema_version": 1,
+    "scope": "Tests/Integration",
+    "tree_oid": "7be5429f03512cf3de779e35a6e3b6aa5f4e2719"
+  },
+  "full_P7_accepted": false,
+  "full_bound_build_allowed": true,
+  "global_accounted_catalog_supplied": false,
+  "kind": "axone_native_test_extension_build_protocol",
+  "limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 7200,
+    "memory_bytes": 6442450944
+  },
+  "link_profile": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-native-link-profile361.json",
+    "record": {
+      "bytes": 1623,
+      "sha256": "9f32e5ead738250dae6f0566df94fb0792956601626d75e03abac733ee0e0bb9"
+    }
+  },
+  "maximum_output_bytes": 1073741824,
+  "potential_units": "arbitrary_model_units",
+  "schema_version": 1,
+  "scope": "First full data-bound P7 compile/listing against SDK686 libraries and frozen373 Tests; no test bodies",
+  "sdk": "C:\\Projects\\nmsdk-axone-sdks\\686dbaf1",
+  "source_sdks": {
+    "control": "C:\\Projects\\nmsdk-axone-sdks\\2d04abb4",
+    "local": "C:\\Projects\\nmsdk-axone-sdks\\41f4f1c4",
+    "main": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b",
+    "new": "C:\\Projects\\nmsdk-axone-sdks\\686dbaf1"
+  },
+  "source_versions": {
+    "control": {
+      "Libraries/Nmsdk-PulseLib": "67de11685dbbdbf6da35a5507b976c165af7474a",
+      "Rdk": "d59225a760d62de3ebb5843a0355e8130d6d0dc0"
+    },
+    "local": {
+      "Libraries/Nmsdk-PulseLib": "579d82af09294db793fcef2242e5ba49b6d41546",
+      "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+    },
+    "main": {
+      "Libraries/Nmsdk-PulseLib": "e97098bbb2110162163e4407aaa6f45a433c2467",
+      "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+    },
+    "new": {
+      "Libraries/Nmsdk-PulseLib": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "Rdk": "d59225a760d62de3ebb5843a0355e8130d6d0dc0"
+    }
+  },
+  "test_bodies_allowed": false,
+  "training_allowed": false,
+  "vcvars": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat"
+}

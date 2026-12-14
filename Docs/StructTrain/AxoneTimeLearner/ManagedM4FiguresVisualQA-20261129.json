@@ -1,0 +1,68 @@
+{
+  "kind": "axone_managed_m4_pilot_visual_review",
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-29T08:57:22.6075573Z",
+  "native_gate": "managed-m4-pilot-full-ec479435-01",
+  "figure_attempt": "managed-m4-pilot-full-ec479435-01-figures-02",
+  "source_commit": "ec4794352e6161fe2d6211fe6064af47d6f0b3b6",
+  "plot_producer_sha256": "ca6bba3a89418aa5f7929dbe43401a6c0e40f241b92ef788655d984752ffec84",
+  "png_visual_qa_performed": true,
+  "all_eight_pngs_actually_viewed": true,
+  "accepted": true,
+  "method": "Actual inspection of every complete and zoom PNG through tools.view_image; copied bytes verified against the sealed figure result before viewing.",
+  "checks": [
+    "Readable Russian captions, labels and all four somatic legends; no material overlap or clipping.",
+    "Physical windows are distinguished from admissible training observations.",
+    "The short/25pF residual 12.65 ms and the declared 20 ms tolerance are explicit.",
+    "Invalid slow/short assignment preserves its complete waveform without invented selected-peak markers.",
+    "Whole packet on all terminals, raw LT input and silent receiving output remain visible.",
+    "Full windows preserve late events; zooms are separate, labelled by their actual time axes."
+  ],
+  "files": [
+    {
+      "name": "span25_c1000pf_full.png",
+      "bytes": 216272,
+      "sha256": "8de4339a37b7e073b667c9dd6a572bcd13ddf0e00cc4e172685846a199af2f56"
+    },
+    {
+      "name": "span25_c1000pf_zoom.png",
+      "bytes": 248234,
+      "sha256": "929b1c4ff923afa88817c3570de4ae50b97486cf17acff4e88ef3e5e32cf6353"
+    },
+    {
+      "name": "span25_c25pf_full.png",
+      "bytes": 291940,
+      "sha256": "13c65c35853a9970b54f97371873ff48d2d0e799934e327bf56c02666f4c59d8"
+    },
+    {
+      "name": "span25_c25pf_zoom.png",
+      "bytes": 414152,
+      "sha256": "a3786482d07128b5c946e34a30ffc5eba51b84c569fb59657c33278a0cb766b5"
+    },
+    {
+      "name": "span480_c1000pf_full.png",
+      "bytes": 437163,
+      "sha256": "1342ca1bd3cd5100f397d8856cb1531cb5b365f70bba0ac2f99d64a2db00fa9d"
+    },
+    {
+      "name": "span480_c1000pf_zoom.png",
+      "bytes": 437728,
+      "sha256": "be5ced1109f49cb79eb3d5db9704ee5452de41eb23f5a38fbb552627ba832926"
+    },
+    {
+      "name": "span480_c25pf_full.png",
+      "bytes": 327564,
+      "sha256": "0ffbf52c20c742261027dff360eea3ae61a7bbc8cd51f280abaa0dadc83ea965"
+    },
+    {
+      "name": "span480_c25pf_zoom.png",
+      "bytes": 343173,
+      "sha256": "6a1558eb4209c8556d6b7a66a948d1601da8afbb33478bb5650140b675918bad"
+    }
+  ],
+  "prior_figures_preserved": "figures-01",
+  "prior_figure_reason": "Ambiguous complete-observation caption and undisclosed residual/tolerance at the Exact label.",
+  "native_model_rerun_performed": false,
+  "scientific_classification_evaluated": false,
+  "data_root": "E:/Nmsdk-AxoneTimeLearner-Data"
+}

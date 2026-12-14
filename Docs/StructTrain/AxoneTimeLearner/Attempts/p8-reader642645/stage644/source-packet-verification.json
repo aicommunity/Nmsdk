@@ -1,0 +1,41 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "a0d27ba32dadd74a594a51e83f184f2af4e67685",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer644/retire-idle-reader633.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/windows_metadata_fence.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py"
+      ],
+      "verified_selected_objects": 14,
+      "blobs": 7,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "fd3e6a248a7b781073c22bf95bef7705a1cb90ad",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-idle-reader633-string-repair644-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

@@ -1,0 +1,30 @@
+{
+    "kind":  "axone_g02_completed_numeric_readback",
+    "complete":  true,
+    "observed_utc":  "2026-12-06T07:11:27.5640114Z",
+    "models_executed_by_snapshot":  false,
+    "training_repeated":  false,
+    "Native_repeated":  false,
+    "g02_complete":  true,
+    "reader_cases":  10,
+    "windows":  2966,
+    "samples":  88982966,
+    "classifiers_accepted_before_Test":  4,
+    "independent_counts":  {
+                               "TP":  4,
+                               "FP":  0,
+                               "FN":  6,
+                               "TN":  2560
+                           },
+    "numeric_completeness_does_not_imply_classifier_acceptance":  true,
+    "queue_record":  {
+                         "path":  "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-authority-n15-01\\result.json",
+                         "sha256":  "e9535e64ad4154be9c54420049047e15135a9f4edd3aaec463a8cdeb002f609d",
+                         "bytes":  46160
+                     },
+    "finalizer_record":  {
+                             "path":  "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-g02-finalizer-01\\result.json",
+                             "sha256":  "6513c2f945ed75efa5e8163ab5c202d2017dd05e357c35c6918d176d86872322",
+                             "bytes":  31370
+                         }
+}

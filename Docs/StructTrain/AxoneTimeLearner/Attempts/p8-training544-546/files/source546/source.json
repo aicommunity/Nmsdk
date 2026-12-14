@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_reading546_source",
+  "schema_version": 1,
+  "root_commit": "8f9e6a94e5a9f959b95669293882eb3ea5745c0e",
+  "bin_commit": "40fb670cb051c66fc5a1db59ec052168660bc8f4",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-span50-closed-training-reading546-v1.json",
+  "files": [
+    {
+      "bytes": 13319,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading546/read-closed-span50-training546.py",
+      "name": "read-closed-span50-training546.py",
+      "sha256": "ac69896fa5bb6b2b03009ddfd6627adeab4f02294543a9548d833a37e0254edd"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "bytes": 40599,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_parent_reading.py",
+      "name": "p8_scientific_parent_reading.py",
+      "sha256": "bb63ebf1a8b4c557a7a92606c1f3b916cebbdd8958322db149efd79fac2e6dba"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 55447,
+      "sha256": "2ec32ba4cfda88346bdf6950818a949b2c50b40a7fedd169a5d4b21d7540d2c4",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22600,
+      "sha256": "44f0c30565c2590ead56d6f9691d46ead4fd107e977bf9e30640407941777df6",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-closed-span50-training546.py",
+    "bytes": 13319,
+    "sha256": "ac69896fa5bb6b2b03009ddfd6627adeab4f02294543a9548d833a37e0254edd"
+  }
+}

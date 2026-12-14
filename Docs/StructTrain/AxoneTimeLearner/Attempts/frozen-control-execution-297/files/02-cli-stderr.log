@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\frozen-control297-source-02\source\Scripts\StructTrain\AxoneTimeLearner\Run-Server15FrozenM4Controls.py", line 179, in <module>
+    if __name__=='__main__': raise SystemExit(main())
+                                              ~~~~^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\frozen-control297-source-02\source\Scripts\StructTrain\AxoneTimeLearner\Run-Server15FrozenM4Controls.py", line 57, in main
+    ctx=e.context();authorization=e.authorize_boundary(args.sequence_owner,args.expected_sequence_root,verify_seals=True)
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\frozen-control297-source-02\source\Scripts\StructTrain\AxoneTimeLearner\frozen_m4_control_execution.py", line 79, in context
+    proof_path=REVIEW/'verification.json';proof=read(proof_path);owner=read(C/'frozen-control297-owner-02/result.json')
+                                                ~~~~^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\frozen-control297-source-02\source\Scripts\StructTrain\AxoneTimeLearner\frozen_m4_control_execution.py", line 43, in read
+    path=Path(path);need(0<path.stat().st_size<=1024**2,'metadata_size')
+                           ~~~~~~~~~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] Не удается найти указанный файл: 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\frozen-control297-source-02\\verification.json'

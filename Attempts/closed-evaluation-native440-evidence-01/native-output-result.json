@@ -1,0 +1,169 @@
+{
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "artifact_proof": {
+    "bytes": 11321,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-evaluation439-artifacts-01\\verification.json",
+    "sha256": "7342873e4120c2fcb2196d7cf26fc2e5a8ce5d492bd1fa02551b23a4d1f5b8dd"
+  },
+  "base_sdk_unchanged": true,
+  "calibration_requested": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21598310869,
+      "reserved_bytes": 6442450944
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "independent-eval27-dbb6-c63c-n15-01",
+      "case_id": "independent_evaluation27_first_actual",
+      "created_utc_unix": 1796824088.1706197,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "88579ba61421486983e7a62cab8249ba",
+      "owner_pid_at_reservation": 16640,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 6442450944,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "688f65b2-2588-43a0-8186-2de11de8c77d",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 769,
+      "sha256": "1e5e90694eb74b8e832a0d86a781ceb4078c5fed2085a54317c998257b796721"
+    }
+  },
+  "capacity_ticket": {
+    "bytes": 769,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\independent-eval27-dbb6-c63c-n15-01.json",
+    "sha256": "1e5e90694eb74b8e832a0d86a781ceb4078c5fed2085a54317c998257b796721"
+  },
+  "classification_requested": false,
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "compiled_test_bin": "ca5314879c492aca898ea0d74e6220643551a110",
+  "compiled_test_pulse": "c63c0a4d1104674a78f19bf0dc260ccfbc816935",
+  "compiled_test_root": "dbb6bace4c1e43d26c0a31f6c748827b2ad4600d",
+  "complete": true,
+  "controller_record": {
+    "bytes": 25638,
+    "sha256": "e7a39e413852ca66ebe7df31ad7aef77ff0658f1ef10f75c40e7475f5024a717"
+  },
+  "corpus_unchanged": true,
+  "execution_accounting_complete": true,
+  "execution_node": "AQUA3060",
+  "expected_cases": 27,
+  "finished": true,
+  "first_actual_evaluation27": true,
+  "first_native_claim_record": {
+    "bytes": 7004,
+    "sha256": "8794d3bac64db6dbef0afbdd01e987602a1e3fc9610ebab05d460088206a1f35"
+  },
+  "full_P8_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 27,
+      "failed_test_ids": [],
+      "observed": 27,
+      "sha256": "c521a4c4d5466bb1485eeada6418fe627f7c3a8eb9ba2d2c0b52e7c011e411b4"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "independent_physical_reading_complete": false,
+  "kind": "axone_server15_native_gate",
+  "models_executed": true,
+  "native_checks_passed": true,
+  "native_child_resumed": true,
+  "native_launch_consumed": true,
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-358af6ea-0404-4d1a-bd99-f142200d8736",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 46,
+    "process_times": {
+      "creation_filetime": "134412976935165062",
+      "exit_filetime": "134412978079353087",
+      "kernel_time_100ns": "2656250",
+      "user_time_100ns": "1039062500"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 119.62110989994835
+  },
+  "old_native23_repeated": false,
+  "old_store5_repeated": false,
+  "original_attempt_repeated": false,
+  "partition": "all",
+  "policy_record": {
+    "bytes": 6935,
+    "sha256": "68a526827682e85d9b03d612f63c2b859c28b2c7f40e2b90c7eb5cb8b84fd6e5"
+  },
+  "producer_root": "9c0606211a05c1c4899074348b0d6f1c66686a7d",
+  "quantity_settled": false,
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 1978,
+    "filesystem_samples": 113,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 145,
+      "free_bytes": 1673964359680,
+      "log_bytes": 7135,
+      "total_bytes": 5799425
+    },
+    "limits": {
+      "guard_poll_seconds": 1,
+      "maximum_log_bytes": 67108864,
+      "maximum_memory_bytes": 6442450944,
+      "maximum_primary_bytes": 4294967296,
+      "maximum_wall_seconds": 3600,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 5799425,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 18420,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "reused_native_lifecycle_functions": 8,
+  "runtime_fingerprint": "5bbac87777f410915a5cd71c52813694524810d43fc5464444ef78e260154b7d",
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "selected_test_id": null,
+  "source_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "training_requested": false
+}

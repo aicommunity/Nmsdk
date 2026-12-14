@@ -1,0 +1,23 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "expected_test_ids": [
+    "AxoneArborEvaluationDecoder.PreservesM4BitsAndPrimaryProjection",
+    "AxoneArborEvaluationDecoder.RejectsUnknownAndMissingFields",
+    "AxoneArborEvaluationDecoder.RejectsUnfinishedCalAndWrongThresholdType",
+    "AxoneArborEvaluationDecoder.RejectsUnknownPhaseAndSeveralColdWindows",
+    "AxoneArborEvaluationDecoder.RejectsRenamedCalibrationPacket",
+    "AxoneArborEvaluationDecoder.RejectsMissingSinkAndFractionalLimits"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 300,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 2147483648
+  },
+  "runtime_manifest": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\decoder-pure6-297733-e9d93b-n15-01\\runtime.json",
+  "schema_version": 7,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\686dbaf1",
+  "worker_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\native-worker.lock"
+}

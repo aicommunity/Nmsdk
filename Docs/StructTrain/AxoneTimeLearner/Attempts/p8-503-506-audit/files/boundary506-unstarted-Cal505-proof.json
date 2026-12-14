@@ -1,0 +1,49 @@
+{
+  "Cal_model_calculations": 0,
+  "Cal_not_entered_proven": true,
+  "Cal_windows": 0,
+  "actual_Native_result": {
+    "bytes": 1140,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal505-span25-r01-seq-01\\native-gate\\process\\result.json",
+    "sha256": "79074f5f6c54f66469536b0eb73ec3526aee944f721c9a44f96add14c6008f45"
+  },
+  "actual_attempt": "p8-cal505-span25-r01-seq-01",
+  "actual_case_owner": {
+    "bytes": 4144,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-cal505-owner-01\\result.json",
+    "sha256": "b3b6347f3a312f2270de26c5613c1c88769fc62394c591b313921a7021bcd760"
+  },
+  "actual_failed_study": {
+    "bytes": 288,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal505-span25-r01-seq-01\\native-gate\\native\\P8ScientificCalContinuation\\study.json",
+    "sha256": "55bb4018991c21de37c7939ccfe2f5497fadccbd52cacb2a3f7cd27ed5015b43"
+  },
+  "boundary_basis": "sealed empty study and absent Cal store; original selected entry calls Cal only after case.json; unique invalid pre-Cal lineage field",
+  "compiled_source": {
+    "bytes": 28780,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-cal-continuation501-build-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+    "sha256": "27d11e1145dac8e14eeca5cb8967f8224653673b13e3993b076a77d0b0e2e77b"
+  },
+  "complete": true,
+  "first_claim": {
+    "bytes": 3704,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8CalContinuations\\621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8\\first-native-claim.json",
+    "sha256": "fd7c1896ec5a4cbb21fbf4bc7adba9e2e0173ede05b72cfd76565af2d5c5607b"
+  },
+  "full_P8_accepted": false,
+  "kind": "axone_p8_sealed_pre_Cal_refusal",
+  "new_runtime_and_explicit_continuation_record_required": true,
+  "no_current_continuation_execution_authority": true,
+  "original_Native_error": "invalid_axone_lineage: role",
+  "original_Train_reexecuted": false,
+  "original_first_claim_modified": false,
+  "physical_Cal_sha256": "621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8",
+  "schema_version": 1,
+  "sealed_pointer": {
+    "bytes": 1053,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-cal505-span25-r01-seq-01\\pointer.archive.json",
+    "sha256": "81a2f65a2a655c802949d082048c7ebc737a1ac450beacaebc43dbdf41774376"
+  },
+  "selected_entry": "AxoneP8ScientificTrainCal.ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain",
+  "structured_restored_physics_witness_available": false
+}

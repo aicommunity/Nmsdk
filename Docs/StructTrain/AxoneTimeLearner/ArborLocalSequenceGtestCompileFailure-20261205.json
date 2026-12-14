@@ -1,0 +1,77 @@
+{
+  "kind": "axone_arbor_gtest_label_cpp_failure_readback",
+  "complete": true,
+  "root_commit": "ad5876c10b32531ae40ed6d374b0d17f52c649da",
+  "actual_cpp_errors": [
+    "C:\\Projects\\nmsdk-axone-sdks\\ad5876c1\\Tests\\Integration\\Libraries\\../Support/AxoneArborLocalSequenceChecks.inc(113): error C2362: initialization of 'gtest_msg' is skipped by 'goto gtest_label_testthrow_113'",
+    "C:\\Projects\\nmsdk-axone-sdks\\ad5876c1\\Tests\\Integration\\Libraries\\../Support/AxoneArborLocalSequenceChecks.inc(113): error C2045: 'gtest_label_testthrow_113': label redefined",
+    "C:\\Projects\\nmsdk-axone-sdks\\ad5876c1\\Tests\\Integration\\Libraries\\../Support/AxoneArborLocalSequenceChecks.inc(113): error C2362: initialization of 'gtest_msg' is skipped by 'goto gtest_label_testthrow_113'"
+  ],
+  "production_source_syntax_passed": true,
+  "test_translation_unit_syntax_passed": false,
+  "compiler_returncodes": [
+    0,
+    2
+  ],
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-a120539b-c17c-4e75-82b9-b9e7d2a310e6",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409436983754676",
+      "exit_filetime": "134409437763359321",
+      "kernel_time_100ns": "4218750",
+      "user_time_100ns": "4843750"
+    },
+    "job_pids_after_main_signal": [
+      13052
+    ],
+    "descendants_at_main_exit": [
+      13052
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 78.42460719996598
+  },
+  "models_executed": false,
+  "native_tests_executed": false,
+  "full_sdk_compiled": false,
+  "build_started": false,
+  "original_failure_preserved": true,
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-syntax-216-01\\result.json",
+      "bytes": 12375,
+      "sha256": "d55db25bb04d6bd7e22fd3e933b711be66aa6814acb6008029fe95c67214f970"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-syntax-216-owner-01\\result.json",
+      "bytes": 2702,
+      "sha256": "33e8976443adddfc92082fdb1be41506aff4f8e7d3cc8f05da8aa2c4e09baca9"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-build-216-owner-01\\result.json",
+      "bytes": 613,
+      "sha256": "dccc5cf1c6ab3e6f583d77089be2a4d3331057dcb49944d8769c68f4bdd69a8e"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-syntax-216-01\\syntax-1.stdout.log",
+      "bytes": 1690,
+      "sha256": "c3ff8a808e92e6a20e1befdf1a8abb2e803aca04f027d5ac0a04c85cb75b2485"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-syntax-216-01\\syntax-1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

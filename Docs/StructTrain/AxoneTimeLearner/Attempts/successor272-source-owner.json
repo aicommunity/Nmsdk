@@ -1,0 +1,88 @@
+{
+  "kind": "axone_technical_queue272_bounded_source_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-a61ec6c1-32d3-4e85-878d-6c4c61f1bcdc",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410450470620369",
+      "exit_filetime": "134410450834686009",
+      "kernel_time_100ns": "2500000",
+      "user_time_100ns": "3437500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 39.630412099999376
+  },
+  "qualification": {
+    "kind": "axone_technical_queue_successor_source_qualification",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "real_authority_fenced": false,
+    "queue_modified": false,
+    "dispatch_tickets_created": false,
+    "source_tests_passed": 50,
+    "test_owned_job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-2ce9fba9-b1a7-4d8a-8542-ee3dedaf4a99",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134410450584025567",
+        "exit_filetime": "134410450756805901",
+        "kernel_time_100ns": "625000",
+        "user_time_100ns": "1718750"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 19.637550299987197
+    },
+    "tests": {
+      "kind": "axone_technical_queue_successor_source_checks",
+      "complete": true,
+      "models_executed": false,
+      "tests_run": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "actual_Windows_fence_fixtures": 2
+    },
+    "producer_source_commit": "f02524043ebde5ddd699bdcb5843dff7d31b5965",
+    "actual_Windows_fence_fixtures": 2,
+    "actual_g06_technical_receipt_verified": true,
+    "compiled_source_unchanged": true,
+    "legacy_authority_sources_unchanged": true,
+    "source_projection_unchanged": true,
+    "source_inventory": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-source-qualification-01\\source-files.json",
+      "bytes": 8095,
+      "sha256": "f73f8a4d587506866e64915d475d4701c49d84d2b804d3de62414eb782536699"
+    },
+    "phase": "qualified_real_authority_handoff_still_required"
+  }
+}

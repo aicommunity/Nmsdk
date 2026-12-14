@@ -1,0 +1,38 @@
+{
+  "actual_complete_window_accepted": true,
+  "complete": true,
+  "controls": [
+    {
+      "control": "source",
+      "reason": "independent_evaluation_dense_native_scalars",
+      "rejected": true
+    },
+    {
+      "control": "terminal",
+      "reason": "independent_evaluation_dense_terminal_events",
+      "rejected": true
+    },
+    {
+      "control": "nonfinite",
+      "reason": "independent_evaluation_dense_nonfinite",
+      "rejected": true
+    },
+    {
+      "control": "duplicate_tick",
+      "reason": "independent_evaluation_dense_tick_or_source",
+      "rejected": true
+    },
+    {
+      "control": "short_window",
+      "reason": "independent_evaluation_dense_samples",
+      "rejected": true
+    },
+    {
+      "control": "native_soma",
+      "reason": "independent_evaluation_dense_native_scalars",
+      "rejected": true
+    }
+  ],
+  "model_or_native_executed": false,
+  "original_files_changed": false
+}

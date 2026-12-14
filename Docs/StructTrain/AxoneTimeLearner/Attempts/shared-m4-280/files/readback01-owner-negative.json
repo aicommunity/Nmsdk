@@ -1,0 +1,44 @@
+{
+  "kind": "axone_shared_m4_completed_readback_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-01df41bb-58f5-4f19-a0fd-bf1c71e8aa7d",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410603721351213",
+      "exit_filetime": "134410603727784881",
+      "kernel_time_100ns": "468750",
+      "user_time_100ns": "1406250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.7394006999675184
+  },
+  "verification": {
+    "kind": "axone_shared_m4_completed_source_admission",
+    "finished": true,
+    "complete": false,
+    "models_executed": false,
+    "compiler_or_tests_repeated": false,
+    "original_source03_owner_promoted": false,
+    "new_physical_tests_executed": 0,
+    "full_SDK_compiled": false,
+    "full_P8_accepted": false,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\read-completed-shared-m4-280.py\", line 33, in worker\n    before={str(p):source_closure(p)for p in(SDK,ACTIVE)}\n                   ~~~~~~~~~~~~~~^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Scripts\\StructTrain\\TimeLearner\\runtime.py\", line 126, in source_closure\n    require_worktree(root, \"root\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Scripts\\StructTrain\\TimeLearner\\runtime.py\", line 123, in require_worktree\n    actual = Path(git(requested, \"rev-parse\", \"--show-toplevel\")).resolve(strict=True)\n                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Scripts\\StructTrain\\TimeLearner\\runtime.py\", line 119, in git\n    return subprocess.check_output([\"git\", \"-C\", str(directory), *args],\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)).decode(\"utf-8\").strip()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 473, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 555, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 1040, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 1555, in _execute_child\n    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\n                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n                             # no special security\n                             ^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n                             cwd,\n                             ^^^^\n                             startupinfo)\n                             ^^^^^^^^^^^^\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b\n"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\read-completed-shared-m4-280.py\", line 89, in main\n    state['owned_job']=job;save(OUT/'result.json',state);proof=read(REVIEW/'verification.json');state['verification']=proof;assert natural(job)and proof['finished']and proof['complete'];state['complete']=True\n                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

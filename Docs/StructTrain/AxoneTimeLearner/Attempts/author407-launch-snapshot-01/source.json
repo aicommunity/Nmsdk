@@ -1,0 +1,100 @@
+{
+  "kind": "axone_full_P7_authoring_source",
+  "root_commit": "9ed7994e74f0931f733c37d3fc6412c8ee77b518",
+  "bin_commit": "f8cc369fe6e333377fdde8fd492258724dc339e1",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/bound-p7-author407/author-bound-p7407.py",
+  "entry_record": {
+    "bytes": 13849,
+    "sha256": "55ea30ef5d63830bc530a79c9a199461b576073c6aeb8feacf489fdb84fd30a5"
+  },
+  "files": [
+    {
+      "name": "author-bound-p7407.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/bound-p7-author407/author-bound-p7407.py",
+      "bytes": 13849,
+      "sha256": "55ea30ef5d63830bc530a79c9a199461b576073c6aeb8feacf489fdb84fd30a5"
+    },
+    {
+      "name": "p7_authoring_pipeline.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_authoring_pipeline.py",
+      "bytes": 5746,
+      "sha256": "0125383722671fd85c82f0b15ebaf112fa14f568744259efada14e33391817cd"
+    },
+    {
+      "name": "test_p7_authoring_pipeline.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_authoring_pipeline.py",
+      "bytes": 9570,
+      "sha256": "f983bc89615f112adc27abc61538cb1e2e3afe66ffa849d782e11d28e42df5db"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 30906,
+      "sha256": "7cd4280267d43b340b4aa8a47bc0b86051cf0e951d5b38a1df7842e3031f921f"
+    },
+    {
+      "name": "native_extension_sources.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_extension_sources.py",
+      "bytes": 3728,
+      "sha256": "cf32c50975384a9b03056a27bea2dac0e02635dbdb536b7cb0d969d96c33847d"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "author407-control-root.pack",
+      "repository_path": "",
+      "bytes": 48230,
+      "sha256": "9ebb24636416decb9145f4e03af1657e37c5837cfdfec80402e45eb6362035a2"
+    },
+    {
+      "name": "author407-control-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 18304,
+      "sha256": "685e2c3ff1e57e2ba482970139234de636ef7b107831d9ad04c166a0fddd9c03"
+    },
+    {
+      "name": "author407-finite-source.pack",
+      "repository_path": "",
+      "bytes": 5610391,
+      "sha256": "5ad0cbc86c2eb3ec6fdf7562da75d82af0776b1224d99f0070a9a1d4db42da77",
+      "objects": 2416,
+      "finite_source_scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner",
+        "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+        "Tests/Integration/Support/AxoneRobustnessWindow.inc",
+        "Tests/Integration/Support/AxoneRobustnessWindowPlan.h",
+        "Tests/Integration/Support/AxoneRetainedP7ParentPlan.h",
+        "Tests/Integration/Support/AxoneAccountedParentReference.h",
+        "Tests/Integration/Support/AxoneAccountedParentCatalogPlan.h",
+        "Tests/Integration/Support/AxoneRetainedPostCalImportPlan.h",
+        "Tests/Integration/Support/AxoneRetainedPostCalP7ParentPlan.h",
+        "Tests/Integration/Support/AxoneStudyArtifacts.h"
+      ]
+    },
+    {
+      "name": "author407-finite-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 1255110,
+      "sha256": "1950fe2d93df2c5e2923676c0988819705b5432646ff246dabae45b725bc6c58",
+      "objects": 1092,
+      "finite_source_scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-authoring-controller-qualification-v1.json"
+      ]
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-full-authoring-controller-v1.json",
+  "policy_record": {
+    "bytes": 2630,
+    "sha256": "12616871cb61f6ba945a70b070187c16760ceabb7368927770a3f0a8bbffd077"
+  },
+  "models_executed": false
+}

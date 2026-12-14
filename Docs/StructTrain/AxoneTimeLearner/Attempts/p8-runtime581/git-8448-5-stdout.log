@@ -1,0 +1,31 @@
+{
+  "kind": "axone_P8_peer581_runtime_reading",
+  "schema_version": 1,
+  "node": "MINIPC",
+  "actual_parent_root": "e497a1e49c69e1d34bfaad0c5e932502f6baba6c",
+  "expected_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "expected_owner": {
+    "pid": 11812,
+    "creation_filetime": "134414543903266255",
+    "exit_filetime": "134414544110520159",
+    "job": "Local\\AxoneWorker-59546c8b-ae51-46d3-9ca7-c7f8d6bafef0"
+  },
+  "expected_Native": {
+    "pid": 1420,
+    "creation_filetime": "134414543999033435",
+    "exit_filetime": "134414544029811445",
+    "job": "Local\\TimeLearner-0d24207f-b27b-4ee6-be7d-d18e97c5dfdc"
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "numerical_equivalence_attested": false,
+  "scientific_dispatch_admitted": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}

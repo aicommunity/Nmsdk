@@ -1,0 +1,40 @@
+{
+  "kind": "axone_p5_synthesis_visual_review",
+  "schema_version": 1,
+  "reviewed_utc": "2026-12-03T01:21:14.303937+00:00",
+  "root_commit": "170b267c66383c7acce2ff2cc2426330b4bcb9ac",
+  "all_three_png_accepted": true,
+  "reviewer": "Codex root agent",
+  "files": [
+    {
+      "name": "p5_final_errors.png",
+      "bytes": 173006,
+      "sha256": "9db354e83b2fe78cdd04c8c1c5eefe7e5069ea77beb51f26653f8f4acb22c86a",
+      "passed": true,
+      "method": "direct view of current PNG",
+      "readable_labels": true,
+      "unclipped_markers": true,
+      "legends_clear": true
+    },
+    {
+      "name": "p5_final_delays.png",
+      "bytes": 317644,
+      "sha256": "6c19f069ae34c952fffbb6fc01e6c1cb50deb922d4829ab6e9e809e74779c334",
+      "passed": true,
+      "method": "exact SHA equality to directly viewed original PNG",
+      "readable_labels": true,
+      "unclipped_markers": true,
+      "legends_clear": true
+    },
+    {
+      "name": "p5_local_mechanisms.png",
+      "bytes": 161461,
+      "sha256": "1616f8d66f891633e2c15c8705454a2748c89598394df2e5a1a41bad76047b9e",
+      "passed": true,
+      "method": "exact SHA equality to directly viewed original PNG",
+      "readable_labels": true,
+      "unclipped_markers": true,
+      "legends_clear": true
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "297733cd6c6096d13de587126f00c08f66d99398",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner",
+        "Tests/Integration"
+      ],
+      "verified_selected_objects": 2763,
+      "blobs": 2542,
+      "trees": 220,
+      "gitlink_records": [
+        {
+          "commit": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+          "path": "Libraries/Nmsdk-PulseLib"
+        }
+      ],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "112ae76f7060d37495817857adb3788f85b68e6f",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/store-runtime-394/compile-arbor-store394.py",
+        "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+        "Scripts/StructTrain/AxoneTimeLearner/owned_compiler_auxiliaries.py"
+      ],
+      "verified_selected_objects": 10,
+      "blobs": 3,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Libraries/Nmsdk-PulseLib",
+      "commit": "e9d93b800014f5de3201ed1738d5c33a896848c8",
+      "scopes": [
+        "Core"
+      ],
+      "verified_selected_objects": 421,
+      "blobs": 417,
+      "trees": 2,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "ca7760f01e8b71975e89c7cfc5a6f8edfe826ca2",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-evaluation-decoder-first-codegen-v1.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/receiver-activity-controls-v1"
+      ],
+      "verified_selected_objects": 14,
+      "blobs": 5,
+      "trees": 7,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "dbb6bace4c1e43d26c0a31f6c748827b2ad4600d",
+      "scopes": [
+        "Tests/Integration"
+      ],
+      "verified_selected_objects": 240,
+      "blobs": 221,
+      "trees": 17,
+      "gitlink_records": [
+        {
+          "commit": "c63c0a4d1104674a78f19bf0dc260ccfbc816935",
+          "path": "Libraries/Nmsdk-PulseLib"
+        }
+      ],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Libraries/Nmsdk-PulseLib",
+      "commit": "c63c0a4d1104674a78f19bf0dc260ccfbc816935",
+      "scopes": [
+        "Core"
+      ],
+      "verified_selected_objects": 419,
+      "blobs": 415,
+      "trees": 2,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "ca5314879c492aca898ea0d74e6220643551a110",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/receiver-activity-controls-v1"
+      ],
+      "verified_selected_objects": 12,
+      "blobs": 4,
+      "trees": 6,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

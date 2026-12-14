@@ -1,0 +1,176 @@
+{
+  "Cal_executed": false,
+  "Native_executed": true,
+  "Test_executed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 22255397183,
+      "reserved_bytes": 44023414784
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-conduction740-n15-span50-r01-hetero-teacher-plastic-d1-01",
+      "case_id": "p8diag_span50_r01_same_o7_hetero_teacher_plastic_d1",
+      "created_utc_unix": 1797055128.8458166,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "a38e75a2e6fe4f568a6b6dcc70f2cbe4",
+      "owner_pid_at_reservation": 5620,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 1073741824,
+      "root_commit": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "acef4000-a8c0-4a2c-8bb9-a2e60d53cabe",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 807,
+      "sha256": "0ec8a79f9d9dda61051beed560e02d58bd487254ece811bb38001bd79f82adc3"
+    }
+  },
+  "causal_localization_attested": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-conduction-D1-740.py\", line 129, in worker\n    support.need(support.natural(closed) and gate['assertion_status']=='passed' and gate['validity']=='valid' and\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        closed['cooperative_capture']=='completed' and closed['runtime_provenance']=='loaded_files_captured' and\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        audit_junit(OUT/'native-gate/native.xml',[ID],full_names=True)==gate['inventory'],'closed_captured_D1_window')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer740-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_closed_captured_D1_window\n",
+  "finished": true,
+  "first_claim": {
+    "bytes": 5382,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8ConductionPassiveDiagnostics\\e87144a88974de52b9f8ccd2d683ece5e587c65d4a780f9bfb20d5d6005d4197\\first-native-claim.json",
+    "sha256": "7772f86edc0e919a4f92a1d95a8ccb7718daee27e1d49e3de017e85492dd4c0b"
+  },
+  "first_claim_consumed": true,
+  "full_P8_accepted": false,
+  "full_training_executed": false,
+  "gate": {
+    "assertion_status": "failed",
+    "data_inputs": {
+      "descriptor": {
+        "kernel_closure_attested": false,
+        "kind": "timelearner_collector_required_files",
+        "roles": {
+          "input0": {
+            "bytes": 39985,
+            "maximum_bytes": 67108864,
+            "relative_path": "runtime-case.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs",
+            "sha256": "09bfa6ae78a2350f90223316af76ec1a884ff3c096dc61a7f033e1b480e3b4c2",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs\\runtime-case.json",
+            "staged_name": "P8_private_train_cal_case"
+          },
+          "input1": {
+            "bytes": 1074213,
+            "maximum_bytes": 67108864,
+            "relative_path": "receiver-reference.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs",
+            "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs\\receiver-reference.json",
+            "staged_name": "P8_receiver_reference"
+          },
+          "input2": {
+            "bytes": 599,
+            "maximum_bytes": 67108864,
+            "relative_path": "diagnostic-control.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs",
+            "sha256": "686735a5f4330bdeaf9a8ef780a1657c66b356f39438fcf8361a23c485811251",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs\\diagnostic-control.json",
+            "staged_name": "P8_conduction_diagnostic_control"
+          }
+        },
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "test_success_attested": false
+      },
+      "native_execution_attested": false,
+      "scientific_verdict": null,
+      "source_bytes_unchanged": true,
+      "staged_bytes_unchanged": true
+    },
+    "execution": "process_error",
+    "inventory": {
+      "assertion_status": "failed",
+      "expected": 1,
+      "failed_test_ids": [
+        "AxoneP8ConductionPassive.CapturesFirstReferenceWithPassiveIntermediateSites"
+      ],
+      "observed": 1,
+      "sha256": "f900d9a099403eccc1adaaf8f26790e916790ef2daf35563a82ab57425d56969"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [
+      13072
+    ],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\TimeLearner-42fcbc8f-35c9-4476-92ed-279ed4a57ddd",
+    "job_pids_after_main_signal": [
+      13072
+    ],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 45,
+    "process_times": {
+      "creation_filetime": "134415289553898288",
+      "exit_filetime": "134415299150485084",
+      "kernel_time_100ns": "5468750",
+      "user_time_100ns": "8575937500"
+    },
+    "reason": "nonzero_exit",
+    "returncode": 1,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 988.5305620001163
+  },
+  "numerical_equivalence_attested": false,
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 11275,
+    "filesystem_samples": 922,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 43,
+      "free_bytes": 1665237934080,
+      "log_bytes": 1018,
+      "total_bytes": 3075407
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 67108864,
+      "maximum_memory_bytes": 2147483648,
+      "maximum_primary_bytes": 536870912,
+      "maximum_wall_seconds": 3600,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 3075407,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 18332,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  }
+}

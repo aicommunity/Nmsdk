@@ -1,0 +1,70 @@
+{
+  "kind": "axone_arbor_factory_cpp_failure_readback",
+  "complete": true,
+  "root_commit": "85bc4117d4e7ee2730159fdfbde9c78e1deb32ea",
+  "actual_cpp_error": [
+    "C:\\Projects\\nmsdk-axone-sdks\\85bc4117\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneArborLocalSequence.cpp(54): error C2440: 'initializing': cannot convert from 'RDK::UEPtr<RDK::UComponent>' to 'RDK::UEPtr<RDK::UContainer>'"
+  ],
+  "compiler_returncode": 2,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-10467d91-bd37-4256-8773-f59f9ad2a42c",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409428232783665",
+      "exit_filetime": "134409429450766591",
+      "kernel_time_100ns": "3750000",
+      "user_time_100ns": "3906250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 121.95767400006298
+  },
+  "models_executed": false,
+  "native_tests_executed": false,
+  "full_sdk_compiled": false,
+  "original_failure_preserved": true,
+  "source_record": {
+    "path": "C:\\Projects\\nmsdk-axone-sdks\\85bc4117\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneArborLocalSequence.cpp",
+    "bytes": 22159,
+    "sha256": "6ee4435414e0d923a070a2b856e1c17c2afbf3464df3e7a54a07a8939a862fab"
+  },
+  "context_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-compiler-context-215-01\\result.json",
+    "bytes": 7001,
+    "sha256": "d64869c08c4daeed45e708c1a6e7dceae0e0a8360f83ef182b86a58c4c5cd61a"
+  },
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-syntax-215-01\\result.json",
+      "bytes": 7498,
+      "sha256": "7ed08215d36ed10fce5c3f0e80f8abf5fa92b7bd165a5287839a8bb413fbdc4f"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-syntax-215-owner-01\\result.json",
+      "bytes": 2653,
+      "sha256": "1927ac3a9244ad9ac8f323ad8efe57669fb0b39ed695b7f719bfb319fd6ed8c3"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-syntax-215-01\\syntax-0.stdout.log",
+      "bytes": 1009,
+      "sha256": "0c99aa6eb81c83cb770b0c8703ae35b321edc869223095a041eab9bb9ffa70a8"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-syntax-215-01\\syntax-0.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

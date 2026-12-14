@@ -1,0 +1,73 @@
+{
+  "kind": "axone_main_p6_full_binding_controller",
+  "schema_version": 1,
+  "root_commit": "73847de25e4c27d1ede19e3ab7f55b29cfed8c41",
+  "finished": true,
+  "complete": true,
+  "phase": "all_260_bound_configs_generated_publication_pending",
+  "models_executed": false,
+  "training_repeated": false,
+  "request": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\p6-full-binding-202-01\\request.json",
+    "bytes": 214593,
+    "sha256": "dc533d1ce6d490a5e5ca280bf31f7031ff23a06778c58445c0cd13bffb5c85fe"
+  },
+  "actual_control_controller": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\refreshed-control-202-01\\controller\\result.json",
+    "bytes": 9497,
+    "sha256": "3949df9890b0748bfc664c19a05d47756afcad6671c0212e3c28214745c62fe3"
+  },
+  "actual_control_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\refreshed-control-202-runtime-01\\result.json",
+    "bytes": 2002,
+    "sha256": "b4d1f5e39b4f0e0951283d569b698f2fc9009ea2ab2518831701de31288bbfdf"
+  },
+  "binding_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-dd86ea35-8825-471e-8d8e-3dc7f3a5c1eb",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409208756866823",
+      "exit_filetime": "134409217876532089",
+      "kernel_time_100ns": "947187500",
+      "user_time_100ns": "827656250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 912.0161644000327
+  },
+  "binding_result": {
+    "kind": "main_axone_evaluation_binding",
+    "bound_conditions": 260,
+    "unbound_conditions": 0,
+    "generated_files": 262,
+    "models_executed": false,
+    "resource_limits": {
+      "maximum_wall_seconds": 19580,
+      "maximum_memory_bytes": 4294967296,
+      "maximum_primary_bytes": 3221225472,
+      "maximum_log_bytes": 67108864,
+      "minimum_free_bytes": 68719476736,
+      "guard_poll_seconds": 1.0,
+      "uncapped_wall_forecast_seconds": 19580,
+      "wall_forecast_capped": false,
+      "raw_forecast_primary_bytes": "2221080254.138972809667673716",
+      "resource_rule": "canonical-whole-process-proxy-wall3-plus900-bytes8-plus1GiB-P6-317-v1",
+      "forecast_is_measurement_of_current_condition": false,
+      "primary_limit_semantics": "sampled_stop_threshold_not_atomic_byte_ceiling",
+      "maximum_evaluation_windows": 317,
+      "maximum_evaluation_samples": 9510317
+    }
+  }
+}

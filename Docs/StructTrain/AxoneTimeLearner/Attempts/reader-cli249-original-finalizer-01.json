@@ -1,0 +1,548 @@
+{
+  "kind": "axone_peer_main_group_finalizer",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "group_ordinal": 1,
+  "execution_node": "RYZEN7-5825U",
+  "all_owned_native_jobs_closed": true,
+  "training_repeated": false,
+  "original_g00_repeated": false,
+  "cases": [
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s07_b2048",
+      "attempt_id": "peer-main-b80d969b-010-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-010-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "57185bf02988308f45996f034969efea5a6ff068a4feaacc7e175f072f80bb0d"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 124554051584,
+        "committed_bytes": 358587327,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_ns_hetero_s07_b2048-transport.json",
+        "bytes": 413,
+        "sha256": "18d70cc195a00307e8faacf1b968d73fc90ed186e204c5c637b015f52acdf4e3"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-f94002c5-6d3b-4f73-b013-c0cf11715b67",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983447029407",
+          "exit_filetime": "134409983465232196",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "1250000"
+        },
+        "job_pids_after_main_signal": [
+          14384
+        ],
+        "descendants_at_main_exit": [
+          14384
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.9346658000722528
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-010-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s08_b2048",
+      "attempt_id": "peer-main-b80d969b-011-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-011-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "2dfcb75e39650506b4daf266a9c3dbe56c6f5d65fd1ce321e16742e0a63bcbb4"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 120259084288,
+        "committed_bytes": 717174625,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_ns_hetero_s08_b2048-transport.json",
+        "bytes": 413,
+        "sha256": "39ca626d06d0dd47b103b01c5cf919697ca8f7040ad768e4b7d0fdf6ba4e4cf6"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-04d09475-936d-446f-af4e-8d74d989f86c",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983468501011",
+          "exit_filetime": "134409983486579691",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "1406250"
+        },
+        "job_pids_after_main_signal": [
+          13568
+        ],
+        "descendants_at_main_exit": [
+          13568
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.9107166000176221
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-011-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s09_b2048",
+      "attempt_id": "peer-main-b80d969b-012-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-012-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "205167f0c4d502a4999ceda2695fa097c85c5bf994d080ab28352aea028bd1ff"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 115964116992,
+        "committed_bytes": 1075761886,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_ns_hetero_s09_b2048-transport.json",
+        "bytes": 413,
+        "sha256": "e35f1fd295741020685d0b16ebb62c96b31e49148618a39e5a76dc12008f6ed0"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-f7651c9d-3b41-40a9-a655-081977dae383",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983489622557",
+          "exit_filetime": "134409983511957896",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "937500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 2.434636399964802
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-012-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_rs_canonical_b128",
+      "attempt_id": "peer-main-b80d969b-013-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-013-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "c50ea72a7d0d2e04484bc20df189761cb073268ce814e4a134eaba615ba9a879"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 111669149696,
+        "committed_bytes": 1434350882,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_rs_canonical_b128-transport.json",
+        "bytes": 411,
+        "sha256": "8831fd8f7fa4ef3dc293d8f9f9eee538b4c65cdb6c7b231eb50b9d844ee1e449"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-ca312db3-8d19-4eb1-8567-00f2fb72114c",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983515260482",
+          "exit_filetime": "134409983538050308",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "781250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 2.388223799993284
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-013-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_rs_canonical_b2048",
+      "attempt_id": "peer-main-b80d969b-014-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-014-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "f93452d1e5f242d3d3925844463cfd02dfaab418c21e1de9cb4aa8fd24e801c2"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 107374182400,
+        "committed_bytes": 1792940523,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_rs_canonical_b2048-transport.json",
+        "bytes": 412,
+        "sha256": "732aff2818323640d406eb06e08bc934f4fc6fe4f1c3b8842320d24d73e9d6a1"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-4fb6cca7-7660-43da-bfb2-248f8c2bd8aa",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983540424993",
+          "exit_filetime": "134409983546630655",
+          "kernel_time_100ns": "625000",
+          "user_time_100ns": "1093750"
+        },
+        "job_pids_after_main_signal": [
+          6872
+        ],
+        "descendants_at_main_exit": [
+          6872
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.7571318000555038
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-014-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_rs_canonical_b512",
+      "attempt_id": "peer-main-b80d969b-015-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-015-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "3c97610b284ac11bb246e2e230ccd6377ab898a9d6490bcaac5e2537a9e95698"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 103079215104,
+        "committed_bytes": 2151529651,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_rs_canonical_b512-transport.json",
+        "bytes": 411,
+        "sha256": "0f15cd3f7007a3d3dea72d8508ac0296eee1afae438ce1794a1af0e042b676eb"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-979460ec-c57d-47d5-b41e-6ee38c506b4f",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983550386886",
+          "exit_filetime": "134409983561221827",
+          "kernel_time_100ns": "937500",
+          "user_time_100ns": "625000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.2539690000703558
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-015-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_rs_hetero_s00_b2048",
+      "attempt_id": "peer-main-b80d969b-016-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-016-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "7511c807e1a21c37aec0037ae08d6e4a0ca830a5463fde9669a76fc47af53eb2"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 98784247808,
+        "committed_bytes": 2510116509,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_rs_hetero_s00_b2048-transport.json",
+        "bytes": 413,
+        "sha256": "b23757af4527ef251c0772a55187cb137cf76754a0327724ab99b1d855afb6f9"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-a3859ae9-169d-4c07-bce6-6ed986814f05",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983563717769",
+          "exit_filetime": "134409983577128828",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "781250"
+        },
+        "job_pids_after_main_signal": [
+          1916
+        ],
+        "descendants_at_main_exit": [
+          1916
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.6150241000577807
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-016-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_rs_hetero_s01_b2048",
+      "attempt_id": "peer-main-b80d969b-017-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-017-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "ac4b6a46844a70add9d54705d2b485ca6732195bec4c719768b827cf3aecb1a7"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 94489280512,
+        "committed_bytes": 2868704034,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_rs_hetero_s01_b2048-transport.json",
+        "bytes": 413,
+        "sha256": "4311398e5b0fcfe13476adf0ca3e5bf97e6739a1ace0909e95b4e43c504e0b9d"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-e1c9be14-32ba-4483-a41b-38d8174c5526",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983583757491",
+          "exit_filetime": "134409983596694340",
+          "kernel_time_100ns": "625000",
+          "user_time_100ns": "937500"
+        },
+        "job_pids_after_main_signal": [
+          5404
+        ],
+        "descendants_at_main_exit": [
+          5404
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.4027752000838518
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-017-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_rs_hetero_s02_b2048",
+      "attempt_id": "peer-main-b80d969b-018-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-018-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "bf3ddaef0fc3c834b6df3dbeb571b40e8e997138213a5cef9f00729ffa6ba3a2"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 90194313216,
+        "committed_bytes": 3227291067,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_rs_hetero_s02_b2048-transport.json",
+        "bytes": 413,
+        "sha256": "079d7c3b28fcab01edaeab15a4dc01e1a44758a2aa0df03f3b095f458c7ccb0b"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-68b74ea7-9390-44c8-a94c-c8532608c59c",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983600288139",
+          "exit_filetime": "134409983607952696",
+          "kernel_time_100ns": "781250",
+          "user_time_100ns": "937500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.951442199992016
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-018-01-analysis-01'\n"
+    },
+    {
+      "case_id": "axone_span100_c1000pf_rs_hetero_s03_b2048",
+      "attempt_id": "peer-main-b80d969b-019-01",
+      "native_accounted": true,
+      "transport_audit_complete": true,
+      "reader_complete": false,
+      "native_pointer": {
+        "archive_relative": "Seals/peer-main-b80d969b-019-01/pointer.archive.json",
+        "bytes": 1049,
+        "sha256": "1ff08ebf18e0d712f38cdfe8d00b4eabe9dec68b161d4e803f2e1cd1acd037ec"
+      },
+      "capacity_commit": {
+        "reserved_bytes": 85899345920,
+        "committed_bytes": 3585878096,
+        "capacity_bytes": 824633720832,
+        "exceeded_reservation": false,
+        "over_capacity": false
+      },
+      "native_checks_passed": true,
+      "transport_audit": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-g01-finalizer-01\\axone_span100_c1000pf_rs_hetero_s03_b2048-transport.json",
+        "bytes": 413,
+        "sha256": "b7a1f25c9832bbfccbed90096573ccbcb47a6134dba0185f5085c8796cfe82d3"
+      },
+      "reader_owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-5add7ac0-6a85-40bb-98e0-8c8b7f52b840",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 2,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409983614938731",
+          "exit_filetime": "134409983631497580",
+          "kernel_time_100ns": "781250",
+          "user_time_100ns": "1406250"
+        },
+        "job_pids_after_main_signal": [
+          9560
+        ],
+        "descendants_at_main_exit": [
+          9560
+        ],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 2.2796545000746846
+      },
+      "reading_error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 71, in main\n    row['reader_owned_job']=job;save();pointer,proof=sealed(analysis,'analysis')\n                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Finalize-Server15PeerMainGroup.py\", line 31, in sealed\n    with contextlib.redirect_stdout(io.StringIO()):seal.seal(argparse.Namespace(data_root=DATA,archive_id=pub.ARCHIVE,attempt=folder,seal_id=folder.name,role=role,maximum_bytes=32*GIB,maximum_files=30000))\n                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 359, in seal\n    attempt = private(args.attempt)\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Seal-Server15Attempt.py\", line 48, in private\n    return absolute.resolve(strict=True)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 670, in resolve\n    return self.with_segments(os.path.realpath(self, strict=strict))\n                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen ntpath>\", line 709, in realpath\nFileNotFoundError: [WinError 2] \u041d\u0435 \u0443\u0434\u0430\u0435\u0442\u0441\u044f \u043d\u0430\u0439\u0442\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Experiments\\\\peer-main-b80d969b-019-01-analysis-01'\n"
+    }
+  ],
+  "phase": "closed_native_and_reader_outcomes_preserved"
+}

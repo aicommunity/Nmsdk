@@ -1,0 +1,36 @@
+{
+  "kind": "axone_native_sequence_qualify_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-acd81b1a-af45-44d9-af22-10fe338fbfed",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410881738564479",
+      "exit_filetime": "134410882142124801",
+      "kernel_time_100ns": "24218750",
+      "user_time_100ns": "30937500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 40.414398599998094
+  },
+  "verification": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\native-sequence300-qualification-02\\result.json",
+    "bytes": 5247,
+    "sha256": "815f67201476efd6b583d50d240180fa0bfcf62d40e7c4dabcb963cab29185bd"
+  }
+}

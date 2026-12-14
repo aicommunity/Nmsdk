@@ -1,0 +1,41 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "182ed352f7e3bf4a6764ad2e2c42d67e11a8364e",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-scientific489/compile-p8-science489.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+        "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificEvaluation.cpp",
+        "Tests/Integration/Support/AxoneP8ScientificModel.h",
+        "Tests/Integration/Support/AxoneP8ScientificFiles.h",
+        "Tests/Integration/Libraries/CMakeLists.txt"
+      ],
+      "verified_selected_objects": 18,
+      "blobs": 7,
+      "trees": 9,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "29ca9beb27b641f6f082021fe075a08cf4035f94",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-scientific-executor489-codegen-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

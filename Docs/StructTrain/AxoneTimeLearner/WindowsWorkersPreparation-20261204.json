@@ -1,0 +1,34 @@
+{
+  "kind": "axone_windows_workers_preparation",
+  "schema_version": 1,
+  "completed": true,
+  "error": null,
+  "workers": [
+    {
+      "computer": "MINIPC",
+      "node": "8",
+      "source_root_commit": "c61ff0fbd7abb9b6ee3d882c16e2eb7b128eb4fc",
+      "compiled_root_commit": "2afbe2145151b9f11f9a93649ec1d3a34cb1ae77",
+      "source_complete": true,
+      "runtime_staged": true,
+      "shared_volume_read_write": true,
+      "native_model_executed": false,
+      "scientific_execution_authorized": false
+    },
+    {
+      "computer": "RYZEN7-5825U",
+      "node": "14",
+      "source_root_commit": "c61ff0fbd7abb9b6ee3d882c16e2eb7b128eb4fc",
+      "compiled_root_commit": "2afbe2145151b9f11f9a93649ec1d3a34cb1ae77",
+      "source_complete": true,
+      "runtime_staged": true,
+      "shared_volume_read_write": true,
+      "native_model_executed": false,
+      "scientific_execution_authorized": false
+    }
+  ],
+  "models_executed": false,
+  "native_admission_complete": false,
+  "numerical_parity_verified": false,
+  "scope": "Private source clones, matching own runtime files and shared archive access only; no dendritic directories or binaries used."
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "axone_noncontiguous273_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "scientific_numeric_reading_executed": false,
+  "tests_passed": 30,
+  "test_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-081d798c-9b0a-4d17-a9c2-d07cd486997a",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410470938190490",
+      "exit_filetime": "134410470941775917",
+      "kernel_time_100ns": "625000",
+      "user_time_100ns": "625000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.472362200031057
+  },
+  "tests": {
+    "kind": "axone_noncontiguous273_source_tests",
+    "complete": true,
+    "tests_run": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "models_executed": false,
+    "actual_original_rejected_bytes_checked": true,
+    "original_prefix_policy_unchanged": true
+  },
+  "producer_commit": "c974c86891e87bda559d068628d8a70547c3c37f",
+  "shared_numeric_checks_unchanged": true,
+  "original_prefix_source_unchanged": true,
+  "compiled_source_unchanged": true,
+  "source_projection_unchanged": true,
+  "execution_config": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\noncontiguous273-source-qualification-01\\execution-config.json",
+    "bytes": 5865,
+    "sha256": "4a1835b9be3b6f12d6cf7cff026e67c785171bf24f66777c952335e9ad9904f2"
+  },
+  "phase": "publish_exact_config_in_Bin_before_numeric_reading"
+}

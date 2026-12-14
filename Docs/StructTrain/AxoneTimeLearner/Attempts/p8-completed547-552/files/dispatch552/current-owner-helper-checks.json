@@ -1,0 +1,57 @@
+{
+  "Native_executed": false,
+  "actual_checks": 4,
+  "complete": true,
+  "negative_controls": [
+    {
+      "field": "pid",
+      "reason": "p8_private_claim_owner_current_original_owner_not_closed",
+      "rejected": true
+    },
+    {
+      "field": "creation",
+      "reason": "p8_private_claim_owner_current_actual_kernel_identity",
+      "rejected": true
+    },
+    {
+      "field": "unrelated_actual_Job",
+      "reason": "p8_private_claim_owner_current_process_in_declared_Job",
+      "rejected": true
+    }
+  ],
+  "positive": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134414275153310417",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134414275153310417",
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "job_name": "Local\\AxoneWorker-9b03c875-cd62-4b38-9a88-d03b2adfc4e4",
+      "pid": 25264,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 261,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer552-ryzen7-5825u-01\\owned-job\\owned-process.json",
+      "sha256": "816aaa8f5ef2080aaffa8e7e3b05618ddb7a0150f48e41fcc038774c293d3a9e"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 16,
+      "memory_bytes": 2147483648,
+      "peak_job_memory_bytes": 66142208
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 732,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer552-ryzen7-5825u-01\\owned-job\\request.json",
+      "sha256": "8c6af9bd62668bff50419a9c935bd86b21eae96b5c8b48be4322f3fa8319d23f"
+    },
+    "schema_version": 1
+  },
+  "scientific_task_started": false
+}

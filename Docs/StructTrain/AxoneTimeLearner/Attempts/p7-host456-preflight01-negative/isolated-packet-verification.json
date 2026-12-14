@@ -1,0 +1,44 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "19de7cd70b2fc21724c2801434ade30978cb03bd",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/p7_host_control_operations.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p7_host_control_operations.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/controller-p7-host456.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-owner-p7-host456.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-reader-p7-host456.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/read-p7-host456.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-p7-host456.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/run-p7-host456.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/prepare-p7-host456.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+      ],
+      "verified_selected_objects": 17,
+      "blobs": 10,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "330f06d96a11f580d857a820831dbb97b9875e82",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-host-operational-admission-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

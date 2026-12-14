@@ -1,0 +1,27 @@
+{
+  "kind": "axone_local_figures_source_queue",
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T07:38:27.8086942Z",
+  "source_commit": "7513b25bb0583f7e1f986560d689d6c045413a42",
+  "source_branch": "work/axone_timelearner/06-learned-readout",
+  "native_gate": "local-training-full-b63e4554-01",
+  "required_independent_analysis": "local-training-full-b63e4554-01-analysis-02",
+  "expected_output": "local-training-full-b63e4554-01-figures-01",
+  "status": "waiting_for_independently_audited_native_data",
+  "local_sdk_created_at_observation": false,
+  "figures_created_at_observation": false,
+  "native_model_execution_performed_by_plotter": false,
+  "png_visual_qa_performed": false,
+  "declared_png_count": 10,
+  "declared_svg_count": 10,
+  "controller": {
+    "pid": 13636,
+    "created_utc": "2026-11-29T07:25:54.6019290Z",
+    "file": "Plot-Server15LocalTrainingWhenSealed-v1.ps1",
+    "sha256": "83b6c27480ce9e8a2787e73aabf02d389436a7332e0e4d0eb4f7a3b9752bd652"
+  },
+  "producer_sha256": "074e07f1a33d364c011f3bba8876b8e6091e04d9ecb0acaceaed17fe2f916539",
+  "archive_adapter_sha256": "8dc3fbbae8130a393e19557c6cb5f4a7cf82d2a4656275d327e0d8e4ab68eedd",
+  "renderer": {"matplotlib": "3.10.7", "backend": "Agg", "server_import_passed": true},
+  "data_root": "E:/Nmsdk-AxoneTimeLearner-Data"
+}

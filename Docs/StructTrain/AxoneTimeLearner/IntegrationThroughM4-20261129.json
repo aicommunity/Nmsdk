@@ -1,0 +1,39 @@
+{
+  "kind": "axone_accepted_code_no_ff_integration",
+  "schema_version": 1,
+  "integration_branch": "axone_timelearner",
+  "accepted_sdk_root": "ec4794352e6161fe2d6211fe6064af47d6f0b3b6",
+  "root_merge": {
+    "commit": "b9102e05077998a1dfff5d458ccd29103810e41a",
+    "parents": ["b6f81343e6fea581b0724f36f0e689a7a43019c8", "ec4794352e6161fe2d6211fe6064af47d6f0b3b6"],
+    "command": "git merge --no-ff --no-commit ec4794352e6161fe2d6211fe6064af47d6f0b3b6; coordinate merged module gitlinks; commit",
+    "only_file_differences_from_accepted_sdk_at_code_merge": ["Bin", "Libraries/Nmsdk-PulseLib"]
+  },
+  "modules_merged_before_root": {
+    "PulseLib": {
+      "commit": "2d4921cb9f8f4827ef2f7dbacc781a9a8fa4e9de",
+      "parents": ["b01ed53304c62ed675baf1975056a91637f07477", "4c784d4ab67ac53c850ae56c17a9e2c22dfd4aeb"],
+      "tree": "c59f2190ceb9da778138fb7f3aafabe44eeb4364",
+      "tree_equals_tested_module": true
+    },
+    "Bin": {
+      "commit": "3b2cf53669b62cacbe375546153d02129e62053f",
+      "parents": ["a38b7e79edf73dfc27108175101423e554c4b893", "cc81ad75adf339ec6eb9f47cf3d49025bec04c00"],
+      "tree": "ff24391f42353dae43deb2fb16acd2622d3011c6",
+      "tree_equals_tested_module": true
+    },
+    "Rdk": {"unchanged": "5b1ab4f34ee24aec239aecc702154b8272bfc9b3"}
+  },
+  "merge_history_preserved": true,
+  "rebase_squash_cherry_pick_or_force_push_used": false,
+  "new_native_execution_performed_for_git_merge": false,
+  "native_results_retain_their_original_sdk_identity": true,
+  "evidence_publication_child_branch": "work/axone_timelearner/08-accepted-evidence",
+  "evidence_child_commit": "e836a9ad2f46a312602b8d59c741b9aebcdbf7d0",
+  "accepted_base_after_evidence_no_ff_merge": "ae314c564af4723e97d847044914d7c1238e8ed4",
+  "evidence_merge_parents": ["b9102e05077998a1dfff5d458ccd29103810e41a", "e836a9ad2f46a312602b8d59c741b9aebcdbf7d0"],
+  "accepted_evidence_copied_verbatim_from": "00bbb8f83b655b7a8244a23536a7bfe68238bdc7",
+  "pending_implementation_not_integrated": ["passive network archive/readout", "physical local training", "measured threshold calibration"],
+  "full_A0_A9_complete": false,
+  "final_clean_sdk_replay_performed": false
+}

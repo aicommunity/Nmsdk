@@ -1,0 +1,110 @@
+{
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "run-local-cohort600.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer600/run-local-cohort600.py",
+      "bytes": 445,
+      "sha256": "d6df34f75bf37d226c3f8412600ef0832cbf29068c0f29ac9c0567ce856e21be"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "name": "p8_local_cohort_dispatch.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py",
+      "bytes": 31302,
+      "sha256": "a64c73b66120f9c3d057548fd5977b154f5355c17b7bad18884776612d32689b"
+    },
+    {
+      "name": "execute-local-cohort-case.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/execute-local-cohort-case.py",
+      "bytes": 475,
+      "sha256": "32117b79f996c1f9649c6c2e72f0e69a6b29a48f444371f08523361521a0d72b"
+    },
+    {
+      "name": "p8_owned_cohort.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_owned_cohort.py",
+      "bytes": 8146,
+      "sha256": "015fc8436f4850a423307ad191e608cc738ffa38975ed0047027a3c4df5ec4b8"
+    },
+    {
+      "name": "p8_private_claim_ownership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_private_claim_ownership.py",
+      "bytes": 3675,
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be"
+    },
+    {
+      "name": "p8_longwall_output_guard.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py",
+      "bytes": 2607,
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406"
+    },
+    {
+      "name": "p8_server15_cohost_resources.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+      "bytes": 7485,
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a"
+    },
+    {
+      "name": "p8_peer_closed_transport.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "bytes": 6800,
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    {
+      "name": "prepare-minipc-runtime580.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer580/prepare-minipc-runtime580.py",
+      "bytes": 19487,
+      "sha256": "418a514943e138d7475e2e9ad51e75436d1be00585763c5d0b85e052a672e14c"
+    }
+  ],
+  "root_commit": "fdadcc1e7a92661f28dd82459098a21ff2bd816b",
+  "schema_version": 1,
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-local-cohort600.py",
+    "bytes": 445,
+    "sha256": "d6df34f75bf37d226c3f8412600ef0832cbf29068c0f29ac9c0567ce856e21be"
+  },
+  "kind": "axone_P8_peer600_source",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 71858,
+      "sha256": "2c3e0fd604f16da74a95e694c23ead8d96da4b44e69fb1ba6ffe80d18a22c0e0",
+      "finite_named_files": 12,
+      "descendant_trees": 6,
+      "objects": 20,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 40058,
+      "sha256": "bdf5e0685454b7527b1f742d56b7e735c41c6ab9de912239e5f61492ec341247",
+      "finite_named_files": 5,
+      "descendant_trees": 7,
+      "objects": 14,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "bin_commit": "be2bc6e30fa34df1ad072438cd77e654be642006",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-local-cohort600-execution-v1.json"
+}

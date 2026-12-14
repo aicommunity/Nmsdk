@@ -1,0 +1,132 @@
+{
+  "kind": "passive_transfer_actual_png_review",
+  "schema_version": 1,
+  "visual_review_complete": true,
+  "decision": "accepted",
+  "reviewer": "Codex visual inspection",
+  "model_executed": false,
+  "figure_manifest_sha256": "347915733da6617d697fcd6546c9dfacf7f3dac0c2cdb78e305c10f8d6b4a8e4",
+  "native_manifest_sha256": "5f94ec5961b14fa431b4857f382050c96ca885d126daf4be6df872b0b803295b",
+  "analysis_manifest_sha256": "78f5cf62f3a43cbcaaa2a847b5059ba6c9e246af4ed9df3e7157deb5581630a0",
+  "producer_sha256": "5875537ab617f9cd5c330d3ed1fc10161b1797bb8c94fe467eb58e01c406549d",
+  "review_method": "Each of ten complete actual PNGs viewed through source-hash-bound previews; two late-peak details additionally viewed at original resolution.",
+  "detail_images": [
+    "c1000pf_lengths32-512_full.png: L=128 positive scale",
+    "c25pf_lengths32-512_zoom.png: L=512 positive scale"
+  ],
+  "reviewed_png": [
+    {
+      "name": "c1000pf_lengths1-16_full.png",
+      "sha256": "35e387648f035cd21b50bac82401bf44eaf3df58c62a1a90d4a44477437fe378",
+      "bytes": 452945
+    },
+    {
+      "name": "c1000pf_lengths1-16_zoom.png",
+      "sha256": "c58341d7a5da05e4f99d3f68fea9eb0de34b6df458b037f00b8d7311132ee208",
+      "bytes": 558459
+    },
+    {
+      "name": "c1000pf_lengths32-512_full.png",
+      "sha256": "c9e07c1fb69378a95665ee8e2762f59d9cabf31b287ed3b6c627172830cdb7a3",
+      "bytes": 438516
+    },
+    {
+      "name": "c1000pf_lengths32-512_zoom.png",
+      "sha256": "9e0e182a7c7653fc37a52ed442e1bbf9bfb2d821695fc2aa83df35eb14ec22f8",
+      "bytes": 463172
+    },
+    {
+      "name": "c1000pf_measured_map.png",
+      "sha256": "1547e9f94ba2cb5fa151fcf61cb56aee1186de0b6871efa19ea94394df94bbdd",
+      "bytes": 140004
+    },
+    {
+      "name": "c25pf_lengths1-16_full.png",
+      "sha256": "321920f14aa7f92440b0f73fce28829dd27083234249e130be0c104f8b29ffab",
+      "bytes": 376975
+    },
+    {
+      "name": "c25pf_lengths1-16_zoom.png",
+      "sha256": "1527ee074da050fc3da590be341345264abc8dd005c17f8cd6f4becc266146e7",
+      "bytes": 514225
+    },
+    {
+      "name": "c25pf_lengths32-512_full.png",
+      "sha256": "a121b4f7951f06cf6d0704147a5acf9e7d75ba1ab5016f940d3fb9c871b227e1",
+      "bytes": 400661
+    },
+    {
+      "name": "c25pf_lengths32-512_zoom.png",
+      "sha256": "3742618f2c33638670bb926287380f39768875f01740eb8116b7301c040a2761",
+      "bytes": 516591
+    },
+    {
+      "name": "c25pf_measured_map.png",
+      "sha256": "7661e74ef78c10e4f3787075645c20f9399e20ba515c08916c86d82c040e149c",
+      "bytes": 127986
+    }
+  ],
+  "automated_legend_checks": [
+    {
+      "stem": "c1000pf_lengths1-16_full",
+      "legends": 20,
+      "overlap_free": true
+    },
+    {
+      "stem": "c1000pf_lengths1-16_zoom",
+      "legends": 20,
+      "overlap_free": true
+    },
+    {
+      "stem": "c1000pf_lengths32-512_full",
+      "legends": 20,
+      "overlap_free": true
+    },
+    {
+      "stem": "c1000pf_lengths32-512_zoom",
+      "legends": 20,
+      "overlap_free": true
+    },
+    {
+      "stem": "c1000pf_measured_map",
+      "legends": 0,
+      "overlap_free": true
+    },
+    {
+      "stem": "c25pf_lengths1-16_full",
+      "legends": 20,
+      "overlap_free": true
+    },
+    {
+      "stem": "c25pf_lengths1-16_zoom",
+      "legends": 20,
+      "overlap_free": true
+    },
+    {
+      "stem": "c25pf_lengths32-512_full",
+      "legends": 20,
+      "overlap_free": true
+    },
+    {
+      "stem": "c25pf_lengths32-512_zoom",
+      "legends": 20,
+      "overlap_free": true
+    },
+    {
+      "stem": "c25pf_measured_map",
+      "legends": 0,
+      "overlap_free": true
+    }
+  ],
+  "observations": [
+    "Full and zoom views retain actual source and silent outputs.",
+    "Four soma channels and raw/decision LT signals remain separately labelled.",
+    "Common and individual positive scales are explicit; late peaks are not hidden by legends.",
+    "Clipped C=1000 pF L=256/512 remain visible and excluded from measured delay maps.",
+    "Maps show measured points without interpolation and preserve the short-path tolerances."
+  ],
+  "limitations": [
+    "This accepts the M=1 passive characterization figures, not all P3 pairs or P4 training.",
+    "Visual inspection does not replace the independent primary-data audit."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "axone_robustness_window_source_negative_receipt",
+  "schema_version": 1,
+  "root_commit": "ea97f9f68cd7d92f1eacd1998799f0aff430d8b6",
+  "analysis_complete": false,
+  "source_sdk_initializer_completed": true,
+  "source_sdk_service_phase_accepted": false,
+  "python_tests_run": 0,
+  "qt_metadata_tests_run": 0,
+  "native_object_compiled": false,
+  "native_sdk_linked": false,
+  "neuron_models_created": 0,
+  "scientific_windows_executed": 0,
+  "reason": "Current-job membership remained after the observed console handle closed; the service worker failed its strict closure check. Outer job subsequently closed all processes.",
+  "setup_log_warnings": [
+    "missing Bin blob b6162ddb432bfb4ca20b006d1eeafe1872dca915 outside declared Bin sparse scope",
+    "Git shell Input/output and cannot-spawn warnings under setup profile"
+  ],
+  "outer_job": {
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "all_processes_closed": true,
+    "wall_seconds": 708.8169703999883
+  },
+  "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\robustness-window-ea97f9f6-source-01\\pointer.archive.json",
+  "pointer_sha256": "2a8d390f49891ac34793f133d3eb121c1731dff000725a34b224594ce7f8e87e",
+  "manifest_sha256": "35e117d7eeeba89af70505f8b7b1b1b94582e7a6aee011a8057b5f7b48c46405",
+  "file_count": 882,
+  "total_bytes": 15224595,
+  "status": {
+    "role": "analysis",
+    "analysis_complete": false,
+    "process_closure": "not_captured_for_auxiliary_analysis_process",
+    "scientific_verdict": null
+  },
+  "readback_verified": true,
+  "sealer_sha256": "89e7530153590a377f05941bed7d7a80dc0eebef8ea18e6a50be73a44beaeabb",
+  "observed_utc": "2026-12-02T03:14:13.694505+00:00"
+}

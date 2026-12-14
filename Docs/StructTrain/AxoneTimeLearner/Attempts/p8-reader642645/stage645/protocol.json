@@ -1,0 +1,211 @@
+{
+  "Native_allowed": false,
+  "node": "AQUA3060",
+  "limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 4294967296,
+    "maximum_wall_seconds": 172800
+  },
+  "context_proof": {
+    "bytes": 3208,
+    "sha256": "97166bac457b83f423651873fc130fb73c0f2297f5fe1f4c85cb9a48105bf219"
+  },
+  "kind": "axone_P8_whole_MINIPC480_TrainCal_reader645",
+  "schema_version": 1,
+  "maximum_wait_seconds": 122400,
+  "context_owner": {
+    "bytes": 832,
+    "sha256": "034f7b263e1b5e8925afb2d67791623e0a038faea96dd435cab5c2d4c163c9d3"
+  },
+  "new_claims_allowed": false,
+  "original_sources": {
+    "execution-context": {
+      "protocol": {
+        "bytes": 2206,
+        "sha256": "f94d0b3a74fae8d962c11fb4122188353c13d622c4998e83313c6374289647ca"
+      },
+      "descriptor": {
+        "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-minipc-span480-traincal589-v1.json",
+        "schema_version": 1,
+        "files": [
+          {
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+            "bytes": 3388,
+            "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+            "name": "Register-AxoneOwnedPipeline.ps1"
+          },
+          {
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer589/run-minipc-span480589.py",
+            "bytes": 24872,
+            "sha256": "e7446f42f4048b0411613bd9a4063a6e4a2c6f53ab2f14923769f0faadbbd218",
+            "name": "run-minipc-span480589.py"
+          },
+          {
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+            "bytes": 6891,
+            "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+            "name": "p8_peer_control_support.py"
+          },
+          {
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+            "bytes": 1882,
+            "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+            "name": "bounded_windows_job_membership.py"
+          },
+          {
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py",
+            "bytes": 2607,
+            "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406",
+            "name": "p8_longwall_output_guard.py"
+          },
+          {
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_private_claim_ownership.py",
+            "bytes": 3675,
+            "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be",
+            "name": "p8_private_claim_ownership.py"
+          },
+          {
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+            "bytes": 7485,
+            "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a",
+            "name": "p8_server15_cohost_resources.py"
+          },
+          {
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+            "bytes": 6800,
+            "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+            "name": "p8_peer_closed_transport.py"
+          }
+        ],
+        "bin_commit": "77a2eb36b2225f829238d95bd858b08478027aff",
+        "root_commit": "4ab161867f481cabe437bca55435834345d337e5",
+        "kind": "axone_P8_peer589_source",
+        "entry_record": {
+          "sha256": "e7446f42f4048b0411613bd9a4063a6e4a2c6f53ab2f14923769f0faadbbd218",
+          "bytes": 24872,
+          "path": "C:\\Projects\\nmsdk-axone-control\\run-minipc-span480589.py"
+        },
+        "packs": [
+          {
+            "name": "root.pack",
+            "repository_path": "",
+            "bytes": 61625,
+            "sha256": "d505bd2a21268458ffb8cb56325de831f1c5c4aab297a63c46239aada815c144",
+            "finite_named_files": 8,
+            "descendant_trees": 5,
+            "objects": 15,
+            "all_scope_trees_included": true,
+            "gitlink_records": []
+          },
+          {
+            "name": "Bin.pack",
+            "repository_path": "Bin",
+            "bytes": 35948,
+            "sha256": "a181c976b5d374a4088a25e56a4de5f20ba31cd48b0d6d1434268293efec2332",
+            "finite_named_files": 3,
+            "descendant_trees": 8,
+            "objects": 13,
+            "all_scope_trees_included": true,
+            "gitlink_records": []
+          }
+        ]
+      }
+    },
+    "publication590/execution-context": {
+      "protocol": {
+        "bytes": 2559,
+        "sha256": "ee2e4212979bad99eab5aa78a78d5ce1fd8ff8396816b1ab61a90fd166788fde"
+      },
+      "descriptor": {
+        "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-minipc-span480-publication590-v1.json",
+        "kind": "axone_P8_peer590_source",
+        "files": [
+          {
+            "bytes": 3388,
+            "name": "Register-AxoneOwnedPipeline.ps1",
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+            "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+          },
+          {
+            "bytes": 3220,
+            "name": "publish-span480-minipc590.py",
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer590/publish-span480-minipc590.py",
+            "sha256": "815d232fe1a4efe43669abc43320258463314f005704c98f864d87e77a3b8eba"
+          },
+          {
+            "bytes": 6891,
+            "name": "p8_peer_control_support.py",
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+            "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+          },
+          {
+            "bytes": 1882,
+            "name": "bounded_windows_job_membership.py",
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+            "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+          },
+          {
+            "bytes": 6800,
+            "name": "p8_peer_closed_transport.py",
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+            "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+          },
+          {
+            "bytes": 25141,
+            "name": "p8_minipc_traincal_publication.py",
+            "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_minipc_traincal_publication.py",
+            "sha256": "d0dab7ce0e266831d5f7a0a514460e58c17f0d779f5051a088136923173dcb1b"
+          }
+        ],
+        "root_commit": "da3fea4c798b7a78476e7682597f830a1f102414",
+        "packs": [
+          {
+            "name": "root.pack",
+            "repository_path": "",
+            "bytes": 56821,
+            "sha256": "0676e3941ffa705e1a0a72d2eafdaa72dcc6f26afcba44a879deb51163a1d0a0",
+            "finite_named_files": 6,
+            "descendant_trees": 5,
+            "objects": 13,
+            "all_scope_trees_included": true,
+            "gitlink_records": []
+          },
+          {
+            "name": "Bin.pack",
+            "repository_path": "Bin",
+            "bytes": 24576,
+            "sha256": "063f45aff0c83fe417292dcbbd868da8b3968f264707fcefb06f32e8b7fa25ab",
+            "finite_named_files": 1,
+            "descendant_trees": 5,
+            "objects": 8,
+            "all_scope_trees_included": true,
+            "gitlink_records": []
+          }
+        ],
+        "entry_record": {
+          "bytes": 3220,
+          "path": "C:\\Projects\\nmsdk-axone-control\\publish-span480-minipc590.py",
+          "sha256": "815d232fe1a4efe43669abc43320258463314f005704c98f864d87e77a3b8eba"
+        },
+        "schema_version": 1,
+        "bin_commit": "6e980c5f8ae7a5f7a40b6ec16bfa9acdb25b756f"
+      }
+    }
+  },
+  "qualified632_records": {
+    "owner.json": {
+      "bytes": 831,
+      "sha256": "ce5f83c7314dc885e36a0654c2a58741dde64d4ef480e9f9ed1126903a7fc971"
+    },
+    "verification.json": {
+      "bytes": 257,
+      "sha256": "18d51cc80f5e80e9bdf783117625cd89feb501eae805748295a6a0f8f2eb252f"
+    },
+    "actual-claim-controls.json": {
+      "bytes": 1686,
+      "sha256": "a133d4faf326cc8b7b3230a07c4cb7bd2c87c13e076a10e9aa8a5f9747eb43e0"
+    }
+  },
+  "actual_attempt": "p8-traincal583-n14-span480-r01-seq-01",
+  "new_reservations_allowed": false
+}

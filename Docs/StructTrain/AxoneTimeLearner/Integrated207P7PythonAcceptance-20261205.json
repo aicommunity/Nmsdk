@@ -1,0 +1,811 @@
+{
+  "kind": "axone_integrated_207_p7_python_regression",
+  "root_commit": "20be168983d99ed3a1517943ec36f2f02ca3a644",
+  "finished": true,
+  "complete": true,
+  "modules": [
+    {
+      "module": "test_main_evaluation_completed.py",
+      "expected_tests": 20,
+      "actual_tests": 20,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-73743dc3-82e2-47d3-b04a-8259bee22bfc",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333660304565",
+          "exit_filetime": "134409333665368640",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "1718750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.5794915000442415
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_main_evaluation_completed\\stderr.log",
+        "bytes": 2972,
+        "sha256": "8b75e7455ad695970cd839252903ebed794868a07eff4d2ac1c08bc95f20eaca"
+      },
+      "source_sha256": "a43b0a400f03dee434a1d93aaf8d0551c15befac5f73ee1fc5c9222db0a9c018"
+    },
+    {
+      "module": "test_p4_completed_handoff.py",
+      "expected_tests": 18,
+      "actual_tests": 18,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-fc9814bf-1c69-4b49-bdbd-48be2275553e",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333666120544",
+          "exit_filetime": "134409333669380409",
+          "kernel_time_100ns": "937500",
+          "user_time_100ns": "1093750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.41956000006757677
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_p4_completed_handoff\\stderr.log",
+        "bytes": 2566,
+        "sha256": "5facb2d221f688e3df3d69eb362430b08ddfa5a45539491d5bc6b22f1866b265"
+      },
+      "source_sha256": "eeb5a29ad15958aadf5c30c4cdd3ca297f89d4ffc967ac6d7138a3c11a3c520c"
+    },
+    {
+      "module": "test_robustness_archived_group.py",
+      "expected_tests": 28,
+      "actual_tests": 28,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-a79065db-1e27-47c6-b3b0-f1e9ac019149",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333670678289",
+          "exit_filetime": "134409333677659743",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "2656250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.7730241999961436
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_archived_group\\stderr.log",
+        "bytes": 4006,
+        "sha256": "6f5e3530cc088e02db497a169581346f403710803dfde9267b93a6f9e1019e27"
+      },
+      "source_sha256": "a55f439c956186e34fd46760c923ae51bb8cab8cc8221926563bf72b37fad6a9"
+    },
+    {
+      "module": "test_robustness_batch_reader.py",
+      "expected_tests": 33,
+      "actual_tests": 33,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-8259ab0b-aacf-4c58-9b9d-0ee0d8975e59",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333678342061",
+          "exit_filetime": "134409333804664138",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "124062500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 12.731489900033921
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_batch_reader\\stderr.log",
+        "bytes": 2792,
+        "sha256": "9a8b49b29bdf794fbcd5a0a6da795912ddaa22aea752b50504bdaa4568d791f9"
+      },
+      "source_sha256": "b4c7461b5e01f43d094002f73a962fdbe7ebf19307ce714abbce4925e8e94e5a"
+    },
+    {
+      "module": "test_robustness_compute_guard.py",
+      "expected_tests": 20,
+      "actual_tests": 20,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-e2b841d5-3398-4e9f-9e18-626bf453ef9b",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333805913026",
+          "exit_filetime": "134409333807272192",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "468750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.2127692000940442
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_compute_guard\\stderr.log",
+        "bytes": 2546,
+        "sha256": "c9a6d3dd61868d6da999efbebc87a070ed02d272ccc1b4805098484802ac5d2d"
+      },
+      "source_sha256": "6a92ce7997ba01a5e7fef9cfcdcb9be58a291f65b453d5f2b1d72ac30347d8b3"
+    },
+    {
+      "module": "test_robustness_control_aggregate.py",
+      "expected_tests": 25,
+      "actual_tests": 25,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-172730eb-771d-4ef6-96fd-39f346c66156",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333808253510",
+          "exit_filetime": "134409333814699488",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "2500000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.7547941000666469
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_control_aggregate\\stderr.log",
+        "bytes": 3557,
+        "sha256": "ed0000fe8d02dff25440b4f7b9e4ea75ae4e499ed3a95600173ad83341f0a8c6"
+      },
+      "source_sha256": "0be57e952e5f54bc5b82e5448ddb21e51b36a4c9082b63cde06d89d140f96f54"
+    },
+    {
+      "module": "test_robustness_control_controller.py",
+      "expected_tests": 20,
+      "actual_tests": 20,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-2e3639e0-3671-428b-ad18-5347b5846047",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333816048849",
+          "exit_filetime": "134409333823204082",
+          "kernel_time_100ns": "1406250",
+          "user_time_100ns": "2343750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.8070297000231221
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_control_controller\\stderr.log",
+        "bytes": 3012,
+        "sha256": "a963f2edc18afd29cb3dda3eeb62147ec916b15dd474545fa6ae685201cbba27"
+      },
+      "source_sha256": "dff52a696d4d72af29f317bb33528fd310607bd7ab5b3dc760a7182abf7fb92e"
+    },
+    {
+      "module": "test_robustness_engineering_pipeline.py",
+      "expected_tests": 20,
+      "actual_tests": 20,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-a911f7fc-2c86-4a2f-8091-69ca2010745b",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333824170232",
+          "exit_filetime": "134409333828328258",
+          "kernel_time_100ns": "937500",
+          "user_time_100ns": "1875000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.5118673000251874
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_engineering_pipeline\\stderr.log",
+        "bytes": 2742,
+        "sha256": "d2a31452b5ca0050f17f05f0ae78108fc9b103a192367d5b024a615e6aa0b2ce"
+      },
+      "source_sha256": "91b844a5f4b7223bee4d1659642b9deee74d88d41c29ac9feacbfa944d1d22ff"
+    },
+    {
+      "module": "test_robustness_full_control.py",
+      "expected_tests": 20,
+      "actual_tests": 20,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-239cb262-86bf-4b0b-b3de-96079ed2efde",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409333829559992",
+          "exit_filetime": "134409334005469612",
+          "kernel_time_100ns": "1562500",
+          "user_time_100ns": "171718750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17.68789659999311
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_full_control\\stderr.log",
+        "bytes": 3041,
+        "sha256": "a4d80ba594b890a7f1d28315968acb11d2800a20fe414fd1d404833720ef0de8"
+      },
+      "source_sha256": "a4911a7a49a9ac65a4540f598d5b301faa52ef2e3947c8c4fcf5a576cac9dc2a"
+    },
+    {
+      "module": "test_robustness_group_admission.py",
+      "expected_tests": 26,
+      "actual_tests": 26,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-377711fe-9b50-4d9a-a719-f8fb8eab0d6f",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334006627241",
+          "exit_filetime": "134409334010598709",
+          "kernel_time_100ns": "937500",
+          "user_time_100ns": "2343750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.4674220000160858
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_group_admission\\stderr.log",
+        "bytes": 3648,
+        "sha256": "5ee3130630ef9cea11cd8ec23d82b27bf6143c50d9393d59afa338c7f8d70365"
+      },
+      "source_sha256": "82a829be49c5b14fe8ff52b3b4773bae58ab4884fda22e7f801fa78dac8527ba"
+    },
+    {
+      "module": "test_robustness_group_plan.py",
+      "expected_tests": 26,
+      "actual_tests": 26,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-56da57ee-512a-44b9-a61c-119aff5e076e",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334011346994",
+          "exit_filetime": "134409334132889174",
+          "kernel_time_100ns": "1562500",
+          "user_time_100ns": "119531250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 12.243567500030622
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_group_plan\\stderr.log",
+        "bytes": 3671,
+        "sha256": "0978a37c917a0de7fbc1ae0fbef460293b79c842cb59f4470bba3efcc1362e79"
+      },
+      "source_sha256": "32b4e35c198031a995d6f4ad1c14365cf560146496c5c0e1323d31addbc5932a"
+    },
+    {
+      "module": "test_robustness_matrix_resume.py",
+      "expected_tests": 28,
+      "actual_tests": 28,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-799ae0d6-7233-4a31-ace1-80a3efc5463a",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334133882220",
+          "exit_filetime": "134409334139214883",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "4062500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.6196487999986857
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_matrix_resume\\stderr.log",
+        "bytes": 3602,
+        "sha256": "392ef3367328ed30e1b20744d229b1dda6b72d8bab42945e1e6edae50f1c38da"
+      },
+      "source_sha256": "9a0c5becf0a26c527060144edeb85fc4c2ac5366ac772795836e6ca3d7ad6e2b"
+    },
+    {
+      "module": "test_robustness_native_contract.py",
+      "expected_tests": 24,
+      "actual_tests": 24,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-c87a185c-81c3-4688-829b-f80d5d583373",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334140146922",
+          "exit_filetime": "134409334163903875",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "22343750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 2.4560781000182033
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_native_contract\\stderr.log",
+        "bytes": 3200,
+        "sha256": "f40398c0e05183300d4f85031fb2bbc92f9bb117b1ab6655513dde3f9f81b2b8"
+      },
+      "source_sha256": "dc2c0c4a94d13f8db49cb93b7998273e36705a4d1238c551645ac198c1e3039f"
+    },
+    {
+      "module": "test_robustness_native_group.py",
+      "expected_tests": 30,
+      "actual_tests": 30,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-f4d3effa-7354-455d-8ce2-19444f82a31d",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334164879828",
+          "exit_filetime": "134409334168286088",
+          "kernel_time_100ns": "937500",
+          "user_time_100ns": "1875000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.41593130002729595
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_native_group\\stderr.log",
+        "bytes": 4770,
+        "sha256": "d19c986d9493d9557cd10d8b72ca14f3b9bf58599a04706891146c0be7fc07c9"
+      },
+      "source_sha256": "9c4d7090fdc8775f49505188c5374694586a2cdde4dbaf420d0b0588ed3abe6d"
+    },
+    {
+      "module": "test_robustness_parent_binding.py",
+      "expected_tests": 21,
+      "actual_tests": 21,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-f2427689-a728-454f-90b3-94ef0fa63d2f",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334169008723",
+          "exit_filetime": "134409334185034368",
+          "kernel_time_100ns": "937500",
+          "user_time_100ns": "14531250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 1.6855418999912217
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_parent_binding\\stderr.log",
+        "bytes": 2863,
+        "sha256": "11adcde74a1358e561758370137b42e050aa6d81c53e9e4065dc7d9203526f31"
+      },
+      "source_sha256": "6f24219b56a28c5641ec637660eb22f065095f567e4af545438e8d77507d358e"
+    },
+    {
+      "module": "test_robustness_primary_claim.py",
+      "expected_tests": 18,
+      "actual_tests": 18,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-2b17bc2f-72ce-42d2-91b6-7d60de357557",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334186046089",
+          "exit_filetime": "134409334189526318",
+          "kernel_time_100ns": "625000",
+          "user_time_100ns": "2031250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.4290075999451801
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_primary_claim\\stderr.log",
+        "bytes": 2572,
+        "sha256": "94ee93a5f4582c9ffd76a5be6ec85f4a04b771829f6ebf778e079ffb0dc24e1c"
+      },
+      "source_sha256": "b830a0178c55a9db375284ab51282939d9c0aebe05f2a2d5138aa0b1c9835fde"
+    },
+    {
+      "module": "test_robustness_recovery_handoff.py",
+      "expected_tests": 20,
+      "actual_tests": 20,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-2b0cde26-fc7a-4b2d-b4a1-ab5af0660bfd",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334190229789",
+          "exit_filetime": "134409334192236694",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "625000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.2668668000260368
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_recovery_handoff\\stderr.log",
+        "bytes": 2932,
+        "sha256": "14d5c080b14b403913bf65313bf5a60b0d1cdecc75d5063e6cc4063ca7e7556b"
+      },
+      "source_sha256": "3da8d846362a391dde4ba0ef822073cc942d233c1ffefbe476dbf86501d75a5d"
+    },
+    {
+      "module": "test_robustness_resource_projection.py",
+      "expected_tests": 25,
+      "actual_tests": 25,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-06ac4d6a-529e-42da-8720-29fa8c80a674",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334192825233",
+          "exit_filetime": "134409334302206054",
+          "kernel_time_100ns": "937500",
+          "user_time_100ns": "107812500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 10.982163400040008
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_resource_projection\\stderr.log",
+        "bytes": 3481,
+        "sha256": "4fff0781556d0c52af69a0eabaaed34a0630b525c426854482ae2c35a3b6922f"
+      },
+      "source_sha256": "891cf3b8d2c1ea477cf771aa031f74e6142cbc46228966b188a36cfaab972d5a"
+    },
+    {
+      "module": "test_robustness_training_provenance.py",
+      "expected_tests": 14,
+      "actual_tests": 14,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-9125ec98-d202-4d3e-b13f-8ce88eb21340",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334302891667",
+          "exit_filetime": "134409334304419430",
+          "kernel_time_100ns": "625000",
+          "user_time_100ns": "468750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.22162440000101924
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_training_provenance\\stderr.log",
+        "bytes": 1986,
+        "sha256": "53c718a668e2c1b72f6d8aa08d32ee8c79b0ea7b376d382b459742fcfaf5945e"
+      },
+      "source_sha256": "f21658c81918d82e039a967357a55e3e1f91511b2ff5d8561b479272662439da"
+    },
+    {
+      "module": "test_robustness_window_control.py",
+      "expected_tests": 25,
+      "actual_tests": 25,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-0aaef926-0702-4973-83b5-956207a5ce38",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334305459564",
+          "exit_filetime": "134409334310801864",
+          "kernel_time_100ns": "1093750",
+          "user_time_100ns": "3750000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.6226636000210419
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_window_control\\stderr.log",
+        "bytes": 3811,
+        "sha256": "857f224120a96403478c517df92494d563df41f7ea9f0769707492ff258b91b6"
+      },
+      "source_sha256": "48e25a939cc3075e525cb2cf9006470f3d71eab483411336639baa4a072b51b3"
+    },
+    {
+      "module": "test_robustness_window_reader.py",
+      "expected_tests": 26,
+      "actual_tests": 26,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-d5f1a081-a822-47a8-b30a-5ae9e2ba5656",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409334311559368",
+          "exit_filetime": "134409334365577964",
+          "kernel_time_100ns": "312500",
+          "user_time_100ns": "53437500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 5.464553799945861
+      },
+      "test_log": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\integrated-p7-207-tests-01\\test_robustness_window_reader\\stderr.log",
+        "bytes": 2504,
+        "sha256": "50d6345b8ab914ba21fa9a9a8eb865ac850969cd61f22f40945e78fa33adb59b"
+      },
+      "source_sha256": "0cd6f4073bd93bc837ba0c166cd011d578dd316a057f7eb1a1aaa11b1d3fa3e7"
+    }
+  ],
+  "tests_passed": 487,
+  "models_executed": false,
+  "cpp_compiled": false,
+  "main_p6_execution_admitted": false,
+  "p8_scientific_evaluation_complete": false,
+  "source_closure": {
+    "root": {
+      "head": "20be168983d99ed3a1517943ec36f2f02ca3a644",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "ef628aeae0978498f2a971856bfb8006d1a2d160",
+      "head": "ef628aeae0978498f2a971856bfb8006d1a2d160",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "98b20ff7895f073b6da7105ba869d89188bea4fd",
+      "head": "98b20ff7895f073b6da7105ba869d89188bea4fd",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "status": ""
+    }
+  },
+  "scope": "P7 Python regression on integrated source; C++ and scientific execution remain pending"
+}

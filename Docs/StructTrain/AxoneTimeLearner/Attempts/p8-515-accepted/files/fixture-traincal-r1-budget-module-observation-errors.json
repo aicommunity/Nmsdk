@@ -1,0 +1,14 @@
+[
+  {
+    "phase": "poll",
+    "detail": {
+      "operation": "EnumProcessModulesEx",
+      "winerror": 299,
+      "module_base": null,
+      "partial_paths": [],
+      "returned_characters": null
+    },
+    "reason": "[Errno 299] windows_module_inventory_failed:EnumProcessModulesEx",
+    "exception": "ModuleInventoryError"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "kind": "axone_cohort153_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "compilers_executed": false,
+  "new_physical_tests_executed": 0,
+  "root_commit": "3f9b6ee5cfc79fee9a7c43a89133456f1bb88730",
+  "compiled_root_commit": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+  "source_files_verified": 4,
+  "phase": "real_source_contract_checks",
+  "checks_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-2f6960cf-1399-45d8-b5f1-8df5e7f592c0",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410131412844116",
+      "exit_filetime": "134410133637074092",
+      "kernel_time_100ns": "144218750",
+      "user_time_100ns": "111562500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 222.58009020006284
+  },
+  "checks": {
+    "kind": "axone_cohort153_source_checks",
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 1,
+    "skipped": 0,
+    "complete": false,
+    "models_executed": false,
+    "new_physical_tests_executed": 0,
+    "real_compiled_source_root": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+    "metadata_tools_root": "3f9b6ee5cfc79fee9a7c43a89133456f1bb88730",
+    "physical_cases_declared": 153
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-cohort258-source.py\", line 36, in <module>\n    assert job['execution']=='completed'and job['validity']=='valid'and job['returncode']==0 and job['all_processes_closed']and not job['descendants_terminated']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

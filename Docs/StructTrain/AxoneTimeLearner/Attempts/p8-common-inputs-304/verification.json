@@ -1,0 +1,73 @@
+{
+  "kind": "axone_p8_common_input304_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "experiments_performed": false,
+  "training_repeated": false,
+  "full_P8_accepted": false,
+  "tests": {
+    "tests_run": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "producer_root": "1984573c8f8e7b2ffb9c4635a46f622f2c2c0b75",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_common_input_panels.py",
+      "bytes": 9396,
+      "sha256": "2c6a2bb5a0025a5590f92c1cf866a4781f94da7f70e1991a1b2cd742b5ae8fa9"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_common_input_panels.py",
+      "bytes": 7050,
+      "sha256": "78c7ee70c4e5d09b54b9e118260824cc020d4e8ad6423fd80c4bd60cff569409"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-common-inputs-304/qualify-p8-common-inputs-304.py",
+      "bytes": 7228,
+      "sha256": "2f548597e3916b6a2feb8d4465b786d332053c287d3f1029ed5dc8d6e97899f3"
+    }
+  ],
+  "corpus_bin_commit": "e3fffd3f3f25df3fa9905a8de16fc684dc3e96b0",
+  "corpus_records": [
+    {
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span25_f20000.json",
+      "bytes": 157301,
+      "sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21"
+    },
+    {
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span50_f20000.json",
+      "bytes": 157442,
+      "sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6"
+    },
+    {
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span100_f20000.json",
+      "bytes": 158260,
+      "sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be"
+    },
+    {
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json",
+      "bytes": 158593,
+      "sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3"
+    },
+    {
+      "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+      "bytes": 157048,
+      "sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+    }
+  ],
+  "panel_count": 400,
+  "distinct_input_rosters": 360,
+  "panel_bytes": 2596210,
+  "index": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-common-input304-source-01\\generated\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P8\\common-input-panels-v1\\index.json",
+    "bytes": 125771,
+    "sha256": "807ec055e685d086eb9700c5c46e6e4e48a153eada8a8c0e70839ca5bdfb24b2"
+  },
+  "reproducible_exact_bytes": true,
+  "original_float_tick_and_decimal_rows_preserved": true,
+  "per_receiver_calibration_and_test_projection_preserved": true,
+  "all_five_sdks_unchanged": true
+}

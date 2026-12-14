@@ -1,0 +1,143 @@
+{
+  "kind": "axone_node_conduction_retained_failure_analysis",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "case_id": "historical_grid_chain_f40000_n3_span100_d0ms_r2",
+  "attempt_id": "p1n-2afbe214-425-01",
+  "models_executed": false,
+  "original_native_failure_promoted": false,
+  "native_execution_attested": false,
+  "native_capture_validity": "unknown",
+  "native_process_returncode": null,
+  "native_process_times_reconstructed": false,
+  "original_inputs_after_reconstructed": false,
+  "waveform_consistency_valid": true,
+  "original_native_result": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p1n-2afbe214-425-01\\result.json",
+    "sha256": "ad1719ee5668ce635e568ae6806a9035caca721a1db98bb89cf41146d65cfab7",
+    "size": 2638
+  },
+  "csv": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p1n-2afbe214-425-01\\native-gate\\native\\AxoneBurstDiagnostic\\historical_grid_chain_f40000_n3_span100_d0ms_r2.csv",
+    "sha256": "76139d0d627212fb469fd1fc136c9d6d92991fe8d1c61b99798282e1da307788",
+    "size": 315087
+  },
+  "native_xml": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p1n-2afbe214-425-01\\native-gate\\native.xml",
+    "sha256": "f6c80b3bd5ba0fa163f326472b54df164a1460fa6ce62a1369b8401a05ca5474",
+    "size": 1167
+  },
+  "group_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-2afbe214-p1-node-b042-01\\pointer.archive.json",
+    "sha256": "d249f206b00276e89f92d690dea74f7e1a2bb10dea0a241ecedadbd7de7e22ae",
+    "size": 810
+  },
+  "scope": "Complete retained waveform consistency only; missing original Native exit/capture finalization remains unknown.",
+  "analysis_producer_root": "7db25cf650bc7e0c9ce2f7cec53e1a14d891988a",
+  "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-425-01-retained-analysis-01\\pointer.archive.json",
+  "reader_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-28fd7653-c13c-49c7-93dc-567b4f92a4e1",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134408982620808632",
+      "exit_filetime": "134408982684053430",
+      "kernel_time_100ns": "5937500",
+      "user_time_100ns": "6562500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 6.398074600030668
+  },
+  "input_count": 4,
+  "output_count": 4,
+  "association": {
+    "maximum_matched": 4,
+    "ambiguous": false,
+    "complete_one_to_one": true,
+    "certain_pairs": [
+      {
+        "input": 0,
+        "output": 0,
+        "lag_ticks": 45
+      },
+      {
+        "input": 1,
+        "output": 1,
+        "lag_ticks": 45
+      },
+      {
+        "input": 2,
+        "output": 2,
+        "lag_ticks": 45
+      },
+      {
+        "input": 3,
+        "output": 3,
+        "lag_ticks": 45
+      }
+    ],
+    "possible_inputs": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "possible_outputs": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "input_can_be_unmatched": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "output_can_be_unmatched": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "minimum_lag_ticks": 0,
+    "maximum_lag_ticks": 8000,
+    "certain_lags_s": [
+      0.001125,
+      0.001125,
+      0.001125,
+      0.001125
+    ],
+    "missing_event_count": 0,
+    "extra_event_count": 0
+  },
+  "native_quantity_reservation_retained": true
+}

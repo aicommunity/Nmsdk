@@ -1,0 +1,11 @@
+{
+  "kind": "axone_cold_feedback_source_preparation",
+  "schema_version": 1,
+  "complete": false,
+  "models_executed": false,
+  "native_build_started": false,
+  "root_commit": "b707e45beb75b6ca1a5dc81c43542874520cc9e0",
+  "producer_sha256": "19ad0a7e2d4714588b0df226b0107d78baca5356d64037307e918074de876686",
+  "error": "'model_calculate_called_by_tests'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15ColdFeedback-source-v1.py\", line 125, in main\n    assert len(value['expected_test_ids']) == 9 and value['model_calculate_called_by_tests'] is False\n                                                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'model_calculate_called_by_tests'\n"
+}

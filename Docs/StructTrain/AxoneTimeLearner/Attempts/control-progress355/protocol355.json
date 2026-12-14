@@ -1,0 +1,305 @@
+{
+  "kind": "axone_retained_postcal_documents_audit_protocol",
+  "schema_version": 2,
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "analysis_execution_allowed": true,
+  "runtime_execution_allowed": false,
+  "p7_native_authorized": false,
+  "new_training_allowed": false,
+  "new_calibration_allowed": false,
+  "numeric_trace_audit_repeated": false,
+  "expected_source_tests": 18,
+  "original_p6_full_test_promoted": false,
+  "potential_units": "arbitrary_model_units",
+  "maximum_memory_bytes": 2147483648,
+  "maximum_processes": 16,
+  "maximum_wall_seconds": 28800,
+  "minimum_available_physical_bytes": 4294967296,
+  "maximum_output_bytes": 67108864,
+  "wait_for_positive_closed_package350": false,
+  "full_p7_scope_parents": 310,
+  "full_p7_scope_batches": 16740,
+  "cases": [
+    {
+      "ordinal": 60,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s05_b2048",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-060-02\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "ebd7445201895ec7c36ae5809947f11f9e7d850e8b3a358cfdf18fea660977f5"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-060-02\\result.json",
+        "bytes": 409820,
+        "sha256": "d5843637fac480591229bb8f1f76c08eeea50318f9428e5563a2d0375186924d"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-numeric-archive265.py",
+        "bytes": 4149,
+        "sha256": "7cfc77b1405bf165e21c3a267560bd363ecce0784473580c97cf499d62307d28"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-completed-finalization-01\\result.json",
+        "bytes": 3450,
+        "sha256": "7354c3793af68dde97c101cc40f2cc9a330818a1a910364444142cc7fbef5ffe"
+      }
+    },
+    {
+      "ordinal": 61,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s06_b2048",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-061-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "068cf232cf7c5afdd78d0e42c89e42ecde7c6d45bb880badcd1e0e4394dca9d8"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-061-01\\result.json",
+        "bytes": 396671,
+        "sha256": "17393c8b9a930c10a49b86b407ad8ceaf1493556d01fef1742df3cfc7dfec62a"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+        "bytes": 26802,
+        "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-owner-03\\result.json",
+        "bytes": 9567,
+        "sha256": "f4990390968b14586557573f894d255859d813333a947fb462ce42e79dd17aa2"
+      }
+    },
+    {
+      "ordinal": 62,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-noncontiguous273-062-02\\pointer.archive.json",
+        "bytes": 806,
+        "sha256": "cc1456884a6ca218b418031bb9adcb7d95ef21abd42b75b700a14cacac0e8d7a"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-noncontiguous273-062-02\\result.json",
+        "sha256": "4042a061521da26b3f9fb23123f2072d887371c68decf26b180254662adacfda",
+        "bytes": 443082
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\noncontiguous273-source-qualification-02\\source\\noncontiguous_analysis_archive.py",
+        "bytes": 5826,
+        "sha256": "8da3ea0211db0092f347e1dd5171408c2876f42c7866e44621c9b359815d2785"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\noncontiguous273-numeric-owner-02\\result.json",
+        "bytes": 2105,
+        "sha256": "287f2a89d25ab6d1867f136c7a69f23e1346870f1b3c8276148c1fed3f3e0975"
+      }
+    },
+    {
+      "ordinal": 63,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s08_b2048",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-063-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "3276f623e3306ec961766d1ac434055ef45f0c98541784ed56dc365fbeb239b0"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-063-01\\result.json",
+        "bytes": 394811,
+        "sha256": "4ecb66c7c90618a858b0001ea27b315ef05efec68c16c7d2431892c4b8399077"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+        "bytes": 26802,
+        "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-owner-03\\result.json",
+        "bytes": 9567,
+        "sha256": "f4990390968b14586557573f894d255859d813333a947fb462ce42e79dd17aa2"
+      }
+    },
+    {
+      "ordinal": 64,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s09_b2048",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-064-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "69acb46b48751bdac43f3dcd2024c45132dd21242daee3902e9773589167f162"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-064-01\\result.json",
+        "bytes": 428590,
+        "sha256": "d57f65acf4adcf8527e18a3369a8b30fc9859bfee28fdfc23fe5cdfa53958c2e"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+        "bytes": 26802,
+        "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-owner-05\\result.json",
+        "bytes": 5823,
+        "sha256": "878cb23cca3342f2e62d438e52984a1cea0fee68d6f5952837136b43097b27ac"
+      }
+    },
+    {
+      "ordinal": 65,
+      "case_id": "axone_span200_c1000pf_rs_canonical_b128",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-065-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "e68cac7877c9b3669d2a6b806af6bdd040b4ba07bc890607b0e101acea2bf377"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-065-01\\result.json",
+        "bytes": 422973,
+        "sha256": "3ebc7da51a925da9b83d3f71a88dd974664eb45319a1d9302317a26d962d52cf"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+        "bytes": 26802,
+        "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-owner-03\\result.json",
+        "bytes": 9567,
+        "sha256": "f4990390968b14586557573f894d255859d813333a947fb462ce42e79dd17aa2"
+      }
+    },
+    {
+      "ordinal": 66,
+      "case_id": "axone_span200_c1000pf_rs_canonical_b2048",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-066-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "066a5e4b18651be0426edde0c3afb2cdadd7912d81d077bd8bfa6d29c8866773"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-066-01\\result.json",
+        "bytes": 394792,
+        "sha256": "ab6184133531d4f1cb94fd6b5561cdbf38b51b6222941a1a507d04181fc31fc6"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+        "bytes": 26802,
+        "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-owner-05\\result.json",
+        "bytes": 5823,
+        "sha256": "878cb23cca3342f2e62d438e52984a1cea0fee68d6f5952837136b43097b27ac"
+      }
+    },
+    {
+      "ordinal": 67,
+      "case_id": "axone_span200_c1000pf_rs_canonical_b512",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-067-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "c4b23c567105bc3ace5d583c69db57855ebd923e57509775045298f1664c2a97"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-067-01\\result.json",
+        "bytes": 428588,
+        "sha256": "4be9e290966377fa52d61d76b7af5c1d8a08ebe3af7619421c8b527bf943ec66"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+        "bytes": 26802,
+        "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-owner-03\\result.json",
+        "bytes": 9567,
+        "sha256": "f4990390968b14586557573f894d255859d813333a947fb462ce42e79dd17aa2"
+      }
+    },
+    {
+      "ordinal": 68,
+      "case_id": "axone_span200_c1000pf_rs_hetero_s00_b2048",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-068-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "5b10555bac72bb0e8436612f08aa6f72068bd4c6598a3edf1abf59f06d059d3e"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-068-01\\result.json",
+        "bytes": 426733,
+        "sha256": "8b23457132faf933eae6c7f892d40bce8c19e8814af482d66bda31d76a5f5320"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+        "bytes": 26802,
+        "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-owner-05\\result.json",
+        "bytes": 5823,
+        "sha256": "878cb23cca3342f2e62d438e52984a1cea0fee68d6f5952837136b43097b27ac"
+      }
+    },
+    {
+      "ordinal": 69,
+      "case_id": "axone_span200_c1000pf_rs_hetero_s01_b2048",
+      "analysis_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-069-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "d846e85b77a200d23ccce773d15807de51f0b56dcd6c9a588f436aaea764f77c"
+      },
+      "analysis_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-069-01\\result.json",
+        "bytes": 406120,
+        "sha256": "ce8e0f373c789580f84183b13582ae320d3c63fb0d72df5331b6b3aa429a48cd"
+      },
+      "analysis_adapter": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+        "bytes": 26802,
+        "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+      },
+      "reader_owner": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\g06-prefix265-owner-03\\result.json",
+        "bytes": 9567,
+        "sha256": "f4990390968b14586557573f894d255859d813333a947fb462ce42e79dd17aa2"
+      }
+    }
+  ],
+  "qualification354": {
+    "owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\retained-postcal354-owner-01\\result.json",
+      "bytes": 1413,
+      "sha256": "d44e9be6ad2162186c8d7e82f94d485b4eaaa0047a37cb34fc41a1f7cb8c0045"
+    },
+    "proof": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-postcal354-source-01\\verification.json",
+      "bytes": 1173,
+      "sha256": "58e78293749dfa5b7097223787321ef4965bb03e3b70c74322c46ae74a2c2f44"
+    },
+    "preflight": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-postcal354-source-01\\metadata-preflight.json",
+      "bytes": 2367,
+      "sha256": "f50c071a2751b522341a69cb5bfd1939afbb6f92adb05d0bd3529d94cff677d4"
+    },
+    "source": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\retained-postcal354-source-01\\source.json",
+      "bytes": 2466,
+      "sha256": "e5b616bea3ad1895a2389c0858607edd6eacc5f3e3b5154328657edde185ebd7"
+    }
+  },
+  "previous353": {
+    "owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\retained-postcal353-owner-01\\result.json",
+      "bytes": 1410,
+      "sha256": "e388740fc24576aa6ecf727215303b09bbf8e264d7ea5cbe42128955a6d49246"
+    },
+    "verification": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-postcal353-01\\verification.json",
+      "bytes": 9755,
+      "sha256": "ff9ef622b3938a44e39c1839819c83266434364ad0a8e81c651736bab8699592"
+    },
+    "job": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-postcal353-job-01\\result.json",
+      "bytes": 817,
+      "sha256": "ec184a38ea72a5e690c501742708e12158012a595494a4cfcbb9386d41ee8fa8"
+    }
+  },
+  "source_tests_repeated": false
+}

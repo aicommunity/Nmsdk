@@ -1,0 +1,31 @@
+{
+  "kind": "axone_P8_peer_numerical534_codegen",
+  "schema_version": 1,
+  "new_codegen_units": 1,
+  "retained507_objects": 96,
+  "materialized_previous_sources": 647,
+  "materialized_total_sources": 648,
+  "test_ID": "AxoneP8PeerNumericalControl.ImportsAcceptedFrozenModelAndCapturesFirstTargetWithoutTraining",
+  "added_source": "Tests/Integration/Libraries/Test_PulseLib_AxoneP8PeerNumericalControl.cpp",
+  "previous_source_root": "7b1fb7cf99e6b243780e16aa1d9d0dc284d788f3",
+  "comparison_baseline": "actual525_IndependentTest_0_accepted526",
+  "future_control_samples": 30001,
+  "future_dense_scalars": 450015,
+  "future_frequency_hz": 20000,
+  "compiler_allowed": true,
+  "link_allowed": true,
+  "test_inventory_invocation_allowed": true,
+  "test_bodies_allowed": false,
+  "models_allowed": false,
+  "original_scientific_runtime_mutation_allowed": false,
+  "Train_or_Cal_reexecution_allowed": false,
+  "numerical_equivalence_attested": false,
+  "full_P8_accepted": false,
+  "P7_results_required": false,
+  "maximum_output_bytes": 4294967296,
+  "limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 7200
+  }
+}

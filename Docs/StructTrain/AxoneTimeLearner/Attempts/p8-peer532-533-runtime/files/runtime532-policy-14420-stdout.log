@@ -1,0 +1,35 @@
+{
+  "kind": "axone_P8_peer532_runtime",
+  "schema_version": 1,
+  "node": "RYZEN7-5825U",
+  "SDK_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+  "SDK_path": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+  "baseline_runtime": {
+    "bytes": 16368,
+    "sha256": "ff1be4cd886b7d9f4dfc6925dde37a65396b7bd7c5db875345565fa0f939fc80"
+  },
+  "compiler_transport": {
+    "bytes": 1231,
+    "sha256": "928cd09be071e3611974109f02b589ef065f68cc39dcdbddc856171d4eee944f"
+  },
+  "expected_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "Native_pure_decoder_ID": "AxoneArborEvaluationDecoder.PreservesM4BitsAndPrimaryProjection",
+  "declared_native_wall_seconds": 108000,
+  "native_memory_bytes": 536870912,
+  "native_maximum_processes": 4,
+  "compiler_allowed": false,
+  "models_allowed": false,
+  "Train_allowed": false,
+  "Cal_allowed": false,
+  "Test_allowed": false,
+  "Native_pure_decoder_allowed": true,
+  "numerical_equivalence_attested": false,
+  "scientific_dispatch_admitted": false,
+  "full_P8_accepted": false,
+  "maximum_output_bytes": 268435456,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}

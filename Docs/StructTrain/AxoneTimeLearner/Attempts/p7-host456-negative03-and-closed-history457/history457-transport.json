@@ -1,0 +1,77 @@
+{
+  "isolated_transport_checks": [
+    {
+      "overlay_ancestry_exit": 0,
+      "baseline_shallow_ancestry_exit": 1,
+      "overlay_is_shallow_report": "true",
+      "metadata_only": true,
+      "receiver_no_remotes_or_alternates": true,
+      "scope": "root",
+      "receiver_shallow_file_unchanged": true
+    },
+    {
+      "overlay_ancestry_exit": 0,
+      "baseline_shallow_ancestry_exit": 1,
+      "overlay_is_shallow_report": "true",
+      "metadata_only": true,
+      "receiver_no_remotes_or_alternates": true,
+      "scope": "Bin",
+      "receiver_shallow_file_unchanged": true
+    }
+  ],
+  "empty_shallow": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "name": "empty-shallow",
+    "bytes": 0
+  },
+  "runtime_execution_authorized": false,
+  "schema_version": 1,
+  "sdk_files_or_refs_modified": false,
+  "models_executed": false,
+  "repositories": [
+    {
+      "head": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+      "objects": 10824,
+      "object_list": {
+        "sha256": "347367e71f67857dbccd4b5fe8f46a88ec93140038dda8b80c4a5bd5ddaadd57",
+        "name": "root-objects.oids",
+        "bytes": 443784
+      },
+      "ancestor": "746171d0de46eba27c8c367fe99273c4753fc139",
+      "commits": 10822,
+      "pack": {
+        "sha256": "0659ed45a758cb3979e1fac4214b599d4bc5a282d18e96243fe3422041e1233e",
+        "name": "root-history.pack",
+        "bytes": 2161270
+      },
+      "scope": "root",
+      "root_trees": [
+        "cd16d9cab22a6b307c94280442b8564cfa616909",
+        "e65bad7409cea4b1be9a4e9946711336ada4f230"
+      ]
+    },
+    {
+      "head": "fade7f5a20c4a4639faeb7018530a42a3926343a",
+      "objects": 1741,
+      "object_list": {
+        "sha256": "d6c623a633a08ef597bedeb4b15d54543d44bb89eebf36b6909ef7b7bdee4411",
+        "name": "Bin-objects.oids",
+        "bytes": 71381
+      },
+      "ancestor": "0132b37421544ea1f650c7c05c2cb4e25d73e745",
+      "commits": 1739,
+      "pack": {
+        "sha256": "6a3e3c9d498e8466bb645ab63c60f9eda8796fb3af90b98ad18c99267de521c5",
+        "name": "Bin-history.pack",
+        "bytes": 355366
+      },
+      "scope": "Bin",
+      "root_trees": [
+        "9a661a35f3053eca02e7a6f4259584c27e3f2c54",
+        "09f1cb968ce068d374256964c6894232e21b4d3d"
+      ]
+    }
+  ],
+  "compiler_executed": false,
+  "kind": "axone_P7_readonly_git_ancestry_overlay_packet"
+}

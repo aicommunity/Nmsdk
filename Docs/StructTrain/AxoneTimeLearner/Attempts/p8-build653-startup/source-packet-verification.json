@@ -1,0 +1,42 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "0c9db5a22c862bff70b99525294126cb66de3e79",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer653/compile-attachment-diagnostic653.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Tests/Integration/Libraries/Test_PulseLib_AxoneP8ScientificTrainCal.cpp",
+        "Tests/Integration/Support/AxoneP8ScientificModel.h",
+        "Tests/Integration/Support/AxoneP8ScientificFiles.h",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-codegen507/compile-cal-continuation507.py"
+      ],
+      "verified_selected_objects": 20,
+      "blobs": 8,
+      "trees": 10,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "25270a0989fe6263cb3882b7082710bd60699266",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/compile-attachment-diagnostic653.json"
+      ],
+      "verified_selected_objects": 9,
+      "blobs": 1,
+      "trees": 6,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

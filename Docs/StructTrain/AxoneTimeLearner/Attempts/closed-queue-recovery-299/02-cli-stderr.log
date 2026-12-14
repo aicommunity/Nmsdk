@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\closed-queue299-source-02\source\closed_queue_launch299.py", line 94, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\closed-queue299-source-02\source\closed_queue_launch299.py", line 68, in main
+    admit_runtime(directory)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\closed-queue299-source-02\source\closed_queue_launch299.py", line 48, in admit_runtime
+    own=read(OWN/'source.json');proof=read(REVIEW/'verification.json');owner=read(C/'closed-queue299-source-owner-02/result.json')
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\closed-queue299-source-02\source\closed_queue_launch299.py", line 20, in read
+    path=Path(path);assert 0<path.stat().st_size<=1024**2
+                             ~~~~~~~~~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] Не удается найти указанный файл: 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\closed-queue299-source-02\\verification.json'

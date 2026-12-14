@@ -1,0 +1,50 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "d5d07675dbfc2a627bc7f390c574e652dad2cca9",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner"
+      ],
+      "verified_selected_objects": 2533,
+      "blobs": 2326,
+      "trees": 206,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "112ae76f7060d37495817857adb3788f85b68e6f",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py"
+      ],
+      "verified_selected_objects": 6,
+      "blobs": 1,
+      "trees": 3,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "0be62d89885d81d43fc742d0761e8d3823e3f4c8",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-closed436-Git-readback-v1.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7"
+      ],
+      "verified_selected_objects": 35671,
+      "blobs": 35643,
+      "trees": 26,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

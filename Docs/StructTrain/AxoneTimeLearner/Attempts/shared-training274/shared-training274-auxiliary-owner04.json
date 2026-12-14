@@ -1,0 +1,172 @@
+{
+  "complete": true,
+  "finished": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-15bdc5f4-f4be-4ea8-87fb-0d63270344eb",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410505940826507",
+      "exit_filetime": "134410507403296386",
+      "kernel_time_100ns": "2031250",
+      "user_time_100ns": "2343750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 146.33375890005846
+  },
+  "observer": {
+    "kind": "axone_shared-training274_query_only_compiler_auxiliaries",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "processes_stopped": false,
+    "job_limits_changed": false,
+    "producer_source_commit": "independent-query-only-observer267",
+    "auxiliaries": [
+      {
+        "pid": 5808,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134410506041284406",
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "observed_unix": 1796577004.3504682,
+        "image_record": {
+          "path": "C:\\Windows\\System32\\conhost.exe",
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "same_handle_exit_times": {
+          "creation_filetime": "134410506041284406",
+          "exit_filetime": "134410507397329325",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 1588,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134410506043153709",
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "observed_unix": 1796577004.354912,
+        "image_record": {
+          "path": "C:\\Windows\\System32\\conhost.exe",
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "same_handle_exit_times": {
+          "creation_filetime": "134410506043153709",
+          "exit_filetime": "134410506043736258",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 11304,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134410506043904494",
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "observed_unix": 1796577004.8584523,
+        "image_record": {
+          "path": "C:\\Windows\\System32\\conhost.exe",
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "same_handle_exit_times": {
+          "creation_filetime": "134410506043904494",
+          "exit_filetime": "134410506096559782",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "0"
+        }
+      },
+      {
+        "pid": 5452,
+        "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+        "creation_filetime": "134410506093867563",
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "observed_unix": 1796577009.8859482,
+        "image_record": {
+          "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "bytes": 333976,
+          "sha256": "addacab18d298e89aa7efedba984448e06beec879160eb0b71927adc79fca811"
+        },
+        "same_handle_exit_times": {
+          "creation_filetime": "134410506093867563",
+          "exit_filetime": "134410507400269412",
+          "kernel_time_100ns": "2656250",
+          "user_time_100ns": "5156250"
+        }
+      },
+      {
+        "pid": 11836,
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "creation_filetime": "134410506096727817",
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "observed_unix": 1796577009.8887508,
+        "image_record": {
+          "path": "C:\\Windows\\System32\\conhost.exe",
+          "bytes": 867840,
+          "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963"
+        },
+        "same_handle_exit_times": {
+          "creation_filetime": "134410506096727817",
+          "exit_filetime": "134410506196151045",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "312500"
+        }
+      }
+    ],
+    "observed_job": {
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "creation_filetime": "134410506040890303",
+      "pid": 13392,
+      "job_name": "Local\\AxoneWorker-563fa3c5-43a5-448c-a1ab-e562588fbeef",
+      "suspended_until_limits_applied": true
+    },
+    "owned_job_result": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-563fa3c5-43a5-448c-a1ab-e562588fbeef",
+      "all_processes_closed": true,
+      "execution": "descendants_remaining",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134410506040890303",
+        "exit_filetime": "134410507397315048",
+        "kernel_time_100ns": "468750",
+        "user_time_100ns": "1250000"
+      },
+      "job_pids_after_main_signal": [
+        5452
+      ],
+      "descendants_at_main_exit": [
+        5452
+      ],
+      "descendants_terminated": true,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "descendants_remaining",
+      "wall_seconds": 136.02695669990499
+    }
+  }
+}

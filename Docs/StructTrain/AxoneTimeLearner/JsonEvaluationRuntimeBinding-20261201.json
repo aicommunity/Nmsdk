@@ -1,0 +1,87 @@
+{
+  "kind": "axone_json_evaluation_recovery_runtime_binding",
+  "schema_version": 1,
+  "root_commit": "b5f0f2d82233f10bd79080eab5809b23013edf2c",
+  "analysis_complete": true,
+  "models_executed": false,
+  "new_training": false,
+  "classification_evaluated": false,
+  "producer_sha256": "94adc11e7a2608fbfc2473d351086d7ad2d120c757b999e395e8432fd1d44cdb",
+  "previous_binding_failure": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\json-evaluation-v3-binding-01\\result.json",
+    "sha256": "31c8ea2404ef231761f644435ba2171f812a9cae8ad812baabd388956e2b114d"
+  },
+  "generated_files": 57,
+  "training_outcomes": 50,
+  "previous_claims_unchanged": {
+    "span25_uniform_teacher_frozen": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\10fd6ac18b7c11076b46bafad383bc35370ca00edf270381a3066fbec396278b\\claim.json",
+      "sha256": "96118817bbdf8eb7305f1c07f071dc53329be64ea38bc069a78ad4c5e6f44628"
+    },
+    "span25_hetero_teacher_frozen": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\2509425ba867349bf60569f36bc65dc4835f5c442d79ed292234c745fd5c5f11\\claim.json",
+      "sha256": "6b32e56a29a7456115113445d1ffb13da19a19aa684c2fb8b68f0aba51861cb8"
+    },
+    "span25_uniform_managed": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\47dafee594701f00fc17bdb11a6151a06d734c7a55da29a06905b0774f3ec339\\claim.json",
+      "sha256": "5af1be0771cf3b84e1f3b250038218fee1a3b45542df540c225165ecc292d4cf"
+    },
+    "span25_uniform_activity_plastic": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\7d1ae9d3d620b96c555fac7860fe4a9b6651f4ac45494c61868d19ee4d4a7b33\\claim.json",
+      "sha256": "4a5b75ad3fdfb8687560f3df1e25ba6c33780419af9cbef5104aad0807e7a93d"
+    },
+    "span25_hetero_activity_plastic": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\c0470d278ecf36f19ca8ad01327ccba283b3f9648c536bb853af71c11c80703a\\claim.json",
+      "sha256": "6f57921d343d355699b350d9ee393338babb204b4f3cc8be1cd790d0b84654c5"
+    },
+    "span25_hetero_teacher_plastic": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\c66b5556ffd12d4f87443cf94dd54d4b4d9dbe76721b8e4e31195e996093b22c\\claim.json",
+      "sha256": "1a232adb2796862ace94c3e8b7ae5a5f362ce99b4eedb20b0ceb517748584ad6"
+    },
+    "span25_hetero_activity_frozen": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\cb0400297ea860ca6785fc64564b139eeb0c3b2d7fe53a157d8ea4435c0e5863\\claim.json",
+      "sha256": "a576dd9190e2cb5382148194814c444a99103b4fe8fa1c2e61df24472a9f8c85"
+    },
+    "span25_uniform_activity_frozen": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\cecbf892a37f1db44c5b15ae14617d58339d9fd9d357b59a14ca6fc7164489f3\\claim.json",
+      "sha256": "cc6f20c2516e0c95f8140db7c81a4fe5805b2de12ff77f2a5cf1265a868ae689"
+    },
+    "span25_uniform_teacher_plastic": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\d86217774ee76874bd61276a06f8015de03870ff78580e31b4650b442c692312\\claim.json",
+      "sha256": "9b81ee013756abea50089e14389d4dc000b7bbb6fc43b92418e87c725f4c5ab6"
+    },
+    "span25_hetero_managed": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1\\fd24a4ffe690002e71af3b3397c5b20951900a9788dae9393d528dd6d465d5b4\\claim.json",
+      "sha256": "ff5f8c1adc301d76f151fdf939c3e80055a6a7f3c6e1a058a805a5e60299ddea"
+    }
+  },
+  "control_admission": {
+    "kind": "axone_main_group_control_admission",
+    "schema_version": 1,
+    "control_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-b5f0f2d8-analysis-01\\pointer.archive.json",
+      "bytes": 822,
+      "sha256": "83dac44bd3527c5725afef9871654e6f3a5cedabb9952d66d80646cdc317fb25"
+    },
+    "control_manifest_sha256": "1e70119235e91acbfc8582a43585a8c02f13bddb3246862a0b8cda25897ff272",
+    "execution_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-b5f0f2d8-execution-01\\pointer.archive.json",
+      "bytes": 827,
+      "sha256": "de9bf97fab581e237623ebf690189bf28ab106c2c54c8d0ffe104d0295b03db2"
+    },
+    "current_root_commit": "b5f0f2d82233f10bd79080eab5809b23013edf2c",
+    "control_root_commit": "b5f0f2d82233f10bd79080eab5809b23013edf2c",
+    "workers": 10,
+    "windows": 99,
+    "compiled_cpp_records_compared": 177,
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "ee3da5ae934aadf795860f678c22de288501d24d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "models_executed_by_verifier": false
+  },
+  "publication_request_sha256": "6a56f9dab1909c713a5e9c279495e8d7e85c0d0bb999c585b757001815cc158c",
+  "publication_branch": "work/axone_timelearner/91-local-evaluation-json-recovery",
+  "runtime_sdk_not_built": true,
+  "scientific_matrix_complete": false
+}

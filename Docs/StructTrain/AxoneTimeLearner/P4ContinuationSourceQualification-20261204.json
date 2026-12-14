@@ -1,0 +1,55 @@
+{
+  "kind": "axone_p4_continuation_source_preparation",
+  "schema_version": 1,
+  "root_commit": "1d2f101cf9937760007e97d0a0a52b46913c410e",
+  "analysis_complete": true,
+  "models_executed": false,
+  "new_training": false,
+  "cpp_compiled": false,
+  "producer_sha256": "50165d9399968ac52535272c39a21a0e1cef02153bc46ceeed4e209782145be2",
+  "module_commits": {
+    "Bin": "31d868f79ad7117c065539a58406c803b2fec776",
+    "Libraries/Nmsdk-PulseLib": "e97098bbb2110162163e4407aaa6f45a433c2467",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "source_files": 3503,
+  "checks": [
+    {
+      "file": "test_main_recovered_training.py",
+      "tests": 14,
+      "passed": true
+    },
+    {
+      "file": "test_main_phase_dispatch.py",
+      "tests": 10,
+      "passed": true
+    },
+    {
+      "file": "test_main_native_group.py",
+      "tests": 30,
+      "passed": true
+    },
+    {
+      "file": "test_main_group_admission.py",
+      "tests": 26,
+      "passed": true
+    }
+  ],
+  "unit_tests": 80,
+  "recovered_cases_verified": 10,
+  "new_train_conditions": 250,
+  "generated_protocols": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P4-main-axone-admission-v7.json",
+      "bytes": 965294,
+      "sha256": "965fe0cc6114b9ff4392c187a6b0a65ec1f1c355763e77749204d7a716e41de4"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-observer-control-v3.json",
+      "bytes": 968005,
+      "sha256": "a9a1280562927a038d831f996111cc7062625a0cfa64812115ac7750c8a0781b"
+    }
+  ],
+  "actual_nine_cpp_checks_pending": true,
+  "actual_one_ten_process_parity_pending": true
+}

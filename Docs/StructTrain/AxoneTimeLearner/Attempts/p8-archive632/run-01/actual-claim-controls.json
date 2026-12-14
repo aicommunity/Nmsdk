@@ -1,0 +1,59 @@
+{
+  "complete": true,
+  "positive_original589_claim": true,
+  "negative_controls": [
+    {
+      "field": "source",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_original_claim_scope"
+    },
+    {
+      "field": "node",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_original_claim_scope"
+    },
+    {
+      "field": "physical_key",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_original_claim_scope"
+    },
+    {
+      "field": "creation",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_original_kernel_identity_and_membership"
+    },
+    {
+      "field": "membership",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_original_kernel_identity_and_membership"
+    },
+    {
+      "field": "memory",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_original_kernel_limits"
+    },
+    {
+      "field": "gate_bytes",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_original_actor_and_gate_references"
+    },
+    {
+      "field": "configuration",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_unchanged_configuration_and_explicit_MINIPC_placement"
+    },
+    {
+      "field": "placement",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_unchanged_configuration_and_explicit_MINIPC_placement"
+    },
+    {
+      "field": "retry",
+      "rejected": true,
+      "reason": "p8_minipc_traincal480_archive_original_claim_scope"
+    }
+  ],
+  "actual_checks": 11,
+  "metadata_only": true,
+  "whole480_archive_attested": false
+}

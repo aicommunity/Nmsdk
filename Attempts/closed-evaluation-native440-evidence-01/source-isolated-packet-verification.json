@@ -1,0 +1,66 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "9c0606211a05c1c4899074348b0d6f1c66686a7d",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner"
+      ],
+      "verified_selected_objects": 2519,
+      "blobs": 2317,
+      "trees": 201,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "3c054b1aa13182a8afb0d99f3c4603c349a8d5a6",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/store-native-417/run-store-native417.py",
+        "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+        "Scripts/StructTrain/AxoneTimeLearner/runtime_backend_binding.py"
+      ],
+      "verified_selected_objects": 11,
+      "blobs": 4,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "6014192d32bcc5e4a3396626331733d409136aaa",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-first-independent-evaluation27-native-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "ca5314879c492aca898ea0d74e6220643551a110",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/receiver-activity-controls-v1",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-independent-evaluation-first-codegen-v2.json"
+      ],
+      "verified_selected_objects": 14,
+      "blobs": 5,
+      "trees": 7,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

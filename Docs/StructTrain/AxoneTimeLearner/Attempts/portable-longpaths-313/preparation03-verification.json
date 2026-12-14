@@ -1,0 +1,17 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-startup17-bundle-310-03.py\", line 103, in worker\n    assert source_closure(SHORT_SDK)==before['d23db61e']\n           ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\2d04abb4\\Scripts\\StructTrain\\TimeLearner\\runtime.py\", line 145, in source_closure\n    raise RuntimeError(f\"source closure is not immutable: {name}\")\nRuntimeError: source closure is not immutable: root\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "kind": "axone_portable_startup310_bundle_preparation",
+  "models_executed": false,
+  "native17_started": false,
+  "old_inventory_repeated": false,
+  "source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 10
+  }
+}

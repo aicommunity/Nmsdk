@@ -1,0 +1,52 @@
+{
+  "SDK_unchanged": true,
+  "actual_checks": 6,
+  "actual_original_report": {
+    "bytes": 513,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-peer-numeric537-n14-span25-r01-01\\native-gate\\native\\P8PeerNumericalControl\\observation-store.json.zlib",
+    "sha256": "728af43f77422a6b1d3656b6ca8920202270e67de36d5c9b0724ff9626584c8f"
+  },
+  "actual_sealed_store_bytes": 181700,
+  "actual_sealed_store_files": 5,
+  "complete": true,
+  "full_managed_parent_reader_integration_requires_closed541": true,
+  "models_executed": false,
+  "negative_controls": [
+    {
+      "field": "wrong_original_root",
+      "reason": "p8_peer_store_relocation_same_declared_original_root_and_distinct_destination",
+      "rejected": true
+    },
+    {
+      "field": "wrong_report_root",
+      "reason": "p8_peer_store_relocation_same_declared_original_root_and_distinct_destination",
+      "rejected": true
+    },
+    {
+      "field": "wrong_window_phase",
+      "reason": "p8_peer_store_relocation_one_exact_window_binding",
+      "rejected": true
+    },
+    {
+      "field": "wrong_byte_accounting",
+      "reason": "p8_peer_store_relocation_original_report_matches_every_relocated_file",
+      "rejected": true
+    },
+    {
+      "field": "legacy_guard_remains_strict",
+      "reason": "durable_arbor_store_store_report_scope",
+      "rejected": true
+    }
+  ],
+  "original_report_and_all_store_files_unchanged": true,
+  "positive": {
+    "actual_store_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-peer-numeric537-n14-span25-r01-01\\native-gate\\native\\P8PeerNumericalControlStore",
+    "bytes": 181700,
+    "closed_transport_and_origin_binding_attested_by_this_function": false,
+    "complete": true,
+    "explicit_relocation": true,
+    "files": 5,
+    "original_report_rewritten": false,
+    "original_report_root": "C:/Projects/nmsdk-axone-control/p8-peer537-ryzen7-5825u-01/native-gate/native/P8PeerNumericalControlStore"
+  }
+}

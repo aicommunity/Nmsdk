@@ -1,0 +1,54 @@
+{
+  "Native_executed": false,
+  "active": true,
+  "actual_active_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 171798691840,
+      "committed_bytes": 0,
+      "reserved_bytes": 171798691840
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-plastic-01",
+      "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+      "created_utc_unix": 1797035693.4916625,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "dece76bd505742f4a32cf517333c31bf",
+      "owner_pid_at_reservation": 9916,
+      "pool_id": "4e019ed5-1239-4bf6-8a10-80a75cd722e2",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "31d8d9a1-25bf-4b67-b79f-ddb5a6711fb3",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 788,
+      "sha256": "751f63781e252199b43549dbf07512e9eccefd94786fd37662f3a6b7dcda1aa0"
+    }
+  },
+  "allocation_state": "reserved",
+  "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+  "claims_changed": false,
+  "kind": "axone_activity50_capacity_response",
+  "models_executed": false,
+  "new_reservations_created": false,
+  "permanent_claim_absent": true,
+  "producer_root": "b7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb",
+  "request_id": "12cb3e3a59ac4914b415204b767e2c4b",
+  "request_record": {
+    "bytes": 2032,
+    "sha256": "d7327200fa698a5a662fdbbb5a7099ca9fe75c01766af3ce2d2df990ada4f557"
+  },
+  "schema_version": 1,
+  "service_ready_record": {
+    "bytes": 2399,
+    "sha256": "bd0a4eed5599d953ce31fac6c1e37829f002883d0aa539832fedece24a003314"
+  }
+}

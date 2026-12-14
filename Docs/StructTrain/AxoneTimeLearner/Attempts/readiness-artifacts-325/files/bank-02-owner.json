@@ -1,0 +1,36 @@
+{
+  "kind": "axone_bank13_retained_diagnostics_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-0226ca42-2640-45d0-9f91-5a6958c99dcf",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411239631198827",
+      "exit_filetime": "134411239653009401",
+      "kernel_time_100ns": "1093750",
+      "user_time_100ns": "4062500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 2.2481010999763384
+  },
+  "verification": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\bank13-diagnostics325-02\\verification.json",
+    "bytes": 67459,
+    "sha256": "6b3449566c242f94b1ff340ff54f99a97bcbda963a1b95fd96b70a05869d9cca"
+  }
+}

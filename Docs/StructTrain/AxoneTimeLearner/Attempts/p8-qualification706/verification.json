@@ -1,0 +1,160 @@
+{
+  "Native_executed": false,
+  "actual_available_memory": {
+    "available_physical_bytes": 23616102400,
+    "logical_processors": 12,
+    "total_physical_bytes": 34207805440
+  },
+  "actual_free_bytes": 1666658570240,
+  "complete": true,
+  "critical_source_records": {
+    "Seal-Server15Attempt.py": {
+      "bytes": 33160,
+      "sha256": "5f1905225819a4c2c934b7af8fb60c700194519bfb940ed7a9add5a684c99b46"
+    },
+    "bounded_windows_job_membership.py": {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    "p8_longwall_output_guard.py": {
+      "bytes": 2607,
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406"
+    },
+    "p8_minipc_traincal480_archive.py": {
+      "bytes": 12757,
+      "sha256": "09c8d59d01de8b612d15419886613d98665d4e8b0ab5af5550f1496229c460a2"
+    },
+    "p8_peer_closed_transport.py": {
+      "bytes": 6800,
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    "p8_peer_control_support.py": {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    "p8_private_claim_ownership.py": {
+      "bytes": 3675,
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be"
+    },
+    "p8_server15_cohost_resources.py": {
+      "bytes": 7485,
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a"
+    },
+    "p8_span480_evaluation.py": {
+      "bytes": 15491,
+      "sha256": "eb4292f50d1d410bdd60ee5b7d990a5807a10bc9284b2749508d8629faf8c780"
+    }
+  },
+  "current_qualified_owner": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134415156236414769",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134415156236414769",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "job_name": "Local\\AxoneWorker-e9c91410-1106-4af6-97ce-e8684fd78b55",
+      "pid": 2056,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 270,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer706-aqua3060-01\\owned-job\\owned-process.json",
+      "sha256": "0d9a7743e7d978ced0aa437fef094dfe584a5d4d8990207d282bc4e5b8fda73d"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 16,
+      "memory_bytes": 2147483648,
+      "peak_job_memory_bytes": 139800576
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 726,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer706-aqua3060-01\\owned-job\\request.json",
+      "sha256": "665732e198da9158e774b43cba0aebaf7d2d6e7bd68e6c58e0919ada4614c605"
+    },
+    "schema_version": 1
+  },
+  "exact_admission": {
+    "bytes": 10120,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer705-aqua3060-01\\admission.json",
+    "sha256": "7ee91e818e706501cd93c92acf57884c8d486bf224ed4237939b885f6cf68250"
+  },
+  "finished": true,
+  "first_claim_consumed": false,
+  "models_executed": false,
+  "new_reservations_created": false,
+  "original_contract": {
+    "TrainCal_reexecuted": false,
+    "original_contract_revalidated": true,
+    "pointer": {
+      "bytes": 1401,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal583-n14-span480-r01-seq-01\\pointer.archive.json",
+      "sha256": "e744610aaccf20d0fa505e711398ca33710fa706e364568e2e721009c7a29c95"
+    },
+    "sealed_inventory_verified": true,
+    "status": {
+      "complete": true,
+      "execution_node": "MINIPC",
+      "execution_scope": "P8_first_private_span480_TrainCal_MINIPC",
+      "full_P8_accepted": false,
+      "independent_Test_performed": false,
+      "independent_TrainCal_data_semantics_read": false,
+      "native_checks_passed": true,
+      "negative_outcomes_preserved": true,
+      "positive_closed_Native_evidence_complete": true,
+      "process_closure": "bound_windows_job_closed",
+      "process_evidence": {
+        "cooperative_capture": "completed",
+        "execution": "completed",
+        "runtime_provenance": "loaded_files_captured",
+        "validity": "valid"
+      },
+      "provenance_issues": [],
+      "reported_models_executed": true,
+      "role": "native",
+      "scientific_verdict": null
+    }
+  },
+  "producer_bin": "98b26e3701210dbb3d9fc9df54d22bc7d6c6710f",
+  "producer_root": "32c831e8a754eeafa4c5face7c54fb46e98c07ec",
+  "resource_controls": [
+    {
+      "label": "start_exact",
+      "reason": null
+    },
+    {
+      "label": "start_low",
+      "reason": "minimum_available_memory"
+    },
+    {
+      "label": "run_exact",
+      "reason": null
+    },
+    {
+      "label": "run_low",
+      "reason": "minimum_available_memory"
+    },
+    {
+      "label": "disk_low",
+      "reason": "minimum_disk_headroom"
+    }
+  ],
+  "scientific_dispatch_admitted": false,
+  "semantic_faults_rejected": [
+    "case_id",
+    "span_ms",
+    "execution_node",
+    "native_ID",
+    "expected_windows",
+    "expected_fresh_imports",
+    "Train_allowed",
+    "Cal_allowed",
+    "automatic_native_retry_allowed",
+    "first_claim"
+  ]
+}

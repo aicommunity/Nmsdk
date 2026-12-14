@@ -1,0 +1,594 @@
+{
+  "SDK_unchanged": true,
+  "actual_checks": 20,
+  "actual_source_P5_primary_unchanged": true,
+  "complete": true,
+  "negative_controls": [
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "invented_local_increment",
+      "reason": "p8_local_feedback_local_increment_from_measured_edges",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "omitted_actual_local_edge",
+      "reason": "p8_local_feedback_no_omitted_measured_event",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "invented_feedback_origin",
+      "reason": "p8_local_feedback_every_delivered_sample_is_declared_delay_of_actual_origin",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "different_feedback_clock",
+      "reason": "p8_local_feedback_paired_numeric_tick_and_exact_clock",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "invented_local_increment",
+      "reason": "p8_local_feedback_local_increment_from_measured_edges",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "omitted_actual_local_edge",
+      "reason": "p8_local_feedback_no_omitted_measured_event",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "invented_feedback_origin",
+      "reason": "p8_local_feedback_every_delivered_sample_is_declared_delay_of_actual_origin",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "different_feedback_clock",
+      "reason": "p8_local_feedback_paired_numeric_tick_and_exact_clock",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "invented_local_increment",
+      "reason": "p8_local_feedback_local_increment_from_measured_edges",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "omitted_actual_local_edge",
+      "reason": "p8_local_feedback_no_omitted_measured_event",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "invented_feedback_origin",
+      "reason": "p8_local_feedback_origin_is_actual_receiver_output_each_tick",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "different_feedback_clock",
+      "reason": "p8_local_feedback_paired_numeric_tick_and_exact_clock",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "invented_local_increment",
+      "reason": "p8_local_feedback_local_increment_from_measured_edges",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "omitted_actual_local_edge",
+      "reason": "p8_local_feedback_no_omitted_measured_event",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "invented_feedback_origin",
+      "reason": "p8_local_feedback_origin_is_actual_receiver_output_each_tick",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "different_feedback_clock",
+      "reason": "p8_local_feedback_paired_numeric_tick_and_exact_clock",
+      "rejected": true
+    }
+  ],
+  "new_P8_local_Train_attested": false,
+  "positive_windows": [
+    {
+      "actual_P8_local_Train": false,
+      "case_id": "span50_uniform_teacher_plastic",
+      "core_tokens": {
+        "numeric_tokens_recomputed": false,
+        "original_order_binary64_sha256": "c18bea803d20ea7f49626bd093ba9e1d71b3bff3d7846b947d77907c6c2bd633",
+        "restored_original_order_binary64_sha256": "c18bea803d20ea7f49626bd093ba9e1d71b3bff3d7846b947d77907c6c2bd633",
+        "rows": 30001,
+        "scalars": 450015
+      },
+      "feedback_tokens": {
+        "numeric_tokens_recomputed": false,
+        "original_order_binary64_sha256": "98fc3f47b603f0dcc4a717f2d6a9ef5d9a0ba1892060be5e648d62ac4941dff4",
+        "restored_original_order_binary64_sha256": "98fc3f47b603f0dcc4a717f2d6a9ef5d9a0ba1892060be5e648d62ac4941dff4",
+        "rows": 30001,
+        "scalars": 210007
+      },
+      "fixture_only": true,
+      "physical_source_events": [
+        {
+          "end_tick": 41,
+          "onset_tick": 21,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 208,
+          "onset_tick": 188,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 541,
+          "onset_tick": 521,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 1041,
+          "onset_tick": 1021,
+          "peak": 1.0,
+          "right_censored": false
+        }
+      ],
+      "plasticity_enabled": true,
+      "reading": {
+        "actual_origin_events": [
+          {
+            "end_tick": 1131,
+            "onset_tick": 1111,
+            "peak": 1.0,
+            "right_censored": false
+          }
+        ],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144500,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906
+        ],
+        "local_events": 20,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "physical_teacher",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "whole_P8_training_semantics_accepted": false
+      },
+      "source_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.json.zlib",
+        "raw_bytes": 788095,
+        "raw_sha256": "82d930ccaaa1a27698efbaef75dd0f69f706dbbdd9125c29d6faedc5b8f0d48f",
+        "stored_bytes": 21966,
+        "stored_sha256": "d32e681a09ad98891663ff6e88da34bb4029377271838bbc9a23c5aa38e29b81"
+      },
+      "source_feedback": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4-feedback.csv.zlib",
+        "raw_bytes": 965991,
+        "raw_sha256": "80d156863bb7857fefe1cf49457ed38b428f7f3ce344634aff8ce5067ffb79a7",
+        "stored_bytes": 145313,
+        "stored_sha256": "25c0e591e8f14e8655773082090a6cf03785697a085943f3852ea409dcc14cc6"
+      },
+      "source_physical": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.csv.zlib",
+        "raw_bytes": 5204589,
+        "raw_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c",
+        "stored_bytes": 192900,
+        "stored_sha256": "c5a9f9abe3476c028f8eebd204fa9480800931a6203ded773eba6993a3f12a95"
+      },
+      "source_study": {
+        "bytes": 316065,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_plastic\\study.json",
+        "sha256": "527685e19d680ccfe2b6ff79566300be34c2dd19d30a5448226646831451682f"
+      }
+    },
+    {
+      "actual_P8_local_Train": false,
+      "case_id": "span50_uniform_teacher_frozen",
+      "core_tokens": {
+        "numeric_tokens_recomputed": false,
+        "original_order_binary64_sha256": "c18bea803d20ea7f49626bd093ba9e1d71b3bff3d7846b947d77907c6c2bd633",
+        "restored_original_order_binary64_sha256": "c18bea803d20ea7f49626bd093ba9e1d71b3bff3d7846b947d77907c6c2bd633",
+        "rows": 30001,
+        "scalars": 450015
+      },
+      "feedback_tokens": {
+        "numeric_tokens_recomputed": false,
+        "original_order_binary64_sha256": "98fc3f47b603f0dcc4a717f2d6a9ef5d9a0ba1892060be5e648d62ac4941dff4",
+        "restored_original_order_binary64_sha256": "98fc3f47b603f0dcc4a717f2d6a9ef5d9a0ba1892060be5e648d62ac4941dff4",
+        "rows": 30001,
+        "scalars": 210007
+      },
+      "fixture_only": true,
+      "physical_source_events": [
+        {
+          "end_tick": 41,
+          "onset_tick": 21,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 208,
+          "onset_tick": 188,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 541,
+          "onset_tick": 521,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 1041,
+          "onset_tick": 1021,
+          "peak": 1.0,
+          "right_censored": false
+        }
+      ],
+      "plasticity_enabled": false,
+      "reading": {
+        "actual_origin_events": [
+          {
+            "end_tick": 1131,
+            "onset_tick": 1111,
+            "peak": 1.0,
+            "right_censored": false
+          }
+        ],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144500,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906
+        ],
+        "local_events": 20,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "physical_teacher",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "whole_P8_training_semantics_accepted": false
+      },
+      "source_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.json.zlib",
+        "raw_bytes": 788088,
+        "raw_sha256": "8f9a148c735c84c252f9eb2f976a5384f7672e0e48da74f775e34820bfd867be",
+        "stored_bytes": 21956,
+        "stored_sha256": "f68f516ea44bdd405619414b8f08f4932e8e0c53839e6851d3f4c5c4ea2727bd"
+      },
+      "source_feedback": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4-feedback.csv.zlib",
+        "raw_bytes": 965991,
+        "raw_sha256": "80d156863bb7857fefe1cf49457ed38b428f7f3ce344634aff8ce5067ffb79a7",
+        "stored_bytes": 145313,
+        "stored_sha256": "25c0e591e8f14e8655773082090a6cf03785697a085943f3852ea409dcc14cc6"
+      },
+      "source_physical": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.csv.zlib",
+        "raw_bytes": 5204589,
+        "raw_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c",
+        "stored_bytes": 192900,
+        "stored_sha256": "c5a9f9abe3476c028f8eebd204fa9480800931a6203ded773eba6993a3f12a95"
+      },
+      "source_study": {
+        "bytes": 316061,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_frozen\\study.json",
+        "sha256": "c2bbece454ce85cf9cecaa89aa2482f55aa93d4e16443712cbc3f3f0fc253677"
+      }
+    },
+    {
+      "actual_P8_local_Train": false,
+      "case_id": "span50_uniform_activity_plastic",
+      "core_tokens": {
+        "numeric_tokens_recomputed": false,
+        "original_order_binary64_sha256": "c18bea803d20ea7f49626bd093ba9e1d71b3bff3d7846b947d77907c6c2bd633",
+        "restored_original_order_binary64_sha256": "c18bea803d20ea7f49626bd093ba9e1d71b3bff3d7846b947d77907c6c2bd633",
+        "rows": 30001,
+        "scalars": 450015
+      },
+      "feedback_tokens": {
+        "numeric_tokens_recomputed": false,
+        "original_order_binary64_sha256": "ffe883e9e1975e16ddb806f423c2abb24af69b3b1e7e2dc534655d59a940cd3b",
+        "restored_original_order_binary64_sha256": "ffe883e9e1975e16ddb806f423c2abb24af69b3b1e7e2dc534655d59a940cd3b",
+        "rows": 30001,
+        "scalars": 210007
+      },
+      "fixture_only": true,
+      "physical_source_events": [
+        {
+          "end_tick": 41,
+          "onset_tick": 21,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 208,
+          "onset_tick": 188,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 541,
+          "onset_tick": 521,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 1041,
+          "onset_tick": 1021,
+          "peak": 1.0,
+          "right_censored": false
+        }
+      ],
+      "plasticity_enabled": true,
+      "reading": {
+        "actual_origin_events": [],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144475,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_events": 16,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "receiver_activity",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "whole_P8_training_semantics_accepted": false
+      },
+      "source_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.json.zlib",
+        "raw_bytes": 788041,
+        "raw_sha256": "3dacdbd1c3b849a24d86cd6c24a9ddfcaf8d358094e7a7a74a49a57ad378ca06",
+        "stored_bytes": 21946,
+        "stored_sha256": "5abfc59d85365822a2504bb23e961f5fd175f2ba3d0a17c6fcf1680bffed44fd"
+      },
+      "source_feedback": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4-feedback.csv.zlib",
+        "raw_bytes": 965991,
+        "raw_sha256": "f2849e06e497a989f03434cde364c0d036df6b66de1157ba6c510a69514672f4",
+        "stored_bytes": 145286,
+        "stored_sha256": "0d1a4f550eeb424741e17d2b35dc8c30a1e540909223d95c6b3bb0667dfcc32c"
+      },
+      "source_physical": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.csv.zlib",
+        "raw_bytes": 5204589,
+        "raw_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c",
+        "stored_bytes": 192900,
+        "stored_sha256": "c5a9f9abe3476c028f8eebd204fa9480800931a6203ded773eba6993a3f12a95"
+      },
+      "source_study": {
+        "bytes": 316063,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_plastic\\study.json",
+        "sha256": "95937bf7af4006749e8346e21a3849854e65913de566dec85246ca4d69ba54d0"
+      }
+    },
+    {
+      "actual_P8_local_Train": false,
+      "case_id": "span50_uniform_activity_frozen",
+      "core_tokens": {
+        "numeric_tokens_recomputed": false,
+        "original_order_binary64_sha256": "c18bea803d20ea7f49626bd093ba9e1d71b3bff3d7846b947d77907c6c2bd633",
+        "restored_original_order_binary64_sha256": "c18bea803d20ea7f49626bd093ba9e1d71b3bff3d7846b947d77907c6c2bd633",
+        "rows": 30001,
+        "scalars": 450015
+      },
+      "feedback_tokens": {
+        "numeric_tokens_recomputed": false,
+        "original_order_binary64_sha256": "ffe883e9e1975e16ddb806f423c2abb24af69b3b1e7e2dc534655d59a940cd3b",
+        "restored_original_order_binary64_sha256": "ffe883e9e1975e16ddb806f423c2abb24af69b3b1e7e2dc534655d59a940cd3b",
+        "rows": 30001,
+        "scalars": 210007
+      },
+      "fixture_only": true,
+      "physical_source_events": [
+        {
+          "end_tick": 41,
+          "onset_tick": 21,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 208,
+          "onset_tick": 188,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 541,
+          "onset_tick": 521,
+          "peak": 1.0,
+          "right_censored": false
+        },
+        {
+          "end_tick": 1041,
+          "onset_tick": 1021,
+          "peak": 1.0,
+          "right_censored": false
+        }
+      ],
+      "plasticity_enabled": false,
+      "reading": {
+        "actual_origin_events": [],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144475,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_events": 16,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "receiver_activity",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "whole_P8_training_semantics_accepted": false
+      },
+      "source_evidence": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.json.zlib",
+        "raw_bytes": 788037,
+        "raw_sha256": "5b165e2faab4ae76edf149ade5fc7c9c14373e3b6c47b9aba2a562f8a298a505",
+        "stored_bytes": 21947,
+        "stored_sha256": "b002f691869c132f443dba1c0256f3f8a1ca748c0922ed3b50c7aae21ea9b262"
+      },
+      "source_feedback": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4-feedback.csv.zlib",
+        "raw_bytes": 965991,
+        "raw_sha256": "f2849e06e497a989f03434cde364c0d036df6b66de1157ba6c510a69514672f4",
+        "stored_bytes": 145286,
+        "stored_sha256": "0d1a4f550eeb424741e17d2b35dc8c30a1e540909223d95c6b3bb0667dfcc32c"
+      },
+      "source_physical": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "train4.csv.zlib",
+        "raw_bytes": 5204589,
+        "raw_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c",
+        "stored_bytes": 192900,
+        "stored_sha256": "c5a9f9abe3476c028f8eebd204fa9480800931a6203ded773eba6993a3f12a95"
+      },
+      "source_study": {
+        "bytes": 316062,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_frozen\\study.json",
+        "sha256": "58151f8a0ca70da5f8a6adc420aaa051df8a2d23478f18f99210855a0bcb36b0"
+      }
+    }
+  ],
+  "whole_local_training_reader_attested": false
+}

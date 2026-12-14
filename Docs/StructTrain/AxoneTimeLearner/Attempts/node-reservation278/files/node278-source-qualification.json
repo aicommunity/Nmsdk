@@ -1,0 +1,64 @@
+{
+  "kind": "axone_node278_reservation_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "production_node_lock_acquired": false,
+  "root_commit": "8025b95d864aa98e24b13f25becd50e8f22b3a36",
+  "compiled_root_commit": "3fad74364933325d415c4dc6bfb25d9ec74f8eb8",
+  "source_files_verified": 8,
+  "phase": "source_and_private_locks_accepted_production_reservation_not_yet_acquired",
+  "checks_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-08a8def8-8136-45ad-a072-85e675a3c68f",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410562133727628",
+      "exit_filetime": "134410562150861771",
+      "kernel_time_100ns": "1093750",
+      "user_time_100ns": "937500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 1.8261404000222683
+  },
+  "checks": {
+    "kind": "axone_node278_reservation_source_checks",
+    "complete": true,
+    "tests_run": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actual_Windows_private_lock_fixtures": 2,
+    "models_executed": false,
+    "production_node_lock_acquired": false,
+    "original_dispatch_function_identical": true,
+    "actual_stopped_node_proof": {
+      "node": "AQUA3060",
+      "prior_group": "peer-main-b80d969b-g06-n15-01",
+      "original_group_preserved": true,
+      "availability_age_seconds": 46076.29657649994,
+      "central_queue_changed": false,
+      "scientific_condition_changed": false,
+      "scientific_matrix_complete": false
+    }
+  },
+  "compiled_SDKs_unchanged": true,
+  "source_projection_unchanged": true,
+  "launch_config": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\node-reservation278-source-qualification-01\\launch.json",
+    "bytes": 1853,
+    "sha256": "cd6477150c11c9e91ef45537d0d5c8bc9b9ff3a24e71c6124c2cae71b10135d7"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "complete": false,
+  "finished": true,
+  "full_P7_accepted": false,
+  "kind": "axone_retained_postcal_first_cold_native_owner",
+  "model_calculate_calls": 0,
+  "native_result": {
+    "bytes": 1016,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\postcal-cold366-preflight-01\\result.json",
+    "sha256": "3ae2842e1858c5a7f1bd3e57e9197fba6528830343247b4110338897f3d2e70d"
+  },
+  "owned_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [
+      13988
+    ],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\AxoneWorker-e1dd58d8-902c-4149-927f-297f91c3fe3a",
+    "job_pids_after_main_signal": [
+      13988
+    ],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134411775114209992",
+      "exit_filetime": "134411775372082894",
+      "kernel_time_100ns": "3906250",
+      "user_time_100ns": "7500000"
+    },
+    "reason": "main_exited",
+    "returncode": 1,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 25.990124200005084
+  },
+  "preflight_only": true,
+  "training_performed": false
+}

@@ -1,0 +1,57 @@
+{
+  "actual_model_freeze_attested": false,
+  "attempt_id": "p8-historical-input-span50-native-01",
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21617640818,
+      "reserved_bytes": 268435456
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-historical-input-span50-native-01",
+      "case_id": "historical_request_span50",
+      "created_utc_unix": 1796888890.3844354,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "8d906866d3e446ec8cc6ffc93aa71919",
+      "owner_pid_at_reservation": 13152,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 268435456,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "fd318845-9807-4d5c-aebe-f6ed6326f3fb",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 757,
+      "sha256": "7ef54feea0897ef5390950ad340b239b31e517ddee7c015396464113e3a8b778"
+    }
+  },
+  "compiled_test_source": {
+    "bytes": 7294,
+    "sha256": "69abc4221dec0441790b0a6fe2fd29fb45b6fee6260ad3335042353ff6d80b3b"
+  },
+  "kind": "axone_P8_historical_request_first_native_claim",
+  "models_allowed": false,
+  "packet": {
+    "bytes": 5626784,
+    "panels": 80,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-native-requests479-01\\span50-native-requests.jsonl",
+    "requests": 384,
+    "sha256": "742d5d01898fd19b86a3d040c65c0c647977eaf1a5198e2f5f24ce835758a56b",
+    "span_ms": 50
+  },
+  "panels": 80,
+  "phase_requests": 384,
+  "producer_root": "3230ca41b5f4f373bbf12b32a4cc1eb8ca718e6d",
+  "runtime_fingerprint": "11d2837f1b40216541f08df19b023d896d3a68932ba070562667ed50f2942419",
+  "schema_version": 1,
+  "span_ms": 50
+}

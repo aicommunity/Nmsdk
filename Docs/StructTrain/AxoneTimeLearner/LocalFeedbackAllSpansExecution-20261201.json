@@ -1,0 +1,66 @@
+{
+  "kind": "axone_local_feedback_mechanism_execution",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "7f21d9cf7e430845934a5ce48033a474483f1c06",
+  "producer_sha256": "a50d445f3606bdd2a8993723b31b74fb6bc1a0beea49b81139c9d5204c1f0c3e",
+  "models_executed": false,
+  "native_build_started": false,
+  "raw_waveforms_reaudited": false,
+  "classification_evaluated": false,
+  "threshold_bootstrap_cause_isolated": false,
+  "source_files": 1108,
+  "parsed_python": 1105,
+  "module_commits": {
+    "Bin": "09e2190fb69052647afb925d109167e57d9226dd",
+    "Libraries/Nmsdk-PulseLib": "19cc5d42af70bdf7f21b3c1922c4c6021df68afe",
+    "Rdk": "c77c4253b68e5858a0d18f2bf58cf7058b29623f"
+  },
+  "checks": [
+    {
+      "script": "test_local_feedback_mechanism.py",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "script": "test_feedback_mechanism_driver.py",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "script": "test_feedback_mechanism_aggregation.py",
+      "tests": 9,
+      "passed": true
+    }
+  ],
+  "reader_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-f359503b-3331-4c50-ad0e-090a5b740538",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134406159235003592",
+      "exit_filetime": "134406159485189300",
+      "kernel_time_100ns": "87968750",
+      "user_time_100ns": "48750000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 25.28998890001094
+  },
+  "stop_reason": null,
+  "conditions": 40,
+  "mode": "summary",
+  "learning_windows": 4800,
+  "analysis_result_sha256": "1c92838991c3171bd66d4a38e9580c36c0a43f9f51fd5af80dad6485f02a83f6"
+}

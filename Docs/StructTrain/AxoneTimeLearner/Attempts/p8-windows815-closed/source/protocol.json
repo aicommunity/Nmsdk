@@ -1,0 +1,51 @@
+{
+  "kind": "axone_P8_individual_windows815",
+  "node": "AQUA3060",
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 900
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "new_claims_allowed": false,
+  "new_tickets_allowed": false,
+  "partial_classification_allowed": false,
+  "train": [
+    "p8-activity691-n8-span50-r01-uniform-activity-plastic-01",
+    "cbadbeb03e5f608d07681a7c199fffb0ee1e12b47cb6d2800ad21b5b3fdf87d1"
+  ],
+  "indices": [
+    0,
+    4,
+    34,
+    64,
+    94,
+    124
+  ],
+  "context_proof": "97166bac457b83f423651873fc130fb73c0f2297f5fe1f4c85cb9a48105bf219",
+  "context_owner": "034f7b263e1b5e8925afb2d67791623e0a038faea96dd435cab5c2d4c163c9d3",
+  "scope": "fixed_train_diagnostics_only",
+  "paired_attempts": [
+    [
+      "p8-local596-n15-span25-r01-hetero-teacher-frozen-01",
+      "p8-local596-n15-span25-r01-hetero-teacher-plastic-01"
+    ],
+    [
+      "p8-local596-n8-span100-r01-hetero-teacher-frozen-01",
+      "p8-local596-n8-span100-r01-hetero-teacher-plastic-01"
+    ],
+    [
+      "p8-local596-n15-span200-r01-hetero-teacher-frozen-01",
+      "p8-local596-n15-span200-r01-hetero-teacher-plastic-01"
+    ],
+    [
+      "p8-local596-n8-span480-r01-hetero-teacher-frozen-01",
+      "p8-local596-n8-span480-r01-hetero-teacher-plastic-01"
+    ],
+    [
+      "p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+      "p8-activity691-n15-span25-r01-uniform-activity-plastic-01"
+    ]
+  ]
+}

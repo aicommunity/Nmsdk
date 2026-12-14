@@ -1,0 +1,550 @@
+{
+  "kind": "axone_trained_arbor_dispatch_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "533ab7ae96eb65e505452f65d5430f6570bb2737",
+  "producer_sha256": "62ccad473036c2127451482116ff66e36240a0308ad3faccc7eff42cc8b183c1",
+  "branch": "work/axone_timelearner/96-arbor-source-refresh",
+  "models_executed": false,
+  "native_build_started": false,
+  "runtime_conditions_bound": 0,
+  "actual_P8_transfer_cases_executed": 0,
+  "checks": [
+    {
+      "id": "data_only_reader_and_lineage_guards",
+      "passed": true,
+      "tests": 16,
+      "model_traces_generated": false
+    },
+    {
+      "id": "atomic_claims_retained_metadata_quota_and_two_actual_service_jobs",
+      "passed": true,
+      "tests": 8,
+      "production_native_lock_touched": false,
+      "neuronal_models_executed": false
+    },
+    {
+      "id": "read_real_M4_P5_archives_with_registered_independent_readers",
+      "passed": true,
+      "archives": 50,
+      "spans_ms": [
+        25,
+        50,
+        100,
+        200,
+        480
+      ]
+    }
+  ],
+  "module_commits": {
+    "Bin": "b0696ca060ad05545f062c3448a41efb027d3cc9",
+    "Libraries/Nmsdk-PulseLib": "579d82af09294db793fcef2242e5ba49b6d41546",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "service_jobs": [
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-f96e6202-f9f8-4d85-930d-ebcdd626909b",
+      "all_processes_closed": true,
+      "execution": "cancelled",
+      "validity": "valid",
+      "returncode": 1460,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134406476993495581",
+        "exit_filetime": "134406476993659456",
+        "kernel_time_100ns": "0",
+        "user_time_100ns": "0"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "cancelled",
+      "wall_seconds": 0.03151180001441389
+    },
+    {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-3614f34e-e21d-42e8-8fcc-f1618586124c",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134406476994843112",
+        "exit_filetime": "134406476998460641",
+        "kernel_time_100ns": "312500",
+        "user_time_100ns": "937500"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 0.46150390000548214
+    }
+  ],
+  "actual_parent_archive_inspections": [
+    {
+      "id": "span25_uniform_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "d619a981b02d509a819705dc39cb9d7187239443596148cd7377aab117964aaf",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_uniform_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "b6452273094231cc40c404a0726da68528eda9116a3c3937d2f0a40e85674234",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_uniform_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "a04fcebb85c9f0971e224cbd6e9ba571308bc97372cb659037bf4566f304dfec",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_uniform_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "d3c34beed2dedd9e49a155c980d205d2c18b503bfcbec44a013eb90ed8280ca3",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_uniform_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "9ed21174ef8ecf1b2d092245cf27723dc56f2f36eb9e0c4d3fd75e17143cdf04",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_hetero_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "970e100f129b005c169b5a6ffe65a665c1d06d7acb24e976e932aff665ba05d8",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_hetero_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "7dbae3d7fe9d0cb71a090a8bab02e7633c02b9eef6f5adc8e5fae000f4fe236a",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_hetero_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "87c673eb6c9e296eab253abf455848cfd0a19252d7cb1b86f1eff12b30031f55",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_hetero_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "a9803b5cc71322039afbbc7cd32e59940888bfdc8c2ec8f9361c6a6f109985a2",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span25_hetero_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "5133569e0d4ca0ce81bea666af6a0716dc35338c29f3f11a3e37feb4d68b88af",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6",
+      "analysis_manifest_sha256": "1dbffc34edbf6dd52d4644ffd0234de2c6ca32825814b351e5b5c7693ac11a70"
+    },
+    {
+      "id": "span50_uniform_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "438cc3b2f2e6939876f8ad80fa135fb7f958f2fe93744914f1159762a514eafe",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_uniform_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "abc662fbb69990116e01e45e4b36e14974f18f6aec0bd4450c0579f6dcc9babd",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_uniform_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "59f3e99b39877fdb45b046f709b3aabdabd3fefad286bf035ff1a74b1046b38d",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_uniform_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "cd9a321281fb99319790ac359647cc2323c9bcc613e9f1fa6b9e9f619bf69ad5",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_uniform_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "c17fc05e8f7b7848bfefce815f27f317f07992a6b93a0a318d432ffaa300556f",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_hetero_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "2ece3e51cafa7e11000d9b57be001075f3979b56a61e41bc334d03e703b97e9d",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_hetero_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "988c1bd9bf22d5178352ab0b17ed9b8b353222460fe26dc12bf5316b4319efd1",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_hetero_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "e056f817110c4fae9e0ad2a57ec0711a05d801fefdeb39f4f8b1fecac926ec93",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_hetero_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "46897ead9606f5c6774e212d8e01ff67fd42c4a9eaf69035356b75502994a8b6",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span50_hetero_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "03074ea6ac8d60258496b7a80350917d6ec105d931a53f550d00d3d0912f0e91",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f",
+      "analysis_manifest_sha256": "569bd8ef8ab4e6568ac708e2b6bedf5efc96fe808b0272c6b637527ae687ed2e"
+    },
+    {
+      "id": "span100_uniform_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "51d165f2b08347143901594946259483571676b023b67566efbc30b20391c394",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_uniform_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "08325962fa1b5927f9aa14a59eae65de888a9b2392a074a39ef9eb3e28ea2f9c",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_uniform_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "d26ac5ed9131a616687f28326501f7dc1b9092d12c83361ddc94bc025c20e685",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_uniform_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "f9beae4e00359cc5f75f6f1b801b75692313e44991912259604965ab3c1ea47d",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_uniform_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "4bf75ae1278d0bac21c0c4bbeda44b696958f45d78984b1b531bca5514f86784",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_hetero_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "5d238f84a3273adef2066918b4147d477137cc32e4a4bd39c7190c8c9df0bb14",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_hetero_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "802ccd5d79c3d0cae3352c93121be5e67c2e6955e80a12dbf603d402e78b23db",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_hetero_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "743f6ef6d1ce91ae3fff623aeb326bd695724bba141e65274ab24e725d8f7545",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_hetero_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "096f5f43f601cfe57274e1dd7e3368c0547f513014b62c4df2366c2a259f6538",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span100_hetero_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "41dc86d9ab9347d6f6bb895ab8d27297c85360e908692a67f95a0c808f65e2c9",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6",
+      "analysis_manifest_sha256": "29cb1a78fd752c20220be1f490fdf2caaa435835357e02cdd1dd033ce5a81309"
+    },
+    {
+      "id": "span200_uniform_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "30c639f23a36667fe2fd858d034373b37fbfbdc9e5b071d48bb83f21b8be649d",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_uniform_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "e72b15bff40f5146c324b2f72e7fb90c4f988601d3974cdaff059a3ca73931a3",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_uniform_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "02b3bc7848f1cb56eef42acfabde5491fc5e3172376822eec52859755acb25d2",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_uniform_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "5822f89b82eb1d6252eaf2dc44e559ca389dffe7adf075470640341af7bf0315",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_uniform_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "933f6ef5173a111ea5f402eb415965b987c936f50a564db3c48d3722f77adf48",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_hetero_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "d3b9a9e02f652b875638dff9162596fd689f6e7ee9bfa8297c6f47ab733108ab",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_hetero_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "00be18bf6881f664efb7997c2de0a68435999facaf13b7a5ba9ebc22cea8bdd7",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_hetero_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "ee54280414c1c266395c6c2a94414e7d50207961aebb6555b985216ccbc9d548",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_hetero_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "638d06791460fa0376737c0c0d28c6598f19327489fcb08b658320c7f58c9e85",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span200_hetero_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "aa90732010d5c8dd8dd70ef036df0eff7b9ceee9c675c0b89ac3d90e74c46194",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137",
+      "analysis_manifest_sha256": "15d84e47c79dec543f8562a4b3a1e7a4bd5761dd4ce287374f46a267ed9772ee"
+    },
+    {
+      "id": "span480_uniform_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "3a3bfd078c3e3de19d8e3d116d0721faafae4ded73c9245f997f5a825c80d05d",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_uniform_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "ccc84125a55036025250ab5603a721cac945dbc456004e6d1725e56c3c24649a",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_uniform_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "675b5f44d569819d3667610d2d4641ffd6bf27143f8dff9efa3eba82db885137",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_uniform_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "cc4d70c963233bb0d8e13e77356d3d8013f4db6c63eceb868d2bd4a895aa15d3",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_uniform_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "894c3f23fe5b3b2282b08116d514161cdd9bf8a13855ddf6aeaeb75f8f278c48",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_hetero_managed",
+      "training_complete": true,
+      "training_state": "Exact",
+      "archive_raw_sha256": "8c3d9ec0acf8fae0cfdadfef20320d7c0226a6b2ac6666095d6fc89bfff91a56",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_hetero_teacher_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "b17139ad7c57bf734fce9f3ab65a0e817a9481bd9cdca5a58295c12febb522a4",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_hetero_teacher_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "ff955624102ebc3a5f5d63acfc2687d832490694464f76885300678fc59215f3",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_hetero_activity_plastic",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "92821b149d5f97fcc88e2633451ac9b7fd06ca27cbff9306ab35d0b54427f02b",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    },
+    {
+      "id": "span480_hetero_activity_frozen",
+      "training_complete": false,
+      "training_state": "OutsideTolerance",
+      "archive_raw_sha256": "83b2dbd77455424185c8318429105996e89eaf8f5daa95b014fda88656594e60",
+      "graph_nodes": 178,
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4",
+      "analysis_manifest_sha256": "2df2f36438a509d1dcff38af5c1950218fa1ea186780a5cd401a5d947dc43de8"
+    }
+  ],
+  "source_files": 1111,
+  "python_AST_files": 877
+}

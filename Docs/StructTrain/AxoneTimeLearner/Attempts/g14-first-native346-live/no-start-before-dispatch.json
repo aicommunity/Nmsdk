@@ -1,0 +1,162 @@
+{
+  "original": {
+    "kind": "axone_peer_main_group_execution",
+    "finished": true,
+    "complete": false,
+    "models_executed": null,
+    "group_ordinal": 14,
+    "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+    "execution_node": "RYZEN7-5825U",
+    "all_owned_worker_jobs_closed": false,
+    "local_staging_root": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g14-n14-01",
+    "training_repeated": false,
+    "original_g00_repeated": false,
+    "local_staging_is_archive_authority": false,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Run-AxonePeerMainEvaluationGroup.py\", line 93, in main\n    samples=two_memory_samples();p.need(all(enough(s)for s in samples),'group_actual_memory');write(local/'memory-before.json',samples)\n                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\peer_main_evaluation.py\", line 15, in need\n    if not v:raise ValueError('peer_main_evaluation_'+reason)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: peer_main_evaluation_group_actual_memory\n"
+  },
+  "old_ledger": {
+    "allocations": [],
+    "capability_sha256": "ec09642e970f128404b7c0a9504b3641d72bf337978933d7a1ac92c7111c5fb4"
+  },
+  "old_registry_groups": 0,
+  "observed_group": {
+    "group_ordinal": 14,
+    "group_name": "peer-main-b80d969b-g14-n14-01",
+    "finished": true,
+    "group_exit_observed": true,
+    "output": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-node-n14-02\\peer-main-b80d969b-g14-n14-01",
+    "ticket_record": {
+      "bytes": 1172,
+      "sha256": "639fd35c910bca833e26e32103aaa7f3394e5260a390ccf3932e741c7ce95bea"
+    },
+    "pid": 26900,
+    "arguments": [
+      "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "-I",
+      "-S",
+      "-B",
+      "C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Run-AxonePeerMainEvaluationGroup.py",
+      "--contract-directory",
+      "\\\\10.245.1.15\\E\\Nmsdk-AxoneTimeLearner-Exchange\\Control\\peer-main-b80d969b-g14-n14-01"
+    ],
+    "process_identity": {
+      "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+      "creation_filetime": "134411425676563182"
+    },
+    "returncode": 1,
+    "process_times": {
+      "creation_filetime": "134411425676563182",
+      "exit_filetime": "134411425960090296",
+      "kernel_time_100ns": "42500000",
+      "user_time_100ns": "22500000"
+    },
+    "consolidated_closed_group": false
+  },
+  "old_native_directory_exists": false,
+  "old_group_identity_live": false,
+  "verified_shared_volume": true,
+  "expected_condition_ids": [
+    "axone_span25_c25pf_ns_hetero_s07_b2048",
+    "axone_span25_c25pf_ns_hetero_s08_b2048",
+    "axone_span25_c25pf_ns_hetero_s09_b2048",
+    "axone_span25_c25pf_rs_canonical_b128",
+    "axone_span25_c25pf_rs_canonical_b2048",
+    "axone_span25_c25pf_rs_canonical_b512",
+    "axone_span25_c25pf_rs_hetero_s00_b2048",
+    "axone_span25_c25pf_rs_hetero_s01_b2048",
+    "axone_span25_c25pf_rs_hetero_s02_b2048",
+    "axone_span25_c25pf_rs_hetero_s03_b2048"
+  ],
+  "rows": [
+    {
+      "case_id": "axone_span25_c25pf_ns_hetero_s07_b2048",
+      "attempt_id": "peer-main-b80d969b-140-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_ns_hetero_s08_b2048",
+      "attempt_id": "peer-main-b80d969b-141-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_ns_hetero_s09_b2048",
+      "attempt_id": "peer-main-b80d969b-142-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b128",
+      "attempt_id": "peer-main-b80d969b-143-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b2048",
+      "attempt_id": "peer-main-b80d969b-144-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b512",
+      "attempt_id": "peer-main-b80d969b-145-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_hetero_s00_b2048",
+      "attempt_id": "peer-main-b80d969b-146-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_hetero_s01_b2048",
+      "attempt_id": "peer-main-b80d969b-147-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_hetero_s02_b2048",
+      "attempt_id": "peer-main-b80d969b-148-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_hetero_s03_b2048",
+      "attempt_id": "peer-main-b80d969b-149-01",
+      "started_exists": false,
+      "local_native_exists": false,
+      "central_native_exists": false,
+      "runtime_verified": true,
+      "manifest_verified": true
+    }
+  ]
+}

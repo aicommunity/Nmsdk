@@ -1,0 +1,20 @@
+Note: Google Test filter = AxoneP8ScientificTrainCal.DiagnosesManagedControllerAttachmentWithoutCalculations
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AxoneP8ScientificTrainCal
+[ RUN      ] AxoneP8ScientificTrainCal.DiagnosesManagedControllerAttachmentWithoutCalculations
+E:\Nmsdk-AxoneTimeLearner-Data\Reviews\p8-attachment658-build-01\source\Tests\Integration\Libraries\Test_PulseLib_AxoneP8ScientificTrainCal.cpp(321): error: Value of: attached
+  Actual: false
+Expected: true
+{"attached":false,"classification_evaluated":false,"clock_advanced":false,"delay_authority_acquired":false,"kind":"axone_arbor_training_controller_attachment","old_certificates_reused":false,"physical_rollback_verified":false,"reason":"arbor_training_unlisted_terminal_dependency","recovery_required":false,"root_reset_performed":false,"schema_version":1,"shared_parameters_edited":false,"training_performed":false}
+
+[  FAILED  ] AxoneP8ScientificTrainCal.DiagnosesManagedControllerAttachmentWithoutCalculations (3596 ms)
+[----------] 1 test from AxoneP8ScientificTrainCal (3597 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3597 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] AxoneP8ScientificTrainCal.DiagnosesManagedControllerAttachmentWithoutCalculations
+
+ 1 FAILED TEST

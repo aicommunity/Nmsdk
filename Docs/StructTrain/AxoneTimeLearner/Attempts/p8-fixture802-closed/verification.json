@@ -1,0 +1,109 @@
+{
+  "Native_executed": false,
+  "cases": [
+    {
+      "attempt": "p8-scientific495-span25-r01-seq-01",
+      "case_sha256": "f42073e43b65985e60852d7f9c16bda3554dfdcf0f5cd17a19179649f01981a4",
+      "isi_binary64_be": [
+        "3f41111059d0920f",
+        "3f95555318abc870",
+        "3f61110f46efd38d",
+        "3f61110f46efd38d"
+      ],
+      "local_prediction": 4,
+      "row": "matrix_7",
+      "span_ms": 25,
+      "stock_count": 4
+    },
+    {
+      "attempt": "p8-traincal541-n14-span50-r01-seq-01",
+      "case_sha256": "5657a2c7fc0c88719433a8e17c219c9db6e45740eba4f9845ea87089e4dbcc4c",
+      "isi_binary64_be": [
+        "3f511114a5538c19",
+        "3fa5555673aa1bc8",
+        "3f711111f621afd3",
+        "3f711111f621afd3"
+      ],
+      "local_prediction": 4,
+      "row": "matrix_7",
+      "span_ms": 50,
+      "stock_count": 5
+    },
+    {
+      "attempt": "p8-traincal551-n14-span100-r01-seq-01",
+      "case_sha256": "ea7489ec66e2a12140ead420b1bc1c17753fb718ea54bae3edec735e06f0e6dc",
+      "isi_binary64_be": [
+        "3f61110f46efd38d",
+        "3fb55554c62af21c",
+        "3f8111109e88c1b0",
+        "3f8111109e88c1b0"
+      ],
+      "local_prediction": 4,
+      "row": "matrix_7",
+      "span_ms": 100,
+      "stock_count": 4
+    },
+    {
+      "attempt": "p8-traincal562-n15-span200-r01-cohost-01",
+      "case_sha256": "f110d4dd72ca01f50c9817ba772be6961936c88899c958f9b2437fd1aa7ef7db",
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fc5555821294574",
+        "3f9111134dba9df6",
+        "3f9111134dba9df6"
+      ],
+      "local_prediction": 4,
+      "row": "matrix_7",
+      "span_ms": 200,
+      "stock_count": 4
+    },
+    {
+      "attempt": "p8-traincal583-n14-span480-r01-seq-01",
+      "case_sha256": "bc3e8ad50fef4a49efff98325451bf5878a8bd76f0d53966069d3b17c7b6e0ed",
+      "isi_binary64_be": [
+        "3f847ae147ae147b",
+        "3fd999999999999a",
+        "3fa47ae147ae147b",
+        "3fa47ae147ae147b"
+      ],
+      "local_prediction": 4,
+      "row": "matrix_7",
+      "span_ms": 480,
+      "stock_count": 4
+    }
+  ],
+  "compiler_executed": false,
+  "complete": true,
+  "expected_terminal_streams_checked": 40,
+  "finished": true,
+  "producer_bin": "6ef8eb6b54bfb76bc6c69a422363b5e95c9383a5",
+  "producer_root": "5cd0a813976b8607b0bd967ed47cc4cfdfd840b1",
+  "scientific_admission": false,
+  "source_windows_checked": 5,
+  "test_ids": [
+    "AxoneLifecycle.LayoutPreservesConfiguredThresholds",
+    "AxoneLifecycle.BuildAndResetPreserveConfiguredThresholds",
+    "AxoneLifecycle.ExplicitDefaultRestoresAxonFactoryThresholds",
+    "AxoneLifecycle.ChainGrowthPreservesExistingNodeParameters",
+    "AxoneLifecycle.ChainGrowthPreservesLoadedMembraneClassOverlay",
+    "AxoneLifecycle.RebuildPreservesHeterogeneousInternodeDelays",
+    "AxoneLifecycle.ExplicitInternodeAssignmentUpdatesExistingDelays",
+    "AxoneLifecycle.InvalidDelayIsRejectedWithoutChangingParameters",
+    "AxoneLifecycle.DelayFrequencyChangeFlushesOldGridAndRecomputesDefault",
+    "AxoneLifecycle.InvalidInternodeDelayIsRejectedBeforeChildChanges",
+    "AxoneLifecycle.InertialLinkRejectsNonfiniteParameters",
+    "AxoneLifecycle.MissingChildClassRecordsBuildFailureAndCanRecover",
+    "AxoneLifecycle.ElongationReportsNativeBuildFailure",
+    "AxoneLifecycle.RecoveryIsColdExplicitAndDefaultRestoresTheStockLink",
+    "AxoneLifecycle.RecoverySurvivesNativeTreeSnapshotAndChangesIdentity",
+    "AxoneLifecycle.RecoveryAndStockMatchTheFiveTrainTargets",
+    "AxoneLifecycle.TreeGrowthPreservesPhysicalSectionsAndNamedPorts",
+    "AxoneLifecycle.TreeCopyRefreshesPortsAndPreservesLearnedChildParameters",
+    "AxoneLifecycle.TreeFreeDetachesCompleteGraphWithoutRebuilding",
+    "AxoneLifecycle.TreeCanBeReacquiredAfterWholeModelDestruction",
+    "AxoneLifecycle.TreeNativeSnapshotPreservesPortsParametersAndActualWaveforms",
+    "AxoneLifecycle.TreeSnapshotRejectsWrongEnvelopeAndUnknownFields",
+    "AxoneLifecycle.TreeSnapshotRejectsGraphMismatchAfterEnvelopeDigestIsRecomputed",
+    "AxoneLifecycle.TreeSnapshotKeepsAxonalAndNeuronSnapshotTypesSeparate"
+  ]
+}

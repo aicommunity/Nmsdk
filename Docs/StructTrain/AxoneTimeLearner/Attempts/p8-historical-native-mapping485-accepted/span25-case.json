@@ -1,0 +1,67 @@
+{
+  "capacity_settlement": {
+    "capacity_bytes": 103079215104,
+    "committed_bytes": 21617640818,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "reserved_bytes": 0
+  },
+  "complete": true,
+  "native_checks_passed": true,
+  "owned_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-b816b7b1-2bb2-4c8c-8719-a04c185f4816",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134413624398644709",
+      "exit_filetime": "134413624694388779",
+      "kernel_time_100ns": "55625000",
+      "user_time_100ns": "56406250"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 29.596010999986902
+  },
+  "pointer": {
+    "bytes": 1067,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-historical-input-span25-native-01\\pointer.archive.json",
+    "sha256": "de9f240c87f49dc13859934fc1ace630ad105ae3ae4ac65ef44fb88c506a58e8"
+  },
+  "quantity_settled": true,
+  "seal_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-95b742f5-2638-4ab6-aace-51d37f262658",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134413624694678551",
+      "exit_filetime": "134413624709014793",
+      "kernel_time_100ns": "2187500",
+      "user_time_100ns": "1562500"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 1.45810139994137
+  }
+}

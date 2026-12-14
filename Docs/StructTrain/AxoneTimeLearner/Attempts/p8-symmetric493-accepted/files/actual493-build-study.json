@@ -1,0 +1,1320 @@
+{
+    "artifacts": [
+    ],
+    "complete": true,
+    "kind": "axone_p8_symmetric_M4_construction",
+    "physical_calculations": 0,
+    "reports": [
+        {
+            "bindings": {
+                "dataset": "DatasetMatrix",
+                "receivers": [
+                    {
+                        "id": "R01",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Neuron"
+                    }
+                ],
+                "tree": "Axon"
+            },
+            "common_stem_nodes": 1,
+            "fingerprints": {
+                "bindings_sha256": "ee114bef21b3d2a570771cfc0c2e13d5592b028927c118bf38b25422527392de",
+                "recipients": [
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R01",
+                        "threshold": 1
+                    }
+                ],
+                "source_model_sha256": "da35f35ff43724ef2cc7912bc505bbfba943a914345cbd530f2f214c6932f633",
+                "tree_sha256": "0840a5915bde1320969ac47fee924f5e65e767c82ade9325e1c0a1ecad218acd"
+            },
+            "paths_per_receiver": 4,
+            "physical_calculations": 0,
+            "private_nodes_per_path": 3,
+            "receiver_count": 1
+        },
+        {
+            "bindings": {
+                "dataset": "DatasetMatrix",
+                "receivers": [
+                    {
+                        "id": "R01",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Neuron"
+                    },
+                    {
+                        "id": "R02",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R02_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R02_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R02_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R02_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R02"
+                    }
+                ],
+                "tree": "Axon"
+            },
+            "common_stem_nodes": 1,
+            "fingerprints": {
+                "bindings_sha256": "87eca47250d91b9edb18bf081dcf46c3b20e7994d120939931d02e22288c2d0d",
+                "recipients": [
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R01",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R02",
+                        "threshold": 1
+                    }
+                ],
+                "source_model_sha256": "da35f35ff43724ef2cc7912bc505bbfba943a914345cbd530f2f214c6932f633",
+                "tree_sha256": "ef9802433a3d13b9ba8b84c2eee21dfb27d3fa38917e651a17bb41e5ed4f488a"
+            },
+            "paths_per_receiver": 4,
+            "physical_calculations": 0,
+            "private_nodes_per_path": 3,
+            "receiver_count": 2
+        },
+        {
+            "bindings": {
+                "dataset": "DatasetMatrix",
+                "receivers": [
+                    {
+                        "id": "R01",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Neuron"
+                    },
+                    {
+                        "id": "R02",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R02_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R02_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R02_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R02_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R02"
+                    },
+                    {
+                        "id": "R03",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R03_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R03_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R03_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R03_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R03"
+                    },
+                    {
+                        "id": "R04",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R04_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R04_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R04_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R04_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R04"
+                    }
+                ],
+                "tree": "Axon"
+            },
+            "common_stem_nodes": 1,
+            "fingerprints": {
+                "bindings_sha256": "f6fd5b72160d9de9a6a1fa8c7ff4beb3e0fbcd7c60069e82b879884b94132d3c",
+                "recipients": [
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R01",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R02",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R03",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R04",
+                        "threshold": 1
+                    }
+                ],
+                "source_model_sha256": "da35f35ff43724ef2cc7912bc505bbfba943a914345cbd530f2f214c6932f633",
+                "tree_sha256": "5b3077740e2a7703c802c947e348f635a6146c940d5ff00d0e5731ef0bb2a18d"
+            },
+            "paths_per_receiver": 4,
+            "physical_calculations": 0,
+            "private_nodes_per_path": 3,
+            "receiver_count": 4
+        },
+        {
+            "bindings": {
+                "dataset": "DatasetMatrix",
+                "receivers": [
+                    {
+                        "id": "R01",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Neuron"
+                    },
+                    {
+                        "id": "R02",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R02_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R02_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R02_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R02_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R02"
+                    },
+                    {
+                        "id": "R03",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R03_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R03_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R03_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R03_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R03"
+                    },
+                    {
+                        "id": "R04",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R04_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R04_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R04_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R04_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R04"
+                    },
+                    {
+                        "id": "R05",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R05_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R05_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R05_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R05_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R05"
+                    },
+                    {
+                        "id": "R06",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R06_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R06_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R06_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R06_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R06"
+                    },
+                    {
+                        "id": "R07",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R07_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R07_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R07_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R07_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R07"
+                    },
+                    {
+                        "id": "R08",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R08_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R08_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R08_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R08_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R08"
+                    }
+                ],
+                "tree": "Axon"
+            },
+            "common_stem_nodes": 1,
+            "fingerprints": {
+                "bindings_sha256": "0ddbbd6c0750682b03b5608e6a56576d5a2470261ead81bd815e15d317152bae",
+                "recipients": [
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R01",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R02",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R03",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R04",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R05",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R06",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R07",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R08",
+                        "threshold": 1
+                    }
+                ],
+                "source_model_sha256": "da35f35ff43724ef2cc7912bc505bbfba943a914345cbd530f2f214c6932f633",
+                "tree_sha256": "5dfedc8a30dab92a446f8763edd2592adbe623583b3669a9f5907a7ef34e360f"
+            },
+            "paths_per_receiver": 4,
+            "physical_calculations": 0,
+            "private_nodes_per_path": 3,
+            "receiver_count": 8
+        },
+        {
+            "bindings": {
+                "dataset": "DatasetMatrix",
+                "receivers": [
+                    {
+                        "id": "R01",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Neuron"
+                    },
+                    {
+                        "id": "R02",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R02_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R02_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R02_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R02_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R02"
+                    },
+                    {
+                        "id": "R03",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R03_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R03_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R03_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R03_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R03"
+                    },
+                    {
+                        "id": "R04",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R04_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R04_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R04_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R04_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R04"
+                    },
+                    {
+                        "id": "R05",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R05_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R05_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R05_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R05_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R05"
+                    },
+                    {
+                        "id": "R06",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R06_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R06_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R06_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R06_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R06"
+                    },
+                    {
+                        "id": "R07",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R07_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R07_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R07_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R07_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R07"
+                    },
+                    {
+                        "id": "R08",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R08_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R08_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R08_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R08_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R08"
+                    },
+                    {
+                        "id": "R09",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R09_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R09_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R09_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R09_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R09"
+                    },
+                    {
+                        "id": "R10",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R10_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R10_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R10_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R10_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R10"
+                    },
+                    {
+                        "id": "R11",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R11_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R11_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R11_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R11_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R11"
+                    },
+                    {
+                        "id": "R12",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R12_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R12_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R12_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R12_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R12"
+                    },
+                    {
+                        "id": "R13",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R13_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R13_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R13_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R13_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R13"
+                    },
+                    {
+                        "id": "R14",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R14_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R14_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R14_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R14_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R14"
+                    },
+                    {
+                        "id": "R15",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R15_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R15_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R15_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R15_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R15"
+                    },
+                    {
+                        "id": "R16",
+                        "paths": [
+                            {
+                                "id": "axon_p1",
+                                "membrane": "Dendrite1_1",
+                                "port": "R16_p1",
+                                "soma": "Soma1",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p2",
+                                "membrane": "Dendrite2_1",
+                                "port": "R16_p2",
+                                "soma": "Soma2",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p3",
+                                "membrane": "Dendrite3_1",
+                                "port": "R16_p3",
+                                "soma": "Soma3",
+                                "source_endpoint": "section_output"
+                            },
+                            {
+                                "id": "axon_p4",
+                                "membrane": "Dendrite4_1",
+                                "port": "R16_p4",
+                                "soma": "Soma4",
+                                "source_endpoint": "section_output"
+                            }
+                        ],
+                        "receiver": "Receiver_R16"
+                    }
+                ],
+                "tree": "Axon"
+            },
+            "common_stem_nodes": 1,
+            "fingerprints": {
+                "bindings_sha256": "0810a281870c8a13975ffb7548c878e2be3ba482dba2d691e55218b15c9254d7",
+                "recipients": [
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R01",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R02",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R03",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R04",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R05",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R06",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R07",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R08",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R09",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R10",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R11",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R12",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R13",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R14",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R15",
+                        "threshold": 1
+                    },
+                    {
+                        "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+                        "receiver_id": "R16",
+                        "threshold": 1
+                    }
+                ],
+                "source_model_sha256": "da35f35ff43724ef2cc7912bc505bbfba943a914345cbd530f2f214c6932f633",
+                "tree_sha256": "fd1f3d96704cb16d5e1e3b8ff4c7c788aba766ddc7d8bae9abfc02ee8dcbc07d"
+            },
+            "paths_per_receiver": 4,
+            "physical_calculations": 0,
+            "private_nodes_per_path": 3,
+            "receiver_count": 16
+        }
+    ],
+    "schema_version": 1,
+    "scientific_P8_complete": false
+}

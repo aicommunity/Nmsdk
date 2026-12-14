@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\p7-scientific-operations473-source-01\group-p7-scientific473.py", line 5, in <module>
+    if __name__ == '__main__':raise SystemExit(operations.actor_main('group'))
+                                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\p7-scientific-operations473-source-01\p7_scientific_operations.py", line 451, in actor_main
+    op.require_self(x.p, folder, x.entry_paths[role], (2*GIB, 16, 86700))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\p7-host-control456-source-05\p7_host_control_operations.py", line 475, in require_self
+    need(identity['pid']==os.getpid() and api.identity(current())=={k:identity[k] for k in ('executable','creation_filetime')} and
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         request['job_name']==identity['job_name'] and request['entry']==dict(path=actual['path'],size=actual['bytes'],sha256=actual['sha256']) and
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         (request['memory_bytes'],request['maximum_processes'],request['maximum_wall_seconds'])==budget,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'actual_actor_kernel_entry_and_budget')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\p7-host-control456-source-05\p7_host_control_operations.py", line 53, in need
+    if not condition:raise ValueError('P7_host_operations_'+reason)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: P7_host_operations_actual_actor_kernel_entry_and_budget

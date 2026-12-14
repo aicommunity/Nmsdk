@@ -1,0 +1,252 @@
+{
+  "Native_executed": false,
+  "actual_admissions_read": 3,
+  "complete": true,
+  "critical_source_records": {
+    "bounded_windows_job_membership.py": {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    "execute-frozen-evaluation-case.py": {
+      "bytes": 409,
+      "sha256": "a78153851410624e185b5f827e229ea82c4a6850184840e1c2c956c403fec1a0"
+    },
+    "p8_frozen_evaluation_control.py": {
+      "bytes": 14302,
+      "sha256": "90c9d5fc3bd812edd7ab4032c15346c9a67a7d15042cd235bad118f78c418565"
+    },
+    "p8_frozen_evaluation_dispatch.py": {
+      "bytes": 23121,
+      "sha256": "e4cf87bc8459d7c6a90c5fbf8ee01aeec542538d34d170706359b012b6a7b3d4"
+    },
+    "p8_local_cohort_dispatch.py": {
+      "bytes": 31302,
+      "sha256": "a64c73b66120f9c3d057548fd5977b154f5355c17b7bad18884776612d32689b"
+    },
+    "p8_longwall_output_guard.py": {
+      "bytes": 2607,
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406"
+    },
+    "p8_owned_cohort.py": {
+      "bytes": 8146,
+      "sha256": "015fc8436f4850a423307ad191e608cc738ffa38975ed0047027a3c4df5ec4b8"
+    },
+    "p8_peer_closed_transport.py": {
+      "bytes": 6800,
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    "p8_peer_control_support.py": {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    "p8_private_claim_ownership.py": {
+      "bytes": 3675,
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be"
+    },
+    "p8_server15_cohost_resources.py": {
+      "bytes": 7485,
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a"
+    },
+    "prepare-minipc-runtime580.py": {
+      "bytes": 19487,
+      "sha256": "418a514943e138d7475e2e9ad51e75436d1be00585763c5d0b85e052a672e14c"
+    }
+  },
+  "finished": true,
+  "first_claim_consumed": false,
+  "new_tickets_created": false,
+  "original_actors": [
+    {
+      "Native_replayed": false,
+      "actual_kernel_identity": {
+        "creation_filetime": "134414036739645376",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+      },
+      "closed_Job_attested": false,
+      "identity": {
+        "creation_filetime": "134414036739645376",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "job_name": "Local\\AxoneWorker-70e4f97f-4797-410e-928b-397d1d482682",
+        "pid": 15796,
+        "suspended_until_limits_applied": true
+      },
+      "identity_record": {
+        "bytes": 271,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-evaluation525-native-job-01\\owned-process.json",
+        "sha256": "abfe9d94959414d1f8ed20a944909ee8c6c685cead6e86ed55898ec172e177c5"
+      },
+      "kernel_limits": {
+        "flags": 8712,
+        "maximum_processes": 32,
+        "memory_bytes": 8589934592,
+        "peak_job_memory_bytes": 159571968
+      },
+      "limits": {
+        "maximum_processes": 32,
+        "maximum_wall_seconds": 170400,
+        "memory_bytes": 8589934592
+      },
+      "named_Job_membership": true,
+      "request": {
+        "bytes": 737,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-evaluation525-native-job-01\\request.json",
+        "sha256": "29b72ef6e3c11e4f1ce2f69728eadbcd0932d89a65ed8e9c9055e34c0e8585ae"
+      },
+      "state": "running"
+    },
+    {
+      "Native_replayed": false,
+      "actual_kernel_identity": {
+        "creation_filetime": "134414038362443504",
+        "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-runtime519-01\\runtime\\Test_PulseLib_StorageComponents.exe"
+      },
+      "closed_Job_attested": false,
+      "identity": {
+        "creation_filetime": "134414038362443504",
+        "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-runtime519-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+        "job_name": "Local\\TimeLearner-e87b0270-0bc5-4166-b51c-5fff80f37403",
+        "pid": 11484,
+        "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+        "suspended_until_limits_applied": true
+      },
+      "identity_record": {
+        "bytes": 405,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-evaluation525-span25-r01-seq-01\\native-gate\\process\\owned-process.json",
+        "sha256": "825c3e7a540f992236305d645987d037c0c3b3e4362d55d41889ba0d71dc6cef"
+      },
+      "kernel_limits": {
+        "flags": 8712,
+        "maximum_processes": 16,
+        "memory_bytes": 6442450944,
+        "peak_job_memory_bytes": 113397760
+      },
+      "limits": {
+        "maximum_processes": 16,
+        "maximum_wall_seconds": 159600,
+        "memory_bytes": 6442450944
+      },
+      "named_Job_membership": true,
+      "request": {
+        "bytes": 17800,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-evaluation525-span25-r01-seq-01\\native-gate\\process\\request.json",
+        "sha256": "0918a8709604f0bc81d472c55c171e43bdaafc8232bd96da3ed956b6e397079a"
+      },
+      "state": "running"
+    },
+    {
+      "Native_replayed": false,
+      "actual_kernel_identity": {
+        "creation_filetime": "134414674018694138",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+      },
+      "closed_Job_attested": false,
+      "identity": {
+        "creation_filetime": "134414674018694138",
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "job_name": "Local\\AxoneWorker-8150eb87-774b-4d22-afe4-22964dfde3a2",
+        "pid": 16448,
+        "suspended_until_limits_applied": true
+      },
+      "identity_record": {
+        "bytes": 271,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer600-aqua3060-01\\owned-job\\owned-process.json",
+        "sha256": "f354f12f867291ba8ef5435df03a9cd0e6290286c6069e5aadab8dd37ccd3383"
+      },
+      "kernel_limits": {
+        "flags": 8712,
+        "maximum_processes": 64,
+        "memory_bytes": 12884901888,
+        "peak_job_memory_bytes": 615215104
+      },
+      "limits": {
+        "maximum_processes": 64,
+        "maximum_wall_seconds": 120600,
+        "memory_bytes": 12884901888
+      },
+      "named_Job_membership": true,
+      "request": {
+        "bytes": 719,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer600-aqua3060-01\\owned-job\\request.json",
+        "sha256": "c985106cfe23f0041da9954ac40689ec08bf8f6b457d2cdac58134701f708748"
+      },
+      "state": "running"
+    }
+  ],
+  "original_contracts": [
+    {
+      "TrainCal_reexecuted": false,
+      "original_contract_revalidated": true,
+      "original_source_Git_blobs_revalidated": true,
+      "pointer": {
+        "bytes": 1396,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal541-n14-span50-r01-seq-01\\pointer.archive.json",
+        "sha256": "51cff68cd51239ac3bf52410b624ed6e3ac02b6036d620eb6215c26d2d4ab62e"
+      },
+      "reader_root": "a8b27de55d7a3e5a72d368917b02d1f114512aad",
+      "sealed_inventory_verified": true,
+      "span_ms": 50
+    },
+    {
+      "TrainCal_reexecuted": false,
+      "original_contract_revalidated": true,
+      "original_source_Git_blobs_revalidated": true,
+      "pointer": {
+        "bytes": 1400,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal551-n14-span100-r01-seq-01\\pointer.archive.json",
+        "sha256": "1306a923ac8ddafcfc94a5ba3a6f4e1cd25bb0b491f56ace8179024086f9322d"
+      },
+      "reader_root": "d58045132b0eeab1b8c3b03672233e4d6d3f2953",
+      "sealed_inventory_verified": true,
+      "span_ms": 100
+    },
+    {
+      "TrainCal_reexecuted": false,
+      "original_contract_revalidated": true,
+      "original_source_Git_blobs_revalidated": true,
+      "pointer": {
+        "bytes": 10843,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal562-n15-span200-r01-cohost-01\\pointer.archive.json",
+        "sha256": "e63ac1314f9a14c35125333673a466cff63393ed3ab9bbbbdcbab9271d7abfa4"
+      },
+      "reader_root": "238f7acbfb9ad47a2248b67cb56c895250514532",
+      "sealed_inventory_verified": true,
+      "span_ms": 200
+    }
+  ],
+  "producer_bin": "f02fba3327c4373c60dfff5bba4f5d9630188b1a",
+  "producer_root": "09f1b62602e6342ea56f7152fb1f918a67a40a2e",
+  "resource_controls": [
+    {
+      "label": "start_exact",
+      "reason": null
+    },
+    {
+      "label": "start_low",
+      "reason": "minimum_available_memory"
+    },
+    {
+      "label": "run_exact",
+      "reason": null
+    },
+    {
+      "label": "run_low",
+      "reason": "minimum_available_memory"
+    },
+    {
+      "label": "disk_low",
+      "reason": "minimum_disk_headroom"
+    }
+  ],
+  "same_source_runtime_verified": true,
+  "semantic_faults_rejected": [
+    "case",
+    "node",
+    "native_ID",
+    "windows",
+    "imports",
+    "Train",
+    "retry",
+    "input",
+    "claim"
+  ]
+}

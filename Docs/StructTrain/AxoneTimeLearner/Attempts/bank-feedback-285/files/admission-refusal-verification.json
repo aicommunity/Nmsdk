@@ -1,0 +1,14 @@
+{
+  "kind": "axone_bank_feedback_finite_syntax_admission",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "compiler_repeated": false,
+  "original_owner_accepted": false,
+  "unknown_auxiliary_identity_resolved": false,
+  "physical_hypothesis_verified": false,
+  "full_SDK_compiled": false,
+  "native_tests_executed": false,
+  "full_P8_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\admit-bank-feedback-syntax-285.py\", line 81, in worker\n    assert proof['finished'] and not proof['complete'] and proof['other_job_members_before_exit'] == [16672]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

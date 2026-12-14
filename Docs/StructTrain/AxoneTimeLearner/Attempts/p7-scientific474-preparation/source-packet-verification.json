@@ -1,0 +1,37 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "6e862e0130730d555758c40d5bce2d00e6a72fbc",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific474/p7_scientific_publication.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific474/prepare-p7-scientific474.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific474/run-p7-scientific474.py"
+      ],
+      "verified_selected_objects": 10,
+      "blobs": 3,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "25d24ce5aa22cf1c168f32fd3bf00b93195ef745",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-scientific-publication474-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

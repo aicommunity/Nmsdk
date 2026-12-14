@@ -1,0 +1,46 @@
+{
+  "Native_executed": false,
+  "Test200_execution_attested": false,
+  "archive_published": false,
+  "binding_created": false,
+  "complete": true,
+  "finished": true,
+  "input_proof": {
+    "admission": {
+      "bytes": 8814,
+      "sha256": "a74c946f2bda7cc599a9aca9e4537b4bce5d521bfc497ee46b0c0a11e0b5d1b4"
+    },
+    "frozen_model": "c1e4aeed6ce2a2596cd2b82a07eb83bb14f633b6c7baee5fca53d37faf9906d7",
+    "frozen_tree": "78910ea505efbd148e1a824bed157e497416ef73c4fc4ee373730018b1bb6246",
+    "inputs": {
+      "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json": {
+        "bytes": 158593,
+        "sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3"
+      },
+      "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/common-input-panels-v1/p8_inputs_span200_r01_same_offset7.json": {
+        "bytes": 4032,
+        "sha256": "228ac19b68716c7827259a5fa8e9663cfa541f24af0710c94d60ebc62ad4894e"
+      },
+      "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/independent-evaluation-source-v1/p8_eval_span200_r01_same_offset7.json": {
+        "bytes": 151053,
+        "sha256": "926e5f98f00033de23d1508bdeebd0e964ef0e0aa062592f0429b43a700af056"
+      }
+    },
+    "packet": {
+      "bytes": 55784,
+      "sha256": "04cfa30246ecb28bae1840ad6f679ada1883fd47dc16811b016b840c2b1f4def"
+    },
+    "reader_modules": 19,
+    "summary": {
+      "Train_reexecuted": false,
+      "expected_fresh_imports": 2,
+      "expected_windows": 266,
+      "phase_requests": 3,
+      "runtime_admission_attested": false
+    }
+  },
+  "producer_bin": "bdacf7af761411b7ae01a8a8f7dc084e949dc9f0",
+  "producer_root": "e9c058a0cada51fec98893da35fbb9e97df437f9",
+  "scientific_reading_performed": false,
+  "threshold_selected": false
+}

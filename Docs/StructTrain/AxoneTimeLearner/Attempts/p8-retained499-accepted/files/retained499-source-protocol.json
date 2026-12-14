@@ -1,0 +1,23 @@
+{
+  "kind": "axone_P8_retained499_training_reading",
+  "schema_version": 1,
+  "actual_parent_attempt": "p8-scientific495-span25-r01-seq-01",
+  "expected_train_windows": 14,
+  "expected_fresh_joint_windows": 1,
+  "expected_original_Native_returncode": 1,
+  "expected_original_failure": "invalid_axone_arbor_source: explicit quiescent Reset required",
+  "original_negative_preserved": true,
+  "Train_reexecution_allowed": false,
+  "Cal_execution_allowed": false,
+  "native_cold_reconstruction_allowed": false,
+  "independent_Test_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "full_P8_accepted": false,
+  "maximum_output_bytes": 268435456,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}

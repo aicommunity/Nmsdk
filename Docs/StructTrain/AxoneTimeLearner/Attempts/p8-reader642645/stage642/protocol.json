@@ -1,0 +1,55 @@
+{
+  "spans_ms": [
+    200,
+    50
+  ],
+  "schema_version": 1,
+  "context_proof": {
+    "sha256": "97166bac457b83f423651873fc130fb73c0f2297f5fe1f4c85cb9a48105bf219",
+    "bytes": 3208
+  },
+  "limits": {
+    "memory_bytes": 4294967296,
+    "maximum_wall_seconds": 3600,
+    "maximum_processes": 16
+  },
+  "cases": [
+    {
+      "reading": {
+        "sha256": "707a53be789ec846302f1cde0a83c706607894a42e4a0cb9c899bae8bd1554da",
+        "bytes": 4327
+      },
+      "attempt_id": "p8-traincal562-n15-span200-r01-cohost-01",
+      "accepted_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-whole-span200-TrainCal564-reading-01",
+      "span_ms": 200,
+      "proof": {
+        "sha256": "923a73055a03f1fcee439202577ba050e3ae9c12b5f4fa2a09fb9eaacb4e7d8b",
+        "bytes": 3601
+      },
+      "original_store_root": null
+    },
+    {
+      "reading": {
+        "sha256": "7ca20529cd59a77a9165462a72c7a530fa0a831762f284ae629f0f2cf0f82e81",
+        "bytes": 3959
+      },
+      "attempt_id": "p8-traincal541-n14-span50-r01-seq-01",
+      "accepted_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-whole-span50-TrainCal547-reading-01",
+      "span_ms": 50,
+      "proof": {
+        "sha256": "476f89d2b3042fb642be795772c645abec082b27b963cf4274cc642e418e0410",
+        "bytes": 2795
+      },
+      "original_store_root": "C:\\Projects\\nmsdk-axone-control\\p8-peer541-ryzen7-5825u-01\\native-gate\\native\\P8ScientificCalStore"
+    }
+  ],
+  "Native_allowed": false,
+  "node": "AQUA3060",
+  "context_owner": {
+    "sha256": "034f7b263e1b5e8925afb2d67791623e0a038faea96dd435cab5c2d4c163c9d3",
+    "bytes": 832
+  },
+  "test_methods": 47,
+  "new_reservations_allowed": false,
+  "kind": "axone_P8_interleaved_full_reader642_qualification"
+}

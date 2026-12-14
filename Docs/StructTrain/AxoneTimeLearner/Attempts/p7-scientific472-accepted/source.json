@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P7_scientific_input128_source",
+  "schema_version": 1,
+  "root_commit": "3d3dffa2bdca8a67c067006ae9157b6684185054",
+  "bin_commit": "196a4242e530e4786acf8b878d86c01430bad0f3",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-scientific-inputs128-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_scientific_input_capacity.py",
+      "name": "p7_scientific_input_capacity.py",
+      "sha256": "ea709693f63f9d67603b36eedd4bc76d901a50b9ca086e56ac9c5b6daf6254a4",
+      "bytes": 2529
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_scientific_input_scope.py",
+      "name": "p7_scientific_input_scope.py",
+      "sha256": "1710e25a45d5ce9557117279e987bc937eee0e55cfe21b7e69441fac6023067f",
+      "bytes": 13519
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_scientific_input_scope.py",
+      "name": "test_p7_scientific_input_scope.py",
+      "sha256": "872db94f6d72cea5bff37539a16c286feea4d9944a50c66af5fcae778f581188",
+      "bytes": 12617
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-scientific472/qualify-scientific-inputs472.py",
+      "name": "qualify-scientific-inputs472.py",
+      "sha256": "10cd81f6439c8244dc49432fe21440687812443c82517ea604de1cda807d2c3d",
+      "bytes": 12775
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 49929,
+      "sha256": "03e394a6a4211cb739ac0e253829350eca0847536cf9024ae0b6969db897bd28",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20270,
+      "sha256": "a14afdaf62ff1c3b64ee61d54f3d2983e4c6f8017c66a5595ee60c190fdae3d1",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-scientific-inputs472.py",
+    "sha256": "10cd81f6439c8244dc49432fe21440687812443c82517ea604de1cda807d2c3d",
+    "bytes": 12775
+  }
+}

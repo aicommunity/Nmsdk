@@ -1,0 +1,44 @@
+﻿{
+    "authoring_clone_exists":  false,
+    "schema_version":  1,
+    "kind":  "axone_main_matrix_controller_launch_observation",
+    "owner":  {
+                  "live":  true,
+                  "pid":  12740,
+                  "creation_utc":  "2026-12-01T09:28:13.3991380Z"
+              },
+    "observed_utc":  "2026-12-01T09:28:40.9867157Z",
+    "scientific_matrix_complete":  false,
+    "progress":  {
+                     "phase":  "waiting_for_resource_predecessor",
+                     "control_root_commit":  "238176f69beb53f34c6f056a51d43bc3f0ebb83d",
+                     "observed_utc":  "2026-12-01T09:28:14.3987983Z"
+                 },
+    "state":  {
+                  "schema_version":  1,
+                  "kind":  "axone_main_matrix_controller_sequence",
+                  "training_matrix_complete":  false,
+                  "process_id":  12740,
+                  "started_utc":  "2026-12-01T09:28:14.2162531Z",
+                  "root_commit":  "238176f69beb53f34c6f056a51d43bc3f0ebb83d",
+                  "scientific_matrix_complete":  false,
+                  "classification_evaluated":  false,
+                  "finished":  false,
+                  "complete":  false
+              },
+    "launch_verified":  true,
+    "generated_binding_exists":  false,
+    "launch":  {
+                   "wrapper":  "$output=\u0027C:\\Projects\\nmsdk-axone-control\\main-matrix-control-01\u0027\n$rootCommit=\u0027238176f69beb53f34c6f056a51d43bc3f0ebb83d\u0027\n$producer=\u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15MainMatrix-v1.ps1\u0027\n$sealSha=\u00278f5315323a5b28817533eb640b5a824f8f4a16e54789569511d3b1a8b8b65bdc\u0027\n$helperSha=\u0027e2fb8e4047ff9026ca93a1c16ff59925f1be36760c010a2c7ee76271eed2d72d\u0027\n$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$state=@{kind=\u0027axone_main_matrix_controller_sequence\u0027;schema_version=1;root_commit=$rootCommit;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false;\n    training_matrix_complete=$false;classification_evaluated=$false;scientific_matrix_complete=$false}\nfunction Save-State {\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.tmp\" -Encoding UTF8\n    Move-Item -LiteralPath \"$output\\state.tmp\" -Destination \"$output\\state.json\" -Force\n}\nSave-State\ntry {\n    \u0026 $producer -RootCommit $rootCommit -SealSha256 $sealSha -PublicationHelperSha256 $helperSha *\u003e \"$output\\controller.log\"\n    $state.complete=$true;$state.training_matrix_complete=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);Save-State}",
+                   "schema_version":  1,
+                   "kind":  "axone_main_matrix_controller_launch",
+                   "seal_sha256":  "8f5315323a5b28817533eb640b5a824f8f4a16e54789569511d3b1a8b8b65bdc",
+                   "process_id":  12740,
+                   "root_commit":  "238176f69beb53f34c6f056a51d43bc3f0ebb83d",
+                   "publication_helper_sha256":  "e2fb8e4047ff9026ca93a1c16ff59925f1be36760c010a2c7ee76271eed2d72d",
+                   "process_creation_utc":  "2026-12-01T09:28:13.3991380Z",
+                   "controller_sha256":  "9336f34e520bdad23be4d2a215543d5c8c4a47fb842fc5e7f8187217c014d7c1",
+                   "launch_producer_sha256":  "75aaaa43a181f57edb018ebc07d5aa41e1be6954c1f9a8fa18250de598996e3d"
+               },
+    "execution_SDK_started":  false
+}

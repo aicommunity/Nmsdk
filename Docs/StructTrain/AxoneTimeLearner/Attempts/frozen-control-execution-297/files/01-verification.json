@@ -1,0 +1,19 @@
+{
+  "kind": "axone_frozen_control_execution_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "previous_tests_repeated": false,
+  "compiler_repeated": false,
+  "native_processes_stopped": false,
+  "runtime_1plus10_qualified": false,
+  "metadata_handoff_performed": false,
+  "full_P8_accepted": false,
+  "source_tests": {
+    "tests_run": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-frozen-control-execution-297.py\", line 91, in worker\n    error=(REVIEW/'unqualified-cli-job/stderr.log').read_text(encoding='utf-8')\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 546, in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_abc.py\", line 633, in read_text\n    return f.read()\n           ~~~~~~^^\n  File \"<frozen codecs>\", line 325, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xcd in position 1514: invalid continuation byte\n"
+}

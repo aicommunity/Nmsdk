@@ -1,0 +1,11 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-p8-native-evaluation429-02.py\", line 143, in worker\n    sources = materialize(GIT, CACHE, own['root_commit'], 'Tests/Integration', SOURCE)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-native-evaluation429-source-02\\native_test_extension.py\", line 87, in materialize\n    with tarfile.open(fileobj=process.stdout, mode='r|') as archive:\n         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\tarfile.py\", line 1983, in open\n    t = cls(name, filemode, stream, **kwargs)\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\tarfile.py\", line 1859, in __init__\n    self.firstmember = self.next()\n                       ~~~~~~~~~^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\tarfile.py\", line 2876, in next\n    raise ReadError(\"empty file\") from None\ntarfile.ReadError: empty file\n",
+  "finished": true,
+  "models_executed": false,
+  "native_fixture_bodies_executed": false,
+  "old_source_suites_repeated": false,
+  "previous_builds_repeated": false,
+  "scientific_P8_accepted": false
+}

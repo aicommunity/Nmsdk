@@ -1,0 +1,44 @@
+{
+  "kind": "axone_g06_retained_prefix_numeric_owner",
+  "complete": false,
+  "finished": true,
+  "models_executed": false,
+  "Native_repeated": false,
+  "ordinals": [
+    60
+  ],
+  "readings": [
+    {
+      "ordinal": 60,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s05_b2048",
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-prefix265-060-01",
+      "ticket_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\main-g06-prefix265-060-01.json",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-dc79a392-a37a-4bb5-b43d-658983d40b9a",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410310081164972",
+          "exit_filetime": "134410310252748510",
+          "kernel_time_100ns": "6093750",
+          "user_time_100ns": "5468750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17.239285200019367
+      }
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\audit-g06-prefix265.py\", line 157, in main\n    seal.seal(SimpleNamespace(data_root=DATA,archive_id=ARCHIVE,attempt=output,role='analysis',seal_id=name,maximum_bytes=recipe['maximum_output_bytes'],maximum_files=10000))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Seal-Server15Attempt.py\", line 289, in seal\n    status = terminal(attempt, args.role)\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Seal-Server15Attempt.py\", line 177, in terminal\n    require(document.get(\"kind\") in (\"axone_bound_runtime_node_group_execution\", \"axone_dendritic_policy_analysis\", \"axone_foundation_integration_analysis\", \"axone_source_binding_integration_analysis\", \"axone_binding_identity_analysis\", \"axone_factory_diagnostic_analysis\", \"axone_p1_sparse_baseline_analysis\",\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    \"axone_main_case_pipeline\", \"axone_main_matrix_dispatch\",\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<82 lines>...\n                                    \"axone_local_m4_evaluation_reader_analysis\") and\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            type(document.get(\"analysis_complete\")) is bool, \"analysis_not_terminal\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Seal-Server15Attempt.py\", line 17, in require\n    raise RuntimeError(reason)\nRuntimeError: analysis_not_terminal\n"
+}

@@ -1,0 +1,115 @@
+{
+  "kind": "axone_arbor_local_retention_source_preparation",
+  "schema_version": 1,
+  "root_commit": "8e07f5c7692fb4645c58e35391cd9edbc14223a0",
+  "analysis_complete": true,
+  "models_executed": false,
+  "cpp_compiled": false,
+  "native_tests_executed": false,
+  "scientific_matrix_complete": false,
+  "local_sequential_implemented": false,
+  "interleaving_implemented": false,
+  "shared_plasticity_implemented": false,
+  "module_commits": {
+    "Bin": "fcf9469f442ff3efc8f18949f20d4640bd6bc108",
+    "Libraries/Nmsdk-PulseLib": "17bbac321bae67183b4d287234130dd3d335cd79",
+    "Rdk": "d59225a760d62de3ebb5843a0355e8130d6d0dc0"
+  },
+  "source_files": 2291,
+  "python_AST_files": 861,
+  "native_cases_declared": 13,
+  "foundation_cases_declared": 98,
+  "semantic_mutations_rejected": [
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-v1.json:missing_fixture",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-v1.json:duplicate_fixture",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-v1.json:wrong_controller",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-v1.json:false_interleaving",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-v1.json:source_digest",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-foundations-v1.json:missing_fixture",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-foundations-v1.json:duplicate_fixture",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-foundations-v1.json:wrong_controller",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-foundations-v1.json:false_interleaving",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-foundations-v1.json:source_digest"
+  ],
+  "contracts": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-v1.json",
+      "bytes": 625237,
+      "sha256": "83abe7693bf47941ad605e99314b77d72dea38ece72e1068388a9e336df7b0d0"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-local-retention-foundations-v1.json",
+      "bytes": 632327,
+      "sha256": "4dbe7667a8eb0c67d1d0164187f388a682ddc2d467c7abc37cf94b014f2e7402"
+    }
+  ],
+  "production_status": "Uncompiled source. Real M2 Native checks and full five-span M4 studies remain pending.",
+  "complete_source_record_count": 2291,
+  "full_source_result": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-retention-213-source-01\\result.json",
+    "bytes": 717529,
+    "sha256": "b949cf433b4269f9265d5bb79eddebfff57e654e18afc68f9b7ec4c8fe2bbbeb"
+  },
+  "owner_result": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-retention-213-owner-01\\result.json",
+    "bytes": 1151,
+    "sha256": "f0349fa08d0e97f5f9de9bde1ff383134e3fea302717507bdfb9b0a454a4c3c7"
+  },
+  "source_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-39c3f843-11fa-4722-a35a-9a10f75eb357",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409390001239701",
+      "exit_filetime": "134409390443334032",
+      "kernel_time_100ns": "63437500",
+      "user_time_100ns": "79062500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 44.356517800013535
+  },
+  "source_records": [
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/ArborLocalRetentionProtocol-20261205.ru.md",
+      "commit": "8e07f5c7692fb4645c58e35391cd9edbc14223a0",
+      "bytes": 4209,
+      "sha256": "31fa45ea1a870eb43e4bdf06e851934750693cb76dcdc9250bffae1fdb896e02"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTraining.cpp",
+      "commit": "8e07f5c7692fb4645c58e35391cd9edbc14223a0",
+      "bytes": 24207,
+      "sha256": "b85d1fb723aacff918fa44e54595949c5e97c0265307bf24ef222e25c44bb6c8"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneArborLocalRetentionChecks.inc",
+      "commit": "8e07f5c7692fb4645c58e35391cd9edbc14223a0",
+      "bytes": 10760,
+      "sha256": "39931170be9a9707feb96ac2fd0b6ba8c3a11a96ff58118a1e5297b003c1f5c6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.cpp",
+      "commit": "17bbac321bae67183b4d287234130dd3d335cd79",
+      "bytes": 33242,
+      "sha256": "25bff52ff67cfcd0a610e6a1e673220dcef1e162ad4ac041abf07e32f8155611"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.h",
+      "commit": "17bbac321bae67183b4d287234130dd3d335cd79",
+      "bytes": 3480,
+      "sha256": "57722654838b13dd6c43bf595f1c6127c05bed5356d4b11f12c21fbe49e2776e"
+    }
+  ]
+}

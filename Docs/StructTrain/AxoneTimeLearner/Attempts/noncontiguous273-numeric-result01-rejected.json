@@ -1,0 +1,22 @@
+{
+  "kind": "axone_retained_noncontiguous_main_evaluation_analysis",
+  "schema_version": 1,
+  "analysis_complete": false,
+  "model_executed": false,
+  "new_training": false,
+  "new_calibration": false,
+  "native_execution_verified": false,
+  "complete_test_attested": false,
+  "classification_attested": false,
+  "original_failure_preserved": true,
+  "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+  "ordinal": 62,
+  "producer_commit": "c974c86891e87bda559d068628d8a70547c3c37f",
+  "progress_windows": 206,
+  "original_runtime_root": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "new_native_execution_authorized": false,
+  "missing_samples_reconstructed": false,
+  "candidate_windows": 213,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\noncontiguous273-source-qualification-01\\source\\audit-g06-noncontiguous273.py\", line 123, in analyze\n    audit=partial.audit(folder,packets,context.corpus,calibration,imported,lock,codec,checker,canonical,progress)\n  File \"C:\\Projects\\nmsdk-axone-control\\noncontiguous273-source-qualification-01\\source\\noncontiguous_main_evaluation_audit.py\", line 64, in audit\n    measured,rows=codec.recognition(raw,observation,row,canonical)\n                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15CanonicalStudy.py\", line 98, in recognition\n    rows,fronts=trace(raw,row,o['begin']);require(len(o['samples'])==30001,'canonical_native_sample_count')\n                ~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15CanonicalStudy.py\", line 80, in trace\n    value={k:float(v) for k,v in item.items()};require(all(math.isfinite(v) for v in value.values()) and\n             ~~~~~^^^\nTypeError: float() argument must be a string or a real number, not 'NoneType'\n",
+  "finished": true
+}

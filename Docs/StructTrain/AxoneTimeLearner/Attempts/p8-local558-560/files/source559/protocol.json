@@ -1,0 +1,32 @@
+{
+  "kind": "axone_P8_local_stream559_qualification",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "actual_source_attempt": "p5-local-span50-full-0a8795fa-01",
+  "qualified_source548_root": "7288955e524f18eebb99948836e176a5f0365d7a",
+  "local_histories": 4,
+  "actual_local_windows": 512,
+  "actual_learning_batches": 480,
+  "managed_regression_windows": 19,
+  "explicit_report_profile": "legacy_P5_without_peer_transitions_v1",
+  "withheld_journal_format_controls": 4,
+  "positive_checks": 9,
+  "actual_fault_controls": 24,
+  "total_checks": 33,
+  "maximum_output_bytes": 67108864,
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "new_reservations_allowed": false,
+  "new_P8_local_Train_attested": false,
+  "current_P8_coordinator_cleanup_execution_attested": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 14400,
+    "memory_bytes": 2147483648
+  },
+  "dynamic_teacher_state_is_not_a_static_parameter": true,
+  "original558_failure_preserved": true
+}

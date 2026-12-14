@@ -1,0 +1,36 @@
+{
+  "kind": "axone_native_sequence_handoff_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-0c083d7a-7aeb-4806-b04c-ede8728a8acc",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410759109695374",
+      "exit_filetime": "134410759210389816",
+      "kernel_time_100ns": "13125000",
+      "user_time_100ns": "18593750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 10.135165099985898
+  },
+  "verification": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\native-sequence288-handoff-01\\result.json",
+    "bytes": 7332,
+    "sha256": "d606cc604647710bb671079e4f0e6930ca5434f91a051e0c7b8d0844a3d48153"
+  }
+}

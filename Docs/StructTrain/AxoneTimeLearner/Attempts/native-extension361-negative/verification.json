@@ -1,0 +1,8 @@
+{
+  "actual_cold_import_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\build-postcal-native361.py\", line 58, in worker\n    state = build(own, policy, OUT, GIT, CACHE, source_closure)\n  File \"C:\\Projects\\nmsdk-axone-control\\native-extension361-source-01\\native_test_extension.py\", line 328, in build\n    environment = compiler_environment(vcvars)\n  File \"C:\\Projects\\nmsdk-axone-control\\native-extension361-source-01\\native_test_extension.py\", line 252, in compiler_environment\n    raw = subprocess.check_output([os.environ['COMSPEC'], '/d', '/c',\n        'call \"'+str(vcvars)+'\" -vcvars_ver=14.40 >nul && set'],\n        env=environment, creationflags=0x08000000)\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 473, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['C:\\\\Windows\\\\system32\\\\cmd.exe', '/d', '/c', 'call \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\VC\\\\Auxiliary\\\\Build\\\\vcvars64.bat\" -vcvars_ver=14.40 >nul && set']' returned non-zero exit status 1.\n",
+  "finished": true,
+  "kind": "axone_native_test_extension_build_worker",
+  "test_bodies_executed": false
+}

@@ -1,0 +1,121 @@
+{
+  "artifact_proof": {
+    "bytes": 13852,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-backend395-03\\verification.json",
+    "sha256": "25445ba678962c2a177a02d10277d1e68e602ed7229525bbf0989d54930cd273"
+  },
+  "attempt_id": "joint-cal-own-feedback23-backend395-9475c9f5-n15-01",
+  "automatic_native_retry_allowed": false,
+  "capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21493985128,
+      "reserved_bytes": 10737418240
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "joint-cal-own-feedback23-backend395-9475c9f5-n15-01",
+      "case_id": "joint_cal_own_feedback23_first_actual_backend_bound",
+      "created_utc_unix": 1796780347.1283379,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "82d93d2713124c20be2ae1b46394a7d7",
+      "owner_pid_at_reservation": 17860,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 10737418240,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "7867fc7a-b6dc-41b7-b639-8fd441faab68",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 800,
+      "sha256": "3c543a975f85f389c2b419a12bf341846e5947d2ae043f444fa700097344f2bd"
+    }
+  },
+  "case_id": "joint_cal_own_feedback23_first_actual_backend_bound",
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "compiled_test_bin": "27ff560bdefb4a0a8a59b607efb66f64ffefc3c3",
+  "compiled_test_pulse": "7e24d4f51883000d89be211dd0a5af9cdea19ef5",
+  "compiled_test_root": "9475c9f5406d809cd0c29889cdd97baacafb2674",
+  "expected_test_ids": [
+    "AxoneArborCalibrationProjection.ExcludesOtherRecipientsTargetsForEveryRoster",
+    "AxoneArborCalibrationProjection.RejectsUndeclaredTestRow",
+    "AxoneArborCalibrationProjection.RejectsTargetAsItsOwnFoil",
+    "AxoneArborCalibrationProjection.RejectsDuplicatePhysicalTicks",
+    "AxoneArborCalibrationProjection.RejectsRepeatedPacketUnderAnotherId",
+    "AxoneArborCalibrationProjection.RejectsIncompletePacket",
+    "AxoneArborCalibrationProjection.RejectsReorderedCommonFoils",
+    "AxoneArborCalibrationProjection.RejectsDuplicateRecipient",
+    "AxoneArborCalibrationProjection.RejectsMissingDurableSink",
+    "AxoneArborCalibrationProjection.RejectsMissingOriginalObservationReader",
+    "AxoneArborCalibrationProjection.RejectsIncompleteCharacterizationBudget",
+    "AxoneArborCalibrationProjection.RejectsNonfiniteThresholdBounds",
+    "AxoneArborThresholdCalibrationCheck.OneRecipientUsesTheSamePrimaryCalProjection",
+    "AxoneArborThresholdCalibrationCheck.TwoRecipientsShareOneActualWindow",
+    "AxoneArborThresholdCalibrationCheck.FourRecipientsPreserveEveryPrimaryProjection",
+    "AxoneArborThresholdCalibrationCheck.EightRecipientsKeepSeparateThresholdDecisions",
+    "AxoneArborThresholdCalibrationCheck.SixteenRecipientsRetainOnePrimaryMatrixAtATime",
+    "AxoneArborThresholdCalibrationCheck.MissingWholeRootResetFailsBeforeCalculation",
+    "AxoneArborThresholdCalibrationCheck.StoredObservationMutationCannotSelectAThreshold",
+    "AxoneArborThresholdCalibrationCheck.OmittingAPhysicalRecipientFailsBeforeMutation",
+    "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+    "AxoneArborInterleavedTrainingCheck.ActiveReceiverFeedbackCausesPhysicalDelayUpdatesWithoutTeacher",
+    "AxoneArborInterleavedTrainingCheck.TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates"
+  ],
+  "kind": "axone_joint_calibration_own_feedback_first_actual_native_claim",
+  "native_limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 28800,
+    "memory_bytes": 6442450944
+  },
+  "policy_record": {
+    "bytes": 9268,
+    "sha256": "a403cc2e4d42cc3036d2ba82f3345b61af240c68ed7c737a217b009bff8ad9f6"
+  },
+  "potential_units": "arbitrary_model_units",
+  "producer_root": "4bb03dcdf36b257132849efe243b4d8bed7d0dc0",
+  "runtime_fingerprint": "72fa63d5c109ebad9565a4d96ca8c5dd8e1ba1d730868fb04e15786bcb449972",
+  "runtime_manifest": {
+    "bytes": 14325,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-backend395-03\\runtime.json",
+    "sha256": "4f6b21d561b24aa52da9c95ce311490d6ea0a4a30d88e080313c82083e8c5949"
+  },
+  "schema_version": 1,
+  "test_groups": {
+    "joint_calibration": [
+      "AxoneArborThresholdCalibrationCheck.OneRecipientUsesTheSamePrimaryCalProjection",
+      "AxoneArborThresholdCalibrationCheck.TwoRecipientsShareOneActualWindow",
+      "AxoneArborThresholdCalibrationCheck.FourRecipientsPreserveEveryPrimaryProjection",
+      "AxoneArborThresholdCalibrationCheck.EightRecipientsKeepSeparateThresholdDecisions",
+      "AxoneArborThresholdCalibrationCheck.SixteenRecipientsRetainOnePrimaryMatrixAtATime",
+      "AxoneArborThresholdCalibrationCheck.MissingWholeRootResetFailsBeforeCalculation",
+      "AxoneArborThresholdCalibrationCheck.StoredObservationMutationCannotSelectAThreshold",
+      "AxoneArborThresholdCalibrationCheck.OmittingAPhysicalRecipientFailsBeforeMutation"
+    ],
+    "own_feedback": [
+      "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+      "AxoneArborInterleavedTrainingCheck.ActiveReceiverFeedbackCausesPhysicalDelayUpdatesWithoutTeacher",
+      "AxoneArborInterleavedTrainingCheck.TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates"
+    ],
+    "pure_projection": [
+      "AxoneArborCalibrationProjection.ExcludesOtherRecipientsTargetsForEveryRoster",
+      "AxoneArborCalibrationProjection.RejectsUndeclaredTestRow",
+      "AxoneArborCalibrationProjection.RejectsTargetAsItsOwnFoil",
+      "AxoneArborCalibrationProjection.RejectsDuplicatePhysicalTicks",
+      "AxoneArborCalibrationProjection.RejectsRepeatedPacketUnderAnotherId",
+      "AxoneArborCalibrationProjection.RejectsIncompletePacket",
+      "AxoneArborCalibrationProjection.RejectsReorderedCommonFoils",
+      "AxoneArborCalibrationProjection.RejectsDuplicateRecipient",
+      "AxoneArborCalibrationProjection.RejectsMissingDurableSink",
+      "AxoneArborCalibrationProjection.RejectsMissingOriginalObservationReader",
+      "AxoneArborCalibrationProjection.RejectsIncompleteCharacterizationBudget",
+      "AxoneArborCalibrationProjection.RejectsNonfiniteThresholdBounds"
+    ]
+  }
+}

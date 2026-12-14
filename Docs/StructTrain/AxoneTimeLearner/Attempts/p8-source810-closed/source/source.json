@@ -1,0 +1,62 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/source810.json",
+  "schema_version": 1,
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388
+    },
+    {
+      "name": "source810.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer810/source810.py",
+      "sha256": "598ecbb4b007b93449ac943db13969384795675dd6815bd511a548e9b0081bf3",
+      "bytes": 4704
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882
+    }
+  ],
+  "entry_record": {
+    "sha256": "598ecbb4b007b93449ac943db13969384795675dd6815bd511a548e9b0081bf3",
+    "path": "C:\\Projects\\nmsdk-axone-control\\source810.py",
+    "bytes": 4704
+  },
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 54909,
+      "sha256": "1572ca628bbcfec1145d1f4428d097ff2f6a4ac0c82d269eed21b9fefa2a8243",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 11561,
+      "sha256": "c94877dd8c452cbbd9cbf809583998ec7cf75515b4ab894914e8ecdaed0cba23",
+      "finite_named_files": 1,
+      "descendant_trees": 6,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "ebb0b9fabd7a658a7015688b8b0ce22e40fe685a",
+  "kind": "axone_P8_peer810_source",
+  "bin_commit": "92a3d274f6d584846dbc0b03180dd81b98491248"
+}

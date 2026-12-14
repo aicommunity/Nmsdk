@@ -1,0 +1,39 @@
+{
+    "kind":  "recovered_server15_sequences_launch",
+    "schema_version":  1,
+    "source_root_commit":  "94b97154b2c0c82e5e6cf6ece83bba8d6e1ec110",
+    "launcher_sha256":  "36a1974ed087b6d1e5018f1a67f692834c08616cb84e88638d2533b9583ad75d",
+    "recorded_utc":  "2026-11-30T12:48:08.7837647Z",
+    "previous_queues_preserved":  true,
+    "previous_queues_started_no_native_work":  true,
+    "new_native_attempts_replayed":  false,
+    "launches":  [
+                     {
+                         "output":  "C:\\Projects\\nmsdk-axone-control\\post-foundation-sequence-02",
+                         "name":  "post-foundation-sequence",
+                         "script":  "C:\\Projects\\nmsdk-axone-control\\Run-Server15PostFoundation-db9baee0-v1.ps1",
+                         "producer_sha256":  "b6bc2bf6c21853c5748d2d45f52621dffd11fadb43e30bae345cab40c7cad9e6",
+                         "process_id":  3164,
+                         "wrapper":  "$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027;$env:GIT_CONFIG_COUNT=\u00272\u0027;$env:GIT_CONFIG_KEY_0=\u0027gc.auto\u0027;$env:GIT_CONFIG_VALUE_0=\u00270\u0027;$env:GIT_CONFIG_KEY_1=\u0027maintenance.auto\u0027;$env:GIT_CONFIG_VALUE_1=\u0027false\u0027; \u0026 \u0027C:\\Projects\\nmsdk-axone-control\\Run-Server15PostFoundation-db9baee0-v1.ps1\u0027 -OutputDirectory \u0027C:\\Projects\\nmsdk-axone-control\\post-foundation-sequence-02\u0027 *\u003e \u0027C:\\Projects\\nmsdk-axone-control\\post-foundation-sequence-02.log\u0027; exit $LASTEXITCODE",
+                         "root_commit":  ""
+                     },
+                     {
+                         "output":  "C:\\Projects\\nmsdk-axone-control\\main-axone-admission-sequence-02",
+                         "name":  "main-axone-admission-sequence",
+                         "script":  "C:\\Projects\\nmsdk-axone-control\\Validate-Server15MainAxoneAdmission-sequence02-v2.ps1",
+                         "producer_sha256":  "8a20953fab103877fc67911955ff565a4994365208e9e4849a6dc1951f5a9a7f",
+                         "process_id":  16520,
+                         "wrapper":  "$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027;$env:GIT_CONFIG_COUNT=\u00272\u0027;$env:GIT_CONFIG_KEY_0=\u0027gc.auto\u0027;$env:GIT_CONFIG_VALUE_0=\u00270\u0027;$env:GIT_CONFIG_KEY_1=\u0027maintenance.auto\u0027;$env:GIT_CONFIG_VALUE_1=\u0027false\u0027; \u0026 \u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15MainAxoneAdmission-sequence02-v2.ps1\u0027 -RootCommit \u00274fcba71cc677c04eb3eaba8c8c6ea5996b4d76ef\u0027 -OutputDirectory \u0027C:\\Projects\\nmsdk-axone-control\\main-axone-admission-sequence-02\u0027 *\u003e \u0027C:\\Projects\\nmsdk-axone-control\\main-axone-admission-sequence-02.log\u0027; exit $LASTEXITCODE",
+                         "root_commit":  "4fcba71cc677c04eb3eaba8c8c6ea5996b4d76ef"
+                     },
+                     {
+                         "output":  "C:\\Projects\\nmsdk-axone-control\\main-followup-admission-sequence-02",
+                         "name":  "main-followup-admission-sequence",
+                         "script":  "C:\\Projects\\nmsdk-axone-control\\Validate-Server15FollowupAdmission-sequence02-v2.ps1",
+                         "producer_sha256":  "f22969b6c7b9f1c4ae4e1c0cc003dba5f4454e1eed3ee1d142a14e03bb0b7b74",
+                         "process_id":  1900,
+                         "wrapper":  "$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027;$env:GIT_CONFIG_COUNT=\u00272\u0027;$env:GIT_CONFIG_KEY_0=\u0027gc.auto\u0027;$env:GIT_CONFIG_VALUE_0=\u00270\u0027;$env:GIT_CONFIG_KEY_1=\u0027maintenance.auto\u0027;$env:GIT_CONFIG_VALUE_1=\u0027false\u0027; \u0026 \u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15FollowupAdmission-sequence02-v2.ps1\u0027 -RootCommit \u002756a2e2efd062f4aeb34d2f28f63d2f113faf4efa\u0027 -OutputDirectory \u0027C:\\Projects\\nmsdk-axone-control\\main-followup-admission-sequence-02\u0027 *\u003e \u0027C:\\Projects\\nmsdk-axone-control\\main-followup-admission-sequence-02.log\u0027; exit $LASTEXITCODE",
+                         "root_commit":  "56a2e2efd062f4aeb34d2f28f63d2f113faf4efa"
+                     }
+                 ]
+}

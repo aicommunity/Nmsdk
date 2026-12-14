@@ -1,0 +1,13 @@
+{
+  "Native_executed": false,
+  "causal_intervention_performed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\treecheck-795.py\", line 349, in worker\n    cases,used=investigate(profile,parameters)\n               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\treecheck-795.py\", line 273, in investigate\n    streams,steps,tree=load_train(case,window,pins,used,profile)\n                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\treecheck-795.py\", line 194, in load_train\n    study=json.loads(read('study.json'))\n          ^^^^\nNameError: name 'json' is not defined. Did you forget to import 'json'?\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "measured_LT_potential_available": false,
+  "native_models_executed": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "parameter_tuning_performed": false
+}

@@ -1,0 +1,171 @@
+{
+  "kind": "axone_p6_live_file_progress_observation",
+  "schema_version": 1,
+  "observed_utc": "2026-12-02T01:36:59.359011+00:00",
+  "root_commit": "e61b9117958195a44f1b07d0f298c6d9ad79cb84",
+  "live_native_count": 10,
+  "actual_processes": [
+    {
+      "pid": 8088,
+      "creation_utc": "2026-12-02T00:26:05.8945440Z",
+      "working_set_bytes": 131612672,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_uniform_activity_plastic"
+    },
+    {
+      "pid": 15760,
+      "creation_utc": "2026-12-02T00:26:06.0222670Z",
+      "working_set_bytes": 129560576,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_hetero_teacher_plastic"
+    },
+    {
+      "pid": 14036,
+      "creation_utc": "2026-12-02T00:26:06.2036290Z",
+      "working_set_bytes": 133296128,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_uniform_activity_frozen"
+    },
+    {
+      "pid": 13484,
+      "creation_utc": "2026-12-02T00:26:06.3234950Z",
+      "working_set_bytes": 129384448,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_hetero_teacher_frozen"
+    },
+    {
+      "pid": 12220,
+      "creation_utc": "2026-12-02T00:26:06.6342920Z",
+      "working_set_bytes": 128651264,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_hetero_activity_frozen"
+    },
+    {
+      "pid": 14800,
+      "creation_utc": "2026-12-02T00:26:06.7107630Z",
+      "working_set_bytes": 125239296,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_hetero_activity_plastic"
+    },
+    {
+      "pid": 8332,
+      "creation_utc": "2026-12-02T00:26:06.7308600Z",
+      "working_set_bytes": 142852096,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_uniform_managed"
+    },
+    {
+      "pid": 16772,
+      "creation_utc": "2026-12-02T00:26:06.7616510Z",
+      "working_set_bytes": 145297408,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_hetero_managed"
+    },
+    {
+      "pid": 3616,
+      "creation_utc": "2026-12-02T00:26:06.7812810Z",
+      "working_set_bytes": 128684032,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_uniform_teacher_frozen"
+    },
+    {
+      "pid": 16968,
+      "creation_utc": "2026-12-02T00:26:06.7841100Z",
+      "working_set_bytes": 126730240,
+      "case_id": "P6AllSpansLocalM4/AxoneLocalM4Evaluation.ImportsCalibratesAndEvaluatesEveryDeclaredOutcome/span25_uniform_teacher_plastic"
+    }
+  ],
+  "files": [
+    {
+      "case_id": "span25_hetero_activity_frozen",
+      "cal_compressed_csv_files_present": 17,
+      "test_compressed_csv_files_present": 37,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_hetero_activity_plastic",
+      "cal_compressed_csv_files_present": 17,
+      "test_compressed_csv_files_present": 37,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_hetero_managed",
+      "cal_compressed_csv_files_present": 51,
+      "test_compressed_csv_files_present": 2,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_hetero_teacher_frozen",
+      "cal_compressed_csv_files_present": 17,
+      "test_compressed_csv_files_present": 37,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_hetero_teacher_plastic",
+      "cal_compressed_csv_files_present": 17,
+      "test_compressed_csv_files_present": 36,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_uniform_activity_frozen",
+      "cal_compressed_csv_files_present": 17,
+      "test_compressed_csv_files_present": 35,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_uniform_activity_plastic",
+      "cal_compressed_csv_files_present": 17,
+      "test_compressed_csv_files_present": 36,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_uniform_managed",
+      "cal_compressed_csv_files_present": 51,
+      "test_compressed_csv_files_present": 1,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_uniform_teacher_frozen",
+      "cal_compressed_csv_files_present": 17,
+      "test_compressed_csv_files_present": 37,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    },
+    {
+      "case_id": "span25_uniform_teacher_plastic",
+      "cal_compressed_csv_files_present": 17,
+      "test_compressed_csv_files_present": 37,
+      "calibration_report_exists": true,
+      "pre_test_lock_exists": true
+    }
+  ],
+  "controller_states": {
+    "lineage-evaluation-v4-matrix-control-01": {
+      "phase": "executing_five_ten_worker_groups",
+      "finished": false,
+      "complete": false,
+      "error": null,
+      "process_id": 4252,
+      "audited_span25_cases": null
+    },
+    "main-group-matrix-control-05": {
+      "phase": null,
+      "finished": false,
+      "complete": false,
+      "error": null,
+      "process_id": 3780,
+      "audited_span25_cases": null
+    },
+    "p6-calibration-replay-wait-01": {
+      "phase": "waiting_for_ten_audited_span25_cases",
+      "finished": false,
+      "complete": false,
+      "error": null,
+      "process_id": 9172,
+      "audited_span25_cases": 0
+    }
+  },
+  "classification_attested": false,
+  "calibration_completeness_attested": false,
+  "source_and_sample_payloads_audited": false,
+  "counts_include_files_which_may_still_be_being_written": true
+}

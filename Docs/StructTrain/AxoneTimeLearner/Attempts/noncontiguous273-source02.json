@@ -1,0 +1,79 @@
+{
+  "producer_commit": "8e5a236849e20f8f58550f79e8bd8b1a48d2defc",
+  "bin_commit": "2ce943abb45a97bcac17d30d3a0d515f8bec6656",
+  "root_pack": {
+    "name": "273-root-02.pack",
+    "bytes": 227840,
+    "sha256": "948958583537bd693f3b9786261d58abca72a7c05f0c1560dc2593826d2f8cf7"
+  },
+  "bin_pack": {
+    "name": "273-bin-02.pack",
+    "bytes": 15007,
+    "sha256": "b5431c4fbdc5dab2735d8bbdc29fbced45266408ef82e0dba029581a6cba8df7"
+  },
+  "entry_workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/noncontiguous-273/qualify-noncontiguous273.py",
+  "entry_record": {
+    "bytes": 10026,
+    "sha256": "1cc30c927980ff4d625bb49ba484a4ba61f6a74812a7b816215842846c994953"
+  },
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/noncontiguous_main_evaluation_audit.py",
+      "bytes": 9130,
+      "sha256": "a3f0f4c63d058b15b3d9a47466dd80fea4be9a02f482a46ea8aeccfd41e72f36"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/noncontiguous_analysis_archive.py",
+      "bytes": 5826,
+      "sha256": "8da3ea0211db0092f347e1dd5171408c2876f42c7866e44621c9b359815d2785"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_noncontiguous_main_evaluation_audit.py",
+      "bytes": 10256,
+      "sha256": "273b73ed7fa22a2747fb9fe31071ef401f289b531c4662cb6e589403c1f63bec"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/noncontiguous-273/audit-g06-noncontiguous273.py",
+      "bytes": 17980,
+      "sha256": "789a081ff497127623dc5382b8ba64839dad4ce558a095373458e62b4447e782"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/noncontiguous-273/qualify-noncontiguous273.py",
+      "bytes": 10026,
+      "sha256": "1cc30c927980ff4d625bb49ba484a4ba61f6a74812a7b816215842846c994953"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/noncontiguous-273/run-noncontiguous273-tests.py",
+      "bytes": 974,
+      "sha256": "358de3f26e5c7c0b91f36d138ce0a48f8b3e2900d5adb29233940b18609c3870"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/noncontiguous-273/run-noncontiguous273.py",
+      "bytes": 2361,
+      "sha256": "64313b72407bef31d33d4efed1fd1f2e1a91b9af309fd0e4a5405cd053c6d48c"
+    }
+  ],
+  "protocol_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-g06-noncontiguous-audit-v2.json",
+  "dependencies": {
+    "checker": {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_audit.py",
+      "bytes": 14866,
+      "sha256": "2b07cc682e6952e4520511fec49c2e25bf90a593f4413ca4cbca7cbe071ca07e"
+    },
+    "seal": {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Seal-Server15Attempt.py",
+      "bytes": 26337,
+      "sha256": "4a035a2bb11a6c6be6d5aa0ebf1dcc0fea4a76105a0c0ffe0233f67ba0b4b973"
+    },
+    "codec": {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15CanonicalStudy.py",
+      "bytes": 27615,
+      "sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150"
+    },
+    "prefix_original": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\partial_main_evaluation_audit.py",
+      "bytes": 6754,
+      "sha256": "2ba4eff55d3aeb13f44cf01937e097608354cab0b93686eecdda1e8dac5fcbf3"
+    }
+  }
+}

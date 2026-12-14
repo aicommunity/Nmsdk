@@ -1,0 +1,427 @@
+Note: Google Test filter = AxoneArborTrainingBindingCheck.PreservesOneReceiverAndItsCompleteWaveform:AxoneArborTrainingBindingCheck.BindsTheSecondReceiverOnItsActualPrivateTerminals:AxoneArborTrainingBindingCheck.BindsTheFourthReceiverWithoutReinitializingOldRoots:AxoneArborTrainingBindingCheck.BindsTheEighthReceiverWithoutChangingOldWaveforms:AxoneArborTrainingBindingCheck.BindsTheSixteenthReceiverAtTheExistingSourceAndClock:AxoneArborTrainingBindingCheck.RejectsTerminalsActuallySharedWithAnotherReceiver:AxoneArborTrainingBindingCheck.RejectsAnOmittedActualReceiverBeforeAddingAController:AxoneArborTrainingBindingCheck.DoesNotResetAnAlreadyRunningPacketToCreateABoundary:AxoneArborTrainingBindingCheck.RejectsANameCollisionWithoutReplacingTheOldNeuron:AxoneArborTrainingBindingCheck.RejectsAnUnknownRecipientWithoutCreatingPhysics:AxoneArborTrainingBindingCheck.RejectsDiagnosticVersionAndOutOfRangePhysicalLimits:AxoneArborTrainingBindingCheck.DoesNotRewireThePrimaryTreeOutputIntoASectionAlias:AxoneArborTrainingBindingCheck.LocalControllerUsesTheSameExistingAuthorityWithoutTrainingOnAttach:AxoneArborTrainingBindingCheck.DetachReleasesTheOriginalDelayAuthorityForTheNextController:AxoneArborManagedSequenceCheck.CompletesOneManagedSessionAndKeepsItsActualTree:AxoneArborManagedSequenceCheck.CompletesTwoManagedSessionsWithoutReplacingOldRecipients:AxoneArborManagedSequenceCheck.CompletesFourManagedSessionsAndFreshJointReadout:AxoneArborManagedSequenceCheck.CompletesEightManagedSessionsWithExactPerReceiverCosts:AxoneArborManagedSequenceCheck.CompletesSixteenManagedSessionsWithOneLiveController:AxoneArborManagedSequenceCheck.DetachmentRejectsAnOpenWindowWithoutClosingIt:AxoneArborManagedSequenceCheck.MissingResetDoesNotInventAnObservation:AxoneArborManagedSequenceCheck.RejectsDuplicateUnknownAndLocalSessionPlansBeforeMutation:AxoneArborManagedSequenceCheck.UnselectedRecipientChangeStopsBeforeAnotherMeasurement:AxoneArborManagedSequenceCheck.ASharedStemChangeCannotBorrowTheOldTerminalRevision:AxoneLocalPhysicalCheck.PhysicalTeacherUpdatesOnlyThePrivateNonreferenceDelay:AxoneLocalPhysicalCheck.FrozenPlasticityRetainsPhysicalDelaysDespiteMeasuredLocalProposals:AxoneLocalPhysicalCheck.ReceiverActivityModeKeepsSilenceWithoutInventingATeacher:AxoneLocalPhysicalCheck.IdenticalPlasticPathsRemainIdenticalWithACommonDeliveredTeacher:AxoneLocalPhysicalCheck.ChangedFeedbackRouteDuringAWindowInvalidatesTheLocalObservation:AxoneLocalPhysicalCheck.CoordinatorMustResetActualFeedbackNodesBeforeEachPresentation:AxoneLocalPhysicalCheck.LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry:AxoneLocalPhysicalCheck.FrozenManuallyAlignedControlNeedsItsOwnFreshFinalVerification:AxoneLocalTimingRule.CausalArrivalTeacherPairMatchesDeclaredKernel:AxoneLocalTimingRule.AntiCausalTeacherArrivalPairMatchesDeclaredKernel:AxoneLocalTimingRule.CoincidentEventsIncludeTheirPairExactlyOnce:AxoneLocalTimingRule.ExactDecayIsConsistentAcrossNativeTickRefinement:AxoneLocalTimingRule.DeclaredFeedbackLatencyCompensatesTheTeacherPath:AxoneLocalTimingRule.ArrivalOnlyInputDoesNotInventFeedback:AxoneLocalTimingRule.ZeroLearningRateKeepsObservableTracesWithoutAnEdit:AxoneLocalTimingRule.InvalidClockAndRepeatedTickLeaveTheTracesUnchanged:AxoneLocalTimingRule.VeryLongSilenceDecaysWithoutInfTimesZero:AxoneLocalTimingRule.MultipleArrivalsContributeWithoutSelectingAnOrdinal:AxoneLocalTimingRule.RejectsInvalidParametersAndDynamicsResetTime:AxoneManagedTrainingCheck.CompleteAttemptKeepsFullPacketsAndSeparatesFreshVerification:AxoneManagedTrainingCheck.MinimumBudgetPreservesCompleteFreshNegativePassWithoutEditing:AxoneManagedTrainingCheck.AlreadyAlignedEngineeringGraphNeedsFreshPassAndLosesCertificateAfterMutation:AxoneManagedTrainingCheck.PatternMutationStopsPhysicalObservationAndCannotCreateCertificate:AxoneManagedTrainingCheck.ExistingPrivateDelayAuthorityRejectsSecondManagedController:AxoneManagedTrainingCheck.CancellationReleasesAuthorityAndRetainsNetworkOwnedPhysics:AxoneManagedTrainingCheck.CoordinatorMustResetBeforeEveryArmedPresentation:AxoneManagedTrainingCheck.ResistanceSearchRetainsOneSynapseAndFixedReference:AxoneTimeLearner.FactoryHasNoPhysicalChildrenAndRejectsMissingBindings:AxoneTimeLearner.ManagedTerminalAlignmentRequiresFreshVerification:AxoneTimeLearner.RejectsForeignTerminalConsumer:AxoneTimeLearner.TerminalDelayLeaseIsExclusiveAndReleasedByCancellation:AxoneTimeLearner.RequiresExternalResetAndRejectsResetInsideObservation:AxoneTimeLearner.RejectsSourceProfileMutationDuringObservation:AxoneTimeLearner.PresentationBudgetTerminatesBeforeAnotherPhysicalRun:AxoneTimeLearner.RejectsUnsupportedVersionAndSubTickDelayLimit:AxoneReceiverEdit.SynapseCountEditPreservesSharedSourceOtherReceiverAndFixedReference:AxoneReceiverEdit.ResistanceEditUsesActualExternalPortsAndKeepsReference:AxoneReceiverEdit.RejectsUnsafeResistanceBeforeWritingLiveReceiver:AxoneReceiverEdit.LeaseLossAfterApplyRestoresCompleteOldIdentityAndLinks:AxoneReceiverEdit.StaleRevisionAndChangedReferenceAreRejected:AxoneReceiverEdit.ForeignSynapseOutputConsumerRejectsBankReplacement:AxoneReceiverEdit.MissingLeaseCheckCannotApplyEvenNoOp:AxoneReceiverEdit.NoOpDoesNotRebuildPhysicalGraph:AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits:AxoneNativeProbeCheck.FreshPhysicalVerificationRejectsUnsynchronizedSelectedResponses:AxoneNativeProbeCheck.RejectsReceiverBankConnectedToUpstreamSource:AxoneNativeProbeCheck.DetectsDatasetPatternMutationDuringTrial:AxoneNativeProbeCheck.DetectsActualTreeParameterMutationDuringTrial:AxoneNativeProbeCheck.DetectsRootResetInsideAnArmedTrial:AxoneNativeProbeCheck.DuplicateAndSkippedSamplesCannotBecomeCompleteObservations:AxoneNativeProbeCheck.RejectsWrongProtocolAndReusedTrialBeforeObservation:AxoneNativeProbeCheck.IncompleteWindowAndSinkFailureCannotEstablishReference:AxoneNativeProbeCheck.ReportsSharedChannelIntegrationBoundsForBothPilotCapacities:AxoneLocalPhysicalCheck.FullReferenceTeacherIdentityTrace:AxoneLocalPhysicalCheck.RevisionObserverTeacherIdentityTrace:AxoneLocalPhysicalCheck.FullReferenceActivityIdentityTrace:AxoneLocalPhysicalCheck.RevisionObserverActivityIdentityTrace:AxoneLocalPhysicalCheck.ChangedTeacherDatasetDelayIsRejectedByRevisionObservers:AxoneLocalPhysicalCheck.ChangedTeacherPulseWidthIsRejectedByRevisionObservers:AxoneLocalPhysicalCheck.ReboundFeedbackInputIsRejectedByRevisionObservers:AxoneLocalPhysicalCheck.NormalizedTeacherFrequencyStillRequiresActualOneShotState:AxoneArborLocalRetentionCheck.OneTeacherDrivenSessionUsesActualFeedback:AxoneArborLocalRetentionCheck.TwoRecipientsKeepTheUnselectedParameters:AxoneArborLocalRetentionCheck.FourRecipientsRunOnePhysicalNetwork:AxoneArborLocalRetentionCheck.EightRecipientsKeepTheirOriginalInputs:AxoneArborLocalRetentionCheck.SixteenRecipientsKeepTheirOriginalIdentities:AxoneArborLocalRetentionCheck.ReceiverFeedbackUsesTheSelectedOutputWithTwoRecipients:AxoneArborLocalRetentionCheck.ReceiverFeedbackSupportsSixteenRecipients:AxoneArborLocalRetentionCheck.FrozenPlasticityStillMeasuresFiveCompleteWindows:AxoneArborLocalRetentionCheck.OmittedActualRecipientIsRejectedBeforeLocalLearning:AxoneArborLocalRetentionCheck.DuplicateRetainedRecipientsAreRejected:AxoneArborLocalRetentionCheck.TheSelectedReceiverCannotBeDeclaredAsRetained:AxoneArborLocalRetentionCheck.ChangedOtherThresholdStopsBeforeAnotherPresentation:AxoneArborLocalRetentionCheck.OtherReceiverMutationDuringAWindowRejectsTheMeasuredRun:AxoneArborLocalSequenceCheck.CompletesOneTeacherSessionAndRemovesItsHelpers:AxoneArborLocalSequenceCheck.CompletesTwoTeacherSessionsOnTheOriginalTree:AxoneArborLocalSequenceCheck.CompletesFourTeacherSessionsAndFreshJointReadout:AxoneArborLocalSequenceCheck.CompletesEightTeacherSessionsWithoutLosingOldRecipients:AxoneArborLocalSequenceCheck.CompletesSixteenTeacherSessionsWithExactPerReceiverCosts:AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesTwoSequentialSessions:AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesSixteenSequentialSessions:AxoneArborLocalSequenceCheck.FrozenPlasticityStillRequiresAllFreshMeasurements:AxoneArborLocalSequenceCheck.ExplicitStopRecordsAnOpenWindowAndKeepsTheOriginalClock:AxoneArborLocalSequenceCheck.MissingCallerResetDoesNotInventAPresentation:AxoneArborLocalSequenceCheck.InvalidPlansAreRejectedBeforeAnyAttachment:AxoneArborLocalSequenceCheck.OwnHelperNameCollisionDoesNotReplaceAnyOriginalObject:AxoneArborLocalSequenceCheck.AnUnselectedReceiverMutationStopsTheSequence:AxoneArborLocalSequenceCheck.AReplacedControllerIsNeverDeletedAsIfItWereTheOwnedController:AxoneArborLocalSequenceCheck.AnUnchangedCallerPacketCannotMasqueradeAsAnotherDeclaredPattern:AxoneArborLocalSequenceCheck.OwnFeedbackInputPropertiesUseColonSeparatedIdentityPaths:AxoneArborLocalSequenceCheck.ATemporaryOutputCannotDisappearWhileDrivingAnOriginalSynapse:AxoneArborTrainingCohortCheck.OwnsOneControllerWithoutReplacingTheArbor:AxoneArborTrainingCohortCheck.OwnsTwoIndependentTerminalAuthorities:AxoneArborTrainingCohortCheck.OwnsFourControllersAndPreservesTheFullPacket:AxoneArborTrainingCohortCheck.OwnsEightControllersAndRetainsEveryReceiver:AxoneArborTrainingCohortCheck.OwnsSixteenControllersAtTheOriginalSourceAndClock:AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion:AxoneArborTrainingCohortCheck.RejectsSharedTerminalsWithoutAcquiringAnyAuthority:AxoneArborTrainingCohortCheck.RejectsAnOmittedActualReceiverBeforeAddingControllers:AxoneArborTrainingCohortCheck.RollsBackEarlierInsertionsWhenALaterControllerFails:AxoneArborTrainingCohortCheck.RefusesWholeDetachmentWhileOneWindowIsOpen:AxoneArborTrainingCohortCheck.ExplicitCancellationPreservesPartialSessionReportsAndClock:AxoneArborTrainingCohortCheck.ForeignRootMembershipDoesNotAuthorizeItsDeletion:AxoneArborTrainingCohortCheck.RemovedControllerCannotBeFollowedThroughAStalePointer:AxoneArborTrainingCohortCheck.ExistingSingleAttachmentDoesNotGainAPassiveRosterBypass:AxoneArborTrainingCohortCheck.LocalControllersRemainUntrainedUntilExplicitFeedbackAndSessions:AxoneArborFeedbackCohortCheck.OwnsOneTeacherRosterWithoutChangingOriginalWaveforms:AxoneArborFeedbackCohortCheck.OwnsTwoTeacherRostersBeforeAllControllers:AxoneArborFeedbackCohortCheck.OwnsFourTeacherRostersAndRetainsEveryReceiver:AxoneArborFeedbackCohortCheck.OwnsEightTeacherRostersOnTheOriginalTree:AxoneArborFeedbackCohortCheck.OwnsSixteenTeacherRostersWithOneWholePacketSource:AxoneArborFeedbackCohortCheck.TwoReceiverFeedbackRostersUseTheirOwnPhysicalOutputs:AxoneArborFeedbackCohortCheck.SixteenReceiverFeedbackRostersPreserveTheFullArbor:AxoneArborFeedbackCohortCheck.BothTeacherSessionsStartAndTheFirstWindowReadsDeliveredFeedback:AxoneArborFeedbackCohortCheck.BothReceiverSessionsStartAndReadActualSelectedReceiverActivity:AxoneArborFeedbackCohortCheck.DuplicateHelperPrefixesFailBeforeAnyInsertion:AxoneArborFeedbackCohortCheck.InvalidFeedbackTargetCountAndDelayFailBeforeInsertion:AxoneArborFeedbackCohortCheck.AnAdmissionCannotAuthorizeAnotherController:AxoneArborFeedbackCohortCheck.LegacyBindingsDoNotGainAParticipantWhitelistBypass:AxoneArborFeedbackCohortCheck.DetachedAdmissionsExpireBeforeDereferencingRemovedControllers:AxoneArborFeedbackCohortCheck.ReboundFeedbackRoutesInvalidateTheRealRoster:AxoneArborFeedbackCohortCheck.ChangedTeacherProfilesCannotBeNormalizedAway:AxoneArborFeedbackCohortCheck.RemovedHelpersAreRejectedBeforeFollowingTheirOldPointers:AxoneArborFeedbackCohortCheck.ForeignRootMembershipIsRetainedAndRequiresRecovery:AxoneArborFeedbackCohortCheck.NestedSchedulerChangesAreRejectedWithUnchangedObjectIdentities:AxoneArborFeedbackCohortCheck.ExplicitInterruptionPreservesTheActualPartialLocalWindow:AxoneArborFeedbackCohortCheck.WholeDetachmentRefusesAnOpenLocalWindow:AxoneArborFeedbackCohortCheck.AdmissionDoesNotAuthorizeAForeignPrivateDelayRevision:AxoneArborFeedbackCohortCheck.TheActualRouteOrderCannotBeSubstitutedInBindings:AxonePrivateMutationManagedCheck.RealNsDelayEditsHaveContiguousImmutableReceipts:AxonePrivateMutationManagedCheck.RealRsDelayEditsPreserveTheReceivingReference:AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain:AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain:AxonePrivateMutationManagedCheck.AForeignParameterEditDoesNotCreateATrustedReceipt:AxonePrivateMutationManagedCheck.ExplicitCancellationRetainsAlreadyCommittedHistory:AxonePrivateMutationManagedCheck.ANewExplicitSessionDoesNotReuseTheOldSessionSerial:AxonePrivateMutationManagedCheck.EditingAReportCopyCannotAuthorizeOrChangeTheLiveReceipt:AxonePrivateMutationLocalCheck.ActualTeacherDrivenDelayUpdatesIssueReceiptsWithoutResettingHistory:AxonePrivateMutationLocalCheck.FrozenPlasticityDoesNotIssueAnEditReceipt:AxonePrivatePeerContinuationCheck.RequiresBothOriginalReferenceCapturesBeforeAnyPrivateStep:AxonePrivatePeerContinuationCheck.AlternatingTeacherStepsKeepHistoriesBudgetsAndFractionalDelays:AxonePrivatePeerContinuationCheck.ActualReceiverFeedbackNeedsNoTeacherToResumeAPausedPeer:AxonePrivatePeerContinuationCheck.ManagedNsRoundsRetainTheOriginalReferencesAndSearchBudget:AxonePrivatePeerContinuationCheck.ManagedRsRoundsRetainTheOriginalReferencesAndSearchBudget:AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver:AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver:AxonePrivatePeerContinuationCheck.AForeignSourceChangeCannotIssueAPeerWitness:AxonePrivatePeerContinuationCheck.AForeignPrivateTerminalEditCannotBeRebasedAsTheActorsWrite:AxonePrivatePeerContinuationCheck.AnOpenWindowRefusesSealingWithoutStoppingThePresentation:AxonePrivatePeerContinuationCheck.AFinalVerificationPassRemainsUnsplitAtTheSafeBoundary:AxonePrivatePeerContinuationCheck.CancellationKeepsTheActualPrivatePhysicsAndClosesOwnedSessions
+[==========] Running 175 tests from 15 test suites.
+[----------] Global test environment set-up.
+[----------] 11 tests from AxoneLocalTimingRule
+[ RUN      ] AxoneLocalTimingRule.CausalArrivalTeacherPairMatchesDeclaredKernel
+[       OK ] AxoneLocalTimingRule.CausalArrivalTeacherPairMatchesDeclaredKernel (0 ms)
+[ RUN      ] AxoneLocalTimingRule.AntiCausalTeacherArrivalPairMatchesDeclaredKernel
+[       OK ] AxoneLocalTimingRule.AntiCausalTeacherArrivalPairMatchesDeclaredKernel (0 ms)
+[ RUN      ] AxoneLocalTimingRule.CoincidentEventsIncludeTheirPairExactlyOnce
+[       OK ] AxoneLocalTimingRule.CoincidentEventsIncludeTheirPairExactlyOnce (0 ms)
+[ RUN      ] AxoneLocalTimingRule.ExactDecayIsConsistentAcrossNativeTickRefinement
+[       OK ] AxoneLocalTimingRule.ExactDecayIsConsistentAcrossNativeTickRefinement (0 ms)
+[ RUN      ] AxoneLocalTimingRule.DeclaredFeedbackLatencyCompensatesTheTeacherPath
+[       OK ] AxoneLocalTimingRule.DeclaredFeedbackLatencyCompensatesTheTeacherPath (0 ms)
+[ RUN      ] AxoneLocalTimingRule.ArrivalOnlyInputDoesNotInventFeedback
+[       OK ] AxoneLocalTimingRule.ArrivalOnlyInputDoesNotInventFeedback (0 ms)
+[ RUN      ] AxoneLocalTimingRule.ZeroLearningRateKeepsObservableTracesWithoutAnEdit
+[       OK ] AxoneLocalTimingRule.ZeroLearningRateKeepsObservableTracesWithoutAnEdit (0 ms)
+[ RUN      ] AxoneLocalTimingRule.InvalidClockAndRepeatedTickLeaveTheTracesUnchanged
+[       OK ] AxoneLocalTimingRule.InvalidClockAndRepeatedTickLeaveTheTracesUnchanged (0 ms)
+[ RUN      ] AxoneLocalTimingRule.VeryLongSilenceDecaysWithoutInfTimesZero
+[       OK ] AxoneLocalTimingRule.VeryLongSilenceDecaysWithoutInfTimesZero (0 ms)
+[ RUN      ] AxoneLocalTimingRule.MultipleArrivalsContributeWithoutSelectingAnOrdinal
+[       OK ] AxoneLocalTimingRule.MultipleArrivalsContributeWithoutSelectingAnOrdinal (0 ms)
+[ RUN      ] AxoneLocalTimingRule.RejectsInvalidParametersAndDynamicsResetTime
+[       OK ] AxoneLocalTimingRule.RejectsInvalidParametersAndDynamicsResetTime (0 ms)
+[----------] 11 tests from AxoneLocalTimingRule (0 ms total)
+
+[----------] 8 tests from AxoneTimeLearner
+[ RUN      ] AxoneTimeLearner.FactoryHasNoPhysicalChildrenAndRejectsMissingBindings
+[       OK ] AxoneTimeLearner.FactoryHasNoPhysicalChildrenAndRejectsMissingBindings (2219 ms)
+[ RUN      ] AxoneTimeLearner.ManagedTerminalAlignmentRequiresFreshVerification
+[       OK ] AxoneTimeLearner.ManagedTerminalAlignmentRequiresFreshVerification (10726 ms)
+[ RUN      ] AxoneTimeLearner.RejectsForeignTerminalConsumer
+[       OK ] AxoneTimeLearner.RejectsForeignTerminalConsumer (69 ms)
+[ RUN      ] AxoneTimeLearner.TerminalDelayLeaseIsExclusiveAndReleasedByCancellation
+[       OK ] AxoneTimeLearner.TerminalDelayLeaseIsExclusiveAndReleasedByCancellation (123 ms)
+[ RUN      ] AxoneTimeLearner.RequiresExternalResetAndRejectsResetInsideObservation
+[       OK ] AxoneTimeLearner.RequiresExternalResetAndRejectsResetInsideObservation (176 ms)
+[ RUN      ] AxoneTimeLearner.RejectsSourceProfileMutationDuringObservation
+[       OK ] AxoneTimeLearner.RejectsSourceProfileMutationDuringObservation (110 ms)
+[ RUN      ] AxoneTimeLearner.PresentationBudgetTerminatesBeforeAnotherPhysicalRun
+[       OK ] AxoneTimeLearner.PresentationBudgetTerminatesBeforeAnotherPhysicalRun (3653 ms)
+[ RUN      ] AxoneTimeLearner.RejectsUnsupportedVersionAndSubTickDelayLimit
+[       OK ] AxoneTimeLearner.RejectsUnsupportedVersionAndSubTickDelayLimit (69 ms)
+[----------] 8 tests from AxoneTimeLearner (17148 ms total)
+
+[----------] 8 tests from AxoneReceiverEdit
+[ RUN      ] AxoneReceiverEdit.SynapseCountEditPreservesSharedSourceOtherReceiverAndFixedReference
+[       OK ] AxoneReceiverEdit.SynapseCountEditPreservesSharedSourceOtherReceiverAndFixedReference (4107 ms)
+[ RUN      ] AxoneReceiverEdit.ResistanceEditUsesActualExternalPortsAndKeepsReference
+[       OK ] AxoneReceiverEdit.ResistanceEditUsesActualExternalPortsAndKeepsReference (131 ms)
+[ RUN      ] AxoneReceiverEdit.RejectsUnsafeResistanceBeforeWritingLiveReceiver
+[       OK ] AxoneReceiverEdit.RejectsUnsafeResistanceBeforeWritingLiveReceiver (120 ms)
+[ RUN      ] AxoneReceiverEdit.LeaseLossAfterApplyRestoresCompleteOldIdentityAndLinks
+[       OK ] AxoneReceiverEdit.LeaseLossAfterApplyRestoresCompleteOldIdentityAndLinks (147 ms)
+[ RUN      ] AxoneReceiverEdit.StaleRevisionAndChangedReferenceAreRejected
+[       OK ] AxoneReceiverEdit.StaleRevisionAndChangedReferenceAreRejected (111 ms)
+[ RUN      ] AxoneReceiverEdit.ForeignSynapseOutputConsumerRejectsBankReplacement
+[       OK ] AxoneReceiverEdit.ForeignSynapseOutputConsumerRejectsBankReplacement (97 ms)
+[ RUN      ] AxoneReceiverEdit.MissingLeaseCheckCannotApplyEvenNoOp
+[       OK ] AxoneReceiverEdit.MissingLeaseCheckCannotApplyEvenNoOp (68 ms)
+[ RUN      ] AxoneReceiverEdit.NoOpDoesNotRebuildPhysicalGraph
+[       OK ] AxoneReceiverEdit.NoOpDoesNotRebuildPhysicalGraph (76 ms)
+[----------] 8 tests from AxoneReceiverEdit (4861 ms total)
+
+[----------] 14 tests from AxoneArborTrainingBindingCheck
+[ RUN      ] AxoneArborTrainingBindingCheck.PreservesOneReceiverAndItsCompleteWaveform
+[       OK ] AxoneArborTrainingBindingCheck.PreservesOneReceiverAndItsCompleteWaveform (10099 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.BindsTheSecondReceiverOnItsActualPrivateTerminals
+[       OK ] AxoneArborTrainingBindingCheck.BindsTheSecondReceiverOnItsActualPrivateTerminals (21186 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.BindsTheFourthReceiverWithoutReinitializingOldRoots
+[       OK ] AxoneArborTrainingBindingCheck.BindsTheFourthReceiverWithoutReinitializingOldRoots (46929 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.BindsTheEighthReceiverWithoutChangingOldWaveforms
+[       OK ] AxoneArborTrainingBindingCheck.BindsTheEighthReceiverWithoutChangingOldWaveforms (112682 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.BindsTheSixteenthReceiverAtTheExistingSourceAndClock
+[       OK ] AxoneArborTrainingBindingCheck.BindsTheSixteenthReceiverAtTheExistingSourceAndClock (309541 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.RejectsTerminalsActuallySharedWithAnotherReceiver
+[       OK ] AxoneArborTrainingBindingCheck.RejectsTerminalsActuallySharedWithAnotherReceiver (154 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.RejectsAnOmittedActualReceiverBeforeAddingAController
+[       OK ] AxoneArborTrainingBindingCheck.RejectsAnOmittedActualReceiverBeforeAddingAController (8288 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.DoesNotResetAnAlreadyRunningPacketToCreateABoundary
+[       OK ] AxoneArborTrainingBindingCheck.DoesNotResetAnAlreadyRunningPacketToCreateABoundary (227 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.RejectsANameCollisionWithoutReplacingTheOldNeuron
+[       OK ] AxoneArborTrainingBindingCheck.RejectsANameCollisionWithoutReplacingTheOldNeuron (110 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.RejectsAnUnknownRecipientWithoutCreatingPhysics
+[       OK ] AxoneArborTrainingBindingCheck.RejectsAnUnknownRecipientWithoutCreatingPhysics (109 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.RejectsDiagnosticVersionAndOutOfRangePhysicalLimits
+[       OK ] AxoneArborTrainingBindingCheck.RejectsDiagnosticVersionAndOutOfRangePhysicalLimits (184 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.DoesNotRewireThePrimaryTreeOutputIntoASectionAlias
+[       OK ] AxoneArborTrainingBindingCheck.DoesNotRewireThePrimaryTreeOutputIntoASectionAlias (146 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.LocalControllerUsesTheSameExistingAuthorityWithoutTrainingOnAttach
+[       OK ] AxoneArborTrainingBindingCheck.LocalControllerUsesTheSameExistingAuthorityWithoutTrainingOnAttach (8391 ms)
+[ RUN      ] AxoneArborTrainingBindingCheck.DetachReleasesTheOriginalDelayAuthorityForTheNextController
+[       OK ] AxoneArborTrainingBindingCheck.DetachReleasesTheOriginalDelayAuthorityForTheNextController (8508 ms)
+[----------] 14 tests from AxoneArborTrainingBindingCheck (526563 ms total)
+
+[----------] 10 tests from AxoneArborManagedSequenceCheck
+[ RUN      ] AxoneArborManagedSequenceCheck.CompletesOneManagedSessionAndKeepsItsActualTree
+[       OK ] AxoneArborManagedSequenceCheck.CompletesOneManagedSessionAndKeepsItsActualTree (22284 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.CompletesTwoManagedSessionsWithoutReplacingOldRecipients
+[       OK ] AxoneArborManagedSequenceCheck.CompletesTwoManagedSessionsWithoutReplacingOldRecipients (79061 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.CompletesFourManagedSessionsAndFreshJointReadout
+[       OK ] AxoneArborManagedSequenceCheck.CompletesFourManagedSessionsAndFreshJointReadout (286966 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.CompletesEightManagedSessionsWithExactPerReceiverCosts
+[       OK ] AxoneArborManagedSequenceCheck.CompletesEightManagedSessionsWithExactPerReceiverCosts (1276255 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.CompletesSixteenManagedSessionsWithOneLiveController
+[       OK ] AxoneArborManagedSequenceCheck.CompletesSixteenManagedSessionsWithOneLiveController (5285742 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.DetachmentRejectsAnOpenWindowWithoutClosingIt
+[       OK ] AxoneArborManagedSequenceCheck.DetachmentRejectsAnOpenWindowWithoutClosingIt (123578 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.MissingResetDoesNotInventAnObservation
+[       OK ] AxoneArborManagedSequenceCheck.MissingResetDoesNotInventAnObservation (14787 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.RejectsDuplicateUnknownAndLocalSessionPlansBeforeMutation
+[       OK ] AxoneArborManagedSequenceCheck.RejectsDuplicateUnknownAndLocalSessionPlansBeforeMutation (18819 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.UnselectedRecipientChangeStopsBeforeAnotherMeasurement
+[       OK ] AxoneArborManagedSequenceCheck.UnselectedRecipientChangeStopsBeforeAnotherMeasurement (10000 ms)
+[ RUN      ] AxoneArborManagedSequenceCheck.ASharedStemChangeCannotBorrowTheOldTerminalRevision
+[       OK ] AxoneArborManagedSequenceCheck.ASharedStemChangeCannotBorrowTheOldTerminalRevision (18425 ms)
+[----------] 10 tests from AxoneArborManagedSequenceCheck (7141957 ms total)
+
+[----------] 13 tests from AxoneArborLocalRetentionCheck
+[ RUN      ] AxoneArborLocalRetentionCheck.OneTeacherDrivenSessionUsesActualFeedback
+[       OK ] AxoneArborLocalRetentionCheck.OneTeacherDrivenSessionUsesActualFeedback (51823 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.TwoRecipientsKeepTheUnselectedParameters
+[       OK ] AxoneArborLocalRetentionCheck.TwoRecipientsKeepTheUnselectedParameters (56300 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.FourRecipientsRunOnePhysicalNetwork
+[       OK ] AxoneArborLocalRetentionCheck.FourRecipientsRunOnePhysicalNetwork (116948 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.EightRecipientsKeepTheirOriginalInputs
+[       OK ] AxoneArborLocalRetentionCheck.EightRecipientsKeepTheirOriginalInputs (266042 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.SixteenRecipientsKeepTheirOriginalIdentities
+[       OK ] AxoneArborLocalRetentionCheck.SixteenRecipientsKeepTheirOriginalIdentities (602650 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.ReceiverFeedbackUsesTheSelectedOutputWithTwoRecipients
+[       OK ] AxoneArborLocalRetentionCheck.ReceiverFeedbackUsesTheSelectedOutputWithTwoRecipients (58339 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.ReceiverFeedbackSupportsSixteenRecipients
+[       OK ] AxoneArborLocalRetentionCheck.ReceiverFeedbackSupportsSixteenRecipients (602283 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.FrozenPlasticityStillMeasuresFiveCompleteWindows
+[       OK ] AxoneArborLocalRetentionCheck.FrozenPlasticityStillMeasuresFiveCompleteWindows (62011 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.OmittedActualRecipientIsRejectedBeforeLocalLearning
+[       OK ] AxoneArborLocalRetentionCheck.OmittedActualRecipientIsRejectedBeforeLocalLearning (9040 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.DuplicateRetainedRecipientsAreRejected
+[       OK ] AxoneArborLocalRetentionCheck.DuplicateRetainedRecipientsAreRejected (9007 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.TheSelectedReceiverCannotBeDeclaredAsRetained
+[       OK ] AxoneArborLocalRetentionCheck.TheSelectedReceiverCannotBeDeclaredAsRetained (9044 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.ChangedOtherThresholdStopsBeforeAnotherPresentation
+[       OK ] AxoneArborLocalRetentionCheck.ChangedOtherThresholdStopsBeforeAnotherPresentation (9466 ms)
+[ RUN      ] AxoneArborLocalRetentionCheck.OtherReceiverMutationDuringAWindowRejectsTheMeasuredRun
+[       OK ] AxoneArborLocalRetentionCheck.OtherReceiverMutationDuringAWindowRejectsTheMeasuredRun (9589 ms)
+[----------] 13 tests from AxoneArborLocalRetentionCheck (1863243 ms total)
+
+[----------] 17 tests from AxoneArborLocalSequenceCheck
+[ RUN      ] AxoneArborLocalSequenceCheck.CompletesOneTeacherSessionAndRemovesItsHelpers
+[       OK ] AxoneArborLocalSequenceCheck.CompletesOneTeacherSessionAndRemovesItsHelpers (31725 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.CompletesTwoTeacherSessionsOnTheOriginalTree
+[       OK ] AxoneArborLocalSequenceCheck.CompletesTwoTeacherSessionsOnTheOriginalTree (106534 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.CompletesFourTeacherSessionsAndFreshJointReadout
+[       OK ] AxoneArborLocalSequenceCheck.CompletesFourTeacherSessionsAndFreshJointReadout (384830 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.CompletesEightTeacherSessionsWithoutLosingOldRecipients
+[       OK ] AxoneArborLocalSequenceCheck.CompletesEightTeacherSessionsWithoutLosingOldRecipients (1415977 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.CompletesSixteenTeacherSessionsWithExactPerReceiverCosts
+[       OK ] AxoneArborLocalSequenceCheck.CompletesSixteenTeacherSessionsWithExactPerReceiverCosts (6153768 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesTwoSequentialSessions
+[       OK ] AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesTwoSequentialSessions (96348 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesSixteenSequentialSessions
+[       OK ] AxoneArborLocalSequenceCheck.SelectedReceiverActivityDrivesSixteenSequentialSessions (5492135 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.FrozenPlasticityStillRequiresAllFreshMeasurements
+[       OK ] AxoneArborLocalSequenceCheck.FrozenPlasticityStillRequiresAllFreshMeasurements (92875 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.ExplicitStopRecordsAnOpenWindowAndKeepsTheOriginalClock
+[       OK ] AxoneArborLocalSequenceCheck.ExplicitStopRecordsAnOpenWindowAndKeepsTheOriginalClock (9230 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.MissingCallerResetDoesNotInventAPresentation
+[       OK ] AxoneArborLocalSequenceCheck.MissingCallerResetDoesNotInventAPresentation (3868 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.InvalidPlansAreRejectedBeforeAnyAttachment
+[       OK ] AxoneArborLocalSequenceCheck.InvalidPlansAreRejectedBeforeAnyAttachment (8188 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.OwnHelperNameCollisionDoesNotReplaceAnyOriginalObject
+[       OK ] AxoneArborLocalSequenceCheck.OwnHelperNameCollisionDoesNotReplaceAnyOriginalObject (3563 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.AnUnselectedReceiverMutationStopsTheSequence
+[       OK ] AxoneArborLocalSequenceCheck.AnUnselectedReceiverMutationStopsTheSequence (8937 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.AReplacedControllerIsNeverDeletedAsIfItWereTheOwnedController
+[       OK ] AxoneArborLocalSequenceCheck.AReplacedControllerIsNeverDeletedAsIfItWereTheOwnedController (3750 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.AnUnchangedCallerPacketCannotMasqueradeAsAnotherDeclaredPattern
+[       OK ] AxoneArborLocalSequenceCheck.AnUnchangedCallerPacketCannotMasqueradeAsAnotherDeclaredPattern (3825 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.OwnFeedbackInputPropertiesUseColonSeparatedIdentityPaths
+[       OK ] AxoneArborLocalSequenceCheck.OwnFeedbackInputPropertiesUseColonSeparatedIdentityPaths (3837 ms)
+[ RUN      ] AxoneArborLocalSequenceCheck.ATemporaryOutputCannotDisappearWhileDrivingAnOriginalSynapse
+[       OK ] AxoneArborLocalSequenceCheck.ATemporaryOutputCannotDisappearWhileDrivingAnOriginalSynapse (3846 ms)
+[----------] 17 tests from AxoneArborLocalSequenceCheck (13823341 ms total)
+
+[----------] 15 tests from AxoneArborTrainingCohortCheck
+[ RUN      ] AxoneArborTrainingCohortCheck.OwnsOneControllerWithoutReplacingTheArbor
+[       OK ] AxoneArborTrainingCohortCheck.OwnsOneControllerWithoutReplacingTheArbor (10533 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.OwnsTwoIndependentTerminalAuthorities
+[       OK ] AxoneArborTrainingCohortCheck.OwnsTwoIndependentTerminalAuthorities (22133 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.OwnsFourControllersAndPreservesTheFullPacket
+[       OK ] AxoneArborTrainingCohortCheck.OwnsFourControllersAndPreservesTheFullPacket (50287 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.OwnsEightControllersAndRetainsEveryReceiver
+[       OK ] AxoneArborTrainingCohortCheck.OwnsEightControllersAndRetainsEveryReceiver (124125 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.OwnsSixteenControllersAtTheOriginalSourceAndClock
+[       OK ] AxoneArborTrainingCohortCheck.OwnsSixteenControllersAtTheOriginalSourceAndClock (358663 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion
+unknown file: error: C++ exception with description "axone_probe_fixture_output" thrown in the test body.
+
+[  FAILED  ] AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion (10430 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.RejectsSharedTerminalsWithoutAcquiringAnyAuthority
+[       OK ] AxoneArborTrainingCohortCheck.RejectsSharedTerminalsWithoutAcquiringAnyAuthority (218 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.RejectsAnOmittedActualReceiverBeforeAddingControllers
+[       OK ] AxoneArborTrainingCohortCheck.RejectsAnOmittedActualReceiverBeforeAddingControllers (10544 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.RollsBackEarlierInsertionsWhenALaterControllerFails
+[       OK ] AxoneArborTrainingCohortCheck.RollsBackEarlierInsertionsWhenALaterControllerFails (10555 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.RefusesWholeDetachmentWhileOneWindowIsOpen
+[       OK ] AxoneArborTrainingCohortCheck.RefusesWholeDetachmentWhileOneWindowIsOpen (20637 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.ExplicitCancellationPreservesPartialSessionReportsAndClock
+[       OK ] AxoneArborTrainingCohortCheck.ExplicitCancellationPreservesPartialSessionReportsAndClock (12170 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.ForeignRootMembershipDoesNotAuthorizeItsDeletion
+[       OK ] AxoneArborTrainingCohortCheck.ForeignRootMembershipDoesNotAuthorizeItsDeletion (9543 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.RemovedControllerCannotBeFollowedThroughAStalePointer
+[       OK ] AxoneArborTrainingCohortCheck.RemovedControllerCannotBeFollowedThroughAStalePointer (9667 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.ExistingSingleAttachmentDoesNotGainAPassiveRosterBypass
+[       OK ] AxoneArborTrainingCohortCheck.ExistingSingleAttachmentDoesNotGainAPassiveRosterBypass (10098 ms)
+[ RUN      ] AxoneArborTrainingCohortCheck.LocalControllersRemainUntrainedUntilExplicitFeedbackAndSessions
+[       OK ] AxoneArborTrainingCohortCheck.LocalControllersRemainUntrainedUntilExplicitFeedbackAndSessions (11875 ms)
+[----------] 15 tests from AxoneArborTrainingCohortCheck (671488 ms total)
+
+[----------] 23 tests from AxoneArborFeedbackCohortCheck
+[ RUN      ] AxoneArborFeedbackCohortCheck.OwnsOneTeacherRosterWithoutChangingOriginalWaveforms
+[       OK ] AxoneArborFeedbackCohortCheck.OwnsOneTeacherRosterWithoutChangingOriginalWaveforms (21049 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.OwnsTwoTeacherRostersBeforeAllControllers
+[       OK ] AxoneArborFeedbackCohortCheck.OwnsTwoTeacherRostersBeforeAllControllers (43135 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.OwnsFourTeacherRostersAndRetainsEveryReceiver
+[       OK ] AxoneArborFeedbackCohortCheck.OwnsFourTeacherRostersAndRetainsEveryReceiver (92011 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.OwnsEightTeacherRostersOnTheOriginalTree
+[       OK ] AxoneArborFeedbackCohortCheck.OwnsEightTeacherRostersOnTheOriginalTree (211853 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.OwnsSixteenTeacherRostersWithOneWholePacketSource
+[       OK ] AxoneArborFeedbackCohortCheck.OwnsSixteenTeacherRostersWithOneWholePacketSource (569046 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.TwoReceiverFeedbackRostersUseTheirOwnPhysicalOutputs
+[       OK ] AxoneArborFeedbackCohortCheck.TwoReceiverFeedbackRostersUseTheirOwnPhysicalOutputs (41299 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.SixteenReceiverFeedbackRostersPreserveTheFullArbor
+[       OK ] AxoneArborFeedbackCohortCheck.SixteenReceiverFeedbackRostersPreserveTheFullArbor (559237 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.BothTeacherSessionsStartAndTheFirstWindowReadsDeliveredFeedback
+[       OK ] AxoneArborFeedbackCohortCheck.BothTeacherSessionsStartAndTheFirstWindowReadsDeliveredFeedback (17447 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.BothReceiverSessionsStartAndReadActualSelectedReceiverActivity
+[       OK ] AxoneArborFeedbackCohortCheck.BothReceiverSessionsStartAndReadActualSelectedReceiverActivity (16931 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.DuplicateHelperPrefixesFailBeforeAnyInsertion
+[       OK ] AxoneArborFeedbackCohortCheck.DuplicateHelperPrefixesFailBeforeAnyInsertion (8290 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.InvalidFeedbackTargetCountAndDelayFailBeforeInsertion
+[       OK ] AxoneArborFeedbackCohortCheck.InvalidFeedbackTargetCountAndDelayFailBeforeInsertion (8404 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.AnAdmissionCannotAuthorizeAnotherController
+[       OK ] AxoneArborFeedbackCohortCheck.AnAdmissionCannotAuthorizeAnotherController (9022 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.LegacyBindingsDoNotGainAParticipantWhitelistBypass
+[       OK ] AxoneArborFeedbackCohortCheck.LegacyBindingsDoNotGainAParticipantWhitelistBypass (9064 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.DetachedAdmissionsExpireBeforeDereferencingRemovedControllers
+[       OK ] AxoneArborFeedbackCohortCheck.DetachedAdmissionsExpireBeforeDereferencingRemovedControllers (8988 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.ReboundFeedbackRoutesInvalidateTheRealRoster
+[       OK ] AxoneArborFeedbackCohortCheck.ReboundFeedbackRoutesInvalidateTheRealRoster (8700 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.ChangedTeacherProfilesCannotBeNormalizedAway
+[       OK ] AxoneArborFeedbackCohortCheck.ChangedTeacherProfilesCannotBeNormalizedAway (8727 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.RemovedHelpersAreRejectedBeforeFollowingTheirOldPointers
+[       OK ] AxoneArborFeedbackCohortCheck.RemovedHelpersAreRejectedBeforeFollowingTheirOldPointers (8826 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.ForeignRootMembershipIsRetainedAndRequiresRecovery
+[       OK ] AxoneArborFeedbackCohortCheck.ForeignRootMembershipIsRetainedAndRequiresRecovery (8762 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.NestedSchedulerChangesAreRejectedWithUnchangedObjectIdentities
+[       OK ] AxoneArborFeedbackCohortCheck.NestedSchedulerChangesAreRejectedWithUnchangedObjectIdentities (8761 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.ExplicitInterruptionPreservesTheActualPartialLocalWindow
+[       OK ] AxoneArborFeedbackCohortCheck.ExplicitInterruptionPreservesTheActualPartialLocalWindow (9891 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.WholeDetachmentRefusesAnOpenLocalWindow
+[       OK ] AxoneArborFeedbackCohortCheck.WholeDetachmentRefusesAnOpenLocalWindow (17216 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.AdmissionDoesNotAuthorizeAForeignPrivateDelayRevision
+[       OK ] AxoneArborFeedbackCohortCheck.AdmissionDoesNotAuthorizeAForeignPrivateDelayRevision (9482 ms)
+[ RUN      ] AxoneArborFeedbackCohortCheck.TheActualRouteOrderCannotBeSubstitutedInBindings
+[       OK ] AxoneArborFeedbackCohortCheck.TheActualRouteOrderCannotBeSubstitutedInBindings (11173 ms)
+[----------] 23 tests from AxoneArborFeedbackCohortCheck (1707328 ms total)
+
+[----------] 2 tests from AxonePrivateMutationLocalCheck
+[ RUN      ] AxonePrivateMutationLocalCheck.ActualTeacherDrivenDelayUpdatesIssueReceiptsWithoutResettingHistory
+[       OK ] AxonePrivateMutationLocalCheck.ActualTeacherDrivenDelayUpdatesIssueReceiptsWithoutResettingHistory (23998 ms)
+[ RUN      ] AxonePrivateMutationLocalCheck.FrozenPlasticityDoesNotIssueAnEditReceipt
+[       OK ] AxonePrivateMutationLocalCheck.FrozenPlasticityDoesNotIssueAnEditReceipt (23538 ms)
+[----------] 2 tests from AxonePrivateMutationLocalCheck (47536 ms total)
+
+[----------] 12 tests from AxonePrivatePeerContinuationCheck
+[ RUN      ] AxonePrivatePeerContinuationCheck.RequiresBothOriginalReferenceCapturesBeforeAnyPrivateStep
+[       OK ] AxonePrivatePeerContinuationCheck.RequiresBothOriginalReferenceCapturesBeforeAnyPrivateStep (49738 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.AlternatingTeacherStepsKeepHistoriesBudgetsAndFractionalDelays
+[       OK ] AxonePrivatePeerContinuationCheck.AlternatingTeacherStepsKeepHistoriesBudgetsAndFractionalDelays (124490 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.ActualReceiverFeedbackNeedsNoTeacherToResumeAPausedPeer
+[       OK ] AxonePrivatePeerContinuationCheck.ActualReceiverFeedbackNeedsNoTeacherToResumeAPausedPeer (56521 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.ManagedNsRoundsRetainTheOriginalReferencesAndSearchBudget
+[       OK ] AxonePrivatePeerContinuationCheck.ManagedNsRoundsRetainTheOriginalReferencesAndSearchBudget (100641 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.ManagedRsRoundsRetainTheOriginalReferencesAndSearchBudget
+[       OK ] AxonePrivatePeerContinuationCheck.ManagedRsRoundsRetainTheOriginalReferencesAndSearchBudget (100730 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver
+C:\Projects\nmsdk-axone-sdks\ce7def2e\Tests\Integration\Libraries\../Support/AxonePrivatePeerContinuationChecks.inc(75): error: Value of: bank
+  Actual: false
+Expected: true
+
+[  FAILED  ] AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver (80300 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver
+C:\Projects\nmsdk-axone-sdks\ce7def2e\Tests\Integration\Libraries\../Support/AxonePrivatePeerContinuationChecks.inc(75): error: Value of: bank
+  Actual: false
+Expected: true
+
+[  FAILED  ] AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver (80196 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.AForeignSourceChangeCannotIssueAPeerWitness
+[       OK ] AxonePrivatePeerContinuationCheck.AForeignSourceChangeCannotIssueAPeerWitness (49510 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.AForeignPrivateTerminalEditCannotBeRebasedAsTheActorsWrite
+[       OK ] AxonePrivatePeerContinuationCheck.AForeignPrivateTerminalEditCannotBeRebasedAsTheActorsWrite (49474 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.AnOpenWindowRefusesSealingWithoutStoppingThePresentation
+[       OK ] AxonePrivatePeerContinuationCheck.AnOpenWindowRefusesSealingWithoutStoppingThePresentation (49350 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.AFinalVerificationPassRemainsUnsplitAtTheSafeBoundary
+[       OK ] AxonePrivatePeerContinuationCheck.AFinalVerificationPassRemainsUnsplitAtTheSafeBoundary (65065 ms)
+[ RUN      ] AxonePrivatePeerContinuationCheck.CancellationKeepsTheActualPrivatePhysicsAndClosesOwnedSessions
+[       OK ] AxonePrivatePeerContinuationCheck.CancellationKeepsTheActualPrivatePhysicsAndClosesOwnedSessions (49474 ms)
+[----------] 12 tests from AxonePrivatePeerContinuationCheck (855496 ms total)
+
+[----------] 10 tests from AxoneNativeProbeCheck
+[ RUN      ] AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits
+[       OK ] AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits (3793 ms)
+[ RUN      ] AxoneNativeProbeCheck.FreshPhysicalVerificationRejectsUnsynchronizedSelectedResponses
+[       OK ] AxoneNativeProbeCheck.FreshPhysicalVerificationRejectsUnsynchronizedSelectedResponses (14998 ms)
+[ RUN      ] AxoneNativeProbeCheck.RejectsReceiverBankConnectedToUpstreamSource
+[       OK ] AxoneNativeProbeCheck.RejectsReceiverBankConnectedToUpstreamSource (92 ms)
+[ RUN      ] AxoneNativeProbeCheck.DetectsDatasetPatternMutationDuringTrial
+[       OK ] AxoneNativeProbeCheck.DetectsDatasetPatternMutationDuringTrial (155 ms)
+[ RUN      ] AxoneNativeProbeCheck.DetectsActualTreeParameterMutationDuringTrial
+[       OK ] AxoneNativeProbeCheck.DetectsActualTreeParameterMutationDuringTrial (149 ms)
+[ RUN      ] AxoneNativeProbeCheck.DetectsRootResetInsideAnArmedTrial
+[       OK ] AxoneNativeProbeCheck.DetectsRootResetInsideAnArmedTrial (127 ms)
+[ RUN      ] AxoneNativeProbeCheck.DuplicateAndSkippedSamplesCannotBecomeCompleteObservations
+[       OK ] AxoneNativeProbeCheck.DuplicateAndSkippedSamplesCannotBecomeCompleteObservations (242 ms)
+[ RUN      ] AxoneNativeProbeCheck.RejectsWrongProtocolAndReusedTrialBeforeObservation
+[       OK ] AxoneNativeProbeCheck.RejectsWrongProtocolAndReusedTrialBeforeObservation (137 ms)
+[ RUN      ] AxoneNativeProbeCheck.IncompleteWindowAndSinkFailureCannotEstablishReference
+[       OK ] AxoneNativeProbeCheck.IncompleteWindowAndSinkFailureCannotEstablishReference (236 ms)
+[ RUN      ] AxoneNativeProbeCheck.ReportsSharedChannelIntegrationBoundsForBothPilotCapacities
+[       OK ] AxoneNativeProbeCheck.ReportsSharedChannelIntegrationBoundsForBothPilotCapacities (81 ms)
+[----------] 10 tests from AxoneNativeProbeCheck (20015 ms total)
+
+[----------] 8 tests from AxoneManagedTrainingCheck
+[ RUN      ] AxoneManagedTrainingCheck.CompleteAttemptKeepsFullPacketsAndSeparatesFreshVerification
+[       OK ] AxoneManagedTrainingCheck.CompleteAttemptKeepsFullPacketsAndSeparatesFreshVerification (24901 ms)
+[ RUN      ] AxoneManagedTrainingCheck.MinimumBudgetPreservesCompleteFreshNegativePassWithoutEditing
+[       OK ] AxoneManagedTrainingCheck.MinimumBudgetPreservesCompleteFreshNegativePassWithoutEditing (16632 ms)
+[ RUN      ] AxoneManagedTrainingCheck.AlreadyAlignedEngineeringGraphNeedsFreshPassAndLosesCertificateAfterMutation
+[       OK ] AxoneManagedTrainingCheck.AlreadyAlignedEngineeringGraphNeedsFreshPassAndLosesCertificateAfterMutation (15675 ms)
+[ RUN      ] AxoneManagedTrainingCheck.PatternMutationStopsPhysicalObservationAndCannotCreateCertificate
+[       OK ] AxoneManagedTrainingCheck.PatternMutationStopsPhysicalObservationAndCannotCreateCertificate (352 ms)
+[ RUN      ] AxoneManagedTrainingCheck.ExistingPrivateDelayAuthorityRejectsSecondManagedController
+[       OK ] AxoneManagedTrainingCheck.ExistingPrivateDelayAuthorityRejectsSecondManagedController (240 ms)
+[ RUN      ] AxoneManagedTrainingCheck.CancellationReleasesAuthorityAndRetainsNetworkOwnedPhysics
+[       OK ] AxoneManagedTrainingCheck.CancellationReleasesAuthorityAndRetainsNetworkOwnedPhysics (263 ms)
+[ RUN      ] AxoneManagedTrainingCheck.CoordinatorMustResetBeforeEveryArmedPresentation
+[       OK ] AxoneManagedTrainingCheck.CoordinatorMustResetBeforeEveryArmedPresentation (503 ms)
+[ RUN      ] AxoneManagedTrainingCheck.ResistanceSearchRetainsOneSynapseAndFixedReference
+[       OK ] AxoneManagedTrainingCheck.ResistanceSearchRetainsOneSynapseAndFixedReference (23397 ms)
+[----------] 8 tests from AxoneManagedTrainingCheck (81968 ms total)
+
+[----------] 8 tests from AxonePrivateMutationManagedCheck
+[ RUN      ] AxonePrivateMutationManagedCheck.RealNsDelayEditsHaveContiguousImmutableReceipts
+[       OK ] AxonePrivateMutationManagedCheck.RealNsDelayEditsHaveContiguousImmutableReceipts (23625 ms)
+[ RUN      ] AxonePrivateMutationManagedCheck.RealRsDelayEditsPreserveTheReceivingReference
+[       OK ] AxonePrivateMutationManagedCheck.RealRsDelayEditsPreserveTheReceivingReference (23389 ms)
+[ RUN      ] AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain
+C:\Projects\nmsdk-axone-sdks\ce7def2e\Tests\Integration\Libraries\../Support/AxonePrivateMutationManagedChecks.inc(25): error: Value of: banks
+  Actual: false
+Expected: true
+
+[  FAILED  ] AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain (23633 ms)
+[ RUN      ] AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain
+C:\Projects\nmsdk-axone-sdks\ce7def2e\Tests\Integration\Libraries\../Support/AxonePrivateMutationManagedChecks.inc(25): error: Value of: banks
+  Actual: false
+Expected: true
+
+[  FAILED  ] AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain (23422 ms)
+[ RUN      ] AxonePrivateMutationManagedCheck.AForeignParameterEditDoesNotCreateATrustedReceipt
+[       OK ] AxonePrivateMutationManagedCheck.AForeignParameterEditDoesNotCreateATrustedReceipt (183 ms)
+[ RUN      ] AxonePrivateMutationManagedCheck.ExplicitCancellationRetainsAlreadyCommittedHistory
+[       OK ] AxonePrivateMutationManagedCheck.ExplicitCancellationRetainsAlreadyCommittedHistory (15775 ms)
+[ RUN      ] AxonePrivateMutationManagedCheck.ANewExplicitSessionDoesNotReuseTheOldSessionSerial
+[       OK ] AxonePrivateMutationManagedCheck.ANewExplicitSessionDoesNotReuseTheOldSessionSerial (39487 ms)
+[ RUN      ] AxonePrivateMutationManagedCheck.EditingAReportCopyCannotAuthorizeOrChangeTheLiveReceipt
+[       OK ] AxonePrivateMutationManagedCheck.EditingAReportCopyCannotAuthorizeOrChangeTheLiveReceipt (23468 ms)
+[----------] 8 tests from AxonePrivateMutationManagedCheck (172987 ms total)
+
+[----------] 16 tests from AxoneLocalPhysicalCheck
+[ RUN      ] AxoneLocalPhysicalCheck.PhysicalTeacherUpdatesOnlyThePrivateNonreferenceDelay
+[       OK ] AxoneLocalPhysicalCheck.PhysicalTeacherUpdatesOnlyThePrivateNonreferenceDelay (20522 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.FrozenPlasticityRetainsPhysicalDelaysDespiteMeasuredLocalProposals
+[       OK ] AxoneLocalPhysicalCheck.FrozenPlasticityRetainsPhysicalDelaysDespiteMeasuredLocalProposals (20150 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.ReceiverActivityModeKeepsSilenceWithoutInventingATeacher
+[       OK ] AxoneLocalPhysicalCheck.ReceiverActivityModeKeepsSilenceWithoutInventingATeacher (19816 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.IdenticalPlasticPathsRemainIdenticalWithACommonDeliveredTeacher
+[       OK ] AxoneLocalPhysicalCheck.IdenticalPlasticPathsRemainIdenticalWithACommonDeliveredTeacher (45770 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.ChangedFeedbackRouteDuringAWindowInvalidatesTheLocalObservation
+[       OK ] AxoneLocalPhysicalCheck.ChangedFeedbackRouteDuringAWindowInvalidatesTheLocalObservation (352 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.CoordinatorMustResetActualFeedbackNodesBeforeEachPresentation
+[       OK ] AxoneLocalPhysicalCheck.CoordinatorMustResetActualFeedbackNodesBeforeEachPresentation (270 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry
+[       OK ] AxoneLocalPhysicalCheck.LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry (194 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.FrozenManuallyAlignedControlNeedsItsOwnFreshFinalVerification
+[       OK ] AxoneLocalPhysicalCheck.FrozenManuallyAlignedControlNeedsItsOwnFreshFinalVerification (20469 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.FullReferenceTeacherIdentityTrace
+[       OK ] AxoneLocalPhysicalCheck.FullReferenceTeacherIdentityTrace (27394 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.RevisionObserverTeacherIdentityTrace
+[       OK ] AxoneLocalPhysicalCheck.RevisionObserverTeacherIdentityTrace (24407 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.FullReferenceActivityIdentityTrace
+[       OK ] AxoneLocalPhysicalCheck.FullReferenceActivityIdentityTrace (24864 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.RevisionObserverActivityIdentityTrace
+[       OK ] AxoneLocalPhysicalCheck.RevisionObserverActivityIdentityTrace (23822 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.ChangedTeacherDatasetDelayIsRejectedByRevisionObservers
+[       OK ] AxoneLocalPhysicalCheck.ChangedTeacherDatasetDelayIsRejectedByRevisionObservers (346 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.ChangedTeacherPulseWidthIsRejectedByRevisionObservers
+[       OK ] AxoneLocalPhysicalCheck.ChangedTeacherPulseWidthIsRejectedByRevisionObservers (349 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.ReboundFeedbackInputIsRejectedByRevisionObservers
+[       OK ] AxoneLocalPhysicalCheck.ReboundFeedbackInputIsRejectedByRevisionObservers (348 ms)
+[ RUN      ] AxoneLocalPhysicalCheck.NormalizedTeacherFrequencyStillRequiresActualOneShotState
+[       OK ] AxoneLocalPhysicalCheck.NormalizedTeacherFrequencyStillRequiresActualOneShotState (4166 ms)
+[----------] 16 tests from AxoneLocalPhysicalCheck (233247 ms total)
+
+[----------] Global test environment tear-down
+[==========] 175 tests from 15 test suites ran. (27168207 ms total)
+[  PASSED  ] 170 tests.
+[  FAILED  ] 5 tests, listed below:
+[  FAILED  ] AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion
+[  FAILED  ] AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver
+[  FAILED  ] AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver
+[  FAILED  ] AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain
+[  FAILED  ] AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain
+
+ 5 FAILED TESTS

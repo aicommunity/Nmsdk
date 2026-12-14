@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_retained_native_resume485_source",
+  "schema_version": 1,
+  "root_commit": "440ca6077010bbbe1132982754bc41671a0eb37c",
+  "bin_commit": "7936d2b1aaa4bcdfa9d8c894f131b3ce6b618a4c",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-retained-native-resume485-v1.json",
+  "files": [
+    {
+      "name": "continue-historical-native485.py",
+      "sha256": "3274cb5f0afb695a5b603a7ff65f41b30b144fddf8ba7cc99969284f23f54dc6",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-resume485/continue-historical-native485.py",
+      "bytes": 16712
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 43502,
+      "sha256": "70c4250408062fb80b873c6d770b7596f2de43dd8b6b5d7189f1c6f75a345c19",
+      "finite_named_files": 2,
+      "descendant_trees": 5,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20801,
+      "sha256": "6402cc0c6497599d265404a1222bebe7f95f291502b9de279401c86e467fc92a",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "3274cb5f0afb695a5b603a7ff65f41b30b144fddf8ba7cc99969284f23f54dc6",
+    "path": "C:\\Projects\\nmsdk-axone-control\\continue-historical-native485.py",
+    "bytes": 16712
+  }
+}

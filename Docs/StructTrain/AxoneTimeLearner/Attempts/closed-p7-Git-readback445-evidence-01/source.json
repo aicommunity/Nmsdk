@@ -1,0 +1,77 @@
+{
+  "kind": "axone_closed436_config_Git_readback445_source",
+  "schema_version": 1,
+  "root_commit": "d5d07675dbfc2a627bc7f390c574e652dad2cca9",
+  "bin_commit": "0be62d89885d81d43fc742d0761e8d3823e3f4c8",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-config445/verify-published-configs445.py",
+  "entry_record": {
+    "bytes": 9646,
+    "sha256": "7837f95ac7ba7484c72e4ec102f5005c54c2d8b6dca940ecb2a06d84cea38037"
+  },
+  "files": [
+    {
+      "name": "verify-published-configs445.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-config445/verify-published-configs445.py",
+      "bytes": 9646,
+      "sha256": "7837f95ac7ba7484c72e4ec102f5005c54c2d8b6dca940ecb2a06d84cea38037"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324",
+      "source_commit": "112ae76f7060d37495817857adb3788f85b68e6f"
+    }
+  ],
+  "packs": [
+    {
+      "name": "current-root.pack",
+      "repository_path": "",
+      "bytes": 5867661,
+      "sha256": "86b386b2af85e45968faa1347ea383e92e136930cb0173def20477af0964cb84",
+      "finite_named_files": 2326,
+      "descendant_trees": 206,
+      "objects": 2533,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualified394-root.pack",
+      "repository_path": "",
+      "bytes": 35568,
+      "sha256": "e1a84b88320f8cae77f4d88b056797ed447631e8cb24416fb96a887c223a3192",
+      "finite_named_files": 1,
+      "descendant_trees": 3,
+      "objects": 6,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "current-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 12130006,
+      "sha256": "8f4085ada4eba4553d570d46b8f240e1e2ba6e6a7818f8dc6a1517479f4a83f3",
+      "finite_named_files": 35643,
+      "descendant_trees": 26,
+      "objects": 35671,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-closed436-Git-readback-v1.json",
+  "policy_record": {
+    "bytes": 817,
+    "sha256": "f6e68d41583bc92a92b70c4777ed3451c94600e1670adc43fdab671476f6a134"
+  },
+  "packet_verification": {
+    "name": "isolated-packet-verification.json",
+    "sha256": "3261dbae824a3078477231f070af71ae4f1d4684f961141775f30d839266aaf5",
+    "bytes": 1557
+  }
+}

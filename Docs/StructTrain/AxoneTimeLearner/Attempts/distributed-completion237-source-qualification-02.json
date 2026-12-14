@@ -1,0 +1,142 @@
+{
+  "kind": "axone_distributed_main_completion_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "original_failed_metadata_qualification_preserved": "C:\\Projects\\nmsdk-axone-control\\distributed-completion237-source-qualification-01\\result.json",
+  "test_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-13c22611-f755-481e-ba53-567205fbbf18",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409828773040084",
+      "exit_filetime": "134409828804360307",
+      "kernel_time_100ns": "1406250",
+      "user_time_100ns": "2968750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 3.2401110000209883
+  },
+  "actual_retained_prefix_metadata": [
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b128",
+      "original_windows": 229,
+      "missing_windows": 54,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b2048",
+      "original_windows": 233,
+      "missing_windows": 50,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b512",
+      "original_windows": 230,
+      "missing_windows": 53,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "original_windows": 230,
+      "missing_windows": 53,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "original_windows": 225,
+      "missing_windows": 58,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "original_windows": 223,
+      "missing_windows": 60,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "original_windows": 229,
+      "missing_windows": 54,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "original_windows": 228,
+      "missing_windows": 55,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "original_windows": 228,
+      "missing_windows": 55,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "original_windows": 228,
+      "missing_windows": 55,
+      "original_native_execution_verified": false,
+      "full_p6_accepted": false
+    }
+  ],
+  "negative_cli_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-83592c30-b616-4283-b4c2-805be41c4106",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409828814772566",
+      "exit_filetime": "134409828833616726",
+      "kernel_time_100ns": "781250",
+      "user_time_100ns": "1718750"
+    },
+    "job_pids_after_main_signal": [
+      14164
+    ],
+    "descendants_at_main_exit": [
+      14164
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 2.025833799969405
+  },
+  "tests_passed": 13,
+  "producer_source_commit": "64220089fea07b1b5267cf781de04f4731c22bd1",
+  "bin_commit": "4701f12e9da3c5de8bbcf1d9bdb3f31be0ce6563",
+  "actual_prefixes": 10,
+  "actual_original_windows": 2283,
+  "declared_missing_windows": 547,
+  "actual_full_p6_catalog_accepted": false,
+  "incomplete_live_matrix_rejected_before_output_and_allocation": true,
+  "compiled_source_unchanged": true
+}

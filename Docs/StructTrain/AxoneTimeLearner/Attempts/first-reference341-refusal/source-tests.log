@@ -1,0 +1,49 @@
+test_a_partial_partition_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_a_partial_partition_is_rejected) ... ok
+test_all_previous_gate_counts_are_retained (first_reference341_source_checks.FirstReferenceRuntimeContract.test_all_previous_gate_counts_are_retained) ... ok
+test_changed_build_limits_are_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_changed_build_limits_are_rejected) ... ok
+test_different_gain_configuration_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_different_gain_configuration_is_rejected) ... ok
+test_exact_recovery340_keeps_auxiliary_exits_unknown (first_reference341_source_checks.FirstReferenceRuntimeContract.test_exact_recovery340_keeps_auxiliary_exits_unknown) ... ok
+test_exact_seven_first_references (first_reference341_source_checks.FirstReferenceRuntimeContract.test_exact_seven_first_references) ... ERROR
+test_first_reference_cannot_be_promoted_to_full_training (first_reference341_source_checks.FirstReferenceRuntimeContract.test_first_reference_cannot_be_promoted_to_full_training) ... ok
+test_forced_build_cannot_be_promoted (first_reference341_source_checks.FirstReferenceRuntimeContract.test_forced_build_cannot_be_promoted) ... ok
+test_forced_recovery_job_cannot_admit_runtime (first_reference341_source_checks.FirstReferenceRuntimeContract.test_forced_recovery_job_cannot_admit_runtime) ... ok
+test_invalid_metadata_digest_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_invalid_metadata_digest_is_rejected) ... ok
+test_live_build_cannot_admit_runtime (first_reference341_source_checks.FirstReferenceRuntimeContract.test_live_build_cannot_admit_runtime) ... ok
+test_memory_limit_is_frozen (first_reference341_source_checks.FirstReferenceRuntimeContract.test_memory_limit_is_frozen) ... ok
+test_metadata_helper_cannot_be_omitted (first_reference341_source_checks.FirstReferenceRuntimeContract.test_metadata_helper_cannot_be_omitted) ... ok
+test_missing_native_gain_condition_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_missing_native_gain_condition_is_rejected) ... ok
+test_model_units_cannot_be_relabelled_as_calibrated_volts (first_reference341_source_checks.FirstReferenceRuntimeContract.test_model_units_cannot_be_relabelled_as_calibrated_volts) ... ok
+test_native_negative_verdict_cannot_be_discarded (first_reference341_source_checks.FirstReferenceRuntimeContract.test_native_negative_verdict_cannot_be_discarded) ... ok
+test_new_kind_requires_runtime_helper_in_gate (first_reference341_source_checks.FirstReferenceRuntimeContract.test_new_kind_requires_runtime_helper_in_gate) ... ok
+test_old_344_linked_build_is_insufficient (first_reference341_source_checks.FirstReferenceRuntimeContract.test_old_344_linked_build_is_insufficient) ... ok
+test_omitted_translation_unit_include_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_omitted_translation_unit_include_is_rejected) ... ok
+test_one_condition_cannot_bypass_whole_series_admission (first_reference341_source_checks.FirstReferenceRuntimeContract.test_one_condition_cannot_bypass_whole_series_admission) ... ok
+test_original_native13_cannot_supply_new_compiled_source (first_reference341_source_checks.FirstReferenceRuntimeContract.test_original_native13_cannot_supply_new_compiled_source) ... ok
+test_recovery_cannot_be_promoted_to_scientific_execution (first_reference341_source_checks.FirstReferenceRuntimeContract.test_recovery_cannot_be_promoted_to_scientific_execution) ... ok
+test_recovery_cannot_invent_individual_auxiliary_exits (first_reference341_source_checks.FirstReferenceRuntimeContract.test_recovery_cannot_invent_individual_auxiliary_exits) ... ok
+test_recovery_cannot_promote_the_original_owner (first_reference341_source_checks.FirstReferenceRuntimeContract.test_recovery_cannot_promote_the_original_owner) ... ok
+test_recovery_from_the_old_compiled_source_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_recovery_from_the_old_compiled_source_is_rejected) ... ok
+test_recovery_with_zero_fault_tests_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_recovery_with_zero_fault_tests_is_rejected) ... ok
+test_retained_gain2_cannot_be_inserted_as_an_eighth_native (first_reference341_source_checks.FirstReferenceRuntimeContract.test_retained_gain2_cannot_be_inserted_as_an_eighth_native) ... ok
+test_reused_pid_of_old_syntax_job_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_reused_pid_of_old_syntax_job_is_rejected) ... ok
+test_text_EOLs_do_not_change_source_recipe (first_reference341_source_checks.FirstReferenceRuntimeContract.test_text_EOLs_do_not_change_source_recipe) ... ok
+test_unfinished_recovery_owner_is_rejected (first_reference341_source_checks.FirstReferenceRuntimeContract.test_unfinished_recovery_owner_is_rejected) ... ok
+test_wall_limit_is_frozen (first_reference341_source_checks.FirstReferenceRuntimeContract.test_wall_limit_is_frozen) ... ok
+
+======================================================================
+ERROR: test_exact_seven_first_references (first_reference341_source_checks.FirstReferenceRuntimeContract.test_exact_seven_first_references)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\first-reference341-source-01\tools\test_feedback_first_reference_runtime_contract.py", line 44, in test_exact_seven_first_references
+    selected = self.gate.declared_tests(self.value,'','all')
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\first-reference341-source-01\tools\Run-Server15NativeGate.py", line 173, in declared_tests
+    require(recipe.get("schema_version") == 1 and partition == "all", "invalid_observation_contract")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\first-reference341-source-01\tools\Run-Server15NativeGate.py", line 117, in require
+    raise RuntimeError(reason)
+RuntimeError: invalid_observation_contract
+
+----------------------------------------------------------------------
+Ran 31 tests in 10.738s
+
+FAILED (errors=1)

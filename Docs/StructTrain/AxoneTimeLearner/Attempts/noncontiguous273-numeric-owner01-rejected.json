@@ -1,0 +1,58 @@
+{
+  "kind": "axone_g06_retained_noncontiguous_numeric_owner",
+  "complete": false,
+  "finished": true,
+  "models_executed": false,
+  "Native_repeated": false,
+  "ordinals": [
+    62
+  ],
+  "readings": [
+    {
+      "ordinal": 62,
+      "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-g06-noncontiguous273-062-01",
+      "ticket_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\main-g06-noncontiguous273-062-01.json",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-46293e17-1e3c-43c1-bbff-f2bb50b9c173",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410473063183345",
+          "exit_filetime": "134410475040307858",
+          "kernel_time_100ns": "59843750",
+          "user_time_100ns": "1197656250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 197.94660799996927
+      },
+      "capacity_commit": {
+        "reserved_bytes": 82543902720,
+        "committed_bytes": 15024499183,
+        "capacity_bytes": 1500000000000,
+        "exceeded_reservation": false,
+        "over_capacity": false,
+        "native_execution_attested": false
+      },
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-noncontiguous273-062-01\\pointer.archive.json",
+        "bytes": 805,
+        "sha256": "e00b2b6054df9605a5512e5a5160e878d12473fe2e6f30f0c6aa17e29f1fc579"
+      },
+      "analysis_complete": false
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\noncontiguous273-source-qualification-01\\source\\audit-g06-noncontiguous273.py\", line 191, in main\n    assert natural(job)and result['analysis_complete']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

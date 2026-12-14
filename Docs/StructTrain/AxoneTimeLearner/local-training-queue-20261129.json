@@ -1,0 +1,40 @@
+{
+  "kind": "axone_local_training_source_queue",
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T06:36:32.0022543Z",
+  "source_commit": "b63e4554e5e5af160c84d2bbf84ade3ace9cf1a3",
+  "source_branch": "work/axone_timelearner/05-local-training",
+  "pulse_commit": "776bea7aad26536ef37aa811316fa1c796445091",
+  "bin_commit": "31e2c556dfe21586e926dbbb205ab65689768737",
+  "rdk_commit": "5b1ab4f34ee24aec239aecc702154b8272bfc9b3",
+  "protocol": "P5-local-training-v1",
+  "declared_native_cases": 53,
+  "status": "queued_after_prior_acceptance",
+  "sdk_created_at_observation": false,
+  "build_created_at_observation": false,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "validation_controller": {
+    "pid": 5192,
+    "created_utc": "2026-11-29T06:35:09.4586540Z",
+    "file": "Validate-Server15LocalTraining-v1.ps1",
+    "sha256": "de13047e58a9dcec4c39d625e900b1cbfca725eeaec6ba3b07ca37b65fea28f8"
+  },
+  "initial_analysis_controller": {
+    "pid": 15540,
+    "created_utc": "2026-11-29T06:35:30.0178890Z",
+    "file": "Analyze-Server15LocalTrainingWhenSealed-v1.ps1",
+    "sha256": "7ebbf525b49271af1560c3e652190a3ac8976073dda678ab2b174d15fc2765eb"
+  },
+  "required_independent_audit": {
+    "version": 2,
+    "producer_sha256": "467c7859b6470f2fc3c6a1a464a70e26a10c7f8031b7d846b85de1073263a0b3",
+    "controller_sha256": "be991fb16df2f0bc71496e4aded0ef0b05ad4bc038c889b3546dbb87dd452548",
+    "output_suffix": "analysis-02",
+    "analysis_performed": false
+  },
+  "data_root": "E:/Nmsdk-AxoneTimeLearner-Data",
+  "file_system": "NTFS",
+  "volume_serial": "CC129017",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154"
+}

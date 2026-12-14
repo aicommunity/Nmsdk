@@ -1,0 +1,77 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "746171d0de46eba27c8c367fe99273c4753fc139",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner",
+        "Tests/Integration"
+      ],
+      "verified_selected_objects": 2741,
+      "blobs": 2529,
+      "trees": 212,
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "62958d6cf95685d2c7fe38d64f24dfd1fa516fb0",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/bound-p7-author407/author-bound-p7407.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p7_authoring_pipeline.py",
+        "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+        "Scripts/StructTrain/AxoneTimeLearner/native_extension_sources.py"
+      ],
+      "verified_selected_objects": 11,
+      "blobs": 4,
+      "trees": 5,
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "112ae76f7060d37495817857adb3788f85b68e6f",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/store-runtime-394/compile-arbor-store394.py",
+        "Scripts/StructTrain/AxoneTimeLearner/owned_compiler_auxiliaries.py"
+      ],
+      "verified_selected_objects": 9,
+      "blobs": 2,
+      "trees": 5,
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "4bd84ca765e4967d3cc3cab9c016a2702af1ff8e",
+      "scopes": [
+        "Tests/Integration"
+      ],
+      "verified_selected_objects": 236,
+      "blobs": 218,
+      "trees": 17,
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "0132b37421544ea1f650c7c05c2cb4e25d73e745",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-closed432-full-authoring-v2.json"
+      ],
+      "verified_selected_objects": 1096,
+      "blobs": 1072,
+      "trees": 40,
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

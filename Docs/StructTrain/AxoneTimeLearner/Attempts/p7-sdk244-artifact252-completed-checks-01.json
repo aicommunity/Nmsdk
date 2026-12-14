@@ -1,0 +1,100 @@
+{
+  "kind": "axone_P7_completed244_artifact_readback",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "build_repeated": false,
+  "compiler_or_probe_executed": false,
+  "original_build_owner_promoted": false,
+  "full_runtime_or_one_plus_ten_accepted": false,
+  "P7_scientific_admitted": false,
+  "compiled_root_commit": "3cafcc704788a8d29f092c2e701ffaea7d4c82a4",
+  "full_sdk_compiled": true,
+  "actual_P7_translation_unit_compiled": true,
+  "original_244_failure_preserved": true,
+  "forced_auxiliary_identity": {
+    "pid": 3796,
+    "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+    "creation_filetime": "134409953766861812",
+    "job_membership_verified": true,
+    "query_handle_retained": true,
+    "observed_unix": 1796521776.746783,
+    "image_record": {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+      "bytes": 333976,
+      "sha256": "addacab18d298e89aa7efedba984448e06beec879160eb0b71927adc79fca811"
+    },
+    "same_handle_exit_times": {
+      "creation_filetime": "134409953766861812",
+      "exit_filetime": "134410019829857268",
+      "kernel_time_100ns": "15000000",
+      "user_time_100ns": "19218750"
+    }
+  },
+  "original_build_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-d7cbe4b0-04fd-465e-bb2c-e10eb90c3221",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409911997855095",
+      "exit_filetime": "134410019825394470",
+      "kernel_time_100ns": "4531250",
+      "user_time_100ns": "4062500"
+    },
+    "job_pids_after_main_signal": [
+      3796
+    ],
+    "descendants_at_main_exit": [
+      3796
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 10782.963139900006
+  },
+  "source_and_runtime_unchanged": true,
+  "runtime_file_count": 32,
+  "runtime_inventory_record": {
+    "bytes": 4660,
+    "sha256": "54a699f3fe27fb231e0e109f31ee5f3ba0f2488bd336981e69e07350474429cb"
+  },
+  "evidence": {
+    "C:\\Projects\\nmsdk-axone-control\\p7-sdk244-build-owner-01\\result.json": {
+      "bytes": 6675,
+      "sha256": "f1b428533fa51238c3eb1ccec4b68cb2e9e51aad70213cf4e3ae5bb3eaa23db2"
+    },
+    "C:\\Projects\\nmsdk-axone-control\\p7-sdk244-build-owner-01\\build-controller\\result.json": {
+      "bytes": 3548,
+      "sha256": "02524896709d2d17ccd798f28ae32082b3065040fa578e1cb86b3d2a8f39773e"
+    },
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-retained-p7-3cafcc70-01\\build-result.json": {
+      "bytes": 583,
+      "sha256": "69180d825d4c70178fa420a56965dc4ea688f4dcbfc7753521fdfb0f6be9ef2a"
+    },
+    "C:\\Projects\\nmsdk-axone-control\\p7-build244-auxiliary-observer-01\\result.json": {
+      "bytes": 50761,
+      "sha256": "610b504df051c67910016e23266331024f85b7bb03905b4d6197dfdc45a3b757"
+    },
+    "C:\\Projects\\nmsdk-axone-builds\\3cafcc70-retained-p7-release-01\\Tests\\Integration\\Libraries\\CMakeFiles\\Test_PulseLib_StorageComponents.dir\\Test_PulseLib_AxoneCanonicalStudy.cpp.obj": {
+      "bytes": 17288099,
+      "sha256": "51a6dfc781f377dcd60937fc786acec9830de771711729b21083171030607eb3"
+    },
+    "C:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneCanonicalStudy.cpp": {
+      "bytes": 90554,
+      "sha256": "9fe0ffe489fcd01b315618f9165ed914eb0974cf446bb74dfacb6473a8853d08"
+    },
+    "C:\\Projects\\nmsdk-axone-builds\\3cafcc70-retained-p7-release-01\\CMakeCache.txt": {
+      "bytes": 43711,
+      "sha256": "96063229d0649d8fbaefe7c13110e8a8a11f0b247a89ef0d8aab88bdd95e9490"
+    }
+  },
+  "scope": "Completed configure, exact object, link and deployment only; runtime execution and current source still need acceptance"
+}

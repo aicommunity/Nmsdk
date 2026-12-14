@@ -1,0 +1,103 @@
+{
+  "kind": "axone_P7_host_operational_source",
+  "schema_version": 1,
+  "phase": "common",
+  "root_commit": "19de7cd70b2fc21724c2801434ade30978cb03bd",
+  "bin_commit": "330f06d96a11f580d857a820831dbb97b9875e82",
+  "files": [
+    {
+      "name": "p7_host_control_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_host_control_operations.py",
+      "bytes": 32170,
+      "sha256": "1362c6f43297a33ad6e775966debeb98ed34ff0636b753c7f1a9f95d45e8feb5"
+    },
+    {
+      "name": "test_p7_host_control_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_host_control_operations.py",
+      "bytes": 4509,
+      "sha256": "f709c66bc0b08cd64d0999d5a7c37717c0fa4470464a00b5c1188e7f134eec96"
+    },
+    {
+      "name": "controller-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/controller-p7-host456.py",
+      "bytes": 249,
+      "sha256": "f17198a4db87f1645c7d9fa51b22dc691748521ff2fe7c4b0145bc9d0e43100e"
+    },
+    {
+      "name": "aggregate-owner-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-owner-p7-host456.py",
+      "bytes": 248,
+      "sha256": "995c8ddc8e44c94b4f20625781af79f4f3e4e0116fb7a19788b15bd75a118f90"
+    },
+    {
+      "name": "aggregate-reader-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-reader-p7-host456.py",
+      "bytes": 245,
+      "sha256": "429c15daa0b8c60ad26e31182bdabef93cd5d3fe1c8afa8ce73c5486bb4cda6f"
+    },
+    {
+      "name": "read-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/read-p7-host456.py",
+      "bytes": 249,
+      "sha256": "597f607c93452087333554f7f9a4cf86e61c2d0bc742479cf95a09996fe3f6c3"
+    },
+    {
+      "name": "aggregate-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-p7-host456.py",
+      "bytes": 248,
+      "sha256": "0fa127ee8e66339384f6c169c943db74a29254e310bc8db8070394aad9ba9811"
+    },
+    {
+      "name": "run-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/run-p7-host456.py",
+      "bytes": 246,
+      "sha256": "0a650ed11495655d0221f41d38c60b69b0ad80026d1f954506a663d2a864a3fd"
+    },
+    {
+      "name": "prepare-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/prepare-p7-host456.py",
+      "bytes": 248,
+      "sha256": "8ac3e488a880f1a9c31a2c64e6406bf23f2617050007a661f27fe1eaa88fbcdb"
+    }
+  ],
+  "registration_tool": {
+    "name": "Register-AxoneOwnedPipeline.ps1",
+    "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+    "bytes": 3388,
+    "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+  },
+  "packs": [
+    {
+      "name": "host-root.pack",
+      "repository_path": "",
+      "bytes": 48498,
+      "sha256": "39874015f13fc2bf261ea1feb6d1400f77ffb3d7eec3712a036cc6ed853a4cd1",
+      "finite_named_files": 10,
+      "descendant_trees": 5,
+      "objects": 17,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "host-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20216,
+      "sha256": "1922e8b8201c17422cb8e665d92c4da76c3f41224d1c0165adbe6b7a47b809ca",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-host-operational-admission-v1.json",
+  "policy_record": {
+    "sha256": "fffe1e7fbeb2febaf8dd9b707231a3b281a2e87a95c83ca401818c7dc6ab9809",
+    "bytes": 2282
+  },
+  "packet_verification": {
+    "sha256": "ff597418bd294cadf69962276284843a3fa1c6d96e852e9d2e9e5a3dde6aa21e",
+    "bytes": 1895,
+    "name": "isolated-packet-verification.json"
+  }
+}

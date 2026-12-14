@@ -1,0 +1,1527 @@
+{
+  "kind": "axone_trained_arbor_runtime_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+  "producer_sha256": "7328d34bb76e3df29fe1e73b8cdff5d7f1c2b40e6a0d021c284d8b0e5c80aca3",
+  "models_executed": false,
+  "cpp_compiled": false,
+  "actual_native_cases_completed": 0,
+  "scientific_matrix_complete": false,
+  "actual_P5_readback_repeated": false,
+  "runtime_conditions_bound": 0,
+  "original_mismatches": {
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-prepared-arbor-attachment-v5.json": [],
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-foundations-v7.json": [],
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-single-receiver-arbor-binding-v1.json": [],
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-transfer-admission-v1.json": [],
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-growth-admission-v4.json": [
+      "Scripts/StructTrain/AxoneTimeLearner/analyze_arbor_growth.py",
+      "Scripts/StructTrain/AxoneTimeLearner/arbor_growth_runtime.py"
+    ],
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-growth-foundations-v2.json": [
+      "Scripts/StructTrain/AxoneTimeLearner/analyze_arbor_growth.py",
+      "Scripts/StructTrain/AxoneTimeLearner/arbor_growth_runtime.py"
+    ]
+  },
+  "module_commits": {
+    "Bin": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+    "Libraries/Nmsdk-PulseLib": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+    "Rdk": "672b45c700f06530c958a07babad6fec91d1a365"
+  },
+  "source_records": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3872,
+      "sha256": "934da40745ade3e1313b321c48eb3d7048ecdfed054ac798830d2579983cb50e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3873,
+      "sha256": "8950daf0ce39138854990446b373a561095c1cd3e5c40e7f85abb145136d1d9f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3843,
+      "sha256": "0bb26bedb194076f1d74c89a5cad4c1e3f9010967efeb44565de0a9b8eed78ad"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3869,
+      "sha256": "f72f9c6f56d7b4d26baa798e5af3876eea07098a087a1fe17e41a15643aa4340"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3870,
+      "sha256": "51bfbe278eab4b004098ebb82c1163f78e5f81658706685abe887efe4b3c7d89"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3871,
+      "sha256": "2c98ecf736489a22e790c3453443d532954d681e9645fd3505d00fdec2794ec4"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3872,
+      "sha256": "0eb4abe7056771fe75c79f3b28b2c8b4c05eb95e466335ce50c8950144acfdc6"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3842,
+      "sha256": "fcecfd868f6f549fd5e8c141ca2f9cf9bec81f11c988cd98ccb37674aee3a121"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3868,
+      "sha256": "874f0c09952c427c406d9f3c6a9a44ca820a713f7f3b6bb0637bc402eda00110"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3869,
+      "sha256": "279755a85dbfb66bd2ffe0748c8e4f7b6af4263daf64a03d3b09f62ef84bf46b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3871,
+      "sha256": "141f18f6f6c2a7522ca2246e99708d26ee55ea40720096e81f252331298eca95"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3872,
+      "sha256": "2aed5382012aa8fb6ced99853e68d305cc1dd6a9b8e3a2af3aa381c29accfc33"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3842,
+      "sha256": "7ebb6a1df3087de826a51cb520d1fe2430516b44b05d3ab8d9f9ddfb60e22bf9"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3868,
+      "sha256": "1a8ce2a76f7e2b3be54fc471cdb96434d5250d71e47106b57d0d31ac20e600cf"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3869,
+      "sha256": "505a2d50099cfd25d1ab24667f902de91c5f4554ac06bc31f25db5f6d6ed1a0b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3870,
+      "sha256": "85b2ad72a180996dfd0b2b870e5628dd367a2c3b9f12014be11a6b9f3463145c"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3871,
+      "sha256": "301f33fc90baa3a77fc9d3ac41f9e1b310e4bbfada4bedf8ec0d29ebe18cc11e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3841,
+      "sha256": "9f317cddf25487b75b1a4975338fdbc95ac8c985a2ae187a8e81893b9ee7505e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3867,
+      "sha256": "b98743c5708a870cb4def0dac2345d992417be0cdbb4eaf5ea888baf51a726fa"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3868,
+      "sha256": "f7d834af5dd0e163c8de20bdf631f7ee8a3acecf806eea27511cb287d403d28a"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3864,
+      "sha256": "7e1a99d9adcb2043a36b4ef8015af9c2f9244e98eb38af1a276900fad2b59d5f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3865,
+      "sha256": "52d1c662613e9a8be0033ee5a878213c23d4356210188dd5c0291f8839c74e67"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3835,
+      "sha256": "a7e4383544131e504aa295a0cb73cca08cb04ddc86db2b2fe5df1dc23b8efc25"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3861,
+      "sha256": "3ba0aef4654018e76a99c7dadf0ad98af6082e772c05bcd77c6d370cf29bc31c"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3862,
+      "sha256": "0c73c08a3e2f3b106164a5043fc673d3428509362302582a0230bc655a7a9f1e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3863,
+      "sha256": "9ad681b70d6a1584c8d67cfe64f05c6c140bf03013285068bdf840d98d9c21fc"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3864,
+      "sha256": "2f80c1e085850dcc03b49fba79c7110e6d37f7bc927ee6d370404e1343e133f5"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3834,
+      "sha256": "807949bccdd3d1952c3d9a21aff5c0fc5ca92df04e514cfc6d5d4dea52031dbd"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3860,
+      "sha256": "8bc0099b8c75b5f2fe0447f9a4af704bf948a42eb8561d17b5c092b513deec8e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span25_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3861,
+      "sha256": "10ddd60d5b08ea7ea14433aebfb763bca471d49472868fb1db17a7703766e493"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3866,
+      "sha256": "b914f54cd90319e28ba864a535bdd4992ad000931e5c610b9f61314000ad4cdc"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3867,
+      "sha256": "077f6c5298acde0930234181ef779ef87a8fdf7463bbee7d48374b31c9077192"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3837,
+      "sha256": "098db26d51f25ca3c176233c2638942b092127c6bbb1d49e929263ff3102cf74"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3863,
+      "sha256": "68bfb5e300350038c482645fee867fa5886a3a5a4a1ff57c4f51bd7478b4395a"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3864,
+      "sha256": "87da203fec48a51905e264d1651b07356bccf25cf070d3091dd24a2ba3166018"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3865,
+      "sha256": "2b308045d4ca805c16542060d70a4fce0c63362a30d3d382e4f2eef8937af186"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3866,
+      "sha256": "f4b585d43c9916e600202c73b6bbaaac6a148cf809f6df2700ec6591b355f3ce"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3836,
+      "sha256": "6d7ed070846846cac3a012191ee18ae226302284e0b7430b88aa5866f278893d"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3862,
+      "sha256": "408dd1cc1e6e8da1baafb4884284c15487044d3f6ea1c0b1904bb173199e539f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3863,
+      "sha256": "faed9785d231c24f4c6a22a0fdf9f1d8d5fe8bfc66ffa34a36b57809f155277d"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3870,
+      "sha256": "6f9a3ee285f7d490ee7ffe07d631b480b73702fc45d2e556f205424a8ba94267"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3871,
+      "sha256": "f84ea7a178ac82f8d9156261309ed2ca11690a4090a5a82782e262a82ecbb5a2"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3841,
+      "sha256": "a44b8ba4f8af1908d12ef9108c5be1b8649b91808a53dee9fcd155e125569fcc"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3867,
+      "sha256": "91c47aa70f44f103e56284febf83b0819edd9b26647a6b4c936e37bc55d56a24"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3868,
+      "sha256": "ac0a308266c65b233288bb3223e4eb304785c664d9c335a15945853be6f94f14"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3869,
+      "sha256": "283612fbb06c08014cd6c31c649b4d096103aa11e33d8a0cc48ce7bc28965599"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3870,
+      "sha256": "c13ea5548bd3f861d42b9d93231b196930af79d590f047cf691e9e915595f4a9"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3840,
+      "sha256": "8d80a040b6d3737ecdb3b612c68899c628f597b467daa268dfcc0704c6e67ff2"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3866,
+      "sha256": "ca0aea75a7fe8650c0e414b2d334f3bb34d54bbcdbb218de4cb804d00de3f500"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 3867,
+      "sha256": "a0a3ceacf34005fed8ef6ae24457b9e19e5b64fe9c3b7571f39d94f08bf17e0b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span100_f20000.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 158260,
+      "sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 158593,
+      "sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span25_f20000.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 157301,
+      "sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 157048,
+      "sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span50_f20000.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 157442,
+      "sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/manifest.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 16748,
+      "sha256": "2467f8ddf747c4003d60f4c2ed3d6ad0e57175369de4e796b40c422a509a7e39"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2061,
+      "sha256": "07846e1cd82225ba5dcc31981032bf5bbb01db7caae80c0e4b741aa66ffbb37b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2062,
+      "sha256": "7e1ba1bacae170e7352b62d58d5bc7fece0b2c0678142a58ed427d8ae9f575cf"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2041,
+      "sha256": "c30f3554d8b053191640462cbd84bc6334e03f5f72a51c7e893702f8b69d579b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2057,
+      "sha256": "fbec0852e07e8a1d957ec80f93619876d6169833c25af122ca517c889bf5924b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2058,
+      "sha256": "f1dbed0b3bbc3c3237410606972fed59a8d36fc7086c899fc7ba3daab2a1aa18"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2058,
+      "sha256": "3af11fe58199cd440f18cd6417c71839025f5bcb41355450619f0c5199568491"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2061,
+      "sha256": "9411a414c340abf6b9127e08acc2c33399c73913b6634948f4d8ec223723296d"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2046,
+      "sha256": "217cdd29543ceef3e8d2d85a7776972d7d9945b7d08a482e7b658b803487a714"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2058,
+      "sha256": "f41e248f0d1b706d4b5f5ed2503b3e7002a1c57120f78aa4d4c38101ac36b604"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span100_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2061,
+      "sha256": "67247525822cc71e499bb9d8e43d5a7e7ecf4e57041f5452084f31e131fe068f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2060,
+      "sha256": "e956effd3a67e643c57d14f67ad335c11d32585d22641b7471fa6b0106d6c7d7"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2061,
+      "sha256": "5dbafa47daed8d84d34fc853b4ff6e8f031f0656184dba6bc61ea992560b5f3d"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2040,
+      "sha256": "f29b4e390dfc9066a9708c959e3020623baf264a326460f5527a0cc69cc80e5b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2056,
+      "sha256": "2a0e208036d6705acccc7f094038a6594cdbd1ad3cd468f2b5d5a107963d3948"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2057,
+      "sha256": "d3314ebc23344a48bb49e6d232b2796d56feae8ad2888f8c3e77150ccaf50227"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2057,
+      "sha256": "86f15a208005dcd1a8a754dfe6937710db6cd817ad92f4db102e804e65e09705"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2060,
+      "sha256": "98b1c50c0e0071784aac116377027a4772a7312ea1e6e07a023cedd57c336750"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2045,
+      "sha256": "816336503a478b1010622a271b6325fb864e102eebd027dbda7ed501b2c2e6a4"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2057,
+      "sha256": "02adc5863b79404827e4252a6d9247623cf99c07734ad0b5e986bb1f7433f7b0"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span200_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2060,
+      "sha256": "406d1f3975f83fd6d68f07108eae768601288a928a447d3128ef5e99353edb0d"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2045,
+      "sha256": "2710186324f03802dd9a1f704d0fa8324051f6909522ed7f32b18733cbc4c233"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2046,
+      "sha256": "2fd0055990bc89d1037fd503db272899003797fd7389356155daa40a62a225b1"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2025,
+      "sha256": "94f4c9c0843546e29d5dda91ad5ea38e783ec04ec5539ded52fef6227522ca42"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2041,
+      "sha256": "303b4fa63fcce34db2b5362c047bcf7d3b740d676e047add78191347026be61d"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2042,
+      "sha256": "3feba78f1d6460d703f67ccfc6f7fab28646f758c771085f2b9d0597046a8a07"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2042,
+      "sha256": "3966fb9f6e80513a5da2dbfdff4f4871423babf096447b1c90c0ee060647deef"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2045,
+      "sha256": "b3799ed0adf0ef74105ade4700d5d2b1b9b93c8f1edcb6af444b1609d3db5918"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2030,
+      "sha256": "e2928f03901cdbe177072458d8e6a9bdb5ac6e0be5e1422ac18f8280cfaca05f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2042,
+      "sha256": "f8c2aa1e9956ace493535bdb22a6a090d2417e0d939fae7d990ad53f70fd8ca9"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span25_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2045,
+      "sha256": "718ab008008515d8f58e6ac2d2b7453f73c3f9243be5ebd78fe43980445f81c1"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2047,
+      "sha256": "f861e1bd61e37f4124677556ea33fdff770f26278a8c71fb685d29b26295d493"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2048,
+      "sha256": "9a2bb02f8493a15a5a7ca1df447984cc05d5e137f0180a807406701fb09589e7"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2027,
+      "sha256": "a23a4c23fcf979e063c6ccb867800a29c0fdb27bb48fab51d63bef0d2405f1eb"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2043,
+      "sha256": "d1257cc12235202ce809c605ed7b1c77aed1001dba6040b3b6ba4f8102d91f96"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2044,
+      "sha256": "082573dbe6cd43845ce44a6334fea0b92330cf5281688ebec59ca57d287c8584"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2044,
+      "sha256": "6d28a31210b426ef74edc1948b971bbad87d703b09ffd937c012405ab3325d4e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2047,
+      "sha256": "4550f8d3d27d5557425d1aaad7e6a3bb5d3c21bd835d903b0384fe446557413c"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2032,
+      "sha256": "b216f5b77ff3c6e7007d90e5d3f18b0ad962afb44a7e0d2d6f38ef5a767764e5"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2044,
+      "sha256": "1634e6c83ab060afaeddac3b39dedcd0fa6a44be011b935bc2b192ff6a72035f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span480_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2047,
+      "sha256": "26cb57cafa33652f80ae1d4c8d8ce76f6b1e027ea8d744528776346607770948"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2044,
+      "sha256": "267da81da5186cd47c9c76f4433ef9abf6ea129b8513de8ddcfba64350f5f4a6"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2045,
+      "sha256": "bae4dbd54c405fab17c4853bc8cb2d2882c79424371b700017d293d8413af196"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2024,
+      "sha256": "0e8a536e4d639b8fc623a4dd8fe043bcc4446f4327f40efff676c9fea02bbc00"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2040,
+      "sha256": "351520dc47e02d9f1b6d61a1f46372edcd6f806c028958e7c68467e455ed7535"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2041,
+      "sha256": "a9d90a86a5444041080de1a47101811611304d6e954905da858f00a511da1b67"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2041,
+      "sha256": "acb39f6ae29b59dd7538eeb3b02ebbe13abf387065b4b1bf4c8f1aa8df66efe8"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2044,
+      "sha256": "34dfbbc9839076a8cbb309b80eabcb0881d45b938a57c628b29f86dfad8936f7"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2029,
+      "sha256": "06fd0a8b5d82134655dde3b4105074c861253d720c0715018be99e80390dbdef"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2041,
+      "sha256": "509b6cb8660fdb2ca96699e144be3bb4ff579bb19cf0507e17b9c3b41e4921a9"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-growth-source-v1/span50_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 2044,
+      "sha256": "7c029b87724d0f9de75f94eb2449f3e710bc67a79062fa08b46935a0fa4bcbff"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/manifest.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 16713,
+      "sha256": "248a45588f1b7a939776ff9fcd481ef892e00a0e51eb2c5befd2ee08132e68e3"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1429,
+      "sha256": "49526dc0b038dc7e82075b149d3b582c659e5c8b39efe07e488a68e90be43f5f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1430,
+      "sha256": "0a17fa824f1c21ec3fa86c9f51c9c1798134ba78be0f64f25dbe5f64bf720c11"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1402,
+      "sha256": "14a9e7d42e08f81e7b920c3e7bc04888c6eb8174361320848be11817a1f8cc51"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1426,
+      "sha256": "d3eab7719f6c2bf8c4bec8361d48c6d570c4539942daba182c37bc5c871c5067"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1427,
+      "sha256": "fe25b8ebc8de73c258f7e7000e87bdda38df642cb2fea31745c2310926282144"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1431,
+      "sha256": "ac0769af6061fee2c8594f7d43560f01232e3cc60461792099a70b500f1396bb"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1432,
+      "sha256": "28c909dad4a286da0669db1a125385b9f83d6d75859037740115abd24287fdb7"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1404,
+      "sha256": "1eec5c87a89109a40185e7cf658986ffdddb9ebdd7d3868348400d92433761ae"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1428,
+      "sha256": "ecdfc36ca85242e0c439c9aa3409341a1891080947cd3d5f0391918cf213e412"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span100_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1429,
+      "sha256": "df60416a00d354c8a3120540c272ff5995220571089855b73a4144e29a038f94"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1428,
+      "sha256": "be0945b537d2d90de5b9fe61765b1c8af4e77e8db162dd3da82f3fcb941fa67e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1429,
+      "sha256": "35fec45dc8006f0caf2c063327cce468cdf256e33099dadeb7211982727c9ab1"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1401,
+      "sha256": "f4bd53527423cf51f7b173f011bc697bb55f7587353497cf47fcde33f9eb6413"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1425,
+      "sha256": "b73d3c518fff9e4ca94260f67ba0b7a52b0fe37eb0caa12f14c6b705634b966f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1426,
+      "sha256": "09986217e61a31b43e7d58f54cb112db3a78c1a447092ccdc1d79a674cb201c9"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1430,
+      "sha256": "afb24618f0f83b6542309944c608002e8959f62c05be9707f60c45c583d50a81"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1431,
+      "sha256": "fd859238a788dd02e1d2b3f5fbdc1d55c6bf96710250a1413aa7cb0ab744921a"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1403,
+      "sha256": "deb7446d920c67becfbda8f7d96ef52c951062a381275c43c85604631fbe3a54"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1427,
+      "sha256": "485cf5c2e319283114727ffd497f168cdd42ed80b3ad1686f6cbe6a8698c1963"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span200_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1428,
+      "sha256": "24c868a90b858d475abec6ff04354493493658aad1d736340260d373bf3fb02f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1427,
+      "sha256": "08649bcb77f932f3cdb55576dce55859e50c75f723d36231ca2111784e325a58"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1428,
+      "sha256": "89426540d2abe1b5972898d7982c8192bba2a7d329683c71c2886e76123d5a37"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1400,
+      "sha256": "86c09051a939aaa5f2f0d0abc02bce5db17473702a1c729285ce7299ce8a0b46"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1424,
+      "sha256": "ce1c8d26fe00d33079157e7e2384e39e67b3045b8757afaaf0b6c9dc3cbdc5f7"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1425,
+      "sha256": "d0092ed1c73b8f969764ac1ca8f18b94f8d2afd3d3c69aba49160822f0f5c154"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1429,
+      "sha256": "ff758f47232bbf6faa8e176a78fddf68ad867b63134850edd025d51b5f014151"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1430,
+      "sha256": "63b739d712882f3b1248e5de70e87f27ace1886f07a9b633acbc6496cf3cc900"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1402,
+      "sha256": "9cbf037d3119f15a31ea56f4369987e0542e1a303770f0537e65c39962b1bdc1"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1426,
+      "sha256": "8990e266b4e000e75a92c55f9d95e61ab4762933288bb3c0c38098edb368ba60"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span25_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1427,
+      "sha256": "d769d92a8a04336acdf7092b419441f8c2a9e93aa44b72a248c3ebb54b7e1e80"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1415,
+      "sha256": "3e92e2046a546287725367a1ba2e260c8e1136bbdfdb9cca0833aa70145141c5"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1416,
+      "sha256": "021c4483eafb9b5e015fef6fd4083c60962ba6ec42e41603f898879829c72911"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1388,
+      "sha256": "96b47cccfaff9bb64b5604549efcc5e1b2186fadbaf6a238e416abf8df95450f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1412,
+      "sha256": "895b91b69f87c448858a2d0cf4cb2981557915fdda653821d6ad419e71c7f49b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1413,
+      "sha256": "9649f524b20cc8fb4091c874becbce1954b5e975fadfafac864fef3606f0b0ab"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1417,
+      "sha256": "41e1741e57bcb52180062a32f9d556517a5a4cb207d76a6069283ca26a649a2f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1418,
+      "sha256": "58b859f404651ad09dbf9a8e62999535ae67084761f87ff397c75fe7dfbccf6b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1390,
+      "sha256": "d89d6193e49a5711eb688ba280b1b645cb907ced77fac41b53c58a358c6c9c1c"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1414,
+      "sha256": "99c55283e14499a893aaf637d3967834044c10314ee607ebe89a6328c3957954"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span480_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1415,
+      "sha256": "8cd3d059d462c0a91628d2e6240a3255dc757d3dbcc40e5263e7cdf352a618d7"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_hetero_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1426,
+      "sha256": "0d6de33b3d347bb26f3ddce3d1af6d8e30c3c957e286ae093a4e9fd26f749e6f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_hetero_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1427,
+      "sha256": "b34b14404b985ed6e0392d9ffdb7f95439f8cb03792d6bb56ca44884cde8d815"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_hetero_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1399,
+      "sha256": "4410a027435ccaac3364f1e95d07a740d612bcca426d127a9df898c890c50ac5"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_hetero_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1423,
+      "sha256": "5528ef3174012d3c1118268da01d7f037b0726fa5d3ac687b7f0289fc12b2d0f"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_hetero_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1424,
+      "sha256": "3f9380fa01d17f48bc746c8fd58f64f7aa425e7a8992492ac85f6ff22906bc55"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_uniform_activity_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1428,
+      "sha256": "296038905ecae5f49c65d5e5b80492098d1de5ac46fc7a85beca0acd0862057a"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_uniform_activity_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1429,
+      "sha256": "5b03df8d570207be6af88ec3fea5519957ab92bcb4c78b050bc9d8bdedb5e7bb"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_uniform_managed.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1401,
+      "sha256": "c7f5da6265c15e53cf0a08e40fdeed4bf9582a9ed667f6842b84a10c68089db2"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_uniform_teacher_frozen.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1425,
+      "sha256": "d53fbb07b5fb4e73e7e34220b3209d5683b9da17db5ed2b02c5bfb4b89930424"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/trained-arbor-transfer-source-v1/span50_uniform_teacher_plastic.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 1426,
+      "sha256": "0c1e5a0d3db409f150cfb4fbf0f3e996a0b8e395d90cac0db43bcbef3c7aaf38"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-foundations-v7.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 23218,
+      "sha256": "60506d9003bb5fe99266b1f793fd7d4c07fce1eb8351e792747f4ce01a598f6b"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-prepared-arbor-attachment-v5.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 16261,
+      "sha256": "b312f6cc2124a11b7b685f258ad0fcb84b50c8ac96f740cb474573310840cc3c"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-single-receiver-arbor-binding-v1.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 46493,
+      "sha256": "7a77729ed2b659d7df50c857049c1dcaf59a0a17c547c333c1170eb34cc24f5e"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-growth-admission-v4.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 63698,
+      "sha256": "727eff7d0aded3b3afaf7d234eeb7dad21e6da8789e5420af61fad45305aaed7"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-growth-foundations-v2.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 72576,
+      "sha256": "926838f4e2548c9ce2934e4703756dce53bcc2a2de3af87f04d2710f596e7b07"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-transfer-admission-v1.json",
+      "commit": "d44fa55ec3cd4efb07f6b2ce2471263d95a468f5",
+      "bytes": 46239,
+      "sha256": "dc13be8d9afa878f1ad863aa15cf91225ae97ff024f5b7f35acb36654e5f28d5"
+    },
+    {
+      "workspace_path": "CMakeLists.txt",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 5539,
+      "sha256": "738f59efd948305b7a9db30cf737fb87a1180c93ecda06bd06f8800c2b4fe3de"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthAuditProtocol.ru.md",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 6235,
+      "sha256": "a27f755233c6ab244fbac3535db1add5d878652a92144992208c4661acea7f84"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthProtocol.ru.md",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 8751,
+      "sha256": "a10a5f631cb31cfc7cb03b920db2c059c4e3f673406c6e54337e994ed2d4c14b"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/TrainedArborGrowthRuntimeProtocol.ru.md",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 6891,
+      "sha256": "973ed68e457af11e3a38fc4dfde9fa4e0030711e3c99e4057d8595f07b348fbb"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/TrainedArborTransferProtocol.ru.md",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 9646,
+      "sha256": "adbe0f770822e93e0b43da166c8a8c1cf34c19d4790dfca6f427d5e1f6eff5bf"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15P8ContractClosure.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 10554,
+      "sha256": "7328d34bb76e3df29fe1e73b8cdff5d7f1c2b40e6a0d021c284d8b0e5c80aca3"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15TrainedArborTransferSource.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 9699,
+      "sha256": "744abafe55622fb9a6d16b050fe0f2b1f72a238d6c717236028d3e3df17e0dda"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 33276,
+      "sha256": "065354453b2bd143bcfb968eb4ccf73b8e7af224f4b68605231f452e5b058b35"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/analyze_arbor_growth.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 6006,
+      "sha256": "36e699d5c7d536c157f195a8d161d01b0e50c1998ff95634cf330f7a364eb966"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/arbor_growth_audit.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 18473,
+      "sha256": "885218574e2bc70006ba8ed1a4c9e4df54e9cba7049f64f8240ad5190f55f0f8"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/arbor_growth_runtime.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 24178,
+      "sha256": "b19961bc4c93ef9153f8f05221fa96c96f3727a68ce726f9333d291a54556f84"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_arbor_attachment_contract.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 5521,
+      "sha256": "0fb2cfefe3f410ce627a4eb69047fe889277f8b76e59f7bda9bd1f1f4f4a4446"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_arbor_readout_contract.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 6202,
+      "sha256": "f83c2a02c13427220ae8889247e6d1d165b8f972449ebb99520c95397eb94a26"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_shared_delay_transaction_contract.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 4452,
+      "sha256": "07b817dab951bc937c1c8ec857773c4569a7a7d5ddcddf8d06b9db546f95533d"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_arbor_growth_audit.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 5097,
+      "sha256": "780358adb99aa5a7679c9f1084601b4195bc184deb889d2c1a95135db241fc6e"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_arbor_growth_runtime.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 6705,
+      "sha256": "271236ac85adc7d310003ec1bc512e9a1017f66a397b1a0f04752aa133e9ff53"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/trained_arbor_growth.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 6816,
+      "sha256": "a1cdd698d1bcb326cf86d37e0136c422714b438809943e2b80ef30a3bd6688a5"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/trained_arbor_transfer.py",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 7178,
+      "sha256": "fc4b44638209fbfd8a012fdfad62d455090d73e1dab289fda48810f4031ac102"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 90080,
+      "sha256": "2ded9b9620724946e1b07956c3219feb78eeb985619c39e4d978872675174b89"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTraining.cpp",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 24207,
+      "sha256": "b85d1fb723aacff918fa44e54595949c5e97c0265307bf24ef222e25c44bb6c8"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 114638,
+      "sha256": "06edccb0bc59e6d1bc0e72c1db59c089d14ed0d3459d4ce8e35281e0bd2ec9a7"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneTimeLearner.cpp",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 28064,
+      "sha256": "a716a79d8f28930d47038b24fa2f438d29438171f496ca8b2b243cff95b94c73"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneArborGrowthPlan.h",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 3928,
+      "sha256": "651e7c3a720e7401263e366f45b8809f5ae827f55957e0a1eca7e724dab5d025"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneArborTransferPlan.h",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 2612,
+      "sha256": "a02c18f30be09e7dfb822c52905a705fd92c1521ba60a9fe7e2409d392aa1a81"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneEvaluationLineage.h",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 1116,
+      "sha256": "2a3357cca02d07b29fa32720c6b47fcc0d0a597c0fc496c4cb066f7a34e7c85d"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneJsonIdentitySnapshot.h",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 923,
+      "sha256": "d093feba8c0452de8e49ad1bd671f6f354ae85a640a1b85f243681c8ac4eec8d"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneLocalEvaluationPlan.h",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 4291,
+      "sha256": "92aafe130a858265dcc3935066cd4dc3699e67149882f4c7739d232f05ab6d6c"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneStudyArtifacts.h",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 3330,
+      "sha256": "efb2ee8ad8b4f0eb399a4724bfde56c5588b88aea427cb21cc000d5f53aefd01"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneTrainedArborGrowth.inc",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 16039,
+      "sha256": "ad887f9e673c3441b574ef2cdc0bd21436b5fb4fc9040df4de410bc085d1b30c"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneTrainedArborTransfer.inc",
+      "commit": "f066bf7e4e7f25151ed3a40fcd3d348acb0b2310",
+      "bytes": 13919,
+      "sha256": "6454b748508f8b698c5d9170cfd1716d48d1a33ea4bf2bf0bd34fb7819dff609"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/CMakeLists.txt",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 2160,
+      "sha256": "7b882dc35bd38bf0d3cf38225ffd59ceb901190995cd0c8440e0ac12760188d6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChain.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 6730,
+      "sha256": "204ebf70d394333298a52f98499e1ad6d719d2ec3eedfabc075c9dd73a8d0c4d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChain.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 2078,
+      "sha256": "fdaeb78c7a044dd5260f2b87e7e944ca2dc383ef7e8f7b0a076e4dd7c5927ab3"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChainAndDelay.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 8997,
+      "sha256": "df62fa6f1abedf2c6ad8a0fb061b04115fdedb18274ae75c3eb28d7d88f41c8b"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChainAndDelay.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 2254,
+      "sha256": "c6a8575caa49cf2a6929d080e9afa4c5cfcaaed1c5d306009035d01d611bc403"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 17074,
+      "sha256": "98df881694fd00aef29568578160a96e218dc102981505b5918ecff24cdc0f97"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 2474,
+      "sha256": "ec3ba3d2674883cb8647017b7ebc5edd182a4be0a66ede5dcbe277a90d163c25"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 4595,
+      "sha256": "00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 46359,
+      "sha256": "09e034f51b6d002997c6e4a61f38896d78c8ac4b33cc4a263e5d40bbb07b82f5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 3381,
+      "sha256": "9e7f4b3fcfceb9bbf1281f5c70a63110ae26d68ede4df402288a0253fb567bd6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 14697,
+      "sha256": "fe724874b5c468f2f9263f3b934f669e039e54699e7f67327a12aeda11d06972"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborArchive.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 2692,
+      "sha256": "00e555fc18e94b0b8af7b3cec6d6009e0f64e87f12055ccd8bd25acb8590d009"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttachment.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 22689,
+      "sha256": "b553c1d8e95567ff019fcbd888906b37e84c057d9c9e933b11d3e5e54caf8af5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttachment.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 1388,
+      "sha256": "ff918b6aecab39df0bec48130a7eaa60fd5caf7314251617c81d5012fc7500cd"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborReadout.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 16525,
+      "sha256": "8dc0225b0dfb86f89dc2e73642186275cb23c771cb044eae69ad7007a435da2f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborReadout.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 2261,
+      "sha256": "f959edc6fce83d7f61445f5c191af58b1d3feb3c1024be54fb55513ac9030f0f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborSandbox.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 9215,
+      "sha256": "14765b79884cca6258866567043a646cd3f2b73743b861f2a8f5f46b13388e29"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborSandbox.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 2055,
+      "sha256": "12738c14deac0be93ea4d22b75018935d55c505db617e3106fe01c52c54eec63"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArchiveLineage.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 1092,
+      "sha256": "2c4633cca76e10f9ce254c3122047b3b725ebe0d92ffc6fff0b29d5b60f3126a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 3598,
+      "sha256": "fac6234b34c7b01fc92aa5b62707782a624ee071e39ea79180b95b7d48cd2e18"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 1225,
+      "sha256": "50265d06d9b4a23194f72ef4e605862afdb563db757ff54fa9cfa43b23f40804"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneSharedDelayTransaction.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 28427,
+      "sha256": "5ae9a90179288184826cfdbc6661bde0edd6146718be5ffcf1f05cbe686cf705"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneSharedDelayTransaction.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 2990,
+      "sha256": "88c06bfd6c3dd4e0e94c1afaf27957c0e5d61b2e4b52d6d95461bae9e17a76f7"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneTreeDependencies.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 13358,
+      "sha256": "41b94999c72ab9830347e4ea6e3072f5adf25559224fcf7b923ca6730d5c9213"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneTreeDependencies.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 1134,
+      "sha256": "8d3d6e3707f55d99a33f13db7c7bd29bd743ed8021451f7d111d5651fe219a2e"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 95779,
+      "sha256": "fe491de2fdfcead2892b6186cacead8583087e59685061f6d155630f237aa3d1"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 6837,
+      "sha256": "e3ebaa6ffe94243426c74e084d1c2e997c722ac6477e5a7ca28b9ea49d9c303c"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 35217,
+      "sha256": "9602f3720e5c79e641e320a2894bdb296d01c9a000ba8a20ff8f858fbc0c6394"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalculationPolicy.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 1894,
+      "sha256": "69cc9839b68680aa27e8e315cda46a838bd8fef32827387678fe56fa676bcaad"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationCriterion.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 1629,
+      "sha256": "fe8de5da01f2b0d03a693e89bb6c26add0c388bc3ccb9fb9950c986143c5b96f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionObservationValidation.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 9185,
+      "sha256": "93d1bcc266852af36f08023fafed8af4c6dc66aaa6d2ddcc4dd7bf29e0891074"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.cpp",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 20403,
+      "sha256": "9c17ff264e092a8290f35055a9ca2d61f95291a6c6e2a9333c2823d4cc325dcc"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 3791,
+      "sha256": "140d48f9d16bcdb2049e2518b71b6d7c5a5057b45e2ddc25ce9d6b4f386e8dcb"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeThresholdSupport.h",
+      "commit": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+      "bytes": 905,
+      "sha256": "159236d2e04314159b08807e6d04b320b36c9d068b124f5ffdf6a9472c466453"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UComponent.cpp",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 18239,
+      "sha256": "a002b3925323ea6860e50b187afe166bb293b1789b7209e2621b120d00511e44"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UComponent.h",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 27332,
+      "sha256": "af82ed97b1c35d17aace887e9c5979299f41efbbb897afaa6894d06d0f366e2a"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UContainer.cpp",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 112988,
+      "sha256": "329efb41b42d18533dc4c1d6ef4b05fa89491500b86658bbc99028ef30a84cf8"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UContainer.h",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 57819,
+      "sha256": "007ec624e8c38e2005d27143d5f07cc10e8840ac661d37a5ff60217e913d769b"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UEPtr.h",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 8766,
+      "sha256": "52bc8d28f0b34283b06610592179e5a41f1d81dee8e391fe049947d7ea5a71aa"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UEnvironment.cpp",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 34457,
+      "sha256": "80f58438b04b02ad633acfbedd7c48a6488a4d0064592813bf6cb6303868ffb5"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UEnvironment.h",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 15333,
+      "sha256": "723638b839f378b0dbb535999da9a12c7a704567f5e29a2811cfb0936707f2c5"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UItem.cpp",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 13597,
+      "sha256": "3c243278d71e8f04d3e78b6036e96f810240b096233f66e7b9ff6a0cf24e6ad1"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UItem.h",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 12622,
+      "sha256": "72860eb6bb5cccb08908ad0053005fc18263452c2a4234b9b8d4c92d834ef0d4"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.cpp",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 9607,
+      "sha256": "4e1b6135bbfe75843368efdae1d8a29030305063b56eb00a75e2e550e6f8f4b2"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.h",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 7156,
+      "sha256": "98b26d5f2c33087d5ed7fc646812fac272939cf69d6ef5b06708f399776583cc"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UNet.cpp",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 49785,
+      "sha256": "1776eec3e2a4963e4a9d0e728ba5377621df5208053965c1c00bb98ca15b2d01"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UNet.h",
+      "commit": "672b45c700f06530c958a07babad6fec91d1a365",
+      "bytes": 33387,
+      "sha256": "a762f15b1d90a0798892e100f9bac26b4e1ca7494910f4747c67b99c16b22542"
+    }
+  ],
+  "source_files": 240,
+  "python_AST_files": 13,
+  "contracts": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-prepared-arbor-attachment-v5.json",
+      "bytes": 16261,
+      "sha256": "b312f6cc2124a11b7b685f258ad0fcb84b50c8ac96f740cb474573310840cc3c",
+      "native_cases": 15
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-foundations-v7.json",
+      "bytes": 23218,
+      "sha256": "60506d9003bb5fe99266b1f793fd7d4c07fce1eb8351e792747f4ce01a598f6b",
+      "native_cases": 106
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-single-receiver-arbor-binding-v1.json",
+      "bytes": 46493,
+      "sha256": "7a77729ed2b659d7df50c857049c1dcaf59a0a17c547c333c1170eb34cc24f5e",
+      "native_cases": 8
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-transfer-admission-v1.json",
+      "bytes": 46239,
+      "sha256": "dc13be8d9afa878f1ad863aa15cf91225ae97ff024f5b7f35acb36654e5f28d5",
+      "native_cases": 5
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-growth-admission-v4.json",
+      "bytes": 63698,
+      "sha256": "73f2cafeb6cc7ae04772feea2df56dd9680d52c7ce9c2379b3f00859463d26e4",
+      "native_cases": 6
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-growth-foundations-v2.json",
+      "bytes": 72576,
+      "sha256": "928183bc482469d828abd9d5d9f20785a742cc0dfb8fd3cb43f66ece8608a25c",
+      "native_cases": 120
+    }
+  ],
+  "all_six_contracts_have_current_dependency_bytes": true,
+  "only_source_records_changed": true,
+  "transfer_condition_files_unchanged": 51,
+  "growth_condition_files_unchanged": 51,
+  "semantic_mutations_rejected": [
+    "drop_test",
+    "reorder_tests",
+    "wall_limit",
+    "runtime_flag",
+    "kind",
+    "source_digest"
+  ],
+  "compiled_profile_equal_to_prior_accepted_source": true
+}

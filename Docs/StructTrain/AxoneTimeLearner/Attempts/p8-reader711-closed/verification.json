@@ -1,0 +1,99 @@
+{
+  "Native_executed": false,
+  "actual_reading": {
+    "bytes": 225733,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-full-frozen480-reader711-01\\independent-whole-Evaluation-reading.json",
+    "sha256": "7e725ec601a8b62cdda8db109e2bc848e7eaff60132201d044729b6da0e00cd6"
+  },
+  "closed_archive_verified": true,
+  "complete": true,
+  "dense_scalars": 119703990,
+  "finished": true,
+  "full_Evaluation_data_semantics_complete": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "native_XML_roundtrip_attested": false,
+  "native_cold_imports_independently_read": true,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "producer_bin": "e046c703385883a71b72965e08173a6305d30210",
+  "producer_root": "9a12f60d16a9bbb9d06019dd4dccf42cdcdfa818",
+  "quantity_independently_verified": true,
+  "recipients": [
+    {
+      "calibration_state": "Confirmed",
+      "cold_is_reproducibility_not_an_independent_training_replica": true,
+      "cold_native_waveform_equal_to_primary_target": true,
+      "cold_spike_onsets_equal_to_primary_target": true,
+      "cold_target": {
+        "calibration_state": "Confirmed",
+        "classification": "TP",
+        "label": "target",
+        "native_observation_sha256": "fb83852198e57f04c52681c50ec585d7c69ff935fafc62273622be0dea2aca4e",
+        "native_spike_onset_ticks": [
+          9928
+        ],
+        "native_waveform_sha256": "0f80e7fe5f45841ab016b08520c64118df3882d1cd84518e650678d3fc0c8ff0",
+        "ordinal": 0,
+        "phase": "ColdTargetReplay",
+        "receiver_id": "R01",
+        "response": {
+          "criterion_met": true,
+          "early": 0,
+          "inside": 1,
+          "late": 0,
+          "target": true
+        },
+        "sample_id": "matrix_7",
+        "target_outside": false,
+        "terminal_packet_counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "threshold": 0.05032171885131835
+      },
+      "historical_readout": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "calibration_confirmed_is_separate": true,
+        "correct": 8,
+        "criterion_assessed": true,
+        "criterion_satisfied": true,
+        "foils": 7,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1,
+        "windows": 8
+      },
+      "other_receivers_positive_Test_windows_excluded": 0,
+      "primary_Test": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 256,
+        "TP": 1,
+        "accuracy": 1.0,
+        "calibration_confirmed_is_separate": true,
+        "correct": 257,
+        "criterion_assessed": true,
+        "criterion_satisfied": true,
+        "foils": 256,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1,
+        "windows": 257
+      },
+      "receiver_id": "R01",
+      "target_sample_id": "matrix_7",
+      "threshold": 0.05032171885131835
+    }
+  ],
+  "threshold_selected": false,
+  "windows": 266
+}

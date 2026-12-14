@@ -1,0 +1,38 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "data_inputs": [
+    {
+      "bytes": 39985,
+      "name": "P8_private_train_cal_case",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs\\runtime-case.json",
+      "sha256": "09bfa6ae78a2350f90223316af76ec1a884ff3c096dc61a7f033e1b480e3b4c2"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs\\receiver-reference.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    },
+    {
+      "bytes": 599,
+      "name": "P8_conduction_diagnostic_control",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\inputs\\diagnostic-control.json",
+      "sha256": "686735a5f4330bdeaf9a8ef780a1657c66b356f39438fcf8361a23c485811251"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneP8ConductionPassive.CapturesFirstReferenceWithPassiveIntermediateSites"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 3600,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 2147483648
+  },
+  "runtime_manifest": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction737-runtime-candidate-01\\runtime.json",
+  "schema_version": 8,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+  "worker_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction740-first-reference-01\\native-worker.lock"
+}

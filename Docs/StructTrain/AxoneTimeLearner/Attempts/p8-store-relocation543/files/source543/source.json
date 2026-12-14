@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_relocation543_source",
+  "schema_version": 1,
+  "root_commit": "eb77ad846a7b69f2a6d1a86c98e62dab4b049acc",
+  "bin_commit": "9bd252db8d081286a9d2cf44971164229db1b2c7",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-store-relocation543-v1.json",
+  "files": [
+    {
+      "bytes": 9221,
+      "name": "qualify-peer-store-relocation543.py",
+      "sha256": "48035217a1be7128975640260b676ef77a73a57e133c4a2740a35417a1542452",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-relocation543/qualify-peer-store-relocation543.py"
+    },
+    {
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "bytes": 39173,
+      "name": "p8_scientific_parent_reading.py",
+      "sha256": "9b4f99ea4e3668cce7d2c9c7558444e3b0745be01fdef2d443fe39fe703b3ddd",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_parent_reading.py"
+    },
+    {
+      "bytes": 2991,
+      "name": "p8_peer_store_relocation.py",
+      "sha256": "2ff12972263f2b23389e1d1ba2c4f6d56a6d21a51a95f38948523887b579c40c",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_store_relocation.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 55104,
+      "sha256": "6c5690b9cface3f12aff936998aaad191dc544ab9e887aa43204219a8a290e75",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22424,
+      "sha256": "8bfc6a88877d567d3bc58ff77c511701f68a40ddbde20c71cb3dd89320eb4fc0",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-peer-store-relocation543.py",
+    "sha256": "48035217a1be7128975640260b676ef77a73a57e133c4a2740a35417a1542452",
+    "bytes": 9221
+  }
+}

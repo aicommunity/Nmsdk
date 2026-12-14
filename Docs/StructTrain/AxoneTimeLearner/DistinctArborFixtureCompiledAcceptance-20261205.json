@@ -1,0 +1,51 @@
+{
+  "kind": "axone_independent_compiled_artifact_admission",
+  "complete": true,
+  "root_commit": "0b08cc3c2a0b0943fd56780964dbfd4c02389557",
+  "full_sdk_compiled": true,
+  "models_executed": false,
+  "native_gate_still_required": true,
+  "original_build_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-distinct-fixture-build-224-owner-01\\result.json",
+    "bytes": 2145,
+    "sha256": "fb3f5034ed8b1e8d825f22bf7f9b7376ab06a8ab14a21878cca9ec34698190a0"
+  },
+  "build_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-e49b4f82-fc05-4bfc-a5e2-669a2cb69c83",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409609330860404",
+      "exit_filetime": "134409623991038801",
+      "kernel_time_100ns": "10781250",
+      "user_time_100ns": "8437500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 1466.054860000033
+  },
+  "auxiliary_exception": null,
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-distinct-fixture-build-224-owner-01\\build-controller\\result.json",
+      "bytes": 3236,
+      "sha256": "9935bd16e312136bb5767d54e6367282c7c69921a1c3674531a4fef33e2d33b4"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-arbor-local-sequence-0b08cc3c-01\\build-result.json",
+      "bytes": 1907,
+      "sha256": "f3fb7bc81a349d675a21218a44250c823e3cb3c4798ba47830cb16dcf772647d"
+    }
+  ]
+}

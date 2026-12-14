@@ -1,0 +1,12 @@
+{
+  "kind": "axone_trained_arbor_runtime_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": false,
+  "root_commit": "91b9f31fdb81e0b359f0dfb475517771e8efcd65",
+  "models_executed": false,
+  "cpp_compiled": false,
+  "actual_growth_runtime_admitted": false,
+  "actual_P5_readback_repeated": false,
+  "runtime_conditions_bound": 0,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\growth-dispatch-producer-01\\Prepare-Server15GrowthDispatchSource.py\", line 75, in main\n    q.need(closed['returncode']==0 and closed['all_processes_closed'] and closed['execution']=='completed' and\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        closed['validity']=='valid' and not closed['descendants_terminated'] and ('Ran '+str(count)+' tests').encode() in log and\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        b'\\nOK\\n' in log and b'skipped' not in log.lower(),'unit_tests_failed:'+name)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\growth-dispatch-source-01\\exporter.py\", line 31, in need\n    if not value:raise ValueError('P8_closure_'+reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_closure_unit_tests_failed:test_arbor_transfer_audit.py\n"
+}

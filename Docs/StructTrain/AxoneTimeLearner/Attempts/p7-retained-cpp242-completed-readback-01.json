@@ -1,0 +1,61 @@
+{
+  "kind": "axone_retained_P7_CPP_completed_readback",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compilation_repeated": false,
+  "CPP_probes_repeated": false,
+  "original_CPP_owner_natural_closure": false,
+  "Native_attestation_produced": false,
+  "actual_full_translation_unit_compiled": false,
+  "P7_full_runtime_and_one_plus_ten_accepted": false,
+  "Python_tests_passed": 242,
+  "schema1_CPP_checks": 39,
+  "schema2_CPP_checks": 64,
+  "schema1_batches_checked": 270,
+  "schema2_batches_checked": 540,
+  "actual_retained_parents": 10,
+  "actual_unclosed_main_P6_negative_gate_passed": true,
+  "source_files_verified": 573,
+  "original_failures_preserved": true,
+  "all_owned_processes_closed_after_auxiliary_termination": true,
+  "identified_auxiliary": {
+    "pid": 5856,
+    "executable": "C:\\Windows\\System32\\conhost.exe",
+    "creation_filetime": "134409893327691901",
+    "job_membership_verified": true,
+    "image_record": {
+      "path": "C:\\Windows\\System32\\conhost.exe",
+      "sha256": "b02ee54fb2ec69673386d41119ee8ed083a6eab3bfca6aa2155d20ce68ef8963",
+      "size": 867840
+    }
+  },
+  "other_terminated_auxiliary": {
+    "pid": 12832,
+    "image": "unknown"
+  },
+  "source_producer": "5564813cd3f7235e6cf443879d43422ae2a30826",
+  "source_bin": "603474be6eaee7f62a88befbeebb7c683f1eacb8",
+  "results": {
+    "original_owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-retained-cpp242-qualification-01\\result.json",
+      "bytes": 3092,
+      "sha256": "27d3df20d65778e226a05a2d285c8b13077f383b68ea9f44ed255d720d31942a"
+    },
+    "tests": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-retained-cpp242-source-tests-owner-01\\source-tests.json",
+      "bytes": 240,
+      "sha256": "6909457f1b3fa8b8cdfd1525df51427a1c7b9621b2b79ca359c121ef0bb92402"
+    },
+    "CPP_worker_failure": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-retained-cpp242-01\\result.json",
+      "bytes": 8713,
+      "sha256": "ff78ce887997af0aba0f54d9c2fa2d487539f6cf5b6783fb89e0553269252a67"
+    },
+    "source_manifest": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-retained-cpp242-source-01\\source.json",
+      "bytes": 5551,
+      "sha256": "1cc89b551830870a7e95aa034424ec4f9664d28b2703c67d40387584e8d081be"
+    }
+  }
+}

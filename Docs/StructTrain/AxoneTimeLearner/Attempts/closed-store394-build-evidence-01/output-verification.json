@@ -1,0 +1,88 @@
+{
+  "actual_required_linked_ids": 5,
+  "auxiliary": {
+    "entire_job_closure_still_required": true,
+    "kind": "axone_compiler_auxiliary_lifecycle",
+    "observation": {
+      "all_nonconsole_auxiliaries_closed_naturally": true,
+      "console_hosts_deferred_to_enclosing_owned_worker": [
+        {
+          "creation_filetime": "134412303414696355",
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "pid": 11948
+        }
+      ],
+      "entire_job_closure_still_required": true,
+      "identity_query_errors": [],
+      "observed_nonconsole_auxiliary_identities": [
+        {
+          "creation_filetime": "134412304086047895",
+          "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "pid": 5000
+        }
+      ],
+      "processes_terminated_by_this_helper": false
+    },
+    "operation_completed": true,
+    "processes_terminated_by_this_scope": false
+  },
+  "base_tracked_source_closure_unchanged": true,
+  "bin_commit": "d7d12a1a74c652fad040ebfeba642381ce338b38",
+  "calibration_performed": false,
+  "carried_inputs_unchanged": true,
+  "changed_native_probe_TU_compiled": true,
+  "compile_results": {
+    "core": {
+      "response": {
+        "bytes": 2244,
+        "sha256": "b15c7af703ef9e349896a286b5365481569dc6723651ae4dea6f9b5f8db05522"
+      },
+      "returncode": 0
+    },
+    "native": {
+      "response": {
+        "bytes": 3372,
+        "sha256": "7da38ad696068706467d20f28eb9b78f5da45a3947f398a3defa694471380041"
+      },
+      "returncode": 0
+    },
+    "store": {
+      "response": {
+        "bytes": 2242,
+        "sha256": "22146cceafdfd5b2ba2dede95cd0429771a664c89ee6d8294d3bc52fc901257b"
+      },
+      "returncode": 0
+    }
+  },
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "complete": true,
+  "consumed_headers_rechecked": true,
+  "executable": {
+    "bytes": 34170880,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-store394-build-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+    "sha256": "5c2c646f3b5c909ad32f4502884e14e6c20db12d654fef1acbf80d9722adac1c"
+  },
+  "finished": true,
+  "full_P8_accepted": false,
+  "full_current_sdk_rebuilt": false,
+  "initial_resource_admission": {
+    "available_physical_bytes": 26359943168,
+    "disk_free_bytes": 1688696475648,
+    "required_disk_with_reserve_bytes": 35433480192,
+    "required_memory_with_reserve_bytes": 8589934592
+  },
+  "kind": "axone_durable_arbor_observation_scoped_build",
+  "link_result": {
+    "response": null,
+    "returncode": 0
+  },
+  "models_executed": false,
+  "new_executable_linked": true,
+  "new_joint_calibration_object_compiled": true,
+  "new_observation_store_object_compiled": true,
+  "producer_root": "112ae76f7060d37495817857adb3788f85b68e6f",
+  "pulse_commit": "d49712ed16573205f2a53e7b7af88312f5d8dd46",
+  "test_bodies_executed": false,
+  "training_performed": false,
+  "wall_seconds": 1136.9309908000287
+}

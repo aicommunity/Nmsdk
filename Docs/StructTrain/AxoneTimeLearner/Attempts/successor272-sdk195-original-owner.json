@@ -1,0 +1,504 @@
+{
+  "kind": "axone_interleaved195_retained_SDK_first_build_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "root_commit": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+  "metadata_producer_commit": "8df1bc5390067dc0c92abd582682119868e72f8c",
+  "clone_repeated": false,
+  "compiler_repeated": false,
+  "compiler_jobs": 1,
+  "phase": "first_full_single_compiler_build",
+  "admission_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-2b785a2c-e063-429f-b2cd-826320043052",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410408151218055",
+      "exit_filetime": "134410408794812662",
+      "kernel_time_100ns": "15156250",
+      "user_time_100ns": "9687500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 64.41850519995205
+  },
+  "retained_SDK_admission": {
+    "kind": "axone_interleaved195_retained_SDK_admission",
+    "complete": true,
+    "finished": true,
+    "models_executed": false,
+    "clone_repeated": false,
+    "compiler_executed": false,
+    "compiled_root_commit": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+    "metadata_producer_commit": "8df1bc5390067dc0c92abd582682119868e72f8c",
+    "prepared_source_closure": {
+      "root": {
+        "head": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "331895515599e89e078d024c72b0e01ed5c1d2f8",
+        "head": "331895515599e89e078d024c72b0e01ed5c1d2f8",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "5deec1eb16e72b866f702d6f9cc9eaf570f09d14",
+        "head": "5deec1eb16e72b866f702d6f9cc9eaf570f09d14",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    },
+    "reference_sources": {
+      "ce7def2e": {
+        "root": {
+          "head": "ce7def2ee29790f77d791f5d43e3da7780ab3fb6",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "fa248e813724ed31e1b98f4f06b2e41fc9cf3586",
+          "head": "fa248e813724ed31e1b98f4f06b2e41fc9cf3586",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "dac76e0d8e58ebc64d472ae2fe64af8a8ee04d8a",
+          "head": "dac76e0d8e58ebc64d472ae2fe64af8a8ee04d8a",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        }
+      },
+      "1d437b4b": {
+        "root": {
+          "head": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+          "head": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+          "head": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+          "status": ""
+        }
+      },
+      "b80d969b": {
+        "root": {
+          "head": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+          "status": ""
+        },
+        "Bin": {
+          "recorded_gitlink": "341a9295274abf523b6cb009912b87c7aa151e26",
+          "head": "341a9295274abf523b6cb009912b87c7aa151e26",
+          "status": ""
+        },
+        "Libraries/Nmsdk-MotionControlLib": {
+          "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+          "status": ""
+        },
+        "Libraries/Nmsdk-PulseLib": {
+          "recorded_gitlink": "e97098bbb2110162163e4407aaa6f45a433c2467",
+          "head": "e97098bbb2110162163e4407aaa6f45a433c2467",
+          "status": ""
+        },
+        "Libraries/Rdk-BasicLib": {
+          "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+          "status": ""
+        },
+        "Libraries/Rdk-CvBasicLib": {
+          "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+          "status": ""
+        },
+        "Libraries/Rdk-HardwareLib": {
+          "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+          "head": "de40b008e990105856726e01230dde19f42a90a9",
+          "status": ""
+        },
+        "Rdk": {
+          "recorded_gitlink": "daaf283632517911c08d8544b871b82e5a751945",
+          "head": "daaf283632517911c08d8544b871b82e5a751945",
+          "status": ""
+        }
+      }
+    },
+    "source_files_verified": 610,
+    "unchanged_CPP_source_files": 609,
+    "pending_CPP_patch": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborInterleavedTraining.cpp",
+    "physical_tests_declared": 195,
+    "Git_blobs_containing_CRLF": 1,
+    "checkout_files_with_only_EOL_differences": [],
+    "original_preparation_failure_preserved": true,
+    "initializer_owned_job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-03818c78-f6fb-4572-8b20-372f9e65b307",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134410404031311483",
+        "exit_filetime": "134410404532924128",
+        "kernel_time_100ns": "156250",
+        "user_time_100ns": "312500"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 50.29572739999276
+    },
+    "owned_worker_call_sites_checked": 3,
+    "full_SDK_compiled": false,
+    "physical_tests_executed": 0
+  },
+  "last_available_physical_bytes": 25860489216,
+  "last_probe_unix": 1796567279.5240796,
+  "build_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-4e1f7977-37d0-405b-a9af-71e42f586bf7",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410408795497653",
+      "exit_filetime": "134410436954594176",
+      "kernel_time_100ns": "2343750",
+      "user_time_100ns": "2031250"
+    },
+    "job_pids_after_main_signal": [
+      7332
+    ],
+    "descendants_at_main_exit": [
+      7332
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 2816.2144938999554
+  },
+  "full_build_result": {
+    "kind": "axone_interleaved195_full_application_build",
+    "root_commit": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "compiler_jobs": 1,
+    "full_sdk_compiled": true,
+    "actual_P7_translation_unit_compiled": true,
+    "actual_P8_translation_unit_compiled": true,
+    "actual_interleaved_translation_unit_compiled": true,
+    "source_before": {
+      "root": {
+        "head": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "331895515599e89e078d024c72b0e01ed5c1d2f8",
+        "head": "331895515599e89e078d024c72b0e01ed5c1d2f8",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "5deec1eb16e72b866f702d6f9cc9eaf570f09d14",
+        "head": "5deec1eb16e72b866f702d6f9cc9eaf570f09d14",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    },
+    "phase": "runtime_and_one_plus_ten_still_required",
+    "build_root": "C:\\Projects\\nmsdk-axone-builds\\732244a2-axone-admission-release-01",
+    "runtime_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\732244a2-axone-admission-release-01",
+    "evidence_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-axone-admission-732244a2-01",
+    "build_profile_returncode": 0,
+    "source_after": {
+      "root": {
+        "head": "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "331895515599e89e078d024c72b0e01ed5c1d2f8",
+        "head": "331895515599e89e078d024c72b0e01ed5c1d2f8",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "5deec1eb16e72b866f702d6f9cc9eaf570f09d14",
+        "head": "5deec1eb16e72b866f702d6f9cc9eaf570f09d14",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    }
+  },
+  "reference_sources_after_build": {
+    "ce7def2e": {
+      "root": {
+        "head": "ce7def2ee29790f77d791f5d43e3da7780ab3fb6",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "fa248e813724ed31e1b98f4f06b2e41fc9cf3586",
+        "head": "fa248e813724ed31e1b98f4f06b2e41fc9cf3586",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "dac76e0d8e58ebc64d472ae2fe64af8a8ee04d8a",
+        "head": "dac76e0d8e58ebc64d472ae2fe64af8a8ee04d8a",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    },
+    "1d437b4b": {
+      "root": {
+        "head": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+        "head": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+        "head": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    },
+    "b80d969b": {
+      "root": {
+        "head": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "341a9295274abf523b6cb009912b87c7aa151e26",
+        "head": "341a9295274abf523b6cb009912b87c7aa151e26",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "e97098bbb2110162163e4407aaa6f45a433c2467",
+        "head": "e97098bbb2110162163e4407aaa6f45a433c2467",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "daaf283632517911c08d8544b871b82e5a751945",
+        "head": "daaf283632517911c08d8544b871b82e5a751945",
+        "status": ""
+      }
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\resume-interleaved269-build03.py\", line 115, in main\n    assert state['reference_sources_after_build']==proof['reference_sources']and natural(job)and built['complete']and built['actual_interleaved_translation_unit_compiled']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

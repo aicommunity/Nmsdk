@@ -1,0 +1,28 @@
+{
+  "kind": "axone_P7_full_sdk_negative_receipt",
+  "schema_version": 1,
+  "root_commit": "c9c95d691758ab458a95261db88aa41cacde456f",
+  "analysis_complete": false,
+  "initializer_entrypoint_completed": true,
+  "source_setup_accepted": false,
+  "configure_started": false,
+  "compile_started": false,
+  "models_executed": false,
+  "native_tests_executed": false,
+  "reason": "The sparse index did not eliminate Git invalid-object messages for an absent upstream Bin object; the strict setup gate refused the tree.",
+  "missing_reported_Bin_blob": "6f13959db2ea9d34e779c45febd527c5ef250bb0",
+  "service_job": {
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "all_processes_closed": true,
+    "descendants_terminated": false
+  },
+  "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p7-full-sdk-c9c95d69-negative-01\\pointer.archive.json",
+  "pointer_sha256": "b0d36b13b00e9fc988155eb9422e2f0a84cc54cd8fee3c9420ff4f198c1fb139",
+  "manifest_sha256": "de8dcc516c2d27c2ac852b3cb24ad6725d86b73d6dbdc49fc5c865f6a1e1c67a",
+  "file_count": 850,
+  "total_bytes": 7068338,
+  "readback_verified": true,
+  "observed_utc": "2026-12-02T04:36:25.622965+00:00"
+}

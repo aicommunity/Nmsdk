@@ -1,0 +1,67 @@
+{
+  "kind": "axone_first_retained_main_p6_numeric_audit_acceptance",
+  "complete": true,
+  "unit_tests_passed": 10,
+  "case_id": "axone_span100_c1000pf_ns_canonical_b128",
+  "actual_windows": 229,
+  "actual_samples": 6870229,
+  "numeric_identity_audit_complete": true,
+  "calibration": {
+    "confirmed": false,
+    "state": "NoMeasuredGap",
+    "threshold": 1,
+    "lower_bound": 0.007641088494063281,
+    "upper_bound": 0.005271830003964417,
+    "target_minimum_inside": 0.005271830003964417,
+    "target_maximum_outside": 0.002414703833204246,
+    "foil_maximum_full": 0.007641088494063281
+  },
+  "missing_window_count": 54,
+  "first_missing_window": {
+    "id": "test212",
+    "phase": "independent_Test",
+    "corpus_id": "mainv1_span100_test_foil_211"
+  },
+  "last_missing_window": {
+    "id": "target-replay",
+    "phase": "cold_target_replay",
+    "corpus_id": "matrix_0"
+  },
+  "models_executed": false,
+  "new_training": false,
+  "new_calibration": false,
+  "native_execution_verified": false,
+  "complete_test_attested": false,
+  "classification_attested": false,
+  "original_failure_preserved": true,
+  "original_runtime_provenance_status_unchanged": true,
+  "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\retained-main-p6-225-000-01\\pointer.archive.json",
+  "capacity_commit": {
+    "reserved_bytes": 82543902720,
+    "committed_bytes": 15016592809,
+    "capacity_bytes": 1500000000000,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "native_execution_attested": false
+  },
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\main-partial-225-owner-01\\result.json",
+      "bytes": 1609,
+      "sha256": "199f47658f14346d794f973c2f15e5f5f82b27956514874847a2d2b165a9b44d"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\retained-main-p6-225-000-01\\result.json",
+      "bytes": 467178,
+      "sha256": "e756a2cda323beb52eaccfbdbb53cd6331faa3cc17af89caffe6de0b579d94f1"
+    }
+  ],
+  "reader_job": {
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "all_processes_closed": true,
+    "descendants_terminated": false,
+    "wall_seconds": 270.20519890007563
+  }
+}

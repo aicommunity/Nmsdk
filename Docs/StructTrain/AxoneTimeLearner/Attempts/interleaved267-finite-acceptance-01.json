@@ -1,0 +1,86 @@
+{
+  "kind": "axone_interleaved267_finite_source_acceptance",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compiler_repeated": false,
+  "new_physical_tests_executed": 0,
+  "full_SDK_compiled": false,
+  "full_runtime_accepted": false,
+  "original_owner_promoted": false,
+  "unknown_auxiliary_identities_not_inferred": true,
+  "root_commit": "8120e6c2b3ba98d6814e139af1a78d92f2a5fe80",
+  "pulse_commit": "c147663212eb460dd449a3937b64ebdc63659778",
+  "source_files_verified": 610,
+  "actual_translation_units_syntax_checked": 6,
+  "source_projection_unchanged": true,
+  "compiled_SDKs_unchanged": true,
+  "original_failure_preserved": true,
+  "original_syntax_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-40e74e87-9fe6-4e7d-a495-cf3a1625ee7b",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410372341116878",
+      "exit_filetime": "134410373895805979",
+      "kernel_time_100ns": "625000",
+      "user_time_100ns": "1406250"
+    },
+    "job_pids_after_main_signal": [
+      8808
+    ],
+    "descendants_at_main_exit": [
+      8808
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 155.78666829993017
+  },
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\interleaved267-source-qualification-02\\qualification.json",
+      "bytes": 35112,
+      "sha256": "f529a35fe5c95c9828dfaccea05b787e2ed6ab2e457550d2de332b32ecb514f3"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\interleaved267-source-qualification-02\\result.json",
+      "bytes": 38491,
+      "sha256": "854c2b333e5928e76c3c9ec14f242ae9ff87b7c6e6af82558281b8bc5823232b"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\interleaved267-source-qualification-02\\source-files.json",
+      "bytes": 150116,
+      "sha256": "8abdafd179825f612ccdf4cf633b67a958e4c8a0c7940cde92500dd2a59e641d"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved267-syntax-02\\syntax.json",
+      "bytes": 31013,
+      "sha256": "949eacd618e46cd1021eee621ae4071a41138349542aac736590d356dde398c3"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved267-syntax-02\\result.json",
+      "bytes": 853,
+      "sha256": "b3b61a7bd12da1beef79a9f616d030e22f5309f90299ebecd02c0ccf84581cf0"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved267-source-envelope-02\\result.json",
+      "bytes": 839,
+      "sha256": "1eec364a9081edc04801ad5db09600eca3199123e7ff3a9a67c756dfeca372e8"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\interleaved267-auxiliary-observer-02\\result.json",
+      "bytes": 3108,
+      "sha256": "98931cf49309452add874ba003100262f3fdfd8bc41670fee381cce90ca592da"
+    }
+  ],
+  "scope": "Six completed MSVC syntax results and exact sources only; negative original Job is preserved; no Native attested"
+}

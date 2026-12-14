@@ -1,0 +1,719 @@
+{
+  "kind": "axone_private_mutations_actual_msvc_syntax",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "native_tests_executed": false,
+  "full_sdk_compiled": false,
+  "object_files_emitted": false,
+  "commands": [
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborTrainingBinding.cpp",
+      "source": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneArborTrainingBinding.cpp",
+        "bytes": 37992,
+        "sha256": "8024d24d39a37608f072adcdd2b5fc359679dbcd892aaf0969eba4fcbd2ab374"
+      },
+      "returncode": 0,
+      "original_command_sha256": "21ba9bca8c1aaade9d789ba83603418aa50c4ae8fc757b1a50b3f7cd86014389",
+      "arguments": [
+        "/nologo",
+        "/TP",
+        "-DBOOST_ATOMIC_DYN_LINK",
+        "-DBOOST_ATOMIC_NO_LIB",
+        "-DBOOST_CHRONO_DYN_LINK",
+        "-DBOOST_CHRONO_NO_LIB",
+        "-DBOOST_CONTAINER_DYN_LINK",
+        "-DBOOST_CONTAINER_NO_LIB",
+        "-DBOOST_DATE_TIME_DYN_LINK",
+        "-DBOOST_DATE_TIME_NO_LIB",
+        "-DBOOST_FILESYSTEM_DYN_LINK=1",
+        "-DBOOST_FILESYSTEM_NO_LIB",
+        "-DBOOST_PROGRAM_OPTIONS_DYN_LINK",
+        "-DBOOST_PROGRAM_OPTIONS_NO_LIB",
+        "-DBOOST_THREAD_DYN_LINK",
+        "-DBOOST_THREAD_NO_LIB",
+        "-DBOOST_THREAD_USE_DLL",
+        "-DGFLAGS_IS_A_DLL=1",
+        "-DGLOG_NO_ABBREVIATED_SEVERITIES",
+        "-DGLOG_USE_GFLAGS",
+        "-DGLOG_USE_GLOG_EXPORT",
+        "-DLIBRDK_LIBRARY_EXPORT",
+        "-DNOMINMAX",
+        "-DNO_MOTION_CONTROL",
+        "-DQT_CORE_LIB",
+        "-DQT_NETWORK_LIB",
+        "-DQT_NO_DEBUG",
+        "-DQT_NO_VERSION_TAGGING",
+        "-DQT_SQL_LIB",
+        "-DRDK_LIB_CVS_REVISION=0",
+        "-DRDK_QT",
+        "-DRDK_UNICODE_RUN",
+        "-DRDK_USE_GLOG",
+        "-DRDK_USE_SQL",
+        "-IC:\\Projects\\nmsdk-axone-builds\\feb4102c-arbor-local-sequence-release-01\\Libraries\\Nmsdk-PulseLib\\Nmsdk-PulseLib.core_autogen\\include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\Deploy\\Include",
+        "-IC:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Libraries\\Nmsdk-PulseLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\ThirdParty",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-BasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-CvBasicLib\\Core",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\.\\mkspecs\\win32-msvc",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtNetwork",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSql",
+        "-external:IC:\\Projects\\nmsdk-axone-deps\\v143-5cad-localqt-tests\\x64-windows\\include",
+        "-external:W0",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/GR",
+        "/EHsc",
+        "/O2",
+        "/Ob2",
+        "/DNDEBUG",
+        "-std:c++20",
+        "-MD",
+        "/W4",
+        "/wd4996",
+        "C:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner\\AxoneArborTrainingBinding.cpp",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-PulseLib\\Core",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Tests\\Integration\\Libraries",
+        "/Zs"
+      ]
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp",
+      "source": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneManagedTraining.cpp",
+        "bytes": 47121,
+        "sha256": "25415919e084e33cf8ec4495a57b684394f2e86382eeaa63c3c0607ad4431ee7"
+      },
+      "returncode": 0,
+      "original_command_sha256": "ec0fec8e1b32a30d96d97bac36a70c372b646c56e55d616c1703f379dcd4ef6d",
+      "arguments": [
+        "/nologo",
+        "/TP",
+        "-DBOOST_ATOMIC_DYN_LINK",
+        "-DBOOST_ATOMIC_NO_LIB",
+        "-DBOOST_CHRONO_DYN_LINK",
+        "-DBOOST_CHRONO_NO_LIB",
+        "-DBOOST_CONTAINER_DYN_LINK",
+        "-DBOOST_CONTAINER_NO_LIB",
+        "-DBOOST_DATE_TIME_DYN_LINK",
+        "-DBOOST_DATE_TIME_NO_LIB",
+        "-DBOOST_FILESYSTEM_DYN_LINK=1",
+        "-DBOOST_FILESYSTEM_NO_LIB",
+        "-DBOOST_PROGRAM_OPTIONS_DYN_LINK",
+        "-DBOOST_PROGRAM_OPTIONS_NO_LIB",
+        "-DBOOST_THREAD_DYN_LINK",
+        "-DBOOST_THREAD_NO_LIB",
+        "-DBOOST_THREAD_USE_DLL",
+        "-DGFLAGS_IS_A_DLL=1",
+        "-DGLOG_NO_ABBREVIATED_SEVERITIES",
+        "-DGLOG_USE_GFLAGS",
+        "-DGLOG_USE_GLOG_EXPORT",
+        "-DGTEST_LINKED_AS_SHARED_LIBRARY=1",
+        "-DLIBRDK_LIBRARY_EXPORT",
+        "-DNOMINMAX",
+        "-DNO_MOTION_CONTROL",
+        "-DQT_CONCURRENT_LIB",
+        "-DQT_CORE_LIB",
+        "-DQT_NETWORK_LIB",
+        "-DQT_NO_DEBUG",
+        "-DQT_NO_VERSION_TAGGING",
+        "-DQT_SERIALPORT_LIB",
+        "-DQT_SQL_LIB",
+        "-DRDK_LIB_CVS_REVISION=0",
+        "-DRDK_QT",
+        "-DRDK_UNICODE_RUN",
+        "-DRDK_USE_GLOG",
+        "-DRDK_USE_SQL",
+        "-IC:\\Projects\\nmsdk-axone-builds\\3cafcc70-retained-p7-release-01\\Tests\\Integration\\Libraries\\Test_PulseLib_StorageComponents_autogen\\include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\Deploy\\Include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\ThirdParty",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Board",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Links",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Transport",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Protocol",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Catalog",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Assembly",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Devices",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Wheeled",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-BasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-MotionControlLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-CvBasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Libraries\\Nmsdk-PulseLib\\Core",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\.\\mkspecs\\win32-msvc",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtNetwork",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSql",
+        "-external:IC:\\Projects\\nmsdk-axone-deps\\v143-5cad-localqt-tests\\x64-windows\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSerialPort",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtConcurrent",
+        "-external:W0",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/GR",
+        "/EHsc",
+        "/O2",
+        "/Ob2",
+        "/DNDEBUG",
+        "-std:c++20",
+        "-MD",
+        "/W4",
+        "/wd4996",
+        "/bigobj",
+        "C:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneManagedTraining.cpp",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-PulseLib\\Core",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Tests\\Integration\\Libraries",
+        "/Zs"
+      ]
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "source": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Libraries\\Nmsdk-PulseLib\\Core\\NNeuronAxoneTimeLearner.cpp",
+        "bytes": 53860,
+        "sha256": "ab1baa5b6393c637293ef35d9b3cf10c6827273ab8635c2118ea4b69ea8bb898"
+      },
+      "returncode": 0,
+      "original_command_sha256": "b472b61711aa565ccabc7910fa90bbb0963c8dd8ddfa7ca2aeb397fe2bb76586",
+      "arguments": [
+        "/nologo",
+        "/TP",
+        "-DBOOST_ATOMIC_DYN_LINK",
+        "-DBOOST_ATOMIC_NO_LIB",
+        "-DBOOST_CHRONO_DYN_LINK",
+        "-DBOOST_CHRONO_NO_LIB",
+        "-DBOOST_CONTAINER_DYN_LINK",
+        "-DBOOST_CONTAINER_NO_LIB",
+        "-DBOOST_DATE_TIME_DYN_LINK",
+        "-DBOOST_DATE_TIME_NO_LIB",
+        "-DBOOST_FILESYSTEM_DYN_LINK=1",
+        "-DBOOST_FILESYSTEM_NO_LIB",
+        "-DBOOST_PROGRAM_OPTIONS_DYN_LINK",
+        "-DBOOST_PROGRAM_OPTIONS_NO_LIB",
+        "-DBOOST_THREAD_DYN_LINK",
+        "-DBOOST_THREAD_NO_LIB",
+        "-DBOOST_THREAD_USE_DLL",
+        "-DGFLAGS_IS_A_DLL=1",
+        "-DGLOG_NO_ABBREVIATED_SEVERITIES",
+        "-DGLOG_USE_GFLAGS",
+        "-DGLOG_USE_GLOG_EXPORT",
+        "-DLIBRDK_LIBRARY_EXPORT",
+        "-DNOMINMAX",
+        "-DNO_MOTION_CONTROL",
+        "-DQT_CORE_LIB",
+        "-DQT_NETWORK_LIB",
+        "-DQT_NO_DEBUG",
+        "-DQT_NO_VERSION_TAGGING",
+        "-DQT_SQL_LIB",
+        "-DRDK_LIB_CVS_REVISION=0",
+        "-DRDK_QT",
+        "-DRDK_UNICODE_RUN",
+        "-DRDK_USE_GLOG",
+        "-DRDK_USE_SQL",
+        "-IC:\\Projects\\nmsdk-axone-builds\\feb4102c-arbor-local-sequence-release-01\\Libraries\\Nmsdk-PulseLib\\Nmsdk-PulseLib.core_autogen\\include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\Deploy\\Include",
+        "-IC:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Libraries\\Nmsdk-PulseLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\ThirdParty",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-BasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-CvBasicLib\\Core",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\.\\mkspecs\\win32-msvc",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtNetwork",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSql",
+        "-external:IC:\\Projects\\nmsdk-axone-deps\\v143-5cad-localqt-tests\\x64-windows\\include",
+        "-external:W0",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/GR",
+        "/EHsc",
+        "/O2",
+        "/Ob2",
+        "/DNDEBUG",
+        "-std:c++20",
+        "-MD",
+        "/W4",
+        "/wd4996",
+        "C:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Libraries\\Nmsdk-PulseLib\\Core\\NNeuronAxoneTimeLearner.cpp",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-PulseLib\\Core",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Tests\\Integration\\Libraries",
+        "/Zs"
+      ]
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "source": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp",
+        "bytes": 115191,
+        "sha256": "2a0d3bfc7584f81efcfe848f8fa7a80b24e13150bd8c3be327f9579066acbaa8"
+      },
+      "returncode": 0,
+      "original_command_sha256": "9904ec6e0d1b7576564a1d35b2877c2e933db7deb9d9dd42fd15b6d8c40e72cc",
+      "arguments": [
+        "/nologo",
+        "/TP",
+        "-DBOOST_ATOMIC_DYN_LINK",
+        "-DBOOST_ATOMIC_NO_LIB",
+        "-DBOOST_CHRONO_DYN_LINK",
+        "-DBOOST_CHRONO_NO_LIB",
+        "-DBOOST_CONTAINER_DYN_LINK",
+        "-DBOOST_CONTAINER_NO_LIB",
+        "-DBOOST_DATE_TIME_DYN_LINK",
+        "-DBOOST_DATE_TIME_NO_LIB",
+        "-DBOOST_FILESYSTEM_DYN_LINK=1",
+        "-DBOOST_FILESYSTEM_NO_LIB",
+        "-DBOOST_PROGRAM_OPTIONS_DYN_LINK",
+        "-DBOOST_PROGRAM_OPTIONS_NO_LIB",
+        "-DBOOST_THREAD_DYN_LINK",
+        "-DBOOST_THREAD_NO_LIB",
+        "-DBOOST_THREAD_USE_DLL",
+        "-DGFLAGS_IS_A_DLL=1",
+        "-DGLOG_NO_ABBREVIATED_SEVERITIES",
+        "-DGLOG_USE_GFLAGS",
+        "-DGLOG_USE_GLOG_EXPORT",
+        "-DGTEST_LINKED_AS_SHARED_LIBRARY=1",
+        "-DLIBRDK_LIBRARY_EXPORT",
+        "-DNOMINMAX",
+        "-DNO_MOTION_CONTROL",
+        "-DQT_CONCURRENT_LIB",
+        "-DQT_CORE_LIB",
+        "-DQT_NETWORK_LIB",
+        "-DQT_NO_DEBUG",
+        "-DQT_NO_VERSION_TAGGING",
+        "-DQT_SERIALPORT_LIB",
+        "-DQT_SQL_LIB",
+        "-DRDK_LIB_CVS_REVISION=0",
+        "-DRDK_QT",
+        "-DRDK_UNICODE_RUN",
+        "-DRDK_USE_GLOG",
+        "-DRDK_USE_SQL",
+        "-IC:\\Projects\\nmsdk-axone-builds\\feb4102c-arbor-local-sequence-release-01\\Tests\\Integration\\Libraries\\Test_PulseLib_StorageComponents_autogen\\include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\Deploy\\Include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Rdk\\ThirdParty",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Board",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Links",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Transport",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Protocol",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Catalog",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Assembly",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Devices",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-HardwareLib\\Core\\Wheeled",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-BasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-MotionControlLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Rdk-CvBasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Libraries\\Nmsdk-PulseLib\\Core",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\.\\mkspecs\\win32-msvc",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtNetwork",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSql",
+        "-external:IC:\\Projects\\nmsdk-axone-deps\\v143-5cad-localqt-tests\\x64-windows\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSerialPort",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtConcurrent",
+        "-external:W0",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/GR",
+        "/EHsc",
+        "/O2",
+        "/Ob2",
+        "/DNDEBUG",
+        "-std:c++20",
+        "-MD",
+        "/W4",
+        "/wd4996",
+        "/bigobj",
+        "C:\\Projects\\nmsdk-axone-control\\private-mutations257-source-qualification-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-PulseLib\\Core",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\0b08cc3c\\Tests\\Integration\\Libraries",
+        "/Zs"
+      ]
+    }
+  ],
+  "auxiliary_observations": [
+    {
+      "unix": 1796538356.1725526,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538358.215048,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538360.2497034,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538362.295771,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538364.3373318,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538366.3839421,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538368.4579704,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538370.4927413,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538372.550121,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538374.6083705,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538376.6400747,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538378.6867015,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538380.7181683,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538382.7491176,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538384.8081443,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538386.8755846,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538388.901795,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538390.9523277,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538392.996324,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538395.064003,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538397.0977566,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538399.1389837,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538401.1674583,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538403.2094505,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538405.2370756,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538407.2708108,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538409.3145058,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538411.3531232,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538413.3873782,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538415.433309,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538417.4579291,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538419.4992816,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538421.536427,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538423.596132,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538425.6436422,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538427.6856842,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538429.7245378,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538431.760406,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538433.8037703,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538435.8391984,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538437.9079325,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538439.9560723,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538442.0084422,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538444.0262034,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538446.073642,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538448.1191063,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538450.1592867,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538452.202362,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538454.2856395,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538456.3229053,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538458.3593073,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538460.4001713,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538462.4338875,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538464.4655535,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538466.5110402,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538468.5587404,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538470.6060486,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538472.6494832,
+      "job_member_pids": [
+        11712
+      ]
+    },
+    {
+      "unix": 1796538474.6849267,
+      "job_member_pids": [
+        11712
+      ]
+    }
+  ],
+  "syntax_files_checked": 4,
+  "compiler": {
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+    "bytes": 851936,
+    "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+  },
+  "context_cache": {
+    "path": "C:\\Projects\\nmsdk-axone-builds\\feb4102c-arbor-local-sequence-release-01\\CMakeCache.txt",
+    "bytes": 43848,
+    "sha256": "d30ec45b0b853425e46cb4dd35c682bda8696c89e1777867893665b51cc17e43"
+  },
+  "job_other_members_before_main_exit": [
+    11712
+  ]
+}

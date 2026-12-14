@@ -1,0 +1,461 @@
+{
+  "kind": "axone_g06_retained_audit265_summaries",
+  "cases": [
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s05_b2048",
+      "ordinal": 60,
+      "analysis_complete": true,
+      "actual_windows": 198,
+      "actual_samples": 5940198,
+      "progress_windows": 198,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": "loaded_files_captured",
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 199,
+      "original_actual_source_presentations": 199,
+      "original_indexed_windows": 198,
+      "original_interrupted_window_samples": null,
+      "original_interrupted_window_saw_source": null,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-060-02",
+      "full_result_record": {
+        "bytes": 409820,
+        "sha256": "d5843637fac480591229bb8f1f76c08eeea50318f9428e5563a2d0375186924d"
+      },
+      "missing_windows": 85,
+      "first_missing": {
+        "id": "test181",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_180"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-060-02\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "ebd7445201895ec7c36ae5809947f11f9e7d850e8b3a358cfdf18fea660977f5"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s06_b2048",
+      "ordinal": 61,
+      "analysis_complete": true,
+      "actual_windows": 191,
+      "actual_samples": 5730191,
+      "progress_windows": 191,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": "loaded_files_captured",
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 192,
+      "original_actual_source_presentations": 192,
+      "original_indexed_windows": 191,
+      "original_interrupted_window_samples": null,
+      "original_interrupted_window_saw_source": null,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-061-01",
+      "full_result_record": {
+        "bytes": 396671,
+        "sha256": "17393c8b9a930c10a49b86b407ad8ceaf1493556d01fef1742df3cfc7dfec62a"
+      },
+      "missing_windows": 92,
+      "first_missing": {
+        "id": "test174",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_173"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-061-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "068cf232cf7c5afdd78d0e42c89e42ecde7c6d45bb880badcd1e0e4394dca9d8"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s07_b2048",
+      "ordinal": 62,
+      "analysis_complete": false,
+      "actual_windows": null,
+      "actual_samples": null,
+      "progress_windows": 199,
+      "calibration": null,
+      "original_runtime_provenance": null,
+      "classifier_declared_in_original_lock": null,
+      "original_complete_sample_windows": null,
+      "original_actual_source_presentations": null,
+      "original_indexed_windows": null,
+      "original_interrupted_window_samples": null,
+      "original_interrupted_window_saw_source": null,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\audit-g06-prefix265-03.py\", line 120, in analyze\n    audit=partial.audit(folder,packets,context.corpus,calibration,imported,lock,codec,checker,canonical,progress)\n  File \"C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\partial_main_evaluation_audit.py\", line 39, in audit\n    measured,rows=codec.recognition(raw,observation,row,canonical)\n                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15CanonicalStudy.py\", line 98, in recognition\n    rows,fronts=trace(raw,row,o['begin']);require(len(o['samples'])==30001,'canonical_native_sample_count')\n                ~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15CanonicalStudy.py\", line 80, in trace\n    value={k:float(v) for k,v in item.items()};require(all(math.isfinite(v) for v in value.values()) and\n             ~~~~~^^^\nTypeError: float() argument must be a string or a real number, not 'NoneType'\n",
+      "attempt": "main-g06-prefix265-062-01",
+      "full_result_record": {
+        "bytes": 1756,
+        "sha256": "b29928d96a41d5d4654bfaab97e56a7eb52d98c5918201657e66eb4a1d4d8ff1"
+      },
+      "missing_windows": 0,
+      "first_missing": null,
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-062-01\\pointer.archive.json",
+        "bytes": 790,
+        "sha256": "a6d58ae374118ad0f615286d2622436f2b268b1f187b397f489024bc038f34b1"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s08_b2048",
+      "ordinal": 63,
+      "analysis_complete": true,
+      "actual_windows": 190,
+      "actual_samples": 5700190,
+      "progress_windows": 190,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": "loaded_files_captured",
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 190,
+      "original_actual_source_presentations": 191,
+      "original_indexed_windows": 190,
+      "original_interrupted_window_samples": 8092,
+      "original_interrupted_window_saw_source": true,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-063-01",
+      "full_result_record": {
+        "bytes": 394811,
+        "sha256": "4ecb66c7c90618a858b0001ea27b315ef05efec68c16c7d2431892c4b8399077"
+      },
+      "missing_windows": 93,
+      "first_missing": {
+        "id": "test173",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_172"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-063-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "3276f623e3306ec961766d1ac434055ef45f0c98541784ed56dc365fbeb239b0"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_ns_hetero_s09_b2048",
+      "ordinal": 64,
+      "analysis_complete": true,
+      "actual_windows": 208,
+      "actual_samples": 6240208,
+      "progress_windows": 208,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": "loaded_files_captured",
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 209,
+      "original_actual_source_presentations": 209,
+      "original_indexed_windows": 208,
+      "original_interrupted_window_samples": null,
+      "original_interrupted_window_saw_source": null,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-064-01",
+      "full_result_record": {
+        "bytes": 428590,
+        "sha256": "d57f65acf4adcf8527e18a3369a8b30fc9859bfee28fdfc23fe5cdfa53958c2e"
+      },
+      "missing_windows": 75,
+      "first_missing": {
+        "id": "test191",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_190"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-064-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "69acb46b48751bdac43f3dcd2024c45132dd21242daee3902e9773589167f162"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_canonical_b128",
+      "ordinal": 65,
+      "analysis_complete": true,
+      "actual_windows": 205,
+      "actual_samples": 6150205,
+      "progress_windows": 205,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": "loaded_files_captured",
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 205,
+      "original_actual_source_presentations": 206,
+      "original_indexed_windows": 205,
+      "original_interrupted_window_samples": 12138,
+      "original_interrupted_window_saw_source": true,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-065-01",
+      "full_result_record": {
+        "bytes": 422973,
+        "sha256": "3ebc7da51a925da9b83d3f71a88dd974664eb45319a1d9302317a26d962d52cf"
+      },
+      "missing_windows": 78,
+      "first_missing": {
+        "id": "test188",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_187"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-065-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "e68cac7877c9b3669d2a6b806af6bdd040b4ba07bc890607b0e101acea2bf377"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_canonical_b2048",
+      "ordinal": 66,
+      "analysis_complete": true,
+      "actual_windows": 190,
+      "actual_samples": 5700190,
+      "progress_windows": 190,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": "loaded_files_captured",
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 191,
+      "original_actual_source_presentations": 191,
+      "original_indexed_windows": 190,
+      "original_interrupted_window_samples": null,
+      "original_interrupted_window_saw_source": null,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-066-01",
+      "full_result_record": {
+        "bytes": 394792,
+        "sha256": "ab6184133531d4f1cb94fd6b5561cdbf38b51b6222941a1a507d04181fc31fc6"
+      },
+      "missing_windows": 93,
+      "first_missing": {
+        "id": "test173",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_172"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-066-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "066a5e4b18651be0426edde0c3afb2cdadd7912d81d077bd8bfa6d29c8866773"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_canonical_b512",
+      "ordinal": 67,
+      "analysis_complete": true,
+      "actual_windows": 208,
+      "actual_samples": 6240208,
+      "progress_windows": 208,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": "loaded_files_captured",
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 209,
+      "original_actual_source_presentations": 209,
+      "original_indexed_windows": 208,
+      "original_interrupted_window_samples": null,
+      "original_interrupted_window_saw_source": null,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-067-01",
+      "full_result_record": {
+        "bytes": 428588,
+        "sha256": "4be9e290966377fa52d61d76b7af5c1d8a08ebe3af7619421c8b527bf943ec66"
+      },
+      "missing_windows": 75,
+      "first_missing": {
+        "id": "test191",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_190"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-067-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "c4b23c567105bc3ace5d583c69db57855ebd923e57509775045298f1664c2a97"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_hetero_s00_b2048",
+      "ordinal": 68,
+      "analysis_complete": true,
+      "actual_windows": 207,
+      "actual_samples": 6210207,
+      "progress_windows": 207,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": "loaded_files_captured",
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 207,
+      "original_actual_source_presentations": 208,
+      "original_indexed_windows": 207,
+      "original_interrupted_window_samples": 12138,
+      "original_interrupted_window_saw_source": true,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-068-01",
+      "full_result_record": {
+        "bytes": 426733,
+        "sha256": "8b23457132faf933eae6c7f892d40bce8c19e8814af482d66bda31d76a5f5320"
+      },
+      "missing_windows": 76,
+      "first_missing": {
+        "id": "test190",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_189"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-068-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "5b10555bac72bb0e8436612f08aa6f72068bd4c6598a3edf1abf59f06d059d3e"
+      }
+    },
+    {
+      "case_id": "axone_span200_c1000pf_rs_hetero_s01_b2048",
+      "ordinal": 69,
+      "analysis_complete": true,
+      "actual_windows": 196,
+      "actual_samples": 5880196,
+      "progress_windows": 196,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.004754415306451126,
+        "upper_bound": 0.004590838676015896,
+        "target_minimum_inside": 0.004590838676015896,
+        "target_maximum_outside": 0.002212429552724632,
+        "foil_maximum_full": 0.004754415306451126
+      },
+      "original_runtime_provenance": null,
+      "classifier_declared_in_original_lock": false,
+      "original_complete_sample_windows": 197,
+      "original_actual_source_presentations": 197,
+      "original_indexed_windows": 196,
+      "original_interrupted_window_samples": null,
+      "original_interrupted_window_saw_source": null,
+      "complete_test_attested": false,
+      "native_execution_verified": false,
+      "classification_attested": false,
+      "error": null,
+      "attempt": "main-g06-prefix265-069-01",
+      "full_result_record": {
+        "bytes": 406120,
+        "sha256": "ce8e0f373c789580f84183b13582ae320d3c63fb0d72df5331b6b3aa429a48cd"
+      },
+      "missing_windows": 87,
+      "first_missing": {
+        "id": "test179",
+        "phase": "independent_Test",
+        "corpus_id": "mainv1_span200_test_foil_178"
+      },
+      "full_numeric_ledger_exported_to_Git": false,
+      "pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-g06-prefix265-069-01\\pointer.archive.json",
+        "bytes": 791,
+        "sha256": "d846e85b77a200d23ccce773d15807de51f0b56dcd6c9a588f436aaea764f77c"
+      }
+    }
+  ],
+  "accepted_prefixes": 9,
+  "actual_windows": 1793,
+  "actual_samples": 53791793,
+  "complete_main_conditions_added": 0,
+  "complete_test_attested": false,
+  "native_execution_verified": false,
+  "classification_attested": false,
+  "models_executed": false,
+  "numeric_audit_repeated": false
+}

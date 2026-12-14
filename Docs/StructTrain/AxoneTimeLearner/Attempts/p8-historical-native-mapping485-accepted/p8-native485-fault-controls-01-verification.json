@@ -1,0 +1,70 @@
+{
+  "actual_native_output_unchanged": true,
+  "complete": true,
+  "controls": [
+    {
+      "control": "isi_bit",
+      "mutated_copy": {
+        "bytes": 7417603,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\mutated-isi_bit.jsonl",
+        "sha256": "4b1a2603d07847b434086cc92a5ed20bad3a5ba3433ece97a57b395e2a68cadd"
+      },
+      "reason": "P8_historical_native_read_value_native_row.decoded.trials.0.isi_bits.0",
+      "rejected": true
+    },
+    {
+      "control": "source_tick",
+      "mutated_copy": {
+        "bytes": 7417603,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\mutated-source_tick.jsonl",
+        "sha256": "e9339a8d4a215cfdfb365fc040fe02dae6e95e50cf8453f2e81dc2f826cf797d"
+      },
+      "reason": "P8_historical_native_read_number_native_row.decoded.trials.0.source_ticks.0",
+      "rejected": true
+    },
+    {
+      "control": "receiver_target",
+      "mutated_copy": {
+        "bytes": 7417612,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\mutated-receiver_target.jsonl",
+        "sha256": "cd2387bb91db6380f310649072163defba3f45b7cbccdf7774e48cf7272bad9e"
+      },
+      "reason": "P8_historical_native_read_value_native_row.decoded.recipients.0.target_sample_id",
+      "rejected": true
+    },
+    {
+      "control": "primary_projection",
+      "mutated_copy": {
+        "bytes": 7417599,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\mutated-primary_projection.jsonl",
+        "sha256": "1b80752df435bd6385cc6bb97a04d9631d7300987ab0e535a1ecdb7572c42d9f"
+      },
+      "reason": "P8_historical_native_read_list_native_row.decoded.primary_projections.0",
+      "rejected": true
+    },
+    {
+      "control": "cold_ordinal",
+      "mutated_copy": {
+        "bytes": 7417603,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\mutated-cold_ordinal.jsonl",
+        "sha256": "8f235912fa946454ea2c007b417033d5706ed42cb54ed40ad416dfb234447470"
+      },
+      "reason": "P8_historical_native_read_number_native_row.decoded.first_ordinal",
+      "rejected": true
+    },
+    {
+      "control": "missing_completion",
+      "mutated_copy": {
+        "bytes": 7417392,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-native485-fault-controls-01\\mutated-missing_completion.jsonl",
+        "sha256": "bc9cc4772c8a15a36d7e0de6ad1441229006b71d64d55018d58186d1d1e1ddd3"
+      },
+      "reason": "P8_historical_native_read_complete_bounded_line",
+      "rejected": true
+    }
+  ],
+  "controls_run": 6,
+  "model_or_native_replayed": false,
+  "models_executed": false,
+  "scientific_P8_admitted": false
+}

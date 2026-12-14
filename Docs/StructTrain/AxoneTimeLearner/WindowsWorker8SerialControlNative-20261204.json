@@ -1,0 +1,32 @@
+{
+  "kind": "axone_windows_node_control_native_gate",
+  "schema_version": 1,
+  "execution_scope": "windows_node_serial_m4_v1",
+  "execution_node": "MINIPC",
+  "complete": true,
+  "native_checks_passed": true,
+  "expected_cases": 1,
+  "selected_test_id": "P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen",
+  "models_requested": true,
+  "models_executed": true,
+  "scientific_matrix_executed": false,
+  "scientific_verdict": null,
+  "compiled_root_commit": "2afbe2145151b9f11f9a93649ec1d3a34cb1ae77",
+  "gate": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "assertion_status": "passed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 1,
+      "observed": 1,
+      "failed_test_ids": [],
+      "assertion_status": "passed",
+      "sha256": "6162ea7d0c4e3694b0239516d417479f255de1293d36b2ef2e9fc5ecf2fdf2ee"
+    },
+    "scientific_verdict": null
+  },
+  "runtime_fingerprint": "77e43fe0ab38811be14f93b21de774cbc93ab28095b3170717b8c55e6cc2ed54"
+}

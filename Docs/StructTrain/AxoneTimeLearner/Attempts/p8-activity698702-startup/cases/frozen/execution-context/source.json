@@ -1,0 +1,104 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/run-activity-frozen699.json",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 66647,
+      "sha256": "534e7f637670d780d7a2ae6674cde3d384bad55b0c65e2712cb1f5c6dc40f871",
+      "finite_named_files": 11,
+      "descendant_trees": 5,
+      "objects": 18,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 46152,
+      "sha256": "d8ebf47bffe051a93ffd36bdfbee72102141d12212b57cfde4bd04fd11232231",
+      "finite_named_files": 13,
+      "descendant_trees": 19,
+      "objects": 34,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "3af8749b684e9c91077215ea1209981250a76679",
+  "schema_version": 1,
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "name": "run-activity-frozen699.py",
+      "bytes": 464,
+      "sha256": "30a2e430296a978b96ac3895fc6a1aa646886235ab0d73e2b3dd17e96ffb8654",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer699/run-activity-frozen699.py"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "name": "p8_activity_production.py",
+      "bytes": 9593,
+      "sha256": "362fb3378a68c6d7ef7280c6ce6e6c5e517f5da2cf4dde01c3c6cf536a484e0f",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_production.py"
+    },
+    {
+      "name": "p8_activity_semantics.py",
+      "bytes": 5642,
+      "sha256": "642d85efae461d4141a3531c9efd57def03c653e0b5cc93b786ece5046630286",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_semantics.py"
+    },
+    {
+      "name": "p8_activity_case_execution.py",
+      "bytes": 11102,
+      "sha256": "21d07ff10c55585b0e40ee10ba9472803d35d36e2b19bdfcf93af3ef6a8c19ab",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_case_execution.py"
+    },
+    {
+      "name": "p8_longwall_output_guard.py",
+      "bytes": 2607,
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_output_guard.py"
+    },
+    {
+      "name": "p8_server15_cohost_resources.py",
+      "bytes": 7485,
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py"
+    },
+    {
+      "name": "p8_private_claim_ownership.py",
+      "bytes": 3675,
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_private_claim_ownership.py"
+    },
+    {
+      "name": "p8_peer_closed_transport.py",
+      "bytes": 6800,
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py"
+    }
+  ],
+  "entry_record": {
+    "bytes": 464,
+    "sha256": "30a2e430296a978b96ac3895fc6a1aa646886235ab0d73e2b3dd17e96ffb8654",
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-activity-frozen699.py"
+  },
+  "kind": "axone_P8_peer699_source",
+  "bin_commit": "59337eee24b750af84eb68058d1510cd9b8bedba"
+}

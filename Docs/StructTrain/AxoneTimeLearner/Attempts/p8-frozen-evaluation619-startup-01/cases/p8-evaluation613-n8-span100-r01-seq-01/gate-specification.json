@@ -1,0 +1,50 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "data_inputs": [
+    {
+      "bytes": 1707,
+      "name": "P8_export_manifest",
+      "path": "D:\\Nmsdk-AxoneTimeLearner-FrozenEvaluation613\\p8-evaluation613-n8-span100-r01-seq-01\\inputs\\P8_export_manifest",
+      "sha256": "fe65d867e69b07151d6046dac33bee36ba77384fe489a10ab94108ba61c0b3be"
+    },
+    {
+      "bytes": 1076,
+      "name": "P8_external_freeze",
+      "path": "D:\\Nmsdk-AxoneTimeLearner-FrozenEvaluation613\\p8-evaluation613-n8-span100-r01-seq-01\\inputs\\P8_external_freeze",
+      "sha256": "5c4866ba2f959aeadc1181c26ef1d9fa2b3c99d74a566cc93c440c41ac50dc26"
+    },
+    {
+      "bytes": 85298,
+      "name": "P8_frozen_archive",
+      "path": "D:\\Nmsdk-AxoneTimeLearner-FrozenEvaluation613\\p8-evaluation613-n8-span100-r01-seq-01\\inputs\\P8_frozen_archive",
+      "sha256": "0b964e3c68d463b215046bab39e1fc6aa28cef62fadbaaad76cb39265bfbbb68"
+    },
+    {
+      "bytes": 22979,
+      "name": "P8_calibration_report",
+      "path": "D:\\Nmsdk-AxoneTimeLearner-FrozenEvaluation613\\p8-evaluation613-n8-span100-r01-seq-01\\inputs\\P8_calibration_report",
+      "sha256": "a664c780b8571af651f2acf1de42f5431afc89ada28402ac400973ef35ab3540"
+    },
+    {
+      "bytes": 55603,
+      "name": "P8_evaluation_phase_packet",
+      "path": "D:\\Nmsdk-AxoneTimeLearner-FrozenEvaluation613\\p8-evaluation613-n8-span100-r01-seq-01\\inputs\\P8_evaluation_phase_packet",
+      "sha256": "23fe03e21b68b93301fb0417fc50c75a03c378851a984cd6dd7d65ec61d86c55"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneP8ScientificEvaluation.ImportsFrozenModelAndCapturesDeclaredPhases"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 159600,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 6442450944
+  },
+  "runtime_manifest": "D:\\Nmsdk-AxoneTimeLearner-FrozenEvaluation613\\p8-evaluation613-n8-span100-r01-seq-01\\runtime.json",
+  "schema_version": 8,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+  "worker_lock": "D:\\Nmsdk-AxoneTimeLearner-FrozenEvaluation613\\p8-evaluation613-n8-span100-r01-seq-01\\native-worker.lock"
+}

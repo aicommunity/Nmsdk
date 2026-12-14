@@ -1,0 +1,53 @@
+{
+  "kind": "axone_conduction_runtime_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "4ce5e78f455408163407269483818c49a44e4916",
+  "producer_sha256": "3fee519e394367bd7caf47f306a07ea14d2a7f00d3e6fca7648a219034c1fe88",
+  "models_executed": false,
+  "native_build_started": false,
+  "actual_metadata_admission_executed": false,
+  "actual_ten_worker_control_executed": false,
+  "scientific_matrix_complete": false,
+  "module_commits": {
+    "Bin": "2e6bbe08db4e52dea8d9c6602c714fff8d7fc79e",
+    "Libraries/Nmsdk-PulseLib": "033521376ca52bc9e8a358f062db93d024ee9daa",
+    "Rdk": "d231163b77f73d2be2e3c64d4c65800eb489eb71"
+  },
+  "source_files": 1125,
+  "parsed_python": 1095,
+  "unit_tests": 65,
+  "source_checks": 2,
+  "checks": [
+    {
+      "file": "test_conduction_operating_envelope.py",
+      "tests": 16,
+      "passed": true
+    },
+    {
+      "file": "test_conduction_runtime.py",
+      "tests": 23,
+      "passed": true
+    },
+    {
+      "file": "test_main_group_admission.py",
+      "tests": 26,
+      "passed": true
+    },
+    {
+      "id": "real_unrelated_native_archive_refused_as_P1_metadata_admission",
+      "passed": true
+    },
+    {
+      "id": "unbound_source_protocol_cannot_execute",
+      "passed": true
+    }
+  ],
+  "conditions": 468,
+  "generated_files": 471,
+  "exact_replay": true,
+  "source_declaration": {
+    "bytes": 411743,
+    "sha256": "d3cce579c21dd1d0c38d3a0700c016fe5b4d3eb51bcad291b0554107e80a2b61"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "axone_threshold_calibration_figures_source_queue",
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T08:30:04.2103763Z",
+  "source_commit": "5f5f1aea9aec703741f384c79d85980c6678928c",
+  "source_branch": "work/axone_timelearner/07-threshold-calibration",
+  "native_gate": "threshold-calibration-full-4df231cb-01",
+  "required_independent_analysis": "threshold-calibration-full-4df231cb-01-analysis-01",
+  "required_analysis_producer_sha256": "cb3ed1e6b252e72f27c3a775ff7713c21c1660e44f61a213bd7690203bdd949a",
+  "expected_output": "threshold-calibration-full-4df231cb-01-figures-01",
+  "status": "waiting_for_independently_audited_native_data",
+  "figures_created_at_observation": false,
+  "native_model_execution_performed_by_plotter": false,
+  "png_visual_qa_performed": false,
+  "declared_png_count": 12,
+  "declared_svg_count": 12,
+  "controller": {
+    "pid": 10780,
+    "created_utc": "2026-11-29T08:29:40.4875160Z",
+    "file": "Plot-Server15ThresholdCalibrationWhenSealed-v1.ps1",
+    "sha256": "3240be767c839de30ae0e324d97f935385e04b2b5238bc6a6d3b13445fcaebf8"
+  },
+  "producer_file": "Plot-Server15ThresholdCalibration-v1.py",
+  "producer_sha256": "cdddc3f6611b7e700e40dbaab0a44e967d872da094ffa9083e87b1641f6edaea",
+  "archive_adapter_sha256": "55269d60ef7c838d495009dd08bb0a71e9ceaf34b26f733c3c68fabc15561e33",
+  "renderer": {"matplotlib": "3.10.7", "backend": "Agg", "server_import_passed": true},
+  "data_root": "E:/Nmsdk-AxoneTimeLearner-Data"
+}

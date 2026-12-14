@@ -1,0 +1,27 @@
+{
+  "kind": "axone_P8_peer_numerical539_independent_reading",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "execution_node": "RYZEN7-5825U",
+  "actual_parent_attempt": "p8-peer-numeric537-n14-span25-r01-01",
+  "control_runtime_fingerprint": "cb47f8bd8284d0caa4bdee910d8376e772e2faf8ed5ce9516aad489bd052c439",
+  "windows": 1,
+  "samples": 30001,
+  "dense_scalars": 450015,
+  "comparison": "all_dense_and_native_and_physical_binary64_bits",
+  "epsilon_used_for_cross_host_equivalence": false,
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "Train_or_Cal_or_Test_replay_allowed": false,
+  "threshold_selection_allowed": false,
+  "full_P8_accepted": false,
+  "maximum_archive_bytes": 1073741824,
+  "maximum_archive_files": 10000,
+  "limits": {
+    "memory_bytes": 4294967296,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 7200
+  }
+}

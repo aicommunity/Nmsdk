@@ -1,0 +1,313 @@
+{
+  "kind": "axone_shared_pattern_input_audit",
+  "schema_version": 1,
+  "input_vector_audit_complete": true,
+  "models_executed": false,
+  "analog_response_comparison_performed": false,
+  "producer_sha256": "83277015eac7d2c74543c4db1ef51d73cf6d77854b11684e5a77229b197ccb0d",
+  "historical_bin_commit": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+  "spans_verified": 5,
+  "source_xml_files_verified": 20,
+  "legacy_matrices_verified": 5,
+  "historical_test_rows_verified": 40,
+  "rows": [
+    {
+      "span_label_ms": 25,
+      "target_isi_decimal_s": [
+        "0.000520833",
+        "0.00416667",
+        "0.00833333",
+        "0.0125"
+      ],
+      "target_isi_binary64_hex": [
+        "3f41111059d0920f",
+        "3f711111f621afd3",
+        "3f8111109e88c1b0",
+        "3f8999999999999a"
+      ],
+      "initial_pause_ms": "0.520833000",
+      "relative_pulse_times_ms": [
+        "0E-9",
+        "4.166670000",
+        "12.500000000",
+        "25.000000000"
+      ],
+      "exact_nominal_span_ms": "25.000000000",
+      "target_binary64_equal": true,
+      "historical_test_rows_equal": 8,
+      "expected_source_ticks_at_20khz": [
+        11,
+        94,
+        261,
+        511
+      ],
+      "source_ticks_are_prior_declarations_not_new_measurements": true,
+      "main_corpus_sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21",
+      "historical_sources": {
+        "Train": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Train/Model_00.xml",
+            "bytes": 339407,
+            "sha256": "97d7b514b94be7a9f74953ad8001e79c2373061f98338455ad3a913a241c6777"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Train/Parameters_00.xml",
+            "bytes": 291013,
+            "sha256": "b5611bf1052c32d91683f973bdab506e5fe5136d58ef58e0cac476fb2adb8897"
+          }
+        ],
+        "Test": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Test/Model_00.xml",
+            "bytes": 326668,
+            "sha256": "61279ace6e4bfab0a125164590a5bb2ac7e83638a49dcb62a11f8799c16b3bbe"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL25_N0_PSIoff/Test/Parameters_00.xml",
+            "bytes": 816786,
+            "sha256": "75ca345a308d830f57e37ce124ec62e7724af5865470e4c429cbadb96e833038"
+          }
+        ]
+      }
+    },
+    {
+      "span_label_ms": 50,
+      "target_isi_decimal_s": [
+        "0.00104167",
+        "0.00833333",
+        "0.0166667",
+        "0.025"
+      ],
+      "target_isi_binary64_hex": [
+        "3f511114a5538c19",
+        "3f8111109e88c1b0",
+        "3f9111134dba9df6",
+        "3f9999999999999a"
+      ],
+      "initial_pause_ms": "1.04167000",
+      "relative_pulse_times_ms": [
+        "0E-8",
+        "8.33333000",
+        "25.00003000",
+        "50.00003000"
+      ],
+      "exact_nominal_span_ms": "50.00003000",
+      "target_binary64_equal": true,
+      "historical_test_rows_equal": 8,
+      "expected_source_ticks_at_20khz": [
+        21,
+        188,
+        521,
+        1021
+      ],
+      "source_ticks_are_prior_declarations_not_new_measurements": true,
+      "main_corpus_sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6",
+      "historical_sources": {
+        "Train": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Train/Model_00.xml",
+            "bytes": 825567,
+            "sha256": "11eb78271a7358fbc36c5e3f516ae8724454e1e029a279c95aa0ff9f998ce14b"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Train/Parameters_00.xml",
+            "bytes": 710295,
+            "sha256": "aab9da9e3f5b75a5d8683fdbfc38361847ce3d5e5d9fe3b6e4b9b7a506608fbb"
+          }
+        ],
+        "Test": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Test/Model_00.xml",
+            "bytes": 827342,
+            "sha256": "0a6c7fa2f8b772494ff210990c9c4bd70bb6030df1f68d2f01021671c8042276"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W01/inputs/W01_CL50_N0_PSIoff/Test/Parameters_00.xml",
+            "bytes": 710470,
+            "sha256": "ea2880613867c4d018d1005fcdc313f9b5d860a5d7807167cef332d9b83ed270"
+          }
+        ]
+      }
+    },
+    {
+      "span_label_ms": 100,
+      "target_isi_decimal_s": [
+        "0.00208333",
+        "0.0166667",
+        "0.0333333",
+        "0.05"
+      ],
+      "target_isi_binary64_hex": [
+        "3f61110f46efd38d",
+        "3f9111134dba9df6",
+        "3fa1110ff2bc4a9f",
+        "3fa999999999999a"
+      ],
+      "initial_pause_ms": "2.08333000",
+      "relative_pulse_times_ms": [
+        "0E-8",
+        "16.66670000",
+        "50.00000000",
+        "100.00000000"
+      ],
+      "exact_nominal_span_ms": "100.00000000",
+      "target_binary64_equal": true,
+      "historical_test_rows_equal": 8,
+      "expected_source_ticks_at_20khz": [
+        42,
+        376,
+        1042,
+        2042
+      ],
+      "source_ticks_are_prior_declarations_not_new_measurements": true,
+      "main_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "historical_sources": {
+        "Train": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Train/Model_00.xml",
+            "bytes": 1042554,
+            "sha256": "2944c9717fe420e6bb61824e033a73d52eb55b9e28be6c35b8488558c8ff55f7"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Train/Parameters_00.xml",
+            "bytes": 897202,
+            "sha256": "e7fcdcf38cac2af311328882c010c8093ff3dff9eef2c24bafa9361837162982"
+          }
+        ],
+        "Test": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Test/Model_00.xml",
+            "bytes": 1044395,
+            "sha256": "ed0594b35b38ea511b353e1dc6efc9c2095e4beb83f0ffb5136680f36fb205c6"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL100_N0_PSIoff/Test/Parameters_00.xml",
+            "bytes": 897360,
+            "sha256": "8ddd42f0ee8214e503a6855bd0a8812b9d20594c11deb2cd619ec79cc5348341"
+          }
+        ]
+      }
+    },
+    {
+      "span_label_ms": 200,
+      "target_isi_decimal_s": [
+        "0.00416667",
+        "0.0333333",
+        "0.0666667",
+        "0.1"
+      ],
+      "target_isi_binary64_hex": [
+        "3f711111f621afd3",
+        "3fa1110ff2bc4a9f",
+        "3fb11111a03b744a",
+        "3fb999999999999a"
+      ],
+      "initial_pause_ms": "4.16667000",
+      "relative_pulse_times_ms": [
+        "0E-8",
+        "33.33330000",
+        "100.00000000",
+        "200.00000000"
+      ],
+      "exact_nominal_span_ms": "200.00000000",
+      "target_binary64_equal": true,
+      "historical_test_rows_equal": 8,
+      "expected_source_ticks_at_20khz": [
+        84,
+        750,
+        2084,
+        4084
+      ],
+      "source_ticks_are_prior_declarations_not_new_measurements": true,
+      "main_corpus_sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3",
+      "historical_sources": {
+        "Train": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Train/Model_00.xml",
+            "bytes": 469302,
+            "sha256": "44e6cfc9bb9bc868d69788eb7ef31e508e730809adbdf3a19075ee272b8e736a"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Train/Parameters_00.xml",
+            "bytes": 403278,
+            "sha256": "93f898461ad72ec4c2bfeef5cbac481d07231cfdddf68c2381ac88869b3f914a"
+          }
+        ],
+        "Test": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Test/Model_00.xml",
+            "bytes": 471248,
+            "sha256": "25cf7d70040d56632c23497c209c06e8b856887122cc481ea29b2ef9a43699b8"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/EXP30_span200ms_baseline/Test/Parameters_00.xml",
+            "bytes": 816708,
+            "sha256": "83080890672afd379a64220836996a4bbdbbc030e89f97e8f01072455dc02ee4"
+          }
+        ]
+      }
+    },
+    {
+      "span_label_ms": 480,
+      "target_isi_decimal_s": [
+        "0.01",
+        "0.08",
+        "0.16",
+        "0.24"
+      ],
+      "target_isi_binary64_hex": [
+        "3f847ae147ae147b",
+        "3fb47ae147ae147b",
+        "3fc47ae147ae147b",
+        "3fceb851eb851eb8"
+      ],
+      "initial_pause_ms": "10.00",
+      "relative_pulse_times_ms": [
+        "0.00",
+        "80.00",
+        "240.00",
+        "480.00"
+      ],
+      "exact_nominal_span_ms": "480.00",
+      "target_binary64_equal": true,
+      "historical_test_rows_equal": 8,
+      "expected_source_ticks_at_20khz": [
+        200,
+        1800,
+        5000,
+        9800
+      ],
+      "source_ticks_are_prior_declarations_not_new_measurements": true,
+      "main_corpus_sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc",
+      "historical_sources": {
+        "Train": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Train/Model_00.xml",
+            "bytes": 984876,
+            "sha256": "993664084b489dad4d2f3db5e00c8598e0a537042a7e448eaaea053595be9383"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Train/Parameters_00.xml",
+            "bytes": 848178,
+            "sha256": "c0fd585faab6cb23b08c29062bc53eee7fd1c5ba0157ee44f8e2fea8b2c98ee5"
+          }
+        ],
+        "Test": [
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Test/Model_00.xml",
+            "bytes": 986647,
+            "sha256": "ee9d5df5ac0b8401d6d41c60e85f86099dfe688fbd4b3a426f420bda9e3faa21"
+          },
+          {
+            "path": "Configs/SpikeSamples/StructTrain/TimeLearnerMatrix/W02/inputs/W02_CL480_N0_PSIoff/Test/Parameters_00.xml",
+            "bytes": 816283,
+            "sha256": "c224ca789c1b9e94c2b50f388eb714f4ac70288c6c99ef903dfc818b06c82dab"
+          }
+        ]
+      }
+    }
+  ],
+  "refs_and_head_unchanged": true,
+  "historical_parser_sha256": "218984d38f45f7e8162e354e607ba8fbe7739dd820cc93713651e6f50293c8a1",
+  "source_width_and_amplitude_reaudited_from_effective_dendritic_model": false
+}
