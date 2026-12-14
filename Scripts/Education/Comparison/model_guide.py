@@ -26,6 +26,32 @@ def source(path):
     check(path.endswith('.csv'),path)
     return read(path[:-4])
 
+def compare_profiles(r):
+    prefix='Results/Table2022/Common64/'
+    group,uid=r['group'],r['case']
+    profiles=[x for x in source(prefix+'Summary.csv') if x['group']==group and x['case']==uid]
+    keys=['C2','C2Swap','C3Swap','C3'] if uid=='CSNM' else ['C2','C3']
+    check(len(profiles)==len(keys),r)
+    b=unique([b for b in table2022.batches if b['group']==group])
+    output=[]
+    for key in keys:
+        row=unique([x for x in profiles if x['profile']==key])
+        c=unique([c for c in table2022.settings(b) if c['id']==key+'_'+uid])
+        check(row['Hz']=='64000' and float(row['Gain'])==c['Gain'] and
+              row['UseKsi']==str(c['properties']['UsePresynapticInhibition']),row)
+        measures=[x for x in source(prefix+'Measurements.csv') if x['selected']=='True' and
+                  (x['profile'],x['group'],x['case'])==(key,group,uid)]
+        check(len(measures)==(3 if uid=='IaF' else 4),row)
+        check(all(x['digitized']==row['digitized'] for x in measures),row)
+        synapses=[x for x in source(prefix+'Inputs.csv') if
+                  (x['profile'],x['group'],x['case'])==(key,group,uid)]
+        check(len(synapses)==4*c['Nsyn'],row)
+        resistance=2e7/c['Gain']
+        check(all(float(x['Resistance'])==resistance and
+                  float(x['inhibition'])==int(c['properties']['UsePresynapticInhibition']) for x in synapses),row)
+        output.append(dict(row,measurements=measures,resistance=resistance))
+    return output
+
 def build():
     publications={r['id']:r for r in read('Publications/Publications')}
     anchors=read(base)
@@ -71,7 +97,8 @@ def build():
         if r['group']=='Pairs':note+=' Передаются моменты переключения внутри шага.'
         if r['group'] in ('ModGen','ModGenSyn'):note+=' Подпороговый режим. Фронты и ширина входа проверены на сетке 64 кГц.'
         if variant==4:note+=' Активность многосостоянийного сегмента может сохраняться до тормозного импульса.'
-        results.append(dict(r,component=native,inputs=a['Nsyn'],sites=sites,case_spec=c,
+        extra={'profiles':compare_profiles(r)} if r['publication']=='2022' else {}
+        results.append(dict(r,**extra,component=native,inputs=a['Nsyn'],sites=sites,case_spec=c,
                      conditions={k:v for k,v in b.items() if k not in ('cases','hz','frequency_hz','native')},
                      note=note))
     return dict(papers={k:v for k,v in publications.items() if k in {r['publication'] for r in selected}},cases=results)

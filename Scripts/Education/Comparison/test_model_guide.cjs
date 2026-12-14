@@ -13,10 +13,33 @@ try{
  await page.selectOption('#paper',k);assert.equal(await count(),v)}
  for(const size of [{width:380,height:780},{width:1250,height:840}]){
  await page.setViewportSize(size);
- await page.evaluate(()=>{for(const btn of document.querySelectorAll('button')){
- btn.click();document.querySelector('details').open=true;
- if(document.documentElement.scrollWidth>innerWidth||!document.querySelector('#detail').innerText.includes(btn.textContent.split(' · ')[0])) throw Error(btn.innerText);
- }});
+ const totals=await page.evaluate(()=>{
+  let panels=0,profiles=0;
+  for(const btn of document.querySelectorAll('#items button')){
+   btn.click();document.querySelector('details').open=true;
+   const box=document.querySelector('#detail');
+   if(document.documentElement.scrollWidth>innerWidth||!box.innerText.includes(btn.textContent.split(' · ')[0])) throw Error(btn.innerText);
+   if(!box.querySelector('.study'))continue;
+   panels++;
+   for(const option of box.querySelectorAll('.choices button')){
+    option.click();profiles++;
+    const rows=box.querySelectorAll('tbody tr');
+    if(option.getAttribute('aria-pressed')!=='true'||document.documentElement.scrollWidth>innerWidth||
+      rows.length!==(btn.innerText.includes('IaF')?3:4))throw Error(btn.innerText);
+    if(btn.innerText.includes('CSNM')){
+     const count={C2:1,C2Swap:4,C3Swap:3,C3:11}[option.dataset.profile];
+     for(const row of rows)if(Number(row.children[1].innerText)!==count)throw Error(row.innerText);
+    }
+   }
+  }
+  return [panels,profiles];
+ });
+ assert.deepEqual(totals,[36,74]);
+ }
+ if(process.argv[3]){
+  await page.fill('#query','Fig5 CSNM');
+  await page.locator('[data-profile=C3]').click();
+  await page.locator('.study').screenshot({path:process.argv[3]});
  }
  await page.fill('#query','SixA');assert.equal(await count(),1);
  if(process.argv[2])await page.screenshot({path:process.argv[2]});
