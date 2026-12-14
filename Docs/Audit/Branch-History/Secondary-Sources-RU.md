@@ -35,3 +35,7 @@
 3. secondary_interval.py .lab/interval-compare компилирует прежнюю функцию и новую проверку в окружении Visual C++ с Qt 5 в .lab/qt.
 4. Собрать Test_IntervalScale и PulseLibIntervalTuner в Release. Проверить `ctest --test-dir .lab/b -C Release -j1 -R "^PulseLib_IntervalScale$" --no-tests=error --output-on-failure`. Тест пройден, в том числе масштабирование копии вдвое и обратно и сохранение исходного файла при ошибке в последней матрице.
 5. secondary_tuner.py .lab/interval-replay берёт программу из .lab/b/runtime/Release и библиотеки из .lab/limit-release1/Bin. Он создаёт отдельную копию для запуска. При непосредственном запуске из Bin программа может изменить TestTrain.
+
+## Проверка путей после поиска по имени
+
+[По всем 136 запросам без единственного кандидата](Secondary-Paths-RU.md) проверены строки CMake. Ещё 13 исходников найдены через версии соседних репозиториев, закреплённые в Nmsdk.
