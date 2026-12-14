@@ -1,0 +1,125 @@
+{
+  "kind": "axone_central_peer_main_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "tests": [
+    {
+      "name": "test_peer_main_evaluation.py",
+      "tests_passed": 28,
+      "closed_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-d6c814ba-92ea-44b8-8be4-57229ac791c9",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409726083975356",
+          "exit_filetime": "134409726086162123",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "1093750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.2817576000234112
+      }
+    },
+    {
+      "name": "test_peer_main_publication.py",
+      "tests_passed": 13,
+      "closed_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-ff90a92d-c95d-4be7-9786-497f60dad276",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409726086919367",
+          "exit_filetime": "134409726088345426",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "312500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.1876256000250578
+      }
+    }
+  ],
+  "command_modules_imported_without_execution": 6,
+  "last_test_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-ff90a92d-c95d-4be7-9786-497f60dad276",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409726086919367",
+      "exit_filetime": "134409726088345426",
+      "kernel_time_100ns": "156250",
+      "user_time_100ns": "312500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.1876256000250578
+  },
+  "legacy_handoff_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-d5e3aa1b-58a7-4f04-9334-1fbf8fd89207",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409726088850423",
+      "exit_filetime": "134409726142299988",
+      "kernel_time_100ns": "1562500",
+      "user_time_100ns": "2187500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 5.400450000073761
+  },
+  "tests_passed": 41,
+  "source_files": 17,
+  "producer_source_commit": "4cf56ba210e802caf944d34fb7c3c6d1f441b499",
+  "compiled_source_unchanged": true,
+  "legacy_handoff_result": "C:\\Projects\\nmsdk-axone-control\\peer-main232-legacy-handoff-01\\result.json",
+  "scientific_execution_authorized": false,
+  "new_native_processes_started": 0,
+  "primary_claims_created": 0
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "axone_independent_compiled_artifact_admission",
+  "complete": true,
+  "root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "full_sdk_compiled": true,
+  "models_executed": false,
+  "native_gate_still_required": true,
+  "original_build_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-peer-host-build-223-owner-02\\result.json",
+    "bytes": 2762,
+    "sha256": "2b1311ed9a536331537a692e8aabe1a972561c8ff1e9b4986442fdf4c2925372"
+  },
+  "build_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-0dc66308-3879-47ee-b761-757375685b91",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409598613572150",
+      "exit_filetime": "134409629002912774",
+      "kernel_time_100ns": "17656250",
+      "user_time_100ns": "12187500"
+    },
+    "job_pids_after_main_signal": [
+      4640
+    ],
+    "descendants_at_main_exit": [
+      4640
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 3039.121806199895
+  },
+  "auxiliary_exception": {
+    "original_owner_remains_failed": true,
+    "identified_auxiliary_only": [
+      {
+        "pid": 4640,
+        "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+        "creation_filetime": "134409598927261322",
+        "job_membership_verified": true,
+        "query_handle_retained": true,
+        "observed_unix": 1796486391.2161999,
+        "same_handle_exit_times": {
+          "creation_filetime": "134409598927261322",
+          "exit_filetime": "134409629005770637",
+          "kernel_time_100ns": "7968750",
+          "user_time_100ns": "11562500"
+        }
+      }
+    ],
+    "observer": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\main-peer-host-build-auxiliary-223-01\\result.json",
+      "bytes": 2343,
+      "sha256": "aa2f4bdd328e3b6fa0a0aed2c03e9cd74271142e03d78e13406177f257ce37a3"
+    }
+  },
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\main-peer-host-build-223-owner-02\\build-controller\\result.json",
+      "bytes": 7240,
+      "sha256": "55dc09dff936b576b41df504bc053627ab43024e6c09a46654a35c6d90c82eb6"
+    },
+    {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-main-peer-host-b80d969b-01\\build-result.json",
+      "bytes": 583,
+      "sha256": "7042d8685e3a517ccb45d697362b14ec8e63e82d89650c86b61d7c6e82176a0e"
+    }
+  ]
+}
