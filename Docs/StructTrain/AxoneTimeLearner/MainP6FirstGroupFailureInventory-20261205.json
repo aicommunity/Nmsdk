@@ -1,0 +1,831 @@
+{
+  "kind": "axone_main_p6_first_group_failure_inventory",
+  "complete": true,
+  "root_commit": "0af2f8e0f6a6b10e2d2a55b6dd1eed0965b0f49e",
+  "original_failures_preserved": true,
+  "models_executed_by_reader": false,
+  "training_repeated": false,
+  "native_repeated": false,
+  "classification_attested": false,
+  "first_group_scientific_evaluation_complete": false,
+  "remaining_groups_admitted_by_this_inventory": false,
+  "cases": [
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b128",
+      "attempt_id": "ae-0af2f8e0-000-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-000-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "47dbd62972e535913caf360a7c6c411469ecfb30414c26c051a8525bddb0a64c"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-000-01\\native-gate\\process\\result.json",
+        "bytes": 1143,
+        "sha256": "f26689fa7c37e5c2c53186bf92e0f49093d92fe1e6a5bcf8cb0264d4ffb31f6d"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19596.35507290007,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 229,
+      "phase_counts": {
+        "cal": 17,
+        "test": 212,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-000-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b128\\calibration.json.zlib",
+            "bytes": 3911,
+            "sha256": "ae5c57d99dad98e6ba0561adc8878817d8d7cecfd9c382568ef99d598869fcf2"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-000-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b128\\evaluation-archive.json.zlib",
+            "bytes": 85753,
+            "sha256": "abeb1bbbbd5bacd25047b671767b50f3ad19c450ab364aaaabadb51e6770d918"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-000-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b128\\pre-test-lock.json.zlib",
+            "bytes": 1033,
+            "sha256": "736e2d02b4dbf3664c42dff0e76024c463f7a21d608bcf658d8598d5fc44f7d5"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b2048",
+      "attempt_id": "ae-0af2f8e0-001-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-001-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "87dfebe70ddb6eee4f391acd0a986ba2295158b35633f95643eff76fb102438f"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-001-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "97d0e6ed592337e4cf2d00ce0841b8e4b0bc5a87265a5aa1b04ad24171ea3dec"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19598.578795599984,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 233,
+      "phase_counts": {
+        "cal": 17,
+        "test": 216,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-001-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b2048\\calibration.json.zlib",
+            "bytes": 3903,
+            "sha256": "7ba26ec035c6aef0ee59b316c351cd9b7b6bd4f1e5ee75d4d558ffafa1656604"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-001-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b2048\\evaluation-archive.json.zlib",
+            "bytes": 85748,
+            "sha256": "bba5a41d1cc05e05ae1508df7b432c88a3b8e924ce0a54b73e1ad6ed5c7af7eb"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-001-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b2048\\pre-test-lock.json.zlib",
+            "bytes": 1034,
+            "sha256": "f6033907ee949538346b4dd20471cfd49668d77ac3aafce79585aef4805d685c"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b512",
+      "attempt_id": "ae-0af2f8e0-002-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-002-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "5441939687ea4db4c53e18fcd9b92f11fc5ab5ba18fe256d9b11a441605e77c6"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-002-01\\native-gate\\process\\result.json",
+        "bytes": 1143,
+        "sha256": "0423ae6ddf05c84a51edf4e414f5aeb2d895622fb1e4d1da5611cd0f236328e1"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19599.22136830003,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 230,
+      "phase_counts": {
+        "cal": 17,
+        "test": 213,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-002-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b512\\calibration.json.zlib",
+            "bytes": 3932,
+            "sha256": "b2046213014db5bc60df4d4ea95d8998bf0a4d482dd9bf15e6a880e3f0e36195"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-002-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b512\\evaluation-archive.json.zlib",
+            "bytes": 85752,
+            "sha256": "6257bfc81e0a6c0d9dec735ebfca4893546c551751771abc9c16a276ef6bae23"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-002-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_canonical_b512\\pre-test-lock.json.zlib",
+            "bytes": 1031,
+            "sha256": "de03910ced4dacbf836deaa4b52edff81c9ce5166465ce922c6e96d0c419adca"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "attempt_id": "ae-0af2f8e0-003-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-003-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "902224082d876c8a37f55590e02bd6f9cc5b61dc84693d1e268fd85ff14833b7"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-003-01\\native-gate\\process\\result.json",
+        "bytes": 1143,
+        "sha256": "a4a5d0695b8b8f9406bd33920f130fe93028f80ea9f08b1f8c43ea440ca99022"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19598.70880189992,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 230,
+      "phase_counts": {
+        "cal": 17,
+        "test": 213,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-003-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s00_b2048\\calibration.json.zlib",
+            "bytes": 3916,
+            "sha256": "be6933780b5efb4d06addb59368e2c21d0bf7196e45204799887c8d6729ccfa2"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-003-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s00_b2048\\evaluation-archive.json.zlib",
+            "bytes": 85745,
+            "sha256": "34690275369624ca646d9c1035d9ee410e0e241287ffb85975eef1fb862844a7"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-003-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s00_b2048\\pre-test-lock.json.zlib",
+            "bytes": 1030,
+            "sha256": "c44ce20fdbd735471edf9cd3012b54c80c2b70cdd890b4c9d43054e269df5d86"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "attempt_id": "ae-0af2f8e0-004-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-004-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "3709a621f2f7cc714e553aa96e75c386209a64fb108b4e522dce3fe7ecd21eb6"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-004-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "8249035c3ce9a8542e94803ff0b5f8d40d3be6ec71ba22f869998b4466da1be3"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19598.924065900035,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 225,
+      "phase_counts": {
+        "cal": 17,
+        "test": 208,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-004-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s01_b2048\\calibration.json.zlib",
+            "bytes": 3927,
+            "sha256": "e7caf1cac667abde20689b83328e2717184db2994918ba2498e079796f032401"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-004-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s01_b2048\\evaluation-archive.json.zlib",
+            "bytes": 85749,
+            "sha256": "b4f6b01ded579f12888aab63e763ea1cb86680ae9febfcd674d64c70f62d11ee"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-004-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s01_b2048\\pre-test-lock.json.zlib",
+            "bytes": 1034,
+            "sha256": "08187fa4a980ef7db0db277943bd36f45059622ce93a71318022e489571b5ad5"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "attempt_id": "ae-0af2f8e0-005-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-005-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "0fa9d9c57d941ac5271a94cf6d0a16ea1e70982f3425a5e37785bd7280c30272"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-005-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "4d2b481efc21502445b312e521aaae8f84d2a77bbae76a9844048efd55693ef7"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19593.198328499915,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 223,
+      "phase_counts": {
+        "cal": 17,
+        "test": 206,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-005-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s02_b2048\\calibration.json.zlib",
+            "bytes": 3917,
+            "sha256": "6ce503f6c0f68ff0f08d50a1a44dcf04e8d5fda08a77ccda4bbff6a925aa62ea"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-005-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s02_b2048\\evaluation-archive.json.zlib",
+            "bytes": 85751,
+            "sha256": "77492db6e092daeb50f258187f21f10aa4df053584ab41de1cd9b10822358519"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-005-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s02_b2048\\pre-test-lock.json.zlib",
+            "bytes": 1031,
+            "sha256": "655b09a7a7684dd6558a3827d765ba1ba6d8f9e79c712be41341f2fa3fc61cf1"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "attempt_id": "ae-0af2f8e0-006-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-006-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "83b0473f5a3886be43145bc95fa8dbbb022e00ef2d48be86977665f610a66821"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-006-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "79fe4aed163c71f1806bbe26819b20376854311583b2045de34e6edb64c96213"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19593.608308599913,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 229,
+      "phase_counts": {
+        "cal": 17,
+        "test": 212,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-006-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s03_b2048\\calibration.json.zlib",
+            "bytes": 3920,
+            "sha256": "a59f1262234f13234f499cc1d669f1befb76e887580a0ef1471be1fde29b4fbc"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-006-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s03_b2048\\evaluation-archive.json.zlib",
+            "bytes": 85755,
+            "sha256": "1d8b5d7fb795cca5371c2242d411611b562e88845b906c9c443ba6e686ea8c78"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-006-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s03_b2048\\pre-test-lock.json.zlib",
+            "bytes": 1036,
+            "sha256": "b1840cd836aa2d3f86df7dfb294bc58735cf32bc4c1fb70aa2905e735b4befb8"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "attempt_id": "ae-0af2f8e0-007-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-007-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "79dbace9d9b930bce319736730cc1f99571693f2eb72a4567eb068c7259c39fc"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-007-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "f9aada60ab98d673eb60f83a34bd38ae01a720b96673f480a9bc5bb586ecc326"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19598.9963593001,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 228,
+      "phase_counts": {
+        "cal": 17,
+        "test": 211,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-007-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s04_b2048\\calibration.json.zlib",
+            "bytes": 3918,
+            "sha256": "a3e72a67b6ca155c238b13144f0e346ba3a64f5298b4ca025b6e53b39c959ee3"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-007-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s04_b2048\\evaluation-archive.json.zlib",
+            "bytes": 85751,
+            "sha256": "56930c06e941df51437a6132ec61b3116c03a1502683b432827098efd923ed0f"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-007-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s04_b2048\\pre-test-lock.json.zlib",
+            "bytes": 1034,
+            "sha256": "9555d4845af36cf1efb1b98422082448fb143671a1cb44d8a198e1ce21728acd"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "attempt_id": "ae-0af2f8e0-008-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-008-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "cc7ebeae0a45885634d799a77bdf78a1114ac51cd5503cd154c3c8c1f0310f62"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-008-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "a1bfd4b50d82b59fc2c1d8a1d2f475c83647e9f6c96291faa2fcff462010a273"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19594.317979000043,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 228,
+      "phase_counts": {
+        "cal": 17,
+        "test": 211,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-008-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s05_b2048\\calibration.json.zlib",
+            "bytes": 3913,
+            "sha256": "5c7745e2313a1749e5e2bb72ee40784037fcd83d6e744e9d1888bb855652501e"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-008-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s05_b2048\\evaluation-archive.json.zlib",
+            "bytes": 85752,
+            "sha256": "ac6c02679e4d33fc640b4d638bc6535ee2044f10522ae3b8f5e11f40b68dad36"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-008-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s05_b2048\\pre-test-lock.json.zlib",
+            "bytes": 1034,
+            "sha256": "f9cf97a85f61dd8f590685ad9d874093503e907723653b815b8d0bb86e41df9f"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "attempt_id": "ae-0af2f8e0-009-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0af2f8e0-009-01\\pointer.archive.json",
+        "bytes": 1066,
+        "sha256": "a7ea9b2f5ae8e0930f053bf71f0147c0c5e2181535a8be4af269ed36486c00d5"
+      },
+      "process_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-009-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "64e18cd470797d2c40809e3128d28fa461d8cd7f870277bf0c0cf44da0447f9d"
+      },
+      "execution": "timeout",
+      "validity": "provenance_missing",
+      "reason": "windows_cooperative_capture_not_ready",
+      "wall_seconds": 19598.662655599997,
+      "all_processes_closed": true,
+      "runtime_provenance": "not_captured",
+      "cooperative_capture": "not_ready",
+      "native_checks_passed": false,
+      "candidate_complete_packets": 228,
+      "phase_counts": {
+        "cal": 17,
+        "test": 211,
+        "historical": 0,
+        "cold_target_replay": 0
+      },
+      "metadata": {
+        "calibration.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-009-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s06_b2048\\calibration.json.zlib",
+            "bytes": 3920,
+            "sha256": "7c332142170af2b84b4921f4df8fd168ba7b8b0d434a18abdc680a28df8cc0d5"
+          },
+          "kind": "axone_threshold_calibration_attempt",
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": null,
+          "training_attested": false
+        },
+        "evaluation-archive.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-009-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s06_b2048\\evaluation-archive.json.zlib",
+            "bytes": 85757,
+            "sha256": "dd49111e04a67ecb38a03091aede3c845ec687dc717fa81b52bc61581f03bdd1"
+          },
+          "kind": "axone_network_archive",
+          "complete": null,
+          "calibration_complete": null,
+          "threshold": null,
+          "classifier_accepted_before_test": null,
+          "dynamic_checkpoint": false,
+          "training_attested": false
+        },
+        "pre-test-lock.json": {
+          "record": {
+            "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-009-01\\native-gate\\native\\AxoneMainEvaluation\\axone_span100_c1000pf_ns_hetero_s06_b2048\\pre-test-lock.json.zlib",
+            "bytes": 1034,
+            "sha256": "420ae148baf65f19fa3bb65bdcf8c01d9a512f55aeb154d529cd01777c9d343c"
+          },
+          "kind": null,
+          "complete": null,
+          "calibration_complete": false,
+          "threshold": 1,
+          "classifier_accepted_before_test": false,
+          "dynamic_checkpoint": null,
+          "training_attested": null
+        }
+      },
+      "completeness_scope": "Trace line counts and parseable companion JSON only; numeric/identity audit still required",
+      "incomplete_packets": 0,
+      "last_candidate_packet_ids": [
+        "test97",
+        "test98",
+        "test99"
+      ]
+    }
+  ],
+  "group_result": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-eval-native-0af2f8e0-g00-01\\result.json",
+    "bytes": 10445,
+    "sha256": "992cdf07cf52a8d7d8ba01bc78fad8e0e6d167b8e326dd89d08eb1f48b3db7ff"
+  },
+  "closed_continuation": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-remaining-211-01\\result.json",
+    "bytes": 903,
+    "sha256": "24e68c6acdf619c7cd059bc649fdeba43db90f43c9b513a7f8602d531d9cf4b0"
+  },
+  "legacy_continuation_started_no_remaining_batch": true,
+  "conditions": 10,
+  "all_native_jobs_closed": true,
+  "candidate_complete_packets": 2283,
+  "timeout_conditions": 10,
+  "frozen_post_calibration_models_present": 10,
+  "finished": true
+}

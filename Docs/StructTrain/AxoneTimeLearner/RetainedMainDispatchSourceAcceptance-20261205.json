@@ -1,0 +1,156 @@
+{
+  "kind": "axone_retained_dispatch_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "tests": [
+    {
+      "name": "test_retained_main_group_admission.py",
+      "tests_passed": 8,
+      "closed_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-123fa1d9-3454-49ef-bfd1-f2bdadb061b3",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409697840032329",
+          "exit_filetime": "134409697842484993",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "1250000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.2940992000512779
+      }
+    },
+    {
+      "name": "test_retained_main_runtime_contract.py",
+      "tests_passed": 11,
+      "closed_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-fb22472b-3307-4e1f-ade1-0a8aa6ba75ac",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409697843266197",
+          "exit_filetime": "134409697844760444",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "468750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.2194251000182703
+      }
+    },
+    {
+      "name": "test_retained_main_window_audit.py",
+      "tests_passed": 12,
+      "closed_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-6ed5724a-08c6-461a-ab58-b419fc4edbe0",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409697845393635",
+          "exit_filetime": "134409697846813381",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "312500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.19910879991948605
+      }
+    },
+    {
+      "name": "test_retained_main_seal.py",
+      "tests_passed": 10,
+      "closed_worker": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-d8bec6ff-5c24-4841-a2c1-8d939881cefd",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409697847515704",
+          "exit_filetime": "134409697849357007",
+          "kernel_time_100ns": "156250",
+          "user_time_100ns": "625000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.23322519997600466
+      }
+    }
+  ],
+  "command_modules_imported_without_execution": 4,
+  "last_test_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-d8bec6ff-5c24-4841-a2c1-8d939881cefd",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409697847515704",
+      "exit_filetime": "134409697849357007",
+      "kernel_time_100ns": "156250",
+      "user_time_100ns": "625000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.23322519997600466
+  },
+  "tests_passed": 41,
+  "source_files": 13,
+  "producer_source_commit": "ae95152fec6706f1753f4d8f70ff4ce7e7593092",
+  "compiled_source_unchanged": true,
+  "scientific_execution_authorized": false,
+  "actual_new_windows_executed": 0
+}

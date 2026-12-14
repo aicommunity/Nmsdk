@@ -1,0 +1,143 @@
+{
+  "kind": "axone_compiled_bound_p6_cpp25_retained_readback",
+  "schema_version": 1,
+  "observed_utc": "2026-12-05T09:42:05.245633+00:00",
+  "root_commit": "0af2f8e0f6a6b10e2d2a55b6dd1eed0965b0f49e",
+  "admission_complete": true,
+  "cpp_cases_passed": 25,
+  "original_failed_owner_preserved": true,
+  "build_repeated": false,
+  "training_repeated": false,
+  "models_launched_by_reader": false,
+  "admission_manifest_sha256": "f515837c863f4354d0235a800eec6b5571f7bf4c5c5f564658bdac103e5656fc",
+  "source_readback": {
+    "compiled_cpp_records_compared": [
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.h",
+      "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNetworkArchive.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.h",
+      "Tests/Integration/Libraries/CMakeLists.txt",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+      "Tests/Integration/Support/AxoneMainEvaluation.inc",
+      "Tests/Integration/Support/AxoneMainEvaluationEvidence.h",
+      "Tests/Integration/Support/AxoneMainEvaluationPlan.h",
+      "Tests/Integration/Support/AxoneMainPlanPrimitives.h",
+      "Tests/Integration/Support/AxoneMainRecoveredEvaluation.h",
+      "Tests/Integration/Support/AxoneMainRetainedTrainingParent.h",
+      "Tests/Integration/Support/AxoneMainTrainingPlan.h",
+      "Tests/Integration/Support/AxoneStudyArtifacts.h"
+    ],
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "5f73547e0cc58d4980916d0005d53ea05171369d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "scope": "declaration_admission_not_model_evaluation"
+  },
+  "controller_phase_observed": "first_main_group_and_independent_readers",
+  "main_p6_complete": false,
+  "running_native_processes_observed": [
+    {
+      "ProcessId": 4568,
+      "ParentProcessId": 6168,
+      "CreationDate": "/Date(1796463249391)/"
+    },
+    {
+      "ProcessId": 13968,
+      "ParentProcessId": 12728,
+      "CreationDate": "/Date(1796463249404)/"
+    },
+    {
+      "ProcessId": 11364,
+      "ParentProcessId": 260,
+      "CreationDate": "/Date(1796463249520)/"
+    },
+    {
+      "ProcessId": 14668,
+      "ParentProcessId": 3424,
+      "CreationDate": "/Date(1796463249544)/"
+    },
+    {
+      "ProcessId": 4404,
+      "ParentProcessId": 8332,
+      "CreationDate": "/Date(1796463249676)/"
+    },
+    {
+      "ProcessId": 12804,
+      "ParentProcessId": 8396,
+      "CreationDate": "/Date(1796463249687)/"
+    },
+    {
+      "ProcessId": 14872,
+      "ParentProcessId": 8464,
+      "CreationDate": "/Date(1796463249830)/"
+    },
+    {
+      "ProcessId": 9120,
+      "ParentProcessId": 14800,
+      "CreationDate": "/Date(1796463249831)/"
+    },
+    {
+      "ProcessId": 8352,
+      "ParentProcessId": 16208,
+      "CreationDate": "/Date(1796463250033)/"
+    },
+    {
+      "ProcessId": 4284,
+      "ParentProcessId": 15556,
+      "CreationDate": "/Date(1796463250143)/"
+    }
+  ],
+  "evidence": {
+    "controller": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\compiled-bound-p6-211-01\\controller\\result.json",
+      "bytes": 6441,
+      "sha256": "db681a5a8e99e02beb7a4916bc6df9ebc511aa677a44d0cd959cd3ecf331553e"
+    },
+    "native": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\main-evaluation-admission-full-0af2f8e0-01\\result.json",
+      "bytes": 915,
+      "sha256": "a12853396af035f449a59cffefe5440a23b46976b206f52b74547b4d2ff963fc"
+    },
+    "xml": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\main-evaluation-admission-full-0af2f8e0-01\\native-gate\\native.xml",
+      "bytes": 7194,
+      "sha256": "0417628a8bd71f4b7d9a4a2968190fb0d369afd476af8df903c89dc0f84960e7"
+    },
+    "pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-evaluation-admission-full-0af2f8e0-01\\pointer.archive.json",
+      "bytes": 1077,
+      "sha256": "2642a297024f8aba505f52f764620544a2bd9d39cf2626933a807ad4e26f725f"
+    },
+    "cpp_job": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\compiled-bound-p6-211-cpp25-01\\result.json",
+      "bytes": 811,
+      "sha256": "d978a5aa51dd51cc202ceea0d3cbdd08d06828f37f2d6821717715bf416a6c81"
+    },
+    "original_failed_owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\bound-main-p6-209-run-03\\result.json",
+      "bytes": 2977,
+      "sha256": "95b44cc1f8949bd8d547a97de3b8bfaf4a3adfd242be1a7399341e83a6e537b5"
+    }
+  }
+}

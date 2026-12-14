@@ -1,0 +1,71 @@
+{
+  "kind": "axone_refused_main_peer_sdk_status_readback",
+  "complete": true,
+  "models_executed": false,
+  "sdk_modified": false,
+  "original_failure_preserved": true,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\c25e2ed1",
+  "root": {
+    "arguments": [
+      "status",
+      "--porcelain",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout": " M Bin\n D Docs/StructTrain/AxoneTimeLearner/DistributedMainAssignment-20261205.ru.md\n D Docs/StructTrain/AxoneTimeLearner/DistributedMainAssignmentSourceAcceptance-20261205.json\n D Docs/StructTrain/AxoneTimeLearner/PeerMainHostSourceAcceptance-20261205.json\n D Docs/StructTrain/AxoneTimeLearner/PeerMainHostSourceStatus-20261205.ru.md\n D Docs/StructTrain/AxoneTimeLearner/Plan.ru.md\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/main-peer-host-source223.json\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/qualify-main-peer-host-223-01.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/qualify-main-peer-host-223-02.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/qualify-main-peer-host-223-03.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/qualify-main-peer-host-223-04.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/run-first-host-sdk-build-223.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/run-p6-failure-inventory-223-01.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/run-p6-failure-inventory-223-02.py\n D Scripts/StructTrain/AxoneTimeLearner/Read-Server15MainP6FirstGroupFailure.py\n",
+    "stderr": ""
+  },
+  "root_ignoring_modules": {
+    "arguments": [
+      "status",
+      "--porcelain",
+      "--untracked-files=all",
+      "--ignore-submodules=all"
+    ],
+    "returncode": 0,
+    "stdout": " D Docs/StructTrain/AxoneTimeLearner/DistributedMainAssignment-20261205.ru.md\n D Docs/StructTrain/AxoneTimeLearner/DistributedMainAssignmentSourceAcceptance-20261205.json\n D Docs/StructTrain/AxoneTimeLearner/PeerMainHostSourceAcceptance-20261205.json\n D Docs/StructTrain/AxoneTimeLearner/PeerMainHostSourceStatus-20261205.ru.md\n D Docs/StructTrain/AxoneTimeLearner/Plan.ru.md\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/main-peer-host-source223.json\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/qualify-main-peer-host-223-01.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/qualify-main-peer-host-223-02.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/qualify-main-peer-host-223-03.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/qualify-main-peer-host-223-04.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/run-first-host-sdk-build-223.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/run-p6-failure-inventory-223-01.py\n D Scripts/StructTrain/AxoneTimeLearner/Operations/main-peer-host-223/run-p6-failure-inventory-223-02.py\n D Scripts/StructTrain/AxoneTimeLearner/Read-Server15MainP6FirstGroupFailure.py\n",
+    "stderr": ""
+  },
+  "modules": {
+    "Bin": {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stdout": " D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/group.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p00.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p01.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p02.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p03.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p04.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p05.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p06.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p07.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p08.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/p09.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/runtime-context.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/group.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p00.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p01.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p02.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p03.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p04.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p05.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p06.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p07.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p08.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/p09.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n14/runtime-context.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-runtime-control-v1/n08.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-runtime-control-v1/n14.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-runtime-control-v1/n15.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g01.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g02.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g03.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g04.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g05.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g06.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g07.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g08.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g09.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g10.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g11.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g12.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g13.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g14.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g15.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g16.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g17.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g18.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g19.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g20.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g21.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g22.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g23.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g24.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/g25.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/distributed-main-assignment-v1/plan.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-observer-control-v3.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-main-peer-evaluation-v1.json\n D Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-main-peer-host-admission-v1.json\n",
+      "stderr": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "Rdk": {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "recursive_gitlinks": {
+    "arguments": [
+      "submodule",
+      "status",
+      "--recursive"
+    ],
+    "returncode": 0,
+    "stdout": " 341a9295274abf523b6cb009912b87c7aa151e26 Bin (heads/work/axone_timelearner/223-peer-main-native)\n 85e4494e8596b0998feebff7da2f8d421a6df66f Libraries/Nmsdk-MotionControlLib (dev-205-g85e4494)\n e97098bbb2110162163e4407aaa6f45a433c2467 Libraries/Nmsdk-PulseLib (dev-1158-ge97098b)\n 2927cad5a7456b301217b7abb228f12c9a359ea9 Libraries/Rdk-BasicLib (dev-56-g2927cad)\n c471297811367abd348c6258bdaeaf8e1a40c7bd Libraries/Rdk-CvBasicLib (dev-81-gc471297)\n de40b008e990105856726e01230dde19f42a90a9 Libraries/Rdk-HardwareLib (remotes/origin/develop-44-gde40b00)\n daaf283632517911c08d8544b871b82e5a751945 Rdk (Don't_use!-1204-gdaaf2836)\n",
+    "stderr": "error: invalid object 100644 19d882aa5458f3d10b6c715123096ec7b08fa843 for 'Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/group.json'\nerror: invalid object 100644 19d882aa5458f3d10b6c715123096ec7b08fa843 for 'Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/bound-node-group-control-v1/n08/group.json'\n"
+  }
+}

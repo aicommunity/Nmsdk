@@ -1,0 +1,82 @@
+{
+  "kind": "arbor_attachment_identity_reader_preparation",
+  "schema_version": 1,
+  "completed": true,
+  "new_model_executed": false,
+  "producer_sha256": "78c40fda0442fafdc8ab5579a62d442306c061f4127a9ee32b7f18f5146fe9f4",
+  "input_manifest_sha256": "f59c943a1d9a06a86f98747e528463dc51f46d1782d34e19c84f26aa4c6b2972",
+  "input_sha256": "5407876193d7d4184d49c98b45e36964764b3601046a6daceb93c5f99ae41954",
+  "reader_sha256": "fbcb651866dd63fe583d1a3e21ebedefb3cbdd8a86f9df845da86fb849a21659",
+  "codec_sha256": "d09cee240b12c3b0989ffc33b5a4443f1dfcb4d081f668c1a52c251675f8714d",
+  "identities": [
+    {
+      "key": "tree_model_identity",
+      "schema_version": 2,
+      "nodes": 71,
+      "sha256": "719ea6ed225f93879cf5230848c3a330162bed8a23a61d1aba689245b1230133"
+    },
+    {
+      "key": "receiver_model_identity",
+      "schema_version": 2,
+      "nodes": 24,
+      "sha256": "ecacc110a4e3886fb15f03f9759a35e913f4b5737b1fd22d44269949af16326b"
+    }
+  ],
+  "mutants": [
+    {
+      "identity": "tree_model_identity",
+      "mutation": "wrong_digest",
+      "reason": "attachment_identity_digest_not_independent"
+    },
+    {
+      "identity": "tree_model_identity",
+      "mutation": "invalid",
+      "reason": "attachment_identity_not_valid"
+    },
+    {
+      "identity": "tree_model_identity",
+      "mutation": "schema_mismatch",
+      "reason": "attachment_identity_schema_changed"
+    },
+    {
+      "identity": "tree_model_identity",
+      "mutation": "wrong_kind",
+      "reason": "attachment_identity_not_valid"
+    },
+    {
+      "identity": "tree_model_identity",
+      "mutation": "unsigned_node_edit",
+      "reason": "attachment_identity_digest_not_independent"
+    },
+    {
+      "identity": "receiver_model_identity",
+      "mutation": "wrong_digest",
+      "reason": "attachment_identity_digest_not_independent"
+    },
+    {
+      "identity": "receiver_model_identity",
+      "mutation": "invalid",
+      "reason": "attachment_identity_not_valid"
+    },
+    {
+      "identity": "receiver_model_identity",
+      "mutation": "schema_mismatch",
+      "reason": "attachment_identity_schema_changed"
+    },
+    {
+      "identity": "receiver_model_identity",
+      "mutation": "wrong_kind",
+      "reason": "attachment_identity_not_valid"
+    },
+    {
+      "identity": "receiver_model_identity",
+      "mutation": "unsigned_node_edit",
+      "reason": "attachment_identity_digest_not_independent"
+    }
+  ],
+  "limitations": [
+    "Existing M=2 identities were replayed; no attachment operation was executed.",
+    "A valid semantic digest is not a physical profile or attachment-transaction audit.",
+    "Attachment-result and new-terminal readers still require actual attachment outputs."
+  ]
+}

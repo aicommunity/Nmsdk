@@ -1,0 +1,156 @@
+{
+  "kind": "axone_qualified_control_native_role_recovery",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "cases": {
+    "qc-63e99adf-n15-serial-01": {
+      "original_pointer": {
+        "archive_relative": "Seals/qc-63e99adf-n15-serial-01/pointer.archive.json",
+        "bytes": 1412,
+        "sha256": "162fcfd9afe037e5f19b972e2619a602167a76fc35796db0a7945e06d39b6397"
+      },
+      "corrected_pointer": {
+        "archive_relative": "Seals/qc-63e99adf-n15-serial-01-native-role-v2/pointer.archive.json",
+        "bytes": 1427,
+        "sha256": "cf57ecc234e90878eabe4117f793c4e831ac4d3a5de25c0200c7f81ae125c059"
+      },
+      "original_bytes_unchanged": true,
+      "full_inventory_unchanged": true
+    },
+    "qc-b80d969b-n08-serial-01": {
+      "original_pointer": {
+        "archive_relative": "Seals/qc-b80d969b-n08-serial-01/pointer.archive.json",
+        "bytes": 1407,
+        "sha256": "c7032de258c00f6197dd6890f239348301ed207a7dcf2995ee34dcc628244b35"
+      },
+      "corrected_pointer": {
+        "archive_relative": "Seals/qc-b80d969b-n08-serial-01-native-role-v2/pointer.archive.json",
+        "bytes": 1422,
+        "sha256": "d75f556c5d63bcb9415554dff3785ff5ebd5d45ea4976d8b1844c2a521d156ad"
+      },
+      "original_bytes_unchanged": true,
+      "full_inventory_unchanged": true
+    },
+    "qc-b80d969b-n14-serial-01": {
+      "original_pointer": {
+        "archive_relative": "Seals/qc-b80d969b-n14-serial-01/pointer.archive.json",
+        "bytes": 1413,
+        "sha256": "7140b4a78fc6b6fdd1fb9ede90777d497ea26f5c129e96041147d7fdd2cf7d5f"
+      },
+      "corrected_pointer": {
+        "archive_relative": "Seals/qc-b80d969b-n14-serial-01-native-role-v2/pointer.archive.json",
+        "bytes": 1428,
+        "sha256": "53f126e86c510f91ef07b281379869a6adf5c7e8d591e23c0d9d5611eaa0d57a"
+      },
+      "original_bytes_unchanged": true,
+      "full_inventory_unchanged": true
+    },
+    "qc-b80d969b-n15-serial-01": {
+      "original_pointer": {
+        "archive_relative": "Seals/qc-b80d969b-n15-serial-01/pointer.archive.json",
+        "bytes": 1409,
+        "sha256": "0edb11f0526e4521c8de05a23f96aff78ef5f21db5b518d28b1ca12d20e88f5a"
+      },
+      "corrected_pointer": {
+        "archive_relative": "Seals/qc-b80d969b-n15-serial-01-native-role-v2/pointer.archive.json",
+        "bytes": 1424,
+        "sha256": "9558fd322f326ce7a647d1b5439e30afa469796950fce0cc5c4e165dbd1420e2"
+      },
+      "original_bytes_unchanged": true,
+      "full_inventory_unchanged": true
+    }
+  },
+  "tests": [
+    {
+      "name": "test_qualified_control_native_role.py",
+      "tests_passed": 3,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-e0dfcfa6-fe03-41fc-97a4-d9c48a144142",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409757705359275",
+          "exit_filetime": "134409757710635629",
+          "kernel_time_100ns": "1250000",
+          "user_time_100ns": "1250000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.5871264000888914
+      }
+    },
+    {
+      "name": "test_qualified_runtime_control.py",
+      "tests_passed": 22,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-14413499-b0ad-4d92-9db0-0ab1d3b5e599",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409757711451118",
+          "exit_filetime": "134409757713672442",
+          "kernel_time_100ns": "468750",
+          "user_time_100ns": "312500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.28409760002978146
+      }
+    },
+    {
+      "name": "test_qualified_axone_runtime.py",
+      "tests_passed": 6,
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-dfec4d42-ad7f-4849-bf2e-35e0c77f6e35",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409757714255345",
+          "exit_filetime": "134409757715836650",
+          "kernel_time_100ns": "0",
+          "user_time_100ns": "625000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 0.20474580000154674
+      }
+    }
+  ],
+  "producer_source_commit": "02e5c7aaa5d730d686a815dfbf53f66e219c3e55",
+  "compiled_source_unchanged": true,
+  "tests_passed": 31
+}

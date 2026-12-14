@@ -1,0 +1,347 @@
+{
+  "kind": "axone_main_p6_prestart_failure_readback",
+  "schema_version": 1,
+  "root_commit": "0e7b1271b5339578553c04e29d41995f4ad7f8fa",
+  "group_result": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-eval-native-0e7b1271-g00-01\\result.json",
+    "bytes": 9571,
+    "sha256": "5fb5e5690a2f6605c07e6cbf7e797f93b531e643ce51dd8593e2871812376c1f"
+  },
+  "group_run": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-eval-native-0e7b1271-g00-01\\group-run.json",
+    "bytes": 12213,
+    "sha256": "2c2c9eced7621e6e2977f9b3bdfd0b5b014531f133f9f00e49392c7d9e1425cd"
+  },
+  "complete": true,
+  "conditions": 10,
+  "native_processes_started": 0,
+  "all_owned_jobs_closed_naturally": true,
+  "failure": "native_input_bundle_helper_not_declared",
+  "cases": [
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b128",
+      "attempt_id": "ae-0e7b1271-000-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-000-01\\result.json",
+        "bytes": 1309,
+        "sha256": "6821bb1383eb7a84c8919f9e54884c7a05c38adf3ad476a49704964ca86088f3"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-000-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "558684dc6a682860d32410fade957d50d353536f1cf68714fae3248078036a2e"
+      },
+      "manifest_sha256": "ff59a4da356feca8fdda523bfd1dd934e27a5619f6e897c1e5f25ad4b948e552",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\feed8adcc83fd0c44fee857584d12dc0ef7f36f12c3d428212b4c47bb8d58b45\\claim.json",
+        "bytes": 728,
+        "sha256": "a04391849002f6721146b53f252b53c9b6e95d450709bc507c9df26ae8da2c48"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-000-01\\state.json",
+        "bytes": 1782,
+        "sha256": "94ab219644ad7a8cdad5ef0bb3096af534b4a816206d9b336c9d860740a9bd38"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b2048",
+      "attempt_id": "ae-0e7b1271-001-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-001-01\\result.json",
+        "bytes": 1310,
+        "sha256": "ec826a7e8a34a28216f5e245ddc69a95c5128fa833c67991390d730d0a040c03"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-001-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "9ab5968e7250688003141d1e4cdd9c5e10aaedcab9131c00cb0951c62e063e10"
+      },
+      "manifest_sha256": "e4fc64b25d6d2726278e2682df6749d74fff397ad3d8f5522872bad0f5ae7fba",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\e4c0e980c5086c5279eba30f392db48598c0894f670014599d61cbaf7a28d14e\\claim.json",
+        "bytes": 729,
+        "sha256": "a2f1b948e386ed97fab504426306e74b32f6c1f75d0800d3f6d6fc08517ed1bf"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-001-01\\state.json",
+        "bytes": 1782,
+        "sha256": "14db1bb2710bac3c959a1eb59ae8ac89c3cf21e93748d23edbd255eec0ce1a3e"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_canonical_b512",
+      "attempt_id": "ae-0e7b1271-002-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-002-01\\result.json",
+        "bytes": 1309,
+        "sha256": "122d8633738f19279fdf05aec375663674de82ef78278f0b47531ac66fd8233c"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-002-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "c99a16f74f7726ccb24c64cee31e3583ebecaaf8542195454716242cf1cf08fa"
+      },
+      "manifest_sha256": "67c31bb01a76749da925423c72d7fb725466ff8a0fd392a28e28bf4307fcb894",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\1d3bd24fc801f870cbad6c350d95b1b5600f89212d3fd3bca43543706633a9d8\\claim.json",
+        "bytes": 728,
+        "sha256": "8820bf190202e58e6caa0cff76824c4b814296b99328b5a0ba880d3201b0dca9"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-002-01\\state.json",
+        "bytes": 1781,
+        "sha256": "727a1f1b36bff8f579628523da1dbffaa9fc0b8dd8bbbe163c9501c251ab29b7"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "attempt_id": "ae-0e7b1271-003-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-003-01\\result.json",
+        "bytes": 1311,
+        "sha256": "03c4c1f47276d83f8d4fc926b878c6bb60f64e9c61efb5f94e5e29529f5a16e3"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-003-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "d659788b9fd4c2b015f549c3b9948c459e5d942b12143f4400a42645b56ea192"
+      },
+      "manifest_sha256": "cfa94a131b4e21c190bdb9d716d4762247a992c1ce7f373f284e933ae3b33085",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\7e8e556bc86d979fff799a6c7698167dbadcb6dd24e4e0e0d41b0f88924d6f3e\\claim.json",
+        "bytes": 730,
+        "sha256": "fa8918ab44b7512c42158c9baad864d6fc2ea4a3a41d1999432ab31df1a22411"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-003-01\\state.json",
+        "bytes": 1784,
+        "sha256": "93ae16e25bfda3e9de3bfd1bad2b91cc5b95c3969f8825710f64838c68ff6755"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "attempt_id": "ae-0e7b1271-004-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-004-01\\result.json",
+        "bytes": 1311,
+        "sha256": "f1e06973ed9be5aa3a53e399d9d3cdb07af8ae589117e235982133e1b1492413"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-004-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "9eae3251042618ab5cd6a2c0661b8c6d43a71d1d1031065ba4c82cafe2663d13"
+      },
+      "manifest_sha256": "7b7c4a9c9de9bd99dcfc31b38fa94e9b3e464fb1452eba8381c0076ea3f867d0",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\f26dca2733b952fdba5e959c3dcd7bc5dcdbbe1d8e783250fe6854ee79a67b8c\\claim.json",
+        "bytes": 730,
+        "sha256": "764c4770ec8a1c75ab8445d208b170892056ae37ee3acb05ccee2686843484f5"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-004-01\\state.json",
+        "bytes": 1783,
+        "sha256": "11734353e2558aa97faa8e82de268a88528b6410a8522ef7b105ad03c4053429"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "attempt_id": "ae-0e7b1271-005-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-005-01\\result.json",
+        "bytes": 1311,
+        "sha256": "b263206aa6f09c311d0d8ca2539094fc419521ad25a632b78e5c9893efc26c56"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-005-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "55970c8c9605a76fe40c9c1b4ffe221c7485ed0686df1cf5e6615e59b1230ec8"
+      },
+      "manifest_sha256": "c557490600ab4fa2a113b7e9f13dd31324293702b5ec24dd600b53c633c82dd8",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\5e1c121555081309acae66573c043bbd6c544a28614e3676b8dd9aa211deeae2\\claim.json",
+        "bytes": 730,
+        "sha256": "ac0579388897d3469d3f07c2c4384734d833dd8182b1656ca43e3c22273c8b2d"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-005-01\\state.json",
+        "bytes": 1783,
+        "sha256": "9a921376ecfcfcbfd679a25adc992b14eba3914ef5cfe0bc77812251a774b6ed"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "attempt_id": "ae-0e7b1271-006-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-006-01\\result.json",
+        "bytes": 1311,
+        "sha256": "a1256287b8255345097671fc4109b51b8adfceb226f9b21e852f28fbcb7c4b6b"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-006-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "0ca09ad1e6edd71a26bab723f0d2fb15049213f4ca0229ebd065027f98abd809"
+      },
+      "manifest_sha256": "855dae55054bf1380f66af70138b9e3c818cebce2056e13d4d87842713f95032",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\0a2d81894c0d70af340bdd13d9d0a0dead1e20fa2a98a8e5daae0f75b4b59d53\\claim.json",
+        "bytes": 730,
+        "sha256": "71c81b8ac232edd8fe7adc8c8dcde2d68348fd39abfec927e930140a94db4b35"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-006-01\\state.json",
+        "bytes": 1784,
+        "sha256": "7b2cfc4f0eb6d86af2226bec41f714f07694812a896be443894446a102e86456"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "attempt_id": "ae-0e7b1271-007-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-007-01\\result.json",
+        "bytes": 1311,
+        "sha256": "3b95857f124a1d13212451460a412f34c8b963a334a7364a0e2de4d53b51c1c9"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-007-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "8196cad90468f89a41a19e5ddcf5306fa2b414f41b87e86567ddd72fd163a174"
+      },
+      "manifest_sha256": "2e42cf49df07d1046d91fac336dbcd83ff779b540f3440f39f05ed007fca95f4",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\39fa2bad146d98d07eef09488ec6efe37380971b484864f049570dc23f388309\\claim.json",
+        "bytes": 730,
+        "sha256": "921b0cf24854aafcd64a42361df71c964947dd5bee165e89fdaeac772d855f56"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-007-01\\state.json",
+        "bytes": 1784,
+        "sha256": "1e2b5929e9b281e05860bc99feac33ba37ce482d3f77adbf32ad56c1daecfb17"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "attempt_id": "ae-0e7b1271-008-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-008-01\\result.json",
+        "bytes": 1311,
+        "sha256": "48cc73385f94b7fa8bdb7294cb3d89c0c55ed4cb47efc8db8d09d75751eda32e"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-008-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "adc870c766ab93367578e6f7afca872e8c9bbe2c5b90016c26b77951f6be8d53"
+      },
+      "manifest_sha256": "f361043d4e9530f598ff4c1910925f9fef3a15f9a05c2e256cd91959ffee2759",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\a35b41a851b1bb41aa6ac4e037000779c4fdb209c1df1950a75cf2becb53a695\\claim.json",
+        "bytes": 730,
+        "sha256": "517a02d71512f047e4463116892bc697563c674b378e22d892559974542a3797"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-008-01\\state.json",
+        "bytes": 1784,
+        "sha256": "5bb9420b27c6709be717c8768af36a5bf9ccbb26c52969e1b00fd29a2beb2330"
+      },
+      "native_process_started": false
+    },
+    {
+      "case_id": "axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "attempt_id": "ae-0e7b1271-009-01",
+      "failed_native_result": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0e7b1271-009-01\\result.json",
+        "bytes": 1311,
+        "sha256": "7990870a6ccade95580b22ba0de0ca7d817ffd93ab6db280360b985a2b6d4773"
+      },
+      "failed_native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\ae-0e7b1271-009-01\\pointer.archive.json",
+        "bytes": 1012,
+        "sha256": "46326bfd59087eebfe3440024d46af1dca7b21559619981712a405baea2f5df3"
+      },
+      "manifest_sha256": "87a020a81682bbb334040b36e148064321c8c1dfe6b69d753421521d2c002ead",
+      "original_primary_claim": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-evaluation-claims-v1\\a53c6a216364725989beef84282ea76d884d7d2cef301ae4d154cea8e97e8947\\claim.json",
+        "bytes": 730,
+        "sha256": "a41f31818cd3b997771a2b33611c66899ff4ab2c4940d5eb11913c5191ed4548"
+      },
+      "dispatch": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\dispatch-ae-0e7b1271-009-01\\state.json",
+        "bytes": 1783,
+        "sha256": "597b87f3840c73bd15cb14ea56a5b0ef89b52e71505d2968926505faf74b3f61"
+      },
+      "native_process_started": false
+    }
+  ],
+  "input_contract_tests": [
+    {
+      "kind": "axone_main_p6_input_contract_tests",
+      "schema_version": 1,
+      "computer": "Aqua3060",
+      "producer_root": "14222faffc31427b61a5f06e4e4d09896d82ff81",
+      "tests_run": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "source_sha256": {
+        "main_evaluation_input_contract.py": "79067bec4dd48c8021d977d7a9db1ac020b7290e80b46010037bc2aa681b4944",
+        "test_main_evaluation_input_contract.py": "ee90c37d1859379a0ad7a2adf5ca7017e6cede03bd9c48af331e24d984ce3910"
+      },
+      "passed": true,
+      "synthetic_fixtures": true,
+      "models_executed": false,
+      "primary_data_modified": false,
+      "claims_modified": false
+    },
+    {
+      "kind": "axone_main_p6_input_contract_tests",
+      "schema_version": 1,
+      "computer": "Ryzen7-5825U",
+      "producer_root": "14222faffc31427b61a5f06e4e4d09896d82ff81",
+      "tests_run": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "source_sha256": {
+        "main_evaluation_input_contract.py": "79067bec4dd48c8021d977d7a9db1ac020b7290e80b46010037bc2aa681b4944",
+        "test_main_evaluation_input_contract.py": "ee90c37d1859379a0ad7a2adf5ca7017e6cede03bd9c48af331e24d984ce3910"
+      },
+      "passed": true,
+      "synthetic_fixtures": true,
+      "models_executed": false,
+      "primary_data_modified": false,
+      "claims_modified": false
+    },
+    {
+      "kind": "axone_main_p6_input_contract_tests",
+      "schema_version": 1,
+      "computer": "MiniPC",
+      "producer_root": "14222faffc31427b61a5f06e4e4d09896d82ff81",
+      "tests_run": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "source_sha256": {
+        "main_evaluation_input_contract.py": "79067bec4dd48c8021d977d7a9db1ac020b7290e80b46010037bc2aa681b4944",
+        "test_main_evaluation_input_contract.py": "ee90c37d1859379a0ad7a2adf5ca7017e6cede03bd9c48af331e24d984ce3910"
+      },
+      "passed": true,
+      "synthetic_fixtures": true,
+      "models_executed": false,
+      "primary_data_modified": false,
+      "claims_modified": false
+    }
+  ],
+  "claims_released": false,
+  "claims_changed": false,
+  "continuation_authorized": false,
+  "models_executed_by_readback": false,
+  "training_repeated": false,
+  "scope": "Verified pre-C++ technical failures, distinct from scientific negative outcomes"
+}

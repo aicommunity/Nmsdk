@@ -1,0 +1,222 @@
+{
+  "kind": "axone_peer_main_exclusive_legacy_handoff",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "legacy_waiter_terminal": true,
+  "original_group_jobs_closed": true,
+  "legacy_claims_released": false,
+  "no_process_stopped": true,
+  "tasks": [
+    {
+      "task": "AX211-Compiled-Bound-P6-Continuation-01",
+      "state": 3,
+      "last_result": 1,
+      "running_instances": 0,
+      "trigger_count": 0,
+      "actions": [
+        "-I -S -B C:\\Projects\\nmsdk-axone-control\\run-compiled-bound-211.py"
+      ]
+    },
+    {
+      "task": "AX211-Main-P6-After-First-Group-01",
+      "state": 3,
+      "last_result": 1,
+      "running_instances": 0,
+      "trigger_count": 0,
+      "actions": [
+        "-I -S -B \"C:\\Projects\\nmsdk-axone-control\\prepare-main-p6-continuation-211-01\\Run-Server15ContinueMainP6AfterFirstGroup.py\" --producer-root 779c11161c43afc149e91d242af9e3c5f8d666bf --output C:\\Projects\\nmsdk-axone-control\\main-p6-remaining-211-01"
+      ]
+    }
+  ],
+  "legacy_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\main-p6-remaining-211-01\\result.json",
+    "bytes": 903,
+    "sha256": "24e68c6acdf619c7cd059bc649fdeba43db90f43c9b513a7f8602d531d9cf4b0"
+  },
+  "owned_job_closures": [
+    {
+      "source": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\compiled-bound-p6-211-source-01\\result.json",
+        "bytes": 2667,
+        "sha256": "730c201966905b7628b7a994c165ea975c5de71ed0208f34179c329975c9fc2a"
+      },
+      "key": "continuation_owned_job",
+      "job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-00a07f7e-2371-4fb0-8e44-5810466df1c6",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409365221065987",
+          "exit_filetime": "134409567271279381",
+          "kernel_time_100ns": "825937500",
+          "user_time_100ns": "938593750"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 20204.87922949996
+      },
+      "kernel_job_absent_in_current_interactive_session": true
+    },
+    {
+      "source": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\compiled-bound-p6-211-01\\controller\\result.json",
+        "bytes": 8597,
+        "sha256": "11210f81da907cb8acaf4b130e81ffa9497b2e2de7b20c32e030df9cd47a11d5"
+      },
+      "key": "matrix_owned_job",
+      "job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-ab928c83-28e1-4372-9b16-0c3349180138",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134409365576912753",
+          "exit_filetime": "134409567269498503",
+          "kernel_time_100ns": "2812500",
+          "user_time_100ns": "6250000"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 20169.141483100015
+      },
+      "kernel_job_absent_in_current_interactive_session": true
+    }
+  ],
+  "original_native_closures": [
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-000-01\\native-gate\\process\\result.json",
+        "bytes": 1143,
+        "sha256": "f26689fa7c37e5c2c53186bf92e0f49093d92fe1e6a5bcf8cb0264d4ffb31f6d"
+      },
+      "job_name": "Local\\TimeLearner-527614db-b170-48e2-ab6e-5825c2d5a092",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-001-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "97d0e6ed592337e4cf2d00ce0841b8e4b0bc5a87265a5aa1b04ad24171ea3dec"
+      },
+      "job_name": "Local\\TimeLearner-a5639471-893c-4180-b866-5f06630d5a9b",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-002-01\\native-gate\\process\\result.json",
+        "bytes": 1143,
+        "sha256": "0423ae6ddf05c84a51edf4e414f5aeb2d895622fb1e4d1da5611cd0f236328e1"
+      },
+      "job_name": "Local\\TimeLearner-5706ea42-e62b-4dcf-af8e-a068bcb9e757",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-003-01\\native-gate\\process\\result.json",
+        "bytes": 1143,
+        "sha256": "a4a5d0695b8b8f9406bd33920f130fe93028f80ea9f08b1f8c43ea440ca99022"
+      },
+      "job_name": "Local\\TimeLearner-bd83d1d0-918d-49fd-89b4-a06da73b087e",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-004-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "8249035c3ce9a8542e94803ff0b5f8d40d3be6ec71ba22f869998b4466da1be3"
+      },
+      "job_name": "Local\\TimeLearner-aacf1d17-1e92-4907-ad52-43b757718400",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-005-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "4d2b481efc21502445b312e521aaae8f84d2a77bbae76a9844048efd55693ef7"
+      },
+      "job_name": "Local\\TimeLearner-4c52f459-0844-4ebf-a014-4849d8a783aa",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-006-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "79fe4aed163c71f1806bbe26819b20376854311583b2045de34e6edb64c96213"
+      },
+      "job_name": "Local\\TimeLearner-c55df529-655a-4247-bb66-c57377a443ea",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-007-01\\native-gate\\process\\result.json",
+        "bytes": 1142,
+        "sha256": "f9aada60ab98d673eb60f83a34bd38ae01a720b96673f480a9bc5bb586ecc326"
+      },
+      "job_name": "Local\\TimeLearner-65aea050-38d3-4320-a0fe-d9fcc0ce16c5",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-008-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "a1bfd4b50d82b59fc2c1d8a1d2f475c83647e9f6c96291faa2fcff462010a273"
+      },
+      "job_name": "Local\\TimeLearner-61a472d0-5809-4dd6-9ad1-f77a1cd85991",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    },
+    {
+      "record": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\ae-0af2f8e0-009-01\\native-gate\\process\\result.json",
+        "bytes": 1144,
+        "sha256": "64e18cd470797d2c40809e3128d28fa461d8cd7f870277bf0c0cf44da0447f9d"
+      },
+      "job_name": "Local\\TimeLearner-badc2227-f548-4dae-985a-b6980d722e1c",
+      "all_processes_closed": true,
+      "original_failure_preserved": true
+    }
+  ],
+  "compiled_source_unchanged": true,
+  "kernel_absence_scope": "Current interactive session; closure reports and Task Scheduler instance inventory are checked separately",
+  "task_probe_producer": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\peer-main232-source-01\\Read-Server15PeerMainLegacyTasks.ps1",
+    "bytes": 775,
+    "sha256": "298244e67a58dffde27feb599eeeeac59e57292e83fd37b685578d370d755281"
+  },
+  "source_producer": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\peer-main232-source-01\\Read-Server15PeerMainLegacyHandoff.py",
+    "bytes": 4813,
+    "sha256": "45f0f7180d165783d6abf6738d44d3b23af63676ddfc56f6b2fb3b414b2d4af5"
+  },
+  "new_scientific_execution_authorized": false
+}
