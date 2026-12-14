@@ -108,9 +108,9 @@ def verify(file):
         for p in projects:
             for field in ('Model_00.xml','Parameters_00.xml','Interface.xml','project.ini','README.md'):
                 require(samples+p+'/'+field in checked,(p,field))
-        history=comparison+'Results/Cable/Historical.csv'
-        if history in checked:
-            cases={row['project'] for row in csv.DictReader(io.StringIO(z.read(history).decode('utf-8-sig')))}
+        cable_history=comparison+'Results/Cable/Historical.csv'
+        if cable_history in checked:
+            cases={row['project'] for row in csv.DictReader(io.StringIO(z.read(cable_history).decode('utf-8-sig')))}
             require(len(cases)==22,'cable control count')
             insensitive={n.casefold() for n in checked}
             for p in cases:
