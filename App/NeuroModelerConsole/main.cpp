@@ -18,10 +18,14 @@
 #include "ClDescGenerator.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 #include "../../../Rdk/Core/Application/UAppCore.h"
+#include "../../../Rdk/Core/Utilities/USupport.h"
 // Use base RDK classes without Qt dependencies for console build
 #include "../../../Rdk/Core/Application/UEngineControl.h"
 #include "../../../Rdk/Core/Application/UServerTransportTcp.h"
 #include "../../../Rdk/Core/Application/UProjectDeployer.h"
+#if defined(NMSDK_EDUCATION_TEST)
+#include "../../Scripts/Education/Comparison/probe.h"
+#endif
 using namespace std;
 
 //namespace po = boost::program_options;
@@ -54,7 +58,7 @@ int main(int argc, char* argv[])
  const QCommandLineOption startCalcOption(QStringList() << "s" << "start-calc",
                                           "Start calculations immediately after launch.");
  const QCommandLineOption calcTimeOption(QStringList() << "t" << "calc-time",
-                                         "Calculation time interval in seconds.",
+                                         "Positive calculation time in seconds (decimal point or comma).",
                                          "seconds");
 const QCommandLineOption exitAfterOption(QStringList() << "x" << "exit-after-calc",
                                          "Exit application after calculations finish.");
@@ -115,7 +119,10 @@ parser.addOption(checkConfigOption);
   for(int i=1; i<original.size(); ++i)
   {
    const QString token = original[i];
-   if(token == "--config" || token == "-c" ||
+   // Qt has already consumed the value in these single-token forms.
+  if(token.startsWith("--calc-time=") || (token.startsWith("-t") && token.size() > 2))
+   continue;
+  if(token == "--config" || token == "-c" ||
       token == "--start-calc" || token == "-s" ||
       token == "--calc-time" || token == "-t" ||
       token == "--exit-after-calc" || token == "-x" ||
@@ -152,10 +159,12 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
  double cliCalcTimeSec = 0.0;
  if(parser.isSet(calcTimeOption))
  {
-  bool ok=false;
-  const double parsed = parser.value(calcTimeOption).toDouble(&ok);
-  if(ok && parsed > 0.0)
-   cliCalcTimeSec = parsed;
+  if(!RDK::ParseXmlNumber(parser.value(calcTimeOption).toStdString(), cliCalcTimeSec) ||
+     cliCalcTimeSec <= 0.0)
+  {
+   std::cerr << "Invalid --calc-time: expected a finite positive interval in seconds." << std::endl;
+   return 2;
+  }
  }
 
  RDK::UAppCore<RDK::UApplication, RDK::UEngineControl, RDK::UProject, RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal, RDK::URpcDecoderCommon, RDK::UServerTransportTcp, RDK::UProjectDeployer> AppCore;
@@ -283,8 +292,25 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   return 1;
  }
 
+#if defined(NMSDK_EDUCATION_TEST)
+ if(qEnvironmentVariableIsSet("NMSDK_EDUCATION_STEPS"))
+ {
+  const int count=qEnvironmentVariableIntValue("NMSDK_EDUCATION_STEPS");
+  if(cliConfigPath.isEmpty() || count<1 || count>10000000) return 14;
+  MEnv_Reset(0,0);
+  if(const char *file=std::getenv("NMSDK_EDUCATION_TRACE"))
+   return education::trace(file,count);
+  for(int i=0;i<count;++i) MEnv_Calculate(0,0);
+  return 0;
+ }
+ if(const char *output=std::getenv("NMSDK_EDUCATION_PROBE"))
+ {
+  if(cliConfigPath.isEmpty()) return 10;
+  return education::probe(output,qEnvironmentVariableIntValue("NMSDK_EDUCATION_HZ"));
+ }
+#endif
  // Apply calc-time before starting channels so --calc-time / --exit-after-calc work.
- auto configureAutomation = [&AppCore, cliSaveProject, cliExitAfterCalc]()
+ auto configureAutomation = [&AppCore, cliSaveProject]()
  {
   if(AppCore.calcTimeIntervalSec > 0.0 && AppCore.application.GetProjectOpenFlag())
   {
@@ -305,9 +331,9 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
                << "(MaxCalcTime stays 0 / IsCalcFinished never becomes true).";
    }
    QTimer* monitor = new QTimer(QCoreApplication::instance());
-   QObject::connect(monitor, &QTimer::timeout, [&, cliSaveProject, cliExitAfterCalc]()
+   QObject::connect(monitor, &QTimer::timeout, monitor, [&AppCore, cliSaveProject, monitor]()
    {
-    if(!AppCore.application.GetProjectOpenFlag())
+    if(!monitor->isActive() || !AppCore.application.GetProjectOpenFlag())
      return;
     const auto& cfg = AppCore.application.GetProjectConfig();
     const int channel_count = std::max(1, cfg.NumChannels);
@@ -317,6 +343,9 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
      if(env && !env->IsCalcFinished())
       return;
     }
+    // This command applies to one run. Stop before saving, even if a nested
+    // event loop processes another timeout while the project is written.
+    monitor->stop();
     if(cliSaveProject)
     {
      if(!AppCore.application.SaveProject())
@@ -327,7 +356,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
      }
      qInfo() << "Project saved.";
     }
-    if(cliExitAfterCalc)
+    if(AppCore.exitAfterCalcFlag)
      QCoreApplication::quit();
    });
    monitor->start(500);
@@ -336,6 +365,10 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
 
  configureAutomation();
 
+ // The console uses the base controller, without the GUI's calculation timer.
+ // Schedule one pass at a time so nested Qt events cannot re-enter a step.
+ QTimer singleThreadStep;
+ singleThreadStep.setSingleShot(true);
  if(wantStartCalc)
  {
   if(!AppCore.application.GetProjectOpenFlag())
@@ -344,6 +377,37 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
    return 1;
   }
   AppCore.application.StartChannel(-1);
+  if(AppCore.engineControl.GetThreadMode()==0 && (AppCore.exitAfterCalcFlag || cliSaveProject))
+  {
+   QObject::connect(&singleThreadStep, &QTimer::timeout, &a, [&AppCore, &singleThreadStep]()
+   {
+    if(!AppCore.application.GetProjectOpenFlag() || AppCore.engineControl.GetThreadMode()!=0)
+     return;
+    try
+    {
+     const int count=std::max(1, AppCore.application.GetProjectConfig().NumChannels);
+     std::vector<int> active;
+     for(int i=0;i<count;++i)
+     {
+      auto env=RDK::GetEnvironmentLock(i);
+      if(env && !env->IsCalcFinished())
+       active.push_back(i);
+     }
+     if(active.empty()) return;
+     if(static_cast<int>(active.size())==count)
+      AppCore.application.StepChannel(-1);
+     else
+      for(int i:active) AppCore.application.StepChannel(i);
+     singleThreadStep.start(1);
+    }
+    catch(...)
+    {
+     qCritical() << "Single-thread calculation failed.";
+     QCoreApplication::exit(1);
+    }
+   });
+   singleThreadStep.start(0);
+  }
  }
 
 if(cliGenerateClDesc)

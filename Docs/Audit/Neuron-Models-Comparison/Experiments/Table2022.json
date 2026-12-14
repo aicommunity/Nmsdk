@@ -1,0 +1,50 @@
+{
+  "publication": "https://andjournal.sgu.ru/sites/andjournal.sgu.ru/files/text-pdf/2022/05/bakhshiev-demcheva_299-310.pdf",
+  "pages": [
+    304,
+    305,
+    306
+  ],
+  "figures": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "base": "ZeroStart.json",
+  "repeat": 2,
+  "rates_Hz": [
+    2000,
+    4000,
+    8000,
+    16000,
+    32000
+  ],
+  "matlab_max_step_s": 0.00003125,
+  "relative_tolerance": 0.001,
+  "gains": [
+    0.3,
+    1
+  ],
+  "ksi": 1,
+  "profiles": {
+    "C2": "UseKsi off, CSNM Fig5 Gain 0.3. Physical settings of the SLX on the derived 36-cell matrix.",
+    "C3": "UseKsi on, CSNM Fig5 Gain 1. Equation 7 immediate hysteresis, Eq. 6 zero start. IaF mask from SLX with the common synapse.",
+    "controls": "UseKsi off with Gain 1 and UseKsi on with Gain 0.3 for CSNM Fig5."
+  },
+  "sources": {
+    "structure": "Derived matrix paper2022.m built from Neuroinfo21Msk, not the untouched series A",
+    "parameters": "Parameters/Parameter-Mapping.csv and base JSON; override gain and presynaptic switch only",
+    "threshold": "Figures 6 and 7 raised above response, Figure 5 and 8 -0.055 and -0.1",
+    "inertia": "Table gives 0.005 s. Equation 7 has no dynamic variable. Do not mix with the separate inertia experiment."
+  },
+  "criteria": {
+    "peak_au": 0.0005,
+    "first_ms": 0.25,
+    "frequency_pct": 1,
+    "waveform_au": 0.0005,
+    "count": "exact",
+    "window_ms": 100,
+    "peak_start_fig5_ms": 5
+  }
+}

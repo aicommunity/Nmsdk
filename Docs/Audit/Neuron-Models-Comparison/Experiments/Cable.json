@@ -1,0 +1,73 @@
+{
+  "id": "Cable",
+  "purpose": "Контроль передачи вдоль кабеля при изучении роли расстояния в CSNM. Собственная сетка, без приравнивания числа узлов к Nd.",
+  "publication": "2022",
+  "figure": "6 и 8, отдельный контроль",
+  "source": "Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableNeuronMulti/Model_00.xml",
+  "cells": [
+    "CableNeuron3",
+    "CableNeuron"
+  ],
+  "classes": [
+    "NPulseNeuronCable",
+    "NPulseNeuronCableMulti"
+  ],
+  "rates_Hz": [
+    2000,
+    4000,
+    8000,
+    16000,
+    32000
+  ],
+  "lengths_m": [
+    0.00003,
+    0.0002
+  ],
+  "stimulus": {
+    "start": 0.005,
+    "width": 0.001,
+    "frequency": 10
+  },
+  "threshold": 1,
+  "stop_s": 0.03,
+  "trials": 2,
+  "variants": {
+    "before": "9ce31fe",
+    "reset": "98bf041, ContinuousCable = 0",
+    "continuous": "98bf041, ContinuousCable = 1"
+  },
+  "initial": {
+    "EL": -0.07,
+    "unit": "условные единицы"
+  },
+  "channel": {
+    "D": 0.00002,
+    "dx": 0.00001,
+    "Cm": 2.5e-10,
+    "Rm": 1000,
+    "Ri": 100000,
+    "CalcMode": 1
+  },
+  "record": [
+    ".Soma1.ExcSynapse1.Output",
+    ".NegGenerator.Output",
+    ".Soma1.ExcChannel.Output",
+    ".LTZone.Output"
+  ],
+  "measurements": [
+    "peak_au",
+    "peak_tick",
+    "spikes",
+    "first_tick",
+    "modal_error_au",
+    "exact_time_error_au"
+  ],
+  "provenance": {
+    "channel": "Оба Soma1.ExcChannel в исходном проекте",
+    "initial": "EL в Soma1.ExcChannel. Старт выхода зависит от режима.",
+    "lengths_m": "Обе длины взяты из исходного проекта и проверены на каждой клетке",
+    "stimulus": "Контрольное воздействие исследователя",
+    "threshold": "Единый порог для сравнения двух механизмов",
+    "other": "Остальные параметры и внутренние связи переносятся из исходных клеток без изменений"
+  }
+}

@@ -1,0 +1,21 @@
+﻿version,scenario,result,observation
+base,self timeouts for three runs,difference,3
+base,blocked caller warning,pass,1
+base,still active single mode,difference,1
+base,last sample callbacks,pass,7
+base,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+parallel,self timeouts for three runs,pass,0
+parallel,blocked caller warning,pass,1
+parallel,still active single mode,pass,0
+parallel,last sample callbacks,pass,7
+parallel,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+current,self timeouts for three runs,pass,0
+current,blocked caller warning,pass,1
+current,still active single mode,difference,1
+current,last sample callbacks,pass,7
+current,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+selected,self timeouts for three runs,pass,0
+selected,blocked caller warning,pass,1
+selected,still active single mode,pass,0
+selected,last sample callbacks,pass,7
+selected,"user pause, all channels, observer, restart",pass,assertions in worker.cpp

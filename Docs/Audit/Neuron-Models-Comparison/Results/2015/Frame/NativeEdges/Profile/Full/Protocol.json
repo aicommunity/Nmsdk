@@ -1,0 +1,36 @@
+{
+  "parent": "Experiments/Figure10.json",
+  "group": "Y2021T200K2",
+  "series": {
+    "newlong": "016-B_50_long-0",
+    "n05precision": "016-B_50_long-0-tol9"
+  },
+  "rates_Hz": [
+    8000,
+    16000,
+    32000
+  ],
+  "repeat": 2,
+  "interval_s": [
+    [
+      "full",
+      0.15,
+      14.5
+    ],
+    [
+      "first",
+      0.15,
+      1.0
+    ],
+    [
+      "frame",
+      13.890103092783505,
+      14.392646048109967
+    ]
+  ],
+  "match_s": 0.00025,
+  "potential": "dimensionless",
+  "native": "NPulseSynapseProfile, NPulseChannelProfile, NPulseChannelCascade and NPulseLTZoneProfile. Require exact level and both offsets on every tick after UNet replay.",
+  "reference": "CoupledCells modes 2 (RK4) and 4 (cuts), split at earliest event",
+  "measurement": "Spikes from actual first stimulus. Compare rising and falling edges separately. Omit incomplete widths. No artificial shift."
+}

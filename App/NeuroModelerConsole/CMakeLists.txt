@@ -53,3 +53,6 @@ include(${CMAKE_SOURCE_DIR}/cmake/DeployVcpkgDlls.cmake)
 deploy_vcpkg_dlls(NeuroModelerConsole)
 
 
+if(NMSDK_EDUCATION_TEST)
+  set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_EDUCATION_TEST)
+endif()

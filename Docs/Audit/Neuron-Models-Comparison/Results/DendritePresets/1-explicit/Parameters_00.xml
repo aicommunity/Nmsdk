@@ -1,0 +1,534 @@
+<SaveProperties ModelName="Model">
+	<Model Class="Model">
+		<Parameters>
+			<Activity Type="bool" PType="257" IoType="17">1</Activity>
+			<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+			<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+			<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">0 0 0</Coord>
+			<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+			<Output Type="UBitmap" Size="0" PType="257" IoType="17">
+				<Width Type="int">0</Width>
+				<Height Type="int">0</Height>
+				<ColorModel Type="UBMColorModel">3</ColorModel>
+				<Data/>
+			</Output>
+		</Parameters>
+		<Components>
+			<PGenerator Class="NPGenerator">
+				<Parameters>
+					<Activity Type="bool" PType="257" IoType="17">1</Activity>
+					<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+					<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+					<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">3 10 0</Coord>
+					<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+					<ActionPeriod Type="unsigned int" PType="257" IoType="17">0</ActionPeriod>
+					<Frequency Type="double" PType="257" IoType="17">5</Frequency>
+					<PulseLength Type="double" PType="257" IoType="17">0.001</PulseLength>
+					<Amplitude Type="double" PType="257" IoType="17">1</Amplitude>
+					<Delay Type="double" PType="257" IoType="17">0.10000000000000001</Delay>
+					<FrequencyDeviation Type="double" PType="257" IoType="17">0</FrequencyDeviation>
+					<AvgInterval Type="double" PType="257" IoType="17">5</AvgInterval>
+				</Parameters>
+				<Components/>
+			</PGenerator>
+			<Cell Class="NPNeuron1x4">
+				<Parameters>
+					<Activity Type="bool" PType="257" IoType="17">1</Activity>
+					<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+					<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+					<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">24 20 1</Coord>
+					<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+					<LinkDistance Type="double" PType="257" IoType="17">1</LinkDistance>
+					<DefaultComponentClassId Type="int" PType="257" IoType="17">0</DefaultComponentClassId>
+					<NetType Type="int" PType="257" IoType="17">0</NetType>
+					<NumLayers Type="unsigned __int64" PType="257" IoType="17">1</NumLayers>
+					<LayerWidth Type="unsigned __int64" PType="257" IoType="17">1</LayerWidth>
+					<LayerHeight Type="unsigned __int64" PType="257" IoType="17">1</LayerHeight>
+					<ReceptorFieldWidth Type="unsigned __int64" PType="257" IoType="17">1</ReceptorFieldWidth>
+					<ReceptorFieldHeight Type="unsigned __int64" PType="257" IoType="17">1</ReceptorFieldHeight>
+					<LinkOrganizationMode Type="unsigned __int64" PType="257" IoType="17">0</LinkOrganizationMode>
+					<UseAverageDendritesPotential Type="bool" PType="257" IoType="17">1</UseAverageDendritesPotential>
+					<UseAverageLTZonePotential Type="bool" PType="257" IoType="17">1</UseAverageLTZonePotential>
+					<StructureBuildMode Type="int" PType="257" IoType="17">2</StructureBuildMode>
+					<MembraneClassName Type="std::string" PType="257" IoType="17">NPMembrane</MembraneClassName>
+					<LTMembraneClassName Type="std::string" PType="257" IoType="17"/>
+					<LTZoneClassName Type="std::string" PType="257" IoType="17">NPLTZone</LTZoneClassName>
+					<ExcGeneratorClassName Type="std::string" PType="257" IoType="17">NPNeuronPosCGenerator</ExcGeneratorClassName>
+					<InhGeneratorClassName Type="std::string" PType="257" IoType="17">NPNeuronNegCGenerator</InhGeneratorClassName>
+					<NumSomaMembraneParts Type="int" PType="257" IoType="17">1</NumSomaMembraneParts>
+					<NumDendriteMembranePartsVec Type="simplevector" Size="1" elemType="int" PType="257" IoType="33">3</NumDendriteMembranePartsVec>
+					<TrainingPattern Type="MDMatrix&lt;double&gt;" Rows="0" Cols="0" PType="257" IoType="17"/>
+					<TrainingDendIndexes Type="MDMatrix&lt;int&gt;" Rows="0" Cols="0" PType="257" IoType="17"/>
+					<TrainingSynapsisNum Type="MDMatrix&lt;int&gt;" Rows="0" Cols="0" PType="257" IoType="17"/>
+				</Parameters>
+				<Components>
+					<Dendrite1_3 Class="NPMembrane">
+						<Parameters>
+							<Activity Type="bool" PType="257" IoType="17">1</Activity>
+							<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+							<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+							<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">12.699999999999999 4.6699999999999999 0</Coord>
+							<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+							<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+							<FeedbackGain Type="double" PType="257" IoType="17">2</FeedbackGain>
+							<ResetAvailable Type="bool" PType="257" IoType="17">1</ResetAvailable>
+							<SynapseClassName Type="std::string" PType="257" IoType="17">NPSynapse</SynapseClassName>
+							<ExcChannelClassName Type="std::string" PType="257" IoType="17">NPExcChannel</ExcChannelClassName>
+							<InhChannelClassName Type="std::string" PType="257" IoType="17">NPInhChannel</InhChannelClassName>
+							<NumExcitatorySynapses Type="int" PType="257" IoType="17">1</NumExcitatorySynapses>
+							<NumInhibitorySynapses Type="int" PType="257" IoType="17">1</NumInhibitorySynapses>
+						</Parameters>
+						<Components>
+							<ExcSynapse1 Class="NPSynapse">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 1.7 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">-1</Type>
+									<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+									<Resistance Type="double" PType="257" IoType="17">1000000000</Resistance>
+									<Weight Type="double" PType="257" IoType="17">1</Weight>
+									<TrainerClassName Type="std::string" PType="257" IoType="17"/>
+									<SecretionTC Type="double" PType="257" IoType="17">0.001</SecretionTC>
+									<DissociationTC Type="double" PType="257" IoType="17">0.01</DissociationTC>
+									<InhibitionCoeff Type="double" PType="257" IoType="17">0</InhibitionCoeff>
+									<TypicalPulseDuration Type="double" PType="257" IoType="17">0.001</TypicalPulseDuration>
+									<UsePulseSignal Type="bool" PType="257" IoType="17">1</UsePulseSignal>
+									<UsePresynapticInhibition Type="bool" PType="257" IoType="17">0</UsePresynapticInhibition>
+									<UseClippedInhibition Type="bool" PType="257" IoType="17">0</UseClippedInhibition>
+								</Parameters>
+								<Components/>
+							</ExcSynapse1>
+							<InhSynapse1 Class="NPSynapse">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 10.6 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">1</Type>
+									<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+									<Resistance Type="double" PType="257" IoType="17">1000000000</Resistance>
+									<Weight Type="double" PType="257" IoType="17">1</Weight>
+									<TrainerClassName Type="std::string" PType="257" IoType="17"/>
+									<SecretionTC Type="double" PType="257" IoType="17">0.001</SecretionTC>
+									<DissociationTC Type="double" PType="257" IoType="17">0.01</DissociationTC>
+									<InhibitionCoeff Type="double" PType="257" IoType="17">0</InhibitionCoeff>
+									<TypicalPulseDuration Type="double" PType="257" IoType="17">0.001</TypicalPulseDuration>
+									<UsePulseSignal Type="bool" PType="257" IoType="17">1</UsePulseSignal>
+									<UsePresynapticInhibition Type="bool" PType="257" IoType="17">0</UsePresynapticInhibition>
+									<UseClippedInhibition Type="bool" PType="257" IoType="17">0</UseClippedInhibition>
+								</Parameters>
+								<Components/>
+							</InhSynapse1>
+							<ExcChannel Class="NPExcChannel">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 4 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">-1</Type>
+									<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+									<UseAverageSynapsis Type="bool" PType="257" IoType="17">0</UseAverageSynapsis>
+									<Capacity Type="double" PType="257" IoType="17">1.0000000000000001e-09</Capacity>
+									<Resistance Type="double" PType="257" IoType="17">10000000</Resistance>
+									<FBResistance Type="double" PType="257" IoType="17">100000000</FBResistance>
+									<RestingResistance Type="double" PType="257" IoType="17">10000000</RestingResistance>
+								</Parameters>
+								<Components/>
+							</ExcChannel>
+							<InhChannel Class="NPInhChannel">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 8 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">1</Type>
+									<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+									<UseAverageSynapsis Type="bool" PType="257" IoType="17">0</UseAverageSynapsis>
+									<Capacity Type="double" PType="257" IoType="17">1.0000000000000001e-09</Capacity>
+									<Resistance Type="double" PType="257" IoType="17">10000000</Resistance>
+									<FBResistance Type="double" PType="257" IoType="17">100000000</FBResistance>
+									<RestingResistance Type="double" PType="257" IoType="17">10000000</RestingResistance>
+								</Parameters>
+								<Components/>
+							</InhChannel>
+						</Components>
+					</Dendrite1_3>
+					<Dendrite1_2 Class="NPMembrane">
+						<Parameters>
+							<Activity Type="bool" PType="257" IoType="17">1</Activity>
+							<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+							<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+							<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">20.699999999999999 4.6699999999999999 0</Coord>
+							<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+							<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+							<FeedbackGain Type="double" PType="257" IoType="17">2</FeedbackGain>
+							<ResetAvailable Type="bool" PType="257" IoType="17">1</ResetAvailable>
+							<SynapseClassName Type="std::string" PType="257" IoType="17">NPSynapse</SynapseClassName>
+							<ExcChannelClassName Type="std::string" PType="257" IoType="17">NPExcChannel</ExcChannelClassName>
+							<InhChannelClassName Type="std::string" PType="257" IoType="17">NPInhChannel</InhChannelClassName>
+							<NumExcitatorySynapses Type="int" PType="257" IoType="17">1</NumExcitatorySynapses>
+							<NumInhibitorySynapses Type="int" PType="257" IoType="17">1</NumInhibitorySynapses>
+						</Parameters>
+						<Components>
+							<ExcSynapse1 Class="NPSynapse">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 1.7 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">-1</Type>
+									<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+									<Resistance Type="double" PType="257" IoType="17">1000000000</Resistance>
+									<Weight Type="double" PType="257" IoType="17">1</Weight>
+									<TrainerClassName Type="std::string" PType="257" IoType="17"/>
+									<SecretionTC Type="double" PType="257" IoType="17">0.001</SecretionTC>
+									<DissociationTC Type="double" PType="257" IoType="17">0.01</DissociationTC>
+									<InhibitionCoeff Type="double" PType="257" IoType="17">0</InhibitionCoeff>
+									<TypicalPulseDuration Type="double" PType="257" IoType="17">0.001</TypicalPulseDuration>
+									<UsePulseSignal Type="bool" PType="257" IoType="17">1</UsePulseSignal>
+									<UsePresynapticInhibition Type="bool" PType="257" IoType="17">0</UsePresynapticInhibition>
+									<UseClippedInhibition Type="bool" PType="257" IoType="17">0</UseClippedInhibition>
+								</Parameters>
+								<Components/>
+							</ExcSynapse1>
+							<InhSynapse1 Class="NPSynapse">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 10.6 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">1</Type>
+									<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+									<Resistance Type="double" PType="257" IoType="17">1000000000</Resistance>
+									<Weight Type="double" PType="257" IoType="17">1</Weight>
+									<TrainerClassName Type="std::string" PType="257" IoType="17"/>
+									<SecretionTC Type="double" PType="257" IoType="17">0.001</SecretionTC>
+									<DissociationTC Type="double" PType="257" IoType="17">0.01</DissociationTC>
+									<InhibitionCoeff Type="double" PType="257" IoType="17">0</InhibitionCoeff>
+									<TypicalPulseDuration Type="double" PType="257" IoType="17">0.001</TypicalPulseDuration>
+									<UsePulseSignal Type="bool" PType="257" IoType="17">1</UsePulseSignal>
+									<UsePresynapticInhibition Type="bool" PType="257" IoType="17">0</UsePresynapticInhibition>
+									<UseClippedInhibition Type="bool" PType="257" IoType="17">0</UseClippedInhibition>
+								</Parameters>
+								<Components/>
+							</InhSynapse1>
+							<ExcChannel Class="NPExcChannel">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 4 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">-1</Type>
+									<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+									<UseAverageSynapsis Type="bool" PType="257" IoType="17">0</UseAverageSynapsis>
+									<Capacity Type="double" PType="257" IoType="17">1.0000000000000001e-09</Capacity>
+									<Resistance Type="double" PType="257" IoType="17">10000000</Resistance>
+									<FBResistance Type="double" PType="257" IoType="17">100000000</FBResistance>
+									<RestingResistance Type="double" PType="257" IoType="17">10000000</RestingResistance>
+								</Parameters>
+								<Components/>
+							</ExcChannel>
+							<InhChannel Class="NPInhChannel">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 8 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">1</Type>
+									<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+									<UseAverageSynapsis Type="bool" PType="257" IoType="17">0</UseAverageSynapsis>
+									<Capacity Type="double" PType="257" IoType="17">1.0000000000000001e-09</Capacity>
+									<Resistance Type="double" PType="257" IoType="17">10000000</Resistance>
+									<FBResistance Type="double" PType="257" IoType="17">100000000</FBResistance>
+									<RestingResistance Type="double" PType="257" IoType="17">10000000</RestingResistance>
+								</Parameters>
+								<Components/>
+							</InhChannel>
+						</Components>
+					</Dendrite1_2>
+					<Dendrite1_1 Class="NPMembrane">
+						<Parameters>
+							<Activity Type="bool" PType="257" IoType="17">1</Activity>
+							<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+							<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+							<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">28.699999999999999 4.6699999999999999 0</Coord>
+							<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+							<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+							<FeedbackGain Type="double" PType="257" IoType="17">2</FeedbackGain>
+							<ResetAvailable Type="bool" PType="257" IoType="17">1</ResetAvailable>
+							<SynapseClassName Type="std::string" PType="257" IoType="17">NPSynapse</SynapseClassName>
+							<ExcChannelClassName Type="std::string" PType="257" IoType="17">NPExcChannel</ExcChannelClassName>
+							<InhChannelClassName Type="std::string" PType="257" IoType="17">NPInhChannel</InhChannelClassName>
+							<NumExcitatorySynapses Type="int" PType="257" IoType="17">1</NumExcitatorySynapses>
+							<NumInhibitorySynapses Type="int" PType="257" IoType="17">1</NumInhibitorySynapses>
+						</Parameters>
+						<Components>
+							<ExcSynapse1 Class="NPSynapse">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 1.7 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">-1</Type>
+									<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+									<Resistance Type="double" PType="257" IoType="17">1000000000</Resistance>
+									<Weight Type="double" PType="257" IoType="17">1</Weight>
+									<TrainerClassName Type="std::string" PType="257" IoType="17"/>
+									<SecretionTC Type="double" PType="257" IoType="17">0.001</SecretionTC>
+									<DissociationTC Type="double" PType="257" IoType="17">0.01</DissociationTC>
+									<InhibitionCoeff Type="double" PType="257" IoType="17">0</InhibitionCoeff>
+									<TypicalPulseDuration Type="double" PType="257" IoType="17">0.001</TypicalPulseDuration>
+									<UsePulseSignal Type="bool" PType="257" IoType="17">1</UsePulseSignal>
+									<UsePresynapticInhibition Type="bool" PType="257" IoType="17">0</UsePresynapticInhibition>
+									<UseClippedInhibition Type="bool" PType="257" IoType="17">0</UseClippedInhibition>
+								</Parameters>
+								<Components/>
+							</ExcSynapse1>
+							<InhSynapse1 Class="NPSynapse">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 10.6 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">1</Type>
+									<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+									<Resistance Type="double" PType="257" IoType="17">1000000000</Resistance>
+									<Weight Type="double" PType="257" IoType="17">1</Weight>
+									<TrainerClassName Type="std::string" PType="257" IoType="17"/>
+									<SecretionTC Type="double" PType="257" IoType="17">0.001</SecretionTC>
+									<DissociationTC Type="double" PType="257" IoType="17">0.01</DissociationTC>
+									<InhibitionCoeff Type="double" PType="257" IoType="17">0</InhibitionCoeff>
+									<TypicalPulseDuration Type="double" PType="257" IoType="17">0.001</TypicalPulseDuration>
+									<UsePulseSignal Type="bool" PType="257" IoType="17">1</UsePulseSignal>
+									<UsePresynapticInhibition Type="bool" PType="257" IoType="17">0</UsePresynapticInhibition>
+									<UseClippedInhibition Type="bool" PType="257" IoType="17">0</UseClippedInhibition>
+								</Parameters>
+								<Components/>
+							</InhSynapse1>
+							<ExcChannel Class="NPExcChannel">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 4 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">-1</Type>
+									<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+									<UseAverageSynapsis Type="bool" PType="257" IoType="17">0</UseAverageSynapsis>
+									<Capacity Type="double" PType="257" IoType="17">1.0000000000000001e-09</Capacity>
+									<Resistance Type="double" PType="257" IoType="17">10000000</Resistance>
+									<FBResistance Type="double" PType="257" IoType="17">100000000</FBResistance>
+									<RestingResistance Type="double" PType="257" IoType="17">10000000</RestingResistance>
+								</Parameters>
+								<Components/>
+							</ExcChannel>
+							<InhChannel Class="NPInhChannel">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 8 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">1</Type>
+									<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+									<UseAverageSynapsis Type="bool" PType="257" IoType="17">0</UseAverageSynapsis>
+									<Capacity Type="double" PType="257" IoType="17">1.0000000000000001e-09</Capacity>
+									<Resistance Type="double" PType="257" IoType="17">10000000</Resistance>
+									<FBResistance Type="double" PType="257" IoType="17">100000000</FBResistance>
+									<RestingResistance Type="double" PType="257" IoType="17">10000000</RestingResistance>
+								</Parameters>
+								<Components/>
+							</InhChannel>
+						</Components>
+					</Dendrite1_1>
+					<Soma1 Class="NPMembrane">
+						<Parameters>
+							<Activity Type="bool" PType="257" IoType="17">1</Activity>
+							<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+							<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+							<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">36.700000000000003 4.6699999999999999 0</Coord>
+							<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+							<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+							<FeedbackGain Type="double" PType="257" IoType="17">2</FeedbackGain>
+							<ResetAvailable Type="bool" PType="257" IoType="17">1</ResetAvailable>
+							<SynapseClassName Type="std::string" PType="257" IoType="17">NPSynapse</SynapseClassName>
+							<ExcChannelClassName Type="std::string" PType="257" IoType="17">NPExcChannel</ExcChannelClassName>
+							<InhChannelClassName Type="std::string" PType="257" IoType="17">NPInhChannel</InhChannelClassName>
+							<NumExcitatorySynapses Type="int" PType="257" IoType="17">1</NumExcitatorySynapses>
+							<NumInhibitorySynapses Type="int" PType="257" IoType="17">1</NumInhibitorySynapses>
+						</Parameters>
+						<Components>
+							<ExcSynapse1 Class="NPSynapse">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 1.7 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">-1</Type>
+									<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+									<Resistance Type="double" PType="257" IoType="17">1000000000</Resistance>
+									<Weight Type="double" PType="257" IoType="17">1</Weight>
+									<TrainerClassName Type="std::string" PType="257" IoType="17"/>
+									<SecretionTC Type="double" PType="257" IoType="17">0.001</SecretionTC>
+									<DissociationTC Type="double" PType="257" IoType="17">0.01</DissociationTC>
+									<InhibitionCoeff Type="double" PType="257" IoType="17">0</InhibitionCoeff>
+									<TypicalPulseDuration Type="double" PType="257" IoType="17">0.001</TypicalPulseDuration>
+									<UsePulseSignal Type="bool" PType="257" IoType="17">1</UsePulseSignal>
+									<UsePresynapticInhibition Type="bool" PType="257" IoType="17">0</UsePresynapticInhibition>
+									<UseClippedInhibition Type="bool" PType="257" IoType="17">0</UseClippedInhibition>
+								</Parameters>
+								<Components/>
+							</ExcSynapse1>
+							<InhSynapse1 Class="NPSynapse">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 10.6 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">1</Type>
+									<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+									<Resistance Type="double" PType="257" IoType="17">1000000000</Resistance>
+									<Weight Type="double" PType="257" IoType="17">1</Weight>
+									<TrainerClassName Type="std::string" PType="257" IoType="17"/>
+									<SecretionTC Type="double" PType="257" IoType="17">0.001</SecretionTC>
+									<DissociationTC Type="double" PType="257" IoType="17">0.01</DissociationTC>
+									<InhibitionCoeff Type="double" PType="257" IoType="17">0</InhibitionCoeff>
+									<TypicalPulseDuration Type="double" PType="257" IoType="17">0.001</TypicalPulseDuration>
+									<UsePulseSignal Type="bool" PType="257" IoType="17">1</UsePulseSignal>
+									<UsePresynapticInhibition Type="bool" PType="257" IoType="17">0</UsePresynapticInhibition>
+									<UseClippedInhibition Type="bool" PType="257" IoType="17">0</UseClippedInhibition>
+								</Parameters>
+								<Components/>
+							</InhSynapse1>
+							<ExcChannel Class="NPExcChannel">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 4 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">-1</Type>
+									<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+									<UseAverageSynapsis Type="bool" PType="257" IoType="17">0</UseAverageSynapsis>
+									<Capacity Type="double" PType="257" IoType="17">1.0000000000000001e-09</Capacity>
+									<Resistance Type="double" PType="257" IoType="17">10000000</Resistance>
+									<FBResistance Type="double" PType="257" IoType="17">100000000</FBResistance>
+									<RestingResistance Type="double" PType="257" IoType="17">10000000</RestingResistance>
+								</Parameters>
+								<Components/>
+							</ExcChannel>
+							<InhChannel Class="NPInhChannel">
+								<Parameters>
+									<Activity Type="bool" PType="257" IoType="17">1</Activity>
+									<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+									<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+									<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">5 8 0</Coord>
+									<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+									<Type Type="double" PType="257" IoType="17">1</Type>
+									<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+									<UseAverageSynapsis Type="bool" PType="257" IoType="17">0</UseAverageSynapsis>
+									<Capacity Type="double" PType="257" IoType="17">1.0000000000000001e-09</Capacity>
+									<Resistance Type="double" PType="257" IoType="17">10000000</Resistance>
+									<FBResistance Type="double" PType="257" IoType="17">100000000</FBResistance>
+									<RestingResistance Type="double" PType="257" IoType="17">10000000</RestingResistance>
+								</Parameters>
+								<Components/>
+							</InhChannel>
+						</Components>
+					</Soma1>
+					<LTZone Class="NPLTZone">
+						<Parameters>
+							<Activity Type="bool" PType="257" IoType="17">1</Activity>
+							<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+							<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+							<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">51.299999999999997 4.6699999999999999 0</Coord>
+							<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+							<Threshold Type="double" PType="257" IoType="17">1.0000000000000001e-05</Threshold>
+							<ThresholdOff Type="double" PType="257" IoType="17">0</ThresholdOff>
+							<UseAveragePotential Type="bool" PType="257" IoType="17">1</UseAveragePotential>
+							<NumChannelsInGroup Type="int" PType="257" IoType="17">2</NumChannelsInGroup>
+							<PulseAmplitude Type="double" PType="257" IoType="17">1</PulseAmplitude>
+							<PulseLength Type="double" PType="257" IoType="17">0.001</PulseLength>
+							<AvgInterval Type="double" PType="257" IoType="17">1</AvgInterval>
+							<TimeConstant Type="double" PType="257" IoType="17">0.0014400000000000001</TimeConstant>
+							<UseLTZIntegtation Type="bool" PType="257" IoType="17">1</UseLTZIntegtation>
+							<UseSpikeStabilizer Type="bool" PType="257" IoType="17">1</UseSpikeStabilizer>
+						</Parameters>
+						<Components/>
+					</LTZone>
+					<PosGenerator Class="NPNeuronPosCGenerator">
+						<Parameters>
+							<Activity Type="bool" PType="257" IoType="17">1</Activity>
+							<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+							<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+							<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">4 2 0</Coord>
+							<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+							<ActionPeriod Type="unsigned int" PType="257" IoType="17">0</ActionPeriod>
+							<Amplitude Type="double" PType="257" IoType="17">1</Amplitude>
+						</Parameters>
+						<Components/>
+					</PosGenerator>
+					<NegGenerator Class="NPNeuronNegCGenerator">
+						<Parameters>
+							<Activity Type="bool" PType="257" IoType="17">1</Activity>
+							<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+							<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+							<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">4 7.2999999999999998 0</Coord>
+							<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+							<ActionPeriod Type="unsigned int" PType="257" IoType="17">0</ActionPeriod>
+							<Amplitude Type="double" PType="257" IoType="17">-1</Amplitude>
+						</Parameters>
+						<Components/>
+					</NegGenerator>
+				</Components>
+			</Cell>
+			<Recorder Class="UStatisticDoubleMatrix">
+				<Parameters>
+					<Activity Type="bool" PType="257" IoType="17">1</Activity>
+					<MaxCalculationDuration Type="__int64" PType="257" IoType="17">-1</MaxCalculationDuration>
+					<CalculationDurationThreshold Type="__int64" PType="257" IoType="17">-1</CalculationDurationThreshold>
+					<Coord Type="MVector&lt;double&gt;" Size="3" PType="257" IoType="17">45 10 2</Coord>
+					<DebugSysEventsMask Type="unsigned int" PType="769" IoType="17">4294967295</DebugSysEventsMask>
+					<SavePath Type="std::string" PType="257" IoType="17">StatisticLog</SavePath>
+					<PrefixName Type="std::string" PType="257" IoType="17"/>
+					<SubFolderAfterResetFlag Type="bool" PType="257" IoType="17">0</SubFolderAfterResetFlag>
+					<ForceCreateSavePath Type="bool" PType="257" IoType="17">1</ForceCreateSavePath>
+					<TimeToFileNameFlag Type="bool" PType="257" IoType="17">0</TimeToFileNameFlag>
+					<OrderIndexToFileNameFlag Type="bool" PType="257" IoType="17">1</OrderIndexToFileNameFlag>
+					<NumSkipSteps Type="int" PType="257" IoType="17">0</NumSkipSteps>
+					<ManualModeEnabled Type="bool" PType="257" IoType="17">0</ManualModeEnabled>
+					<TimeInterval Type="double" PType="257" IoType="17">0</TimeInterval>
+					<ManualModeSwitch Type="bool" PType="257" IoType="17">0</ManualModeSwitch>
+					<SaveMode Type="int" PType="257" IoType="17">0</SaveMode>
+					<AverageMode Type="int" PType="257" IoType="17">0</AverageMode>
+					<AverageNumber Type="int" PType="257" IoType="17">5</AverageNumber>
+					<AverageInput Type="std::pair" PType="257" IoType="17">
+						<first Type="std::string"/>
+						<second Type="std::string"/>
+					</AverageInput>
+					<WriteTimeStampFlag Type="bool" PType="257" IoType="17">0</WriteTimeStampFlag>
+					<WriteTimeFromResetFlag Type="bool" PType="257" IoType="17">0</WriteTimeFromResetFlag>
+					<WriteSourceTimeStampFlag Type="bool" PType="257" IoType="17">0</WriteSourceTimeStampFlag>
+					<WriteModelTimeStampFlag Type="bool" PType="257" IoType="17">1</WriteModelTimeStampFlag>
+					<WriteIndexFlag Type="bool" PType="257" IoType="17">1</WriteIndexFlag>
+					<ExcludeModelFileName Type="bool" PType="257" IoType="17">1</ExcludeModelFileName>
+				</Parameters>
+				<Components/>
+			</Recorder>
+		</Components>
+	</Model>
+</SaveProperties>

@@ -1,0 +1,191 @@
+{
+  "cases": [
+    {
+      "id": "Sum_S2D0",
+      "Ns": 2,
+      "Nd": 0,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1.0,
+      "site": 1,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": false,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.5,
+        "width": 0.001
+      }
+    },
+    {
+      "id": "Sum_S2D1",
+      "Ns": 2,
+      "Nd": 1,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1.0,
+      "site": 1,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": false,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.5,
+        "width": 0.001
+      }
+    },
+    {
+      "id": "Sum_S2D2",
+      "Ns": 2,
+      "Nd": 2,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1.0,
+      "site": 1,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": false,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.5,
+        "width": 0.001
+      }
+    },
+    {
+      "id": "Sum_S2D3",
+      "Ns": 2,
+      "Nd": 3,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1.0,
+      "site": 1,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": false,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.5,
+        "width": 0.001
+      }
+    },
+    {
+      "id": "Near_S2D2",
+      "Ns": 2,
+      "Nd": 2,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1.0,
+      "site": 2,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": true,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.5,
+        "width": 0.001
+      }
+    },
+    {
+      "id": "NearSum_S2D2",
+      "Ns": 2,
+      "Nd": 2,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1.0,
+      "site": 2,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": false,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.5,
+        "width": 0.001
+      }
+    },
+    {
+      "id": "Ksi_S1D0",
+      "Ns": 1,
+      "Nd": 0,
+      "Nsyn": 1,
+      "Mode": 1,
+      "Gain": 1.0,
+      "site": 1,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": true,
+        "UsePresynapticInhibition": true,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.5,
+        "width": 0.001
+      }
+    },
+    {
+      "id": "KsiRelay_S1D0",
+      "Ns": 1,
+      "Nd": 0,
+      "Nsyn": 1,
+      "Mode": 0,
+      "Gain": 1.0,
+      "site": 1,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": true,
+        "UsePresynapticInhibition": true,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.5,
+        "width": 0.001
+      }
+    },
+    {
+      "id": "Zone2",
+      "Ns": 1,
+      "Nd": 0,
+      "Nsyn": 1,
+      "Mode": 3,
+      "Gain": 1.0,
+      "site": 1,
+      "clipped": true,
+      "properties": {
+        "UseAveragePotential": true,
+        "UsePresynapticInhibition": false,
+        "InhibitionCoeff": 1.0
+      },
+      "stimulus": {
+        "frequency": 1.0,
+        "start": 0.1,
+        "width": 0.001
+      }
+    }
+  ],
+  "hz": 32000,
+  "repeat": 2,
+  "source": "Neuroinfo21Msk and Paper2022. Unspecified physical values are the 2022 defaults in Parameter-Mapping.csv.",
+  "initial": "Rdk reset and original stock initialization. Mode 3 starts at lower threshold in NArticleNeuron.",
+  "analysis": "Measure the first 100 ms from each observed input. Compare native and reference to matching Simulink control.",
+  "topology": "site=1 is distal, site=2 is proximal for Nd=2. NearSum is the original CSNM2x2 input and sum.",
+  "signals": "generator level, potential in model units and event offset"
+}

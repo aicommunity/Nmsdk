@@ -1,0 +1,202 @@
+﻿commit,path,sign,count,line,role
+a654b81d106e73f509a36689d20ec186c455552a,Tests/Integration/Libraries/CMakeLists.txt,+,1,Test_PulseLib_DendrNumericalPreview.cpp,DendrNumericalPreview
+e7841a0765e0b92879414237db8fd15e086d2feb,Tests/Integration/Libraries/CMakeLists.txt,+,1,Test_Rdk_PortableXml.cpp,PortableXml
+1c9af7839496ee93815ca41c7328ba5e00993399,Tests/Integration/Libraries/CMakeLists.txt,+,2,Nmsdk::Qt::Xml Nmsdk::Qt::Concurrent nlohmann_json::nlohmann_json,source or dependency
+e719215c26b9ddd9260d1d664745da836c662ca4,Tests/Integration/Libraries/CMakeLists.txt,+,2,Nmsdk::Qt::Xml Nmsdk::Qt::Concurrent nlohmann_json::nlohmann_json,source or dependency
+6f28832ebeca2e31b3328870234d9a33bcda9ff2,Tests/Unit/Math/CMakeLists.txt,+,1,add_executable(Test_MVectorStream Test_MVectorStream.cpp),MVectorStream
+6f28832ebeca2e31b3328870234d9a33bcda9ff2,Tests/Unit/Math/CMakeLists.txt,+,1,target_link_libraries(Test_MVectorStream PRIVATE rdk.static.qt GTest::gtest GTest::gtest_main),test registration
+6f28832ebeca2e31b3328870234d9a33bcda9ff2,Tests/Unit/Math/CMakeLists.txt,+,1,add_test(NAME Math_MVectorStream COMMAND Test_MVectorStream),test registration
+cc9b29421b7a7d538dcafe7899ef70965e3ae167,Tests/Unit/Math/CMakeLists.txt,+,1,add_executable(Test_MVectorStream Test_MVectorStream.cpp),MVectorStream
+cc9b29421b7a7d538dcafe7899ef70965e3ae167,Tests/Unit/Math/CMakeLists.txt,+,1,target_link_libraries(Test_MVectorStream PRIVATE rdk.static.qt GTest::gtest GTest::gtest_main),test registration
+cc9b29421b7a7d538dcafe7899ef70965e3ae167,Tests/Unit/Math/CMakeLists.txt,+,1,add_test(NAME Math_MVectorStream COMMAND Test_MVectorStream),test registration
+ffc78886d2846a74ace655c12557b496e6757911,Tests/Unit/Math/CMakeLists.txt,+,1,add_executable(Test_MDMatrixResize Test_MDMatrixResize.cpp),MDMatrixResize
+ffc78886d2846a74ace655c12557b496e6757911,Tests/Unit/Math/CMakeLists.txt,+,1,target_link_libraries(Test_MDMatrixResize PRIVATE rdk.static.qt GTest::gtest GTest::gtest_main),test registration
+ffc78886d2846a74ace655c12557b496e6757911,Tests/Unit/Math/CMakeLists.txt,+,1,add_test(NAME Math_MDMatrixResize COMMAND Test_MDMatrixResize),test registration
+fc3f10691820f392c17d524fcf0f5f0e4e62fb3b,Tests/Unit/Math/CMakeLists.txt,+,1,add_executable(Test_MDMatrixResize Test_MDMatrixResize.cpp),MDMatrixResize
+fc3f10691820f392c17d524fcf0f5f0e4e62fb3b,Tests/Unit/Math/CMakeLists.txt,+,1,target_link_libraries(Test_MDMatrixResize PRIVATE rdk.static.qt GTest::gtest GTest::gtest_main),test registration
+fc3f10691820f392c17d524fcf0f5f0e4e62fb3b,Tests/Unit/Math/CMakeLists.txt,+,1,add_test(NAME Math_MDMatrixResize COMMAND Test_MDMatrixResize),test registration
+afb4ac580d27f54007ed11e0f19dcf6d33cf55de,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+afb4ac580d27f54007ed11e0f19dcf6d33cf55de,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+afb4ac580d27f54007ed11e0f19dcf6d33cf55de,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+afb4ac580d27f54007ed11e0f19dcf6d33cf55de,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+afb4ac580d27f54007ed11e0f19dcf6d33cf55de,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+afb4ac580d27f54007ed11e0f19dcf6d33cf55de,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+afb4ac580d27f54007ed11e0f19dcf6d33cf55de,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+79ca959c7d16390660792a5d7406ff21e984fa88,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+79ca959c7d16390660792a5d7406ff21e984fa88,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+79ca959c7d16390660792a5d7406ff21e984fa88,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+79ca959c7d16390660792a5d7406ff21e984fa88,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+79ca959c7d16390660792a5d7406ff21e984fa88,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+79ca959c7d16390660792a5d7406ff21e984fa88,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+79ca959c7d16390660792a5d7406ff21e984fa88,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+5c791adfd3ae1780cc581a37e8f6fc22caf40a3a,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+5c791adfd3ae1780cc581a37e8f6fc22caf40a3a,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+5c791adfd3ae1780cc581a37e8f6fc22caf40a3a,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+5c791adfd3ae1780cc581a37e8f6fc22caf40a3a,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+5c791adfd3ae1780cc581a37e8f6fc22caf40a3a,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+5c791adfd3ae1780cc581a37e8f6fc22caf40a3a,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+5c791adfd3ae1780cc581a37e8f6fc22caf40a3a,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+6a614952dd2525a85071f57b4b9ac57ee5459c09,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+6a614952dd2525a85071f57b4b9ac57ee5459c09,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+6a614952dd2525a85071f57b4b9ac57ee5459c09,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+6a614952dd2525a85071f57b4b9ac57ee5459c09,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+6a614952dd2525a85071f57b4b9ac57ee5459c09,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+6a614952dd2525a85071f57b4b9ac57ee5459c09,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+6a614952dd2525a85071f57b4b9ac57ee5459c09,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+e5e1efefcabd55c6589725a6e97ea57bd7efbcc3,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+e5e1efefcabd55c6589725a6e97ea57bd7efbcc3,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+e5e1efefcabd55c6589725a6e97ea57bd7efbcc3,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+e5e1efefcabd55c6589725a6e97ea57bd7efbcc3,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+e5e1efefcabd55c6589725a6e97ea57bd7efbcc3,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+e5e1efefcabd55c6589725a6e97ea57bd7efbcc3,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+e5e1efefcabd55c6589725a6e97ea57bd7efbcc3,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+eb39004c60b16f6a83fb65d4828ffa0fa2e66105,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+eb39004c60b16f6a83fb65d4828ffa0fa2e66105,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+eb39004c60b16f6a83fb65d4828ffa0fa2e66105,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+eb39004c60b16f6a83fb65d4828ffa0fa2e66105,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+eb39004c60b16f6a83fb65d4828ffa0fa2e66105,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+eb39004c60b16f6a83fb65d4828ffa0fa2e66105,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+eb39004c60b16f6a83fb65d4828ffa0fa2e66105,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+c12a71cf9a4ddf39ddfb16c9e7aaa56c91025bbc,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+c12a71cf9a4ddf39ddfb16c9e7aaa56c91025bbc,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+c12a71cf9a4ddf39ddfb16c9e7aaa56c91025bbc,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+c12a71cf9a4ddf39ddfb16c9e7aaa56c91025bbc,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+c12a71cf9a4ddf39ddfb16c9e7aaa56c91025bbc,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+c12a71cf9a4ddf39ddfb16c9e7aaa56c91025bbc,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+c12a71cf9a4ddf39ddfb16c9e7aaa56c91025bbc,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+4916a37f264c57c38aba3fe3d0711f0121ef89e0,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+4916a37f264c57c38aba3fe3d0711f0121ef89e0,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+4916a37f264c57c38aba3fe3d0711f0121ef89e0,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+4916a37f264c57c38aba3fe3d0711f0121ef89e0,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+4916a37f264c57c38aba3fe3d0711f0121ef89e0,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+4916a37f264c57c38aba3fe3d0711f0121ef89e0,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+4916a37f264c57c38aba3fe3d0711f0121ef89e0,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+5e9134b67aebc0f0017486ebdfd00f5191968ccf,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+5e9134b67aebc0f0017486ebdfd00f5191968ccf,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+5e9134b67aebc0f0017486ebdfd00f5191968ccf,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+5e9134b67aebc0f0017486ebdfd00f5191968ccf,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+5e9134b67aebc0f0017486ebdfd00f5191968ccf,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+5e9134b67aebc0f0017486ebdfd00f5191968ccf,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+5e9134b67aebc0f0017486ebdfd00f5191968ccf,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+c61118b4723538d44b454cfd93fcfb2a690a69e6,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+c61118b4723538d44b454cfd93fcfb2a690a69e6,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+c61118b4723538d44b454cfd93fcfb2a690a69e6,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+c61118b4723538d44b454cfd93fcfb2a690a69e6,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+c61118b4723538d44b454cfd93fcfb2a690a69e6,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+c61118b4723538d44b454cfd93fcfb2a690a69e6,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+c61118b4723538d44b454cfd93fcfb2a690a69e6,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+103d6c5c9958236335d161b5f0990f66cc320a48,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+103d6c5c9958236335d161b5f0990f66cc320a48,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+103d6c5c9958236335d161b5f0990f66cc320a48,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+103d6c5c9958236335d161b5f0990f66cc320a48,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+103d6c5c9958236335d161b5f0990f66cc320a48,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+103d6c5c9958236335d161b5f0990f66cc320a48,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+103d6c5c9958236335d161b5f0990f66cc320a48,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+226ff97c598310d2e2070dc21de8b32e90c2bd60,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+226ff97c598310d2e2070dc21de8b32e90c2bd60,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+226ff97c598310d2e2070dc21de8b32e90c2bd60,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+226ff97c598310d2e2070dc21de8b32e90c2bd60,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+226ff97c598310d2e2070dc21de8b32e90c2bd60,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+226ff97c598310d2e2070dc21de8b32e90c2bd60,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+226ff97c598310d2e2070dc21de8b32e90c2bd60,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+a1484c7e9100f887c4a7dbacbc9f92ba4f3b4d2e,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+a1484c7e9100f887c4a7dbacbc9f92ba4f3b4d2e,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+a1484c7e9100f887c4a7dbacbc9f92ba4f3b4d2e,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+a1484c7e9100f887c4a7dbacbc9f92ba4f3b4d2e,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+a1484c7e9100f887c4a7dbacbc9f92ba4f3b4d2e,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+a1484c7e9100f887c4a7dbacbc9f92ba4f3b4d2e,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+a1484c7e9100f887c4a7dbacbc9f92ba4f3b4d2e,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+4f55cef4bc95832fc111c73d4293ee4d3f47724b,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+4f55cef4bc95832fc111c73d4293ee4d3f47724b,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+4f55cef4bc95832fc111c73d4293ee4d3f47724b,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+4f55cef4bc95832fc111c73d4293ee4d3f47724b,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+4f55cef4bc95832fc111c73d4293ee4d3f47724b,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+4f55cef4bc95832fc111c73d4293ee4d3f47724b,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+4f55cef4bc95832fc111c73d4293ee4d3f47724b,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+54704e2973b608f767322d4946042a4ab83e3c32,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+54704e2973b608f767322d4946042a4ab83e3c32,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+54704e2973b608f767322d4946042a4ab83e3c32,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+54704e2973b608f767322d4946042a4ab83e3c32,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+54704e2973b608f767322d4946042a4ab83e3c32,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+54704e2973b608f767322d4946042a4ab83e3c32,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+54704e2973b608f767322d4946042a4ab83e3c32,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+7e34d44d7d74a75951070e0a7badb3fb4f8782e8,App/NeuroModelerConsole/CMakeLists.txt,+,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+7e34d44d7d74a75951070e0a7badb3fb4f8782e8,App/NeuroModelerConsole/CMakeLists.txt,+,1,Nmsdk::Qt::Xml,source or dependency
+7e34d44d7d74a75951070e0a7badb3fb4f8782e8,CMakeLists.txt,+,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+7e34d44d7d74a75951070e0a7badb3fb4f8782e8,CMakeLists.txt,+,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+7e34d44d7d74a75951070e0a7badb3fb4f8782e8,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 300,test duration
+7e34d44d7d74a75951070e0a7badb3fb4f8782e8,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 120,test duration
+7e34d44d7d74a75951070e0a7badb3fb4f8782e8,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+f2e9aede8ba04d995a5d20f5a06aaf64ea5ba3af,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+f2e9aede8ba04d995a5d20f5a06aaf64ea5ba3af,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+f2e9aede8ba04d995a5d20f5a06aaf64ea5ba3af,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+f2e9aede8ba04d995a5d20f5a06aaf64ea5ba3af,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+f2e9aede8ba04d995a5d20f5a06aaf64ea5ba3af,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+f2e9aede8ba04d995a5d20f5a06aaf64ea5ba3af,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+f2e9aede8ba04d995a5d20f5a06aaf64ea5ba3af,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+14cd2cdf306b82416d1843eb34c9d78193d8ffee,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+14cd2cdf306b82416d1843eb34c9d78193d8ffee,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+14cd2cdf306b82416d1843eb34c9d78193d8ffee,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+14cd2cdf306b82416d1843eb34c9d78193d8ffee,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+14cd2cdf306b82416d1843eb34c9d78193d8ffee,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+14cd2cdf306b82416d1843eb34c9d78193d8ffee,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+14cd2cdf306b82416d1843eb34c9d78193d8ffee,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+1ed43743038646670c0db61354af14272316aff1,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+1ed43743038646670c0db61354af14272316aff1,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+1ed43743038646670c0db61354af14272316aff1,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+1ed43743038646670c0db61354af14272316aff1,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+1ed43743038646670c0db61354af14272316aff1,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+1ed43743038646670c0db61354af14272316aff1,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+1ed43743038646670c0db61354af14272316aff1,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+329ccbdb6e02a7c31afb6c49e1ab08475a798e07,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+329ccbdb6e02a7c31afb6c49e1ab08475a798e07,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+329ccbdb6e02a7c31afb6c49e1ab08475a798e07,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+329ccbdb6e02a7c31afb6c49e1ab08475a798e07,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+329ccbdb6e02a7c31afb6c49e1ab08475a798e07,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+329ccbdb6e02a7c31afb6c49e1ab08475a798e07,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+329ccbdb6e02a7c31afb6c49e1ab08475a798e07,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+4163b2573971dd0c92fb654cc4b81abc361266f8,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+4163b2573971dd0c92fb654cc4b81abc361266f8,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+4163b2573971dd0c92fb654cc4b81abc361266f8,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+4163b2573971dd0c92fb654cc4b81abc361266f8,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+4163b2573971dd0c92fb654cc4b81abc361266f8,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+4163b2573971dd0c92fb654cc4b81abc361266f8,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+4163b2573971dd0c92fb654cc4b81abc361266f8,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+8363f7a498d686612fa231abb37677c458057ad8,App/NeuroModelerConsole/CMakeLists.txt,-,1,"MSVC_RUNTIME_LIBRARY ""$<IF:$<CONFIG:Debug>,MultiThreadedDebugDLL,MultiThreadedDLL>""",runtime library
+8363f7a498d686612fa231abb37677c458057ad8,App/NeuroModelerConsole/CMakeLists.txt,-,1,Nmsdk::Qt::Xml,source or dependency
+8363f7a498d686612fa231abb37677c458057ad8,CMakeLists.txt,-,1,# Enable CMAKE_MSVC_RUNTIME_LIBRARY (CMP0091) to control /MDd|/MD,runtime library
+8363f7a498d686612fa231abb37677c458057ad8,CMakeLists.txt,-,1,"set(CMAKE_MSVC_RUNTIME_LIBRARY ""MultiThreaded$<IF:$<CONFIG:Debug>,Debug,>DLL"" CACHE STRING """" FORCE)",runtime library
+8363f7a498d686612fa231abb37677c458057ad8,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 300,test duration
+8363f7a498d686612fa231abb37677c458057ad8,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 120,test duration
+8363f7a498d686612fa231abb37677c458057ad8,Tests/Integration/HardwareLib/CMakeLists.txt,-,1,TIMEOUT 60,test duration
+6c884a394c570444154615fda0f34715878801be,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+8696eeeb8477375bb2c053821efcf0b7f73453e1,Tests/Integration/HardwareLib/CMakeLists.txt,+,1,TIMEOUT 60,test duration
+f2c9d032c018d38e943ca29af3750cc7d4fec40e,Build/Lib/CMake/CMakeLists.txt,-,1,${CMAKE_SOURCE_DIR}/Rdk/ThirdParty/xmlParser/*.cpp,source or dependency
+f2c9d032c018d38e943ca29af3750cc7d4fec40e,CMakeLists.txt,+,1,${CMAKE_SOURCE_DIR}/Rdk/ThirdParty/xmlParser/*.cpp,source or dependency
+eec08ffb7573f68fc0676553a0725f5b66afb7bd,Build/Qt/NeuroModeler/CMake/CMakeLists.txt,-,1,find_package(Qt5 REQUIRED COMPONENTS Core Widgets Gui Network PrintSupport Charts Sql Xml SerialPort),source or dependency
+eec08ffb7573f68fc0676553a0725f5b66afb7bd,Build/Qt/NeuroModeler/CMake/CMakeLists.txt,-,1,${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UPropertyXMLWidget.cpp,source or dependency
+eec08ffb7573f68fc0676553a0725f5b66afb7bd,Build/Qt/NeuroModeler/CMake/CMakeLists.txt,-,2,Qt5::Core Qt5::Widgets Qt5::Gui Qt5::Network Qt5::PrintSupport Qt5::Charts Qt5::Sql Qt5::Xml Qt5::SerialPort,source or dependency
+eec08ffb7573f68fc0676553a0725f5b66afb7bd,Build/Qt/NeuroModelerConsole/CMake/CMakeLists.txt,-,1,find_package(Qt5 REQUIRED COMPONENTS Core Network Sql Xml SerialPort),source or dependency
+eec08ffb7573f68fc0676553a0725f5b66afb7bd,Build/Qt/NeuroModelerConsole/CMake/CMakeLists.txt,-,1,Qt5::Core Qt5::Network Qt5::Sql Qt5::Xml Qt5::SerialPort,source or dependency
+f1bc6b9aa8f4e753ad536b361a7afe9960830506,Build/Lib/CMake/CMakeLists.txt,+,1,${CMAKE_SOURCE_DIR}/Rdk/ThirdParty/xmlParser/*.cpp,source or dependency
+f1bc6b9aa8f4e753ad536b361a7afe9960830506,Build/Lib/CMake/CMakeLists.txt,-,1,"""${C_ENGINE_SOURCE_DIR}/UXMLEnvSerialize.cpp""",source or dependency
+f1bc6b9aa8f4e753ad536b361a7afe9960830506,Build/Lib/CMake/CMakeLists.txt,-,1,"""${C_GRAPHICS_SOURCE_DIR}/UGraphicsXMLSerialize.cpp""",source or dependency
+f1bc6b9aa8f4e753ad536b361a7afe9960830506,Build/Lib/CMake/CMakeLists.txt,-,1,"""${C_MATH_SOURCE_DIR}/MVector.cpp""",source or dependency
+f1bc6b9aa8f4e753ad536b361a7afe9960830506,Build/Lib/CMake/CMakeLists.txt,-,1,"""${C_MATH_SOURCE_DIR}/MUXMLSerialize.cpp"")",source or dependency
+f1bc6b9aa8f4e753ad536b361a7afe9960830506,Build/Lib/CMake/CMakeLists.txt,-,1,"""${C_SERIALIZE_SOURCE_DIR}/UXMLStdSerialize.cpp""",source or dependency
+f1bc6b9aa8f4e753ad536b361a7afe9960830506,Build/Lib/CMake/CMakeLists.txt,-,1,"""${C_SERIALIZE_SOURCE_DIR}/USerStorageXML.cpp"")",source or dependency
+f1bc6b9aa8f4e753ad536b361a7afe9960830506,Build/Lib/CMake/CMakeLists.txt,-,1,"""${THIRDPARTY_SOURCE_DIR}/xmlParser/xmlParser.cpp""",source or dependency
+80458e6c14f11cac849a6aeeb06a5c2740587487,Build/CMake/NeuroModeler/CMakeLists.txt,+,1,find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui Widgets Network Sql Xml SerialPort PrintSupport Charts),source or dependency
+80458e6c14f11cac849a6aeeb06a5c2740587487,Build/CMake/NeuroModeler/CMakeLists.txt,+,1,${CMAKE_SOURCE_DIR}/../../../Rdk/GUI/Qt/UPropertyXMLWidget.cpp,source or dependency
+80458e6c14f11cac849a6aeeb06a5c2740587487,Build/CMake/NeuroModeler/CMakeLists.txt,+,1,${CMAKE_SOURCE_DIR}/../../../Rdk/GUI/Qt/UPropertyXMLWidget.h,source or dependency
+80458e6c14f11cac849a6aeeb06a5c2740587487,Build/CMake/NeuroModeler/CMakeLists.txt,+,1,${CMAKE_SOURCE_DIR}/../../../Rdk/GUI/Qt/UPropertyXMLWidget.ui,source or dependency
+80458e6c14f11cac849a6aeeb06a5c2740587487,Build/CMake/NeuroModeler/CMakeLists.txt,+,1,Qt5::Xml,source or dependency
+80458e6c14f11cac849a6aeeb06a5c2740587487,Build/CMake/NeuroModelerConsole/CMakeLists.txt,+,1,find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Network Sql Xml SerialPort),source or dependency
+80458e6c14f11cac849a6aeeb06a5c2740587487,Build/CMake/NeuroModelerConsole/CMakeLists.txt,+,1,Qt5::Xml,source or dependency
+03f1b84e5bf8dd348f71b14b60b06c4696839d66,Build/Lib/CMake/CMakeLists.txt,+,1,"""${C_ENGINE_SOURCE_DIR}/UXMLEnvSerialize.cpp""",source or dependency
+03f1b84e5bf8dd348f71b14b60b06c4696839d66,Build/Lib/CMake/CMakeLists.txt,+,1,"""${C_GRAPHICS_SOURCE_DIR}/UGraphicsXMLSerialize.cpp""",source or dependency
+03f1b84e5bf8dd348f71b14b60b06c4696839d66,Build/Lib/CMake/CMakeLists.txt,+,1,"""${C_MATH_SOURCE_DIR}/MVector.cpp""",source or dependency
+03f1b84e5bf8dd348f71b14b60b06c4696839d66,Build/Lib/CMake/CMakeLists.txt,+,1,"""${C_MATH_SOURCE_DIR}/MUXMLSerialize.cpp"")",source or dependency
+03f1b84e5bf8dd348f71b14b60b06c4696839d66,Build/Lib/CMake/CMakeLists.txt,+,1,"""${C_SERIALIZE_SOURCE_DIR}/UXMLStdSerialize.cpp""",source or dependency
+03f1b84e5bf8dd348f71b14b60b06c4696839d66,Build/Lib/CMake/CMakeLists.txt,+,1,"""${C_SERIALIZE_SOURCE_DIR}/USerStorageXML.cpp"")",source or dependency
+03f1b84e5bf8dd348f71b14b60b06c4696839d66,Build/Lib/CMake/CMakeLists.txt,+,1,"""${THIRDPARTY_SOURCE_DIR}/xmlParser/xmlParser.cpp""",source or dependency

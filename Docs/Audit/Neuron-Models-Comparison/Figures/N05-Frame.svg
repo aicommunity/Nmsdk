@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1004" viewBox="0 0 1320 1004" font-family="Arial,sans-serif" fill="#15374b">
+<rect width="1320" height="1004" fill="white"/>
+<text x="40" y="47" text-anchor="start" font-size="30" font-weight="700" fill="#15374b">N05. Совпадение моментов разряда с Simulink</text>
+<text x="41" y="81" text-anchor="start" font-size="18" font-weight="400" fill="#465f70">Шаг C++ 0,03125 мс. Совпадение в пределах 0,25 мс. Каждому разряду соответствует не более одной пары.</text>
+<text x="43" y="142" text-anchor="start" font-size="18" font-weight="700" fill="#15374b">Схема</text>
+<text x="138" y="142" text-anchor="start" font-size="18" font-weight="700" fill="#15374b">Т, мс</text>
+<text x="223" y="142" text-anchor="start" font-size="18" font-weight="700" fill="#15374b">ξ</text>
+<text x="512" y="121" text-anchor="middle" font-size="21" font-weight="700" fill="#15374b">Мотонейрон</text>
+<path d="M294.0 155L294.0 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="294.0" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">0 %</text>
+<path d="M400.25 155L400.25 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="400.25" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">25 %</text>
+<path d="M506.5 155L506.5 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="506.5" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">50 %</text>
+<path d="M612.75 155L612.75 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="612.75" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">75 %</text>
+<path d="M719.0 155L719.0 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="719.0" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">100 %</text>
+<text x="1024" y="121" text-anchor="middle" font-size="21" font-weight="700" fill="#15374b">Клетка Реншоу</text>
+<path d="M806.0 155L806.0 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="806.0" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">0 %</text>
+<path d="M912.25 155L912.25 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="912.25" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">25 %</text>
+<path d="M1018.5 155L1018.5 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="1018.5" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">50 %</text>
+<path d="M1124.75 155L1124.75 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="1124.75" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">75 %</text>
+<path d="M1231.0 155L1231.0 859" stroke="#d5e0e6" stroke-width="1"/>
+<text x="1231.0" y="146" text-anchor="middle" font-size="15" font-weight="400" fill="#465f70">100 %</text>
+<path d="M40 158L1272 158" stroke="#d5e0e6" stroke-width="1"/>
+<text x="44" y="188" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2015</text>
+<text x="139" y="188" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">34,5</text>
+<text x="224" y="188" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">0</text>
+<path d="M294 171L719.0 171" stroke="#234fa6" stroke-width="5"/>
+<circle cx="719.0" cy="171" r="3.8" fill="#234fa6"/>
+<path d="M294 182L719.0 182" stroke="#b84d18" stroke-width="5"/>
+<circle cx="719.0" cy="182" r="3.8" fill="#b84d18"/>
+<path d="M294 193L719.0 193" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="193" r="3.8" fill="#007567"/>
+<path d="M806 171L1226.337552742616 171" stroke="#234fa6" stroke-width="5"/>
+<circle cx="1226.337552742616" cy="171" r="3.8" fill="#234fa6"/>
+<path d="M806 182L1225.9789029535864 182" stroke="#b84d18" stroke-width="5"/>
+<circle cx="1225.9789029535864" cy="182" r="3.8" fill="#b84d18"/>
+<path d="M806 193L1231.0 193" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="193" r="3.8" fill="#007567"/>
+<text x="44" y="234" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2015</text>
+<text x="139" y="234" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">34,5</text>
+<text x="224" y="234" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">1</text>
+<path d="M294 217L319.9146341463415 217" stroke="#234fa6" stroke-width="5"/>
+<circle cx="319.9146341463415" cy="217" r="3.8" fill="#234fa6"/>
+<path d="M294 228L335.4634146341463 228" stroke="#b84d18" stroke-width="5"/>
+<circle cx="335.4634146341463" cy="228" r="3.8" fill="#b84d18"/>
+<path d="M294 239L719.0 239" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="239" r="3.8" fill="#007567"/>
+<path d="M806 217L831.894584139265 217" stroke="#234fa6" stroke-width="5"/>
+<circle cx="831.894584139265" cy="217" r="3.8" fill="#234fa6"/>
+<path d="M806 228L854.136495643756 228" stroke="#b84d18" stroke-width="5"/>
+<circle cx="854.136495643756" cy="228" r="3.8" fill="#b84d18"/>
+<path d="M806 239L1231.0 239" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="239" r="3.8" fill="#007567"/>
+<text x="44" y="280" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="280" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">34,5</text>
+<text x="224" y="280" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">0</text>
+<path d="M294 263L719.0 263" stroke="#234fa6" stroke-width="5"/>
+<circle cx="719.0" cy="263" r="3.8" fill="#234fa6"/>
+<path d="M294 274L719.0 274" stroke="#b84d18" stroke-width="5"/>
+<circle cx="719.0" cy="274" r="3.8" fill="#b84d18"/>
+<path d="M294 285L719.0 285" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="285" r="3.8" fill="#007567"/>
+<path d="M806 263L826.8687440982059 263" stroke="#234fa6" stroke-width="5"/>
+<circle cx="826.8687440982059" cy="263" r="3.8" fill="#234fa6"/>
+<path d="M806 274L888.1933962264151 274" stroke="#b84d18" stroke-width="5"/>
+<circle cx="888.1933962264151" cy="274" r="3.8" fill="#b84d18"/>
+<path d="M806 285L1221.5151946818614 285" stroke="#007567" stroke-width="5"/>
+<circle cx="1221.5151946818614" cy="285" r="3.8" fill="#007567"/>
+<text x="44" y="326" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="326" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">34,5</text>
+<text x="224" y="326" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">1</text>
+<path d="M294 309L340.3636363636364 309" stroke="#234fa6" stroke-width="5"/>
+<circle cx="340.3636363636364" cy="309" r="3.8" fill="#234fa6"/>
+<path d="M294 320L301.72727272727275 320" stroke="#b84d18" stroke-width="5"/>
+<circle cx="301.72727272727275" cy="320" r="3.8" fill="#b84d18"/>
+<path d="M294 331L719.0 331" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="331" r="3.8" fill="#007567"/>
+<path d="M806 309L860.0909090909091 309" stroke="#234fa6" stroke-width="5"/>
+<circle cx="860.0909090909091" cy="309" r="3.8" fill="#234fa6"/>
+<path d="M806 320L834.3333333333334 320" stroke="#b84d18" stroke-width="5"/>
+<circle cx="834.3333333333334" cy="320" r="3.8" fill="#b84d18"/>
+<path d="M806 331L1231.0 331" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="331" r="3.8" fill="#007567"/>
+<text x="44" y="372" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="372" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">34,5</text>
+<text x="224" y="372" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2</text>
+<path d="M294 355L326.07547169811323 355" stroke="#234fa6" stroke-width="5"/>
+<circle cx="326.07547169811323" cy="355" r="3.8" fill="#234fa6"/>
+<path d="M294 366L322.0660377358491 366" stroke="#b84d18" stroke-width="5"/>
+<circle cx="322.0660377358491" cy="366" r="3.8" fill="#b84d18"/>
+<path d="M294 377L719.0 377" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="377" r="3.8" fill="#007567"/>
+<path d="M806 355L834.870458135861 355" stroke="#234fa6" stroke-width="5"/>
+<circle cx="834.870458135861" cy="355" r="3.8" fill="#234fa6"/>
+<path d="M806 366L866.4265402843602 366" stroke="#b84d18" stroke-width="5"/>
+<circle cx="866.4265402843602" cy="366" r="3.8" fill="#b84d18"/>
+<path d="M806 377L1231.0 377" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="377" r="3.8" fill="#007567"/>
+<path d="M40 395L1272 395" stroke="#d5e0e6" stroke-width="1"/>
+<text x="44" y="425" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2015</text>
+<text x="139" y="425" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">35</text>
+<text x="224" y="425" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">0</text>
+<path d="M294 408L719.0 408" stroke="#234fa6" stroke-width="5"/>
+<circle cx="719.0" cy="408" r="3.8" fill="#234fa6"/>
+<path d="M294 419L719.0 419" stroke="#b84d18" stroke-width="5"/>
+<circle cx="719.0" cy="419" r="3.8" fill="#b84d18"/>
+<path d="M294 430L719.0 430" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="430" r="3.8" fill="#007567"/>
+<path d="M806 408L1226.6669498725573 408" stroke="#234fa6" stroke-width="5"/>
+<circle cx="1226.6669498725573" cy="408" r="3.8" fill="#234fa6"/>
+<path d="M806 419L1226.6669498725573 419" stroke="#b84d18" stroke-width="5"/>
+<circle cx="1226.6669498725573" cy="419" r="3.8" fill="#b84d18"/>
+<path d="M806 430L1231.0 430" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="430" r="3.8" fill="#007567"/>
+<text x="44" y="471" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2015</text>
+<text x="139" y="471" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">35</text>
+<text x="224" y="471" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">1</text>
+<path d="M294 454L314.7317073170732 454" stroke="#234fa6" stroke-width="5"/>
+<circle cx="314.7317073170732" cy="454" r="3.8" fill="#234fa6"/>
+<path d="M294 465L318.1869918699187 465" stroke="#b84d18" stroke-width="5"/>
+<circle cx="318.1869918699187" cy="465" r="3.8" fill="#b84d18"/>
+<path d="M294 476L719.0 476" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="476" r="3.8" fill="#007567"/>
+<path d="M806 454L837.4202334630351 454" stroke="#234fa6" stroke-width="5"/>
+<circle cx="837.4202334630351" cy="454" r="3.8" fill="#234fa6"/>
+<path d="M806 465L834.5262645914397 465" stroke="#b84d18" stroke-width="5"/>
+<circle cx="834.5262645914397" cy="465" r="3.8" fill="#b84d18"/>
+<path d="M806 476L1231.0 476" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="476" r="3.8" fill="#007567"/>
+<text x="44" y="517" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="517" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">35</text>
+<text x="224" y="517" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">0</text>
+<path d="M294 500L719.0 500" stroke="#234fa6" stroke-width="5"/>
+<circle cx="719.0" cy="500" r="3.8" fill="#234fa6"/>
+<path d="M294 511L719.0 511" stroke="#b84d18" stroke-width="5"/>
+<circle cx="719.0" cy="511" r="3.8" fill="#b84d18"/>
+<path d="M294 522L719.0 522" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="522" r="3.8" fill="#007567"/>
+<path d="M806 500L874.3035714285714 500" stroke="#234fa6" stroke-width="5"/>
+<circle cx="874.3035714285714" cy="500" r="3.8" fill="#234fa6"/>
+<path d="M806 511L874.4711131986849 511" stroke="#b84d18" stroke-width="5"/>
+<circle cx="874.4711131986849" cy="511" r="3.8" fill="#b84d18"/>
+<path d="M806 522L1003.8793590951932 522" stroke="#007567" stroke-width="5"/>
+<circle cx="1003.8793590951932" cy="522" r="3.8" fill="#007567"/>
+<text x="44" y="563" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="563" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">35</text>
+<text x="224" y="563" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">1</text>
+<path d="M294 546L382.8636363636364 546" stroke="#234fa6" stroke-width="5"/>
+<circle cx="382.8636363636364" cy="546" r="3.8" fill="#234fa6"/>
+<path d="M294 557L313.3181818181818 557" stroke="#b84d18" stroke-width="5"/>
+<circle cx="313.3181818181818" cy="557" r="3.8" fill="#b84d18"/>
+<path d="M294 568L719.0 568" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="568" r="3.8" fill="#007567"/>
+<path d="M806 546L891.6439393939394 546" stroke="#234fa6" stroke-width="5"/>
+<circle cx="891.6439393939394" cy="546" r="3.8" fill="#234fa6"/>
+<path d="M806 557L841.4166666666666 557" stroke="#b84d18" stroke-width="5"/>
+<circle cx="841.4166666666666" cy="557" r="3.8" fill="#b84d18"/>
+<path d="M806 568L1231.0 568" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="568" r="3.8" fill="#007567"/>
+<text x="44" y="609" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="609" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">35</text>
+<text x="224" y="609" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2</text>
+<path d="M294 592L318.2857142857143 592" stroke="#234fa6" stroke-width="5"/>
+<circle cx="318.2857142857143" cy="592" r="3.8" fill="#234fa6"/>
+<path d="M294 603L306.14285714285717 603" stroke="#b84d18" stroke-width="5"/>
+<circle cx="306.14285714285717" cy="603" r="3.8" fill="#b84d18"/>
+<path d="M294 614L719.0 614" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="614" r="3.8" fill="#007567"/>
+<path d="M806 592L838.3809523809524 592" stroke="#234fa6" stroke-width="5"/>
+<circle cx="838.3809523809524" cy="592" r="3.8" fill="#234fa6"/>
+<path d="M806 603L830.2857142857143 603" stroke="#b84d18" stroke-width="5"/>
+<circle cx="830.2857142857143" cy="603" r="3.8" fill="#b84d18"/>
+<path d="M806 614L1231.0 614" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="614" r="3.8" fill="#007567"/>
+<path d="M40 632L1272 632" stroke="#d5e0e6" stroke-width="1"/>
+<text x="44" y="662" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2015</text>
+<text x="139" y="662" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">20</text>
+<text x="224" y="662" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">0</text>
+<path d="M294 645L719.0 645" stroke="#234fa6" stroke-width="5"/>
+<circle cx="719.0" cy="645" r="3.8" fill="#234fa6"/>
+<path d="M294 656L719.0 656" stroke="#b84d18" stroke-width="5"/>
+<circle cx="719.0" cy="656" r="3.8" fill="#b84d18"/>
+<path d="M294 667L719.0 667" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="667" r="3.8" fill="#007567"/>
+<path d="M806 645L1230.701754385965 645" stroke="#234fa6" stroke-width="5"/>
+<circle cx="1230.701754385965" cy="645" r="3.8" fill="#234fa6"/>
+<path d="M806 656L1230.701754385965 656" stroke="#b84d18" stroke-width="5"/>
+<circle cx="1230.701754385965" cy="656" r="3.8" fill="#b84d18"/>
+<path d="M806 667L1231.0 667" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="667" r="3.8" fill="#007567"/>
+<text x="44" y="708" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2015</text>
+<text x="139" y="708" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">20</text>
+<text x="224" y="708" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">1</text>
+<path d="M294 691L307.20621468926555 691" stroke="#234fa6" stroke-width="5"/>
+<circle cx="307.20621468926555" cy="691" r="3.8" fill="#234fa6"/>
+<path d="M294 702L307.20621468926555 702" stroke="#b84d18" stroke-width="5"/>
+<circle cx="307.20621468926555" cy="702" r="3.8" fill="#b84d18"/>
+<path d="M294 713L719.0 713" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="713" r="3.8" fill="#007567"/>
+<path d="M806 691L825.3181818181819 691" stroke="#234fa6" stroke-width="5"/>
+<circle cx="825.3181818181819" cy="691" r="3.8" fill="#234fa6"/>
+<path d="M806 702L832.2345679012345 702" stroke="#b84d18" stroke-width="5"/>
+<circle cx="832.2345679012345" cy="702" r="3.8" fill="#b84d18"/>
+<path d="M806 713L1231.0 713" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="713" r="3.8" fill="#007567"/>
+<text x="44" y="754" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="754" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">20</text>
+<text x="224" y="754" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">0</text>
+<path d="M294 737L719.0 737" stroke="#234fa6" stroke-width="5"/>
+<circle cx="719.0" cy="737" r="3.8" fill="#234fa6"/>
+<path d="M294 748L719.0 748" stroke="#b84d18" stroke-width="5"/>
+<circle cx="719.0" cy="748" r="3.8" fill="#b84d18"/>
+<path d="M294 759L719.0 759" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="759" r="3.8" fill="#007567"/>
+<path d="M806 737L924.1362970200294 737" stroke="#234fa6" stroke-width="5"/>
+<circle cx="924.1362970200294" cy="737" r="3.8" fill="#234fa6"/>
+<path d="M806 748L896.3988183161005 748" stroke="#b84d18" stroke-width="5"/>
+<circle cx="896.3988183161005" cy="748" r="3.8" fill="#b84d18"/>
+<path d="M806 759L1222.2039374053509 759" stroke="#007567" stroke-width="5"/>
+<circle cx="1222.2039374053509" cy="759" r="3.8" fill="#007567"/>
+<text x="44" y="800" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="800" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">20</text>
+<text x="224" y="800" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">1</text>
+<path d="M294 783L442.75 783" stroke="#234fa6" stroke-width="5"/>
+<circle cx="442.75" cy="783" r="3.8" fill="#234fa6"/>
+<path d="M294 794L442.75 794" stroke="#b84d18" stroke-width="5"/>
+<circle cx="442.75" cy="794" r="3.8" fill="#b84d18"/>
+<path d="M294 805L719.0 805" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="805" r="3.8" fill="#007567"/>
+<path d="M806 783L951.7986111111111 783" stroke="#234fa6" stroke-width="5"/>
+<circle cx="951.7986111111111" cy="783" r="3.8" fill="#234fa6"/>
+<path d="M806 794L952.3888888888889 794" stroke="#b84d18" stroke-width="5"/>
+<circle cx="952.3888888888889" cy="794" r="3.8" fill="#b84d18"/>
+<path d="M806 805L1231.0 805" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="805" r="3.8" fill="#007567"/>
+<text x="44" y="846" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2021</text>
+<text x="139" y="846" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">20</text>
+<text x="224" y="846" text-anchor="start" font-size="18" font-weight="400" fill="#15374b">2</text>
+<path d="M294 829L304.95658073270016 829" stroke="#234fa6" stroke-width="5"/>
+<circle cx="304.95658073270016" cy="829" r="3.8" fill="#234fa6"/>
+<path d="M294 840L325.67344173441734 840" stroke="#b84d18" stroke-width="5"/>
+<circle cx="325.67344173441734" cy="840" r="3.8" fill="#b84d18"/>
+<path d="M294 851L719.0 851" stroke="#007567" stroke-width="5"/>
+<circle cx="719.0" cy="851" r="3.8" fill="#007567"/>
+<path d="M806 829L838.0573622402891 829" stroke="#234fa6" stroke-width="5"/>
+<circle cx="838.0573622402891" cy="829" r="3.8" fill="#234fa6"/>
+<path d="M806 840L853.3500225529996 840" stroke="#b84d18" stroke-width="5"/>
+<circle cx="853.3500225529996" cy="840" r="3.8" fill="#b84d18"/>
+<path d="M806 851L1231.0 851" stroke="#007567" stroke-width="5"/>
+<circle cx="1231.0" cy="851" r="3.8" fill="#007567"/>
+<path d="M43 900L70 900" stroke="#234fa6" stroke-width="4"/>
+<text x="79" y="906" text-anchor="start" font-size="17" font-weight="400" fill="#234fa6">PulseLib, сеть</text>
+<path d="M344 900L371 900" stroke="#b84d18" stroke-width="4"/>
+<text x="380" y="906" text-anchor="start" font-size="17" font-weight="400" fill="#b84d18">NArticleNeuron, сеть</text>
+<path d="M697 900L724 900" stroke="#007567" stroke-width="4"/>
+<text x="733" y="906" text-anchor="start" font-size="17" font-weight="400" fill="#007567">Одна эталонная клетка с входом из Simulink</text>
+<text x="43" y="948" text-anchor="start" font-size="17" font-weight="400" fill="#465f70">Доля от большего из двух чисел разрядов на участке от 0,15 до 14,5 с. Т обозначает период внешнего воздействия.</text>
+<text x="43" y="976" text-anchor="start" font-size="17" font-weight="400" fill="#465f70">ξ характеризует возвратное торможение. При ξ = 0 обратная связь разомкнута.</text>
+</svg>

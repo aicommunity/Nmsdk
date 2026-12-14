@@ -275,3 +275,8 @@ deploy_vcpkg_dlls(NeuroModeler)
 if(RDK_USE_LLM AND RDK_LLM_BUILD_EMBEDDED)
   target_link_libraries(NeuroModeler PRIVATE rdk.llm.embedded)
 endif()
+
+option(NMSDK_EDUCATION_TEST "Enable isolated GUI capture and save-cycle tests" OFF)
+if(NMSDK_EDUCATION_TEST)
+  set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_EDUCATION_TEST)
+endif()

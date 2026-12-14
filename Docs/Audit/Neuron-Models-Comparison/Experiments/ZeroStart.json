@@ -1,0 +1,700 @@
+{
+  "batches": [
+    {
+      "group": "Fig5",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "IaF",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 2,
+          "Gain": 1,
+          "properties": {},
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.1,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "CSNM",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 3,
+          "Gain": 0.3,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.1,
+            "width": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "group": "Fig6_S1",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S1D0",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S1D1",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S1D2",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S1D3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "group": "Fig6_S2",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S2D0",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S2D1",
+          "Ns": 2,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S2D2",
+          "Ns": 2,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S2D3",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "group": "Fig6_S3",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S3D0",
+          "Ns": 3,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S3D1",
+          "Ns": 3,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S3D2",
+          "Ns": 3,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S3D3",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "group": "Fig6_S4",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S4D0",
+          "Ns": 4,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S4D1",
+          "Ns": 4,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S4D2",
+          "Ns": 4,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S4D3",
+          "Ns": 4,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "group": "Fig7_K1",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Syn1",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "Syn2",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 2,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "Syn3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 3,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "Syn4",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 4,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "Syn5",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 5,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "group": "Fig7_K6",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Syn6",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 6,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "Syn7",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 7,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "Syn8",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 8,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "Syn9",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 9,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "Syn10",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 10,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "group": "Fig8_S1",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S1D0",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S1D1",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S1D2",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S1D3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "group": "Fig8_S2",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        32000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S2D0",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S2D1",
+          "Ns": 2,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S2D2",
+          "Ns": 2,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        },
+        {
+          "id": "S2D3",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "frequency": 1.0,
+            "start": 0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    }
+  ],
+  "repeat": 2,
+  "units": "Time in seconds, dimensionless potential.",
+  "source": "Paper2022, masks of CSNM Compartment and original IaF block. Values from Parameter-Mapping.csv unless overridden.",
+  "method": "Both ionic contributions start at zero on every compartment. Native sequential Euler and independent reference RK4. IaF unchanged.",
+  "measurement": "First 100 ms after measured edge. Retain all pre-input events. Time tags at end of step."
+}

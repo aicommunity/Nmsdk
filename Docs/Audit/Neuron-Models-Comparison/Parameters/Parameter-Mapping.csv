@@ -1,0 +1,47 @@
+﻿reference,default,unit,matlab,pulse,source
+Ns,1,1,NM (делитель),NumSomaMembraneParts,структура опыта
+Nd,0,1,связи,NumDendriteMembranePartsVec,структура опыта
+Nsyn,1,1,активные связи,NumExcitatorySynapses,структура опыта
+Mode,0,код,состояние реле,порог и вид канала,режим опыта
+ModelVariant,0,код,инициализация фильтра и связи N01 и N02,выбор зоны и связей между каналами,0 и 1 линейная цепочка. 2 ветвление N01 с нелинейным каналом. 3 ветвление N02. 4 составная мембрана N02. 5 электрическая связь N02
+Gain,1,1,Gain,1/Rs относительно номинала,0.3 только для рис. 5 CSNM
+UseAveragePotential,1,флаг,1/NM,UseAveragePotential,настройка серии
+SecretionTC,0.001,s,SecretionTC,SecretionTC,таблица и маска
+DissociationTC,0.005,s,DecompositionTC,DissociationTC,таблица и маска
+SynapseResistance,2e7,Ω,Rs,Resistance синапса,таблица и маска
+SynapseEMF,-0.07,V,U0,−SynapticInputCoeff,только IaF
+SynapseWeight,1,1,Weight,множитель 1/Rs,маска
+UsePresynapticInhibition,0,флаг,UseKsi,UsePresynapticInhibition,SLX
+InhibitionCoeff,1,1,ksi,InhibitionCoeff,таблица и маска
+PulseAmplitude,1,1,A,PulseAmplitude,маска
+MembraneResistance,1e7,Ω,"ARm, ERm","Resistance, RestingResistance",таблица и маска
+FeedbackResistance,1e7,Ω,"ARFm, ERFm",FBResistance,таблица и маска
+MembraneCapacity,1e-9,F,"ACm, ECm",Capacity,таблица и маска
+PositiveRestPotential,0.93,1,1+U0,PosGenerator.Amplitude,разложение −0.07
+NegativeRestPotential,-1,1,sign,NegGenerator.Amplitude,разложение −0.07
+InitialPotential,-0.07,1,InitialCondition,InitialContribution,гипотеза при явной настройке
+UseInitialPotential,0,флаг,InitialCondition,сброс,управление опытом
+ThresholdOn,-0.055,1,T,Threshold,SLX активный генератор
+ThresholdOff,-0.1,1,switchOff,ThresholdOff,SLX
+GeneratorTimeConstant,0.005,s,IT,TimeConstant,вариант с инерцией
+UseGeneratorInertia,0,флаг,тип генератора,UseLTZIntegtation,гипотеза для прежнего опыта
+FeedbackCoefficient,2,1,FB,FeedbackGain,SLX
+OutputAmplitude,1,1,выход реле,PulseAmplitude,контрольное условие
+EnableSpikeGeneration,1,флаг,T=10 при блокировке,Threshold=2 в подпороговом опыте,Mode 1 принудительно блокирует реле
+IaFTauM,0.01,s,tau_m,TauM,таблица и маска
+IaFCm,250e-12,F,Cm,Cm,таблица и маска
+IaFRestPotential,-0.07,1,E_L,EL,таблица и маска
+IaFResetPotential,-0.1,1,V_reset,VReset,маска
+IaFThreshold,-0.055,1,V_th,"Threshold, SpikeThreshold",маска
+IaFRestCurrent,0,A,смещение,нулевой вход,контрольное условие
+IntegrationMethod,0,код,Solver,Эйлер,управление опытом
+LocateEvents,1,флаг,переходы через ноль,проверка в конце такта,управление опытом
+Substeps,1,1,FixedStep,один шаг среды,управление опытом
+MaskInhibitionCoefficients,[],1,ksi (LinkData),InhibitionCoeff каждого синапса,N05. Положительные значения по отдельным входам
+DendriteCapacity,0,F,"ACm, ECm дендрита",Capacity дендритного участка,N03. Нулевое значение наследует MembraneCapacity
+SynapseSites,[],индексы,топология,связи с сегментами,"индексы от 1, минус для торможения"
+ZeroInitialChannels,0,флаг,"CSNM Compartment, два интегратора",NPulseChannelZeroStart,"Нулевой старт обоих вкладов по данным SLX, только для сегментных моделей"
+DendriteFeedbackDepth,0,1,LTZone → Simple Membrane вход 3,InputFeedbackSignal,N02. Глубина от тела вдоль дендрита
+SomaResistance,0,Ohm,ARm и ERm тела,Resistance и RestingResistance,N02. Ноль наследует MembraneResistance
+AdditionalSomaNegativeOffset,0,1,C5 и следующие отрицательные источники относительно C3,NPulseRestSource на дополнительных участках,N02. Прибавляется к NegativeRestPotential
+LocateConductanceCuts,0,флаг,граница насыщения проводимости,UseClippedInhibition задаёт закон без уточнения времени,N05. Выделение момента перехода при ξ > 1 для РК4

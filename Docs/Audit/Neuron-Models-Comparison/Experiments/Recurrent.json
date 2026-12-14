@@ -1,0 +1,810 @@
+{
+  "revision": "38938b6858dd26b4492f1f8e1c2b08bcbcd611a0",
+  "source": "N05 Reflexive inhibition/MN_Renshow_system.mdl",
+  "publication": "CEUR-WS Vol-1452 paper 1 (2015), figures 8–10",
+  "derivation": "legacy-networks.json N05. Motor dendrite tip excitation ksi=0.2 and return inhibition at the same tip. Motor drives Renshaw soma (ksi=2). k=0 disconnects only the return. k=1,2 identify parallel loops in N05.",
+  "initial": "Ionic and synaptic integrators, relay, filter at zero. Potentials dimensionless, time s except period_ms, electrical parameters in SI.",
+  "method": "PulseLib S4 + T=0.005 and NArticleNeuron RK4. Outputs connected by level, not interpolated across components. MATLAB original ode45 and RelTol=1e-7 control.",
+  "measurement": "From actual input through t<1 s. Count localized events, separately compare sampled levels, latency tolerance 0.25 ms, mean interspike frequency tolerance 1%. Check input amplitude and all edges. Compare rate ratios separately from absolute times.",
+  "signals": "input, both levels, event offsets, filter, soma mean, motor feedback conductance, corresponding reference states",
+  "batches": [
+    {
+      "group": "T50K0",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "frequency": 20.0,
+      "motor_ksi": 0.2,
+      "return_ksi": 0,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 20.0
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 20.0
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 50,
+      "origin": "original N05 port 1",
+      "mode": "B_20_open"
+    },
+    {
+      "group": "T50K1",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "frequency": 20.0,
+      "motor_ksi": 0.2,
+      "return_ksi": 1,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 20.0
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 20.0
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 50,
+      "origin": "original N05 port 1",
+      "mode": "A"
+    },
+    {
+      "group": "T50K2",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "frequency": 20.0,
+      "motor_ksi": 0.2,
+      "return_ksi": 2,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 20.0
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 20.0
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 50,
+      "origin": "original N05 port 1",
+      "mode": "A"
+    },
+    {
+      "group": "T20K0",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000,
+        64000,
+        128000
+      ],
+      "repeat": 2,
+      "frequency": 50.0,
+      "motor_ksi": 0.2,
+      "return_ksi": 0,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 50.0
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 50.0
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 20,
+      "origin": "figure 10 caption",
+      "mode": "B_50_open"
+    },
+    {
+      "group": "T20K1",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000,
+        64000,
+        128000
+      ],
+      "repeat": 2,
+      "frequency": 50.0,
+      "motor_ksi": 0.2,
+      "return_ksi": 1,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 50.0
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 50.0
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 20,
+      "origin": "figure 10 caption",
+      "mode": "B_50"
+    },
+    {
+      "group": "T20K2",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000,
+        64000,
+        128000
+      ],
+      "repeat": 2,
+      "frequency": 50.0,
+      "motor_ksi": 0.2,
+      "return_ksi": 2,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 50.0
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 50.0
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 20,
+      "origin": "figure 10 caption",
+      "mode": "B_50"
+    },
+    {
+      "group": "T35K0",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "frequency": 28.571428571428573,
+      "motor_ksi": 0.2,
+      "return_ksi": 0,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 28.571428571428573
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 28.571428571428573
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 35,
+      "origin": "diagnostic only: nearest integer ms to period inferred from tick labels",
+      "mode": "B_T35_open"
+    },
+    {
+      "group": "T35K1",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "frequency": 28.571428571428573,
+      "motor_ksi": 0.2,
+      "return_ksi": 1,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 28.571428571428573
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 28.571428571428573
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 35,
+      "origin": "diagnostic only: nearest integer ms to period inferred from tick labels",
+      "mode": "B_T35"
+    },
+    {
+      "group": "T35K2",
+      "source": "N05",
+      "stop_s": 1.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "frequency": 28.571428571428573,
+      "motor_ksi": 0.2,
+      "return_ksi": 2,
+      "cases": [
+        {
+          "id": "Motor",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 28.571428571428573
+          },
+          "clipped": true
+        },
+        {
+          "id": "Renshaw",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 28.571428571428573
+          },
+          "clipped": true
+        }
+      ],
+      "kind": "recurrent",
+      "period_ms": 35,
+      "origin": "diagnostic only: nearest integer ms to period inferred from tick labels",
+      "mode": "B_T35"
+    }
+  ]
+}

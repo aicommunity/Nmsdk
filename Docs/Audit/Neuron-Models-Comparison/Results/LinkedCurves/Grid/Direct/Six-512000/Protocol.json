@@ -1,0 +1,109 @@
+{
+  "revision": "38938b6858dd26b4492f1f8e1c2b08bcbcd611a0",
+  "source": "N02 Typical neuron model activity tests/OscillationSystem.mdl",
+  "parameters": "Size6 Cell and Long Dendite Cell ModGen(FBC) in NeuroModelerLibrary.mdl. C2/C3, Simple Membrane and Synapse masks, LTZone. Sites counted from tip, -4 inhibits the soma. Nsyn in the template allocates one excitatory synapse per segment, actual reference Nsyn equals len(sites).",
+  "initial": "Ionic and generator integrators zero, relay off. Potentials dimensionless. Times in seconds. One 1 ms pulse beginning at 0.15 s.",
+  "signals": "MATLAB port 1 relay, port 3 sum over soma. PulseLib S4 and NArticleNeuron RK4 connected by sampled levels, A before B. Explicit reverse edge carries the previous level.",
+  "criteria": "Compare all onset times within 0.25 ms, counts, mean frequency within 1%, mean body potential on both grids within 0.0005. No time shift.",
+  "batches": [
+    {
+      "group": "Six",
+      "kind": "coupled",
+      "source": "012",
+      "mode": "A",
+      "stop_s": 1.0,
+      "hz": [
+        512000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "SixA",
+          "Ns": 6,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 0.05,
+            "amplitude": 1
+          },
+          "clipped": true,
+          "cell": "Size6 Cell",
+          "sites": [
+            2,
+            1
+          ],
+          "sources": [
+            "PGenerator",
+            "SixB"
+          ]
+        },
+        {
+          "id": "SixB",
+          "Ns": 6,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 0.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.15,
+            "width": 0.001,
+            "frequency": 0.05,
+            "amplitude": 1
+          },
+          "clipped": true,
+          "cell": "Size6 Cell1",
+          "sites": [
+            2
+          ],
+          "sources": [
+            "SixA"
+          ]
+        }
+      ]
+    }
+  ]
+}

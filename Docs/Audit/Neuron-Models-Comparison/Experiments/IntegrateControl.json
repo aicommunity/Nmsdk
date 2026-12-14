@@ -1,0 +1,24 @@
+{
+  "publication":"https://andjournal.sgu.ru/ru/node/6012",
+  "figure":5,
+  "purpose":"Control for the presence of membrane leak. Two stimulus pulses as in the paired extension of the paper experiment.",
+  "source_project":"ModelComparison/IaFMidpoint",
+  "matlab":"../Results/Midpoint/Sampling/Pair/Dense",
+  "source_current":"NIaF.Soma1.ExcChannel.SumSynapticInput",
+  "input":{"onsets_s":[0.1,0.3],"width_s":0.001,"amplitude":1,"SecretionTC":0.001,"DissociationTC":0.005,"Resistance":20000000,"SynapticInputCoeff":0.07},
+  "duration_s":0.4,
+  "rates_Hz":[2000,4000,8000,16000,32000],
+  "isolation":{"rates_Hz":[32000,64000,128000],"pair_s":[0.1,0.3],"single_s":[0.3],"matlab":{"solver":"ode45","RelTol":0.001,"MaxStep_s":0.00003125,"signals":["Stimulus","Synapse","IaF"]}},
+  "signals":["pulse","current","conductance","PulseLib","level","NArticleNeuron","event","offset","Factory","Matched","Rest","Passive","Equality"],
+  "repeat":2,
+  "potential_units":"dimensionless",
+  "initial":"IF starts and resets at U0, IaFMidpoint starts at VReset. Input current is sampled at the midpoint and potential at the interval end.",
+  "cells":{
+    "Factory":{"C":1e-9,"U0":-0.06,"Upr":-0.03,"source":"NIntegrateAndFireNeuron::ADefault, no numeric overrides"},
+    "Matched":{"C":2.5e-10,"U0":-0.1,"Upr":-0.055,"source":"C, reset and threshold from IaFMidpoint"},
+    "Rest":{"C":2.5e-10,"U0":-0.07,"Upr":-0.055,"source":"Use EL instead of VReset for both initialization and reset"},
+    "Passive":{"C":2.5e-10,"U0":-0.1,"Upr":2.0,"source":"Matched with a raised threshold to measure accumulated charge"}
+  },
+  "equality_control":"Direct unit pulse. C = 1, U0 = 0, Upr = 1/Hz. First increment equals threshold.",
+  "measure":"Detect IF resets from computed pre-reset value and verify U. Measure from each observed input edge. Store the complete 0.4 s record."
+}

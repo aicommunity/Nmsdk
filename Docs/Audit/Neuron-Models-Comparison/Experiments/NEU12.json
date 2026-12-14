@@ -1,0 +1,297 @@
+{
+  "revision": "38938b6858dd26b4492f1f8e1c2b08bcbcd611a0",
+  "batches": [
+    {
+      "group": "NEU12_25",
+      "kind": "coupling",
+      "source": "014",
+      "mode": "Aff_025_fine",
+      "stop_s": 3.2,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "Multi",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 4,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.20281008262562,
+            "amplitude": 1.0,
+            "frequency": 0.05,
+            "width": 0.001
+          },
+          "clipped": true,
+          "cell": "Multistate Membrane Cell",
+          "chemical": true,
+          "electric": null,
+          "sites": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "fronts_s": [
+        0.20281008262562,
+        0.203363053339963,
+        0.277127712757568,
+        0.277680892717235,
+        0.351445553690317,
+        0.351998733649984,
+        0.425763394622405,
+        0.426316574582075,
+        0.50008123555564,
+        0.500634415515315,
+        0.574399076488365,
+        0.57495225644804,
+        0.648716917421605,
+        0.64927009738128,
+        0.723034758354474,
+        0.723587938314149,
+        0.797352599287784,
+        0.797905779247452,
+        0.871670440221339,
+        0.872223620181007,
+        0.945988281154303,
+        0.946541461113978,
+        1.02030612208712,
+        1.0208593020468,
+        1.09462396302036,
+        1.09517714298004,
+        1.1689418039534,
+        1.16949498391308
+      ],
+      "source_sha256": "2842585515bf87e87557d006409f526ba957a6492dfa05ab3628640c8724f967",
+      "input_level": 0.025,
+      "step_s": [
+        0.2,
+        1.2
+      ]
+    },
+    {
+      "group": "NEU12_50",
+      "kind": "coupling",
+      "source": "014",
+      "mode": "Aff_050_fine",
+      "stop_s": 3.2,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "Multi",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 4,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.201902246676249,
+            "amplitude": 1.0,
+            "frequency": 0.05,
+            "width": 0.001
+          },
+          "clipped": true,
+          "cell": "Multistate Membrane Cell",
+          "chemical": true,
+          "electric": null,
+          "sites": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "fronts_s": [
+        0.201902246676249,
+        0.202455294020069,
+        0.268981168541389,
+        0.269534717490281,
+        0.33606059915143,
+        0.336614148100319,
+        0.403140029761707,
+        0.403693578710599,
+        0.470219460371905,
+        0.470773009320794,
+        0.537298890981511,
+        0.5378524399304,
+        0.60437832159137,
+        0.604931870540267,
+        0.671457752201869,
+        0.672011301150766,
+        0.738537182812257,
+        0.739090731761147,
+        0.805616613422115,
+        0.806170162371004,
+        0.872696044032245,
+        0.873249592981141,
+        0.939775474642215,
+        0.940329023591112,
+        1.00685490525228,
+        1.00740845420118,
+        1.0739343358625,
+        1.0744878848114,
+        1.14101376647292,
+        1.14156731542182
+      ],
+      "source_sha256": "7aaeb76d05999f14cea2a4b90a5be1cf07007e0e67013bab7c62aee7843c6ced",
+      "input_level": 0.05,
+      "step_s": [
+        0.2,
+        1.2
+      ]
+    },
+    {
+      "group": "NEU12_100",
+      "kind": "coupling",
+      "source": "014",
+      "mode": "Aff_100_fine",
+      "stop_s": 3.2,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "Multi",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 4,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 0.201306683735415,
+            "amplitude": 1.0,
+            "frequency": 0.05,
+            "width": 0.001
+          },
+          "clipped": true,
+          "cell": "Multistate Membrane Cell",
+          "chemical": true,
+          "electric": null,
+          "sites": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "fronts_s": [
+        0.201306683735415,
+        0.201859840678544,
+        0.2613145825579,
+        0.261868868735451,
+        0.321323641214079,
+        0.321877927391641,
+        0.381332699870297,
+        0.381886986047859,
+        0.441341758526417,
+        0.441896044703982,
+        0.501350817182741,
+        0.501905103360311,
+        0.561359875839401,
+        0.561914162016971,
+        0.621368934495755,
+        0.621923220673318,
+        0.681377993151929,
+        0.6819322793295,
+        0.741387051808262,
+        0.741941337985832,
+        0.801396110464795,
+        0.801950396642358,
+        0.861405169120956,
+        0.861959455298519,
+        0.921414227777329,
+        0.921968513954899,
+        0.981423286433771,
+        0.981977572611334,
+        1.04143234509003,
+        1.0419866312676,
+        1.10144140374616,
+        1.10199568992374,
+        1.16145046240256,
+        1.16200474858014
+      ],
+      "source_sha256": "c310be4963a6a20b00c0a9d95e21281d65d3c177c293d462742a27ca987b2618",
+      "input_level": 0.1,
+      "step_s": [
+        0.2,
+        1.2
+      ]
+    }
+  ],
+  "parameters": "NeuroModelerLibrary.mdl: LTZone and Synapse masks, Simple Membrane and Multistate Membrane wiring. Nsyn=1 per native site, explicit sites [2,-2] in Multistate. Positive and negative electric ports are averaged with their respective constant sources. Missing input is zero.",
+  "initial": "Ionic and generator integrators zero, relay off. Potentials dimensionless. Times in seconds.",
+  "stimulus": "N03 Afferent1 port 1 in derived MATLAB experiment. Round each measured edge to nearest tick. No inhibitory pulses.",
+  "signals": "N02 Multistate Membrane Cell from NEU12 controls. Compare port 1 relay, port 3 mean of both dendritic sections. Input from MATLAB, no plant model.",
+  "criteria": "Times relative to actual front. Equal counts, first onset within 0.25 ms, frequency (inverse mean interval) within 1%. Peak tolerance 0.0005."
+}
