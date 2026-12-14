@@ -221,6 +221,9 @@ def make_template(kind, pattern):
     for name, val in {"ProjectAutoSaveFlag": 0, "ProjectAutoSaveStateFlag": 0, "DebugModeFlag": 0,
                       "MinInterstepsInterval": 0, "InitAfterLoadFlag": 1, "ResetAfterLoadFlag": 1}.items():
         project = re.sub(rf"(<{name}>).*?(</{name}>)", lambda m: m[1] + str(val) + m[2], project)
+    if (output / "README.md").is_file():
+        project = project.replace("<ProjectDescriptionFileName>Description.rtf</ProjectDescriptionFileName>",
+                                  "<ProjectDescriptionFileName>README.md</ProjectDescriptionFileName>")
     (output / "project.ini").write_text(project, encoding="utf-8")
     (output / "Interface.xml").write_text("<Interfaces />\n", encoding="utf-8")
     return {"kind": kind, "config": str((output / "project.ini").relative_to(REPO)).replace("\\", "/"),
