@@ -2,6 +2,7 @@
 #include "../Support/ConsoleLikeInit.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseSynapse.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannel.h"
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannelCable.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseMembrane.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
 
@@ -10,6 +11,79 @@
 namespace {
 using namespace RDK;
 using namespace NMSDK;
+
+class CableSample : public NPulseChannelCable {
+public:
+    using NPulseChannelCable::ABuild;
+    using NPulseChannelCable::AReset;
+    using NPulseChannelCable::ACalculate2;
+    using NPulseChannelCable::t_points_number;
+    using NPulseChannelCable::x_points_number;
+    using NPulseChannelCable::Vm;
+};
+
+TEST(PulseParameterLifecycle, CableClockAfterBuild) {
+    const auto& env=NmsdkTests::InitEngineForPulseLibTests();
+    CableSample c;
+    c.SetStorage(env.storage);
+    ASSERT_TRUE(c.Default());
+    c.SumSynapticInput->Assign(1,1,0.);
+    c.Output->Assign(1,1,0.);
+    c.CalcMode=true;
+    c.D=2e-5;
+    c.Rm=1000.;
+    c.Ri=1e5;
+    c.Cm=250e-12;
+    c.dx=1e-5;
+    c.ModelMaxLength=.0002;
+    c.TimeStep=2000;
+    ASSERT_TRUE(c.ABuild());
+    for(int hz:{2000,8000,32000,4000,2000}) {
+        c.TimeStep=hz;
+        ASSERT_TRUE(c.AReset());
+        EXPECT_DOUBLE_EQ(1./hz,c.ModelMaxTime.GetData());
+        EXPECT_EQ(int(1./hz/c.dt.GetData()),c.t_points_number);
+        EXPECT_EQ(c.t_points_number+1,c.Vm->GetRows());
+        EXPECT_EQ(20,c.x_points_number);
+        EXPECT_DOUBLE_EQ(0.,c.Output(0,0));
+        c.SumSynapticInput(0,0)=c.Cm.GetData();
+        ASSERT_TRUE(c.ACalculate2());
+        if(hz==32000) EXPECT_DOUBLE_EQ(c.EL.GetData(),c.Output(0,0));
+        if(hz==2000) EXPECT_GT(c.Output(0,0),c.EL.GetData()+.02);
+    }
+}
+
+TEST(PulseParameterLifecycle, CableProfileSurvivesOnlyUntilReset) {
+    const auto& env=NmsdkTests::InitEngineForPulseLibTests();
+    CableSample c;
+    c.SetStorage(env.storage);
+    ASSERT_TRUE(c.Default());
+    EXPECT_FALSE(c.ContinuousCable.GetData());
+    c.CalcMode=true;
+    c.D=2e-5;
+    c.Rm=1000.;
+    c.Ri=1e5;
+    c.Cm=250e-12;
+    c.dx=1e-5;
+    c.ModelMaxLength=.0002;
+    c.TimeStep=32000;
+    c.SumSynapticInput->Assign(1,1,0.);
+    c.ContinuousCable=true;
+    ASSERT_TRUE(c.ABuild());
+    ASSERT_TRUE(c.AReset());
+    EXPECT_EQ(16,c.t_points_number);
+    EXPECT_DOUBLE_EQ(1./32000,c.t_points_number*c.dt.GetData());
+    for(int tick=0;tick<16;++tick) {
+        c.SumSynapticInput(0,0)=c.Cm.GetData();
+        ASSERT_TRUE(c.ACalculate2());
+        if(!tick) EXPECT_DOUBLE_EQ(c.EL.GetData(),c.Output(0,0));
+    }
+    EXPECT_GT(c.Output(0,0),c.EL.GetData()+.02);
+    ASSERT_TRUE(c.AReset());
+    EXPECT_DOUBLE_EQ(c.EL.GetData(),c.Output(0,0));
+    ASSERT_TRUE(c.ACalculate2());
+    EXPECT_DOUBLE_EQ(c.EL.GetData(),c.Output(0,0));
+}
 
 TEST(PulseParameterLifecycle, InvalidReferenceClearsStateAndRecovers) {
     const auto& env=NmsdkTests::InitEngineForPulseLibTests();

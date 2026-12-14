@@ -106,6 +106,18 @@ inline int trace(const char *file,int count) {
             recorder->GetCItem("InputMatrixData",sources);
         }
         if(sources.empty()) return 16;
+        if(std::getenv("NMSDK_EDUCATION_CABLE_STATE")) {
+            const auto countSources=sources.size();
+            for(size_t i=0;i<countSources;++i) {
+                auto source=sources[i];
+                if(source.Name!="Output" || !dynamic_cast<NMSDK::NPulseChannelCable*>(&*source.Item)) continue;
+                for(const char *key:{"TimeStep","D","dx","dt","ModelMaxLength","Cm","Rm","Ri","TauM","EL","ModelMaxTime",
+                                     "SumSynapticInput","SumChannelInput"}) {
+                    source.Name=key;
+                    sources.push_back(source);
+                }
+            }
+        }
         for(auto &src:sources) {
             if(!src.Item || !src.Item->FindProperty(src.Name)) return 17;
             std::string name;

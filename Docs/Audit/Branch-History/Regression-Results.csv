@@ -389,3 +389,10 @@ ActiveInputs,122ce29,SeparateActiveInputsBySynapseType,fail,19 failed assertions
 ActiveInputs,9ce31fe,Test_PulseLib_StorageComponents,pass,14 tests passed twice including SeparateActiveInputsBySynapseType
 ActiveInputs,9ce31fe,Pulse input polarity,pass,20 profiles x 3 rates x 3 stimuli with two identical runs. See Pack-Counters.csv
 ActiveInputs,9ce31fe,Release console,pass,"29 projects, 155 signals, 1615534 rows. See Pack-Replay.csv"
+CableClock,9ce31fe,CableClockAfterBuild,fail,12 failed assertions with the initial resting-output check. Clock interval and grid size stale at three rates. See ../Neuron-Models-Comparison/Results/Cable/README-RU.md
+CableClock,98bf041,CableClockAfterBuild and CableProfileSurvivesOnlyUntilReset,pass,16 integration tests passed twice including zero initial output in legacy mode and EL in continuous mode
+CableClock,98bf041,Independent modal solution,pass,60 comparisons with maximum error 3.62e-14 model units. See ../Neuron-Models-Comparison/Results/Cable/Comparison.csv
+CableClock,98bf041,Historical outputs,pass,267 traces of 60 samples in 22 projects. Five invalid grids remain excluded from scientific use. See ../Neuron-Models-Comparison/Results/Cable/Historical.csv
+CableClock,98bf041,Reload,pass,48 checks of saved layers and identical traces after three cycles in four projects. See ../Neuron-Models-Comparison/Results/Cable/Reload.csv
+CableClock,98bf041,Release console,pass,"29 projects, 155 signals, 1615534 identical rows. See Cable-Replay.csv"
+CableClock,98bf041,Short ticks,pass,24 runs for six active channels with dt longer than the tick. See ../Neuron-Models-Comparison/Results/Cable/ShortTick/Deviations.csv

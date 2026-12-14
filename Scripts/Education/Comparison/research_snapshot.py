@@ -56,6 +56,8 @@ def payload():
                 names.difference_update(repos)
             elif repo=='Bin':
                 names.update(n for n in tracked if ('Bin/'+n).startswith((samples+'ModelComparison/',samples+'Article2022/')))
+                names.update(n for n in tracked if ('Bin/'+n).startswith(samples+'CableModel/')
+                             and Path(n).suffix.lower() in ('.xml','.ini'))
         else:
             require(head=='38938b6858dd26b4492f1f8e1c2b08bcbcd611a0',head)
             names=set(tracked)
@@ -106,6 +108,14 @@ def verify(file):
         for p in projects:
             for field in ('Model_00.xml','Parameters_00.xml','Interface.xml','project.ini','README.md'):
                 require(samples+p+'/'+field in checked,(p,field))
+        history=comparison+'Results/Cable/Historical.csv'
+        if history in checked:
+            cases={row['project'] for row in csv.DictReader(io.StringIO(z.read(history).decode('utf-8-sig')))}
+            require(len(cases)==22,'cable control count')
+            insensitive={n.casefold() for n in checked}
+            for p in cases:
+                for field in ('Model_00.xml','Parameters_00.xml','Interface.xml','project.ini'):
+                    require((samples+'CableModel/'+p+'/'+field).casefold() in insensitive,(p,field))
         print(len(checked),'files,',count,'links,',len(projects),'projects')
 
 

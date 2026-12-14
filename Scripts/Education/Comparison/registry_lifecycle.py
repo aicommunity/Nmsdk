@@ -92,11 +92,12 @@ def compare(base,sha):
     with (root/'Parameters/Factory-Lifecycle.csv').open(encoding='utf-8-sig',newline='') as f:
         for stage,component,kind,field,value in list(csv.reader(f))[1:]:
             old[component.partition('.')[0],stage][component,field]=(kind,value)
-    extra=root/'Parameters/Conductance-Lifecycle.csv'
-    if extra.exists():
+    for name in ['Conductance-Lifecycle.csv','Cable-Lifecycle.csv']:
+        extra=root/'Parameters'/name
+        if not extra.exists():continue
         with extra.open(encoding='utf-8-sig',newline='') as f:
             for r in csv.DictReader(f):
-                key=r['component'],r['stage']
+                key=r['component'].partition('.')[0],r['stage']
                 if r['profile']!='factory' or key not in old:continue
                 pair=r['component'],r['property']
                 value=r['class'],r['value']
