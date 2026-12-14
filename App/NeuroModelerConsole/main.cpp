@@ -285,7 +285,8 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   AppCore.autoexecLastProjectFlag = 0;
  }
  // Defer StartChannel until after MaxCalcTime is applied (see below).
- const bool wantStartCalc = cliStartCalc;
+ const bool wantStartCalc = cliStartCalc || AppCore.autoStartProjectFlag;
+ AppCore.autoStartProjectFlag = 0;
  if(cliCalcTimeSec > 0.0)
   AppCore.calcTimeIntervalSec = cliCalcTimeSec;
  if(cliExitAfterCalc)
