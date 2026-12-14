@@ -1,0 +1,14 @@
+{
+  "publication":"https://andjournal.sgu.ru/ru/node/6012",
+  "control":"Figure 6, S1D0 and S3D0, one external excitatory synapse on Soma1. Factory trials retain the generator.",
+  "models":{"Ord":["factory",null],"Legacy":["factory",0],"Separated":["factory",2],
+            "Aligned":["paper",null],"Default":["paper",0],"Direct":["paper",1],"External":["paper",2]},
+  "Hz":[2000,4000,8000,16000,32000,64000],
+  "duration_s":0.2,"repeat":2,
+  "input":{"onset_s":0.1,"silent_control_onset_s":0.3,"width_s":0.001,"amplitude":1},
+  "units":"dimensionless potential, seconds, SI circuit parameters",
+  "settings":["MembraneClassName","ExcChannelClassName","InhChannelClassName","NumSomaMembraneParts","NumDendriteMembranePartsVec","UseAveragePotential","Threshold","ThresholdOff","UseSpikeStabilizer","Amplitude","Resistance","RestingResistance","FBResistance","Capacity","UseAverageSynapsis","SynapticInputMode","UsePulseSignal","SecretionTC","DissociationTC","UsePresynapticInhibition","FeedbackGain","Type"],
+  "unfiltered":{"Hz":[32000,64000,128000],"models":["External1","External3"],"UseLTZIntegtation":false,"reference":"NArticleNeuron Mode=1"},
+  "sources":["Parameters/Factory-Lifecycle.csv","Results/Midpoint/Dense/ports.csv","Experiments/experiments.json"],
+  "measure":"Maximum absolute potential error on (0,100] ms after observed front, target 0.0005. Inspect current path and both ionic contributions."
+}

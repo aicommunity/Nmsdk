@@ -31,6 +31,10 @@
 #include "../../../Rdk/GUI/Qt/UGuiModelSnapshot.h"
 #include "../../../Rdk/GUI/Qt/Plot/WatchDebug.h"
 
+#ifdef NMSDK_EDUCATION_TEST
+#include "../../Scripts/Education/Capture.h"
+#include "../../Scripts/Develop2/WatchSmoke.h"
+#endif
 QProgressDialog* d(NULL);
 std::atomic<bool> g_cancelRequested(false);
 
@@ -162,21 +166,9 @@ int main(int argc, char *argv[])
     // (QApplication наследуется от QCoreApplication, поэтому можем использовать его методы)
     diagnoseQtPlugins();
 
-    // Initialize style manager and apply global styles
     UStyleManager* styleManager = UStyleManager::instance();
-
-    // Get styles path (handles Bin/Platform/Linux/ case)
-    QString stylesDir = styleManager->getStylesPath();
-
-    if (!styleManager->loadTheme(stylesDir + "theme.json"))
-    {
-        qWarning() << "Failed to load theme from:" << (stylesDir + "theme.json");
-    }
-    if (!styleManager->loadStyleSheet(stylesDir + "default.qss"))
-    {
-        qWarning() << "Failed to load stylesheet from:" << (stylesDir + "default.qss");
-    }
-    styleManager->applyGlobalStyleSheet(&a);
+    if (!styleManager->switchTheme(QStringLiteral("Modern Light"), &a))
+        styleManager->applySystemUiFonts(&a);
 
     QCommandLineParser parser;
     parser.setApplicationDescription("NeuroModeler automation arguments");
@@ -380,8 +372,10 @@ int main(int argc, char *argv[])
         AppCore.startProjectName = cliConfigPath.toLocal8Bit().constData();
         AppCore.autoexecLastProjectFlag = 0;
     }
-    if(cliStartCalc)
-        AppCore.autoStartProjectFlag = 1;
+    // The automatic start inside PostInit can finish a whole fast batch
+    // before configureAutomation has installed the per-channel limit.
+    const bool startAfterOpen = cliStartCalc || AppCore.autoStartProjectFlag;
+    AppCore.autoStartProjectFlag = 0;
     if(cliCalcTimeSec > 0.0)
         AppCore.calcTimeIntervalSec = cliCalcTimeSec;
     if(cliExitAfterCalc)
@@ -458,6 +452,8 @@ int main(int argc, char *argv[])
     };
 
     configureAutomation();
+    if(startAfterOpen && AppCore.application.GetProjectOpenFlag())
+        AppCore.application.StartChannel(-1);
 
     RDK::UIVisualControllerStorage::UpdateInterface(true);
 
@@ -465,5 +461,11 @@ int main(int argc, char *argv[])
     d->hide();
     delete d;
     d=NULL;
+#ifdef NMSDK_EDUCATION_TEST
+    if (qEnvironmentVariableIsSet("NMSDK_TEST_WATCH"))
+        Develop2Test::watchSmoke(w);
+    else
+        EducationTest::capture(AppCore.application, w);
+#endif
     return a.exec();
 }

@@ -1,0 +1,33 @@
+{
+  "publication": "https://andjournal.sgu.ru/ru/node/6012",
+  "frequencies_Hz": [2000, 4000, 8000, 16000, 32000],
+  "repeat": 2,
+  "potential": "dimensionless",
+  "matrix": {
+    "figures": [5, 6, 7, 8],
+    "base": "ZeroStart.json",
+    "method": "Midpoint.json",
+    "stage": 4,
+    "neuron": "NSPNeuronBio2",
+    "membrane": "NPMembraneBio2",
+    "control": "unchanged NPulseNeuronIaF in Fig5",
+    "input": "Use the stimulus in each base case. Same delay quantization as the archived S4 samples.",
+    "matlab": "../Results/Midpoint/Dense/Relay/ports.csv",
+    "measure": "Compare the first 100 ms after the recorded input edge. Fig5 peak search starts at 5 ms. Retain pre-stimulus counts and within-step switching times."
+  },
+  "factorial": {
+    "purpose": "Sensitivity of the registered cells. Separate from the article matrix.",
+    "source": "../Results/ProjectControls/Parameters.csv",
+    "profiles": ["Bio", "Bio2"],
+    "columns": ["Capacity","Resistance","RestingResistance","FBResistance","FeedbackGain","ThresholdOff"],
+    "structure": "One soma, no dendrite, first excitatory synapse. Apply channel settings to both ion channels.",
+    "initial": "Registered Reset, contributions -1 and +1. Feedback initially zero.",
+    "stimulus": {"delay_s": 0.1, "frequency_Hz": 5, "width_s": 0.001, "amplitude": 1},
+    "duration_s": 0.4,
+    "signals": ["potential", "output level"],
+    "measure": "Rising edges and time at high level after the stimulus. Peak window 5 to 100 ms after the leading edge.",
+    "passive": {"threshold": 2, "duration_s": 0.2, "vary_first_columns": 3,
+                "signals": ["potential","output level","ExcChannel","InhChannel","ExcSynapse1"],
+                "measure": "Peak and first threshold crossing (-0.055) over the first 100 ms."}
+  }
+}

@@ -1,0 +1,402 @@
+﻿suite,version,test,result,detail
+XML-overlay,base,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,same ABI
+XML-overlay,base,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,same ABI
+XML-overlay,base,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,same ABI
+XML-overlay,base,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,same ABI
+XML-overlay,base,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,same ABI
+XML-overlay,base,NumericXml.LocalesAndRepeatedRoundTrips,fail,same ABI
+XML-overlay,base,NumericXml.MatrixCommaAndFullPrecision,fail,same ABI
+XML-overlay,base,NumericXml.ReloadSameName,pass,same ABI
+XML-overlay,base,NumericXml.ExactIntegersAndAttributes,fail,same ABI
+XML-overlay,base,NumericXml.RejectPartialArrays,fail,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,same ABI
+XML-overlay,parallel,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,same ABI
+XML-overlay,parallel,NumericXml.LocalesAndRepeatedRoundTrips,fail,same ABI
+XML-overlay,parallel,NumericXml.MatrixCommaAndFullPrecision,fail,same ABI
+XML-overlay,parallel,NumericXml.ReloadSameName,pass,same ABI
+XML-overlay,parallel,NumericXml.ExactIntegersAndAttributes,fail,same ABI
+XML-overlay,parallel,NumericXml.RejectPartialArrays,fail,same ABI
+XML-overlay,current,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,same ABI
+XML-overlay,current,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,same ABI
+XML-overlay,current,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,same ABI
+XML-overlay,current,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,same ABI
+XML-overlay,current,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,same ABI
+XML-overlay,current,NumericXml.LocalesAndRepeatedRoundTrips,pass,same ABI
+XML-overlay,current,NumericXml.MatrixCommaAndFullPrecision,pass,same ABI
+XML-overlay,current,NumericXml.ReloadSameName,pass,same ABI
+XML-overlay,current,NumericXml.ExactIntegersAndAttributes,fail,same ABI
+XML-overlay,current,NumericXml.RejectPartialArrays,fail,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,same ABI
+XML-overlay,selected,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,same ABI
+XML-overlay,selected,NumericXml.LocalesAndRepeatedRoundTrips,pass,same ABI
+XML-overlay,selected,NumericXml.MatrixCommaAndFullPrecision,pass,same ABI
+XML-overlay,selected,NumericXml.ReloadSameName,pass,same ABI
+XML-overlay,selected,NumericXml.ExactIntegersAndAttributes,pass,same ABI
+XML-overlay,selected,NumericXml.RejectPartialArrays,pass,same ABI
+Pause-event-double,base,own wait warnings,difference,1
+Pause-event-double,base,external stall warnings,pass,1
+Pause-event-double,base,single mode still running,difference,1
+Pause-event-double,base,metadata calls,pass,4
+Pause-event-double,parallel,own wait warnings,pass,0
+Pause-event-double,parallel,external stall warnings,pass,1
+Pause-event-double,parallel,single mode still running,pass,0
+Pause-event-double,parallel,metadata calls,pass,4
+Pause-event-double,current,own wait warnings,pass,0
+Pause-event-double,current,external stall warnings,pass,1
+Pause-event-double,current,single mode still running,difference,1
+Pause-event-double,current,metadata calls,pass,4
+Pause-event-double,selected,own wait warnings,pass,0
+Pause-event-double,selected,external stall warnings,pass,1
+Pause-event-double,selected,single mode still running,pass,0
+Pause-event-double,selected,metadata calls,pass,4
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts,pass,
+compiled,Test_MatrixNodeTextFormat,MatrixNodeTextFormat.ReshapeCableGridInPlace,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.LocalesAndRepeatedRoundTrips,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.WholeTokensOnly,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.MatrixCommaAndFullPrecision,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.ReloadSameName,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.ExactIntegersAndAttributes,pass,
+compiled,Test_MatrixNodeTextFormat,NumericXml.RejectPartialArrays,pass,
+compiled,Test_UProperty_DirectUpdateVisibility,UPropertyDirectUpdate.SetDataDirectIsImmediatelyVisible,pass,
+compiled,Test_UProperty_DirectUpdateVisibility,UPropertyDirectUpdate.LastDirectUpdateWins,pass,
+standalone,reference,init,pass,
+standalone,reference,secretion,pass,
+standalone,reference,decay,pass,
+standalone,reference,"six soma, seven dendrite segments",pass,
+standalone,reference,"separate and synchronous inputs, two pulses",pass,
+standalone,reference,inhibitory address,pass,
+standalone,reference,incorrect input width rejected,pass,
+standalone,reference,invalid sites rejected,pass,
+standalone,reference,zero capacitance rejected,pass,
+standalone,reference,threshold order,pass,
+standalone,reference,inhibition,pass,
+standalone,reference,substeps,pass,
+standalone,reference,IaF passive recovery,pass,
+standalone,reference,constant conductance asymptote,pass,
+standalone,reference,relay feedback and recovery,pass,
+application,three saves,SingleComparison,pass,131 fields after normalization
+application,three saves,IaFComparison,pass,113 fields after normalization
+application,three saves,SlowComparison,pass,178 fields after normalization
+project copy,0,0,timeout,
+project copy,1,Configs\SpikeSamples\MC1-PCN\MotionControl_Test,incomplete registration,NDCEngine NEngineMotionControl NIntervalSeparator NManipulatorInput NManipulatorSource NNewMotionElement
+project copy,2,Configs\SpikeSamples\MC1-PCN\MultiPC_TwoLevelsTask,incomplete registration,NMultiPositionControl
+project copy,3,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_RememberStateTest,incomplete registration,NDCEngine NEngineMotionControl NMultiPositionControl NNewPositionControlElement
+project copy,4,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_SimpleTest,incomplete registration,NDCEngine NEngineMotionControl NMultiPositionControl NNewPositionControlElement
+project copy,5,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_SoloModeTest,incomplete registration,NMultiPositionControl
+project copy,6,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_TaskTest,incomplete registration,NMultiPositionControl
+project copy,7,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_Test,incomplete registration,NMultiPositionControl
+project copy,8,Configs\SpikeSamples\Memory\MEM-OneNeuron3,exited,
+project copy,9,Configs\SpikeSamples\Memory\MEM-SimpleMemory2,exited,
+project copy,10,Configs\SpikeSamples\NeuralElements\ChannelTs0.00001,exited,
+project copy,11,Configs\SpikeSamples\NeuralElements\ChannelTs0.0005,exited,
+project copy,12,Configs\SpikeSamples\NeuralElements\SynapseTs0.00001,exited,
+project copy,13,Configs\SpikeSamples\NeuralElements\SynapseTs0.0005,exited,
+project copy,14,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuron,exited,
+project copy,15,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronClassic,exited,
+project copy,16,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti,exited,
+project copy,17,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_Nd,exited,
+project copy,18,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_Nsyn,exited,
+project copy,19,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_ver95,exited,
+project copy,20,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters,exited,
+project copy,21,21,failed,
+project copy,22,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver93,exited,
+project copy,23,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver94,exited,
+project copy,24,24,failed,
+project copy,25,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_II_Diameters,exited,
+project copy,26,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_II_Lengths,exited,
+project copy,27,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lenghts_ver101,exited,
+project copy,28,28,failed,
+project copy,29,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths,exited,
+project copy,30,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths_ver93,exited,
+project copy,31,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths_ver94,exited,
+project copy,32,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_NSPNeuronBio2,exited,
+project copy,33,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_NSPNeuronBio2_syns,exited,
+project copy,34,34,failed,
+project copy,35,35,failed,
+project copy,36,36,failed,
+project copy,37,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_ver101_Nsyn,exited,
+project copy,38,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronParametersTest,exited,
+project copy,39,Configs\SpikeSamples\NM-Neurons\LIF-Neuron,exited,
+project copy,40,Configs\Users\a.demcheva\01_MotionControl_Test\MotionControl_Test,incomplete registration,NDCEngine NEngineMotionControl NIntervalSeparator NManipulatorInput NManipulatorSource NNewMotionElement
+project copy,41,Configs\Users\a.demcheva\03_MultiPositionControl_SimpleTest,incomplete registration,NDCEngine NEngineMotionControl NMultiPositionControl NNewPositionControlElement
+project copy,42,Configs\Users\a.demcheva\04_MultiPositionControl_SoloModeTest,incomplete registration,NMultiPositionControl
+project copy,43,Configs\Users\a.demcheva\07_MultiPositionControl_Feedbacks_PostInp-PostInp,incomplete registration,NMultiPositionControl
+project copy,44,Configs\Users\a.demcheva\08_MultiPositionControl_Tresholds+Normalization,incomplete registration,NMultiPositionControl
+project copy,45,Configs\Users\a.demcheva\09_TrajectoryElement_SimpleTest,incomplete registration,NMultiPositionControl NTrajectoryElement
+project copy,46,Configs\Users\a.demcheva\10_MazeMemory_HandmadeScheme,incomplete registration,NMultiPositionControl NTrajectoryElement
+project copy,47,Configs\Users\a.demcheva\11_MazeMemory_BlockDebugging,incomplete registration,NMazeMemory NMultiPositionControl NTrajectoryElement
+project copy,48,Configs\Users\a.demcheva\12_MazeMemory_HandmadeExperiment,exited,
+project copy,49,Configs\Users\a.demcheva\12_MazeMemory_HandmadeExperiment_sec_alg,exited,
+project copy,50,Configs\Users\a.demcheva\13_MazeMemory_HandmadeExperiment_first_alg,incomplete registration,NMazeMemorySimplified
+project copy,51,Configs\Users\Alexab\SpikingNeuron,exited,
+project copy,52,Configs\Users\Boiko\ChannelTs0.00001,exited,
+project copy,53,Configs\Users\Boiko\ChannelTs0.0005,exited,
+project copy,54,Configs\Users\Boiko\SynapseTs0.00001,exited,
+project copy,55,Configs\Users\Boiko\SynapseTs0.0005,exited,
+project copy,56,Configs\Users\ivan\NavSchemes\32_pic1,exited,
+project copy,57,Configs\Users\ivan\NavSchemes\33_pic1314_scheme,exited,
+project copy,58,Configs\Users\ivan\NavSchemes\AndSample,exited,
+project copy,59,Configs\Users\ivan\NavSchemes\Ivan_VKR_3-2_8,exited,
+project copy,60,Configs\Users\ivan\NavSchemes\Ivan_VKR_3-2_9,exited,
+project copy,61,Configs\Users\ivan\NavSchemes\NotSample,exited,
+project copy,62,Configs\Users\ivan\NavSchemes\OrSample,exited,
+project copy,63,Configs\Users\ivan\NeuroMouse\23ab2,exited,
+project copy,64,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_12,exited,
+project copy,65,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_13,exited,
+project copy,66,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_21,exited,
+project copy,67,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_22,exited,
+project copy,68,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_23ab,exited,
+project copy,69,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_25,exited,
+project copy,70,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_4,exited,
+project copy,71,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8,exited,
+project copy,72,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8_renamed,exited,
+project copy,73,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_13,exited,
+project copy,74,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_21,exited,
+project copy,75,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_4,exited,
+Resize-Control,base,160x27 to 637x4,fail,"outside logical rows 477, outside capacity 397"
+Resize-Control,parallel,160x27 to 637x4,pass,"outside logical rows 0, outside capacity 0"
+Resize-Control,current,160x27 to 637x4,fail,"outside logical rows 477, outside capacity 397"
+Resize-Control,selected,160x27 to 637x4,pass,"outside logical rows 0, outside capacity 0"
+Thread-Control,base,self timeouts for three runs,difference,3
+Thread-Control,base,blocked caller warning,pass,1
+Thread-Control,base,still active single mode,difference,1
+Thread-Control,base,last sample callbacks,pass,7
+Thread-Control,base,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+Thread-Control,parallel,self timeouts for three runs,pass,0
+Thread-Control,parallel,blocked caller warning,pass,1
+Thread-Control,parallel,still active single mode,pass,0
+Thread-Control,parallel,last sample callbacks,pass,7
+Thread-Control,parallel,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+Thread-Control,current,self timeouts for three runs,pass,0
+Thread-Control,current,blocked caller warning,pass,1
+Thread-Control,current,still active single mode,difference,1
+Thread-Control,current,last sample callbacks,pass,7
+Thread-Control,current,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+Thread-Control,selected,self timeouts for three runs,pass,0
+Thread-Control,selected,blocked caller warning,pass,1
+Thread-Control,selected,still active single mode,pass,0
+Thread-Control,selected,last sample callbacks,pass,7
+Thread-Control,selected,"user pause, all channels, observer, restart",pass,assertions in worker.cpp
+Complete registry,0,Configs\!OldConfigs\OldExperiments\IzhikevichTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MotionControl_Test,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPC_TwoLevelsTask,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_RememberStateTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_SimpleTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_SoloModeTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_TaskTest,exited,
+Complete registry,0,Configs\SpikeSamples\MC1-PCN\MultiPositionControl_Test,exited,
+Complete registry,0,Configs\SpikeSamples\Memory\MEM-OneNeuron3,exited,
+Complete registry,0,Configs\SpikeSamples\Memory\MEM-SimpleMemory2,exited,
+Complete registry,0,Configs\SpikeSamples\NeuralElements\ChannelTs0.00001,exited,
+Complete registry,0,Configs\SpikeSamples\NeuralElements\ChannelTs0.0005,exited,
+Complete registry,0,Configs\SpikeSamples\NeuralElements\SynapseTs0.00001,exited,
+Complete registry,0,Configs\SpikeSamples\NeuralElements\SynapseTs0.0005,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuron,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronClassic,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_Nd,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_Nsyn,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_CSNM_ver95,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver101,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver93,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver94,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Diameters_ver95,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_II_Diameters,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel Model.CableNeuron10.Soma1.ExcChannel Model.CableNeuron11.Soma1.ExcChannel Model.CableNeuron12.Soma1.ExcChannel Model.CableNeuron2.Soma1.ExcChannel Model.CableNeuron3.Soma1.ExcChannel Model.CableNeuron4.Soma1.ExcChannel Model.CableNeuron5.Soma1.ExcChannel Model.CableNeuron6.Soma1.ExcChannel Model.CableNeuron7.Soma1.ExcChannel Model.CableNeuron8.Soma1.ExcChannel Model.CableNeuron9.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_II_Lengths,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel Model.CableNeuron2.Soma1.ExcChannel Model.CableNeuron3.Soma1.ExcChannel Model.CableNeuron4.Soma1.ExcChannel Model.CableNeuron5.Soma1.ExcChannel Model.CableNeuron6.Soma1.ExcChannel Model.CableNeuron7.Soma1.ExcChannel Model.CableNeuron8.Soma1.ExcChannel Model.CableNeuron9.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lenghts_ver101,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lenghts_ver95,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths,completed with diagnostic,Model.CableNeuron4.Soma1.ExcChannel Model.CableNeuron5.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths_ver93,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_Lengths_ver94,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_NSPNeuronBio2,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_NSPNeuronBio2_syns,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_short_dx,completed with diagnostic,Model.CableNeuron.Soma1.ExcChannel Model.CableNeuron3.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_ver101_Nd,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_ver101_Nd_matching,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronMulti_ver101_Nsyn,exited,
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\CableModel\CableNeuronParametersTest,completed with diagnostic,Model.CableNeuron2.Soma1.ExcChannel Model.CableNeuron4.Soma1.ExcChannel Model.CableNeuron5.Soma1.ExcChannel
+Complete registry,0,Configs\SpikeSamples\NM-Neurons\LIF-Neuron,exited,
+Complete registry,0,Configs\Users\a.demcheva\01_MotionControl_Test\MotionControl_Test,exited,
+Complete registry,0,Configs\Users\a.demcheva\03_MultiPositionControl_SimpleTest,exited,
+Complete registry,0,Configs\Users\a.demcheva\04_MultiPositionControl_SoloModeTest,exited,
+Complete registry,0,Configs\Users\a.demcheva\07_MultiPositionControl_Feedbacks_PostInp-PostInp,exited,
+Complete registry,0,Configs\Users\a.demcheva\08_MultiPositionControl_Tresholds+Normalization,exited,
+Complete registry,0,Configs\Users\a.demcheva\09_TrajectoryElement_SimpleTest,exited,
+Complete registry,0,Configs\Users\a.demcheva\10_MazeMemory_HandmadeScheme,exited,
+Complete registry,0,Configs\Users\a.demcheva\11_MazeMemory_BlockDebugging,exited,
+Complete registry,0,Configs\Users\a.demcheva\12_MazeMemory_HandmadeExperiment,exited,
+Complete registry,0,Configs\Users\a.demcheva\12_MazeMemory_HandmadeExperiment_sec_alg,exited,
+Complete registry,0,Configs\Users\a.demcheva\13_MazeMemory_HandmadeExperiment_first_alg,exited,
+Complete registry,0,Configs\Users\Alexab\SpikingNeuron,exited,
+Complete registry,0,Configs\Users\Boiko\ChannelTs0.00001,exited,
+Complete registry,0,Configs\Users\Boiko\ChannelTs0.0005,exited,
+Complete registry,0,Configs\Users\Boiko\SynapseTs0.00001,exited,
+Complete registry,0,Configs\Users\Boiko\SynapseTs0.0005,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\32_pic1,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\33_pic1314_scheme,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\AndSample,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\Ivan_VKR_3-2_8,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\Ivan_VKR_3-2_9,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\NotSample,exited,
+Complete registry,0,Configs\Users\ivan\NavSchemes\OrSample,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\23ab2,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_12,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_13,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_21,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_22,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_23ab,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_25,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_4,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8,exited,
+Complete registry,0,Configs\Users\ivan\NeuroMouse\Ivan_VKR_3-4_8_renamed,exited,
+Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_13,exited,
+Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_21,exited,
+Complete registry,0,Configs\Users\User\CognitiveNavigation\Ivan_VKR_3-4_4,exited,
+EmbeddedXML,7d8d551f80,Static generator interval before Parameters,fail,5 s after loading saved 1 s in 3/3 cycles
+EmbeddedXML,62a2738226,Static generator interval before Parameters,pass,1 s in 3/3 cycles
+ContinuousZone,f686e408aa,NCNeuron first step,fail,process exit 3 in NContinuesLTZone::ACalculate2
+ContinuousZone,eec3ad8249,Pulse input to 7 zones,pass,"21/21 traces, 280 samples each"
+Lifecycle,62a2738226+eec3ad8249,"Properties after Model XML, Parameters, Build and Reset",pass,"201/201 reloads, 24/24 control overrides"
+Bin,62a2738226+eec3ad8249,Repeat of full-profile load and save,pass,"76 exits 0, 21770 unchanged decisions, 7 existing cable grid diagnostics"
+PulseEvents,0d5f11094,Complete lists of pulse times,fail,"696/1410 samples in three cases, same output levels"
+PulseEvents,f974a152,Complete lists of pulse times,fail,"889/1410 samples in three cases, same output levels"
+PulseEvents,1de63d05,Complete lists of pulse times,fail,"1073/1410 samples in three cases, same output levels"
+PulseEvents,eec3ad82,Complete lists of pulse times,fail,"696/1410 samples in three cases, same output levels"
+PulseEvents,92e54cbb,Complete lists of pulse times,pass,"1410/1410 samples in three cases, same output levels"
+ComponentMoves,f0d6078d0a,Relative and absolute destinations,fail,4527/5506
+ComponentMoves,2cfda44d73,Relative and absolute destinations,pass,5506/5506
+ComponentMoves,62a2738226,Relative and absolute destinations,fail,4527/5506
+ComponentMoves,35c7ff9753,Relative and absolute destinations,pass,5506/5506
+NeuronOrder,0d5f11094,order index soma,fail,9/15 6/15 6/15
+NeuronOrder,5423fc3207,order index soma,fail,15/15 12/15 6/15
+NeuronOrder,a81073c4af,order index soma,fail,15/15 15/15 6/15
+NeuronOrder,92e54cbb47,order index soma,fail,9/15 6/15 6/15
+NeuronOrder,b5783c3e74,order index soma,pass,15/15 15/15 15/15
+OrderReplay,b5783c3e74,Repeated deterministic outputs and unchanged reference,pass,72/72 pairs
+OrderGUI,b5783c3e74,Three saves and GUI reopen,pass,15/15 stages
+ConsoleFinish,939a35b4ad,Once per run and INI exit,fail,1/20
+ConsoleFinish,0dbfb27e07,Once per run and INI exit,pass,20/20
+ConsoleFinish,0e5ebcc000,Once per run and INI exit,fail,1/20
+ConsoleFinish,selected,Once per run and INI exit,pass,20/20
+ConsoleApplication,selected,CLI and INI exit with and without saving,pass,6/6
+ResetOutputs,0d5f11094,Repeat cold run after reset,fail,0/18
+ResetOutputs,9d8bac51ca,Repeat cold run after reset,pass,18/18
+ResetOutputs,9d8bac51ca,Keep previous initial response,fail,9/18
+ResetOutputs,8895a5ace0,Repeat cold run after reset,fail,0/18
+ResetOutputs,Clear,Repeat cold run and preserve first response,pass,18/18
+ResetOutputs,Publish,Keep previous initial response,fail,9/18
+ResetOutputs,d4ef5c4aea,Repeat cold run and preserve first response,pass,18/18
+NPac,intermediate,Unit pulse response after adding only parameter checks,fail,0 instead of 0.6
+NPac,d4ef5c4aea,Response and parameter checks,pass,13/13
+Array,25dcae46a,Three saves in previous production console,pass,1800/1800
+Array,d4ef5c4aea,Three saves in new production console,pass,1800/1800
+FullProfile,d4ef5c4aea,Load and save without nonfinite scalars,pass,76/76 with seven cable grid diagnostics
+Rdk,d4ef5c4aea,Matrix node and direct property update,pass,14/14
+Article,d4ef5c4aea,Standalone checks,pass,50/50
+Original2022,d4ef5c4aea,Nine projects,pass,36/36
+ContinuousZone,d4ef5c4aea,Seven models three cycles,pass,21/21
+Cable,d09de2a7,SetCalcMode permutation,fail,24/48
+Cable,d4ef5c4aea,SetCalcMode permutation,fail,24/48
+Cable,4d7e6ead2d,SetCalcMode permutation,pass,48/48
+Cable,4d7e6ead2d,First build for valid inputs,pass,35/35
+Cable,4d7e6ead2d,Reject invalid input,pass,5/5
+Cable,4d7e6ead2d,Model and Parameters equality,pass,14/14
+Profiles,4d7e6ead2d,Load compute save,pass,76/76 with grid diagnostics in two projects
+Rdk,4d7e6ead2d,Matrix node and direct property update,pass,14/14
+Article,4d7e6ead2d,Standalone checks,pass,50/50
+Original2022,4d7e6ead2d,Nine projects,pass,36/36
+ContinuousZone,4d7e6ead2d,Seven models three cycles,pass,21/21
+ConductanceCuts,2adf4441ae,Analytical split and multiple synapses,pass,202/202
+ConductanceCuts,2adf4441ae,Invalid solver and relay options,pass,2/2
+ConductanceCuts,2adf4441ae,Paired kernels against external subdivision,pass,15/15
+ConductanceCuts,2adf4441ae,Factory control,pass,16/16
+ConductanceCuts,2adf4441ae,Property observations,pass,192/192
+ConductanceCuts,2adf4441ae,UNet signal pairs,pass,12/12
+ConductanceCuts,2adf4441ae,Save and reload values,pass,144/144
+Rdk,2adf4441ae,Matrix node and direct property update,pass,14/14
+Article,2adf4441ae,Standalone checks,pass,50/50
+Original2022,2adf4441ae,Nine projects,pass,36/36
+ContinuousZone,2adf4441ae,Seven models three cycles,pass,21/21
+PulseLib,3e4d39b1c7,SynapseInterval and independent quadrature,pass,2700 valid and 8 invalid inputs
+PulseLib,3e4d39b1c7,NPulseSynapseEdges repeats,pass,22/22 paired runs including unchanged unconnected mode
+PulseLib,3e4d39b1c7,Switch offsets on both directions,pass,128000 conductances in 8 recordings including 3 reloads per profile
+Bin,2a5d7cadf2,N05Edges project,pass,228 settings and links across 3 saves plus GUI save and reopen
+Rdk,35c7ff9753,Matrix and UProperty with production build,pass,14/14
+Article2022,3e4d39b1c7,Independent kernel,pass,50/50
+Original2022,3e4d39b1c7,Nine retained projects,pass,36/36
+ContinuousZone,3e4d39b1c7,Seven models three cycles,pass,21/21
+Rdk,bad035d3a1,INI four historical stages and additional checks,pass,19/19 final vs 6/8 before and 2/8 parallel and current
+Rdk,f5e8afa965,MVector stream with public Rdk header,pass,12/12 after 7/8 in b34223ef11 and C2039 in two earlier snapshots
+Rdk,f5e8afa965,MDMatrix historical resize tests from a654b81d10,pass,10/10
+Rdk,f5e8afa965,Production build of UProperty and MatrixNodeTextFormat,pass,14/14
+Bin,f5e8afa965,Recheck saved project copies against cable audit,pass,76/76 identical profiles with same five invalid grids in two projects
+Original2022,f5e8afa965,Production console original 2022 projects,pass,36/36
+ContinuousZone,f5e8afa965,Production console seven models in three cycles,pass,21/21
+N05Edges,f5e8afa965,Return level and two switching times after relocation and three saves,pass,16/16 all 31 arrays and text after column ordering
+N05Edges,f5e8afa965,GUI save and reopen,pass,228 settings and three identical screenshots
+Fast-Defaults,3e4d39b1c7,Four orders of parent property application using f50c5341b9 setters,pass,Two identical trials of 512 readings. Correct child settings 8 8 32 32 of 32
+N05-Closure64,f5e8afa965,Return level and two switching times at 64 kHz with three saves,pass,Four reads and 31 arrays identical after column ordering
+N05-Profile,59fff22a97,Gauss integration with partial feedback steps vs fine RK4,pass,1728 cases. Maximum difference 9.73901e-10 dimensionless
+N05-Profile,e4c98958e,Three saves and GUI save and reopen,pass,231 settings and unchanged links and component classes. No errors in GUI or console logs
+N05-Profile,59fff22a97,Native direct and fixed point after three saves,pass,29 and 31 arrays identical across four reads
+N05-Profile,59fff22a97,Previous edge schedules after registration,pass,29 arrays unchanged per schedule for two direct runs
+N05-Profile,59fff22a97,Onsets and offsets vs Simulink and paired reference at 16 and 32 kHz,pass,40 motor and 124 Renshaw spikes within 0.25 ms in the first second with same-tick feedback
+Synapse-Timing,820a912298,Frequency change and native reset,pass,4 of 4 cycles at 2-20-8-2 kHz
+Synapse-Timing,820a912298,Live SecretionTC and DissociationTC,pass,4 of 4 cycles without losing transmitter state
+Synapse-Timing,820a912298,Invalid time constants,pass,All 8 assignments rejected without changing values or readiness
+Synapse-Timing,820a912298,Repeatability of six variants,pass,18 byte identical pairs
+Synapse-Timing,820a912298,N05 and 2022 regression,pass,72 unchanged S4 traces and 31 arrays for each of three 14.5 s N05 observations
+Synapse-Timing,820a912298,Release build,pass,GUI and console compiled. 12 matrix and 2 property tests. All 36 original records unchanged
+Combined-Channels,a68a17efe0,Scalar recurrence and reported state,pass,70 of 70 series at 2 or 8 or 20 kHz including 20 mixed input series
+Combined-Channels,a68a17efe0,Parameter limits and persistence,pass,32 invalid assignments rejected and 9 XML reloads identical
+Combined-Channels,a68a17efe0,Repeatability,pass,33 pairs of channel logs and 16 pairs of network traces identical
+Combined-Channels,a68a17efe0,Legacy mode network outputs,pass,52 channels per project for 400 ticks in 2 projects at 0 and 50 Hz
+Combined-Channels,a68a17efe0,Production build,pass,GUI and console compiled. 12 matrix and 2 property tests. All 36 original records unchanged
+DynamicShape,2aeb61184b,InvalidShapePreservesValuesAndReportsFailure,fail,21 failed expectations on three invalid shapes
+DynamicShape,4ddc162f4c,MDMatrix with MMatrixSize and default value,fail,MSVC C2275 at MDMatrix.h line 317
+DynamicShape,5f8a98cd9b,Matrix and vector dimensions,pass,36 of 36 cases including negative and zero dimensions
+DynamicShape,5f8a98cd9b,DynamicVectorShapeAndCoordinates,pass,Three XML cycles and rejection of an invalid final element
+LoggingSinks,5f8a98cd9b,RoutesGlogSeveritiesToRdk,fail,Received levels 0 1 2 instead of 4 3 2
+LoggingSinks,5b8285f777,RoutesGlogSeveritiesToRdk,pass,INFO WARNING ERROR mapped to 4 3 2
+LiveControl,5b8285f777,Pause before worker enters Calculate,fail,One unwanted step in each of three repetitions
+LiveControl,ec9047ebd7,Two-channel project,pass,39 of 39 checks with production Rdk and instrumented callbacks
+LiveControl,ec9047ebd7,Delayed callback,pass,Three real timeouts and three matching project warnings
+Rdk,ec9047ebd7,Release regression,pass,28 tests in six executables including matrix XML and logging
+AsymRm,780ffc7fee + 109c415d70,9 registrations x 4 variants x 4 phases x 19 properties,pass,2736 records repeated twice. See Asym-Instances.csv
+AsymRm,109c415d70,NPulseChannel constant G across 113 grids,pass,567899 samples vs explicit Euler within 1.76e-14. Continuous response errors in Asym-Response.csv
+XML-History,c70ba5bf2b,28 cases across 16 source sets,pass,448 outcomes in XML-Results.csv. Selected 28 of 28. Previous ec9047ebd7 passed 22.
+Rdk,c70ba5bf2b,Release regression,pass,37 tests in six executables. See XML-Release.csv
+PauseOverlap,f0d6078d0a,external wait after natural pause,difference,12 cases. 12 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+PauseOverlap,c7f296cd06,external wait after natural pause,difference,12 cases. 12 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+PauseOverlap,d27ba4c565,external wait after natural pause,pass,12 cases. 0 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+PauseOverlap,29a574885d,external wait after natural pause,pass,12 cases. 0 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+PauseOverlap,f78abae3af49,external wait after natural pause,pass,12 cases. 0 self warnings. 6 expected external warnings. See Pause-Overlap.csv
+EditorProperty,49f0026148,matrix input,pass,9 tests using the selected XML and property headers. See Editor-Results.csv
+EditorProperty,49f0026148,XML and PulseLib,pass,28 and 13 tests twice. See Editor-Regression.csv
+EditorProperty,49f0026148,Release console,pass,"29 projects, 155 signals, 1615534 rows. See Editor-Replay.csv"
+ActiveInputs,122ce29,SeparateActiveInputsBySynapseType,fail,19 failed assertions including 15 stale activity fields after Reset
+ActiveInputs,9ce31fe,Test_PulseLib_StorageComponents,pass,14 tests passed twice including SeparateActiveInputsBySynapseType
+ActiveInputs,9ce31fe,Pulse input polarity,pass,20 profiles x 3 rates x 3 stimuli with two identical runs. See Pack-Counters.csv
+ActiveInputs,9ce31fe,Release console,pass,"29 projects, 155 signals, 1615534 rows. See Pack-Replay.csv"
+CableClock,9ce31fe,CableClockAfterBuild,fail,12 failed assertions with the initial resting-output check. Clock interval and grid size stale at three rates. See ../Neuron-Models-Comparison/Results/Cable/README-RU.md
+CableClock,98bf041,CableClockAfterBuild and CableProfileSurvivesOnlyUntilReset,pass,16 integration tests passed twice including zero initial output in legacy mode and EL in continuous mode
+CableClock,98bf041,Independent modal solution,pass,60 comparisons with maximum error 3.62e-14 model units. See ../Neuron-Models-Comparison/Results/Cable/Comparison.csv
+CableClock,98bf041,Historical outputs,pass,267 traces of 60 samples in 22 projects. Five invalid grids remain excluded from scientific use. See ../Neuron-Models-Comparison/Results/Cable/Historical.csv
+CableClock,98bf041,Reload,pass,48 checks of saved layers and identical traces after three cycles in four projects. See ../Neuron-Models-Comparison/Results/Cable/Reload.csv
+CableClock,98bf041,Release console,pass,"29 projects, 155 signals, 1615534 identical rows. See Cable-Replay.csv"
+CableClock,98bf041,Short ticks,pass,24 runs for six active channels with dt longer than the tick. See ../Neuron-Models-Comparison/Results/Cable/ShortTick/Deviations.csv
+SimpleLTZone,d3db50d,MaxFrequency,fail,"Five of eight constant inputs exceed the specified rate limit. See ../Neuron-Models-Comparison/Parameters/Elements/Limit/Comparison.csv"
+SimpleLTZone,32b8aca,MaxFrequency,pass,"Eight inputs with two identical runs. Verified rate and output pulses."
+SimpleLTZone,32b8aca,Bin copies,pass,"88 isolated zones from nine projects at three inputs. 76 active and 12 disabled. See ../Neuron-Models-Comparison/Parameters/Elements/Limit/fixed-sources.csv"
+SimpleLTZone,32b8aca,Release console,pass,"29 projects, 155 signals, 1615534 identical rows. See Limit-Replay.csv"

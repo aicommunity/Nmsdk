@@ -1,0 +1,29 @@
+[==========] Running 9 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from MatrixNodeTextFormat
+[ RUN      ] MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText
+[       OK ] MatrixNodeTextFormat.MDMatrixSaveProducesCleanNodeText (0 ms)
+[ RUN      ] MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads
+[       OK ] MatrixNodeTextFormat.MDMatrixLegacyNodeTextStillLoads (0 ms)
+[ RUN      ] MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText
+[       OK ] MatrixNodeTextFormat.MDMatrixEmptyIsEmptyText (0 ms)
+[ RUN      ] MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat
+[       OK ] MatrixNodeTextFormat.MMatrixFixedSizeUsesCleanFormat (0 ms)
+[ RUN      ] MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts
+[       OK ] MatrixNodeTextFormat.NormalizeMatrixPropertyTextStripsLegacyArtifacts (0 ms)
+[----------] 5 tests from MatrixNodeTextFormat (0 ms total)
+
+[----------] 4 tests from NumericXml
+[ RUN      ] NumericXml.LocalesAndRepeatedRoundTrips
+[       OK ] NumericXml.LocalesAndRepeatedRoundTrips (32 ms)
+[ RUN      ] NumericXml.WholeTokensOnly
+[       OK ] NumericXml.WholeTokensOnly (0 ms)
+[ RUN      ] NumericXml.MatrixCommaAndFullPrecision
+[       OK ] NumericXml.MatrixCommaAndFullPrecision (0 ms)
+[ RUN      ] NumericXml.ReloadSameName
+[       OK ] NumericXml.ReloadSameName (0 ms)
+[----------] 4 tests from NumericXml (32 ms total)
+
+[----------] Global test environment tear-down
+[==========] 9 tests from 2 test suites ran. (33 ms total)
+[  PASSED  ] 9 tests.

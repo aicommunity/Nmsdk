@@ -68,6 +68,13 @@ target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UWatchChartView.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UWatchSerie.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UWatchTab.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Plot/PlotWatchUndoCommands.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Plot/UWatchQuickAddDialog.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Plot/WatchPropertyDndPayload.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Plot/WatchTemplateStore.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramLinkRouter.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramExternalSourceItem.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramExternalSinkItem.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Plot/PlotDocument.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Plot/PlotDataAdapter.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Plot/PlotSettingsSidePanel.cpp
@@ -256,11 +263,15 @@ if (RDK_USE_OPENCV AND OpenCV_FOUND)
   target_link_libraries(NeuroModeler PRIVATE ${OpenCV_LIBS})
 endif()
 
-# App-local styles and shared help preserve the GUI's existing lookup rules
+# App-local GUI assets and shared help preserve the lookup rules
 # with isolated runtime/<configuration> output directories.
 add_custom_command(TARGET NeuroModeler POST_BUILD
   COMMAND "${CMAKE_COMMAND}" -E copy_directory
     "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Styles" "$<TARGET_FILE_DIR:NeuroModeler>/Styles"
+  COMMAND "${CMAKE_COMMAND}" -E copy_directory
+    "${CMAKE_SOURCE_DIR}/Bin/WatchPresets" "$<TARGET_FILE_DIR:NeuroModeler>/WatchPresets"
+  COMMAND "${CMAKE_COMMAND}" -E copy_directory
+    "${CMAKE_SOURCE_DIR}/Bin/WatchTemplates" "$<TARGET_FILE_DIR:NeuroModeler>/WatchTemplates"
   COMMAND "${CMAKE_COMMAND}" -E copy_directory
     "${CMAKE_SOURCE_DIR}/Bin/Help" "$<TARGET_FILE_DIR:NeuroModeler>/../Help"
   VERBATIM COMMENT "Deploy application styles and help")
@@ -274,4 +285,9 @@ deploy_vcpkg_dlls(NeuroModeler)
 # rdk.llm.embedded after other libs so EnsureEmbeddedLlamaProviderRegistered resolves.
 if(RDK_USE_LLM AND RDK_LLM_BUILD_EMBEDDED)
   target_link_libraries(NeuroModeler PRIVATE rdk.llm.embedded)
+endif()
+
+option(NMSDK_EDUCATION_TEST "Enable isolated GUI capture and save-cycle tests" OFF)
+if(NMSDK_EDUCATION_TEST)
+  set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_EDUCATION_TEST)
 endif()

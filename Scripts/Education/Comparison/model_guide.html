@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroModeler · Выбор модели нейрона</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#153549;font:16px/1.48 "Segoe UI",sans-serif}
+header{background:#12344a;color:white;padding:22px max(4%,(100% - 1300px)/2)}h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(23px,3vw,34px);font-weight:600}h2{font-size:23px}h3{font-size:18px;margin-top:18px}
+header p{color:#cde2eb;margin:0}main{max-width:1340px;padding:20px;margin:auto}nav,section,.metrics{display:grid;gap:14px}
+nav{grid-template-columns:1fr 1.65fr 2fr;margin-bottom:16px}label,small{font-size:14px;color:#425e70}
+select,input,button{font:inherit;color:inherit;width:100%;padding:10px;background:white;border:1px solid #bdcdd6;border-radius:6px}
+select,input{font-size:16px;margin-top:4px}section{grid-template-columns:minmax(240px,30%) minmax(0,1fr)}
+aside,article{background:white;border:1px solid #d5e0e6;border-radius:10px}
+aside{align-self:start;max-height:73vh;overflow:auto;padding:8px}#summary{padding:9px;font-weight:600}
+button{text-align:left;cursor:pointer;border:none;border-radius:4px;padding:10px 12px;display:block}
+button:hover{background:#ecf4f4}button[aria-pressed=true]{background:#d7edea;box-shadow:inset 4px 0 #087366}
+article{padding:22px 26px;overflow-wrap:anywhere}.metrics{grid-template-columns:repeat(3,1fr);margin:14px 0}
+.metrics div{background:#f1f6f8;padding:12px;border-radius:6px}.metrics b{display:block;font-size:21px}
+.pass{color:#006454}.fail{color:#a03915}a{color:#075e96}dt{font-weight:600}dl{display:grid;grid-template-columns:25% 1fr;gap:7px;margin:12px 0}dd{margin:0}
+summary{cursor:pointer;color:#075e96;padding:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f6f8;padding:12px}
+.note{border-left:3px solid #e8ab57;background:#fff8ed;padding:12px;margin:12px 0}footer{margin-top:20px;font-size:14px}
+@media(max-width:750px){section,nav,.metrics,dl{grid-template-columns:1fr}aside{max-height:210px}article,main{padding:12px}nav{gap:6px}.metrics{gap:4px}}
+.study{margin:18px 0;padding-top:1px;border-top:1px solid #bdcdd6}.choices{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}
+.choices button{width:auto;border:1px solid #aebfc8;font-size:14px}.study table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}
+.study th,.study td{padding:7px;text-align:right;border-bottom:1px solid #d5e0e6;font-variant-numeric:tabular-nums}
+.study th:first-child{text-align:left}.study thead{background:#edf4f7}.study small{display:inline-block;margin-bottom:8px}
+@media(max-width:600px){.study table{font-size:12px;table-layout:fixed}.study th,.study td{padding:4px}.study th:first-child{width:30%}.study th:nth-child(2){width:18%}}
+</style>
+<header><h1>NeuroModeler · Выбор модели нейрона</h1><p>MATLAB/Simulink, составные модели PulseLib и эталонное ядро NArticleNeuron</p></header>
+<main><nav>
+<label>Публикация<select id="paper"><option value="">Все пять работ</option></select></label>
+<label>Результат сравнения<select id="mode"><option value="">Все условия</option><option value="both">Оба критерия выполнены</option><option value="curve">Только кривая, время без оценки</option><option value="fail">Превышен допуск по потенциалу</option></select></label>
+<label>Поиск по схеме, клетке или компоненту<input type="search" id="query" placeholder="Например, SixA или IaF"></label>
+</nav><section><aside><div id="summary" aria-live="polite"></div><div id="items"></div></aside><article id="detail"></article></section>
+<footer>Потенциал безразмерный. Допуск по кривой равен 0,0005 условной единицы, по времени соответствующих импульсов — 0,25 мс. Ссылки на таблицы и протоколы работают внутри распакованного дерева исследования. <a href="Selection-RU.md">Методика выбора</a> · <a href="Selection.csv">Таблица измерений</a> · <a href="../Verified-Map-RU.md">Проекты NeuroModeler</a></footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id),{papers,cases}=JSON.parse(el("data").textContent);
+const add=(parent,tag,text="",cls="")=>{let e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e};
+function link(p,label,url){const a=add(p,"a",label);a.href=url}
+const num=x=>x===""?"Без оценки":Number(x).toLocaleString("ru-RU",{maximumSignificantDigits:6});
+const state=r=>r.curve_pass==="False"?"fail":r.max_event_ms===""?"curve":"both";
+for(const k of ["N01","N02","N03","2015","2022"])el("paper").add(new Option(k==="2015"?"2015 · N05":k,k));
+function profiles(box,r){
+ const panel=add(box,"div","","study");
+ add(panel,"h3","Схема и описание статьи · 64 кГц");
+ const lead=r.profiles[0],delay=lead.unit==="ms";
+ const what=delay?"Задержка первого разряда, мс":r.group==="Fig5"?"Максимум потенциала за 5–100 мс":"Максимум потенциала за 0–100 мс";
+ add(panel,"p",what+". По графику ≈ "+num(lead.digitized)+".");
+ add(panel,"p","В C2 сохранены настройки синапса из схемы. В C3 включено пресинаптическое торможение с коэффициентом 1 по таблице статьи. ");
+ if(r.case==="IaF")add(panel,"p","Параметры интегратора IaF взяты из схемы. Изменяется действие входного синапса.");
+ if(r.case==="CSNM")add(panel,"p","В C3 множитель входа принят равным 1. Два промежуточных опыта позволяют изменить каждый фактор отдельно.");
+ const buttons=add(panel,"div","","choices");
+ const view=add(panel,"div");
+ function choose(x){
+  for(const b of buttons.children)b.setAttribute("aria-pressed",String(b.dataset.profile===x.profile));
+  view.replaceChildren();
+  add(view,"p","UsePresynapticInhibition = "+(x.UseKsi==="True"?"1":"0")+" · InhibitionCoeff = 1 · Gain = "+num(x.Gain));
+  add(view,"p","В эталоне Gain = "+num(x.Gain)+". В PulseLib сопротивление активного синапса "+num(x.resistance/1e6)+" МОм.");
+  const table=add(view,"table");const head=add(table,"thead"),row=add(head,"tr");
+  for(const h of ["Реализация","Разряды","По расчёту","Отклонение от графика"])add(row,"th",h);
+  const body=add(table,"tbody");
+  for(const y of x.measurements){
+   const tr=add(body,"tr");add(tr,"th",y.implementation==="Article"?"NArticleNeuron":y.implementation);
+   for(const v of [y.count,y.measured,y.delta])add(tr,"td",num(v))
+  }
+  const widths=add(view,"p","","widths");
+  if(!x.width)widths.textContent="В IaF регистрируется момент сброса. Длительность импульса не определена.";
+  else if(!x.width.durations.length)widths.textContent="После воздействия разрядов нет. Длительность импульса не определена.";
+  else{
+   const w=x.width;
+   widths.textContent="Длительность импульсов Simulink в порядке возникновения, мс — "+w.durations.map(num).join(" · ")+". Наибольшая разность длительности между реализациями "+num(w.max_width_ms)+" мс.";
+   add(widths,"br");
+   link(widths,"Начало и окончание каждого импульса","../Results/Table2022/Widths/Signals.csv");
+  }
+  const msg=x.curve_pass==="True"?"в допуске":"вне допуска";
+  add(view,"p","Максимальная разность потенциалов между реализациями "+num(x.max_curve_au)+" ("+msg+")."+
+     (x.max_event_ms===""?"":" Максимальная разность времени разрядов "+num(x.max_event_ms)+" мс."));
+  add(view,"small","Отклонение от графика равно разности расчётного и считанного значений. Точность считывания ограничена разрешением рисунка.");
+  const source=add(view,"div");link(source,"Попарные измерения","../Results/Table2022/Common64/Pairs.csv");
+  add(source,"small"," · строки "+x.pair_start+"–"+x.pair_end);
+  link(view,"Параметры обоих слоёв XML","../Results/Table2022/Common64/Inputs.csv");
+  add(view,"br");
+  link(view,"Сравнение C2 и C3 с графиками статьи","../Results/Table2022/Common64/Markers.csv");
+  add(view,"br");
+  link(view,"Все варианты, включая прежний метод","../Results/Table2022/Common64/Measurements.csv");
+ }
+ for(const x of r.profiles){
+  const button=add(buttons,"button",x.profile+" · "+(x.UseKsi==="True"?"вкл.":"выкл.")+" × "+num(x.Gain));
+  button.dataset.profile=x.profile;button.onclick=()=>choose(x)
+ }
+ choose(lead);
+}
+
+function show(r){
+ const box=el("detail");box.replaceChildren();
+ for(const b of el("items").children)b.setAttribute("aria-pressed",String(b.dataset.line===String(r.line)));
+ const p=papers[r.publication],c=r.case_spec;
+ add(box,"small",r.publication+"  /  "+r.group+"  /  "+r.case);
+ add(box,"h2",r.model.split("/").pop());
+ add(box,"p",r.cell);
+ const m=add(box,"div","","metrics");
+ for(const [label,value] of [["Частота C++, кГц",num(r.Hz/1000)],["Макс. разность потенциалов",num(r.max_curve_au)],["Макс. разность времени, мс",num(r.max_event_ms)]]){
+ const x=add(m,"div");add(x,"small",label);add(x,"b",value)}
+ add(box,"p",state(r)==="fail"?"Превышен допуск по потенциалу":state(r)==="curve"?"Кривая в допуске. Время разрядов без оценки.":"Оба критерия выполнены",state(r)==="fail"?"fail":"pass");
+ add(box,"p",r.note,"note");
+ const d=add(box,"dl");
+ function field(k,v){add(d,"dt",k);add(d,"dd",v)}
+ field("PulseLib",r.component);field("Эталон",r.reference);field("Серия",r.series);
+ field("Структура","Ns = "+c.Ns+", Nd = "+c.Nd+", Nsyn в эталоне = "+r.inputs);
+ if(r.sites.length)field("Участки входа",r.sites.join(", "));
+ field("Параметры","Mode = "+c.Mode+", Gain = "+num(c.Gain)+(c.properties.ModelVariant==null?"":", ModelVariant = "+c.properties.ModelVariant));
+ field("Число импульсов",r.count===""?"Без оценки":r.count);
+ if(r.spread_pct!==""){
+  const rates=Object.entries(r.frequencies).map(([k,v])=>(k==="Article"?"Эталон":k)+" "+Number(v).toLocaleString("ru-RU",{maximumSignificantDigits:10})).join(" · ");
+  field("Средняя частота разрядов, Гц",rates);
+  field("Разброс частот",num(r.spread_pct)+" % от минимальной частоты");
+  const h=r.interval;
+  const label=k=>k==="Article"?"Эталон":k;
+  field("Межимпульсные интервалы","Сопоставлено "+h.intervals+". Наибольшая разность "+num(h.max_abs_ms)+" мс между импульсами № "+h.index+" и № "+(Number(h.index)+1)+". "+label(h.left)+" "+num(h.left_ms)+" мс, "+label(h.right)+" "+num(h.right_ms)+" мс.");
+ }else{
+  field("Частота разрядов",r.count===""?"Без оценки":r.count==="0"?"Разрядов нет":"Один разряд. Нет межимпульсного интервала");
+ }
+ if(Number(r.inputs)!==c.Nsyn)add(box,"p","В шаблоне Nsyn = "+c.Nsyn+". В эталоне учтены все подключённые входы.");
+ if(r.feedback){
+  const x=r.feedback, panel=add(box,"div","","feedback");
+  add(panel,"h3","Прямая связь в UNet за первую секунду");
+  add(panel,"p","В копии N05Profile при 256 кГц изменяли коэффициент торможения возвратного синапса K. При K = 1 все три реализации дали одинаковое число импульсов ("+x.count+"). Максимальное расхождение по началу и окончанию импульса составило "+num(x.worst)+" мс.");
+  add(panel,"p","При исходном K = 2 число импульсов различается. MATLAB "+x.counts.MATLAB+", PulseLib "+x.counts.PulseLib+", NArticleNeuron "+x.counts.NArticleNeuron+".");
+  link(panel,"Сравнение обоих режимов","../"+x.evidence);
+ }
+ if(r.direct){
+  const x=r.direct;
+  const panel=add(box,"div","","direct");
+  add(panel,"h3","Прямая связь в UNet");
+  add(panel,"p","Две клетки NSPNeuronBio в режиме Midpoint и отдельная пара NArticleNeuron передают уровень сигнала один раз за такт. Оба контура замкнуты в UNet. Частота расчёта "+num(x.Hz/1000)+" кГц. Предварительный расчёт обратного сигнала не требуется.");
+  add(panel,"p","Число разрядов "+x.count+". Максимальная разность потенциалов "+num(x.maximum_au)+", времени разрядов "+num(x.event_ms)+" мс. Разброс частот "+num(x.spread_pct)+" %.");
+  link(panel,"Настройки пары","../"+x.protocol);
+  add(panel,"span"," · ");
+  link(panel,"Сравнение с Simulink","../"+x.evidence);
+ }
+ if(r.profiles){
+  profiles(box,r);
+  const help=add(box,"details");
+  add(help,"summary","Как повторить в NeuroModeler при 8 кГц");
+  add(help,"p","В каталоге Bin/Configs/SpikeSamples/NM-Neurons откройте "+r.project.name+"/project.ini и выберите «Описание проекта». В исходной конфигурации работает эталонная модель NArticleNeuron.");
+  for(const [i,t] of r.project.instructions.split("\n\n").entries())add(help,i===0?"h3":"p",t);
+  link(help,"Проверка выходных рядов проектов","../Results/Table2022/Projects/Replay.csv");
+ }
+ const more=add(box,"details");add(more,"summary","Параметры шаблона и условия опыта");
+ add(more,"pre",JSON.stringify({case:r.case_spec,Hz:Number(r.Hz),conditions:r.conditions},null,2));
+ add(box,"h3","Источники и проверка");link(box,p.reference,p.source);
+ add(box,"p",p.limitation);
+ link(box,"Протокол расчёта","../"+r.protocol);
+ for(const [path,rows] of [[r.evidence,r.rows],[r.curve_table,r.curve_rows]])if(path){
+ const item=add(box,"div");link(item,path,"../"+path);add(item,"small"," · строки "+rows)}
+}
+function filter(){
+ const q=el("query").value.trim().toLowerCase(),k=el("paper").value,s=el("mode").value;
+ const list=cases.filter(r=>(!k||r.publication===k)&&(!s||state(r)===s)&&[r.group,r.case,r.model,r.cell,r.component,r.reference,r.series].join(" ").toLowerCase().includes(q));
+ el("summary").textContent="Условий "+list.length+" из "+cases.length;
+ el("items").replaceChildren();
+ for(const r of list){const b=add(el("items"),"button",r.group+" · "+r.case);b.dataset.line=r.line;
+ add(b,"br");add(b,"small",r.publication+" · "+r.Hz/1000+" кГц · "+(state(r)==="fail"?"вне допуска":"в допуске"),state(r)==="fail"?"fail":"pass");
+ b.onclick=()=>show(r)}
+ if(list.length)show(list[0]);else el("detail").textContent="Совпадений нет. Измените запрос или фильтр.";
+ el("items").parentNode.scrollTop=0;
+}
+for(const id of ["paper","mode","query"])el(id).oninput=filter;
+filter();
+</script></html>

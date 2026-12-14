@@ -1,0 +1,15 @@
+﻿file,body,commits,file_versions
+Core/NConstGenerator.cpp,UpdateOutputFlag=true;returnNSource::AReset();,368,3
+Core/NConstGenerator.cpp,"Output.Assign(1,1,Amplitude.GetData());UpdateOutputFlag=true;returnNSource::AReset();",841,1
+Core/NConstGenerator.cpp,absent,159,0
+Core/NPulseSynapseCommon.cpp,PreOutput=0;InputPulseSignal=false;PulseSignalTemp=false;returntrue;,409,15
+Core/NPulseSynapseCommon.cpp,PreOutput=0;Output.ToZero();InputPulseSignal=false;PulseSignalTemp=false;returntrue;,841,1
+Core/NPulseSynapseCommon.cpp,PreOutput=0;returntrue;,71,3
+Core/NPulseSynapseCommon.cpp,absent,47,0
+Core/NSource.cpp,ActionCounter=ActionPeriod;returntrue;,1209,2
+Core/NSource.cpp,absent,159,0
+Core/NPulseSynapse.cpp,if(!NPulseSynapseCommon::AReset())returnfalse;VSecretionTC=SecretionTC*TimeStep;VDissociationTC=DissociationTC*TimeStep;PulseCounter=0;returntrue;,862,3
+Core/NPulseSynapse.cpp,if(!NPulseSynapseCommon::AReset())returnfalse;PulseCounter=0;returntrue;,387,15
+Core/NPulseSynapse.cpp,if(!NPulseSynapseCommon::AReset())returnfalse;returntrue;,33,4
+Core/NPulseSynapse.cpp,if(!NPulseSynapseCommon::ABuild())returnfalse;returntrue;,39,3
+Core/NPulseSynapse.cpp,PreOutput=0;returntrue;,47,5

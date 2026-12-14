@@ -1,0 +1,370 @@
+{
+  "revision": "38938b6858dd26b4492f1f8e1c2b08bcbcd611a0",
+  "batches": [
+    {
+      "group": "MS_Linked",
+      "kind": "coupling",
+      "source": "015",
+      "mode": "MS_grid_tol",
+      "stop_s": 10.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "Multi",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 4,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true,
+            "DendriteCapacity": 1e-09
+          },
+          "stimulus": {
+            "start": 5.0,
+            "width": 0.001,
+            "frequency": 0.05,
+            "amplitude": 1,
+            "pattern_frequency": 3.3333333333333335,
+            "pattern_duration": 2.0
+          },
+          "clipped": true,
+          "cell": "Multistate Membrane Cell",
+          "chemical": true,
+          "electric": null,
+          "sites": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "exc": [
+        5.0,
+        5.3,
+        5.6,
+        5.9,
+        6.2,
+        6.5,
+        6.8
+      ],
+      "inh": [],
+      "body_nF": 1,
+      "dend_nF": 1
+    },
+    {
+      "group": "MS_Body100",
+      "kind": "coupling",
+      "source": "015",
+      "mode": "MS_grid_tol",
+      "stop_s": 10.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "Multi",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 4,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1.0000000000000001e-07,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true,
+            "DendriteCapacity": 1e-09
+          },
+          "stimulus": {
+            "start": 5.0,
+            "width": 0.001,
+            "frequency": 0.05,
+            "amplitude": 1,
+            "pattern_frequency": 3.3333333333333335,
+            "pattern_duration": 2.0
+          },
+          "clipped": true,
+          "cell": "Multistate Membrane Cell",
+          "chemical": true,
+          "electric": null,
+          "sites": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "exc": [
+        5.0,
+        5.3,
+        5.6,
+        5.9,
+        6.2,
+        6.5,
+        6.8
+      ],
+      "inh": [],
+      "body_nF": 100,
+      "dend_nF": 1
+    },
+    {
+      "group": "MS_Both10",
+      "kind": "coupling",
+      "source": "015",
+      "mode": "MS_grid_tol",
+      "stop_s": 10.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "Multi",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 4,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1.0000000000000001e-07,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true,
+            "DendriteCapacity": 1e-08
+          },
+          "stimulus": {
+            "start": 5.0,
+            "width": 0.001,
+            "frequency": 0.05,
+            "amplitude": 1,
+            "pattern_frequency": 3.3333333333333335,
+            "pattern_duration": 2.0
+          },
+          "clipped": true,
+          "cell": "Multistate Membrane Cell",
+          "chemical": true,
+          "electric": null,
+          "sites": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "exc": [
+        5.0,
+        5.3,
+        5.6,
+        5.9,
+        6.2,
+        6.5,
+        6.8
+      ],
+      "inh": [],
+      "body_nF": 100,
+      "dend_nF": 10
+    },
+    {
+      "group": "MS_Both100",
+      "kind": "coupling",
+      "source": "015",
+      "mode": "MS_grid_tol",
+      "stop_s": 10.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "Multi",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 4,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1.0000000000000001e-07,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true,
+            "DendriteCapacity": 1.0000000000000001e-07
+          },
+          "stimulus": {
+            "start": 5.0,
+            "width": 0.001,
+            "frequency": 0.05,
+            "amplitude": 1,
+            "pattern_frequency": 3.3333333333333335,
+            "pattern_duration": 2.0
+          },
+          "clipped": true,
+          "cell": "Multistate Membrane Cell",
+          "chemical": true,
+          "electric": null,
+          "sites": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "exc": [
+        5.0,
+        5.3,
+        5.6,
+        5.9,
+        6.2,
+        6.5,
+        6.8
+      ],
+      "inh": [],
+      "body_nF": 100,
+      "dend_nF": 100
+    },
+    {
+      "group": "MS_Dend100",
+      "kind": "coupling",
+      "source": "015",
+      "mode": "MS_grid_tol",
+      "stop_s": 10.0,
+      "hz": [
+        8000,
+        16000,
+        32000
+      ],
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "Multi",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 4,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-09,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0,
+            "ZeroInitialChannels": true,
+            "DendriteCapacity": 1.0000000000000001e-07
+          },
+          "stimulus": {
+            "start": 5.0,
+            "width": 0.001,
+            "frequency": 0.05,
+            "amplitude": 1,
+            "pattern_frequency": 3.3333333333333335,
+            "pattern_duration": 2.0
+          },
+          "clipped": true,
+          "cell": "Multistate Membrane Cell",
+          "chemical": true,
+          "electric": null,
+          "sites": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "exc": [
+        5.0,
+        5.3,
+        5.6,
+        5.9,
+        6.2,
+        6.5,
+        6.8
+      ],
+      "inh": [],
+      "body_nF": 1,
+      "dend_nF": 100
+    }
+  ],
+  "parameters": "N02 Multistate library masks. N03 body and dendrite settings from n03_multistate.m in nF.",
+  "initial": "Ionic and generator integrators zero, relay off. Potentials dimensionless. Times in seconds.",
+  "stimulus": "N03 excitation 5 to 6.8 s, seven 1 ms pulses, no inhibition.",
+  "signals": "Simulink MS_grid_tol port 1, port 3. Native N02 composition and NArticleNeuron variant 4.",
+  "criteria": "Times relative to actual front. Equal counts, first onset within 0.25 ms, frequency (inverse mean interval) within 1%. Peak tolerance 0.0005."
+}

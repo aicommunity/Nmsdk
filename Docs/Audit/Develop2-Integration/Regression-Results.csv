@@ -1,0 +1,50 @@
+﻿test,count,unit,result,scope,evidence
+Test_MatrixNodeTextFormat,33,cases,PASS,"GoogleTest, последовательный запуск",1f4c0b50fdde8000b0c0260d6cfe11ace554a9391d0befeb9790e2afe89fb926
+Test_PlotDecimation,1,cases,PASS,"GoogleTest, последовательный запуск",e72a582001774dd7988239ddfa23736a18dc42f4b4f3a5e99c21802b611d60ec
+Test_PulseLib_StorageComponents,17,cases,PASS,"GoogleTest, последовательный запуск",89a903b70f37f065fe345240d0bb38e285bf7a570f7acfb76e1297aab1ffd811
+Test_UComponent_Lifecycle,9,cases,PASS,"GoogleTest, последовательный запуск",6511920c42808a62b1215b30f5af1ef33e4ea779dfa0d8147d97238751f8ecb3
+Test_UComponent_Properties,4,cases,PASS,"GoogleTest, последовательный запуск",3ef9e83171b1b318c6d9558c2f50a509ea270df37c1d964796e3b91f03dc8b1b
+Test_UContainer_Components,18,cases,PASS,"GoogleTest, последовательный запуск",a59e58a0712a01dbcb1e4866b2c948f2d91480f1eb5062e623718de4abe23233
+Test_UModernDiagramLinkRouter,6,cases,PASS,"GoogleTest, последовательный запуск",dddc5ddf2850f0520a5fdb94d7f34e0e7aa77099f534b3240e3f7646868443b2
+Test_UModernDiagramScopePath,7,cases,PASS,"GoogleTest, последовательный запуск",830cabfdf39e25c4830b424d5857b5e488f7792ffa5daab273c4679a506842ce
+Test_UProperty_DirectUpdateVisibility,2,cases,PASS,"GoogleTest, последовательный запуск",85dcf972c20569e64a7f1987995b7dc9101de3f8b1797d92a39a272f671fbe8f
+Test_WatchReliability,8,cases,PASS,"GoogleTest, последовательный запуск",e4fa1c45408e1aaf16da4a5f4f60305bb8eb49881ff6b0a250a2f2262edda4d8
+Test_WatchSeriesIdentity,2,cases,PASS,"GoogleTest, последовательный запуск",177bb8e33141cf3440204f8cd6ad61bd8ebef2c39236f6c6af681aed911f00aa
+Test_WatchTemplateStore,3,cases,PASS,"GoogleTest, последовательный запуск",fb7703613dceabffecfda7460b8dc1731e731662b9f62d9183a4aa1969fd7bbc
+NeuroModeler,1,binary,PASS,Обычная сборка,19fc53c44cc49059722a314a2d719c75af303077ee9e14ac3cb02d2958a4bf27
+NeuroModelerConsole,1,binary,PASS,Обычная сборка,ca634d16e9bda1df8e8ff65f9170431308c177ad9141ca8c670bd76dd362bdaf
+NeuroModeler,1,binary,PASS,Запись сигналов и проверка интерфейса,e47e2a8e7fce1e998b6d2769ecad34452e51822a4fe6729ebda6328864b8d803
+NeuroModelerConsole,1,binary,PASS,Запись сигналов и проверка интерфейса,7e4a83e1c387ace1756dc94e5ab24e44302f3918df4e582299859df41ade0113
+NeuroModelerConsole,1,binary,PASS,Контрольный исполняемый файл выпуска,c4f8f3422344f9cddc5f37ac722ea538c36fc8abb194bbf2ef59e97709b34389
+NeuroModelerConsole,1,binary,PASS,Проверка каналов,996a027d1d61041de972b3c04babef13e2317170b360abd5f51fc35e3116a20b
+both_finished,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+delayed_callback,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+fractional_pause,3,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+fractional_resume,3,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+manual_after_pause,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+one_finished,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+pause_all,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+pause_before_step,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+reset_one_step,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+reset_restart,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+resume,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+single_step,18,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+user_pause,6,checks,PASS,"Шаги, состояние каналов и синхронизация",Controllers.csv
+Console,8,runs,PASS,"Один и два канала, два режима расчёта, два режима потоков",Scripts/Develop2/control.py
+Autosave,2,runs,PASS,"Одна запись истории на границе интервала, включая совпадение с -S",Scripts/Develop2/control.py
+Bin,21770,values,PASS,Исходные значения 21 284 восстановленных и 486 спорных записей,Scripts/Develop2/check_bin.py
+Watch light-single-cap3,11,curves,PASS,"Экстремумы данных и графика, отмена и повтор, экспорт и загрузка шаблона",Watch/light-single-cap3/Display.csv
+Watch dark-cap3,11,curves,PASS,"Экстремумы данных и графика, отмена и повтор, экспорт и загрузка шаблона",Watch/dark-cap3/Display.csv
+MATLAB,6537,signal pairs,PASS,Сверены 404 запуска в семи архивах,References.csv
+Python,96,arrays,PASS,"Конечные числа, идентичность объектов выпуска",Python-References.csv
+GUI launch,29,projects,PASS,"Обычное приложение, запуск проекта из командной строки",Projects-Validation.csv
+Save and reopen,87,cycles,PASS,"Открытие документации, сохранение, загрузка, проверка графа и расположения",Projects-Validation.csv
+Saved properties,174,files,PASS,Две записи на проект и цикл. После первого сохранения значения стабильны,Parameters.csv
+Saved series,584,series,PASS,"Контроль сигналов, исходного проекта и трёх циклов",Signals.csv
+Matrix,108,runs,PASS,Два независимых запуска каждой группы на каждой частоте,Matrix-Runs.csv
+64 kHz C2,36,conditions,PASS,"Попарная проверка согласованных методов, включая MATLAB",Results/Common64/Summary.csv
+64 kHz C3,36,conditions,PASS,"Попарная проверка согласованных методов, включая MATLAB",Results/Common64/Summary.csv
+64 kHz C2Swap,1,conditions,PASS,"Попарная проверка согласованных методов, включая MATLAB",Results/Common64/Summary.csv
+64 kHz C3Swap,1,conditions,PASS,"Попарная проверка согласованных методов, включая MATLAB",Results/Common64/Summary.csv
+Historical replay,120,conditions,PASS,Совпадение рядов между версиями при прежней постановке,Historical-Comparison.csv
+Paired references,5,records,PASS,"Контрольные пары, начальные состояния и связанная схема",Paired-References.csv
