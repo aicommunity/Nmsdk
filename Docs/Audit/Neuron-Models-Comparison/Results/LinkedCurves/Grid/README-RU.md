@@ -42,3 +42,7 @@ export_runs(dest)
 2. Выполнить linked_grid.py .lab/linked-grid1, затем linked_grid.py .lab/mw .lab/N02PairTiming.exe. Проверить [выгрузки Simulink](MatlabRuns.csv) и [повторы ядра](ReferenceRuns.csv).
 3. Последовательно выполнить linked_edges.py .lab/linked-edges1 .lab/N02PairSeed.exe HZ N для частот HZ 32000 и 128000 и повторов N 1 и 2. Затем повторить команду без HZ и N для [проверки расчётов](NativeRuns.csv).
 4. Выполнить linked_filter.py .lab/linked-filter1 и test_linked_grid.py. Для обновления [карты выбора](../../../Model-History/Selection-RU.md) выполнить model_selection.py и test_model_selection.py. Сценарии используют ранее сохранённые результаты основного исследования.
+
+## Прямая связь без подготовки обратного сигнала
+
+При передаче только уровня генератора [непосредственное соединение клеток в UNet](Direct/README-RU.md) выдержало допуски для Six при 512 кГц и Long при 4096 кГц. Для обоих вариантов C++ зарегистрированы все 173 разряда.

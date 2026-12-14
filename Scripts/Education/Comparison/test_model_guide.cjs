@@ -14,7 +14,7 @@ try{
  for(const size of [{width:380,height:780},{width:1250,height:840}]){
  await page.setViewportSize(size);
  const totals=await page.evaluate(()=>{
-  let panels=0,profiles=0,measured=0;
+  let panels=0,profiles=0,measured=0,direct=0;
   for(const btn of document.querySelectorAll('#items button')){
    btn.click();document.querySelector('details').open=true;
    const box=document.querySelector('#detail');
@@ -23,6 +23,12 @@ try{
     measured++;
     if(!box.innerText.includes('от минимальной частоты'))throw Error(btn.innerText);
    }else if(!box.innerText.includes('Частота разрядов'))throw Error(btn.innerText);
+   if(box.querySelector('.direct')){
+    direct++;
+    const panel=box.querySelector('.direct');
+    const rate=btn.innerText.includes('Long')?'4096000':'512000';
+    if(panel.querySelectorAll('a').length!==2||!panel.querySelector('a').href.includes('-'+rate+'/Protocol.json'))throw Error(panel.innerText);
+   }
    if(!box.querySelector('.study'))continue;
    panels++;
    if(!box.querySelector('details').innerText.includes('ZeroInitialChannels')||
@@ -38,9 +44,9 @@ try{
     }
    }
   }
-  return [panels,profiles,measured];
+  return [panels,profiles,measured,direct];
  });
- assert.deepEqual(totals,[36,74,78]);
+ assert.deepEqual(totals,[36,74,78,4]);
  }
  if(process.argv[3]){
   await page.fill('#query','Fig5 CSNM');

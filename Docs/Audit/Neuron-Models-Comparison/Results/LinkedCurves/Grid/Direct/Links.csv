@@ -1,0 +1,14 @@
+﻿pair,Hz,source,target,site,native_synapse
+Long,4096000,PGenerator,LongA,1,NLongA.Dendrite1_3.ExcSynapse1
+Long,4096000,LongB,LongA,2,NLongA.Dendrite1_2.ExcSynapse1
+Long,4096000,LongB,LongA,-4,NLongA.Soma1.InhSynapse1
+Long,4096000,LongA,LongB,3,NLongB.Dendrite1_1.ExcSynapse1
+Long,4096000,LongA,LongB,-4,NLongB.Soma1.InhSynapse1
+Long,512000,PGenerator,LongA,1,NLongA.Dendrite1_3.ExcSynapse1
+Long,512000,LongB,LongA,2,NLongA.Dendrite1_2.ExcSynapse1
+Long,512000,LongB,LongA,-4,NLongA.Soma1.InhSynapse1
+Long,512000,LongA,LongB,3,NLongB.Dendrite1_1.ExcSynapse1
+Long,512000,LongA,LongB,-4,NLongB.Soma1.InhSynapse1
+Six,512000,PGenerator,SixA,2,NSixA.Dendrite1_2.ExcSynapse1
+Six,512000,SixB,SixA,1,NSixA.Dendrite1_3.ExcSynapse1
+Six,512000,SixA,SixB,2,NSixB.Dendrite1_2.ExcSynapse1

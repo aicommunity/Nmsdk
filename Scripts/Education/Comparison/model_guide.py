@@ -125,11 +125,20 @@ def build():
                 '2022':'Серия C2 основана на схеме SLX. Это отдельная проверка от расчёта C3 по тексту статьи.'}
         note=limits[r['publication']]
         if r['group'] in ('Pairs','Y2021T200K2'):
-            note+=' Требуется предварительный расчёт обратной связи. Эталонные ядра связаны вне UNet.'
-        if r['group']=='Pairs':note+=' Передаются моменты переключения внутри шага.'
+            note+=' При 128 кГц учитываются моменты переключения внутри шага. Обратная связь рассчитывается заранее, эталонные ядра связаны вне UNet. Ниже приведён отдельный опыт с прямыми связями.'
         if r['group'] in ('ModGen','ModGenSyn'):note+=' Подпороговый режим. Фронты и ширина входа проверены на сетке 64 кГц.'
         if variant==4:note+=' Активность многосостоянийного сегмента может сохраняться до тормозного импульса.'
         extra={'profiles':compare_profiles(r),'project':project_settings(r)} if r['publication']=='2022' else {}
+        if r['group']=='Pairs':
+            folder='Results/LinkedCurves/Grid/Direct/'
+            candidates=[x for x in source(folder+'Comparison.csv') if x['cell']==r['case']
+                        and x['e']=='7' and x['pass_time']==x['pass_curve']=='True']
+            x=min(candidates,key=lambda v:int(v['Hz']))
+            spec=folder+r['case'][:-1]+'-'+x['Hz']+'/Protocol.json'
+            direct=json.loads((root/spec).read_text())['batches'][0]
+            check(direct['hz']==[int(x['Hz'])] and r['count']==x['count'],x)
+            check(unique([z for z in direct['cases'] if z['id']==r['case']])==c,r)
+            extra['direct']=dict(x,protocol=spec,evidence=folder+'Comparison.csv')
         results.append(dict(r,**extra,component=native,inputs=a['Nsyn'],sites=sites,case_spec=c,
                      conditions={k:v for k,v in b.items() if k not in ('cases','hz','frequency_hz','native')},
                      note=note))
