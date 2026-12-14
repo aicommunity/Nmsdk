@@ -43,6 +43,8 @@ try{
     const rows=box.querySelectorAll('tbody tr');
     if(option.getAttribute('aria-pressed')!=='true'||document.documentElement.scrollWidth>innerWidth||
       rows.length!==(btn.innerText.includes('IaF')?3:4))throw Error(btn.innerText);
+    const width=box.querySelector('.widths');
+    if(!width||!!width.querySelector('a')!==(Number(rows[0].children[1].innerText)>0&&!btn.innerText.includes('IaF')))throw Error(btn.innerText);
     if(btn.innerText.includes('CSNM')){
      const count={C2:1,C2Swap:4,C3Swap:3,C3:11}[option.dataset.profile];
      for(const row of rows)if(Number(row.children[1].innerText)!==count)throw Error(row.innerText);

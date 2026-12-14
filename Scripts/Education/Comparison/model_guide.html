@@ -63,6 +63,15 @@ function profiles(box,r){
    const tr=add(body,"tr");add(tr,"th",y.implementation==="Article"?"NArticleNeuron":y.implementation);
    for(const v of [y.count,y.measured,y.delta])add(tr,"td",num(v))
   }
+  const widths=add(view,"p","","widths");
+  if(!x.width)widths.textContent="В IaF регистрируется момент сброса. Длительность импульса не определена.";
+  else if(!x.width.durations.length)widths.textContent="После воздействия разрядов нет. Длительность импульса не определена.";
+  else{
+   const w=x.width;
+   widths.textContent="Длительность импульсов Simulink в порядке возникновения, мс — "+w.durations.map(num).join(" · ")+". Наибольшая разность длительности между реализациями "+num(w.max_width_ms)+" мс.";
+   add(widths,"br");
+   link(widths,"Начало и окончание каждого импульса","../Results/Table2022/Widths/Signals.csv");
+  }
   const msg=x.curve_pass==="True"?"в допуске":"вне допуска";
   add(view,"p","Максимальная разность потенциалов между реализациями "+num(x.max_curve_au)+" ("+msg+")."+
      (x.max_event_ms===""?"":" Максимальная разность времени разрядов "+num(x.max_event_ms)+" мс."));

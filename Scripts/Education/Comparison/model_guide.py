@@ -49,7 +49,18 @@ def compare_profiles(r):
         resistance=2e7/c['Gain']
         check(all(float(x['Resistance'])==resistance and
                   float(x['inhibition'])==int(c['properties']['UsePresynapticInhibition']) for x in synapses),row)
-        output.append(dict(row,measurements=measures,resistance=resistance))
+        width=None
+        if uid!='IaF':
+            def same(x):
+                return (x['profile'],x['group'],x['case'],x['Hz'])==(key,group,uid,'64000')
+            width=unique([x for x in source('Results/Table2022/Widths/Summary.csv')
+                          if same(x) and x['window']=='response'])
+            check(width['min_count']==width['max_count']==row['matlab_count'],width)
+            pulses=[float(x['width_ms']) for x in source('Results/Table2022/Widths/Signals.csv')
+                    if same(x) and x['window']=='response' and x['model']=='MATLAB']
+            check(len(pulses)==int(row['matlab_count']),width)
+            width=dict(width,durations=pulses)
+        output.append(dict(row,measurements=measures,resistance=resistance,width=width))
     return output
 
 def project_settings(r):
