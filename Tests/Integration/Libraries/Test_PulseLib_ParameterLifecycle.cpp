@@ -1,4 +1,7 @@
 #include <gtest/gtest.h>
+#include <limits>
+#include "../../../Libraries/Nmsdk-PulseLib/Core/AmplitudeNormalization.h"
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NNeuronTrainer.h"
 #include "../Support/ConsoleLikeInit.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseSynapse.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseChannel.h"
@@ -11,6 +14,58 @@
 namespace {
 using namespace RDK;
 using namespace NMSDK;
+
+TEST(AmplitudeNormalization, LegacyBoundaryAndSample22) {
+    using namespace NMSDK::amplitude;
+    constexpr double target=.015781441626411152, low=.01520651025629105, high=.015836372053817271;
+    EXPECT_EQ(Add,Decide(Legacy,0.,target,target,14,false,0.));
+    EXPECT_EQ(Add,Decide(Legacy,0.,target+1.e-7,target,14,true,-.001));
+    EXPECT_EQ(Finish,Decide(NearestAmplitude,1.e-6,target+1.e-7,target,14,true,-.001));
+    EXPECT_EQ(RemoveAndFinish,Decide(NotAboveTarget,1.e-6,target+1.e-7,target,14,true,-.001));
+    EXPECT_EQ(RemoveAndFinish,Decide(Legacy,0.,target+.000005,target,15,true,low-target));
+    EXPECT_EQ(RemoveAndFinish,Decide(Legacy,0.,high,target,15,true,low-target));
+    EXPECT_EQ(Finish,Decide(NearestAmplitude,1e-6,high,target,15,true,low-target));
+    EXPECT_EQ(RemoveAndFinish,Decide(NotAboveTarget,1e-3,high,target,15,true,low-target));
+}
+
+TEST(AmplitudeNormalization, BoundsTiesAndZeroHistory) {
+    using namespace NMSDK::amplitude;
+    EXPECT_FALSE(Crossed(0.,-1.));
+    EXPECT_FALSE(Crossed(-1.,0.));
+    EXPECT_TRUE(Crossed(-1.,1.));
+    EXPECT_TRUE(Crossed(1.,-1.));
+    EXPECT_EQ(Add,Decide(NearestAmplitude,0.,.75,1.,2,false,0.));
+    EXPECT_EQ(Finish,Decide(NearestAmplitude,0.,1.25,1.,3,true,-.25));
+    EXPECT_EQ(RemoveAndFinish,Decide(NearestAmplitude,0.,1.5,1.,3,true,-.25));
+    EXPECT_EQ(Finish,Decide(NotAboveTarget,.25,.75,1.,2,true,-.5));
+    EXPECT_EQ(Finish,Decide(NotAboveTarget,0.,1.25,1.,1,false,0.));
+    EXPECT_EQ(Finish,Decide(NearestAmplitude,0.,1.,1.,1,false,0.));
+    EXPECT_FALSE(ValidTolerance(std::numeric_limits<double>::quiet_NaN()));
+    EXPECT_FALSE(ValidTolerance(std::numeric_limits<double>::infinity()));
+    EXPECT_FALSE(ValidTolerance(-.01));
+    EXPECT_FALSE(ValidMode(-1));
+    EXPECT_FALSE(ValidMode(3));
+}
+
+TEST(AmplitudeNormalization, PublicParameters) {
+    const auto& env=NmsdkTests::InitEngineForPulseLibTests();
+    NNeuronTrainer t;
+    t.SetStorage(env.storage);
+    t.SetEnvironment(env.environment);
+    t.SetLogger(env.environment->GetLogger());
+    ASSERT_TRUE(t.Default());
+    EXPECT_DOUBLE_EQ(1e-6,t.AmplitudeNormalizationTolerance.GetData());
+    EXPECT_EQ(0,t.MaxNormalizationSynapses.GetData());
+    EXPECT_FALSE(t.NormalizationLimited.GetData());
+    for(int mode=0;mode<=2;++mode) {
+        t.AmplitudeNormalizationMode=mode;
+        EXPECT_EQ(mode,t.AmplitudeNormalizationMode.GetData());
+    }
+    t.AmplitudeNormalizationTolerance=.000005;
+    t.MaxNormalizationSynapses=8;
+    EXPECT_EQ(8,t.MaxNormalizationSynapses.GetData());
+    EXPECT_DOUBLE_EQ(.000005,t.AmplitudeNormalizationTolerance.GetData());
+}
 
 class CableSample : public NPulseChannelCable {
 public:
