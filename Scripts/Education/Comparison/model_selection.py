@@ -118,6 +118,13 @@ def generate():
             n,gap=events(r,['matlab_n','native_n','reference_n'])
             path=base
             src=[r]
+            if protocol in ('Experiments/Coupling.json','Experiments/Multistate.json','Experiments/Oscillation.json'):
+                detail='Results/LinkedCurves/Comparison.csv'
+                row=unique([x for x in read(detail[:-4]) if (x['series'],x['group'],x['cell'],int(x['Hz']))==
+                            (series,g,c,hz)])
+                curve=max(float(row[k]) for k in ('MP','MA','PA'))
+                check(row['pass_curve']==str(curve<=.0005) and curve==float(row['maximum_au']),row)
+                lines=str(row['line'])
             if r['publication']=='N01':
                 detail='Results/N01-Nonlinear/Body/Comparison.csv'
                 row=unique([x for x in read(detail[:-4]) if (x['group'],x['cell'],int(x['Hz']),x['signal'])==
@@ -136,7 +143,7 @@ def generate():
         check(gap is None or 0<=gap<=.25,r)
         check(curve is None or 0<=curve<float('inf'),r)
         passed=None if curve is None else curve<=.0005
-        check(passed is not False or (r['publication']=='N01' and gap is not None),r)
+        check(passed is not False or gap is not None,r)
         check((root/protocol).is_file(),protocol)
         result.append([r['publication'],g,c,r['source_model'],r['matlab_cell'],variant,r['reference'],
                        hz,series,protocol,n,gap,curve,path+'.csv',' '.join(str(x['line']) for x in src),r['line'],detail,lines,passed])
