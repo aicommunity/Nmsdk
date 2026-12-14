@@ -78,6 +78,8 @@ def build():
           [list(r.values())[:-1] for r in selected],'stale selection')
     rates=read('Model-History/Frequency')
     detail=read('Model-History/Frequency-Detail')
+    intervals=read('Model-History/Intervals')
+    check(len(intervals)==78,'interval coverage')
     results=[]
     for r,f in zip(selected,rates,strict=True):
         check(all(r[k]==f[k] for k in ('publication','group','case','series','count','max_event_ms','max_curve_au'))
@@ -87,6 +89,11 @@ def build():
         if int(r['count'] or 0)>1:
             check(set(rates_by_model)==({'MATLAB','Article',*r['native'].split()} if r['publication']=='2022'
                   else {'MATLAB','PulseLib','Article'}),r)
+            item=unique([x for x in intervals if (x['group'],x['case'])==(r['group'],r['case'])])
+            check(item['cpp_Hz']==r['Hz'] and item['series']==r['series'] and
+                  int(item['intervals'])==int(r['count'])-1 and
+                  {item['left'],item['right']}<=set(rates_by_model),item)
+            r['interval']=item
             values=list(map(float,rates_by_model.values()))
             check(100*(max(values)/min(values)-1)==float(f['spread_pct']),f)
         else:
@@ -124,7 +131,9 @@ def build():
                 '2015':'Поздняя схема N05 2021 года. Параметры рисунка 10 статьи 2015 года однозначно не установлены.',
                 '2022':'Серия C2 основана на схеме SLX. Это отдельная проверка от расчёта C3 по тексту статьи.'}
         note=limits[r['publication']]
-        if r['group'] in ('Pairs','Y2021T200K2'):
+        if r['group']=='Y2021T200K2':
+            note+=' В опыте длительностью 14,5 с при 32 кГц согласованы оба фронта возвратного сигнала. В эталоне связаны два ядра Article2022 вне UNet. Отдельный опыт с прямой связью в UNet приведён ниже.'
+        if r['group']=='Pairs':
             note+=' При 128 кГц учитываются моменты переключения внутри шага. Обратная связь рассчитывается заранее, эталонные ядра связаны вне UNet. Ниже приведён отдельный опыт с прямыми связями.'
         if r['group'] in ('ModGen','ModGenSyn'):note+=' Подпороговый режим. Фронты и ширина входа проверены на сетке 64 кГц.'
         if variant==4:note+=' Активность многосостоянийного сегмента может сохраняться до тормозного импульса.'
@@ -139,6 +148,17 @@ def build():
             check(direct['hz']==[int(x['Hz'])] and r['count']==x['count'],x)
             check(unique([z for z in direct['cases'] if z['id']==r['case']])==c,r)
             extra['direct']=dict(x,protocol=spec,evidence=folder+'Comparison.csv')
+        if r['group']=='Y2021T200K2':
+            path='Results/N05-Saved/Grid/Return/Comparison.csv'
+            cells=[x for x in source(path) if x['cell']==r['case'] and x['Hz']=='256000']
+            one,two=([x for x in cells if x['coefficient']==k] for k in ('1','2'))
+            check(len(one)==len(two)==3 and all(x['pass_edges']=='True' for x in one),cells)
+            counts={x[side]:x['starts_'+side] for x in two for side in ('left','right')}
+            check(len(counts)==3 and all(x[('starts_'+side)]==counts[x[side]]
+                  for x in two for side in ('left','right')),two)
+            number,={x['starts_'+side] for x in one for side in ('left','right')}
+            extra['feedback']=dict(evidence=path,count=number,counts=counts,
+                worst=max(float(x[k]) for x in one for k in ('max_start_ms','max_end_ms')))
         results.append(dict(r,**extra,component=native,inputs=a['Nsyn'],sites=sites,case_spec=c,
                      conditions={k:v for k,v in b.items() if k not in ('cases','hz','frequency_hz','native')},
                      note=note))

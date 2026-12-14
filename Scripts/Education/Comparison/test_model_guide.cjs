@@ -21,8 +21,13 @@ try{
    if(document.documentElement.scrollWidth>innerWidth||!box.innerText.includes(btn.textContent.split(' · ')[0])) throw Error(btn.innerText);
    if(box.innerText.includes('Средняя частота разрядов, Гц')){
     measured++;
+    if(!box.innerText.includes('Межимпульсные интервалы'))throw Error(btn.innerText);
     if(!box.innerText.includes('от минимальной частоты'))throw Error(btn.innerText);
    }else if(!box.innerText.includes('Частота разрядов'))throw Error(btn.innerText);
+   if(btn.innerText.includes('Y2021T200K2')){
+    const panel=box.querySelector('.feedback');
+    if(!panel||!panel.innerText.includes('K = 2')||box.innerText.includes('128 кГц'))throw Error(btn.innerText);
+   }
    if(box.querySelector('.direct')){
     direct++;
     const panel=box.querySelector('.direct');

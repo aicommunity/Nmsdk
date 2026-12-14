@@ -105,10 +105,20 @@ function show(r){
   const rates=Object.entries(r.frequencies).map(([k,v])=>(k==="Article"?"Эталон":k)+" "+Number(v).toLocaleString("ru-RU",{maximumSignificantDigits:10})).join(" · ");
   field("Средняя частота разрядов, Гц",rates);
   field("Разброс частот",num(r.spread_pct)+" % от минимальной частоты");
+  const h=r.interval;
+  const label=k=>k==="Article"?"Эталон":k;
+  field("Межимпульсные интервалы","Сопоставлено "+h.intervals+". Наибольшая разность "+num(h.max_abs_ms)+" мс между импульсами № "+h.index+" и № "+(Number(h.index)+1)+". "+label(h.left)+" "+num(h.left_ms)+" мс, "+label(h.right)+" "+num(h.right_ms)+" мс.");
  }else{
   field("Частота разрядов",r.count===""?"Без оценки":r.count==="0"?"Разрядов нет":"Один разряд. Нет межимпульсного интервала");
  }
  if(Number(r.inputs)!==c.Nsyn)add(box,"p","В шаблоне Nsyn = "+c.Nsyn+". В эталоне учтены все подключённые входы.");
+ if(r.feedback){
+  const x=r.feedback, panel=add(box,"div","","feedback");
+  add(panel,"h3","Прямая связь в UNet за первую секунду");
+  add(panel,"p","В копии N05Profile при 256 кГц изменяли коэффициент торможения возвратного синапса K. При K = 1 все три реализации дали одинаковое число импульсов ("+x.count+"). Максимальное расхождение по началу и окончанию импульса составило "+num(x.worst)+" мс.");
+  add(panel,"p","При исходном K = 2 число импульсов различается. MATLAB "+x.counts.MATLAB+", PulseLib "+x.counts.PulseLib+", NArticleNeuron "+x.counts.NArticleNeuron+".");
+  link(panel,"Сравнение обоих режимов","../"+x.evidence);
+ }
  if(r.direct){
   const x=r.direct;
   const panel=add(box,"div","","direct");
