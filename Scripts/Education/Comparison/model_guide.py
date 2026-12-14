@@ -76,8 +76,22 @@ def build():
     selected=read('Model-History/Selection')
     check([[str(v) if v is not None else '' for v in x] for x in generate()]==
           [list(r.values())[:-1] for r in selected],'stale selection')
+    rates=read('Model-History/Frequency')
+    detail=read('Model-History/Frequency-Detail')
     results=[]
-    for r in selected:
+    for r,f in zip(selected,rates,strict=True):
+        check(all(r[k]==f[k] for k in ('publication','group','case','series','count','max_event_ms','max_curve_au'))
+              and r['Hz']==f['cpp_Hz'],f)
+        rates_by_model={v['implementation']:v['frequency_Hz'] for v in detail
+                        if (v['group'],v['case'])==(r['group'],r['case']) and v['frequency_Hz']}
+        if int(r['count'] or 0)>1:
+            check(set(rates_by_model)==({'MATLAB','Article',*r['native'].split()} if r['publication']=='2022'
+                  else {'MATLAB','PulseLib','Article'}),r)
+            values=list(map(float,rates_by_model.values()))
+            check(100*(max(values)/min(values)-1)==float(f['spread_pct']),f)
+        else:
+            check(not rates_by_model and not f['spread_pct'],r)
+        r.update(frequencies=rates_by_model,spread_pct=f['spread_pct'])
         a=anchors[int(r['anchor'])-2]
         check(all(a[k]==r[k] for k in ('publication','group','case')),r)
         for path,nums in [('evidence','rows'),('curve_table','curve_rows')]:

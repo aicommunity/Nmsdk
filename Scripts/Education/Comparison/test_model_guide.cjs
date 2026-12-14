@@ -14,11 +14,15 @@ try{
  for(const size of [{width:380,height:780},{width:1250,height:840}]){
  await page.setViewportSize(size);
  const totals=await page.evaluate(()=>{
-  let panels=0,profiles=0;
+  let panels=0,profiles=0,measured=0;
   for(const btn of document.querySelectorAll('#items button')){
    btn.click();document.querySelector('details').open=true;
    const box=document.querySelector('#detail');
    if(document.documentElement.scrollWidth>innerWidth||!box.innerText.includes(btn.textContent.split(' · ')[0])) throw Error(btn.innerText);
+   if(box.innerText.includes('Средняя частота разрядов, Гц')){
+    measured++;
+    if(!box.innerText.includes('от минимальной частоты'))throw Error(btn.innerText);
+   }else if(!box.innerText.includes('Частота разрядов'))throw Error(btn.innerText);
    if(!box.querySelector('.study'))continue;
    panels++;
    if(!box.querySelector('details').innerText.includes('ZeroInitialChannels')||
@@ -34,9 +38,9 @@ try{
     }
    }
   }
-  return [panels,profiles];
+  return [panels,profiles,measured];
  });
- assert.deepEqual(totals,[36,74]);
+ assert.deepEqual(totals,[36,74,78]);
  }
  if(process.argv[3]){
   await page.fill('#query','Fig5 CSNM');

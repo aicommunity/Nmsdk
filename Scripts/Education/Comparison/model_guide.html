@@ -101,6 +101,13 @@ function show(r){
  if(r.sites.length)field("Участки входа",r.sites.join(", "));
  field("Параметры","Mode = "+c.Mode+", Gain = "+num(c.Gain)+(c.properties.ModelVariant==null?"":", ModelVariant = "+c.properties.ModelVariant));
  field("Число импульсов",r.count===""?"Без оценки":r.count);
+ if(r.spread_pct!==""){
+  const rates=Object.entries(r.frequencies).map(([k,v])=>(k==="Article"?"Эталон":k)+" "+Number(v).toLocaleString("ru-RU",{maximumSignificantDigits:10})).join(" · ");
+  field("Средняя частота разрядов, Гц",rates);
+  field("Разброс частот",num(r.spread_pct)+" % от минимальной частоты");
+ }else{
+  field("Частота разрядов",r.count===""?"Без оценки":r.count==="0"?"Разрядов нет":"Один разряд. Нет межимпульсного интервала");
+ }
  if(Number(r.inputs)!==c.Nsyn)add(box,"p","В шаблоне Nsyn = "+c.Nsyn+". В эталоне учтены все подключённые входы.");
  if(r.profiles){
   profiles(box,r);
