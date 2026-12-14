@@ -1,0 +1,271 @@
+{
+  "M40_Main_GiB": {
+    "disk": 160,
+    "memory": 40
+  },
+  "auxiliary_status": [
+    {
+      "job": "compressed-primary-gates-20261212-a1",
+      "progress.json": {
+        "current_ordinal": 98,
+        "current_test_id": "NativeCompositeService/BranchLastCompositeSinkThrowCannotPublishExact",
+        "passed": 97,
+        "stage": "isolated_Native_gates",
+        "total": 220
+      },
+      "status": {
+        "ActiveState": "active",
+        "InvocationID": "32329ba12c86495ab497a2f9f32b6e95",
+        "LoadState": "loaded",
+        "MainPID": "2757356"
+      }
+    },
+    {
+      "job": "compressed-primary-build-queue-20261212-a2",
+      "progress.json": {
+        "previous_job": "compressed-primary-gates-20261212-a1",
+        "stage": "waiting_for_closed_initial220"
+      },
+      "status": {
+        "ActiveState": "active",
+        "InvocationID": "9e0f1e768cb1421d8e8b55864aeb31ee",
+        "LoadState": "loaded",
+        "MainPID": "2884907"
+      }
+    },
+    {
+      "job": "compressed-primary-sdk-20261212-a2",
+      "status": {
+        "ActiveState": "inactive",
+        "InvocationID": "",
+        "LoadState": "not-found",
+        "MainPID": "0"
+      }
+    },
+    {
+      "job": "compressed-primary-581-batch1-20261212-a1",
+      "progress.json": {
+        "dependency": "compressed-primary-build-queue-20261212-a2",
+        "stage": "waiting_for_closed_dependency"
+      },
+      "status": {
+        "ActiveState": "active",
+        "InvocationID": "4ada390c10ca4db38b0164875028ef16",
+        "LoadState": "loaded",
+        "MainPID": "2937868"
+      }
+    },
+    {
+      "job": "compressed-primary-581-batch2-20261212-a1",
+      "progress.json": {
+        "dependency": "compressed-primary-build-queue-20261212-a2",
+        "stage": "waiting_for_closed_dependency"
+      },
+      "status": {
+        "ActiveState": "active",
+        "InvocationID": "90b8bf6ae65a4372804468bcd555e86f",
+        "LoadState": "loaded",
+        "MainPID": "2937878"
+      }
+    },
+    {
+      "job": "compressed-primary-581-batch3-20261212-a1",
+      "progress.json": {
+        "dependency": "compressed-primary-build-queue-20261212-a2",
+        "stage": "waiting_for_closed_dependency"
+      },
+      "status": {
+        "ActiveState": "active",
+        "InvocationID": "b5b18379cfc34c33b032508ac7b7d892",
+        "LoadState": "loaded",
+        "MainPID": "2937890"
+      }
+    }
+  ],
+  "capacity_changes_this_inspection": 0,
+  "evidence": {
+    "CompressedPrimary581Batches-20261212-a1.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 3174,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/b8/b874d87400e79cb9ad05636cdc84ee28ef306ac8572b7dfbce62e261c1222aa0",
+      "schema_version": 3,
+      "sha256": "b874d87400e79cb9ad05636cdc84ee28ef306ac8572b7dfbce62e261c1222aa0",
+      "study_id": "dendr-timelearner2"
+    },
+    "CompressedPrimaryBuildQueue-20261212-a2.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1461,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/1e/1ee1dc4aaf5e677e3058305e2dfb8ae90daa2f43df30d0b218bef425c19cf8f6",
+      "schema_version": 3,
+      "sha256": "1ee1dc4aaf5e677e3058305e2dfb8ae90daa2f43df30d0b218bef425c19cf8f6",
+      "study_id": "dendr-timelearner2"
+    },
+    "auxiliary-status": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1761,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/48/48375dcd10518814161391a4d13d223575772678c55af306eab9805662d3fd8e",
+      "schema_version": 3,
+      "sha256": "48375dcd10518814161391a4d13d223575772678c55af306eab9805662d3fd8e",
+      "study_id": "dendr-timelearner2"
+    },
+    "fleet": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 7053,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/89/89d0bb35053125cf4c58da97eefd15bf52998919ff93f3ae5dd23bcce1352b97",
+      "schema_version": 3,
+      "sha256": "89d0bb35053125cf4c58da97eefd15bf52998919ff93f3ae5dd23bcce1352b97",
+      "study_id": "dendr-timelearner2"
+    },
+    "inspection": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 5109,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/0e/0e638944b0cb37f44987e835fe5346f0133287fe88af6dcb60d62bfd376ad02f",
+      "schema_version": 3,
+      "sha256": "0e638944b0cb37f44987e835fe5346f0133287fe88af6dcb60d62bfd376ad02f",
+      "study_id": "dendr-timelearner2"
+    },
+    "inspection-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2801,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/90/9026f80ef8c768fc499be0c2f6efabfdab90b7fd7538d7cfcb126650715f7160",
+      "schema_version": 3,
+      "sha256": "9026f80ef8c768fc499be0c2f6efabfdab90b7fd7538d7cfcb126650715f7160",
+      "study_id": "dendr-timelearner2"
+    },
+    "retention-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 10435,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/2f/2fc495316974ee07e0ee72c9bc9c19905bacf568b81a14437d4a1fe92bf1b646",
+      "schema_version": 3,
+      "sha256": "2fc495316974ee07e0ee72c9bc9c19905bacf568b81a14437d4a1fe92bf1b646",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "existing_jobs_restarted": 0,
+  "goal_complete": false,
+  "inspection_UTC": "2026-12-11T23:04:27.541650+00:00",
+  "kind": "dendr_timelearner2_parallel_resource_recheck",
+  "manager_source_files_verified": 1291,
+  "new_runtime_admitted": false,
+  "rows": [
+    {
+      "Main_available": {
+        "disk_bytes": 0,
+        "memory_bytes": 0,
+        "slots": 1
+      },
+      "OS_available_memory_bytes": 27738140672,
+      "cpu_busy_percent": 21.25307125307125,
+      "held": [
+        {
+          "demands": {
+            "disk_bytes": 85899345920,
+            "memory_bytes": 25769803776,
+            "slots": 1
+          },
+          "job_id": "dtl2-train-dtl2_branch_span480_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-elder",
+          "owner_status": "identity_live"
+        }
+      ],
+      "host": "Elder",
+      "logical_cpus": 8,
+      "native_processes": 1,
+      "physical_memory_bytes": 33520996352,
+      "primary_available": {
+        "disk_bytes": 0
+      }
+    },
+    {
+      "Main_available": {
+        "disk_bytes": 42949672960,
+        "memory_bytes": 0,
+        "slots": 0
+      },
+      "OS_available_memory_bytes": 42696777728,
+      "cpu_busy_percent": 22.730989370400653,
+      "held": [
+        {
+          "demands": {
+            "disk_bytes": 103079215104,
+            "memory_bytes": 25769803776,
+            "slots": 1
+          },
+          "job_id": "dtl2-train-dtl2_branch_span480_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-m40",
+          "owner_status": "identity_live"
+        },
+        {
+          "demands": {
+            "disk_bytes": 25769803776,
+            "memory_bytes": 17179869184,
+            "slots": 1
+          },
+          "job_id": "dtl2-compressed-primary-gates-20261212-a1",
+          "owner_status": "identity_live"
+        }
+      ],
+      "host": "M40",
+      "logical_cpus": 12,
+      "native_processes": 2,
+      "physical_memory_bytes": 50436325376,
+      "primary_available": {
+        "disk_bytes": 0
+      }
+    },
+    {
+      "Main_available": {
+        "disk_bytes": 0,
+        "memory_bytes": 0,
+        "slots": 1
+      },
+      "OS_available_memory_bytes": 34530238464,
+      "cpu_busy_percent": 14.021927293710329,
+      "held": [
+        {
+          "demands": {
+            "disk_bytes": 103079215104,
+            "memory_bytes": 25769803776,
+            "slots": 1
+          },
+          "job_id": "dtl2-train-dtl2_branch_span480_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+          "owner_status": "identity_live"
+        }
+      ],
+      "host": "Jump12",
+      "logical_cpus": 32,
+      "native_processes": 1,
+      "physical_memory_bytes": 67253485568,
+      "primary_available": {
+        "disk_bytes": 1073741824
+      }
+    },
+    {
+      "Main_available": {
+        "disk_bytes": 25769803776,
+        "memory_bytes": 17179869184,
+        "slots": 2
+      },
+      "OS_available_memory_bytes": 11383799808,
+      "cpu_busy_percent": 35.98014888337469,
+      "held": [],
+      "host": "Worker4",
+      "logical_cpus": 4,
+      "native_processes": 0,
+      "physical_memory_bytes": 33551585280,
+      "primary_available": {
+        "disk_bytes": 42278584320
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "slots_per_host": 2,
+  "source_manifest_sha256": "55d656042c0a86c9edea906233c3487ea39aa51fd40ac17d88bc4d40223a8e46",
+  "technical_retry_slots_consumed": 0
+}

@@ -1,0 +1,1403 @@
+{
+  "topology": "classic",
+  "sources": {
+    "ShortClassicF-20261212-a1.json": "20c1d20b8219ddc459813e27baa632ec8727aba928bda12e7088bf7a5160343f",
+    "ShortClassicFTrajectory-20261212-a1.json": "ec4c69967b0047721c8a527c04b087596b5450c0cfbc81f920bfc91279afe431",
+    "ShortClassicF1-20261212-a1.json": "53c1ed6975a85ea941a480c38a82826ea8a4c0fdf024702388f0d4db9267a627",
+    "ShortClassicF1Trajectory-20261212-a1.json": "d09e15a3d06de4f0d67fdc49e3cea16a077a77a9615a695191d1df0ae1d0110d",
+    "ShortClassicF5-20261212-a1.json": "af856a67bbbc52dd83c1765160f772f93caa222a13e0c8145494bea60f3af456",
+    "ShortClassicF5Trajectory-20261212-a1.json": "b7c50e54c1201ad9160965c264ff2cbb47a733cfc004b5286bbb0d70375c19dd"
+  },
+  "variants": {
+    "F": {
+      "job": "short20k-search-classic-f-20261212-a1",
+      "initial": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "restored": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "groups": [
+        {
+          "stage": "reference",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 2,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 3,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": false,
+          "measured": false,
+          "windows": 4,
+          "frames": 114555,
+          "geometry": null,
+          "evidence": "insufficient_evidence"
+        }
+      ],
+      "train_windows": 82,
+      "fresh_windows": 60,
+      "scores": {
+        "passes": [
+          {
+            "pass_number": 1,
+            "paths": [
+              {
+                "path": 1,
+                "reference": 0.05766583242236101,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -24.99999999999858,
+                  -24.99999999999858
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 2,
+                "reference": 0.058961337829749105,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -21.049999999998903,
+                  -21.049999999998903
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 3,
+                "reference": 0.057678683884599735,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -12.499999999995737,
+                  -12.499999999995737
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 4,
+                "reference": 0.05766604126102959,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  0.0,
+                  0.0
+                ],
+                "timing_ok": true
+              }
+            ],
+            "criteria": {
+              "F": false,
+              "F1": false,
+              "F5": false
+            }
+          },
+          {
+            "pass_number": 2,
+            "paths": [
+              {
+                "path": 1,
+                "reference": 0.05766583242236101,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -25.000000000005684,
+                  -25.000000000005684
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 2,
+                "reference": 0.058961337829749105,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -21.050000000002456,
+                  -21.050000000002456
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 3,
+                "reference": 0.057678683884599735,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -12.500000000009948,
+                  -12.500000000009948
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 4,
+                "reference": 0.05766604126102959,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  0.0,
+                  0.0
+                ],
+                "timing_ok": true
+              }
+            ],
+            "criteria": {
+              "F": false,
+              "F1": false,
+              "F5": false
+            }
+          }
+        ],
+        "joint": {
+          "F": false,
+          "F1": false,
+          "F5": false
+        },
+        "sync_seconds": 0.0001
+      },
+      "stop": "native_training_time_budget_exhausted",
+      "measured": [
+        {
+          "action": {
+            "path": 1,
+            "epoch": 0,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.02499999999999858,
+            "high": -0.02499999999999858,
+            "amplitude": 0,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": true,
+            "F1": true,
+            "F5": true
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 1,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 1,
+                "resistance": 8600000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "13a201ff68a1e2ed4b9b6f5f9e3f2acf1d35bb69f3c86a237bf8cdeab8c11ceb",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.025149999999996453,
+            "high": -0.025149999999996453,
+            "amplitude": 0.33080454908713386,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 2,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 2,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "0a89922b41f0ccec7c8caaad989e1756235e7f3c5a5c7d3cfe27b94de7f46232",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.024799999999999045,
+            "high": -0.024799999999999045,
+            "amplitude": -0.003471484165414318,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 3,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 3,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "93a5d91066cf5c67d66b7d42366ddae7852a440a2f84d75afcd1891243b6d6e7",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.024599999999992406,
+            "high": -0.024599999999992406,
+            "amplitude": -0.006185631564679661,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        }
+      ],
+      "selected_ordinal": 1
+    },
+    "F1": {
+      "job": "short20k-search-classic-f1-20261212-a1",
+      "initial": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "restored": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "groups": [
+        {
+          "stage": "reference",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 2,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 3,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": false,
+          "measured": false,
+          "windows": 4,
+          "frames": 118330,
+          "geometry": null,
+          "evidence": "insufficient_evidence"
+        }
+      ],
+      "train_windows": 82,
+      "fresh_windows": 60,
+      "scores": {
+        "passes": [
+          {
+            "pass_number": 1,
+            "paths": [
+              {
+                "path": 1,
+                "reference": 0.05766583242236101,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -24.99999999999858,
+                  -24.99999999999858
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 2,
+                "reference": 0.058961337829749105,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -21.049999999998903,
+                  -21.049999999998903
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 3,
+                "reference": 0.057678683884599735,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -12.499999999995737,
+                  -12.499999999995737
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 4,
+                "reference": 0.05766604126102959,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  0.0,
+                  0.0
+                ],
+                "timing_ok": true
+              }
+            ],
+            "criteria": {
+              "F": false,
+              "F1": false,
+              "F5": false
+            }
+          },
+          {
+            "pass_number": 2,
+            "paths": [
+              {
+                "path": 1,
+                "reference": 0.05766583242236101,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -25.000000000005684,
+                  -25.000000000005684
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 2,
+                "reference": 0.058961337829749105,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -21.050000000002456,
+                  -21.050000000002456
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 3,
+                "reference": 0.057678683884599735,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -12.500000000009948,
+                  -12.500000000009948
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 4,
+                "reference": 0.05766604126102959,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  0.0,
+                  0.0
+                ],
+                "timing_ok": true
+              }
+            ],
+            "criteria": {
+              "F": false,
+              "F1": false,
+              "F5": false
+            }
+          }
+        ],
+        "joint": {
+          "F": false,
+          "F1": false,
+          "F5": false
+        },
+        "sync_seconds": 0.0001
+      },
+      "stop": "native_training_time_budget_exhausted",
+      "measured": [
+        {
+          "action": {
+            "path": 1,
+            "epoch": 0,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.02499999999999858,
+            "high": -0.02499999999999858,
+            "amplitude": 0,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": true,
+            "F1": true,
+            "F5": true
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 1,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 1,
+                "resistance": 8600000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "13a201ff68a1e2ed4b9b6f5f9e3f2acf1d35bb69f3c86a237bf8cdeab8c11ceb",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.025149999999996453,
+            "high": -0.025149999999996453,
+            "amplitude": 0.33080454908713386,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 2,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 2,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "0a89922b41f0ccec7c8caaad989e1756235e7f3c5a5c7d3cfe27b94de7f46232",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.024799999999999045,
+            "high": -0.024799999999999045,
+            "amplitude": -0.003471484165414318,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 3,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 3,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "93a5d91066cf5c67d66b7d42366ddae7852a440a2f84d75afcd1891243b6d6e7",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.024599999999992406,
+            "high": -0.024599999999992406,
+            "amplitude": -0.006185631564679661,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        }
+      ],
+      "selected_ordinal": 1
+    },
+    "F5": {
+      "job": "short20k-search-classic-f5-20261212-a1",
+      "initial": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "restored": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "groups": [
+        {
+          "stage": "reference",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 2,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 3,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "reference",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 4,
+          "consumed": true,
+          "measured": true,
+          "windows": 6,
+          "frames": 180006,
+          "geometry": "valid",
+          "evidence": null
+        },
+        {
+          "stage": "search",
+          "path": 1,
+          "consumed": false,
+          "measured": false,
+          "windows": 4,
+          "frames": 116817,
+          "geometry": null,
+          "evidence": "insufficient_evidence"
+        }
+      ],
+      "train_windows": 82,
+      "fresh_windows": 60,
+      "scores": {
+        "passes": [
+          {
+            "pass_number": 1,
+            "paths": [
+              {
+                "path": 1,
+                "reference": 0.05766583242236101,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -24.99999999999858,
+                  -24.99999999999858
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 2,
+                "reference": 0.058961337829749105,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -21.049999999998903,
+                  -21.049999999998903
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 3,
+                "reference": 0.057678683884599735,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -12.499999999995737,
+                  -12.499999999995737
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 4,
+                "reference": 0.05766604126102959,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  0.0,
+                  0.0
+                ],
+                "timing_ok": true
+              }
+            ],
+            "criteria": {
+              "F": false,
+              "F1": false,
+              "F5": false
+            }
+          },
+          {
+            "pass_number": 2,
+            "paths": [
+              {
+                "path": 1,
+                "reference": 0.05766583242236101,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -25.000000000005684,
+                  -25.000000000005684
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 2,
+                "reference": 0.058961337829749105,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -21.050000000002456,
+                  -21.050000000002456
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 3,
+                "reference": 0.057678683884599735,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  -12.500000000009948,
+                  -12.500000000009948
+                ],
+                "timing_ok": false
+              },
+              {
+                "path": 4,
+                "reference": 0.05766604126102959,
+                "amplitude_error": 0.0,
+                "percent": 0.0,
+                "timing_ms": [
+                  0.0,
+                  0.0
+                ],
+                "timing_ok": true
+              }
+            ],
+            "criteria": {
+              "F": false,
+              "F1": false,
+              "F5": false
+            }
+          }
+        ],
+        "joint": {
+          "F": false,
+          "F1": false,
+          "F5": false
+        },
+        "sync_seconds": 0.0001
+      },
+      "stop": "native_training_time_budget_exhausted",
+      "measured": [
+        {
+          "action": {
+            "path": 1,
+            "epoch": 0,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.02499999999999858,
+            "high": -0.02499999999999858,
+            "amplitude": 0,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": true,
+            "F1": true,
+            "F5": true
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 1,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 1,
+                "resistance": 8600000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "13a201ff68a1e2ed4b9b6f5f9e3f2acf1d35bb69f3c86a237bf8cdeab8c11ceb",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.025149999999996453,
+            "high": -0.025149999999996453,
+            "amplitude": 0.33080454908713386,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 2,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 2,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "0a89922b41f0ccec7c8caaad989e1756235e7f3c5a5c7d3cfe27b94de7f46232",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.024799999999999045,
+            "high": -0.024799999999999045,
+            "amplitude": -0.003471484165414318,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        },
+        {
+          "action": {
+            "path": 1,
+            "epoch": 3,
+            "purpose": "exploration",
+            "parameters": [
+              {
+                "length": 3,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              },
+              {
+                "length": 1,
+                "resistance": 86000000,
+                "synapses": 1
+              }
+            ],
+            "revision": "93a5d91066cf5c67d66b7d42366ddae7852a440a2f84d75afcd1891243b6d6e7",
+            "capacitance": null
+          },
+          "measurement": {
+            "low": -0.024599999999992406,
+            "high": -0.024599999999992406,
+            "amplitude": -0.006185631564679661,
+            "reference": 0.05766583242236101
+          },
+          "amplitude_pass": {
+            "F": false,
+            "F1": false,
+            "F5": false
+          },
+          "timing_pass": false
+        }
+      ],
+      "selected_ordinal": 1
+    }
+  },
+  "comparisons": {
+    "F_F1": {
+      "group_prefix": {
+        "equal_count": 13,
+        "first_difference": 14,
+        "shorter_exhausted": false
+      },
+      "candidate_action_prefix": {
+        "equal_count": 4,
+        "first_difference": null,
+        "shorter_exhausted": false
+      },
+      "candidate_and_residual_prefix": {
+        "equal_count": 4,
+        "first_difference": null,
+        "shorter_exhausted": false
+      },
+      "same_final_revision": true,
+      "both_fresh_passes_equal": true
+    },
+    "F_F5": {
+      "group_prefix": {
+        "equal_count": 13,
+        "first_difference": 14,
+        "shorter_exhausted": false
+      },
+      "candidate_action_prefix": {
+        "equal_count": 4,
+        "first_difference": null,
+        "shorter_exhausted": false
+      },
+      "candidate_and_residual_prefix": {
+        "equal_count": 4,
+        "first_difference": null,
+        "shorter_exhausted": false
+      },
+      "same_final_revision": true,
+      "both_fresh_passes_equal": true
+    },
+    "F1_F5": {
+      "group_prefix": {
+        "equal_count": 13,
+        "first_difference": 14,
+        "shorter_exhausted": false
+      },
+      "candidate_action_prefix": {
+        "equal_count": 4,
+        "first_difference": null,
+        "shorter_exhausted": false
+      },
+      "candidate_and_residual_prefix": {
+        "equal_count": 4,
+        "first_difference": null,
+        "shorter_exhausted": false
+      },
+      "same_final_revision": true,
+      "both_fresh_passes_equal": true
+    }
+  },
+  "missing": [],
+  "controller_replayed": false
+}

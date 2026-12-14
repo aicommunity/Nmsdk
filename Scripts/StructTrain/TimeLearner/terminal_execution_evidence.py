@@ -10,7 +10,7 @@ from .composite_configuration import METHOD
 from .composite_primary import filesystem_primary_resolver, primary_path
 from .composite_source_evidence import keys
 from .model_identity import canonical_model_sha256 as digest
-from .native_evidence import count, load, require
+from .native_evidence import count, load, parse_json_bytes, require
 from .response_domain_evidence import _same
 from .terminal_configuration import split_terminal_configuration
 
@@ -73,7 +73,10 @@ def audit_terminal_execution(execution, directory, names, *, mode, job, package=
     resolver = filesystem_primary_resolver(directory); data = resolver(name)
     require(len(data) == count(descriptor['bytes']) and hashlib.sha256(data).hexdigest() == descriptor['sha256'],
             'terminal_execution_archive_bytes_changed')
-    _same(load(Path(directory)/name), archive)
+    # The complete archive bytes have just been read and checked against the
+    # signed terminal descriptor. Reuse them rather than re-reading a logical
+    # member through the generic 16 MiB metadata reader.
+    _same(parse_json_bytes(data), archive)
     for index, group in enumerate(archive['records'], 1):
         sidecar = f'composite-measurements/group-{index:06d}.json'
         require(sidecar in names, 'terminal_execution_group_sidecar_missing')

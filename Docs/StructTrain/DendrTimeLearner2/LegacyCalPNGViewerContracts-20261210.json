@@ -1,0 +1,77 @@
+{
+  "all_passed": true,
+  "kind": "dendr_timelearner2_exact_legacy_PNG_viewer_contracts",
+  "legacy_publication": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 3347,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/c2/c2dc295f6f262efafa7af7268b0ed1e2aa243f1a7446b54973c91631ce790958",
+    "schema_version": 3,
+    "sha256": "c2dc295f6f262efafa7af7268b0ed1e2aa243f1a7446b54973c91631ce790958",
+    "study_id": "dendr-timelearner2"
+  },
+  "modern_publication": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 3453,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/82/82d0cb6cc05bf55a549aa5835193f0e8b79e0ff359a327c0bd40bb8741f24151",
+    "schema_version": 3,
+    "sha256": "82d0cb6cc05bf55a549aa5835193f0e8b79e0ff359a327c0bd40bb8741f24151",
+    "study_id": "dendr-timelearner2"
+  },
+  "native_model_calls": 0,
+  "negative_cases": [
+    {
+      "name": "foreign_legacy_hash",
+      "rejected": true
+    },
+    {
+      "name": "changed_legacy_length",
+      "rejected": true
+    },
+    {
+      "name": "foreign_study",
+      "rejected": true
+    },
+    {
+      "name": "unknown_kind",
+      "rejected": true
+    },
+    {
+      "name": "unfinished_source",
+      "rejected": true
+    },
+    {
+      "name": "invalid_source",
+      "rejected": true
+    },
+    {
+      "name": "incomplete_observations",
+      "rejected": true
+    },
+    {
+      "name": "incomplete_renderers",
+      "rejected": true
+    },
+    {
+      "name": "model_call_present",
+      "rejected": true
+    },
+    {
+      "name": "different_source",
+      "rejected": true
+    },
+    {
+      "name": "foreign_request_source",
+      "rejected": true
+    },
+    {
+      "name": "other_untyped_publication",
+      "rejected": true
+    }
+  ],
+  "positive_cases": 2,
+  "schema_version": 1,
+  "scientific_observations_decoded": 0,
+  "scope": "Actual compact archived publication metadata; no native run, plot render or source observation decode"
+}

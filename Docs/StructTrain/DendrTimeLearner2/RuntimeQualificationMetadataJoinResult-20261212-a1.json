@@ -1,0 +1,86 @@
+{
+  "Native_calls": 0,
+  "candidate_profile_admitted": false,
+  "complete581_qualified": false,
+  "errors": 0,
+  "evidence": {
+    "log": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2210,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/ad/ad223735d2f00ffc3b5282068a722907584228bb4e38d816095eb78399087e45",
+      "schema_version": 3,
+      "sha256": "ad223735d2f00ffc3b5282068a722907584228bb4e38d816095eb78399087e45",
+      "study_id": "dendr-timelearner2"
+    },
+    "module": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 10336,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/09/09f363124dc6c0968c14fc4106df816a1baa9f3a59fd1784919d3d3c274964d7",
+      "schema_version": 3,
+      "sha256": "09f363124dc6c0968c14fc4106df816a1baa9f3a59fd1784919d3d3c274964d7",
+      "study_id": "dendr-timelearner2"
+    },
+    "protocol": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 5157,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/13/13febcb7e3648d2ca3ba19a21014f8287b68cad87ad5871bc7312df320e71a13",
+      "schema_version": 3,
+      "sha256": "13febcb7e3648d2ca3ba19a21014f8287b68cad87ad5871bc7312df320e71a13",
+      "study_id": "dendr-timelearner2"
+    },
+    "result": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 2188,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e5/e5af1bf942947d35e61493b9a966d1208354071c53fa66385f27054a6ebb7aa1",
+      "schema_version": 3,
+      "sha256": "e5af1bf942947d35e61493b9a966d1208354071c53fa66385f27054a6ebb7aa1",
+      "study_id": "dendr-timelearner2"
+    },
+    "tests": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 8472,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a5/a51c688b68fa0fd9cfdc7275578c71e1145d61c27864eabe4b04557fa0e7ed7f",
+      "schema_version": 3,
+      "sha256": "a51c688b68fa0fd9cfdc7275578c71e1145d61c27864eabe4b04557fa0e7ed7f",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "execution_host": "10.245.1.14",
+  "failures": 0,
+  "fixtures": "explicit synthetic metadata dictionaries only",
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_runtime_qualification_metadata_join_contracts",
+  "remaining": [
+    "Full archived byte and replica joins",
+    "Fresh original-host closure and lease checks",
+    "Same source/runtime identity across all qualifications",
+    "Scientific worker and coordinator integration"
+  ],
+  "runtime_admitted": false,
+  "schema_version": 1,
+  "scientific_DATA_readers": 0,
+  "scientific_Train_calls": 0,
+  "skipped": 0,
+  "source_sha256": {
+    "Docs/StructTrain/DendrTimeLearner2/RuntimeQualificationMetadataJoinProtocol-20261212.ru.md": "13febcb7e3648d2ca3ba19a21014f8287b68cad87ad5871bc7312df320e71a13",
+    "Scripts/StructTrain/TimeLearner/dendr_runtime_qualification.py": "09f363124dc6c0968c14fc4106df816a1baa9f3a59fd1784919d3d3c274964d7",
+    "Scripts/StructTrain/TimeLearner/tests/test_dendr_runtime_qualification.py": "a51c688b68fa0fd9cfdc7275578c71e1145d61c27864eabe4b04557fa0e7ed7f"
+  },
+  "test_ids": [
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_CLI_requires_both_reference_stages_cold_import_and_exact_F60",
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_XML_closure_Python_and_recorded_inputs_are_not_replaced_by_total",
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_complete_metadata_does_not_admit_runtime_or_mutate_sources",
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_full_stream_counters_and_codec_must_match_declared_load",
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_missing_or_duplicate_four_channel_maximum_load_is_rejected",
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_partial_duplicate_or_foreign_gate_union_is_rejected",
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_phase_budget_expansion_and_premature_admission_are_rejected",
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_real_maximum_history_cannot_be_substituted_by_passive_or_short_history",
+    "Scripts.StructTrain.TimeLearner.tests.test_dendr_runtime_qualification.RuntimeQualificationTests.test_unbound_missing_or_OOM_kernel_evidence_is_rejected"
+  ],
+  "tests_run": 9
+}

@@ -1,0 +1,66 @@
+{
+  "Console_and_StorageComponents_build_completed": true,
+  "Linux_primary_contracts_passed": 18,
+  "Linux_primary_test_names_independently_checked": true,
+  "UTC": "2026-12-11T22:43:27.581484+00:00",
+  "build_Main_released": true,
+  "build_controller_closed": true,
+  "codec_test_ids": [
+    "NativeCompositePrimaryBlob/FalseTinyOutputLengthCannotExpandTheAllocation",
+    "NativeCompositePrimaryBlob/IndependentPythonZlibVectorAndMalformedStreams",
+    "NativeCompositePrimaryBlob/LegacyAndCompressedPreserveExactPrimaryBytes",
+    "NativeCompositePrimaryBlob/TransportComparisonRequiresOriginalDigestAndPlaintextHash"
+  ],
+  "controllers": {
+    "compressed-primary-gates-20261212-a1": {
+      "ActiveState": "active",
+      "InvocationID": "32329ba12c86495ab497a2f9f32b6e95",
+      "MainPID": "2757356"
+    },
+    "compressed-primary-probe-20261212-a1": {
+      "ActiveState": "active",
+      "InvocationID": "e423f4c3dd4542a093707bdeaeeffa44",
+      "MainPID": "2775877"
+    },
+    "compressed-primary-sdk-20261212-a1": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0"
+    }
+  },
+  "gate_progress": {
+    "current_ordinal": 20,
+    "current_test_id": "NativeCompositeTraining/BranchRawProbeCannotEnterCompositeProtocol",
+    "passed": 19,
+    "stage": "isolated_Native_gates",
+    "total": 220
+  },
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_completed_compressed_primary_build_and_initial_contracts",
+  "maximum_history_memory_qualified": false,
+  "maximum_valid_export_qualified": false,
+  "new_codec_Native_gates_independently_verified": 4,
+  "new_runtime_admitted": false,
+  "probe_progress": {
+    "dependency": "compressed-primary-gates-20261212-a1",
+    "stage": "waiting_for_closed_dependency"
+  },
+  "production_cold_import_qualified": false,
+  "readback_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 1221292,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/66/66dbc877bacfa9f1f18d565f05dff27a3abb1a10688ab23b43615959a370e64a",
+    "schema_version": 3,
+    "sha256": "66dbc877bacfa9f1f18d565f05dff27a3abb1a10688ab23b43615959a370e64a",
+    "study_id": "dendr-timelearner2"
+  },
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "source_Pulse_commit": "53a58bfc73bc47da82ce20b690c35840c9d3dbfb",
+  "source_root_commit": "b5ccbe51e958bbd2a67e8f880e895c8eb34f340f",
+  "source_unchanged": true,
+  "technical_retry_slots_consumed": 0,
+  "wall_terminal_qualified": false,
+  "whole220_qualified": false
+}

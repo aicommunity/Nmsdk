@@ -1,0 +1,118 @@
+{
+  "kind": "dendr_timelearner2_short20k_progress",
+  "schema_version": 1,
+  "observed_utc": "2026-12-12T08:36:35.384819+00:00",
+  "goal_status": "active",
+  "stage": "isolated_candidate_build",
+  "compiled_root_commit": "dd83009a4a79adc323ec3240336e97d1bdae3eec",
+  "compiled_Pulse_commit": "7281f88265620d9c21e1f8163dc73515fdbdf61a",
+  "upstream_commit": "83b9bbb2111f9678918111bb8de4a26d9c3251e0",
+  "retained_context_and_lossless_decoder": {
+    "Core/TimeLearner/CompositeTrainingMeasurement.h": {
+      "before": "0c2f7313808e64a8d5b349984838711d94345469",
+      "after": "0c2f7313808e64a8d5b349984838711d94345469",
+      "unchanged": true
+    },
+    "Core/TimeLearner/NativeCompositeTrainingAttempt.cpp": {
+      "before": "266f9fdbde71d997e914b243d051e680982d80db",
+      "after": "266f9fdbde71d997e914b243d051e680982d80db",
+      "unchanged": true
+    },
+    "Core/TimeLearner/NativeCompositePrimaryBlob.cpp": {
+      "before": "bebfdd09e9024a76fadca786cd199527019b82bc",
+      "after": "bebfdd09e9024a76fadca786cd199527019b82bc",
+      "unchanged": true
+    },
+    "Core/TimeLearner/DeclaredWindowBasinAssignment.cpp": {
+      "before": "f6b942c9d373958f41d38b86e10eb5b13a688221",
+      "after": "f6b942c9d373958f41d38b86e10eb5b13a688221",
+      "unchanged": true
+    }
+  },
+  "live_observation": {
+    "observed_utc": "2026-12-12T08:36:35.384819+00:00",
+    "returncode": 0,
+    "stderr": "",
+    "observation": {
+      "jobs": [
+        {
+          "job": "short20k-sdk-20261212-a1",
+          "handle": {
+            "MainPID": "1192026",
+            "ActiveState": "active",
+            "InvocationID": "20039b11047a4769b2b4c42b991da247"
+          },
+          "progress.json": {
+            "stage": "build"
+          },
+          "build-stderr.log-tail": [
+            "                 from /media/user/Data/Nmsdk-DendrTimeLearner-2-Work/sdk/short20k-sdk-20261212-a1/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeFinalizationBoundary.h:2,",
+            "                 from /media/user/Data/Nmsdk-DendrTimeLearner-2-Work/sdk/short20k-sdk-20261212-a1/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeLiveFinalization.h:2,",
+            "                 from /media/user/Data/Nmsdk-DendrTimeLearner-2-Work/sdk/short20k-sdk-20261212-a1/Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp:1:",
+            "/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/sdk/short20k-sdk-20261212-a1/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionContentIdentity.h: In member function ‘void NMSDK::TimeLearner::detail::RecognitionContentHash::Flush()’:",
+            "/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/sdk/short20k-sdk-20261212-a1/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionContentIdentity.h:17:39: warning: ‘void QCryptographicHash::addData(const char*, qsizetype)’ is deprecated: Use the QByteArrayView overload instead [-Wdeprecated-declarations]",
+            "   17 |     void Flush(){if(used){hash.addData(buffer.data(),int(used));used=0;}}",
+            "      |                           ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~",
+            "In file included from /usr/include/x86_64-linux-gnu/qt6/QtCore/QCryptographicHash:1,",
+            "                 from /media/user/Data/Nmsdk-DendrTimeLearner-2-Work/sdk/short20k-sdk-20261212-a1/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionContentIdentity.h:3:",
+            "/usr/include/x86_64-linux-gnu/qt6/QtCore/qcryptographichash.h:73:10: note: declared here",
+            "   73 |     void addData(const char *data, qsizetype length);",
+            "      |          ^~~~~~~"
+          ],
+          "build-stdout.log-tail": [
+            "[ 62%] Building CXX object Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NNeuronTimeLearner.cpp.o",
+            "[ 62%] Building CXX object Libraries/Nmsdk-MotionControlLib/CMakeFiles/Nmsdk-MotionControlLib.core.dir/Core/NSignumSeparator.cpp.o",
+            "[ 62%] Building CXX object Libraries/Nmsdk-MotionControlLib/CMakeFiles/Nmsdk-MotionControlLib.core.dir/Core/NSimpleStatistic.cpp.o",
+            "[ 62%] Building CXX object Libraries/Nmsdk-MotionControlLib/CMakeFiles/Nmsdk-MotionControlLib.core.dir/Core/NSuppressionUnit.cpp.o",
+            "[ 62%] Building CXX object Libraries/Nmsdk-MotionControlLib/CMakeFiles/Nmsdk-MotionControlLib.core.dir/Core/NTrajectoryElement.cpp.o",
+            "[ 62%] Building CXX object Libraries/Nmsdk-MotionControlLib/CMakeFiles/Nmsdk-MotionControlLib.core.dir/Core/NEyeRetinaCore/NEyeRetinaBWCore.cpp.o",
+            "[ 64%] Linking CXX static library /media/user/Data/Nmsdk-DendrTimeLearner-2-Work/runtime/short20k-sdk-20261212-a1/Lib.CMake/libNmsdk-MotionControlLib.core.a",
+            "[ 64%] Built target Nmsdk-MotionControlLib.core",
+            "[ 64%] Generating qrc_hardware_lib.cpp",
+            "[ 64%] Building CXX object Libraries/Rdk-HardwareLib/CMakeFiles/Rdk-HardwareLib.gui.dir/Rdk-HardwareLib.gui_autogen/mocs_compilation.cpp.o",
+            "[ 64%] Building CXX object Libraries/Rdk-HardwareLib/CMakeFiles/Rdk-HardwareLib.gui.dir/GUI/Qt/HardwareArduinoAdcControllerWidget.cpp.o",
+            "[ 64%] Building CXX object Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/NNeuronTimeLearnerBranch.cpp.o"
+          ]
+        },
+        {
+          "job": "short20k-python-contracts-20261212-a1",
+          "handle": {
+            "MainPID": "0",
+            "ActiveState": "failed",
+            "InvocationID": "ebb9f4224f9642c992fa088c1c62a4aa"
+          },
+          "failure.json": {
+            "error": "ReservationError('reservation_resource_conflict')",
+            "traceback": "Traceback (most recent call last):\n  File \"/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/controls/short20k-python-contracts-20261212-a1/worker.py\", line 16, in <module>\n    lease=registry.reserve('dtl2-'+J,[dict(path=str(p),access=a) for p,a in ((S,'read'),(C,'read'),(O,'write'))],ttl_seconds=1200,demands=dict(memory_bytes=4*1024**3,disk_bytes=4*1024**3,slots=1))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/sdk/short20k-sdk-20261212-a1/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 394, in reserve\n    _require(not any(_overlap(a['canonical_path'], b['canonical_path']) and\n  File \"/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/sdk/short20k-sdk-20261212-a1/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_resource_conflict\n",
+            "automatic_retry": false,
+            "scientific_Train_calls": 0
+          }
+        },
+        {
+          "job": "short20k-python-contracts-20261212-a2",
+          "handle": {
+            "MainPID": "1198157",
+            "ActiveState": "active",
+            "InvocationID": "7c491315364b4a589f27ca9a15c8a372"
+          },
+          "waiting.json": {
+            "stage": "waiting_for_closed_build_no_Main_lease",
+            "build": "short20k-sdk-20261212-a1",
+            "handle": {
+              "MainPID": "1192026",
+              "ActiveState": "active"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scientific_Train_calls_started": 0,
+  "engineering_model_cases_started": 0,
+  "new_runtime_admitted": false,
+  "short_phase_profile_implemented": true,
+  "short_phase_profile_connected_to_scientific_worker": false,
+  "old_matrix_STOP_preserved": true,
+  "technical_note": "First Python controller correctly refused conflicting read access to SDK while build owned write access; no tests, Main lease or model calls. Replacement waits for proved successful closed build.",
+  "all_four_changed_children_pushed": true
+}

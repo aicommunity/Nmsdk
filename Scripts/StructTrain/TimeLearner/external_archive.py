@@ -74,6 +74,9 @@ def _root(root):
 
 
 def validate_reference(record):
+    if type(record) is dict and type(record.get('schema_version')) is int and record['schema_version'] == 3:
+        from .study_archive import validate_reference as validate_study_reference
+        return validate_study_reference(record)
     require(type(record) is dict and record.get('kind') == REFERENCE_KIND
             and type(record.get('schema_version')) is int and record['schema_version'] in (1, 2),
             'archive_reference_schema')
@@ -122,6 +125,10 @@ def _resolve_at_root(record, root):
 def resolve(record, root=None, *, data_root=None):
     """Return a verified, read-only source path; never trust a server path alone."""
     record = validate_reference(record)
+    if record['schema_version'] == 3:
+        from .study_archive import resolve as resolve_study
+        require(data_root is None, 'study_archive_legacy_data_root_forbidden')
+        return resolve_study(record, root)
     if record['schema_version'] == 1:
         return _resolve_at_root(record, _root(_configured_root(root)))
     # A recorded, fully verified relocation can make an old schema2 reference
@@ -184,6 +191,9 @@ def _relocated_data2(record, root):
 
 def store(source, root=None):
     """Copy exact bytes, verify the destination, and return a Git-sized reference."""
+    from .study_archive import ArchiveContext, store as store_study
+    if isinstance(root, ArchiveContext):
+        return store_study(source, root)
     return _store_at_root(source, _root(_configured_root(root)), schema_version=1)
 
 
@@ -196,10 +206,12 @@ def store_data2(source, data_root=None):
     return _store_at_root(source, _data_root(data_root), schema_version=2)
 
 
-def _store_at_root(source, root, *, schema_version):
+def _store_at_root(source, root, *, schema_version, study_context=None):
     source = _native_path(source).resolve(strict=True)
     require(source.is_file(), 'archive_source_not_file')
-    prefix = 'objects/sha256/' if schema_version == 1 else 'archive/objects/sha256/'
+    require(schema_version in (1, 2, 3) and
+            ((schema_version == 3) == (study_context is not None)), 'archive_store_context_schema')
+    prefix = 'objects/sha256/' if schema_version in (1, 3) else 'archive/objects/sha256/'
     directory = root/prefix
     require(not any(p.is_symlink() or getattr(p, 'is_junction', lambda: False)()
                     for p in (directory, *directory.parents)), 'archive_object_symlink')
@@ -222,6 +234,9 @@ def _store_at_root(source, root, *, schema_version):
                   'sha256': digest, 'bytes': count}
         if schema_version == 2:
             record['storage'] = {'kind': DATA_KIND, 'storage_id': DATA_STORAGE_ID}
+        elif schema_version == 3:
+            require(study_context.checked() == root, 'study_archive_store_context_root')
+            record = study_context.reference(digest, count)
         target = root/record['object']; target.parent.mkdir(exist_ok=True)
         require(not target.parent.is_symlink(), 'archive_object_symlink')
         # Hard-link creation is exclusive and atomic. Existing objects are never

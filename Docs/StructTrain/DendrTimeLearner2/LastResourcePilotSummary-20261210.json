@@ -1,0 +1,315 @@
+{
+  "kind": "dendr_timelearner2_closed_pilot_stop_summary",
+  "schema_version": 1,
+  "condition_id": "dtl2_branch_span480_c25pf_rs_canonical_b2048_f",
+  "frequency_hz": 20000,
+  "native_training_outcome": "budget_exhausted",
+  "native_stop_reason": "native_composite_group_time_budget_exhausted",
+  "actual_model_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+  "initial_declared_model_revision": "fd6e78c7b16eabda978e8e6790e8100a52f1fbbbed923a442bab12d8193ed1dd",
+  "actual_graph_equals_declared_initial": true,
+  "trained_inputs": [
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    }
+  ],
+  "physical_windows": 268,
+  "native_training_windows": 208,
+  "final_windows": 60,
+  "study_converged": false,
+  "source_refs": {
+    "terminal.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/0b/0b0cbd1eabb9dc3270d8b739fd67bd5ee1b2fc4ed81b89d4d187f26ca524fee2",
+      "sha256": "0b0cbd1eabb9dc3270d8b739fd67bd5ee1b2fc4ed81b89d4d187f26ca524fee2",
+      "bytes": 7332
+    },
+    "scientific-result.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/53/535ffd79855503eb73a4ea3fe31b6f5a1113d57f9b9f1ccbef1a79d3531d2a4f",
+      "sha256": "535ffd79855503eb73a4ea3fe31b6f5a1113d57f9b9f1ccbef1a79d3531d2a4f",
+      "bytes": 3794
+    },
+    "training-job.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/5f/5f219c8a1bcdad1f0628cd1555236e00495242158d258cef26be75f1e5e62fa3",
+      "sha256": "5f219c8a1bcdad1f0628cd1555236e00495242158d258cef26be75f1e5e62fa3",
+      "bytes": 913605
+    },
+    "physical-model.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/1d/1ddaad6872bf680d19f49312071ac0ffe1590339e16846d5e132df14190a78f6",
+      "sha256": "1ddaad6872bf680d19f49312071ac0ffe1590339e16846d5e132df14190a78f6",
+      "bytes": 919677
+    }
+  },
+  "native_operations_repeated": 0,
+  "training_configuration": {
+    "base_schema_version": 1,
+    "composite_measurement": {
+      "attempt_limits": {
+        "maximum_groups": 331,
+        "maximum_native_probes": 1986,
+        "maximum_total_samples": 59581986
+      },
+      "candidate_window_policy": {
+        "coordinate_mode": "declared_native_frame_interval",
+        "inputs": [
+          {
+            "base_left_guard_frames": 0,
+            "base_right_guard_frames": 0,
+            "capacitance_change_guard_frames": 0,
+            "delay_frames_per_segment": 0,
+            "hard_first_frame": 0,
+            "hard_last_frame": 30000,
+            "length_guard_frames": 0,
+            "maximum_window_frames": 30001,
+            "resistance_change_guard_frames": 0,
+            "synapse_count_guard_frames": 0
+          },
+          {
+            "base_left_guard_frames": 0,
+            "base_right_guard_frames": 0,
+            "capacitance_change_guard_frames": 0,
+            "delay_frames_per_segment": 0,
+            "hard_first_frame": 0,
+            "hard_last_frame": 30000,
+            "length_guard_frames": 0,
+            "maximum_window_frames": 30001,
+            "resistance_change_guard_frames": 0,
+            "synapse_count_guard_frames": 0
+          },
+          {
+            "base_left_guard_frames": 0,
+            "base_right_guard_frames": 0,
+            "capacitance_change_guard_frames": 0,
+            "delay_frames_per_segment": 0,
+            "hard_first_frame": 0,
+            "hard_last_frame": 30000,
+            "length_guard_frames": 0,
+            "maximum_window_frames": 30001,
+            "resistance_change_guard_frames": 0,
+            "synapse_count_guard_frames": 0
+          },
+          {
+            "base_left_guard_frames": 0,
+            "base_right_guard_frames": 0,
+            "capacitance_change_guard_frames": 0,
+            "delay_frames_per_segment": 0,
+            "hard_first_frame": 0,
+            "hard_last_frame": 30000,
+            "length_guard_frames": 0,
+            "maximum_window_frames": 30001,
+            "resistance_change_guard_frames": 0,
+            "synapse_count_guard_frames": 0
+          }
+        ],
+        "maximum_feature_terms": 4096,
+        "policy_id": "declared-native-envelope-window-v2",
+        "proposals_per_logical_request": 1,
+        "schema_version": 2,
+        "seed_rule": "immutable_reference_full_before"
+      },
+      "context_policy": {
+        "baseline_absolute": 1e-12,
+        "comparison_radius_ticks": 1,
+        "influence_absolute": 1e-06,
+        "influence_relative": 0,
+        "maximum_native_probes": 6,
+        "maximum_samples": 30001,
+        "maximum_total_samples": 180006,
+        "repeatability_absolute": 1e-10,
+        "repeatability_relative": 0,
+        "schema_version": 1,
+        "time_comparison_tolerance": 1e-10
+      },
+      "geometry_policy": {
+        "maximum_inputs": 4,
+        "maximum_samples": 30001,
+        "maximum_total_samples": 180006,
+        "repeatability_absolute": 1e-10,
+        "schema_version": 1
+      },
+      "maximum_group_model_seconds": 20,
+      "maximum_group_wall_seconds": 1800,
+      "maximum_total_primary_bytes": 34359738368,
+      "method_id": "declared-window-basin-necessity-v1",
+      "schema_version": 2
+    },
+    "duration": 1.5,
+    "invalid_measurement_recovery": "advance_rejected_candidate_window",
+    "kind": "timelearner_native_cold_configuration",
+    "maximum_invalid_reference_probes": 0,
+    "maximum_model_seconds": 4096,
+    "maximum_reference_probes": 4,
+    "maximum_sample_gap": 5e-05,
+    "maximum_samples": 30001,
+    "maximum_wall_seconds": 86400,
+    "minimum_amplitude": 1e-06,
+    "model": {
+      "allocated_cable_lengths": [
+        1
+      ],
+      "allow_muted_input_baseline": false,
+      "branch": true,
+      "configured_minimum_resistance": 8600000,
+      "dataset_class": "NDatasetMatrix",
+      "frequency_hz": 20000,
+      "generator_class": "NPulseGeneratorTransit",
+      "inhibition": [],
+      "initial_isi": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "initial_threshold": 1,
+      "inputs": [
+        {
+          "attachment": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "attachment": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "attachment": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "attachment": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "maximum_cable_length": 512,
+      "maximum_resistance_ratio": 86,
+      "neuron_class": "AxoneReceiverKernel_branch_c25pf_Neuron",
+      "neuron_structure_mode": 2,
+      "normalization": "N1",
+      "preserve_allocated_cable": false,
+      "scale_inhibition_with_input": true,
+      "schema_version": 2
+    },
+    "peak_selection": "isolated_window",
+    "protocol_revision": "dendr-timelearner2-declared-window-v1",
+    "record_spikes": false,
+    "run_id": "resource-pilot-branch-rs-c25pf-f20000-20261210-a1",
+    "sample_id": "matrix_0",
+    "schema_version": 9,
+    "search": {
+      "bounds": [
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 512,
+          "maximum_resistance": 860000000,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 8600000,
+          "minimum_synapses": 1
+        },
+        {
+          "maximum_length": 1,
+          "maximum_resistance": 86000000,
+          "maximum_synapses": 1,
+          "minimum_length": 1,
+          "minimum_resistance": 86000000,
+          "minimum_synapses": 1
+        }
+      ],
+      "maximum_candidates_per_input": 327,
+      "maximum_edits": 2618,
+      "maximum_invalid_observations": 4,
+      "maximum_probes": 327,
+      "maximum_sweeps": 327,
+      "resistance_subdivision_depth": 8,
+      "tolerances": {
+        "amplitude_absolute": 1e-05,
+        "amplitude_relative": 0,
+        "sync": 0.0001
+      }
+    },
+    "stimulus_profile": {
+      "amplitude": 1,
+      "frequency_deviation": 0,
+      "frequency_hz": 20000,
+      "generator_class": "NPulseGeneratorTransit",
+      "pulse_length": 0.001,
+      "use_pattern_output": false,
+      "use_transit_signal": false
+    },
+    "terminal_base_schema_version": 8,
+    "terminal_selection": {
+      "maximum_wall_seconds": 30,
+      "schema_version": 1
+    },
+    "windows": [
+      {
+        "begin": 0.009000000000000001,
+        "end": 0.06999999999999999
+      },
+      {
+        "begin": 0.089,
+        "end": 0.15
+      },
+      {
+        "begin": 0.249,
+        "end": 0.31
+      },
+      {
+        "begin": 0.489,
+        "end": 0.55
+      }
+    ]
+  },
+  "scientific_trains": 0,
+  "scientific_verdict": null
+}

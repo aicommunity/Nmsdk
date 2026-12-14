@@ -1,0 +1,427 @@
+{
+  "kind": "dendr_timelearner2_short20k_actual_paired_events",
+  "schema_version": 1,
+  "execution": "completed",
+  "validity": "valid",
+  "sources": [
+    {
+      "directory": "/home/user/dendr-timelearner2/readbacks/closed-2k-source-batch-worker4-20261212-a1/1/restored/controller/cases/train/native",
+      "frequency_hz": 2000,
+      "traces": [
+        {
+          "index": 0,
+          "presented_ordinals": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.001,
+            0.004999999999999999,
+            0.0135,
+            0.026
+          ],
+          "raw_trace_sha256": "377a7ee8895ce2ec651f8baec60241a51fd5e3a954af78ecce16bc01dff3e715",
+          "packet_frequency_hz": 2000
+        },
+        {
+          "index": 1,
+          "presented_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.0050000000000001155,
+            0.013500000000000068,
+            0.026000000000000023
+          ],
+          "raw_trace_sha256": "1dec155a1eca86408a7c12eb84760f758c5f8af690b3a12a6ad704fb98548307",
+          "packet_frequency_hz": 2000
+        },
+        {
+          "index": 2,
+          "presented_ordinals": [
+            0,
+            2,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.0009999999999998899,
+            0.013500000000000068,
+            0.0259999999999998
+          ],
+          "raw_trace_sha256": "69687d81d4241d47d310eb2570759bad9786f5eece4cdc1350e5d52a27ded656",
+          "packet_frequency_hz": 2000
+        },
+        {
+          "index": 3,
+          "presented_ordinals": [
+            0,
+            1,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.001000000000000334,
+            0.004999999999999893,
+            0.0259999999999998
+          ],
+          "raw_trace_sha256": "f53d8c63014fe0d4e3bf5ff3abf19dc0a3b3abb1657f5c1551b7903d0ecc7a06",
+          "packet_frequency_hz": 2000
+        },
+        {
+          "index": 4,
+          "presented_ordinals": [
+            0,
+            1,
+            2
+          ],
+          "event_elapsed_seconds": [
+            0.0009999999999994458,
+            0.004999999999999893,
+            0.013499999999999623
+          ],
+          "raw_trace_sha256": "9bd3fd284645275a6183ac1e66a952b1ad68583fb14ababecfafd6e4369cd12f",
+          "packet_frequency_hz": 2000
+        },
+        {
+          "index": 5,
+          "presented_ordinals": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.0009999999999994458,
+            0.004999999999999893,
+            0.013499999999999623,
+            0.0259999999999998
+          ],
+          "raw_trace_sha256": "2804590719ed9d65accbac842f80244f7b9e9c4f08610046c8af7b3af30a7cdd",
+          "packet_frequency_hz": 2000
+        }
+      ],
+      "assignment": {
+        "actual_assigned_onset": 0.0015,
+        "geometry": {
+          "candidates": [
+            {
+              "controls": [
+                "preserved",
+                "unknown",
+                "preserved",
+                "preserved"
+              ],
+              "left": {
+                "first_sample": 0,
+                "last_sample": 1,
+                "record_edge": true
+              },
+              "maximum": {
+                "amplitude": 0.01176450556074693,
+                "first_sample": 39,
+                "last_sample": 39,
+                "plateau_end": 0.02,
+                "raw_potential": 0.01176450556074693,
+                "time": 0.02
+              },
+              "necessary_inputs": [],
+              "reasons": [
+                "basin_control_geometry_unknown"
+              ],
+              "right": {
+                "first_sample": 52,
+                "last_sample": 52,
+                "record_edge": false
+              },
+              "status": "unknown"
+            },
+            {
+              "controls": [
+                "preserved",
+                "preserved",
+                "preserved",
+                "absent_within_fixed_basin"
+              ],
+              "left": {
+                "first_sample": 52,
+                "last_sample": 52,
+                "record_edge": false
+              },
+              "maximum": {
+                "amplitude": 0.011504765708013953,
+                "first_sample": 61,
+                "last_sample": 61,
+                "plateau_end": 0.031,
+                "raw_potential": 0.011504765708013953,
+                "time": 0.031
+              },
+              "necessary_inputs": [
+                3
+              ],
+              "reasons": [],
+              "right": {
+                "first_sample": 709,
+                "last_sample": 3000,
+                "record_edge": true
+              },
+              "status": "unique_necessary"
+            }
+          ],
+          "measured_maximum": null,
+          "reasons": [
+            "highest_window_basin_peak_has_ambiguous_necessity"
+          ],
+          "selected_candidate": null,
+          "validity": "ambiguous"
+        },
+        "reasons": [],
+        "status": "completed",
+        "status_enum": 1
+      }
+    },
+    {
+      "directory": "/mnt/disk4tb/Nmsdk-DendrTimeLearner-2-Work/readbacks/short20k-reference-screen-b1-20261212-a4/cases/short20k-ref-classic-ns-c1000pf-d25/references-native",
+      "frequency_hz": 20000,
+      "traces": [
+        {
+          "index": 0,
+          "presented_ordinals": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.001,
+            0.005,
+            0.0135,
+            0.026
+          ],
+          "raw_trace_sha256": "9cc0956a478729d364da0a9ece60d8b192c2ca3a6edecc9e854cf2ca8e47c541",
+          "packet_frequency_hz": 20000
+        },
+        {
+          "index": 1,
+          "presented_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.0050000000000001155,
+            0.013500000000000068,
+            0.026000000000000023
+          ],
+          "raw_trace_sha256": "67fa1e4ccbe63a56e570e6a4597d12c520c515aed8f43fedffe75413cd1218ff",
+          "packet_frequency_hz": 20000
+        },
+        {
+          "index": 2,
+          "presented_ordinals": [
+            0,
+            2,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.0009999999999998899,
+            0.013500000000000068,
+            0.0259999999999998
+          ],
+          "raw_trace_sha256": "25d72117601ebcb33d6f964d37f549c3aafe6d8d1d123262ad017ac7973bfd40",
+          "packet_frequency_hz": 20000
+        },
+        {
+          "index": 3,
+          "presented_ordinals": [
+            0,
+            1,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.0009999999999994458,
+            0.004999999999999893,
+            0.0259999999999998
+          ],
+          "raw_trace_sha256": "7cd2a1ad14505a11602271717744e40a45ea8657c9d0291f13360c129d07ca13",
+          "packet_frequency_hz": 20000
+        },
+        {
+          "index": 4,
+          "presented_ordinals": [
+            0,
+            1,
+            2
+          ],
+          "event_elapsed_seconds": [
+            0.0009999999999994458,
+            0.004999999999999893,
+            0.013499999999999623
+          ],
+          "raw_trace_sha256": "6d4ab306016dbd40687f7ff75c2d763e3b57a377c65a37af23d56a0963fb8092",
+          "packet_frequency_hz": 20000
+        },
+        {
+          "index": 5,
+          "presented_ordinals": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "event_elapsed_seconds": [
+            0.0009999999999994458,
+            0.004999999999999893,
+            0.013499999999999623,
+            0.0259999999999998
+          ],
+          "raw_trace_sha256": "d164627acaf67930da294300856b321aa685acdf8962e33ce5d6b674aa332858",
+          "packet_frequency_hz": 20000
+        }
+      ],
+      "assignment": {
+        "actual_assigned_onset": 0.00105,
+        "geometry": {
+          "candidates": [
+            {
+              "controls": [
+                "preserved",
+                "unknown",
+                "preserved",
+                "preserved"
+              ],
+              "left": {
+                "first_sample": 0,
+                "last_sample": 19,
+                "record_edge": true
+              },
+              "maximum": {
+                "amplitude": 0.011366627829538345,
+                "first_sample": 414,
+                "last_sample": 414,
+                "plateau_end": 0.02075,
+                "raw_potential": 0.011366627829538345,
+                "time": 0.02075
+              },
+              "necessary_inputs": [],
+              "reasons": [
+                "basin_control_geometry_unknown"
+              ],
+              "right": {
+                "first_sample": 537,
+                "last_sample": 537,
+                "record_edge": false
+              },
+              "status": "unknown"
+            },
+            {
+              "controls": [
+                "preserved",
+                "preserved",
+                "preserved",
+                "absent_within_fixed_basin"
+              ],
+              "left": {
+                "first_sample": 537,
+                "last_sample": 537,
+                "record_edge": false
+              },
+              "maximum": {
+                "amplitude": 0.011231464461466611,
+                "first_sample": 638,
+                "last_sample": 638,
+                "plateau_end": 0.03195,
+                "raw_potential": 0.011231464461466611,
+                "time": 0.03195
+              },
+              "necessary_inputs": [
+                3
+              ],
+              "reasons": [],
+              "right": {
+                "first_sample": 6793,
+                "last_sample": 30000,
+                "record_edge": true
+              },
+              "status": "unique_necessary"
+            }
+          ],
+          "measured_maximum": null,
+          "reasons": [
+            "highest_window_basin_peak_has_ambiguous_necessity"
+          ],
+          "selected_candidate": null,
+          "validity": "ambiguous"
+        },
+        "reasons": [],
+        "status": "completed",
+        "status_enum": 1
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "index": 0,
+      "delta_seconds": [
+        0.0,
+        8.673617379884035e-19,
+        0.0,
+        0.0
+      ],
+      "actual_events_equal": true
+    },
+    {
+      "index": 1,
+      "delta_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_events_equal": true
+    },
+    {
+      "index": 2,
+      "delta_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_events_equal": true
+    },
+    {
+      "index": 3,
+      "delta_seconds": [
+        -8.881784197001252e-16,
+        0.0,
+        0.0
+      ],
+      "actual_events_equal": true
+    },
+    {
+      "index": 4,
+      "delta_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_events_equal": true
+    },
+    {
+      "index": 5,
+      "delta_seconds": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_events_equal": true
+    }
+  ],
+  "all_actual_events_equal": true,
+  "traces_recomputed": 12,
+  "Native_calls": 0,
+  "new_scientific_windows": 0,
+  "positive_owned_Main": true
+}

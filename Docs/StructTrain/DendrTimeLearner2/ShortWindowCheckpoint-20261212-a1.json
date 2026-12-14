@@ -1,0 +1,446 @@
+{
+  "scope": "Closed receipts only. Pending includes unreviewed cases and conditional Test. Null counts are unknown. Engineering excluded.",
+  "sources": {
+    "ShortResearchCaseLedger-20261212-a1.json": "c14939aab72ce6f66977cbec06bd4955af44140f345e9f9406c83d2ec4f0a197",
+    "ShortReferenceReceipts-20261212-a1.json": "a4246a2d2556615eab3e906ed86f1717bb9d4702ce411431e77b3edeffe73708",
+    "ShortScientificCheckpoint-20261212-a1.json": "55b0f1fd6142ceab43d51db0dde9511441d2ad8b3f3974ebc479f4eb95a10596",
+    "ShortClassicF-20261212-a1.json": "20c1d20b8219ddc459813e27baa632ec8727aba928bda12e7088bf7a5160343f",
+    "ShortClassicFCal-20261212-a1.json": "6d4d3bd8b593f3e6c5823e4dcc3d3abfed50c6ccb660990c8f917f550154df16",
+    "ShortClassicF1-20261212-a1.json": "53c1ed6975a85ea941a480c38a82826ea8a4c0fdf024702388f0d4db9267a627",
+    "ShortClassicF1Cal-20261212-a1.json": "d2736873bedb37f804cc79a62eb2cb2b747ed08bb14d649c34718b1d2dd0893b"
+  },
+  "totals": {
+    "history": {
+      "maximum": 32,
+      "counted": 8,
+      "technical_reserve": 8,
+      "pending_reserve": 0,
+      "upper_bound": 16
+    },
+    "screen": {
+      "maximum": 672,
+      "counted": 600,
+      "technical_reserve": 0,
+      "pending_reserve": 0,
+      "upper_bound": 600
+    },
+    "Train": {
+      "maximum": 3072,
+      "counted": 284,
+      "technical_reserve": 0,
+      "pending_reserve": 2048,
+      "upper_bound": 2332
+    },
+    "Cal": {
+      "maximum": 306,
+      "counted": 34,
+      "technical_reserve": 0,
+      "pending_reserve": 204,
+      "upper_bound": 238
+    },
+    "Test": {
+      "maximum": 1064,
+      "counted": 0,
+      "technical_reserve": 0,
+      "pending_reserve": 1064,
+      "upper_bound": 1064
+    },
+    "all": {
+      "maximum": 5146,
+      "counted": 926,
+      "technical_reserve": 8,
+      "pending_reserve": 3316,
+      "upper_bound": 4250
+    }
+  },
+  "cases": {
+    "short20k-ref-classic-ns-c25pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 25,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c25pf-d50": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 25,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c25pf-d100": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c25pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c1000pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 10,
+      "upper_bound": 10,
+      "reused_included": 0,
+      "references": 6,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c1000pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c25pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c25pf-d50": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c25pf-d100": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c25pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c1000pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 10,
+      "upper_bound": 10,
+      "reused_included": 0,
+      "references": 6,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c1000pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c25pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c25pf-d50": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c25pf-d100": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c25pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c1000pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 10,
+      "upper_bound": 10,
+      "reused_included": 0,
+      "references": 6,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c1000pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c25pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c25pf-d50": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c25pf-d100": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c25pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c1000pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 10,
+      "upper_bound": 10,
+      "reused_included": 0,
+      "references": 6,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c1000pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-historical-classic-rs-c250pf-f2000": {
+      "stage": "history",
+      "limit": 8,
+      "status": "technical_incomplete",
+      "counted": null,
+      "upper_bound": 8
+    },
+    "short20k-historical-classic-rs-c250pf-f20000": {
+      "stage": "history",
+      "limit": 8,
+      "status": "unavailable_clock",
+      "counted": 0,
+      "upper_bound": 0
+    },
+    "short20k-historical-branch-rs-c250pf-f2000": {
+      "stage": "history",
+      "limit": 8,
+      "status": "closed",
+      "counted": 8,
+      "upper_bound": 8
+    },
+    "short20k-historical-branch-rs-c250pf-f20000": {
+      "stage": "history",
+      "limit": 8,
+      "status": "unavailable_clock",
+      "counted": 0,
+      "upper_bound": 0
+    },
+    "short20k-train-classic-f": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "closed",
+      "counted": 142,
+      "upper_bound": 142,
+      "train": 82,
+      "fresh": 60,
+      "unconsumed_included": 4
+    },
+    "short20k-cal-classic-f": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "closed",
+      "counted": 17,
+      "upper_bound": 17,
+      "threshold_accepted": false
+    },
+    "short20k-train-classic-f1": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "closed",
+      "counted": 142,
+      "upper_bound": 142,
+      "train": 82,
+      "fresh": 60,
+      "unconsumed_included": 4
+    },
+    "short20k-cal-classic-f1": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "closed",
+      "counted": 17,
+      "upper_bound": 17,
+      "threshold_accepted": false
+    },
+    "short20k-train-classic-f5": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 512
+    },
+    "short20k-cal-classic-f5": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 51
+    },
+    "short20k-test-classic-f": {
+      "stage": "Test",
+      "limit": 266,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 266
+    },
+    "short20k-test-classic-selected_f1_or_f5": {
+      "stage": "Test",
+      "limit": 266,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 266
+    },
+    "short20k-train-branch-f": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 512
+    },
+    "short20k-cal-branch-f": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 51
+    },
+    "short20k-train-branch-f1": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 512
+    },
+    "short20k-cal-branch-f1": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 51
+    },
+    "short20k-train-branch-f5": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 512
+    },
+    "short20k-cal-branch-f5": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 51
+    },
+    "short20k-test-branch-f": {
+      "stage": "Test",
+      "limit": 266,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 266
+    },
+    "short20k-test-branch-selected_f1_or_f5": {
+      "stage": "Test",
+      "limit": 266,
+      "status": "awaiting_receipt",
+      "counted": null,
+      "upper_bound": 266
+    }
+  }
+}

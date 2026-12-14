@@ -1,0 +1,39 @@
+{
+  "kind": "dendr_timelearner2_case_replication",
+  "schema_version": 1,
+  "job_id": "cal-gallery-branch-ns25ms-b-worker4-20261210-a2",
+  "unique_objects": 1,
+  "bytes": 3295,
+  "objects": [
+    {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/3e/3e6a758217f2bd5642f565468ab8607c24a0d6aee5e8f2b82c22703c3ab8dbd7",
+      "sha256": "3e6a758217f2bd5642f565468ab8607c24a0d6aee5e8f2b82c22703c3ab8dbd7",
+      "bytes": 3295
+    }
+  ],
+  "source_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+  "all_sources_preserved": true,
+  "source_files_deleted": 0,
+  "transfer_host": "10.245.1.14",
+  "scientific_DATA_readers_executed": 0,
+  "native_calls": 0,
+  "status": "verified",
+  "target_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+  "all_destinations_verified": true,
+  "sidecars": [
+    "runs/cal-gallery-branch-ns25ms-b-worker4-20261210-a2/failure.json.archive.json"
+  ],
+  "exact_control_files": [
+    "dendr_figure_scales.py",
+    "dendr_figure_sources.py",
+    "dendr_gallery_phases.py",
+    "renderer.py",
+    "request.json",
+    "worker.py"
+  ],
+  "replica_reserve_bytes_accounted": 103079215104
+}

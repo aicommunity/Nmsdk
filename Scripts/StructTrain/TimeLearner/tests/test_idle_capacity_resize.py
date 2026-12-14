@@ -106,6 +106,41 @@ class IdleCapacityResize(unittest.TestCase):
                 queue.close()
                 queue.join_thread()
 
+    def test_idle_external_volume_keeps_device_root_and_old_clients_fail_closed(self):
+        database = self.root/'volume.sqlite3'
+        old, new = dict(disk_bytes=1024**2), dict(disk_bytes=2*1024**2)
+        volume = Reservations(database, capacity=old, disk_root=self.root)
+        stale = Reservations.open_existing(database)
+        with sqlite3.connect(database) as connection:
+            before = dict(connection.execute('SELECT key,value FROM metadata'))
+        volume.resize_idle_capacity(old, new, reason='bounded primary export plus restoration')
+        current = Reservations.open_existing(database)
+        with sqlite3.connect(database) as connection:
+            after = dict(connection.execute('SELECT key,value FROM metadata'))
+        self.assertEqual({k:v for k,v in before.items() if k != 'capacity'},
+                         {k:v for k,v in after.items() if k != 'capacity'})
+        self.assertEqual(current.schema, '4')
+        self.assertEqual(current.capacity, new)
+        with self.assertRaisesRegex(ReservationError, 'ledger_schema_or_worker_changed'):
+            stale.reserve('stale', [dict(path=str(self.root/'stale'), access='write')], demands=old)
+        first = current.reserve('first', [dict(path=str(self.root/'first'), access='write')], demands=new)
+        with self.assertRaisesRegex(ReservationError, 'capacity_exhausted'):
+            current.reserve('overflow', [dict(path=str(self.root/'overflow'), access='write')], demands=old)
+        current.release(first['token'], note='volume resize test closed')
+
+    def test_external_volume_held_lease_and_host_quantities_are_rejected(self):
+        database = self.root/'volume.sqlite3'
+        old, new = dict(disk_bytes=1024**2), dict(disk_bytes=2*1024**2)
+        volume = Reservations(database, capacity=old, disk_root=self.root)
+        volume.reserve('held', [dict(path=str(self.root/'held'), access='write')], demands=old)
+        with sqlite3.connect(database) as connection:
+            connection.execute('UPDATE leases SET deadline=0')
+        with self.assertRaisesRegex(ReservationError, 'resize_requires_idle'):
+            volume.resize_idle_capacity(old, new, reason='expired leases still retain ownership')
+        with self.assertRaisesRegex(ReservationError, 'invalid_reservation_capacity'):
+            volume.resize_idle_capacity(old, NEW, reason='cannot turn volume into host registry')
+        self.assertEqual(Reservations.open_existing(database).capacity, old)
+
 
 if __name__ == '__main__':
     unittest.main()

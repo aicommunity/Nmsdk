@@ -1,0 +1,89 @@
+{
+  "goal_complete": false,
+  "job_id": "history-source-pilot-20261212-a2",
+  "kind": "dendr_timelearner2_history_source_pilot_declaration",
+  "launch": {
+    "handle": {
+      "ActiveState": "active",
+      "InvocationID": "4ebd813bac5f4b14a7718aa9c591cc86",
+      "MainPID": "1270779"
+    },
+    "launch": "Running as unit: dendr-timelearner2-history-source-pilot-20261212-a2.service\n",
+    "unit": "dendr-timelearner2-history-source-pilot-20261212-a2.service"
+  },
+  "maximum_engineering_Train_CLI_calls": 1,
+  "maximum_valid_export_qualified": false,
+  "new_runtime_admitted": false,
+  "previous_pre_Native_failure_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 1429,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/ca/cab7ad7986c233cecd6419b9c1636fa6cb599ea1c747d1782433f885dd0aa109",
+    "schema_version": 3,
+    "sha256": "cab7ad7986c233cecd6419b9c1636fa6cb599ea1c747d1782433f885dd0aa109",
+    "study_id": "dendr-timelearner2"
+  },
+  "request_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 4927,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/04/040abc82854bcb39714e9b1d55b78bab062e4e017d93b52c62c3b6029ddbea84",
+    "schema_version": 3,
+    "sha256": "040abc82854bcb39714e9b1d55b78bab062e4e017d93b52c62c3b6029ddbea84",
+    "study_id": "dendr-timelearner2"
+  },
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "status": {
+    "handle": {
+      "ActiveState": "active",
+      "InvocationID": "4ebd813bac5f4b14a7718aa9c591cc86",
+      "MainPID": "1270779"
+    },
+    "preflight-process-result.json": {
+      "all_processes_closed": true,
+      "execution": "completed",
+      "kind": "timelearner_process_result",
+      "mapping_error": null,
+      "model_time": null,
+      "operational_diagnostics": {
+        "contained_streams_match": true,
+        "error_records": 0,
+        "examples": [],
+        "kind": "timelearner_operational_diagnostics",
+        "policy": "owned-streams-v1",
+        "reasons": [],
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "status": "clear",
+        "streams": [
+          {
+            "bytes": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "unclassified_stderr_chunks": 0,
+        "warning_records": 0
+      },
+      "ownership_scope": "bound_cgroup",
+      "reason": "exit_zero_and_whole_group_closed",
+      "returncode": 0,
+      "runtime_fingerprint": "d9c326aafa0e2a542605b480aebfc16388c4037e685083de6c0b989b510bb290",
+      "runtime_provenance": "loaded_files_captured",
+      "schema_version": 2,
+      "scientific_verdict": null,
+      "wall_seconds": 2.858930844347924
+    },
+    "progress.json": {
+      "maximum_wall_seconds": 1800,
+      "stage": "Native_train"
+    }
+  },
+  "technical_retry_slots_consumed": 0
+}

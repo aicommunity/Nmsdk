@@ -1,0 +1,112 @@
+{
+  "additional_upstream_pending": "e51baba427c31b67e6784bf2499a93b06c14f62e",
+  "baseline_root": "c4d4ea59c49d62c3f0384cc4334334aaf4fef7e4",
+  "child_branches_published_and_ls_remote_verified": 7,
+  "child_gitlinks_unchanged": true,
+  "kind": "dendr_timelearner2_foundation_acceptance",
+  "native_calls": 0,
+  "observed_preparation_failures_preserved_in": "FoundationProgress-20261207.json",
+  "outputs": [
+    {
+      "bytes": 453,
+      "path": "C:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-DendrTimeLearner-2\\2026-12-07-foundation\\ArchiveRegression59-20261207.json",
+      "sha256": "7301e186afecafa3d276ad782ad13e5082ce8e28c51cc5c3ade07e45fa9b1085"
+    },
+    {
+      "bytes": 670,
+      "path": "C:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-DendrTimeLearner-2\\2026-12-07-foundation\\StorageInitialization-20261207.json",
+      "sha256": "4793ba6a0d1400582aedaa56ed75587b0ff035ac60685146b1ce4e8f9986cb2a"
+    },
+    {
+      "bytes": 1526,
+      "path": "C:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-DendrTimeLearner-2\\2026-12-07-foundation\\StorageRoundtrip-20261207.json",
+      "sha256": "46dd4fd89ba8c9615a5c02eb854b1e1f75f534ce3b1c455c67d96f96320abccf"
+    }
+  ],
+  "schema_version": 1,
+  "scientific_conditions_admitted": 0,
+  "scientific_conditions_planned": 640,
+  "scientific_verdict": null,
+  "scope": "isolated branches, explicit study storage and archive compatibility; no scientific admission",
+  "storage_initialization": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "kind": "dendr_timelearner2_storage_initialization",
+    "locations": {
+      "primary": {
+        "free_bytes": 1747191164928,
+        "root": "E:\\Nmsdk-DendrTimeLearner-2-Data",
+        "status": "initialized_and_verified",
+        "storage_id": "96685a22-e756-46c2-aa94-0072ba026f60"
+      },
+      "replica": {
+        "free_bytes": 598699167744,
+        "root": "X:\\Nmsdk-DendrTimeLearner-2-Data",
+        "status": "initialized_and_verified",
+        "storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40"
+      }
+    },
+    "native_calls": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "study_id": "dendr-timelearner2"
+  },
+  "storage_probe": {
+    "kind": "dendr_timelearner2_storage_roundtrip",
+    "native_calls": 0,
+    "primary_verified_path": "\\\\10.245.1.15\\E\\Nmsdk-DendrTimeLearner-2-Data\\objects\\sha256\\e2\\e2e8a2080fc360bcf46ee0089e8ac99fa020151e8021f3bcf972a50ebf9179cc",
+    "reference": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 58,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/e2/e2e8a2080fc360bcf46ee0089e8ac99fa020151e8021f3bcf972a50ebf9179cc",
+      "schema_version": 3,
+      "sha256": "e2e8a2080fc360bcf46ee0089e8ac99fa020151e8021f3bcf972a50ebf9179cc",
+      "study_id": "dendr-timelearner2"
+    },
+    "replica": {
+      "receipt": {
+        "all_destinations_verified": true,
+        "kind": "nmsdk_study_object_replication",
+        "reference": {
+          "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+          "bytes": 58,
+          "kind": "nmsdk_structtrain_external_object",
+          "object": "objects/sha256/e2/e2e8a2080fc360bcf46ee0089e8ac99fa020151e8021f3bcf972a50ebf9179cc",
+          "schema_version": 3,
+          "sha256": "e2e8a2080fc360bcf46ee0089e8ac99fa020151e8021f3bcf972a50ebf9179cc",
+          "study_id": "dendr-timelearner2"
+        },
+        "schema_version": 1,
+        "source_files_deleted": 0,
+        "source_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+        "target_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40"
+      },
+      "status": "verified"
+    },
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_files_deleted": 0,
+    "study_id": "dendr-timelearner2"
+  },
+  "study_id": "dendr-timelearner2",
+  "unit_regression": {
+    "errors": 0,
+    "failures": 0,
+    "kind": "dendr_timelearner2_archive_regression",
+    "modules": [
+      "test_study_archive",
+      "test_dendr_study",
+      "test_external_archive",
+      "test_external_archive_data2",
+      "test_archive_consolidation",
+      "test_archive_batch_publication",
+      "test_portable_primary"
+    ],
+    "native_calls": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "skipped": 0,
+    "tests_run": 59,
+    "wall_seconds": 5.75
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "dendr_timelearner2_case_replication",
+  "schema_version": 1,
+  "job_id": "global-lock-readiness-m40-20261210-a1",
+  "unique_objects": 1,
+  "bytes": 16594,
+  "objects": [
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 16594,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/35/35c8ddaf75df3b551e3ceead6375a0c8595eee2d4991478472316ab47926ef23",
+      "schema_version": 3,
+      "sha256": "35c8ddaf75df3b551e3ceead6375a0c8595eee2d4991478472316ab47926ef23",
+      "study_id": "dendr-timelearner2"
+    }
+  ],
+  "source_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+  "all_sources_preserved": true,
+  "source_files_deleted": 0,
+  "transfer_host": "10.245.1.14",
+  "scientific_DATA_readers_executed": 0,
+  "native_calls": 0,
+  "status": "verified",
+  "target_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+  "all_destinations_verified": true,
+  "sidecars": [
+    "runs/global-lock-readiness-m40-20261210-a1/readiness.json.archive.json"
+  ],
+  "exact_control_files": [
+    "dendr_evaluation_lock.py",
+    "dendr_global_lock_readiness.py",
+    "dendr_global_lock_worker.py",
+    "dendr_variant_selection.py",
+    "request.json"
+  ],
+  "replica_reserve_bytes_accounted": 103079215104
+}

@@ -1,0 +1,287 @@
+{
+  "job": "short20k-search-classic-f-20261212-a1",
+  "root": "/home/user/dendr-timelearner2/archive-restores/short20k-search-archive-bridge-20261212-a3/short20k-search-classic-f-20261212-a1/short20k-search-classic-f-20261212-a1",
+  "source": {
+    "bytes": 13148074,
+    "path": "train_stopped_summary.json",
+    "sha256": "f1a90bc55dedaaa45efb13526faeda68db64c8e63244d9d75563681a501fd93a"
+  },
+  "package_sha256": "d58ad6ac1cf33d0eb313410ba715d73f6ea0c90fedb375a2023c1d490d9c6c24",
+  "tolerances": {
+    "amplitude_absolute": 1e-05,
+    "amplitude_relative": 0,
+    "sync": 0.0001
+  },
+  "initial_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+  "actual_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+  "transcript_revision": "dc7599b95c3261dd2c6b5660be82d8c022e4f75c2a0e8bd74fc645c5902055ac",
+  "terminal": {
+    "actual_model_epoch": 5,
+    "actual_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+    "fresh_all_input_verification": false,
+    "historical_measurements_rebound_to_actual_epoch": false,
+    "kind": "timelearner_native_terminal_selection_event",
+    "native_transactions": 1,
+    "portable_export_supported": true,
+    "reason": "",
+    "rollback_attempted": false,
+    "rollback_succeeded": false,
+    "schema_version": 2,
+    "search_terminal_epoch": 4,
+    "search_terminal_revision": "dc7599b95c3261dd2c6b5660be82d8c022e4f75c2a0e8bd74fc645c5902055ac",
+    "session_attempt": 1,
+    "sha256": "c16c61cbbc1f3a328746e47ed1eaeb35e46651eb52c233cf4b3d4a45b164baf2",
+    "status": "restored",
+    "stopped_outcome": "budget_exhausted",
+    "stopped_reason": "native_training_time_budget_exhausted",
+    "wall_seconds": 1.90298015717417
+  },
+  "selected": {
+    "anchor_trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/1",
+    "input_index": 0,
+    "input_position": 0,
+    "measurement_purpose": "exploration",
+    "model_epoch": 0,
+    "serial": 1,
+    "storage_fingerprint": "0a672dd330d2e98f430102ff17c80431333b5b7634683e3c90edf8f3ef08f329",
+    "sweep": 0,
+    "trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/2"
+  },
+  "accepted": [
+    {
+      "length": 126,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    }
+  ],
+  "actual": [
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    },
+    {
+      "length": 1,
+      "resistance": 86000000,
+      "synapses": 1
+    }
+  ],
+  "candidates": [
+    {
+      "amplitude_residual": 0,
+      "anchor_group_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/1/composite/5",
+      "anchor_semantic_proof_id": "30f14220dd2791e8949cff0f3b43866bf7d0a920e2d0ad4b9344661bc807ad35",
+      "anchor_trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/1",
+      "full_parameters": [
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 0,
+      "measurement_group_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/2/composite/6",
+      "measurement_purpose": "exploration",
+      "model_epoch": 0,
+      "model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "parameter_change_cost": 0,
+      "parameters": {
+        "length": 1,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "d7fca05a88a8a0eda8b318db530230242c009f1abf121bdb4c8d9c1b5ad51f1b",
+      "timing_high": -0.02499999999999858,
+      "timing_low": -0.02499999999999858,
+      "trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/2",
+      "within_amplitude": true,
+      "within_timing": false,
+      "reference_raw": 0.05766583242236101,
+      "amplitude_percent": 0.0
+    },
+    {
+      "amplitude_residual": 0.33080454908713386,
+      "anchor_group_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/5/composite/7",
+      "anchor_semantic_proof_id": "891ad6d910b75e1ae7d5c49677b427ea0b21d9950f447bacad5e5de6b744c563",
+      "anchor_trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/5",
+      "full_parameters": [
+        {
+          "length": 1,
+          "resistance": 8600000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 0,
+      "measurement_group_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/6/composite/8",
+      "measurement_purpose": "exploration",
+      "model_epoch": 1,
+      "model_revision": "13a201ff68a1e2ed4b9b6f5f9e3f2acf1d35bb69f3c86a237bf8cdeab8c11ceb",
+      "parameter_change_cost": 2.302585092994047,
+      "parameters": {
+        "length": 1,
+        "resistance": 8600000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "510033907dab6dc2df61d71d38e0d27518f2e5c6cb6ed8b69430dca26b01d18d",
+      "timing_high": -0.025149999999996453,
+      "timing_low": -0.025149999999996453,
+      "trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/6",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.05766583242236101,
+      "amplitude_percent": 573.6578060023949
+    },
+    {
+      "amplitude_residual": -0.003471484165414318,
+      "anchor_group_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/9/composite/9",
+      "anchor_semantic_proof_id": "4036ff43337232c620760bf78c659913a3e86bc85cbe2dea4df7b41dc9ff8811",
+      "anchor_trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/9",
+      "full_parameters": [
+        {
+          "length": 2,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 0,
+      "measurement_group_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/10/composite/10",
+      "measurement_purpose": "exploration",
+      "model_epoch": 2,
+      "model_revision": "0a89922b41f0ccec7c8caaad989e1756235e7f3c5a5c7d3cfe27b94de7f46232",
+      "parameter_change_cost": 1,
+      "parameters": {
+        "length": 2,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "3871d69f12ec416f4d0f08fa6778047502447917baad1e03aa2275ca416014bb",
+      "timing_high": -0.024799999999999045,
+      "timing_low": -0.024799999999999045,
+      "trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/10",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.05766583242236101,
+      "amplitude_percent": -6.020001827057967
+    },
+    {
+      "amplitude_residual": -0.006185631564679661,
+      "anchor_group_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/13/composite/11",
+      "anchor_semantic_proof_id": "bf52f806ba54174f9c478d5ce0eac382d059fced8dc40f3fb87d4ffaa0591b1f",
+      "anchor_trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/13",
+      "full_parameters": [
+        {
+          "length": 3,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        },
+        {
+          "length": 1,
+          "resistance": 86000000,
+          "synapses": 1
+        }
+      ],
+      "input_index": 0,
+      "measurement_group_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/14/composite/12",
+      "measurement_purpose": "exploration",
+      "model_epoch": 3,
+      "model_revision": "93a5d91066cf5c67d66b7d42366ddae7852a440a2f84d75afcd1891243b6d6e7",
+      "parameter_change_cost": 2,
+      "parameters": {
+        "length": 3,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "semantic_proof_id": "275f0cc77e58f3b65cbc046ebca4e1caeeed543d40c4e7a5c80a579cb2f95c5b",
+      "timing_high": -0.024599999999992406,
+      "timing_low": -0.024599999999992406,
+      "trial_id": "short20k-search-classic-f-20261212-a1/short20k-ref-classic-rs-c25pf-d25/session/1/search/14",
+      "within_amplitude": false,
+      "within_timing": false,
+      "reference_raw": 0.05766583242236101,
+      "amplitude_percent": -10.72668390421269
+    }
+  ],
+  "rejections": [],
+  "controller_replayed": false,
+  "new_model_windows": 0
+}

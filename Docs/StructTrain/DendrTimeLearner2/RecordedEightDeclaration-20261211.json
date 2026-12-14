@@ -1,0 +1,159 @@
+{
+  "kind": "dendr_timelearner2_eight_fresh_recorded_gate_declaration",
+  "observed_unit_state": {
+    "ActiveState": "active",
+    "MainPID": "1865338"
+  },
+  "original_run_cancelled": false,
+  "request": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "cases": [
+      {
+        "inputs": [
+          "classic-package6.qz"
+        ],
+        "maximum_wall_seconds": 3600,
+        "test_id": "NativeArchiveOwnership/MoveRetainsDecodedPrimaryStorageAndCopyIsIndependent"
+      },
+      {
+        "inputs": [
+          "classic-recorded-model.qz"
+        ],
+        "maximum_wall_seconds": 3600,
+        "test_id": "NativeRecordedRecoveryArchive/ClassicFullDomainN4Roundtrip"
+      },
+      {
+        "inputs": [
+          "branch-recorded-model.qz"
+        ],
+        "maximum_wall_seconds": 3600,
+        "test_id": "NativeRecordedRecoveryArchive/BranchFullDomainN4Roundtrip"
+      },
+      {
+        "inputs": [
+          "elder-recorded-model.qz",
+          "elder-source-binding.json"
+        ],
+        "maximum_wall_seconds": 7200,
+        "test_id": "NativeRecordedRecoveryArchive/ElderExportCostParse"
+      },
+      {
+        "inputs": [
+          "elder-recorded-model.qz",
+          "elder-source-binding.json"
+        ],
+        "maximum_wall_seconds": 7200,
+        "test_id": "NativeRecordedRecoveryArchive/ElderExportCostPrepareImport"
+      },
+      {
+        "inputs": [
+          "elder-recorded-model.qz",
+          "elder-source-binding.json"
+        ],
+        "maximum_wall_seconds": 7200,
+        "test_id": "NativeRecordedRecoveryArchive/ElderExportCostHistory"
+      },
+      {
+        "inputs": [
+          "elder-recorded-model.qz",
+          "elder-source-binding.json"
+        ],
+        "maximum_wall_seconds": 7200,
+        "test_id": "NativeRecordedRecoveryArchive/ElderExportCostActualGraph"
+      },
+      {
+        "inputs": [
+          "elder-recorded-model.qz",
+          "elder-source-binding.json"
+        ],
+        "maximum_wall_seconds": 7200,
+        "test_id": "NativeRecordedRecoveryArchive/ElderExportCostSerialize"
+      }
+    ],
+    "fixture_references": {
+      "branch-recorded-model.qz": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 25195012,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/b3/b3fadca58c562c45b88c5015f8ce7ab710351dd0e962cad6569765f6f2e3a4e1",
+        "schema_version": 3,
+        "sha256": "b3fadca58c562c45b88c5015f8ce7ab710351dd0e962cad6569765f6f2e3a4e1",
+        "study_id": "dendr-timelearner2"
+      },
+      "classic-package6.qz": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 323020,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d5/d58ce13f3759a9e7c38f65c2cdb3059bb7ddccbd152d7e4144564c1efa36b234",
+        "schema_version": 3,
+        "sha256": "d58ce13f3759a9e7c38f65c2cdb3059bb7ddccbd152d7e4144564c1efa36b234",
+        "study_id": "dendr-timelearner2"
+      },
+      "classic-recorded-model.qz": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 24518983,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/54/54ecf4a1696ea369ed29fd56831f9bd4d5169a1b9b0867ec6281ffd0738896db",
+        "schema_version": 3,
+        "sha256": "54ecf4a1696ea369ed29fd56831f9bd4d5169a1b9b0867ec6281ffd0738896db",
+        "study_id": "dendr-timelearner2"
+      },
+      "elder-recorded-model.qz": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 28503436,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/4e/4e833b1ac673c30f826851390b40958162e14ec0532e60ffd07567d95db05def",
+        "schema_version": 3,
+        "sha256": "4e833b1ac673c30f826851390b40958162e14ec0532e60ffd07567d95db05def",
+        "study_id": "dendr-timelearner2"
+      },
+      "elder-source-binding.json": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 2341,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/d0/d0886996452ee6290f2cde60185d101afa141a8a10f0862124b86a02a09f026c",
+        "schema_version": 3,
+        "sha256": "d0886996452ee6290f2cde60185d101afa141a8a10f0862124b86a02a09f026c",
+        "study_id": "dendr-timelearner2"
+      }
+    },
+    "job_id": "recorded-eight-20261211-a1",
+    "kind": "dendr_timelearner2_eight_fresh_recorded_fixture_gates",
+    "local_disk_bytes": 25769803776,
+    "main_memory_bytes": 17179869184,
+    "maximum_case_campaign_seconds": 48000,
+    "maximum_case_seconds": 46800,
+    "native_memory_bytes": 12884901888,
+    "new_runtime_admitted": false,
+    "parent_memory_bytes": 4294967296,
+    "primary_write_bytes_during_native": 0,
+    "replica_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+    "runtime_manifest_sha256": "80f93b4b48a0121e15dde978ca681dda88e6eb51d830d088069278faeeee135a",
+    "schema_version": 1,
+    "scientific_Train_calls": 0,
+    "worker_sha256": "d12984fb0d6f3efab3cf36a1c77214862fe9b05351bc520ce6a30d59b9effd00"
+  },
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "source_references": {
+    "request.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 4758,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/b1/b1af7dea81a2f2aa12f40f491f2456b4e600086dcc5dd82ff80ba5a62fd046a7",
+      "schema_version": 3,
+      "sha256": "b1af7dea81a2f2aa12f40f491f2456b4e600086dcc5dd82ff80ba5a62fd046a7",
+      "study_id": "dendr-timelearner2"
+    },
+    "worker.py": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 7102,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/d1/d12984fb0d6f3efab3cf36a1c77214862fe9b05351bc520ce6a30d59b9effd00",
+      "schema_version": 3,
+      "sha256": "d12984fb0d6f3efab3cf36a1c77214862fe9b05351bc520ce6a30d59b9effd00",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "whole216_qualification_complete": false
+}

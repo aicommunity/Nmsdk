@@ -1,0 +1,242 @@
+{
+  "kind": "dendr_timelearner2_historical_eight_fresh_residuals",
+  "schema_version": 1,
+  "measurement_passes_per_model": 1,
+  "physical_windows": 192,
+  "new_training_calls": 0,
+  "all_complete_native_runs_and_independent_readers": true,
+  "positive_two_pass_convergence_inferred": false,
+  "cases": [
+    {
+      "job": "historical-branch-ns-c1nf-fresh-20261207-a1",
+      "actual_model_revision": "a75b16a7fefb102505457b1d1ef6e8c50baea9a7cf2b4af939d77c1bd3f93d04",
+      "physical_windows": 24,
+      "statuses": {
+        "F": "invalid_observation",
+        "F1": "invalid_observation",
+        "F5": "invalid_observation"
+      },
+      "amplitude_percent": [],
+      "timing_residual_bounds_ms": []
+    },
+    {
+      "job": "historical-branch-ns-quarter-fresh-20261207-a1",
+      "actual_model_revision": "d8f99bc81cfc58a0e0ed2e5bbb6bdf321d0216f534e59b5eb154a794b1be5d98",
+      "physical_windows": 24,
+      "statuses": {
+        "F": "outside_tolerance",
+        "F1": "outside_tolerance",
+        "F5": "outside_tolerance"
+      },
+      "amplitude_percent": [
+        -1.3404971993810995,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timing_residual_bounds_ms": [
+        [
+          7.999999999998231,
+          7.999999999998231
+        ],
+        [
+          -400.00000000000216,
+          -400.00000000000216
+        ],
+        [
+          -240.000000000002,
+          -240.000000000002
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "job": "historical-branch-rs-c1nf-fresh-20261207-a1",
+      "actual_model_revision": "f9efc2e139d651bb3980bca432fa901ee4bfb91fdf7deb385d7d255fd54f3b1c",
+      "physical_windows": 24,
+      "statuses": {
+        "F": "outside_tolerance",
+        "F1": "outside_tolerance",
+        "F5": "outside_tolerance"
+      },
+      "amplitude_percent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timing_residual_bounds_ms": [
+        [
+          -480.000000000002,
+          -480.000000000002
+        ],
+        [
+          -400.00000000000216,
+          -400.00000000000216
+        ],
+        [
+          -240.000000000002,
+          -240.000000000002
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "job": "historical-branch-rs-quarter-fresh-20261207-a1",
+      "actual_model_revision": "46d65cf4e06a4202c6a0a47663fbf5cd8959fa0e01cfe18f407142eb4e850adc",
+      "physical_windows": 24,
+      "statuses": {
+        "F": "outside_tolerance",
+        "F1": "outside_tolerance",
+        "F5": "outside_tolerance"
+      },
+      "amplitude_percent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timing_residual_bounds_ms": [
+        [
+          -480.0000000000017,
+          -480.0000000000017
+        ],
+        [
+          -400.00000000000216,
+          -400.00000000000216
+        ],
+        [
+          -240.000000000002,
+          -240.000000000002
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "job": "historical-classic-ns-c1nf-fresh-20261207-a1",
+      "actual_model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7",
+      "physical_windows": 24,
+      "statuses": {
+        "F": "outside_tolerance",
+        "F1": "outside_tolerance",
+        "F5": "outside_tolerance"
+      },
+      "amplitude_percent": [
+        0.0,
+        0.0,
+        -1.112762922672128,
+        0.0
+      ],
+      "timing_residual_bounds_ms": [
+        [
+          -480.000000000002,
+          -480.000000000002
+        ],
+        [
+          -400.00000000000216,
+          -400.00000000000216
+        ],
+        [
+          -5.500000000001393,
+          -5.500000000001393
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "job": "historical-classic-ns-quarter-fresh-20261207-a1",
+      "actual_model_revision": "dcaae72e34416846ffe52164a47c6e440737da7ab9c6f2abef988a5c4b937eb3",
+      "physical_windows": 24,
+      "statuses": {
+        "F": "outside_tolerance",
+        "F1": "outside_tolerance",
+        "F5": "outside_tolerance"
+      },
+      "amplitude_percent": [
+        -1.3404971993810995,
+        -91.29259668401188,
+        0.0,
+        0.0
+      ],
+      "timing_residual_bounds_ms": [
+        [
+          7.999999999998231,
+          7.999999999998231
+        ],
+        [
+          -5.500000000003169,
+          -5.500000000003169
+        ],
+        [
+          -240.000000000002,
+          -240.000000000002
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "job": "historical-classic-rs-c1nf-fresh-20261207-a1",
+      "actual_model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a",
+      "physical_windows": 24,
+      "statuses": {
+        "F": "invalid_observation",
+        "F1": "invalid_observation",
+        "F5": "invalid_observation"
+      },
+      "amplitude_percent": [],
+      "timing_residual_bounds_ms": []
+    },
+    {
+      "job": "historical-classic-rs-quarter-fresh-20261207-a1",
+      "actual_model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+      "physical_windows": 24,
+      "statuses": {
+        "F": "outside_tolerance",
+        "F1": "outside_tolerance",
+        "F5": "outside_tolerance"
+      },
+      "amplitude_percent": [
+        -11.087356968941508,
+        -2.6464158478784663,
+        17.42512601659912,
+        0.0
+      ],
+      "timing_residual_bounds_ms": [
+        [
+          7.999999999998231,
+          7.999999999998231
+        ],
+        [
+          -5.500000000003169,
+          -5.500000000003169
+        ],
+        [
+          -0.5000000000023874,
+          -0.5000000000023874
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "remaining_original_stop_and_bounds_analysis": true,
+  "Classic_epoch24_context_analysis_pending": true,
+  "scientific_verdict": null
+}

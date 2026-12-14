@@ -170,6 +170,8 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_StorageComponents.cpp
     Test_PulseLib_DatasetFileValidation.cpp
     Test_PulseLib_DatasetClock.cpp
+    Test_PulseLib_DendrSource.cpp
+    Test_PulseLib_DendrNumericalPreview.cpp
     Test_PulseLib_NeuronGrowth.cpp
     Test_PulseLib_TimeLearnerResistance.cpp
     Test_PulseLib_Observations.cpp
@@ -213,6 +215,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_N0Geometry.cpp
     Test_PulseLib_N0LengthFamily.cpp
     Test_PulseLib_CompositeTraining.cpp
+    Test_PulseLib_RawRecordStorage.cpp
     Test_PulseLib_CandidateWindowDeclarations.cpp
     Test_PulseLib_CandidateWindowProposalData.cpp
     Test_PulseLib_MeasuredResistanceSearch.cpp

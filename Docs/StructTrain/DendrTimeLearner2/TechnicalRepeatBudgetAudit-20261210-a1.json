@@ -1,0 +1,1416 @@
+{
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_technical_repeat_budget_audit",
+  "maximum_technical_repeat_slots": 8,
+  "metadata_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 58449,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/84/84eba15f31026ea66108cfc03975c3b886c15314aa4b09d68ea303a1df535fc8",
+    "schema_version": 3,
+    "sha256": "84eba15f31026ea66108cfc03975c3b886c15314aa4b09d68ea303a1df535fc8",
+    "study_id": "dendr-timelearner2"
+  },
+  "negative_contracts": [
+    {
+      "error": "repeat_slot_duplicate_or_out_of_budget",
+      "name": "duplicate_slot",
+      "rejected": true
+    },
+    {
+      "error": "repeat_slot_duplicate_or_out_of_budget",
+      "name": "slot_9",
+      "rejected": true
+    },
+    {
+      "error": "repeat_authorization_reference_changed",
+      "name": "wrong_replacement",
+      "rejected": true
+    },
+    {
+      "error": "repeat_source_authorization_changed",
+      "name": "source_slot_binding",
+      "rejected": true
+    },
+    {
+      "error": "repeat_numerical_authorization_not_zero_Train",
+      "name": "scientific_Train_authorization",
+      "rejected": true
+    },
+    {
+      "error": "repeat_process_not_archivally_attested",
+      "name": "process_not_closed",
+      "rejected": true
+    }
+  ],
+  "new_Train": 0,
+  "new_native_model_calls": 0,
+  "numerical_admission_repeat_slots": 4,
+  "original_process_ownership_reattested": false,
+  "registered_slots": 5,
+  "remaining_unassigned_slots": 3,
+  "replica_metadata_repaired": [
+    "runs\\study-control\\technical-repeats\\001.json"
+  ],
+  "request_inventory": [
+    {
+      "bytes": 1332,
+      "job_id": "assignment-first25ms-branch-ns-m40-20261210-a1",
+      "kind": "dendr_timelearner2_assignment_diagnostic_request",
+      "sha256": "d3fd2fb0800ba3664ea9d7f787d08bd4752254650b221b1c74c1ee39592270fc"
+    },
+    {
+      "bytes": 1436,
+      "job_id": "assignment-first25ms-control-geometry-m40-20261210-a1",
+      "kind": "dendr_timelearner2_assignment_diagnostic_request",
+      "sha256": "951ad559fa4a309bc30e1962f02b3dcbc7e1ba1bea9280d831c82a9587ddf14d"
+    },
+    {
+      "bytes": 1468,
+      "job_id": "assignment-first25ms-control-geometry-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_assignment_diagnostic_request",
+      "sha256": "3c9d2608ff22da8c68391893690dc71480c71d04cedd464362262650b1157169"
+    },
+    {
+      "bytes": 4045,
+      "job_id": "cal-dtl2_branch_span25_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "3a5cfbe549b8f05bbb17a7c846c17b77675d5146d63ab029240aac6865f7b0df"
+    },
+    {
+      "bytes": 4045,
+      "job_id": "cal-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "234d7de91288e24ac64e7e5cb802aca06953139abd1ab896b9eb36a746d092a8"
+    },
+    {
+      "bytes": 3672,
+      "job_id": "cal-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "8c6dd7c6ee87a13bc965fd452b287bc2ff163013f88509c7bffcef2e4208327f"
+    },
+    {
+      "bytes": 4044,
+      "job_id": "cal-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "bbc6b5d2ae81ff955a6d8dd6024b4ed4eaff8812babaaaf9f93d93964abb7a95"
+    },
+    {
+      "bytes": 4045,
+      "job_id": "cal-dtl2_branch_span25_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "123aa33297517f2b8eb1f1975631413d4266e65f020f4ce1ddb7a5f157d8fc4b"
+    },
+    {
+      "bytes": 4041,
+      "job_id": "cal-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-jump12",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "f4c8a7f25a4a8101684ace5b3e3a677d9099d33908dd36dee0c0c8b36d9c44bf"
+    },
+    {
+      "bytes": 3672,
+      "job_id": "cal-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "f2dda4f50beb40331bbed35be89f80cec224e9c953d411484c502381141ca6c1"
+    },
+    {
+      "bytes": 4048,
+      "job_id": "cal-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "20ec6d5753dfc28eef8f1e69a44963b32096db36f5a0dbee21f1f345c7056170"
+    },
+    {
+      "bytes": 3878,
+      "job_id": "cal-dtl2_branch_span480_c1000pf_ns_canonical_b2048_f-f2000-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "bb9799dd41b38ea6a421c0357eea24e95a2030d69b82dee2e90a8d8eaa3377e8"
+    },
+    {
+      "bytes": 3992,
+      "job_id": "cal-dtl2_branch_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "290442026c5cd8b1263f0faed38033d0541f16f823f49de6d7ed4d2be21d6d45"
+    },
+    {
+      "bytes": 4026,
+      "job_id": "cal-dtl2_branch_span480_c25pf_ns_canonical_b2048_f-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "0ce58b1e6a81983bcb5bc342dff09e7ecfeb78c703db1454a7f0cb0760112597"
+    },
+    {
+      "bytes": 4044,
+      "job_id": "cal-dtl2_branch_span480_c25pf_rs_canonical_b2048_f-f20000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "2095d89e02100afc820019c7c096921a6724e1b5dd35d8cfec30ad55b23ecb1b"
+    },
+    {
+      "bytes": 3989,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b128_b-f2000-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "adedd99bc72bf68a6f64967224c06b5f2c4a2cd8597c8044b605d4ce7939492a"
+    },
+    {
+      "bytes": 4049,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "e2b8955c773ff774822b72e2dbdb80566717e6f26d55978773ba07571d4c0255"
+    },
+    {
+      "bytes": 4049,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "a3bec2e62e968c3fb0a3ad6f742d513203971748e84ce07466ea6c6589759333"
+    },
+    {
+      "bytes": 4052,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "aaf9a396ff37034edddd280ef97988255245028e7d4a1f91649f481f6588ae6a"
+    },
+    {
+      "bytes": 4052,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "3162f1c1f3499049537b994bc7c2a645691b52a2499440e08583d9dd773e2fac"
+    },
+    {
+      "bytes": 4049,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "6baaf44a659497794e683dea76ff72032739ebfac2a8de7d6ba811e7b5b92b1d"
+    },
+    {
+      "bytes": 4049,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "b790af36ecd6f43d766396dc7cd3f81dd20a94b71b095822f5e9d0d7adba9f89"
+    },
+    {
+      "bytes": 4052,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "ffd252b310e455d0f411a2feee882c34d08cae0517ee5143b74aeb7fba958e33"
+    },
+    {
+      "bytes": 4052,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "f4ee6e15ba9293068e7ae7044565c738f028fc9d1c587abdc842c406e8d17f1e"
+    },
+    {
+      "bytes": 4054,
+      "job_id": "cal-dtl2_classic_span480_c1000pf_ns_canonical_b2048_f-f20000-q20261210-a1-worker4",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "9178fd961646d011ca8c124d353c81ef24b2585699ba671f8ed349f220f669f9"
+    },
+    {
+      "bytes": 3881,
+      "job_id": "cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "cff8f27e45dcb78bc24aa57923e6e3ee5f7493fe346ad01899275050788f84be"
+    },
+    {
+      "bytes": 3881,
+      "job_id": "cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a2",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "c0289429d8bc63b1f9464a9ab22bdc836882c841d30e5fb3a0584eeebf425462"
+    },
+    {
+      "bytes": 3991,
+      "job_id": "cal-dtl2_classic_span480_c25pf_ns_canonical_b2048_f-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "c11f28a35f812fe90e69e00296805fc7b7e402ee512a04e3a4b9b1ba6d4394f8"
+    },
+    {
+      "bytes": 4030,
+      "job_id": "cal-dtl2_classic_span480_c25pf_rs_canonical_b2048_f-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "68899ca44ee078e45239c27aff59397ca20518e54a26842eb26e162f12478eae"
+    },
+    {
+      "bytes": 2222,
+      "job_id": "cal-gallery-branch-ns1nf-20261210-a1",
+      "kind": "dendr_timelearner2_Cal_figure_request",
+      "sha256": "d6b68f10ee2987b4cc23c023b873fe269e2dc417d303d247b51c5af14e79c0e6"
+    },
+    {
+      "bytes": 3107,
+      "job_id": "cal-gallery-branch-ns25ms-b-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "6252cc520c9a9e3f332b559e7410feac9625c0b55bba5deef3133d090fcfc2dc"
+    },
+    {
+      "bytes": 3107,
+      "job_id": "cal-gallery-branch-ns25ms-b-worker4-20261210-a2",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "48c93c83d9458cd6057a3d5d20b71ea668e469d0d19249284d5a0d3900d98e67"
+    },
+    {
+      "bytes": 3107,
+      "job_id": "cal-gallery-branch-ns25ms-b-worker4-20261210-a3",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "1a42ce903726bf25ab7b2fed6b8c97b79dd5f9d4a2b93de97e2ef350392e80ae"
+    },
+    {
+      "bytes": 3107,
+      "job_id": "cal-gallery-branch-ns25ms-b-worker4-20261210-a4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "5fc1f6e215441073cb76704ae35fd946d9170f1b43437d4f2811b73b26632330"
+    },
+    {
+      "bytes": 2222,
+      "job_id": "cal-gallery-branch-ns25pf-20261210-a1",
+      "kind": "dendr_timelearner2_Cal_figure_request",
+      "sha256": "9f862f76de905b5d396765c9dd99ccddca4a6a3ee368ebf76b7bcf506da73254"
+    },
+    {
+      "bytes": 2222,
+      "job_id": "cal-gallery-branch-rs1nf-20261210-a1",
+      "kind": "dendr_timelearner2_Cal_figure_request",
+      "sha256": "e9796a343154fafd28669d589b5b4e9610fc74155959a35ef74c748cf058a69f"
+    },
+    {
+      "bytes": 2226,
+      "job_id": "cal-gallery-classic-ns25pf-20261210-a1",
+      "kind": "dendr_timelearner2_Cal_figure_request",
+      "sha256": "5a024f11e54a349c9e98bb6fa5f62a8dfd5fc36a08753d91894638f89dfbfc5f"
+    },
+    {
+      "bytes": 1019,
+      "job_id": "cal-gallery-classic-rs1nf-20261210-a1",
+      "kind": null,
+      "sha256": "435ca43b774283906970c2314a45ce03c913824473302e483d89309059cd191e"
+    },
+    {
+      "bytes": 2226,
+      "job_id": "cal-gallery-classic-rs25pf-20261210-a1",
+      "kind": "dendr_timelearner2_Cal_figure_request",
+      "sha256": "05240b22fef3d91e767a61f0a4823b2a7e28397c8d9d6822dd1e763324210bfa"
+    },
+    {
+      "bytes": 2654,
+      "job_id": "cal-gallery-control-ns1nf-20000-m40-20261210-a1",
+      "kind": "dendr_timelearner2_Cal_figure_request",
+      "sha256": "14d689b15a7032f0256fcfd18cbaae2d7e5bb7ce13f636df494f2a3ad400b472"
+    },
+    {
+      "bytes": 3085,
+      "job_id": "cal-gallery-q20261210-a1-001-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "ca5104c047c4c36c1a331cd5babedeea4e5d3369ede1ca9e9d1a4bc54bb40c3e"
+    },
+    {
+      "bytes": 3085,
+      "job_id": "cal-gallery-q20261210-a1-002-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "f9f2d34c4eab2eec6b41b62c796a11d4937ceb3a69e372e5afa53e765a300a16"
+    },
+    {
+      "bytes": 3085,
+      "job_id": "cal-gallery-q20261210-a1-003-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "68959a16f816ca6486e5740197ef9210087d3d5f6089a0063b9a42226cabad0e"
+    },
+    {
+      "bytes": 3086,
+      "job_id": "cal-gallery-q20261210-a1-004-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "c204226cab3009dddce0d600ecf71ab9115a2d5558a2be1baf4cee16ccda0a96"
+    },
+    {
+      "bytes": 3085,
+      "job_id": "cal-gallery-q20261210-a1-005-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "cc32bcbea1b53838af710d7dfc4421d8a2845da10bc75aeffb285d15f75f7f73"
+    },
+    {
+      "bytes": 3084,
+      "job_id": "cal-gallery-q20261210-a1-006-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "c27487e41eee9190d93d0dfc9d62bdd89cd2d2155b88166479e340c651ee2570"
+    },
+    {
+      "bytes": 3085,
+      "job_id": "cal-gallery-q20261210-a1-007-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "f8e3b09490d9a54d26d1ce3a02561a3ffbe60b70ab39feb5f1199bb0efe148ea"
+    },
+    {
+      "bytes": 3087,
+      "job_id": "cal-gallery-q20261210-a1-008-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "0b2c2de2514e5c0f27b200b58e74a746b74458ae632d7adc07cf9ebc184b4c40"
+    },
+    {
+      "bytes": 3087,
+      "job_id": "cal-gallery-q20261210-a1-009-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "0c94707251e2ba2d431021c89263ea19c7f0c04c399f2b1615e06bb5c22a586d"
+    },
+    {
+      "bytes": 3087,
+      "job_id": "cal-gallery-q20261210-a1-010-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "e3fc8f0fd67e620c13c955293755989e800af28d2c4a2d7a65dc439f364603f2"
+    },
+    {
+      "bytes": 3089,
+      "job_id": "cal-gallery-q20261210-a1-011-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "89791d0e330625e653d79a426d9ea4ab513b09c9d73d5ec76ee7434c5c98ce2b"
+    },
+    {
+      "bytes": 3089,
+      "job_id": "cal-gallery-q20261210-a1-012-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "070836edcd43fbbd297b692c728ae8233b9e9e281b57ff6f9013732e005fe58c"
+    },
+    {
+      "bytes": 3087,
+      "job_id": "cal-gallery-q20261210-a1-013-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "c8a88779d1c569a3c8add69c2efad56a4f5741ad281f74c2a7ca75e16c5cb02e"
+    },
+    {
+      "bytes": 3087,
+      "job_id": "cal-gallery-q20261210-a1-014-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "0f41732c3faad9725f1ec84e9f3139a010298c2765b18a0f9efb97fa54a13491"
+    },
+    {
+      "bytes": 3089,
+      "job_id": "cal-gallery-q20261210-a1-015-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "856598a676ade053220818645ef6aec186e063f5d762433982ab08e8577ea31c"
+    },
+    {
+      "bytes": 3089,
+      "job_id": "cal-gallery-q20261210-a1-016-worker4",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "6c391d6f015dc3e0dbec5742ee1327c42aec503335bbd45f8f216b4fd0a24b3d"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-001-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "f957574fc47bb754569a07f8ee58cc52803754be7b67782e8b48c2b99b106d0a"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-002-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "46f8a2d54eb559abef3d764427410e391697bd178b6da4bfa583f93c8dd9cdd3"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-003-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "9e005c69dbd0b77e2ad3abf9e3c61f5ad6bb26e65e44b844d21d6e24f33e85dc"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-004-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "34d21c06bed53ae378228327ce8a12e692a4039b32a04740e3090e79e438b92b"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-005-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "facd2f1e261c64753662cacf77b17f13a5f6b211a71b7ef4b3fd697793d9a390"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-006-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "c5c9f6f2499ca460fa6374a8a65a438b8568e763f78928cb79818a86141e6885"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-007-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "84bef8790cda939184e82f5bb7b736e31984657a49e03b42d753b1b63388dc6d"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-008-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "d9e8209f35c3ef0a1928756de2447141be654cc423aacb7671d77f4607cff9f3"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-009-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "4642ce51342411b1302f4666c76f900a5c833ae7efee30652c31de95b59b5a59"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-010-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "12cca0acece0f99d8b1dcddb5cc83bff13d7b457b3b1a911d941eb50a76e3c45"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-011-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "8f10d6baaecd87aad92e02598017a20d4ad365c3a10b749f5c9b9b4400e787a6"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-012-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "44f18dfb22e94866e0fb8dc49301e2f0032a0c7ba0074a2a7ec8ca2154c49b52"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-013-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "1601d0cfe0fd1e0c72a70eeada25ded64da5588d56a70872e07f98193e59f861"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-014-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "955675566b967b89e1dab81dcbf85a2950eb3465b4a6af43297137a5de5d0888"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-015-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "12df1c4c1bfa55e99e2ee5d4d338cc595cb5f567ca0d3ef9f7109094f09dc711"
+    },
+    {
+      "bytes": 791,
+      "job_id": "cal-gallery-retirement-q20261210-a1-016-worker4",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "13e6781fcb03a23ee1478dc06b620543a2d0dcd174260b68e0e3196b4d52bf3b"
+    },
+    {
+      "bytes": 2210,
+      "job_id": "cal-gallery-short25-20261210-a1",
+      "kind": "dendr_timelearner2_Cal_figure_request",
+      "sha256": "af19ae2dd57f5a8e7eaae6a079c61bfd3b80a99036d3b344c1ad29b130148999"
+    },
+    {
+      "bytes": 3092,
+      "job_id": "cal-gallery-short25-b128-worker4-20261210-a2",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "87e1fb2ba139a6eecc2f7dcaf84a295b4736203c34e520d1f460fed21460d9ed"
+    },
+    {
+      "bytes": 815,
+      "job_id": "cal-gallery-short25-b128-worker4-retirement-20261210-a2",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "1230547f295bbec345fe41176dfed02da5d8e815da4a254e23baad81e95e6f29"
+    },
+    {
+      "bytes": 4015,
+      "job_id": "cal-source-read-qualification-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Cal",
+      "sha256": "fc1360a919c993d2e246bb70a2dcf0454c39525178b1d779c157e007ffb6b7b1"
+    },
+    {
+      "bytes": 3516,
+      "job_id": "calibration-classic-ns-c1000pf-f2000-20261210-a1",
+      "kind": "dendr_timelearner2_first_condition_Cal",
+      "sha256": "ecad3fa542d95bcaf98ae4e0d49490bd171fa7f9c4c2bdd704666de63f56a545"
+    },
+    {
+      "bytes": 1580,
+      "job_id": "evaluation-contract-gate-20261210-a1",
+      "kind": "dendr_timelearner2_evaluation_contract_gate",
+      "sha256": "9b0ca688aa7287eeb3b379b0f3bf902510453b1871706f1762e260a1a9e79c14"
+    },
+    {
+      "bytes": 1003,
+      "job_id": "first-cal-gallery-20261210-a1",
+      "kind": null,
+      "sha256": "6b276095614168fcfe806d6d8742c4ba3049930615a5e4b98098e4db61fa12c0"
+    },
+    {
+      "bytes": 5453,
+      "job_id": "frequency-control-classic-ns-c1000pf-f20000-20261207-a1",
+      "kind": "dendr_timelearner2_frequency_control",
+      "sha256": "c0c59399da4a694adf62b0ef5193f0da26e5c03fc70b8b50b5fd6d084a7b5a23"
+    },
+    {
+      "bytes": 6166,
+      "job_id": "frequency-control-classic-ns-c1000pf-f20000-m40-20261210-a1",
+      "kind": "dendr_timelearner2_frequency_control",
+      "sha256": "17f932e2bd0e21157add53bedba39084b7850c59268b4a9491bb46cfee18a610"
+    },
+    {
+      "bytes": 820,
+      "job_id": "gallery-png-viewer-batch001-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "0eaa422a8204d70b53d6e86d33fa232f24cf9fa44cd1cb75dc9ba8a959cfc447"
+    },
+    {
+      "bytes": 820,
+      "job_id": "gallery-png-viewer-batch009-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "25a0f657bf52c44d55117ca593d4636eb527c3da2d713c29c0a18d7c7435846c"
+    },
+    {
+      "bytes": 817,
+      "job_id": "gallery-png-viewer-eighth-cal-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "cd98a62f06139a5e330276e52572061bc5cad9186268b83dc0f11005dfa5673f"
+    },
+    {
+      "bytes": 830,
+      "job_id": "gallery-png-viewer-eighth-cal-worker4-20261210-a2",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "e683668311fcbe5345001d1851b897e823a8491eeb08461094830117daf7b196"
+    },
+    {
+      "bytes": 823,
+      "job_id": "gallery-png-viewer-fifth-cal-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "848fa6e57c60dd47207b0ee4c5236e13444353615f5dc494367345cb179dd815"
+    },
+    {
+      "bytes": 822,
+      "job_id": "gallery-png-viewer-fourth-cal-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "e7bed004e77c4ae1661e0c4a815e5d52e538977ce87a38b141bc236997865ee9"
+    },
+    {
+      "bytes": 823,
+      "job_id": "gallery-png-viewer-second-cal-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "e67faeba3f58c6602b5cf3a2e47a3c494b341fa9825ab1bd6b3cbba1c3e03d20"
+    },
+    {
+      "bytes": 824,
+      "job_id": "gallery-png-viewer-seventh-cal-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "0a4983e9d759dab2d4eb769e32eebabc2ba9618ec4af098e7d070c7baca915ab"
+    },
+    {
+      "bytes": 823,
+      "job_id": "gallery-png-viewer-sixth-cal-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "5c93ab2188fcf3435194cbd70b5f58d2cebcb884a9233a125d8dc7d67014f5a4"
+    },
+    {
+      "bytes": 821,
+      "job_id": "gallery-png-viewer-third-cal-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "9b158e1201456f1020bbfa90c17b65780f66fd3add729ae8c9b1c313f4c72ad6"
+    },
+    {
+      "bytes": 825,
+      "job_id": "gallery-png-viewer-worker4-a4-20261210-a1",
+      "kind": "dendr_timelearner2_closed_Cal_PNG_extract",
+      "sha256": "64c9e7ee7dc8d28e941b704e135ce6d048ace85261fcb77f44c389e5029cd168"
+    },
+    {
+      "bytes": 798,
+      "job_id": "gallery-retirement-phase-m40-20261210-a1",
+      "kind": "dendr_timelearner2_gallery_retirement_qualification",
+      "sha256": "16f9403328fe97c79180a67aeb64f084651df6739912713b156e67a175538e85"
+    },
+    {
+      "bytes": 812,
+      "job_id": "gallery-retirement-worker4-cal25ns-20261210-a1",
+      "kind": "dendr_timelearner2_gallery_retirement_request",
+      "sha256": "00273a07ba4c364a1e677e5f44236d58d02264224dfe374715589da4d8fad78d"
+    },
+    {
+      "bytes": 1520,
+      "job_id": "global-lock-readiness-20261210-a1",
+      "kind": "dendr_timelearner2_global_lock_worker",
+      "sha256": "42def4d9b34cee8a993f5e04b8c271d7a27f974598d4c435607d7fcfbf2bb4a0"
+    },
+    {
+      "bytes": 1526,
+      "job_id": "global-lock-readiness-m40-20261210-a1",
+      "kind": "dendr_timelearner2_global_lock_worker",
+      "sha256": "321d86773bebf6eddded07380b867c8523b4fdc55daf985756e62a5db64ec76a"
+    },
+    {
+      "bytes": 1297,
+      "job_id": "group-candidate-classic-ns-c25pf-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_closed_group_clock_diagnostic",
+      "sha256": "b1918b8e43f51af6a046be358517ca5b58d76987765a2b5664a50c9e9ea8780b"
+    },
+    {
+      "bytes": 1224,
+      "job_id": "group-clock-classic-ns-c25pf-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_closed_group_clock_diagnostic",
+      "sha256": "4c8d723726469bae180e57159a1cfab1bb034c107ef5033c390b94c8acfb2642"
+    },
+    {
+      "bytes": 1508,
+      "job_id": "historical-branch-ns-c1nf-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_historical_probe",
+      "sha256": "e7d982cd3b051e055847ee2c868af2d868e9f2c4d5adbc6382ce6025f7aa81c9"
+    },
+    {
+      "bytes": 1639,
+      "job_id": "historical-branch-ns-original-pair-20261207-a1",
+      "kind": "dendr_timelearner2_branch_ns_original_restore",
+      "sha256": "0b9e897fd572963fa43a51574c030bd3ec8fddce40ed8aff78cecf84c0582bbd"
+    },
+    {
+      "bytes": 2195,
+      "job_id": "historical-branch-ns-original-pair-20261207-a2",
+      "kind": "dendr_timelearner2_branch_ns_original_restore",
+      "sha256": "212c56242f0c3f8ba9adc93bc64e13d66b517fd1101d24674cec10f2e94caac8"
+    },
+    {
+      "bytes": 1514,
+      "job_id": "historical-branch-ns-quarter-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_historical_probe",
+      "sha256": "17b1f36040d27424e942aa2a26ca8a58fb1254db65cebfabe097bf03a9df4f49"
+    },
+    {
+      "bytes": 2065,
+      "job_id": "historical-branch-rs-base-pair-20261207-a1",
+      "kind": "dendr_timelearner2_historical_restore",
+      "sha256": "0d32efa4401403786701ab60c76c2dd2e95c3d5f0fad23a1b00cbe495c54e79b"
+    },
+    {
+      "bytes": 1507,
+      "job_id": "historical-branch-rs-c1nf-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_historical_probe",
+      "sha256": "af75eea70d433e2779f2141aa7f1c8e7b2581606019c7a6ea8c6aa31e021f5a9"
+    },
+    {
+      "bytes": 1513,
+      "job_id": "historical-branch-rs-quarter-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_historical_probe",
+      "sha256": "8abd37b1192fa52a30f6e164110a993b2882290de6e75074631bbf4bd402fa95"
+    },
+    {
+      "bytes": 1713,
+      "job_id": "historical-classic-ns-20261207-a1",
+      "kind": "dendr_timelearner2_historical_restore",
+      "sha256": "b36b723f8fa8352ea2c49fb3927f25d64098a2ff47eda68780ee5bbe6ed97323"
+    },
+    {
+      "bytes": 1844,
+      "job_id": "historical-classic-ns-c1nf-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_historical_probe",
+      "sha256": "39043d67d4e7b0ad45de746ec972add5b6bd7e5b77ac1432c832dcb95c9dd7d4"
+    },
+    {
+      "bytes": 1851,
+      "job_id": "historical-classic-ns-quarter-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_historical_probe",
+      "sha256": "fa686b8f55085daf1819ad63591635bee1b04e1dd47611b664f6509c0f1361c3"
+    },
+    {
+      "bytes": 2096,
+      "job_id": "historical-classic-ns250-clock-20261210-a1",
+      "kind": "dendr_timelearner2_historical_clock",
+      "sha256": "4fa8755c01eb52974c5aab88bcaefaf199706483cc08164e5500db8c5dd614a4"
+    },
+    {
+      "bytes": 1642,
+      "job_id": "historical-classic-rs-20261207-a1",
+      "kind": "dendr_timelearner2_historical_restore",
+      "sha256": "18559ab4505ca8a396b44375f11e36a3b47429d13e2201a1c305d033752f7220"
+    },
+    {
+      "bytes": 1407,
+      "job_id": "historical-classic-rs-c1nf-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_historical_probe",
+      "sha256": "f7fa961c27b38e9c1cea4bdb9295ede55af2509917d0dda6903614234c090673"
+    },
+    {
+      "bytes": 1385,
+      "job_id": "historical-classic-rs-quarter-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_historical_probe",
+      "sha256": "59822c95ae0b2ef81780a12dad74da5c31765528854243cba4bd23c326e37a89"
+    },
+    {
+      "bytes": 14735,
+      "job_id": "historical-eight-stop-bounds-20261210-a1",
+      "kind": "dendr_timelearner2_historical_eight_stop_context_inputs",
+      "sha256": "b605abc90fd3a98df0e4b0a3a616c258d51b5a1cf5082415f637fc0624019eba"
+    },
+    {
+      "bytes": 687,
+      "job_id": "historical-source-20261207-a1",
+      "kind": "dendr_timelearner2_historical_source_campaign",
+      "sha256": "7154ee853311166e5afdc42b0556323dc58f230d78a7d2f8d847253cfc551d17"
+    },
+    {
+      "bytes": 663,
+      "job_id": "historical-source-20261207-a2",
+      "kind": "dendr_timelearner2_historical_source_campaign",
+      "sha256": "50ed892027cea246bc8d16c2c617fed2fee4b7912d7f208bf2b95d641ce0e07f"
+    },
+    {
+      "bytes": 663,
+      "job_id": "historical-source-20261207-a3",
+      "kind": "dendr_timelearner2_historical_source_campaign",
+      "sha256": "f5ee2ee3bdffb9a20b2ddd1e0aaeb3ac953ac62cf4641f205ab69f14697f04a2"
+    },
+    {
+      "bytes": 1437,
+      "job_id": "historical-source-20261207-a4",
+      "kind": "dendr_timelearner2_historical_source_campaign",
+      "sha256": "60d5e2cfb38c20ca4df193027d726ba9b42795a00174545fe37329d7ff82bbc6"
+    },
+    {
+      "bytes": 1043,
+      "job_id": "idle-volume-capacity-gate-20261207-a1",
+      "kind": "dendr_timelearner2_idle_volume_regression",
+      "sha256": "b480cc55ff1f8266551c8b2531aaace4fa8a91170462b7863a754a17d8bbf0a2"
+    },
+    {
+      "bytes": 908,
+      "job_id": "jump12-console-reuse-20261207-a1",
+      "kind": "dendr_timelearner2_console_runtime_reuse",
+      "sha256": "1210ed743763c39d6e7c685eb91b07970941e929ed0b1d03ac54595d85142e7a"
+    },
+    {
+      "bytes": 1960,
+      "job_id": "jump12-legacy-main-fence-recovery-20261207-a1",
+      "kind": "dendr_timelearner2_exact_legacy_fence_recovery",
+      "sha256": "f004f966c2625b7f18d63555575369449ff99ef20307a8fd2823f071fa5074ba"
+    },
+    {
+      "bytes": 2329,
+      "job_id": "jump12-legacy-main-fence-recovery-20261207-a2",
+      "kind": "dendr_timelearner2_exact_legacy_fence_recovery",
+      "sha256": "4826886b572ecd344d4d7923da8323f2ba692ff3ae3a6da27a46c5cc5f1b7e0f"
+    },
+    {
+      "bytes": 2438,
+      "job_id": "jump12-legacy-main-fence-recovery-20261207-a3",
+      "kind": "dendr_timelearner2_exact_legacy_fence_recovery",
+      "sha256": "4e18f4694c9325e04157d40db893743df98d76320b177ebf6238eba7c1c786ef"
+    },
+    {
+      "bytes": 639,
+      "job_id": "jump12-relocated-runtime-gate-20261207-a1",
+      "kind": "dendr_timelearner2_relocated_runtime_gate",
+      "sha256": "a97c71f314b73bcaf0e27840f6a191f677bb89e217ccf05ab84e1373a94c863e"
+    },
+    {
+      "bytes": 899,
+      "job_id": "m40-console-reuse-20261210-a1",
+      "kind": "dendr_timelearner2_console_runtime_reuse",
+      "sha256": "aff27c0ffd5effbf3734cf4806b3c2529cb4ed67d63bebdb98ad96cd308843cc"
+    },
+    {
+      "bytes": 6336,
+      "job_id": "m40-gallery-environment-setup-20261210-a1",
+      "kind": "dendr_timelearner2_M40_plot_environment",
+      "sha256": "fbc0986a5190fb0141d2cf9e2c330dc535375157ac6a94dc8f206a05e5a066ba"
+    },
+    {
+      "bytes": 683,
+      "job_id": "m40-relocated-runtime-gate-20261210-a1",
+      "kind": "dendr_timelearner2_relocated_runtime_gate",
+      "sha256": "7b6f95ca71c7cba12c715501cfdb20b55f0229ad5b689af042dd7be1e3a6deae"
+    },
+    {
+      "bytes": 495,
+      "job_id": "m40-runtime-retention-20261210-a1",
+      "kind": "dendr_timelearner2_M40_runtime_identity_retention",
+      "sha256": "c55dd01f8ec4a3f292335588748271f32cb9d0286c995b53516e63fba5a4f43c"
+    },
+    {
+      "bytes": 3376,
+      "job_id": "matrix-contract-gate-20261210-a1",
+      "kind": "dendr_timelearner2_matrix_contract_gate",
+      "sha256": "5c215cc602f6138ba303674b2abcd74e1e1aa48277539a9f3455caeb57042a29"
+    },
+    {
+      "bytes": 3749,
+      "job_id": "matrix-contract-gate-20261210-a2",
+      "kind": "dendr_timelearner2_matrix_contract_gate",
+      "sha256": "df55c6bc6dbaaaf4e6044954a038883532e1530e77e217bc5128ca621dbcba60"
+    },
+    {
+      "bytes": 3776,
+      "job_id": "matrix-contract-gate-20261210-a3",
+      "kind": "dendr_timelearner2_matrix_contract_gate",
+      "sha256": "40759b5319085a3991f825f993673a6f23c2617432ad0b416c2bac7ac72ecdbe"
+    },
+    {
+      "bytes": 1070,
+      "job_id": "native-sdk-source-20261207-a1",
+      "kind": "dendr_timelearner2_native_sdk_build",
+      "sha256": "b935e72090e324d868d6aab47d0e5a9170b26d34d2ca18fe4ec35efca2ec0826"
+    },
+    {
+      "bytes": 1070,
+      "job_id": "native-sdk-source-20261207-a2",
+      "kind": "dendr_timelearner2_native_sdk_build",
+      "sha256": "4b5152c92d2c8dcf26e2b01093150e5f6b119abc94058fddfbf9716903eb9f6a"
+    },
+    {
+      "bytes": 1070,
+      "job_id": "native-sdk-source-20261207-a3",
+      "kind": "dendr_timelearner2_native_sdk_build",
+      "sha256": "71fa06c17eb0d352a6407c795a25f2a46a4b9ddefaa6a154702dddd014714670"
+    },
+    {
+      "bytes": 1156,
+      "job_id": "native-sdk-source-20261207-a4",
+      "kind": "dendr_timelearner2_native_sdk_build",
+      "sha256": "1574d42284d56e27cd054fc0e275a95d0d6d003247a38fe24659554dd6c15ba1"
+    },
+    {
+      "bytes": 2059,
+      "job_id": "numerical-admission-20261207-a2",
+      "kind": "dendr_timelearner2_numerical_campaign",
+      "sha256": "5524039b0d38b11359b3045b61d6f6efaa793f31ec3d4bee50a138e2ea5137fa"
+    },
+    {
+      "bytes": 2353,
+      "job_id": "numerical-admission-final-20261207-a1",
+      "kind": "dendr_timelearner2_numerical_campaign",
+      "sha256": "bc42d578e1787797a0a14b548b7cd4be5456e7fb24787ca400a9459bd77b33b8"
+    },
+    {
+      "bytes": 1296,
+      "job_id": "numerical-admission-unrun-20261207-a1",
+      "kind": "dendr_timelearner2_numerical_campaign",
+      "sha256": "f3019223e336454e3218a23419499a5d0cbea9a1bbd08dccbd7c9ff05d03b8df"
+    },
+    {
+      "bytes": 357,
+      "job_id": "numerical-preview-gate-20261207-a1",
+      "kind": "dendr_timelearner2_numerical_preview_gate",
+      "sha256": "72439bdd57baa030a4e3f71756e7f2d5a2e980cecda2c19e38f745d0c104a8c4"
+    },
+    {
+      "bytes": 3125,
+      "job_id": "phase-gallery-control-characterisation-m40-20261210-a1",
+      "kind": "dendr_timelearner2_retained_phase_figure_request",
+      "sha256": "b5e451831cd054736e89923da44c5383c260aa9374c2930b388e8111bfa2e0dd"
+    },
+    {
+      "bytes": 474,
+      "job_id": "postrestore-console-20261207-a1",
+      "kind": "dendr_timelearner2_console_relink",
+      "sha256": "77f4e54b937f26d2571d7d286ccff7291efa2c1c049c1fec97636295b87f3fb6"
+    },
+    {
+      "bytes": 476,
+      "job_id": "publish-historical-a3-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "c629c0f32e29b2647f69b6a6004ef91c5b93abef1e03627901b5a57b7d2048bf"
+    },
+    {
+      "bytes": 476,
+      "job_id": "publish-historical-a3-20261207-a2",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "dfee1af48548a332d6c16f5309663ccaeadf8a94484a23aa0c8c0f40ac914ccb"
+    },
+    {
+      "bytes": 578,
+      "job_id": "publish-historical-branch-ns-c1nf-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "62dffa6c99cf952ee46acebd6822793e9847aa6a83ba7b4eaa3a724528187336"
+    },
+    {
+      "bytes": 587,
+      "job_id": "publish-historical-branch-ns-quarter-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "eba8caae1a470e95f4e97db9c1a9ab6666158bd3182bd89a281af265fd7e05b0"
+    },
+    {
+      "bytes": 578,
+      "job_id": "publish-historical-branch-rs-c1nf-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "033316aba1b54d2fceb9b37d9909095a821d5bade30fc649a04afbd4077e795d"
+    },
+    {
+      "bytes": 587,
+      "job_id": "publish-historical-branch-rs-quarter-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "97999bfb81e86b30b169ddc6c77086c3be9f612d475a0b3106c98969e97d1f3f"
+    },
+    {
+      "bytes": 568,
+      "job_id": "publish-historical-classic-ns-c1nf-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "2f4c1ca83810c816a9333d1d71eccf132300a92b65dab7c1172b5626a60b45fb"
+    },
+    {
+      "bytes": 577,
+      "job_id": "publish-historical-classic-ns-quarter-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "4b30064fb62da8cf270320654e9457cf15855f443e4a5c9903929cb75e296a04"
+    },
+    {
+      "bytes": 566,
+      "job_id": "publish-historical-classic-rs-c1nf-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "49f8ef9177286f028b8744ebbee81f6e36af1d7e789b067a6313929fa67bb5ca"
+    },
+    {
+      "bytes": 590,
+      "job_id": "publish-historical-classic-rs-quarter-fresh-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "f37baffad345be7ddb8706a66145363ceeb9a86781bbe57b1ae1281901511f84"
+    },
+    {
+      "bytes": 531,
+      "job_id": "publish-numerical-admission-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "4e4540edd4db54c6c347c69c51d0dac1b452c51f02b229b484ca9e4789309106"
+    },
+    {
+      "bytes": 531,
+      "job_id": "publish-numerical-admission-20261207-a2",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "b223eb9222e3879458a1078ded068a337f3e5a147677f7a72eb54520fafb5297"
+    },
+    {
+      "bytes": 549,
+      "job_id": "publish-numerical-admission-final-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "e18fb94aae0b58c125c8e6447436e47b42d187b84748d520af365de6d24268fd"
+    },
+    {
+      "bytes": 549,
+      "job_id": "publish-numerical-admission-unrun-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "a6e1fee36bf56f72214d39cc5a1cfa54fb35e9eb89953a71cb8f52cf509ba134"
+    },
+    {
+      "bytes": 490,
+      "job_id": "publish-receiver-resolution-20261207-a1",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "68bdae740acb46b7260065cd635f39c783d4f315a6d8191995ecd2cbc6047648"
+    },
+    {
+      "bytes": 490,
+      "job_id": "publish-receiver-resolution-20261207-a2",
+      "kind": "dendr_timelearner2_closed_publication",
+      "sha256": "5cff506ccc730d8fa4fbcb4d7cc190d7073d37be8eb8c6c54e96c9a5b4ea26da"
+    },
+    {
+      "bytes": 824,
+      "job_id": "python-reader-source-jump12-20261207-a1",
+      "kind": "dendr_timelearner2_python_source_restore",
+      "sha256": "f2e55f35f64640eb6924c4aa176be8fc2c28b7e105cd18c46c45c43c0971e456"
+    },
+    {
+      "bytes": 829,
+      "job_id": "python-reader-source-m40-20261207-a1",
+      "kind": "dendr_timelearner2_python_source_restore",
+      "sha256": "11a9c5d4eb8d6409d70d8997269a85a8517d2c1b1f723ce63dde481dd4963a66"
+    },
+    {
+      "bytes": 812,
+      "job_id": "python-reader-source-worker4-20261207-a1",
+      "kind": "dendr_timelearner2_python_source_restore",
+      "sha256": "c95a6604484c2ce799761604f2963f526e20f5d0af6424b3778bdb933357be97"
+    },
+    {
+      "bytes": 571,
+      "job_id": "receiver-resolution-20261207-a1",
+      "kind": "dendr_timelearner2_receiver_resolution",
+      "sha256": "21939eb8f8a3ddcce1b6422b9d038740491e98e315706afb4a8bda3e10ef596a"
+    },
+    {
+      "bytes": 721,
+      "job_id": "receiver-resolution-20261207-a2",
+      "kind": "dendr_timelearner2_receiver_resolution",
+      "sha256": "93811d13bfa79bafe3ed3b4111dcb6f1bf4348730103342e21e88233af505683"
+    },
+    {
+      "bytes": 13161,
+      "job_id": "replicate-pilot-and-historical-controls-20261207-a1",
+      "kind": "dendr_timelearner2_replication_campaign",
+      "sha256": "5439bc67af560ad9f1287861a32df2c6f3727fedcad9c33d5d2a85a18006bb54"
+    },
+    {
+      "bytes": 2807,
+      "job_id": "replicate-resource-checkpoint-20261207-a1",
+      "kind": "dendr_timelearner2_replication_campaign",
+      "sha256": "ac32a828ea59d4bc31ffee3e6cdda7c5b965f44edc5e12847651e7251b072b05"
+    },
+    {
+      "bytes": 3872,
+      "job_id": "resource-pilot-branch-ns-c1000pf-f2000-20261207-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "a17396fdac150fb50f9f887726b5cf3fc83cb7f9ddaacd1cbb04347e6eb1793b"
+    },
+    {
+      "bytes": 3868,
+      "job_id": "resource-pilot-branch-ns-c25pf-f20000-20261207-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "a8ba115aa4c6ed3073d093dd0b337b2cf56eb017f79c1cfc67c921c0137c3da3"
+    },
+    {
+      "bytes": 4389,
+      "job_id": "resource-pilot-branch-ns-c25pf-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "4f931714e10007ae67914bcafadf2b8b2c921d04e8b1b7f51c97e270e8906237"
+    },
+    {
+      "bytes": 3872,
+      "job_id": "resource-pilot-branch-rs-c1000pf-f2000-20261207-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "9b45b1dc0c4a369c740d00c130653d2153a9ef7015cd4ca2c5bc863a5ca38663"
+    },
+    {
+      "bytes": 3868,
+      "job_id": "resource-pilot-branch-rs-c25pf-f20000-20261207-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "d76cba8abf726c7f29e42abe12206cef29e23ddda3102f1ffbf13da352c0960b"
+    },
+    {
+      "bytes": 4389,
+      "job_id": "resource-pilot-branch-rs-c25pf-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "755f6576df897bb753dada2d3c4908f500301e828f1fa13d653f7bda62673fc8"
+    },
+    {
+      "bytes": 3875,
+      "job_id": "resource-pilot-classic-ns-c1000pf-f2000-20261207-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "6d86333647bf2d9ebb62609a180d144996cb72bead8e14c390d213746d61cdd8"
+    },
+    {
+      "bytes": 3871,
+      "job_id": "resource-pilot-classic-ns-c25pf-f20000-20261207-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "1bcace0b00083ccefbb37e4a8fb78d3f8e66ace7b114c66fb3a3e9b6bef38169"
+    },
+    {
+      "bytes": 4660,
+      "job_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "9056eebda141c736dfcbdeee9d2a4d1b7efc50220509ce7d9679ea4a597dcd6b"
+    },
+    {
+      "bytes": 3875,
+      "job_id": "resource-pilot-classic-rs-c1000pf-f2000-20261207-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "500abfac5edb9be76a346e1b97a22452f4505c7e52c1bcaed1cbbdca97eff73e"
+    },
+    {
+      "bytes": 3871,
+      "job_id": "resource-pilot-classic-rs-c25pf-f20000-20261207-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "04034614c189532c97ee9bad493bb926bd79140566a402c4aed3b48949677266"
+    },
+    {
+      "bytes": 4393,
+      "job_id": "resource-pilot-classic-rs-c25pf-f20000-20261210-a1",
+      "kind": "dendr_timelearner2_resource_pilot",
+      "sha256": "4fdee9c69d587dfec835d0128247b0b34ef6f16b920d36b47ee06e3a26ddf150"
+    },
+    {
+      "bytes": 495,
+      "job_id": "resource-usage-gate-20261207-a1",
+      "kind": "dendr_timelearner2_resource_usage_gate",
+      "sha256": "f502b2fa64c3211d9f2b608773a858f0be019e5a504ec4b368e7108b1a4f8c23"
+    },
+    {
+      "bytes": 495,
+      "job_id": "resource-usage-gate-20261207-a2",
+      "kind": "dendr_timelearner2_resource_usage_gate",
+      "sha256": "e27ae636ddcf6f55685db5e21bf227e263aeeae0cd8a6a9bc3ae0cb686bef532"
+    },
+    {
+      "bytes": 495,
+      "job_id": "resource-usage-gate-20261207-a3",
+      "kind": "dendr_timelearner2_resource_usage_gate",
+      "sha256": "d132662285627643e65e9670240bbac7a244d940d1ebd683f6719db7fe599263"
+    },
+    {
+      "bytes": 37713,
+      "job_id": "resumed-historical-pilots-Cal-replication-20261210-a1",
+      "kind": "dendr_timelearner2_replication_campaign",
+      "sha256": "e2df98122f43cacdca459406a34323833f580cc91beb9f78a94eafb6f7cfcf37"
+    },
+    {
+      "bytes": 1061,
+      "job_id": "retain-elder-console-runtime-20261207-a1",
+      "kind": "dendr_timelearner2_console_runtime_reuse",
+      "sha256": "5e62fb9a93ec310e869a8a7f03052a8e4f3c304dc73e711de2c92b9e6cd88b22"
+    },
+    {
+      "bytes": 791,
+      "job_id": "source-admission-20261207-a1",
+      "kind": "dendr_timelearner2_source_admission",
+      "sha256": "541e5b7f86d9bd93ed756e0bda0956a95a7a22f706e195e2530259752ee863b0"
+    },
+    {
+      "bytes": 471,
+      "job_id": "source-probe-build-20261207-a1",
+      "kind": "dendr_timelearner2_source_probe_build",
+      "sha256": "d769f41532915b9ec70974c7149833d47ada5de02ba4f965dc1480248a0ccbf7"
+    },
+    {
+      "bytes": 471,
+      "job_id": "source-probe-build-20261207-a2",
+      "kind": "dendr_timelearner2_source_probe_build",
+      "sha256": "bab74efa615204c49d04dcdacf0051e50be833615bc8ef43d06ab691d16d8225"
+    },
+    {
+      "bytes": 41083,
+      "job_id": "source-runtime-first-pilot-replication-20261207-a1",
+      "kind": "dendr_timelearner2_replication_campaign",
+      "sha256": "cfac322e986cf4b45f37788ef0a1e4dfe74b7b6d707a5bd87c01afac1ae17ca7"
+    },
+    {
+      "bytes": 679,
+      "job_id": "source-telemetry-sdk-20261207-a1",
+      "kind": "dendr_timelearner2_source_probe_build",
+      "sha256": "108f808c2be8922260682a841dc67c49f4c55879a8404047c875282695867546"
+    },
+    {
+      "bytes": 7551,
+      "job_id": "technical-repeat-metadata-worker4-20261210-a1",
+      "kind": "dendr_timelearner2_technical_repeat_metadata_request",
+      "sha256": "041b8924fe440512c3b7941bf176d5034f3c4eba85fa246c4daee0681a24e171"
+    },
+    {
+      "bytes": 2242,
+      "job_id": "test-execution-contract-gate-20261210-a1",
+      "kind": "dendr_timelearner2_Test_execution_contract_gate",
+      "sha256": "1c71cddcc0a18c4cf57e17c6df4c989c5eebaca4ed18ea4e5b9a82b8c6240364"
+    },
+    {
+      "bytes": 5151,
+      "job_id": "train-dtl2_branch_span25_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "f9d52c63ecc145efdadc48336f1d06633712af8fa5b78fc9a9ea54ca9f2025ba"
+    },
+    {
+      "bytes": 5591,
+      "job_id": "train-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-m40",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "e07c2e68b4f4edc361a497329a35e37b2ea24ae493a7bc5ca743ea70e123e491"
+    },
+    {
+      "bytes": 5154,
+      "job_id": "train-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "407986b78016249ddd7b34f9082be3c840df26135050ba1fe6527433b4a120cf"
+    },
+    {
+      "bytes": 5594,
+      "job_id": "train-dtl2_branch_span25_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-m40",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "52bb950fdaa76ce22312d990f559fb2365995cfe3fa4a2b1ac8c628972ceb36c"
+    },
+    {
+      "bytes": 5587,
+      "job_id": "train-dtl2_branch_span25_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-jump12",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "d3aee0dec89da380bd34cc18973364de063ff19126e4c729b343bba6cfbcb5f2"
+    },
+    {
+      "bytes": 5151,
+      "job_id": "train-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "5411f2412b4d5d28311b63beae618b285fcbe3cd9193caf7cd019bad3d3b63ca"
+    },
+    {
+      "bytes": 5594,
+      "job_id": "train-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-m40",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "2ff0805e8a68276327fb843b3a9a52e862c9555d3747df0423d433e6a07553dc"
+    },
+    {
+      "bytes": 5590,
+      "job_id": "train-dtl2_branch_span25_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-jump12",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "b2e84edc50cf17e56994fd85d7da0e5a16f087957fcd0d2959a1a33f836ed987"
+    },
+    {
+      "bytes": 5587,
+      "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_b-f20000-q20261210-a1-m40",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "4b45162a98acf64e9d6b97af035c693266de5413e0a4c62abb357d0eef0d6803"
+    },
+    {
+      "bytes": 5583,
+      "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "33ad9166c3807514f64c1eabbb373485afa146de94c2b4eb603ab93cb49f7342"
+    },
+    {
+      "bytes": 5150,
+      "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f1-f20000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "30d5138db613a9748cff1db979d91c0c71a96b129d6b38d3f29a0faab9640059"
+    },
+    {
+      "bytes": 6099,
+      "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b128_b-f2000-20261210-a1",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "0cb692a29803a1bca687622378cdb4eb4b27153d321d25eb1d6bf07a3104fece"
+    },
+    {
+      "bytes": 5154,
+      "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b2048_b-f2000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "c6441c102709c7d6f4bb548ed40eeb35b6c91246e4a744bafd7d8a889476caa1"
+    },
+    {
+      "bytes": 5594,
+      "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f-f2000-q20261210-a1-m40",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "4b3153226cb4b450b32b4c3a0b32cbf0b6a4167bb496700fe769b3813cbce167"
+    },
+    {
+      "bytes": 5593,
+      "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f1-f2000-q20261210-a1-jump12",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "746aba66996d6df67bc1c7e6ba45f018ae5da18eebcf3a99fe340ee65cf5d354"
+    },
+    {
+      "bytes": 5597,
+      "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b2048_f5-f2000-q20261210-a1-m40",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "af42ff6ebc3fa655e6cbb6591e57fc5b69ae3712201e1fa19cc800a9733ee3db"
+    },
+    {
+      "bytes": 5154,
+      "job_id": "train-dtl2_classic_span25_c1000pf_rs_canonical_b2048_b-f2000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "a53e09ea5e7c8e9bae29369b2abe655299169598e08adbd426c0c9c3c68fdd9f"
+    },
+    {
+      "bytes": 5594,
+      "job_id": "train-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f-f2000-q20261210-a1-m40",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "6dd4c48697e0eb573eae6003ff3905f08fec942750d38c92c915c27cf6e357d8"
+    },
+    {
+      "bytes": 5597,
+      "job_id": "train-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f1-f2000-q20261210-a1-m40",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "e9392b59ea5b6dc91ecb88fb659edc2e7832fe0c0166cb6ca772530d6fd31777"
+    },
+    {
+      "bytes": 5157,
+      "job_id": "train-dtl2_classic_span25_c1000pf_rs_canonical_b2048_f5-f2000-q20261210-a1-elder",
+      "kind": "dendr_timelearner2_condition_Train",
+      "sha256": "c6304cfd1fdbfb0c888a59e0d996b03505f4ed1ad3a5fdb481bc8bc9732b3ab8"
+    },
+    {
+      "bytes": 902,
+      "job_id": "worker4-console-reuse-20261207-a1",
+      "kind": "dendr_timelearner2_console_runtime_reuse",
+      "sha256": "6527064132b60514f6d4b101f4ee4c3654a77f9c09d01d34a8585530635f59af"
+    },
+    {
+      "bytes": 6813,
+      "job_id": "worker4-gallery-environment-setup-20261210-a1",
+      "kind": "dendr_timelearner2_Worker4_plot_environment",
+      "sha256": "7c1fbe327b5408cf8452a75ac2c2a478ba03688d9671e332f288e71a6ec12481"
+    },
+    {
+      "bytes": 623,
+      "job_id": "worker4-relocated-runtime-gate-20261207-a1",
+      "kind": "dendr_timelearner2_worker4_runtime_gate",
+      "sha256": "2fb33673c55e9c98b7649999bb3a97da9deed751f1dbd27dd944a8c978953575"
+    }
+  ],
+  "requests_censused": 210,
+  "schema_version": 1,
+  "scientific_Train_repeat_slots_in_register": 0,
+  "scientific_observations_decoded": 0,
+  "scope": "All five current registered slots, all current incoming request declarations, and exact archived predecessor/replacement process metadata. Not a complete census of every process ever run on the hosts.",
+  "slots": [
+    {
+      "case_id": "span25-f2000-continuous_model_time-historical",
+      "previous": {
+        "execution": "process_error",
+        "job_id": "historical-source-20261207-a3",
+        "member": "controller/source-primary/cases/span25-f2000-continuous_model_time-historical/process/result.json",
+        "returncode": 1
+      },
+      "replacement": {
+        "execution": "completed",
+        "job_id": "historical-source-20261207-a4",
+        "member": "source/cases/span25-f2000-continuous_model_time-historical/process/result.json",
+        "returncode": 0
+      },
+      "role": "source_generator_assertion",
+      "scientific_Train": false,
+      "slot": 1
+    },
+    {
+      "case_id": "dtl2_branch_span480_c25pf_ns_canonical_b128_b-f2000",
+      "previous": {
+        "execution": "process_error",
+        "job_id": "numerical-admission-20261207-a1",
+        "member": "controller/cases/dtl2_branch_span480_c25pf_ns_canonical_b128_b-f2000/process/result.json",
+        "returncode": 2
+      },
+      "replacement": {
+        "execution": "process_error",
+        "job_id": "numerical-admission-20261207-a2",
+        "member": "controller/cases/dtl2_branch_span480_c25pf_ns_canonical_b128_b-f2000/process/result.json",
+        "returncode": 2
+      },
+      "role": "numerical_graph_admission",
+      "scientific_Train": false,
+      "slot": 2
+    },
+    {
+      "case_id": "dtl2_branch_span480_c25pf_rs_canonical_b128_b-f2000",
+      "previous": {
+        "execution": "process_error",
+        "job_id": "numerical-admission-20261207-a1",
+        "member": "controller/cases/dtl2_branch_span480_c25pf_rs_canonical_b128_b-f2000/process/result.json",
+        "returncode": 2
+      },
+      "replacement": {
+        "execution": "process_error",
+        "job_id": "numerical-admission-20261207-a2",
+        "member": "controller/cases/dtl2_branch_span480_c25pf_rs_canonical_b128_b-f2000/process/result.json",
+        "returncode": 2
+      },
+      "role": "numerical_graph_admission",
+      "scientific_Train": false,
+      "slot": 3
+    },
+    {
+      "case_id": "dtl2_branch_span480_c25pf_ns_canonical_b128_b-f2000",
+      "previous": {
+        "execution": "process_error",
+        "job_id": "numerical-admission-20261207-a2",
+        "member": "controller/cases/dtl2_branch_span480_c25pf_ns_canonical_b128_b-f2000/process/result.json",
+        "returncode": 2
+      },
+      "replacement": {
+        "execution": "completed",
+        "job_id": "numerical-admission-final-20261207-a1",
+        "member": "controller/cases/dtl2_branch_span480_c25pf_ns_canonical_b128_b-f2000/process/result.json",
+        "returncode": 0
+      },
+      "role": "numerical_graph_admission",
+      "scientific_Train": false,
+      "slot": 4
+    },
+    {
+      "case_id": "dtl2_branch_span480_c25pf_rs_canonical_b128_b-f2000",
+      "previous": {
+        "execution": "process_error",
+        "job_id": "numerical-admission-20261207-a2",
+        "member": "controller/cases/dtl2_branch_span480_c25pf_rs_canonical_b128_b-f2000/process/result.json",
+        "returncode": 2
+      },
+      "replacement": {
+        "execution": "completed",
+        "job_id": "numerical-admission-final-20261207-a1",
+        "member": "controller/cases/dtl2_branch_span480_c25pf_rs_canonical_b128_b-f2000/process/result.json",
+        "returncode": 0
+      },
+      "role": "numerical_graph_admission",
+      "scientific_Train": false,
+      "slot": 5
+    }
+  ],
+  "source_generator_repeat_slots": 1,
+  "source_observations_reaudited": false
+}

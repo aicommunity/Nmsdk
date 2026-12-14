@@ -1,0 +1,43 @@
+{
+  "qualification": {
+    "terminal": {
+      "execution": "completed",
+      "validity": "valid",
+      "tests_run": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "native_model_calls": 0,
+      "real_Main_positive_reservation": true
+    },
+    "log": "test_capacity_or_ownership_error_is_never_retried (cas_scope_tests.CASPublication) ... ok\ntest_no_path_scope_without_positive_full_main_and_volume (cas_scope_tests.CASPublication) ... ok\ntest_real_ledger_two_quantities_and_serial_publication_paths (cas_scope_tests.CASPublication) ... ok\ntest_wait_is_finite_and_never_releases_someone_elses_reservation (cas_scope_tests.CASPublication) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n",
+    "unit_state": "MainPID=0\nResult=success\nActiveState=inactive\n"
+  },
+  "preNative_failure": {
+    "failure": {
+      "error": "reservation_resource_conflict",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/dendr-timelearner2/controls/train-dtl2_classic_span25_c1000pf_rs_canonical_b512_b-f2000-compact-rs-20261211-a1/dendr_training_condition.py\", line 296, in run\n    disk = volume.reserve('dtl2-'+q['job_id'], [dict(path=str(p), access='write') for p in\n  File \"/home/user/dendr-timelearner2/sdk/historical-python-support-20261207-a1/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 394, in reserve\n    _require(not any(_overlap(a['canonical_path'], b['canonical_path']) and\n  File \"/home/user/dendr-timelearner2/sdk/historical-python-support-20261207-a1/Scripts/StructTrain/TimeLearner/resource_reservations.py\", line 27, in _require\n    raise ReservationError(reason)\nScripts.StructTrain.TimeLearner.resource_reservations.ReservationError: reservation_resource_conflict\n",
+      "automatic_retry": false,
+      "automatic_frequency_promotion": false,
+      "scientific_verdict": null
+    },
+    "closures": {
+      "all_processes_closed": true,
+      "cases": []
+    },
+    "files": [
+      {
+        "path": "failure.json",
+        "bytes": 1016,
+        "sha256": "dc0dd92fee35398964f82ee711c46253d6c387f09d023072472c9bb2a0fb65b1"
+      },
+      {
+        "path": "native-closures.json",
+        "bytes": 50,
+        "sha256": "d31879e34fde3c47e149152e2d6a5bde04f09b75542db39486ce95bbabaeb4f9"
+      }
+    ],
+    "native_requests": [],
+    "case_files": []
+  }
+}

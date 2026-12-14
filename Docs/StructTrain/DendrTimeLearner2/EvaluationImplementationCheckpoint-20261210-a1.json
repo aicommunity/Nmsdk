@@ -1,0 +1,38 @@
+{
+  "kind": "dendr_timelearner2_evaluation_implementation_checkpoint",
+  "schema_version": 1,
+  "observed_utc": "2026-12-10T08:49:20.294329+00:00",
+  "changed_Worker4_system_libraries": [
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "old_sha256": "a87fec14aeedb537d0b2a80c6a3308b82e774d86541dff4654a75ab1fd22df0a",
+      "new_sha256": "f2e3050a5df4f9888b4140f6031712250b4d5650a3374fa31029a3150cff50a7",
+      "new_bytes": 240936
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "old_sha256": "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e",
+      "new_sha256": "fd9f181227edf8dbfa188b23bb67266f54af7682955073d019144609f41a6536",
+      "new_bytes": 2220400
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "old_sha256": "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca",
+      "new_sha256": "5bbeccf498b31c0713a88328f042c34edc2a0f4763d9641d577c97ce7a5c969c",
+      "new_bytes": 940560
+    }
+  ],
+  "Worker4_source_namespace_same": true,
+  "Worker4_executable_same": true,
+  "old_Worker4_runtime_fingerprint": "7b50b328971ee690ad6f32037578093331296e5ab70cfe652216ffae29746b5c",
+  "new_Worker4_runtime_fingerprint": "d9c326aafa0e2a542605b480aebfc16388c4037e685083de6c0b989b510bb290",
+  "first_general_Cal_job": "cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a2",
+  "first_general_Cal_unit_observation": "MainPID=3370016\nResult=success\nExecMainStatus=0\nActiveState=active\nSubState=running\n",
+  "failed_preflight_before_any_model_call": true,
+  "failed_preflight_journal": "\u0434\u0435\u043a 10 11:36:17 GTX1660-Poly systemd[4344]: Started /usr/bin/python3 -B /home/user/dendr-timelearner2/controls/cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1/dendr_calibration_condition.py /home/user/dendr-timelearner2/controls/cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1 --preflight.\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]: Traceback (most recent call last):\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]:   File \"/home/user/dendr-timelearner2/controls/cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1/dendr_calibration_condition.py\", line 245, in <module>\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]:     run(args.controls,preflight=args.preflight)\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]:   File \"/home/user/dendr-timelearner2/controls/cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1/dendr_calibration_condition.py\", line 71, in run\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]:     require(before==runtime['source_closure'],'Cal_source_runtime_mismatch');verify_runtime(runtime)\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]:   File \"/home/user/dendr-timelearner2/sdk/historical-python-support-20261207-a1/Scripts/StructTrain/TimeLearner/process_runner.py\", line 29, in verify_runtime\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]:     require(path.is_file() and path.stat().st_size == record[\"size\"] and digest_file(path) == record[\"sha256\"],\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]:   File \"/home/user/dendr-timelearner2/sdk/historical-python-support-20261207-a1/Scripts/StructTrain/TimeLearner/native_evidence.py\", line 28, in require\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]:     raise EvidenceError(reason)\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly python3[3366688]: Scripts.StructTrain.TimeLearner.native_evidence.EvidenceError: runtime_content_changed:/usr/lib/x86_64-linux-gnu/libc.so.6\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly systemd[4344]: dendr-timelearner2-cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1-preflight.service: Main process exited, code=exited, status=1/FAILURE\n\u0434\u0435\u043a 10 11:36:18 GTX1660-Poly systemd[4344]: dendr-timelearner2-cal-dtl2_classic_span480_c1000pf_rs_canonical_b2048_f-f2000-20261210-a1-preflight.service: Failed with result 'exit-code'.\n",
+  "failed_preflight_technical_repeat_consumed": false,
+  "actual_Train_Cal_join_gate": "prepared_not_launched",
+  "all_120_Train_Cal_comparison_models_available": false,
+  "global_variant_selected": false,
+  "Test_launched": false
+}

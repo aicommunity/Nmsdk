@@ -1422,7 +1422,12 @@ namespace {
 constexpr const char* CompositePackageImplementation="native-composite-package-fixture-v1";
 template<class Owner> void ConfigurePortableCold(NativeCompositeFixture<Owner>& f,bool c0=false,bool growth=false) {
     auto c=CompositeCold(f);c.recordCapacitanceHistory=c0;c.capacitanceMaximumRelativeChange=c0?.2:0.;
-    if(growth){c.search.bounds.front().maximumLength=3;c.search.tolerances.sync=.02;c.search.maximumSweeps=2;}
+    if(growth){
+        c.search.bounds.front().maximumLength=3;c.search.tolerances.sync=.02;c.search.maximumSweeps=2;
+        // The ordinary fixture admits only the initial length2 candidate.
+        // A real owned edit to length3 requires a second declared candidate.
+        c.search.maximumCandidatesPerInput=2;
+    }
     f.attempt.reset();
     f.owner->Default();f.owner->SetGlobalTimeStep(2000);f.owner->EnablePostTrainTuning=false;
     f.owner->AutoCalibrateFixedLTZThreshold=false;f.owner->IsNeedToTrain=false;f.owner->CalculateMode=1;
@@ -1476,15 +1481,69 @@ template<class Owner,bool C0=false> void PortablePackageRoundtrip(bool warm) {
     SavePortableBoundary(f,NativeCompositeFixture<Owner>::branch?(C0?"package5-branch-C0-warm":"package5-branch-warm"):
         (C0?"package5-classic-C0-warm":"package5-classic-warm"),result);
 }
+template<class Owner> void SaveEditedStoppedDiagnostics(const NativeCompositeFixture<Owner>& f) {
+    const auto& service=f.owner->NativeTrainingController();const auto& p=service.Plan().protocol;QJsonArray records;
+    for(const auto& r:service.CompositeMeasurements()) {
+        QJsonObject diagnostic{{"group_id",QString::fromStdString(r.groupId)},{"purpose",int(r.purpose)},
+            {"group_state",int(r.groupState)},{"consumed",r.consumed},{"raw_trials",double(r.rawTrials.size())},
+            {"packets",double(r.group.packets.size())},{"stored_proof",QString::fromStdString(r.semanticProofId)}};
+        try {
+            NativeDeclaredWindowBasinSpecification spec;spec.groupId=r.groupId;spec.inputId=p.inputs.at(r.logical.inputIndex).id;
+            spec.assignedInput=r.logical.inputIndex;spec.channel=p.routing==ProbeRouting::ClassicBurst?r.logical.inputIndex:0;
+            const auto& window=p.compositeMeasurement->inputWindows.at(r.logical.inputIndex);
+            spec.windowBeginOffset=window.beginOffset;spec.windowEndOffset=window.endOffset;
+            const auto fresh=SelectNativeDeclaredWindowBasinMaximum(spec,p.compositeMeasurement->geometryPolicy,r.group);
+            diagnostic["fresh_selection"]=EncodeNativeCompositeSelection(fresh);
+            diagnostic["stored_selection"]=r.selection?QJsonValue(EncodeNativeCompositeSelection(*r.selection)):QJsonValue(QJsonValue::Null);
+        } catch(const std::exception& e){diagnostic["selection_error"]=e.what();}
+        if(!r.semanticProofId.empty())try {
+            diagnostic["recomputed_proof"]=QString::fromStdString(CompositeTrainingSemanticProofId(p,r));
+        } catch(const std::exception& e){diagnostic["proof_error"]=e.what();}
+        try {
+            MatchedOmissionPrimary primary;std::vector<QString> paths;
+            for(std::size_t i=0;i<r.rawTrials.size();++i) {
+                const auto path=QString("growth-diagnostic/trial-%1.csv").arg(qulonglong(i));
+                paths.push_back(path);primary.emplace(path,EncodeCompositeRawPrimary(r.rawTrials[i]));
+            }
+            (void)EncodeMatchedOmissionEvidence(r.group,paths,primary);diagnostic["native_closure_valid"]=true;
+        } catch(const std::exception& e){diagnostic["native_closure_valid"]=false;diagnostic["native_closure_error"]=e.what();}
+        records.append(diagnostic);
+    }
+    SavePortableObject("package5-growth-diagnostic","stopped-records.json",QJsonObject{
+        {"reason",QString::fromStdString(service.Reason())},{"records",records},
+        {"protocol",EncodeVerificationProtocol(p)},{"actual_first_length",f.owner->ReadNativeParameters().front().length}});
+}
 template<class Owner> const QJsonObject& ActualEditedStoppedPackage() {
     static QJsonObject package;if(package.isEmpty()) {
         NativeCompositeFixture<Owner> f(2000,false,64,false,true);ConfigurePortableCold(f,false,true);f.owner->IsNeedToTrain=true;
         bool edited=false;for(std::size_t tick=0;tick<60000 && f.owner->NativeTrainingController().State()!=NativeTrainingState::Finished;++tick) {
             f.model->Calculate();f.environment->IncreaseModelTimeByStep();
-            if(f.owner->ReadNativeParameters().front().length==3){edited=true;f.owner->IsNeedToTrain=false;break;}
+            if(f.owner->ReadNativeParameters().front().length==3){
+                edited=true;const auto& service=f.owner->NativeTrainingController();
+                std::map<std::string,std::pair<std::string,std::string>> historical;
+                for(const auto& record:service.CompositeMeasurements()) {
+                    historical.emplace(record.groupId,std::make_pair(record.liveAttemptBinding,record.semanticProofId));
+                    if(!record.semanticProofId.empty())EXPECT_EQ(CompositeTrainingSemanticProofId(service.Plan().protocol,record),record.semanticProofId);
+                }
+                f.owner->IsNeedToTrain=false;
+                EXPECT_EQ(service.CompositeMeasurements().size(),historical.size());
+                for(const auto& record:service.CompositeMeasurements()) {
+                    const auto previous=historical.find(record.groupId);Require(previous!=historical.end(),"stop_replaced_historical_group");
+                    EXPECT_EQ(record.liveAttemptBinding,previous->second.first)<<record.groupId;
+                    EXPECT_EQ(record.semanticProofId,previous->second.second)<<record.groupId;
+                    if(!record.semanticProofId.empty())EXPECT_EQ(CompositeTrainingSemanticProofId(service.Plan().protocol,record),record.semanticProofId);
+                }
+                break;
+            }
+        }
+        if(!edited) {
+            SavePortableObject("package5-growth-diagnostic","initial-configuration.json",f.owner->NativeTrainingController().CompositeInitialConfiguration());
+            SavePortableObject("package5-growth-diagnostic","training-state.json",EncodeNativeTrainingState(
+                f.owner->NativeTrainingController(),f.Revision(),f.owner->ReadNativeParameters()));
         }
         Require(edited,"owned_search_did_not_reach_declared_growth_control");
         Require(f.owner->NativeTrainingController().State()==NativeTrainingState::Finished,"edited_package_not_stopped");
+        SaveEditedStoppedDiagnostics(f);
         package=f.owner->ExportNativeLearnedState(CompositePackageImplementation);
         SavePortableBoundary(f,NativeCompositeFixture<Owner>::branch?"package5-branch-edited-stopped":"package5-classic-edited-stopped",package);
     }return package;
@@ -3527,8 +3586,13 @@ template<class Owner> void ConfigureWindowPackageCold(NativeCompositeFixture<Own
 }
 template<class Owner> void SaveWindowPackage(NativeCompositeFixture<Owner>& f,const std::string& stage,const QJsonObject& package) {
     const auto name=std::string(NativeCompositeFixture<Owner>::branch?"package6-branch/":"package6-classic/")+stage;
-    const auto archive=EncodeNativeCandidateWindowServiceArchive(f.owner->NativeTrainingController());
-    Require(archive.document==package["measurement_archive"].toObject(),"window_package_primary_not_exact_export");SaveCompositeArchive(archive,name.c_str());
+    auto archive=EncodeNativeCandidateWindowServiceArchive(f.owner->NativeTrainingController());
+    const auto packageArchive=package["measurement_archive"].toObject();
+    // Both original document digests and every exact plaintext CSV hash are
+    // mandatory. Package compression changes transport, not records or CSV.
+    Require(NmsdkTests::CompositePrimaryComparisonView(archive.document)==
+        NmsdkTests::CompositePrimaryComparisonView(packageArchive),"window_package_primary_not_exact_export");
+    archive.document=packageArchive;SaveCompositeArchive(archive,name.c_str());
     const auto source=archive.document["source_binding"].toObject();
     SavePortableObject(name.c_str(),package["kind"]==QJsonValue("timelearner_stopped_state")?"train_stopped_state.json":"train_learned_state.json",package);
     SavePortableObject(name.c_str(),package["kind"]==QJsonValue("timelearner_stopped_state")?"train_stopped_summary.json":"train_learned_summary.json",
@@ -5148,7 +5212,10 @@ template<class Owner> void RecordedRecoveryRoundtrip() {
         start=Wall();exported=f.owner->ExportNativeLearnedState(implementation);exportSeconds=Wall()-start;
         EXPECT_EQ(NmsdkTests::LearnedStateComparisonView(exported),NmsdkTests::LearnedStateComparisonView(source));
         start=Wall();summary=EncodeNativeTrainingState(service,f.Revision(),f.owner->ReadNativeParameters());summarySeconds=Wall()-start;
-        EXPECT_EQ(summary["schema_version"],QJsonValue(8));EXPECT_EQ(summary["recovery_ledger"],source["recovery_ledger"]);
+        EXPECT_EQ(summary["schema_version"],QJsonValue(8));
+        EXPECT_EQ(summary["recovery_ledger"],exported["recovery_ledger"]);
+        EXPECT_EQ(NmsdkTests::RecoveryLedgerComparisonView(summary["recovery_ledger"].toObject(),exported["measurement_archive"].toObject()),
+            NmsdkTests::RecoveryLedgerComparisonView(source["recovery_ledger"].toObject(),source["measurement_archive"].toObject()));
         EXPECT_EQ(summary["search_history_retained"],QJsonValue(false));EXPECT_EQ(summary["contains_controller_checkpoint"],QJsonValue(false));
         before=RecoveryBoundaryResponse(f);EXPECT_EQ(f.Revision(),source["model_revision"].toString().toStdString());
     }

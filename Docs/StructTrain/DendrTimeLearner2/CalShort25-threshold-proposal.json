@@ -1,0 +1,106 @@
+{
+  "kind": "dendr_timelearner2_Cal_threshold_proposal",
+  "schema_version": 1,
+  "rows": [
+    {
+      "sample_id": "matrix_0",
+      "label": "target",
+      "whole_maximum": 0.01176450556074693,
+      "early_maximum": 0.01176450556074693,
+      "post_last_maximum": 0.011504765708013953
+    },
+    {
+      "sample_id": "cal_000",
+      "label": "foil",
+      "whole_maximum": 0.012890561432964853
+    },
+    {
+      "sample_id": "cal_001",
+      "label": "foil",
+      "whole_maximum": 0.012530737823713278
+    },
+    {
+      "sample_id": "cal_002",
+      "label": "foil",
+      "whole_maximum": 0.013734271551100852
+    },
+    {
+      "sample_id": "cal_003",
+      "label": "foil",
+      "whole_maximum": 0.012049505767446234
+    },
+    {
+      "sample_id": "cal_004",
+      "label": "foil",
+      "whole_maximum": 0.011945391801955307
+    },
+    {
+      "sample_id": "cal_005",
+      "label": "foil",
+      "whole_maximum": 0.012758135960654338
+    },
+    {
+      "sample_id": "cal_006",
+      "label": "foil",
+      "whole_maximum": 0.012840030854759932
+    },
+    {
+      "sample_id": "cal_007",
+      "label": "foil",
+      "whole_maximum": 0.01420849163042226
+    },
+    {
+      "sample_id": "cal_008",
+      "label": "foil",
+      "whole_maximum": 0.013212406952908484
+    },
+    {
+      "sample_id": "cal_009",
+      "label": "foil",
+      "whole_maximum": 0.013054815564988775
+    },
+    {
+      "sample_id": "cal_010",
+      "label": "foil",
+      "whole_maximum": 0.01205497082378526
+    },
+    {
+      "sample_id": "cal_011",
+      "label": "foil",
+      "whole_maximum": 0.01281003684260118
+    },
+    {
+      "sample_id": "cal_012",
+      "label": "foil",
+      "whole_maximum": 0.013589943111714575
+    },
+    {
+      "sample_id": "cal_013",
+      "label": "foil",
+      "whole_maximum": 0.011994210595446142
+    },
+    {
+      "sample_id": "cal_014",
+      "label": "foil",
+      "whole_maximum": 0.013070004570810534
+    },
+    {
+      "sample_id": "cal_015",
+      "label": "foil",
+      "whole_maximum": 0.01287002182532837
+    }
+  ],
+  "source_job_sha256": "9658a836185a4dbc61eccd2190140f116d42eb76d827a0b3ff9dfebd17ad2c04",
+  "source_model_revision": "a973664c468f29ecb952e232d5f3bf999e1426b6bc98c94ba49f9cf520534179",
+  "rule": "strict_midgap_above_all_Cal_foils_and_early_target_below_post_last_target_v1",
+  "status": "nonseparable",
+  "threshold": null,
+  "lower_peak": 0.01420849163042226,
+  "upper_peak": 0.011504765708013953,
+  "Cal_peak_gap": -0.0027037259224083066,
+  "maximum_candidates": 1,
+  "Test_used": false,
+  "classification_assessed": false,
+  "actual_native_candidate_and_confirmation_required": true,
+  "scientific_verdict": null
+}

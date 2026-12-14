@@ -190,6 +190,15 @@ def _process_policy(args):
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="TimeLearner reproducible experiment tools")
     commands = parser.add_subparsers(dest="command", required=True)
+    dendr_matrix = commands.add_parser('dendr-matrix', help='retain pinned input declarations or prepare the finite source-only study matrix')
+    dendr_matrix.add_argument('action', choices=('snapshot', 'prepare'))
+    dendr_matrix.add_argument('source', type=Path)
+    dendr_matrix.add_argument('output', type=Path)
+    dendr = commands.add_parser('dendr-study', help='prepare explicitly scoped DendrTimeLearner-2 storage; never start Native')
+    dendr.add_argument('action', choices=('initialize-storage', 'verify-storage'))
+    dendr.add_argument('configuration', type=Path)
+    dendr.add_argument('output', type=Path)
+    dendr.add_argument('--source', type=Path)
     count_training = commands.add_parser('count-training', help='prepare or launch a matched count-normalization cold Train on a Linux worker')
     count_training.add_argument('action', choices=('prepare','launch'))
     count_training.add_argument('request', type=Path)
@@ -414,6 +423,23 @@ def main(argv: list[str] | None = None) -> int:
     scales.add_argument("--frequency-hz", type=float)
     scales.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
+    if args.command == 'dendr-matrix':
+        from .dendr_matrix import main as matrix_main
+        return matrix_main([args.action, str(args.source), str(args.output)])
+    if args.command == 'dendr-study':
+        from .dendr_study import main as dendr_main
+        try:
+            from .native_evidence import require
+            require((args.action == 'verify-storage') == (args.source is not None),
+                    'dendr_storage_source_action_mismatch')
+            arguments = [args.action, str(args.configuration), str(args.output)]
+            if args.source is not None:
+                arguments.append(str(args.source))
+            return dendr_main(arguments)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(json.dumps(dict(kind='dendr_timelearner2_preparation_error', reason=str(error),
+                                  native_calls=0, scientific_verdict=None)), file=sys.stderr)
+            return 2
     if args.command == 'count-training':
         from .linux_count_training import main as count_main
         from .native_evidence import EvidenceError

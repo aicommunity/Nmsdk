@@ -1,0 +1,36 @@
+{
+  "kind": "dendr_timelearner2_source_matrix_acceptance",
+  "method_conditions": 640,
+  "native_calls": 0,
+  "preparation_failures_preserved": [
+    {
+      "correction": "own isolated Bin fetch; no-lazy-fetch and no-maintenance for subsequent readers",
+      "result": "timeout90s with implicit object fetch and auto-maintenance",
+      "step": "source ls-tree in old partial Git"
+    },
+    {
+      "correction": "Path supplied; first generated registry retained in new primary incoming",
+      "result": "one-off caller passed str to Path-only load; existing-output retry rejected",
+      "step": "preserve first generated matrix"
+    }
+  ],
+  "schema_version": 1,
+  "scientific_trains": 0,
+  "scientific_verdict": null,
+  "scope": "pinned declarations, finite coverage, budget accounting and isolation; no native admission",
+  "source_commit": "90488b88dd1d9a23ac490416fea2928bc72c3593",
+  "source_conditions": 520,
+  "source_files": 1046,
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 6,
+    "skipped": 0
+  },
+  "variants": {
+    "B": 520,
+    "F": 40,
+    "F1": 40,
+    "F5": 40
+  }
+}

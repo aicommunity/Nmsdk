@@ -1,0 +1,100 @@
+{
+  "Test_launched": false,
+  "calibrated_models": 0,
+  "capacity_changes": {
+    "Elder": {
+      "disk_bytes": 85899345920,
+      "memory_bytes": 25769803776,
+      "slots": 2
+    },
+    "Jump12": {
+      "disk_bytes": 103079215104,
+      "memory_bytes": 25769803776,
+      "slots": 2
+    },
+    "M40": {
+      "disk_bytes": 171798691840,
+      "memory_bytes": 42949672960,
+      "slots": 2
+    },
+    "Worker4": {
+      "disk_bytes": 25769803776,
+      "memory_bytes": 17179869184,
+      "slots": 2
+    }
+  },
+  "cases": [
+    {
+      "controller_peak_bytes": 160415744,
+      "job_id": "cal-dtl2_classic_span25_c1000pf_rs_canonical_b128_b-f2000-q20261210-a1-worker4",
+      "native_peak_bytes": 88367104,
+      "native_wall_seconds": 64.99146720487624,
+      "outcome": "nonseparable",
+      "physical_windows": 17,
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5929,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/09/0900fb106645f09f196e3b71f4e56658b4b67bc3c1e64311c3b3aae09104f8e0",
+        "schema_version": 3,
+        "sha256": "0900fb106645f09f196e3b71f4e56658b4b67bc3c1e64311c3b3aae09104f8e0",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5101,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/fd/fda0a434aa566350a7ed6ec940f96437f97f3ca44dc8b2f976c8ad8fd73b85bd",
+        "schema_version": 3,
+        "sha256": "fda0a434aa566350a7ed6ec940f96437f97f3ca44dc8b2f976c8ad8fd73b85bd",
+        "study_id": "dendr-timelearner2"
+      }
+    },
+    {
+      "controller_peak_bytes": 113766400,
+      "job_id": "train-dtl2_classic_span25_c1000pf_rs_canonical_b512_b-f2000-compact-rs-20261211-a2",
+      "native_peak_bytes": 104615936,
+      "native_wall_seconds": 26.995683050714433,
+      "outcome": "invalid_observation",
+      "physical_windows": 6,
+      "result_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 4182,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/22/22cb0d200af0d87caa6cd0fdb3083ffc2c815ff2231838b01055f02c184764e9",
+        "schema_version": 3,
+        "sha256": "22cb0d200af0d87caa6cd0fdb3083ffc2c815ff2231838b01055f02c184764e9",
+        "study_id": "dendr-timelearner2"
+      },
+      "terminal_reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7304,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/89/89f239dbb515d56cdf384e35abc6669a92f83939112ea9a1d764b1955c9b5afb",
+        "schema_version": 3,
+        "sha256": "89f239dbb515d56cdf384e35abc6669a92f83939112ea9a1d764b1955c9b5afb",
+        "study_id": "dendr-timelearner2"
+      }
+    }
+  ],
+  "completed_Cal": 33,
+  "completed_primary_conditions": 40,
+  "convergence": 0,
+  "declared_conditions": 640,
+  "global_speedup_measured": false,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_actual_parallel_execution_review",
+  "planned_slot_6_consumed": false,
+  "primary_queue_states": {
+    "complete": 40,
+    "failed": 3,
+    "not_scheduled": 597
+  },
+  "recorded_local": "2026-12-11T19:50:33.275150+03:00",
+  "sample_overlap_seconds": 8.239678144454956,
+  "schema_version": 1,
+  "scientific_criteria_changed": false,
+  "simultaneous_Native_samples": 5,
+  "technical_repeat_pending_common_resource_failure_audit": true,
+  "technical_slots_consumed": 5
+}

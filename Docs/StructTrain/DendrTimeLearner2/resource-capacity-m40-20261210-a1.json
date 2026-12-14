@@ -1,0 +1,72 @@
+{
+  "kind": "dendr_timelearner2_M40_idle_capacity_change",
+  "schema_version": 1,
+  "before": {
+    "disk_bytes": 34359738368,
+    "memory_bytes": 34359738368,
+    "slots": 2
+  },
+  "after": {
+    "disk_bytes": 103079215104,
+    "memory_bytes": 34359738368,
+    "slots": 2
+  },
+  "change": {
+    "kind": "timelearner_idle_capacity_change",
+    "schema_version": 1,
+    "before": {
+      "disk_bytes": 34359738368,
+      "memory_bytes": 34359738368,
+      "slots": 2
+    },
+    "after": {
+      "disk_bytes": 103079215104,
+      "memory_bytes": 34359738368,
+      "slots": 2
+    },
+    "reason": "DendrTimeLearner2 bounded source32GiB plus executor-local verification; preserve all old leases and E capacity",
+    "owner": {
+      "pid": 398883,
+      "start_ticks": "597655959",
+      "boot_id": "0340843f-8a05-4b7e-bd66-afeefecdbe55",
+      "uid": 1000,
+      "executable": "/usr/bin/python3.12"
+    },
+    "recorded": 1796901362.4636767,
+    "held_leases": 0,
+    "scientific_verdict": null
+  },
+  "recorded_controller_closures": [
+    {
+      "job": "m40-console-reuse-20261210-a1",
+      "state": {
+        "MainPID": "0",
+        "ActiveState": "inactive"
+      }
+    },
+    {
+      "job": "m40-relocated-runtime-gate-20261210-a1",
+      "state": {
+        "MainPID": "0",
+        "ActiveState": "inactive"
+      }
+    },
+    {
+      "job": "m40-runtime-retention-20261210-a1",
+      "state": {
+        "MainPID": "0",
+        "ActiveState": "inactive"
+      }
+    },
+    {
+      "job": "group-clock-classic-ns-c25pf-f20000-20261210-a1",
+      "state": {
+        "MainPID": "0",
+        "ActiveState": "inactive"
+      }
+    }
+  ],
+  "actual_Native_processes": [],
+  "old_lease_history_preserved": true,
+  "E_capacity_unchanged": true
+}

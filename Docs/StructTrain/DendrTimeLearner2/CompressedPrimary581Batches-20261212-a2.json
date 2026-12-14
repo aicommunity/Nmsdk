@@ -1,0 +1,83 @@
+{
+  "batch_sizes": [
+    200,
+    200,
+    181
+  ],
+  "build_job": "compressed-primary-sdk-20261212-a3",
+  "build_queue_job": "compressed-primary-build-queue-20261212-a3",
+  "controllers": [
+    {
+      "batch_cases": 200,
+      "handle": {
+        "ActiveState": "active",
+        "InvocationID": "4ce0efd8f11040f9b9799d5595ccf4fc",
+        "MainPID": "3410865"
+      },
+      "job_id": "compressed-primary-581-batch1-20261212-a2",
+      "launch": "Running as unit: dendr-timelearner2-compressed-primary-581-batch1-20261212-a2.service; invocation ID: 4ce0efd8f11040f9b9799d5595ccf4fc\n",
+      "scientific_Train_calls": 0,
+      "unit": "dendr-timelearner2-compressed-primary-581-batch1-20261212-a2.service"
+    },
+    {
+      "batch_cases": 200,
+      "handle": {
+        "ActiveState": "active",
+        "InvocationID": "0a69396acf83432c92b6d83ec5098ed4",
+        "MainPID": "3410874"
+      },
+      "job_id": "compressed-primary-581-batch2-20261212-a2",
+      "launch": "Running as unit: dendr-timelearner2-compressed-primary-581-batch2-20261212-a2.service; invocation ID: 0a69396acf83432c92b6d83ec5098ed4\n",
+      "scientific_Train_calls": 0,
+      "unit": "dendr-timelearner2-compressed-primary-581-batch2-20261212-a2.service"
+    },
+    {
+      "batch_cases": 181,
+      "handle": {
+        "ActiveState": "active",
+        "InvocationID": "a303a24eab1541158220ee6054942cd9",
+        "MainPID": "3410884"
+      },
+      "job_id": "compressed-primary-581-batch3-20261212-a2",
+      "launch": "Running as unit: dendr-timelearner2-compressed-primary-581-batch3-20261212-a2.service; invocation ID: a303a24eab1541158220ee6054942cd9\n",
+      "scientific_Train_calls": 0,
+      "unit": "dendr-timelearner2-compressed-primary-581-batch3-20261212-a2.service"
+    }
+  ],
+  "fixture_test_count": 10,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_complete581_batches_declared",
+  "launch_reference": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 1601,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/28/282dcfe22c2d23e4feb620b5ce03bb472ca04c295996aa717892da538f54c475",
+    "schema_version": 3,
+    "sha256": "282dcfe22c2d23e4feb620b5ce03bb472ca04c295996aa717892da538f54c475",
+    "study_id": "dendr-timelearner2"
+  },
+  "new_runtime_admitted": false,
+  "old220_results_not_transferred": true,
+  "priority_package_groups": [
+    "NativeActualCompositeTerminalRestore",
+    "NativeCandidateWindowConsoleArtifact",
+    "NativeCandidateWindowPackage",
+    "NativeCandidateWindowSource6Recognition",
+    "NativeCompositeConsoleArtifacts",
+    "NativeCompositeConsoleJobs",
+    "NativeCompositePackage",
+    "NativeRecoveryConsoleArtifact",
+    "NativeRecoveryPackage7",
+    "NativeRecoveryRecognition7",
+    "NativeTerminalCompositePackage",
+    "NativeTerminalConfiguredEntry",
+    "NativeTerminalRecoveryExport"
+  ],
+  "required_Native_tests": 581,
+  "required_Python_tests": 18,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "source_Pulse_commit": "53a58bfc73bc47da82ce20b690c35840c9d3dbfb",
+  "source_root_commit": "3ae0c5752348865d9dd2c1b44a73d7cc7901ae5d",
+  "technical_retry_slots_consumed": 0
+}

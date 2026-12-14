@@ -2,6 +2,7 @@
 #include "TimeLearnerJobSupport.h"
 #include "TimeLearnerRecording.h"
 #include "TimeLearner/NativeCompositeTrainingEvidence.h"
+#include "TimeLearner/NativeCompositePrimaryBlob.h"
 #include "TimeLearner/CandidateWindowRecoveryLedger.h"
 #include "TimeLearner/ConfiguredNativeTraining.h"
 #include "TimeLearner/ModelIdentity.h"
@@ -82,7 +83,8 @@ inline NativeCompositePublication PublishCheckedNativeCompositeArchive(const QSt
             const auto slash=path.lastIndexOf('/');Require(slash>0,"training_composite_primary_directory_failed");
             if(!recording)Require(QDir().mkpath(QDir(output).filePath(path.left(slash))),"training_composite_primary_directory_failed");
             const auto blob=Object(blobs[QString::fromStdString(Text(ref["sha256"]))]);
-            const auto bytes=QByteArray::fromBase64(QString::fromStdString(Text(blob["base64"])).toLatin1());
+            const auto bytes=NMSDK::TimeLearner::DecodeNativeCompositePrimaryBlob(blob,
+                std::size_t(Number(ref["bytes"])));
             const auto actual=recording?recording->WriteMember(path,bytes):WriteBytes(output,path,bytes);
             Require(actual["bytes"]==ref["bytes"] && actual["sha256"]==ref["sha256"],"training_composite_primary_writeback_changed");
             artifacts.append(actual);

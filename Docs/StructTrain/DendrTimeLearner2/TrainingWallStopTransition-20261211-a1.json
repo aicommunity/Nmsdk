@@ -1,0 +1,117 @@
+{
+  "actual_expired_postrestore_case_qualified": false,
+  "after": {
+    "jobs": [
+      {
+        "ActiveEnterTimestamp": "Thu 2026-12-10 19:38:50 MSK",
+        "ActiveState": "active",
+        "CPUUsageNSec": "21608559412000",
+        "MainPID": "1046168",
+        "SubState": "running",
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_b-f20000-q20261210-a1-m40",
+        "request_sha256": "4b45162a98acf64e9d6b97af035c693266de5413e0a4c62abb357d0eef0d6803",
+        "unit": "timelearner-f5850011-134b-49a6-adfb-d5eaee2e12b7.service",
+        "worker_host": "M40"
+      },
+      {
+        "ActiveEnterTimestamp": "Thu 2026-12-10 19:38:53 MSK",
+        "ActiveState": "active",
+        "CPUUsageNSec": "22808311466000",
+        "MainPID": "1001855",
+        "SubState": "running",
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+        "request_sha256": "33ad9166c3807514f64c1eabbb373485afa146de94c2b4eb603ab93cb49f7342",
+        "unit": "timelearner-d6e33bdc-4ecd-47ed-9d97-58f42e63feda.service",
+        "worker_host": "Jump12"
+      },
+      {
+        "ActiveEnterTimestamp": "Thu 2026-12-10 19:41:23 MSK",
+        "ActiveState": "active",
+        "CPUUsageNSec": "21557841415000",
+        "MainPID": "80219",
+        "SubState": "running",
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f1-f20000-q20261210-a1-elder",
+        "request_sha256": "30d5138db613a9748cff1db979d91c0c71a96b129d6b38d3f29a0faab9640059",
+        "unit": "timelearner-1f058697-e5fb-4f3e-b2dc-c3fda5e66130.service",
+        "worker_host": "Elder"
+      }
+    ],
+    "observed_utc": "2026-12-10T22:23:29.028363+00:00"
+  },
+  "all_three_Native_CPU_counters_increased": true,
+  "before": {
+    "jobs": [
+      {
+        "ActiveEnterTimestamp": "Thu 2026-12-10 19:38:50 MSK",
+        "ActiveState": "active",
+        "CPUUsageNSec": "21525435454000",
+        "MainPID": "1046168",
+        "SubState": "running",
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_b-f20000-q20261210-a1-m40",
+        "request_sha256": "4b45162a98acf64e9d6b97af035c693266de5413e0a4c62abb357d0eef0d6803",
+        "unit": "timelearner-f5850011-134b-49a6-adfb-d5eaee2e12b7.service",
+        "worker_host": "M40"
+      },
+      {
+        "ActiveEnterTimestamp": "Thu 2026-12-10 19:38:53 MSK",
+        "ActiveState": "active",
+        "CPUUsageNSec": "22720660619000",
+        "MainPID": "1001855",
+        "SubState": "running",
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+        "request_sha256": "33ad9166c3807514f64c1eabbb373485afa146de94c2b4eb603ab93cb49f7342",
+        "unit": "timelearner-d6e33bdc-4ecd-47ed-9d97-58f42e63feda.service",
+        "worker_host": "Jump12"
+      },
+      {
+        "ActiveEnterTimestamp": "Thu 2026-12-10 19:41:23 MSK",
+        "ActiveState": "active",
+        "CPUUsageNSec": "21474583364000",
+        "MainPID": "80219",
+        "SubState": "running",
+        "job_id": "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f1-f20000-q20261210-a1-elder",
+        "request_sha256": "30d5138db613a9748cff1db979d91c0c71a96b129d6b38d3f29a0faab9640059",
+        "unit": "timelearner-1f058697-e5fb-4f3e-b2dc-c3fda5e66130.service",
+        "worker_host": "Elder"
+      }
+    ],
+    "observed_utc": "2026-12-10T22:22:09.754098+00:00"
+  },
+  "existing_native_pids_starts_requests_preserved": true,
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_training_wall_stop_transition",
+  "manager_owner": {
+    "Test_authorized": false,
+    "automatic_scientific_retry": false,
+    "campaign": "q20261210-a1",
+    "maximum_frequency_Trains": 1280,
+    "maximum_primary_conditions": 640,
+    "output": "C:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-DendrTimeLearner-2\\2026-12-10-resumed\\MatrixTrainCalCampaign-20261210-a1",
+    "phase": "complete_matrix_Train_Cal",
+    "pid": 10276,
+    "started_unix": 1796941399.2256155
+  },
+  "private_snapshot_contracts_passed": 15,
+  "prospective_new_requests_only": true,
+  "qualification": {
+    "Test_launched": false,
+    "all_640_declarations_checked": true,
+    "completed_Cals": 26,
+    "completed_Trains": 26,
+    "execution": "completed",
+    "kind": "dendr_timelearner2_matrix_manager_metadata_qualification",
+    "known_jobs": 55,
+    "live_jobs": [
+      "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_b-f20000-q20261210-a1-m40",
+      "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f-f20000-q20261210-a1-jump12",
+      "train-dtl2_branch_span25_c25pf_ns_canonical_b2048_f1-f20000-q20261210-a1-elder"
+    ],
+    "schema_version": 1,
+    "scientific_operations_submitted": 0,
+    "validity": "valid"
+  },
+  "schema_version": 1,
+  "scientific_Trains_repeated": 0,
+  "scientific_operations_submitted_by_transition": 0,
+  "technical_repeat_slots_used_by_transition": 0
+}

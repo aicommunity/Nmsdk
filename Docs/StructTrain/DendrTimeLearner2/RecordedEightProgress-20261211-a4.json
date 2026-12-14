@@ -1,0 +1,72 @@
+{
+  "UTC": "2026-12-11T20:32:31.569386+00:00",
+  "archive_references": {
+    "readback": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 208406,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/1c/1cc701b6527d76e9568ab52bba0a642bf47cc4925ded4f6ac193a0cabe83ff23",
+      "schema_version": 3,
+      "sha256": "1cc701b6527d76e9568ab52bba0a642bf47cc4925ded4f6ac193a0cabe83ff23",
+      "study_id": "dendr-timelearner2"
+    },
+    "remote-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 3060,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/20/20076768654d32c752a65d700ecee894aec5a28a66e22635d943a11a07db0833",
+      "schema_version": 3,
+      "sha256": "20076768654d32c752a65d700ecee894aec5a28a66e22635d943a11a07db0833",
+      "study_id": "dendr-timelearner2"
+    },
+    "retention-source": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 5335,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/9f/9fb42f9f702c904c883bab32d1e91f114ee9b89b5c96061712263507683a08e5",
+      "schema_version": 3,
+      "sha256": "9fb42f9f702c904c883bab32d1e91f114ee9b89b5c96061712263507683a08e5",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "closed_passed_cases": 8,
+  "controllers": {
+    "fresh-208-20261211-a1": {
+      "ActiveState": "active",
+      "Id": "dendr-timelearner2-fresh-208-20261211-a1.service",
+      "InvocationID": "9ebb9ccfda274a099c980655d8b8d727",
+      "LoadState": "loaded",
+      "MainPID": "2018676"
+    },
+    "raw-history-memory-20261211-a3": {
+      "ActiveState": "active",
+      "Id": "dendr-timelearner2-raw-history-memory-20261211-a3.service",
+      "InvocationID": "8b4a7877fd3347249ebf8d9658799b14",
+      "LoadState": "loaded",
+      "MainPID": "2129766"
+    },
+    "recorded-eight-20261211-a1": {
+      "ActiveState": "inactive",
+      "Id": "dendr-timelearner2-recorded-eight-20261211-a1.service",
+      "InvocationID": "",
+      "LoadState": "not-found",
+      "MainPID": "0"
+    }
+  },
+  "goal_complete": false,
+  "kind": "dendr_timelearner2_closed_fixture_gate_progress",
+  "new_runtime_admitted": false,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "tests": [
+    "NativeArchiveOwnership/MoveRetainsDecodedPrimaryStorageAndCopyIsIndependent",
+    "NativeRecordedRecoveryArchive/ClassicFullDomainN4Roundtrip",
+    "NativeRecordedRecoveryArchive/BranchFullDomainN4Roundtrip",
+    "NativeRecordedRecoveryArchive/ElderExportCostParse",
+    "NativeRecordedRecoveryArchive/ElderExportCostPrepareImport",
+    "NativeRecordedRecoveryArchive/ElderExportCostHistory",
+    "NativeRecordedRecoveryArchive/ElderExportCostActualGraph",
+    "NativeRecordedRecoveryArchive/ElderExportCostSerialize"
+  ],
+  "whole216_qualification_complete": false
+}

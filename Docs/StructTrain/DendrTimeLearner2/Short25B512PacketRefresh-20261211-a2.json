@@ -1,0 +1,50 @@
+{
+  "Native_calls": 0,
+  "dispatch_activated": false,
+  "kind": "dendr_timelearner2_unstarted_B512_packet_refresh",
+  "new_addressed_actor_qualification_required": true,
+  "old_packet_preserved": true,
+  "prepared": {
+    "condition_id": "dtl2_classic_span25_c1000pf_ns_canonical_b512_b",
+    "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b512_b-f2000-backfill-20261211-a2",
+    "native_job_sha256": "dc6e4a896d0e7217cd9a55424c0030ce9927cdafb80f81e4409936701dac724e",
+    "request_sha256": "365c1b173f8f5f8423fcb67a24520806b17b698f68685f47dfb55a354e343dea",
+    "resource_admission": {
+      "actual_initial_graph_requires_private_numerical_preview": true,
+      "condition_id": "dtl2_classic_span25_c1000pf_ns_canonical_b512_b",
+      "controller_memory_during_native_bytes": 2147483648,
+      "kind": "dendr_timelearner2_single_short_condition_resource_admission",
+      "mass_series_admitted": false,
+      "measured_controller_peak_bytes": 899162112,
+      "measured_native_peak_bytes": 1866772480,
+      "measured_primary_bytes": 523659287,
+      "measured_working_bytes": 553329967,
+      "native_memory_bytes": 8589934592,
+      "primary_disk_bytes": 3221225472,
+      "reserve_factor": 1.5,
+      "schema_version": 1,
+      "scientific_trains_launched": 0,
+      "source_ceiling_bytes": 2147483648,
+      "source_pilot": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 7269,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/21/21b46641ddd4914d9db19b3df948fa660c026afd3b2753428efd311ecd536fe2",
+        "schema_version": 3,
+        "sha256": "21b46641ddd4914d9db19b3df948fa660c026afd3b2753428efd311ecd536fe2",
+        "study_id": "dendr-timelearner2"
+      },
+      "validity": "valid",
+      "worker_disk_bytes": 8724152320,
+      "worker_host": "Worker4",
+      "worker_memory_bytes": 10737418240
+    },
+    "scientific_trains_launched": 0,
+    "status": "prepared_not_launched"
+  },
+  "previous_unstarted_packet": "train-dtl2_classic_span25_c1000pf_ns_canonical_b512_b-f2000-backfill-20261211-a1",
+  "schema_version": 1,
+  "scientific_Train_retries": 0,
+  "scientific_publication_root_must_remain_new": true,
+  "technical_slots_consumed": 0
+}

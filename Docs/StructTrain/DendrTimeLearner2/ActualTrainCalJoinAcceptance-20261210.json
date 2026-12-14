@@ -1,0 +1,96 @@
+{
+  "kind": "dendr_timelearner2_actual_variant_source_join_admission",
+  "schema_version": 1,
+  "execution": "completed",
+  "validity": "valid",
+  "actual_condition": {
+    "condition_id": "dtl2_classic_span480_c1000pf_ns_canonical_b2048_f",
+    "frequency_hz": 2000,
+    "training_physical_windows": 312,
+    "calibration_success": false,
+    "Cal_early_target_response": false,
+    "training_converged": false,
+    "training_result": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 3726,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/4b/4bdcbcfdcc305745b65aa35fbcabd827d617ee9e9b118b08c9a365f327cf6f21",
+      "schema_version": 3,
+      "sha256": "4bdcbcfdcc305745b65aa35fbcabd827d617ee9e9b118b08c9a365f327cf6f21",
+      "study_id": "dendr-timelearner2"
+    },
+    "Cal_result": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/5d/5dda7ad26311b45cfd4efd8b5dbe68346ff92c384b8e004e523a314ffa03c8e2",
+      "sha256": "5dda7ad26311b45cfd4efd8b5dbe68346ff92c384b8e004e523a314ffa03c8e2",
+      "bytes": 1881
+    },
+    "frozen_model": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/6a/6a1b077bc728bc6e600204380ec160ea70ca4902b917c14d44317c704d8b9037",
+      "sha256": "6a1b077bc728bc6e600204380ec160ea70ca4902b917c14d44317c704d8b9037",
+      "bytes": 3449944
+    },
+    "frozen_revision": "0dd58ae7ebe1f4f71d09c113b92ed78560a72a8585876705c364a0149f068e0d",
+    "frozen_threshold": 1
+  },
+  "source_unchanged": true,
+  "retained_Cal_lookup_references": {
+    "scientific-result.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/5d/5dda7ad26311b45cfd4efd8b5dbe68346ff92c384b8e004e523a314ffa03c8e2",
+      "sha256": "5dda7ad26311b45cfd4efd8b5dbe68346ff92c384b8e004e523a314ffa03c8e2",
+      "bytes": 1881
+    },
+    "physical-model.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/6a/6a1b077bc728bc6e600204380ec160ea70ca4902b917c14d44317c704d8b9037",
+      "sha256": "6a1b077bc728bc6e600204380ec160ea70ca4902b917c14d44317c704d8b9037",
+      "bytes": 3449944
+    },
+    "characterisation-result.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/1f/1f34947c1b50422af92d048a279a0998b01a8e36854f7c74ecbbc5f8089d9c09",
+      "sha256": "1f34947c1b50422af92d048a279a0998b01a8e36854f7c74ecbbc5f8089d9c09",
+      "bytes": 10966
+    },
+    "terminal.json": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/df/df7c404ea33385ce8386ec98f1d9bb009b8423fa99e2ada2059ff132a1914df7",
+      "sha256": "df7c404ea33385ce8386ec98f1d9bb009b8423fa99e2ada2059ff132a1914df7",
+      "bytes": 4804
+    }
+  },
+  "all_120_comparison_conditions_available": false,
+  "global_variant_selected": false,
+  "native_model_calls": 0,
+  "scientific_trains": 0,
+  "scientific_verdict": null,
+  "reference": {
+    "kind": "nmsdk_structtrain_external_object",
+    "schema_version": 3,
+    "study_id": "dendr-timelearner2",
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "object": "objects/sha256/ae/ae8d0d99ea8f8f535d6457c218b117af2813117fbe20719aa34ba46342cab564",
+    "sha256": "ae8d0d99ea8f8f535d6457c218b117af2813117fbe20719aa34ba46342cab564",
+    "bytes": 3710
+  }
+}

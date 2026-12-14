@@ -1,0 +1,58 @@
+{
+  "kind": "dendr_timelearner2_Classic_quarter_active_input_bank_comparison",
+  "schema_version": 1,
+  "source_sha256": "3a93c05a5bf146eed8b28913cdd2ce1d7dffec955c5b3a0792f5b8fe27c7551b",
+  "search_terminal_epoch": 24,
+  "restored_epoch": 25,
+  "active_attachment_positions": [
+    241,
+    201,
+    121,
+    1
+  ],
+  "active_eight_nodes_identical": true,
+  "stimulus_ports_before": [
+    [
+      "burst",
+      "$.Dendrite1_241.ExcSynapse1:Input"
+    ],
+    [
+      "burst",
+      "$.Dendrite2_201.ExcSynapse1:Input"
+    ],
+    [
+      "burst",
+      "$.Dendrite3_121.ExcSynapse1:Input"
+    ],
+    [
+      "burst",
+      "$.Dendrite4_1.ExcSynapse1:Input"
+    ]
+  ],
+  "stimulus_ports_after": [
+    [
+      "burst",
+      "$.Dendrite1_241.ExcSynapse1:Input"
+    ],
+    [
+      "burst",
+      "$.Dendrite2_201.ExcSynapse1:Input"
+    ],
+    [
+      "burst",
+      "$.Dendrite3_121.ExcSynapse1:Input"
+    ],
+    [
+      "burst",
+      "$.Dendrite4_1.ExcSynapse1:Input"
+    ]
+  ],
+  "stimulus_ports_identical": true,
+  "previous_segment_120_NumExc_before": "0",
+  "previous_segment_120_NumExc_after": "1",
+  "previous_segment_120_has_stimulus_connection": false,
+  "whole_dynamic_equivalence_proven": false,
+  "native_model_calls": 0,
+  "recognition_model_changed": false,
+  "scientific_verdict": null
+}

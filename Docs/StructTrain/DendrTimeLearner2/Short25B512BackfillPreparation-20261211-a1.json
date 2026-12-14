@@ -1,0 +1,108 @@
+{
+  "B512_resource_admission": {
+    "actual_initial_graph_requires_private_numerical_preview": true,
+    "condition_id": "dtl2_classic_span25_c1000pf_ns_canonical_b512_b",
+    "controller_memory_during_native_bytes": 2147483648,
+    "kind": "dendr_timelearner2_single_short_condition_resource_admission",
+    "mass_series_admitted": false,
+    "measured_controller_peak_bytes": 899162112,
+    "measured_native_peak_bytes": 1866772480,
+    "measured_primary_bytes": 523659287,
+    "measured_working_bytes": 553329967,
+    "native_memory_bytes": 8589934592,
+    "primary_disk_bytes": 3221225472,
+    "reserve_factor": 1.5,
+    "schema_version": 1,
+    "scientific_trains_launched": 0,
+    "source_ceiling_bytes": 2147483648,
+    "source_pilot": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 7269,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/21/21b46641ddd4914d9db19b3df948fa660c026afd3b2753428efd311ecd536fe2",
+      "schema_version": 3,
+      "sha256": "21b46641ddd4914d9db19b3df948fa660c026afd3b2753428efd311ecd536fe2",
+      "study_id": "dendr-timelearner2"
+    },
+    "validity": "valid",
+    "worker_disk_bytes": 8724152320,
+    "worker_host": "Worker4",
+    "worker_memory_bytes": 10737418240
+  },
+  "condition_id": "dtl2_classic_span25_c1000pf_ns_canonical_b512_b",
+  "generic_Worker4_Train_admission": false,
+  "goal_complete": false,
+  "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b512_b-f2000-backfill-20261211-a1",
+  "kind": "dendr_timelearner2_short25_B512_backfill_preparation",
+  "legacy_B128_resource_values_preserved": true,
+  "mass_eight_profile_admission": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 10345,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/39/393919ac3a4b85cb5289d956052b4cfdacf8fce178c30e9726934629c14bc912",
+    "schema_version": 3,
+    "sha256": "393919ac3a4b85cb5289d956052b4cfdacf8fce178c30e9726934629c14bc912",
+    "study_id": "dendr-timelearner2"
+  },
+  "matrix_conditions": 640,
+  "model_launch_requires_published_code_and_fresh_positive_resources": true,
+  "native_job_sha256": "ba058f08f6df3d1868a991ed7ec840855d0e6022a6310599e0abddf90a1bc818",
+  "only_declared_budget_fields_and_document_hash_differ": true,
+  "request_sha256": "fb397f640e1841b2ad8c89a7908be2b3be85152fb85313474be29e402a8d5d69",
+  "same_run_id_job_differences": [
+    [
+      ".configuration.composite_measurement.attempt_limits.maximum_groups",
+      21,
+      85
+    ],
+    [
+      ".configuration.composite_measurement.attempt_limits.maximum_native_probes",
+      126,
+      510
+    ],
+    [
+      ".configuration.composite_measurement.attempt_limits.maximum_total_samples",
+      378126,
+      1530510
+    ],
+    [
+      ".configuration.maximum_model_seconds",
+      256.0,
+      1024.0
+    ],
+    [
+      ".configuration.search.maximum_candidates_per_input",
+      17,
+      81
+    ],
+    [
+      ".configuration.search.maximum_edits",
+      138,
+      650
+    ],
+    [
+      ".configuration.search.maximum_probes",
+      17,
+      81
+    ],
+    [
+      ".configuration.search.maximum_sweeps",
+      17,
+      81
+    ],
+    [
+      ".maximum_model_ticks",
+      572000,
+      2108000
+    ],
+    [
+      ".sha256",
+      "0daf6fcfe52f79a9361099563c0009b5317ec6cfbcec29307bafc7707cd78f5a",
+      "148612aa7fbf12d8ba49b00557518abc98292944349cbcedbf804c9d5a3a6336"
+    ]
+  ],
+  "schema_version": 1,
+  "scientific_intent_created": false,
+  "scientific_operations_submitted": 0,
+  "technical_repeat": false
+}

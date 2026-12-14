@@ -1,0 +1,277 @@
+{
+  "kind": "dendr_timelearner2_Classic_terminal_exact_graph_difference",
+  "source_file_sha256": "3a93c05a5bf146eed8b28913cdd2ce1d7dffec955c5b3a0792f5b8fe27c7551b",
+  "source_bytes": 1085853098,
+  "search_terminal_epoch": 24,
+  "selected_historical_epoch": 21,
+  "actual_epoch": 25,
+  "status": "restored",
+  "parameters_identical": true,
+  "added_bindings": [
+    {
+      "kind": "property_pointer",
+      "slot": "0",
+      "source": "$.Dendrite3_120.ExcSynapse1:Output",
+      "target": "$.Dendrite3_120.ExcChannel:SynapticInputs"
+    }
+  ],
+  "removed_bindings": [],
+  "all_other_semantic_model_sections_equal": {
+    "caches": false,
+    "nodes": false,
+    "schema_version": true,
+    "stimulus_ports": true
+  },
+  "historical_residuals_must_not_be_rebound": true,
+  "fresh_all_input_verification": false,
+  "source_model_revision": "f956e91ef972570faa49459463dc807722d4b144f159318b74991b766afcb7f1",
+  "restored_model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+  "no_new_Native_calls": true,
+  "nodes_by_path": {
+    "added_paths": [
+      "$.Dendrite3_120.ExcSynapse1"
+    ],
+    "removed_paths": [],
+    "changed_common_nodes": [
+      {
+        "path": "$.Dendrite3_120",
+        "changes": {
+          "child_order": {
+            "before": [
+              "InhSynapse1",
+              "ExcChannel",
+              "InhChannel"
+            ],
+            "after": [
+              "ExcSynapse1",
+              "InhSynapse1",
+              "ExcChannel",
+              "InhChannel"
+            ]
+          },
+          "parameters": {
+            "before": {
+              "Activity": {
+                "binding": false,
+                "data": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "mask": "257"
+              },
+              "ExcChannelClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "TLAdditionalTauH0C25e11F2000_Body_ExcChannel"
+                },
+                "mask": "257"
+              },
+              "ExcSynapseClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "TLAdditionalTauH0C25e11F2000_Body_ExcSynapse"
+                },
+                "mask": "257"
+              },
+              "FeedbackGain": {
+                "binding": false,
+                "data": {
+                  "type": "binary64",
+                  "value": "4000000000000000"
+                },
+                "mask": "257"
+              },
+              "InhChannelClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "TLAdditionalTauH0C25e11F2000_Body_InhChannel"
+                },
+                "mask": "257"
+              },
+              "InhSynapseClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "TLAdditionalTauH0C25e11F2000_Body_InhSynapse"
+                },
+                "mask": "257"
+              },
+              "MaxCalculationDuration": {
+                "binding": false,
+                "data": {
+                  "type": "signed_integer",
+                  "value": "-1"
+                },
+                "mask": "257"
+              },
+              "NumExcitatorySynapses": {
+                "binding": false,
+                "data": {
+                  "type": "signed_integer",
+                  "value": "0"
+                },
+                "mask": "257"
+              },
+              "NumInhibitorySynapses": {
+                "binding": false,
+                "data": {
+                  "type": "signed_integer",
+                  "value": "1"
+                },
+                "mask": "257"
+              },
+              "ResetAvailable": {
+                "binding": false,
+                "data": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "mask": "257"
+              },
+              "SynapseClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "NPSynapseBio"
+                },
+                "mask": "257"
+              },
+              "TimeStep": {
+                "binding": false,
+                "data": {
+                  "type": "unsigned_integer",
+                  "value": "2000"
+                },
+                "mask": "513"
+              },
+              "UseAveragePotential": {
+                "binding": false,
+                "data": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "mask": "257"
+              }
+            },
+            "after": {
+              "Activity": {
+                "binding": false,
+                "data": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "mask": "257"
+              },
+              "ExcChannelClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "TLAdditionalTauH0C25e11F2000_Body_ExcChannel"
+                },
+                "mask": "257"
+              },
+              "ExcSynapseClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "TLAdditionalTauH0C25e11F2000_Body_ExcSynapse"
+                },
+                "mask": "257"
+              },
+              "FeedbackGain": {
+                "binding": false,
+                "data": {
+                  "type": "binary64",
+                  "value": "4000000000000000"
+                },
+                "mask": "257"
+              },
+              "InhChannelClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "TLAdditionalTauH0C25e11F2000_Body_InhChannel"
+                },
+                "mask": "257"
+              },
+              "InhSynapseClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "TLAdditionalTauH0C25e11F2000_Body_InhSynapse"
+                },
+                "mask": "257"
+              },
+              "MaxCalculationDuration": {
+                "binding": false,
+                "data": {
+                  "type": "signed_integer",
+                  "value": "-1"
+                },
+                "mask": "257"
+              },
+              "NumExcitatorySynapses": {
+                "binding": false,
+                "data": {
+                  "type": "signed_integer",
+                  "value": "1"
+                },
+                "mask": "257"
+              },
+              "NumInhibitorySynapses": {
+                "binding": false,
+                "data": {
+                  "type": "signed_integer",
+                  "value": "1"
+                },
+                "mask": "257"
+              },
+              "ResetAvailable": {
+                "binding": false,
+                "data": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "mask": "257"
+              },
+              "SynapseClassName": {
+                "binding": false,
+                "data": {
+                  "type": "utf8",
+                  "value": "NPSynapseBio"
+                },
+                "mask": "257"
+              },
+              "TimeStep": {
+                "binding": false,
+                "data": {
+                  "type": "unsigned_integer",
+                  "value": "2000"
+                },
+                "mask": "513"
+              },
+              "UseAveragePotential": {
+                "binding": false,
+                "data": {
+                  "type": "boolean",
+                  "value": true
+                },
+                "mask": "257"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "caches_by_path": {
+    "added_paths": [
+      "$.Dendrite3_120.ExcSynapse1"
+    ],
+    "removed_paths": [],
+    "changed_common_nodes": []
+  }
+}

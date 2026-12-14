@@ -211,13 +211,14 @@ def alias_inventory_plan(members, documents):
     return plan
 
 
-def restore_native_bundle(bundle_path, output, *, compatibility=None):
+def restore_native_bundle(bundle_path, output, *, compatibility=None, archive_root=None):
     require(compatibility in (None, ALIAS_ADAPTER, RETAIN_ALIASES), "unknown_bundle_restoration_adapter")
     bundle_path = Path(bundle_path)
     bundle_path = bundle_path.resolve(strict=True) if bundle_path.is_file() else bundle_path.absolute()
-    bundle = load(bundle_path)
+    bundle = load(bundle_path, archive_root=archive_root)
     if bundle.get('kind') == 'timelearner_source_enveloped_primary':
         from .source_envelope_bundle import restore
+        require(archive_root is None, 'envelope_study_archive_requires_materialized_package')
         return restore(bundle_path, output, compatibility=compatibility)
     version = _bundle_version(bundle)
     members = bundle.get("members")
@@ -237,7 +238,7 @@ def restore_native_bundle(bundle_path, output, *, compatibility=None):
     require(compatibility in (ALIAS_ADAPTER, RETAIN_ALIASES) or not any(_alias(n) for n in members),
             "bundle_legacy_alias_requires_explicit_adapter")
     from .external_archive import locate, _native_path
-    archive = locate(bundle_path.parent/"primary.tar.xz")
+    archive = locate(bundle_path.parent/"primary.tar.xz", archive_root)
     before = archive.stat()
     require(type(bundle.get("archive_bytes")) is int and bundle["archive_bytes"] == before.st_size
             and type(bundle.get("archive_sha256")) is str and _sha(archive) == bundle["archive_sha256"],

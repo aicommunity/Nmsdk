@@ -1,0 +1,56 @@
+{
+  "actual_Train_calls": 0,
+  "actual_native_model_calls": 0,
+  "actual_native_requests": 0,
+  "cause": "reservation_resource_conflict at whole-CAS path before numerical Native preview",
+  "condition_id": "dtl2_classic_span25_c1000pf_rs_canonical_b512_b",
+  "dispatch_intent_absent": true,
+  "failed_job": "train-dtl2_classic_span25_c1000pf_rs_canonical_b512_b-f2000-compact-rs-20261211-a1",
+  "kind": "dendr_timelearner2_preNative_resource_refusal",
+  "native_groups": {
+    "all_processes_closed": true,
+    "cases": []
+  },
+  "originals": {
+    "failure.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1016,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/dc/dc0dd92fee35398964f82ee711c46253d6c387f09d023072472c9bb2a0fb65b1",
+      "schema_version": 3,
+      "sha256": "dc0dd92fee35398964f82ee711c46253d6c387f09d023072472c9bb2a0fb65b1",
+      "study_id": "dendr-timelearner2"
+    },
+    "native-closures.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 50,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/d3/d31879e34fde3c47e149152e2d6a5bde04f09b75542db39486ce95bbabaeb4f9",
+      "schema_version": 3,
+      "sha256": "d31879e34fde3c47e149152e2d6a5bde04f09b75542db39486ce95bbabaeb4f9",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "parent_unit_observation": {
+    "ActiveState": "failed",
+    "ControlGroup": "",
+    "MainPID": "0"
+  },
+  "permitted_next_action": "Fresh packet with phase-scoped CAS ownership for the first actual Native and first scientific Train of this same original condition; preserve failed preparation",
+  "schema_version": 1,
+  "scientific_intent_absent": true,
+  "source_files": [
+    {
+      "bytes": 1016,
+      "path": "failure.json",
+      "sha256": "dc0dd92fee35398964f82ee711c46253d6c387f09d023072472c9bb2a0fb65b1"
+    },
+    {
+      "bytes": 50,
+      "path": "native-closures.json",
+      "sha256": "d31879e34fde3c47e149152e2d6a5bde04f09b75542db39486ce95bbabaeb4f9"
+    }
+  ],
+  "source_preserved": true,
+  "technical_repeat_slot_consumed": false
+}

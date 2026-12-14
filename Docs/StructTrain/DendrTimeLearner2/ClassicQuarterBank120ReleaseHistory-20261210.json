@@ -1,0 +1,228 @@
+{
+  "all_27_candidates_and_21_domains_retained": true,
+  "archived_editor_rule": "MakePlan releases previous excitation paths absent from the new excitation plan; Apply assigns their NumExcitatorySynapses=0.",
+  "archived_source_code": [
+    {
+      "member": "source-3/Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.cpp",
+      "record": {
+        "bytes": 79536,
+        "sha256": "2afad3a293a3309447a25b0cdad20e68619e6fae49970a0245931e03dd8786be"
+      },
+      "reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 79536,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/2a/2afad3a293a3309447a25b0cdad20e68619e6fae49970a0245931e03dd8786be",
+        "schema_version": 3,
+        "sha256": "2afad3a293a3309447a25b0cdad20e68619e6fae49970a0245931e03dd8786be",
+        "study_id": "dendr-timelearner2"
+      }
+    },
+    {
+      "member": "source-3/Libraries/Nmsdk-PulseLib/Core/TimeLearner/BoundedTraining.cpp",
+      "record": {
+        "bytes": 118325,
+        "sha256": "ab7ab1f3dac0fea3a751fbfafb065385660f48758316caf3f1bff5844a17818f"
+      },
+      "reference": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 118325,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/ab/ab7ab1f3dac0fea3a751fbfafb065385660f48758316caf3f1bff5844a17818f",
+        "schema_version": 3,
+        "sha256": "ab7ab1f3dac0fea3a751fbfafb065385660f48758316caf3f1bff5844a17818f",
+        "study_id": "dendr-timelearner2"
+      }
+    }
+  ],
+  "bank120_counts_at_recorded_models": {
+    "21": "1",
+    "22": null,
+    "23": "1",
+    "24": "0",
+    "25": "1"
+  },
+  "epoch23_domain_index": 20,
+  "epoch23_preview_revision_equals_measured_candidate": true,
+  "epoch23_stimulus_ports": [
+    {
+      "kind": "stimulus_port",
+      "slot": "0",
+      "source": "burst",
+      "target": "$.Dendrite1_241.ExcSynapse1:Input"
+    },
+    {
+      "kind": "stimulus_port",
+      "slot": "0",
+      "source": "burst",
+      "target": "$.Dendrite2_201.ExcSynapse1:Input"
+    },
+    {
+      "kind": "stimulus_port",
+      "slot": "0",
+      "source": "burst",
+      "target": "$.Dendrite3_120.ExcSynapse1:Input"
+    },
+    {
+      "kind": "stimulus_port",
+      "slot": "0",
+      "source": "burst",
+      "target": "$.Dendrite4_1.ExcSynapse1:Input"
+    }
+  ],
+  "full_intermediate_bank_state_history_established": false,
+  "goal_complete": false,
+  "history_inventory": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 851785,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/de/de3fcd3f045a32ffd51a085aa382710af304b7dd8a8530225719c479bd9562e2",
+    "schema_version": 3,
+    "sha256": "de3fcd3f045a32ffd51a085aa382710af304b7dd8a8530225719c479bd9562e2",
+    "study_id": "dendr-timelearner2"
+  },
+  "kind": "dendr_timelearner2_historical_bank120_release_history",
+  "late_candidates": [
+    {
+      "anchor_trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/83",
+      "epoch": 20,
+      "model_revision": "95ca5e9eadbef312925f1a5b9869533588a8868f6785a79d2e9e30a82126837e",
+      "purpose": "exploration",
+      "third_input": {
+        "length": 121,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/84"
+    },
+    {
+      "anchor_trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/87",
+      "epoch": 21,
+      "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+      "purpose": "exploration",
+      "third_input": {
+        "length": 121,
+        "resistance": 8090169.943749473,
+        "synapses": 1
+      },
+      "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/88"
+    },
+    {
+      "anchor_trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/91",
+      "epoch": 22,
+      "model_revision": "060253055a986bc97fd798dce1731eeff856342156fbb077296b4291a0eb2e2d",
+      "purpose": "exploration",
+      "third_input": {
+        "length": 121,
+        "resistance": 26377160.862429008,
+        "synapses": 1
+      },
+      "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/92"
+    },
+    {
+      "anchor_trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/95",
+      "epoch": 23,
+      "model_revision": "03e01760aa044d70f63c1eee4cea9b6c86578a0d10b3eb88bd3e94d87e34d152",
+      "purpose": "exploration",
+      "third_input": {
+        "length": 120,
+        "resistance": 86000000,
+        "synapses": 1
+      },
+      "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/96"
+    },
+    {
+      "anchor_trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/98",
+      "epoch": 24,
+      "model_revision": "f956e91ef972570faa49459463dc807722d4b144f159318b74991b766afcb7f1",
+      "purpose": "selected_state_restore",
+      "third_input": {
+        "length": 121,
+        "resistance": 8090169.943749473,
+        "synapses": 1
+      },
+      "trial_id": "M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/session/1/search/99"
+    }
+  ],
+  "native_model_calls": 0,
+  "original_Native_kernel_freshly_reattested": false,
+  "original_restoration": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 22003,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/59/59c486e65740fbd61848e006e41052c057c7746d4d050ead916945ab9562c08b",
+    "schema_version": 3,
+    "sha256": "59c486e65740fbd61848e006e41052c057c7746d4d050ead916945ab9562c08b",
+    "study_id": "dendr-timelearner2"
+  },
+  "original_summary_member": "source-0/tau_h0_cquarter/train/native/train_stopped_summary.json",
+  "original_summary_record": {
+    "bytes": 280931239,
+    "sha256": "8e719bbe9e04458592c8c2696ccf6f9271fb7e168818df1cb216b7a0e9323f85"
+  },
+  "raw_observation_residuals_recomputed": false,
+  "reader_result": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 1280,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/a0/a02e38d0a0861aebb11ed83b3bceef936442423d48fa1d4a472963cfc20410f3",
+    "schema_version": 3,
+    "sha256": "a02e38d0a0861aebb11ed83b3bceef936442423d48fa1d4a472963cfc20410f3",
+    "study_id": "dendr-timelearner2"
+  },
+  "recognition_model_changed": false,
+  "release_transition": {
+    "next_attachment": 121,
+    "next_epoch": 24,
+    "previous_attachment": 120,
+    "previous_epoch": 23
+  },
+  "removal_explained_by_recorded_edit_and_archived_editor_rule": true,
+  "restored_epoch": 25,
+  "schema_version": 1,
+  "scientific_trains": 0,
+  "selected_epoch": 21,
+  "selected_model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+  "source_closure": {
+    "Bin": {
+      "head": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "recorded_gitlink": "402867ffcf2b9d6fc145bbe5e16f016e15269054",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "head": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+      "recorded_gitlink": "0d001c5cd3d658bd96c6d49efc3bcda8d4fcfdb8",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "head": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "recorded_gitlink": "33e9b664306b49ad93d2fd7886c249f1026407fa",
+      "status": ""
+    },
+    "root": {
+      "head": "b9778a948627173a8ac88a29e18f4041ae10a139",
+      "status": ""
+    }
+  },
+  "whole_dynamic_equivalence_24_25_proven": false
+}

@@ -1,0 +1,129 @@
+{
+  "sources": {
+    "ClassicTrainingResidualReadback.json": "045f25826158b3a9ce298862f57039fd2cdc65bb88497b4dd2f416f52d7a7062",
+    "BranchTrainingResidualReadback.json": "4046a1b6d67036ddee44ab50f71903a2772a61f5deb41900ed3c016be81dd04f",
+    "HistoricalEightFreshResiduals-20261210.json": "ab09c89b37d1ca914dc77e0d32d14a38739b39964114d47013684e9d540dc296"
+  },
+  "scope": "published residuals, not recognition models",
+  "cases": {
+    "Classic": {
+      "epoch_06": 24,
+      "restored_epoch_06": 25,
+      "recorded_revision_06": "f956e91ef972570faa49459463dc807722d4b144f159318b74991b766afcb7f1",
+      "restored_revision_06": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+      "fresh": {
+        "job": "historical-classic-rs-quarter-fresh-20261207-a1",
+        "actual_model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11",
+        "physical_windows": 24,
+        "statuses": {
+          "F": "outside_tolerance",
+          "F1": "outside_tolerance",
+          "F5": "outside_tolerance"
+        },
+        "amplitude_percent": [
+          -11.087356968941508,
+          -2.6464158478784663,
+          17.42512601659912,
+          0.0
+        ],
+        "timing_residual_bounds_ms": [
+          [
+            7.999999999998231,
+            7.999999999998231
+          ],
+          [
+            -5.500000000003169,
+            -5.500000000003169
+          ],
+          [
+            -0.5000000000023874,
+            -0.5000000000023874
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "fresh_matches_restored_revision": true,
+      "residual_rows_06": 4,
+      "paired_differences": [
+        {
+          "path": 1,
+          "amplitude_percentage_points": 0.0,
+          "timing_bounds_ms": [
+            -3.9968028886505635e-11,
+            -3.9968028886505635e-11
+          ]
+        },
+        {
+          "path": 2,
+          "amplitude_percentage_points": 0.0,
+          "timing_bounds_ms": [
+            -1.3322676295501878e-10,
+            -1.3322676295501878e-10
+          ]
+        },
+        {
+          "path": 3,
+          "amplitude_percentage_points": 0.0,
+          "timing_bounds_ms": [
+            -1.4210854715202004e-11,
+            -1.4210854715202004e-11
+          ]
+        },
+        {
+          "path": 4,
+          "amplitude_percentage_points": 0.0,
+          "timing_bounds_ms": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "Branch": {
+      "epoch_06": 60,
+      "restored_epoch_06": 61,
+      "recorded_revision_06": "b70fff622147c60e368cc08098f9abff5b11aa962f6b0c096cb7baaa46849e88",
+      "restored_revision_06": "d2d9186b7178d024a35e5b3aea77d1506e0e3e2536a50cf699db22e8edb0f605",
+      "fresh": {
+        "job": "historical-branch-rs-quarter-fresh-20261207-a1",
+        "actual_model_revision": "46d65cf4e06a4202c6a0a47663fbf5cd8959fa0e01cfe18f407142eb4e850adc",
+        "physical_windows": 24,
+        "statuses": {
+          "F": "outside_tolerance",
+          "F1": "outside_tolerance",
+          "F5": "outside_tolerance"
+        },
+        "amplitude_percent": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "timing_residual_bounds_ms": [
+          [
+            -480.0000000000017,
+            -480.0000000000017
+          ],
+          [
+            -400.00000000000216,
+            -400.00000000000216
+          ],
+          [
+            -240.000000000002,
+            -240.000000000002
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "fresh_matches_restored_revision": false,
+      "residual_rows_06": 0,
+      "paired_differences": null
+    }
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "kind": "dendr_timelearner2_original_eight_Train_source_ledger",
+  "schema_version": 1,
+  "all_eight_original_sources_recovered": true,
+  "recognition_state_used_as_Train": false,
+  "cases": [
+    {
+      "topology": "Branch",
+      "normalization": "Ns",
+      "receiver_capacity_pf": 1000,
+      "frequency_hz": 2000,
+      "nominal_span_ms": 480,
+      "original_Train_source": {
+        "path": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/historical-input-cache/historical-branch-ns-original-pair-20261207-a2/source/source-cold-pair/asymrm_c1nf/train/native/train_stopped_state.json",
+        "sha256": "e23ce591bae7f9f804a1d65c38bea8a392835aad35af0ad58d844d4604b390da",
+        "size": 163495410
+      },
+      "actual_Train_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "ef990b500e66888f3db24683702d55130ff557d726794a8c112be6aa3019a4c0",
+        "model_revision": "a75b16a7fefb102505457b1d1ef6e8c50baea9a7cf2b4af939d77c1bd3f93d04"
+      },
+      "physical_projection": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/1f/1f630e2ef10fcb653eb8e3f8ba574d8889c2ce5b07bcaa36058da0f0f04f2991",
+        "sha256": "1f630e2ef10fcb653eb8e3f8ba574d8889c2ce5b07bcaa36058da0f0f04f2991",
+        "bytes": 7440575
+      },
+      "restoration": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 23415,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/ec/ec288596f1c5e72a07fc0d04f6c6fbda86d568f3c1089bf7bc95a9c2877a6c2b",
+        "schema_version": 3,
+        "sha256": "ec288596f1c5e72a07fc0d04f6c6fbda86d568f3c1089bf7bc95a9c2877a6c2b",
+        "study_id": "dendr-timelearner2"
+      },
+      "initial_captured_per_input": [
+        0.004590480933837182,
+        0.004602018844406253,
+        0.004590486897348756,
+        0.004590480936230601
+      ],
+      "prior_recognition_revision": "d0baee1105156e770a15bc16e187ca885429610e69f64bee406f6e9dbaa27a98",
+      "prior_recognition_counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1,
+        "accuracy": 0.625,
+        "foil_response_rate": 0.42857142857142855,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "original_training_outcome": "invalid_observation",
+      "original_recognition_evidence": "branch-ns-cpair-recognition-win8-20261201-r2",
+      "fresh_probe_job": "historical-branch-ns-c1nf-fresh-20261207-a1",
+      "fresh_physical_window_limit": 24
+    },
+    {
+      "topology": "Branch",
+      "normalization": "Ns",
+      "receiver_capacity_pf": 250,
+      "frequency_hz": 2000,
+      "nominal_span_ms": 480,
+      "original_Train_source": {
+        "path": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/historical-input-cache/historical-branch-ns-original-pair-20261207-a2/source/source-cold-pair/tau_h0_cquarter/train/native/train_stopped_state.json",
+        "sha256": "510ea33ee3c2467c28285459d2fcadc325c66934d22a279d2701b94922817aab",
+        "size": 530437832
+      },
+      "actual_Train_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "1d40f9dfe4681352878f59ca11dc2a88e1fe6196f465ef439f40a22e3efaf167",
+        "model_revision": "d8f99bc81cfc58a0e0ed2e5bbb6bdf321d0216f534e59b5eb154a794b1be5d98"
+      },
+      "physical_projection": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/7f/7ff0dadb3744ee55c59c05bac2955941bb1652247deba3ef7294f2cfc9b3a436",
+        "sha256": "7ff0dadb3744ee55c59c05bac2955941bb1652247deba3ef7294f2cfc9b3a436",
+        "bytes": 8988954
+      },
+      "restoration": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 23415,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/ec/ec288596f1c5e72a07fc0d04f6c6fbda86d568f3c1089bf7bc95a9c2877a6c2b",
+        "schema_version": 3,
+        "sha256": "ec288596f1c5e72a07fc0d04f6c6fbda86d568f3c1089bf7bc95a9c2877a6c2b",
+        "study_id": "dendr-timelearner2"
+      },
+      "initial_captured_per_input": [
+        0.01842012238924884,
+        0.01842012238924917,
+        0.01842012238924906,
+        0.01842012238924906
+      ],
+      "prior_recognition_revision": "07a4e538207b9c07bdd88e3f877250c02a05031f087df077bbec88a428e1fd92",
+      "prior_recognition_counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1,
+        "accuracy": 0.75,
+        "foil_response_rate": 0.2857142857142857,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "original_training_outcome": "budget_exhausted",
+      "original_recognition_evidence": "branch-ns-cpair-recognition-win8-20261201-r2",
+      "fresh_probe_job": "historical-branch-ns-quarter-fresh-20261207-a1",
+      "fresh_physical_window_limit": 24
+    },
+    {
+      "topology": "Branch",
+      "normalization": "Rs",
+      "receiver_capacity_pf": 1000,
+      "frequency_hz": 2000,
+      "nominal_span_ms": 480,
+      "original_Train_source": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/train_stopped_state.json",
+        "sha256": "aa3586d5d9e74426f2dc8eeb37c7aae16f1a66e9c06fc91955cd6e71e8e7fcd2",
+        "size": 107773992
+      },
+      "actual_Train_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "ef51afe8532c1c4affa6c959dc0429462201b1a293d6f2dd588562077dc7eea1",
+        "model_revision": "f9efc2e139d651bb3980bca432fa901ee4bfb91fdf7deb385d7d255fd54f3b1c"
+      },
+      "physical_projection": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/91/91b54185324ef16b01157f0217ce74b9b19fe23bff48486a40e20a50f360e676",
+        "sha256": "91b54185324ef16b01157f0217ce74b9b19fe23bff48486a40e20a50f360e676",
+        "bytes": 668085
+      },
+      "restoration": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 22331,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/3e/3e284c32677406d53ddb8e4ee910d2bc65f6f253666a57856b134a2750d4b9e5",
+        "schema_version": 3,
+        "sha256": "3e284c32677406d53ddb8e4ee910d2bc65f6f253666a57856b134a2750d4b9e5",
+        "study_id": "dendr-timelearner2"
+      },
+      "initial_captured_per_input": [
+        0.004590480933837182,
+        0.004602018844406253,
+        0.004590486897348756,
+        0.004590480936230601
+      ],
+      "prior_recognition_revision": "4128244b22b4f4b5bdca42b3dc8546af18e79be1656f27957ca7ea8a0cb07767",
+      "prior_recognition_counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "original_training_outcome": "budget_exhausted",
+      "original_recognition_evidence": "BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201.json",
+      "fresh_probe_job": "historical-branch-rs-c1nf-fresh-20261207-a1",
+      "fresh_physical_window_limit": 24
+    },
+    {
+      "topology": "Branch",
+      "normalization": "Rs",
+      "receiver_capacity_pf": 250,
+      "frequency_hz": 2000,
+      "nominal_span_ms": 480,
+      "original_Train_source": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Jump12-BranchRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/train_stopped_state.json",
+        "sha256": "8d856c30610164289e66ad70091096d2d301b384fba4f177c763347488603df6",
+        "size": 113171270
+      },
+      "actual_Train_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "d11e6781920aec2b7f697e1ae9af3e9093c16e5f35b153ba6937c86872af647a",
+        "model_revision": "46d65cf4e06a4202c6a0a47663fbf5cd8959fa0e01cfe18f407142eb4e850adc"
+      },
+      "physical_projection": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/ce/cee70d4ef2f1142b347531c36f48619ab8f02993ed65dde1d5dc907e98700270",
+        "sha256": "cee70d4ef2f1142b347531c36f48619ab8f02993ed65dde1d5dc907e98700270",
+        "bytes": 667807
+      },
+      "restoration": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 22331,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/3e/3e284c32677406d53ddb8e4ee910d2bc65f6f253666a57856b134a2750d4b9e5",
+        "schema_version": 3,
+        "sha256": "3e284c32677406d53ddb8e4ee910d2bc65f6f253666a57856b134a2750d4b9e5",
+        "study_id": "dendr-timelearner2"
+      },
+      "initial_captured_per_input": [
+        0.01842012238924884,
+        0.01842012238924917,
+        0.01842012238924906,
+        0.01842012238924906
+      ],
+      "prior_recognition_revision": "ad12d61abee3ec0c863f4106d78c35001b55742618171339bf367a59705d2a96",
+      "prior_recognition_counts": {
+        "FN": 0,
+        "FP": 6,
+        "TN": 1,
+        "TP": 1,
+        "accuracy": 0.25,
+        "foil_response_rate": 0.8571428571428571,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "original_training_outcome": "budget_exhausted",
+      "original_recognition_evidence": "BranchRs-AsymRm-Cpair-independent-primary-and-48-gallery-20261201.json",
+      "fresh_probe_job": "historical-branch-rs-quarter-fresh-20261207-a1",
+      "fresh_physical_window_limit": 24
+    },
+    {
+      "topology": "Classic",
+      "normalization": "Ns",
+      "receiver_capacity_pf": 1000,
+      "frequency_hz": 2000,
+      "nominal_span_ms": 480,
+      "original_Train_source": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/train_stopped_state.json",
+        "sha256": "056007ea0b18d975760e2b2b27257557f40b77636fdee524589c9d51e4974be5",
+        "size": 454258706
+      },
+      "actual_Train_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "0b139b28a2560f568a24c774ae8f938dc812f3df040b3d193ccb4a1a9ecf0eae",
+        "model_revision": "c5d269a977814d9a200c4a40d64e06ac4c988e800d1444d586a55d4d047904e7"
+      },
+      "physical_projection": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/5f/5ffe4007ecfed28a71ed96defbca456d634699f153522520016572083a983cc2",
+        "sha256": "5ffe4007ecfed28a71ed96defbca456d634699f153522520016572083a983cc2",
+        "bytes": 1715312
+      },
+      "restoration": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 22100,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/aa/aa232f297a5a85d896b84a670f86e93f201f6031d0ba9ed1172d86d22342279c",
+        "schema_version": 3,
+        "sha256": "aa232f297a5a85d896b84a670f86e93f201f6031d0ba9ed1172d86d22342279c",
+        "study_id": "dendr-timelearner2"
+      },
+      "initial_captured_per_input": [
+        0.004590480933837182,
+        0.004602018844406253,
+        0.004590486897348756,
+        0.004590480936230601
+      ],
+      "prior_recognition_revision": "45002146a477958c080e27704a4a60c6baf4449dfb2d7243b8a7b15d17d5bc9d",
+      "prior_recognition_counts": {
+        "FN": 0,
+        "FP": 3,
+        "TN": 4,
+        "TP": 1,
+        "accuracy": 0.625,
+        "foil_response_rate": 0.42857142857142855,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "original_training_outcome": "budget_exhausted",
+      "original_recognition_evidence": "Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+      "fresh_probe_job": "historical-classic-ns-c1nf-fresh-20261207-a1",
+      "fresh_physical_window_limit": 24
+    },
+    {
+      "topology": "Classic",
+      "normalization": "Ns",
+      "receiver_capacity_pf": 250,
+      "frequency_hz": 2000,
+      "nominal_span_ms": 480,
+      "original_Train_source": {
+        "path": "/home/user/Nmsdk-experiments/readbacks/Worker4-ClassicNs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/train_stopped_state.json",
+        "sha256": "f37a3e05e3d80da6ec51354f6fe9574a41a7e0a9e51bd6c4a3df0b66f372d66d",
+        "size": 747746706
+      },
+      "actual_Train_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "aa3a5a71974e483b52ac45bd139fd972d9b14a8bd7c902ec2abc9f12a34dfa64",
+        "model_revision": "dcaae72e34416846ffe52164a47c6e440737da7ab9c6f2abef988a5c4b937eb3"
+      },
+      "physical_projection": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/48/48ce0a3cdba3498a9091a9f9f93e5ffbc415c184745c588ba5680833e565006f",
+        "sha256": "48ce0a3cdba3498a9091a9f9f93e5ffbc415c184745c588ba5680833e565006f",
+        "bytes": 15713469
+      },
+      "restoration": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 22100,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/aa/aa232f297a5a85d896b84a670f86e93f201f6031d0ba9ed1172d86d22342279c",
+        "schema_version": 3,
+        "sha256": "aa232f297a5a85d896b84a670f86e93f201f6031d0ba9ed1172d86d22342279c",
+        "study_id": "dendr-timelearner2"
+      },
+      "initial_captured_per_input": [
+        0.01842012238924884,
+        0.01842012238924917,
+        0.01842012238924906,
+        0.01842012238924906
+      ],
+      "prior_recognition_revision": "1baa1d4a76e6734481612e198ab5f53a46864046463bdc17bbbdaf0289ffcdcb",
+      "prior_recognition_counts": {
+        "FN": 0,
+        "FP": 2,
+        "TN": 5,
+        "TP": 1,
+        "accuracy": 0.75,
+        "foil_response_rate": 0.2857142857142857,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "original_training_outcome": "budget_exhausted",
+      "original_recognition_evidence": "Worker4-ClassicNs-Cpair-48-complete-primary-20261201.json",
+      "fresh_probe_job": "historical-classic-ns-quarter-fresh-20261207-a1",
+      "fresh_physical_window_limit": 24
+    },
+    {
+      "topology": "Classic",
+      "normalization": "Rs",
+      "receiver_capacity_pf": 1000,
+      "frequency_hz": 2000,
+      "nominal_span_ms": 480,
+      "original_Train_source": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/asymrm_c1nf/train/native/train_stopped_state.json",
+        "sha256": "0fdd4df503b99de003beab28e70503570f0162089b652cfa2a403e3c50a1bb22",
+        "size": 144643601
+      },
+      "actual_Train_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "727d95f9a8ad3b3fa9e422a07ca66fdea19eff80f9c6b5745aa93dd85ad43a01",
+        "model_revision": "e8bfbd37a29fae8e3731e455473d926947d0ca8682a03625e2b256eaab603c4a"
+      },
+      "physical_projection": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/e8/e85da4112fc30cf54385f04076963160388d93dd6e6bd6ff8a0b7a816547e139",
+        "sha256": "e85da4112fc30cf54385f04076963160388d93dd6e6bd6ff8a0b7a816547e139",
+        "bytes": 2331881
+      },
+      "restoration": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 22003,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/59/59c486e65740fbd61848e006e41052c057c7746d4d050ead916945ab9562c08b",
+        "schema_version": 3,
+        "sha256": "59c486e65740fbd61848e006e41052c057c7746d4d050ead916945ab9562c08b",
+        "study_id": "dendr-timelearner2"
+      },
+      "initial_captured_per_input": [
+        0.004590480933837182,
+        0.004602018844406253,
+        0.004590486897348756,
+        0.004590480936230601
+      ],
+      "prior_recognition_revision": "957ca5629eb75f2dea77ac7a64f74becd7a9901947aae2a76d6126ffdb28ab3c",
+      "prior_recognition_counts": {
+        "FN": 0,
+        "FP": 4,
+        "TN": 3,
+        "TP": 1,
+        "accuracy": 0.5,
+        "foil_response_rate": 0.5714285714285714,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "original_training_outcome": "invalid_observation",
+      "original_recognition_evidence": "M40-ClassicRs-AsymRm-Cpair-full-primary-audit-20261201-r2.json",
+      "fresh_probe_job": "historical-classic-rs-c1nf-fresh-20261207-a1",
+      "fresh_physical_window_limit": 24
+    },
+    {
+      "topology": "Classic",
+      "normalization": "Rs",
+      "receiver_capacity_pf": 250,
+      "frequency_hz": 2000,
+      "nominal_span_ms": 480,
+      "original_Train_source": {
+        "path": "/media/user/Data/TimeLearnerRefactor/readbacks/M40-ClassicRs-AsymRm-C1nF-Cquarter-cold-pair-20261201/tau_h0_cquarter/train/native/train_stopped_state.json",
+        "sha256": "3a93c05a5bf146eed8b28913cdd2ce1d7dffec955c5b3a0792f5b8fe27c7551b",
+        "size": 1085853098
+      },
+      "actual_Train_boundary": {
+        "kind": "timelearner_stopped_state",
+        "schema_version": 8,
+        "state_kind": "diagnostic",
+        "sha256": "3078742063554c9e84cdd199bd2b333f6f3bf10601a84934835bbff13b70bed9",
+        "model_revision": "06123438ecd7c626c32fb89fdb5d59fe65beae8815fcf1c5a2c085ed4b6a2a11"
+      },
+      "physical_projection": {
+        "kind": "nmsdk_structtrain_external_object",
+        "schema_version": 3,
+        "study_id": "dendr-timelearner2",
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "object": "objects/sha256/28/28a1a2f5146a8401ebd7b2692c29ba467c550d829dff48f86e582209b57ccae8",
+        "sha256": "28a1a2f5146a8401ebd7b2692c29ba467c550d829dff48f86e582209b57ccae8",
+        "bytes": 19628508
+      },
+      "restoration": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 22003,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/59/59c486e65740fbd61848e006e41052c057c7746d4d050ead916945ab9562c08b",
+        "schema_version": 3,
+        "sha256": "59c486e65740fbd61848e006e41052c057c7746d4d050ead916945ab9562c08b",
+        "study_id": "dendr-timelearner2"
+      },
+      "initial_captured_per_input": [
+        0.01842012238924884,
+        0.01842012238924917,
+        0.01842012238924906,
+        0.01842012238924906
+      ],
+      "prior_recognition_revision": "a11da524b3c6284392c8c4094420ba6827210c2866b8f831938551b20ce18b1c",
+      "prior_recognition_counts": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 7,
+        "TP": 1,
+        "accuracy": 1.0,
+        "foil_response_rate": 0.0,
+        "foils": 7,
+        "target_hit_rate": 1.0,
+        "target_trials_with_outside_spikes": 0,
+        "targets": 1
+      },
+      "original_training_outcome": "budget_exhausted",
+      "original_recognition_evidence": "M40-ClassicRs-TauCquarter-24-primary-and-gallery-20261201.json",
+      "fresh_probe_job": "historical-classic-rs-quarter-fresh-20261207-a1",
+      "fresh_physical_window_limit": 24
+    }
+  ],
+  "supplementary_source": {
+    "case": "Branch/Rs/250pF candidate24",
+    "original_source_sha256": "7c007d4a71762bf19b46a0e9b2a32146892e04cfb0c21a42cb5f5156965fd74f",
+    "original_source_bytes": 890535705,
+    "actual_model_epoch": 61,
+    "historical_model_epoch": 60,
+    "one_of_eight_fresh_probe_slots": false,
+    "note": "Separate candidate24 follow-up; baseline Branch/Rs pair has 8 candidates and source quarter SHA8d856c30. The former preliminary top-level BranchRs_cquarter entry describes this supplementary state."
+  },
+  "new_training_calls_for_source_recovery": 0,
+  "original_Train_kernel_execution_freshly_reattested": false,
+  "source_evidence_full_audit_repeated": false,
+  "scientific_verdict": null
+}

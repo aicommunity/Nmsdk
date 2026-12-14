@@ -1,0 +1,93 @@
+{
+  "Test_launched": false,
+  "campaign": "b128-labels-a2",
+  "configuration": {
+    "access_provenance": {
+      "primary": {
+        "access_note": "The E: drive mapping is absent in this Windows session; use its same verified UNC provider. No physical data move or identity change.",
+        "original_windows_alias": "E:\\Nmsdk-DendrTimeLearner-2-Data"
+      }
+    },
+    "aliases_not_independent": [
+      "Original E: and Y: mappings refer to one volume; current access uses the same UNC provider."
+    ],
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "configuration_host": "10.245.1.14",
+    "kind": "dendr_timelearner2_storage_configuration",
+    "locations": {
+      "primary": {
+        "root": "\\\\10.245.1.15\\E\\Nmsdk-DendrTimeLearner-2-Data",
+        "storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+        "volume_evidence": {
+          "provider": "\\\\10.245.1.15\\E",
+          "volume_serial": "CC129017"
+        }
+      },
+      "replica": {
+        "root": "X:\\Nmsdk-DendrTimeLearner-2-Data",
+        "storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+        "volume_evidence": {
+          "provider": "\\\\10.245.1.17\\disk4tb",
+          "volume_serial": "70C38DE5"
+        }
+      }
+    },
+    "native_execution_allowed": false,
+    "replica_canonical_posix_root": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Data",
+    "schema_version": 1,
+    "study_id": "dendr-timelearner2"
+  },
+  "entries": [
+    {
+      "producer_job": "cal-gallery-short25-b128-worker4-20261210-a2",
+      "producer_request_sha256": "87e1fb2ba139a6eecc2f7dcaf84a295b4736203c34e520d1f460fed21460d9ed",
+      "publisher_job": "cal-gallery-short25-b128-worker4-publication-20261210-a2",
+      "publisher_sha256": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+      "retirement_job": "cal-gallery-short25-b128-worker4-retirement-20261210-a2",
+      "retirement_request_sha256": "1230547f295bbec345fe41176dfed02da5d8e815da4a254e23baad81e95e6f29",
+      "source_Cal": "cal-dtl2_classic_span25_c1000pf_ns_canonical_b128_b-f2000-20261210-a1",
+      "source_phase": "characterisation"
+    }
+  ],
+  "kind": "dendr_timelearner2_finite_Cal_gallery_batch",
+  "maximum_wall_seconds": 86400,
+  "native_model_calls": 0,
+  "old_source_preserved": true,
+  "qualified_frozen_code_files": {
+    "dendr_cal_gallery_batch.py": "39ec521323a5801a6caca393e09a20c52a67449a7e4a30bc02349b6f5e4c6909",
+    "dendr_figure_scales.py": "30e6ddd12ad72b4fa87a35a6926c946ea0cfd39797c3f47b39941edcf2623879",
+    "dendr_figure_sources.py": "3fe576e7cb6699b6c4ad3fd2bd16c15cdd5195b062c0b98892f1dc41186a5d5c",
+    "dendr_first_gallery.py": "3744688ea50fdfb1faca0ea99b3bac0825336ae14840691790dc67b0aa998852",
+    "dendr_gallery_phases.py": "3dcfe6f4020e250188dba038bbb3e48679371ab9928e23969675148095cb8d3c",
+    "dendr_gallery_publication.py": "853cbeb821022390acc1af90daf654f282cc957d07bf0a96757477ca7cd18de4",
+    "dendr_gallery_remote.py": "e7cc6be79c4424332b099ad83978269fa1fcf1654a36b29eb1572a629c532eaf",
+    "dendr_gallery_requests.py": "3281a13347f311e00e7b5f378f3754640680aa9a33d792200ebb60ccd325ce58",
+    "dendr_gallery_retirement.py": "cc2e74f3eb0190ebd3dbe66ceaa08d75a675391c720daceeec00a2c1e08800f8",
+    "dendr_gallery_retirement_worker.py": "a03736740f88fcd368d909a02ff5487d42f82bdaef2977aabf5326c75707fd04",
+    "publications/plot_algorithm_trials.py": "03a5b192367c5281568ece34f411ce45fe27a770f34206cf1fccc449eb04f60c",
+    "tests/test_dendr_gallery_retirement.py": "06391f9a9c7e1488504d5676bf41e087010d79e0500474ffdaf013f1a726ba13"
+  },
+  "reason": "Old B128 25ms headings name nominal 4.16667/8.33333ms intervals; replace with actual measured 4/8.5ms intervals at 2000Hz.",
+  "replacement_of": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 3433,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/a6/a66231f3c90832fe592c505618a94c3767ae0f5d79fe7ca6f33e810b5f01ec1e",
+    "schema_version": 3,
+    "sha256": "a66231f3c90832fe592c505618a94c3767ae0f5d79fe7ca6f33e810b5f01ec1e",
+    "study_id": "dendr-timelearner2"
+  },
+  "schema_version": 1,
+  "scientific_condition_or_training_changed": false,
+  "scientific_training_retry_consumed": false,
+  "source_Cal_terminal": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 5089,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/c8/c82bb34aeb42c3c5be7ac4d18b41ccbebf106621a4db2c73da41c3cf621c0cfc",
+    "schema_version": 3,
+    "sha256": "c82bb34aeb42c3c5be7ac4d18b41ccbebf106621a4db2c73da41c3cf621c0cfc",
+    "study_id": "dendr-timelearner2"
+  },
+  "visual_review_automatic": false
+}

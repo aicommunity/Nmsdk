@@ -1,0 +1,35 @@
+{
+  "kind": "dendr_timelearner2_case_replication",
+  "schema_version": 1,
+  "job_id": "assignment-first25ms-branch-ns-m40-20261210-a1",
+  "unique_objects": 1,
+  "bytes": 9302,
+  "objects": [
+    {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 9302,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/6a/6ad7fb348c433694347987b72c859b328f913bdaed2d58e45fe0bc331391644e",
+      "schema_version": 3,
+      "sha256": "6ad7fb348c433694347987b72c859b328f913bdaed2d58e45fe0bc331391644e",
+      "study_id": "dendr-timelearner2"
+    }
+  ],
+  "source_storage_id": "96685a22-e756-46c2-aa94-0072ba026f60",
+  "all_sources_preserved": true,
+  "source_files_deleted": 0,
+  "transfer_host": "10.245.1.14",
+  "scientific_DATA_readers_executed": 0,
+  "native_calls": 0,
+  "status": "verified",
+  "target_storage_id": "bdce05f4-ffe2-467a-a71d-0748dc269d40",
+  "all_destinations_verified": true,
+  "sidecars": [
+    "runs/assignment-first25ms-branch-ns-m40-20261210-a1/diagnostic.json.archive.json"
+  ],
+  "exact_control_files": [
+    "request.json",
+    "worker.py"
+  ],
+  "replica_reserve_bytes_accounted": 103079215104
+}

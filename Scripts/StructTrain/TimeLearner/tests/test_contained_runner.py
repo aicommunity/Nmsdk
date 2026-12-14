@@ -50,6 +50,39 @@ class ContainedRunnerTest(unittest.TestCase):
         return execute(manifest or self.manifest(), args or ['.3'], self.root, output, wall,
                        memory_bytes=128*1024**2, tasks=32, cooperative_capture=cooperative)
 
+    def test_transient_manager_timeout_does_not_stop_or_restart_the_real_process(self):
+        from unittest.mock import patch
+        original=contained_process.subprocess.run;injected=[]
+        def query(args,*a,**kw):
+            if args[:3]==['systemctl','--user','show'] and (self.root/'attempt/contained/start.ack').exists() and not injected:
+                injected.append(args);raise subprocess.TimeoutExpired(args,15)
+            return original(args,*a,**kw)
+        with patch.object(contained_process.subprocess,'run',side_effect=query):
+            result=self.run_process(args=['1'])
+        self.assertEqual(len(injected),1)
+        self.assertEqual(result['execution'],'completed',result)
+        self.assertEqual(result['runtime_provenance'],'loaded_files_captured')
+        self.assertTrue(result['all_processes_closed'])
+        events=[json.loads(line) for line in (self.root/'attempt/manager-query-transients.jsonl').read_text().splitlines()]
+        self.assertEqual([e['attempt'] for e in events],[1])
+        self.assertEqual(events[0]['unit'],json.loads((self.root/'attempt/contained/request.json').read_text())['unit'])
+
+    def test_persistent_manager_timeout_is_failure_with_owned_group_closed(self):
+        from unittest.mock import patch
+        original=contained_process.subprocess.run;injected=[]
+        def query(args,*a,**kw):
+            if args[:3]==['systemctl','--user','show'] and (self.root/'attempt/contained/start.ack').exists() and len(injected)<3:
+                injected.append(args);raise subprocess.TimeoutExpired(args,15)
+            return original(args,*a,**kw)
+        with patch.object(contained_process.subprocess,'run',side_effect=query):
+            result=self.run_process(args=['3'])
+        self.assertEqual(len(injected),3)
+        self.assertEqual(result['execution'],'process_error',result)
+        self.assertTrue(result['all_processes_closed'])
+        self.assertIsNone(result['scientific_verdict'])
+        events=[json.loads(line) for line in (self.root/'attempt/manager-query-transients.jsonl').read_text().splitlines()]
+        self.assertEqual([e['attempt'] for e in events],[1,2,3])
+
     def test_exit_zero_preserves_execution_but_records_operational_error(self):
         result=self.run_process(self.manifest(name='shell.rs2',binary='/bin/sh'),
             ['-c', "printf 'E20261108 02:41:59.575289 123 loader.cpp:2] caught error\\n' >&2; sleep .1"])
@@ -97,6 +130,20 @@ class ContainedRunnerTest(unittest.TestCase):
         kernel = json.loads((self.root/'attempt/contained/limits-readback.json').read_text())
         self.assertEqual(kernel['memory.max'], str(128*1024**2))
         self.assertEqual(kernel['pids.max'], '32')
+
+    def test_resource_measurement_and_explicit_scheduling_work_together(self):
+        output=self.root/'attempt';self.outputs.append(output)
+        scheduling=dict(cpu_affinity=[min(os.sched_getaffinity(0))],nice=0,require_cpu_quota=False)
+        result=execute(self.manifest(),['.7'],self.root,output,8,
+            memory_bytes=128*1024**2,tasks=32,resource_usage=True,scheduling=scheduling)
+        self.assertEqual(result['execution'],'completed',result)
+        self.assertEqual(result['returncode'],0)
+        self.assertTrue(result['all_processes_closed'])
+        request=json.loads((output/'contained/request.json').read_bytes())
+        self.assertEqual(request['scheduling'],scheduling)
+        usage=contained_process.resource_usage(output/'contained')
+        self.assertTrue(usage['observer_kept_cgroup_alive'])
+        self.assertGreater(int(usage['kernel_values']['memory.peak']),0)
 
     def test_nonzero_exit_preserves_actual_output_and_status(self):
         result = self.run_process(self.manifest('console.e05b', '/bin/sh'),

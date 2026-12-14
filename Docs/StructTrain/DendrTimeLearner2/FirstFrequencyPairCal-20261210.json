@@ -1,0 +1,49 @@
+{
+  "kind": "dendr_timelearner2_first_frequency_pair_Train_Cal",
+  "recorded_unix": 1796913576.6276937,
+  "condition_id": "dtl2_classic_span480_c1000pf_ns_canonical_b2048_f",
+  "Cal": [
+    {
+      "frequency_hz": 2000,
+      "Cal_job_id": "calibration-classic-ns-c1000pf-f2000-20261210-a1",
+      "Cal_result": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 1881,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/5d/5dda7ad26311b45cfd4efd8b5dbe68346ff92c384b8e004e523a314ffa03c8e2",
+        "schema_version": 3,
+        "sha256": "5dda7ad26311b45cfd4efd8b5dbe68346ff92c384b8e004e523a314ffa03c8e2",
+        "study_id": "dendr-timelearner2"
+      },
+      "physical_windows": 17,
+      "threshold_proposal_status": "nonseparable",
+      "calibration_success": false,
+      "selected_model_revision": "0dd58ae7ebe1f4f71d09c113b92ed78560a72a8585876705c364a0149f068e0d",
+      "source_training_converged": false,
+      "Test_launched": false
+    },
+    {
+      "frequency_hz": 20000,
+      "Cal_job_id": "cal-dtl2_classic_span480_c1000pf_ns_canonical_b2048_f-f20000-q20261210-a1-worker4",
+      "Cal_result": {
+        "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+        "bytes": 5949,
+        "kind": "nmsdk_structtrain_external_object",
+        "object": "objects/sha256/ee/ee3c6d42ce4236203c4490972db59efdc70af23e9e060c82305f4ae55ad6c812",
+        "schema_version": 3,
+        "sha256": "ee3c6d42ce4236203c4490972db59efdc70af23e9e060c82305f4ae55ad6c812",
+        "study_id": "dendr-timelearner2"
+      },
+      "physical_windows": 17,
+      "threshold_proposal_status": "nonseparable",
+      "calibration_success": false,
+      "selected_model_revision": "6946ac9e93fa6fdf0c1d7b1ec28520ca63939996bee622fc990e479dee909834",
+      "source_training_converged": false,
+      "Test_launched": false
+    }
+  ],
+  "both_storages_verified": true,
+  "frequency_choice_from_Cal_or_Test": false,
+  "native_operations_repeated": 0,
+  "scope": "one matched condition; no claim about other conditions"
+}

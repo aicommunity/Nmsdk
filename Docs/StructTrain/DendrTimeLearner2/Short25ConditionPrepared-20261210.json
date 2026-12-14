@@ -1,0 +1,38 @@
+{
+  "status": "prepared_not_launched",
+  "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b128_b-f2000-20261210-a1",
+  "condition_id": "dtl2_classic_span25_c1000pf_ns_canonical_b128_b",
+  "request_sha256": "0cb692a29803a1bca687622378cdb4eb4b27153d321d25eb1d6bf07a3104fece",
+  "native_job_sha256": "04efbc12851475ea4ca2960b9b5a91332abc93dd95b16c3dc2657966ddb5d973",
+  "resource_admission": {
+    "kind": "dendr_timelearner2_single_short_condition_resource_admission",
+    "schema_version": 1,
+    "validity": "valid",
+    "condition_id": "dtl2_classic_span25_c1000pf_ns_canonical_b128_b",
+    "source_pilot": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 7269,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/21/21b46641ddd4914d9db19b3df948fa660c026afd3b2753428efd311ecd536fe2",
+      "schema_version": 3,
+      "sha256": "21b46641ddd4914d9db19b3df948fa660c026afd3b2753428efd311ecd536fe2",
+      "study_id": "dendr-timelearner2"
+    },
+    "worker_host": "Worker4",
+    "mass_series_admitted": false,
+    "reserve_factor": 1.5,
+    "measured_native_peak_bytes": 1866772480,
+    "measured_controller_peak_bytes": 899162112,
+    "measured_primary_bytes": 523659287,
+    "measured_working_bytes": 553329967,
+    "native_memory_bytes": 8589934592,
+    "controller_memory_during_native_bytes": 2147483648,
+    "worker_memory_bytes": 10737418240,
+    "worker_disk_bytes": 8724152320,
+    "primary_disk_bytes": 3221225472,
+    "source_ceiling_bytes": 2147483648,
+    "actual_initial_graph_requires_private_numerical_preview": true,
+    "scientific_trains_launched": 0
+  },
+  "scientific_trains_launched": 0
+}

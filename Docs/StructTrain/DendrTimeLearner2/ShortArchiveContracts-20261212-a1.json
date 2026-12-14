@@ -1,0 +1,56 @@
+{
+  "job": "short20k-archive-contracts-20261212-a1",
+  "sources": [
+    "short20k-search-archive-bridge-20261212-a3",
+    "short20k-evaluation-archive-bridge-20261212-a3"
+  ],
+  "worker_sha256": "bfea071f519e75b4fba38b81f8e46833a6d6b8a27610328924084f4d7643b11e",
+  "checks": [
+    {
+      "test": "mixed_contention",
+      "calls": 4,
+      "simulated_seconds": 6,
+      "passed": true
+    },
+    {
+      "test": "no_admission_after_deadline",
+      "calls": 4,
+      "simulated_seconds": 8,
+      "passed": true
+    },
+    {
+      "test": "bad_owner",
+      "calls": 1,
+      "simulated_seconds": 0,
+      "passed": true
+    },
+    {
+      "test": "storage_error",
+      "calls": 1,
+      "simulated_seconds": 0,
+      "passed": true
+    },
+    {
+      "test": "release_after_lock",
+      "calls": 2,
+      "simulated_seconds": 2,
+      "passed": true
+    },
+    {
+      "test": "release_lock_timeout",
+      "calls": 61,
+      "simulated_seconds": 120,
+      "passed": true
+    },
+    {
+      "test": "release_io_error",
+      "calls": 1,
+      "simulated_seconds": 0,
+      "passed": true
+    }
+  ],
+  "scope": "frozen reserve_bounded and release only, simulated registry and clock",
+  "Native_calls": 0,
+  "model_windows": 0,
+  "positive_owned_Main": true
+}

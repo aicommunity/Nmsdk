@@ -1,0 +1,86 @@
+{
+  "execution": "completed",
+  "kind": "dendr_timelearner2_closed_gallery_publication",
+  "manifest_files_and_batch_sources_verified": true,
+  "native_model_calls": 0,
+  "observations": 17,
+  "packing": {
+    "bundle": "bundle/bundle.json",
+    "filesystem_links": {},
+    "kind": "timelearner_consolidated_regular_tree",
+    "link_policy": "explicit-internal-file-aliases-with-original-link-records-v1",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_expanded_bytes": 239972462,
+    "source_files_deleted": 0,
+    "source_namespace_unchanged": true,
+    "source_roots": {
+      "controls": "/home/user/dendr-timelearner2/controls/cal-gallery-classic-rs25pf-20261210-a1",
+      "figures": "/home/user/dendr-timelearner2/readbacks/cal-gallery-classic-rs25pf-20261210-a1/figures",
+      "preparation": "/home/user/dendr-timelearner2/readbacks/cal-gallery-classic-rs25pf-20261210-a1/prepared"
+    },
+    "verification": {
+      "all_original_bytes_verified": true,
+      "archive_bytes": 9325040,
+      "expanded_bytes": 239972462,
+      "files": 312,
+      "kind": "timelearner_primary_tree_stream_verification",
+      "schema_version": 1,
+      "scientific_validity_inferred": false,
+      "unique_content_bytes": 239972274,
+      "unique_content_files": 311
+    }
+  },
+  "references": {
+    "bundle/bundle.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 52040,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/37/373cc65638d8eda46adfdd4690a8133fccb58edb097f7dee9f42430766ced3c6",
+      "schema_version": 3,
+      "sha256": "373cc65638d8eda46adfdd4690a8133fccb58edb097f7dee9f42430766ced3c6",
+      "study_id": "dendr-timelearner2"
+    },
+    "bundle/primary.tar.xz": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 9325040,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/a3/a34076218069344cdd17802d7359c87f2adbbe18ec190ced212631d32dbe1c2c",
+      "schema_version": 3,
+      "sha256": "a34076218069344cdd17802d7359c87f2adbbe18ec190ced212631d32dbe1c2c",
+      "study_id": "dendr-timelearner2"
+    },
+    "result.json": {
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "bytes": 1035,
+      "kind": "nmsdk_structtrain_external_object",
+      "object": "objects/sha256/39/396696340ae1d121e6d046550cc8ae2a8f5da3be529240a47e343b5053af157c",
+      "schema_version": 3,
+      "sha256": "396696340ae1d121e6d046550cc8ae2a8f5da3be529240a47e343b5053af157c",
+      "study_id": "dendr-timelearner2"
+    }
+  },
+  "renderer_invocations": 34,
+  "restoration": {
+    "archive_members_verified": 312,
+    "archive_sha256": "a34076218069344cdd17802d7359c87f2adbbe18ec190ced212631d32dbe1c2c",
+    "compatibility": "retain-regular-glog-aliases-v1",
+    "directory_links_not_restored": 0,
+    "directory_links_restored": 0,
+    "external_materialized_bytes": 0,
+    "external_objects_materialized": 0,
+    "filesystem_links_restored": 0,
+    "kind": "timelearner_native_bundle_restoration",
+    "native_execution_attested": false,
+    "omitted_redundant_aliases": [],
+    "original_absolute_link_targets_translated": 0,
+    "original_link_records_preserved": false,
+    "retained_regular_files": 312,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "source_archive_modified": false
+  },
+  "source_job": "cal-gallery-classic-rs25pf-20261210-a1",
+  "validity": "valid",
+  "visually_reviewed": false
+}

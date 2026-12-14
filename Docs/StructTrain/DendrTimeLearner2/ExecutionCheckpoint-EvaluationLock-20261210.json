@@ -1,0 +1,44 @@
+{
+  "kind": "dendr_timelearner2_evaluation_lock_execution_checkpoint",
+  "schema_version": 1,
+  "observed_utc": "2026-12-10T09:30:42.453376+00:00",
+  "upstream_root": "e51baba427c31b67e6784bf2499a93b06c14f62e",
+  "upstream_fetch_new_commits": 0,
+  "primary_Train_started": 5,
+  "primary_Train_completed_valid": 3,
+  "primary_Train_live": 2,
+  "remaining_resource_pilots_not_started": 3,
+  "mass_resource_admission": false,
+  "Cal_started": 3,
+  "Cal_completed_valid": 3,
+  "completed_Cal_physical_windows": 51,
+  "Cal_successful_models": 0,
+  "all_three_Cal_outcomes": "nonseparable",
+  "locked_Test_worker_implemented": true,
+  "lock_contract_tests_passed": 10,
+  "actual_Train_Cal_source_joins_in_contract": 2,
+  "required_comparison_models_before_Test": 160,
+  "global_preTest_lock_published": false,
+  "Test_launched": false,
+  "single_cold_native_reader_admitted": false,
+  "Data4_replication_batches": [
+    {
+      "objects": 52,
+      "bytes": 95001392
+    },
+    {
+      "objects": 7,
+      "bytes": 8666232
+    },
+    {
+      "objects": 5,
+      "bytes": 443137
+    }
+  ],
+  "historical_quarter_inventory_completed": true,
+  "historical_quarter_input_banks_followup": "completed_valid_no_new_model_calls",
+  "historical_quarter_source_file_unchanged": true,
+  "scientific_verdict": null,
+  "historical_active_eight_nodes_and_four_stimulus_ports_identical": true,
+  "historical_segment120_has_stimulus_connection": false
+}

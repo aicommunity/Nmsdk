@@ -1,0 +1,486 @@
+{
+  "scope": "All finite cases accounted for. Historical Classic timeout unknown, charged up to 8. Engineering excluded. Four Test allowances map to six mutually constrained job identifiers.",
+  "sources": {
+    "ShortResearchCaseLedger-20261212-a1.json": "c14939aab72ce6f66977cbec06bd4955af44140f345e9f9406c83d2ec4f0a197",
+    "ShortReferenceReceipts-20261212-a1.json": "a4246a2d2556615eab3e906ed86f1717bb9d4702ce411431e77b3edeffe73708",
+    "ShortScientificCheckpoint-20261212-a1.json": "55b0f1fd6142ceab43d51db0dde9511441d2ad8b3f3974ebc479f4eb95a10596",
+    "ShortClassicF-20261212-a1.json": "20c1d20b8219ddc459813e27baa632ec8727aba928bda12e7088bf7a5160343f",
+    "ShortClassicFCal-20261212-a1.json": "6d4d3bd8b593f3e6c5823e4dcc3d3abfed50c6ccb660990c8f917f550154df16",
+    "ShortClassicF1-20261212-a1.json": "53c1ed6975a85ea941a480c38a82826ea8a4c0fdf024702388f0d4db9267a627",
+    "ShortClassicF1Cal-20261212-a1.json": "d2736873bedb37f804cc79a62eb2cb2b747ed08bb14d649c34718b1d2dd0893b",
+    "ShortClassicF5-20261212-a1.json": "af856a67bbbc52dd83c1765160f772f93caa222a13e0c8145494bea60f3af456",
+    "ShortClassicF5Cal-20261212-a1.json": "8d1202e783d0c929121cc9a5dbf88763e1b104735252e3bdf45f56fcf2b37459",
+    "ShortBranchF-20261212-a1.json": "9b1486990d9283ea631f5ed4739a39b426ed8f6673264a1942af19b768186b7b",
+    "ShortBranchFCal-20261212-a1.json": "7da399914a71ddebde53f39072f60ef259e8ca761c8af69507e838192378b564",
+    "ShortBranchF1-20261212-a1.json": "5c0c6e00351423d01147f777b632f07401e7f580d2487ef140a133c1124ddd77",
+    "ShortBranchF1Cal-20261212-a1.json": "324edf6177c56c4ba8fcbb6b4bc5f53fe831daaf5bdc1d834f568f29aeb89857",
+    "ShortBranchF5-20261212-a1.json": "dc45edfe7bcdc413989a8f9ee827d373b47cb6942e08ddc61b3f23b08f53b9e2",
+    "ShortBranchF5Cal-20261212-a1.json": "a802a2f7f9a0c4c2cf99b7456c0ea8b15c88db322eb3f8dea35889b737295f22",
+    "ShortSelectionAudit-20261213-a1.json": "16bf07fa79ba8790885576527f440f68731fb74c94c4f505a252e641720dcabe"
+  },
+  "totals": {
+    "history": {
+      "maximum": 32,
+      "counted": 8,
+      "technical_reserve": 8,
+      "pending_reserve": 0,
+      "upper_bound": 16
+    },
+    "screen": {
+      "maximum": 672,
+      "counted": 600,
+      "technical_reserve": 0,
+      "pending_reserve": 0,
+      "upper_bound": 600
+    },
+    "Train": {
+      "maximum": 3072,
+      "counted": 995,
+      "technical_reserve": 0,
+      "pending_reserve": 0,
+      "upper_bound": 995
+    },
+    "Cal": {
+      "maximum": 306,
+      "counted": 102,
+      "technical_reserve": 0,
+      "pending_reserve": 0,
+      "upper_bound": 102
+    },
+    "Test": {
+      "maximum": 1064,
+      "counted": 0,
+      "technical_reserve": 0,
+      "pending_reserve": 0,
+      "upper_bound": 0
+    },
+    "all": {
+      "maximum": 5146,
+      "counted": 1705,
+      "technical_reserve": 8,
+      "pending_reserve": 0,
+      "upper_bound": 1713
+    }
+  },
+  "cases": {
+    "short20k-ref-classic-ns-c25pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 25,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c25pf-d50": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 25,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c25pf-d100": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c25pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c1000pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 10,
+      "upper_bound": 10,
+      "reused_included": 0,
+      "references": 6,
+      "singles": 4
+    },
+    "short20k-ref-classic-ns-c1000pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c25pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c25pf-d50": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c25pf-d100": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c25pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c1000pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 10,
+      "upper_bound": 10,
+      "reused_included": 0,
+      "references": 6,
+      "singles": 4
+    },
+    "short20k-ref-classic-rs-c1000pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c25pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c25pf-d50": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c25pf-d100": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c25pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c1000pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 10,
+      "upper_bound": 10,
+      "reused_included": 0,
+      "references": 6,
+      "singles": 4
+    },
+    "short20k-ref-branch-ns-c1000pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c25pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c25pf-d50": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c25pf-d100": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c25pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c1000pf-d25": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 10,
+      "upper_bound": 10,
+      "reused_included": 0,
+      "references": 6,
+      "singles": 4
+    },
+    "short20k-ref-branch-rs-c1000pf-d200": {
+      "stage": "screen",
+      "limit": 28,
+      "status": "closed",
+      "counted": 28,
+      "upper_bound": 28,
+      "reused_included": 0,
+      "references": 24,
+      "singles": 4
+    },
+    "short20k-historical-classic-rs-c250pf-f2000": {
+      "stage": "history",
+      "limit": 8,
+      "status": "technical_incomplete",
+      "counted": null,
+      "upper_bound": 8
+    },
+    "short20k-historical-classic-rs-c250pf-f20000": {
+      "stage": "history",
+      "limit": 8,
+      "status": "unavailable_clock",
+      "counted": 0,
+      "upper_bound": 0
+    },
+    "short20k-historical-branch-rs-c250pf-f2000": {
+      "stage": "history",
+      "limit": 8,
+      "status": "closed",
+      "counted": 8,
+      "upper_bound": 8
+    },
+    "short20k-historical-branch-rs-c250pf-f20000": {
+      "stage": "history",
+      "limit": 8,
+      "status": "unavailable_clock",
+      "counted": 0,
+      "upper_bound": 0
+    },
+    "short20k-train-classic-f": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "closed",
+      "counted": 142,
+      "upper_bound": 142,
+      "train": 82,
+      "fresh": 60,
+      "unconsumed_included": 4
+    },
+    "short20k-cal-classic-f": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "closed",
+      "counted": 17,
+      "upper_bound": 17,
+      "threshold_accepted": false
+    },
+    "short20k-train-classic-f1": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "closed",
+      "counted": 142,
+      "upper_bound": 142,
+      "train": 82,
+      "fresh": 60,
+      "unconsumed_included": 4
+    },
+    "short20k-cal-classic-f1": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "closed",
+      "counted": 17,
+      "upper_bound": 17,
+      "threshold_accepted": false
+    },
+    "short20k-train-classic-f5": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "closed",
+      "counted": 142,
+      "upper_bound": 142,
+      "train": 82,
+      "fresh": 60,
+      "unconsumed_included": 4
+    },
+    "short20k-cal-classic-f5": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "closed",
+      "counted": 17,
+      "upper_bound": 17,
+      "threshold_accepted": false
+    },
+    "short20k-test-classic-f": {
+      "stage": "Test",
+      "limit": 266,
+      "status": "not_admitted",
+      "counted": 0,
+      "upper_bound": 0,
+      "exclusions": [
+        "short20k-test-classic-f-20261212-a1"
+      ]
+    },
+    "short20k-test-classic-selected_f1_or_f5": {
+      "stage": "Test",
+      "limit": 266,
+      "status": "not_admitted",
+      "counted": 0,
+      "upper_bound": 0,
+      "exclusions": [
+        "short20k-test-classic-f1-20261212-a1",
+        "short20k-test-classic-f5-20261212-a1"
+      ]
+    },
+    "short20k-train-branch-f": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "closed",
+      "counted": 190,
+      "upper_bound": 190,
+      "train": 130,
+      "fresh": 60,
+      "unconsumed_included": 4
+    },
+    "short20k-cal-branch-f": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "closed",
+      "counted": 17,
+      "upper_bound": 17,
+      "threshold_accepted": false
+    },
+    "short20k-train-branch-f1": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "closed",
+      "counted": 189,
+      "upper_bound": 189,
+      "train": 129,
+      "fresh": 60,
+      "unconsumed_included": 3
+    },
+    "short20k-cal-branch-f1": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "closed",
+      "counted": 17,
+      "upper_bound": 17,
+      "threshold_accepted": false
+    },
+    "short20k-train-branch-f5": {
+      "stage": "Train",
+      "limit": 512,
+      "status": "closed",
+      "counted": 190,
+      "upper_bound": 190,
+      "train": 130,
+      "fresh": 60,
+      "unconsumed_included": 4
+    },
+    "short20k-cal-branch-f5": {
+      "stage": "Cal",
+      "limit": 51,
+      "status": "closed",
+      "counted": 17,
+      "upper_bound": 17,
+      "threshold_accepted": false
+    },
+    "short20k-test-branch-f": {
+      "stage": "Test",
+      "limit": 266,
+      "status": "not_admitted",
+      "counted": 0,
+      "upper_bound": 0,
+      "exclusions": [
+        "short20k-test-branch-f-20261212-a1"
+      ]
+    },
+    "short20k-test-branch-selected_f1_or_f5": {
+      "stage": "Test",
+      "limit": 266,
+      "status": "not_admitted",
+      "counted": 0,
+      "upper_bound": 0,
+      "exclusions": [
+        "short20k-test-branch-f1-20261212-a1",
+        "short20k-test-branch-f5-20261212-a1"
+      ]
+    }
+  },
+  "lock_sha256": "ee4f85a028b25265699a2b85f4894943ac9e4323746dc38cdedfb26bb33c8794"
+}

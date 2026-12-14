@@ -1,0 +1,384 @@
+{
+  "kind": "dendr_timelearner2_actual_group_clock_diagnostic",
+  "schema_version": 1,
+  "source_terminal": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 7337,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/47/4771d32a4915d0dc152c89bdcbde7c256132e1c6abe0fec17463c45a08dcb99c",
+    "schema_version": 3,
+    "sha256": "4771d32a4915d0dc152c89bdcbde7c256132e1c6abe0fec17463c45a08dcb99c",
+    "study_id": "dendr-timelearner2"
+  },
+  "source_result": {
+    "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+    "bytes": 3798,
+    "kind": "nmsdk_structtrain_external_object",
+    "object": "objects/sha256/ed/ed4bba2c31334104643c8e8404773ece78d934c2f6b250d3ace162ddcfe05986",
+    "schema_version": 3,
+    "sha256": "ed4bba2c31334104643c8e8404773ece78d934c2f6b250d3ace162ddcfe05986",
+    "study_id": "dendr-timelearner2"
+  },
+  "original_package": {
+    "path": "/media/user/Data/Nmsdk-DendrTimeLearner-2-Work/readbacks/group-clock-classic-ns-c25pf-f20000-20261210-a1/restored/controller/cases/train/native/train_stopped_state.json",
+    "sha256": "356cd50a76106f7346568dc9920c49031894b5e5a9b025bb5dd00a76c40db724",
+    "size": 350876129
+  },
+  "native_stop_reason": "native_composite_group_time_budget_exhausted",
+  "native_training_outcome": "budget_exhausted",
+  "configured_group_wall_seconds": 1800,
+  "configured_group_model_seconds": 20,
+  "groups": 11,
+  "group_clocks": [
+    {
+      "path": "historical_state/measurement_archive/records/0",
+      "clock": {
+        "end_model_time": 9.0003,
+        "end_wall_time": 7525790.864453448,
+        "start_model_time": 0,
+        "start_wall_time": 7525627.357077912,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/capture/1/1/composite/1",
+      "purpose": "reference",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.0003,
+      "wall_elapsed_seconds": 163.50737553555518
+    },
+    {
+      "path": "historical_state/measurement_archive/records/1",
+      "clock": {
+        "end_model_time": 18.00065,
+        "end_wall_time": 7525958.241349754,
+        "start_model_time": 9.00035,
+        "start_wall_time": 7525791.873957129,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/capture/1/2/composite/2",
+      "purpose": "reference",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.000300000000001,
+      "wall_elapsed_seconds": 166.36739262472838
+    },
+    {
+      "path": "historical_state/measurement_archive/records/2",
+      "clock": {
+        "end_model_time": 27.001,
+        "end_wall_time": 7526129.388373015,
+        "start_model_time": 18.0007,
+        "start_wall_time": 7525959.936990638,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/capture/1/3/composite/3",
+      "purpose": "reference",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.000300000000003,
+      "wall_elapsed_seconds": 169.45138237718493
+    },
+    {
+      "path": "historical_state/measurement_archive/records/3",
+      "clock": {
+        "end_model_time": 36.00135,
+        "end_wall_time": 7526299.646873202,
+        "start_model_time": 27.00105,
+        "start_wall_time": 7526131.695453767,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/capture/1/4/composite/4",
+      "purpose": "reference",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.000300000000003,
+      "wall_elapsed_seconds": 167.9514194354415
+    },
+    {
+      "path": "historical_state/measurement_archive/records/4",
+      "clock": {
+        "end_model_time": 45.0017,
+        "end_wall_time": 7526477.463618665,
+        "start_model_time": 36.0014,
+        "start_wall_time": 7526305.744671588,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/search/1/composite/5",
+      "purpose": "search",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.000300000000003,
+      "wall_elapsed_seconds": 171.71894707717001
+    },
+    {
+      "path": "historical_state/measurement_archive/records/5",
+      "clock": {
+        "end_model_time": 54.00205,
+        "end_wall_time": 7526652.745457182,
+        "start_model_time": 45.00175,
+        "start_wall_time": 7526481.44822709,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/search/2/composite/6",
+      "purpose": "search",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.000299999999996,
+      "wall_elapsed_seconds": 171.29723009187728
+    },
+    {
+      "path": "historical_state/measurement_archive/records/6",
+      "clock": {
+        "end_model_time": 63.00245,
+        "end_wall_time": 7526845.933572694,
+        "start_model_time": 54.00215,
+        "start_wall_time": 7526658.291811119,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/search/4/composite/7",
+      "purpose": "search",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.000300000000003,
+      "wall_elapsed_seconds": 187.6417615748942
+    },
+    {
+      "path": "historical_state/measurement_archive/records/7",
+      "clock": {
+        "end_model_time": 72.0028,
+        "end_wall_time": 7527036.328966228,
+        "start_model_time": 63.0025,
+        "start_wall_time": 7526851.250841404,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/search/5/composite/8",
+      "purpose": "search",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.000299999999996,
+      "wall_elapsed_seconds": 185.07812482398003
+    },
+    {
+      "path": "historical_state/measurement_archive/records/8",
+      "clock": {
+        "end_model_time": 81.0032,
+        "end_wall_time": 7527241.961549033,
+        "start_model_time": 72.0029,
+        "start_wall_time": 7527042.854329898,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/search/7/composite/9",
+      "purpose": "search",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.00030000000001,
+      "wall_elapsed_seconds": 199.10721913538873
+    },
+    {
+      "path": "historical_state/measurement_archive/records/9",
+      "clock": {
+        "end_model_time": 90.00355,
+        "end_wall_time": 7527448.052291547,
+        "start_model_time": 81.00325,
+        "start_wall_time": 7527248.872065391,
+        "wall_enforcement": "live_checked_before_mint"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/search/8/composite/10",
+      "purpose": "search",
+      "group_state": "completed",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 9.00030000000001,
+      "wall_elapsed_seconds": 199.18022615555674
+    },
+    {
+      "path": "historical_state/measurement_archive/records/10",
+      "clock": {
+        "end_model_time": 91.4906,
+        "end_wall_time": 7529266.38524524,
+        "start_model_time": 90.00365,
+        "start_wall_time": 7527464.306267068,
+        "wall_enforcement": "not_completed"
+      },
+      "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/search/10/composite/11",
+      "purpose": "search",
+      "group_state": "budget_exhausted",
+      "budgets": {
+        "attempt_limits": {
+          "maximum_groups": 331,
+          "maximum_model_seconds": 4096,
+          "maximum_native_probes": 1986,
+          "maximum_total_samples": 59581986,
+          "maximum_wall_seconds": 86400
+        },
+        "maximum_group_model_seconds": 20,
+        "maximum_group_wall_seconds": 1800,
+        "maximum_total_primary_bytes": 34359738368
+      },
+      "model_elapsed_seconds": 1.4869500000000073,
+      "wall_elapsed_seconds": 1802.0789781725034
+    }
+  ],
+  "recorded_wall_limit_crossed": true,
+  "recorded_model_limit_crossed": false,
+  "last_group": {
+    "path": "historical_state/measurement_archive/records/10",
+    "clock": {
+      "end_model_time": 91.4906,
+      "end_wall_time": 7529266.38524524,
+      "start_model_time": 90.00365,
+      "start_wall_time": 7527464.306267068,
+      "wall_enforcement": "not_completed"
+    },
+    "group_id": "resource-pilot-classic-ns-c25pf-f20000-20261210-a1/session/1/search/10/composite/11",
+    "purpose": "search",
+    "group_state": "budget_exhausted",
+    "budgets": {
+      "attempt_limits": {
+        "maximum_groups": 331,
+        "maximum_model_seconds": 4096,
+        "maximum_native_probes": 1986,
+        "maximum_total_samples": 59581986,
+        "maximum_wall_seconds": 86400
+      },
+      "maximum_group_model_seconds": 20,
+      "maximum_group_wall_seconds": 1800,
+      "maximum_total_primary_bytes": 34359738368
+    },
+    "model_elapsed_seconds": 1.4869500000000073,
+    "wall_elapsed_seconds": 1802.0789781725034
+  },
+  "native_training_windows": 61,
+  "original_Train_wall_seconds": 4194.528675624169,
+  "source_restoration": {
+    "kind": "timelearner_native_bundle_restoration",
+    "schema_version": 1,
+    "archive_sha256": "05dfde09cfa305a871b4422983f5b36bcb528af5e2420c2a22e004e900d09c6b",
+    "archive_members_verified": 398,
+    "retained_regular_files": 398,
+    "compatibility": "retain-regular-glog-aliases-v1",
+    "omitted_redundant_aliases": [],
+    "source_archive_modified": false,
+    "native_execution_attested": false,
+    "scientific_verdict": null,
+    "filesystem_links_restored": 0,
+    "original_absolute_link_targets_translated": 0,
+    "original_link_records_preserved": true,
+    "external_objects_materialized": 0,
+    "external_materialized_bytes": 0,
+    "directory_links_restored": 0,
+    "directory_links_not_restored": 0
+  },
+  "native_operations_repeated": 0,
+  "scientific_trains": 0,
+  "scientific_verdict": null
+}

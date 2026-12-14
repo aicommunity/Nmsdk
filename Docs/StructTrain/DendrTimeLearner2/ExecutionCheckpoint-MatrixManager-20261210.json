@@ -1,0 +1,50 @@
+{
+  "kind": "dendr_timelearner2_execution_checkpoint",
+  "schema_version": 1,
+  "recorded_unix": 1796906875.3146749,
+  "method_conditions": 640,
+  "primary_Trains_started": 9,
+  "primary_conditions_completed": 8,
+  "primary_resource_pilots_started": 8,
+  "primary_resource_pilots_completed": 7,
+  "conditional_frequency_Trains_started": 1,
+  "conditional_frequency_Trains_completed": 0,
+  "completed_Cal_models": 8,
+  "completed_Cal_windows": 136,
+  "completed_Cal_nonseparable": 8,
+  "mass_resource_admission": null,
+  "full_matrix_dispatcher_running": true,
+  "matrix_manager": {
+    "pid": 22252,
+    "started_unix": 1796906468.8706775,
+    "output": "C:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-DendrTimeLearner-2\\2026-12-10-resumed\\MatrixTrainCalCampaign-20261210-a1",
+    "campaign": "q20261210-a1",
+    "phase": "complete_matrix_Train_Cal",
+    "maximum_primary_conditions": 640,
+    "maximum_frequency_Trains": 1280,
+    "automatic_scientific_retry": false,
+    "Test_authorized": false
+  },
+  "frozen_source": {
+    "kind": "dendr_timelearner2_frozen_matrix_manager_source",
+    "schema_version": 1,
+    "root_commit": "6c6e83c6597375a2bc7d997b3ae48a135d45cd1d",
+    "Bin_commit": "9a6846ac386bfec0aaeee9f5d83fac3859d51683",
+    "source_zip_bytes": 3272252,
+    "source_zip_sha256": "d76a726badf0bac538e10586cbf5b7fe57470c0afaad8db06ece28f805d4640e",
+    "output": "C:\\OneDrive\\Science\\AI\\AIMI\\Doktorat-DendrTimeLearner-2\\2026-12-10-resumed\\MatrixTrainCalCampaign-20261210-a1",
+    "native_operations_on_management_host": false
+  },
+  "pilot_queue_pid": 11460,
+  "manager_errors": [],
+  "running": {
+    "Jump12": "resource-pilot-branch-rs-c25pf-f20000-20261210-a1",
+    "M40": "frequency-control-classic-ns-c1000pf-f20000-m40-20261210-a1"
+  },
+  "Test_launched": false,
+  "technical_repeat_slots_used": 5,
+  "technical_repeat_slots_remaining": 3,
+  "native_builds_on_14": 0,
+  "scientific_calculations_on_14": 0,
+  "goal_complete": false
+}

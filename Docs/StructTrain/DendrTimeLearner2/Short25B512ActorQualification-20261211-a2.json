@@ -1,0 +1,47 @@
+{
+  "actor_source_sha256": "f6f304ce54be58998fca0544edda76758e9fe2ae5baa40ab73789f4cccb4ff02",
+  "additional_bootstrap_margin_bytes": 268435456,
+  "condition_id": "dtl2_classic_span25_c1000pf_ns_canonical_b512_b",
+  "execution": "completed",
+  "existing_scientific_intent_forces_observation_instead_of_launch": true,
+  "immutable_SDKs_edited": false,
+  "job_id": "train-dtl2_classic_span25_c1000pf_ns_canonical_b512_b-f2000-backfill-20261211-a2",
+  "kind": "dendr_timelearner2_short25_B512_addressed_actor_qualification",
+  "launch_requires_clean_published_source_matching_every_packet_Python_file": true,
+  "ordinary_profile_unchanged": true,
+  "remote_source_sha256": "e802462d39c990e27586879df95006a09b25e586a4348ef659cc71e0748a7ac6",
+  "resource_contracts": [
+    {
+      "accepted": true,
+      "case": "exact_B512_profile"
+    },
+    {
+      "case": "other_condition",
+      "rejected": true
+    },
+    {
+      "case": "other_host",
+      "rejected": true
+    },
+    {
+      "case": "generic_schema",
+      "rejected": true
+    },
+    {
+      "case": "frequency_control",
+      "rejected": true
+    },
+    {
+      "case": "technical_retry",
+      "rejected": true
+    },
+    {
+      "case": "reduced_resource_claim",
+      "rejected": true
+    }
+  ],
+  "schema_version": 1,
+  "scientific_operations_submitted": 0,
+  "total_resource_contracts": 7,
+  "validity": "valid"
+}

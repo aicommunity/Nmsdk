@@ -1,0 +1,350 @@
+{
+  "Native_rebuilds_after_admission": 0,
+  "automatic_scientific_retries": false,
+  "cases": [
+    {
+      "all_four_subset_audit_files": {
+        "single-0-independent.json": "5eda9592cd2226968aec10ebd589d287059e0429eba833f2c837b15ba5765dcb",
+        "single-1-independent.json": "e1cea367cbe37012863b1ed9714d9c3a1599c9242cef86e4fc4c39c30e3e9524",
+        "single-2-independent.json": "1361abc0e1b3a3e62f3fe3f8f88efae5eafb238897e0c424b79d972556626b81",
+        "single-3-independent.json": "f36ef7c827784db08bd669ac3388124b401ce8c95b58f2d6d0edfb41da63d807"
+      },
+      "case_id": "short20k-ref-classic-ns-c25pf-d25",
+      "controller": "short20k-reference-screen-b1-20261212-a3",
+      "diagnostic_windows": 4,
+      "diagnostics": [
+        {
+          "execution": "completed",
+          "input_index": 0,
+          "model_unchanged": true,
+          "source_ordinal": 0,
+          "training_started": false
+        },
+        {
+          "execution": "completed",
+          "input_index": 0,
+          "model_unchanged": true,
+          "source_ordinal": 1,
+          "training_started": false
+        },
+        {
+          "execution": "completed",
+          "input_index": 0,
+          "model_unchanged": true,
+          "source_ordinal": 2,
+          "training_started": false
+        },
+        {
+          "execution": "completed",
+          "input_index": 0,
+          "model_unchanged": true,
+          "source_ordinal": 3,
+          "training_started": false
+        }
+      ],
+      "execution": "completed",
+      "frequency_hz": 20000,
+      "initial_parameters_unchanged": true,
+      "model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "new_physical_windows": 3,
+      "original_source_controller": "short20k-reference-screen-b1-20261212-a1",
+      "physical_windows": 28,
+      "reader_sources": {
+        "native_characterization.py": "51150a564bbbbc97bd3e3d0e2bfb70f24d8d1d2615bd2c59935b920468bade24",
+        "probe_channel_diagnostics.py": "77c3333467d842c565d915de560f22db17de82209b9a757adc6e0036efa3f06e",
+        "probe_controller_readback.py": "d7c432ceede51412ab08a8a28366a80c86669de8e47aade903244e7e02809d03"
+      },
+      "reason": "candidate_probe_pair_budget_exhausted",
+      "reference_capture_CLI_calls": 1,
+      "reference_complete": true,
+      "reference_groups": [
+        {
+          "complete_group": true,
+          "consumed": true,
+          "group_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1/1/composite/1",
+          "group_state": "completed",
+          "logical_request": {
+            "base_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "input_id": "input0",
+            "input_index": 0,
+            "model_epoch": 0,
+            "pattern_hash": "7691d0d42f41daaf1c7157909a616142026b65ce944e35ff69b7b1e46d661e9e",
+            "protocol_revision": "dendr-timelearner2-declared-window-v1",
+            "routing": "classic_burst",
+            "run_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1",
+            "sample_id": "matrix_0",
+            "trial_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1/1"
+          },
+          "purpose": "reference",
+          "rejection_reason": ""
+        },
+        {
+          "complete_group": true,
+          "consumed": true,
+          "group_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1/2/composite/2",
+          "group_state": "completed",
+          "logical_request": {
+            "base_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "input_id": "input1",
+            "input_index": 1,
+            "model_epoch": 0,
+            "pattern_hash": "7691d0d42f41daaf1c7157909a616142026b65ce944e35ff69b7b1e46d661e9e",
+            "protocol_revision": "dendr-timelearner2-declared-window-v1",
+            "routing": "classic_burst",
+            "run_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1",
+            "sample_id": "matrix_0",
+            "trial_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1/2"
+          },
+          "purpose": "reference",
+          "rejection_reason": ""
+        },
+        {
+          "complete_group": true,
+          "consumed": true,
+          "group_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1/3/composite/3",
+          "group_state": "completed",
+          "logical_request": {
+            "base_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "input_id": "input2",
+            "input_index": 2,
+            "model_epoch": 0,
+            "pattern_hash": "7691d0d42f41daaf1c7157909a616142026b65ce944e35ff69b7b1e46d661e9e",
+            "protocol_revision": "dendr-timelearner2-declared-window-v1",
+            "routing": "classic_burst",
+            "run_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1",
+            "sample_id": "matrix_0",
+            "trial_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1/3"
+          },
+          "purpose": "reference",
+          "rejection_reason": ""
+        },
+        {
+          "complete_group": true,
+          "consumed": true,
+          "group_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1/4/composite/4",
+          "group_state": "completed",
+          "logical_request": {
+            "base_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "input_id": "input3",
+            "input_index": 3,
+            "model_epoch": 0,
+            "pattern_hash": "7691d0d42f41daaf1c7157909a616142026b65ce944e35ff69b7b1e46d661e9e",
+            "protocol_revision": "dendr-timelearner2-declared-window-v1",
+            "routing": "classic_burst",
+            "run_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1",
+            "sample_id": "matrix_0",
+            "trial_id": "short20k-reference-screen-b1-20261212-a1/short20k-ref-classic-ns-c25pf-d25/session/1/capture/1/4"
+          },
+          "purpose": "reference",
+          "rejection_reason": ""
+        }
+      ],
+      "reference_windows": 24,
+      "result_file_sha256": "92681097db893b7cadb7558ba4fb2132e8a246486d80b60ff11996ed2c800377",
+      "reused_physical_windows": 25,
+      "scientific_search_Train_calls": 0,
+      "search_physical_windows": 0,
+      "training_outcome": "budget_exhausted",
+      "validity": "valid",
+      "wall_seconds": 1727.5007756529376
+    },
+    {
+      "all_four_subset_audit_files": {
+        "single-0-independent.json": "65a2477ff7d8899bc9604c141a6e1c6721747107be6df387532f677ba2953c8f",
+        "single-1-independent.json": "a97bc5c1da8061a8434ab5a4d9e7a1be1a85315cd1ac3c432397c4222fbf5786",
+        "single-2-independent.json": "0569dbdae0d070457d043b49c74bc3522f74f3e985e48c64516dfbff5b91950f",
+        "single-3-independent.json": "fff47ef563516ed42ccdf5b558117d6c5ca8fa5bb4c4cd2420eb60fd6895cc65"
+      },
+      "case_id": "short20k-ref-classic-ns-c25pf-d50",
+      "controller": "short20k-reference-screen-b2-20261212-a3",
+      "diagnostic_windows": 4,
+      "diagnostics": [
+        {
+          "execution": "completed",
+          "input_index": 0,
+          "model_unchanged": true,
+          "source_ordinal": 0,
+          "training_started": false
+        },
+        {
+          "execution": "completed",
+          "input_index": 0,
+          "model_unchanged": true,
+          "source_ordinal": 1,
+          "training_started": false
+        },
+        {
+          "execution": "completed",
+          "input_index": 0,
+          "model_unchanged": true,
+          "source_ordinal": 2,
+          "training_started": false
+        },
+        {
+          "execution": "completed",
+          "input_index": 0,
+          "model_unchanged": true,
+          "source_ordinal": 3,
+          "training_started": false
+        }
+      ],
+      "execution": "completed",
+      "frequency_hz": 20000,
+      "initial_parameters_unchanged": true,
+      "model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+      "new_physical_windows": 3,
+      "original_source_controller": "short20k-reference-screen-b2-20261212-a1",
+      "physical_windows": 28,
+      "reader_sources": {
+        "native_characterization.py": "51150a564bbbbc97bd3e3d0e2bfb70f24d8d1d2615bd2c59935b920468bade24",
+        "probe_channel_diagnostics.py": "77c3333467d842c565d915de560f22db17de82209b9a757adc6e0036efa3f06e",
+        "probe_controller_readback.py": "d7c432ceede51412ab08a8a28366a80c86669de8e47aade903244e7e02809d03"
+      },
+      "reason": "candidate_probe_pair_budget_exhausted",
+      "reference_capture_CLI_calls": 1,
+      "reference_complete": true,
+      "reference_groups": [
+        {
+          "complete_group": true,
+          "consumed": true,
+          "group_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1/1/composite/1",
+          "group_state": "completed",
+          "logical_request": {
+            "base_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "input_id": "input0",
+            "input_index": 0,
+            "model_epoch": 0,
+            "pattern_hash": "08db9e0d97be33c9df60fdd9fbfe043730aed268cf273d9c0124726dc5abd160",
+            "protocol_revision": "dendr-timelearner2-declared-window-v1",
+            "routing": "classic_burst",
+            "run_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1",
+            "sample_id": "matrix_0",
+            "trial_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1/1"
+          },
+          "purpose": "reference",
+          "rejection_reason": ""
+        },
+        {
+          "complete_group": true,
+          "consumed": true,
+          "group_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1/2/composite/2",
+          "group_state": "completed",
+          "logical_request": {
+            "base_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "input_id": "input1",
+            "input_index": 1,
+            "model_epoch": 0,
+            "pattern_hash": "08db9e0d97be33c9df60fdd9fbfe043730aed268cf273d9c0124726dc5abd160",
+            "protocol_revision": "dendr-timelearner2-declared-window-v1",
+            "routing": "classic_burst",
+            "run_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1",
+            "sample_id": "matrix_0",
+            "trial_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1/2"
+          },
+          "purpose": "reference",
+          "rejection_reason": ""
+        },
+        {
+          "complete_group": true,
+          "consumed": true,
+          "group_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1/3/composite/3",
+          "group_state": "completed",
+          "logical_request": {
+            "base_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "input_id": "input2",
+            "input_index": 2,
+            "model_epoch": 0,
+            "pattern_hash": "08db9e0d97be33c9df60fdd9fbfe043730aed268cf273d9c0124726dc5abd160",
+            "protocol_revision": "dendr-timelearner2-declared-window-v1",
+            "routing": "classic_burst",
+            "run_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1",
+            "sample_id": "matrix_0",
+            "trial_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1/3"
+          },
+          "purpose": "reference",
+          "rejection_reason": ""
+        },
+        {
+          "complete_group": true,
+          "consumed": true,
+          "group_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1/4/composite/4",
+          "group_state": "completed",
+          "logical_request": {
+            "base_model_revision": "c6413820e3634943c15319e6bb97235ceb31fae0e4aaadb76a7fe2fb67f0035d",
+            "input_id": "input3",
+            "input_index": 3,
+            "model_epoch": 0,
+            "pattern_hash": "08db9e0d97be33c9df60fdd9fbfe043730aed268cf273d9c0124726dc5abd160",
+            "protocol_revision": "dendr-timelearner2-declared-window-v1",
+            "routing": "classic_burst",
+            "run_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1",
+            "sample_id": "matrix_0",
+            "trial_id": "short20k-reference-screen-b2-20261212-a1/short20k-ref-classic-ns-c25pf-d50/session/1/capture/1/4"
+          },
+          "purpose": "reference",
+          "rejection_reason": ""
+        }
+      ],
+      "reference_windows": 24,
+      "result_file_sha256": "a86074ed42dcb0da0d9c238fda8695d37c1c5ccabe84b8db64b0259dae873ef1",
+      "reused_physical_windows": 25,
+      "scientific_search_Train_calls": 0,
+      "search_physical_windows": 0,
+      "training_outcome": "budget_exhausted",
+      "validity": "valid",
+      "wall_seconds": 1675.452205169946
+    }
+  ],
+  "completed_reference_conditions": 2,
+  "corrected_readers": [
+    "Terminal8 composite controller history and actual epoch",
+    "Binary subset rows and complete channel diagnostics",
+    "Original flat catalogue references without changing source catalogues"
+  ],
+  "global_deadlines": {
+    "automatic_scientific_retries": false,
+    "engineering_cases_started": 0,
+    "final_deadline_unix": 1797236571,
+    "goal_created": true,
+    "kind": "dendr_timelearner2_short20k_execution",
+    "maximum_engineering_cases": 4,
+    "maximum_engineering_windows_per_case": 512,
+    "maximum_scientific_Train_calls": 6,
+    "maximum_scientific_windows": 5146,
+    "old_matrix_STOP_preserved": true,
+    "remaining_old_repeat_slots_consumed": 0,
+    "schema_version": 1,
+    "scientific_Train_calls_started": 0,
+    "stage": "runtime_source_reconciliation",
+    "started_unix": 1797063771,
+    "started_utc": "2026-12-12T08:22:51+00:00",
+    "status": "active",
+    "stop_new_operations_unix": 1797207771,
+    "technical_deadline_unix": 1797092571,
+    "upstream_commit": "83b9bbb2111f9678918111bb8de4a26d9c3251e0",
+    "user_accepted": true
+  },
+  "historical_f20000_status": "not_run_exact_clock_override_unavailable",
+  "historical_original_sources_reused_without_redecompression": true,
+  "kind": "dendr_timelearner2_short20k_reader_correction_checkpoint",
+  "maximum_additional_reference_conditions": 22,
+  "maximum_additional_reference_windows": 616,
+  "negative_reader_regression": "must_pass_before_release",
+  "new_scientific_repeated_windows": 0,
+  "observed_unix": 1797072087.1619866,
+  "old_repeat_slots_consumed": 0,
+  "one_time_unstarted_release_job": "short20k-release-unstarted-20261212-a1",
+  "recognition_replay_windows": "pending_exact_source_import",
+  "root_analysis_sources": {
+    "archived_physical_evaluation.py": "bfd934fa7c07dddd02e6bd29a0cf29bedd20b3fbc337ddfe433c8d871736e294",
+    "native_characterization.py": "51150a564bbbbc97bd3e3d0e2bfb70f24d8d1d2615bd2c59935b920468bade24",
+    "probe_channel_diagnostics.py": "77c3333467d842c565d915de560f22db17de82209b9a757adc6e0036efa3f06e",
+    "probe_controller_readback.py": "d7c432ceede51412ab08a8a28366a80c86669de8e47aade903244e7e02809d03"
+  },
+  "schema_version": 1,
+  "scientific_reference_windows": 56,
+  "scientific_search_Train_calls": 0,
+  "source_native_runtime_unchanged": true,
+  "status": "active",
+  "total_declared_reference_conditions": 24
+}

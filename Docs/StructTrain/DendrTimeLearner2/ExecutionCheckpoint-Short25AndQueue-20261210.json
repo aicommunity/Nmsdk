@@ -1,0 +1,60 @@
+{
+  "kind": "dendr_timelearner2_execution_checkpoint",
+  "schema_version": 1,
+  "recorded_unix": 1796901061.7171304,
+  "matrix_conditions": 640,
+  "primary_scientific_Trains_started": 8,
+  "primary_scientific_Trains_completed": 6,
+  "resource_pilots_started": 7,
+  "resource_pilots_completed": 5,
+  "short_conditions_completed": 1,
+  "completed_Cal_models": 6,
+  "completed_Cal_windows": 102,
+  "completed_Cal_nonseparable": 6,
+  "mass_series_admitted": false,
+  "Test_launched": false,
+  "global_variant_selection_performed": false,
+  "running": {
+    "Elder": "resource-pilot-branch-ns-c25pf-f20000-20261207-a1",
+    "Jump12": "resource-pilot-classic-rs-c25pf-f20000-20261210-a1"
+  },
+  "finite_queue": {
+    "host": "10.245.1.14",
+    "pid": 27992,
+    "successor": "resource-pilot-branch-rs-c25pf-f20000-20261210-a1",
+    "state": "waiting_on_actual_predecessor",
+    "automatic_native_retry": false
+  },
+  "new_replication_batches": [
+    {
+      "objects": 15,
+      "bytes": 112257215
+    },
+    {
+      "objects": 12,
+      "bytes": 3013480
+    },
+    {
+      "objects": 12,
+      "bytes": 8417304
+    },
+    {
+      "objects": 33,
+      "bytes": 78889950
+    },
+    {
+      "objects": 1,
+      "bytes": 14280
+    }
+  ],
+  "original_eight_of_eight_preserved": true,
+  "technical_repeat_slots_used": 5,
+  "technical_repeat_slots_remaining": 3,
+  "full_matrix_complete": false,
+  "final_Classic_Branch_docx_complete": false,
+  "scientific_verdict": null,
+  "group_clock_diagnostic_completed": true,
+  "group_clock_stop_cause": "wall_limit_1800s_crossed_at_1802.078978s_model_elapsed_1.486950s_below_20s",
+  "M40_current_runtime_admitted": true,
+  "M40_runtime_fingerprint": "fb25055091b1ac1d0a513f3b7ccd88a245dbaa474350c97804e750b6fa2cf0e2"
+}

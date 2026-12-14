@@ -1,0 +1,64 @@
+{
+  "kind": "dendr_timelearner2_management_transition",
+  "recorded_unix": 1796912560.896913,
+  "reason": "M40 native Data4 replica path for closed derivative retirement",
+  "previous_pid": 22260,
+  "current_pid": 24952,
+  "old_manager_stopped_gracefully": true,
+  "exact_code_difference": [
+    "Scripts/StructTrain/TimeLearner/dendr_retire_case.py"
+  ],
+  "remote_scientific_operations_restarted": 0,
+  "scientific_worker_changes": 0,
+  "existing_completed_result_preserved": true,
+  "campaign_unchanged": true,
+  "Test_authorized": false,
+  "both_storages_verified": true,
+  "references": {
+    "bundle": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/d4/d47868ba357424d768be1a621cdf39f759c6635fbc0308cdb5f72a70f9d1816f",
+      "sha256": "d47868ba357424d768be1a621cdf39f759c6635fbc0308cdb5f72a70f9d1816f",
+      "bytes": 3278304
+    },
+    "source_identity": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/5c/5cedb528c6666fcdf5cf7fec2aaadef39ea73538726c14b0df687b1a70846f68",
+      "sha256": "5cedb528c6666fcdf5cf7fec2aaadef39ea73538726c14b0df687b1a70846f68",
+      "bytes": 1177
+    },
+    "previous_owner": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/74/74e14d37e11df751a7139e7a0fb226dff0b5eb9b37ebce55d7d40dc376b382e0",
+      "sha256": "74e14d37e11df751a7139e7a0fb226dff0b5eb9b37ebce55d7d40dc376b382e0",
+      "bytes": 399
+    },
+    "new_owner": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/f1/f1abc06dcd425748a657185b970b9ad921dac6de78b35de6631e1ab58fd68e28",
+      "sha256": "f1abc06dcd425748a657185b970b9ad921dac6de78b35de6631e1ab58fd68e28",
+      "bytes": 399
+    },
+    "previous_state": {
+      "kind": "nmsdk_structtrain_external_object",
+      "schema_version": 3,
+      "study_id": "dendr-timelearner2",
+      "archive_id": "5cbbc5fc-e234-404b-939b-62ee332464f2",
+      "object": "objects/sha256/31/31bb8bc5f12fbfce46e8d1d8fa4e9eadd26e1137999581118f802c67a2506bea",
+      "sha256": "31bb8bc5f12fbfce46e8d1d8fa4e9eadd26e1137999581118f802c67a2506bea",
+      "bytes": 29360
+    }
+  }
+}

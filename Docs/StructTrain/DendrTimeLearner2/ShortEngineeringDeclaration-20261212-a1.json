@@ -1,0 +1,94 @@
+{
+  "controllers": [
+    {
+      "Main_memory_bytes": 17179869184,
+      "cases": [
+        {
+          "case_id": "passive-1ch-512",
+          "channels": 1,
+          "maximum_wall_seconds": 7200,
+          "maximum_windows": 512,
+          "trials": 512,
+          "valid_training_archive": false
+        },
+        {
+          "case_id": "passive-4ch-512",
+          "channels": 4,
+          "maximum_wall_seconds": 7200,
+          "maximum_windows": 512,
+          "trials": 512,
+          "valid_training_archive": false
+        }
+      ],
+      "job": "short20k-passive-20261212-a1",
+      "request_sha256": "0c50446e1142b9c6cea50d72f72e2cac06f1ae2fc23efebe04d98f402bd87ce6"
+    },
+    {
+      "Main_memory_bytes": 25769803776,
+      "cases": [
+        {
+          "base_job": "partial-classic25-20k-base.json",
+          "case_id": "partial-classic25-20k",
+          "expected_reference_complete": false,
+          "job": "partial-classic25-20k-job.json",
+          "maximum_wall_seconds": 7200,
+          "maximum_windows": 512,
+          "outer_train_seconds": 900
+        },
+        {
+          "base_job": "search-branch480-20k-base.json",
+          "case_id": "search-branch480-20k",
+          "expected_reference_complete": true,
+          "job": "search-branch480-20k-job.json",
+          "maximum_wall_seconds": 7200,
+          "maximum_windows": 512,
+          "outer_train_seconds": 1800
+        }
+      ],
+      "job": "short20k-cli-20261212-a1",
+      "request_sha256": "58292776641a4233ad18e8b1c99ad6c4f5a91a6a4febadefc0781917a7867baa"
+    }
+  ],
+  "engineering_cases": [
+    {
+      "case_id": "passive-1ch-512",
+      "channels": 1,
+      "maximum_wall_seconds": 7200,
+      "maximum_windows": 512,
+      "trials": 512,
+      "valid_training_archive": false
+    },
+    {
+      "case_id": "passive-4ch-512",
+      "channels": 4,
+      "maximum_wall_seconds": 7200,
+      "maximum_windows": 512,
+      "trials": 512,
+      "valid_training_archive": false
+    },
+    {
+      "base_job": "partial-classic25-20k-base.json",
+      "case_id": "partial-classic25-20k",
+      "expected_reference_complete": false,
+      "job": "partial-classic25-20k-job.json",
+      "maximum_wall_seconds": 7200,
+      "maximum_windows": 512,
+      "outer_train_seconds": 900
+    },
+    {
+      "base_job": "search-branch480-20k-base.json",
+      "case_id": "search-branch480-20k",
+      "expected_reference_complete": true,
+      "job": "search-branch480-20k-job.json",
+      "maximum_wall_seconds": 7200,
+      "maximum_windows": 512,
+      "outer_train_seconds": 1800
+    }
+  ],
+  "kind": "dendr_timelearner2_short20k_engineering_declaration",
+  "maximum_windows_per_case": 512,
+  "new_runtime_admitted": false,
+  "schema_version": 1,
+  "scientific_Train_calls": 0,
+  "total_engineering_cases": 4
+}
