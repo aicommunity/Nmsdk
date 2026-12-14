@@ -8,7 +8,11 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual([[str(x) if x is not None else '' for x in r] for r in rows],
                          [list(r.values())[:-1] for r in actual])
         self.assertEqual(sum(r[11] is not None for r in rows),82)
-        self.assertEqual(sum(r[12] is not None for r in rows),48)
+        self.assertEqual(sum(r[12] is not None for r in rows),60)
+        ff=[r for r in rows if r[1].startswith('FF')]
+        self.assertEqual(len(ff),16)
+        self.assertTrue(all(0<=r[12]<=.0005 for r in ff))
+        self.assertEqual(sum(r[10] for r in ff if r[1]=='FF50'),495)
         for group in {r[1] for r in rows}:
             self.assertEqual(len({(r[7],r[8]) for r in rows if r[1]==group}),1)
 

@@ -156,6 +156,10 @@ matlab -singleCompThread -batch "addpath(fullfile(pwd,'Scripts/Education/Compari
 python Scripts/Education/Comparison/n02_body_tolerance.py .lab/n02-body-e
 ```
 
+## Единая сетка для FF50
+
+При 256 кГц и относительном допуске ode45 10⁻⁹ [все четыре клетки](Results/N02-frequency/Grid64/Body/Common/README-RU.md) прошли проверку времени разрядов и формы среднего потенциала. Для остальных двенадцати частотных опытов в [карте выбора](Model-History/Selection-RU.md) сохранены 64 кГц и допуск 10⁻⁷.
+
 ## Учебный проект N02Rate
 
 В [справке проекта](../../../Bin/Configs/SpikeSamples/NM-Neurons/ModelComparison/N02Rate/README.md) приведены числа разрядов до и после окончания пачки. Проект содержит NPLTZone и работает при 8 кГц. [Два контрольных запуска](Results/N02-frequency/Saved/Counts.csv) на копиях проекта с добавленным регистратором дали одинаковые [выходные ряды](Results/N02-frequency/Saved/N02Rate.npz). Для повторения используйте диагностическую консоль, свободный каталог и сценарий `python Scripts/Education/Comparison/n02_rate_saved.py .lab/n02-rate-check`. Для проверки самой справки использована тестовая сборка Qt с модулем platforms/qoffscreen.dll. После трёх сохранений доступны все три ссылки на источники.

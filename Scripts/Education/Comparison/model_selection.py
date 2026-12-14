@@ -6,6 +6,7 @@ from itertools import combinations
 
 base='Model-History/Matched-Cases'
 ff='Results/N02-frequency/Grid64'
+common=ff+'/Body/Common'
 long='Results/N02-dendrites/Fine'
 paper='Results/Table2022'
 times=['matlab_native_ms','matlab_reference_ms','native_reference_ms']
@@ -61,6 +62,7 @@ def table_case(cmp,measure,iaf):
     return len(values[0]),gap,max(float(x['maximum_au']) for x in pairs),pairs,' '.join(names[2:])
 
 def generate():
+    direct=read(common+'/Comparison')
     data={name:read(name) for name in (ff+'/Comparison',ff+'/Body/Comparison',long+'/Summary',
                                         paper+'/Comparison',paper+'/Measurements')}
     result=[]
@@ -73,11 +75,23 @@ def generate():
         series=r['series']
         variant=r['native']
         curve=None
+        detail=''
+        lines=''
         if r['publication']=='2022':
             path=paper+'/Comparison'
             n,gap,curve,src,variant=table_case(match(path),match(paper+'/Measurements'),c=='IaF')
             series='C2'
             protocol='Experiments/Table2022.json'
+        elif g=='FF50':
+            path=common+'/Comparison'
+            row=unique([x for x in direct if x['cell']==c and x['e']=='9'])
+            check(row['pass']=='True' and float(row['frequency_pct'])<=1 and row['Hz']=='256000',row)
+            src=[row]
+            hz=int(row['Hz'])
+            protocol=common+'/Grid.json'
+            series='007-FFCharacteristic-e9'
+            n,gap=int(row['count']),float(row['max_edge_ms'])
+            curve=max(float(row[k]) for k in ('MP','MA','PA','cpp_all_ticks'))
         elif g.startswith('FF'):
             path=ff+'/Comparison'
             src=[unique([x for x in match(path) if x['e']=='7'])]
@@ -85,12 +99,12 @@ def generate():
             n,gap=events(src[0],['matlab','native','reference'])
             hz=64000
             protocol=ff+'/Grid.json'
-            if not n:
-                path=ff+'/Body/Comparison'
-                src=[x for x in match(path) if x['signal']=='body']
-                check({frozenset([x['A'],x['B']]) for x in src}==
-                      {frozenset(pair) for pair in combinations(['Simulink','PulseLib','NArticleNeuron'],2)},src)
-                curve=max(float(x['maximum']) for x in src)
+            detail=ff+'/Body/Comparison.csv'
+            curves=[x for x in match(ff+'/Body/Comparison') if x['signal']=='body']
+            check(len(curves)==3 and {frozenset([x['A'],x['B']]) for x in curves}==
+                  {frozenset(pair) for pair in combinations(['Simulink','PulseLib','NArticleNeuron'],2)},curves)
+            curve=max(float(x['maximum']) for x in curves)
+            lines=' '.join(str(x['line']) for x in curves)
         elif g in ('ModGen','ModGenSyn'):
             hz=64000
             series=series[:4]+'A_fine-0'
@@ -109,7 +123,7 @@ def generate():
         check(curve is None or 0<=curve<=.0005,r)
         check((root/protocol).is_file(),protocol)
         result.append([r['publication'],g,c,r['source_model'],r['matlab_cell'],variant,r['reference'],
-                       hz,series,protocol,n,gap,curve,path+'.csv',' '.join(str(x['line']) for x in src),r['line']])
+                       hz,series,protocol,n,gap,curve,path+'.csv',' '.join(str(x['line']) for x in src),r['line'],detail,lines])
     check(Counter(x[0] for x in result)==Counter(N01=11,N02=65,N03=6,**{'2015':2,'2022':36}),len(result))
     check({(x[1],x[2]) for x in result}=={(x['group'],x['case']) for x in read(base)},'case coverage')
     check(len({(x[1],x[2]) for x in result})==len(result),'duplicate')
@@ -117,7 +131,7 @@ def generate():
 
 if __name__=='__main__':
     rows=generate()
-    table('Model-History/Selection','publication group case model cell native reference Hz series protocol count max_event_ms max_curve_au evidence rows anchor',rows)
+    table('Model-History/Selection','publication group case model cell native reference Hz series protocol count max_event_ms max_curve_au evidence rows anchor curve_table curve_rows',rows)
     print(Counter(r[7] for r in rows))
     for k in (11,12):
         v=[r[k] for r in rows if r[k] is not None]
