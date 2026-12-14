@@ -16,6 +16,7 @@
 #include <boost/program_options/options_description.hpp>
 #include <boost/program_options/parsers.hpp>
 #include "ClDescGenerator.h"
+#include "ModelTimeSaveSchedule.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 #include "../../../Rdk/Core/Application/UAppCore.h"
 #include "../../../Rdk/Core/Utilities/USupport.h"
@@ -25,6 +26,12 @@
 #include "../../../Rdk/Core/Application/UProjectDeployer.h"
 #if defined(NMSDK_EDUCATION_TEST)
 #include "../../Scripts/Education/Comparison/probe.h"
+#endif
+#ifdef NMSDK_CONTROL_TEST
+#include "../../Scripts/Develop2/live_steps.h"
+using ConsoleControl = live::Control;
+#else
+using ConsoleControl = RDK::UEngineControl;
 #endif
 using namespace std;
 
@@ -167,7 +174,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   }
  }
 
- RDK::UAppCore<RDK::UApplication, RDK::UEngineControl, RDK::UProject, RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal, RDK::URpcDecoderCommon, RDK::UServerTransportTcp, RDK::UProjectDeployer> AppCore;
+ RDK::UAppCore<RDK::UApplication, ConsoleControl, RDK::UProject, RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal, RDK::URpcDecoderCommon, RDK::UServerTransportTcp, RDK::UProjectDeployer> AppCore;
 
  std::string default_user_name;
  QString name = qgetenv("USER");
@@ -292,6 +299,10 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   return 1;
  }
 
+#ifdef NMSDK_CONTROL_TEST
+ if(!AppCore.application.GetProjectOpenFlag() || AppCore.application.GetProjectConfig().NumChannels != 2) return 30;
+ return live::verifySteps(AppCore.engineControl);
+#endif
 #if defined(NMSDK_EDUCATION_TEST)
  if(qEnvironmentVariableIsSet("NMSDK_EDUCATION_STEPS"))
  {
@@ -310,7 +321,9 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
  }
 #endif
  // Apply calc-time before starting channels so --calc-time / --exit-after-calc work.
- auto configureAutomation = [&AppCore, cliSaveProject]()
+ const int saveInterval = AppCore.application.GetProjectOpenFlag()
+     ? AppCore.application.GetProjectConfig().ProjectAutoSaveModelTimeInterval : 0;
+ auto configureAutomation = [&AppCore, cliSaveProject, saveInterval]()
  {
   if(AppCore.calcTimeIntervalSec > 0.0 && AppCore.application.GetProjectOpenFlag())
   {
@@ -323,7 +336,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
      env->SetMaxCalcTime(AppCore.calcTimeIntervalSec);
    }
   }
-  if(AppCore.exitAfterCalcFlag || cliSaveProject)
+  if(AppCore.exitAfterCalcFlag || cliSaveProject || saveInterval > 0)
   {
    if(AppCore.exitAfterCalcFlag && AppCore.calcTimeIntervalSec <= 0.0)
    {
@@ -331,22 +344,37 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
                << "(MaxCalcTime stays 0 / IsCalcFinished never becomes true).";
    }
    QTimer* monitor = new QTimer(QCoreApplication::instance());
-   QObject::connect(monitor, &QTimer::timeout, monitor, [&AppCore, cliSaveProject, monitor]()
+   ModelTimeSaveSchedule schedule(saveInterval);
+   if(saveInterval > 0)
+    for(int channel = 0; channel < std::max(1, AppCore.application.GetProjectConfig().NumChannels); ++channel)
+     schedule.observe(channel, MModel_GetDoubleTime(channel));
+   QObject::connect(monitor, &QTimer::timeout, monitor,
+       [&AppCore, cliSaveProject, monitor, saveInterval, schedule]() mutable
    {
     if(!monitor->isActive() || !AppCore.application.GetProjectOpenFlag())
      return;
     const auto& cfg = AppCore.application.GetProjectConfig();
     const int channel_count = std::max(1, cfg.NumChannels);
+    bool finished = true;
+    bool due = false;
     for(int channel = 0; channel < channel_count; ++channel)
     {
-     auto env = RDK::GetEnvironmentLock(channel);
-     if(env && !env->IsCalcFinished())
-      return;
+     {
+      auto env = RDK::GetEnvironmentLock(channel);
+      if(!env)
+       continue;
+      if(!env->IsCalcFinished())
+       finished = false;
+     }
+     if(saveInterval > 0 && schedule.observe(channel, MModel_GetDoubleTime(channel)))
+      due = true;
     }
-    // This command applies to one run. Stop before saving, even if a nested
-    // event loop processes another timeout while the project is written.
+    if(!finished && !due)
+     return;
+    // Stop first so nested events cannot re-enter SaveProject. A final save
+    // requested by the user also covers any coincident periodic deadline.
     monitor->stop();
-    if(cliSaveProject)
+    if(finished && cliSaveProject)
     {
      if(!AppCore.application.SaveProject())
      {
@@ -356,7 +384,16 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
      }
      qInfo() << "Project saved.";
     }
-    if(AppCore.exitAfterCalcFlag)
+    else if(due)
+    {
+     if(!AppCore.application.SaveProject())
+      qCritical() << "Error: model-time auto-save failed.";
+     else
+      qInfo() << "Project saved at model-time interval.";
+    }
+    if(!finished)
+     monitor->start();
+    else if(AppCore.exitAfterCalcFlag)
      QCoreApplication::quit();
    });
    monitor->start(500);
@@ -377,7 +414,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
    return 1;
   }
   AppCore.application.StartChannel(-1);
-  if(AppCore.engineControl.GetThreadMode()==0 && (AppCore.exitAfterCalcFlag || cliSaveProject))
+  if(AppCore.engineControl.GetThreadMode()==0 && (AppCore.exitAfterCalcFlag || cliSaveProject || saveInterval > 0))
   {
    QObject::connect(&singleThreadStep, &QTimer::timeout, &a, [&AppCore, &singleThreadStep]()
    {

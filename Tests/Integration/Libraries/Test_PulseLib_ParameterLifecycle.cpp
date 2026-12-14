@@ -209,6 +209,8 @@ TEST(PulseParameterLifecycle, WiringRepairsIndexWithoutReplacingExistingChildren
     exc->Capacity=2.5e-10;
     auto first=part->GetComponent("ExcSynapse1",true);
     ASSERT_TRUE(first);
+    exc->SetCoord(RDK::MVector<double,3>(0,0,0));
+    first->SetCoord(RDK::MVector<double,3>(12.75,24,0));
     for(int count : {1,3,2,1}) {
         part->NumExcitatorySynapses=count;
         ASSERT_TRUE(part->BuildForWiring());
@@ -221,6 +223,17 @@ TEST(PulseParameterLifecycle, WiringRepairsIndexWithoutReplacingExistingChildren
         EXPECT_EQ(before+1,part->builds);
         EXPECT_EQ(count,part->NumExcitatorySynapses.GetData());
         EXPECT_EQ(first.Get(),part->GetComponent("ExcSynapse1",true).Get());
+        EXPECT_DOUBLE_EQ(0.,exc->GetCoord()(0));
+        EXPECT_DOUBLE_EQ(0.,exc->GetCoord()(1));
+        EXPECT_DOUBLE_EQ(12.75,first->GetCoord()(0));
+        EXPECT_DOUBLE_EQ(24.,first->GetCoord()(1));
+        if(count>1) {
+            auto second=part->GetComponent("ExcSynapse2",true);
+            auto inhibitory=part->GetComponent("InhSynapse1",true);
+            ASSERT_TRUE(second);
+            ASSERT_TRUE(inhibitory);
+            EXPECT_NE(second->GetCoord()(1),inhibitory->GetCoord()(1));
+        }
         EXPECT_DOUBLE_EQ(2.5e-10,exc->Capacity.GetData());
         ASSERT_EQ(2u,part->GetNumChannels());
         for(auto channel:{exc.Get(),inh.Get()})
@@ -311,5 +324,67 @@ TEST(PulseParameterLifecycle, SeparateActiveInputsBySynapseType) {
         EXPECT_DOUBLE_EQ(double((mask&2)!=0),neuron->NumActiveNegInputs.GetData());
     }
     storage->ReturnObject(neuron);
+}
+} // namespace
+
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NDataset.h"
+#include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.h"
+#include <QTemporaryDir>
+#include <QFile>
+
+namespace {
+struct FileDatasetProbe : NMSDK::NDataset {
+    using NDataset::PrepareDataset;
+    using NDataset::ACalculate;
+};
+TEST(PulseParameterLifecycle, InvalidFileReloadDoesNotPlayOrReplaceThePreviousDataset) {
+    const auto& env=NmsdkTests::InitEngineForPulseLibTests();
+    QTemporaryDir tmp(QStringLiteral("./dataset-XXXXXX"));
+    ASSERT_TRUE(tmp.isValid());
+    FileDatasetProbe data;
+    data.SetStorage(env.storage);
+    data.SetEnvironment(env.environment);
+    data.Default();
+    data.UseRelativePathFromConfig=false;
+    data.UseRelativePathFromWorkDir=false;
+    const auto name=tmp.filePath("data.txt");
+    auto write=[&](const QByteArray& raw) {
+        QFile f(name);
+        ASSERT_TRUE(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        ASSERT_EQ(raw.size(),f.write(raw));
+        f.close();
+        data.FileName=name.toStdString();
+        data.ReloadDataset=true;
+    };
+    write("class;x\n1;0.0025\n");
+    ASSERT_TRUE(data.PrepareDataset());
+    ASSERT_DOUBLE_EQ(.0025,data.MatrixData.GetData()(0,0));
+    NMSDK::NPulseGeneratorTransit generator;
+    generator.SetStorage(env.storage);
+    generator.SetEnvironment(env.environment);
+    generator.Default();
+    data.Generators.push_back(&generator);
+    for(const char* raw:{"class;x\n1;0.12bad\n", "class;x\nX;1\n", "class;x\n1;2;3\n",
+                        "class;x\n1;nan\n", "class;x\n1;\n", "# NDataset MaxSpikes=1x\nclass;x\n1;2\n"}) {
+        SCOPED_TRACE(raw);
+        write(raw);
+        generator.Frequency=10.;
+        EXPECT_FALSE(data.PrepareDataset());
+        EXPECT_DOUBLE_EQ(.0025,data.MatrixData.GetData()(0,0));
+        EXPECT_TRUE(data.ReloadDataset.GetData());
+        EXPECT_EQ(0.,generator.Frequency.GetData());
+    }
+    write("class;x\n1;\n");
+    generator.Frequency=10.;
+    EXPECT_FALSE(data.ACalculate());
+    EXPECT_EQ(0.,generator.Frequency.GetData());
+    data.Generators.clear();
+    write("class;x\n1;1e-9\n");
+    EXPECT_TRUE(data.PrepareDataset());
+    EXPECT_DOUBLE_EQ(1e-9,data.MatrixData.GetData()(0,0));
+    write("#NDataset;MaxSpikes=2\nclass;x;y\n1;0,25;1e-5\n;-1;0.125\n");
+    ASSERT_TRUE(data.PrepareDataset());
+    EXPECT_DOUBLE_EQ(.25,data.MatrixData.GetData()(0,0));
+    EXPECT_DOUBLE_EQ(.125,data.MatrixData.GetData()(1,1));
 }
 } // namespace
