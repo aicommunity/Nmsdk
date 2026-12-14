@@ -66,7 +66,8 @@ def replay(work):
 def reference(series):
     from frame_results import signal
     direct = 'MATLAB/Direct/'
-    record, = [r for r in rows(direct+'Archive-Index.csv') if r['series']==series]
+    record, = [r for index in ['Archive-Index.csv','Archive-Supplement.csv']
+               for r in rows(direct+index) if r['series']==series]
     keys = {x['signal']:x for x in rows(direct+record['ledger']) if x['series']==series}
     result = {}
     # Both Size3 blocks connect to output 1. Generator output 2 only feeds Scope1.
